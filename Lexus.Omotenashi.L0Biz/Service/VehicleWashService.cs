@@ -1,2331 +1,2289 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Diagnostics;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Models.Table;
-using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.L0DbAccess.DTO.Table;
-using Microsoft.VisualBasic;
-
-namespace Lexus.Omotenashi.L0Biz.Service
-{
-    /// <summary>
-    /// DateTime拡張クラス
-    /// </summary>
-    public static class DateTimeEx
-    {
-        /// <summary>
-        /// 洗車計画日形式への変換
-        /// </summary>
-        /// <param name="dt"></param>
-        /// <returns></returns>
-        public static string ToWashPlan(this DateTime dt)
-        {
-            return dt.ToString("yyyyMMdd");
-        }
-
-        public static string ToStr<T>(this Nullable<T> obj) where T : struct
-        {
-            if (obj.HasValue)
-                return obj.Value.ToString();
-            else
-                return "null";
-        }
-
-        public static string ToStr(this string str)
-        {
-            if (string.IsNullOrEmpty(str))
-                return "null";
-            else
-                return str;
-        }
-    }
-
-    public class VehicleWashService : BaseService<L0ServiceContext, L0DbAccessContext>, IVehicleWashService
-    {
-
-        #region 変数
-        #endregion
-
-        #region 定数
-        private const string FUNC_ID = "AC9L30914";
-        private const string RESERV_SMB = "0";           // SMBから予約
-        private const string RESERV_RECEPT = "1";        // 予約から予約
-        private const string RESERV_RAITEN = "2";        // 来店受付から予約
-        private const string RESERV_DETAIL = "3";        // 詳細から予約
-        private const string RESERV_CUSTOMER = "4";      // フロア管理、エリア管理から予約
-
-        private const string CANCEL_PLAN = "0";          // 計画から削除
-        private const string CANCEL_RECEPT = "1";        // 予約から削除
-        private const string CANCEL_RAITEN = "2";        // 来店受付から削除
-
-        /// <summary>
-        /// エラー時に返す予約情報
-        /// </summary>
-        private readonly WashWaitInfo ERROR = new WashWaitInfo()
-        {
-            Result = (int)ReservErr.FreeReservErr
-        };
-
-        /// <summary>
-        /// 洗車計画Type
-        /// </summary>
-        public enum WashListType
-        {
-            /// <summary>
-            /// AppleWatchの洗車リスト取得
-            /// </summary>
-            WashAppleWatch = 0,
-            /// <summary>
-            /// AppleWatchの拭き上げリスト取得
-            /// </summary>
-            WipeAppleWatch,
-            /// <summary>
-            /// 予約の洗車枠を取得情報
-            /// </summary>
-            WashReserv,
-            /// <summary>
-            /// 洗車待ち時間取得
-            /// </summary>
-            WashWaitTime,
-            /// <summary>
-            /// 洗車待ち時間取得 ＋ 無料の洗車枠取得
-            /// </summary>
-            WashWaitTimeAndGetFreeFrame,
-            /// <summary>
-            /// 洗車予約(予約詳細画面用)
-            /// </summary>
-            WashReservDetail,
-            /// <summary>
-            /// 洗車予約(外出用)
-            /// </summary>
-            WashReservKeep,
-            /// <summary>
-            /// 洗車予約(外出用)
-            /// </summary>
-            WashList
-        }
-
-        /// <summary>
-        /// 予約エラー
-        /// </summary>
-        public enum ReservErr
-        {
-            OK = 0,
-            FreeReservErr = 1,
-            ExpressReservErr = 2,
-        }
-
-        /// <summary>
-        /// 洗車紐づけエラー
-        /// </summary>
-        public enum LinkErr
-        {
-            OK = 0,
-            WorkStart = -1,
-            Err = -99
-        }
-
-        /// <summary>
-        /// 洗車枠取り直しエラー
-        /// </summary>
-        public enum RetakeErr
-        {
-            Err = -1,
-            OK = 0,
-            NotLinked = 1,
-            NotOverWrite = 2
-        }
-
-        /// <summary>
-        /// 洗車開始予定日時取得エラー
-        /// </summary>
-        public enum WorkTimeErr
-        {
-            OK = 0,
-            Err = -1
-        }
-
-        /// <summary>
-        /// コンバート洗車エラー
-        /// </summary>
-        public enum cnvWashPlanErr
-        {
-            rtt = 1,
-            OK = 0,
-            Err = -1,
-            NotPlan = -2,
-            Length = -3
-        }
-        #endregion
-
-        #region コンストラクタ
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        /// <param name="context"></param>
-        public VehicleWashService(L0ServiceContext context)
-            : base(context)
-        {
-        }
-        #endregion
-
-        #region 洗車計画情報取得
-
-        /// <summary>
-        /// 洗車計画情報を取得する
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="cdVcl"></param>
-        /// <param name="cdYoyaku"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        public List<WashPlanInfo> GetWashPlanInfo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId) 
-        {
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (cdYoyaku == null && rttId == null)
-                throw new ArgumentException(string.Format("Argument Err (cdYoyaku:{0}, rttId:{1})",
-                                                             cdYoyaku == null ? "null" : cdYoyaku.ToString(),
-                                                             rttId == null ? "null" : rttId.ToString()));
-
-            // 洗車計画情報を取得する
-            List<TVWL315T_DTO> list = this.DbContext.VehicleWash.GetVehicleWashPlanRttOrYoyaku(cdKaisya, cdTenpo, rttId, cdYoyaku);
-            List<WashPlanInfo> ret = new List<WashPlanInfo>();
-            foreach (TVWL315T_DTO obj in list) 
-            {
-                WashPlanInfo work = new WashPlanInfo();
-                work.cdKaisya = obj.CdKaisya;
-                work.cdTenpo  =obj.CdTenpo; 
-                work.ddWashPlan = obj.DdWashPlan;
-                work.noWash = obj.NoWash;
-                work.cdVcl = obj.CdVcl;
-                work.cdYoyaku = obj.CdYoyaku;
-                work.rttId = obj.CdRtt;
-                work.kbReserv = obj.KbReserv;
-                work.kbLink = obj.KbLink;
-                work.kbScSupport = obj.KbScSupport;
-                work.dtExpress = obj.dtSetExpr;
-                work.dtWorkComp = obj.DtWorkComp;
-                ret.Add(work);
-            }                             
-                                          
-            return ret;                   
-        }
-
-        #endregion
-
-
-        #region  待ち時間取得
-        /// <summary>
-        /// 洗車待ち時間取得
-        /// </summary>
-        /// <returns>洗車待ち時間(分)</returns>
-        public int GetWashWaitTime(string cdKaisya, string cdTenpo)
-        {
-            // 洗車日
-            var washDate = DateTime.Now.ToWashPlan();
-
-            // 洗車リストを取得する
-            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
-
-            // 洗車計画を作成する
-            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashWaitTime, list);
-
-            // 洗車計画を作成する
-            var reserv = new VehicleWashReservInfo();
-            reserv.CdKaisya = cdKaisya;
-            reserv.CdTenpo = cdTenpo;
-            reserv.WashCompleteTime = DateTime.Now;
-            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, reserv);
-
-            return ret.WaitTime;
-        }
-        #endregion
-
-        #region 予約登録
-        /// <summary>
-        /// 無料洗車予約 + 待ち時間取得
-        /// </summary>
-        public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
-        {
-            // 現在の待ち時間を取得する
-            int washWaitTime = this.GetWashWaitTime(cdKaisya, cdTenpo);
-
-            // 洗車日
-            var washDate = DateTime.Now.ToWashPlan();
-
-            // 洗車リストを取得する
-            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
-
-            // 洗車計画を作成する
-            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashWaitTimeAndGetFreeFrame, list);
-
-            var reserv = new VehicleWashReservInfo();
-            reserv.CdKaisya = cdKaisya;
-            reserv.CdTenpo = cdTenpo;
-            reserv.CdVcl = cdVcl;
-            reserv.RttId = rttId;
-            reserv.WashCompleteTime = DateTime.Now;
-
-            // 洗車計画を作成する
-            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTimeAndGetFreeFrame, data.TimeTable, reserv);
-
-            return ret;
-        }
-
-        /// <summary>
-        /// サービス洗車予約(SMB予約用)
-        /// </summary>
-        /// <returns></returns>
-        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp)
-        {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 洗車完了予定日時を文字列変換する
-            string washCompTimeStr = WashCompTime.ToWashPlan();
-
-            // 洗車リストを取得する
-            List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
-            WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, WashCompTime, WashListType.WashReserv, carWashList);
-
-            // 予約登録情報を設定する
-            var vehicleWashReservInfoData = new VehicleWashReservInfo()
-            {
-                CdKaisya = cdKaisya,
-                CdTenpo = cdTenpo,
-                CdVcl = cdVcl,
-                YoyakuId = cdYoyaku,
-                KbLink = L3Constant.DB.KB_LINK.SMB,
-                RttId = rttId,
-                WashCompleteTime = WashCompTime
-            };
-
-            // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
-
-            return washWaitInfodata.Result;
-        }
-
-        /// <summary>
-        /// サービス洗車予約枠確認(外出用)
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="div"></param>
-        /// <param name="cdVcl"></param>
-        /// <param name="cdYoyaku"></param>
-        /// <param name="rttId"></param>
-        /// <param name="washCompTime"></param>
-        /// <returns></returns>
-        public WashWaitInfo SetReservWashKeep(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime washCompTime)
-        {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (String.IsNullOrEmpty(div))
-                throw new ArgumentException("Argument Err (div)");
-
-            // 洗車完了予定日時を文字列変換する
-            string washCompTimeStr = washCompTime.ToWashPlan();
-
-            // 洗車リストを取得する
-            List<WashInfoDTO> carWashList = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
-
-            // 指定時間の1時間前に開始する予約を試る
-            List<TimeTable> tt = CreateTimeSchedule(cdKaisya, cdTenpo, washCompTimeStr);
-            washCompTime = washCompTime.AddHours(-1);
-            washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
-
-            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashReservKeep, carWashList);
-
-            // 予約登録情報を設定する
-            var vehicleWashReservInfoData = new VehicleWashReservInfo()
-            {
-                CdKaisya = cdKaisya,
-                CdTenpo = cdTenpo,
-                CdVcl = cdVcl,
-                YoyakuId = cdYoyaku,
-                KbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                RttId = rttId,
-                WashCompleteTime = washCompTime,
-            };
-
-            // 対象時間の枠が空いているか確認する
-            DateTime start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour].Param.SpecTime);
-            if (start.Hour < washCompTime.Hour && washCompTime.Hour == 0)
-            {
-                start = start.AddMinutes(-start.Minute);    // 00分
-            }
-            else if (start.Hour < washCompTime.Hour)
-            {
-                start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].Param.SpecTime);
-            }
-            TimeSchedule t = washWaitList.TimeTable[start.Hour].Schedule
-                .FirstOrDefault(s => s.StartTime.TimeOfDay <= start.TimeOfDay && start.TimeOfDay <= s.EndTime.TimeOfDay);
-
-            int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
-
-            // 結果を登録し返却
-            if (t.Data.Count == 0)
-            {
-                // 元の予約をキャンセルする
-                if (washNo.HasValue)
-                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
-                // 新たに枠を取得し返却
-                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, RESERV_RAITEN, vehicleWashReservInfoData);
-            }
-            else
-            {
-                // 枠が空いていなかった場合は元々確保していた枠の情報を返す
-                if (washNo.HasValue)
-                {
-                    var info = washWaitList.Data.Single(row => row.NoWash == washNo);
-                    return new WashWaitInfo()
-                    {
-                        Result = (int)ReservErr.FreeReservErr,
-                        WashDate = info.DdWashplan,
-                        WashEndTime = info.DtWorkComp,
-                        WashNo = info.NoWash,
-                        WashStartTime = info.DtWorkStart
-                    };
-                }
-                else
-                {
-                    // 枠の確保が出来ていなかった場合
-                    return ERROR;
-                }
-            }
-        }
-
-        /// <summary>
-        /// サービス洗車予約(詳細画面用)
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <param name="cdYoyaku">予約ID</param>
-        /// <param name="targetDate">対象日時</param>
-        /// <returns>WashWaitInfo.Result - 正常終了:0, 予約枠が取得できなかった場合:1</returns>
-        public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime targetDate)
-        {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 洗車完了予定日時を文字列変換する
-            string washDate = targetDate.ToWashPlan();
-
-            // 洗車リストを取得する
-            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
-            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashReservDetail, list);
-
-            // 予約登録情報を設定する
-            var targetList = washWaitList.TimeTable.Where(t => (t.Param.TmWashHour > targetDate.Hour && !t.IsFull(0)) ||
-                                                               (t.Param.TmWashHour == targetDate.Hour && !t.IsFull(targetDate.Minute)));
-            if (targetList.Any())
-            {
-                // 空き枠取得
-                var blankFrame = targetList.SelectMany(t => t.Schedule)
-                    .OrderBy(s => s.StartTime)
-                    .Where(s => s.StartTime > targetDate && s.Data.Count == 0);
-
-                if (blankFrame.Any())
-                {
-                    var vehicleWashReservInfoData = new VehicleWashReservInfo()
-                    {
-                        CdKaisya = cdKaisya,
-                        CdTenpo = cdTenpo,
-                        CdVcl = cdVcl,
-                        YoyakuId = cdYoyaku,
-                        KbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                        RttId = null,
-                        WashCompleteTime = blankFrame.First().EndTime
-                    };
-
-                    // 予約登録
-                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservDetail, RESERV_RECEPT, vehicleWashReservInfoData);
-                    return washWaitInfodata;
-                }
-                else
-                {
-                    return ERROR;
-                }
-            }
-            else
-            {
-                // 空き枠が存在しない
-                return ERROR;
-            }
-        }
-
-        /// <summary>
-        /// 外出時洗車枠取り直し
-        /// </summary>
-        /// <param name="cp">共通キークラス</param>
-        /// <param name="RttId">来店通知ID</param>
-        /// <param name="RtDate">外出戻り時間</param>
-        /// <returns>洗車待ち時間クラス</returns>
-        public WashWaitInfo SetReservWashRetake(CommonParameter cp, decimal RttId, DateTime? RtDate)
-        {
-            // 必須項目チェック
-            if (cp == null)
-                throw new ArgumentException("Argument Err (CommonParameter)");
-
-            if (String.IsNullOrEmpty(cp.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cp.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 来店通知から更新条件を取得する
-            VisitorInfoDTO visitorDTO = DbContext.VehicleWash.GetVisitorInfo(RttId);
-
-            // 洗車の実績を取得する
-            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cp.cdKaisya, cp.cdTenpo, visitorDTO.cdVcl, RttId);
-
-            var washRetake = new WashWaitInfo()
-            {
-                Result = (int)RetakeErr.OK
-            };
-
-            var workCompTime = DateTime.MaxValue; // 作業完了日時
-            DateTime.TryParseExact(visitorDTO.ddSgyoed + visitorDTO.tmSgyoed, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out workCompTime);
-
-            if (visitorDTO.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&          // 来店目的：洗車
-                visitorDTO.kbUmatigaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT &&  // 待ち外出区分：外出
-                (dto313t.CdWashStatus == null ||                                        // 洗車ステータス：Null
-                 dto313t.CdWashStatus == L3Constant.DB.CD_WASHSTAT.WAIT) &&             // 洗車ステータス：待ち
-                (RtDate != null &&                                                      // 外出戻り時間がNullでない
-                 RtDate != workCompTime))                                               // 外出戻り時間が作業完了日時と同一でない
-            {
-                // サービス洗車予約枠確認(外出用)
-                WashWaitInfo washWaitInfo = this.SetReservWashKeep(cp.cdKaisya, cp.cdTenpo, RESERV_CUSTOMER, visitorDTO.cdVcl, null, RttId, (DateTime)RtDate);
-                
-                // 返り値の設定
-                washRetake.Result = (int)RetakeErr.OK;
-                washRetake.WashDate = washWaitInfo.WashDate;
-                washRetake.WashNo = washWaitInfo.WashNo;
-                washRetake.WaitTime = washWaitInfo.WaitTime;
-                washRetake.WashStartTime = washWaitInfo.WashStartTime;
-                washRetake.WashEndTime = washWaitInfo.WashEndTime;
-
-                // サービス洗車予約枠確認(外出用)の結果が0(成功)だった場合
-                if (washWaitInfo.Result == (int)ReservErr.OK)
-                {
-                    // 洗車情報紐づけ
-                    int ret = this.SetVehicleWashPlanLink(cp.cdKaisya, cp.cdTenpo, RttId, visitorDTO.cdVcl, true);
-                    if (ret != (int)LinkErr.OK)
-                    {
-                        washRetake.Result = (int)RetakeErr.NotLinked;
-                    }
-
-                    // 来店通知テーブルの洗車情報を更新
-                    this.ServiceContext.ReceptionService.UpdateCarWashReservInfo(RttId, 0, 0, washRetake.WashNo.ToString(), washRetake.WashEndTime.ToString("yyyyMMdd"), washRetake.WashEndTime.ToString("HHmm"), L3Constant.DB_L2.KB_WASHMOTO.CUSTOMER_INFO_BOARD);
-
-                }
-            }
-            return washRetake;
-        }
-
-        /// <summary>
-        /// 特急枠取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="rttId">来店通知ID</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <returns>正常終了:0、異常時0以外</returns>
-        public int SetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
-        {
-
-            //StringBuilder start = crtStartLog(dateStr, mode, targetList);
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, rttId:{2}, cdVcl:{3}", cdKaisya, cdTenpo, rttId, cdVcl));
-
-            string targetDate = DateTime.Now.ToWashPlan();
-            DateTime targetDateTime = DateTime.Now;
-            DateTime endTime = System.DateTime.MinValue;
-            int result = (int)ReservErr.OK;
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 洗車情報取得
-            TVWL315T_DTO dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rttId);
-
-            //　特急設定
-            int cnt = this.DbContext.VehicleWash.UpdateReservExpress(cdKaisya, cdTenpo, dto315.DdWashPlan, dto315.NoWash);
-            if (cnt == 0) 
-            {
-                result = (int)ReservErr.ExpressReservErr;
-            }
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return result;
-        }
-
-        #endregion
-
-        #region 予約キャンセル
-        /// <summary>
-        /// 予約キャンセル(洗車予約データより)
-        /// </summary>
-        public int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
-        {
-            int cnt = 0;
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (String.IsNullOrEmpty(washPlan))
-                throw new ArgumentException("Argument Err (washPlan)");
-
-            // 作業実績Noの取得
-            int? workActNo = DbContext.VehicleWash.GetNowWashPlanWorkActNo(cdKaisya, cdVcl, washPlan, washNo);
-            if (workActNo.HasValue)
-            {
-                // 車両作業実績テーブルの洗車No、計画日をNULL更新する
-                cnt = DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo.Value, null, null);
-                if (cnt == 0)
-                    Log.Info(string.Format("UpdateReservCancelWorkActual param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5}}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo));
-
-                // 車両ステータステーブルの洗車No、計画日をNULL更新する
-                cnt = DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null);
-                if (cnt == 0)
-                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl));
-            }
-
-            int ret = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
-
-            return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
-        }
-
-        /// <summary>
-        /// 予約キャンセル(洗車予約データより)
-        /// </summary>
-        public int SetReservWashCancelRaiten(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
-        {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (String.IsNullOrEmpty(washPlan))
-                throw new ArgumentException("Argument Err (washPlan)");
-
-            return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
-        }
-
-        /// <summary>
-        /// 予約キャンセル(予約ID or 来店通知ID)
-        /// </summary>
-        public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
-        {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (String.IsNullOrEmpty(div))
-                throw new ArgumentException("Argument Err (div)");
-
-            int cnt = 0;
-            switch (div)
-            {
-                case CANCEL_RECEPT:
-
-                    // 必須チェック
-                    if (cdYoyaku == null)
-                        throw new ArgumentException("Argument Err (cdYoyaku)");
-
-                    cnt = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, null, null, cdYoyaku, null);
-                    break;
-                case CANCEL_RAITEN:
-
-                    // 必須チェック
-                    if (rttId == null)
-                        throw new ArgumentException("Argument Err (rttId)");
-
-                    cnt = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null, rttId);
-                    break;
-            }
-
-            return cnt;
-        }
-
-        /// <summary>
-        /// 予約キャンセルをする
-        /// </summary>
-        private int SetReservWashCancelCommon(string cdKaisya, string cdTenpo, string div, decimal cdVcl, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
-        {
-            int result = 0;
-            int cnt = 0;
-
-            // 予約をキャンセルする
-            cnt = DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, div, washPlan, washNo, cdYoyaku, rttId);
-            if (cnt == 0) result = 3;
-
-            // 登録エラー
-            if (result != 0)
-            {
-                throw new ApplicationException(
-                    string.Format("DB Update Err (AC9L30914 SetReservWashCancel kaisyaCd:{0} tenpoCd:{1} div:{2} cdVcl:{3} washPlan:{4} washNo:{5} cdYoyaku:{6} rttId:{7}",
-                                                                                cdKaisya, cdTenpo, div, cdVcl, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
-            }
-
-            return cnt;
-        }
-
-        #endregion
-
-        #region 洗車情報紐づけ
-        /// <summary>
-        /// 洗車計画と実績テーブルを紐づける
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="rttId"></param>
-        /// <param name="cdVcl"></param>
-        /// <returns></returns>
-        public int SetVehicleWashPlanLink(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link)
-        {
-            int ret = (int)LinkErr.OK;
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 来店情報を取得する
-            TVWL240V_DTO dto240v = DbContext.VehicleWash.GetRttInfo(cdKaisya, cdTenpo, rttId); 
-
-            // 受付前は、紐づけ処理をしない
-            if (dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE && 
-                dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.CD_TAITEN)
-            {
-                Log.Info(string.Format("VehicleWashLink AcceptComp before rtt:{0}, link:{1}", rttId, link.ToString()));
-                return (int)LinkErr.OK;
-            }
-
-            // 洗車の実績を取得する
-            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cdKaisya, cdTenpo, cdVcl, rttId);
-
-            // 洗車作業が開始していたらＮＧを返す
-            if (dto313t.CdWashStatus != L3Constant.DB.CD_WASHSTAT.WAIT &&
-                dto313t.CdWashStatus != null)
-            {
-                Log.Info(string.Format("We have already started car wash rtt:{0}, link:{1}, cdWashStatus:{2}", rttId, link.ToString(), dto313t.CdWashStatus));
-                return (int)LinkErr.WorkStart;
-            }
-
-            // 洗車計画を紐づける
-            int res = SetVehicleWashPlanLinkDB(cdKaisya, cdTenpo, rttId, cdVcl, link);
-            if (res != 0)
-            {
-                return (int)LinkErr.Err;
-            }
-
-            return ret;
-
-        }
-
-        /// <summary>
-        /// 洗車計画と実績テーブルを紐づける
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="rttId"></param>
-        /// <param name="cdVcl"></param>
-        /// <returns></returns>
-        private int SetVehicleWashPlanLinkDB(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link)
-        {
-            int ret = 0;
-
-            // 来店通知に紐づく車両実績を取得する
-            int actNo = DbContext.VehicleWash.GetVehicleMaxActual(cdKaisya, cdVcl, rttId);
-
-            // 来店通知に紐づく洗車計画を取得する
-            TVWL315T_DTO dto315t = DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rttId);
-
-            int cnt = 0;
-
-            // 洗車計画を紐づけるか
-            if (link)
-            {
-                // 車両ステータスに洗車計画を紐づける
-                cnt = DbContext.VehicleWash.SetVehicleStatusLinkWashPlan(cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash, true);
-                if (cnt == 0)
-                {
-                    throw new ApplicationException(
-                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) Link:true (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
-                                                                                        , cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash));
-                }
-
-                // 車両実績に洗車計画を紐づける
-                cnt = DbContext.VehicleWash.SetVehicleActualLinkWashPlan(cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash, true);
-                if (cnt == 0)
-                {
-                    throw new ApplicationException(
-                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) Link:true (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
-                                                                                        , cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash));
-                }
-            }
-            else
-            {
-                // 車両ステータスに紐づ解除する
-                cnt = DbContext.VehicleWash.SetVehicleStatusLinkWashPlan(cdKaisya, cdVcl, null, null, false);
-                if (cnt == 0)
-                {
-                    throw new ApplicationException(
-                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) Link:false (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
-                                                                                        , cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash));
-                }
-
-                // 車両実績に洗車計画を解除する
-                cnt = DbContext.VehicleWash.SetVehicleActualLinkWashPlan(cdKaisya, cdVcl, actNo, null, null, false);
-                if (cnt == 0)
-                {
-                    throw new ApplicationException(
-                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) Link:false (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
-                                                                                        , cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash));
-                }
-            }
-
-            return ret;
-        }
-        #endregion
-
-        #region データリスト取得
-
-        /// <summary>
-        /// 洗車待ちアンドン表示
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <returns></returns>
-        public VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo)
-        {
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            var ret = new VehicleWashNumberModel();
-
-            WASH_ANDON_DTO andon = this.DbContext.VehicleWash.GetWashAndon(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"));
-            // 待ち枠
-            ret.wait.FreeNumber = andon.WAIT_OMOTENASHI;
-            ret.wait.MaintNumber = andon.WAIT_SMB;
-            ret.wait.OtherNumber = andon.WAIT_OMOTENASHI_MULTI + andon.WAIT_SMB_MULTI;
-            ret.wait.TotalNumber = ret.wait.FreeNumber + ret.wait.MaintNumber + ret.wait.OtherNumber;
-
-            // 完了枠
-            ret.comp.FreeNumber = andon.COMP_OMOTENASHI;
-            ret.comp.MaintNumber = andon.COMP_SMB;
-            ret.comp.OtherNumber = andon.COMP_OMOTENASHI_MULTI + andon.COMP_SMB_MULTI;
-            ret.comp.TotalNumber = ret.comp.FreeNumber + ret.comp.MaintNumber + ret.comp.OtherNumber;
-
-            return ret;
-        }
-
-
-        /// <summary>
-        /// 洗車待ちリスト取得
-        /// </summary>
-        public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
-        {
-
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
-
-            string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
-
-            // 洗車計画を作成する
-            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
-
-            // 洗車計画から表示運に予約を取得する
-            var result = new List<WashInfoDTO>();
-            var temp = new List<WashInfoDTO>();
-            foreach (var t in data.TimeTable.AsParallel().AsOrdered())
-            {
-                foreach (var s in t.Schedule.AsParallel().AsOrdered())
-                {
-                    if (s.Data.Count > 0)
-                        temp.AddRange(s.Data);
-                }
-            }
-            // 作業中
-            var working = temp.Where(r => r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING).OrderBy(r => r.DT_WASH_START).ToList();
-            // 待ち
-            var wait = temp.Where(r => r.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING).ToList();
-            // 表示順に結果リストに追加
-            result.AddRange(working);
-            result.AddRange(wait);
-
-            // 未来店レコードの来店通知IDを設定
-            result = result.Select(r =>
-            {
-                if (!r.CdRtt.HasValue)
-                {
-                    var plan = new ConvertWashPlan();
-                    plan.no = r.NoWash;
-                    plan.plan = r.DdWashplan;
-                    r.CdRtt = ecodeWashPlan(plan);
-                }
-                return r;
-            }).ToList();
-
-            var retList = new List<WashWaitVehicleInfo>();
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CcVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress
-            }).ToList();
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return retList;
-
-        }
-
-        /// <summary>
-        /// 拭き上げ待ちリスト取得
-        /// </summary>
-        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
-        {
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
-
-            string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
-
-            // 洗車計画作成
-            WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WipeAppleWatch, list);
-
-            // 洗車計画を時間順に走査して予約を取得する
-            var result = new List<WashInfoDTO>();
-            foreach (var t in ret.TimeTable.AsParallel().AsOrdered())
-            {
-                foreach (var s in t.Schedule.AsParallel().AsOrdered())
-                {
-                    if (s.Data.Count > 0)
-                        result.AddRange(s.Data);
-                }
-            }
-
-            // 未来店レコードの来店通知IDを設定
-            result = result.Select(r =>
-            {
-                if (!r.CdRtt.HasValue)
-                {
-                    var plan = new ConvertWashPlan();
-                    plan.no = r.NoWash;
-                    plan.plan = r.DdWashplan;
-                    r.CdRtt = ecodeWashPlan(plan);
-                }
-                return r;
-            }).ToList();
-
-            // 出力
-            var retList = new List<WashWaitVehicleInfo>();
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CcVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 目的名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 入出庫区分名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress
-            }).ToList();
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return retList;
-
-        }
-
-        /// <summary>
-        /// 洗車一覧リスト取得
-        /// </summary>
-        public List<WashVehicleInfo> GetVehicleWashAllList(string cdKaisya, string cdTenpo, string user = null, string addNumber = null)
-        {
-
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, user:{2}, addNumber:{3}", cdKaisya, cdTenpo, user, addNumber));
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            user = !String.IsNullOrEmpty(user) ? "%" + user + "%" : user;
-            addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
-
-            string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, user, addNumber);
-
-            // 洗車計画を作成する
-            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
-
-            // 開始時間算出
-            foreach (int i in Enumerable.Range(0, list.Count))
-                list[i] = SetWorkStartTime(data.TimeTable, list[i]);
-
-            // ソート条件毎に並び替え
-            var sortlist1 = list.Where(slist => slist.odrStatus == "1").OrderBy(slist => slist.DT_WASH_START);
-            var sortlist2 = list.Where(slist => slist.odrStatus == "2").OrderBy(slist => slist.DT_WASH_START);
-            var sortlist3 = list.Where(slist => slist.odrStatus == "3").OrderBy(slist => slist.setExpressTime);
-            var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
-            var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
-            var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5);
-
-            int rowCnt = 1;
-            int waitCnt = 1;
-            return sortlist.Select(row => new WashVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,    // 登録番号
-                cdVcl = row.CcVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
-                mjMatigaisyutsu = row.CstmrInfo.mjMatigaisyutsu, // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,                         // 整備フラグ（元々はfgServiceと同じ値をセット）
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : ecodeWashPlan(new ConvertWashPlan() { no = row.NoWash, plan = row.DdWashplan }),
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,                       // 作業終了予定時間
-                workStartTime = row.DtWorkStart,                    // 作業開始予定時間
-                workActStartTime = row.CstmrInfo.workActStartTime,  // 作業開始時間
-                workActEndTime = row.CstmrInfo.workActEndTime,      // 作業終了時間
-                fgService = row.CstmrInfo.FgService,                // サービス判断フラグ
-                Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
-                CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
-                mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
-                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && row.CstmrInfo.FgService != "1" ? "1" : "0",
-                FgExpress = row.CstmrInfo.FgExpress,
-                rowNum = rowCnt++,
-                kentiTime = row.CstmrInfo.kentiTime,
-                uketsukeTime = row.CstmrInfo.uketsukeTime,
-                noWash = row.NoWash.ToString(),
-                washPlanDate = row.DdWashplan,
-                mjMokuteki = row.CstmrInfo.mjMokuteki,
-                noWorkAct = row.CstmrInfo.noWorkact,
-                maintStartTime = row.CstmrInfo.maintStartTime,
-                maintEndTime = row.CstmrInfo.maintEndTime,
-                washStartTime = row.CstmrInfo.washStartTime,
-                washEndTime = row.washEndTime,
-                wipeStartTime = row.wipeStartTime,
-                wipeEndTime = row.wipeEndTime
-            }).ToList();
-            //return list.ToList();
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-        }
-        #endregion
-
-        #region 洗車計画
-        /// <summary>
-        /// 洗車計画を立てる
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="targetDate">計画作成基準日時</param>
-        /// <param name="mode"></param>
-        /// <param name="targetList">挿入データ</param>
-        /// <param name="reserv"></param>
-        /// <returns></returns>
-        private WashWaitList CreateWashPlan(string cdKaisya, string cdTenpo, DateTime targetDate,
-                                            WashListType mode, List<WashInfoDTO> targetList)
-        {
-            var dateStr = targetDate.ToWashPlan();
-
-            // タイムスケジュールを作成
-            var timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, dateStr);
-
-            return CreateWashPlan(timeTable, targetDate, mode, targetList);
-        }
-
-        private WashWaitList CreateWashPlan(List<TimeTable> timeTable, DateTime targetDate, WashListType mode, List<WashInfoDTO> targetList)
-        {
-            var dateStr = targetDate.ToWashPlan();
-            StringBuilder start = crtStartLog(dateStr, mode, targetList);
-
-            // Returnパラメータ作成
-            var washList = new WashWaitList();
-            washList.TimeTable = timeTable;
-
-            // 無料枠取得
-            //List<WashInfoDTO> free = targetList
-            //    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
-            //    .OrderBy(o => o.NoWash)
-            //    .ToList();
-            var work = new List<WashInfoDTO>();
-            var express = new List<WashInfoDTO>();
-            var free = new List<WashInfoDTO>();
-            var reservAll = new List<WashInfoDTO>();
-
-            // 予約枠取得
-            //List<WashInfoDTO> reservAll = targetList
-            //    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
-            //    .OrderBy(o => o.DtWorkComp)
-            //    // 開始時間を算出
-            //    .Select(r => SetWorkStartTime(washList.TimeTable, r))
-            //    .ToList();
-
-            if (mode == WashListType.WashAppleWatch)
-            {
-                // 作業中車両取得
-                work = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START)
-                    .ToList();
-
-                // 特急車取得  20170420追加
-                express = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
-                                o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime)
-                    .ToList();
-
-                // 無料枠取得
-                free = targetList
-                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
-                                o.CstmrInfo.FgExpress == "0" &&
-                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DtWorkComp)
-                    .ToList();
-
-                // 予約枠取得
-                reservAll = targetList
-                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB &&
-                                o.CstmrInfo.FgExpress == "0" &&
-                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DtWorkComp)
-                    // 開始時間を算出
-                    .Select(r => SetWorkStartTime(washList.TimeTable, r))
-                    .ToList();
-
-            }
-            else if (mode == WashListType.WipeAppleWatch)
-            {
-                // 作業中車両取得
-                work = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START)
-                    .ToList();
-
-                // 特急車取得  20170420追加
-                express = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
-                                o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime)
-                    .ToList();
-
-                // 待ち車両取得
-                free = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
-                                o.CstmrInfo.FgExpress == "0")
-                    .OrderBy(o => o.washEndTime)
-                    .ToList();
-            }
-            else 
-            {
-                // 無料枠取得
-                free = targetList
-                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
-                    .OrderBy(o => o.NoWash)
-                    .ToList();
-
-                // 予約枠取得
-                reservAll = targetList
-                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB)
-                    .OrderBy(o => o.DtWorkComp)
-                    // 開始時間を算出
-                    .Select(r => SetWorkStartTime(washList.TimeTable, r))
-                    .ToList();
-
-            }
-    
-            // 実施予定
-            IEnumerable<WashInfoDTO> reserv = reservAll.Where(r => targetDate < r.DtWorkStart);
-
-            // 遅れ分
-            IEnumerable<WashInfoDTO> incomp = reservAll.Where(r => r.DtWorkStart < targetDate);
-
-            // 予約枠から詰め込む
-            foreach (var r in reserv)
-            {
-                // 対象時の枠を走査
-                if (washList.TimeTable.Exists(t => t.Param.TmWashHour == r.DtWorkStart.Hour))
-                {
-                    foreach (var s in washList.TimeTable.Single(t => t.Param.TmWashHour == r.DtWorkStart.Hour).Schedule)
-                    {
-                        // 作業開始時間が枠に入っているかチェックする
-                        if (s.IsInTime(r.DtWorkStart))
-                        {
-                            // 時間枠に登録
-                            if (s.Data.Count > 0)
-                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                            else
-                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
-                            r.Delete = true;
-                            s.Data.Add(r);
-                            washList.Data.Add(r);
-                        }
-                    }
-                }
-            }
-            //// 遅れ分+無料枠を詰め込む
-            //var queue = new Queue<WashInfoDTO>(incomp.Concat(free));
-            // 作業中+特急車対応分+遅れ分+無料枠を詰め込む  20170420修正
-            var queue = new Queue<WashInfoDTO>();
-            if (mode == WashListType.WashAppleWatch)
-            {
-                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free).OrderBy(r => r.CstmrInfo.ddHikiYotei + r.CstmrInfo.tmHikiYotei))));
-            }
-            else if (mode == WashListType.WipeAppleWatch)
-            {
-                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(free)));
-            }
-            else 
-            {
-                queue = new Queue<WashInfoDTO>(incomp.Concat(free));
-            }
-
-            var schedules = washList.TimeTable
-                // 現在時間以降
-                .Where(t => t.Param.TmWashHour >= targetDate.Hour)
-                // 枠を抽出
-                .Select(t =>
-                {
-                    return t.Schedule
-                        // 空きのみ
-                        .Where(s => s.Data.Count == 0 && s.StartTime > targetDate)
-                        .Select(s => new { Schedule = s, ReqTime = t.Param.SpecTime });
-                })
-                .SelectMany(t => t);
-            foreach (var s in schedules)
-            {
-                if (queue.Any())
-                {
-                    var elm = queue.Dequeue();
-                    elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                    elm.DtWorkStart = elm.DtWorkComp.AddMinutes(-s.ReqTime);
-                    s.Schedule.Data.Add(elm);
-                    washList.Data.Add(elm);
-                }
-                else
-                    break;
-            }
-            // 詰め込みきれなかった場合(登録時に除かれるはずなので本来ありえない)
-            var lastHour = washList.TimeTable.Last();
-            while (queue.Any())
-            {
-                // 最終枠に詰め込む
-                var elm = queue.Dequeue();
-                var s = lastHour.Schedule.Last();
-                elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
-                s.Data.Add(elm);
-                washList.Data.Add(elm);
-            }
-
-            StringBuilder end = crtEndLog(washList);
-            OutputWashPlanEvidencdLog(DbContext.ProgramId,
-                                      DateTime.Now,
-                                      true,
-                                      start.ToString() + end.ToString());
-
-#if DEBUG
-            // 時間枠占有状況出力
-            foreach (var t in washList.TimeTable)
-            {
-                System.Diagnostics.Debug.WriteLine(string.Format("| {0}時 ----------------------------|", t.Param.TmWashHour.ToString("00")));
-                foreach (var s in t.Schedule)
-                {
-                    System.Diagnostics.Debug.WriteLine(ToDebugStr(s));
-                }
-            }
-            System.Diagnostics.Debug.WriteLine("|----------------------------------|");
-#endif
-
-            return washList;
-        }
-
-
-        /// <summary>
-        /// 洗車空き時間＋空の洗車枠を取得
-        /// </summary>
-        /// <returns></returns>
-        private WashWaitInfo GetFreeWashFrame(WashListType mode, List<TimeTable> timeSchedule, VehicleWashReservInfo reserv)
-        {
-            var result = new WashWaitInfo();
-            result.Result = (int)ReservErr.OK;
-            DateTime targetDate = reserv.WashCompleteTime;
-            TimeSchedule frame = null;
-            double waitTime = 0;
-
-            // 予約情報から探す
-            foreach (TimeTable t in timeSchedule)
-            {
-                foreach (TimeSchedule s in t.Schedule)
-                {
-                    if (s.Used || s.IsInTime(targetDate))
-                    {
-                        // 現在時間枠もしくは
-                        // 割当済み枠の時間を加算
-                        waitTime += Math.Ceiling(t.Param.SpecTime);
-                    }
-                    else if (s.StartTime > targetDate && !s.Used)
-                    {
-                        // 空き枠を取得しループを抜ける
-                        frame = s;
-                        break;
-                    }
-                }
-                if (frame != null)
-                    break;
-            }
-
-            // 空き枠が存在しなかった場合は最終枠を返す
-            if (frame == null)
-            {
-                frame = timeSchedule.Last().Schedule.Last();
-            }
-
-            if (frame != null)
-            {
-                result.WashDate = targetDate.ToWashPlan();
-                result.WashNo = GetNextWashNo(reserv.CdKaisya, reserv.CdTenpo, result.WashDate);
-                waitTime += Math.Ceiling(frame.HourPerAmount);
-                result.WaitTime = (int)waitTime;
-                result.WashStartTime = frame.StartTime;
-                result.WashEndTime = frame.EndTime;
-
-                if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
-                {
-                    // 予約情報を登録
-                    var sData = new SetReservWashInfo();
-                    sData.CdKaisya = reserv.CdKaisya;
-                    sData.CdTenpo = reserv.CdTenpo;
-                    sData.CdVcl = reserv.CdVcl;
-                    sData.YoyakuId = reserv.YoyakuId;
-                    sData.RttId = reserv.RttId;
-                    sData.WashStartTime = result.WashStartTime;
-                    sData.WashEndTime = result.WashEndTime;
-                    sData.WashDate = result.WashDate;
-                    sData.WashNo = result.WashNo;
-
-                    // 無料枠の取得
-                    int res = SetFreeReservWash(sData);
-                    if (res != 0)
-                        result.Result = (int)ReservErr.FreeReservErr;
-                }
-            }
-            else
-            {
-                result.WaitTime = (int)waitTime;
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// 無料の予約を登録する
-        /// </summary>
-        private int SetFreeReservWash(SetReservWashInfo setData, bool fl_express = false)
-        {
-            int result = 0;
-            int cnt = 0;
-
-            // 洗車予約を登録する
-            var dto = new TVWL315T_DTO();
-            dto.CdKaisya = setData.CdKaisya;    // 
-            dto.CdTenpo = setData.CdTenpo;      //
-            dto.DdWashPlan = setData.WashDate;  // 
-            dto.NoWash = setData.WashNo;
-            dto.CdVcl = setData.CdVcl;          //
-            dto.CdYoyaku = setData.YoyakuId;    //
-            dto.CdRtt = setData.RttId;          // 
-            dto.KbReserv = L3Constant.DB.KB_RESERV.FREE;
-            dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-            dto.KbScSupport = (fl_express) ? L3Constant.DB.KB_SCSUPPORT.NECESSARY : L3Constant.DB.KB_SCSUPPORT.NONE;
-            dto.DtWorkComp = setData.WashEndTime;
-            dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
-            dto.dtSetExpr = (fl_express) ? setData.dtSetExpress : null;    //
-
-            // 洗車予約を登録確認
-            if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
-            {
-                // 洗車予約をキャンセルする
-                cnt = SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, dto.CdYoyaku, dto.CdRtt);
-                if (cnt == 0) result = 1;
-            }
-            // 洗車予約を登録する
-            cnt = DbContext.VehicleWash.SetReserv(dto);
-            if (cnt == 0) result = 2;
-
-            return result;
-        }
-
-        /// <summary>
-        /// 予約枠の登録
-        /// </summary>
-        /// <param name="timeSchedule"></param>
-        /// <param name="mode"></param>
-        /// <param name="div">0:SMB、1:予約、2:受付</param>
-        /// <param name="reservData"></param>
-        /// <returns></returns>
-        private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
-                                               WashListType mode,
-                                               string div,
-                                               VehicleWashReservInfo reservData,
-                                               string ddSeibiComp = null,
-                                               string tmSeibiComp = null)
-        {
-            var rData = new WashWaitInfo();
-            rData.Result = (int)ReservErr.OK;
-            rData.WashEndTime = reservData.WashCompleteTime;
-
-            // 作業開始時間を取得
-            var wData = new WashInfoDTO();
-            wData.DtWorkComp = rData.WashEndTime;
-            wData.DdWashplan = reservData.WashCompleteTime.ToWashPlan();
-            wData = SetWorkStartTime(timeSchedule, wData);
-
-            var setData = new SetReservWashInfo();
-            setData.CdKaisya = reservData.CdKaisya;
-            setData.CdTenpo = reservData.CdTenpo;
-            setData.CdVcl = reservData.CdVcl;
-            setData.YoyakuId = reservData.YoyakuId;
-            setData.RttId = reservData.RttId;
-            setData.WashDate = reservData.WashCompleteTime.ToWashPlan();
-            setData.WashNo = GetNextWashNo(reservData.CdKaisya, reservData.CdTenpo, setData.WashDate);
-            setData.WashStartTime = wData.DtWorkStart;
-            setData.WashEndTime = wData.DtWorkComp;
-            setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
-            setData.DdSeibiComp = ddSeibiComp;
-            setData.TmSeibiComp = tmSeibiComp;
-
-            // 作業開始時間の時刻を取得
-            int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
-
-            // 予約情報から探す
-            foreach (TimeTable t in timeSchedule.Where(t => t.Param.TmWashHour == hour))
-            {
-                // 洗車計画日から同一時間帯を探す
-                if (hour == t.Param.TmWashHour)
-                {
-                    // スケジュールがない時は強制に登録する
-                    if (t.Schedule.Count == 0)
-                    {
-                        setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                        break;
-                    }
-
-                    // 時間帯で探す
-                    foreach (TimeSchedule s in t.Schedule)
-                    {
-                        // 指定の時間帯にあるかつデータが含まれているか確認する
-                        if (s.IsInTime(wData.DtWorkStart) && s.Data.Count > 0)
-                        {
-                            setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            // 有料枠のデータを登録する
-            int cnt = SetFixedReservWash(setData, div);
-
-            // 登録結果格納
-            rData.WashNo = setData.WashNo;
-            rData.WashStartTime = setData.WashStartTime;
-            rData.WaitTime = setData.WaitTime;
-            rData.WashDate = setData.WashDate;
-
-            return rData;
-        }
-
-        /// <summary>
-        /// サービス洗車予約登録
-        /// </summary>
-        /// <param name="setData">登録対象</param>
-        /// <param name="div">動作区分</param>
-        /// <returns></returns>
-        private int SetFixedReservWash(SetReservWashInfo setData, string div)
-        {
-            int result = 0;
-            string canceldiv = "";
-
-            // 洗車予約を登録する
-            var dto = new TVWL315T_DTO();
-            dto.CdKaisya = setData.CdKaisya;    // 
-            dto.CdTenpo = setData.CdTenpo;      //
-            dto.DdWashPlan = setData.WashDate;  // 
-            dto.NoWash = setData.WashNo;
-            dto.CdVcl = setData.CdVcl;          //
-            dto.CdYoyaku = setData.YoyakuId;    //
-            dto.CdRtt = setData.RttId;          // 
-            dto.KbReserv = L3Constant.DB.KB_RESERV.RESERV;
-            dto.ddSeibiComp = setData.DdSeibiComp;
-            dto.tmSeibiComp = setData.TmSeibiComp;
-
-            switch (div)
-            {
-                case RESERV_SMB:    // SMB
-                    dto.KbLink = L3Constant.DB.KB_LINK.SMB;
-                    canceldiv = CANCEL_RECEPT;
-                    break;
-                case RESERV_RECEPT:    // 予約
-                    dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-                    canceldiv = CANCEL_RECEPT;
-                    break;
-                case RESERV_RAITEN:    // 来店
-                    dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-                    canceldiv = CANCEL_RAITEN;
-                    break;
-
-            }
-            dto.KbScSupport = setData.KbScSuport;
-            dto.DtWorkComp = setData.WashEndTime;
-            dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
-
-            var commonProc = new Action(() =>
-            {
-                // 洗車予約を確認する
-                if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
-                {   // 整備の洗車予約
-                    // 予約に紐づく洗車予約をキャンセルする
-                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
-                }
-                else if (div == RESERV_RAITEN && DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
-                {   // 無料洗車予約
-                    // 来店に紐づく洗車予約をキャンセルする
-                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
-                }
-
-                // 洗車予約を登録する
-                DbContext.VehicleWash.SetReserv(dto);
-            });
-
-            // 予約情報を元に洗車計画を取得する
-            if (setData.RttId.HasValue)
-            {
-                TVWL315T_DTO chgDto = DbContext.VehicleWash.GetVehicleWashPlanRtt(setData.CdKaisya, setData.CdTenpo, setData.RttId.Value);
-                // 受付完了後の予約変更は計画変更とする
-                if (RESERV_SMB == div && chgDto.RecordCount != 0)
-                {
-                    commonProc();
-
-                    // 車両作業実績をキャンセル前の予約と紐付ける
-                    DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
-                        setData.CdTenpo,
-                        setData.YoyakuId.Value,
-                        chgDto.DdWashPlan,
-                        chgDto.NoWash,
-                        setData.WashDate,
-                        setData.WashNo);
-                    // 車両ステータスをキャンセル前の予約と紐付ける
-                    DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,
-                        setData.CdTenpo,
-                        setData.CdVcl,
-                        setData.WashDate,
-                        setData.WashNo);
-
-                    // 洗車計画変更log出力
-                    Log.Info(String.Format("SMB Yoyaku Change "));
-                }
-                else
-                {
-                    commonProc();
-                }
-            }
-            else
-            {
-                commonProc();
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// 予約の作業開始時間を算出
-        /// </summary>
-        /// <param name="timeSchedule"></param>
-        /// <param name="reserv"></param>
-        private WashInfoDTO SetWorkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data)
-        {
-            for (int j = 0; j < timeSchedule.Count; j++)
-            {
-                // 作業終了時間
-                int hour = int.Parse(data.DtWorkComp.ToString("HH"));
-
-                // 作業時間
-                if (hour == timeSchedule[j].Param.TmWashHour)
-                {
-                    // 開始時間を算出
-                    DateTime startTime = data.DtWorkComp.AddMinutes(-timeSchedule[j].Param.SpecTime);
-                    data.DtWorkStart = startTime;
-
-                    // 開始の時間
-                    var starthour = int.Parse(startTime.ToString("HH"));
-
-                    // 開始時と終了時が異なる時
-                    if (starthour != hour)
-                    {
-                        int idx = j - 1;
-                        if (idx < 0)
-                        {
-                            // 作業終了時間の頭とする
-                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
-                        }
-                        else if (starthour < hour)
-                        {
-                            // 作業完了時間の前の時間帯の処理時間を完了時間から引く
-                            data.DtWorkStart = data.DtWorkComp.AddMinutes(-(timeSchedule[idx].Param.SpecTime));
-                        }
-                        else if (starthour > hour)
-                        {
-                            // 作業終了時間の頭とする
-                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
-                        }
-                    }
-                    break;
-                }
-            }
-            return data;
-        }
-
-        /// <summary>
-        /// 次の洗車番号を取得する
-        /// </summary>
-        /// <param name="startTime"></param>
-        /// <param name="endTime"></param>
-        /// <param name="targetTime"></param>
-        /// <returns></returns>
-        private int GetNextWashNo(string kaisyaCd, string tenpoCd, string ddWashPlan)
-        {
-            // 現在の番号を取得
-            int nIdx = DbContext.VehicleWash.GetMaxWashNoAssign(kaisyaCd, tenpoCd, ddWashPlan);
-            return nIdx + 1;
-        }
-
-        /// <summary>
-        /// タイムスケジュールを作成する
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="targetDate"></param>
-        private List<TimeTable> CreateTimeSchedule(string cdKaisya, string cdTenpo, string targetDate)
-        {
-            // 1時間当たりの洗車時時間を取得する
-            List<WashHourMasterDTO> master = DbContext.VehicleWash.GetOneHourParameter(cdKaisya, cdTenpo, targetDate);
-
-            return CreateTimeSchedule(master, targetDate);
-        }
-
-        /// <summary>
-        /// 処理能力情報からタイムスケジュールを作成する
-        /// </summary>
-        /// <param name="master"></param>
-        /// <param name="targetDate"></param>
-        /// <returns></returns>
-        private List<TimeTable> CreateTimeSchedule(List<WashHourMasterDTO> master, string targetDate)
-        {
-
-            int year = Int32.Parse(targetDate.Substring(0, 4));
-            int month = Int32.Parse(targetDate.Substring(4, 2));
-            int day = Int32.Parse(targetDate.Substring(6, 2));
-
-            // タイムスケジュール
-            var data = new List<TimeTable>();
-
-            // タイムスケジュール作成
-            foreach (int i in Enumerable.Range(0, 24))
-            {
-                // タイム
-                var work = new TimeTable();
-                work.Param = new WashHourMasterDTO();
-                work.Param.DdWashplan = targetDate;
-                work.Param.TmWashHour = i;
-                work.Param.NoHourSpec = 0;
-
-                // マスタに時間データのチェック
-                foreach (WashHourMasterDTO dto in master)
-                {
-                    // 着工時間がある
-                    if (dto.TmWashHour == work.Param.TmWashHour)
-                    {
-                        work.Param = dto;
-                        break;
-                    }
-                }
-                /* 枠がないところ全時間とする */
-                if (work.Param.NoHourSpec == 0)
-                {
-                    var sc = new TimeSchedule();
-                    sc.StartTime = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
-                    sc.EndTime = sc.StartTime.AddHours(1);
-                    if (sc.EndTime.Hour == 0)
-                    {
-                        // 終了時間が0時の枠は前日内に収める
-                        sc.EndTime = sc.EndTime.AddMilliseconds(-1);
-                    }
-                    // スケジュールを登録する
-                    work.Schedule.Add(sc);
-                }
-                else
-                {
-                    // 1回の洗車に必要な時間
-                    double unitTime = work.Param.SpecTime;
-                    var start = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
-                    // 時間当たりの枠を作成する
-                    for (int j = 0; j < work.Param.NoHourSpec; j++)
-                    {
-                        var sc = new TimeSchedule();
-
-                        sc.StartTime = start.AddMinutes(j * unitTime);
-                        sc.EndTime = sc.StartTime.AddMinutes(unitTime);
-
-                        if ((j + 1) == work.Param.NoHourSpec)
-                        {
-                            var now = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
-                            sc.EndTime = now.AddHours(1);
-                            if (sc.EndTime.Hour == 0) {
-                                // 終了時間が0時の枠は前日内に収める
-                                sc.EndTime = sc.EndTime.AddMilliseconds(-1);
-                            }
-                        }
-
-                        // スケジュールを登録する
-                        work.Schedule.Add(sc);
-                    }
-                }
-                data.Add(work);
-            }
-
-            return data;
-        }
-        #endregion
-
-        #region 洗車実績登録
-        /// <summary>
-        /// 洗車拭上実績登録
-        /// </summary>
-        /// <returns>0</returns>
-        public int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
-        {
-            int cnt = 0;
-            string statusFlg = "";
-
-            switch (cdStatus)
-            {
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
-                    statusFlg = "1";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WASH_IN:
-                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
-                    statusFlg = "2";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
-                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
-                    statusFlg = "3";
-                    break;
-            }
-
-            string cdStatusDB = "01";
-            switch (cdStatus)
-            {
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
-                    cdStatusDB = "01";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
-                case L3Constant.DB.CD_STTSWORK.WASH_IN:
-                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
-                    cdStatusDB = "10";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
-                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
-                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
-                    cdStatusDB = "30";
-                    break;
-            }
-
-            // 来店通知がない事はないので処理しない。
-            if (rttId == null)
-                return 0;
-
-            // 来店通知IDをコンバートする
-            decimal rtt = decimal.Parse(rttId.ToString());
-            TVWL315T_DTO dto315 = null;
-            string errStr = string.Format("rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}", cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
-
-            ConvertWashPlan wash = dcodeWashPlan(rtt);
-            switch (wash.result) 
-            {
-                case (int)cnvWashPlanErr.OK:    /* 洗車計画情報 */
-
-                    // 洗車計画情報を取得
-                    dto315 = this.DbContext.VehicleWash.GetVehicleWashPlan(cdKaisya, cdTenpo, wash.plan, wash.no);
-                    
-                    /// 洗車実績を取得
-                    decimal cdYoyaku = decimal.Parse(dto315.CdYoyaku.ToString());
-                    TVWL313TDTO dto313 = this.DbContext.TVWL313T.SelectYoyaku(cdKaisya, cdVcl, cdYoyaku);
-
-                    // 洗車計画に対して既に来店通知が紐づいている
-                    if (dto315.CdRtt != null)
-                    {
-                        if (dto313.cdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
-                        {
-                            // 洗車実績を更新
-                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo,
-                                cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
-                            if (cnt == 0) Log.Error(errStr);
-                        }
-                        else 
-                        {
-                            cnt = 1;
-                        }
-                    }
-                    else 
-                    {
-                        // 作業実績番号の確定をする
-                        int noActual = 0;
-                        if (dto313.rCnt == 0)
-                        {
-                            // 洗車実績番号取得
-                            TVWL313TDTO dto = new TVWL313TDTO();
-                            noActual = this.DbContext.TVWL313T.GetMaxActual(cdKaisya, cdVcl);
-                            dto.cdKaisya = cdKaisya;
-                            dto.cdVcl = cdVcl;
-                            dto.noActual = noActual;
-                            dto.cdTenpo = cdTenpo;
-                            dto.cdYoyaku = dto315.CdYoyaku;
-                            dto.rttId = dto315.CdRtt;
-                            dto.ddWashPlan = dto315.DdWashPlan;
-                            dto.noWash = dto315.NoWash;
-                            dto.cdWorkStatus = cdStatus;
-                            switch (cdStatus)
-                            {
-                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:     /* 整備待ち */
-                                    dto.cdMainteStatus = cdStatusDB;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:       /* 整備開始 */ 
-                                    dto.cdMainteStatus = cdStatusDB;
-                                    dto.dtMainteStart = DateTime.Now;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE: /* 整備完了 */
-                                    dto.cdMainteStatus = cdStatusDB;
-                                    dto.dtMainteEnd = DateTime.Now;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:            /* 洗車待ち */
-                                    dto.cdWashStatus = cdStatusDB;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.WASH_IN:              /* 洗車開始 */
-                                    dto.cdWashStatus = cdStatusDB;
-                                    dto.dtWashStart = DateTime.Now;
-                                    dto.cdWashSyain = cdSyain;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:        /* 洗車完了 */
-                                    dto.cdWashStatus = cdStatusDB;
-                                    dto.dtWashEnd = DateTime.Now;
-                                    dto.cdWashSyain = cdSyain;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:            /* 拭上待ち */
-                                    dto.cdWipeStatus = cdStatusDB;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.WIPE_IN:　　　　　　  /* 拭上開始 */
-                                    dto.dtWipeStart = DateTime.Now;
-                                    dto.cdWipeStatus = cdStatusDB;
-                                    dto.cdWipeSyain = cdSyain;
-                                    break;
-                                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:　　　　/* 拭上完了 */
-                                    dto.dtWipeEnd = DateTime.Now;
-                                    dto.cdWipeStatus = cdStatusDB;
-                                    dto.cdWipeSyain = cdSyain;
-                                    break;
-                            }
-                            cnt = this.DbContext.TVWL313T.Insert(dto);
-                            if (cnt == 0) Log.Error(errStr);
-                        }
-                        else
-                        {
-                            // 洗車実績番号取得
-                            noActual = (int)dto313.noActual;
-                            // 洗車実績を更新
-                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
-                            if (cnt == 0) Log.Error(errStr);
-                        }
-
-                        // 洗車の開始時のみDBの整理をする
-                        if (cdStatus == L3Constant.DB.CD_STTSWORK.WASH_IN)
-                        { 
-                            // 車両ステータスを設定
-                            TVWL306T_DTO dto306 = this.DbContext.TVWL306T.Select(cdKaisya, cdVcl);
-                            if (dto306.rCnt > 0)
-                            {
-                                // 来店通知IDを変更する
-                                cnt = this.DbContext.TVWL306T.UpDateRtt(cdKaisya, cdVcl, null);
-                                // 作業実績番号を変更する
-                                cnt = this.DbContext.TVWL306T.UpDateNoActual(cdKaisya, cdVcl, noActual);
-                                if (cnt == 0) Log.Error(errStr);
-                                // 洗車計画を変更する
-                                cnt = this.DbContext.TVWL306T.UpDateWashPlan(cdKaisya, cdVcl, dto315.DdWashPlan, dto315.NoWash, true);
-                                if (cnt == 0) Log.Error(errStr);
-                            }
-                            else
-                            {
-                                // 車両ステータスを新規に登録する
-                                TVWL306T_DTO dtoSet306 = new TVWL306T_DTO();
-                                dtoSet306.cdKaisya = cdKaisya;
-                                dtoSet306.cdTenpo = cdTenpo;
-                                dtoSet306.cdVcl = cdVcl;
-                                dtoSet306.noActual = noActual;
-                                dtoSet306.kbKaisoStatus = L3Constant.DB.KB_KAISOST.NONE;
-                                dtoSet306.kbSMBLink = L3Constant.DB.KB_SMBLINK.NONE;
-                                dtoSet306.ddWashPlan = dto315.DdWashPlan;
-                                dtoSet306.noWash = dto315.NoWash;
-                                dtoSet306.kbVehicleKey = L3Constant.DB.KB_VEKEY.NONE;
-                                cnt = this.DbContext.TVWL306T.Insert(dtoSet306);
-                                if (cnt == 0) Log.Error(errStr);
-                            }
-                        }
-                    }
-                    break;
-
-                case (int)cnvWashPlanErr.rtt:   /* 来店通知ID   */
-
-                    // 洗車計画情報を取得
-                    dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rtt);
-
-                    // 洗車実績を登録
-                    cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
-                    if (cnt == 0) Log.Error(errStr);
-                    break;
-                default:
-                    Log.Error(errStr);
-                    return 0;
-            }
-
-            return cnt;
-        }
-
-        /// <summary>
-        /// 作業開始予定時間取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="ddWashPlan">洗車計画日</param>
-        /// <param name="dtWorkComp">作業終了予定時間</param>
-        /// <returns></returns>
-        public WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp)
-        {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (String.IsNullOrEmpty(ddWashPlan))
-                throw new ArgumentException("Argument Err (ddWashPlan)");
-
-
-            var watch = Stopwatch.StartNew();
-
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, ddWashPlan:{2}, dtWorkComp:{3}", cdKaisya, cdTenpo, ddWashPlan, dtWorkComp));
-
-            //タイムスケジュールを作成
-            List<TimeTable> timeSchedule = CreateTimeSchedule(cdKaisya, cdTenpo, ddWashPlan);
-
-            //洗車情報に終了予定時間を格納
-            WashInfoDTO washInfo = new WashInfoDTO()
-                        {
-                            DtWorkComp = dtWorkComp
-
-                        };
-
-            //作業開始時間の取得
-            washInfo = SetWorkStartTime(timeSchedule, washInfo);
-
-            //戻り値
-            WorkTimeInfo ret = new WorkTimeInfo();
-
-            //戻り値に格納
-            ret.Result = (int)WorkTimeErr.OK;                                                   //取得結果
-            ret.washStartTime = washInfo.DtWorkStart;                                           //洗車開始時間
-            ret.wipeStartTime = GetWipeStartTime(washInfo.DtWorkStart, washInfo.DtWorkComp);    //拭上開始時間
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 拭上開始時間取得
-        /// </summary>
-        /// <param name="startTime">作業開始時間</param>
-        /// <param name="compTime">作業完了時間</param>
-        /// <returns></returns>
-        private DateTime GetWipeStartTime(DateTime startTime, DateTime compTime)
-        {
-            //戻り値
-            DateTime ret = new DateTime();
-
-            //作業開始時間と作業完了時間
-            TimeSpan ts = compTime - startTime;
-
-            //中間時間を算出
-            ret = startTime + new TimeSpan(ts.Ticks / 2);
-
-            return DateTime.Parse(ret.ToString("yyyy-MM-dd HH:mm:00"));
-        }
-
-        #endregion
-
-        #region 共通処理
-        /// <summary>
-        /// log出力用にデータを変換する
-        /// </summary>
-        /// <param name="val"></param>
-        /// <returns></returns>
-        private string GetLogString(object val)
-        {
-            return val != null ? val.ToString() : "null";
-        }
-
-        /// <summary>
-        /// log出力用のファイル名取得
-        /// </summary>
-        /// <param name="val"></param>
-        /// <returns></returns>
-        private string GetLogFileName(WashListType val)
-        {
-            return DbContext.ProgramId;
-        }
-
-        /// <summary>
-        /// log出力用のファイル名取得
-        /// </summary>
-        /// <param name="val"></param>
-        /// <returns></returns>
-        private bool TryParseDecimal(string str, int len)
-        {
-            bool ret = false;
-            if (str == null)
-                return ret;
-            if (str.Length != len)
-                return ret;
-            decimal dstr = 0;
-            if (decimal.TryParse(str, out dstr) == false)
-                return ret;
-
-            ret = true;
-            return ret;
-        }
-
-        /// <summary>
-        /// 洗車計画をdecimalにコンバート
-        /// </summary>
-        /// <param name="washPlan"></param>
-        /// <param name="washNo"></param>
-        /// <returns></returns>
-        private decimal ecodeWashPlan(ConvertWashPlan data)
-        {
-            decimal ret = 0;
-
-            // データ桁数チェック
-            if (!TryParseDecimal(data.plan, 8))
-            {
-                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
-                return 0;
-            }
-
-            // 洗車計画をdecimal化
-            ret = decimal.Parse(data.plan + data.no.ToString().PadLeft(4, '0'));
-            if (ret.ToString().Length != 12) 
-            {
-                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
-                return 0;
-            };
-
-            return -ret;
-        }
-        /// <summary>
-        /// 洗車計画をdecimalにデコード
-        /// </summary>
-        /// <param name="washPlan"></param>
-        /// <param name="washNo"></param>
-        /// <returns></returns>
-        private ConvertWashPlan dcodeWashPlan(decimal cnvRtt)
-        {
-            ConvertWashPlan ret = new ConvertWashPlan()
-            {
-                result = (int)cnvWashPlanErr.Err
-            };
-
-            // targetErr
-            if (cnvRtt >= 0)
-            {
-                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
-                ret.result = (int)cnvWashPlanErr.rtt;
-                return ret;
-            }
-            
-            string linkWashPlan = (cnvRtt * -1).ToString();
-            if (linkWashPlan.Length != 12) 
-            {
-                Log.Error(string.Format("Wash Plan Decode Length Err : rtt:{0}", cnvRtt));
-                ret.result = (int)cnvWashPlanErr.Length;
-                return ret;
-            }
-
-            ret.plan = linkWashPlan.Substring(0, 8);
-            ret.no = int.Parse(linkWashPlan.Substring(8, 4));
-            DateTime dt = new DateTime();
-            if (DateTime.TryParse(ret.plan.Substring(0, 4) + "/" + ret.plan.Substring(4, 2) + "/" + ret.plan.Substring(6, 2), out dt) == false)
-            {
-                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
-                ret.result = (int)cnvWashPlanErr.NotPlan;
-                return ret;
-            }
-
-            ret.result = (int)cnvWashPlanErr.OK;
-            return ret;
-        }
-        #endregion
-
-        #region ログ出力
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private StringBuilder crtStartLog(string targetDate, WashListType mode, List<WashInfoDTO> targetList)
-        {
-            StringBuilder ret = new StringBuilder();
-
-            ret.AppendLine(string.Format("CreateWashPlan: targetDate=\"{0}\", mode=\"{1}\"", targetDate, mode));
-            ret.AppendLine("");
-            ret.AppendLine(string.Format("[targetList]"));
-            for (int i = 0; i < targetList.Count; i++)
-                ret.AppendLine(getWashInfoLog(targetList[i]));
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private StringBuilder crtEndLog(WashWaitList targetList)
-        {
-            StringBuilder ret = new StringBuilder();
-
-            ret.AppendLine("");
-            ret.AppendLine(string.Format("[timeSchedule]"));
-            for (int i = 0; i < targetList.TimeTable.Count; i++)
-            {
-                ret.AppendLine(string.Format("  WashPlan:{0}, hour:{1}, OneHourSpec:{2}, SpecTime:{3} "
-                                            , targetList.TimeTable[i].Param.DdWashplan
-                                            , targetList.TimeTable[i].Param.TmWashHour.ToString("00")
-                                            , targetList.TimeTable[i].Param.NoHourSpec
-                                            , targetList.TimeTable[i].Param.SpecTime));
-
-                for (int j = 0; j < targetList.TimeTable[i].Schedule.Count; j++)
-                {
-                    TimeSchedule tWork = targetList.TimeTable[i].Schedule[j];
-                    ret.AppendLine(string.Format("    No:" + (j + 1).ToString("00") + " st:{0}  ed:{1}", tWork.StartTime.ToString("HH:mm:ss"), tWork.EndTime.ToString("HH:mm:ss")));
-
-                    for (int k = 0; k < tWork.Data.Count; k++)
-                        ret.AppendLine(getWashInfoLog(tWork.Data[k]));
-                }
-            }
-
-            ret.AppendLine("");
-            ret.AppendLine(string.Format("[resultList]"));
-            for (int i = 0; i < targetList.Data.Count; i++)
-                ret.AppendLine(getWashInfoLog(targetList.Data[i]));
-
-            return ret;
-        }
-
-        private string getWashInfoLog(WashInfoDTO work)
-        {
-            return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, link:{7}, start:{8}, end:{9}"
-                                     , work.CdRtt, work.CcVcl, work.CdYoyaku
-                                     , work.DdWashplan, work.NoWash
-                                     , work.KbScSupport
-                                     , work.KbReserv
-                                     , work.KbLink
-                                     , work.DtWorkStart, work.DtWorkComp);
-        }
-
-        /// <summary>
-        /// 洗車計画のエビデンス出力
-        /// </summary>
-        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
-        {
-            // 出力フォルダ
-            string cfg = ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"];
-
-            // web.configが定義されてないと出力しない
-            if (cfg == null || cfg.Equals(""))
-                return;
-
-            string folderPath = Path.Combine(cfg, DateTime.Now.ToString("yyyyMMdd"), appId);
-
-            // フォルダがない場合は作成する
-            if (!Directory.Exists(folderPath))
-                Directory.CreateDirectory(@folderPath);
-
-
-
-
-            // ファイル名
-            string fileName = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd_HH00") + "_WashPlan.txt");
-            try
-            {
-                // ファイルに書き込む
-                using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
-                {
-                    evidence.WriteLine(string.Format("----{0} {1}---------"
-                                       , "WashPlan Log Output Start", DateTime.Now.ToString("HH:mm:ss")));
-                    evidence.WriteLine(content);
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(string.Format("wash plan. evidence output err : appid:{0}, message:{1}", appId, ex.Message));
-            }
-        }
-
-#if DEBUG
-        // デバッグ用情報出力
-        private static string ToDebugStr(TimeSchedule s)
-        {
-            var b = string.Format("|{0}|{1}|", s.StartTime.ToString("HH:mm:ss"), s.EndTime.ToString("HH:mm:ss"));
-            if (s.Used)
-            {
-                var f = s.Data.First();
-                b += string.Format("洗車No.{0} {1}引渡予定 {2}|", f.NoWash.ToString("00"), f.DtWorkComp.ToString("HH:mm:ss"), f.KbReserv == "02" ? "予約" : "無料");
-            }
-            else
-            {
-                b += "空き            |";
-            }
-            return (b += s.IsInTime(DateTime.Now) ? "<現在時間>" : "");
-        }
-#endif
-        #endregion
-    }
-}
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Table;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO.Table;
+using Microsoft.VisualBasic;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// DateTime拡張クラス
+    /// </summary>
+    public static class DateTimeEx
+    {
+        /// <summary>
+        /// 洗車計画日形式への変換
+        /// </summary>
+        /// <param name="dt"></param>
+        /// <returns></returns>
+        public static string ToWashPlan(this DateTime dt)
+        {
+            return dt.ToString("yyyyMMdd");
+        }
+
+        public static string ToStr<T>(this Nullable<T> obj) where T : struct
+        {
+            if (obj.HasValue)
+                return obj.Value.ToString();
+            else
+                return "null";
+        }
+
+        public static string ToStr(this string str)
+        {
+            if (string.IsNullOrEmpty(str))
+                return "null";
+            else
+                return str;
+        }
+    }
+
+    public class VehicleWashService : BaseService<L0ServiceContext, L0DbAccessContext>, IVehicleWashService
+    {
+
+        #region 変数
+        #endregion
+
+        #region 定数
+        private const string FUNC_ID = "AC9L30914";
+        private const string RESERV_SMB = "0";           // SMBから予約
+        private const string RESERV_RECEPT = "1";        // 予約から予約
+        private const string RESERV_RAITEN = "2";        // 来店受付から予約
+        private const string RESERV_DETAIL = "3";        // 詳細から予約
+        private const string RESERV_CUSTOMER = "4";      // フロア管理、エリア管理から予約
+
+        private const string CANCEL_PLAN = "0";          // 計画から削除
+        private const string CANCEL_RECEPT = "1";        // 予約から削除
+        private const string CANCEL_RAITEN = "2";        // 来店受付から削除
+
+        /// <summary>
+        /// エラー時に返す予約情報
+        /// </summary>
+        private readonly WashWaitInfo ERROR = new WashWaitInfo()
+        {
+            Result = (int)ReservErr.FreeReservErr
+        };
+
+        /// <summary>
+        /// 洗車計画Type
+        /// </summary>
+        public enum WashListType
+        {
+            /// <summary>
+            /// AppleWatchの洗車リスト取得
+            /// </summary>
+            WashAppleWatch = 0,
+            /// <summary>
+            /// AppleWatchの拭き上げリスト取得
+            /// </summary>
+            WipeAppleWatch,
+            /// <summary>
+            /// 予約の洗車枠を取得情報
+            /// </summary>
+            WashReserv,
+            /// <summary>
+            /// 洗車待ち時間取得
+            /// </summary>
+            WashWaitTime,
+            /// <summary>
+            /// 洗車待ち時間取得 ＋ 無料の洗車枠取得
+            /// </summary>
+            WashWaitTimeAndGetFreeFrame,
+            /// <summary>
+            /// 洗車予約(予約詳細画面用)
+            /// </summary>
+            WashReservDetail,
+            /// <summary>
+            /// 洗車予約(外出用)
+            /// </summary>
+            WashReservKeep,
+            /// <summary>
+            /// 洗車予約(外出用)
+            /// </summary>
+            WashList
+        }
+
+        /// <summary>
+        /// 予約エラー
+        /// </summary>
+        public enum ReservErr
+        {
+            OK = 0,
+            FreeReservErr = 1,
+            ExpressReservErr = 2,
+        }
+
+        /// <summary>
+        /// 洗車紐づけエラー
+        /// </summary>
+        public enum LinkErr
+        {
+            OK = 0,
+            WorkStart = -1,
+            Err = -99
+        }
+
+        /// <summary>
+        /// 洗車枠取り直しエラー
+        /// </summary>
+        public enum RetakeErr
+        {
+            Err = -1,
+            OK = 0,
+            NotLinked = 1,
+            NotOverWrite = 2
+        }
+
+        /// <summary>
+        /// 洗車開始予定日時取得エラー
+        /// </summary>
+        public enum WorkTimeErr
+        {
+            OK = 0,
+            Err = -1
+        }
+
+        /// <summary>
+        /// コンバート洗車エラー
+        /// </summary>
+        public enum cnvWashPlanErr
+        {
+            rtt = 1,
+            OK = 0,
+            Err = -1,
+            NotPlan = -2,
+            Length = -3
+        }
+        #endregion
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public VehicleWashService(L0ServiceContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 洗車計画情報取得
+
+        /// <summary>
+        /// 洗車計画情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<WashPlanInfo> GetWashPlanInfo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId) 
+        {
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (cdYoyaku == null && rttId == null)
+                throw new ArgumentException(string.Format("Argument Err (cdYoyaku:{0}, rttId:{1})",
+                                                             cdYoyaku == null ? "null" : cdYoyaku.ToString(),
+                                                             rttId == null ? "null" : rttId.ToString()));
+
+            // 洗車計画情報を取得する
+            List<TVWL315T_DTO> list = this.DbContext.VehicleWash.GetVehicleWashPlanRttOrYoyaku(cdKaisya, cdTenpo, rttId, cdYoyaku);
+            List<WashPlanInfo> ret = new List<WashPlanInfo>();
+            foreach (TVWL315T_DTO obj in list) 
+            {
+                WashPlanInfo work = new WashPlanInfo();
+                work.cdKaisya = obj.CdKaisya;
+                work.cdTenpo  =obj.CdTenpo; 
+                work.ddWashPlan = obj.DdWashPlan;
+                work.noWash = obj.NoWash;
+                work.cdVcl = obj.CdVcl;
+                work.cdYoyaku = obj.CdYoyaku;
+                work.rttId = obj.CdRtt;
+                work.kbReserv = obj.KbReserv;
+                work.kbLink = obj.KbLink;
+                work.kbScSupport = obj.KbScSupport;
+                work.dtExpress = obj.dtSetExpr;
+                work.dtWorkComp = obj.DtWorkComp;
+                ret.Add(work);
+            }                             
+                                          
+            return ret;                   
+        }
+
+        #endregion
+
+
+        #region  待ち時間取得
+        /// <summary>
+        /// 洗車待ち時間取得
+        /// </summary>
+        /// <returns>洗車待ち時間(分)</returns>
+        public int GetWashWaitTime(string cdKaisya, string cdTenpo)
+        {
+            // 洗車日
+            var washDate = DateTime.Now.ToWashPlan();
+
+            // 洗車リストを取得する
+            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashWaitTime, list);
+
+            // 洗車計画を作成する
+            var reserv = new VehicleWashReservInfo();
+            reserv.CdKaisya = cdKaisya;
+            reserv.CdTenpo = cdTenpo;
+            reserv.WashCompleteTime = DateTime.Now;
+            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, reserv);
+
+            return ret.WaitTime;
+        }
+        #endregion
+
+        #region 予約登録
+        /// <summary>
+        /// 無料洗車予約 + 待ち時間取得
+        /// </summary>
+        public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
+        {
+            // 現在の待ち時間を取得する
+            int washWaitTime = this.GetWashWaitTime(cdKaisya, cdTenpo);
+
+            // 洗車日
+            var washDate = DateTime.Now.ToWashPlan();
+
+            // 洗車リストを取得する
+            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashWaitTimeAndGetFreeFrame, list);
+
+            var reserv = new VehicleWashReservInfo();
+            reserv.CdKaisya = cdKaisya;
+            reserv.CdTenpo = cdTenpo;
+            reserv.CdVcl = cdVcl;
+            reserv.RttId = rttId;
+            reserv.WashCompleteTime = DateTime.Now;
+
+            // 洗車計画を作成する
+            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTimeAndGetFreeFrame, data.TimeTable, reserv);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// サービス洗車予約(SMB予約用)
+        /// </summary>
+        /// <returns></returns>
+        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 洗車完了予定日時を文字列変換する
+            string washCompTimeStr = WashCompTime.ToWashPlan();
+
+            // 洗車リストを取得する
+            List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
+            WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, WashCompTime, WashListType.WashReserv, carWashList);
+
+            // 予約登録情報を設定する
+            var vehicleWashReservInfoData = new VehicleWashReservInfo()
+            {
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
+                CdVcl = cdVcl,
+                YoyakuId = cdYoyaku,
+                KbLink = L3Constant.DB.KB_LINK.SMB,
+                RttId = rttId,
+                WashCompleteTime = WashCompTime
+            };
+
+            // 予約登録
+            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
+
+            return washWaitInfodata.Result;
+        }
+
+        /// <summary>
+        /// サービス洗車予約枠確認(外出用)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="div"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <param name="washCompTime"></param>
+        /// <returns></returns>
+        public WashWaitInfo SetReservWashKeep(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime washCompTime)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(div))
+                throw new ArgumentException("Argument Err (div)");
+
+            // 洗車完了予定日時を文字列変換する
+            string washCompTimeStr = washCompTime.ToWashPlan();
+
+            // 洗車リストを取得する
+            List<WashInfoDTO> carWashList = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
+
+            // 指定時間の1時間前に開始する予約を試る
+            List<TimeTable> tt = CreateTimeSchedule(cdKaisya, cdTenpo, washCompTimeStr);
+            washCompTime = washCompTime.AddHours(-1);
+            washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
+
+            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashReservKeep, carWashList);
+
+            // 予約登録情報を設定する
+            var vehicleWashReservInfoData = new VehicleWashReservInfo()
+            {
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
+                CdVcl = cdVcl,
+                YoyakuId = cdYoyaku,
+                KbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                RttId = rttId,
+                WashCompleteTime = washCompTime,
+            };
+
+            // 対象時間の枠が空いているか確認する
+            DateTime start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour].Param.SpecTime);
+            if (start.Hour < washCompTime.Hour && washCompTime.Hour == 0)
+            {
+                start = start.AddMinutes(-start.Minute);    // 00分
+            }
+            else if (start.Hour < washCompTime.Hour)
+            {
+                start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].Param.SpecTime);
+            }
+            TimeSchedule t = washWaitList.TimeTable[start.Hour].Schedule
+                .FirstOrDefault(s => s.StartTime.TimeOfDay <= start.TimeOfDay && start.TimeOfDay <= s.EndTime.TimeOfDay);
+
+            int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
+
+            // 結果を登録し返却
+            if (t.Data.Count == 0)
+            {
+                // 元の予約をキャンセルする
+                if (washNo.HasValue)
+                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
+                // 新たに枠を取得し返却
+                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, RESERV_RAITEN, vehicleWashReservInfoData);
+            }
+            else
+            {
+                // 枠が空いていなかった場合は元々確保していた枠の情報を返す
+                if (washNo.HasValue)
+                {
+                    var info = washWaitList.Data.Single(row => row.NoWash == washNo);
+                    return new WashWaitInfo()
+                    {
+                        Result = (int)ReservErr.FreeReservErr,
+                        WashDate = info.DdWashplan,
+                        WashEndTime = info.DtWorkComp,
+                        WashNo = info.NoWash,
+                        WashStartTime = info.DtWorkStart
+                    };
+                }
+                else
+                {
+                    // 枠の確保が出来ていなかった場合
+                    return ERROR;
+                }
+            }
+        }
+
+        /// <summary>
+        /// サービス洗車予約(詳細画面用)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="targetDate">対象日時</param>
+        /// <returns>WashWaitInfo.Result - 正常終了:0, 予約枠が取得できなかった場合:1</returns>
+        public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime targetDate)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 洗車完了予定日時を文字列変換する
+            string washDate = targetDate.ToWashPlan();
+
+            // 洗車リストを取得する
+            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
+            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashReservDetail, list);
+
+            // 予約登録情報を設定する
+            var targetList = washWaitList.TimeTable.Where(t => (t.Param.TmWashHour > targetDate.Hour && !t.IsFull(0)) ||
+                                                               (t.Param.TmWashHour == targetDate.Hour && !t.IsFull(targetDate.Minute)));
+            if (targetList.Any())
+            {
+                // 空き枠取得
+                var blankFrame = targetList.SelectMany(t => t.Schedule)
+                    .OrderBy(s => s.StartTime)
+                    .Where(s => s.StartTime > targetDate && s.Data.Count == 0);
+
+                if (blankFrame.Any())
+                {
+                    var vehicleWashReservInfoData = new VehicleWashReservInfo()
+                    {
+                        CdKaisya = cdKaisya,
+                        CdTenpo = cdTenpo,
+                        CdVcl = cdVcl,
+                        YoyakuId = cdYoyaku,
+                        KbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                        RttId = null,
+                        WashCompleteTime = blankFrame.First().EndTime
+                    };
+
+                    // 予約登録
+                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservDetail, RESERV_RECEPT, vehicleWashReservInfoData);
+                    return washWaitInfodata;
+                }
+                else
+                {
+                    return ERROR;
+                }
+            }
+            else
+            {
+                // 空き枠が存在しない
+                return ERROR;
+            }
+        }
+
+        /// <summary>
+        /// 外出時洗車枠取り直し
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="RttId">来店通知ID</param>
+        /// <param name="RtDate">外出戻り時間</param>
+        /// <returns>洗車待ち時間クラス</returns>
+        public WashWaitInfo SetReservWashRetake(CommonParameter cp, decimal RttId, DateTime? RtDate)
+        {
+            // 必須項目チェック
+            if (cp == null)
+                throw new ArgumentException("Argument Err (CommonParameter)");
+
+            if (String.IsNullOrEmpty(cp.cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cp.cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 来店通知から更新条件を取得する
+            VisitorInfoDTO visitorDTO = DbContext.VehicleWash.GetVisitorInfo(RttId);
+
+            // 洗車の実績を取得する
+            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cp.cdKaisya, cp.cdTenpo, visitorDTO.cdVcl, RttId);
+
+            var washRetake = new WashWaitInfo()
+            {
+                Result = (int)RetakeErr.OK
+            };
+
+            var workCompTime = DateTime.MaxValue; // 作業完了日時
+            DateTime.TryParseExact(visitorDTO.ddSgyoed + visitorDTO.tmSgyoed, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out workCompTime);
+
+            if (visitorDTO.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&          // 来店目的：洗車
+                visitorDTO.kbUmatigaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT &&  // 待ち外出区分：外出
+                (dto313t.CdWashStatus == null ||                                        // 洗車ステータス：Null
+                 dto313t.CdWashStatus == L3Constant.DB.CD_WASHSTAT.WAIT) &&             // 洗車ステータス：待ち
+                (RtDate != null &&                                                      // 外出戻り時間がNullでない
+                 RtDate != workCompTime))                                               // 外出戻り時間が作業完了日時と同一でない
+            {
+                // サービス洗車予約枠確認(外出用)
+                WashWaitInfo washWaitInfo = this.SetReservWashKeep(cp.cdKaisya, cp.cdTenpo, RESERV_CUSTOMER, visitorDTO.cdVcl, null, RttId, (DateTime)RtDate);
+                
+                // 返り値の設定
+                washRetake.Result = (int)RetakeErr.OK;
+                washRetake.WashDate = washWaitInfo.WashDate;
+                washRetake.WashNo = washWaitInfo.WashNo;
+                washRetake.WaitTime = washWaitInfo.WaitTime;
+                washRetake.WashStartTime = washWaitInfo.WashStartTime;
+                washRetake.WashEndTime = washWaitInfo.WashEndTime;
+
+                // サービス洗車予約枠確認(外出用)の結果が0(成功)だった場合
+                if (washWaitInfo.Result == (int)ReservErr.OK)
+                {
+                    // 洗車情報紐づけ
+                    int ret = this.SetVehicleWashPlanLink(cp.cdKaisya, cp.cdTenpo, RttId, visitorDTO.cdVcl, true);
+                    if (ret != (int)LinkErr.OK)
+                    {
+                        washRetake.Result = (int)RetakeErr.NotLinked;
+                    }
+
+                    // 来店通知テーブルの洗車情報を更新
+                    this.ServiceContext.ReceptionService.UpdateCarWashReservInfo(RttId, 0, 0, washRetake.WashNo.ToString(), washRetake.WashEndTime.ToString("yyyyMMdd"), washRetake.WashEndTime.ToString("HHmm"), L3Constant.DB_L2.KB_WASHMOTO.CUSTOMER_INFO_BOARD);
+
+                }
+            }
+            return washRetake;
+        }
+
+        /// <summary>
+        /// 特急枠取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns>正常終了:0、異常時0以外</returns>
+        public int SetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
+        {
+
+            //StringBuilder start = crtStartLog(dateStr, mode, targetList);
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, rttId:{2}, cdVcl:{3}", cdKaisya, cdTenpo, rttId, cdVcl));
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            DateTime targetDateTime = DateTime.Now;
+            DateTime endTime = System.DateTime.MinValue;
+            int result = (int)ReservErr.OK;
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 洗車情報取得
+            TVWL315T_DTO dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rttId);
+
+            //　特急設定
+            int cnt = this.DbContext.VehicleWash.UpdateReservExpress(cdKaisya, cdTenpo, dto315.DdWashPlan, dto315.NoWash);
+            if (cnt == 0) 
+            {
+                result = (int)ReservErr.ExpressReservErr;
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return result;
+        }
+
+        #endregion
+
+        #region 予約キャンセル
+        /// <summary>
+        /// 予約キャンセル(洗車予約データより)
+        /// </summary>
+        public int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
+        {
+            int cnt = 0;
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(washPlan))
+                throw new ArgumentException("Argument Err (washPlan)");
+
+            // 作業実績Noの取得
+            int? workActNo = DbContext.VehicleWash.GetNowWashPlanWorkActNo(cdKaisya, cdVcl, washPlan, washNo);
+            if (workActNo.HasValue)
+            {
+                // 車両作業実績テーブルの洗車No、計画日をNULL更新する
+                cnt = DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo.Value, null, null);
+                if (cnt == 0)
+                    Log.Info(string.Format("UpdateReservCancelWorkActual param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5}}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo));
+
+                // 車両ステータステーブルの洗車No、計画日をNULL更新する
+                cnt = DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null);
+                if (cnt == 0)
+                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl));
+            }
+
+            int ret = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
+
+            return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
+        }
+
+        /// <summary>
+        /// 予約キャンセル(洗車予約データより)
+        /// </summary>
+        public int SetReservWashCancelRaiten(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(washPlan))
+                throw new ArgumentException("Argument Err (washPlan)");
+
+            return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
+        }
+
+        /// <summary>
+        /// 予約キャンセル(予約ID or 来店通知ID)
+        /// </summary>
+        public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(div))
+                throw new ArgumentException("Argument Err (div)");
+
+            int cnt = 0;
+            switch (div)
+            {
+                case CANCEL_RECEPT:
+
+                    // 必須チェック
+                    if (cdYoyaku == null)
+                        throw new ArgumentException("Argument Err (cdYoyaku)");
+
+                    cnt = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, null, null, cdYoyaku, null);
+                    break;
+                case CANCEL_RAITEN:
+
+                    // 必須チェック
+                    if (rttId == null)
+                        throw new ArgumentException("Argument Err (rttId)");
+
+                    cnt = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null, rttId);
+                    break;
+            }
+
+            return cnt;
+        }
+
+        /// <summary>
+        /// 予約キャンセルをする
+        /// </summary>
+        private int SetReservWashCancelCommon(string cdKaisya, string cdTenpo, string div, decimal cdVcl, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
+        {
+            int result = 0;
+            int cnt = 0;
+
+            // 予約をキャンセルする
+            cnt = DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, div, washPlan, washNo, cdYoyaku, rttId);
+            if (cnt == 0) result = 3;
+
+            // 登録エラー
+            if (result != 0)
+            {
+                throw new ApplicationException(
+                    string.Format("DB Update Err (AC9L30914 SetReservWashCancel kaisyaCd:{0} tenpoCd:{1} div:{2} cdVcl:{3} washPlan:{4} washNo:{5} cdYoyaku:{6} rttId:{7}",
+                                                                                cdKaisya, cdTenpo, div, cdVcl, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
+            }
+
+            return cnt;
+        }
+
+        #endregion
+
+        #region 洗車情報紐づけ
+        /// <summary>
+        /// 洗車計画と実績テーブルを紐づける
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        public int SetVehicleWashPlanLink(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link)
+        {
+            int ret = (int)LinkErr.OK;
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 来店情報を取得する
+            TVWL240V_DTO dto240v = DbContext.VehicleWash.GetRttInfo(cdKaisya, cdTenpo, rttId); 
+
+            // 受付前は、紐づけ処理をしない
+            if (dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE && 
+                dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.CD_TAITEN)
+            {
+                Log.Info(string.Format("VehicleWashLink AcceptComp before rtt:{0}, link:{1}", rttId, link.ToString()));
+                return (int)LinkErr.OK;
+            }
+
+            // 洗車の実績を取得する
+            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cdKaisya, cdTenpo, cdVcl, rttId);
+
+            // 洗車作業が開始していたらＮＧを返す
+            if (dto313t.CdWashStatus != L3Constant.DB.CD_WASHSTAT.WAIT &&
+                dto313t.CdWashStatus != null)
+            {
+                Log.Info(string.Format("We have already started car wash rtt:{0}, link:{1}, cdWashStatus:{2}", rttId, link.ToString(), dto313t.CdWashStatus));
+                return (int)LinkErr.WorkStart;
+            }
+
+            // 洗車計画を紐づける
+            int res = SetVehicleWashPlanLinkDB(cdKaisya, cdTenpo, rttId, cdVcl, link);
+            if (res != 0)
+            {
+                return (int)LinkErr.Err;
+            }
+
+            return ret;
+
+        }
+
+        /// <summary>
+        /// 洗車計画と実績テーブルを紐づける
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        private int SetVehicleWashPlanLinkDB(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link)
+        {
+            int ret = 0;
+
+            // 来店通知に紐づく車両実績を取得する
+            int actNo = DbContext.VehicleWash.GetVehicleMaxActual(cdKaisya, cdVcl, rttId);
+
+            // 来店通知に紐づく洗車計画を取得する
+            TVWL315T_DTO dto315t = DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rttId);
+
+            int cnt = 0;
+
+            // 洗車計画を紐づけるか
+            if (link)
+            {
+                // 車両ステータスに洗車計画を紐づける
+                cnt = DbContext.VehicleWash.SetVehicleStatusLinkWashPlan(cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash, true);
+                if (cnt == 0)
+                {
+                    throw new ApplicationException(
+                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) Link:true (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
+                                                                                        , cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash));
+                }
+
+                // 車両実績に洗車計画を紐づける
+                cnt = DbContext.VehicleWash.SetVehicleActualLinkWashPlan(cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash, true);
+                if (cnt == 0)
+                {
+                    throw new ApplicationException(
+                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) Link:true (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
+                                                                                        , cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash));
+                }
+            }
+            else
+            {
+                // 車両ステータスに紐づ解除する
+                cnt = DbContext.VehicleWash.SetVehicleStatusLinkWashPlan(cdKaisya, cdVcl, null, null, false);
+                if (cnt == 0)
+                {
+                    throw new ApplicationException(
+                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) Link:false (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
+                                                                                        , cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash));
+                }
+
+                // 車両実績に洗車計画を解除する
+                cnt = DbContext.VehicleWash.SetVehicleActualLinkWashPlan(cdKaisya, cdVcl, actNo, null, null, false);
+                if (cnt == 0)
+                {
+                    throw new ApplicationException(
+                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) Link:false (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
+                                                                                        , cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash));
+                }
+            }
+
+            return ret;
+        }
+        #endregion
+
+        #region データリスト取得
+
+        /// <summary>
+        /// 洗車待ちアンドン表示
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo)
+        {
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            var ret = new VehicleWashNumberModel();
+
+            WASH_ANDON_DTO andon = this.DbContext.VehicleWash.GetWashAndon(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"));
+            // 待ち枠
+            ret.wait.FreeNumber = andon.WAIT_OMOTENASHI;
+            ret.wait.MaintNumber = andon.WAIT_SMB;
+            ret.wait.OtherNumber = andon.WAIT_OMOTENASHI_MULTI + andon.WAIT_SMB_MULTI;
+            ret.wait.TotalNumber = ret.wait.FreeNumber + ret.wait.MaintNumber + ret.wait.OtherNumber;
+
+            // 完了枠
+            ret.comp.FreeNumber = andon.COMP_OMOTENASHI;
+            ret.comp.MaintNumber = andon.COMP_SMB;
+            ret.comp.OtherNumber = andon.COMP_OMOTENASHI_MULTI + andon.COMP_SMB_MULTI;
+            ret.comp.TotalNumber = ret.comp.FreeNumber + ret.comp.MaintNumber + ret.comp.OtherNumber;
+
+            return ret;
+        }
+
+
+        /// <summary>
+        /// 洗車待ちリスト取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <param name="kbTanmatsh"></param>
+        public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
+
+            // 洗車計画から表示順に予約を取得する
+            var temp = new List<WashInfoDTO>();
+            foreach (var t in data.TimeTable.AsParallel().AsOrdered())
+            {
+                foreach (var s in t.Schedule.AsParallel().AsOrdered())
+                {
+                    if (s.Data.Count > 0)
+                        temp.AddRange(s.Data);
+                }
+            }
+            temp = temp.Select(r =>
+            {
+                var dto = new WashInfoDTO();
+                dto.DdWashplan = r.DdWashplan;
+                dto.NoWash = r.NoWash;
+                dto.CdVcl = r.CdVcl;
+                dto.CdRtt = r.CdRtt;
+                dto.CdYoyaku = r.CdYoyaku;
+                dto.CstmrInfo = r.CstmrInfo;
+                dto.KbLink = r.KbLink;
+                dto.KbReserv = r.KbReserv;
+                dto.KbScSupport = r.KbScSupport;
+                dto.setExpressTime = r.setExpressTime;
+                dto.washEndTime = r.washEndTime;
+                dto.wipeStartTime = r.wipeStartTime;
+                dto.wipeEndTime = r.wipeEndTime;
+                dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
+                dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                if (r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
+                {
+                    dto.DtWorkStartDisp = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
+                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                }
+                else
+                {
+                    // 予約が割り当てられた枠の情報を取得
+                    var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
+                    // 無料洗車の場合は取得した枠の開始・終了時間を渡す
+                    dto.DtWorkStartDisp = frame.StartTime;
+                    dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
+                }
+                return dto;
+            }).ToList();
+            // 作業中
+            var working = temp.Where(r => r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING).OrderBy(r => r.DT_WASH_START).ToList();
+            // 待ち
+            var wait = temp.Where(r => r.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING);
+            // 表示順に結果リストに追加
+            var result = new List<WashInfoDTO>(list.Count);
+            result.AddRange(working);
+            result.AddRange(wait.Where(r => r.setExpressTime != null).OrderBy(r => r.setExpressTime));
+            result.AddRange(wait.Where(r => r.setExpressTime == null).OrderBy(r => r.DtWorkStart));
+
+            // 未来店レコードの来店通知IDを設定
+            result = result.Select(r =>
+            {
+                if (!r.CdRtt.HasValue)
+                {
+                    var plan = new ConvertWashPlan();
+                    plan.no = r.NoWash;
+                    plan.plan = r.DdWashplan;
+                    r.CdRtt = ecodeWashPlan(plan);
+                }
+                return r;
+            }).ToList();
+
+            List<WashWaitVehicleInfo> retList = null;
+            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return retList;
+        }
+
+        /// <summary>
+        /// 拭き上げ待ちリスト取得
+        /// </summary>
+        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
+
+            // 洗車計画作成
+            WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WipeAppleWatch, list);
+
+            // 洗車計画を時間順に走査して予約を取得する
+            var result = new List<WashInfoDTO>();
+            foreach (var t in ret.TimeTable.AsParallel().AsOrdered())
+            {
+                foreach (var s in t.Schedule.AsParallel().AsOrdered())
+                {
+                    if (s.Data.Count > 0)
+                        result.AddRange(s.Data);
+                }
+            }
+
+            // 未来店レコードの来店通知IDを設定
+            result = result.Select(r =>
+            {
+                if (!r.CdRtt.HasValue)
+                {
+                    var plan = new ConvertWashPlan();
+                    plan.no = r.NoWash;
+                    plan.plan = r.DdWashplan;
+                    r.CdRtt = ecodeWashPlan(plan);
+                }
+                return r;
+            }).ToList();
+
+            // 出力
+            var retList = new List<WashWaitVehicleInfo>();
+            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return retList;
+
+        }
+
+        /// <summary>
+        /// 洗車一覧リスト取得
+        /// </summary>
+        public List<WashVehicleInfo> GetVehicleWashAllList(string cdKaisya, string cdTenpo, string user = null, string addNumber = null)
+        {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, user:{2}, addNumber:{3}", cdKaisya, cdTenpo, user, addNumber));
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            user = !String.IsNullOrEmpty(user) ? "%" + user + "%" : user;
+            addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, user, addNumber);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
+
+            // 開始時間算出
+            foreach (int i in Enumerable.Range(0, list.Count))
+                list[i] = SetWorkStartTime(data.TimeTable, list[i]);
+
+            // ソート条件毎に並び替え
+            var sortlist1 = list.Where(slist => slist.odrStatus == "1").OrderBy(slist => slist.DT_WASH_START);
+            var sortlist2 = list.Where(slist => slist.odrStatus == "2").OrderBy(slist => slist.DT_WASH_START);
+            var sortlist3 = list.Where(slist => slist.odrStatus == "3").OrderBy(slist => slist.setExpressTime);
+            var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
+            var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
+            var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5);
+
+            int rowCnt = 1;
+            int waitCnt = 1;
+            return sortlist.Select(row => new WashVehicleInfo()
+            {
+                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
+                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
+                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
+                addNumber = row.CstmrInfo.NoNoseiri,    // 登録番号
+                cdVcl = row.CdVcl,
+                color = row.CstmrInfo.MjColor,
+                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
+                mjMatigaisyutsu = row.CstmrInfo.mjMatigaisyutsu, // 待ち外出名称
+                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
+                custmrMei = row.CstmrInfo.KnOkyakume,
+                custmrSei = row.CstmrInfo.KnOkyakuse,
+                interiorOnly = row.CstmrInfo.FgSeiso,
+                mainteFlg = row.CstmrInfo.FgService,                         // 整備フラグ（元々はfgServiceと同じ値をセット）
+                model = row.CstmrInfo.MjSyasyu,
+                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : ecodeWashPlan(new ConvertWashPlan() { no = row.NoWash, plan = row.DdWashplan }),
+                ryui = row.CstmrInfo.FgRyuui,
+                userMei = row.CstmrInfo.KnSiyomei,
+                userSei = row.CstmrInfo.KnSiyosei,
+                user = row.CstmrInfo.knSiyosya,         // 使用者
+                workEndTime = row.DtWorkComp,                       // 作業終了予定時間
+                workStartTime = row.DtWorkStart,                    // 作業開始予定時間
+                workActStartTime = row.CstmrInfo.workActStartTime,  // 作業開始時間
+                workActEndTime = row.CstmrInfo.workActEndTime,      // 作業終了時間
+                fgService = row.CstmrInfo.FgService,                // サービス判断フラグ
+                Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
+                CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
+                mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
+                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && row.CstmrInfo.FgService != "1" ? "1" : "0",
+                FgExpress = row.CstmrInfo.FgExpress,
+                rowNum = rowCnt++,
+                kentiTime = row.CstmrInfo.kentiTime,
+                uketsukeTime = row.CstmrInfo.uketsukeTime,
+                noWash = row.NoWash.ToString(),
+                washPlanDate = row.DdWashplan,
+                mjMokuteki = row.CstmrInfo.mjMokuteki,
+                noWorkAct = row.CstmrInfo.noWorkact,
+                maintStartTime = row.CstmrInfo.maintStartTime,
+                maintEndTime = row.CstmrInfo.maintEndTime,
+                washStartTime = row.CstmrInfo.washStartTime,
+                washEndTime = row.washEndTime,
+                wipeStartTime = row.wipeStartTime,
+                wipeEndTime = row.wipeEndTime
+            }).ToList();
+            //return list.ToList();
+            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+        }
+        #endregion
+
+        #region 洗車計画
+        /// <summary>
+        /// 洗車計画を立てる
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="targetDate">計画作成基準日時</param>
+        /// <param name="mode"></param>
+        /// <param name="targetList">挿入データ</param>
+        /// <param name="reserv"></param>
+        /// <returns></returns>
+        private WashWaitList CreateWashPlan(string cdKaisya, string cdTenpo, DateTime targetDate,
+                                            WashListType mode, List<WashInfoDTO> targetList)
+        {
+            var dateStr = targetDate.ToWashPlan();
+
+            // タイムスケジュールを作成
+            var timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, dateStr);
+
+            return CreateWashPlan(timeTable, targetDate, mode, targetList);
+        }
+
+        private WashWaitList CreateWashPlan(List<TimeTable> timeTable, DateTime targetDate, WashListType mode, List<WashInfoDTO> targetList)
+        {
+            var dateStr = targetDate.ToWashPlan();
+            StringBuilder start = crtStartLog(dateStr, mode, targetList);
+
+            // Returnパラメータ作成
+            var washList = new WashWaitList();
+            washList.TimeTable = timeTable;
+
+            IEnumerable<WashInfoDTO> work = null;
+            IEnumerable<WashInfoDTO> express = null;
+            IEnumerable<WashInfoDTO> free = null;
+            IEnumerable<WashInfoDTO> reservAll = null;
+
+            if (mode == WashListType.WashAppleWatch)
+            {
+                // 作業中車両取得
+                work = targetList
+                    .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
+                    .OrderBy(o => o.DT_WASH_START);
+
+                // 特急車取得  20170420追加
+                express = targetList
+                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
+                                o.CstmrInfo.FgExpress == "1")
+                    .OrderBy(o => o.setExpressTime);
+
+                // 無料枠取得
+                free = targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE &&
+                                o.CstmrInfo.FgExpress == "0" &&
+                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
+                    .OrderBy(o => o.NoWash)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
+
+                // 予約枠取得
+                reservAll = targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV &&
+                                o.CstmrInfo.FgExpress == "0" &&
+                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
+                    .OrderBy(o => o.DtWorkComp)
+                    // 開始時間を算出
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
+            }
+            else if (mode == WashListType.WipeAppleWatch)
+            {
+                // 作業中車両取得
+                work = targetList
+                    .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
+                    .OrderBy(o => o.DT_WASH_START);
+
+                // 特急車取得  20170420追加
+                express = targetList
+                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
+                                o.CstmrInfo.FgExpress == "1")
+                    .OrderBy(o => o.setExpressTime);
+
+                // 待ち車両取得
+                free = targetList
+                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
+                                o.CstmrInfo.FgExpress == "0")
+                    .OrderBy(o => o.washEndTime);
+            }
+            else 
+            {
+                // 無料枠取得
+                free = targetList
+                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
+                    .OrderBy(o => o.NoWash)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
+
+
+                // 予約枠取得
+                reservAll = targetList
+                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB)
+                    .OrderBy(o => o.DtWorkComp)
+                    // 開始時間を算出
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
+            }
+    
+            // 実施予定
+            IEnumerable<WashInfoDTO> reserv = reservAll.Where(r => targetDate < r.DtWorkStart);
+
+            // 遅れ分
+            IEnumerable<WashInfoDTO> incomp = reservAll.Where(r => r.DtWorkStart < targetDate);
+
+            // 予約枠から詰め込む
+            foreach (var r in reserv)
+            {
+                // 対象時の枠を走査
+                if (washList.TimeTable.Exists(t => t.Param.TmWashHour == r.DtWorkStart.Hour))
+                {
+                    foreach (var s in washList.TimeTable.Single(t => t.Param.TmWashHour == r.DtWorkStart.Hour).Schedule)
+                    {
+                        // 作業開始時間が枠に入っているかチェックする
+                        if (s.IsInTime(r.DtWorkStart))
+                        {
+                            // 時間枠に登録
+                            if (s.Data.Count > 0)
+                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+                            else
+                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
+                            r.Delete = true;
+                            s.Data.Add(r);
+                            washList.Data.Add(r);
+                        }
+                    }
+                }
+            }
+
+            // 作業中+特急車対応分+遅れ分+無料枠を詰め込む  20170420修正
+            Queue<WashInfoDTO> queue = null;
+            if (mode == WashListType.WashAppleWatch)
+            {
+                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free))));
+            }
+            else if (mode == WashListType.WipeAppleWatch)
+            {
+                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(free)));
+            }
+            else 
+            {
+                queue = new Queue<WashInfoDTO>(incomp.Concat(free));
+            }
+
+            var schedules = washList.TimeTable
+                // 現在時間以降
+                .Where(t => t.Param.TmWashHour >= targetDate.Hour)
+                // 枠を抽出
+                .Select(t =>
+                {
+                    return t.Schedule
+                        // 空きのみ
+                        .Where(s => s.Data.Count == 0 && s.StartTime > targetDate)
+                        .Select(s => new { Schedule = s, ReqTime = t.Param.SpecTime });
+                })
+                .SelectMany(t => t);
+            foreach (var s in schedules)
+            {
+                if (queue.Any())
+                {
+                    var elm = queue.Dequeue();
+                    elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+                    //elm.DtWorkStart = elm.DtWorkComp.AddMinutes(-s.ReqTime);
+                    s.Schedule.Data.Add(elm);
+                    washList.Data.Add(elm);
+                }
+                else
+                    break;
+            }
+            // 詰め込みきれなかった場合(登録時に除かれるはずなので本来ありえない)
+            var lastHour = washList.TimeTable.Last();
+            while (queue.Any())
+            {
+                // 最終枠に詰め込む
+                var elm = queue.Dequeue();
+                var s = lastHour.Schedule.Last();
+                //elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
+                s.Data.Add(elm);
+                washList.Data.Add(elm);
+            }
+
+            StringBuilder end = crtEndLog(washList);
+            OutputWashPlanEvidencdLog(DbContext.ProgramId,
+                                      DateTime.Now,
+                                      true,
+                                      start.ToString() + end.ToString());
+
+#if DEBUG
+            // 時間枠占有状況出力
+            foreach (var t in washList.TimeTable)
+            {
+                System.Diagnostics.Debug.WriteLine(string.Format("| {0}時 ----------------------------|", t.Param.TmWashHour.ToString("00")));
+                foreach (var s in t.Schedule)
+                {
+                    System.Diagnostics.Debug.WriteLine(ToDebugStr(s));
+                }
+            }
+            System.Diagnostics.Debug.WriteLine("|----------------------------------|");
+#endif
+
+            return washList;
+        }
+
+
+        /// <summary>
+        /// 洗車空き時間＋空の洗車枠を取得
+        /// </summary>
+        /// <returns></returns>
+        private WashWaitInfo GetFreeWashFrame(WashListType mode, List<TimeTable> timeSchedule, VehicleWashReservInfo reserv)
+        {
+            var result = new WashWaitInfo();
+            result.Result = (int)ReservErr.OK;
+            DateTime targetDate = reserv.WashCompleteTime;
+            TimeSchedule frame = null;
+            double waitTime = 0;
+
+            // 予約情報から探す
+            foreach (TimeTable t in timeSchedule)
+            {
+                foreach (TimeSchedule s in t.Schedule)
+                {
+                    if (s.Used || s.IsInTime(targetDate))
+                    {
+                        // 現在時間枠もしくは
+                        // 割当済み枠の時間を加算
+                        waitTime += Math.Ceiling(t.Param.SpecTime);
+                    }
+                    else if (s.StartTime > targetDate && !s.Used)
+                    {
+                        // 空き枠を取得しループを抜ける
+                        frame = s;
+                        break;
+                    }
+                }
+                if (frame != null)
+                    break;
+            }
+
+            // 空き枠が存在しなかった場合は最終枠を返す
+            if (frame == null)
+            {
+                frame = timeSchedule.Last().Schedule.Last();
+            }
+
+            if (frame != null)
+            {
+                result.WashDate = targetDate.ToWashPlan();
+                result.WashNo = GetNextWashNo(reserv.CdKaisya, reserv.CdTenpo, result.WashDate);
+                waitTime += Math.Ceiling(frame.HourPerAmount);
+                result.WaitTime = (int)waitTime;
+                result.WashStartTime = frame.StartTime;
+                result.WashEndTime = frame.EndTime;
+
+                if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
+                {
+                    // 予約情報を登録
+                    var sData = new SetReservWashInfo();
+                    sData.CdKaisya = reserv.CdKaisya;
+                    sData.CdTenpo = reserv.CdTenpo;
+                    sData.CdVcl = reserv.CdVcl;
+                    sData.YoyakuId = reserv.YoyakuId;
+                    sData.RttId = reserv.RttId;
+                    sData.WashStartTime = result.WashStartTime;
+                    sData.WashEndTime = result.WashEndTime;
+                    sData.WashDate = result.WashDate;
+                    sData.WashNo = result.WashNo;
+
+                    // 無料枠の取得
+                    int res = SetFreeReservWash(sData);
+                    if (res != 0)
+                        result.Result = (int)ReservErr.FreeReservErr;
+                }
+            }
+            else
+            {
+                result.WaitTime = (int)waitTime;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 無料の予約を登録する
+        /// </summary>
+        private int SetFreeReservWash(SetReservWashInfo setData, bool fl_express = false)
+        {
+            int result = 0;
+            int cnt = 0;
+
+            // 洗車予約を登録する
+            var dto = new TVWL315T_DTO();
+            dto.CdKaisya = setData.CdKaisya;    // 
+            dto.CdTenpo = setData.CdTenpo;      //
+            dto.DdWashPlan = setData.WashDate;  // 
+            dto.NoWash = setData.WashNo;
+            dto.CdVcl = setData.CdVcl;          //
+            dto.CdYoyaku = setData.YoyakuId;    //
+            dto.CdRtt = setData.RttId;          // 
+            dto.KbReserv = L3Constant.DB.KB_RESERV.FREE;
+            dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
+            dto.KbScSupport = (fl_express) ? L3Constant.DB.KB_SCSUPPORT.NECESSARY : L3Constant.DB.KB_SCSUPPORT.NONE;
+            dto.DtWorkComp = setData.WashEndTime;
+            dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
+            dto.dtSetExpr = (fl_express) ? setData.dtSetExpress : null;    //
+
+            // 洗車予約を登録確認
+            if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
+            {
+                // 洗車予約をキャンセルする
+                cnt = SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, dto.CdYoyaku, dto.CdRtt);
+                if (cnt == 0) result = 1;
+            }
+            // 洗車予約を登録する
+            cnt = DbContext.VehicleWash.SetReserv(dto);
+            if (cnt == 0) result = 2;
+
+            return result;
+        }
+
+        /// <summary>
+        /// 予約枠の登録
+        /// </summary>
+        /// <param name="timeSchedule"></param>
+        /// <param name="mode"></param>
+        /// <param name="div">0:SMB、1:予約、2:受付</param>
+        /// <param name="reservData"></param>
+        /// <returns></returns>
+        private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
+                                               WashListType mode,
+                                               string div,
+                                               VehicleWashReservInfo reservData,
+                                               string ddSeibiComp = null,
+                                               string tmSeibiComp = null)
+        {
+            var rData = new WashWaitInfo();
+            rData.Result = (int)ReservErr.OK;
+            rData.WashEndTime = reservData.WashCompleteTime;
+
+            // 作業開始時間を取得
+            var wData = new WashInfoDTO();
+            wData.DtWorkComp = rData.WashEndTime;
+            wData.DdWashplan = reservData.WashCompleteTime.ToWashPlan();
+            wData = SetWorkStartTime(timeSchedule, wData);
+
+            var setData = new SetReservWashInfo();
+            setData.CdKaisya = reservData.CdKaisya;
+            setData.CdTenpo = reservData.CdTenpo;
+            setData.CdVcl = reservData.CdVcl;
+            setData.YoyakuId = reservData.YoyakuId;
+            setData.RttId = reservData.RttId;
+            setData.WashDate = reservData.WashCompleteTime.ToWashPlan();
+            setData.WashNo = GetNextWashNo(reservData.CdKaisya, reservData.CdTenpo, setData.WashDate);
+            setData.WashStartTime = wData.DtWorkStart;
+            setData.WashEndTime = wData.DtWorkComp;
+            setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
+            setData.DdSeibiComp = ddSeibiComp;
+            setData.TmSeibiComp = tmSeibiComp;
+
+            // 作業開始時間の時刻を取得
+            int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
+
+            // 予約情報から探す
+            foreach (TimeTable t in timeSchedule.Where(t => t.Param.TmWashHour == hour))
+            {
+                // 洗車計画日から同一時間帯を探す
+                if (hour == t.Param.TmWashHour)
+                {
+                    // スケジュールがない時は強制に登録する
+                    if (t.Schedule.Count == 0)
+                    {
+                        setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+                        break;
+                    }
+
+                    // 時間帯で探す
+                    foreach (TimeSchedule s in t.Schedule)
+                    {
+                        // 指定の時間帯にあるかつデータが含まれているか確認する
+                        if (s.IsInTime(wData.DtWorkStart) && s.Data.Count > 0)
+                        {
+                            setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // 有料枠のデータを登録する
+            int cnt = SetFixedReservWash(setData, div);
+
+            // 登録結果格納
+            rData.WashNo = setData.WashNo;
+            rData.WashStartTime = setData.WashStartTime;
+            rData.WaitTime = setData.WaitTime;
+            rData.WashDate = setData.WashDate;
+
+            return rData;
+        }
+
+        /// <summary>
+        /// サービス洗車予約登録
+        /// </summary>
+        /// <param name="setData">登録対象</param>
+        /// <param name="div">動作区分</param>
+        /// <returns></returns>
+        private int SetFixedReservWash(SetReservWashInfo setData, string div)
+        {
+            int result = 0;
+            string canceldiv = "";
+
+            // 洗車予約を登録する
+            var dto = new TVWL315T_DTO();
+            dto.CdKaisya = setData.CdKaisya;    // 
+            dto.CdTenpo = setData.CdTenpo;      //
+            dto.DdWashPlan = setData.WashDate;  // 
+            dto.NoWash = setData.WashNo;
+            dto.CdVcl = setData.CdVcl;          //
+            dto.CdYoyaku = setData.YoyakuId;    //
+            dto.CdRtt = setData.RttId;          // 
+            dto.KbReserv = L3Constant.DB.KB_RESERV.RESERV;
+            dto.ddSeibiComp = setData.DdSeibiComp;
+            dto.tmSeibiComp = setData.TmSeibiComp;
+
+            switch (div)
+            {
+                case RESERV_SMB:    // SMB
+                    dto.KbLink = L3Constant.DB.KB_LINK.SMB;
+                    canceldiv = CANCEL_RECEPT;
+                    break;
+                case RESERV_RECEPT:    // 予約
+                    dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
+                    canceldiv = CANCEL_RECEPT;
+                    break;
+                case RESERV_RAITEN:    // 来店
+                    dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
+                    canceldiv = CANCEL_RAITEN;
+                    break;
+
+            }
+            dto.KbScSupport = setData.KbScSuport;
+            dto.DtWorkComp = setData.WashEndTime;
+            dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
+
+            var commonProc = new Action(() =>
+            {
+                // 洗車予約を確認する
+                if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
+                {   // 整備の洗車予約
+                    // 予約に紐づく洗車予約をキャンセルする
+                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
+                }
+                else if (div == RESERV_RAITEN && DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                {   // 無料洗車予約
+                    // 来店に紐づく洗車予約をキャンセルする
+                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
+                }
+
+                // 洗車予約を登録する
+                DbContext.VehicleWash.SetReserv(dto);
+            });
+
+            // 予約情報を元に洗車計画を取得する
+            if (setData.RttId.HasValue)
+            {
+                TVWL315T_DTO chgDto = DbContext.VehicleWash.GetVehicleWashPlanRtt(setData.CdKaisya, setData.CdTenpo, setData.RttId.Value);
+                // 受付完了後の予約変更は計画変更とする
+                if (RESERV_SMB == div && chgDto.RecordCount != 0)
+                {
+                    commonProc();
+
+                    // 車両作業実績をキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.YoyakuId.Value,
+                        chgDto.DdWashPlan,
+                        chgDto.NoWash,
+                        setData.WashDate,
+                        setData.WashNo);
+                    // 車両ステータスをキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.CdVcl,
+                        setData.WashDate,
+                        setData.WashNo);
+
+                    // 洗車計画変更log出力
+                    Log.Info(String.Format("SMB Yoyaku Change "));
+                }
+                else
+                {
+                    commonProc();
+                }
+            }
+            else
+            {
+                commonProc();
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 予約の作業開始時間を算出
+        /// </summary>
+        /// <param name="timeSchedule"></param>
+        /// <param name="reserv"></param>
+        private WashInfoDTO SetWorkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data)
+        {
+            for (int j = 0; j < timeSchedule.Count; j++)
+            {
+                // 作業終了時間
+                int hour = int.Parse(data.DtWorkComp.ToString("HH"));
+
+                // 作業時間
+                if (hour == timeSchedule[j].Param.TmWashHour)
+                {
+                    // 開始時間を算出
+                    DateTime startTime = data.DtWorkComp.AddMinutes(-timeSchedule[j].Param.SpecTime);
+                    data.DtWorkStart = startTime;
+
+                    // 開始の時間
+                    var starthour = int.Parse(startTime.ToString("HH"));
+
+                    // 開始時と終了時が異なる時
+                    if (starthour != hour)
+                    {
+                        int idx = j - 1;
+                        if (idx < 0)
+                        {
+                            // 作業終了時間の頭とする
+                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                        }
+                        else if (starthour < hour)
+                        {
+                            // 作業完了時間の前の時間帯の処理時間を完了時間から引く
+                            data.DtWorkStart = data.DtWorkComp.AddMinutes(-(timeSchedule[idx].Param.SpecTime));
+                        }
+                        else if (starthour > hour)
+                        {
+                            // 作業終了時間の頭とする
+                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                        }
+                    }
+                    break;
+                }
+            }
+            return data;
+        }
+
+        /// <summary>
+        /// 次の洗車番号を取得する
+        /// </summary>
+        /// <param name="startTime"></param>
+        /// <param name="endTime"></param>
+        /// <param name="targetTime"></param>
+        /// <returns></returns>
+        private int GetNextWashNo(string kaisyaCd, string tenpoCd, string ddWashPlan)
+        {
+            // 現在の番号を取得
+            int nIdx = DbContext.VehicleWash.GetMaxWashNoAssign(kaisyaCd, tenpoCd, ddWashPlan);
+            return nIdx + 1;
+        }
+
+        /// <summary>
+        /// タイムスケジュールを作成する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="targetDate"></param>
+        private List<TimeTable> CreateTimeSchedule(string cdKaisya, string cdTenpo, string targetDate)
+        {
+            // 1時間当たりの洗車時時間を取得する
+            List<WashHourMasterDTO> master = DbContext.VehicleWash.GetOneHourParameter(cdKaisya, cdTenpo, targetDate);
+
+            return CreateTimeSchedule(master, targetDate);
+        }
+
+        /// <summary>
+        /// 処理能力情報からタイムスケジュールを作成する
+        /// </summary>
+        /// <param name="master"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        private List<TimeTable> CreateTimeSchedule(List<WashHourMasterDTO> master, string targetDate)
+        {
+
+            int year = Int32.Parse(targetDate.Substring(0, 4));
+            int month = Int32.Parse(targetDate.Substring(4, 2));
+            int day = Int32.Parse(targetDate.Substring(6, 2));
+
+            // タイムスケジュール
+            var data = new List<TimeTable>();
+
+            // タイムスケジュール作成
+            foreach (int i in Enumerable.Range(0, 24))
+            {
+                // タイム
+                var work = new TimeTable();
+                work.Param = new WashHourMasterDTO();
+                work.Param.DdWashplan = targetDate;
+                work.Param.TmWashHour = i;
+                work.Param.NoHourSpec = 0;
+
+                // マスタに時間データのチェック
+                foreach (WashHourMasterDTO dto in master)
+                {
+                    // 着工時間がある
+                    if (dto.TmWashHour == work.Param.TmWashHour)
+                    {
+                        work.Param = dto;
+                        break;
+                    }
+                }
+                /* 枠がないところ全時間とする */
+                if (work.Param.NoHourSpec == 0)
+                {
+                    var sc = new TimeSchedule();
+                    sc.StartTime = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
+                    sc.EndTime = sc.StartTime.AddHours(1);
+                    if (sc.EndTime.Hour == 0)
+                    {
+                        // 終了時間が0時の枠は前日内に収める
+                        sc.EndTime = sc.EndTime.AddMilliseconds(-1);
+                    }
+                    // スケジュールを登録する
+                    work.Schedule.Add(sc);
+                }
+                else
+                {
+                    // 1回の洗車に必要な時間
+                    double unitTime = work.Param.SpecTime;
+                    var start = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
+                    // 時間当たりの枠を作成する
+                    for (int j = 0; j < work.Param.NoHourSpec; j++)
+                    {
+                        var sc = new TimeSchedule();
+
+                        sc.StartTime = start.AddMinutes(j * unitTime);
+                        sc.EndTime = sc.StartTime.AddMinutes(unitTime);
+
+                        if ((j + 1) == work.Param.NoHourSpec)
+                        {
+                            var now = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
+                            sc.EndTime = now.AddHours(1);
+                            if (sc.EndTime.Hour == 0) {
+                                // 終了時間が0時の枠は前日内に収める
+                                sc.EndTime = sc.EndTime.AddMilliseconds(-1);
+                            }
+                        }
+
+                        // スケジュールを登録する
+                        work.Schedule.Add(sc);
+                    }
+                }
+                data.Add(work);
+            }
+
+            return data;
+        }
+        #endregion
+
+        #region 洗車実績登録
+        /// <summary>
+        /// 洗車拭上実績登録
+        /// </summary>
+        /// <returns>0</returns>
+        public int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
+        {
+            int cnt = 0;
+            string statusFlg = "";
+
+            switch (cdStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
+                    statusFlg = "1";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WASH_IN:
+                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
+                    statusFlg = "2";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
+                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
+                    statusFlg = "3";
+                    break;
+            }
+
+            string cdStatusDB = "01";
+            switch (cdStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
+                    cdStatusDB = "01";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                case L3Constant.DB.CD_STTSWORK.WASH_IN:
+                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
+                    cdStatusDB = "10";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
+                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
+                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
+                    cdStatusDB = "30";
+                    break;
+            }
+
+            // 来店通知がない事はないので処理しない。
+            if (rttId == null)
+                return 0;
+
+            // 来店通知IDをコンバートする
+            decimal rtt = decimal.Parse(rttId.ToString());
+            TVWL315T_DTO dto315 = null;
+            string errStr = string.Format("rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}", cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
+
+            ConvertWashPlan wash = dcodeWashPlan(rtt);
+            switch (wash.result) 
+            {
+                case (int)cnvWashPlanErr.OK:    /* 洗車計画情報 */
+
+                    // 洗車計画情報を取得
+                    dto315 = this.DbContext.VehicleWash.GetVehicleWashPlan(cdKaisya, cdTenpo, wash.plan, wash.no);
+                    
+                    /// 洗車実績を取得
+                    decimal cdYoyaku = decimal.Parse(dto315.CdYoyaku.ToString());
+                    TVWL313TDTO dto313 = this.DbContext.TVWL313T.SelectYoyaku(cdKaisya, cdVcl, cdYoyaku);
+
+                    // 洗車計画に対して既に来店通知が紐づいている
+                    if (dto315.CdRtt != null)
+                    {
+                        if (dto313.cdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
+                        {
+                            // 洗車実績を更新
+                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo,
+                                cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                            if (cnt == 0) Log.Error(errStr);
+                        }
+                        else 
+                        {
+                            cnt = 1;
+                        }
+                    }
+                    else 
+                    {
+                        // 作業実績番号の確定をする
+                        int noActual = 0;
+                        if (dto313.rCnt == 0)
+                        {
+                            // 洗車実績番号取得
+                            TVWL313TDTO dto = new TVWL313TDTO();
+                            noActual = this.DbContext.TVWL313T.GetMaxActual(cdKaisya, cdVcl);
+                            dto.cdKaisya = cdKaisya;
+                            dto.cdVcl = cdVcl;
+                            dto.noActual = noActual;
+                            dto.cdTenpo = cdTenpo;
+                            dto.cdYoyaku = dto315.CdYoyaku;
+                            dto.rttId = dto315.CdRtt;
+                            dto.ddWashPlan = dto315.DdWashPlan;
+                            dto.noWash = dto315.NoWash;
+                            dto.cdWorkStatus = cdStatus;
+                            switch (cdStatus)
+                            {
+                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:     /* 整備待ち */
+                                    dto.cdMainteStatus = cdStatusDB;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:       /* 整備開始 */ 
+                                    dto.cdMainteStatus = cdStatusDB;
+                                    dto.dtMainteStart = DateTime.Now;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE: /* 整備完了 */
+                                    dto.cdMainteStatus = cdStatusDB;
+                                    dto.dtMainteEnd = DateTime.Now;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:            /* 洗車待ち */
+                                    dto.cdWashStatus = cdStatusDB;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WASH_IN:              /* 洗車開始 */
+                                    dto.cdWashStatus = cdStatusDB;
+                                    dto.dtWashStart = DateTime.Now;
+                                    dto.cdWashSyain = cdSyain;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:        /* 洗車完了 */
+                                    dto.cdWashStatus = cdStatusDB;
+                                    dto.dtWashEnd = DateTime.Now;
+                                    dto.cdWashSyain = cdSyain;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:            /* 拭上待ち */
+                                    dto.cdWipeStatus = cdStatusDB;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WIPE_IN:　　　　　　  /* 拭上開始 */
+                                    dto.dtWipeStart = DateTime.Now;
+                                    dto.cdWipeStatus = cdStatusDB;
+                                    dto.cdWipeSyain = cdSyain;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:　　　　/* 拭上完了 */
+                                    dto.dtWipeEnd = DateTime.Now;
+                                    dto.cdWipeStatus = cdStatusDB;
+                                    dto.cdWipeSyain = cdSyain;
+                                    break;
+                            }
+                            cnt = this.DbContext.TVWL313T.Insert(dto);
+                            if (cnt == 0) Log.Error(errStr);
+                        }
+                        else
+                        {
+                            // 洗車実績番号取得
+                            noActual = (int)dto313.noActual;
+                            // 洗車実績を更新
+                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                            if (cnt == 0) Log.Error(errStr);
+                        }
+
+                        // 洗車の開始時のみDBの整理をする
+                        if (cdStatus == L3Constant.DB.CD_STTSWORK.WASH_IN)
+                        { 
+                            // 車両ステータスを設定
+                            TVWL306T_DTO dto306 = this.DbContext.TVWL306T.Select(cdKaisya, cdVcl);
+                            if (dto306.rCnt > 0)
+                            {
+                                // 来店通知IDを変更する
+                                cnt = this.DbContext.TVWL306T.UpDateRtt(cdKaisya, cdVcl, null);
+                                // 作業実績番号を変更する
+                                cnt = this.DbContext.TVWL306T.UpDateNoActual(cdKaisya, cdVcl, noActual);
+                                if (cnt == 0) Log.Error(errStr);
+                                // 洗車計画を変更する
+                                cnt = this.DbContext.TVWL306T.UpDateWashPlan(cdKaisya, cdVcl, dto315.DdWashPlan, dto315.NoWash, true);
+                                if (cnt == 0) Log.Error(errStr);
+                            }
+                            else
+                            {
+                                // 車両ステータスを新規に登録する
+                                TVWL306T_DTO dtoSet306 = new TVWL306T_DTO();
+                                dtoSet306.cdKaisya = cdKaisya;
+                                dtoSet306.cdTenpo = cdTenpo;
+                                dtoSet306.cdVcl = cdVcl;
+                                dtoSet306.noActual = noActual;
+                                dtoSet306.kbKaisoStatus = L3Constant.DB.KB_KAISOST.NONE;
+                                dtoSet306.kbSMBLink = L3Constant.DB.KB_SMBLINK.NONE;
+                                dtoSet306.ddWashPlan = dto315.DdWashPlan;
+                                dtoSet306.noWash = dto315.NoWash;
+                                dtoSet306.kbVehicleKey = L3Constant.DB.KB_VEKEY.NONE;
+                                cnt = this.DbContext.TVWL306T.Insert(dtoSet306);
+                                if (cnt == 0) Log.Error(errStr);
+                            }
+                        }
+                    }
+                    break;
+
+                case (int)cnvWashPlanErr.rtt:   /* 来店通知ID   */
+
+                    // 洗車計画情報を取得
+                    dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rtt);
+
+                    // 洗車実績を登録
+                    cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                    if (cnt == 0) Log.Error(errStr);
+                    break;
+                default:
+                    Log.Error(errStr);
+                    return 0;
+            }
+
+            return cnt;
+        }
+
+        /// <summary>
+        /// 作業開始予定時間取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="ddWashPlan">洗車計画日</param>
+        /// <param name="dtWorkComp">作業終了予定時間</param>
+        /// <returns></returns>
+        public WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(ddWashPlan))
+                throw new ArgumentException("Argument Err (ddWashPlan)");
+
+
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, ddWashPlan:{2}, dtWorkComp:{3}", cdKaisya, cdTenpo, ddWashPlan, dtWorkComp));
+
+            //タイムスケジュールを作成
+            List<TimeTable> timeSchedule = CreateTimeSchedule(cdKaisya, cdTenpo, ddWashPlan);
+
+            //洗車情報に終了予定時間を格納
+            WashInfoDTO washInfo = new WashInfoDTO()
+                        {
+                            DtWorkComp = dtWorkComp
+
+                        };
+
+            //作業開始時間の取得
+            washInfo = SetWorkStartTime(timeSchedule, washInfo);
+
+            //戻り値
+            WorkTimeInfo ret = new WorkTimeInfo();
+
+            //戻り値に格納
+            ret.Result = (int)WorkTimeErr.OK;                                                   //取得結果
+            ret.washStartTime = washInfo.DtWorkStart;                                           //洗車開始時間
+            ret.wipeStartTime = GetWipeStartTime(washInfo.DtWorkStart, washInfo.DtWorkComp);    //拭上開始時間
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 拭上開始時間取得
+        /// </summary>
+        /// <param name="startTime">作業開始時間</param>
+        /// <param name="compTime">作業完了時間</param>
+        /// <returns></returns>
+        private DateTime GetWipeStartTime(DateTime startTime, DateTime compTime)
+        {
+            //戻り値
+            DateTime ret = new DateTime();
+
+            //作業開始時間と作業完了時間
+            TimeSpan ts = compTime - startTime;
+
+            //中間時間を算出
+            ret = startTime + new TimeSpan(ts.Ticks / 2);
+
+            return DateTime.Parse(ret.ToString("yyyy-MM-dd HH:mm:00"));
+        }
+
+        #endregion
+
+        #region 共通処理
+        /// <summary>
+        /// log出力用にデータを変換する
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private string GetLogString(object val)
+        {
+            return val != null ? val.ToString() : "null";
+        }
+
+        /// <summary>
+        /// log出力用のファイル名取得
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private string GetLogFileName(WashListType val)
+        {
+            return DbContext.ProgramId;
+        }
+
+        /// <summary>
+        /// log出力用のファイル名取得
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private bool TryParseDecimal(string str, int len)
+        {
+            bool ret = false;
+            if (str == null)
+                return ret;
+            if (str.Length != len)
+                return ret;
+            decimal dstr = 0;
+            if (decimal.TryParse(str, out dstr) == false)
+                return ret;
+
+            ret = true;
+            return ret;
+        }
+
+        /// <summary>
+        /// 洗車計画をdecimalにコンバート
+        /// </summary>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        private decimal ecodeWashPlan(ConvertWashPlan data)
+        {
+            decimal ret = 0;
+
+            // データ桁数チェック
+            if (!TryParseDecimal(data.plan, 8))
+            {
+                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
+                return 0;
+            }
+
+            // 洗車計画をdecimal化
+            ret = decimal.Parse(data.plan + data.no.ToString().PadLeft(4, '0'));
+            if (ret.ToString().Length != 12) 
+            {
+                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
+                return 0;
+            };
+
+            return -ret;
+        }
+        /// <summary>
+        /// 洗車計画をdecimalにデコード
+        /// </summary>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        private ConvertWashPlan dcodeWashPlan(decimal cnvRtt)
+        {
+            ConvertWashPlan ret = new ConvertWashPlan()
+            {
+                result = (int)cnvWashPlanErr.Err
+            };
+
+            // targetErr
+            if (cnvRtt >= 0)
+            {
+                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                ret.result = (int)cnvWashPlanErr.rtt;
+                return ret;
+            }
+            
+            string linkWashPlan = (cnvRtt * -1).ToString();
+            if (linkWashPlan.Length != 12) 
+            {
+                Log.Error(string.Format("Wash Plan Decode Length Err : rtt:{0}", cnvRtt));
+                ret.result = (int)cnvWashPlanErr.Length;
+                return ret;
+            }
+
+            ret.plan = linkWashPlan.Substring(0, 8);
+            ret.no = int.Parse(linkWashPlan.Substring(8, 4));
+            DateTime dt = new DateTime();
+            if (DateTime.TryParse(ret.plan.Substring(0, 4) + "/" + ret.plan.Substring(4, 2) + "/" + ret.plan.Substring(6, 2), out dt) == false)
+            {
+                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                ret.result = (int)cnvWashPlanErr.NotPlan;
+                return ret;
+            }
+
+            ret.result = (int)cnvWashPlanErr.OK;
+            return ret;
+        }
+        #endregion
+
+        #region ログ出力
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private StringBuilder crtStartLog(string targetDate, WashListType mode, List<WashInfoDTO> targetList)
+        {
+            StringBuilder ret = new StringBuilder();
+
+            ret.AppendLine(string.Format("CreateWashPlan: targetDate=\"{0}\", mode=\"{1}\"", targetDate, mode));
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("[targetList]"));
+            for (int i = 0; i < targetList.Count; i++)
+                ret.AppendLine(getWashInfoLog(targetList[i]));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private StringBuilder crtEndLog(WashWaitList targetList)
+        {
+            StringBuilder ret = new StringBuilder();
+
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("[timeSchedule]"));
+            for (int i = 0; i < targetList.TimeTable.Count; i++)
+            {
+                ret.AppendLine(string.Format("  WashPlan:{0}, hour:{1}, OneHourSpec:{2}, SpecTime:{3} "
+                                            , targetList.TimeTable[i].Param.DdWashplan
+                                            , targetList.TimeTable[i].Param.TmWashHour.ToString("00")
+                                            , targetList.TimeTable[i].Param.NoHourSpec
+                                            , targetList.TimeTable[i].Param.SpecTime));
+
+                for (int j = 0; j < targetList.TimeTable[i].Schedule.Count; j++)
+                {
+                    TimeSchedule tWork = targetList.TimeTable[i].Schedule[j];
+                    ret.AppendLine(string.Format("    No:" + (j + 1).ToString("00") + " st:{0}  ed:{1}", tWork.StartTime.ToString("HH:mm:ss"), tWork.EndTime.ToString("HH:mm:ss")));
+
+                    for (int k = 0; k < tWork.Data.Count; k++)
+                        ret.AppendLine(getWashInfoLog(tWork.Data[k]));
+                }
+            }
+
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("[resultList]"));
+            for (int i = 0; i < targetList.Data.Count; i++)
+                ret.AppendLine(getWashInfoLog(targetList.Data[i]));
+
+            return ret;
+        }
+
+        private string getWashInfoLog(WashInfoDTO work)
+        {
+            return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, link:{7}, start:{8}, end:{9}"
+                                     , work.CdRtt, work.CdVcl, work.CdYoyaku
+                                     , work.DdWashplan, work.NoWash
+                                     , work.KbScSupport
+                                     , work.KbReserv
+                                     , work.KbLink
+                                     , work.DtWorkStart, work.DtWorkComp);
+        }
+
+        /// <summary>
+        /// 洗車計画のエビデンス出力
+        /// </summary>
+        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
+        {
+            // 出力フォルダ
+            string cfg = ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"];
+
+            // web.configが定義されてないと出力しない
+            if (cfg == null || cfg.Equals(""))
+                return;
+
+            string folderPath = Path.Combine(cfg, DateTime.Now.ToString("yyyyMMdd"), appId);
+
+            // フォルダがない場合は作成する
+            if (!Directory.Exists(folderPath))
+                Directory.CreateDirectory(@folderPath);
+
+
+
+
+            // ファイル名
+            string fileName = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd_HH00") + "_WashPlan.txt");
+            try
+            {
+                // ファイルに書き込む
+                using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                {
+                    evidence.WriteLine(string.Format("----{0} {1}---------"
+                                       , "WashPlan Log Output Start", DateTime.Now.ToString("HH:mm:ss")));
+                    evidence.WriteLine(content);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(string.Format("wash plan. evidence output err : appid:{0}, message:{1}", appId, ex.Message));
+            }
+        }
+
+#if DEBUG
+        // デバッグ用情報出力
+        private static string ToDebugStr(TimeSchedule s)
+        {
+            var b = string.Format("|{0}|{1}|", s.StartTime.ToString("HH:mm:ss"), s.EndTime.ToString("HH:mm:ss"));
+            if (s.Used)
+            {
+                var f = s.Data.First();
+                b += string.Format("洗車No.{0} {1}引渡予定 {2}|", f.NoWash.ToString("00"), f.DtWorkComp.ToString("HH:mm:ss"), f.KbReserv == "02" ? "予約" : "無料");
+            }
+            else
+            {
+                b += "空き            |";
+            }
+            return (b += s.IsInTime(DateTime.Now) ? "<現在時間>" : "");
+        }
+#endif
+        #endregion
+    }
+}

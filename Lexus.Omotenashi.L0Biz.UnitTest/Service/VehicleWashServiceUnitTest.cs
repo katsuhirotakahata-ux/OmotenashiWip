@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 2,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 1,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 1,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 2,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
@@ -114,7 +114,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 1,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 2,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 3,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 11, 15, 0),
@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 NoWash = 4,
                 CdRtt = 0,
-                CcVcl = 0,
+                CdVcl = 0,
                 CdYoyaku = 0,
                 DdWashplan = targetDate,
                 DtWorkComp = new DateTime(2017, 4, 1, 15, 7, 30),
@@ -478,7 +478,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             var dto = new WashInfoDTO()
                 {
                     CdRtt = 1,
-                    CcVcl = 1,
+                    CdVcl = 1,
                     CdYoyaku = 1,
                     CstmrInfo = new WashCustomerInfo(),
                     DdWashplan = targetDate,

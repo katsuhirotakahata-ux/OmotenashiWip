@@ -1815,7 +1815,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var work = new WashInfoDTO();
                     work.DdWashplan = row["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(row["NO_WASH"].ToString());
-                    work.CcVcl = decimal.Parse(row["CD_VCL"].ToString());
+                    work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
                     if (row["CD_YOYAKU"] != DBNull.Value)
                     {
                         work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
@@ -1837,7 +1837,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         work.setExpressTime = (DateTime)row["FG_EXPRESS"];
                     }
                     var wCstmr = new WashCustomerInfo();
-                    wCstmr.CdVcl = work.CcVcl;
+                    wCstmr.CdVcl = work.CdVcl;
                     wCstmr.CdRtt = work.CdRtt;
                     wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
                     wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
@@ -2124,7 +2124,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var work = new WashInfoDTO();
                     work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    work.CdVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
                     if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
                     {
                         work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
@@ -2146,7 +2146,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.setExpressTime = (DateTime)dt.Rows[i]["FG_EXPRESS"];
                     }
-                    wCstmr.CdVcl = work.CcVcl;
+                    wCstmr.CdVcl = work.CdVcl;
                     if (work.CdRtt != null)
                     {
                         wCstmr.CdRtt = (decimal)work.CdRtt;
@@ -2474,7 +2474,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var work = new WashInfoDTO();
                     work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    work.CdVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
                     if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
                     {
                         work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
