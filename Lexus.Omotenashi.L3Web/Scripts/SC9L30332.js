@@ -50,7 +50,7 @@ var L30332Const;
 
         //FLOOR8_HEIGHT_2: '498px',              // 画面右端の表示域（高さ）の指定
 
-        CHIP_SIZE: 80,
+        CHIP_SIZE: 92,
 
         DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
     },
@@ -1397,10 +1397,25 @@ var L30332Const;
                     // 対象チップを点灯させる
                     L30332.setSearch(L30336Model.SearchCustomerInfo.rttId,
                                      L30336Model.SearchCustomerInfo.chipNo);
+
+                    // チップ位置までスクロール
+                    $(L30332.GetChipElementChip(L30336Model.SearchCustomerInfo.rttId,
+                                                L30336Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
+
+                    // チップエリア
+                    var tfloor = L30332.GetTFloorChipId(data.floorCd);
+                    $('.floor-wrap').scrollLeft();
+
+                    var width = tfloor.css('width');
+                    tfloor.css('width', parseInt(tfloor.css('width').replace("px")) + 2);
+                    var width2 = tfloor.css('width');
+                    tfloor.css('width', width);
+
                     cnt ++;
                 }
             });
         },
+
     };
 
     /**
