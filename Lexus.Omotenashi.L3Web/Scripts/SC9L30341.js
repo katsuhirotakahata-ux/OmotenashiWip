@@ -360,6 +360,9 @@ var app = {
 
                     updateTag.html(response);
 
+                    //表示対象0件時、メッセージを表示
+                    $(".dispNoBodyRow").removeClass("dispNone");
+
                     //正常終了
                     dfd.resolve(response);
                 }
@@ -402,7 +405,7 @@ var app = {
                 $(".noteInput").blur(L30341Biz.InputNote);
 
                 // 外出客リストクリック時
-                $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
+                $('#resultTblDetail tbody tr.customerRow').on("click", L30341Biz.onclickList);
 
                 //検索対象外選択データ除外
                 L30341Biz.filterSelectRows();

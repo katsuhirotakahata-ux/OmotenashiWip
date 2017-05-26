@@ -348,9 +348,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(-1);
             }
 
-            return PartialView("_SC9L30342", searchModel);
+            // 検索結果によっては戻り値を変える
+            switch (searchModel.searchCustomers.Count) 
+            {
+                case 0:
+                    return Json(0);
+                case 1:
+                    return Json(searchModel.searchCustomers[0]);
+                default:
+                    return PartialView("_SC9L30342", searchModel);
+            }
         }
         #endregion
 
