@@ -397,7 +397,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                   @"<DeviceInfo>
                         <OutputFormat>EMF</OutputFormat>
                         <PageWidth>53mm</PageWidth>
-                        <PageHeight>29mm</PageHeight>
+                        <PageHeight>40mm</PageHeight>
                         <MarginTop>0mm</MarginTop>
                         <MarginLeft>2.5mm</MarginLeft>
                         <MarginRight>2.5mm</MarginRight>

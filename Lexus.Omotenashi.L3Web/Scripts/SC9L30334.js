@@ -199,6 +199,9 @@ var app = {
 
                     updateTag.html(response);
 
+                    //表示対象0件時、メッセージを表示
+                    $(".dispNoBodyRow").removeClass("dispNone");
+
                     //正常終了
                     dfd.resolve(response);
                 }
@@ -216,7 +219,7 @@ var app = {
                 }
 
                 //リスト押下時
-                $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
+                $('#resultTblDetail tbody tr.customerRow').on("click", L30334Biz.onclickList);
 
                 //並び替え押下時
                 $(".sortBtn").on("click", L30334Biz.onclickSort);

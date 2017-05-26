@@ -1205,6 +1205,10 @@ function ReloadFaceArea(isDispLoading) {
         SC9L20115.ACTIONS.RELOAD_FACE_AREA,
         postParam
     ).done(function (data) {
+
+        // 顔選択情報を解除する
+        InitSelectChips();
+
         $("#FaceListArea").html(data);
     }).fail(function (data) {
     }).always(function (data) {
