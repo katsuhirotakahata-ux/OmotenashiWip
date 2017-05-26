@@ -902,37 +902,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }).ToList();
 
             List<WashWaitVehicleInfo> retList = null;
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CdVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,      // 洗車名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress,
-                dispStartTime = row.DtWorkStartDisp,
-                dispEndTime = row.DtWorkCompDisp
-            }).ToList();
+            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -979,35 +949,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 出力
             var retList = new List<WashWaitVehicleInfo>();
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CdVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 目的名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 入出庫区分名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress
-            }).ToList();
+            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
