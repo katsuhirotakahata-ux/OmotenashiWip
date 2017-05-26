@@ -85,7 +85,10 @@ var L30333Const
                     $('.L30337-chip-wrap').remove()
                     var p = L30333.loadAllVisitor()
                     p.done(function () {
-                        L30333.highlightChip()
+                        if (L30333Model.SearchCustomerInfo.rttId !== "" &&
+                            L30333Model.SearchCustomerInfo.chipNo !== "") {
+                            L30333.highlightChip()
+                        }
                         L3Common.LoadComplete()
                     })
                 }, L30333Model.Setting.AutoRefreshInterval * 60 * 1000);
