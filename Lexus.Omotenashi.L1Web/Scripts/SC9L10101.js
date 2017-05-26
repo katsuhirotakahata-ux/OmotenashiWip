@@ -48,88 +48,138 @@ SC9L10101.searchFlag = 1;
  */
 SC9L10101.displayMode = 1;
 
-/**
- * エラートラップを行いつつ引数で指定されたアクションを実行します
- * @param {function} action - 実行したいアクション
- * @param {function} error - 例外発生時に行う処理
- * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
- */
-SC9L10101.tryAction = SC9L10101.tryAction || function (action, error, complete) {
-
-  try {
-
-    if (action) {
-
-      action();
-    }
-
-  } catch (e) {
-
-    console.log("tryAction Error: " + e.message);
-
-    if (error) {
-
-      error(e);
-    }
-
-  } finally {
-
-    if (complete) {
-
-      complete();
-    }
-  }
-}
-
 
 /**
- * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
- * @param {object} params - Ajaxのパラメータ
- * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+ * エラートラップ用の関数を定義する
+ * @param {object} ns - 名前空間(namespace)
  */
-SC9L10101.tryAjax = SC9L10101.tryAjax || function (params, finallyAction) {
+(function (ns) {
+  /**
+   * エラートラップを行いつつ引数で指定されたアクションを実行します
+   * @param {function} action - 実行したいアクション
+   * @param {function} error - 例外発生時に行う処理
+   * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.tryAction = ns.tryAction || function (action, error, complete) {
 
-  var innerSuccess = params.success;
-  var innerError = params.error;
-  var innerComplete = params.complete;
+    try {
 
-  if (params.success) {
+      if (action) {
 
-    params.success = function () {
-
-      var args = arguments;
-
-      SC9L10101.tryAction(function () { innerSuccess.apply(SC9L10101, args); });
-    };
-  }
-
-  if (params.error) {
-
-    params.error = function () {
-
-      var args = arguments;
-
-      SC9L10101.tryAction(function () { innerError.apply(SC9L10101, args); });
-    };
-  }
-
-  params.complete = function () {
-
-    var args = arguments;
-
-    SC9L10101.tryAction(function () {
-
-      if (innerComplete) {
-
-        innerComplete.apply(SC9L10101, args);
+        action();
       }
 
-    }, null, finallyAction);
-  }
+    } catch (e) {
 
-  return $.ajax(params);
-};
+      console.log("tryAction Error: " + e.message, e);
 
+      if (error) {
+
+        error(e);
+      }
+
+    } finally {
+
+      if (complete) {
+
+        complete();
+      }
+    }
+  };
+
+  /**
+   * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+   * @param {function} action - 実行したいアクション
+   * @param {function} error - 例外発生時に行う処理
+   * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+    return function () {
+
+      var args = arguments;
+
+      ns.tryAction(function () { action.apply(this, args) }, error, complete)
+    };
+  };
+
+  /**
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+   * @param {object} params - Ajaxのパラメータ
+   * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+
+    var innerSuccess = params.success;
+    var innerError = params.error;
+    var innerComplete = params.complete;
+
+    if (params.success) {
+
+      params.success = function () {
+
+        var args = arguments;
+
+        ns.tryAction(function () { innerSuccess.apply(this, args); });
+      };
+    }
+
+    if (params.error) {
+
+      params.error = function () {
+
+        var args = arguments;
+
+        ns.tryAction(function () { innerError.apply(this, args); });
+      };
+    }
+
+    params.complete = function () {
+
+      var args = arguments;
+
+      ns.tryAction(function () {
+
+        if (innerComplete) {
+
+          innerComplete.apply(this, args);
+        }
+
+      }, null, finallyAction);
+    };
+
+    return $.ajax(params);
+  };
+
+  /** 
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+   * @param {string} url - POST先URL 
+   * @param {object} data - 送信データ 
+   * @param {function} resultAction - サーバーからの応答に対する処理関数 
+   * @param {string} dataType - サーバー応答のデータ種別 
+   * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+   */
+  ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+    var innerAction = resultAction;
+
+    if (resultAction) {
+
+      resultAction = function () {
+
+        var args = arguments;
+
+        ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+      };
+
+    } else {
+
+      resultAction = finallyAction;
+    }
+
+    return $.post(url, data, resultAction, dataType);
+  };
+})(SC9L10101);
 
 
 SC9L10101.load = function (date) {
@@ -800,21 +850,28 @@ $(function() {
   // 顧客車両検索画面を開きます。
   $(document).on('click', '#newButton', function() {
 
-    $('#divLoadingIcon').show();
-    SC9L00225.Show(
-      '',
-      function(){
-        $('#divLoadingIcon').hide();
-        $('#overlay').show();
-      },
-        function(cstId, vclId) {
-          $('#overlay').hide();
-          // 予約登録画面を呼び出します
-          SC9L10101.openEditDialog(cstId, vclId);
+    var action = function () {
+
+      $('#divLoadingIcon').show();
+      SC9L00225.Show(
+        '',
+        function () {
+          $('#divLoadingIcon').hide();
+          $('#overlay').show();
         },
-        function() {
-          $('#overlay').hide();
-        });
+          function (cstId, vclId) {
+            $('#overlay').hide();
+            // 予約登録画面を呼び出します
+            SC9L10101.openEditDialog(cstId, vclId);
+          },
+          function () {
+            $('#overlay').hide();
+          });
+    };
+
+    var error = function () { $('#divLoadingIcon').hide(); };
+
+    SC9L00225.tryAction(action, error);
   });
 
   // 左ボタン
@@ -949,17 +1006,30 @@ SC9L10101.openGraphDialog = function() {
   if ($('#divLoadingIcon').is(':visible')) {
     return;
   }
-  $('#divLoadingIcon').show();
-  var frame = $('<iframe ' +
-    'id="' + SC9L10101.graphDialogId + '" ' +
-    'class="graph-dialog-popup" ' +
-    'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
-    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
-  $('body').append(frame);
-  frame.load(function() {
+
+  var hideLoading = function () {
+
     $('#divLoadingIcon').hide();
-    $(this).show();
-  });
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    var frame = $('<iframe ' +
+      'id="' + SC9L10101.graphDialogId + '" ' +
+      'class="graph-dialog-popup" ' +
+      'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
+      'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    $('body').append(frame);
+    frame.load(function () {
+      hideLoading();
+      $(this).show();
+    });
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction(action, error);
 };
 
 /**
@@ -989,20 +1059,32 @@ SC9L10101.openDetailsDialog = function(parameter) {
   }
   var params = parameter.split(',');
 
-  $('#divLoadingIcon').show();
-  SC9L00227.show(
-    params[0],
-    params[1],
-    params[2],
-    params[3],
-    function() {
-      // 画面読込完了
-      $('#divLoadingIcon').hide();
-    },
-    function() {
-      // 画面更新
-      SC9L10101.load($('#SC9L10101-datepicker').val());
-    });
+  var hideLoading = function () {
+
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L00227.show(
+      params[0],
+      params[1],
+      params[2],
+      params[3],
+      function () {
+        // 画面読込完了
+        hideLoading();
+      },
+      function () {
+        // 画面更新
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      });
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction(action, error);
 };
 
 /**
@@ -1015,23 +1097,35 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
     return;
   }
 
-  $('#divLoadingIcon').show();
-  SC9L00228.showResave(
-    cstId,
-    vclId,
-    0,
-    0,
-    0,
-    function() {
-      // 画面読込完了
-      $('#divLoadingIcon').hide();
-    },
-    function() {
-      // 画面更新
-      SC9L10101.load($('#SC9L10101-datepicker').val());
-    },
-    function() {
-    });
+  var hideLoading = function () {
+
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L00228.showResave(
+      cstId,
+      vclId,
+      0,
+      0,
+      0,
+      function () {
+        // 画面読込完了
+        $('#divLoadingIcon').hide();
+      },
+      function () {
+        // 画面更新
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      },
+      function () {
+      });
+  };
+
+  var error = hideLoading();
+
+  SC9L10101.tryAction(action, error);
 };
 
 /**
@@ -1109,37 +1203,46 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
  * 来店処理を行います。
  * @param {string} yoyakuCd - 予約ID
  */
-SC9L10101.raiten = function(yoyakuCd) {
-  $('#divLoadingIcon').show();
-  $.ajax({
-    type: 'POST',
-    url: SC9L10101.controllerPath + '/Raiten',
-    data: {
-      'yoyakuCd': yoyakuCd
-    },
-    success: function(data) {
-      if (data.ResultCode == "0") {
-        // 画面の再読み込みを行う
-        $('#divLoadingIcon').hide();
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+SC9L10101.raiten = function (yoyakuCd) {
+
+  var hideLoading = function () {
+
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L10101.tryAjax({
+      type: 'POST',
+      url: SC9L10101.controllerPath + '/Raiten',
+      data: {
+        'yoyakuCd': yoyakuCd
+      },
+      success: function (data) {
+        if (data.ResultCode == "0") {
+          // 画面の再読み込みを行う
+          SC9L10101.load($('#SC9L10101-datepicker').val());
+        }
+        else if (data.ResultCode == "7000") {
+          alert(data.Message);
+          SC9L10101.load($('#SC9L10101-datepicker').val());
+        }
+        else {
+          console.error(data.Message);
+          alert('来店処理に失敗: ' + data.Message);
+        }
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        alert('来店処理に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
       }
-      else if (data.ResultCode == "7000") {
-        alert(data.Message);
-        $('#divLoadingIcon').hide();
-        SC9L10101.load($('#SC9L10101-datepicker').val());
-      }
-      else {
-        console.error(data.Message);
-        alert('来店処理に失敗: ' + data.Message);
-        $('#divLoadingIcon').hide();
-      }
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      alert('来店処理に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-      $('#divLoadingIcon').hide();
-    }
-  });
+    }, null, hideLoading);
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction(action, error);
 };
 
 /**
