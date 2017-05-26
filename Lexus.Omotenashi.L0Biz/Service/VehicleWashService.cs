@@ -182,6 +182,58 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
+        #region 洗車計画情報取得
+
+        /// <summary>
+        /// 洗車計画情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<WashPlanInfo> GetWashPlanInfo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId) 
+        {
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (cdYoyaku == null && rttId == null)
+                throw new ArgumentException(string.Format("Argument Err (cdYoyaku:{0}, rttId:{1})",
+                                                             cdYoyaku == null ? "null" : cdYoyaku.ToString(),
+                                                             rttId == null ? "null" : rttId.ToString()));
+
+            // 洗車計画情報を取得する
+            List<TVWL315T_DTO> list = this.DbContext.VehicleWash.GetVehicleWashPlanRttOrYoyaku(cdKaisya, cdTenpo, rttId, cdYoyaku);
+            List<WashPlanInfo> ret = new List<WashPlanInfo>();
+            foreach (TVWL315T_DTO obj in list) 
+            {
+                WashPlanInfo work = new WashPlanInfo();
+                work.cdKaisya = obj.CdKaisya;
+                work.cdTenpo  =obj.CdTenpo; 
+                work.ddWashPlan = obj.DdWashPlan;
+                work.noWash = obj.NoWash;
+                work.cdVcl = obj.CdVcl;
+                work.cdYoyaku = obj.CdYoyaku;
+                work.rttId = obj.CdRtt;
+                work.kbReserv = obj.KbReserv;
+                work.kbLink = obj.KbLink;
+                work.kbScSupport = obj.KbScSupport;
+                work.dtExpress = obj.dtSetExpr;
+                work.dtWorkComp = obj.DtWorkComp;
+                ret.Add(work);
+            }                             
+                                          
+            return ret;                   
+        }
+
+        #endregion
+
+
         #region  待ち時間取得
         /// <summary>
         /// 洗車待ち時間取得
