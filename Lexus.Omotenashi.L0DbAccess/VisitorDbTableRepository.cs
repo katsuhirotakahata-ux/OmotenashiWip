@@ -212,6 +212,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return rDto;
             }
         }
+
         #endregion
 
         #region INSERT
@@ -561,6 +562,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店通知IDから取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public TVWL313TDTO SelectJisseki(string cdKaisya, decimal cdVcl)
+        {
+            TVWL313TDTO dto = new TVWL313TDTO();
+            dto.cdKaisya = cdKaisya;
+            dto.cdVcl = cdVcl;
+            return this.SelectJisseki(dto);
+        }
+
+        /// <summary>
         /// 洗車実績取得を取得する
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -666,6 +682,48 @@ namespace Lexus.Omotenashi.L0DbAccess
                     return 1;
             }
 
+        }
+
+        /// <summary>
+        /// 洗車実績取得を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        private TVWL313TDTO SelectJisseki(TVWL313TDTO aDto)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+
+                sb.AppendLine(" SELECT L313T.DD_WASHPLAN,                ");
+                sb.AppendLine("        L313T.CD_RTT,                     ");
+                sb.AppendLine("        L313T.NO_WASH,                    ");
+                sb.AppendLine("        L313T.NO_WORKACT                  ");
+                sb.AppendLine("   FROM TVWL313T L313T                    ");
+                sb.AppendLine("  INNER JOIN TVWL101T L101T               ");
+                sb.AppendLine("     ON L313T.CD_YOYAKU = L101T.CD_YOYAKU ");
+                sb.AppendLine("    AND L313T.CD_KAISYA = L101T.CD_KAISYA ");
+                sb.AppendLine("    AND L313T.CD_TENPO = L101T.CD_TENPO   ");
+                sb.AppendLine("  WHERE L101T.CD_VCL = '7'                ");
+                sb.AppendLine("    AND L101T.DT_YOYAKU   = '20170526'    ");
+                sb.AppendLine("    AND L313T.DT_WASHPLAN = '20170526'    ");
+                sb.AppendLine("                                          ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", aDto.cdKaisya);
+                cmd.Add(":CD_VCL", aDto.cdVcl);
+                Fill(dt, cmd);
+
+                TVWL313TDTO rDto = new TVWL313TDTO();
+                rDto.rCnt = dt.Rows.Count;
+                CommonUtil.SetDTOValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
         }
         #endregion
 
