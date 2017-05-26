@@ -222,12 +222,12 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
 
           var TapRN = null;
 
+          // タップしたの位置取得
+          var tapPoint = sX - rDt.offset().left - sL;
+
           // タップした位置に編集中のデータがあれば取得
           if (TapN >= 0 && TapN < facilityList.length) {
             var targetId = facilityList[TapN].Id;
-            // タップしたの位置取得
-            var tapPoint = sX - rDt.offset().left - sL;
-
             // 予約の確認
             $(reservationList).each(function(index, element) {
               // IDが一致
@@ -247,7 +247,7 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
           }
 
           // ポップアップ初期化
-          OC9L00231.initFacilityPop(TapL.html(), TapN, TapRN, id, reservationDate, facilityList, reservationList, otherReservationList, loadFacilityReservationList, checkFacilityReservation);
+          OC9L00231.initFacilityPop(TapL.html(), TapN, TapRN, tapPoint, id, reservationDate, facilityList, reservationList, otherReservationList, loadFacilityReservationList, checkFacilityReservation);
         }
 
         //終了
@@ -324,9 +324,32 @@ OC9L00231.getTimePosition = function(hhmm) {
 };
 
 /**
+ * 指定した位置の日時を取得します。
+ * @param {number} position - スケジュール内での相対座標
+ * @param {object} date - 表示中の日付
+ * @return {object} 日時
+ */
+OC9L00231.getPositionTime = function(position, date) {
+  // 時間計算
+  if (position < 0) {
+    position = 0;
+  }
+  var time = position / 62;
+  var hours = Math.floor(time);
+  var minutes = Math.floor((time - hours) * 4) * 15;
+
+  // 日時を作成
+  var tapDate = new Date(date);
+  tapDate.setHours(hours);
+  tapDate.setMinutes(minutes);
+
+  return tapDate;
+};
+
+/**
  * ポップアップを初期化します。
  */
-OC9L00231.initFacilityPop = function(select, TapN, TapRN, id, reservationDate, facilityList, reservationList, otherReservationList, loadFacilityReservationList, checkFacilityReservation) {
+OC9L00231.initFacilityPop = function(select, TapN, TapRN, tapPoint, id, reservationDate, facilityList, reservationList, otherReservationList, loadFacilityReservationList, checkFacilityReservation) {
   // データのない位置なら表示させない
   if (TapN < 0 || TapN >= facilityList.length) {
     return;
@@ -339,8 +362,8 @@ OC9L00231.initFacilityPop = function(select, TapN, TapRN, id, reservationDate, f
   // 予約のない部分を選択
   if (TapRN == null) {
     // 時間セット
-    startTime = reservationDate;
-    endTime = reservationDate;
+    startTime = OC9L00231.getPositionTime(tapPoint, reservationDate);
+    endTime = startTime;
     // 削除ボタン非表示
     $('.pop-facility-delete').hide();
   } else {
