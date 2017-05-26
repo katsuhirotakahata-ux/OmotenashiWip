@@ -472,8 +472,48 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL227T Insert Error", ex);
+                throw new ApplicationException("TVWL021T Update Error", ex);
             }
         }
+
+        /// <summary>
+        /// ご用命リストの来店受付IDを更新します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtuke">来店受付ID</param>
+        public void UpdateCdRtuke(decimal cdYoyaku, decimal cdRtuke)
+        {
+            int ret = 0;
+
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL021T T21 ");
+                    sql.AppendLine("    SET T21.CD_RTUKE = :CD_RTUKE ");
+                    sql.AppendLine("      , T21.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T21.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T21.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T21.CD_YOYAKU = :CD_YOYAKU "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築;
+                    command.Add(":CD_YOYAKU", cdYoyaku);
+                    command.Add(":CD_RTUKE", cdRtuke);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL021T Update Error", ex);
+            }
+        }
+    }
     }
 }

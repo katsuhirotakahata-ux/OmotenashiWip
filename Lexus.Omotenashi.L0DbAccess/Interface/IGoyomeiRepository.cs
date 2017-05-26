@@ -14,5 +14,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void DeleteGoyomeiList(decimal cdGymelist);
         void MergeGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string kbGoyomei);
         void UpdateGoyomeiList(decimal cdGymelist, string yoyakuDt, string yoteiTm);
+        void UpdateCdRtuke(decimal cdYoyaku, decimal cdRtuke);
     }
 }
