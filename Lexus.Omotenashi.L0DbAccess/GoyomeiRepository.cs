@@ -515,5 +515,4 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
     }
-    }
 }
