@@ -1507,6 +1507,20 @@ $(function () {
                     L30333.displayPrivateRoomReserv();
 
                     L30336.load()
+
+                    // 検索状態のチップが移動した場合、検索状態を解除する
+                    if (L30333Model.Setting.Floor !== elm.para.moveNextTenpoFloor) {
+                        // 検索情報初期化
+                        L30333Biz.clearSearchInfo();
+
+                        // 検索結果情報初期化
+                        L30333Biz.ClearSearchCustomerInfo();
+
+                        // 検索キャンセル
+                        if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                            L30336Model.SearchClearCallBack();
+                        }
+                    }
                     break
                 case 4040:  // 作業状況通知
                     var i = 1;
