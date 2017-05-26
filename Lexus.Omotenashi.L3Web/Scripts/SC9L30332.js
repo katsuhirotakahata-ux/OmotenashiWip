@@ -184,11 +184,6 @@ var L30332Const;
         /* 外出エリア有フラグ */
         IsOutArea: "",
 
-        /* 検索結果パラメータ */
-        SearchResult: {
-            rtt: 0,
-            chipNo: 0
-    },
     },
 
     /**
@@ -1342,13 +1337,6 @@ var L30332Const;
             L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
                              L30336Model.SearchCustomerInfo.chipNo, false);
 
-            // 検索対象データクリア
-            L30332Model.SearchResult = {
-                rtt: 0,
-                chipNo: 0,
-                tFloor: "",
-            }
-
             // 検索キャンセル
             if (searchClear != false) {
                 L30336.setSearchClear();
@@ -1412,6 +1400,16 @@ var L30332Const;
                     cnt ++;
                 }
             });
+
+            if (cnt == 0) {
+                // データが0件の時
+                L3Common.ErrDailog("別フロアにいます");
+
+                // 検索状態解除
+                L30332.searchClear();
+                // 検索キャンセル
+                L30336.setSearchClear();
+            }
         },
 
     };
