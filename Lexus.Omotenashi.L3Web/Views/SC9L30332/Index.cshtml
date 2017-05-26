@@ -93,7 +93,6 @@
         L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'        
         L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
         L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
-
     </script>
 }
 
@@ -179,7 +178,7 @@
                 style="width:@sWidth;">
             <div class="TFloorAreaBody" style="width: @(iWidth)px;">
                 <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
-                <div class="floor-wrap" data-tFloor="@Model.tFloor[j].cdTFloor" style="width: @(iWidth)px;">
+                <div class="floor-wrap" style="width: @(iWidth)px;">
                     <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
                             data-tFloor ="@Model.tFloor[j].cdTFloor" 
                             class="TFloorChipArea"
