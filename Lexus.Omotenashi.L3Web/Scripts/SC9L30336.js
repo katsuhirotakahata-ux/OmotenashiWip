@@ -124,6 +124,11 @@ var L30336 = {
     /* 検索時ボタン押した時のコールバック */
     _changeSearchBtn: function (target) {
 
+        // 検索中は変更できない
+        if ($('#L30336_Search').data('mode') == 2) {
+            return;
+        }
+
         var tEnableCss = "L30336-search-target-btn-enable";
 
         $('#L30336_SearchHName').removeClass(tEnableCss);
