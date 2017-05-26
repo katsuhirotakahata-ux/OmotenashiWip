@@ -383,15 +383,21 @@ $(function () {
             cameraList: gkList
         };
 
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        };
+
+        var action = L2Common.createTryAction(function (data) {
+            $("#GateCameraSetting").html(data);
+            $("#GateCameraSetting").show();
+            isOperation = true;
+        }, null, hideLoading);
+
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_GATECAMERAINFO,
             postParam
-        ).done(function (data) {
-            $("#GateCameraSetting").html(data);
-            $("#GateCameraSetting").show();
-            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            isOperation = true;
-        });
+        ).done(action)
+        .fail(hideLoading);
     });
 
     // ゲートカメラ設定閉じるボタン押下
@@ -456,15 +462,21 @@ $(function () {
             cameraList: gkList
         };
 
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        };
+
+        var action = L2Common.createTryAction(function (data) {
+            $("#FaceCameraSetting").html(data);
+            $("#FaceCameraSetting").show();
+            isOperation = true;
+        }, null, hideLoading);
+
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_FACECAMERAINFO,
             postParam
-        ).done(function (data) {
-            $("#FaceCameraSetting").html(data);
-            $("#FaceCameraSetting").show();
-            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            isOperation = true;
-        });
+        ).done(action)
+         .fail(hideLoading);
     });
 
     // 顔カメラ設定閉じるボタン押下
@@ -533,12 +545,11 @@ $(function () {
 
         var targetChip = $(this).parents(".visitChip");
 
-        L2Common.executePost(
-            SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV,
-            {
-                cdRtt: $(targetChip).find("#RaitenTutiId").val()
-            }
-        ).done(function (data) {
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+        };
+
+        var action = L2Common.createTryAction(function (data) {
             var isDelete = true;
             if (data.Result == "TURE") {
                 myRet = confirm($("#MSG20115011").val());
@@ -557,10 +568,11 @@ $(function () {
                     KokyakuId: $(targetChip).find("#KokyakuId").val()
                 };
 
-                L2Common.executePost(
-                    SC9L20115.ACTIONS.DELETE_VISITCHIP,
-                    postParam
-                ).done(function (data) {
+                var hideLoading = function () {
+                    CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+                };
+
+                var action = L2Common.createTryAction(function (data) {
                     if (data.ResultCode != "0") {
                         // 異常終了時
                         ShowMessage(data.Message);
@@ -575,11 +587,24 @@ $(function () {
                     // 洗車待ち時間更新
                     ReloadCarWaitTime();
 
-                }).fail(function (data) {
+                }, hideLoading, null);
+
+                L2Common.executePost(
+                    SC9L20115.ACTIONS.DELETE_VISITCHIP,
+                    postParam
+                ).done(action).fail(function (data) {
                     ShowMessage(data.Message);
                 });
             }
-        });
+        }, hideLoading, null);
+
+        L2Common.executePost(
+            SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV,
+            {
+                cdRtt: $(targetChip).find("#RaitenTutiId").val()
+            }
+        ).done(action)
+         .fail(hideLoading);
     });
 
     // 非通知ボタン押下
@@ -640,10 +665,11 @@ $(function () {
             KokyakuId: $(targetChip).find("#KokyakuId").val()
         };
 
-        L2Common.executePost(
-            SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP,
-            postParam
-        ).done(function (data) {
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+        };
+
+        var action = L2Common.createTryAction(function (data) {
             if (data.ResultCode != "0") {
                 // 異常終了時
                 ShowMessage(data.Message);
@@ -652,7 +678,12 @@ $(function () {
             // 来店エリア更新
             ReloadDeleteList(SC9L20115.CONST.LOAD_TYPE_VISIT);
 
-        }).fail(function (data) {
+        }, hideLoading, null);
+
+        L2Common.executePost(
+            SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP,
+            postParam
+        ).done(action).fail(function (data) {
             ShowMessage(data.Message);
         });
     });
@@ -758,12 +789,11 @@ function DragVisitChip(raitenTutiId, cameraCode) {
         cdCamera: cameraCode
     };
 
-    L2Common.executePost(
-        SC9L20115.ACTIONS.DROP_VISIT_CHIP,
-        postParam
-    ).done(function (data) {
-
+    var hideLoading = function () {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
 
         var isRefresh = false;
         if (data.ResultCode == "0") {
@@ -791,7 +821,13 @@ function DragVisitChip(raitenTutiId, cameraCode) {
             // チップの選択状態解除
             InitSelectChips();
         }
-    });
+    }, null, hideLoading);
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.DROP_VISIT_CHIP,
+        postParam
+    ).done(action)
+     .fail(hideLoading);
 }
 
 // 顔写真ドラッグ処理(来店通知チップ)
@@ -858,10 +894,11 @@ function FaceDragDeleteBtn(kaoTutiId) {
         KaoTutiId: kaoTutiId
     };
 
-    L2Common.executePost(
-        SC9L20115.ACTIONS.FACECHIP_DELETE,
-        postParam
-    ).done(function (data) {
+    var hideLoading = function () {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
         if (data.ResultCode != "0") {
             // 異常終了時
             ShowMessage(data.Message);
@@ -871,8 +908,14 @@ function FaceDragDeleteBtn(kaoTutiId) {
         ReloadFaceArea(false);
 
         InitSelectChips();
-    }).fail(function (data) {
-    }).always(function (data) {
+    }, hideLoading, null);
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.FACECHIP_DELETE,
+        postParam
+    ).done(action)
+        .fail(hideLoading)
+        .always(function (data) {
     });
 }
 
@@ -891,10 +934,11 @@ function FaceDragNonNotifySettingBtn() {
         KaoTutiIdList: selectFaceChipList
     };
 
-    L2Common.executePost(
-        SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING,
-        postParam
-    ).done(function (data) {
+    var hideLoading = function () {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
 
         if (data.ResultCode != "0") {
             // 異常終了時
@@ -905,7 +949,13 @@ function FaceDragNonNotifySettingBtn() {
         ReloadFaceArea(false);
 
         InitSelectChips();
-    });
+    }, hideLoading, null);
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING,
+        postParam
+    ).done(action)
+         .fail(hideLoading);
 }
 
 // 詳細表示
@@ -988,11 +1038,11 @@ function ReceptionComplete(targetChip) {
         CameraCode: $(targetChip).find("#GCameraCode").val()
     };
 
-    // 受付完了処理
-    L2Common.executePost(
-        SC9L20115.ACTIONS.RECEPTION_COMPLETION,
-        postParam
-    ).done(function (data) {
+    var hideLoading = function () {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
         if (data.ResultCode != "0") {
             // 異常終了時
             ShowMessage(data.Message);
@@ -1003,7 +1053,14 @@ function ReceptionComplete(targetChip) {
 
         // アンドンエリア更新
         ReloadAndonArea();
-    });
+    },hideLoading, null);
+
+    // 受付完了処理
+    L2Common.executePost(
+        SC9L20115.ACTIONS.RECEPTION_COMPLETION,
+        postParam
+    ).done(action)
+         .fail(hideLoading);
 }
 
 // 顔グループリスト表示処理
@@ -1095,20 +1152,24 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound) {
         cameraList: gkList
     }
 
-    // 来店通知リスト取得
-    L2Common.executePost(
-        SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
-        param
-    ).done(function (data) {
+    var hideLoading = function () {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
         $("#VisitListArea").html(data);
         if (isSound) {
             execSound();
         }
-    }).fail(function () {
+    }, null, hideLoading);
 
-    }).always(function() {
-        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
-    });
+    // 来店通知リスト取得
+    L2Common.executePost(
+        SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
+        param
+    ).done(action).fail(function () {
+
+    }).always(hideLoading);
 }
 
 // 来店通知チップ非同期更新(削除チップ)
@@ -1122,20 +1183,23 @@ function ReloadDeleteList(loadType) {
         cameraList: gkList
     }
 
+    var hideLoading = function () {
+        CloseLoadingIcon(loadType);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
+        $("#DeleteList").html(data);
+        $("#DeleteListArea").show();
+        $('#SC9L20115-MainOverlay').show();
+    }, null, hideLoading);
+
     // 来店通知リスト取得
     L2Common.executePost(
         SC9L20115.ACTIONS.GET_DELETE_LIST,
         param
-    ).done(function (data) {
-        $("#DeleteList").html(data);
-        $("#DeleteListArea").show();
-        $('#SC9L20115-MainOverlay').show();
+    ).done(action).fail(function () {
 
-    }).fail(function () {
-
-    }).always(function () {
-        CloseLoadingIcon(loadType);
-    });
+    }).always(hideLoading);
 }
 
 // 来店通知チップ非同期更新(来店から退店)
@@ -1149,20 +1213,24 @@ function ReloadVisitHistoryList(loadType) {
         cameraList: gkList
     }
 
-    // 来店通知リスト取得
-    L2Common.executePost(
-        SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST,
-        param
-    ).done(function (data) {
+    var hideLoading = function () {
+        CloseLoadingIcon(loadType);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
         $("#VisitHistoryList").html(data);
         $("#VisitHistoryListArea").show();
         $('#SC9L20115-MainOverlay').show();
         VisitHistoryList
-    }).fail(function () {
+    }, null, hideLoading);
 
-    }).always(function () {
-        CloseLoadingIcon(loadType);
-    });
+    // 来店通知リスト取得
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST,
+        param
+    ).done(action).fail(function () {
+
+    }).always(hideLoading);
 }
 
 // アンドン非同期更新
@@ -1201,19 +1269,23 @@ function ReloadFaceArea(isDispLoading) {
         cameraList: GetDispFaceCameraInfo()
     };
 
-    L2Common.executePost(
-        SC9L20115.ACTIONS.RELOAD_FACE_AREA,
-        postParam
-    ).done(function (data) {
+    var hideLoading = function () {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    };
+
+    var action = L2Common.createTryAction(function (data) {
 
         // 顔選択情報を解除する
         InitSelectChips();
 
         $("#FaceListArea").html(data);
-    }).fail(function (data) {
-    }).always(function (data) {
-        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
-    });
+    }, null, hideLoading);
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.RELOAD_FACE_AREA,
+        postParam
+    ).done(action).fail(function (data) {
+    }).always(hideLoading);
 }
 
 // 全エリアのリロード処理
