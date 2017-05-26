@@ -233,5 +233,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
         }
+
+        /// <summary>
+        /// 来店受付IDを更新します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        public void UpdateCdRtuke(decimal cdYoyaku, decimal cdRtt)
+        {
+            this.DbContext.Goyomei.UpdateCdRtuke(cdYoyaku, cdRtt);
+        }
     }
 }
