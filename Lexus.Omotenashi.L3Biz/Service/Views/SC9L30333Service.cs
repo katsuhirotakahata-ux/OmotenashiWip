@@ -733,6 +733,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                                  ? true 
                                  : false;
 
+            // 呈茶お好み
+            if (!string.IsNullOrEmpty(dto.MjRtMemo) || !string.IsNullOrWhiteSpace(dto.MjRtMemo))
+            {
+                ret.Hasfavorite = true;
+            }
+            else
+            {
+                ret.Hasfavorite = false;
+            }
+
             // 同伴者リストを作成
             var list = new List<SC9L30337Companion>();
             foreach (var i in Enumerable.Range(0, decimal.ToInt32(Math.Min(2, dto.CompanionCnt))))

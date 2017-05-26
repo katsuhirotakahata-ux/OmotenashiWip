@@ -148,9 +148,7 @@
                         <div class="L30337-divImgWrap">
                             <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
                             <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
-                            <div class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                                <p>@Model.MjPurpose</p>
-                            </div>
+                            <img class="L30337-imgfavorite@((!Model.Hasfavorite) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="呈茶お好み" />
                         </div>
                     </td>
                     <td colspan="3" class="L30337-tdName">
@@ -182,11 +180,14 @@
                     </td>
                 </tr>
                 <tr>
-                    <td class="L30337-tdEndTitle">
-                        <p>@((Model.IsOuted) ? "戻り" : "引渡")</p>
+                    <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                        <p>@Model.MjPurpose</p>
                     </td>
+@*                    <td class="L30337-tdEndTitle">
+                        <p>@((Model.IsOuted) ? "戻り" : "引渡")</p>
+                    </td>*@
                     <td colspan="3" class="L30337-tdEndDateTime">
-                        <p>@((Model.IsOuted) ? rTime : oTime)</p>
+                        <p>@oTime</p>
                     </td>
                 </tr>
             </table>

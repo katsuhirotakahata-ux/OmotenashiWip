@@ -79,6 +79,7 @@
 }
 .L30337-divChipSub {
     flex: 0 0 auto;
+    top: 0px;
     /*margin: 4px;*/
 }
 .L30337-tblChip {
@@ -117,22 +118,22 @@
     width: 24px;
 }
 .L30337-tdEndDateTime {
-    text-align: center;
+    text-align: right;
 }
 
 
 /* 画像 */
 .L30337-divImgWrap {
     position: relative;
-    height: 65px;
+    height: 76px;
     width: 65px;
     overflow: hidden;
     text-align: center;
     background-color: black;
 }
 .L30337-imgUserIcon {
-    height: 42px;
-    width: auto;
+    height: 76px;
+    width: 65px;
 }
 .L30337-imgCompanionIcon {
     height: auto;
@@ -143,8 +144,18 @@
 /* 同伴者 */
 .L30337-imgCompanionBtn {
     position: absolute;
-    left: 2px;
-    bottom: 25px;
+    left: 0px;
+    top: 0px;
+    height: 23px;
+    width: 23px;
+    cursor: pointer;
+}
+
+/* 呈茶お好み */
+.L30337-imgfavorite {
+    position: absolute;
+    right: 0px;
+    top: 0px;
     height: 23px;
     width: 23px;
     cursor: pointer;
@@ -153,10 +164,10 @@
 /* 目的 */
 .L30337-divPorpaseWrap {
     position: absolute;
-    left: 0px;
-    bottom: 0px;
-    height: 23px;
-    width: 65px;
+    left: 74px;
+    bottom: -2px;
+    height: 20px;
+    width: 80px;
     text-align: center;
 }
 
@@ -169,8 +180,8 @@
 }
 
 .L30337-divPorpaseWrap > p {
-    height: 23px;
-    line-height: 23px;
+    height: 20px;
+    line-height: 20px;
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -263,19 +274,20 @@
 .L30337-divWarning {
     position: absolute;
     top: 0px;
-    right: 0px;
+    /*right: 136px;*/
     bottom: 0px;
     left: 0px;
-    background-color: rgba(255, 0, 0, 0.43);
+    width: 76px;
+    background-color: rgba(255, 0, 0, 0.2);
     border-radius: 5px;
 }
 .L30337-divWarning > p {
     position: absolute;
-    height: 77px;
+    height: 100%;
     width: 100%;
     line-height: 77px;
     text-align: center;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: bold;
 }
 

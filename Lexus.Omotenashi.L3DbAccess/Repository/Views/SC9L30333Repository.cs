@@ -100,6 +100,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L307T.CD_WCOMPSC  AS CD_WCOMPSC                      -- 作業完了報告社員コード
                     , L313T.DT_MAINTED  AS DT_MAINTED                      -- 整備終了実績日時
                     , L313T.DT_WIPEED   AS DT_WIPEED                       -- 拭き上げ終了実績日時
+                    , L010T.MJ_RTMEMO   AS MJ_RTMEMO                       -- 呈茶メモ 
                  FROM TVWL240V L240V
            INNER JOIN TVWL310T L310T
                    ON L240V.CD_RTT = L310T.CD_RTT      
@@ -147,6 +148,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L240V.CD_KAISYA = L313T.CD_KAISYA
                   AND L240V.CD_VCL    = L313T.CD_VCL
                   AND L240V.CD_RTT    = L313T.CD_RTT
+            LEFT JOIN TVWL010T L010T -- 顧客詳細
+                   ON L240V.CD_CSTMR  = L010T.CD_CSTMR
 ";
 
         #region コンストラクタ

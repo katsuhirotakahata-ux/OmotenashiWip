@@ -45,7 +45,7 @@
 }
 .L30337-divChipSub {
     position: absolute;
-    top: 4px;
+    top: 0px;
     right: 4px;
     bottom: 4px;
     left: 4px;
@@ -62,7 +62,7 @@
 }
 
 .L30337-tdImg {
-    height: 88px;
+    height: 96px;
     width: 92px;
 }
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
@@ -85,22 +85,22 @@
 .L30337-tdEndTitle {
     width: 38px;
 }
-.L30337-tdEndDateTime {
+/*.L30337-tdEndDateTime {
     text-align: center;
-}
+}*/
 
 
 /* 画像 */
 .L30337-divImgWrap {
     position: relative;
-    height: 88px;
+    height: 96px;
     width: 88px;
     overflow: hidden;
     background-color: black;
     text-align: center;
 }
 .L30337-imgUserIcon {
-    height: 58px;
+    height: auto;
     width: auto;
 }
 .L30337-imgCompanionIcon {
@@ -112,8 +112,18 @@
 /* 同伴者 */
 .L30337-imgCompanionBtn {
     position: absolute;
-    left: 2px;
-    bottom: 32px;
+    left: 0px;
+    top: 0px;
+    height: 30px;
+    width: 30px;
+    cursor: pointer;
+}
+
+/* 呈茶お好み */
+.L30337-imgfavorite {
+    position: absolute;
+    right: 0px;
+    top: 0px;
     height: 30px;
     width: 30px;
     cursor: pointer;
@@ -122,10 +132,10 @@
 /* 目的 */
 .L30337-divPorpaseWrap {
     position: absolute;
-    left: 0px;
-    bottom: 0px;
-    height: 30px;
-    width: 88px;
+    left: 96px;
+    bottom: -2px;
+    height: 27px;
+    width: 105px;
     text-align: center;
 }
 
@@ -234,10 +244,10 @@
 .L30337-divWarning {
     position: absolute;
     top: 0px;
-    right: 0px;
     bottom: 0px;
     left: 0px;
-    background-color: rgba(255, 0, 0, 0.43);
+    width: 100px;
+    background-color: rgba(255, 0, 0, 0.2);
 }
 .L30337-divWarning > p {
     position: absolute;

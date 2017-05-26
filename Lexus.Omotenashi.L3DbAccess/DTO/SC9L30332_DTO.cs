@@ -371,6 +371,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public string MjMousi { get; set; }
 
         /// <summary>
+        /// 呈茶お好み
+        /// </summary>
+        [Column("MJ_RTMEMO")]
+        public string MjRtMemo { get; set; }
+        
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public CSTMR_DTO()
