@@ -167,7 +167,7 @@ L2Common.executePost = function (url, data) {
         return $.ajax(params);
     };
 
-    /** 
+/**
 * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
 * @param {string} url - POST先URL 
 * @param {object} data - 送信データ 
