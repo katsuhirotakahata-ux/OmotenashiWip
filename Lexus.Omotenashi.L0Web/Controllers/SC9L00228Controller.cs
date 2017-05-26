@@ -238,6 +238,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     model.GoyomeiList.CdYoyaku = 0;
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
+                model.TransferOfList.CdRtt = model.CdRtt;
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
