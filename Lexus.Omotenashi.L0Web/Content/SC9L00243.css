@@ -197,7 +197,7 @@ html, body {
 	vertical-align: middle;
 }
 .detailsbox-reservation .reservation-progress-status .inner {
-	background: url(../Image/bar_progress_status.png) center 90px no-repeat;
+	background: url(../Image/bar_progress_status.png) center 80px no-repeat;
 	overflow: hidden;
 }
 .detailsbox-reservation .reservation-progress-status .step5 {
@@ -230,23 +230,23 @@ html, body {
 .detailsbox-reservation .reservation-progress-status .status-before::after {
 	content: url(../Image/icon_step_status01.png);
 	display: block;
-	margin: 20px auto;
+	margin: 12px auto;
 	text-align: center;
 }
 .detailsbox-reservation .reservation-progress-status .status-working::after {
 	content: url(../Image/icon_step_status02.png);
 	display: block;
-	margin: 20px auto;
+	margin: 12px auto;
 }
 .detailsbox-reservation .reservation-progress-status .status-finish::after {
 	content: url(../Image/icon_step_status03.png);
 	display: block;
-	margin: 20px auto;
+	margin: 12px auto;
 }
 .detailsbox-reservation .reservation-progress-status .status-sample::after {
 	content: url(../Image/icon_step_status04.png);
 	display: block;
-	margin: 20px auto;
+	margin: 12px auto;
 }
 .detailsbox-reservation .reservation-progress-status .start-time {
 	font-size: 28px;
