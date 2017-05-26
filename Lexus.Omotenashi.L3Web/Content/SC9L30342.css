@@ -84,7 +84,7 @@
 	width: 1862px;
 	height: 839px;
 	padding: 9px 9px 9px 8px;
-    padding: .4em 1em .4em 1em;
+    padding: 1em;
     overflow: hidden;
     border-style: solid;
     border-width: 2px;
@@ -118,6 +118,7 @@
     width: 1085px;
     display: block;
 }
+
 .searchDlg #L30342-dialog-content table tr.L30342-listRow {
     cursor: pointer;
 }

@@ -35,6 +35,10 @@ var L30333Const
         DRAG_DISTANCE: 30,  // ドラッグ開始と判定するまでの移動量
 
         PRIVATE_ROOM_RESERV: '.L30333-private-room-frame', // 個室予約情報クラス名
+
+        NO_DATA: '該当する情報が存在しません', // 検索件数0件のエラーメッセージ
+
+        ERR_MSG: 'お客様検索に失敗しました。', // 検索失敗時のエラーメッセージ
     }
 
     //
@@ -871,7 +875,7 @@ var L30333Const
                 L3Common.LoadComplete();
 
                 if (data == -1) {
-                    L3Common.ErrDailog("対象はありません");
+                    L3Common.ErrDailog(L3Common.formatString("{0}:{1}", L30333Const.ERR_MSG, data));
                 }
 
                 // 検索結果に応じて処理を分岐する
@@ -891,6 +895,7 @@ var L30333Const
                     // 検索結果をタブに保存
                     L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
 
+                    // 対象のチップを強調表示する
                     L30333.highlightChip();
 
                 // 検索件数が2件以上の場合
@@ -899,7 +904,7 @@ var L30333Const
                     $("body").append(data);
 
                     L30342.openSearchDialog(
-                        "お客様検索エリア",
+                        "お客様エリア検索",
                         function (cInfo) {
 
                             L30333Biz.SetSearchCustomerInfo(
@@ -908,14 +913,15 @@ var L30333Const
                                 cInfo.floorCd,
                                 cInfo.url);
 
-                            // 対象のチップを強調表示する
-                            L30333.highlightChip();
-
                             //検索状態をタブに保存
                             L30336.setSearch(word);
 
                             // 検索結果をタブに保存
                             L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                            // 対象のチップを強調表示する
+                            L30333.highlightChip();
+
                         },
                         function () {
                             L30342Biz.closeSearchDlg();
@@ -928,7 +934,7 @@ var L30333Const
 
                 // 検索件数が0件、もしくはundefined
                 } else {
-                    L3Common.ErrDailog("対象はありません");
+                    L3Common.ErrDailog(L30333Const.NO_DATA);
                     // 検索キャンセル
                     if ($.isFunction(L30336Model.SearchClearCallBack)) {
                         L30336Model.SearchClearCallBack();
@@ -937,7 +943,7 @@ var L30333Const
 
             }).fail(function () {
 
-                L3Common.ErrDailog("対象はありません");
+                L3Common.ErrDailog(L30333Const.ERR_MSG);
                 //検索状態解除をタブに保存
                 L30336.setSearchClear();
                 /* 処理中パネル非表示 */
@@ -986,10 +992,19 @@ var L30333Const
                 }
             //TODO: 別フロアの場合
             } else {
+
+                L3Common.InfoDailog("別フロアにいます");
+
                 //TODO: 検索状態を解除する
                 if ($.isFunction(L30336Model.SearchClearCallBack)) {
                     L30336Model.SearchClearCallBack();
                 }
+
+                // 検索情報初期化
+                L30333Biz.clearSearchInfo();
+
+                // 検索結果情報初期化
+                L30333Biz.ClearSearchCustomerInfo();
             }
             
         }
@@ -1301,6 +1316,7 @@ var L30333Const
                     reservBoard2 += '   </div>';
                 }
             });
+
             reservBoard2 += '</div>';
             return reservBoard2;
         },
