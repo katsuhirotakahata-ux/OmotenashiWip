@@ -5,11 +5,6 @@
     display: none;
 }
 
-.searchDlg {
-    padding: 1px;
-    background-color: silver;
-    font-size: 30px;
-}
 
 .searchDlg #L30342-dialog-content * {
     margin: 0;
@@ -17,6 +12,13 @@
     box-sizing: border-box;
 }
 .popupHeader {
+}
+
+.searchDlg.ui-widget-content.ui-widget {
+    padding: 1px;
+    font-size: 25px;
+    border-width: 0;
+    background: none;
 }
 
 .searchDlg .ui-dialog-titlebar {
@@ -30,26 +32,26 @@
     line-height: 50px;
     max-height: 50px;
     border-radius: 0;
+    border-width: 0;
     position: relative;
 }
 
 .searchDlg .ui-dialog-title {
     position: relative;
     top: 0;
-    margin: -13px 0 0 0;
+    margin: -10px 0 0 0;
     width: 100%;
     text-align: center;
-    text-shadow: 1px 1px 2px #999;
     font-weight: normal;
 }
 
 .searchDlg .ui-dialog-titlebar-close {
-    width: 50px;
-    height: 50px;
+    width: 30px;
+    height: 30px;
     position: absolute;
     background: url("../Image/SC9L30342/closebtn.png") no-repeat center;
     background-size: 80%;
-    top: 10px;
+    top: 20px;
     right: 15px;
     border-width: 0;
     border-color: white
@@ -72,49 +74,57 @@
     left: 0px;
 }
 
-.searchDlg .ui-dialog-content {
-    height: 440px;
-    padding: .3em 1em .7em 1em;
-    background-color: #888;
-    overflow: hidden;
-}
-
 .ui-widget-overlay {
     background-color:rgba(0,0,0,0.7); 
     opacity:1;
 }
 
-
-
-.searchDlg #L30342-dialog-content {
+.searchDlg #L30342-dialog-content.ui-dialog-content {
 	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 	width: 1862px;
 	height: 839px;
-	border-radius: 4px;
-	border: 3px solid #000;
-	background-image: url(../Image/SC9L30334/customerInfoBoardListboxBg.png);
-	background-repeat: no-repeat;
-	padding: 9px;
-}
-.searchDlg #L30342-dialog-content {
 	padding: 9px 9px 9px 8px;
-	border: 1px solid #010101;
-	border-radius: 4px;
+    padding: .4em 1em .4em 1em;
+    overflow: hidden;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
 }
 
+.L30342-tableWrapper {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+    width: 1140px;
+    height: 100%;
+    margin: 22px auto;
+}
 
-.searchDlg #L30342-dialog-content .L30342-tablewrap table {
+.searchDlg #L30342-dialog-content .L30342-tableWrapper table {
     table-layout: fixed;
     overflow-y: hidden;
-    padding: 0 10px 0 10px;
+    margin: 22px auto;
 }
 .searchDlg #L30342-dialog-content table tr {
-    height: 59px;
-    width: 980px;
+    height: 60.3px;
+    width: 1085px;
     display: block;
 }
+
 .searchDlg #L30342-dialog-content table tr.L30342-listRow {
     cursor: pointer;
+}
+
+.searchDlg #L30342-dialog-content table tr.L30342-listRow:hover td {
+    background: #e49e61 !important;
 }
 
 .searchDlg #L30342-dialog-content table tr.labelRow {
@@ -131,7 +141,7 @@
 	padding: 15px 0 6px 30px;
 }
 .searchDlg #L30342-dialog-content table td {
-    height: 60px;
+    height: 60.3px;
 	font-size: 24px;
 	font-weight: normal;
 	color: #000;
@@ -144,7 +154,7 @@
 .searchDlg #L30342-dialog-content table .name{ width: 220px; max-width: 220px;}
 .searchDlg #L30342-dialog-content table .number{ width: 310px; max-width: 310px;}
 .searchDlg #L30342-dialog-content table .purpose{ width: 200px; max-width: 200px;}
-.searchDlg #L30342-dialog-content table .listArea{ width: 250px; max-width: 250px; padding-right: 17px;}
+.searchDlg #L30342-dialog-content table .listArea{ width: 355px; max-width: 355px; padding-right: 17px;}
 
 .Ellipsis {
     overflow: hidden;
