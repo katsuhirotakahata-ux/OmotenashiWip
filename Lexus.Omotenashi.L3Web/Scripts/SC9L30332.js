@@ -1402,14 +1402,12 @@ var L30332Const;
                     $(L30332.GetChipElementChip(L30336Model.SearchCustomerInfo.rttId,
                                                 L30336Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
 
-                    // チップエリア
-                    var tfloor = L30332.GetTFloorChipId(data.floorCd);
-                    $('.floor-wrap').scrollLeft();
-
-                    var width = tfloor.css('width');
-                    tfloor.css('width', parseInt(tfloor.css('width').replace("px")) + 2);
-                    var width2 = tfloor.css('width');
-                    tfloor.css('width', width);
+                    // スクロールバーがチラ見するので隠す
+                    $.each($('.floor-wrap'), function (i, e) {
+                        if (this.getAttribute('data-tFloor') == data.floorCd) {
+                            e.scrollLeft = 0
+                        }
+                    })
 
                     cnt ++;
                 }
@@ -1743,12 +1741,12 @@ var L30332Const;
 
                               // データが0件の時
                               if (data == -1) {
-                                  L3Common.ErrDailog("お客様チップの検索に失敗しました");
+                                  L3Common.ErrDailog("検索に失敗しました");
                                   // 検索キャンセル
                                   L30336.setSearchClear();
                               } else if (data == 0) {
                                   // データが0件の時
-                                  L3Common.ErrDailog("お客様チップが見つかりませんでした");
+                                  L3Common.ErrDailog("該当する情報が存在しません");
                                   // 検索キャンセル
                                   L30336.setSearchClear();
                               } else if (data.CdRtt != undefined) {
@@ -1764,7 +1762,7 @@ var L30332Const;
                                   $("body").append(data);
 
                                   L30342.openSearchDialog(
-                                      "お客様検索エリア",
+                                      "お客様エリア検索",
                                       function (data) {
 
                                           // データが1件の時

@@ -55,6 +55,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noWash"></param>
         /// <returns></returns>
         TVWL315T_DTO GetVehicleWashPlan(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash);
+
+        /// <summary>
+        /// 予約IDまたは来店通知に紐づく洗車計画を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        List<TVWL315T_DTO> GetVehicleWashPlanRttOrYoyaku(string kaisyaCd, string tenpoCd, decimal? rttId, decimal? cdYoyaku);
         #endregion
 
         #region 洗車予定変更

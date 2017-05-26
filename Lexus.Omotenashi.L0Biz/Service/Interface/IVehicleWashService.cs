@@ -183,5 +183,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="dtWorkComp">作業終了予定時間</param>
         /// <returns></returns>
         WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp);
+
+        /// <summary>
+        /// 洗車情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<WashPlanInfo> GetWashPlanInfo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
+
     }
 }
