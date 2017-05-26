@@ -353,20 +353,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //{
                 if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                 {
-                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                    kbMatigaisyutu = purpose.KbMatigaisyutu;
+                    ddModori = purpose.DdModori;
+                    if (!OUT_NO_TIME.Equals(purpose.TmModori))
                     {
-                        kbMatigaisyutu = purpose.KbMatigaisyutu;
-                        ddModori = purpose.DdModori;
-                        if (!OUT_NO_TIME.Equals(purpose.TmModori))
-                        {
-                            tmModori = purpose.TmModori;
-                        }
-                        // 受付完了時には、PUSH通知を飛ばす
-                        //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
-                        //{
-                            dto.IsPushOutput = true;
-                        //}
+                        tmModori = purpose.TmModori;
                     }
+                    // 受付完了時には、PUSH通知を飛ばす
+                    //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
+                    //{
+                    dto.IsPushOutput = true;
+                    //}
                 }
                 //}
 
@@ -735,12 +732,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(notifyVisitDto.CdUmokuteki)
                     //    || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(notifyVisitDto.CdUmokuteki)))
                     //{
-                        purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
-                        if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
-                        {
-                            purpose.DdModori = notifyVisitDto.DdUmodori;
-                            purpose.TmModori = notifyVisitDto.TmUmodori;
-                        }
+                    purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                    {
+                        purpose.DdModori = notifyVisitDto.DdUmodori;
+                        purpose.TmModori = notifyVisitDto.TmUmodori;
+                    }
                     //}
 
                     list.Add(purpose);

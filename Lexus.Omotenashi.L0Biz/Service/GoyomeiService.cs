@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -130,6 +131,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 編集可能モードの場合に保存処理を行う
                 if (modelList.EditMode == 1)
                 {
+                    decimal cdRtt = 0;
+                    if (modelList.CdRtuke != 0)
+                    {
+                        DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtuke);
+                        if (dt.Rows.Count > 0)
+                        {
+                            string cdUkest = dt.Rows[0].Field<string>("CD_UKEST");
+                            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
+                            {
+                                cdRtt = modelList.CdRtuke;
+                            }
+                        }
+                    }
+
                     foreach (GoyomeiMasterModel model in modelList.GoyomeiMasterList)
                     {
                         if (model.CdGymeList == 0 && model.KbSelect == 1) {
@@ -140,7 +155,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
                             }
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 1 && fgCallResave == "1")
                         {
@@ -170,7 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
 
                             // ご用命リストIDが0、削除フラグが0の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
                         }
                         else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0 && fgCallResave == "1")
                         {

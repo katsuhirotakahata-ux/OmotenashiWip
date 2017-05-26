@@ -50,6 +50,73 @@ namespace Lexus.Omotenashi.L0DbAccess
             return null;
         }
 
+
+        /// <summary>
+        /// 来店通知IDを取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>ステータスコード</returns>
+        private decimal GetCdRtt(decimal cdYoyaku)
+        {
+            string sql =
+                "SELECT CD_RTT "
+              + "FROM TVWL101T "
+              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_YOYAKU", cdYoyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 1 && dt.Rows[0][0] != DBNull.Value)
+            {
+                return dt.Rows[0].Field<decimal>(0);
+            }
+
+            return 0;
+        }
+
+        /// <summary>
+        /// ステータスコードを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>ステータスコード</returns>
+        private decimal GetCdRtt(string cdKaisya, string cdTenpo, decimal cdCstmr, string dtYoyaku, string tmYotei)
+        {
+            string sql =
+                "SELECT DISTINCT CD_RTT "
+              + "FROM TVWL101T "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "  AND CD_TENPO  = :CD_TENPO "
+              + "  AND CD_CSTMR  = :CD_CSTMR "
+              + "  AND DT_YOYAKU = :DT_YOYAKU "
+              + "  AND TM_YOTEI  = :TM_YOTEI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":DT_YOYAKU", dtYoyaku);
+            command.Add(":TM_YOTEI", tmYotei);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 1 && dt.Rows[0][0] != DBNull.Value)
+            {
+                return dt.Rows[0].Field<decimal>(0);
+            }
+
+            return 0;
+        }
+
         /// <summary>
         /// ご用命リストを取得します
         /// </summary>
@@ -62,12 +129,30 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>ご用命リスト</returns>
         public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string yoyakuDt, string yoteiTm)
         {
-            bool taiten = false;
-            if (cdRtuke != 0)
+            bool isSearchRttCd = false; // 来店通知IDで検索するか
+            decimal cdRtt = cdRtuke;
+            if (cdRtt != 0)
             {
-                if (GetUketukeStatus(cdRtuke) == "60")
+                string sts = GetUketukeStatus(cdRtt);
+                if (L2Constant.TVWL225TConst.CD_UKEST.Leaving.Equals(sts)
+                    || L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(sts))
                 {
-                    taiten = true;
+                    isSearchRttCd = true;
+                }
+            }
+            else
+            {
+                // 予約から来店通知IDが取れた場合（来店済以降の場合）、来店通知IDで検索を行う
+                if(cdYoyaku != 0) {
+                    cdRtt = GetCdRtt(cdYoyaku);
+                }
+                else if (!string.IsNullOrEmpty(yoyakuDt) && !string.IsNullOrEmpty(yoteiTm))
+                {
+                    cdRtt = GetCdRtt(cdKaisya, cdTenpo, cdCstmr, yoyakuDt, yoteiTm);
+                }
+                if (cdRtt != 0)
+                {
+                    isSearchRttCd = true;
                 }
             }
 
@@ -84,18 +169,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sql.AppendLine("   AND CD_VCL = :CD_VCL");
-            if (taiten)
+            if (isSearchRttCd)
             {
-                // 退店済み
+                // 受付完了以降
                 sql.AppendLine("   AND CD_RTUKE = :CD_RTUKE");
             }
-            else if (cdRtuke == 0)
+            else if (cdRtt == 0)
             {
                 // 予約画面
                 sql.AppendLine("   AND ((DT_YOYAKU = :DT_YOYAKU AND TM_YOTEI = :TM_YOTEI)");
                 sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)))");
             }
-            else if (cdYoyaku == 0 && cdRtuke != 0)
+            else if (cdYoyaku == 0 && cdRtt != 0)
             {
                 // 予約の無い来店
                 sql.AppendLine("   AND CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)");
@@ -114,18 +199,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_VCL", cdVcl);
-            if (taiten)
+            if (isSearchRttCd)
             {
-                // 退店済み
-                command.Add(":CD_RTUKE", cdRtuke);
+                // 受付完了以降
+                command.Add(":CD_RTUKE", cdRtt);
             }
-            else if (cdYoyaku != 0 && cdRtuke == 0)
+            else if (cdYoyaku != 0 && cdRtt == 0)
             {
                 // 予約画面
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":TM_YOTEI", yoteiTm);
             }
-            else if (cdYoyaku == 0 && cdRtuke != 0)
+            else if (cdYoyaku == 0 && cdRtt != 0)
             {
                 // 予約の無い来店
             }
