@@ -50,6 +50,11 @@ SC9L00243.teicyaJsonObj = {};
 SC9L00243.jsonObj = {};
 
 /**
+ * 来店詳細画面と他画面とのやり取りに使用するJSON(コピー)
+ */
+SC9L00243.copyJsonObj = {};
+
+/**
  * 来店詳細画面を管理するコントローラへのパス
  */
 SC9L00243.controllerPath = 'SC9L00243';
@@ -201,6 +206,9 @@ SC9L00243.callSC9L00242 = function () {
     // Jsonをセット
     SC9L00243.SetCustomerList(SC9L00243.jsonObj);
 
+    // 現在のJSON情報をコピー
+    SC9L00243.copyJsonObj = $.extend(true, {}, SC9L00243.jsonObj);
+
     // 特徴・行先登録ポップアップ表示
     SC9L00242.Show("2", SC9L00243.rttId,
         function () {
@@ -213,6 +221,8 @@ SC9L00243.callSC9L00242 = function () {
             SC9L00243.jsonObj = SC9L00243.GetCustomerList();
             // 来店者情報リロード
             SC9L00243.reloadComsotore();
+            // 呈茶情報マージ
+            SC9L00243.mergeTeicya();
             // 呈茶情報リロード
             SC9L00243.reloadTeicya();
         },
@@ -250,6 +260,27 @@ SC9L00243.callOC9L00216 = function () {
 }
 
 /**
+ * 呈茶実績マージ
+ */
+SC9L00243.mergeTeicya = function () {
+
+    // 呈茶入力の反映
+    for (var j in SC9L00243.jsonObj.KyakuList) {
+        SC9L00243.jsonObj.KyakuList[j].DrinkNameList = [];
+        for (var k in SC9L00243.copyJsonObj.KyakuList) {
+            var drinkNameList = new Array(0);
+            // ドリンクコードの組み合わせが同じ飲み物名称リストを設定する
+            if (SC9L00243.jsonObj.KyakuList[j].DrinkCdList.join(',') == SC9L00243.copyJsonObj.KyakuList[k].DrinkCdList.join(',')) {
+                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[0]);
+                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[1]);
+                SC9L00243.jsonObj.KyakuList[j].DrinkNameList = drinkNameList;
+                break;
+            }
+        }
+    }
+}
+
+/**
  * 呈茶実績終了処理
  */
 closePopup = function () {
@@ -263,6 +294,8 @@ closePopup = function () {
 
     $('#overlay').hide();
 
+    // 呈茶情報リロード
+    SC9L00243.reloadTeicya();
 }
 
 /**
@@ -343,11 +376,42 @@ SC9L00243.reloadTeicya = function () {
     tag += "</tr>";
     $("#teicyaBox").width(width);
 
+    // 今回呈茶
+    tag += "<tr><td>--:--</td>";
+    for (var j in SC9L00243.jsonObj.KyakuList) {
+        var className = '';
+        if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
+            className = 'honnin Ellipsis';
+        } else {
+            className = 'douhan01 Ellipsis';
+        }
+        if (SC9L00243.jsonObj.KyakuList[j].DrinkNameList == null) {
+            tag += "<td>-</td>";
+        } else {
+            var drink = "";
+            var cnt = 2;
+            for (var i = 0; i < cnt; i++) {
+                if (typeof (SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]) != "undefined"
+                    && SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i] != "") {
+                    if (drink != "") {
+                        drink += "/";
+                    }
+                    drink += SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i];
+                }
+            }
+            if (drink == "") {
+                drink = "-";
+            }
+            tag += "<td class='" + className + "'>" + drink + "</td>";
+        }
+    }
+    tag += "</tr>";
+
     // 呈茶実績
     var output = false;
     for (var i in SC9L00243.teicyaJsonObj) {
         if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
-            SC9L00243.teicyaJsonObj[i].dtTeicyaActual = "--:--";
+            continue; // ここでやっていたことは今回呈茶で賄う
         }
         tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
         for (var j in SC9L00243.jsonObj.KyakuList) {
@@ -361,9 +425,9 @@ SC9L00243.reloadTeicya = function () {
                         className = 'douhan01 Ellipsis';
                     }
                     if (SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 != "") {
-                      tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "/" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 + "</td>";
+                        tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "/" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 + "</td>";
                     } else {
-                      tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                        tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
                     }
                     output = true;
                 }
@@ -405,23 +469,23 @@ SC9L00243.reloadReservation = function (cdRtt) {
  * ヘッダー情報リロード
  */
 SC9L00243.reloadHeader = function (cdRtt) {
-  // ローディングアイコン
-  // $("#LinkedListLoading").show();
+    // ローディングアイコン
+    // $("#LinkedListLoading").show();
 
-  var postParam = {
-    cdRtt: cdRtt
-  };
+    var postParam = {
+        cdRtt: cdRtt
+    };
 
-  $.ajax({
-    type: "POST",
-    cache: false,
-    url: SC9L00243.controllerPath + '/ReloadHeader',
-    data: postParam,
-    success: function (data) {
-      $("#reservation-information").html(data);
-      // $("#LinkedListLoading").hide();
-    }
-  });
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: SC9L00243.controllerPath + '/ReloadHeader',
+        data: postParam,
+        success: function (data) {
+            $("#reservation-information").html(data);
+            // $("#LinkedListLoading").hide();
+        }
+    });
 }
 
 /**

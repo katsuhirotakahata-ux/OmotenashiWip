@@ -249,7 +249,7 @@
                     var sb = new System.Text.StringBuilder();
                     if (workSeqInfo.planTime != null)
                     {
-                        sb.Append(workSeqInfo.planTime.Value.ToString("HH:MM"));
+                        sb.Append(workSeqInfo.planTime.Value.ToString("HH:mm"));
                         if (workSeqInfo.fromFlg)
                         {
                             sb.Append("～");
@@ -272,7 +272,7 @@
                                 startTimeCss = "color: red;";
                             }
                         }
-                        resultTime = workSeqInfo.resultTime.Value.ToString("HH:MM");
+                        resultTime = workSeqInfo.resultTime.Value.ToString("HH:mm");
                     }
                     else
                     {

@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                     kyaku.KaoPath = faceChipData.MjSkaoimg;
                     kyaku.DrinkCdList = new string[] { "" };
+                    kyaku.DrinkNameList = new string[] { "" };
                     kyaku.TFuyoFlag = string.Empty;
 
                     jsonData.KyakuList.Add(kyaku);
