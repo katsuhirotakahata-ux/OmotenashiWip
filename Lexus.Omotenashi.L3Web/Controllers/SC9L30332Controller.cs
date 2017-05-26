@@ -405,12 +405,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     }
 
                     // 戻り時間入力
-                    SetOutReturnTime(l0context, rtt, data.dtOutTime, data.tmOutTime);
+                    SetOutReturnTime(l0context, rtt, data.dtOutTime.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(data.tmOutTime, ":|-", ""));
 
                     if (MainOut)
                     {
                         DateTime cnvOutTime;
-                        if (DateTime.TryParse(data.dtOutTime + " " + data.tmOutTime, out cnvOutTime))
+                        var isValidDate = DateTime.TryParse(String.Format("{0} {1}", data.dtOutTime, data.tmOutTime), out cnvOutTime);
+
+                        if (isValidDate)
                         {
                             // 外出時洗車枠取り直し
                             washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
