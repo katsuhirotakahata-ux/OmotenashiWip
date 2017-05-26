@@ -488,6 +488,11 @@ var L30333Const
                         if (tag.length > 0) {
                             L3Common.clampString(tag[0])
                         }
+                        if (attr.id == L30333Model.SearchCustomerInfo.rttId && attr.chipNo == L30333Model.SearchCustomerInfo.chipNo) {
+                        
+                            // 対象のチップを強調表示する
+                            L30333.highlightChip();
+                        }
                     })
                     // チップの並び替え
                     $('.area').each(function (index, element) {
@@ -503,9 +508,6 @@ var L30333Const
                     })
                     // ドラッグイベント初期化
                     L30333.resetChipEvent($('.L30337-chip-wrap'))
-
-                    // 対象のチップを強調表示する
-                    L30333.highlightChip();
 
                     // 全チップを配置したら完了とする
                     p.resolve()
