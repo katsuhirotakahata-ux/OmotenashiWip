@@ -327,16 +327,17 @@ OC9L00231.getTimePosition = function(hhmm) {
  * 指定した位置の日時を取得します。
  * @param {number} position - スケジュール内での相対座標
  * @param {object} date - 表示中の日付
+ * @param {number} interval - 分の間隔
  * @return {object} 日時
  */
-OC9L00231.getPositionTime = function(position, date) {
+OC9L00231.getPositionTime = function(position, date, interval) {
   // 時間計算
   if (position < 0) {
     position = 0;
   }
   var time = position / 62;
   var hours = Math.floor(time);
-  var minutes = Math.floor((time - hours) * 4) * 15;
+  var minutes = Math.floor((time - hours) * (60 / interval)) * interval;
 
   // 日時を作成
   var tapDate = new Date(date);
@@ -362,7 +363,7 @@ OC9L00231.initFacilityPop = function(select, TapN, TapRN, tapPoint, id, reservat
   // 予約のない部分を選択
   if (TapRN == null) {
     // 時間セット
-    startTime = OC9L00231.getPositionTime(tapPoint, reservationDate);
+    startTime = OC9L00231.getPositionTime(tapPoint, reservationDate, SC9L00228.timeInterval);
     endTime = startTime;
     // 削除ボタン非表示
     $('.pop-facility-delete').hide();
