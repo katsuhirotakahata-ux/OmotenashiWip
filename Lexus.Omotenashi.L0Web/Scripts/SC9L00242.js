@@ -43,7 +43,7 @@ SC9L00242 = {
 
             if (action) {
 
-                action();
+                action.call(this);
             }
 
         } catch (e) {
@@ -52,14 +52,14 @@ SC9L00242 = {
 
             if (error) {
 
-                error(e);
+                error.call(this, e);
             }
 
         } finally {
 
             if (complete) {
 
-                complete();
+                complete.call(this);
             }
         }
     };
@@ -76,7 +76,7 @@ SC9L00242 = {
 
             var args = arguments;
 
-            ns.tryAction(function () { action.apply(this, args) }, error, complete)
+            ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
         };
     };
 
@@ -97,7 +97,7 @@ SC9L00242 = {
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerSuccess.apply(this, args); });
+                ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
             };
         }
 
@@ -107,7 +107,7 @@ SC9L00242 = {
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerError.apply(this, args); });
+                ns.tryAction.call(this, function () { innerError.apply(this, args); });
             };
         }
 
@@ -115,7 +115,7 @@ SC9L00242 = {
 
             var args = arguments;
 
-            ns.tryAction(function () {
+            ns.tryAction.call(this, function () {
 
                 if (innerComplete) {
 
@@ -146,7 +146,7 @@ SC9L00242 = {
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+                ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
             };
 
         } else {
@@ -191,7 +191,7 @@ $(function () {
             ClosePopUp(false);
         };
 
-        SC9L00242.tryAction(actin, null, CloseLoading);
+        SC9L00242.tryAction.call(this, actin, null, CloseLoading);
 
     });
 
@@ -305,7 +305,7 @@ $(function () {
 
         var error = CloseLoading;
 
-        SC9L00242.tryAction(action, CloseLoading);
+        SC9L00242.tryAction.call(this, action, CloseLoading);
     });
 
     // ご本人/お連れ様切り替えボタン押下
@@ -450,7 +450,7 @@ function LoadFaceArea(isDispLoading) {
 
     var error = CloseLoading;
 
-    SC9L00242.tryAction(action, error);
+    SC9L00242.tryAction.call(this, action, error);
 }
 
 
@@ -528,7 +528,7 @@ function LoadLinkedFaceChipData(displayMode) {
 
     var error = CloseLoading;
 
-    SC9L00242.tryAction(action, error);
+    SC9L00242.tryAction.call(this, action, error);
 }
 
 

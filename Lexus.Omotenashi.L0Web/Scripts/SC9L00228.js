@@ -117,7 +117,7 @@ SC9L00228.modoriTm = '';
 
       if (action) {
 
-        action();
+        action.call(this);
       }
 
     } catch (e) {
@@ -126,14 +126,14 @@ SC9L00228.modoriTm = '';
 
       if (error) {
 
-        error(e);
+        error.call(this, e);
       }
 
     } finally {
 
       if (complete) {
 
-        complete();
+        complete.call(this);
       }
     }
   };
@@ -150,7 +150,7 @@ SC9L00228.modoriTm = '';
 
       var args = arguments;
 
-      ns.tryAction(function () { action.apply(this, args) }, error, complete)
+      ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
     };
   };
 
@@ -171,7 +171,7 @@ SC9L00228.modoriTm = '';
 
         var args = arguments;
 
-        ns.tryAction(function () { innerSuccess.apply(this, args); });
+        ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
       };
     }
 
@@ -181,7 +181,7 @@ SC9L00228.modoriTm = '';
 
         var args = arguments;
 
-        ns.tryAction(function () { innerError.apply(this, args); });
+        ns.tryAction.call(this, function () { innerError.apply(this, args); });
       };
     }
 
@@ -189,7 +189,7 @@ SC9L00228.modoriTm = '';
 
       var args = arguments;
 
-      ns.tryAction(function () {
+      ns.tryAction.call(this, function () {
 
         if (innerComplete) {
 
@@ -220,7 +220,7 @@ SC9L00228.modoriTm = '';
 
         var args = arguments;
 
-        ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+        ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
       };
 
     } else {
@@ -284,7 +284,7 @@ SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd
 
   var error = SC9L00228.hideLoading;
 
-  SC9L00228.tryAction(action, error);
+  SC9L00228.tryAction.call(this, action, error);
 };
 
 /**
@@ -321,7 +321,7 @@ SC9L00228.commitAll = function () {
 
   var error = SC9L00228.hideLoading;
 
-  SC9L00228.tryAction(action, error);
+  SC9L00228.tryAction.call(this, action, error);
 };
 
 /**
@@ -2288,7 +2288,7 @@ SC9L00228.getCarWashReservation = function() {
 
   var error = SC9L00228.hideLoading;
 
-  SC9L00228.tryAction(action, error);
+  SC9L00228.tryAction.call(this, action, error);
 };
 
 /**
@@ -2332,7 +2332,7 @@ SC9L00228.cancelCarWashReservation = function () {
 
   var error = SC9L00228.hideLoading;
 
-  SC9L00228.tryAction(action, error);
+  SC9L00228.tryAction.call(this, action, error);
 };
 
 // ========================================================
@@ -2880,7 +2880,7 @@ SC9L00228.loadFacilityReservation = function (date, mokutekiCd) {
 
   var error = SC9L00228.hideParentLoading;
 
-  SC9L00228.tryAction(action, error);
+  SC9L00228.tryAction.call(this, action, error);
 };
 
 /**

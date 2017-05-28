@@ -66,7 +66,7 @@ SC9L10101.displayMode = 1;
 
       if (action) {
 
-        action();
+        action.call(this);
       }
 
     } catch (e) {
@@ -75,14 +75,14 @@ SC9L10101.displayMode = 1;
 
       if (error) {
 
-        error(e);
+        error.call(this, e);
       }
 
     } finally {
 
       if (complete) {
 
-        complete();
+        complete.call(this);
       }
     }
   };
@@ -99,7 +99,7 @@ SC9L10101.displayMode = 1;
 
       var args = arguments;
 
-      ns.tryAction(function () { action.apply(this, args) }, error, complete)
+      ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
     };
   };
 
@@ -120,7 +120,7 @@ SC9L10101.displayMode = 1;
 
         var args = arguments;
 
-        ns.tryAction(function () { innerSuccess.apply(this, args); });
+        ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
       };
     }
 
@@ -130,7 +130,7 @@ SC9L10101.displayMode = 1;
 
         var args = arguments;
 
-        ns.tryAction(function () { innerError.apply(this, args); });
+        ns.tryAction.call(this, function () { innerError.apply(this, args); });
       };
     }
 
@@ -138,7 +138,7 @@ SC9L10101.displayMode = 1;
 
       var args = arguments;
 
-      ns.tryAction(function () {
+      ns.tryAction.call(this, function () {
 
         if (innerComplete) {
 
@@ -169,7 +169,7 @@ SC9L10101.displayMode = 1;
 
         var args = arguments;
 
-        ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+        ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
       };
 
     } else {
@@ -229,7 +229,7 @@ SC9L10101.load = function (date) {
 
   var error = hideLoading;
 
-  SC9L10101.tryAction(action, error);
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -871,7 +871,7 @@ $(function() {
 
     var error = function () { $('#divLoadingIcon').hide(); };
 
-    SC9L10101.tryAction(action, error);
+    SC9L10101.tryAction.call(this, action, error);
   });
 
   // 左ボタン
@@ -1029,7 +1029,7 @@ SC9L10101.openGraphDialog = function() {
 
   var error = hideLoading;
 
-  SC9L10101.tryAction(action, error);
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -1084,7 +1084,7 @@ SC9L10101.openDetailsDialog = function(parameter) {
 
   var error = hideLoading;
 
-  SC9L10101.tryAction(action, error);
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -1125,7 +1125,7 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
 
   var error = hideLoading();
 
-  SC9L10101.tryAction(action, error);
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -1242,7 +1242,7 @@ SC9L10101.raiten = function (yoyakuCd) {
 
   var error = hideLoading;
 
-  SC9L10101.tryAction(action, error);
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**

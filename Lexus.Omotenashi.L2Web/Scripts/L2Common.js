@@ -82,7 +82,7 @@ L2Common.executePost = function (url, data) {
 
             if (action) {
 
-                action();
+                action.call(this);
             }
 
         } catch (e) {
@@ -91,14 +91,14 @@ L2Common.executePost = function (url, data) {
 
             if (error) {
 
-                error(e);
+                error.call(this, e);
             }
 
         } finally {
 
             if (complete) {
 
-                complete();
+                complete.call(this);
             }
         }
     };
@@ -115,7 +115,7 @@ L2Common.executePost = function (url, data) {
 
             var args = arguments;
 
-            ns.tryAction(function () { action.apply(this, args) }, error, complete)
+            ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
         };
     };
 
@@ -136,7 +136,7 @@ L2Common.executePost = function (url, data) {
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerSuccess.apply(this, args); });
+                ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
             };
         }
 
@@ -146,7 +146,7 @@ L2Common.executePost = function (url, data) {
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerError.apply(this, args); });
+                ns.tryAction.call(this, function () { innerError.apply(this, args); });
             };
         }
 
@@ -154,7 +154,7 @@ L2Common.executePost = function (url, data) {
 
             var args = arguments;
 
-            ns.tryAction(function () {
+            ns.tryAction.call(this, function () {
 
                 if (innerComplete) {
 
@@ -185,7 +185,7 @@ L2Common.executePost = function (url, data) {
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+                ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
             };
 
         } else {

@@ -20,7 +20,7 @@ $(function () {
 
           if (action) {
 
-            action();
+            action.call(this);
           }
 
         } catch (e) {
@@ -29,14 +29,14 @@ $(function () {
 
           if (error) {
 
-            error(e);
+            error.call(this, e);
           }
 
         } finally {
 
           if (complete) {
 
-            complete();
+            complete.call(this);
           }
         }
       };
@@ -53,7 +53,7 @@ $(function () {
 
           var args = arguments;
 
-          ns.tryAction(function () { action.apply(this, args) }, error, complete)
+          ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
         };
       };
 
@@ -74,7 +74,7 @@ $(function () {
 
             var args = arguments;
 
-            ns.tryAction(function () { innerSuccess.apply(this, args); });
+            ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
           };
         }
 
@@ -84,7 +84,7 @@ $(function () {
 
             var args = arguments;
 
-            ns.tryAction(function () { innerError.apply(this, args); });
+            ns.tryAction.call(this, function () { innerError.apply(this, args); });
           };
         }
 
@@ -92,7 +92,7 @@ $(function () {
 
           var args = arguments;
 
-          ns.tryAction(function () {
+          ns.tryAction.call(this, function () {
 
             if (innerComplete) {
 
@@ -123,7 +123,7 @@ $(function () {
 
             var args = arguments;
 
-            ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+            ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
           };
 
         } else {
@@ -175,7 +175,7 @@ $(function () {
 
         var error = CloseLoading;
 
-        SC9L00225.tryAction(action, error);
+        SC9L00225.tryAction.call(this, action, error);
     });
 
     // 徒歩ボタン押下
@@ -252,7 +252,7 @@ $(function () {
 
         var error = CloseLoading;
 
-        SC9L00225.tryAction(action, error);
+        SC9L00225.tryAction.call(this, action, error);
     });
 
     $('.closebtn').on('click', function (e) {
@@ -332,7 +332,7 @@ function BindRowCliceEvent() {
 
                 if (action) {
 
-                    action();
+                    action.call(this);
                 }
 
             } catch (e) {
@@ -341,14 +341,14 @@ function BindRowCliceEvent() {
 
                 if (error) {
 
-                    error(e);
+                    error.call(this, e);
                 }
 
             } finally {
 
                 if (complete) {
 
-                    complete();
+                    complete.call(this);
                 }
             }
         };
@@ -365,7 +365,7 @@ function BindRowCliceEvent() {
 
                 var args = arguments;
 
-                ns.tryAction(function () { action.apply(this, args) }, error, complete)
+                ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
             };
         };
 
@@ -386,7 +386,7 @@ function BindRowCliceEvent() {
 
                     var args = arguments;
 
-                    ns.tryAction(function () { innerSuccess.apply(this, args); });
+                    ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
                 };
             }
 
@@ -396,7 +396,7 @@ function BindRowCliceEvent() {
 
                     var args = arguments;
 
-                    ns.tryAction(function () { innerError.apply(this, args); });
+                    ns.tryAction.call(this, function () { innerError.apply(this, args); });
                 };
             }
 
@@ -404,7 +404,7 @@ function BindRowCliceEvent() {
 
                 var args = arguments;
 
-                ns.tryAction(function () {
+                ns.tryAction.call(this, function () {
 
                     if (innerComplete) {
 
@@ -435,7 +435,7 @@ function BindRowCliceEvent() {
 
                     var args = arguments;
 
-                    ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+                    ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
                 };
 
             } else {
@@ -506,7 +506,7 @@ function BindRowCliceEvent() {
 
         var error = CloseLoading;
 
-        SC9L00225.tryAction(action, error);
+        SC9L00225.tryAction.call(this, action, error);
     });
 
 }

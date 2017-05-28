@@ -78,7 +78,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
             if (action) {
 
-                action();
+                action.call(this);
             }
 
         } catch (e) {
@@ -87,14 +87,14 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
             if (error) {
 
-                error(e);
+                error.call(this, e);
             }
 
         } finally {
 
             if (complete) {
 
-                complete();
+                complete.call(this);
             }
         }
     };
@@ -111,7 +111,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
             var args = arguments;
 
-            ns.tryAction(function () { action.apply(this, args) }, error, complete)
+            ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
         };
     };
 
@@ -132,7 +132,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerSuccess.apply(this, args); });
+                ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
             };
         }
 
@@ -142,7 +142,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerError.apply(this, args); });
+                ns.tryAction.call(this, function () { innerError.apply(this, args); });
             };
         }
 
@@ -150,7 +150,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
             var args = arguments;
 
-            ns.tryAction(function () {
+            ns.tryAction.call(this, function () {
 
                 if (innerComplete) {
 
@@ -181,7 +181,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
                 var args = arguments;
 
-                ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+                ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
             };
 
         } else {
@@ -295,7 +295,7 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
 
     var error = SC9L00243.hideLoading;
 
-    SC9L00243.tryAction(action, error);
+    SC9L00243.tryAction.call(this, action, error);
 };
 
 /////////////////////////////////////////////////////////////////////////
@@ -335,7 +335,7 @@ SC9L00243.callSC9L00228 = function () {
 
     var error = SC9L00243.hideLoading;
 
-    SC9L00243.tryAction(action, error);
+    SC9L00243.tryAction.call(this, action, error);
 }
 
 /**
@@ -616,7 +616,7 @@ SC9L00243.reloadReservation = function (cdRtt) {
 
     var error = hideLoading;
 
-    SC9L00243.tryAction(action, error);
+    SC9L00243.tryAction.call(this, action, error);
 }
 
 /**
@@ -691,7 +691,7 @@ SC9L00243.commit = function () {
 
     var error = SC9L00243.hideLoading;
 
-    SC9L00243.tryAction(action, error);
+    SC9L00243.tryAction.call(this, action, error);
 }
 
 $(function () {
@@ -755,7 +755,7 @@ $(function () {
 
         var error = SC9L00243.hideLoading;
 
-        SC9L00243.tryAction(action, error);
+        SC9L00243.tryAction.call(this, action, error);
     });
 });
 

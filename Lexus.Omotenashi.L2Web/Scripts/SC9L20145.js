@@ -115,7 +115,7 @@ $(function(){
 
             var error = hideLoading;
 
-            L2Common.tryAction(action, error);
+            L2Common.tryAction.call(this, action, error);
         }
     });
     
