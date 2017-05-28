@@ -104,7 +104,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 車両ステータスを取得
         /// </summary>
         TVWL306T_DTO Select(string cdKaisya, decimal cdVcl);
-
         TVWL306T_DTO SelectWashPlan(string cdKaisya, string cdTenpo, string washPlan, decimal washNo);
 
         /// <summary>
@@ -150,9 +149,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         TVWL313TDTO Select(string cdKaisya, string cdTenpo, int noActual);
         TVWL313TDTO SelectRtt(string cdKaisya, decimal cdVcl,  decimal rtt);
         TVWL313TDTO SelectYoyaku(string cdKaisya, decimal cdVcl, decimal cdYoyaku);
-
-
-        TVWL313TDTO SelectJisseki(string cdKaisya, decimal cdVcl);
 
         /// <summary>
         /// 作業実績を追加する

@@ -349,6 +349,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 車両ステータスを取得する
             TVWL306T_DTO dto306t = DbContext.TVWL306T.Select(kaisyaCd, vclId);
+
             VehicleWashReservationDTO data = new VehicleWashReservationDTO();
             data.noWorkact = nextNoWorkAct;
             data.cdYoyaku = (cdYoyaku != null && cdYoyaku != 0 ? cdYoyaku.ToString() : null);
@@ -382,21 +383,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (setCnt == 0) result = 1;
 
-
-            // 車両IDから予約を検索
-            var obj = DbContext.TVWL313T.SelectJisseki(kaisyaCd, vclId);
-
             // 先行作業中の時には実績データを引き継ぐ
-            //if (dto306t.rCnt > 0 && dto306t.rttId == null &&
-            //    dto306t.ddWashPlan != null && dto306t.ddWashPlan == plan.ddWashplan &&
-            //    dto306t.noWash != null && dto306t.noWash == plan.noWash &&
-            //    dto306t.noActual != null && dto306t.noActual != 0)
-            if (obj.rCnt > 0 &&
-                obj.ddWashPlan != null && obj.ddWashPlan == plan.ddWashplan &&
-                obj.noWash != null && obj.noWash == plan.noWash &&
-                obj.noActual != null && obj.noActual != 0)
+            if (dto306t.rCnt > 0 && dto306t.rttId == null &&
+                dto306t.ddWashPlan != null && dto306t.ddWashPlan == plan.ddWashplan &&
+                dto306t.noWash != null && dto306t.noWash == plan.noWash &&
+                dto306t.noActual != null && dto306t.noActual != 0)
             {
-                setCnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclId, (decimal)obj.noActual, obj.rttId, rttId);
+                setCnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclId, (decimal)dto306t.noActual, dto306t.rttId,rttId);
             }
             else 
             {
