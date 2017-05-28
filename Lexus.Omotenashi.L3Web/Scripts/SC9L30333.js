@@ -597,7 +597,7 @@ var L30333Const
                     chipNo: chipNo
                 },
                 function (ret) {
-                    var c = L30333.getChipElement(rttCd, chipNo)
+                    var c = L30333.getChipElement(rttId, chipNo)
                     if (c.length > 0) {
                         return
                     }
