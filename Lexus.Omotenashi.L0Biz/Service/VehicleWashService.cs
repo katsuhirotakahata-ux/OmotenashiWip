@@ -1077,10 +1077,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var washList = new WashWaitList();
             washList.TimeTable = timeTable;
 
-            IEnumerable<WashInfoDTO> work = null;
-            IEnumerable<WashInfoDTO> express = null;
-            IEnumerable<WashInfoDTO> free = null;
-            IEnumerable<WashInfoDTO> reservAll = null;
+            IEnumerable<WashInfoDTO> work = new List<WashInfoDTO>();
+            IEnumerable<WashInfoDTO> express = new List<WashInfoDTO>();
+            IEnumerable<WashInfoDTO> free = new List<WashInfoDTO>();
+            IEnumerable<WashInfoDTO> reservAll = new List<WashInfoDTO>();
 
             if (mode == WashListType.WashAppleWatch)
             {
