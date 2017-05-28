@@ -597,7 +597,7 @@ var L30333Const
                     chipNo: chipNo
                 },
                 function (ret) {
-                    var c = L30333.getChipElement(elm.para.rttCd, 1)
+                    var c = L30333.getChipElement(rttCd, chipNo)
                     if (c.length > 0) {
                         return
                     }
@@ -956,6 +956,7 @@ $(function () {
                             L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                         }
                         L30333.closePopup()
+                        L30333.checkAllScrollButton()
                     }
                     else if (elm.para.operationKbn == '1') {    // 退店キャンセル
                         var chip = L30333.getChipElement(elm.para.rttCd, 1)
