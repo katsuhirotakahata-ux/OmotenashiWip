@@ -871,7 +871,7 @@ $(function() {
 
     var error = function () { $('#divLoadingIcon').hide(); };
 
-    SC9L00225.tryAction(action, error);
+    SC9L10101.tryAction(action, error);
   });
 
   // 左ボタン
