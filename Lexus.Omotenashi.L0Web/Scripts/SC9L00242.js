@@ -191,7 +191,7 @@ $(function () {
             ClosePopUp(false);
         };
 
-        SC9L00242.tryAction.call(this, actin, null, CloseLoading);
+        SC9L00242.tryAction.call(this, action, null, CloseLoading);
 
     });
 
