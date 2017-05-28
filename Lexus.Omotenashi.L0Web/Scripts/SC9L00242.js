@@ -5,26 +5,26 @@ SC9L00242 = {
     CONST: {
         // SC9L20115からの呼び出し
         PARENT_SC9L20115: '1',
-        
+
         // SC9L00149からの呼び出し
         PARENT_SC9L00243: '2',
 
         // 続柄(本人)
         KB_ZOKUGARA_HONNIN: '0',
-        
+
         // 続柄(お連れ様)
         KB_ZOKUGARA_OTURE: '9',
-        
+
         // 続柄(本人)表示名称
         KB_ZOKUGARA_HONNIN_NAME: 'ご本人様',
-        
+
         // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様',
 
         // アバターアイコンの最大顔通知ID
         AVATAR_ICON_MAX_ID: 99
     }
-}
+};
 
 /**
  * エラートラップ用の関数を定義する
