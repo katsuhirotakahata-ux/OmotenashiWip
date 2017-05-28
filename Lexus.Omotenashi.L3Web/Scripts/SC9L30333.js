@@ -1032,6 +1032,11 @@ var L30333Const
                     chipNo: chipNo
                 },
                 function (ret) {
+                    var c = L30333.getChipElement(elm.para.rttCd, 1)
+                    if (c.length > 0) {
+                        return
+                    }
+
                     var parentElm = null
                     if (L3Common.isNullOrEmpty(tableNo) || tableNo == '') {
                         parentElm = L30333.getAreaElement(areaCd).find('.area-chips')
