@@ -26,6 +26,139 @@ SC9L00242 = {
     }
 }
 
+/**
+ * エラートラップ用の関数を定義する
+ * @param {object} ns - 名前空間(namespace)
+ */
+(function (ns) {
+    /**
+      * エラートラップを行いつつ引数で指定されたアクションを実行します
+      * @param {function} action - 実行したいアクション
+      * @param {function} error - 例外発生時に行う処理
+      * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+      */
+    ns.tryAction = ns.tryAction || function (action, error, complete) {
+
+        try {
+
+            if (action) {
+
+                action();
+            }
+
+        } catch (e) {
+
+            console.log("tryAction Error: " + e.message, e);
+
+            if (error) {
+
+                error(e);
+            }
+
+        } finally {
+
+            if (complete) {
+
+                complete();
+            }
+        }
+    };
+
+    /**
+      * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+      * @param {function} action - 実行したいアクション
+      * @param {function} error - 例外発生時に行う処理
+      * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+      */
+    ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+        return function () {
+
+            var args = arguments;
+
+            ns.tryAction(function () { action.apply(this, args) }, error, complete)
+        };
+    };
+
+    /**
+      * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+      * @param {object} params - Ajaxのパラメータ
+      * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+      */
+    ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+
+        var innerSuccess = params.success;
+        var innerError = params.error;
+        var innerComplete = params.complete;
+
+        if (params.success) {
+
+            params.success = function () {
+
+                var args = arguments;
+
+                ns.tryAction(function () { innerSuccess.apply(this, args); });
+            };
+        }
+
+        if (params.error) {
+
+            params.error = function () {
+
+                var args = arguments;
+
+                ns.tryAction(function () { innerError.apply(this, args); });
+            };
+        }
+
+        params.complete = function () {
+
+            var args = arguments;
+
+            ns.tryAction(function () {
+
+                if (innerComplete) {
+
+                    innerComplete.apply(this, args);
+                }
+
+            }, null, finallyAction);
+        };
+
+        return $.ajax(params);
+    };
+
+    /** 
+     * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+     * @param {string} url - POST先URL 
+     * @param {object} data - 送信データ 
+     * @param {function} resultAction - サーバーからの応答に対する処理関数 
+     * @param {string} dataType - サーバー応答のデータ種別 
+     * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+     */
+    ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+        var innerAction = resultAction;
+
+        if (resultAction) {
+
+            resultAction = function () {
+
+                var args = arguments;
+
+                ns.tryAction(function () { innerAction.apply(this, args); }, null, finallyAction);
+            };
+
+        } else {
+
+            resultAction = finallyAction;
+        }
+
+        return $.post(url, data, resultAction, dataType);
+    };
+})(SC9L00242);
+
+
 var isLoadedFace = false;
 var isLoadedLinked = false;
 var isLoadedFloor = false;
@@ -52,103 +185,91 @@ $(function () {
     $('.btn-box-left').on('click', function (e) {
 
         // ローディングアイコン表示
-        ShowLoading();
-        ClosePopUp(false);
-        CloseLoading();
+        var action = function () {
+
+            ShowLoading();
+            ClosePopUp(false);
+        };
+
+        SC9L00242.tryAction(actin, null, CloseLoading);
 
     });
 
     // 登録ボタン押下
     $('.btn-box-right').on('click', function (e) {
 
-        // ローディングアイコン表示
-        ShowLoading();
+        var action = function () {
+            // ローディングアイコン表示
+            ShowLoading();
 
-        if ($("#displayMode").val() == "1") {
-            var selected = $(".destination-listbox li.active");
-            var tAreaCd = selected.find(".TAreaCd").val();
-            var tFloorCd = selected.find(".TFloorCd").val();
-        
-            var data = {
-                LinkedFaceChipDataList: new Array(0),
-                CdRtt: $("#CdRtt").val(),
-                tAreaCd: tAreaCd,
-                tFloorCd: tFloorCd
-            };
-            var honninFlg = false;
-            $(".features-list li div.active").parent().each(function () {
-                var detailInfo = {
-                    CdKaotuti: $(this).find("#KaoTutiId").val(),
-                    CdKaotoroku: $(this).find("#KaoTourokuId").val(),
-                    MjSkaoimg: $(this).find("#MjSkaoimg").val(),
-                    CdCstmr: $(this).find("#KaoKokyakuId").val(),
-                    KbZokugara: $(this).find("#KbZokugara").val()
-                }
-                data["LinkedFaceChipDataList"].push(detailInfo);
-                honninFlg = true;
-            });
+            if ($("#displayMode").val() == "1") {
+                var selected = $(".destination-listbox li.active");
+                var tAreaCd = selected.find(".TAreaCd").val();
+                var tFloorCd = selected.find(".TFloorCd").val();
 
-            $(".features-list li").each(function () {
-                var KbZokugara = $(this).find("#KbZokugara").val();
-                if (KbZokugara != "0") {
-                    if (!honninFlg) {
-                        KbZokugara = "0"
-                        honninFlg = true;
-                    } else {
-                        KbZokugara = "9"
-                    }
+                var data = {
+                    LinkedFaceChipDataList: new Array(0),
+                    CdRtt: $("#CdRtt").val(),
+                    tAreaCd: tAreaCd,
+                    tFloorCd: tFloorCd
+                };
+                var honninFlg = false;
+                $(".features-list li div.active").parent().each(function () {
                     var detailInfo = {
                         CdKaotuti: $(this).find("#KaoTutiId").val(),
                         CdKaotoroku: $(this).find("#KaoTourokuId").val(),
                         MjSkaoimg: $(this).find("#MjSkaoimg").val(),
                         CdCstmr: $(this).find("#KaoKokyakuId").val(),
-                        KbZokugara: KbZokugara
+                        KbZokugara: $(this).find("#KbZokugara").val()
                     }
                     data["LinkedFaceChipDataList"].push(detailInfo);
-                }
-            });
+                    honninFlg = true;
+                });
 
-            $.ajax({
-                type: "POST",
-                cache: false,
-                url: window.parent.SC9L00242.controllerPath + "/Update",
-                contentType: 'application/json',
-                data: JSON.stringify(data),
-                success: function (data) {
-                    data = eval(data);
-                    if (data.ResultCode != 'OK') {
-                        alert(data.Message);
+                $(".features-list li").each(function () {
+                    var KbZokugara = $(this).find("#KbZokugara").val();
+                    if (KbZokugara != "0") {
+                        if (!honninFlg) {
+                            KbZokugara = "0"
+                            honninFlg = true;
+                        } else {
+                            KbZokugara = "9"
+                        }
+                        var detailInfo = {
+                            CdKaotuti: $(this).find("#KaoTutiId").val(),
+                            CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                            MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                            CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                            KbZokugara: KbZokugara
+                        }
+                        data["LinkedFaceChipDataList"].push(detailInfo);
                     }
-                    CloseLoading();
-                    ClosePopUp(true);
-                },
-                error: function (data) {
-                    CloseLoading();
-                    ClosePopUp(true);
-                }
-            });
-        } else if ($("#displayMode").val() == "2") {
-            var data = {
-                RttId: $("#CdRtt").val(),
-                KyakuList: new Array(0)
-            };
+                });
 
-            $(".features-list li div.active").parent().each(function () {
-                var detailInfo = {
-                    KaoTutiId: $(this).find("#KaoTutiId").val(),
-                    KokyakuId: $(this).find("#KaoKokyakuId").val(),
-                    ZokugaraKb: $(this).find("#KbZokugara").val(),
-                    ZokugaraMj: $(this).find(".button").text(),
-                    KaoPath: $(this).find("#MjSkaoimg").val(),
-                    DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
-                    TFuyoFlag: $(this).find("#TFuyoFlag").val()
-                }
-                data["KyakuList"].push(detailInfo);
-            });
+                SC9L00242.tryAjax({
+                    type: "POST",
+                    cache: false,
+                    url: window.parent.SC9L00242.controllerPath + "/Update",
+                    contentType: 'application/json',
+                    data: JSON.stringify(data),
+                    success: function (data) {
+                        data = eval(data);
+                        if (data.ResultCode != 'OK') {
+                            alert(data.Message);
+                        }
+                        ClosePopUp(true);
+                    },
+                    error: function (data) {
+                        ClosePopUp(true);
+                    }
+                }, CloseLoading);
+            } else if ($("#displayMode").val() == "2") {
+                var data = {
+                    RttId: $("#CdRtt").val(),
+                    KyakuList: new Array(0)
+                };
 
-            $(".features-list li").each(function () {
-                var KbZokugara = $(this).find("#KbZokugara").val();
-                if (KbZokugara != "0") {
+                $(".features-list li div.active").parent().each(function () {
                     var detailInfo = {
                         KaoTutiId: $(this).find("#KaoTutiId").val(),
                         KokyakuId: $(this).find("#KaoKokyakuId").val(),
@@ -159,13 +280,32 @@ $(function () {
                         TFuyoFlag: $(this).find("#TFuyoFlag").val()
                     }
                     data["KyakuList"].push(detailInfo);
-                }
-            });
-            parent.SC9L00243.SetCustomerList(data);
-            CloseLoading();
-            ClosePopUp(true);
-        }
+                });
 
+                $(".features-list li").each(function () {
+                    var KbZokugara = $(this).find("#KbZokugara").val();
+                    if (KbZokugara != "0") {
+                        var detailInfo = {
+                            KaoTutiId: $(this).find("#KaoTutiId").val(),
+                            KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                            ZokugaraKb: $(this).find("#KbZokugara").val(),
+                            ZokugaraMj: $(this).find(".button").text(),
+                            KaoPath: $(this).find("#MjSkaoimg").val(),
+                            DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
+                            TFuyoFlag: $(this).find("#TFuyoFlag").val()
+                        }
+                        data["KyakuList"].push(detailInfo);
+                    }
+                });
+                parent.SC9L00243.SetCustomerList(data);
+                CloseLoading();
+                ClosePopUp(true);
+            }
+        };
+
+        var error = CloseLoading;
+
+        SC9L00242.tryAction(action, CloseLoading);
     });
 
     // ご本人/お連れ様切り替えボタン押下
@@ -259,125 +399,136 @@ function CloseLoading() {
 // 顔情報エリア非同期更新
 function LoadFaceArea(isDispLoading) {
 
-    // ローディングアイコン
-    if (!isDispLoading) {
-        $("#faceListLoading").show();
-    }
-
-    var customerList;
-    if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L20115) {
-        customerList = parent.SC9L20115.GetCustomerList();
-    } else if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L00243) {
-        customerList = parent.SC9L00243.GetCustomerList();
-        customerList.ctRtt = customerList.RttId;
-    }
-
-    var kaoTutiIdList = [];
-    if (customerList != null) {
-        for (var i = 0; i < customerList.KyakuList.length; i++) {
-            kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+    var action = function () {
+        // ローディングアイコン
+        if (!isDispLoading) {
+            $("#faceListLoading").show();
         }
-    }
 
-    // 顔情報エリア情報取得        
-    var postParam = {
-        cdRtt: customerList.ctRtt,
-        displayMode: $("#displayMode").val(),
-        cameraList: GetDispFaceCameraInfo(),
-        kaoTutiIdList: kaoTutiIdList
-    };
+        var customerList;
+        if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L20115) {
+            customerList = parent.SC9L20115.GetCustomerList();
+        } else if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L00243) {
+            customerList = parent.SC9L00243.GetCustomerList();
+            customerList.ctRtt = customerList.RttId;
+        }
 
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: window.parent.SC9L00242.controllerPath + "/ReloadFaceArea",
-        data: postParam,
-        traditional: true,
-        success: function (data) {
-            $(".popup-comstore-listbox").html(data);
-            $("#faceListLoading").hide();
-            isLoadedFace = true;
-            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+        var kaoTutiIdList = [];
+        if (customerList != null) {
+            for (var i = 0; i < customerList.KyakuList.length; i++) {
+                kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+            }
+        }
+
+        // 顔情報エリア情報取得        
+        var postParam = {
+            cdRtt: customerList.ctRtt,
+            displayMode: $("#displayMode").val(),
+            cameraList: GetDispFaceCameraInfo(),
+            kaoTutiIdList: kaoTutiIdList
+        };
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: window.parent.SC9L00242.controllerPath + "/ReloadFaceArea",
+            data: postParam,
+            traditional: true,
+            success: function (data) {
+                $(".popup-comstore-listbox").html(data);
+                $("#faceListLoading").hide();
+                isLoadedFace = true;
+                if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                    CloseLoading();
+                }
+            },
+            error: function (data) {
                 CloseLoading();
             }
-        },
-        error: function (data) {
-            CloseLoading();
-        }
-    });
+        });
+    };
+
+    var error = CloseLoading;
+
+    SC9L00242.tryAction(action, error);
 }
 
 
 // 紐付済みの顔画像情報をロード
 function LoadLinkedFaceChipData(displayMode) {
-    // ローディングアイコン
-    $("#LinkedListLoading").show();
 
-    var customerList;
-    if (displayMode == "1") {
-        customerList = parent.SC9L20115.GetCustomerList();
-    } else if (displayMode == "2") {
-        customerList = parent.SC9L00243.GetCustomerList();
-        customerList.ctRtt = customerList.RttId;
-    }
+    var action = function () {
+        // ローディングアイコン
+        $("#LinkedListLoading").show();
 
-    var kaoTutiIdList = [];
-    if(customerList != null){
-        for (var i = 0; i < customerList.KyakuList.length; i++) {
-            kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+        var customerList;
+        if (displayMode == "1") {
+            customerList = parent.SC9L20115.GetCustomerList();
+        } else if (displayMode == "2") {
+            customerList = parent.SC9L00243.GetCustomerList();
+            customerList.ctRtt = customerList.RttId;
         }
-    }
 
-    var postParam = {
-        cdRtt: customerList.ctRtt,
-        displayMode: displayMode,
-        kaoTutiIdList: kaoTutiIdList
-    };
-
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: window.parent.SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
-        traditional: true,
-        data: postParam,
-        success: function (data) {
-            $(".features-listbox").html(data);
-
-            if (displayMode == "2" && customerList != null) {
-                var kyakuCount = 0;
-                $(".features-listbox li").each(function () {
-                    if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[kyakuCount].KaoTutiId.toString()) {
-                        $(this).find("#KaoKokyakuId").val(customerList.KyakuList[kyakuCount].KokyakuId);
-                        $(this).find("#KbZokugara").val(customerList.KyakuList[kyakuCount].ZokugaraKb);
-                        if (customerList.KyakuList[kyakuCount].ZokugaraKb == SC9L00242.CONST.KB_ZOKUGARA_HONNIN)
-                        {
-                            $(this).find(".button").addClass('active');
-                        }
-                        else
-                        {
-                            $(this).find(".button").removeClass('active');
-                        }
-                        $(this).find(".button").text(customerList.KyakuList[kyakuCount].ZokugaraMj);
-                        $(this).find("#DrinkCdList").val(customerList.KyakuList[kyakuCount].DrinkCdList);
-                        $(this).find("#TFuyoFlag").val(customerList.KyakuList[kyakuCount].TFuyoFlag);
-                        kyakuCount++;
-                    }
-                });
+        var kaoTutiIdList = [];
+        if (customerList != null) {
+            for (var i = 0; i < customerList.KyakuList.length; i++) {
+                kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
             }
-            $("#LinkedListLoading").hide();
-            SetZokugaraKubun();
-            isLoadedLinked = true;
-            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+        }
+
+        var postParam = {
+            cdRtt: customerList.ctRtt,
+            displayMode: displayMode,
+            kaoTutiIdList: kaoTutiIdList
+        };
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: window.parent.SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
+            traditional: true,
+            data: postParam,
+            success: function (data) {
+                $(".features-listbox").html(data);
+
+                if (displayMode == "2" && customerList != null) {
+                    var kyakuCount = 0;
+                    $(".features-listbox li").each(function () {
+                        if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[kyakuCount].KaoTutiId.toString()) {
+                            $(this).find("#KaoKokyakuId").val(customerList.KyakuList[kyakuCount].KokyakuId);
+                            $(this).find("#KbZokugara").val(customerList.KyakuList[kyakuCount].ZokugaraKb);
+                            if (customerList.KyakuList[kyakuCount].ZokugaraKb == SC9L00242.CONST.KB_ZOKUGARA_HONNIN) {
+                                $(this).find(".button").addClass('active');
+                            }
+                            else {
+                                $(this).find(".button").removeClass('active');
+                            }
+                            $(this).find(".button").text(customerList.KyakuList[kyakuCount].ZokugaraMj);
+                            $(this).find("#DrinkCdList").val(customerList.KyakuList[kyakuCount].DrinkCdList);
+                            $(this).find("#TFuyoFlag").val(customerList.KyakuList[kyakuCount].TFuyoFlag);
+                            kyakuCount++;
+                        }
+                    });
+                }
+                $("#LinkedListLoading").hide();
+                SetZokugaraKubun();
+                isLoadedLinked = true;
+                if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                    CloseLoading();
+                }
+
+                //顔画像差し替え
+                SetChangeFeaturesFaceChipEvent();
+            },
+            error: function (data) {
                 CloseLoading();
             }
+        });
+    };
 
-            //顔画像差し替え
-            SetChangeFeaturesFaceChipEvent();
-        },
-        error: function (data) {
-            CloseLoading();
-        }
-    });
+    var error = CloseLoading;
+
+    SC9L00242.tryAction(action, error);
 }
 
 
