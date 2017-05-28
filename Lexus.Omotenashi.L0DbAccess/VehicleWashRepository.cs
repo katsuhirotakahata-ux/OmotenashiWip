@@ -1641,7 +1641,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("             ELSE '整備' END AS MJ_SENSYA,  -- 27.洗車ステータス         ");
             sb.AppendLine("     L101T.DD_HKYOTEI,                   -- 28.引渡予定日                ");
             sb.AppendLine("     L101T.TM_HKYOTEI,                   -- 29.引渡予定時間              ");
-            sb.AppendLine("     '1' AS KB_UMATIGAISYUTU,            -- 30.待ち外出                  ");
+            sb.AppendLine("     CASE CD_NYUSYUKKO                                                   ");
+            sb.AppendLine("       WHEN '10' THEN '1'                                                ");
+            sb.AppendLine("       WHEN '11' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '12' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '13' THEN '4'                                                ");
+            sb.AppendLine("       WHEN '14' THEN '2'                                                ");
+            sb.AppendLine("       WHEN '21' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '22' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '23' THEN '4'                                                ");
+            sb.AppendLine("       WHEN '24' THEN '2'                                                ");
+            sb.AppendLine("     ELSE '2'                                                            ");
+            sb.AppendLine("     END AS KB_UMATIGAISYUTU,            -- 30.待ち外出                  ");
             sb.AppendLine("     '' AS FG_SEISO,                     -- 31.室内清掃のみフラグ        ");
             sb.AppendLine("     '1' AS FG_SERVICE,                  -- 32.サービス判断フラグ        ");
             sb.AppendLine("     -- 33.特急車フラグ                                                  ");
@@ -1712,6 +1723,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND L315T.KB_LINK = :KB_LINK                                        ");
             sb.AppendLine("     AND (   L313T.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK) ");
             sb.AppendLine("          OR L313T.CD_WASHSTAT IS NULL)                                  ");
+            sb.AppendLine("     AND L101T.CD_NYUSYUKKO != '15'                                      ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1935,7 +1947,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     END MJ_SENSYA,				-- 来店目的												");
             sb.AppendLine("     L101T.DD_HKYOTEI, 			-- 引渡予定日  											");
             sb.AppendLine("     L101T.TM_HKYOTEI, 			-- 引渡予定時間											");
-            sb.AppendLine("     '1' AS KB_UMATIGAISYUTU,  	-- 待ち外出												");
+            sb.AppendLine("     CASE CD_NYUSYUKKO                                                                   ");
+            sb.AppendLine("       WHEN '10' THEN '1'                                                                ");
+            sb.AppendLine("       WHEN '11' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '12' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '13' THEN '4'                                                                ");
+            sb.AppendLine("       WHEN '14' THEN '2'                                                                ");
+            sb.AppendLine("       WHEN '21' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '22' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '23' THEN '4'                                                                ");
+            sb.AppendLine("       WHEN '24' THEN '2'                                                                ");
+            sb.AppendLine("     ELSE '2'                                                                            ");
+            sb.AppendLine("     END AS KB_UMATIGAISYUTU,    -- 待ち外出                                             ");
             sb.AppendLine("     ''  AS FG_SEISO, 			-- 室内清掃のみフラグ									");
             sb.AppendLine("     '1' AS FG_SERVICE, 			-- サービス判断フラグ									");
             sb.AppendLine("     CASE WHEN L315T.DT_SETEXPR IS NOT NULL        THEN L315T.DT_SETEXPR        			");
