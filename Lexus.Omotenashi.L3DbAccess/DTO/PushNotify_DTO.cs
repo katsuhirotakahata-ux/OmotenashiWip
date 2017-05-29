@@ -16,13 +16,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     public class SendOffInfo_DTO
     {
         /// <summary>
-        /// 使用者名カナ
+        /// お客様名カナ
         /// </summary>
-        public string siyoMeiKana { get; set; }
+        public string oyakuMeiKana { get; set; }
         /// <summary>
-        /// 使用者名漢字
+        /// お客様名漢字
         /// </summary>
-        public string siyoMeiKanji { get; set; }
+        public string oyakuMeiKanji { get; set; }
         /// <summary>
         /// 新規フラグ
         /// </summary>

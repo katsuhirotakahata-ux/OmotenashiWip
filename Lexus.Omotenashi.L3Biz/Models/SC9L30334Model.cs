@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DtKenti = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
                                       : visitor.DtKenti.ToString("M/dd");
                     data.DtKentiFull = visitor.DtKenti.ToString();
-                    data.DispName = visitor.KjSiyo;
+                    data.DispName = visitor.KjOkyaku;
                     data.KjTanscmei = visitor.KjTanscmei;
                     data.MJSyamei = visitor.MjSyasyu;
                     data.MJColor = visitor.MjColor;

@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sb.AppendLine(" SELECT                               ");
             sb.AppendLine("        L310T.CD_RTT                  ");
             sb.AppendLine("      , L310T.NO_RCHIP                ");
-            sb.AppendLine("      , L240V.KJ_SIYOM                ");
+            sb.AppendLine("      , L240V.KJ_OKYAKUM                ");
             sb.AppendLine("      , L240V.MJ_UMOKUTEKI            ");
             sb.AppendLine("      , L316M.CD_TFLOOR               ");
             sb.AppendLine("      , L310T.CD_TAREA                ");
@@ -128,8 +128,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 switch (mode) 
                 {
                     case sMode.cstmrName:
-                        sb.AppendLine("   AND L240V.KJ_SIYOM   LIKE :KJ_SIYOM   ");
-                        cmd.Add(":KJ_SIYOM", "%"+ cstmrName +"%");
+                        sb.AppendLine("   AND L240V.KJ_OKYAKUM   LIKE :KJ_OKYAKUM   ");
+                        cmd.Add(":KJ_OKYAKUM", "%" + cstmrName + "%");
                         break;  
 
                     case sMode.noSeiri:
