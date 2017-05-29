@@ -405,13 +405,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 this.Fill(dt, cmd);
 
                 decimal rttId = 0;
-                if (0 < dt.Rows.Count)
+                if (0 == dt.Rows.Count)
                 {
-                    if (dt.Rows[0][0] != DBNull.Value)
-                    {
-                        rttId = decimal.Parse(dt.Rows[0][0].ToString());
-                    }
+                    rttId = -1;
                 }
+                else if (dt.Rows[0][0] == DBNull.Value)
+                {
+                    rttId = 0;
+                }
+                else
+                {
+                    rttId = decimal.Parse(dt.Rows[0][0].ToString());
+                }
+
 
                 return rttId;
             }
