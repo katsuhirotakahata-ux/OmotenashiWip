@@ -78,7 +78,7 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 
             if (action) {
 
-                action.call(this);
+                return action.call(this);
             }
 
         } catch (e) {
@@ -691,7 +691,7 @@ SC9L00243.commit = function () {
 
     var error = SC9L00243.hideLoading;
 
-    SC9L00243.tryAction.call(this, action, error);
+    return SC9L00243.tryAction.call(this, action, error);
 }
 
 $(function () {
