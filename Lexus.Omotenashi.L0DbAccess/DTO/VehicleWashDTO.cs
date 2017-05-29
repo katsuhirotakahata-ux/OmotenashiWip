@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
-        public decimal CcVcl { get; set; }
+        public decimal CdVcl { get; set; }
         
         /// <summary>
         /// 予約ID
@@ -362,6 +362,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_WIPEED")]
         public DateTime? wipeEndTime { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public DateTime DtWorkStartDisp { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public DateTime DtWorkCompDisp { get; set; }
 
         /// <summary>
         /// コンストラクタ

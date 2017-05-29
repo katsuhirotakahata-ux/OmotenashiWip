@@ -184,11 +184,6 @@ var L30332Const;
         /* 外出エリア有フラグ */
         IsOutArea: "",
 
-        /* 検索結果パラメータ */
-        SearchResult: {
-            rtt: 0,
-            chipNo: 0
-    },
     },
 
     /**
@@ -1342,12 +1337,6 @@ var L30332Const;
             L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
                              L30336Model.SearchCustomerInfo.chipNo, false);
 
-            // 検索対象データクリア
-            L30332Model.SearchResult = {
-                rtt: 0,
-                chipNo: 0,
-                tFloor: "",
-            }
 
             // 検索キャンセル
             if (searchClear != false) {
@@ -1399,8 +1388,8 @@ var L30332Const;
                                      L30336Model.SearchCustomerInfo.chipNo);
 
                     // チップ位置までスクロール
-                    $(L30332.GetChipElementChip(L30336Model.SearchCustomerInfo.rttId,
-                                                L30336Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
+                    L30332.scrollChipPosition($(L30332.GetChipElementChip(L30336Model.SearchCustomerInfo.rttId,
+                                            L30336Model.SearchCustomerInfo.chipNo)));
 
                     // スクロールバーがチラ見するので隠す
                     $.each($('.floor-wrap'), function (i, e) {
@@ -1412,7 +1401,40 @@ var L30332Const;
                     cnt ++;
                 }
             });
+
+            if (cnt == 0) {
+                // データが0件の時
+                L3Common.ErrDailog("別フロアにいます");
+
+                // 検索状態解除
+                L30332.searchClear();
+                // 検索キャンセル
+                L30336.setSearchClear();
+            }
         },
+
+        /* 選択されたチップ位置までスクロール */
+        scrollChipPosition: function ($selectChip) {
+            //チップをラップする要素
+            var $chipWrap = $selectChip.parent();
+            //エリア表示部本体
+            var $chipArea = $chipWrap.parent();
+            //エリア表示部スクロール量
+            var aS = $chipArea.scrollTop();
+            //エリア表示部高さ
+            var aH = $chipArea.height();
+            //チップ高さ
+            var cH = $chipWrap.height();
+            //チップの位置(表示部より上、または表示中 : 表示部より下)
+            var position = (aH > $chipWrap.position().top) ? aS + $chipWrap.position().top : $chipWrap.position().top;
+
+            //スクロール位置分岐 パターン( 表示部より上 : 上に見切れ : 表示中 : 表示部より下、下に見切れ )
+            var scrollParam = (aS > (position + cH)) ? position
+                                : (aS > position) ? position
+                                : ((aS + aH) > (position + cH)) ? aS : position;
+            //スクロール実行
+            $chipArea.scrollTop(scrollParam);
+        }
 
     };
 

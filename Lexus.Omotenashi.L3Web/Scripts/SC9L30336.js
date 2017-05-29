@@ -119,6 +119,7 @@ var L30336 = {
         target.attr("src", "Image/SC9L30336/Search1.png");
         target.data('mode', 1);
         target.attr('data-mode', 1);
+        L30336.clearCustomerInfo();
     },
 
     /* 検索時ボタン押した時のコールバック */

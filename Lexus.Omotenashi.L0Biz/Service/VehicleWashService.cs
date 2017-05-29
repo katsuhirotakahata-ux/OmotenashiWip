@@ -61,10 +61,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 定数
         private const string FUNC_ID = "AC9L30914";
-        private const string RESERV_SMB = "0";           // SMBから予約
-        private const string RESERV_RECEPT = "1";        // 予約から予約
-        private const string RESERV_RAITEN = "2";        // 来店受付から予約
-        private const string RESERV_DETAIL = "3";        // 詳細から予約
+        private enum ReservDiv {
+            RESERV_SMB,           // SMBから予約
+            RESERV_RECEPT,        // 予約から予約
+            RESERV_RAITEN,        // 来店受付から予約
+            RESERV_DETAIL,        // 詳細から予約
+        }
         private const string RESERV_CUSTOMER = "4";      // フロア管理、エリア管理から予約
 
         private const string CANCEL_PLAN = "0";          // 計画から削除
@@ -325,7 +327,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
+            WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, ReservDiv.RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
 
             return washWaitInfodata.Result;
         }
@@ -400,7 +402,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (washNo.HasValue)
                     SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
                 // 新たに枠を取得し返却
-                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, RESERV_RAITEN, vehicleWashReservInfoData);
+                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
             }
             else
             {
@@ -474,7 +476,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     };
 
                     // 予約登録
-                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservDetail, RESERV_RECEPT, vehicleWashReservInfoData);
+                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservDetail, ReservDiv.RESERV_RECEPT, vehicleWashReservInfoData);
                     return washWaitInfodata;
                 }
                 else
@@ -881,6 +883,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 洗車待ちリスト取得
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <param name="kbTanmatsh"></param>
         public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
         {
 
@@ -888,13 +894,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
 
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
 
-            // 洗車計画から表示運に予約を取得する
-            var result = new List<WashInfoDTO>();
+            // 洗車計画から表示順に予約を取得する
             var temp = new List<WashInfoDTO>();
             foreach (var t in data.TimeTable.AsParallel().AsOrdered())
             {
@@ -904,13 +909,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         temp.AddRange(s.Data);
                 }
             }
+            temp = temp.Select(r =>
+            {
+                var dto = new WashInfoDTO();
+                dto.DdWashplan = r.DdWashplan;
+                dto.NoWash = r.NoWash;
+                dto.CdVcl = r.CdVcl;
+                dto.CdRtt = r.CdRtt;
+                dto.CdYoyaku = r.CdYoyaku;
+                dto.CstmrInfo = r.CstmrInfo;
+                dto.KbLink = r.KbLink;
+                dto.KbReserv = r.KbReserv;
+                dto.KbScSupport = r.KbScSupport;
+                dto.setExpressTime = r.setExpressTime;
+                dto.washEndTime = r.washEndTime;
+                dto.wipeStartTime = r.wipeStartTime;
+                dto.wipeEndTime = r.wipeEndTime;
+                dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
+                dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                if (r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
+                {
+                    dto.DtWorkStartDisp = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
+                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                }
+                else
+                {
+                    // 予約が割り当てられた枠の情報を取得
+                    var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
+                    // 無料洗車の場合は取得した枠の開始・終了時間を渡す
+                    dto.DtWorkStartDisp = frame.StartTime;
+                    dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
+                }
+                return dto;
+            }).ToList();
             // 作業中
             var working = temp.Where(r => r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING).OrderBy(r => r.DT_WASH_START).ToList();
             // 待ち
-            var wait = temp.Where(r => r.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING).ToList();
+            var wait = temp.Where(r => r.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING);
             // 表示順に結果リストに追加
+            var result = new List<WashInfoDTO>(list.Count);
             result.AddRange(working);
-            result.AddRange(wait);
+            result.AddRange(wait.Where(r => r.setExpressTime != null).OrderBy(r => r.setExpressTime));
+            result.AddRange(wait.Where(r => r.setExpressTime == null).OrderBy(r => r.DtWorkStart));
 
             // 未来店レコードの来店通知IDを設定
             result = result.Select(r =>
@@ -925,36 +965,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return r;
             }).ToList();
 
-            var retList = new List<WashWaitVehicleInfo>();
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CcVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress
-            }).ToList();
+            List<WashWaitVehicleInfo> retList = null;
+            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -1002,35 +1014,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 出力
             var retList = new List<WashWaitVehicleInfo>();
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CcVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 目的名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 入出庫区分名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress
-            }).ToList();
+            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -1083,7 +1067,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
                 kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
                 addNumber = row.CstmrInfo.NoNoseiri,    // 登録番号
-                cdVcl = row.CcVcl,
+                cdVcl = row.CdVcl,
                 color = row.CstmrInfo.MjColor,
                 mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
                 mjMatigaisyutsu = row.CstmrInfo.mjMatigaisyutsu, // 待ち外出名称
@@ -1158,79 +1142,59 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var washList = new WashWaitList();
             washList.TimeTable = timeTable;
 
-            // 無料枠取得
-            //List<WashInfoDTO> free = targetList
-            //    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
-            //    .OrderBy(o => o.NoWash)
-            //    .ToList();
-            var work = new List<WashInfoDTO>();
-            var express = new List<WashInfoDTO>();
-            var free = new List<WashInfoDTO>();
-            var reservAll = new List<WashInfoDTO>();
-
-            // 予約枠取得
-            //List<WashInfoDTO> reservAll = targetList
-            //    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
-            //    .OrderBy(o => o.DtWorkComp)
-            //    // 開始時間を算出
-            //    .Select(r => SetWorkStartTime(washList.TimeTable, r))
-            //    .ToList();
+            IEnumerable<WashInfoDTO> work = new List<WashInfoDTO>();
+            IEnumerable<WashInfoDTO> express = new List<WashInfoDTO>();
+            IEnumerable<WashInfoDTO> free = new List<WashInfoDTO>();
+            IEnumerable<WashInfoDTO> reservAll = new List<WashInfoDTO>();
 
             if (mode == WashListType.WashAppleWatch)
             {
                 // 作業中車両取得
                 work = targetList
                     .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START)
-                    .ToList();
+                    .OrderBy(o => o.DT_WASH_START);
 
                 // 特急車取得  20170420追加
                 express = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime)
-                    .ToList();
+                    .OrderBy(o => o.setExpressTime);
 
                 // 無料枠取得
                 free = targetList
-                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE &&
                                 o.CstmrInfo.FgExpress == "0" &&
                                 o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DtWorkComp)
-                    .ToList();
+                    .OrderBy(o => o.NoWash)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 予約枠取得
                 reservAll = targetList
-                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB &&
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV &&
                                 o.CstmrInfo.FgExpress == "0" &&
                                 o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
                     .OrderBy(o => o.DtWorkComp)
                     // 開始時間を算出
-                    .Select(r => SetWorkStartTime(washList.TimeTable, r))
-                    .ToList();
-
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
             }
             else if (mode == WashListType.WipeAppleWatch)
             {
                 // 作業中車両取得
                 work = targetList
                     .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START)
-                    .ToList();
+                    .OrderBy(o => o.DT_WASH_START);
 
                 // 特急車取得  20170420追加
                 express = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime)
-                    .ToList();
+                    .OrderBy(o => o.setExpressTime);
 
                 // 待ち車両取得
                 free = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "0")
-                    .OrderBy(o => o.washEndTime)
-                    .ToList();
+                    .OrderBy(o => o.washEndTime);
             }
             else 
             {
@@ -1238,16 +1202,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 free = targetList
                     .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                     .OrderBy(o => o.NoWash)
-                    .ToList();
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 予約枠取得
                 reservAll = targetList
                     .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB)
                     .OrderBy(o => o.DtWorkComp)
                     // 開始時間を算出
-                    .Select(r => SetWorkStartTime(washList.TimeTable, r))
-                    .ToList();
-
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
             }
     
             // 実施予定
@@ -1279,13 +1241,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
-            //// 遅れ分+無料枠を詰め込む
-            //var queue = new Queue<WashInfoDTO>(incomp.Concat(free));
+
             // 作業中+特急車対応分+遅れ分+無料枠を詰め込む  20170420修正
-            var queue = new Queue<WashInfoDTO>();
+            Queue<WashInfoDTO> queue = null;
             if (mode == WashListType.WashAppleWatch)
             {
-                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free).OrderBy(r => r.CstmrInfo.ddHikiYotei + r.CstmrInfo.tmHikiYotei))));
+                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free))));
             }
             else if (mode == WashListType.WipeAppleWatch)
             {
@@ -1314,7 +1275,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     var elm = queue.Dequeue();
                     elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                    elm.DtWorkStart = elm.DtWorkComp.AddMinutes(-s.ReqTime);
+                    //elm.DtWorkStart = elm.DtWorkComp.AddMinutes(-s.ReqTime);
                     s.Schedule.Data.Add(elm);
                     washList.Data.Add(elm);
                 }
@@ -1328,7 +1289,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 最終枠に詰め込む
                 var elm = queue.Dequeue();
                 var s = lastHour.Schedule.Last();
-                elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
+                //elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
                 s.Data.Add(elm);
                 washList.Data.Add(elm);
             }
@@ -1481,7 +1442,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
-                                               string div,
+                                               ReservDiv div,
                                                VehicleWashReservInfo reservData,
                                                string ddSeibiComp = null,
                                                string tmSeibiComp = null)
@@ -1557,7 +1518,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="setData">登録対象</param>
         /// <param name="div">動作区分</param>
         /// <returns></returns>
-        private int SetFixedReservWash(SetReservWashInfo setData, string div)
+        private int SetFixedReservWash(SetReservWashInfo setData, ReservDiv div)
         {
             int result = 0;
             string canceldiv = "";
@@ -1577,15 +1538,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             switch (div)
             {
-                case RESERV_SMB:    // SMB
+                case ReservDiv.RESERV_SMB:    // SMB
                     dto.KbLink = L3Constant.DB.KB_LINK.SMB;
                     canceldiv = CANCEL_RECEPT;
                     break;
-                case RESERV_RECEPT:    // 予約
+                case ReservDiv.RESERV_RECEPT:    // 予約
                     dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
                     canceldiv = CANCEL_RECEPT;
                     break;
-                case RESERV_RAITEN:    // 来店
+                case ReservDiv.RESERV_RAITEN:    // 来店
                     dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
                     canceldiv = CANCEL_RAITEN;
                     break;
@@ -1598,12 +1559,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var commonProc = new Action(() =>
             {
                 // 洗車予約を確認する
-                if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
+                if (div == ReservDiv.RESERV_SMB &&
+                    DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
                 {   // 整備の洗車予約
                     // 予約に紐づく洗車予約をキャンセルする
                     SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
                 }
-                else if (div == RESERV_RAITEN && DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                else if ((div == ReservDiv.RESERV_RAITEN || div == ReservDiv.RESERV_RECEPT) &&
+                         DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
                 {   // 無料洗車予約
                     // 来店に紐づく洗車予約をキャンセルする
                     SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
@@ -1618,7 +1581,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 TVWL315T_DTO chgDto = DbContext.VehicleWash.GetVehicleWashPlanRtt(setData.CdKaisya, setData.CdTenpo, setData.RttId.Value);
                 // 受付完了後の予約変更は計画変更とする
-                if (RESERV_SMB == div && chgDto.RecordCount != 0)
+                if (ReservDiv.RESERV_SMB == div && chgDto.RecordCount != 0)
                 {
                     commonProc();
 
@@ -2262,7 +2225,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private string getWashInfoLog(WashInfoDTO work)
         {
             return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, link:{7}, start:{8}, end:{9}"
-                                     , work.CdRtt, work.CcVcl, work.CdYoyaku
+                                     , work.CdRtt, work.CdVcl, work.CdYoyaku
                                      , work.DdWashplan, work.NoWash
                                      , work.KbScSupport
                                      , work.KbReserv
