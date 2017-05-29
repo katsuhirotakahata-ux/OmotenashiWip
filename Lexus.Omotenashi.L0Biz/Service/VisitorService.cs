@@ -384,13 +384,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (setCnt == 0) result = 1;
 
-            // 先行作業中の時には実績データを引き継ぐ
-            if (dto306t.rCnt > 0 && dto306t.rttId == null &&
-                dto306t.ddWashPlan != null && dto306t.ddWashPlan == plan.ddWashplan &&
-                dto306t.noWash != null && dto306t.noWash == plan.noWash &&
-                dto306t.noActual != null && dto306t.noActual != 0)
+            // 予約IDから洗車実績を検索
+            TVWL313TDTO dto313t = new TVWL313TDTO();
+            if (cdYoyaku.HasValue && cdYoyaku != 0)
             {
-                setCnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclId, (decimal)dto306t.noActual, dto306t.rttId,rttId);
+                dto313t = DbContext.TVWL313T.SelectYoyaku(kaisyaCd, vclId, (decimal)cdYoyaku);
+            }
+
+            // 先行作業中の時には実績データを引き継ぐ（SMBの洗車を対象）
+            if (cdYoyaku.HasValue && cdYoyaku != 0 && dto313t.rCnt > 0)
+            {
+                setCnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclId, (decimal)dto313t.noActual, dto313t.rttId, rttId);
             }
             else 
             {
