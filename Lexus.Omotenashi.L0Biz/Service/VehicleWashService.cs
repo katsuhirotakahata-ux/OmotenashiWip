@@ -925,6 +925,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.washEndTime = r.washEndTime;
                 dto.wipeStartTime = r.wipeStartTime;
                 dto.wipeEndTime = r.wipeEndTime;
+                dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
                 dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
                 if (r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
@@ -1152,13 +1153,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 作業中車両取得
                 work = targetList
                     .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START);
+                    .OrderBy(o => o.DT_WASH_START)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 特急車取得  20170420追加
                 express = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime);
+                    .OrderBy(o => o.setExpressTime)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 無料枠取得
                 free = targetList
