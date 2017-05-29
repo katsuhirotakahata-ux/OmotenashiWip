@@ -355,7 +355,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    t101.MJ_MOKUP, "
               + "    t101.CD_NYUSYUKKO, "
               + "    RTRIM(TRIM(m201.KJ_TENTANMS), '　'), "
-              + "    SUBSTR(v224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(v224.KJ_SYAINMEI), '　')), "
+              + "    SUBSTR(v224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(v224.KJ_SYAINMEI), '　')-1), "
               + "    t101.MJ_MEM, "
               + "    SUBSTRB(u010.KJ_OKYAKUM, 1, 60), "
               + "    t101.CD_STATUS, "
