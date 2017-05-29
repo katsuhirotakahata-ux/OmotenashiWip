@@ -924,6 +924,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.washEndTime = r.washEndTime;
                 dto.wipeStartTime = r.wipeStartTime;
                 dto.wipeEndTime = r.wipeEndTime;
+                dto.DtRWorkStart = r.DtRWorkStart;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
                 dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
                 if (r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
