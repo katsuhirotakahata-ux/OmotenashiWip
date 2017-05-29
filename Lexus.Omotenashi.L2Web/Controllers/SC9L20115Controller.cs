@@ -774,6 +774,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
+
+                    // ご用命、メモ更新
+                    l0SvcCon.NotifyVisitInfomationService.UpdateGoyomeiMemo(RaitenTutiId);
+
                     // 洗車予約の確定処理
                     l0SvcCon.ReceptionService.CarWashReservComplete(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 

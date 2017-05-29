@@ -186,5 +186,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="StatusCD">ステータス</param>
         /// <returns>処理結果コード</returns>
-        int UpdateTVWL022TStatusCD(decimal NotifyVisitID);    }
+        int UpdateTVWL022TStatusCD(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 申し送りリストテーブルに来店通知IDを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateTVWL022TCdRtuke(decimal NotifyVisitID);
+    }
 }

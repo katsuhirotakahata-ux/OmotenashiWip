@@ -125,6 +125,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                data.TransferOfList.CdRtt = data.CdRtt;
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
 
                 this.Context.Success();

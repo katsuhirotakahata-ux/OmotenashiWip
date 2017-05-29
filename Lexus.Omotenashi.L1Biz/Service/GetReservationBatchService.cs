@@ -772,6 +772,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                     // 紐づけた来店通知に対して、SMBから作成した予約のIDを紐づける
                     this.DbContext.Updreservation.UpdateVisitReservation(update.CdRtt, update.CdYoyaku);
+
+                    // 予約に紐づくご用命の来店通知IDを更新する
+                    l0Context.GoyomeiService.UpdateCdRtuke(decimal.Parse(update.CdYoyaku), decimal.Parse(update.CdRtt));
                 }
             }
 

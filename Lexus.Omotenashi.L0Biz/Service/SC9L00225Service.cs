@@ -509,7 +509,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(
                      customerEntity
                    , carEntity
-                   , (dtOmtns == null || dtOmtns.Rows.Count == 0) ? renkeiEntity : null);  //おもてなしで検索できていれば関連性は作らない
+                   , (dtOmtns == null || dtOmtns.Rows.Count == 0 || dtOmtns.Rows[0]["CD_VCL"] is DBNull) ? renkeiEntity : null);  //おもてなしで検索できていれば関連性は作らない
 
             }
             else

@@ -182,6 +182,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     this.Context.Start();
                     l0Context.ReservationService.CreateNotifyVisit(decimal.Parse(yoyakuCd));
                     this.Context.Success();
+
+                    // 受付管理モニターへPushを送信する
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["CAMERACODE"] = "";
+                    l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2110", parameters);
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
