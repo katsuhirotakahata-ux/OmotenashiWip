@@ -1183,19 +1183,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 作業中車両取得
                 work = targetList
                     .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START);
+                    .OrderBy(o => o.DT_WASH_START)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 特急車取得  20170420追加
                 express = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime);
+                    .OrderBy(o => o.setExpressTime)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 待ち車両取得
                 free = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "0")
-                    .OrderBy(o => o.washEndTime);
+                    .OrderBy(o => o.washEndTime)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
             }
             else 
             {
