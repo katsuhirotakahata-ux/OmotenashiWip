@@ -390,6 +390,10 @@ body {
   line-height: 100%;
   vertical-align: middle;
 }
+.chip-start-check,
+.chip-finish-check {
+  display: none;
+}
 .chip-over-time {
   background-image: -moz-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
   background-image: -webkit-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
