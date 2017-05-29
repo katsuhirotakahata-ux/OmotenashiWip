@@ -17,6 +17,7 @@
 
 	<!-- script -->
 	<script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="../Scripts/L2Common.js"></script>
 	<script type="text/javascript" src="../Scripts/SC9L20124.js"></script>
 </head>
 <body>
@@ -96,44 +97,53 @@
         // 登録ボタン押下
         $('#popupOk').on('click', function (e) {
 
-            $("#SC9L20124_Loading").show();
-            setTimeout(function () {
-                $("#SC9L20124_Loading").css("z-index", "5000")
-            }, 100);
+            var hideLoading = function () {
+                $("#SC9L20124_Loading").hide();
+            };
 
-            $.ajax({
-                type: "POST",
-                cache: false,
-                url: "@Url.Action("Resister","SC9L20124")",
-                data: {
-                    regNoRikusi: $('#KJ_RIKUSIM').val(),
-                    regNoSyasyu: $('#KB_NOSYASYU').val(),
-                    regNoGyotai: $('#CD_NOGYOTAI').val(),
-                    regNoSeiri: $('#NO_NOSEIRI').val(),
-                    nonNotifyType: $('#NonNotifyType').val(),
-                    nonNotifyMemo: $('#NonNotifyMemo').val(),
-                    rttCd: $('#RttCd').val(),
-                    cameraCode: $('#CD_GCAMERA').val(),
-                    CstmrCd: @Model.CdCstmr
-                },
-                success: function (data) {
-                    if (data == "0") {
-                        // 正常終了時
-                        SC9L20124_ClosePopUp();
-                    }
-                    else {
-                        // 異常終了時
-                        alert(data);
-                        $("#SC9L20124_Loading").hide();
-                        SC9L20124_ClosePopUp();
+            var action = function () {
+                $("#SC9L20124_Loading").show();
+                setTimeout(function () {
+                    $("#SC9L20124_Loading").css("z-index", "5000")
+                }, 100);
+
+                L2Common.tryAjax({
+                    type: "POST",
+                    cache: false,
+                    url: "@Url.Action("Resister","SC9L20124")",
+                    data: {
+                        regNoRikusi: $('#KJ_RIKUSIM').val(),
+                        regNoSyasyu: $('#KB_NOSYASYU').val(),
+                        regNoGyotai: $('#CD_NOGYOTAI').val(),
+                        regNoSeiri: $('#NO_NOSEIRI').val(),
+                        nonNotifyType: $('#NonNotifyType').val(),
+                        nonNotifyMemo: $('#NonNotifyMemo').val(),
+                        rttCd: $('#RttCd').val(),
+                        cameraCode: $('#CD_GCAMERA').val(),
+                        CstmrCd: @Model.CdCstmr
+                        },
+                    success: function (data) {
+                        if (data == "0") {
+                            // 正常終了時
+                            SC9L20124_ClosePopUp();
+                        }
+                        else {
+                            // 異常終了時
+                            alert(data);
+                            SC9L20124_ClosePopUp();
+                        }
                     }
                 }
-            });
+                ,hideLoading);
+            };
+
+            var error = hideLoading;
+
+            L2Common.tryAction.call(this, action, error);
+        
         });
 
         function SC9L20124_ClosePopUp() {
-
-            $("#SC9L20124_Loading").hide();
 
             if ((typeof window.parent.SC9L20124ClosePopUp) !== "function") {
                 return;

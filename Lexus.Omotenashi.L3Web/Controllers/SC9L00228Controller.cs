@@ -126,12 +126,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// データを読み込みます。
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="cstmrCd"></param>
-        /// <param name="vclCd"></param>
-        /// <param name="yoyakuId"></param>
-        /// <param name="rttCd"></param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd)
         {
@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
             model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd);
-
+            
             model.TestCarList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, model.DtYoyaku);
             model.DeliveryCarRoomList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, model.DtYoyaku);
             model.LoungeList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, model.DtYoyaku);
@@ -238,6 +238,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     model.GoyomeiList.CdYoyaku = 0;
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
+                model.TransferOfList.CdRtt = model.CdRtt;
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
@@ -336,10 +337,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         /// <summary>
         /// 洗車予約を取得します。
-        /// </summary>s
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public object GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
@@ -383,10 +384,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         /// <summary>
         /// 洗車予約をキャンセルします。
-        /// </summary>s
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public object CancelCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
         {

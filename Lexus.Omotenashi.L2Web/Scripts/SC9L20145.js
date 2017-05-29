@@ -10,20 +10,25 @@ $(function(){
 
             $('.inputRowBox1').removeClass('activebtn');
             $(this).addClass('activebtn');
-            $.post("../SC9L20145/SearchFaceInfo",
+
+            var hideLoading = function () {
+                $("#SC9L20145_Loading").hide();
+                setTimeout(function () {
+                    $("#SC9L20145_Loading").css("z-index", "0");
+                }, 100);
+            };
+
+            L2Common.tryPost("../SC9L20145/SearchFaceInfo",
                 {
                     searchType: $(".inputRowBox1.activebtn").data("kbn")
                 },
                 function (data) {
                     $('.searchResultDetail').html(data);
                     BindResetBtnCliceEvent();
-                    $("#SC9L20145_Loading").hide();
-                    setTimeout(function () {
-                        $("#SC9L20145_Loading").css("z-index", "0");
-                    }, 100);
-
                     $("#resetButton").removeClass('inactive').addClass("inactive");
-                });
+                },
+                null,
+                hideLoading);
         }
     });
     
@@ -54,47 +59,63 @@ $(function(){
         });
         
         // 選択状態の顔チップがある場合、顔情報リセット処理を実施
-        if(selectedChipCount > 0){
-            $("#SC9L20145_Loading").show();
-            setTimeout(function () {
-                $("#SC9L20145_Loading").css("z-index", "5000")
-            }, 100);
+        if (selectedChipCount > 0) {
 
-            $.ajax({
-                url: "../SC9L20145/ResetFaceInfo",
-                type: 'POST',
-                traditional: true,
-                data:
-                    {
-                        searchType: $(".inputRowBox1.activebtn").data("kbn"),
-                        KaoTutiIdList: kaoTutiIdList,
-                        KaoTourokuIdList: kaoTourokuIdList,
-                        KaoTouHttIdList: kaoTouHttIdList,
-                    },
-                success:
-                    function (data) {
-                        $('.searchResultDetail').html(data);
-                        BindResetBtnCliceEvent();
-                        $("#SC9L20145_Loading").hide();
-                        $("#resetButton").removeClass('inactive').addClass("inactive");
-                    },
-                error:
-                    function (e) {
-                        $("#SC9L20145_Loading").hide();
-                        alert($("#MSG20145001").val());
-                        $("#SC9L20145_Loading").show();
-                        $.post("../SC9L20145/SearchFaceInfo",
-                            {
-                                searchType: $(".inputRowBox1.activebtn").data("kbn")
-                            },
-                            function (data) {
-                                $('.searchResultDetail').html(data);
-                                BindResetBtnCliceEvent();
+            var hideLoading = function () {
+                $("#SC9L20145_Loading").hide();
+            };
+
+            var action = function () {
+                $("#SC9L20145_Loading").show();
+                setTimeout(function () {
+                    $("#SC9L20145_Loading").css("z-index", "5000")
+                }, 100);
+
+                L2Common.tryAjax({
+                    url: "../SC9L20145/ResetFaceInfo",
+                    type: 'POST',
+                    traditional: true,
+                    data:
+                        {
+                            searchType: $(".inputRowBox1.activebtn").data("kbn"),
+                            KaoTutiIdList: kaoTutiIdList,
+                            KaoTourokuIdList: kaoTourokuIdList,
+                            KaoTouHttIdList: kaoTouHttIdList,
+                        },
+                    success:
+                        function (data) {
+                            $('.searchResultDetail').html(data);
+                            BindResetBtnCliceEvent();
+                            $("#resetButton").removeClass('inactive').addClass("inactive");
+                        },
+                    error:
+                        function (e) {
+                            $("#SC9L20145_Loading").hide();
+                            alert($("#MSG20145001").val());
+                            $("#SC9L20145_Loading").show();
+
+                            var hideLoading = function () {
                                 $("#SC9L20145_Loading").hide();
-                                $("#resetButton").removeClass('inactive').addClass("inactive");
-                            });
-                    }
-            });
+                            };
+
+                            L2Common.tryPost("../SC9L20145/SearchFaceInfo",
+                                {
+                                    searchType: $(".inputRowBox1.activebtn").data("kbn")
+                                },
+                                function (data) {
+                                    $('.searchResultDetail').html(data);
+                                    BindResetBtnCliceEvent();
+                                    $("#resetButton").removeClass('inactive').addClass("inactive");
+                                },
+                                null,
+                                hideLoading);
+                        }
+                }, hideLoading);
+            };
+
+            var error = hideLoading;
+
+            L2Common.tryAction.call(this, action, error);
         }
     });
     

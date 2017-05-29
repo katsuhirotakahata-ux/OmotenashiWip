@@ -13,5 +13,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         string CommitGoyomeiList(GoyomeiListModel modelList);
         string CommitGoyomeiList(GoyomeiListModel modelList, string fgCallResave);
         void MergeGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string kbGoyomei);
+        void UpdateCdRtuke(decimal cdYoyaku, decimal cdRtt);
     }
 }
