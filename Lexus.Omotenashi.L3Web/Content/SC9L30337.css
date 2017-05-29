@@ -45,7 +45,7 @@
 }
 .L30337-divChipSub {
     position: absolute;
-    top: 0px;
+    top: -2px;
     right: 4px;
     bottom: 4px;
     left: 4px;
@@ -62,8 +62,8 @@
 }
 
 .L30337-tdImg {
-    height: 96px;
-    width: 92px;
+    height: 100px;
+    width: 83px;
 }
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
@@ -85,35 +85,32 @@
 .L30337-tdEndTitle {
     width: 38px;
 }
-/*.L30337-tdEndDateTime {
-    text-align: center;
-}*/
 
 
 /* 画像 */
 .L30337-divImgWrap {
     position: relative;
-    height: 96px;
-    width: 88px;
+    height: 100px;
+    width: 83px;
     overflow: hidden;
     background-color: black;
     text-align: center;
 }
 .L30337-imgUserIcon {
-    height: auto;
-    width: auto;
+    height: 100px;
+    width: 83px;
 }
 .L30337-imgCompanionIcon {
     height: auto;
-    width: 88px;
+    width: 83px;
     cursor:pointer;
 }
 
 /* 同伴者 */
 .L30337-imgCompanionBtn {
     position: absolute;
-    left: 0px;
-    top: 0px;
+    left: -4px;
+    top: 2px;
     height: 30px;
     width: 30px;
     cursor: pointer;
@@ -132,10 +129,10 @@
 /* 目的 */
 .L30337-divPorpaseWrap {
     position: absolute;
-    left: 96px;
+    left: 89px;
     bottom: -2px;
-    height: 27px;
-    width: 105px;
+    height: 26px;
+    width: 102px;
     text-align: center;
 }
 
@@ -149,8 +146,8 @@
 }
 
 .L30337-divPorpaseWrap > p {
-    height: 30px;
-    line-height: 30px;
+    height: 26px;
+    line-height: 26px;
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -234,7 +231,7 @@
 /* チェック */
 .L30337-imgCheck {
     position: absolute;
-    bottom: 12px;
+    bottom: 2px;
     left: 80px;
     height: 42px;
     width: 31px;
@@ -246,8 +243,8 @@
     top: 0px;
     bottom: 0px;
     left: 0px;
-    width: 100px;
-    background-color: rgba(255, 0, 0, 0.2);
+    width: 92px;
+    background-color: rgba(255, 0, 0, 0.3);
 }
 .L30337-divWarning > p {
     position: absolute;
@@ -255,7 +252,7 @@
     width: 100%;
     line-height: 100px;
     text-align: center;
-    font-size: x-large;
+    font-size: 145%;
     font-weight: bold;
 }
 
@@ -319,6 +316,9 @@
     visibility: hidden;
 }
 .L30337-copy .L30337-imgCheck {
+    visibility: hidden;
+}
+.L30337-copy .L30337-imgfavorite {
     visibility: hidden;
 }
 /* 付箋 */

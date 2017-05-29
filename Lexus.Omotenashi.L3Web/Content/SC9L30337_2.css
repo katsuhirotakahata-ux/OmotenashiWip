@@ -79,7 +79,7 @@
 }
 .L30337-divChipSub {
     flex: 0 0 auto;
-    top: 0px;
+    top: -2px;
     /*margin: 4px;*/
 }
 .L30337-tblChip {
@@ -94,8 +94,8 @@
 }
 
 .L30337-tdImg {
-    height: 65px;
-    width: 69px;
+    height: 80px;
+    width: 66px;
 }
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
@@ -117,35 +117,31 @@
 .L30337-tdEndTitle {
     width: 24px;
 }
-.L30337-tdEndDateTime {
-    text-align: right;
-}
-
 
 /* 画像 */
 .L30337-divImgWrap {
     position: relative;
-    height: 76px;
-    width: 65px;
+    height: 80px;
+    width: 66px;
     overflow: hidden;
     text-align: center;
     background-color: black;
 }
 .L30337-imgUserIcon {
-    height: 76px;
-    width: 65px;
+    height: 80px;
+    width: 66px;
 }
 .L30337-imgCompanionIcon {
     height: auto;
-    width: 65px;
+    width: 66px;
     cursor:pointer;
 }
 
 /* 同伴者 */
 .L30337-imgCompanionBtn {
     position: absolute;
-    left: 0px;
-    top: 0px;
+    left: -4px;
+    top: 2px;
     height: 23px;
     width: 23px;
     cursor: pointer;
@@ -164,10 +160,10 @@
 /* 目的 */
 .L30337-divPorpaseWrap {
     position: absolute;
-    left: 74px;
+    left: 72px;
     bottom: -2px;
-    height: 20px;
-    width: 80px;
+    height: 19px;
+    width: 74px;
     text-align: center;
 }
 
@@ -180,8 +176,8 @@
 }
 
 .L30337-divPorpaseWrap > p {
-    height: 20px;
-    line-height: 20px;
+    height: 19px;
+    line-height: 19px;
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -264,8 +260,8 @@
 /* チェック */
 .L30337-imgCheck {
     position: absolute;
-    bottom: 12px;
-    left: 60px;
+    bottom: 2px;
+    left: 64px;
     height: 32px;
     width: 24px;
 }
@@ -274,11 +270,10 @@
 .L30337-divWarning {
     position: absolute;
     top: 0px;
-    /*right: 136px;*/
     bottom: 0px;
     left: 0px;
-    width: 76px;
-    background-color: rgba(255, 0, 0, 0.2);
+    width: 75px;
+    background-color: rgba(255, 0, 0, 0.3);
     border-radius: 5px;
 }
 .L30337-divWarning > p {
@@ -287,7 +282,7 @@
     width: 100%;
     line-height: 77px;
     text-align: center;
-    font-size: 16px;
+    font-size: 165%;
     font-weight: bold;
 }
 
@@ -351,6 +346,9 @@
     visibility: hidden;
 }
 .L30337-copy .L30337-imgCheck {
+    visibility: hidden;
+}
+.L30337-copy .L30337-imgfavorite {
     visibility: hidden;
 }
 /* 付箋 */
