@@ -43,9 +43,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     , L310T.CD_TABLENO                 -- テーブルNo          ");
                 sql.AppendLine("     , L310T.KB_DELETE                  -- 削除フラグ          ");
                 sql.AppendLine("     , L310T.DD_TAITEN                  -- 退店日              ");
-                sql.AppendLine("     , L240V.KN_SIYOSEI                 -- 使用者名カナ姓      ");
-                sql.AppendLine("     , L240V.KN_SIYOMEI                 -- 使用者名カナ名      ");
-                sql.AppendLine("     , L240V.KJ_SIYOM                   -- 使用者名漢字        ");
+                sql.AppendLine("     , L240V.KN_OKYAKUSE                -- お客様名カナ姓      ");
+                sql.AppendLine("     , L240V.KN_OKYAKUME                -- お客様名カナ名      ");
+                sql.AppendLine("     , L240V.KJ_OKYAKUM                 -- お客さま名漢字      ");
                 sql.AppendLine("     , L240V.FG_NEW                     -- 新規フラグ          ");
                 sql.AppendLine("     , L240V.FG_RYUUI    AS FG_RYUUI    -- 留意事項フラグ      ");
                 sql.AppendLine("     , L241V.MJ_SSKAOIMG AS MJ_SKAOIMG  -- 顔画像              ");
@@ -102,9 +102,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     , L310T.CD_TABLENO              -- テーブルNo       ");
                 sql.AppendLine("     , L310T.KB_DELETE               -- 削除フラグ       ");
                 sql.AppendLine("     , L310T.DD_TAITEN               -- 退店日           ");
-                sql.AppendLine("     , L240V.KN_SIYOSEI              -- 使用者名カナ姓   ");
-                sql.AppendLine("     , L240V.KN_SIYOMEI              -- 使用者名カナ名   ");
-                sql.AppendLine("     , L240V.KJ_SIYOM                -- 使用者名漢字     ");
+                sql.AppendLine("     , L240V.KN_OKYAKUSE             -- お客様名カナ姓   ");
+                sql.AppendLine("     , L240V.KN_OKYAKUME             -- お客様名カナ名   ");
+                sql.AppendLine("     , L240V.KJ_OKYAKUM              -- お客さま名漢字   ");
                 sql.AppendLine("     , L240V.FG_NEW                  -- 新規フラグ       ");
                 sql.AppendLine("     , L240V.FG_RYUUI AS FG_RYUUI    -- 留意事項フラグ   ");
                 sql.AppendLine("     , NULL           AS MJ_SKAOIMG  -- 顔画像           ");

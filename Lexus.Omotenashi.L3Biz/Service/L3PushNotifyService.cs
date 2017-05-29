@@ -667,8 +667,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
             var p = GetCommonParameter(cmnKey);
             p["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            p["KANAMEI"] = dto.siyoMeiKana;         // 顧客表示名称(ｶﾅ)
-            p["KANJIMEI"] = dto.siyoMeiKanji;       // 顧客表示名称(漢字)
+            p["KANAMEI"] = dto.oyakuMeiKana;        // 顧客表示名称(ｶﾅ)
+            p["KANJIMEI"] = dto.oyakuMeiKanji;      // 顧客表示名称(漢字)
             p["FGSAMA"] = dto.newFlag;              // 様不要フラグ
             p["TOKKI"] = dto.Tokki;                 // 特記事項
             p["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間
@@ -1151,8 +1151,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
             var param = GetCommonParameter(cp);
             param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            param["KANAMEI"] = dto.siyoMeiKana;         // 顧客表示名称(ｶﾅ)
-            param["KANJIMEI"] = dto.siyoMeiKanji;       // 顧客表示名称(漢字)
+            param["KANAMEI"] = dto.oyakuMeiKana;        // 顧客表示名称(ｶﾅ)
+            param["KANJIMEI"] = dto.oyakuMeiKanji;      // 顧客表示名称(漢字)
             param["FGSAMA"] = dto.newFlag;              // 様不要フラグ
             param["TOKKI"] = dto.Tokki;                 // 特記事項
             param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間

@@ -78,9 +78,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.CommandText =
                     @"-- 退店通知情報取得
                     SELECT
-                      L240V.KN_SIYOSEI,   -- 使用者名カナ性
-                      L240V.KN_SIYOMEI,   -- 使用者名カナ名
-                      L240V.KJ_SIYOM,     -- 使用者名漢字
+                      L240V.KN_OKYAKUSE,  -- お客様名カナ性
+                      L240V.KN_OKYAKUME,  -- お客様名カナ名
+                      L240V.KJ_OKYAKUM,   -- お客様名漢字
                       L240V.FG_NEW,       -- 新規フラグ
                       L226T.MJ_SSKAOIMG MJ_LKAOIMG,
                       L240V.MJ_SYASYU,
@@ -140,12 +140,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.Purpose = dt.Rows[0]["MJ_UMOKUTEKI"].ToString();
                     result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
                     result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
-                    result.siyoMeiKana = dt.Rows[0]["KN_SIYOSEI"].ToString();
-                    if (!string.IsNullOrEmpty(dt.Rows[0]["KN_SIYOMEI"].ToString()))
+                    result.oyakuMeiKana = dt.Rows[0]["KN_OKYAKUSE"].ToString();
+                    if (!string.IsNullOrEmpty(dt.Rows[0]["KN_OKYAKUME"].ToString()))
                     {
-                        result.siyoMeiKana += " " + dt.Rows[0]["KN_SIYOMEI"].ToString();
+                        result.oyakuMeiKana += " " + dt.Rows[0]["KN_OKYAKUME"].ToString();
                     }
-                    result.siyoMeiKanji = dt.Rows[0]["KJ_SIYOM"].ToString();
+                    result.oyakuMeiKanji = dt.Rows[0]["KJ_OKYAKUM"].ToString();
                     result.newFlag = dt.Rows[0]["FG_NEW"].ToString();
                     result.Tokki = dt.Rows[0]["TOKKI"].ToString();
                     result.Mousiokuri = dt.Rows[0]["MJ_MOUSI"].ToString();
