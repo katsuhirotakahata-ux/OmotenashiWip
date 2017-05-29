@@ -546,8 +546,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 decimal rttCdL306T = Context.SC9L30341.SelectVehicleData(CommonParam, vclCd);
-
-                if (0 < Context.SC9L30341.SelectVehicleData(CommonParam, vclCd))
+                if (-1 != rttCdL306T)
                 {   // 車両ステータスにデータが存在している場合（来店履歴有り）
 
                     if (rttId == rttCdL306T)    // 受付が完了している場合
