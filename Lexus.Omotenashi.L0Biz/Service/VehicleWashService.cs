@@ -928,19 +928,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
                 dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
-                if (r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
-                {
-                    dto.DtWorkStartDisp = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
-                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
-                }
-                else
-                {
-                    // 予約が割り当てられた枠の情報を取得
-                    var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
-                    // 無料洗車の場合は取得した枠の開始・終了時間を渡す
-                    dto.DtWorkStartDisp = frame.StartTime;
-                    dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
-                }
+                // 予約が割り当てられた枠の情報を取得
+                var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
+                // 取得した枠の開始・終了時間を渡す
+                dto.DtWorkStartDisp = frame.StartTime;
+                dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
                 return dto;
             }).ToList();
             // 作業中
