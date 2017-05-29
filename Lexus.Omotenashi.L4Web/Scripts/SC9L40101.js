@@ -269,13 +269,13 @@ SC9L40101.GetTime = function (date) {
   return ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);
 }
 /**
- * 予定時間を超えていたら赤色になるクラス名を返します
+ * 予定時間以降なら赤色になるクラス名を返します
  */
 SC9L40101.CheckOverTime = function (schedule, record) {
   if(!record){
     record = new Date();
   }
-  if (SC9L40101.GetTime(schedule.toString()) < SC9L40101.GetTime(record.toString())) {
+  if (SC9L40101.GetTime(schedule.toString()) <= SC9L40101.GetTime(record.toString())) {
     return 'chip-over-time';
   } else {
     return '';
@@ -371,18 +371,18 @@ $(function () {
     $('#overlay').hide();
     $('#popup').hide();
   });
-  // 時間が過ぎたら赤くする処理
+  // 予定時間以降になったら赤くする処理
   $('#header-time').change(function () {
-    // 開始時間が現在の時間を過ぎたら赤くする
+    // 開始時間が現在の時間以降になったら赤くする
     $('.chip-start-check').each(function (index, element) {
-      if ($(this).text() < SC9L40101.GetTime(new Date()) &&
+      if ($(this).text() <= SC9L40101.GetTime(new Date()) &&
         $(this).parent().parent().parent().hasClass('schedule-chip')) {
         $(this).parent().addClass('chip-over-time');
       }
     });
-    // 完了時間が現在の時間を過ぎたら赤くする
+    // 完了時間が現在の時間以降になったら赤くする
     $('.chip-finish-check').each(function (index, element) {
-      if ($(this).text() < SC9L40101.GetTime(new Date())) {
+      if ($(this).text() <= SC9L40101.GetTime(new Date())) {
         $(this).parent().addClass('chip-over-time');
       }
     });
