@@ -1797,6 +1797,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND (   L313T.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK) ");
             sb.AppendLine("          OR L313T.CD_WASHSTAT IS NULL)                                  ");
             sb.AppendLine("     AND L101T.CD_NYUSYUKKO != '15'                                      ");
+            sb.AppendLine("     AND L101T.KB_DELETE != '1'                                          ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
