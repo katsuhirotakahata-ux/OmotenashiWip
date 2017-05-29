@@ -661,7 +661,7 @@ var L30333Const
 
         
         //スクロール設定値
-        moveY : 25,
+        moveY : 120,
 
         /**
          * 設定した要素のスクロールボタン表示を確認
@@ -1878,11 +1878,12 @@ $(function () {
         //スクロール計算
         var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
         //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
-        //スクロールボタン表示確認
-        L30333.checkAllScrollButton()
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
+            //スクロールボタン表示確認
+            L30333.checkAllScrollButton()
 
-        L30333.closePopup($self.parents('.area').data('area-id'))
+            L30333.closePopup($self.parents('.area').data('area-id'))
+        });
 
         e.stopPropagation()
     });
@@ -1896,11 +1897,12 @@ $(function () {
         //スクロール計算
         var doneY = isY + L30333.moveY;
         //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
-        //スクロールボタン表示確認
-        L30333.checkAllScrollButton()
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function() {
+            //スクロールボタン表示確認
+            L30333.checkAllScrollButton()
 
-        L30333.closePopup($self.parents('.area').data('area-id'))
+            L30333.closePopup($self.parents('.area').data('area-id'))
+        })
 
         e.stopPropagation()
     });
