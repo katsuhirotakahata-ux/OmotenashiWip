@@ -587,8 +587,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         if (isValidDate)
                         {
                             washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
+                            ret = washInfo.Result;
                         }
-                        ret = washInfo.Result;
                     }
 
                 }

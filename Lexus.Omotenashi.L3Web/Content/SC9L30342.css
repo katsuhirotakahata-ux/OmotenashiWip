@@ -114,9 +114,10 @@
     margin: 22px auto;
 }
 .searchDlg #L30342-dialog-content table tr {
-    height: 60.3px;
+    height: 60px;
     width: 1085px;
     display: block;
+    overflow: hidden;
 }
 
 .searchDlg #L30342-dialog-content table tr.L30342-listRow {
@@ -128,7 +129,7 @@
 }
 
 .searchDlg #L30342-dialog-content table tr.labelRow {
-    height: 63px;
+    height: 60px;
 }
 
 .searchDlg #L30342-dialog-content table th {
@@ -141,12 +142,12 @@
 	padding: 15px 0 6px 30px;
 }
 .searchDlg #L30342-dialog-content table td {
-    height: 60.3px;
-	font-size: 24px;
-	font-weight: normal;
-	color: #000;
-	background: #f5f5f5;
-	padding: 0 0 0 30px;
+    height: 70px;
+    font-size: 24px;
+    font-weight: normal;
+    color: #000;
+    background: #f5f5f5;
+    padding: 0 0 0 30px;
     vertical-align: middle;
 }
 

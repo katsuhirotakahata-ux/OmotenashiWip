@@ -281,6 +281,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime workEndTime { get; set; }
 
         /// <summary>
+        /// 表示用着工予定時間
+        /// </summary>
+        public DateTime dispStartTime { get; set; }
+
+        /// <summary>
+        /// 表示用完了予定時間
+        /// </summary>
+        public DateTime dispEndTime { get; set; }
+
+        /// <summary>
         /// 車種
         /// </summary>
         public string model { get; set; }
@@ -360,6 +370,63 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public string CdStatus { get; set; }
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public WashWaitVehicleInfo()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="dto"></param>
+        public WashWaitVehicleInfo(WashInfoDTO dto)
+        {
+            riksim = dto.CstmrInfo.kjRikusim;       // 陸支コード
+            gyotai = dto.CstmrInfo.cdNogyotai;      // 業態コード
+            kbsyasyu = dto.CstmrInfo.kbNosyasyu;    // 車種区分
+            addNumber = dto.CstmrInfo.NoNoseiri;
+            cdVcl = dto.CdVcl;
+            color = dto.CstmrInfo.MjColor;
+            mjSensya = dto.CstmrInfo.mjSensya;      // 目的名称
+            Hikiwatasi = dto.CstmrInfo.tmHikiYotei; // 引渡時間
+            custmrMei = dto.CstmrInfo.KnOkyakume;
+            custmrSei = dto.CstmrInfo.KnOkyakuse;
+            interiorOnly = dto.CstmrInfo.FgSeiso;
+            mainteFlg = dto.CstmrInfo.FgService;
+            model = dto.CstmrInfo.MjSyasyu;
+            rttId = dto.CdRtt.HasValue ? dto.CdRtt.Value : 1m;
+            ryui = dto.CstmrInfo.FgRyuui;
+            userMei = dto.CstmrInfo.KnSiyomei;
+            userSei = dto.CstmrInfo.KnSiyosei;
+            user = dto.CstmrInfo.knSiyosya;         // 使用者
+            workEndTime = dto.DtWorkComp;
+            workStartTime = dto.DtWorkStart;
+            workActStartTime = dto.DT_WASH_START;   // 洗車開始時間
+            fgService = dto.CstmrInfo.FgService;
+            Sntagyme = dto.CstmrInfo.MjSntagyme;
+            CdStatus = dto.CstmrInfo.CdWashStat;
+            FgExpress = dto.CstmrInfo.FgExpress;
+            dispStartTime = dto.DtWorkStartDisp;
+            dispEndTime = dto.DtWorkCompDisp;
+            // 入出庫区分名称
+            switch (dto.CstmrInfo.mjMatigaisyutsu)
+            {
+                case "1":
+                    mjMatigaisyutsu = "待ち";
+                    break;
+                case "2":
+                    mjMatigaisyutsu = "預り";
+                    break;
+                case "3":
+                    mjMatigaisyutsu = "納車";
+                    break;
+                case "4":
+                    mjMatigaisyutsu = "引取";
+                    break;
+            }
+        }
     }
 
     /// <summary>
