@@ -185,6 +185,7 @@
     display:inline-block;
     flex: 0 0 auto;
     font-size:11pt;
+    vertical-align:middle;
 }
 
 .L30336-search-text {
