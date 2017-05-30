@@ -710,7 +710,6 @@ var L30332Const;
                     chipNo: obj.chipNo
                 },
                 function (response) {
-                    console.log(response)
                     if (/L30337-imgCompanion/.test(response)) {
                         var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
@@ -1062,11 +1061,6 @@ var L30332Const;
                     var ret = SC9L30339.getUnSelectDateTimeValue();
                     L30332Model.outTime.dt = ret.dt;
                     L30332Model.outTime.tm = ret.tm;
-
-                    console.log(L30332Model.outTime)
-                    console.log(L30332Model.outTime.dt)
-                    console.log(L30332Model.outTime.tm)
-
                     p.resolve()
                 },
                 'drumroll', 15, 0, 0)
@@ -1837,6 +1831,15 @@ var L30332Const;
             //アクセスが検索遷移であるか判別(来店通知ID有無)
             if (!queryObj.rttId) return;
 
+            //該当データ存在チェック
+            var targetElm = L30332.GetChipElementChip(queryObj.rttId, queryObj.chipNo);
+
+            //該当データがない場合、検索遷移失敗処理
+            if (!targetElm.length) {
+                L30332Biz.FailSearchTrans();
+                return;
+            }
+
             //検索状態へ移行
             L30332Biz.SetQuerySearch(queryObj);
             //対象のチップをハイライト
@@ -1891,6 +1894,14 @@ var L30332Const;
             //検索状態画面に変更
             L30336.setSearch(qObj.searchValue);
 
+        },
+
+        /**
+         * 検索遷移失敗処理
+         */
+        FailSearchTrans: function () {
+            //エラーアラート表示
+            L3Common.ErrDailog(L30332Model.ErrMsg[12]);
         },
 
         /* aJaxエラー時の処理 */
