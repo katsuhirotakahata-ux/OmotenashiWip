@@ -68,7 +68,12 @@ var L30333Const
         SearchInfo: {},
 
         // 選択顧客情報
-        SearchCustomerInfo: {},
+        SearchCustomerInfo: {
+            rttId: '',
+            chipNo: '',
+            floorCd: '',
+            url: ''
+        },
     }
 
     //
