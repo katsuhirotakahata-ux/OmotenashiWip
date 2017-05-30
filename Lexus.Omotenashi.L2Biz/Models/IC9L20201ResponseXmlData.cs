@@ -203,7 +203,14 @@ namespace Lexus.Omotenashi.L2Biz.Models
             public WelcomeInfo(string transmissionDate, string tutiID, IEnumerable<XElement> nodeList)
             {
                 TransmissionDate = transmissionDate;
-                TutiID = tutiID;
+                if (tutiID == "4030" || tutiID == "4120")
+                {
+                    TutiID = "2080";
+                }
+                else
+                {
+                    TutiID = tutiID;
+                }
 
                 foreach (XElement node in nodeList)
                 {
@@ -301,6 +308,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                             break;
                         case "DAISYABAN":
                             DAISYABAN = WebServiceUtil.Track(node, "value").Value;
+                            break;
+                        case "rttCd":
+                            TUTI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         default:
                             break;
