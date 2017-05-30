@@ -333,6 +333,15 @@ td[colspan="1"] div.L30337-chip-wrap {
     flex-direction: column;
     margin: 6px;
 }
+
+td[rowspan="1"] div.L30337-chip-wrap {
+    flex-direction: column;
+    margin-top: -2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-bottom: 0px;
+}
+
 .L30337-tag {
     background-repeat: no-repeat;
     background-size: 100% 100%;
