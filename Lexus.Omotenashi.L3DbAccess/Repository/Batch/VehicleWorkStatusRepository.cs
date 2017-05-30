@@ -135,10 +135,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                           ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU
                          AND L101T.CD_MOKUTEKI = :SERVICE
                          AND L101T.KB_DELETE  = :NOT_DELETE
-                       INNER JOIN TVWL240V L240V
-                          ON L306T.CD_RTT = L240V.CD_RTT
                        INNER JOIN TVWL313T L313T
-                          ON L240V.CD_RTT = L313T.CD_RTT
+                          ON L225T.CD_KAISYA = L313T.CD_KAISYA
+                         AND L225T.CD_TENPO = L313T.CD_TENPO
+                         AND L225T.CD_RTT = L313T.CD_RTT
                        INNER JOIN TBSA001G@ai21j TBSA001G
                           ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                          AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
