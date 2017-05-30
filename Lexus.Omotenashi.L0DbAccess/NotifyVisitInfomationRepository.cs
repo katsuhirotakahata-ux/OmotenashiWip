@@ -933,8 +933,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("UPDATE TVWL021T ");
                     sql.AppendLine("SET");
-                    sql.AppendLine("    CD_RTUKE = null");
-                    sql.AppendLine("  , CD_STATUS = :CD_STATUS");
+                    sql.AppendLine("    CD_STATUS = :CD_STATUS");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -1099,8 +1098,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL022T ");
-                    sql.AppendLine("    SET CD_RTUKE = null ");
-                    sql.AppendLine("      , CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_90 THEN :CD_STATUS_00 ");
+                    sql.AppendLine("    SET CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_90 THEN :CD_STATUS_00 ");
                     sql.AppendLine("                         WHEN CD_STATUS = :CD_STATUS_91 THEN :CD_STATUS_10 ");
                     sql.AppendLine("                         ELSE CD_STATUS ");
                     sql.AppendLine("                    END ");
