@@ -1615,7 +1615,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         setData.WashNo);
 
                     // 洗車計画変更log出力
-                    Log.Info(String.Format("SMB Yoyaku Rtt Change "));
+                    Log.Info(String.Format("SMB Yoyaku RttCd Change "));
                 }
                 else
                 {   // メモ：外出時の洗車情報の紐づけは、上位関数にて実施している
@@ -1647,7 +1647,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         setData.WashNo);
 
                     // 洗車計画変更log出力
-                    Log.Info(String.Format("SMB Yoyaku Yoyaku Change "));
+                    Log.Info(String.Format("SMB Yoyaku YoyakuCd Change "));
                 }
                 else 
                 {
