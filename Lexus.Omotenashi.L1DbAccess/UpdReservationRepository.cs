@@ -451,7 +451,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":DD_SGYOST", dto.DdSgyost ?? string.Empty);
                         command.Add(":TM_SGYOST", dto.TmSgyost ?? string.Empty);
-                        command.Add(":CD_JISEKIST", dto.CdJisekiSt);
+                        command.Add(":CD_JISEKIST", dto.CdJisekiSt ?? string.Empty);
                         command.Add(":NO_GOODS_RECEIPT", TBSA005GConst.CD_JISEKIST.NoGoodsReceipt);
                         command.Add(":NO_GOODS_RECEIPT_NO_VISIT", TBSA005GConst.CD_JISEKIST.NoGoodsReceiptNoVisit);
                         command.Add(":TEMPORARILY_PLACED", TBSA005GConst.CD_JISEKIST.TemporarilyPlaced);
