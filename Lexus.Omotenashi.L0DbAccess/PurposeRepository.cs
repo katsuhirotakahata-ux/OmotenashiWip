@@ -189,7 +189,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
               + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
-              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM, CD_STATUS "
+              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM, CD_STATUS, CD_RTT "
               + "FROM TVWL101T "
               + "WHERE CD_KAISYA = :CD_KAISYA "
             + "AND CD_TENPO = :CD_TENPO "
