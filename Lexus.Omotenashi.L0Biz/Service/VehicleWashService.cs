@@ -629,12 +629,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 車両作業実績テーブルの洗車No、計画日をNULL更新する
                 cnt = DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo.Value, null, null);
                 if (cnt == 0)
-                    Log.Info(string.Format("UpdateReservCancelWorkActual param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5}}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo));
+                    Log.Info(string.Format("UpdateReservCancelWorkActual param=(cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5})", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo));
 
                 // 車両ステータステーブルの洗車No、計画日をNULL更新する
                 cnt = DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null);
                 if (cnt == 0)
-                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl));
+                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param=(cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4})", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl));
             }
 
             int ret = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
