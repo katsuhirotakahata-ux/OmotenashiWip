@@ -334,7 +334,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             // 呈茶お好み
-            if (!string.IsNullOrEmpty(cstmr.MjRtMemo) || !string.IsNullOrWhiteSpace(cstmr.MjRtMemo))
+            if (!string.IsNullOrEmpty(cstmr.MjRtMemo))
             {
                 ret.Hasfavorite = true;
             }
