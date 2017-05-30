@@ -858,6 +858,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 purpose.DdPModori = dto.DdHkyotei;
                 purpose.TmPModori = dto.TmHkyotei;
                 purpose.MjMem = dto.MjMem;
+                if (!string.IsNullOrEmpty(dto.CdRtt))
+                {
+                    purpose.CdRtt = decimal.Parse(dto.CdRtt);
+                }
 
                 if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
                 {
