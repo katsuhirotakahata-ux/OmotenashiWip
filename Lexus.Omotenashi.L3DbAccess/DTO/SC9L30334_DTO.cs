@@ -36,10 +36,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public DateTime DtKenti { get; set; }
 
         /// <summary>
-        /// 使用者名漢字
+        /// お客様名漢字
         /// </summary>
-        [Column("KJ_SIYOM")]
-        public string KjSiyo { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyaku { get; set; }
 
         /// <summary>
         /// 担当SC社員名

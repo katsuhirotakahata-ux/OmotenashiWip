@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
                     , L240V.KN_OKYAKUSE        --お客様名カナ姓
                     , L240V.KN_OKYAKUME        --お客様名カナ名
-                    , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
+                    , NVL(L240V.KJ_OKYAKUM, L240V.KJ_SIYOM) AS KJ_OKYAKUM  -- お客様名
                     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
                     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
                     , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号

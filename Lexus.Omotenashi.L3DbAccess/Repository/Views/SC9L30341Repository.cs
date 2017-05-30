@@ -63,9 +63,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            , L240V.TM_UMODORI  AS TM_UMODORI                      -- 戻り時間
                            , L240V.DD_HKYOTEI  AS DD_HKYOTEI                      -- 引渡予定年月日
                            , L240V.TM_HKYOTEI  AS TM_HKYOTEI                      -- 引渡予定時間
-                           , L240V.KN_SIYOSEI  AS KN_SIYOSEI                      -- お名前（使用者姓)        
-                           , L240V.KN_SIYOMEI  AS KN_SIYOMEI                      -- お名前（使用者名)        
-                           , L240V.KJ_SIYOM    AS KJ_SIYOM                        -- お名前（使用者名漢字)      
+                           , L240V.KN_OKYAKUSE AS KN_OKYAKUSE                     -- お名前（お客様カナ姓)        
+                           , L240V.KN_OKYAKUME AS KN_OKYAKUME                     -- お名前（お客様カナ名)        
+                           , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)      
                            , L240V.KJ_TANSCMEI AS KJ_TANSCMEI                     -- 担当SC名
                            , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     
                            , L240V.MJ_COLOR   AS MJ_COLOR                         -- 車色                     
@@ -150,7 +150,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 {
                     case 1:
                         //名前検索の場合
-                        condition = "   AND L240V.KJ_SIYOM    LIKE :WORD                         ";
+                        condition = "   AND L240V.KJ_OKYAKUM    LIKE :WORD                         ";
                         break;
                     case 2:
                         //車番検索の場合
@@ -170,9 +170,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            , NVL(L240V.TM_UMODORI,'-999')      AS TM_UMODORI      -- 戻り時間
                            , L240V.DD_HKYOTEI  AS DD_HKYOTEI                      -- 引渡予定年月日
                            , L240V.TM_HKYOTEI  AS TM_HKYOTEI                      -- 引渡予定時間
-                           , L240V.KN_SIYOSEI  AS KN_SIYOSEI                      -- お名前（使用者姓)        
-                           , L240V.KN_SIYOMEI  AS KN_SIYOMEI                      -- お名前（使用者名)        
-                           , L240V.KJ_SIYOM    AS KJ_SIYOM                        -- お名前（使用者名漢字)      
+                           , L240V.KN_OKYAKUSE AS KN_OKYAKUSE                     -- お名前（お客様カナ姓)        
+                           , L240V.KN_OKYAKUME AS KN_OKYAKUME                     -- お名前（お客様カナ名)        
+                           , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)      
                            , L240V.KJ_TANSCMEI AS KJ_TANSCMEI                     -- 担当SC名
                            , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     
                            , L240V.MJ_COLOR   AS MJ_COLOR                         -- 車色                     
@@ -405,13 +405,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 this.Fill(dt, cmd);
 
                 decimal rttId = 0;
-                if (0 < dt.Rows.Count)
+                if (0 == dt.Rows.Count)
                 {
-                    if (dt.Rows[0][0] != DBNull.Value)
-                    {
-                        rttId = decimal.Parse(dt.Rows[0][0].ToString());
-                    }
+                    rttId = -1;
                 }
+                else if (dt.Rows[0][0] == DBNull.Value)
+                {
+                    rttId = 0;
+                }
+                else
+                {
+                    rttId = decimal.Parse(dt.Rows[0][0].ToString());
+                }
+
 
                 return rttId;
             }

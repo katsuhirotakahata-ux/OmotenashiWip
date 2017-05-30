@@ -629,12 +629,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 車両作業実績テーブルの洗車No、計画日をNULL更新する
                 cnt = DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo.Value, null, null);
                 if (cnt == 0)
-                    Log.Info(string.Format("UpdateReservCancelWorkActual param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5}}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo));
+                    Log.Info(string.Format("UpdateReservCancelWorkActual param=(cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5})", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, workActNo));
 
                 // 車両ステータステーブルの洗車No、計画日をNULL更新する
                 cnt = DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null);
                 if (cnt == 0)
-                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4}", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl));
+                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param=(cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4})", cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl));
             }
 
             int ret = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
@@ -889,7 +889,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kbTanmatsh"></param>
         public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
         {
-
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
 
@@ -925,20 +924,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.washEndTime = r.washEndTime;
                 dto.wipeStartTime = r.wipeStartTime;
                 dto.wipeEndTime = r.wipeEndTime;
+                dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
                 dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
-                if (r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
-                {
-                    dto.DtWorkStartDisp = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
-                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
-                }
-                else
+                if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                 {
                     // 予約が割り当てられた枠の情報を取得
                     var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
-                    // 無料洗車の場合は取得した枠の開始・終了時間を渡す
+                    // 取得した枠の開始・終了時間を渡す
                     dto.DtWorkStartDisp = frame.StartTime;
                     dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
+                }
+                else
+                {
+                    dto.DtWorkStartDisp = r.DtWorkStart;
+                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
                 }
                 return dto;
             }).ToList();
@@ -971,7 +971,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return retList;
-
         }
 
         /// <summary>
@@ -1152,13 +1151,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 作業中車両取得
                 work = targetList
                     .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START);
+                    .OrderBy(o => o.DT_WASH_START)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 特急車取得  20170420追加
                 express = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime);
+                    .OrderBy(o => o.setExpressTime)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 無料枠取得
                 free = targetList
@@ -1182,19 +1183,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 作業中車両取得
                 work = targetList
                     .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
-                    .OrderBy(o => o.DT_WASH_START);
+                    .OrderBy(o => o.DT_WASH_START)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 特急車取得  20170420追加
                 express = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
-                    .OrderBy(o => o.setExpressTime);
+                    .OrderBy(o => o.setExpressTime)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
 
                 // 待ち車両取得
                 free = targetList
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "0")
-                    .OrderBy(o => o.washEndTime);
+                    .OrderBy(o => o.washEndTime)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r));
             }
             else 
             {
@@ -1203,6 +1207,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                     .OrderBy(o => o.NoWash)
                     .Select(r => SetWorkStartTime(washList.TimeTable, r));
+
 
                 // 予約枠取得
                 reservAll = targetList
@@ -1558,16 +1563,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var commonProc = new Action(() =>
             {
-                // 洗車予約を確認する
-                if (div == ReservDiv.RESERV_SMB &&
+                if (div == ReservDiv.RESERV_SMB && dto.CdYoyaku  != null &&
                     DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
                 {   // 整備の洗車予約
+
                     // 予約に紐づく洗車予約をキャンセルする
                     SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
+                }
+                else if (div == ReservDiv.RESERV_SMB && dto.CdRtt != null &&
+                         DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                {   // サービス飛込受付後の整備の洗車予約
+
+                    // 来店に紐づく洗車予約をキャンセルする
+                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
                 }
                 else if ((div == ReservDiv.RESERV_RAITEN || div == ReservDiv.RESERV_RECEPT) &&
                          DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
                 {   // 無料洗車予約
+
                     // 来店に紐づく洗車予約をキャンセルする
                     SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
                 }
@@ -1580,6 +1593,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (setData.RttId.HasValue)
             {
                 TVWL315T_DTO chgDto = DbContext.VehicleWash.GetVehicleWashPlanRtt(setData.CdKaisya, setData.CdTenpo, setData.RttId.Value);
+
                 // 受付完了後の予約変更は計画変更とする
                 if (ReservDiv.RESERV_SMB == div && chgDto.RecordCount != 0)
                 {
@@ -1601,9 +1615,41 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         setData.WashNo);
 
                     // 洗車計画変更log出力
-                    Log.Info(String.Format("SMB Yoyaku Change "));
+                    Log.Info(String.Format("SMB Yoyaku Rtt Change "));
                 }
                 else
+                {   // メモ：外出時の洗車情報の紐づけは、上位関数にて実施している
+                    commonProc();
+                }
+            }
+            else if (setData.YoyakuId.HasValue)
+            {   
+                TVWL315T_DTO chgDto = DbContext.VehicleWash.GetVehicleWashPlanYoyaku(setData.CdKaisya, setData.CdTenpo, setData.YoyakuId.Value);
+
+                // 洗車枠が既に取られている場合は洗車枠のキャンセルを行う。
+                if (ReservDiv.RESERV_SMB == div && chgDto.RecordCount != 0)
+                {
+                    commonProc();
+
+                    // 車両作業実績をキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.YoyakuId.Value,
+                        chgDto.DdWashPlan,
+                        chgDto.NoWash,
+                        setData.WashDate,
+                        setData.WashNo);
+                    // 車両ステータスをキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.CdVcl,
+                        setData.WashDate,
+                        setData.WashNo);
+
+                    // 洗車計画変更log出力
+                    Log.Info(String.Format("SMB Yoyaku Yoyaku Change "));
+                }
+                else 
                 {
                     commonProc();
                 }
@@ -1928,40 +1974,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 洗車実績を更新
                             cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
                             if (cnt == 0) Log.Error(errStr);
-                        }
-
-                        // 洗車の開始時のみDBの整理をする
-                        if (cdStatus == L3Constant.DB.CD_STTSWORK.WASH_IN)
-                        { 
-                            // 車両ステータスを設定
-                            TVWL306T_DTO dto306 = this.DbContext.TVWL306T.Select(cdKaisya, cdVcl);
-                            if (dto306.rCnt > 0)
-                            {
-                                // 来店通知IDを変更する
-                                cnt = this.DbContext.TVWL306T.UpDateRtt(cdKaisya, cdVcl, null);
-                                // 作業実績番号を変更する
-                                cnt = this.DbContext.TVWL306T.UpDateNoActual(cdKaisya, cdVcl, noActual);
-                                if (cnt == 0) Log.Error(errStr);
-                                // 洗車計画を変更する
-                                cnt = this.DbContext.TVWL306T.UpDateWashPlan(cdKaisya, cdVcl, dto315.DdWashPlan, dto315.NoWash, true);
-                                if (cnt == 0) Log.Error(errStr);
-                            }
-                            else
-                            {
-                                // 車両ステータスを新規に登録する
-                                TVWL306T_DTO dtoSet306 = new TVWL306T_DTO();
-                                dtoSet306.cdKaisya = cdKaisya;
-                                dtoSet306.cdTenpo = cdTenpo;
-                                dtoSet306.cdVcl = cdVcl;
-                                dtoSet306.noActual = noActual;
-                                dtoSet306.kbKaisoStatus = L3Constant.DB.KB_KAISOST.NONE;
-                                dtoSet306.kbSMBLink = L3Constant.DB.KB_SMBLINK.NONE;
-                                dtoSet306.ddWashPlan = dto315.DdWashPlan;
-                                dtoSet306.noWash = dto315.NoWash;
-                                dtoSet306.kbVehicleKey = L3Constant.DB.KB_VEKEY.NONE;
-                                cnt = this.DbContext.TVWL306T.Insert(dtoSet306);
-                                if (cnt == 0) Log.Error(errStr);
-                            }
                         }
                     }
                     break;

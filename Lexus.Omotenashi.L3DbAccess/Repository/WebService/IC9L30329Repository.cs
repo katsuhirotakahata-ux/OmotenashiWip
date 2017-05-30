@@ -66,9 +66,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("SELECT");
                 // ----------------  CustomerInfo ----------------
                 sql.AppendLine("    L310T.CD_CSTMR,");                      // 顧客ID
-                sql.AppendLine("    L240V.KN_SIYOSEI,");                    // 顧客表示名称（姓ｶﾅ）
-                sql.AppendLine("    L240V.KN_SIYOMEI,");                    // 顧客表示名称（名ｶﾅ）
-                sql.AppendLine("    L240V.KJ_SIYOM,");                      // 顧客表示名称（漢字）
+                sql.AppendLine("    L240V.KN_OKYAKUSE,");                   // 顧客表示名称（姓ｶﾅ）
+                sql.AppendLine("    L240V.KN_OKYAKUME,");                   // 顧客表示名称（名ｶﾅ）
+                sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
                 sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
@@ -184,9 +184,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("SELECT");
                 // ----------------  CustomerInfo ----------------
                 sql.AppendLine("    L310T.CD_CSTMR,");                      // 顧客ID
-                sql.AppendLine("    L240V.KN_SIYOSEI,");                    // 顧客表示名称（姓ｶﾅ）
-                sql.AppendLine("    L240V.KN_SIYOMEI,");                    // 顧客表示名称（名ｶﾅ）
-                sql.AppendLine("    L240V.KJ_SIYOM,");                      // 顧客表示名称（漢字）
+                sql.AppendLine("    L240V.KN_OKYAKUSE,");                   // 顧客表示名称（姓ｶﾅ）
+                sql.AppendLine("    L240V.KN_OKYAKUME,");                   // 顧客表示名称（名ｶﾅ）
+                sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
                 sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
