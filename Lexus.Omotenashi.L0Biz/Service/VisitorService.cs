@@ -328,7 +328,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 登録失敗していたら例外を飛ばす
             if (result != 0)
             {
-                throw new ApplicationException(string.Format("Vehicle Init Error Code:{0} param={kaisya:{1},tempo:{2},rtt:{3},vcl:{4},yoyaku:{5}"
+                throw new ApplicationException(string.Format("Vehicle Init Error Code:{0} param=(kaisya:{1},tempo:{2},rtt:{3},vcl:{4},yoyaku:{5})"
                                                                                           , result, kaisyaCd, TenpoCd, rttId, vclId, cdYoyaku));
             }
 
