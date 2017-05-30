@@ -243,7 +243,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="yoyakuDt">予約年月日</param>
         /// <param name="yoteiTm">予約時刻</param>
         /// <param name="kbGoyomei">ご用命区分</param>
-        public void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string yoyakuDt, string yoteiTm, string kbGoyomei)
+        /// <param name="cdStatus">ステータス</param>
+        public void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string yoyakuDt, string yoteiTm, string kbGoyomei, string cdStatus)
         {
             string sql =
                 "INSERT INTO TVWL021T( "
@@ -299,7 +300,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_GOYOMEI", cdGoyomei ?? string.Empty);
             command.Add(":MJ_VALUE", mjValue);
-            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+            command.Add(":CD_STATUS", cdStatus);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
