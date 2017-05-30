@@ -454,7 +454,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (result != 0)
             {
                 throw new ApplicationException(
-                    string.Format("Vehicle Change rtt Error Code:{0} param={befRtt:{1},aftrRtt:{2},vcl:{3},ddWashPlan:{4},noWash:{5}"
+                    string.Format("Vehicle Change rtt Error Code:{0} param=(befRtt:{1},aftrRtt:{2},vcl:{3},ddWashPlan:{4},noWash:{5})"
                                  , result, GetLogString(dto306t.rttId), rttId, vclid, GetLogString(dto306t.ddWashPlan), GetLogString(dto306t.noWash)));
             }
 
