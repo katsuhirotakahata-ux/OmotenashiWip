@@ -297,11 +297,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KbLink { get; set; }
 
         /// <summary>
-        /// 実作業開始時間
-        /// </summary>
-        public DateTime DtRWorkStart { get; set; }
-
-        /// <summary>
         /// 作業開始予定時間
         /// </summary>
         public DateTime DtWorkStart { get; set; }

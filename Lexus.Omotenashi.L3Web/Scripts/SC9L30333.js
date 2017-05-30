@@ -68,7 +68,12 @@ var L30333Const
         SearchInfo: {},
 
         // 選択顧客情報
-        SearchCustomerInfo: {},
+        SearchCustomerInfo: {
+            rttId: '',
+            chipNo: '',
+            floorCd: '',
+            url: ''
+        },
     }
 
     //
@@ -661,7 +666,7 @@ var L30333Const
 
         
         //スクロール設定値
-        moveY : 25,
+        moveY : 120,
 
         /**
          * 設定した要素のスクロールボタン表示を確認
@@ -989,10 +994,11 @@ var L30333Const
                     L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
 
                     // チップ位置までスクロール
-                    $(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
+                    L30333.scrollChipPosition($(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId,
+                                                                      L30333Model.SearchCustomerInfo.chipNo)));
 
                     //スクロールボタン表示確認
-                    L30333.checkAllScrollButton()
+                    L30333.checkAllScrollButton();
 
                 }
             //TODO: 別フロアの場合
@@ -1012,6 +1018,29 @@ var L30333Const
                 L30333Biz.ClearSearchCustomerInfo();
             }
             
+        },
+
+        /**
+         * 選択されたチップ位置までスクロール
+         * @param {object} $chipWrap - 選択されたチップ(jQueryコンテクスト)
+         */
+        scrollChipPosition: function ($chipWrap) {
+            var $area = $chipWrap.parent();
+
+            var aH = $area.height();
+
+            var aS = $area.scrollTop();
+
+            var cH = $chipWrap.height();
+
+            var position = (aH > $chipWrap.position().top - 1) ? aS + $chipWrap.position().top - 1 : $chipWrap.position().top - 1;
+
+            //スクロール位置分岐 パターン( 表示部より上 : 上に見切れ : 表示中 : 表示部より下、下に見切れ )
+            var scrollParam = (aS > (position + cH)) ? position
+                                : (aS > position) ? position
+                                : ((aS + aH) > (position + cH)) ? aS : position;
+            //スクロール実行
+            $area.scrollTop(scrollParam);
         }
     }
 
@@ -1854,11 +1883,12 @@ $(function () {
         //スクロール計算
         var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
         //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
-        //スクロールボタン表示確認
-        L30333.checkAllScrollButton()
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
+            //スクロールボタン表示確認
+            L30333.checkAllScrollButton()
 
-        L30333.closePopup($self.parents('.area').data('area-id'))
+            L30333.closePopup($self.parents('.area').data('area-id'))
+        });
 
         e.stopPropagation()
     });
@@ -1872,11 +1902,12 @@ $(function () {
         //スクロール計算
         var doneY = isY + L30333.moveY;
         //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
-        //スクロールボタン表示確認
-        L30333.checkAllScrollButton()
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function() {
+            //スクロールボタン表示確認
+            L30333.checkAllScrollButton()
 
-        L30333.closePopup($self.parents('.area').data('area-id'))
+            L30333.closePopup($self.parents('.area').data('area-id'))
+        })
 
         e.stopPropagation()
     });

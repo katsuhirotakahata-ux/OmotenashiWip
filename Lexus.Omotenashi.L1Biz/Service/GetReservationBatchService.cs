@@ -837,7 +837,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         update.DdSgyost = update.DtYoyaku;
                         update.TmSgyost = update.TmYotei;
-                        update.CdJisekiSt = dto.N_CD_JISEKIST;
+                        update.CdJisekiSt = null;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -853,7 +853,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         update.DdSgyost = update.DtYoyaku;
                         update.TmSgyost = update.TmYotei;
-                        update.CdJisekiSt = dto.N_CD_JISEKIST;
+                        update.CdJisekiSt = null;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;

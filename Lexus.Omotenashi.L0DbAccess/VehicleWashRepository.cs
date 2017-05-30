@@ -1533,7 +1533,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                  INNER JOIN                                                                                                 ");
             sb.AppendLine("                        (                                                                                                    ");
             sb.AppendLine("                           SELECT L101T.CD_KAISYA, L101T.CD_TENPO, L101T.DT_YOYAKU,                                          ");
-            sb.AppendLine("                                  L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(*) CNT                                 ");
+            sb.AppendLine("                                  L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(1) CNT                                 ");
             sb.AppendLine("                             FROM TVWL101T L101T                                                                             ");
             sb.AppendLine("                            WHERE L101T.CD_KAISYA = :CD_KAISYA                                                               ");
             sb.AppendLine("                              AND L101T.CD_TENPO  = :CD_TENPO                                                                ");
@@ -1768,7 +1768,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                            , L101T.TM_YOTEI                             ");
             sb.AppendLine("                            , L101T.CD_VCL                               ");
             sb.AppendLine("                            , L101T.CD_CSTMR                             ");
-            sb.AppendLine("                            , COUNT(*) CNT                               ");
+            sb.AppendLine("                            , COUNT(1) CNT                               ");
             sb.AppendLine("                         FROM TVWL101T L101T                             ");
             sb.AppendLine("                        WHERE L101T.CD_KAISYA = :CD_KAISYA               ");
             sb.AppendLine("                          AND L101T.CD_TENPO  = :CD_TENPO                ");
@@ -1797,6 +1797,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND (   L313T.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK) ");
             sb.AppendLine("          OR L313T.CD_WASHSTAT IS NULL)                                  ");
             sb.AppendLine("     AND L101T.CD_NYUSYUKKO != '15'                                      ");
+            sb.AppendLine("     AND L101T.KB_DELETE != '1'                                          ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2066,7 +2067,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                 INNER JOIN																");
             sb.AppendLine("                     (   SELECT															");
             sb.AppendLine("                             L101T.CD_KAISYA,L101T.CD_TENPO, L101T.DT_YOYAKU,			");
-            sb.AppendLine("                             L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(*) CNT	");
+            sb.AppendLine("                             L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(1) CNT	");
             sb.AppendLine("                         FROM															");
             sb.AppendLine("                             TVWL101T L101T												");
             sb.AppendLine("                         WHERE															");

@@ -252,10 +252,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DdUModori    = visitor.DdUModori;
                     data.TmUModori    = visitor.TMUmodori;
                     data.DtKentiFull  = visitor.DtKenti.ToString();
-                    data.KnSiyosei    = visitor.KnSiyosei;
-                    data.KnSiyomei    = visitor.KnSiyomei;
-                    data.KjSiyo       = visitor.KjSiyo;
-                    data.DispName     = visitor.KjSiyo;
+                    data.KnSiyosei    = visitor.KnOkyakusei;
+                    data.KnSiyomei    = visitor.KnOkyakumei;
+                    data.KjSiyo       = visitor.KjOkyaku;
+                    data.DispName     = visitor.KjOkyaku;
                     data.KjTanscmei   = visitor.KjTanscmei;
                     data.MJSyamei     = visitor.MjSyasyu;
                     data.MJColor      = visitor.MjColor;
