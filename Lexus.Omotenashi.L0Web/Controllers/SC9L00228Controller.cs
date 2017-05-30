@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
             model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd);
-            
+
             model.TestCarList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, model.DtYoyaku);
             model.DeliveryCarRoomList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, model.DtYoyaku);
             model.LoungeList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, model.DtYoyaku);
@@ -300,12 +300,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         param.Add("TUTI", model.CdRtt.ToString());
                         l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
                     }
-                    else
-                    {
-                        // 受付完了前
-                        // 管理モニター更新
-                        l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2210");
-                    }
+                    //else
+                    //{
+                    // 受付完了前
+                    // 管理モニター更新（あんどん＋チップ）
+                    l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2210");
+                    //}
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

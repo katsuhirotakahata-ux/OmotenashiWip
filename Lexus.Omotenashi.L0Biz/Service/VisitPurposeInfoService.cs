@@ -208,6 +208,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="dtRaiten">来店日</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>処理件数</returns>
+        /// <remarks>本メソッドは受付完了前のみ使用可能です。受付完了後に実施すると、対象予約が直近ではなく、予約当日の別時刻の予約（次の予約）になりデータに矛盾が生じます。</remarks>
         public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
         {
             // 来店目的ワークから、来店予定リストにマージ（削除以外）

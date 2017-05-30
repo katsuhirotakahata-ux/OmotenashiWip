@@ -368,6 +368,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("       FROM TVWL225T T1 ");
                 sql.AppendLine("      LEFT JOIN TVWL101T T2 ");
                 sql.AppendLine("         ON T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("        AND (T2.KB_DELETE IS NULL OR T2.KB_DELETE = :KB_DELETE) ");
                 sql.AppendLine("      LEFT JOIN TVWL221M T3 ");
                 sql.AppendLine("         ON T2.CD_KAISYA = T3.CD_KAISYA ");
                 sql.AppendLine("        AND T2.CD_TENPO = T3.CD_TENPO ");
@@ -395,6 +396,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":KB_MOKUTEKI_2", L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash);
                 command.Add(":KB_MOKUTEKI_3", L2Constant.TVWL221MConst.KB_MOKUTEKI.Negotiation);
                 command.Add(":KB_MOKUTEKI_4", L2Constant.TVWL221MConst.KB_MOKUTEKI.Other);
+                command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
                 // 実行
                 this.Fill(dt, command);
