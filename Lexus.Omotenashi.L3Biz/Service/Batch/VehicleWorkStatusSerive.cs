@@ -123,42 +123,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // ログを出力する
             Log.Trace(string.Format("GetLastUpdateDate End. m_DtLastUpdateSMB{0}, m_DtLastUpdateSMB{1}"
-                                      , m_DtLastUpdate.ToString(), m_DtLastUpdateSMB.ToString()));
+                                      , m_DtLastUpdate, m_DtLastUpdateSMB));
 
         }
         
-        /// <summary>
-        /// 引渡予定日時更新処理
-        /// </summary>
-        private void UpdateHikiwatashiDate(CommonKey ck)
-        {
-            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
-
-            List<string> updateList = new List<string>();
-
-            // 引渡完了時間の変更対象を取得する
-            List<MC9L30501ChangedHikiwatashiDateDTO> changedHikiwatashiDateDtoList = DbContext.VehicleWorkStatus.GetChangedHikiwatashi(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
-
-            // 変更対象件数が0件の場合
-            if (changedHikiwatashiDateDtoList != null)
-            {
-                // リクエストの件数だけ結果をセットする
-                foreach (MC9L30501ChangedHikiwatashiDateDTO info in changedHikiwatashiDateDtoList)
-                {
-                    // NSKさんAPI使用
-                    context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), info.DdHikiwatashi, info.TmHikiwatashi, null, null);
-
-                    m_UpdateCdRttList.Add(info.CdRtt);
-
-                    // 更新対象を出力する
-                    Log.Trace(string.Format("UpdateHikiwatashiDate End. info.CdRtt:{0}", info.CdRtt.ToString()));
-                }
-
-                // 更新件数を出力する
-                Log.Trace(string.Format("UpdateHikiwatashiDate End. m_UpdateCdRttList.Count:{0}", m_UpdateCdRttList.Count().ToString()));
-            }
-        }
-
         /// <summary>
         /// 作業完了予定日時更新処理
         /// </summary>
@@ -210,23 +178,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
                     if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
                     {   // 差異が有る場合
-                        // 車両ステータステーブルへの更新処理を行う
-                        //DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
-
                         // 作業実績テーブルへの更新を行う
                         DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
 
                         m_UpdateCdRttList.Add(info.CdRtt);
 
                         // 更新対象を出力する
-                        Log.Trace(string.Format("UpdateWorkStatus End. info.CdRtt:{0}", info.CdRtt.ToString()));
+                        Log.Trace(string.Format("*** 作業実績登録 更新 *** CD_RTT:{0}", info.CdRtt));
                     }
                 }
-
-                // 更新件数を出力する
-                Log.Trace(string.Format("UpdateWorkStatus End. m_UpdateCdRttList.Count:{0}", m_UpdateCdRttList.Count().ToString()));
-
             }
+
+            // 更新件数を出力する
+            Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", m_UpdateCdRttList.Count()));
+
         }
 
         /// <summary>
@@ -333,9 +298,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // SMBの更新日時に変更が有無判定
             if (m_DtLastUpdate < m_DtLastUpdateSMB)
             {   // SMBの更新日時に変更が有る場合
-
-                // 引渡予定日時更新処理
-                this.UpdateHikiwatashiDate(ck);
 
                 // 作業完了予定日時更新処理
                 this.UpdateChangedWorkEnd(ck);

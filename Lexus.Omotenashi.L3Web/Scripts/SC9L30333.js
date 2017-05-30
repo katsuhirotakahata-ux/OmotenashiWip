@@ -35,6 +35,10 @@ var L30333Const
         DRAG_DISTANCE: 30,  // ドラッグ開始と判定するまでの移動量
 
         PRIVATE_ROOM_RESERV: '.L30333-private-room-frame', // 個室予約情報クラス名
+
+        NO_DATA: '該当する情報が存在しません', // 検索件数0件のエラーメッセージ
+
+        ERR_MSG: 'お客様検索に失敗しました。', // 検索失敗時のエラーメッセージ
     }
 
     //
@@ -81,7 +85,10 @@ var L30333Const
                     $('.L30337-chip-wrap').remove()
                     var p = L30333.loadAllVisitor()
                     p.done(function () {
-                        L30333.highlightChip()
+                        if (L30333Model.SearchCustomerInfo.rttId !== "" &&
+                            L30333Model.SearchCustomerInfo.chipNo !== "") {
+                            L30333.highlightChip()
+                        }
                         L3Common.LoadComplete()
                     })
                 }, L30333Model.Setting.AutoRefreshInterval * 60 * 1000);
@@ -484,6 +491,11 @@ var L30333Const
                         if (tag.length > 0) {
                             L3Common.clampString(tag[0])
                         }
+                        if (attr.id == L30333Model.SearchCustomerInfo.rttId && attr.chipNo == L30333Model.SearchCustomerInfo.chipNo) {
+                        
+                            // 対象のチップを強調表示する
+                            L30333.highlightChip();
+                        }
                     })
                     // チップの並び替え
                     $('.area').each(function (index, element) {
@@ -649,7 +661,7 @@ var L30333Const
 
         
         //スクロール設定値
-        moveY : 25,
+        moveY : 120,
 
         /**
          * 設定した要素のスクロールボタン表示を確認
@@ -867,6 +879,10 @@ var L30333Const
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete();
 
+                if (data == -1) {
+                    L3Common.ErrDailog(L3Common.formatString("{0}:{1}", L30333Const.ERR_MSG, data));
+                }
+
                 // 検索結果に応じて処理を分岐する
                 var element = $(data).find('.L30342-listRow');
 
@@ -878,13 +894,14 @@ var L30333Const
                         element.attr('data-floorcd'),
                         element.attr('data-url'));
 
-                    L30333.highlightChip();
-
                     //検索状態をタブに保存
                     L30336.setSearch(word);
 
                     // 検索結果をタブに保存
                     L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                    // 対象のチップを強調表示する
+                    L30333.highlightChip();
 
                 // 検索件数が2件以上の場合
                 } else if (element.children().length >= 2) {
@@ -892,7 +909,7 @@ var L30333Const
                     $("body").append(data);
 
                     L30342.openSearchDialog(
-                        "お客様検索エリア",
+                        "お客様エリア検索",
                         function (cInfo) {
 
                             L30333Biz.SetSearchCustomerInfo(
@@ -901,7 +918,15 @@ var L30333Const
                                 cInfo.floorCd,
                                 cInfo.url);
 
+                            //検索状態をタブに保存
+                            L30336.setSearch(word);
+
+                            // 検索結果をタブに保存
+                            L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                            // 対象のチップを強調表示する
                             L30333.highlightChip();
+
                         },
                         function () {
                             L30342Biz.closeSearchDlg();
@@ -911,15 +936,10 @@ var L30333Const
                             }
                         });
 
-                    //検索状態をタブに保存
-                    L30336.setSearch(word);
-
-                    // 検索結果をタブに保存
-                    L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
 
                 // 検索件数が0件、もしくはundefined
                 } else {
-                    L3Common.ErrDailog("対象はありません");
+                    L3Common.ErrDailog(L30333Const.NO_DATA);
                     // 検索キャンセル
                     if ($.isFunction(L30336Model.SearchClearCallBack)) {
                         L30336Model.SearchClearCallBack();
@@ -927,6 +947,8 @@ var L30333Const
                 }
 
             }).fail(function () {
+
+                L3Common.ErrDailog(L30333Const.ERR_MSG);
                 //検索状態解除をタブに保存
                 L30336.setSearchClear();
                 /* 処理中パネル非表示 */
@@ -948,6 +970,9 @@ var L30333Const
 
             // 検索情報初期化
             L30333Biz.clearSearchInfo();
+
+            // 検索結果情報初期化
+            L30333Biz.ClearSearchCustomerInfo();
         },
 
         /**
@@ -956,22 +981,61 @@ var L30333Const
         highlightChip: function () {
             // 同じフロアの場合
             if (L30333Model.Setting.Floor == L30333Model.SearchCustomerInfo.floorCd) {
-                L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
 
-                // チップ位置までスクロール
-                $(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
+                if (!L3Common.isNullOrEmpty(L30336Model.SearchCustomerInfo) &&
+                        L30336Model.SearchCustomerInfo.rttId === L30333Model.SearchCustomerInfo.rttId &&
+                        L30336Model.SearchCustomerInfo.chipNo === L30333Model.SearchCustomerInfo.chipNo) {
 
-                //スクロールボタン表示確認
-                L30333.checkAllScrollButton()
+                    L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
 
+                    // チップ位置までスクロール
+                    L30333.scrollChipPosition($(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId,
+                                                                      L30333Model.SearchCustomerInfo.chipNo)));
+
+                    //スクロールボタン表示確認
+                    L30333.checkAllScrollButton();
+
+                }
             //TODO: 別フロアの場合
             } else {
+
+                L3Common.InfoDailog("別フロアにいます");
+
                 //TODO: 検索状態を解除する
                 if ($.isFunction(L30336Model.SearchClearCallBack)) {
                     L30336Model.SearchClearCallBack();
                 }
+
+                // 検索情報初期化
+                L30333Biz.clearSearchInfo();
+
+                // 検索結果情報初期化
+                L30333Biz.ClearSearchCustomerInfo();
             }
             
+        },
+
+        /**
+         * 選択されたチップ位置までスクロール
+         * @param {object} $chipWrap - 選択されたチップ(jQueryコンテクスト)
+         */
+        scrollChipPosition: function ($chipWrap) {
+            var $area = $chipWrap.parent();
+
+            var aH = $area.height();
+
+            var aS = $area.scrollTop();
+
+            var cH = $chipWrap.height();
+
+            var position = (aH > $chipWrap.position().top - 1) ? aS + $chipWrap.position().top - 1 : $chipWrap.position().top - 1;
+
+            //スクロール位置分岐 パターン( 表示部より上 : 上に見切れ : 表示中 : 表示部より下、下に見切れ )
+            var scrollParam = (aS > (position + cH)) ? position
+                                : (aS > position) ? position
+                                : ((aS + aH) > (position + cH)) ? aS : position;
+            //スクロール実行
+            $area.scrollTop(scrollParam);
         }
     }
 
@@ -992,6 +1056,11 @@ var L30333Const
                     chipNo: chipNo
                 },
                 function (ret) {
+                    var c = L30333.getChipElement(rttId, chipNo)
+                    if (c.length > 0) {
+                        return
+                    }
+
                     var parentElm = null
                     if (L3Common.isNullOrEmpty(tableNo) || tableNo == '') {
                         parentElm = L30333.getAreaElement(areaCd).find('.area-chips')
@@ -1260,24 +1329,28 @@ var L30333Const
         createPrivateRoomReserv: function (table) {
             var disp = L30333.getTableElement(table.TAreaCd, table.TableNo).find('.L30337-divChip')[0] ? "none" : "block";
             var reservBoard2 = '<div class="L30333-private-room-frame" style="display:' + disp + '">';
+            var marginMain = table.PrivateRoomReservList.length == 1 ? "6%" : "3% 6%";
+            var marginBottom = table.PrivateRoomReservList.length == 1 ? "5%" : "3%";
+
             $.each(table.PrivateRoomReservList, function (i, reserv) {
                 if (i == 0) {
-                    reservBoard2 += '   <div class="L30333-private-room-main">';
-                    reservBoard2 += '       <div style="margin-bottom: -16px;">';
+                    reservBoard2 += '   <div class="L30333-private-room-main" style="margin:' + marginMain + ';">';
+                    reservBoard2 += '       <div style="margin-bottom: ' + marginBottom + '">';
                     reservBoard2 += '           <span class="L30333-private-room-name"><p>' + reserv.Name + '</p></span>';
-                    reservBoard2 += '           <span style="margin-left: -23px;">様</span>'
+                    reservBoard2 += '           <span class="L30333-private-room-sama">様</span>';
                     reservBoard2 += '       </div>';
-                    reservBoard2 += '       <div style="margin-bottom: -13px;">' + reserv.StartDate.substr(-5) + '～' + reserv.EndDate.substr(-5) + '</div>';
+                    reservBoard2 += '       <div>ご予約: ' + reserv.StartDate.substr(-5) + '～' + reserv.EndDate.substr(-5) + '</div>';
                     reservBoard2 += '   </div>';
                 } else if (i == 1) {
                     reservBoard2 += '   <div class="L30333-private-room-sub">';
                     reservBoard2 += '       <div>';
                     reservBoard2 += '           <span class="L30333-private-room-name"><p>' + reserv.Name + '</p></span>';
-                    reservBoard2 += '           <span style="margin-bottom: -7px;">様</span>　<span>' + reserv.StartDate.substr(-5) + '～</span>';
+                    reservBoard2 += '           <span>様</span>　<span>' + reserv.StartDate.substr(-5) + '～</span>';
                     reservBoard2 += '       </div>';
                     reservBoard2 += '   </div>';
                 }
             });
+
             reservBoard2 += '</div>';
             return reservBoard2;
         },
@@ -1369,6 +1442,18 @@ var L30333Const
             };
         },
 
+        /**
+         *  検索結果クリア
+         */
+        ClearSearchCustomerInfo: function () {
+            L30333Model.SearchCustomerInfo = {
+                rttId: "",
+                chipNo: "",
+                floorCd: "",
+                url: ""
+            };
+        },
+
     }
 })()
 
@@ -1454,6 +1539,20 @@ $(function () {
                     L30333.displayPrivateRoomReserv();
 
                     L30336.load()
+
+                    // 検索状態のチップが移動した場合、検索状態を解除する
+                    if (L30333Model.Setting.Floor !== elm.para.moveNextTenpoFloor) {
+                        // 検索情報初期化
+                        L30333Biz.clearSearchInfo();
+
+                        // 検索結果情報初期化
+                        L30333Biz.ClearSearchCustomerInfo();
+
+                        // 検索キャンセル
+                        if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                            L30336Model.SearchClearCallBack();
+                        }
+                    }
                     break
                 case 4040:  // 作業状況通知
                     var i = 1;
@@ -1472,6 +1571,7 @@ $(function () {
                             L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                         }
                         L30333.closePopup()
+                        L30333.checkAllScrollButton()
                     }
                     else if (elm.para.operationKbn == '1') {    // 退店キャンセル
                         var chip = L30333.getChipElement(elm.para.rttCd, 1)
@@ -1778,11 +1878,12 @@ $(function () {
         //スクロール計算
         var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
         //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
-        //スクロールボタン表示確認
-        L30333.checkAllScrollButton()
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
+            //スクロールボタン表示確認
+            L30333.checkAllScrollButton()
 
-        L30333.closePopup($self.parents('.area').data('area-id'))
+            L30333.closePopup($self.parents('.area').data('area-id'))
+        });
 
         e.stopPropagation()
     });
@@ -1796,11 +1897,12 @@ $(function () {
         //スクロール計算
         var doneY = isY + L30333.moveY;
         //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
-        //スクロールボタン表示確認
-        L30333.checkAllScrollButton()
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function() {
+            //スクロールボタン表示確認
+            L30333.checkAllScrollButton()
 
-        L30333.closePopup($self.parents('.area').data('area-id'))
+            L30333.closePopup($self.parents('.area').data('area-id'))
+        })
 
         e.stopPropagation()
     });

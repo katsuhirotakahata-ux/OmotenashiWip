@@ -78,7 +78,7 @@
                         <label for="memoInput" class="searchType">メモ</label>
                         <input id="memoTxt" name="memo" value=""></input>
                         <label for="numberInput" class="searchType">ナンバー</label>
-                        <input id="regNoTxt" name="regNumber" type="text" maxlength="4" value="" onKeyup="this.value=this.value.replace(/[^0-9\uFF10-\uFF19]+/,'')"></input>
+                        <input id="regNoTxt" name="regNumber" type="text" maxlength="4" value="" onKeyup="this.value=this.value.replace(/[^0-9]+/,'')"></input>
                         <input id="searchBtn" class="searchBtn" type="submit" value=""/>
                         <input id="SearchClearBtn" class="searchBtn" type="button" value="クリア"/>
                     </div>

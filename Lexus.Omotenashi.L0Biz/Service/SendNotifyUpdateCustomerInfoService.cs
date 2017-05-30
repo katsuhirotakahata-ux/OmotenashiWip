@@ -281,12 +281,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var param = new Dictionary<string, string>();
             param[RTT] = rttId.ToString();                  // 来店通知ID
             param[CUSTOMER] = dto.CustomerID.ToString();    // 顧客ID
-            param[KANAMEI] = dto.SiyosyaSei;                // 顧客表示名称(ｶﾅ)
-            if (!string.IsNullOrEmpty(dto.SiyosyaMei))
+            param[KANAMEI] = dto.OkyakuSei;                 // 顧客表示名称(ｶﾅ)
+            if (!string.IsNullOrEmpty(dto.OkyakuMei))
             {
-                param[KANAMEI] += " " + dto.SiyosyaMei;
+                param[KANAMEI] += " " + dto.OkyakuMei;
             }
-            param[KANJIMEI] = dto.SiyosyaKanji;             // 顧客表示名称(漢字)
+            param[KANJIMEI] = dto.OkyakuKanji;              // 顧客表示名称(漢字)
             param[FGSAMA] = dto.newFlag;                    // 様不要フラグ
             param[RYUI] = dto.RyuiFlag;                     // 留意事項フラグ
             // 顔画像パス

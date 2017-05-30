@@ -271,6 +271,7 @@ OC9L00230.setGoyomeiView = function (modelList) {
   });
 }
 
+
 /**
  * ご用命表示リストを更新します
  * @param {Array} viewList - ご用命表示リスト

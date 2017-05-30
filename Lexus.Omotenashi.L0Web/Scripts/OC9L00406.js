@@ -277,6 +277,7 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         DATE_TYPE_STRING: '[object Date]'
     };
 
+    // 左0埋め用関数
     var padLeft = function (str, length, insertChar) {
 
         while (str.length < length) {
@@ -287,38 +288,54 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         return str;
     };
 
+    var toDateString = function(dateTime, isTimeUnspecified) {
+    
+        var year = dateTime.getFullYear();
+        var month = padLeft(dateTime.getMonth() + 1, 2, '0');
+        var date = padLeft(dateTime.getDate(), 2, '0');
+        var hour = isTimeUnspecified ? Constants.UNSPECIFIED : padLeft(dateTime.getHours(), 2, '0');
+        var minute = isTimeUnspecified ? Constants.UNSPECIFIED : padLeft(dateTime.getMinutes(), 2, '0');
+
+        var result = [year,
+                    '/',
+                    month,
+                    '/',
+                    date,
+                    ' ',
+                    hour,
+                    ':',
+                    minute
+        ].join('');
+
+        return result;
+    };
+
+    // 初期日時自体が指定されてない場合は現在日付(時刻指定なし)
     if (!dateTime) {
-        dateTime = new Date();
+        dateTime = toDateString(new Date(), true);
     }
+
+    // 分の刻み間隔が、0分～60の間にない場合は、15分刻みとする
     if (!interval || interval < 0 || interval > 60) {
         interval = 15;
     }
 
-    // 利用しやすさを加味してDate型を変換するが
+    // 利用しやすさと、初期日時の指定なしを加味してDate型を変換するが
     // 本来stringで処理しないと「指定なし」が指定できないので
     // インタフェースとしてはstring型を受け取るものとする。
     if (Object.prototype.toString.call(dateTime) === Constants.DATE_TYPE_STRING) {
 
         // yyyy/MM/dd HH:mm 形式に変換
-        dateTime = [dateTime.getFullYear(),
-                    '/',
-                    padLeft(dateTime.getMonth(), 2, '0'),
-                    '/',
-                    padLeft(dateTime.getDate(), 2, '0'),
-                    ' ',
-                    padLeft(dateTime.getHours(), 2, '0'),
-                    ':',
-                    padLeft(dateTime.getMinutes(), 2, '0')
-        ].join('');
+        dateTime = toDateString(dateTime, false);
     }
 
-    // 今日
+    // 今日 (Date to String)
     var todayDate = new Date();
     var todayYMD = todayDate.getFullYear()
       + ('0' + (todayDate.getMonth() + 1)).substr(-2)
       + ('0' + todayDate.getDate()).substr(-2);
 
-    // 初期日時
+    // 初期日時 (String to Date(時刻なし) to String)
     var initDateMatch = dateTime.match(Constants.DATETIME_REG_EXP);
     var initDate = new Date(
                         parseInt(initDateMatch[Constants.YEAR]),
@@ -334,32 +351,46 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         dateRange = 1;
     }
 
+    // ドラムロール(画面に表示される領域)の高さ
     var dr_h = $('#' + id).height() + 2;
+    // ドラムロール内の1項目の高さ
     var dr_ans_h = Constants.ITEM_HEIGHT;
+    // ドラムロール(画面に表示される領域)の中心位置
     var dr_cen = dr_h / 2 - dr_ans_h / 2;
 
     var dateObj = new Date();
+
+    // 初期日時を中心に1年のフラグが立っている場合
     if (dateRange == 1) {
-        dateObj = new Date(dateTime);
+        // 初期日時を取得
+        dateObj = new Date(initDate);
+        // 初期日時を"中心"として、前後6か月
         dateObj.setMonth(dateObj.getMonth() - 6);
     }
+
+    // 曜日配列
     var weekDayList = ['日', '月', '火', '水', '木', '金', '土'];
+    // 日付範囲の先頭の年
     var year = dateObj.getFullYear();
+    // 日付範囲の先頭の月
     var month = dateObj.getMonth();
+    // 日付範囲の先頭の日
     var day = dateObj.getDate();
 
     //設定変数
     //日付 yyyymmdd
     var frs_day = initYMD;
     //時間 0-23
-    var frs_hour = initDate.getHours();
+    var frs_hour = initDateMatch[Constants.HOUR] == Constants.UNSPECIFIED ? Constants.UNSPECIFIED_INDEX : parseInt(initDateMatch[Constants.HOUR]);
     //分の刻み 1-60
     var srk_min = interval;
     //分の処置マス目 1-(60/srk_min)
-    var frs_min = 1 + Math.floor(initDate.getMinutes() / interval);
+    var frs_min = 1 + Math.floor((initDateMatch[Constants.MINUTE] == Constants.UNSPECIFIED ? 60 : parseInt(initDateMatch[Constants.MINUTE])) / interval);
 
     //ドラム内容設定
     var liDay = '';
+
+    // 年月日
     for (var x = 0; x < 365; x++) {
         f_Date = new Date(year, month, day + x);
         f_year = f_Date.getFullYear();
@@ -374,19 +405,26 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         }
     }
     $('#' + id + ' ul.day').html(liDay);
-    var liHour = '';
-    for (var x = 0; x < (Constants.HOUR_COUNT * 3) ; x++) {
 
+    // 時
+    var liHour = '';
+    // 「0～23 + --」を(ループできるように前後24項目追加して) 25*3ループ
+    for (var x = 0; x < (Constants.HOUR_COUNT * 3) ; x++) {
+        // 0～24のインデックスに振り分ける
         var hourIndex = x % Constants.HOUR_COUNT;
+        // 24の場合は指定なし(--)とする
         var value = (hourIndex == Constants.UNSPECIFIED_INDEX) ? Constants.UNSPECIFIED : ('0' + hourIndex).substr(-2);
         liHour += '<li>' + value + '</li>';
     }
     $('#' + id + ' ul.hour').html(liHour);
+
+    // 分
     if (srk_min <= 0 || 60 < srk_min) srk_min = 10;
     var liMin = '';
     for (var x = 0; x * srk_min < 60; x++) {
         liMin += '<li>' + ('0' + (x * srk_min)).substr(-2) + '</li>';
     }
+    // 最後に指定なし(--)を追加
     liMin += '<li>' + Constants.UNSPECIFIED + '</li>';
     $('#' + id + ' ul.min').html(liMin);
 
@@ -411,12 +449,17 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
 
         frs_min = 1;
     }
+
+    // 日付のロール位置を調整
     $('#' + id + ' ul.day').css({ 'top': dr_cen - (dr_ans_h * frs_day) + 'px' });
+    // 時のロール位置を調整
     $('#' + id + ' ul.hour').css({ 'top': dr_cen - (dr_ans_h * frs_hour) + 'px' });
+    // 分のロール位置を調整
     $('#' + id + ' ul.min').css({ 'top': dr_cen - (dr_ans_h * (frs_min - 1)) + 'px' });
 
-
+    // タッチイベントの有無
     var isTouch = ('ontouchstart' in window);
+    // ユーザーアクションのイベント有無
     var _ua = (function () {
         return {
             Touch: typeof document.ontouchstart != "undefined",
@@ -424,12 +467,15 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
             MSPoniter: window.navigator.msPointerEnabled
         }
     })();
+
+    // 存在するイベントごとにイベントハンドラの調整
     var _start = _ua.Pointer ? 'pointerdown' : _ua.MSPointer ? 'MSPointerDown' : _ua.Touch ? 'touchstart' : 'mousedown';
     var _move = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
     var _end = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
 
     var tD, Du, sY, sT, mY, Fs, Ft, At;
 
+    // 変更可能な場合
     if (!readOnly) {
         $('#' + id + ' ul').off(_start);
         $('#' + id + ' ul').on(_start, function (e) {
@@ -515,30 +561,34 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
                     if (mT <= dr_cen - (Du.find('li').length * dr_ans_h)) {
                         mT = dr_cen - ((Du.find('li').length - 1) * dr_ans_h)
                     }
+
+                    // ドラムロールの操作完了後に、ロール位置調整
                     Du.animate({ 'top': mT + 'px' }, At, function () {
 
-                      // イベントの発生元が時の場合true
-                      var isHour = Du.hasClass('hour');
-                      // イベントの発生元が分の場合true
-                      var isMinute = Du.hasClass('min');
-                      
-                      // イベントの発生元に対して、指定なしか判定
-                      if (isUnspecified(tD, isHour, isMinute)) {
+                        // イベントの発生元が時の場合true
+                        var isHour = Du.hasClass('hour');
+                        // イベントの発生元が分の場合true
+                        var isMinute = Du.hasClass('min');
+                        // イベントの発生元が時刻(時または分)の場合true
+                        var isTime = isHour || isMinute;
 
-                        // 指定なしになった要素の反対(時の場合は分、分の場合は時)を指定なしに設定
-                        setTimeValue(tD, Constants.UNSPECIFIED, !isHour, !isMinute, resultCalc);
+                        // イベントの発生元に対して、指定なしか判定
+                        if (isUnspecified(tD, isHour, isMinute)) {
 
-                      // イベントの発生元が指定あり かつ
-                      // 反対の要素(時の場合は分、分の場合は時)が指定なしの場合
-                      } else if (isUnspecified(tD, !isHour, !isMinute)) {
-                      
-                        // 指定なしを、00にする
-                        setTimeValue(tD, 0, !isHour, !isMinute, resultCalc);
-                      
-                      } else {
+                            // 指定なしになった要素の反対(時の場合は分、分の場合は時)を指定なしに設定
+                            setTimeValue(tD, Constants.UNSPECIFIED, !isHour, !isMinute, resultCalc);
 
-                          resultCalc(tD);
-                      }
+                            // イベントの発生元が時刻指定 かつ
+                            // 反対の要素(時の場合は分、分の場合は時)が指定なしの場合
+                        } else if (isTime && isUnspecified(tD, !isHour, !isMinute)) {
+
+                            // 指定なしを、00にする
+                            setTimeValue(tD, 0, !isHour, !isMinute, resultCalc);
+
+                        } else {
+
+                            resultCalc(tD);
+                        }
                     });
                     tD.removeClass('on');
 
@@ -551,10 +601,14 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         });
     }
 
+    // ドラムロールの表示位置から、時刻の時を取得(指定なしの場合は --)
     var getHour = function (drumroll) {
 
+        // 時の表示位置
         var hourTopPosition = drumroll.find('ul.hour').css('top').replace('px', '');
+        // 表示位置から項目インデックスに変換
         var hourIndex = Math.round((hourTopPosition - dr_cen) / dr_ans_h) * -1;
+        // インデックスから内容(時の値)を取得
         var hour = drumroll.find('ul.hour li').eq(hourIndex).html();
 
         // 本来ありえない位置にドラムがある場合への対応
@@ -565,10 +619,14 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         return hour;
     };
 
+    // ドラムロールの表示位置から、時刻の分を取得(指定なしの場合は --)
     var getMinute = function (drumroll) {
 
+        // 分の表示位置
         var minuteTopPosition = drumroll.find('ul.min').css('top').replace('px', '');
+        // 表示位置から項目インデックスに変換
         var minuteIndex = Math.round((minuteTopPosition - dr_cen) / dr_ans_h) * -1;
+        // インデックスから内容(分の値)を取得
         var minute = drumroll.find('ul.min li').eq(minuteIndex).html();
 
         // 本来ありえない位置にドラムがある場合への対応
@@ -579,11 +637,17 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         return minute;
     };
 
+    // 時刻が指定なしか判定
+    // isHour: 時をチェック対象とする場合はtrue
+    // isMinute: 分をチェック対象とする場合はtrue
     var isUnspecified = function (drumroll, isHour, isMinute) {
 
+        // 時の値
         var hour = getHour(drumroll);
+        // 分の値
         var minute = getMinute(drumroll);
 
+        // チェック対象の値が -- の場合はtrue
         if ((isHour && hour === Constants.UNSPECIFIED) ||
             (isMinute && minute === Constants.UNSPECIFIED)) {
 
@@ -595,85 +659,103 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         }
     };
 
+    // ドラムロール(画面に表示される領域)の中心位置を取得
+    var getDrumrollCenter = function (drumroll) {
+
+        // ドラムロールの高さ
+        var drumrollHeight = drumroll.height() + 2;
+        // ドラムロールの中心から、表示項目の上側の位置を計算
+        var drumrollCenter = drumrollHeight / 2 - Constants.ITEM_HEIGHT / 2;
+
+        return drumrollCenter;
+    };
+
+    // 指定された時を示す要素を表示する位置を取得
     var getHourTopPx = function (index) {
 
+        var drumrollCenter = getDrumrollCenter(drumroll);
         var hourTop = drumrollCenter - Constants.ITEM_HEIGHT * (Constants.HOUR_COUNT + index);
         var hourTopPx = hourTop + 'px';
 
         return hourTopPx;
     };
 
+    // 指定された分を示す要素を表示する位置を取得
     var getMinuteTopPx = function (index) {
 
+        var drumrollCenter = getDrumrollCenter(drumroll);
         var minuteTop = drumrollCenter - Constants.ITEM_HEIGHT * (60 / srk_min);
         var minuteTopPx = minuteTop + 'px';
 
         return minuteTopPx;
     };
-    
-    var getHourIndex = function(hour) {
-    
-      if (hour === Constants.UNSPECIFIED) {
-      
-        hour = Constants.UNSPECIFIED_INDEX;
-      }
-    
-      return parseInt(hour);
+
+    // 指定された時を示すインデックスを取得 (指定なしの場合は --)
+    var getHourIndex = function (hour) {
+
+        if (hour === Constants.UNSPECIFIED) {
+
+            hour = Constants.UNSPECIFIED_INDEX;
+        }
+
+        return parseInt(hour);
     }
-    
-    var getMinuteIndex = function(minute) {
-    
-      if (minute === Constants.UNSPECIFIED) {
-      
-        minute = 60;
-      }
-    
-      return minute / srk_min;
+
+    // 指定された分を示すインデックスを取得 (指定なしの場合は --)
+    var getMinuteIndex = function (minute) {
+
+        if (minute === Constants.UNSPECIFIED) {
+
+            minute = 60;
+        }
+
+        return minute / srk_min;
     };
 
+
+    // 時刻(時 または 分)の値を設定
     var setTimeValue = function (drumroll, value, isHourSet, isMinuteSet, afterAction) {
 
-        var drumrollHeight = drumroll.height() + 2;
-        var drumrollCenter = drumrollHeight / 2 - Constants.ITEM_HEIGHT / 2;
+        var drumrollCenter = getDrumrollCenter(drumroll);
 
         var animateAction = null;
 
         if (isHourSet) {
-        
-          var valueIndex = getHourIndex(value);
-        
-          var ulHour = drumroll.find('ul.hour');
-          var hourTop = drumrollCenter - Constants.ITEM_HEIGHT * (Constants.HOUR_COUNT + valueIndex);
-          var hourTopPx = hourTop + 'px';
-          
-          animateAction = function() {
-          
-            ulHour.animate({ 'top': hourTopPx }, Constants.ANIMATE_DURATION, function () {
 
-              afterAction(drumroll);
-            });
-          };
-          
+            var valueIndex = getHourIndex(value);
+
+            var ulHour = drumroll.find('ul.hour');
+            var hourTop = drumrollCenter - Constants.ITEM_HEIGHT * (Constants.HOUR_COUNT + valueIndex);
+            var hourTopPx = hourTop + 'px';
+
+            animateAction = function () {
+
+                ulHour.animate({ 'top': hourTopPx }, Constants.ANIMATE_DURATION, function () {
+
+                    afterAction(drumroll);
+                });
+            };
+
         } else if (isMinuteSet) {
-        
-          var valueIndex = getMinuteIndex(value);
-        
-          var ulMinute = drumroll.find('ul.min');
-          var minuteTop = drumrollCenter - Constants.ITEM_HEIGHT * valueIndex;
-          var minuteTopPx = minuteTop + 'px';
-          
-          animateAction = function() {
-          
-            ulMinute.animate({ 'top': minuteTopPx }, Constants.ANIMATE_DURATION, function () {
 
-              afterAction(drumroll);
-            });
-          };
+            var valueIndex = getMinuteIndex(value);
+
+            var ulMinute = drumroll.find('ul.min');
+            var minuteTop = drumrollCenter - Constants.ITEM_HEIGHT * valueIndex;
+            var minuteTopPx = minuteTop + 'px';
+
+            animateAction = function () {
+
+                ulMinute.animate({ 'top': minuteTopPx }, Constants.ANIMATE_DURATION, function () {
+
+                    afterAction(drumroll);
+                });
+            };
         }
 
         if (animateAction) {
-        
-          animateAction();
+
+            animateAction();
         }
     };
     //結果計算

@@ -143,7 +143,9 @@ var L30337Const;
 
                 L30337.setSearch(chip.data('id'), attr.chipNo, false);
 
+                // 検索状態の解除
                 L30336.setSearchClear();
+                L30336.clearCustomerInfo();
             }
         },
 

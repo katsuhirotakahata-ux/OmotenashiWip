@@ -576,14 +576,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var isValidDate = DateTime.TryParse(String.Format("{0} {1}", outDate, outTime), out retDate);
 
                     // 戻り時間登録
-                    if (isValidDate)
-                    {
-                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, retDate.ToString("yyyyMMdd"), retDate.ToString("HHmm"));
-                    }
-                    else
-                    {
-                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, null, null);
-                    }
+                    ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(outTime, ":|-", ""));
 
                     if (ScClear)
                     {
@@ -594,8 +587,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         if (isValidDate)
                         {
                             washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
+                            ret = washInfo.Result;
                         }
-                        ret = washInfo.Result;
                     }
 
                 }

@@ -12,7 +12,13 @@
     <div class="@cssName" id="btnEditPurpose">目的編集</div>
 }
 <div class="inner">
-    <div class="reservation-leftbox">
+    @{
+        string reservationBoxCss = string.Empty;
+        if(Model.IsViewWorkSequence()) {
+            reservationBoxCss = "height: 205px;";
+        }
+    }
+    <div class="reservation-leftbox" style="@reservationBoxCss">
         <div class="reservation-box01">
             <span class="span-column">予約内容：</span>
             @if (Model.IsYellowTitle())
@@ -36,7 +42,7 @@
             <span class="span-content">@Model.TmComstore</span>
         </div>
     </div>
-    <div class="reservation-rightbox">
+    <div class="reservation-rightbox" style="@reservationBoxCss">
         <table>
             @if (Model.Detail.Count > 0)
             {
@@ -196,63 +202,99 @@
             }
         </table>
     </div>
-<!--
+    @if(Model.IsViewWorkSequence()) {
     <div class="reservation-bottombox">
         <div class="reservation-progress-status">
             <span>作業状況</span>
             <div class="inner">
-                <div class="step status-active">
-                    <span class="status-before">ご来店</span>
+                @{
+        string stepCss = string.Empty;
+        string stepActiveCss = string.Empty;
+        int cnt = Model.WorkSequence.workSequenceInfoList.Count();
+        if (cnt == 5)
+        {
+            stepCss = "step5";
+        }
+        else if(cnt == 7){
+            stepCss = "step7";
+        }
+                }
+                @foreach (var workSeqInfo in Model.WorkSequence.workSequenceInfoList)
+                {
+                    string status = "";
+                    if (workSeqInfo.status == "01")
+                    {
+                        status = "status-before";
+                        stepActiveCss = string.Empty;
+                    }
+                    else if (workSeqInfo.status == "10")
+                    {
+                        status = "status-working";
+                        stepActiveCss = "status-active";
+                    }
+                    else if (workSeqInfo.status == "30")
+                    {
+                        status = "status-finish";
+                        stepActiveCss = string.Empty;
+                    }
+                    else
+                    {
+                        status = string.Empty;
+                        stepActiveCss = string.Empty;
+                    }
+                <div class="@stepCss @stepActiveCss">
+                    <span class="@status"> @workSeqInfo.workSeqName </span>
                     <div class="time">
-                        <div class="start-time">13:00</div>
-                        <div class="finish-time">13:07</div>
+                        @{
+                    var sb = new System.Text.StringBuilder();
+                    if (workSeqInfo.planTime != null)
+                    {
+                        sb.Append(workSeqInfo.planTime.Value.ToString("HH:mm"));
+                        if (workSeqInfo.fromFlg)
+                        {
+                            sb.Append("～");
+                        }
+                    }
+                    else
+                    {
+                        sb.Append("&nbsp;");
+                    }
+                    string startTime = sb.ToString();
+                    string resultTime = string.Empty;
+                    string startTimeCss = string.Empty;
+                    if (workSeqInfo.resultTime != null)
+                    {
+                        if (workSeqInfo.planTime != null)
+                        {
+                            // 実績が予定より遅かったら開始時刻を赤にする
+                            if (workSeqInfo.planTime.Value < workSeqInfo.resultTime.Value)
+                            {
+                                startTimeCss = "color: red;";
+                            }
+                        }
+                        resultTime = workSeqInfo.resultTime.Value.ToString("HH:mm");
+                    }
+                    else
+                    {
+                        if (workSeqInfo.planTime != null)
+                        {
+                            // 現在日時が予定を超えていたら開始時刻を赤にする
+                            if (workSeqInfo.planTime.Value < DateTime.Now)
+                            {
+                                startTimeCss = "color: red;";
+                            }
+                        }
+                    }
+                        }
+                        
+                        <div class="start-time" style="@startTimeCss">@Html.Raw(@startTime)</div>
+                        <div class="finish-time">@resultTime</div>
                     </div>
                 </div>
-                <div class="step">
-                    <span class="status-working">整備開始</span>
-                    <div class="time">
-                        <div class="start-time">13:00</div>
-                        <div class="finish-time"></div>
-                    </div>
-                </div>
-                <div class="step">
-                    <span class="status-finish">整備完了</span>
-                    <div class="time">
-                        <div class="start-time">13:00</div>
-                        <div class="finish-time"></div>
-                    </div>
-                </div>
-                <div class="step">
-                    <span class="status-sample">洗車開始</span>
-                    <div class="time">
-                        <div class="start-time">13:00</div>
-                        <div class="finish-time"></div>
-                    </div>
-                </div>
-                <div class="step">
-                    <span class="status-before">拭上開始</span>
-                    <div class="time">
-                        <div class="start-time">13:00</div>
-                        <div class="finish-time"></div>
-                    </div>
-                </div>
-                <div class="step">
-                    <span class="status-before">作業完了</span>
-                    <div class="time">
-                        <div class="start-time">13:00</div>
-                        <div class="finish-time"></div>
-                    </div>
-                </div>
-                <div class="step">
-                    <span class="status-before">引き渡し予定</span>
-                    <div class="time">
-                        <div class="start-time">12/12 13:00</div>
-                        <div class="finish-time">12/12 13:00</div>
-                    </div>
-                </div>
+                }
             </div>
         </div>
     </div>
--->
+    }
     <br clear="all">
 </div>

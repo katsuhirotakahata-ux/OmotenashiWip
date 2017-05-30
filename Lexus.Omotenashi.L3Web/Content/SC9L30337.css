@@ -68,7 +68,7 @@
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
 }
-.L30337-tdMrMs, .L30337-tdNumber, .L30337-tdEndDateTime {
+.L30337-tdNumber, .L30337-tdEndDateTime {
     text-align: right;
 }
 .L30337-tdName {
@@ -77,7 +77,7 @@
 }
 .L30337-tdMrMs {
     vertical-align: bottom;
-    width: 18px;
+    width: 42px;
 }
 .L30337-tdNote {
     color: #DABA24;
@@ -200,7 +200,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 134px;
+    width: 110px;
 }
 .L30337-tdMrMs p {
     width: 18px;
@@ -328,8 +328,7 @@
     flex-direction: row;
 }
 div.left div.L30337-chip-wrap,
-div.table .L30337-chip-wrap,
-td[colspan="1"] div.L30337-chip-wrap {
+div.table .L30337-chip-wrap {
     flex-direction: column;
     margin: 6px;
 }

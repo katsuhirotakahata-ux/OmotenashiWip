@@ -340,21 +340,24 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 {
                     #region 非通知対象外*************************************************
 
-                    #region <条件>来店中車両チェック********************************************
+                    #region <条件>外出中車両チェック********************************************
 
-                    // 来店中の車両のチェック
-                    Log.Info("来店中の車両のチェック 開始");
+                    // 外出中の車両のチェック
+                    Log.Info("外出中の車両のチェック 開始");
 
-                    checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
+                    checkInfo = l2ServiceContext.IC9L20101Service.IsGoOut(
                         CdKaisya,
                         CdTenpo,
-                        keyNoSeiriNo);//TODO 通知IDどうするか
+                        NoRikush,
+                        NoSyasyu,
+                        NoGyotai,
+                        keyNoSeiriNo);
                     #endregion
 
                     // 該当有
                     if (checkInfo)
                     {
-                        #region 来店中*******************************************
+                        #region 外出中*******************************************
 
                         try
                         {
@@ -372,9 +375,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 KbSyasyu,
                                 KbInOut,
                                 CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
-                                L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
-                                L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
-                                L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
+                                L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //  1:非通知対象
+                                L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //  0:徒歩でない
+                                L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfGoOut);     // 94:対象外(外出中)
                         }
                         catch (Exception)
                         {
@@ -382,11 +385,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
 
                         #endregion
-
                     }
                     else
                     {
-                        #region 来店中でない************************************
+                        #region 外出中でない************************************
 
                         //処理続き、来店通知データ保持
                         notifyEntity = new TVWL225TDTO()
@@ -1071,7 +1073,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
 
                     #endregion
-
                 }
             }
             catch (WebServiceException wex)
@@ -1416,7 +1417,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
+                            if (dto.CdYoyaku == 0 || dto.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                             {
                                 // 来店予約がない場合、洗車予約取得処理実行
                                 WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
@@ -1876,6 +1877,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {"TUTI", dto.CdRtt.ToString(CultureInfo.InvariantCulture)}
                         };
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", pushParam);
+
+                        // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                        l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), dto.CdRtt);
                     }
                 }
                 catch (WebServiceException wex)

@@ -176,6 +176,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 外出戻り客時のエリア移動処理
                 ret = Context.SC9L30341.ReturnVisitor(CommonParam, va);
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(decimal.Parse(rttid), "1", "", "");
+                    Log.Info(String.Format("待ち外出フラグ更新"));
+                }
+
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Return prevTArea[{0}] -> nextTArea[{1}]", "外出", outTenpoData.CdTArea)));
 
                 // コミット
@@ -268,7 +275,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                                                                         null, null);
                 if (ret == ReturnCode.SUCCESS.ToString()) 
                 {
-                    // コンテキスト再生成
+                    //　戻時間更新通知
                     var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyRetuenTimeUpdate(FUNC_ID, CommonParam, rttId);
                 }
@@ -572,8 +579,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 decimal rttCdL306T = Context.SC9L30341.SelectVehicleData(CommonParam, vclCd);
-
-                if (0 < Context.SC9L30341.SelectVehicleData(CommonParam, vclCd))
+                if (-1 != rttCdL306T)
                 {   // 車両ステータスにデータが存在している場合（来店履歴有り）
 
                     if (rttId == rttCdL306T)    // 受付が完了している場合

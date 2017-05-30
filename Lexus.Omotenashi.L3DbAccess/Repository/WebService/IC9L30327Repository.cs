@@ -77,9 +77,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                       L310T.NO_RCHIP,
                       L310T.KB_RCHIP,
                       L310T.CD_CSTMR,
-                      L240V.KN_SIYOMEI MEI,
-                      L240V.KN_SIYOSEI SEI,
-                      L240V.KJ_SIYOM SEIMEI,
+                      L240V.KN_OKYAKUME MEI,
+                      L240V.KN_OKYAKUSE SEI,
+                      L240V.KJ_OKYAKUM  SEIMEI,
                       NVL(L241V.MJ_SSKAOIMG, '') MJ_SKAOIMG,
                       CASE WHEN L240V.FG_RYUUI = '1' OR L240V.CD_TODOID = 1 OR TRIM(NVL(L240V.KJ_KYAYOBI1,'') || NVL(L240V.KJ_KYAYOBI2, '')) is not null THEN '1'
                       ELSE '0' END FG_RYUUI

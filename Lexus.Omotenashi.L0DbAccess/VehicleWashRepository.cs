@@ -179,6 +179,79 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             return GetVehicleWashPlan(kaisyaCd, tenpoCd, null, null, ddWashPlan, noWash);
         }
+        
+        /// <summary>
+        /// 洗車計画情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        public List<TVWL315T_DTO> GetVehicleWashPlanRttOrYoyaku(string kaisyaCd, string tenpoCd,
+                                                                decimal? rttId,
+                                                                decimal? cdYoyaku)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+
+                sb.AppendLine(" SELECT               ");
+                sb.AppendLine("     CD_KAISYA        ");
+                sb.AppendLine("   , CD_TENPO         ");
+                sb.AppendLine("   , DD_WASHPLAN      ");
+                sb.AppendLine("   , NO_WASH          ");
+                sb.AppendLine("   , CD_VCL           ");
+                sb.AppendLine("   , CD_YOYAKU        ");
+                sb.AppendLine("   , CD_RTT           ");
+                sb.AppendLine("   , KB_RESERV        ");
+                sb.AppendLine("   , KB_LINK          ");
+                sb.AppendLine("   , KB_SCSUPPORT     ");
+                sb.AppendLine("   , DT_WORKCOMP      ");
+                sb.AppendLine("   , KB_DELETE        ");
+                sb.AppendLine("   , DD_SGYOED        ");
+                sb.AppendLine("   , TM_SGYOED        ");
+                sb.AppendLine("   , DT_SETEXPR       ");
+                sb.AppendLine("   , DT_SAKUSEI       ");
+                sb.AppendLine("   , DT_KOSIN         ");
+                sb.AppendLine("   , CD_SKSISYA       ");
+                sb.AppendLine("   , CD_KSNSYA        ");
+                sb.AppendLine("   , CD_SKSIKINO      ");
+                sb.AppendLine("   , CD_KSNKINO       ");
+                sb.AppendLine("   FROM TVWL315T      ");
+                sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+                sb.AppendLine("    AND KB_DELETE = :KB_DELETE ");
+
+                if (rttId.HasValue && cdYoyaku.HasValue)
+                {
+                    sb.AppendLine("    AND ( CD_RTT = :CD_RTT OR CD_YOYAKU = :CD_YOYAKU ) ");
+                    cmd.Add(":CD_RTT", rttId.Value);
+                    cmd.Add(":CD_YOYAKU", cdYoyaku.Value);
+                }
+                else if (rttId.HasValue)
+                {
+                    sb.AppendLine("    AND CD_RTT = :CD_RTT ");
+                    cmd.Add(":CD_RTT", rttId.Value);
+                }
+                else if (cdYoyaku.HasValue)
+                {
+                    sb.AppendLine("    AND CD_YOYAKU = :CD_YOYAKU ");
+                    cmd.Add(":CD_YOYAKU", cdYoyaku.Value);
+                }
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                Fill(dt, cmd);
+
+                List<TVWL315T_DTO> dto = new List<TVWL315T_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
 
         /// <summary>
         /// 洗車計画情報を取得する
@@ -1370,13 +1443,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             var sb = new StringBuilder();
             sb.AppendLine(" ");
-            //sb.AppendLine("          /*【洗車総数】*/                                                                                                 ");
-            sb.AppendLine("   SELECT SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT                                --洗車ステータスが「洗車待ち」  ");
-            sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)   THEN 1                 --受付完了 OR 退店              ");
-            sb.AppendLine("                   WHEN L313T.CD_WASHSTAT IS NULL AND L315T.KB_LINK = :KB_LINK_SMB THEN 1    --作業未実施 かつ 整備洗車予約  ");
-            sb.AppendLine("                   ELSE 0 END) AS WAIT_TOTAL                                                                                 ");
             //sb.AppendLine("          /*【無料洗車待ち（単数来店目的）】*/                                                                             ");
-            sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT            -- 洗車ステータスが「洗車待ち」                     ");
+            sb.AppendLine("   SELECT SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT            -- 洗車ステータスが「洗車待ち」                     ");
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_OMOTENASHI               -- おもてなしにて洗車予約作成                       ");
             sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)      -- 受付完了 OR 退店                                 ");
             sb.AppendLine("                   AND L240V.NO_UMOKUTEKI <= 1  THEN 1                   -- 単数来店目的                                     ");
@@ -1415,12 +1483,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_SMB                      --整備洗車                                          ");
             sb.AppendLine("                   AND YOYAKU.NO_UMOKUTEKI > 1  THEN 1                   --複数来店目的                                      ");
             sb.AppendLine("                   ELSE 0 END) AS WAIT_SMB_MULTI                                     --                                      ");
-            //sb.AppendLine("          /*【完了台数】*/                                                                                                 ");
-            sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
-            sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)   THEN 1         -- 受付完了 or 退店                     ");
-            sb.AppendLine("                   WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
-            sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_SMB   THEN 1                         -- 整備洗車                             ");
-            sb.AppendLine("                   ELSE 0 END) AS COMP_TOTAL                                                                                 ");
             //sb.AppendLine("          /*【無料洗車完了（単数来店目的）】*/                                                                             ");
             sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_OMOTENASHI                           -- おもてなしにて洗車予約作成           ");
@@ -1471,7 +1533,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                  INNER JOIN                                                                                                 ");
             sb.AppendLine("                        (                                                                                                    ");
             sb.AppendLine("                           SELECT L101T.CD_KAISYA, L101T.CD_TENPO, L101T.DT_YOYAKU,                                          ");
-            sb.AppendLine("                                  L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(*) CNT                                 ");
+            sb.AppendLine("                                  L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(1) CNT                                 ");
             sb.AppendLine("                             FROM TVWL101T L101T                                                                             ");
             sb.AppendLine("                            WHERE L101T.CD_KAISYA = :CD_KAISYA                                                               ");
             sb.AppendLine("                              AND L101T.CD_TENPO  = :CD_TENPO                                                                ");
@@ -1652,7 +1714,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("             ELSE '整備' END AS MJ_SENSYA,  -- 27.洗車ステータス         ");
             sb.AppendLine("     L101T.DD_HKYOTEI,                   -- 28.引渡予定日                ");
             sb.AppendLine("     L101T.TM_HKYOTEI,                   -- 29.引渡予定時間              ");
-            sb.AppendLine("     '1' AS KB_UMATIGAISYUTU,            -- 30.待ち外出                  ");
+            sb.AppendLine("     CASE CD_NYUSYUKKO                                                   ");
+            sb.AppendLine("       WHEN '10' THEN '1'                                                ");
+            sb.AppendLine("       WHEN '11' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '12' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '13' THEN '4'                                                ");
+            sb.AppendLine("       WHEN '14' THEN '2'                                                ");
+            sb.AppendLine("       WHEN '21' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '22' THEN '3'                                                ");
+            sb.AppendLine("       WHEN '23' THEN '4'                                                ");
+            sb.AppendLine("       WHEN '24' THEN '2'                                                ");
+            sb.AppendLine("     ELSE '2'                                                            ");
+            sb.AppendLine("     END AS KB_UMATIGAISYUTU,            -- 30.待ち外出                  ");
             sb.AppendLine("     '' AS FG_SEISO,                     -- 31.室内清掃のみフラグ        ");
             sb.AppendLine("     '1' AS FG_SERVICE,                  -- 32.サービス判断フラグ        ");
             sb.AppendLine("     -- 33.特急車フラグ                                                  ");
@@ -1695,7 +1768,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                            , L101T.TM_YOTEI                             ");
             sb.AppendLine("                            , L101T.CD_VCL                               ");
             sb.AppendLine("                            , L101T.CD_CSTMR                             ");
-            sb.AppendLine("                            , COUNT(*) CNT                               ");
+            sb.AppendLine("                            , COUNT(1) CNT                               ");
             sb.AppendLine("                         FROM TVWL101T L101T                             ");
             sb.AppendLine("                        WHERE L101T.CD_KAISYA = :CD_KAISYA               ");
             sb.AppendLine("                          AND L101T.CD_TENPO  = :CD_TENPO                ");
@@ -1723,6 +1796,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND L315T.KB_LINK = :KB_LINK                                        ");
             sb.AppendLine("     AND (   L313T.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK) ");
             sb.AppendLine("          OR L313T.CD_WASHSTAT IS NULL)                                  ");
+            sb.AppendLine("     AND L101T.CD_NYUSYUKKO != '15'                                      ");
+            sb.AppendLine("     AND L101T.KB_DELETE != '1'                                          ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1753,7 +1828,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var work = new WashInfoDTO();
                     work.DdWashplan = row["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(row["NO_WASH"].ToString());
-                    work.CcVcl = decimal.Parse(row["CD_VCL"].ToString());
+                    work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
                     if (row["CD_YOYAKU"] != DBNull.Value)
                     {
                         work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
@@ -1775,7 +1850,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         work.setExpressTime = (DateTime)row["FG_EXPRESS"];
                     }
                     var wCstmr = new WashCustomerInfo();
-                    wCstmr.CdVcl = work.CcVcl;
+                    wCstmr.CdVcl = work.CdVcl;
                     wCstmr.CdRtt = work.CdRtt;
                     wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
                     wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
@@ -1946,7 +2021,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     END MJ_SENSYA,				-- 来店目的												");
             sb.AppendLine("     L101T.DD_HKYOTEI, 			-- 引渡予定日  											");
             sb.AppendLine("     L101T.TM_HKYOTEI, 			-- 引渡予定時間											");
-            sb.AppendLine("     '1' AS KB_UMATIGAISYUTU,  	-- 待ち外出												");
+            sb.AppendLine("     CASE CD_NYUSYUKKO                                                                   ");
+            sb.AppendLine("       WHEN '10' THEN '1'                                                                ");
+            sb.AppendLine("       WHEN '11' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '12' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '13' THEN '4'                                                                ");
+            sb.AppendLine("       WHEN '14' THEN '2'                                                                ");
+            sb.AppendLine("       WHEN '21' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '22' THEN '3'                                                                ");
+            sb.AppendLine("       WHEN '23' THEN '4'                                                                ");
+            sb.AppendLine("       WHEN '24' THEN '2'                                                                ");
+            sb.AppendLine("     ELSE '2'                                                                            ");
+            sb.AppendLine("     END AS KB_UMATIGAISYUTU,    -- 待ち外出                                             ");
             sb.AppendLine("     ''  AS FG_SEISO, 			-- 室内清掃のみフラグ									");
             sb.AppendLine("     '1' AS FG_SERVICE, 			-- サービス判断フラグ									");
             sb.AppendLine("     CASE WHEN L315T.DT_SETEXPR IS NOT NULL        THEN L315T.DT_SETEXPR        			");
@@ -1981,7 +2067,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                 INNER JOIN																");
             sb.AppendLine("                     (   SELECT															");
             sb.AppendLine("                             L101T.CD_KAISYA,L101T.CD_TENPO, L101T.DT_YOYAKU,			");
-            sb.AppendLine("                             L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(*) CNT	");
+            sb.AppendLine("                             L101T.TM_YOTEI, L101T.CD_VCL, L101T.CD_CSTMR, COUNT(1) CNT	");
             sb.AppendLine("                         FROM															");
             sb.AppendLine("                             TVWL101T L101T												");
             sb.AppendLine("                         WHERE															");
@@ -2062,7 +2148,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var work = new WashInfoDTO();
                     work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    work.CdVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
                     if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
                     {
                         work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
@@ -2084,7 +2170,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.setExpressTime = (DateTime)dt.Rows[i]["FG_EXPRESS"];
                     }
-                    wCstmr.CdVcl = work.CcVcl;
+                    wCstmr.CdVcl = work.CdVcl;
                     if (work.CdRtt != null)
                     {
                         wCstmr.CdRtt = (decimal)work.CdRtt;
@@ -2412,7 +2498,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     var work = new WashInfoDTO();
                     work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    work.CdVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
                     if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
                     {
                         work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];

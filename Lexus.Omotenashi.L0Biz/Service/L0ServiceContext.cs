@@ -441,7 +441,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _KeyTagLabelService ?? (_KeyTagLabelService = new KeyTagLabelService(this)); }
         }
-
+        
         /// <summary>
         /// 車両状態サービスを取得する
         /// </summary>

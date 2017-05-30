@@ -30,6 +30,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdVcl { get; set; }
 
         /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
         /// 編集モード(0:編集不可, 1:編集可)
         /// </summary>
         public int EditMode { get; set; }

@@ -75,7 +75,6 @@
     <Compile Include="Service\NotificationHistoryServiceUnitTest.cs" />
     <Compile Include="Service\ReservationsCustomerServiceUnitTest.cs" />
     <Compile Include="Service\IC9L20101UnitTest.cs" />
-    <Compile Include="Service\VehicleConditionSerivceTest.cs" />
     <Compile Include="Service\VehicleWashServiceUnitTest.cs" />
     <Compile Include="Service\VisitorServiceUnitTest.cs" />
     <Compile Include="Util\ConvUtilTest.cs" />
@@ -115,9 +114,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="App.config" />
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

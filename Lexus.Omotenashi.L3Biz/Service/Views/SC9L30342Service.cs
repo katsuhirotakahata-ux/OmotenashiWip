@@ -98,13 +98,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // モデルにセット
             SC9L30342Model model = new SC9L30342Model();
+            model.searchCustomers = new List<SearchCustomerInfo>();
             foreach (SC9L30342_DTO data in ldto) 
             {
                 SearchCustomerInfo obj = new SearchCustomerInfo();
                 obj.CdRtt = data.cdRtt;
                 obj.NoRchip = data.noChip;
                 obj.MjUmokuteki = data.mjUmokuteki;
-                obj.KjSiyo = data.kjSiyousya;
+                obj.KjOkyakum = data.kjOkyakum;
                 obj.CdTFloor = data.cdTFloor;
                 obj.MjAName = data.cstmrPosition;
                 obj.MjNoToroku = data.veNumber;

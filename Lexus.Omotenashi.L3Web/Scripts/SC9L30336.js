@@ -105,6 +105,7 @@ var L30336 = {
 
     setSearch: function (target) {
         $("#L30336_SearchText").val(target);
+        $("#L30336_SearchText").attr('disabled', 'disabled');
         var target = $('#L30336_Search');
         target.attr("src", "Image/SC9L30336/close1.png");
         target.data('mode', 2);
@@ -113,14 +114,21 @@ var L30336 = {
 
     setSearchClear: function () {
         $("#L30336_SearchText").val("");
+        $("#L30336_SearchText").removeAttr('disabled');
         var target = $('#L30336_Search');
         target.attr("src", "Image/SC9L30336/Search1.png");
         target.data('mode', 1);
         target.attr('data-mode', 1);
+        L30336.clearCustomerInfo();
     },
 
     /* 検索時ボタン押した時のコールバック */
     _changeSearchBtn: function (target) {
+
+        // 検索中は変更できない
+        if ($('#L30336_Search').data('mode') == 2) {
+            return;
+        }
 
         var tEnableCss = "L30336-search-target-btn-enable";
 
@@ -138,7 +146,7 @@ var L30336 = {
     },
 
     /**
-     *  
+     *  検索情報の格納
      */
     setCustomerInfo: function (customerInfo) {
         L30336Model.SearchCustomerInfo = {
@@ -146,6 +154,18 @@ var L30336 = {
             chipNo: customerInfo.chipNo,
             floorCd: customerInfo.floorCd,
             url: customerInfo.url
+        };
+    },
+
+    /**
+     *  検索情報の解除
+     */
+    clearCustomerInfo: function () {
+        L30336Model.SearchCustomerInfo = {
+            rttId: "",
+            chipNo: "",
+            floorCd: "",
+            url: ""
         };
     },
 }

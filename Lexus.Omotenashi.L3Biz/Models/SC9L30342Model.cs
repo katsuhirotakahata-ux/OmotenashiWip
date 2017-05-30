@@ -51,9 +51,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public decimal NoRchip { get; set; }
 
         /// <summary>
-        /// 使用者名漢字
+        /// お客様名漢字
         /// </summary>
-        public string KjSiyo { get; set; }
+        public string KjOkyakum { get; set; }
 
         /// <summary>
         /// 車番

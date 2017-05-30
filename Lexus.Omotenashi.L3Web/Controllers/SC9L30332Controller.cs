@@ -341,16 +341,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
                         break;
                     case "2":       // 車名検索
-                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, keyWord);
                         break;
                 }
             }
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(-1);
             }
 
-            return PartialView("_SC9L30342", searchModel);
+            // 検索結果によっては戻り値を変える
+            switch (searchModel.searchCustomers.Count) 
+            {
+                case 0:
+                    return Json(0);
+                case 1:
+                    return Json(searchModel.searchCustomers[0]);
+                default:
+                    return PartialView("_SC9L30342", searchModel);
+            }
         }
         #endregion
 
@@ -395,12 +405,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     }
 
                     // 戻り時間入力
-                    SetOutReturnTime(l0context, rtt, data.dtOutTime, data.tmOutTime);
+                    SetOutReturnTime(l0context, rtt, data.dtOutTime.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(data.tmOutTime, ":|-", ""));
 
                     if (MainOut)
                     {
                         DateTime cnvOutTime;
-                        if (DateTime.TryParse(data.dtOutTime + " " + data.tmOutTime, out cnvOutTime))
+                        var isValidDate = DateTime.TryParse(String.Format("{0} {1}", data.dtOutTime, data.tmOutTime), out cnvOutTime);
+
+                        if (isValidDate)
                         {
                             // 外出時洗車枠取り直し
                             washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);

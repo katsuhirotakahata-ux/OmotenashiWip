@@ -60,22 +60,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string TmHYotei { get; set; }
 
         /// <summary>
-        /// 使用者カナ姓
+        /// お客様名カナ姓
         /// </summary>
-        [Column("KN_SIYOSEI")]
-        public string KnSiyosei { get; set; }
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakusei { get; set; }
 
         /// <summary>
-        /// 使用者カナ名
+        /// お客様カナ名
         /// </summary>
-        [Column("KN_SIYOMEI")]
-        public string KnSiyomei { get; set; }
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakumei { get; set; }
 
         /// <summary>
-        /// 使用者名漢字
+        /// お客さま名漢字
         /// </summary>
-        [Column("KJ_SIYOM")]
-        public string KjSiyo { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyaku { get; set; }
 
         /// <summary>
         /// 担当SC社員名
