@@ -991,8 +991,8 @@ var L30333Const
 
                     //スクロールボタン表示確認
                     L30333.checkAllScrollButton();
-
                 }
+
             } else {
                 //対象データのある画面へ遷移
 
@@ -1464,6 +1464,14 @@ var L30333Const
             //アクセスが検索遷移であるか判別(来店通知ID有無)
             if (!queryObj.rttId) return;
 
+            //該当データ存在チェック
+            var targetElm = L30333.getChipElement(queryObj.rttId, queryObj.chipNo);
+
+            //該当データがない場合、検索遷移失敗処理
+            if (!targetElm.length) {
+                L30333Biz.FailSearchTrans();
+                return;
+            }
             //検索状態へ移行
             L30333Biz.SetQuerySearch(queryObj);
 
@@ -1501,19 +1509,6 @@ var L30333Const
         },
 
         /**
-         * クエリ文字列オブジェクトのプロパティを処理用に変更 
-         *
-         */
-        ReplaceQueryObject: function (qObj) {
-            return {
-                rttid: qObj.rttId,
-                chipNo: qObj.chipNo,
-                floorCd: qObj.floorCd,
-                url: location.pathname + "?Tab=" + qObj.Tab + "&TFloor=" + qObj
-            };
-        },
-
-        /**
          * クエリ文字列検索実行時
          */
         SetQuerySearch: function (qObj) {
@@ -1525,6 +1520,14 @@ var L30333Const
             L30336.setSearch(qObj.searchValue);
 
         },
+
+        /**
+         * 検索遷移失敗処理
+         */
+        FailSearchTrans: function () {
+            //エラーアラート表示
+            L3Common.ErrDailog(L30333Const.NO_DATA);
+        }
 
     }
 })()
