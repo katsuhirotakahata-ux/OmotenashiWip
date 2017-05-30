@@ -233,6 +233,8 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                         sb.AppendLine("  TVWL101T.DD_SGYOST = (");
                         sb.AppendLine("      CASE ");
+                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IS NULL");
+                        sb.AppendLine("                 THEN SMB.DD_SGYOST");
                         sb.AppendLine("          WHEN SMB.CD_JISEKIST IN (");
                         sb.AppendLine("                   :NO_GOODS_RECEIPT ");
                         sb.AppendLine("                 , :NO_GOODS_RECEIPT_NO_VISIT ");
@@ -247,6 +249,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  ), ");
                         sb.AppendLine("  TVWL101T.TM_SGYOST = (");
                         sb.AppendLine("      CASE ");
+                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IS NULL");
+                        sb.AppendLine("                 THEN SMB.TM_SGYOST");
                         sb.AppendLine("          WHEN SMB.CD_JISEKIST IN (");
                         sb.AppendLine("                   :NO_GOODS_RECEIPT ");
                         sb.AppendLine("                 , :NO_GOODS_RECEIPT_NO_VISIT ");
