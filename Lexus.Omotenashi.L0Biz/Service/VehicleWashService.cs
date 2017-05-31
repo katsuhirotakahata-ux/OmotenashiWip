@@ -396,16 +396,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
 
             // 結果を登録し返却
-            if (t.Data.Count == 0)
+            if (DateTime.Now > washCompTime || t.Data.Count > 0)
             {
-                // 元の予約をキャンセルする
-                if (washNo.HasValue)
-                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
-                // 新たに枠を取得し返却
-                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
-            }
-            else
-            {
+                // 対象時間が現在時間よりも前になる場合は取得不可能
                 // 枠が空いていなかった場合は元々確保していた枠の情報を返す
                 if (washNo.HasValue)
                 {
@@ -424,6 +417,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 枠の確保が出来ていなかった場合
                     return ERROR;
                 }
+            }
+            else if (t.Data.Count == 0)
+            {
+                // 元の予約をキャンセルする
+                if (washNo.HasValue)
+                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
+                // 新たに枠を取得し返却
+                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
             }
         }
 
