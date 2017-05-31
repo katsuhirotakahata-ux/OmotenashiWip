@@ -426,6 +426,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 新たに枠を取得し返却
                 return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
             }
+            else
+            {
+                // 枠の確保が出来ていなかった場合
+                return ERROR;
+            }
         }
 
         /// <summary>
@@ -1527,7 +1532,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int SetFixedReservWash(SetReservWashInfo setData, ReservDiv div)
         {
             int result = 0;
-            string canceldiv = "";
 
             // 洗車予約を登録する
             var dto = new TVWL315T_DTO();
