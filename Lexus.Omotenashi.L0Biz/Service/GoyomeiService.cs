@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -48,7 +49,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdVcl = cdVcl,
                 EditMode = editMode,
                 GoyomeiMasterList = new List<GoyomeiMasterModel>(),
-                GoyomeiList = new List<GoyomeiModel>()
+                GoyomeiList = new List<GoyomeiModel>(),
+                GoyomeiViewList = new List<GoyomeiModel>()
             };
 
             List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
@@ -80,6 +82,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
                         }
                     }
+                    // 表示用
+                    modelList.GoyomeiViewList.Add(new GoyomeiModel(dto));
+                }
+            }
+
+            // 表示用に選択されていないマスタを追加
+            foreach (GoyomeiMasterModel item in modelList.GoyomeiMasterList)
+            {
+                if (item.KbSelect != 1)
+                {
+                    GoyomeiModel model = new GoyomeiModel();
+                    model.CdGoyomei = item.CdGoyomei;
+                    model.KbDelete = 1;
+                    model.KbSmb = 0;
+                    model.MjValue = item.MjValue;
+                    modelList.GoyomeiViewList.Add(model);
                 }
             }
 
@@ -113,11 +131,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 編集可能モードの場合に保存処理を行う
                 if (modelList.EditMode == 1)
                 {
+                    decimal cdRtt = 0;
+                    string cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Effectiveness;
+                    if (modelList.CdRtuke != 0)
+                    {
+                        DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtuke);
+                        if (dt.Rows.Count > 0)
+                        {
+                            string cdUkest = dt.Rows[0].Field<string>("CD_UKEST");
+                            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
+                            {
+                                cdRtt = modelList.CdRtuke;
+                            } else if(L2Constant.TVWL225TConst.CD_UKEST.Leaving.Equals(cdUkest)) {
+                                cdRtt = modelList.CdRtuke;
+                                cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Complete;
+                            }
+                        }
+                    }
+
                     foreach (GoyomeiMasterModel model in modelList.GoyomeiMasterList)
                     {
                         if (model.CdGymeList == 0 && model.KbSelect == 1) {
+
+                            string kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation;
+                            if (fgCallResave != "1")
+                            {
+                                kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
+                            }
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei, cdStatus);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 1 && fgCallResave == "1")
                         {
@@ -140,8 +182,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         
                         if (model.CdGymelist == 0 && model.KbDelete == 0)
                         {
+                            string kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation;
+                            if (fgCallResave != "1")
+                            {
+                                kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
+                            }
+
                             // ご用命リストIDが0、削除フラグが0の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei, cdStatus);
                         }
                         else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0 && fgCallResave == "1")
                         {
@@ -168,7 +216,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// その他ご用命を更新します
+        /// 指定された区分のご用命を更新します
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="dtYoyaku">予約年月日 (YYYYMMDD)</param>
@@ -179,14 +227,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjValue">内容</param>
-        public void MergeOtherGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
+        /// <param name="kbGoyomei">ご用命区分</param>
+        public void MergeGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string kbGoyomei)
         {
             // 内容がなければ処理をしない
             if (string.IsNullOrEmpty(mjValue))
             {
                 return;
             }
-            this.DbContext.Goyomei.MergeOtherGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue);
+            this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
+        }
+
+        /// <summary>
+        /// 来店受付IDを更新します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        public void UpdateCdRtuke(decimal cdYoyaku, decimal cdRtt)
+        {
+            this.DbContext.Goyomei.UpdateCdRtuke(cdYoyaku, cdRtt);
         }
     }
 }

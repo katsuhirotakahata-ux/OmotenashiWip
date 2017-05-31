@@ -3,90 +3,100 @@
 }
 
 .L30332_body {
-    height:100%;
-    width:100%;
-    max-width:1888px;
+    height: 100%;
+    width: 100%;
+    max-width: 1888px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
 }
 
-.TFloorHeader {
-    text-align:center;
-    height:40px;
-    background-image:url(../Image/SC9L30332/AreaHeader1.png);
-    background-size: cover;
-    border-radius:1px;
-    cursor:default;
-}
-
-.TFloorChipArea {
-    height:861px;
-    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    background-color:#575757;
-    border-radius:4px;
-    border-width:2px;
-    border-style:solid;
-    border-color:#606060;
-
-    /*スクロール対応*/
-    overflow-y:auto;
-    width:calc(100% + 25px);
-}
-
+/* フロア列 */
 .TFloorArea {
-    display:inline-block;
-    height:100%;
-    background-color:transparent;
-    padding-bottom:5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    background-color: transparent;
+    padding-bottom: 5px;
 }
 
+/* フロア情報 */
 .TFloorAreaBody {
-    display:table;
-    min-height:915px;
-    width:100%;
-    margin-top:10px;
-
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+    min-height: 680px;
     /*スクロール対応*/
-    overflow:hidden;
-    position:relative;
+    overflow: hidden;
+    position: relative;
+}
+
+/* フロア名称 */
+.TFloorHeader {
+    text-align: center;
+    flex: 0 0 40px;
+    background-image: url(../Image/SC9L30332/AreaHeader1.png);
+    background-size: cover;
+    border-top-right-radius: 4px;
+    cursor: default;
+    overflow: hidden;
+}
+
+/* フロアチップ表示領域 */
+.TFloorChipArea {
+    flex: 1 0 auto;
+    align-content: flex-start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: 861px;
+    justify-content: flex-start;
+    /*スクロール対応*/
+    overflow-y: scroll;
+    overflow-x: hidden;
+    width: calc(100% + 25px);
 }
 
 
 .scrollArrowUp {
-    float:left;
-    display:none;
-    position:absolute;
+    float: left;
+    display: none;
+    position: absolute;
     width: 100%;
-    height:50px;
+    height: 50px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
     /*z-index:100;*/
-    top: 40px;
-    cursor:pointer;
+    top: 0;
+    left: 0;
+    cursor: pointer;
 }
 
 .ImgArrowUp {
-   position:absolute;
-   top:20px;
-   left:48.5%;
+    position: absolute;
+    top: 20px;
+    left: 48.5%;
 }
 
 .scrollArrowDown {
     float: left;
-    display:none;
+    display: none;
     position: absolute;
     width: 100%;
-    height:50px;
+    height: 50px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
     /*z-index:100;*/
-    bottom: 14px;
-    border-bottom-left-radius:4px;
-    border-bottom-right-radius:0px;
-    cursor:pointer;
+    bottom: 0;
+    left: 0;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 0px;
+    cursor: pointer;
 }
 
 .scrollArrowDown8 {
@@ -94,95 +104,83 @@
 }
 
 .ImgArrowDown {
-   position:absolute;
-   top:20px;
-   left:48.5%;
+    position: absolute;
+    top: 20px;
+    left: 48.5%;
 }
 
 .TFloorAreaBody8 {
-    display:table;
-    height:100%;
-    width:100%;
-    margin-top:0px;
-
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    width: 100%;
+    margin-top: 10px;
     /*スクロール対応*/
-    overflow:hidden;
-    position:relative;
-    top: 11px;
+    overflow: hidden;
+    position: relative;
 }
 
 .TFloor8 {
-    display:inline-block;
-    height:100%;
-    width:228px;
-    background-color:transparent;
+    height: 100%;
+    width: 225px;
+    background-color: transparent;
 }
 
 .TFloorArea8 {
-    height:81%;
-    width:100%;
-    background-color:transparent;
+    height: 81%;
+    width: 100%;
+    background-color: transparent;
+}
+
+/**************/
+/* 外出ボタン */
+/**************/
+.btn-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+}
+.btn-title {
+    flex: 0 0 auto;
+    font-weight: bold;
+    cursor: default;
+}
+.btn-img {
+    flex: 0 0 auto;
 }
 
 /**************/
 /* 外出ボタン */
 /**************/
 .OutArea {
-    height:180px; width:100%;
+    flex: 0 0 180px;
+    height: 180px;
+    width: 100%;
+    margin-top: 4px;
 }
+
 .BtnOutArea {
-    position:relative;
-    height:100%;width:100%;
-}
-
-.BtnOutArea_Title {
-    position:absolute;
-    /*margin-left:25px;margin-top:25px;*/
-    margin-left:90px;margin-top:125px;
-    font-weight:bold;
-    cursor:default;
-}
-
-.BtnOutArea_bkimg {
-    height:180px;width:229px;
-    padding-bottom:8px;
-}
-
-.BtnOutArea_img {
-    position:absolute; 
-    /*height:70%;width:70%;*/
-    margin-left:38%;margin-top:16%;
-    height:85px;
+    position: relative;
+    height: 100%;
+    width: 100%;
 }
 
 /**************/
 /* 退店ボタン */
 /**************/
 .TaitenArea {
-    height:180px; width:100%;
+    flex: 0 0 180px;
+    height: 180px;
+    width: 100%;
+    margin-top: 4px;
 }
+
 .BtnTaiten {
-    position:relative;
-    height:100%;width:100%;
-}
-
-.BtnTaiten_Title {
-    position:absolute;
-    /*margin-left:25px;margin-top:25px;*/
-    margin-left:90px;margin-top:125px;
-    font-weight:bold;
-    cursor:default;
-}
-
-.BtnTaiten_bkimg {
-    height:180px;width:229px;
-    padding-bottom:8px;
-}
-
-.BtnTaiten_img {
-    position:absolute; 
-    /*height:70%;width:70%;*/
-    margin-left:22%;margin-top:20%;
+    position: relative;
+    height: 100%;
+    width: 100%;
 }
 
 /**************/
@@ -190,38 +188,36 @@
 /**************/
 
 .SCArea {
-    display:inline-block;
-    height:100%;
-    background-color:transparent;
-    padding-bottom:5px;
+    display: inline-block;
+    height: 100%;
+    background-color: transparent;
+    padding-bottom: 5px;
 }
 
 .SCAreaBody {
-    display:table;
-    min-height:915px;
-    width:100%;
-    margin-top:10px;
-
+    display: table;
+    min-height: 915px;
+    width: 100%;
+    margin-top: 10px;
     /*スクロール対応*/
-    overflow:hidden;
-    position:relative;
+    overflow: hidden;
+    position: relative;
 }
 
 .SCChipArea {
-    height:900px;
+    height: 900px;
     background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    background-color:#575757;
-    border-radius:4px;
-    border-width:2px;
-    border-style:solid;
-    border-color:#606060;
-
+    background-color: #575757;
+    border-radius: 4px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #606060;
     /*スクロール対応*/
-    overflow-y:auto;
-    width:calc(100% + 25px);
+    overflow-y: auto;
+    width: calc(100% + 25px);
 }
 
 /* 応対SC */
@@ -233,103 +229,33 @@
     right: 0px;
     background-color: rgba(39, 76, 126, 0.85);
 }
-.divScChip {
-    width: auto;
-    height: 39.5px;
-    width:222px;
-    margin: 5px;
-    padding: 5px;
-    justify-content: flex-start;
-    align-content: center;
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    /*box-shadow: 0px 2px 6px 1px #0f0f0f;*/
-    border-style: solid;
-    border-width: 2px;
-    border-color: rgb(51, 51, 51);
-    border-radius: 3px;
-    font-size: 14px;
-    overflow: hidden;
-    margin-top:4px;
-    margin-bottom:3px;
-    cursor:pointer;
-}
-.divScChip-blue {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
-}
-.divScChip-yellow {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
- }
-.divScChip-gray {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
-}
-.divScChip-green {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
-}
-.divScChip-purple {
-    background-image: -ms-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
-    background-image: -moz-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
-}
-.divScName {
-   align-items: center;
-   display: flex;
-   flex-direction: row;
-   height: 100%;
-   margin: 0 auto;
-   text-align: left;
-   vertical-align: middle;
-   width: 45%;
-}
-.divScStatus {
-   align-items: center;
-   border-left: rgba(255, 255, 255, 0.4) solid 1px;
-   display: flex;
-   flex-direction: row;
-   height: 100%;
-   margin: 0 5px 0 5px;
-   padding-left: 5%;
-   text-align: center;
-   vertical-align: middle;
-   width: 45%;
-   text-align:center;
-}
 
 .ScScrollUp {
-    float:left;
-    display:none;
-    position:absolute;
+    float: left;
+    display: none;
+    position: absolute;
     width: 100%;
-    height:50px;
+    height: 50px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
     z-index: 5;
     top: 0px;
-    cursor:pointer;
+    cursor: pointer;
 }
 
 .ScImgArrowUp {
-   position:absolute;
-   top:20px;
-   left:48.5%;
+    position: absolute;
+    top: 20px;
+    left: 48.5%;
 }
 
 .ScScrollDown {
     float: left;
-    display:none;
+    display: none;
     position: absolute;
     width: 100%;
-    height:50px;
+    height: 50px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
@@ -337,26 +263,19 @@
     bottom: 15px;
     /*border-bottom-left-radius:4px;
     border-bottom-right-radius:4px;*/
-    cursor:pointer;
+    cursor: pointer;
 }
 
 .ScImgArrowDown {
-   position:absolute;
-   top:20px;
-   left:48.5%;
-}
-
-.ScGroupBorder {
-    border-top-width:1px;
-    border-color:#A0A0A0;
-    border-style:solid;
-    margin:8px 18px 8px 7px;
+    position: absolute;
+    top: 20px;
+    left: 48.5%;
 }
 
 /* ダイアログ */
 #L30332-confirm-dialog {
     color: white;
-    text-align:center;
+    text-align: center;
 }
 
 .L30332-dialog-frame {
@@ -398,11 +317,11 @@
 
 }
 
-.L30332-dialog-frame .ui-dialog-buttonset .ui-button:hover,
-.L30332-dialog-frame .ui-dialog-buttonset .ui-button:active {
-    color: #f99;
-    cursor:pointer;
-}
+    .L30332-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+    .L30332-dialog-frame .ui-dialog-buttonset .ui-button:active {
+        color: #f99;
+        cursor: pointer;
+    }
 
 .L30332-dialog-frame .ui-dialog-titlebar-close {
     overflow: hidden;
@@ -422,7 +341,7 @@
 
 #L3-confirm-dialog {
     color: white;
-    text-align:center;
+    text-align: center;
 }
 
 .L3-dialog-frame {
@@ -464,11 +383,11 @@
 
 }
 
-.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover,
-.L3-dialog-frame .ui-dialog-buttonset .ui-button:active {
-    color: #f99;
-    cursor:pointer;
-}
+    .L3-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+    .L3-dialog-frame .ui-dialog-buttonset .ui-button:active {
+        color: #f99;
+        cursor: pointer;
+    }
 
 .L3-dialog-frame .ui-dialog-titlebar-close {
     overflow: hidden;
@@ -483,4 +402,56 @@
 
 .L3-dialog-frame .ui-button .ui-icon {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+/* フロア枠のレイアウト */
+.floor-wrap {
+    flex: 1 1 100%;
+    overflow: hidden;
+    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    background-color: #575757;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #606060;
+    position: relative;
+}
+
+.TFloorArea[data-floor-cnt="1"] .floor-wrap {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.TFloorArea[data-floor-cnt="2"] .floor-wrap {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.TFloorArea[data-floor-cnt="3"] .floor-wrap {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.TFloorArea[data-floor-cnt="4"] .floor-wrap {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.TFloorArea[data-floor-cnt="5"] .floor-wrap {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.TFloorArea[data-floor-cnt="6"] .floor-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.TFloorArea[data-floor-cnt="7"] .floor-wrap {
+    padding-left: 14px;
+    padding-right: 14px;
 }

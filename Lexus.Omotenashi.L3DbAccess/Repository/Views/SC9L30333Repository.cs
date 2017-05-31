@@ -35,12 +35,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
                     , L240V.KN_OKYAKUSE        --お客様名カナ姓
                     , L240V.KN_OKYAKUME        --お客様名カナ名
-                    , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
+                    , NVL(L240V.KJ_OKYAKUM, L240V.KJ_SIYOM) AS KJ_OKYAKUM  -- お客様名
                     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
                     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
                     , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号
-                    , L240V.CD_OUTAISC  AS CD_OUTAISC                      -- 応対SC社員コード
-                    , L224V.KJ_SYAINMEI AS KJ_SYAINMEI                     -- 応対SC社員コード
+                    , L318T_G.SC_CODE  AS CD_OUTAISC                       -- 応対SCコード
+                    , L318T_G.SC_NAME  AS KJ_SYAINMEI                      -- 応対SC社員コード
                     , CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2) 
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
@@ -58,9 +58,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
                     
                     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK    -- サービスフラグ
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN '1'
-                           WHEN L240V.CD_UMOKUTEKI = '20' AND L306T.CD_STTSWORK = '32' THEN '1'
-                           WHEN L240V.CD_UMOKUTEKI = '21' AND L306T.CD_STTSWORK = '32' THEN '1'
+                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN '1'
+                           WHEN L240V.CD_UMOKUTEKI = '20' AND L313T.CD_STTSWORK = '32' THEN '1'
+                           WHEN L240V.CD_UMOKUTEKI = '21' AND L313T.CD_STTSWORK = '32' THEN '1'
                       ELSE '0'
                       END AS WORK_COMP          -- 作業完了フラグ     
 
@@ -69,7 +69,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                                 L240V.FG_EKEA = '1' OR 
                                 ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR 
                                 L240V.MJ_SNTAGYME IS NOT NULL THEN '1' ELSE '0' END AS CSTMR_COLOR           -- お客様名色変更フラグ
-               
+                    , L240V.CD_TODOID   AS CD_TODOID                       -- 申し送り有無           
+                    , L240V.MJ_MOUSI    AS MJ_MOUSI                        -- 申し送り事項            
+                    , L240V.CD_VCL      AS CD_VCL                          -- 車両ID
+
                     , L310T.CD_CSTMR    AS CD_CCSTMR                       -- お客様チップの顧客ID
                     , L310T.KB_RCHIP    AS KB_RCHIP                        -- チップ区分                                  
                     , L310T.NO_RCHIP    AS NO_RCHIP                        -- チップ番号
@@ -84,9 +87,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ               
                     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
                     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN 2                                     -- サービス時作業完了
-                           WHEN (L240V.CD_UMOKUTEKI = '20' or L240V.CD_UMOKUTEKI = '21') AND L306T.CD_STTSWORK = '32' THEN 2      -- 洗車時作業完了
-                           WHEN L306T.CD_STTSWORK <> '01' AND L306T.CD_STTSWORK <> '10' AND L306T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
+                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN 2                                     -- サービス時作業完了
+                           WHEN (L240V.CD_UMOKUTEKI = '20' or L240V.CD_UMOKUTEKI = '21') AND L313T.CD_STTSWORK = '32' THEN 2      -- 洗車時作業完了
+                           WHEN L313T.CD_STTSWORK <> '01' AND L313T.CD_STTSWORK <> '10' AND L313T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
                       ELSE 0                                               -- 待ち
                       END AS WORK_STATUS                                   -- 作業完了フラグ
                     , L310T.FL_TSIJI    AS FL_TSIJI                        -- 再呈茶遅延通知フラグ
@@ -112,17 +115,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   AND L310T.CD_TENPO  = L301T.CD_TENPO
                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
                   AND L301T.DD_RAITEN = :NOW_DATE
-            LEFT JOIN TVWL224V L224V 
-                   ON L240V.CD_KAISYA  = L224V.CD_KAISYA
-                  AND L240V.CD_TENPO   = L224V.CD_TENPO
-                  AND L240V.CD_OUTAISC = L224V.CD_SYAIN
-            LEFT JOIN TVWL306T L306T
-                   ON L240V.CD_KAISYA = L306T.CD_KAISYA 
-                  AND L240V.CD_VCL    = L306T.CD_VCL
-                  AND L240V.CD_RTT    = L306T.CD_RTT
-            LEFT JOIN TVWL315T L315T
-                   ON L240V.CD_RTT    = L315T.CD_RTT
-                  AND L315T.KB_DELETE = '0'
+            LEFT JOIN (         
+                    SELECT CD_KAISYA  
+                         , CD_TENPO   
+                         , CD_RTT     
+                         , LISTAGG(CD_SYAIN, '/') WITHIN GROUP (ORDER BY NO_SEQ) AS SC_CODE 
+                         , LISTAGG(MJ_SYAINYAKU, '/') WITHIN GROUP (ORDER BY NO_SEQ) AS SC_NAME  
+                      FROM TVWL318T                         
+                     GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT  
+                      )  L318T_G  
+                   ON L240V.CD_RTT = L318T_G.CD_RTT
             LEFT JOIN TVWL307T L307T
                    ON L240V.CD_KAISYA = L307T.CD_KAISYA
                   AND L240V.CD_TENPO  = L307T.CD_TENPO
@@ -141,7 +143,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             LEFT JOIN TVWL241V L241V
                    ON L310T.CD_RTT   = L241V.CD_RTT
                   AND L310T.CD_CSTMR = L241V.CD_CSTMR
-            LEFT JOIN TVWL313T L313T                   ON L240V.CD_KAISYA = L313T.CD_KAISYA                  AND L240V.CD_VCL    = L313T.CD_VCL                  AND L240V.CD_RTT    = L313T.CD_RTT";
+            LEFT JOIN TVWL313T L313T
+                   ON L240V.CD_KAISYA = L313T.CD_KAISYA
+                  AND L240V.CD_VCL    = L313T.CD_VCL
+                  AND L240V.CD_RTT    = L313T.CD_RTT
+";
 
         #region コンストラクタ
         /// <summary>

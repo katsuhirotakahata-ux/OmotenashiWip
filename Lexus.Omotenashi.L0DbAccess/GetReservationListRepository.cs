@@ -64,6 +64,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                                                 + "     , KB_EXTVIP "
                                                 + "     , KB_LYOYAKU "
                                                 + "     , MJ_SNTAGYME "
+                                                + "     , CD_DNORIKUSI "
+                                                + "     , KJ_DRIKUSIM "
+                                                + "     , KB_DNOSYASYU "
+                                                + "     , CD_DNOGYOTAI "
+                                                + "     , CD_DNOGYOTAID "
+                                                + "     , NO_DNOSEIRI "
                                                 + "  FROM TVWL101T ";
         #endregion
 
@@ -301,6 +307,79 @@ namespace Lexus.Omotenashi.L0DbAccess
             return list;
         }
 
+        /// <summary>
+        /// 引数で取得した項目で来店予定リストDBを検索し、抽出した来店予定リスト及び件数を返す。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">抽出したい年月日（YYYYMMDD）</param>
+        /// <param name="rikusiMe">陸支名称</param>
+        /// <param name="syasyuKb">登録NO車種区分</param>
+        /// <param name="gyotaiCd">登録NO業態コード</param>
+        /// <param name="seiriNo">登録NO整理番号</param>
+        /// <returns>抽出した来店予定リスト</returns>
+        public List<ReservationDTO> GetReservationListDaisya(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
+        {
+            StringBuilder sb = new StringBuilder(SELECT_RESERVATION);
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            sb.AppendLine(" INNER JOIN ");
+            sb.AppendLine(" (SELECT ");
+            sb.AppendLine(" CD_KAISYA AS LOANER_CD_KAISYA ");
+            sb.AppendLine(" ,CD_TENPO AS LOANER_CD_TENPO ");
+            sb.AppendLine(" ,DT_YOYAKU AS LOANER_DT_YOYAKU ");
+            sb.AppendLine(" ,TM_YOTEI AS LOANER_TM_YOTEI ");
+            sb.AppendLine(" ,CD_VCL AS LOANER_CD_VCL ");
+            sb.AppendLine(" ,CD_CSTMR AS LOANER_CD_CSTMR ");
+            sb.AppendLine(" FROM ");
+            sb.AppendLine("  TVWL101T ");
+
+            sb.AppendLine(" WHERE ");
+            sb.AppendLine("  CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("  AND DT_YOYAKU = :DT_YOYAKU ");
+            sb.AppendLine("  AND TRIM(KJ_DRIKUSIM) = :KJ_DRIKUSIM ");
+            sb.AppendLine("  AND KB_DNOSYASYU = :KB_DNOSYASYU ");
+            sb.AppendLine("  AND CD_DNOGYOTAI = :CD_DNOGYOTAI ");
+            sb.AppendLine("  AND NO_DNOSEIRI = :NO_DNOSEIRI ");
+            sb.AppendLine("  AND CD_NYUSYUKKO LIKE ('2%') ");
+            sb.AppendLine("  AND CD_STATUS = '01' ");
+            sb.AppendLine("  AND (KB_DELETE IS NULL ");
+            sb.AppendLine("  OR KB_DELETE = '0')) T101_LOANER");
+            sb.AppendLine(" ON ");
+            sb.AppendLine(" TVWL101T.CD_KAISYA = T101_LOANER.LOANER_CD_KAISYA ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_TENPO = T101_LOANER.LOANER_CD_TENPO ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.DT_YOYAKU = T101_LOANER.LOANER_DT_YOYAKU ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.TM_YOTEI = T101_LOANER.LOANER_TM_YOTEI ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_VCL = T101_LOANER.LOANER_CD_VCL ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_CSTMR = T101_LOANER.LOANER_CD_CSTMR ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_STATUS = '01' ");
+            sb.AppendLine(" AND (TVWL101T.KB_DELETE IS NULL ");
+            sb.AppendLine(" OR TVWL101T.KB_DELETE = '0') ");
+
+            sb.AppendLine(" ORDER BY ");
+            sb.AppendLine("  TM_YOTEI,CD_MOKUTEKI ");
+
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":DT_YOYAKU", yoyakuDt);
+            command.Add(":KJ_DRIKUSIM", rikusiMe);
+            command.Add(":KB_DNOSYASYU", syasyuKb);
+            command.Add(":CD_DNOGYOTAI", gyotaiCd.PadRight(3));
+            command.Add(":NO_DNOSEIRI", seiriNo);
+            this.Fill(dt, command);
+            List<ReservationDTO> list = new List<ReservationDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationDTO>(list, dt);
+            return list;
+        }
 
         #endregion
     }

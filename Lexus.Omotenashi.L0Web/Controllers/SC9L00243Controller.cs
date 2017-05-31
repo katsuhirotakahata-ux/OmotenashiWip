@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     }
                     kyaku.KaoPath = faceChipData.MjSkaoimg;
                     kyaku.DrinkCdList = new string[] { "" };
+                    kyaku.DrinkNameList = new string[] { "" };
                     kyaku.TFuyoFlag = string.Empty;
 
                     jsonData.KyakuList.Add(kyaku);
@@ -234,7 +235,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         {
                             CstmrCd = kyaku.KokyakuId,
                             DrinkId = kyaku.DrinkCdList[drinkIndex++],
-                            DrinkId2 = GetDrink(kyaku.DrinkCdList, drinkIndex++), 
+                            DrinkId2 = GetDrink(kyaku.DrinkCdList, drinkIndex++),
                             HuyoKbn = kyaku.TFuyoFlag
                         };
                         customerTeicyaInfoList.Add(customerTeicyaInfo);
@@ -271,6 +272,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+                data.TransferOfList.CdRtt = data.Json.RttId;
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
                 l0Context.CautionService.CommitCautionList(data.CautionList);
 
@@ -280,18 +282,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
                 SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 
-                if (data.ModeC == MODE_EDIT)
-                {
-                    pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
-                    pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
-                    pushParams.Add("rttCd", data.CdRtt.ToString());
-                    pushParams.Add("vclId", data.VclCd.ToString());
+                pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                pushParams.Add("rttCd", data.CdRtt.ToString());
+                pushParams.Add("vclId", data.VclCd.ToString());
 
-                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+                SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 
-                    // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
-                }
+                // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -335,6 +334,37 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return PartialView("_SC9L00243_Reservation", Model.Reservation);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// ヘッダー再描画処理
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public ActionResult ReloadHeader(decimal cdRtt)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+
+                // 詳細共通ヘッダー作成処理
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen);
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return PartialView("_OC9L00229", this.Model.DetailCommonHeader);
             }
             catch (Exception e)
             {

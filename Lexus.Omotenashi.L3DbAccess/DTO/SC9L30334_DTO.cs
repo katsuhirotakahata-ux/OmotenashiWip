@@ -30,58 +30,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public decimal CdCstmr { get; set; }
 
         /// <summary>
-        /// 受付日時
+        /// 来店時間（ゲートカメラ検知時間）
         /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
-
-        /// <summary>
-        /// お客様名同一フラグ(0:別/1:同一)
-        /// </summary>
-        [Column("KB_ONAJI")]
-        public string KbOnaji { get; set; }
-
-        /// <summary>
-        /// お客様カナ姓
-        /// </summary>
-        [Column("KN_OKYAKUSE")]
-        public string KnOkyakuse { get; set; }
-
-        /// <summary>
-        /// お客様カナ名
-        /// </summary>
-        [Column("KN_OKYAKUME")]
-        public string KnOkyakume { get; set; }
+        [Column("DT_KENTI")]
+        public DateTime DtKenti { get; set; }
 
         /// <summary>
         /// お客様名漢字
         /// </summary>
         [Column("KJ_OKYAKUM")]
         public string KjOkyaku { get; set; }
-
-        /// <summary>
-        /// 使用者カナ姓
-        /// </summary>
-        [Column("KN_SIYOSEI")]
-        public string KnSiyosei { get; set; }
-
-        /// <summary>
-        /// 使用者カナ名
-        /// </summary>
-        [Column("KN_SIYOMEI")]
-        public string KnSiyomei { get; set; }
-
-        /// <summary>
-        /// 使用者名漢字
-        /// </summary>
-        [Column("KJ_SIYOM")]
-        public string KjSiyo { get; set; }
-
-        /// <summary>
-        /// 新規フラグ
-        /// </summary>
-        [Column("FG_NEW")]
-        public string FgNew { get; set; }
 
         /// <summary>
         /// 担当SC社員名

@@ -1,0 +1,93 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+@if (Model.VisitPurposeList != null && Model.VisitPurposeList.Count > 0)
+{
+  <!-- 来店目的(洗車) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash">
+      <div class="purposeName">洗　車</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(商談) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity">
+      <div class="purposeName">商　談</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(試乗) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive">
+      <div class="purposeName">試　乗</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(L利用) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge">
+      <div class="purposeName">L利用</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(P利用) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking">
+      <div class="purposeName">P利用</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(納車) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery">
+      <div class="purposeName">納　車</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(サービス飛び込み) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService">
+      <div class="purposeName-2line">サービス<br />飛び込み</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+  
+  <!-- 来店目的(その他) -->
+  if (Model.VisitPurposeList.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.Other.Equals(p.CdMokuteki)))
+  {
+    <div class="purposeChip" data-cdmokuteki="@L2Constant.TVWL221MConst.CD_MOKUTEKI.Other">
+      <div class="purposeName">その他</div>
+      <div class="purposeChipImg">
+        <img src='@Url.Content("~/Image/SC9L20115/purpose_button_bg02.png")'/>
+      </div>
+    </div>
+  }
+}

@@ -60,9 +60,9 @@ body {
     background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     position: absolute;
-    left: 308px;
+    left: 440px;
     top: 167px;
-    width: 1600px;
+    width: 1465px;
     height: 818px;
 }
 
@@ -70,8 +70,8 @@ body {
     position: absolute;
     left: 10px;
     top: 167px;
-    width: 290px;
-    height: 818px;
+    width: 420px;
+    height: 500px;
     border-style: solid;
     border-width: 2px;
     border-color: rgb(255, 255, 255);
@@ -276,6 +276,10 @@ andon */
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
+#andonVisitCount {
+    cursor:pointer;
+}
+
 .andonValUnit {
     font-size: 20px;
     padding-left: 5px;
@@ -470,7 +474,7 @@ visitNotifyList */
     position: absolute;
     /*left: 320px;
     top: 250px;*/
-    width: 1575px;
+    width: 1440px;
     height: 791px;
     overflow-x: hidden;
     overflow-y: auto;
@@ -582,24 +586,18 @@ visitNotifyList */
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    width: 1540px;
+    width: 1410px;
     height: 160px;
     margin: 0px auto 0px 10px;
     float: left;
 }
 
-    .visitChip.newChip {
-        opacity: 1;
-        -webkit-animation: newChip 0.5s ease-in-out forwards 5; /* Chrome, Safari, Opera */
-        animation: newChip 0.5s ease-in-out forwards 5;
-    }
-@keyframes newChip {
-    from {opacity:0.3;}
-    to {opacity:1;}
-}
-@-webkit-keyframes newChip {
-    from {opacity:0.3;}
-    to {opacity:1;}
+.recepComp {
+    border-color: rgb(0, 0, 0);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
 }
 
 .visitChipInner{
@@ -608,12 +606,12 @@ visitNotifyList */
     display: -ms-flexbox;
     position:relative;
     overflow: hidden;
-    width: 1534px;
+    width: 1404px;
     height: 155px;
 }
 
 .visVclInfoArea{
-    width: 240px;
+    width: 230px;
     height: 150px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
@@ -629,7 +627,7 @@ visitNotifyList */
     height: 30px;
     line-height: 30px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-    font-size: 17px;
+    font-size: 20px;
 }
 
 .visVclPic{
@@ -724,8 +722,8 @@ visitNotifyList */
 }
 
 .visCstInfoArea{
-    width: 530px;
-    height: 145px;
+    width: 500px;
+    height: 150px;
     padding-left: 5px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
@@ -740,12 +738,13 @@ visitNotifyList */
     border-right-width: 1px;
     border-color: rgba(255, 255, 255, 0.302);
     border-style: solid;
+    height: 50px;
 }
 
 .cstKana{
-    width: 300px;
-    height: 35px;
-    line-height: 35px;
+    width: 250px;
+    height: 50px;
+    line-height: 50px;
     font-size: 21px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
@@ -771,15 +770,15 @@ visitNotifyList */
 }
 
 .cstName{
-    width: 260px;
+    width: 250px;
     height: 50px;
     line-height: 50px;
-    font-size: 39px;
+    font-size: 35px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .cstName-Mei {
-    max-width: 220px;
+    max-width: 210px;
     float: left;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
@@ -815,7 +814,7 @@ visitNotifyList */
 
 
 .notices {
-    width: 280px;
+    width: 250px;
     height: 50px;
     line-height: 50px;
     font-size: 31px;
@@ -840,7 +839,7 @@ visitNotifyList */
 }
 
 .visCarInfoArea {
-    width: 300px;
+    width: 260px;
     height: 145px;
     padding-left: 5px;
     display: -webkit-flex; /* Safari */
@@ -848,7 +847,7 @@ visitNotifyList */
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
     padding-top: 10px;
-    padding-left: 20px;
+    padding-left: 5px;
 }
 
 .visCarInfoArea li{
@@ -856,13 +855,6 @@ visitNotifyList */
     display: -ms-flexbox;
     height: 75px;
     line-height: 75px;
-}
-
-.regNum{
-    width: 175px;
-    height: 75px;
-    line-height: 75px;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .regnumRikusim {
@@ -882,13 +874,6 @@ visitNotifyList */
     float: left;
     padding-left: 10px;
 }
-.regNumSeiri{
-    width: 100px;
-    height: 75px;
-    line-height: 75px;
-    font-size: 40px;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-}
 .regnumRikusim.unfinished{
     color:red;
 }
@@ -900,22 +885,6 @@ visitNotifyList */
 }
 .regNumSeiri.unfinished{
     color:red;
-}
-
-.vclName{
-    width: 200px;
-    height: 75px;
-    line-height: 75px;
-    font-size: 40px;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-}
-
-.vclColor{
-    width: 100px;
-    height: 75px;
-    line-height: 75px;
-    font-size: 34px;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .visCstInfoArea2{
@@ -963,7 +932,7 @@ visitNotifyList */
 }
 
 .visResvInfoArea{
-    width: 320px;
+    width: 280px;
     height: 145px;
     padding-left: 5px;
     display: -webkit-flex; /* Safari */
@@ -983,19 +952,79 @@ visitNotifyList */
     border-style: solid;
 }
 
+/*車両情報・予約情報関連*/
+.visCarOrResvInfoArea{
+    width: 540px;
+    height: 150px;
+    padding-left: 5px;
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    flex-direction:         column;
+    padding-top: 10px;
+}
+
+.visCarOrResvInfoArea li{
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    height: 50px;
+    border-right-width: 1px;
+    border-color: rgba(255, 255, 255, 0.302);
+    border-style: solid;
+}
+
+.vclName{
+    width: 170px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 35px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.vclColor{
+    width: 90px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.regNum{
+    width: 170px;
+    height: 50px;
+    line-height: 50px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.regNumSeiri{
+    width: 85px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 35px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.orderInfo{
+    width: 540px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 26px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    color: #daba24;
+}
+
 .resvContents {
-    width: 250px;
-    height: 75px;
-    line-height: 75px;
-    font-size: 40px;
+    width: 230px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 35px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .resvState{
-    width: 70px;
-    height: 75px;
-    /*line-height: 75px;*/
-    font-size: 28px;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     text-align: center;
     vertical-align: middle;
@@ -1003,23 +1032,23 @@ visitNotifyList */
 }
 
 .resvDeliveryTitle {
-    width: 100px;
-    height: 75px;
-    line-height: 75px;
+    width: 70px;
+    height: 50px;
+    line-height: 50px;
     text-align: right;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 .resvDelivery {
     width: 150px;
-    height: 75px;
-    line-height: 75px;
+    height: 50px;
+    line-height: 50px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .resvMatiGaisyutu {
     width: 60px;
-    height: 75px;
-    line-height: 75px;
+    height: 50px;
+    line-height: 50px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     font-size: 28px;
 }
@@ -1180,7 +1209,7 @@ visitNotifyList */
     }
 
 .visDeleteArea {
-    width: 115px;
+    width: 110px;
     height: 155px;
     padding-left: 5px;
     line-height:170px;
@@ -1312,8 +1341,8 @@ andon */
     position: absolute;
     left: 8px;
     top: 10px;
-    width: 270px;
-    height: 791px;
+    width: 400px;
+    height: 475px;
 }
 
 .raitenSel {
@@ -1332,7 +1361,7 @@ andon */
 }
 
 .faceList{
-    height: 645px;
+    height: 331px;
     overflow-x:hidden;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -1413,12 +1442,13 @@ andon */
 }
 
 .faceChipNonNotifyBtn{
+    background: none;
     background-image: url("../Image/SC9L20115/noNotifyBtn.png");
     background-size:102% 102%;
     position: absolute;
     left: 3px;
-    top: 734px;
-    width: 200px;
+    top: 420px;
+    width: 300px;
     height: 50px;
     border-style: none;
     border-width: 1px;
@@ -1430,12 +1460,13 @@ andon */
 }
 
 .faceChipNonNotifyListBtn{
+    background: none;
     background-image: url("../Image/SC9L20115/noNotifySettingS.png");
     background-size:102% 102%;
     position: absolute;
-    left: 206px;
-    top: 734px;
-    width: 60px;
+    left: 306px;
+    top: 420px;
+    width: 88px;
     height: 50px;
     border-style: none;
     border-width: 1px;
@@ -1488,7 +1519,8 @@ andon */
 }
 
 #FacePopup {
-    min-width:250px;
+  min-width: 250px;
+  z-index: 20;
 }
 
     #FacePopup .faceChip {
@@ -1525,16 +1557,14 @@ andon */
     padding-right: 10px;
 }
 
-
-
-.faceChipBookImg{
+.faceChipGrpImg{
     position: absolute;
     bottom: 0px;
     right: 0px;
-    width: 50px;
-    height: 43px;
-    background-image:url("../Image/Common/Facebook.png");
-    background-size:50px 43px;
+    width: 40px;
+    height: 40px;
+    background-image:url("../Image/Common/featuresListIcon.png");
+    background-size:40px 40px;
     z-index: 500;
     cursor:pointer;
 }
@@ -1583,7 +1613,7 @@ andon */
             }
             
 .chip-comstore-btnbox {
-	width: 270px;
+	width: 400px;
     height: 90px;
 	padding: 1px 0 0 4px;
 }
@@ -1595,7 +1625,7 @@ andon */
 }
 
 .addCompanion {
-	width: 87px;
+	width: 130px;
     height: 87px;
     border-style: solid;
     border-width: 3px;
@@ -1604,17 +1634,6 @@ andon */
     -ms-touch-action: none;
     touch-action: none;
     float: left;
-}
-
-.dragChipSelected
-{
-    border: 3px solid lawngreen;
-}
-
-#dragChips
-{
-    min-height: 80px;
-    /*background-color: red;*/
 }
 
 .faceChipDouble {
@@ -1756,7 +1775,7 @@ settingpopup */
     
 }
 
-#DeleteListArea{
+#DeleteListArea, #VisitHistoryListArea {
     position: absolute;
     border-style: solid;
     border-width: 1px;
@@ -1765,15 +1784,16 @@ settingpopup */
     background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
     display: none;
     z-index: 501;
-    left: 320px;
+    left: 452px;
     top: 177px;
-    width: 1575px;
+    width: 1446px;
     height: 791px;
 }
-#DeleteList {
+
+#DeleteList, #VisitHistoryList {
     top: 55px;
     height: 741px;
     background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
@@ -1913,16 +1933,20 @@ LoadingIcon */
 
 #visitListLoading {
     position:absolute;
-    /*top:250px;
-    left: 320px;*/
-    width:1575px;
+    width:1439px;
     height:791px;
 }
 
 #faceListLoading {
     position:absolute;
-    width:270px;
-    height:791px;
+    width: 400px;
+    height: 475px;
+}
+
+#visitPurposeListLoading {
+    position:absolute;
+    width: 400px;
+    height: 290px;
 }
 
 .siyomei {
@@ -2039,7 +2063,7 @@ Add */
 .chip-reaction {
     position: absolute;
     left: 20px;
-    width: 1500px;
+    width: 1383px;
     height: 155px;
     display: -ms-flexbox;
     display: flex;
@@ -2131,7 +2155,7 @@ Add */
     position: absolute;
     top: -2px;
     left: 0px;
-    width: 1495px;
+    width: 1365px;
     height: 165px;
     z-index: 10;
     -ms-touch-action: none;
@@ -2141,7 +2165,7 @@ Add */
 /*アイコン*/
 .chip-icons {
 	float: left;
-	width: 110px;
+	width: 90px;
 	height: 145px;
 	margin-left: 0;
 	padding: 0 0 0 0;
@@ -2157,37 +2181,37 @@ Add */
 #iRyui {
     position: absolute;
     top: 10px;
-    left: 1400px;
+    left: 1273px;
 }
 
 #iMoushi {
     position: absolute;
     top: 55px;
-    left: 1400px;
+    left: 1273px;
 }
 
 #iECare {
     position: absolute;
     top: 101px;
-    left: 1400px;
+    left: 1273px;
 }
 
 #iGoyome {
     position: absolute;
     top: 10px;
-    left: 1447px;
+    left: 1318px;
 }
 
 #iBday {
     position: absolute;
     top: 55px;
-    left: 1447px;
+    left: 1318px;
 }
 
 #iDaisya {
     position: absolute;
     top: 101px;
-    left: 1447px;
+    left: 1318px;
 }
 
 #dragChipsErr {
@@ -2224,4 +2248,157 @@ Add */
     z-index: 20;
     -webkit-tap-highlight-color: #000000;
     background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 20170522対応にて追加 */
+#VisitPurposeListArea{
+    position: absolute;
+    left: 10px;
+    top: 670px;
+    width: 420px;
+    height: 315px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+}
+
+.visitPurposeList {
+    background-color: rgb(30, 30, 30);
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    width: 400px;
+    height: 290px;
+}
+
+.purposeList{
+    height: 290px;
+    overflow:hidden;
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+}
+
+.purposeChip {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 4px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    width: 129px;
+    height: 92px;
+    float: left;
+    margin-top: 3px;
+    margin-left: 3px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    -ms-touch-action: none;
+    touch-action: none;
+}
+
+    .purposeChip > div img {
+        width: 123px;
+        height: 86px;
+    }
+
+
+.purposeName {
+    position: absolute;
+    width: 125px;
+    height: 86px;
+    line-height: 86px;
+    font-size: 23px;
+    -ms-touch-action: none;
+    touch-action: none;
+}
+
+.purposeName-2line {
+    position: absolute;
+    width: 125px;
+    height: 86px;
+    line-height: 43px;
+    font-size: 23px;
+    -ms-touch-action: none;
+    touch-action: none;
+}
+
+.dragChipSelected
+{
+    border: 3px solid lawngreen;
+}
+
+#dragChips
+{
+    min-height: 80px;
+    /*background-color: red;*/
+}
+
+#dragFaceChips
+{
+    min-height: 86px;
+    /*background-color: lawngreen;*/
+}
+
+#dragPurposeChips
+{
+    min-height: 92px;
+    position: absolute;
+    /*background-color: blue;*/
+}
+
+/*代車関連*/
+.daisyaTitle {
+    width: 210px;
+    height: 50px;
+    line-height: 50px;
+    color: #FFC000;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 30px;
+    padding-left: 5px;
+}
+
+
+.daisyaIcon {
+    width: 40px;
+    height: 40px;
+    margin-top: 3px;
+}
+
+.daisyaVclName {
+    width: 75px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 21px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    color: #FFC000;
+}
+
+.daisyaRegNum {
+    width: 110px;
+    height: 50px;
+    line-height: 50px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    color: #FFC000;
+    font-size: 14px;
+}
+
+.daisyaRegNumSeiri {
+    width: 55px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 21px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    color: #FFC000;
 }

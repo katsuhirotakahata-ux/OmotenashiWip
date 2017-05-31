@@ -15,6 +15,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_TENPO = "CD_TENPO";
         /// <summary>カラム名：</summary>
         public const string CD_RTT = "CD_RTT";
+        /// <summary>カラム名：車両ID</summary>
+        public const string CD_VCL = "CD_VCL";
         /// <summary>カラム名：名義人顧客ID</summary>
         public const string CD_MCSTMR = "CD_MCSTMR";
         /// <summary>カラム名：顔画像パス</summary>
@@ -89,6 +91,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_WCOMPSC = "CD_WCOMPSC";
         public const string DT_MAINTED = "DT_MAINTED";
         public const string DT_WIPEED = "DT_WIPEED";
+        /// <summary>カラム名：申し送り有無</summary>
+        public const string CD_TODOID = "CD_TODOID";
+        /// <summary>カラム名：申し送り事項</summary>
+        public const string MJ_MOUSI = "MJ_MOUSI";
         #endregion カラム名
 
         /// <summary>
@@ -113,6 +119,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public DateTime DtUketsike { get; set; }
         [Column(NO_NOSEIRI)]
         public string NoNoseiri { get; set; }
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column(CD_VCL)]
+        public decimal CdVcl { get; set; }
         /// <summary>
         /// 顧客ID
         /// </summary>
@@ -273,6 +284,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(DT_WIPEED)]
         public DateTime? dtWipeEd { get; set; }
+
+        /// <summary>
+        /// 申し送り有無
+        /// </summary>
+        [Column(CD_TODOID)]
+        public string CdTodoId { get; set; }
+
+        /// <summary>
+        /// 申し送り事項
+        /// </summary>
+        [Column(MJ_MOUSI)]
+        public string MjMousi { get; set; }
 
         #endregion 列定義
     }

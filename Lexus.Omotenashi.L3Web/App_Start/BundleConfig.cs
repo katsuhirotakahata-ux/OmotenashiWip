@@ -99,6 +99,13 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Scripts/SC9L00243.js",
                 "~/Scripts/SC9L00243PopUp.js"));
 
+            // メモ入力ポップアップ
+            bundles.Add(new StyleBundle("~/Content/SC9L00248").Include(
+                "~/Content/SC9L00248.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L00248").Include(
+                "~/Scripts/SC9L00248PopUp.js"));
+
+            // PUSH通知
             bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(
                 "~/Scripts/icrop.push.lexus.js",
                 "~/Scripts/L3PushNotification.js"));
@@ -152,6 +159,12 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/SC9L30339").Include(
                 "~/Scripts/OC9L00406.js",
                 "~/Scripts/SC9L30339.js"));
+
+            // お客様検索ダイアログ
+            bundles.Add(new StyleBundle("~/Content/SC9L30342").Include(
+                "~/Content/SC9L30342.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30342").Include(
+                "~/Scripts/SC9L30342.js"));
         }
     }
 }

@@ -75,6 +75,25 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime targetDate);
 
         /// <summary>
+        /// 外出時洗車枠取り直し
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="RttId">来店通知ID</param>
+        /// <param name="RtDate">外出戻り時間</param>
+        /// <returns>洗車待ち時間クラス</returns>
+        WashWaitInfo SetReservWashRetake(CommonParameter cp, decimal RttId, DateTime? RtDate);
+
+        /// <summary>
+        /// 特急枠取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns>正常終了:0、異常時0以外</returns>
+        int SetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl);
+
+        /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
         /// <param name="cdKaisya"></param>
@@ -154,7 +173,27 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdSyain"></param>
         /// <returns></returns>
         int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
+        
+        /// <summary>
+        /// 洗車拭上実績登録
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="ddWashPlan">洗車計画日</param>
+        /// <param name="dtWorkComp">作業終了予定時間</param>
+        /// <returns></returns>
+        WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp);
 
+        /// <summary>
+        /// 洗車情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<WashPlanInfo> GetWashPlanInfo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
 
     }
 }

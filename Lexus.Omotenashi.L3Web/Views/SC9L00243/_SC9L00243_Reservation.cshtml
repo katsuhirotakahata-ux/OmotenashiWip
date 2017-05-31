@@ -12,20 +12,29 @@
     <div class="@cssName" id="btnEditPurpose">目的編集</div>
 }
 <div class="inner">
-    <div class="reservation-leftbox">
-        <div class="reservation-box01"><span class="span-column">予約内容：</span>
-        @if (Model.IsYellowTitle())
-        {
-           <span class="span-content-yellow">@Model.MjUmokuteki</span>
-        }else{
-           <span class="span-content">@Model.MjUmokuteki</span>
+    @{
+        string reservationBoxCss = string.Empty;
+        if(Model.IsViewWorkSequence()) {
+            reservationBoxCss = "height: 205px;";
         }
+    }
+    <div class="reservation-leftbox" style="@reservationBoxCss">
+        <div class="reservation-box01">
+            <span class="span-column">予約内容：</span>
+            @if (Model.IsYellowTitle())
+            {
+                <span class="span-content-yellow">@Model.MjUmokuteki</span>
+            }
+            else
+            {
+                <span class="span-content">@Model.MjUmokuteki</span>
+            }
         </div>
         @if (Model.ConteintsService())
         {
             <div class="reservation-box01">
                 <span class="span-column">担当TS：</span>
-                <span class="span-content" style="margin-left:13px;">@Model.TantoTs</span>
+                <span class="span-content" style="margin-left: 13px;">@Model.TantoTs</span>
             </div>
         }
         <div class="reservation-box01">
@@ -33,7 +42,7 @@
             <span class="span-content">@Model.TmComstore</span>
         </div>
     </div>
-    <div class="reservation-rightbox">
+    <div class="reservation-rightbox" style="@reservationBoxCss">
         <table>
             @if (Model.Detail.Count > 0)
             {
@@ -75,9 +84,11 @@
                 <tr>
                     <td class="column-box">検討車両：</td>
                     <td class="content-box">
-                        @if(detail.SyameiList.Count > 0) {
-                            foreach(SyameiModel car in detail.SyameiList){
-                                @car.carName@Html.Raw("&emsp;")@car.carGrade@Html.Raw("&emsp;")@car.carColor<br />
+                        @if (detail.SyameiList.Count > 0)
+                        {
+                            foreach (SyameiModel car in detail.SyameiList)
+                            {
+                            @car.carName@Html.Raw("&emsp;")@car.carGrade@Html.Raw("&emsp;")@car.carColor<br />
                             }
                         }
                     </td>
@@ -85,17 +96,43 @@
                     }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive)
                     {   // 試乗
+                        if (detail.FacilityReservationList.Count() > 0)
+                        {
+                            foreach (var facilityReservation in detail.FacilityReservationList)
+                            {
+                <tr>
+                    <td class="column-box">@Html.Raw(@detail.GetContent(@facilityReservation.FacilityNameHtml))</td>
+                    <td class="content-box">@Html.Raw(@detail.GetFacilityReservationContent(@facilityReservation))</td>
+                </tr>
+                            }
+                        }
+                        else
+                        {
                 <tr>
                     <td class="column-box">試乗車両：</td>
                     <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
+                        }
                     }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
                     {   // ラウンジ利用
+                        if (detail.FacilityReservationList.Count() > 0)
+                        {
+                            foreach (var facilityReservation in detail.FacilityReservationList)
+                            {
+                <tr>
+                    <td class="column-box">@Html.Raw(@detail.GetContent(@facilityReservation.FacilityNameHtml))：</td>
+                    <td class="content-box">@Html.Raw(@detail.GetFacilityReservationContent(@facilityReservation))</td>
+                </tr>
+                            }
+                        }
+                        else
+                        {
                 <tr>
                     <td class="column-box">ラウンジ：</td>
                     <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
+                        }
                     }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
                     {   // P利用
@@ -117,15 +154,29 @@
                     }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery)
                     {   // 納車
+                        if (detail.FacilityReservationList.Count() > 0)
+                        {
+                            foreach (var facilityReservation in detail.FacilityReservationList)
+                            {
+                <tr>
+                    <td class="column-box">@Html.Raw(@detail.GetContent(@facilityReservation.FacilityNameHtml))：</td>
+                    <td class="content-box">@Html.Raw(@detail.GetFacilityReservationContent(@facilityReservation))</td>
+                </tr>
+                            }
+                        }
+                        else
+                        {
                 <tr>
                     <td class="column-box">納車：</td>
                     <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
+                        }
                     }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
                     {   // ｻｰﾋﾞｽ飛込
                 <tr>
-                    <td class="column-box" style="padding-top: 0px;">サービス&nbsp;&nbsp;&nbsp;<br />飛び込み：</td>
+                    <td class="column-box" style="padding-top: 0px;">サービス&nbsp;&nbsp;&nbsp;<br />
+                        飛び込み：</td>
                     <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
                     }
@@ -137,25 +188,113 @@
                 </tr>
                     }
                 }
-                if (Model.IsWaitOutView)
+                if (isMultiplePurpose)
                 {
-                    if (isMultiplePurpose)
-                    {
                 <tr>
                     <td colspan="2">＜待ち／外出＞</td>
                 </tr>
-                    }
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
                 }
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
             }
             else
             {
-                <tr>
-                    <td class="column-box"></td>
-                    <td class="content-box"></td>
-                </tr>
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
             }
         </table>
     </div>
+    @if(Model.IsViewWorkSequence()) {
+    <div class="reservation-bottombox">
+        <div class="reservation-progress-status">
+            <span>作業状況</span>
+            <div class="inner">
+                @{
+        string stepCss = string.Empty;
+        string stepActiveCss = string.Empty;
+        int cnt = Model.WorkSequence.workSequenceInfoList.Count();
+        if (cnt == 5)
+        {
+            stepCss = "step5";
+        }
+        else if(cnt == 7){
+            stepCss = "step7";
+        }
+                }
+                @foreach (var workSeqInfo in Model.WorkSequence.workSequenceInfoList)
+                {
+                    string status = "";
+                    if (workSeqInfo.status == "01")
+                    {
+                        status = "status-before";
+                        stepActiveCss = string.Empty;
+                    }
+                    else if (workSeqInfo.status == "10")
+                    {
+                        status = "status-working";
+                        stepActiveCss = "status-active";
+                    }
+                    else if (workSeqInfo.status == "30")
+                    {
+                        status = "status-finish";
+                        stepActiveCss = string.Empty;
+                    }
+                    else
+                    {
+                        status = string.Empty;
+                        stepActiveCss = string.Empty;
+                    }
+                <div class="@stepCss @stepActiveCss">
+                    <span class="@status"> @workSeqInfo.workSeqName </span>
+                    <div class="time">
+                        @{
+                    var sb = new System.Text.StringBuilder();
+                    if (workSeqInfo.planTime != null)
+                    {
+                        sb.Append(workSeqInfo.planTime.Value.ToString("HH:mm"));
+                        if (workSeqInfo.fromFlg)
+                        {
+                            sb.Append("～");
+                        }
+                    }
+                    else
+                    {
+                        sb.Append("&nbsp;");
+                    }
+                    string startTime = sb.ToString();
+                    string resultTime = string.Empty;
+                    string startTimeCss = string.Empty;
+                    if (workSeqInfo.resultTime != null)
+                    {
+                        if (workSeqInfo.planTime != null)
+                        {
+                            // 実績が予定より遅かったら開始時刻を赤にする
+                            if (workSeqInfo.planTime.Value < workSeqInfo.resultTime.Value)
+                            {
+                                startTimeCss = "color: red;";
+                            }
+                        }
+                        resultTime = workSeqInfo.resultTime.Value.ToString("HH:mm");
+                    }
+                    else
+                    {
+                        if (workSeqInfo.planTime != null)
+                        {
+                            // 現在日時が予定を超えていたら開始時刻を赤にする
+                            if (workSeqInfo.planTime.Value < DateTime.Now)
+                            {
+                                startTimeCss = "color: red;";
+                            }
+                        }
+                    }
+                        }
+                        
+                        <div class="start-time" style="@startTimeCss">@Html.Raw(@startTime)</div>
+                        <div class="finish-time">@resultTime</div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    }
     <br clear="all">
 </div>

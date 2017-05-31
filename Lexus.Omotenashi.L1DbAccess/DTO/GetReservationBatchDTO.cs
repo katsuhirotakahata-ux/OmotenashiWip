@@ -36,14 +36,14 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 使用開始日
         /// </summary>
-        [Column("DT_SIYOST")]
-        public string DTSIYOST { get; set; }
+        [Column("DD_SIYOST")]
+        public string DDSIYOST { get; set; }
 
         /// <summary>
-        /// 使用終了日
+        /// 使用開始時間
         /// </summary>
-        [Column("DT_SIYOED")]
-        public string DTSIYOED { get; set; }
+        [Column("TM_SIYOST")]
+        public string TMSIYOST { get; set; }
 
         /// <summary>
         /// 活動目的コード
@@ -182,6 +182,36 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NO_NOSEIRI")]
         public string NONOSEIRI { get; set; }
+
+        /// <summary>
+        /// 代車_登録NO陸支コード
+        /// </summary>
+        [Column("CD_DNORIKUSI")]
+        public string CDDNORIKUSI { get; set; }
+
+        /// <summary>
+        /// 代車_登録NO陸支名称
+        /// </summary>
+        [Column("KJ_DRIKUSIM")]
+        public string KJDRIKUSIM { get; set; }
+
+        /// <summary>
+        /// 代車_登録NO車種コード
+        /// </summary>
+        [Column("KB_DNOSYASYU")]
+        public string KBDNOSYASYU { get; set; }
+
+        /// <summary>
+        /// 代車_登録NO業態コード
+        /// </summary>
+        [Column("CD_DNOGYOTAI")]
+        public string CDDNOGYOTAI { get; set; }
+
+        /// <summary>
+        /// 代車_登録NO整理番号
+        /// </summary>
+        [Column("NO_DNOSEIRI")]
+        public string NODNOSEIRI { get; set; }
 
         /// <summary>
         /// 車名
@@ -645,6 +675,29 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("DT_SIYOED")]
         public DateTime? DT_SIYOED { get; set; }
 
+        /// <summary>
+        /// 予約時メモ
+        /// </summary>
+        [Column("MJ_YOYKMEMO")]
+        public string MJ_YOYKMEMO { get; set; }
+
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CD_JISEKIST { get; set; }
+
+        /// <summary>
+        /// 引取実績ステータス
+        /// </summary>
+        [Column("H_CD_JISEKIST")]
+        public string H_CD_JISEKIST { get; set; }
+
+        /// <summary>
+        /// 納車実績ステータス
+        /// </summary>
+        [Column("N_CD_JISEKIST")]
+        public string N_CD_JISEKIST { get; set; }
 
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {

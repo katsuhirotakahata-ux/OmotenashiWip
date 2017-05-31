@@ -1,8 +1,23 @@
-﻿var L30336Model = {
-    ActionPath: '/SC9L30336/GetTab'
+﻿"use strict";
+
+var L30336Model = {
+    ActionPath: {
+        GetTab: '',
+        DeleteMemo: ''
+    },
+    IconPath: {
+        Memo: '',
+        DustBox: ''
+    },
+
+    SearchCallBack: null,          // 検索コールバック
+    SearchClearCallBack: null,     // 検索キャンセルコールバック 
+
+    SearchCustomerInfo: {},
 }
 
 var L30336 = {
+
     /**
      * クリックイベントハンドラ
      * @param {EventHandler} e
@@ -11,7 +26,7 @@ var L30336 = {
     onClick: function (e, address) {
         if (!L3Common.isNullOrEmpty(address))
             $('#L3-divLoadingIcon').show();
-            window.location = address
+        window.location = address
     },
 
     /**
@@ -19,14 +34,185 @@ var L30336 = {
      */
     load: function () {
         var tabId = L3Common.getUrlVars()['Tab']
-        var p = L3Common.getPartialView(L30336Model.ActionPath,
+        var p = L3Common.getPartialView(L30336Model.ActionPath.GetTab,
             { selectTab: tabId })
         p.done(function (data) {
             $('.L30336-tab-holder').html(data)
+            L30336.loadMemo($('.L30336-memo').data('memo-disp'));
         })
-    }
+    },
+    
+    loadMemo: function (disp) {
+        if (disp != null && disp == 'True') {
+            $('.L30336-memo').css('display','');
+        }
+    },
+
+    /* メモ削除 */
+    deleteMemo: function (rttId, cstmrId, vclId) {
+        L3Common.post(L30336Model.ActionPath.DeleteMemo,
+            {
+                rttId: rttId,
+                cstmrId: cstmrId,
+                vclId: vclId
+            },
+            function (data, textStatus, xhr) {
+            },
+            function (XMLHttpRequest, textStatus, errorThrown) {
+            })
+    },
+
+    toDustBox: function () {
+        $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.DustBox))
+    },
+
+    toLabel: function () {
+        $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.Memo))
+    },
+
+    /* 検索時ボタン押した時のコールバック */
+    setSearchCallBack: function (func) {
+        L30336Model.SearchCallBack = func;
+    },
+
+    /* 検索時ボタン押した時のコールバック */
+    setSearchClearCallBack: function (func) {
+        L30336Model.SearchClearCallBack = func;
+    },
+
+    /* 検索ボタンクリックイベント */
+    search: function () {
+        
+        var searchMode = $('.L30336-search-target-btn-enable');
+        if (searchMode.length == 0) return;
+
+        switch ($('#L30336_Search').data('mode')) {
+            case 1:
+                // 検索開始
+                var type = $('#' + searchMode[0].id).data('search-mode');
+                if ($.isFunction(L30336Model.SearchCallBack)) {
+                    L30336Model.SearchCallBack(type, $("#L30336_SearchText").val());
+                }
+                break;
+            case 2:
+                // 検索キャンセル
+                if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                    L30336Model.SearchClearCallBack();
+                }
+                break;
+        }
+    },
+
+    setSearch: function (target) {
+        $("#L30336_SearchText").val(target);
+        $("#L30336_SearchText").attr('disabled', 'disabled');
+        var target = $('#L30336_Search');
+        target.attr("src", "Image/SC9L30336/close1.png");
+        target.data('mode', 2);
+        target.attr('data-mode', 2);
+    },
+
+    setSearchClear: function () {
+        $("#L30336_SearchText").val("");
+        $("#L30336_SearchText").removeAttr('disabled');
+        var target = $('#L30336_Search');
+        target.attr("src", "Image/SC9L30336/Search1.png");
+        target.data('mode', 1);
+        target.attr('data-mode', 1);
+        L30336.clearCustomerInfo();
+    },
+
+    /* 検索時ボタン押した時のコールバック */
+    _changeSearchBtn: function (target) {
+
+        // 検索中は変更できない
+        if ($('#L30336_Search').data('mode') == 2) {
+            return;
+        }
+
+        var tEnableCss = "L30336-search-target-btn-enable";
+
+        $('#L30336_SearchHName').removeClass(tEnableCss);
+        $('#L30336_SearchVehicle').removeClass(tEnableCss);
+
+        switch (target) {
+            case 1:
+                $('#L30336_SearchHName').addClass(tEnableCss);
+                break;
+            case 2:
+                $('#L30336_SearchVehicle').addClass(tEnableCss);
+                break;
+        }
+    },
+
+    /**
+     *  検索情報の格納
+     */
+    setCustomerInfo: function (customerInfo) {
+        L30336Model.SearchCustomerInfo = {
+            rttId: customerInfo.rttId,
+            chipNo: customerInfo.chipNo,
+            floorCd: customerInfo.floorCd,
+            url: customerInfo.url
+        };
+    },
+
+    /**
+     *  検索情報の解除
+     */
+    clearCustomerInfo: function () {
+        L30336Model.SearchCustomerInfo = {
+            rttId: "",
+            chipNo: "",
+            floorCd: "",
+            url: ""
+        };
+    },
 }
 
 $(function () {
     L30336.load()
+
+    
+    /* 名前ボタンクリック */
+    $("#L30336_SearchHName").on("click", function () {
+        L30336._changeSearchBtn($('#L30336_SearchHName').data('search-mode'));
+    }),
+
+    /* 車両ボタンクリック */
+    $("#L30336_SearchVehicle").on("click", function () {
+        L30336._changeSearchBtn($('#L30336_SearchVehicle').data('search-mode'));
+    }),
+
+    /* 検索ボタンボタンクリック */
+    $("#L30336_btnSearch").on("click", function () {
+        L30336.search();
+    }),
+
+    $('.L30336-memo').draggable({
+        cursor: 'move',
+        helper: 'clone',
+        scroll: false,
+        zIndex: 20,
+        distance: 30,  // ドラッグ開始と判定するまでの移動量
+        start: function (event, ui) {
+        },
+        stop: function (event, ui) {
+        }
+    })
+
+    $('.L30336-memo').droppable({
+        accept: '.L30337-tag',
+        tolerance: 'pointer',
+        drop: function (event, ui) {
+            if (ui.helper.hasClass('L30337-tag')) {
+                var elm = $(ui.helper)
+                var id = elm.data('id')
+                var cstmr = elm.data('cstmr')
+                var vcl = elm.data('vcl')
+                L30336.deleteMemo(id, cstmr, vcl);
+                return;
+            }
+        }
+    })
 })

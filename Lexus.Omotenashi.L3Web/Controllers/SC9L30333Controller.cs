@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -543,7 +544,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="floorCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string toTable, string fromArea)
+        [HttpPost]
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, string outDate, string outTime)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -552,13 +554,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Context.Start();
 
+                var l0context_wash = new L0ServiceContext(FUNC_ID, Context);
+
                 var va = new VisitorAreaInfo();
                 va.RttCd = rttId;
                 va.ChipNo = chipNo;
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
+                WashWaitInfo washInfo = new WashWaitInfo();
+                washInfo.Result = (int)VehicleWashService.RetakeErr.Err;
 
+                // SC紐づけフラグ
+                bool ScClear = (btnKb == L3Constant.DB.KB_MVBTN.OUT && chipType == L3Constant.DB.KB_RCHIP.PARENT);
+
+                // フロア移動
                 var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
+
+                if (btnKb == L3Constant.DB.KB_MVBTN.OUT)
+                {
+                    var retDate = new DateTime();
+                    var isValidDate = DateTime.TryParse(String.Format("{0} {1}", outDate, outTime), out retDate);
+
+                    // 戻り時間登録
+                    ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(outTime, ":|-", ""));
+
+                    if (ScClear)
+                    {
+                        // SC紐づけ解除
+                        ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
+
+                        // 外出時洗車枠取り直し
+                        if (isValidDate)
+                        {
+                            washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
+                            ret = washInfo.Result;
+                        }
+                    }
+
+                }
 
                 Context.Success();
 
@@ -570,6 +603,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
+
+                    // SC紐づけ変更
+                    if (ScClear)
+                    {
+                        // SC在店設定変更通知
+                        Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+
+                        // 洗車ボード：3300
+                        //// パラメータ作成
+                        if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
+                        {
+                            Dictionary<string, string> param = new Dictionary<string, string>();
+                            param.Add("TUTI", rttId.ToString());
+                            l0context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
+                        }
+                    }
                 }
 
                 return Json(ret);
@@ -600,6 +649,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
 
+                // SC紐づけフラグ
+                bool ScClear = (chipType == L3Constant.DB.KB_RCHIP.PARENT);
+
                 Context.Start();
                 var ro = new RegistOutside();
                 ro.RttCd = rttId;
@@ -607,7 +659,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.CstmrCd = cstmrId;
                 ro.ExistKbn = "1";
 
+                // 退店処理
                 var ret = Context.SC9L30333.RegistOutside(cp, ro, chipType);
+
+                // SC紐づけ解除
+                if (ScClear)
+                {
+                    ret = this.Context.scStaff.SetScOutaiCancel(cp, rttId);
+                }
 
                 Context.Success();
 
@@ -618,7 +677,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+
+                    // SC在店設定変更通知
+                    if (ScClear)
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                 }
+
 
                 return Json(ret);
             }
@@ -817,37 +881,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
-        /// <summary>
-        /// 戻り時間登録
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="time"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult SetReturnTime(decimal rttId, DateTime time)
-        {
-            var cp = CommonParam;
-            Log.Trace(cp.TraceStart());
-
-            try
-            {
-                Context.Start();
-                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, time);
-                Context.Success();
-                return Json(ret);
-            }
-            catch (Exception ex)
-            {
-                Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
-            }
-            finally
-            {
-                Log.Trace(cp.TraceEnd());
-            }
-        }
-
         [HttpPost]
         public ActionResult GetFreeWash(decimal rttId)
         {
@@ -901,5 +934,97 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
         }
+
+        #region 個室予約
+        /// <summary>
+        /// 個室予約全件取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPrivateRoomReservAll()
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var reservList = Context.SC9L30333.GetPrivateRoomReservAll(cp);
+                return Json(reservList);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 個室予約1件取得
+        /// </summary>
+        /// <param name="RttId"></param>
+        /// <param name="YoyakuCds"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPrivateRoomReserv(string YoyakuCds)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                //var yoyakuArr = YoyakuCds.Split(',');
+                //var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, Decimal.Parse(yoyakuArr[0]));
+                var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, YoyakuCds);
+                return Json(reserv);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+        #endregion
+
+        #region お客様検索
+        /// <summary>
+        /// お客様検索
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="word"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSearchCstmrInfo(string target, string word)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.GetSearchCstmrInfo(cp, target, word);
+
+                //return Json(ret);
+                return PartialView("_SC9L30342", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+
+        }
+        #endregion
+
     }
 }

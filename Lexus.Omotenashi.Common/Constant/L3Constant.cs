@@ -186,6 +186,27 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WIPE_COMP = "05";
 
             }
+
+            /// <summary>
+            /// 作業進捗ステータスコード
+            /// </summary>
+            public static class CD_WORKSTATUS
+            {
+                /// <summary>
+                /// 01：実施予定
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10：実施中
+                /// </summary>
+                public const string IN = "10";
+
+                /// <summary>
+                /// 30：完了
+                /// </summary>
+                public const string COMP = "30";
+            }
         }
         #endregion
 
@@ -289,6 +310,21 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 退店キャンセル時行先店内エリアコード
             /// </summary>
             public const string LEAVE_CANCEL_AREA = "0019";
+
+            /// <summary>
+            /// チップ作成店内エリアコード
+            /// </summary>
+            public const string CHIP_CREATE_AREA = "0020";
+
+            /// <summary>
+            /// SC戻り時間日付開始時間
+            /// </summary>
+            public const string SC_STAFF_RETURN_TIME_END = "0021";
+
+            /// <summary>
+            /// SC戻り時間日付期間
+            /// </summary>
+            public const string SC_STAFF_RETURN_DATE = "0022";
         }
 
 
@@ -399,6 +435,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string OUT = "2";
             }
+
+            /// <summary>
+            /// 洗車予約取得元区分
+            /// </summary>
+            public static class KB_WASHMOTO
+            {
+                /// <summary>
+                /// 顧客行先管理画面
+                /// </summary>
+                public static readonly string CUSTOMER_INFO_BOARD = "3";
+            }
         }
 
         public static class DB {
@@ -415,14 +462,9 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string TENPO_AREA = "01";
 
                 /// <summary>
-                /// 店内エリア区分 02：来店
+                /// 店内エリア区分 02：入店
                 /// </summary>
                 public const string RAITEN = "02";
-
-                /// <summary>
-                /// 店内エリア区分 02：入口
-                /// </summary>
-                public const string ENTRANCE = "02";
 
                 /// <summary>
                 /// 店内エリア区分 03：外出中
@@ -435,9 +477,9 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string NEGOTIATION = "04";
 
                 /// <summary>
-                /// 店内エリア区分 05：サービス受付
+                /// 店内エリア区分 05：来店
                 /// </summary>
-                public const string SERVICE_RECEPTION = "05";
+                public const string ENTRANCE = "05";
 
                 /// <summary>
                 /// 店内エリア区分 06:受付カウンタ
@@ -654,6 +696,44 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 行動区分
+            /// <summary>
+            /// スケジュール区分
+            /// </summary>
+            public static class KB_ACTION
+            {
+                /// <summary>
+                /// スケジュール区分 1：出勤中
+                /// </summary>
+                public const string OFFICE_IN = "01";
+
+                /// <summary>
+                /// スケジュール区分 2：外出
+                /// </summary>
+                public const string GOING_OUT = "02";
+
+                /// <summary>
+                /// スケジュール区分 3：退勤
+                /// </summary>
+                public const string OFFICE_OUT = "03";
+
+                /// <summary>
+                /// スケジュール区分 4：休暇
+                /// </summary>
+                public const string HOLIDAY = "04";
+
+                /// <summary>
+                /// スケジュール区分 5：応対中
+                /// </summary>
+                public const string SERVING = "05";
+
+                /// <summary>
+                /// スケジュール区分 6：店頭当番
+                /// </summary>
+                public const string STOREDUTY = "06";
+            }
+            #endregion
+
             #region スケジュール区分
             /// <summary>
             /// スケジュール区分
@@ -689,6 +769,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// スケジュール区分 6：店頭当番
                 /// </summary>
                 public const string STOREDUTY = "6";
+            }
+            #endregion
+
+            #region スタッフ戻り区分
+            /// <summary>
+            /// 戻り区分(0:当日,1:日跨ぎ)
+            /// </summary>
+            public static class KB_SCMODORI
+            {
+                /// <summary>
+                /// 戻り区分(0:当日)
+                /// </summary>
+                public const string TODAY = "0";
+
+                /// <summary>
+                /// 戻り区分(1:日跨ぎ)
+                /// </summary>
+                public const string OVER = "1";
             }
             #endregion
 
@@ -769,6 +867,8 @@ namespace Lexus.Omotenashi.Common.Constant
 
             }
             #endregion
+
+
 
             #region 回送ステータス区分
             /// <summary>
@@ -1011,6 +1111,26 @@ namespace Lexus.Omotenashi.Common.Constant
             #endregion
 
             #region 整備ステータス
+            public static class CD_MNTSTAT
+            {
+                /// <summary>
+                /// 01:待ち
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10:作業中
+                /// </summary>
+                public const string WORKING = "10";
+
+                /// <summary>
+                /// 30:完了
+                /// </summary>
+                public const string COMPLETE = "30";
+            }
+            #endregion
+
+            #region 整備ステータス
             public static class CD_MAINTSTAT
             {
                 /// <summary>
@@ -1116,12 +1236,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// エリア移動
                 /// </summary>
-                public const string MOVE = "0";
+                public const string MOVE = "0 ";
 
                 /// <summary>
                 /// 外出
                 /// </summary>
-                public const string OUT = "1";
+                public const string OUT = "1 ";
             }
             #endregion
 
@@ -1189,6 +1309,63 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string OUT = "1";
             }
             #endregion
+
+            #region カギ区分
+            public static class KB_VEKEY
+            {
+                /// <summary>
+                /// 無し
+                /// </summary>
+                public const string NONE = "00";
+
+                /// <summary>
+                /// 預り
+                /// </summary>
+                public const string KEEP = "01";
+            }
+            #endregion
+
+            #region 外出表示ﾌﾗｸﾞ
+            public static class FL_OUTAREA
+            {
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string DISP = "1";
+            }
+            #endregion
+
+            #region タブ区分
+            public static class KB_VTAB 
+            {
+                /// <summary>
+                /// フロア画面
+                /// </summary>
+                public const string FLOOR_DISP = "00";
+                
+                /// <summary>
+                /// 統合画面
+                /// </summary>
+                public const string TOUGOU_DISP = "01";
+                
+                /// <summary>
+                /// 外出画面
+                /// </summary>
+                public const string OUT_DISP = "02";
+                
+                /// <summary>
+                /// 退店画面
+                /// </summary>
+                public const string TAITEN_DISP = "03";
+
+            }
+            #endregion
+
         }
 
         public static class DB_SMB

@@ -22,19 +22,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 顧客表示名称（姓ｶﾅ）
         /// </summary>
-        [Column("KN_SIYOSEI")]
+        [Column("KN_OKYAKUSE")]
         public string DispNameKanaSei { get; set; }
 
         /// <summary>
         /// 顧客表示名称（名ｶﾅ）
         /// </summary>
-        [Column("KN_SIYOMEI")]
+        [Column("KN_OKYAKUME")]
         public string DispNameKanaMei { get; set; }
 
         /// <summary>
         /// 顧客表示名称（漢字）
         /// </summary>
-        [Column("KJ_SIYOM")]
+        [Column("KJ_OKYAKUM")]
         public string DispNameKanji { get; set; }
 
         /// <summary>
@@ -72,6 +72,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("MJ_RYUUI")]
         public string Ryui { get; set; }
+
+        /// <summary>
+        /// 申し送り事項
+        /// </summary>
+        [Column("MJ_MOUSI")]
+        public string Mousi { get; set; }
 
         /// <summary>
         /// 来店目的

@@ -98,23 +98,73 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 外出客リスト取得(検索)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="target">検索対象</param>
+        /// <param name="word">検索条件</param>
+        /// <returns></returns>
+        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
+            }
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
+            }
+
+            //検索条件
+            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word);
+
+            SC9L30341Model ResultData = new SC9L30341Model();
+            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.Result = ReturnCode.SUCCESS;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ResultData;
+        }
+
+        /// <summary>
         /// 洗車No取得処理
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
-        public decimal GetFreeWash(CommonParameter cp, decimal rttId)
+        /// <returns>洗車Noリスト</returns>
+        public List<decimal> GetFreeWash(CommonParameter cp, List<TaitenCustomer> tList)
         {
-            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
-            if (dto == null)
+            List<decimal> rttList = new List<decimal>();
+
+            foreach (TaitenCustomer item in tList)
             {
-                return -1;
+                rttList.Add(item.CdRtt);
             }
-            else
+
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttList);
+
+            List<decimal> ret = new List<decimal>();
+            if (dto != null)
             {
-                return dto.NoWash;
+                foreach (var item in dto)
+                {
+                    ret.Add(item.CdRtt);
+                }
+
             }
+
+            return ret;
+            
         }
 
         /// <summary>
@@ -124,11 +174,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
-        public int CancelWash(CommonParameter cp, decimal rttId)
+        public int CancelWash(CommonParameter cp, List<TaitenCustomer> tList)
         {
-            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
-            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
+            int result = 0;
+            foreach (TaitenCustomer item in tList)
+            {
+                var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
+
+                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                result = l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
+
+                if (result != ReturnCode.SUCCESS)
+                {
+                    Log.Error(string.Format("洗車枠の解放に失敗  CdVcl:{0} DdWashPlan:{1} NoWash:{2}", dto.CdVcl, dto.DdWashPlan, dto.NoWash));
+                    throw new Exception("洗車枠の解放に失敗しました");
+                }
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -137,16 +200,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>
-        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        public int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
-            if (ret == ReturnCode.SUCCESS)
+
+            foreach (TaitenCustomer item in tList)
             {
-                return ReturnCode.SUCCESS;
+                var ro = new RegistOutside();
+                ro.RttCd = item.CdRtt;
+                ro.ChipNo = item.NoRchip;
+                ro.CstmrCd = item.CdCstmr;
+                ro.ExistKbn = "1";
+
+                var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
+                if (ret != ReturnCode.SUCCESS)
+                {
+                    Log.Error(string.Format("退店登録に失敗  RttCd:{0} ChipNo:{1} CstmrCd:{2}", ro.RttCd, ro.ChipNo, ro.CstmrCd));
+                    throw new Exception("退店登録に失敗しました");
+                }
             }
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ret;
+            return ReturnCode.SUCCESS;
         }
 
         /// <summary>
@@ -165,6 +240,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
 
             return ret;
+        }
+
+        /// <summary>
+        /// 応対SC解除
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>
+        public int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            foreach (TaitenCustomer item in tList)
+            {
+                var ret = ServiceContext.scStaff.SetScOutaiCancel(cp, item.CdRtt);
+
+                if (ret != ReturnCode.SUCCESS)
+                {
+                    Log.Error(string.Format("応対SC解除に失敗  RttCd:{0}", item.CdRtt));
+                    throw new Exception("応対SC解除に失敗しました");
+                }
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ReturnCode.SUCCESS;
         }
 
         /// <summary>
@@ -231,8 +331,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 来店目的変更
             ret.Add(PushNotify.ID.CHANGE_PURPOSE.ToInt32().ToString(), PushNotify.ID.CHANGE_PURPOSE.ToString());
 
-            // 本人変更
+            // 受付詳細情報変更
             ret.Add(PushNotify.ID.VISITOR_MODIFY_PERSON.ToInt32().ToString(), PushNotify.ID.VISITOR_MODIFY_PERSON.ToString());
+
+            // 外出エリア変更通知
+            ret.Add(PushNotify.ID.TENPO_OUT_UPDATE.ToInt32().ToString(), PushNotify.ID.TENPO_OUT_UPDATE.ToString());
+
+            // メモ変更通知
+            ret.Add(PushNotify.ID.MEMO_UPDATE.ToInt32().ToString(), PushNotify.ID.MEMO_UPDATE.ToString());
+            
+            // 戻時間変更通知
+            ret.Add(PushNotify.ID.RETURN_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.RETURN_TIME_UPDATE.ToString());
+
+            // 来店通知の削除操作
+            ret.Add(PushNotify.ID.VISITOR_INCOMING.ToInt32().ToString(), PushNotify.ID.VISITOR_INCOMING.ToString());
+
+            // 非通知設定の解除操作
+            ret.Add(PushNotify.ID.VISITOR_NOT_NOTIFY.ToInt32().ToString(), PushNotify.ID.VISITOR_NOT_NOTIFY.ToString());
+
+            // 顔写真紐づけ通知
+            ret.Add(PushNotify.ID.FACE_PHOTO_BIND.ToInt32().ToString(), PushNotify.ID.FACE_PHOTO_BIND.ToString());
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
@@ -259,6 +377,116 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return outTenpoData;
         }
 
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <returns></returns>
+        public List<PAreaMasterCode> GetPAreaMaster(CommonParameter cp)
+        {
+            List<PAreaMasterCode> DispLocData = new List<PAreaMasterCode>();
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetOutTenpo"));
+
+            //List<SC9L30341_PAREA_DTO> outTenpoDTO = null;
+            List<SC9L30341_PAREA_DTO> AreaMasterDTO = this.DbContext.SC9L30341.GetPAreaMaster(cp.cdKaisya, cp.cdTenpo);
+
+            if (AreaMasterDTO != null)
+            {
+                // リクエストの件数だけ結果をセットする
+                foreach (SC9L30341_PAREA_DTO info in AreaMasterDTO)
+                {
+                    DispLocData.Add(new PAreaMasterCode()
+                    {
+                        CdPArea = info.CdPArea,
+                        MjPArea = info.MjPArea,
+                    });
+                }
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return DispLocData;
+        }
+        #endregion
+
+        #region カギ、駐車エリアコード更新
+
+        /// <summary>
+        /// 車両ステータスデータ存在確認
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns></returns>
+        public decimal SelectVehicleData(CommonParameter cp, decimal vclCd)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-SelectVehicleData"));
+
+            decimal ret = this.DbContext.SC9L30341.SelectVehicleData(cp.cdKaisya, cp.cdTenpo, vclCd);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// カギ、駐車エリアコード更新
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        public int UpdateVehicleData(CommonParameter cp, decimal rttId, int updateClm, string param)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateVehicleData"));
+
+            var ret = this.DbContext.SC9L30341.UpdateVehicleData(cp.cdKaisya, cp.cdTenpo, rttId, updateClm, param);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
+
+
+        /// <summary>
+        /// 車両ステータス登録
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="SetClm">設定対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">設定値</param>
+        /// <returns></returns>
+        public int InsertVehicleData(CommonParameter cp, decimal vclCd, decimal rttId, int SetClm, string param)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-InsertVehicleData"));
+
+            var ret = this.DbContext.SC9L30341.InsertVehicleData(cp.cdKaisya, cp.cdTenpo, vclCd, rttId, SetClm, param);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
+
+
+        /// <summary>
+        /// 車両ステータス初期化
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        public int ResetVehicleData(CommonParameter cp, decimal vclCd, decimal rttId, int updateClm, string param)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-ResetVehicleData"));
+
+            var ret = this.DbContext.SC9L30341.ReSetVehicleData(cp.cdKaisya, cp.cdTenpo, vclCd, rttId, updateClm, param);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
         #endregion
     }
 }

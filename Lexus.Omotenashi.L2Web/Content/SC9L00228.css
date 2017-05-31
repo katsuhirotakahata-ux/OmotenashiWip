@@ -348,6 +348,19 @@ body {
   font-size: 34px;
 }
 
+.smb-panel {
+  overflow-x: auto;
+  height: 625px;
+  scrollbar-base-color:#000;
+  scrollbar-face-color:#4a4a4a;
+  scrollbar-track-color:#303030;
+  scrollbar-arrow-color:#c2c2c2;
+  scrollbar-highlight-color:#767676;
+  scrollbar-shadow-color:#767676;
+  scrollbar-3dlight-color:#767676;
+  scrollbar-darkshadow-color:#1c1c1c;
+}
+
 /* 待ち・外出関連 */
 
 .mati-gaisyutu {
@@ -421,6 +434,39 @@ body {
   margin: 0 auto;
 }
 
+/* 試乗 */
+.testdrive-panel {
+  top: 0px;
+  width: 884px;
+  height: 675px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+/* 納車 */
+.deliverycar-panel {
+  top: 0px;
+  width: 884px;
+  height: 675px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+/* L利用 */
+.luse-panel {
+  top: 0px;
+  width: 884px;
+  height: 675px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+/* 施設予約日時選択 */
+#facility-pop {
+  display: none;
+}
+
+/* その他 */
 .other-buttons {
   width: 832px;
 }
@@ -665,16 +711,23 @@ body {
         margin: 0 auto;
         background-color: #ccd3db;
         border: 2px solid #ffffff;
-	    white-space: nowrap;
-	    overflow: hidden;
-	    text-overflow: ellipsis;
     }
+
+.newline,
+.newlineSel {
+	    white-space: normal!important;
+	    overflow: visible!important;
+        font-size:16px!important;
+        line-height: 17px!important;
+        word-wrap:break-word;
+}
 
 .selected div{
     color: #00cc00;
     background-color: #ffffff !important;
     font-weight:bolder;
 }
+
 .carColor ul li.selected div,
 .carGrade ul li.selected div {
     -moz-box-shadow: 5px 5px 5px #a5a5a5;
@@ -735,3 +788,5 @@ body {
         position:relative;
         top:5px
     }
+
+

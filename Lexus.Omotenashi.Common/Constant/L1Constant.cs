@@ -121,6 +121,50 @@ namespace Lexus.Omotenashi.Common.Constant
             }
         }
 
+        /// <summary>
+        /// 施設予約クラス
+        /// </summary>
+        public static class TVWL110MConst
+        {
+
+            /// <summary>
+            /// 施設区分
+            /// </summary>
+            public static class KB_SISETU
+            {
+                /// <summary>
+                /// 試乗車
+                /// </summary>
+                public static readonly string TestDrive = "10";
+
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public static readonly string Delivery = "20";
+
+                /// <summary>
+                /// L利用
+                /// </summary>
+                public static readonly string UseLounge = "30";
+            }
+
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class KB_DELETE
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string UnDelete = "0";
+
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+        }
+
         #endregion
 
     }

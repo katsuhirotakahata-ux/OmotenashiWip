@@ -30,6 +30,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             KjRikusim = dto.KjRikusim;
             KbNosyasyu = dto.KbNosyasyu;
             CdNogyotai = dto.CdNogyotai;
+            CdNogyotaid = dto.CdNogyotaid;
             NoNoseiri = dto.NoNoseiri;
             MjSyamei = dto.MjSyamei;
             KjColor = dto.KjColor;
@@ -62,6 +63,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
             KbExtecare = dto.KbExtecare;
             KbExtvip = dto.KbExtvip;
             MjSntagyme = dto.MjSntagyme;
+            CdDnorikusi = dto.CdDnorikusi;
+            KjDrikusim = dto.KjDrikusim;
+            KbDnosyasyu = dto.KbDnosyasyu;
+            CdDnogyotai = dto.CdDnogyotai;
+            CdDnogyotaid = dto.CdDnogyotaid;
+            NoDnoseiri = dto.NoDnoseiri;
         }
         #endregion
 
@@ -141,6 +148,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdNogyotai { get; set; }
 
         /// <summary>
+        /// 登録NO業態コード(表示用)
+        /// </summary>
+        public string CdNogyotaid { get; set; }
+
+        /// <summary>
         /// 登録NO整理番号
         /// </summary>
         public string NoNoseiri { get; set; }
@@ -191,22 +203,32 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjDaisyame { get; set; }
 
         /// <summary>
-        /// 代車登録NO陸支名称
+        /// 代車_陸支コード
+        /// </summary>
+        public string CdDnorikusi { get; set; }
+
+        /// <summary>
+        /// 代車_陸支名称
         /// </summary>
         public string KjDrikusim { get; set; }
 
         /// <summary>
-        /// 代車登録NO車種区分
+        /// 代車_車種区分
         /// </summary>
         public string KbDnosyasyu { get; set; }
 
         /// <summary>
-        /// 代車登録NO業態コード
+        /// 代車_業態コード
         /// </summary>
         public string CdDnogyotai { get; set; }
 
         /// <summary>
-        /// 代車登録NO整理番号
+        /// 代車_業態コード(表示用)
+        /// </summary>
+        public string CdDnogyotaid { get; set; }
+
+        /// <summary>
+        /// 代車_整理番号
         /// </summary>
         public string NoDnoseiri { get; set; }
 

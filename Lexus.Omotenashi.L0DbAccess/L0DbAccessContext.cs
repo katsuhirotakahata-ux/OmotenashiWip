@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class L0DbAccessContext : BaseDbAccessContext
+    public partial class L0DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
         private IAtscLoginRepository _AtscLogin;
@@ -60,6 +60,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGoyomeiMasterRepository _GoyomeiMaster;
         private ITransferOfMasterRepository _TransferOfMaster;
         private IVisitPurposeInfoRepository _VisitPurposeInfo;
+        private IMemoRepository _MemoRepository;
+        private IFacilityReservationRepository _FacilityReservation;
+        private IKeyTagLabelRepository _KeyTagLabel;
+        private IVehicleConditionRepository _VehicleCondition;
         #endregion
 
         #region コンストラクタ
@@ -266,7 +270,23 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _VisitPurposeInfo ?? (_VisitPurposeInfo = new VisitPurposeInfoRepository(this)); }
         }
+        public IMemoRepository MemoRepository
+        {
+            get { return _MemoRepository ?? (_MemoRepository = new MemoRepository(this)); }
+        }
+        public IFacilityReservationRepository FacilityReservation
+        {
+            get { return _FacilityReservation ?? (_FacilityReservation = new FacilityReservationRepository(this)); }
+        }
+        public IKeyTagLabelRepository KeyTagLabel
+        {
+            get { return _KeyTagLabel ?? (_KeyTagLabel = new KeyTagLabelRepository(this)); }
+        }
 
+        public IVehicleConditionRepository VehicleConditionRepository
+        {
+            get { return _VehicleCondition ?? (_VehicleCondition = new VehicleConditionRepository(this)); }
+        }
         #endregion
     }
 }

@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="rttId"></param>
         /// <param name="rtDate"></param>
         /// <returns></returns>
-        int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate);
+        int SetReturnTime(CommonParameter cp, decimal rttId, string date, string time);
 
         /// <summary>
         /// 
@@ -205,5 +205,34 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="noWash"></param>
         /// <returns></returns>
         int CancelWash(CommonParameter cp, decimal noWash);
+
+        #region 個室予約
+        /// <summary>
+        /// 個室予約取得(全件取得)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        List<PrivateRoomReservInfo> GetPrivateRoomReservAll(CommonParameter cp);
+
+        /// <summary>
+        /// 個室予約情報取得(1件)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="RttId"></param>
+        /// <param name="YoyakuCds"></param>
+        /// <returns></returns>
+        List<PrivateRoomReservInfo> GetPrivateRoomReserv(CommonParameter cp, string YoyakuCds);
+        #endregion
+
+        #region お客様検索
+        /// <summary>
+        /// 顧客検索
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="target">検索種別</param>
+        /// <param name="word">検索入力</param>
+        /// <returns>検索結果情報</returns>
+        SC9L30342Model GetSearchCstmrInfo(CommonParameter cp, string target, string word);
+        #endregion
     }
 }

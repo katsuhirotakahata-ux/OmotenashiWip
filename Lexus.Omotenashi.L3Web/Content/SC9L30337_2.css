@@ -19,6 +19,7 @@
 }
 
 /* フロアの割り当て具合でleftサイズを変更する */
+/*
 .L30337-floorLen1 {
     margin-left:1.6% !important;
 }
@@ -46,10 +47,12 @@
 .L30337-floorLen7 {
     margin-left:0.9% !important;
 }
+*/
 
 
 /* 全体 */
 .L30337-divChip {
+    display: flex;
     float:left;
     position: relative;
     height: 80px;
@@ -63,18 +66,20 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
-    margin-left:1.4%;
     margin-top:8px;
 }
+
+.L30337-divChip-search {
+    background: -prefix-linear-gradient(top right, #717171, #717171);
+    background: linear-gradient(to bottom left, #717171, #717171);
+}
+
 .L30337-divChip td {
     padding: 0px;
 }
 .L30337-divChipSub {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    bottom: 4px;
-    left: 4px;
+    flex: 0 0 auto;
+    /*margin: 4px;*/
 }
 .L30337-tblChip {
     height: 100%;
@@ -122,10 +127,12 @@
     height: 65px;
     width: 65px;
     overflow: hidden;
+    text-align: center;
+    background-color: black;
 }
 .L30337-imgUserIcon {
-    height: auto;
-    width: 65px;
+    height: 42px;
+    width: auto;
 }
 .L30337-imgCompanionIcon {
     height: auto;
@@ -181,6 +188,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-size: 100%;
 }
 
 /* 番号 */
@@ -259,6 +267,7 @@
     bottom: 0px;
     left: 0px;
     background-color: rgba(255, 0, 0, 0.43);
+    border-radius: 5px;
 }
 .L30337-divWarning > p {
     position: absolute;
@@ -331,4 +340,38 @@
 }
 .L30337-copy .L30337-imgCheck {
     visibility: hidden;
+}
+/* 付箋 */
+.L30337-chip-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    margin-left: 1.4%;
+}
+div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
+    flex-direction: column;
+    width: 210px;
+}
+.L30337-tag {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: white;
+    flex: 0 0 auto;
+    width: 220px;
+    height: 80px;
+    margin-top: 10px;
+    padding-left: 4px;
+    padding-right: 4px;
+    cursor: pointer;
+}
+div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
+    margin-top: 0;
+    margin-left: 2px;
+    width: 210px;
+}
+.L30337-tag p {
+    overflow: auto;
+    font-size: 17px;
+    height: 100%;
+    width: 100%;
 }

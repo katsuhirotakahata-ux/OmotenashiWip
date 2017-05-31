@@ -16,6 +16,7 @@ using System.IO;
 using System.Runtime.Serialization.Json;
 using System.Data;
 using System.Diagnostics;
+using Lexus.Omotenashi.L0Biz.Models.Visitor;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -44,6 +45,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 目的未設定の来店目的コード
         /// </summary>
         private const string PURPOSE_NOT_SET_MOKUTEKI_CD = "98";
+
+        /// <summary>
+        /// 来店通知作成時の通知ID
+        /// </summary>
+        private const decimal NOTIFY_TUTI_ID = 2330;
+
+        /// <summary>
+        /// 入出庫区分：出庫の場合の先頭文字
+        /// </summary>
+        private const string SYUKKO_PREFIX = "2";
+
+        /// <summary>
+        /// 代車来店フラグ
+        /// </summary>
+        private const string VISIT_BY_LOANER_CAR = "1";
+
+        /// <summary>
+        /// 代車ありフラグ
+        /// </summary>
+        private const string EXISTS_LOANER_CAR = "1";
+
         #endregion
 
         #region コンストラクタ
@@ -248,6 +270,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 //AF対応で来店リストViewから値を取得したいものを格納する用変数
                 string goyomei = string.Empty;          //ご用命
+                string mousi = string.Empty;            //申し送り
                 string knOkyakumei = string.Empty;      //お客様名カナ
                 string kjOkyakumei = string.Empty;      //お客様名漢字
                 string knSiyomei = string.Empty;        //使用者名カナ
@@ -266,6 +289,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     //情報更新
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
+                    mousi = registRow["MJ_MOUSI"].ToString();
+                    
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
                     kjOkyakumei = registRow["KJ_OKYAKUM"].ToString().Trim();        //お客様名漢字
@@ -337,6 +362,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         // 来店目的
                         StringBuilder sbMokuteki = new StringBuilder();
+                        // 来店目的コード
+                        StringBuilder sbMokutekiCd = new StringBuilder();
                         // 活動目的
                         StringBuilder sbKatudo = new StringBuilder();
                         // 予定時間
@@ -345,8 +372,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         StringBuilder sbHikyotei = new StringBuilder();
                         // メモ
                         StringBuilder sbMem = new StringBuilder();
-                        // 代車/試乗車
-                        StringBuilder sbDaisya = new StringBuilder();
 
                         // 来店目的等の複数を文字列結合　null又は空文字又は空白の場合は結合しない
                         foreach (TVWL101TDTO value in info.PlanInfoList)
@@ -356,6 +381,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 sbMokuteki.Append(value.KjTutimoku);
                                 sbMokuteki.Append("/");
+                            }
+
+                            // 来店目的コード
+                            if (!string.IsNullOrEmpty(value.CdMokuteki) || !string.IsNullOrWhiteSpace(value.CdMokuteki))
+                            {
+                                sbMokutekiCd.Append(value.CdMokuteki);
+                                sbMokutekiCd.Append("/");
                             }
 
                             // 活動目的
@@ -388,13 +420,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 sbMem.Append(value.MjMem);
                                 sbMem.Append(",");
                             }
-
-                            // 代車/試乗車
-                            if (!string.IsNullOrEmpty(value.MjDaisyame) || !string.IsNullOrWhiteSpace(value.MjDaisyame))
-                            {
-                                sbDaisya.Append(value.MjDaisyame);
-                                sbDaisya.Append(",");
-                            }
                         }
 
                         // 結合文字列の最後尾の"/"や","を削除
@@ -403,6 +428,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 来店目的
                             sbMokuteki.Remove(sbMokuteki.Length - 1, 1);
+                        } 
+                        // 文字列の長さが0ではない場合
+                        if (sbMokutekiCd.Length != 0)
+                        {
+                            // 来店目的
+                            sbMokutekiCd.Remove(sbMokutekiCd.Length - 1, 1);
                         }
 
                         // 文字列の長さが0ではない場合
@@ -433,15 +464,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             sbMem.Remove(sbMem.Length - 1, 1);
                         }
 
-                        // 文字列の長さが0ではない場合
-                        if (sbDaisya.Length != 0)
-                        {
-                            // 代車/試乗車
-                            sbDaisya.Remove(sbDaisya.Length - 1, 1);
-                        }
+                        // 代車情報がある予約情報
+                        TVWL101TDTO loanerReservation =
+                            info.PlanInfoList.Where(plan => !string.IsNullOrWhiteSpace(plan.NoDnoseiri)) // 代車ありで絞り込み
+                                             .OrderBy(plan => plan.CdYoyaku) // 予約IDの若い順
+                                             .FirstOrDefault();
 
                         //来店目的
                         Parameter["MOKUTEKI"] = sbMokuteki.ToString();
+                        //来店目的コード
+                        Parameter["MOKUTEKICODE"] = sbMokutekiCd.ToString();
                         //活動目的
                         Parameter["KATUDO"] = sbKatudo.ToString();
                         //予定時間
@@ -452,12 +484,41 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //Parameter["KANRYO"] = string.Empty;
                         //引渡時間
                         Parameter["HIKYOTEI"] = sbHikyotei.ToString();
-                        //メモ 
-                        Parameter["MEM"] = sbMem.ToString();
+                        //メモ（申し送り）
+                        Parameter["MOUSIOKURI"] = mousi;
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
-                        //代車/試乗車
-                        Parameter["DAISYA"] = sbDaisya.ToString();
+
+                        if (loanerReservation == null)
+                        {
+                            // 代車来店フラグ
+                            Parameter["FGDAIRAITEN"] = string.Empty;
+                            // 代車ありフラグ
+                            Parameter["FGDAIARI"] = string.Empty;
+                            // (代車)車種
+                            Parameter["DAISYASYU"] = string.Empty;
+                            // (代車)車番   
+                            Parameter["DAISYABAN"] = string.Empty;
+                        }
+                        else
+                        {
+                            // 代車来店フラグ(代車来店の場合true)
+                            bool isVisitByLoanerCar = loanerReservation.CdNyusyukko.StartsWith(SYUKKO_PREFIX);
+
+                            // 代車来店フラグ
+                            Parameter["FGDAIRAITEN"] = isVisitByLoanerCar
+                                                            ? VISIT_BY_LOANER_CAR
+                                                            : string.Empty;
+                            // 代車ありフラグ
+                            Parameter["FGDAIARI"] = isVisitByLoanerCar
+                                                        ? string.Empty
+                                                        : EXISTS_LOANER_CAR;
+                            // (代車)車種
+                            Parameter["DAISYASYU"] = loanerReservation.MjDaisyame;
+                            // (代車)車番   
+                            Parameter["DAISYABAN"] = loanerReservation.NoDnoseiri;
+                            Parameter["DAISYABAN"] = Parameter["DAISYABAN"].PadLeft(4, '0');
+                        }
                     }
                     
                     //3-1.	iPhone（AS用)へ来店通知する
@@ -608,6 +669,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Trace(" 来店通知eMailを送信 正常終了");
+
+            Log.Trace(" CustomerInfoBoardに更新Push通知を送信 開始");
+            SendPushToStoreManagement(notifyEntity.CdKaisya
+                                    , notifyEntity.CdTenpo
+                                    , NOTIFY_TUTI_ID
+                                    , notifyEntity.CdRtt
+                                    , notifyEntity.CdCstmr
+                                    , notifyEntity.CdVcl);
+
+            //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+            // 当API がWatchへの通知：4260を送信
+            ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(
+                notifyEntity.CdKaisya,
+                notifyEntity.CdTenpo,
+                notifyEntity.CdRtt,
+                false);
+            Log.Trace(" CustomerInfoBoardに更新Push通知を送信 終了");
 
             return retResultCode;
         }
@@ -1176,6 +1254,42 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
         {
             this.ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
+        }
+
+        /// <summary>
+        /// お客様行先管理への通知処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vehicleId">車両ID</param>
+        private void SendPushToStoreManagement(string kaisyaCd, string tenpoCd, decimal tutiId, decimal raitenTutiId, decimal cstmrCd, decimal vehicleId)
+        {
+            string logParam = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], tutiId=[{2}], raitenTutiId=[{3}]", kaisyaCd, tenpoCd, tutiId, raitenTutiId);
+            Log.Info("NotifyVisitService.SendPushToStoreManagement " + logParam);
+
+            // 来店通知時のステータス初期化処理
+            SetInitStatusResult result = ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, raitenTutiId, cstmrCd, vehicleId); 
+
+            // パラメータ作成
+            Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // 会社コード
+            param.Add("kaisyaCd", kaisyaCd);
+
+            // 店舗コード
+            param.Add("tenpoCd", tenpoCd);
+
+            // 来店通知ID
+            param.Add("rttCd", raitenTutiId.ToString());
+
+            // 店内フロアコード
+            param.Add("tFloorCd", result.resultInitData.FloorCd);
+
+            // Push通知
+            SendPush(kaisyaCd, tenpoCd, tutiId.ToString(), param);
         }
 
         /// <summary>

@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         }
 
         /// <summary>
-        /// DateTime型を画面表示用に「mm:dd」形式に変換します。
+        /// DateTime型を画面表示用に「mm/dd」形式に変換します。
         /// </summary>
         /// <param name="target">変換対象のDateTime</param>
         /// <returns>返還後のDateTime</returns>
@@ -148,7 +148,15 @@ namespace Lexus.Omotenashi.L2Biz.Models
             return name[0];
         }
 
-
+        /// <summary>
+        /// ご用命事項を画面表示用に加工する。
+        /// </summary>
+        /// <param name="tanscmei">変換対象のスタッフ</param>
+        /// <returns>表示用のスタッフ名</returns>
+        public string GetGoyoumei(string goyoumei)
+        {
+            return string.IsNullOrWhiteSpace(goyoumei) ? string.Empty : goyoumei.Replace(',', '/');
+        }
         #endregion
 
     }

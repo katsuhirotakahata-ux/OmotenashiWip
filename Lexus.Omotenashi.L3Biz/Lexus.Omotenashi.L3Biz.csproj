@@ -49,6 +49,7 @@
     <Compile Include="Common\ReturnCode.cs" />
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\VDO.cs" />
+    <Compile Include="Interface\Api\IScStaffService.cs" />
     <Compile Include="Interface\Batch\ISMBCarWashReservationService.cs" />
     <Compile Include="Interface\Batch\IVehicleWorkStatusSerive.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
@@ -60,6 +61,7 @@
     <Compile Include="Interface\Views\ISC9L30333Service.cs" />
     <Compile Include="Interface\Views\ISC9L30334Service.cs" />
     <Compile Include="Interface\Views\ISC9L30341Service.cs" />
+    <Compile Include="Interface\Views\ISC9L30342Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
     <Compile Include="Interface\Views\ISC9L30302Service.cs" />
     <Compile Include="Interface\Views\ISC9L30303Service.cs" />
@@ -76,7 +78,9 @@
     <Compile Include="Interface\WebService\IIC9L30804Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
+    <Compile Include="Models\Api\ScStaffModel.cs" />
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
+    <Compile Include="Models\SC9L30342Model.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\IC9L30505RequestXmlData.cs" />
     <Compile Include="Models\IC9L30505ResponseXmlData.cs" />
@@ -119,6 +123,7 @@
     <Compile Include="Models\SC9L30341Model.cs" />
     <Compile Include="Models\IC9L30807ResponseXmlData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\Api\ScStaffService.cs" />
     <Compile Include="Service\Batch\SMBCarWashReservationService.cs" />
     <Compile Include="Service\Batch\VehicleWorkStatusSerive.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
@@ -130,6 +135,7 @@
     <Compile Include="Service\Views\SC9L30334Service.cs" />
     <Compile Include="Service\Views\SC9L30336Service.cs" />
     <Compile Include="Service\Views\SC9L30341Service.cs" />
+    <Compile Include="Service\Views\SC9L30342Service.cs" />
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />

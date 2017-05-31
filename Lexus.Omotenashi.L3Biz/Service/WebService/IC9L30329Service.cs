@@ -226,6 +226,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                        customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
                                     ? "1"
                                     : "0",
+                    Mousiokuri = customerInfo.Mousi != null ? customerInfo.Mousi : "",
                 };
 
                 // DrinkInfo値の設定
@@ -271,14 +272,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     }
                 }
 
-                if (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION)  // 受付時来店目的が[商談]の場合
+                // BussinessInfo値の設定
+                createRespDetail.CustomerInfo.BusinessInfo = new IC9L30329ResponseXmlData.BusinessInfo()
                 {
-                    // BussinessInfo値の設定
-                    createRespDetail.CustomerInfo.BusinessInfo = new IC9L30329ResponseXmlData.BusinessInfo()
-                    {
-                        Memo = customerInfo.MjGoyomei
-                    };
-                }
+                    Memo = customerInfo.MjGoyomei
+                };
             }
 
             //Header,Detailにセットした値をResponseに反映

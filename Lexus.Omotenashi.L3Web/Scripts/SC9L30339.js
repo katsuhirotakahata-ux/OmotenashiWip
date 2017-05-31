@@ -82,6 +82,49 @@ var SC9L30339;
 
         },
 
+        /**
+         * ダイアログ初期表示（指定無し許容）
+         * @param {String}   aTitle         - タイトル
+         * @param {string}   aDate          - 指定日付
+         * @param {string}   aTime          - 指定時間
+         * @param {String}   aLeftBtnWord   - 左ボタン文言
+         * @param {String}   aRightBtnWord  - 右ボタン文言
+         * @param {Function} aLeftCallBack  - 左ボタンコールバック関数
+         * @param {Function} aRightCallBack - 右ボタンコールバック関数
+         * @param {String}   aId            - ドラムロールID
+         * @param {Number}   aInterval      - 分の表示間隔
+         * @param {Number}   aDateRange     - 日付範囲（0:今日以降1年間、1:初期日時を中心に1年間）
+         * @param {Number}   aReadOnly      - 読取専用フラグ
+         */
+        openUnSelectTimeDialog: function (aTitle, aDate, aTime, aLeftBtnWord, aRightBtnWord,
+                                          aLeftCallBack, aRightCallBack, aId, aInterval, aDataRange, aReadOnly) {
+
+            //引数確認
+            var title = (aTitle) ? aTitle : "";                                         //タイトル
+
+
+            var leftBtnWord = (aLeftBtnWord) ? aLeftBtnWord : "";                       //左ボタン文言
+            var rightBtnWord = (aRightBtnWord) ? aRightBtnWord : "";                    //右ボタン文言
+            var leftCallBack = (aLeftCallBack || typeof aLeftCallBack != "function")    //左ボタンコールバック関数
+                                ? aLeftCallBack : function () { return; };
+            var rightCallBack = (aRightCallBack || typeof aRightCallBack != "function")
+                                ? aRightCallBack : function () { return; };             //右ボタンコールバック関数
+            var id = (aId) ? aId : "drumroll";                                          //ドラムロールID
+            var interval = (aInterval) ? aInterval : 15                                 //分の表示間隔
+            var dataRange = (aDataRange) ? aDataRange : 0                               //日付範囲
+            var readOnly = (aReadOnly) ? aReadOnly : 0                                  //読み取り専用フラグ
+
+            var targetDt = SC9L30339.convertDispDate(aDate, aTime, interval);           // 表示時間
+
+            //ダイアログに表示する要素を作成
+            SC9L30339.createDialogElm(id);
+
+            //ダイアログ表示
+            var dlg = SC9L30339.dispDialog(title, leftBtnWord, rightBtnWord, leftCallBack, rightCallBack);
+
+            // ドラムロール内容生成
+            initDatetimeDrumrollWithUnspecified(id, targetDt, interval, dataRange, readOnly);
+        },
 
         /**
          * ダイアログに表示する要素を作成.
@@ -163,7 +206,7 @@ var SC9L30339;
             //分の表示間隔で割り切れるときは現在時刻を返す
             return (aDateTime.getMinutes() % aInterval === 0)
                         ? aDateTime
-                        : aDateTime.setMinutes(aDateTime.getMinutes() + aInterval);
+                        : new Date(aDateTime.setMinutes(aDateTime.getMinutes() + aInterval));
          },
 
 
@@ -181,14 +224,98 @@ var SC9L30339;
             };
         },
 
-
         /**
          * ドラムで設定した値を取得する
          * @return {DateTime}   選択日時
          */
         getDateTimeValue: function () {
             return new Date($(".ans input[type='hidden']").val());
-        }
+        },
+
+        /**
+         * ドラムで設定した値を取得する(指定無し許容)
+         * @return {object}   選択日時
+         */
+        getUnSelectDateTimeValue: function () {
+
+            var dtUModori = $(".ans input[type='hidden']").val();
+
+            var formattedDate = dtUModori.split(' ')[0]
+            var formattedTime = dtUModori.split(' ')[1]
+
+            var obj = {
+                /**
+                 * 来店通知ID
+                 */
+                dt: formattedDate,
+                /**
+                  * 来店通知ID
+                  */
+                tm: formattedTime,
+            }
+
+            return obj;
+        },
+
+        /**
+         * 日付フォーマット処理
+         * @param {Date} date - 対象
+         * @param {string} format - フォーマット
+         */
+        convertDate: function (date, time) {
+            var year
+            var month
+            var day
+
+            if (!L3Common.isNullOrEmpty(date) && (date != '')) {
+                year = date.toString().substr(0, 4)
+                month = date.toString().substr(4, 2)
+                day = date.toString().substr(6, 2)
+            }
+            else {
+                var d = new Date()
+                year = d.getFullYear()
+                month = d.getMonth() + 1
+                day = d.getDate()
+            }
+
+            var hour;
+            var minutes;
+
+            if (!L3Common.isNullOrEmpty(time) && (time != "")) {
+                hour = time.toString().substr(0, 2);
+                minutes = time.toString().substr(2, 2);
+            }
+            else {
+                hour = "--";
+                minutes = "--";
+            }
+
+            //return new Date(year + "/" + month + "/" + day + " " + hour + ":" + minutes);
+            return (year + "/" + month + "/" + day + " " + hour + ":" + minutes);
+        },
+
+        /**
+         * 日付フォーマット処理
+         * @param {Date} date - 対象
+         * @param {string} format - フォーマット
+         */
+        convertDispDate: function (aDate, time, interval) {
+
+            var result
+            var date
+            if (!L3Common.isNullOrEmpty(time) && (time != "")) {
+
+                date = new Date(SC9L30339.convertDate(aDate, time));
+            }
+            else
+            {
+                date = new Date()
+            }
+            date = SC9L30339.increaseNearTime(date, interval);
+
+            return date;
+        },
 
     }
     

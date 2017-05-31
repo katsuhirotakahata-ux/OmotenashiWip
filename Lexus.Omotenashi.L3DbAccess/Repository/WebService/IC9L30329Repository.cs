@@ -66,9 +66,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("SELECT");
                 // ----------------  CustomerInfo ----------------
                 sql.AppendLine("    L310T.CD_CSTMR,");                      // 顧客ID
-                sql.AppendLine("    L240V.KN_SIYOSEI,");                    // 顧客表示名称（姓ｶﾅ）
-                sql.AppendLine("    L240V.KN_SIYOMEI,");                    // 顧客表示名称（名ｶﾅ）
-                sql.AppendLine("    L240V.KJ_SIYOM,");                      // 顧客表示名称（漢字）
+                sql.AppendLine("    L240V.KN_OKYAKUSE,");                   // 顧客表示名称（姓ｶﾅ）
+                sql.AppendLine("    L240V.KN_OKYAKUME,");                   // 顧客表示名称（名ｶﾅ）
+                sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
                 sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
@@ -78,6 +78,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
                 sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    L240V.MJ_RYUUI,");                      // 留意事項
+                sql.AppendLine("    L240V.MJ_MOUSI,");                      // 申し送り事項
                 sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
                 sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
                 sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人
@@ -95,7 +96,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");    
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
+                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
@@ -129,6 +130,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
                 sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("LEFT JOIN TVWL313T L313T -- 車両作業実績テーブル");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L313T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_RTT      = L313T.CD_RTT");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
@@ -179,9 +184,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("SELECT");
                 // ----------------  CustomerInfo ----------------
                 sql.AppendLine("    L310T.CD_CSTMR,");                      // 顧客ID
-                sql.AppendLine("    L240V.KN_SIYOSEI,");                    // 顧客表示名称（姓ｶﾅ）
-                sql.AppendLine("    L240V.KN_SIYOMEI,");                    // 顧客表示名称（名ｶﾅ）
-                sql.AppendLine("    L240V.KJ_SIYOM,");                      // 顧客表示名称（漢字）
+                sql.AppendLine("    L240V.KN_OKYAKUSE,");                   // 顧客表示名称（姓ｶﾅ）
+                sql.AppendLine("    L240V.KN_OKYAKUME,");                   // 顧客表示名称（名ｶﾅ）
+                sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
                 sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
@@ -191,6 +196,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
                 sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    L240V.MJ_RYUUI,");                      // 留意事項
+                sql.AppendLine("    L240V.MJ_MOUSI,");                      // 申し送り事項
                 sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
                 sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
                 sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人
@@ -208,7 +214,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
+                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
@@ -239,6 +245,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
                 sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("LEFT JOIN TVWL313T L313T -- 車両作業実績テーブル");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L313T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_RTT      = L313T.CD_RTT");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");

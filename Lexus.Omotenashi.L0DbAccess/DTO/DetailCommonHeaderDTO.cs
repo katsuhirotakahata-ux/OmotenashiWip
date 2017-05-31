@@ -180,5 +180,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("MJ_KYAKUZOKUSEI")]
         public string MjKyakuzokusei { get; set; }
 
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// データ作成アプリＩＤ
+        /// </summary>
+        [Column("CD_SKSIKINO")]
+        public string CdSksikino { get; set; }
     }
 }

@@ -107,6 +107,11 @@ namespace Lexus.Omotenashi.L0Biz.Util
             public static readonly string Check = "値チェックエラー";
 
             /// <summary>
+            /// モジュール固有エラー
+            /// </summary>
+            public static readonly string Module = "モジュール固有エラー";
+
+            /// <summary>
             /// データ存在エラー
             /// </summary>
             public static readonly string Existence = "データ存在エラー";

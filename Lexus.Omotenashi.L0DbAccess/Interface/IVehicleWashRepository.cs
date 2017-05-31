@@ -55,6 +55,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noWash"></param>
         /// <returns></returns>
         TVWL315T_DTO GetVehicleWashPlan(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash);
+
+        /// <summary>
+        /// 予約IDまたは来店通知に紐づく洗車計画を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        List<TVWL315T_DTO> GetVehicleWashPlanRttOrYoyaku(string kaisyaCd, string tenpoCd, decimal? rttId, decimal? cdYoyaku);
         #endregion
 
         #region 洗車予定変更
@@ -68,6 +78,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noWash"></param>
         /// <returns></returns>
         int UpdateReservWorkComp(string kaisyaCd, string tenpoCd, string washPlan, int washNo, DateTime workComp, string SCSupport, string ddWashPlan, int noWash);
+
+        /// <summary>
+        /// 特急設定処理
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        int UpdateReservExpress(string kaisyaCd, string tenpoCd, string washPlan, int washNo);
         #endregion
 
         #region 洗車実績取得
@@ -175,15 +195,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 洗車拭上実績を登録する
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <param name="rttId">来店通知ID</param>
-        /// <param name="cdStatus">ステータスコード</param>
-        /// <param name="cdSyain">社員コード</param>
-        /// <param name="statusFlg">ステータスフラグ</param>
-        /// <returns></returns>
-        int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain, string statusFlg);
+        int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
+        int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
+        int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
 
         /// <summary>
         /// 車両ステータスを登録する
@@ -320,5 +334,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         TVWL306TDTO GetVehicleStatus(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId);
+
+        /// <summary>
+        /// 来店通知IDから来店者の情報を取得する
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        VisitorInfoDTO GetVisitorInfo(decimal rttId);
     }
 }

@@ -18,25 +18,36 @@ $(function(){
     });
 
     $('#popupReload').on('click', function (e) {
-        SC9L20117.ShowLoading();
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: "../SC9L20117/Reload",
-            data: {
-            },
-            success: function (data) {
-                $("#Detail").html(data);
-                if ($(".resultTblDetail tr").length!=0) {
-                    $("#popupWaitInfoPrint").show();
-                    $("#popupWaitInfoPrint").prev().show();
-                } else {
-                    $("#popupWaitInfoPrint").hide();
-                    $("#popupWaitInfoPrint").prev().hide();
+
+        var hideLoading = function () {
+            SC9L20117.CloseLoading();
+        };
+
+        var action = function () {
+            SC9L20117.ShowLoading();
+            L2Common.tryAjax({
+                type: "POST",
+                cache: false,
+                url: "../SC9L20117/Reload",
+                data: {
+                },
+                success: function (data) {
+                    $("#Detail").html(data);
+                    if ($(".resultTblDetail tr").length!=0) {
+                        $("#popupWaitInfoPrint").show();
+                        $("#popupWaitInfoPrint").prev().show();
+                    } else {
+                        $("#popupWaitInfoPrint").hide();
+                        $("#popupWaitInfoPrint").prev().hide();
+                    }
                 }
-                SC9L20117.CloseLoading();
-            }
-        });
+            },
+            hideLoading);
+        };
+
+        var error = hideLoading;
+
+        L2Common.tryAction.call(this, action, error);
     });
 });
 SC9L20117 = {}

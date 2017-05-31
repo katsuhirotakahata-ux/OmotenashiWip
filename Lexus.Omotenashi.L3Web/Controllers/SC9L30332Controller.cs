@@ -7,11 +7,14 @@ using Lexus.Omotenashi.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -49,7 +52,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #region ローカルクラス
         #endregion
-
+        
         /// <summary>
         /// 初期描画
         /// </summary>
@@ -71,9 +74,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // 設定値を保持
             ViewBag.Setting0005 = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
-
-            // タブ情報設定
-            ViewBag.SC9L30336Model = Model.Tab;
 
             Log.Trace(cp.TraceEnd());
             return View(this.Model);
@@ -205,6 +205,57 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 来店毎のお客様情報を取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetRttCstmrInfoFloor(decimal rttId)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            List<PartialFloor> ret = new List<PartialFloor>();
+
+            try
+            {
+                List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
+
+                // フロアのリストを取得する
+                for (int i = 0; i < cstmr.Count; i++)
+                {
+
+                    if ((ret.Where(o => o.cdTFloor == cstmr[i].FloorCode).ToList().Count) > 0)
+                        continue;
+
+                    // フロア追加
+                    ret.Add(new PartialFloor()
+                    {
+                        cdTFloor = cstmr[i].FloorCode
+                    });
+
+                }
+
+                // フロアに顧客情報を紐づける
+                for (int i = 0; i < ret.Count; i++)
+                {
+                    List<SC9L30337Model> targetCstmr = cstmr.Where(o => o.FloorCode == ret[i].cdTFloor).ToList();
+                    for (int j = 0; j < targetCstmr.Count; j++)
+                    {
+                        ret[i].chip.Add(targetCstmr[j]);
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return PartialView("TFloor", new PartialFloorList() { tFloor = ret });
+        }
+
+        /// <summary>
         /// チップ毎のお客様情報を取得
         /// </summary>
         [HttpPost]
@@ -270,14 +321,55 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #endregion
 
+        #region お客様検索リスト取得
+        /// <summary>
+        /// お客様検索リスト取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetSearchCstmrInfo(string mode, string keyWord)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            SC9L30342Model searchModel = new SC9L30342Model();
+            try
+            {
+                switch (mode)
+                {
+                    case "1":       // 顧客検索
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
+                        break;
+                    case "2":       // 車名検索
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, keyWord);
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(-1);
+            }
+
+            // 検索結果によっては戻り値を変える
+            switch (searchModel.searchCustomers.Count) 
+            {
+                case 0:
+                    return Json(0);
+                case 1:
+                    return Json(searchModel.searchCustomers[0]);
+                default:
+                    return PartialView("_SC9L30342", searchModel);
+            }
+        }
+        #endregion
+
         #region お客様移動処理
         /// <summary>
         /// フロア移動
         /// </summary>
         [HttpPost]
-        public ActionResult SetMoveVisitor(string rttid, string chipNo,
-                                           string orgTFloor, string orgTArea, string dstTFloor, string dstTArea,
-                                           string flgTaiten, string outTime)
+        public ActionResult SetMoveVisitor(SC9L30332MoveVisitor data)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -289,31 +381,54 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             decimal rtt = 0;
             decimal chipno = 0;
+            WashWaitInfo washInfo = new WashWaitInfo();
+            washInfo.Result = (int)VehicleWashService.RetakeErr.Err;
+
+            // メインチップの外出
+            bool MainOut = (data.flgGaisyutu == VISITOR_MOVE_OUT && data.chipType == L3Constant.DB.KB_RCHIP.PARENT);
 
             try
             {
 
-                rtt = decimal.Parse(rttid);
-                chipno = decimal.Parse(chipNo);
+                rtt = decimal.Parse(data.rttid);
+                chipno = decimal.Parse(data.chipNo);
 
                 this.Context.Start();
 
-                // 戻り時間入力
-                DateTime cnvOutTime;
-                if (flgTaiten == VISITOR_MOVE_OUT && DateTime.TryParse(outTime, out cnvOutTime))
+                // 外出時
+                if (data.flgGaisyutu == VISITOR_MOVE_OUT)
                 {
+                    // メインチップの外出
+                    if (MainOut)
+                    {
+                        ret = this.Context.scStaff.SetScOutaiCancel(cp, rtt);
+                    }
+
                     // 戻り時間入力
-                    SetOutReturnTime(l0context, rtt, cnvOutTime);
+                    SetOutReturnTime(l0context, rtt, data.dtOutTime.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(data.tmOutTime, ":|-", ""));
+
+                    if (MainOut)
+                    {
+                        DateTime cnvOutTime;
+                        var isValidDate = DateTime.TryParse(String.Format("{0} {1}", data.dtOutTime, data.tmOutTime), out cnvOutTime);
+
+                        if (isValidDate)
+                        {
+                            // 外出時洗車枠取り直し
+                            washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                            ret = washInfo.Result;
+                        }
+                    }
                 }
 
                 // お客様移動登録
                 var va = new VisitorAreaInfo();
-                va.RttCd = decimal.Parse(rttid);
-                va.ChipNo = Int32.Parse(chipNo);
-                va.TAreaCd = dstTArea;
+                va.RttCd = decimal.Parse(data.rttid);
+                va.ChipNo = Int32.Parse(data.chipNo);
+                va.TAreaCd = data.dstTArea;
                 va.TSijiFlag = false;
-                ret = Context.SC9L30332.MoveVisitor(this.cp, va, orgTArea);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", orgTArea, dstTArea)));
+                ret = Context.SC9L30332.MoveVisitor(this.cp, va, data.orgTArea);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", data.orgTArea, data.dstTArea)));
 
                 this.Context.Success();
 
@@ -327,10 +442,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
-                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, orgTFloor, dstTArea, dstTFloor, dstTArea, "");
+                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, data.orgTFloor, data.dstTArea, data.dstTFloor, data.dstTArea, "");
+
+                if (MainOut) 
+                {
+                    // SC在店設定変更通知
+                    Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+
+                    // 洗車ボード：3300
+                    // パラメータ作成
+                    if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
+                    {
+                        Dictionary<string, string> param = new Dictionary<string, string>();
+                        param.Add("TUTI", data.rttid);
+                        l0context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
+                    }
+                }
 
                 // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(data.rttid), decimal.Parse(data.chipNo), data.dstTArea, "");
             }
 
             Log.Trace(cp.TraceEnd());
@@ -343,13 +473,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rtt"></param>
         /// <param name="outTime"></param>
         /// <returns></returns>
-        private void SetOutReturnTime(L0ServiceContext l0context, decimal rtt, DateTime outTime)
+        private void SetOutReturnTime(L0ServiceContext l0context, decimal rtt, string date, string time)
         {
             // 戻り時間を登録する
-            string date = outTime.ToString("yyyyMMdd");
-            string time = outTime.ToString("HHmm");
+            date = (date != null ? date.Replace("/","").Trim() : null);
+            time = (time != null ? time.Replace(":", "").Trim() : null);
+            if (time != null && time.Equals("---")) 
+                time = null;
+
             string ret = l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rtt, "2", date, time);
-            //string ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rtt, date, time, null, null);
             if (int.Parse(ret) != ReturnCode.SUCCESS)
             {
                 throw new ApplicationException(string.Format("Set OutReturnTime Update, rtt:{0}, day:{1}, time:{2}", rtt, date, time));
@@ -380,16 +512,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
             outsideInfo.ExistKbn = "1";
 
+            // SC紐づけ解除フラグ
+            bool ScClear = (chipkb == L3Constant.DB.KB_RCHIP.PARENT);
+
             try
             {
                 this.Context.Start();
 
                 // 退店処理
                 ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
-                
-                // 退店キャンセル登録
+
+                // メインチップの退店
                 if (chipkb == "1") 
                 {
+                    // SC紐づけ解除
+                    ret = this.Context.scStaff.SetScOutaiCancel(cp, outsideInfo.RttCd);
+
                     Log.Trace(cp.TraceProgress("Leave"));
                     l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
                 }
@@ -410,6 +548,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 退店通知
                 l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, outsideInfo.RttCd, outsideInfo.ChipNo, outsideInfo.CstmrCd, outsideInfo.ExistKbn);
+
+                // SC在店設定変更通知
+                if (ScClear) 
+                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
 
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(this.cp.cdKaisya, this.cp.cdTenpo, outsideInfo.RttCd);
@@ -619,7 +761,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            List<STAFF> list = new List<STAFF>();
+            List<ScStaffModel> staffList = new List<ScStaffModel>();
+            List<StaffActionModel> actionList = new List<StaffActionModel>();
+            OutTimeScheduleModel outTimeList = new OutTimeScheduleModel();
 
             try
             {
@@ -627,8 +771,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
 
                 // スタッフ情報取得
-                list = Context.SC9L30332.GetStaffData(cp);
+                staffList = Context.scStaff.GetStaffData(cp);
 
+                // スタッフステータス一覧取得
+                actionList = Context.scStaff.GetStaffAction(cp);
+
+                // 外出時戻り時間リスト取得
+                outTimeList = Context.scStaff.GetOutTimeList(cp);
             }
             catch (Exception ex)
             {
@@ -636,7 +785,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return PartialView("ScStaffChip", new StaffList() { staff = list });
+            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList, outTimeList = outTimeList });
 
         }
 
@@ -647,14 +796,56 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="scId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetStaffBind(string rttId, string scId)
+        public ActionResult SetStaffBind(string rttId, List<string> scId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            int ret = 0;
+
             // SC紐づけ
-            int ret = SetScBind(rttId, scId, true);
+            List<SetScInfo> scOutai = new List<SetScInfo>();
+
+            // SCリスト作成
+            for (int i = 0; i < scId.Count; i++) 
+            {
+                // SC情報追加
+                scOutai.Add(new SetScInfo(scId[i]));
+            }
+
+            // SC紐づけ処理
+            decimal dRttId = 0;
+            if (Util.IsNullOrEmpty(rttId) == false && decimal.TryParse(rttId, out dRttId))
+            {
+                try
+                {
+                    this.Context.Start();
+
+                    ret = this.Context.scStaff.SetScOutai(cp, dRttId, scOutai);
+
+                    this.Context.Success();
+
+                    // 通知送信
+                    if (ret == ReturnCode.SUCCESS)
+                    {
+                        // コンテキスト再生成
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                        // SC紐づけ通知
+                        l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, dRttId, true);
+
+                        // SC在店設定変更通知
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    this.Context.Abort();
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                }
+            }
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);
@@ -667,62 +858,87 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="scId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetStaffUnbind(string rttId, string scId)
+        public ActionResult SetStaffUnbind(string rttId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            // SC紐づけ
-            int ret = SetScBind(rttId, scId, false);
+            // SC紐づけ解除
+            int ret = 0;
+            decimal aRttId = 0;
+            if (Util.IsNullOrEmpty(rttId) == false && decimal.TryParse(rttId, out aRttId))
+            {
+                try
+                {
+                    this.Context.Start();
+
+                    // SC紐づけ解除
+                    ret = this.Context.scStaff.SetScOutaiCancel(cp, aRttId);
+
+                    this.Context.Success();
+
+                    // 通知送信
+                    if (ret == ReturnCode.SUCCESS)
+                    {
+                        // コンテキスト再生成
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                        // SC紐づけ通知
+                        l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, aRttId, false);
+
+                        // SC在店設定変更通知
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    }
+
+
+                }
+                catch (Exception ex)
+                {
+                    this.Context.Abort();
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                }
+            }
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);
         }
 
         /// <summary>
-        /// SC紐づけ処理
+        /// スタッフステータス更新
         /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="scId"></param>
-        /// <param name="Set"></param>
         /// <returns></returns>
-        private int SetScBind(string rttId, string scId, bool SetSc)
+        [HttpPost]
+        public ActionResult SetScStatus(string SyainCd, string ActionKb, string ScModoriKb = null, string RetTIme = null)
         {
-            int ret = -ReturnCode.ERR_MODULE;
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            int ret = 0;
             try
             {
-                // 設定値を取得する
-                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
-
                 this.Context.Start();
 
-                var rttCd = Decimal.Parse(rttId);
-                ret = Context.SC9L30332.SetStaffBindInfo(cp, rttCd, scId, SetSc);
+                ret = this.Context.scStaff.SetScStatus(cp, SyainCd, ActionKb, ScModoriKb, RetTIme);
 
                 this.Context.Success();
 
-                // 通知送信
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // コンテキスト再生成
                     L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
 
-                    // SC紐づけ通知
-                    l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, rttCd, SetSc);
-
                     // SC在店設定変更通知
                     l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                 }
-
             }
             catch (Exception ex)
             {
                 this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
-
-            return ret;
+            return Json(ret);
         }
         #endregion
 

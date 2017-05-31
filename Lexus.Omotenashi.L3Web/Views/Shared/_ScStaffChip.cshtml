@@ -1,0 +1,107 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30332.StaffList
+
+@{
+    string syainGroup = "";
+    for (int i = 0; i < Model.staff.Count; i ++ )
+    {
+        // 初期値セット
+        if (i == 0) {
+            syainGroup = Model.staff[i].SyainGroupId;
+        }
+        
+        string backColor = "divScChip-blue";
+        string actName = Model.staff[i].MjAction != null ? Model.staff[i].MjAction : "出勤";
+        if (Model.staff[i].kbColor != null) {
+            // 0:灰、1:青、2:黄、3:緑、4:紫
+            switch (Model.staff[i].kbColor)
+            {
+                case "0 ":
+                    backColor = "divScChip-gray";
+                    break;
+                case "1 ":
+                    backColor = "divScChip-blue";
+                    break;
+                case "2 ":
+                    backColor = "divScChip-yellow";
+                    break;
+                case "3 ":
+                    backColor = "divScChip-green";
+                    break;
+                case "4 ":
+                    backColor = "divScChip-purple";
+                    break;
+            }
+        }
+
+        if (syainGroup != Model.staff[i].SyainGroupId)
+        {
+            <div class="ScGroupBorder"></div>
+            syainGroup = Model.staff[i].SyainGroupId;
+        }
+        
+        <div id="staff_@Model.staff[i].CdSyain" data-sc-code="@Model.staff[i].CdSyain" data-sc-name="@Model.staff[i].KjSyainMeiYaku" class="ScStaffChip">
+            <div class="divScChip @backColor">
+                <!-- SC名称 -->
+                <div class="divScName">
+                    <p>@Model.staff[i].KjSyainMeiYaku</p>
+                </div>
+                <!-- SCステータス -->
+                <div class="divScStatus">
+                    <select id="ScStatusList-@i" style="@((actName.Length >= 4) ? "font-size:89%;" : "font-size:100%;")">
+                        @foreach (var action in Model.actionList)
+                        {
+                            if (Model.staff[i].KbAction == @action.KbAction)
+                            {
+                                <option value="@action.KbAction" selected>@action.MjAction</option>
+                            }
+                            else
+                            {
+                                <option value="@action.KbAction">@action.MjAction</option>
+                            }
+                            
+                        }
+                    </select>
+                </div>
+                <!-- SC戻り時間 -->
+                <div class="divScRetTime">
+                    @{ string disp = (Model.staff[i].KbAction == "02") ? "" : "none";}
+                    @{ bool isExist = Model.staff[i].KbScModori == "1" && Model.staff[i].dtScModori <= DateTime.Now ? true : false;}
+                    <select id="ScOutTime-@i" style="display:@disp">
+                        <option value=""></option>
+                        <!-- 時間リスト -->
+                        @foreach (var outTime in Model.outTimeList.OutTimeModelHour)
+                        {
+                            if (Model.staff[i].mjScModori == outTime.ModoriTime)
+                            {
+                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>
+                            }
+                            else
+                            {
+                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>
+                            }
+                        }
+                        @if (isExist == true)
+                        {
+                            <option value="@Model.staff[i].mjScModori" modori="@Model.staff[i].KbScModori" selected>@Model.staff[i].mjScModori</option>
+                        }
+                        <!-- 日付リスト -->
+                        @foreach (var outTime in Model.outTimeList.OutTimeModelDate)
+                        {
+                            if (Model.staff[i].mjScModori == outTime.ModoriTime)
+                            {
+                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>
+                            }
+                            else
+                            {
+                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>
+                            }
+
+                        }
+
+                    </select>
+                </div>
+            </div>
+        </div>
+    }
+}
+

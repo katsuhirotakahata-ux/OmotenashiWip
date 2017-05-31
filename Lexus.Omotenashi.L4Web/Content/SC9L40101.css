@@ -289,7 +289,7 @@ body {
 .chip-status-state {
   height: 97px;
   padding-top: 40px;
-  font-size: 38px;
+  font-size: 32px;
 }
 .chip-status-time {
   font-size: 23px;
@@ -389,6 +389,10 @@ body {
   font-weight: bold;
   line-height: 100%;
   vertical-align: middle;
+}
+.chip-start-check,
+.chip-finish-check {
+  display: none;
 }
 .chip-over-time {
   background-image: -moz-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);

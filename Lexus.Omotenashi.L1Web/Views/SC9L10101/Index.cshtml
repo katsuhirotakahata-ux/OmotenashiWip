@@ -11,7 +11,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227PopUp.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228PopUp.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?201704181040")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?201705301000")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201704031000")"></script>
 
   <script>
@@ -81,6 +81,20 @@
                 <div id="sonota-num">0</div>
             </div>
         </div>
+        <div class="button-box">
+            <div id="smb-button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');">
+                <div class="button-title">SMB</div>
+            </div>
+            <div id="newButton">
+                <div class="button-title">新規<br />予約</div>
+            </div>
+            <div id="data-button" onclick="csv()">
+                <div class="button-title">データ<br />出力</div>
+            </div>
+            <div id="graph-open">
+                <div class="button-title">グラフ<br />表示</div>
+            </div>
+        </div>
         <div class="filter-box">
             <select id="main" class="filter">
                 <option value="0">お客様名</option>
@@ -103,20 +117,22 @@
             <select id="service" class="sabFilter" style="display:none">
             </select>
         </div>
-        <div class="button-box">
-            <div id="smb-button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');">
-                <div class="button-title">SMB</div>
-            </div>
-            <div id="newButton">
-                <div class="button-title">新規<br />予約</div>
-            </div>
-            <div id="data-button" onclick="csv()">
-                <div class="button-title">データ<br />出力</div>
-            </div>
-            <div id="graph-open">
-                <div class="button-title">グラフ<br />表示</div>
-            </div>
+      <div class="resultSearch">
+        <div class="resultSearch-target-btn resultSearch-target-btn-enable" id="resultSearchName">
+          <img draggable="false" src="@Url.Content("~/Image/Common/human1.png")" style="left: 11px; top: 10px;">
+          <p>名前</p>
         </div>
+        <div class="resultSearch-target-btn" id="resultSearchNumber">
+          <img draggable="false" src="@Url.Content("~/Image/Common/vehicle1.png")">
+          <p>車番</p>
+        </div>
+
+
+        <input id="resultSearchText" type="text">
+        <div id="resultSearchEnter">
+          <img id="resultSearchEnter_Search" draggable="false" src="@Url.Content("~/image/Common/Search1.png")" data-mode="1">
+        </div>
+      </div>
     </div>
     <div id="chip-list-border">
         <div id="chip-list">

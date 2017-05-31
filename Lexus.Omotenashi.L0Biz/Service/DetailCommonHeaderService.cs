@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -7,6 +8,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 
@@ -27,6 +29,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+        #endregion
+
+        #region 公開定数
+        /// <summary>
+        /// 来店受付
+        /// </summary>
+        public const string RAITEN_UKETUKE = "0";
+
+        /// <summary>
+        /// 来店中
+        /// </summary>
+        public const string RAITEN_CHU = "1";
+
+        /// <summary>
+        /// その他（データがないなど）
+        /// </summary>
+        public const string RAITEN_ETC = "9";
+
+        #endregion
+
+        #region 非公開定数
+        /// <summary>
+        /// 名前変更可能ID
+        /// </summary>
+        public const string CHANGEABLE_ID = "IC9L20101";
+
         #endregion
 
         /// <summary>
@@ -200,6 +228,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 誕生日リスト
             model.BirthdayList = JsonConvert.SerializeObject(birthdayList);
+
+            // 名前変更フラグ
+            model.CdRtt = dto.CdRtt;
+            if (model.CdRtt != 0 && CHANGEABLE_ID.Equals(dto.CdSksikino.Trim()) && string.IsNullOrWhiteSpace(dto.CdDcstmr))
+            {
+                // 基幹顧客IDがなくカメラ検知された来店通知ならば変更可能
+                model.NameChangeFlg = "1";
+            }
+            else
+            {
+                model.NameChangeFlg = "0";
+            }
         }
 
         /// <summary>
@@ -214,6 +254,60 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// おもてなし_顧客基本と来店通知のお客さま名漢字を更新します
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <returns>処理結果</returns>
+        public string UpdateKjOkyakum(decimal cstmrCd, decimal rttCd, string kjOkyakum)
+        {
+            // おもてなし_顧客基本
+            this.DbContext.DetailCommonHeader.UpdateKjOkyakum(cstmrCd, kjOkyakum);
+
+            // 来店通知更新
+            string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
+            if (string.IsNullOrEmpty(kjOkyakum))
+            {
+                // 入力内容が空であれば、新規フラグを新規で更新
+                newFlg = L2Constant.TVWL225TConst.FG_NEW.New;
+            }
+            this.DbContext.DetailCommonHeader.UpdateKjSiyom(rttCd, kjOkyakum, newFlg);
+
+            return "OK";
+        }
+
+        /// <summary>
+        /// 来店状態を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店状態("0":来店受付 "1":来店中 "9":その他)</returns>
+        public string GetRaitenStatus(decimal cdRtt)
+        {
+            var raitenData = new NotifyVisitModel();
+            var dtRaitenTuti = this.DbContext.ReceptionRepository.GetRaitenTutiData(cdRtt);
+            if (dtRaitenTuti.Rows.Count == 0)
+            {
+                return RAITEN_ETC;
+            }
+
+            CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
+
+            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(raitenData.CdUkest))
+            {
+                return RAITEN_CHU;
+            }
+            else if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(raitenData.CdUkest)
+                || L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(raitenData.CdUkest)
+                || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(raitenData.CdUkest))
+            {
+                return RAITEN_UKETUKE;
+            }
+
+            return RAITEN_ETC;
         }
     }
 }

@@ -112,6 +112,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 退店
                 /// </summary>
                 public static readonly string Leaving = "XX";
+
+                /// <summary>
+                /// 洗車を実施する来店目的の範囲
+                /// </summary>
+                public static string[] CarWashRange
+                {
+                    get
+                    {
+                        return new string[] { Service, WalkInService, CarWash, CarWashVisit };
+                    }
+                }
             }
 
             /// <summary>
@@ -407,6 +418,38 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 受付完了(別チップ)
                 /// </summary>
                 public static readonly string ReceptionCompleteOtherChip = "92";
+
+                /// <summary>
+                /// 代車来店
+                /// </summary>
+                public static readonly string VisitByLoanerCar = "93";
+                    
+                /// <summary>
+                /// 対象外(外出中)
+                /// </summary>
+                public static readonly string ExcludedOfGoOut = "94";
+
+                /// <summary>
+                /// 受付完了前を表す値の範囲
+                /// </summary>
+                public static string[] BeforeCompReceptionRange
+                {
+                    get
+                    {
+                        return new string[] { Untreated, Welcome, WatchReceptioComplete };
+                    }
+                }
+
+                /// <summary>
+                /// 受付完了後を表す値の範囲
+                /// </summary>
+                public static string[] AfterCompReceptionRange
+                {
+                    get
+                    {
+                        return new string[] { ReceptionComplete, Leaving };
+                    }
+                }
             }
 
             /// <summary>
@@ -591,6 +634,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Delete = "1";
             }
+
+            /// <summary>
+            /// 優先表示フラグ
+            /// </summary>
+            public static class FG_YUUSEN
+            {
+                /// <summary>
+                /// 優先しない
+                /// </summary>
+                public static readonly string NotPrioritize = "0";
+
+                /// <summary>
+                /// 優先する
+                /// </summary>
+                public static readonly string Prioritize = "1";
+            }
         }
 
         #endregion
@@ -633,6 +692,38 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Use = "1";
             }
+        }
+
+        #endregion
+
+        #region 来店者View(TVWL240V) 定数値
+
+        /// <summary>
+        /// 来店者View定数クラス
+        /// </summary>
+        public static class TVWL240VConst
+        {
+            /// <summary>
+            /// 代車区分
+            /// </summary>
+            public static class KB_DAISYA
+            {
+                /// <summary>
+                /// 代車有り
+                /// </summary>
+                public static readonly string HaveSubstituteCar = "1";
+
+                /// <summary>
+                /// 代車来店
+                /// </summary>
+                public static readonly string ComingSubstituteCar = "2";
+
+                /// <summary>
+                /// 代車無し
+                /// </summary>
+                public static readonly string NoSubstituteCar = "9";
+            }
+
         }
 
         #endregion

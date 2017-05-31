@@ -197,6 +197,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("TM_SGYOED")]
         public string tmSeibiComp { get; set; }
 
+        /// <summary>
+        /// 特急設定時間
+        /// </summary>
+        [Column("DT_SETEXPR")]
+        public DateTime? dtSetExpr { get; set; }
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]
@@ -264,7 +270,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
-        public decimal CcVcl { get; set; }
+        public decimal CdVcl { get; set; }
         
         /// <summary>
         /// 予約ID
@@ -285,9 +291,10 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KbReserv { get; set; }
 
         /// <summary>
-        /// 実作業開始時間
+        /// 連携区分(01:SMB, 02:おもてなし)
         /// </summary>
-        public DateTime DtRWorkStart { get; set; }
+        [Column("KB_LINK")]
+        public string KbLink { get; set; }
 
         /// <summary>
         /// 作業開始予定時間
@@ -352,6 +359,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime? wipeEndTime { get; set; }
 
         /// <summary>
+        /// 
+        /// </summary>
+        public DateTime DtWorkStartDisp { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public DateTime DtWorkCompDisp { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO() 
@@ -388,7 +405,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
+        public decimal? CdRtt { get; set; }
 
         /// <summary>
         /// 作業ステータスコード
@@ -534,6 +551,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("MJ_NYUSYUKKO")]
         public string mjMatigaisyutsu { get; set; }
 
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
         ///// <summary>
         ///// 作業ステータス名称
         ///// </summary>
@@ -626,10 +649,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public int WAIT_SMB { get; set; }
 
         /// <summary>
-        /// 洗車待ち：その他
+        /// 洗車待ち：無料（複数来店目的）
         /// </summary>
-        [Column("WAIT_OTHER")]
-        public int WAIT_OTHER { get; set; }
+        [Column("WAIT_OMOTENASHI_MULTI")]
+        public int WAIT_OMOTENASHI_MULTI { get; set; }
+
+        /// <summary>
+        /// 洗車待ち：SMB（複数来店目的）
+        /// </summary>
+        [Column("WAIT_SMB_MULTI")]
+        public int WAIT_SMB_MULTI { get; set; }
 
         /// <summary>
         /// 洗車完了合計
@@ -650,10 +679,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public int COMP_SMB { get; set; }
 
         /// <summary>
-        /// 洗車完了：その他
+        /// 洗車完了：無料（複数来店目的）
         /// </summary>
-        [Column("COMP_OTHER")]
-        public int COMP_OTHER { get; set; }
+        [Column("COMP_OMOTENASHI_MULTI")]
+        public int COMP_OMOTENASHI_MULTI { get; set; }
+
+        /// <summary>
+        /// 洗車完了：SMB（複数来店目的）
+        /// </summary>
+        [Column("COMP_SMB_MULTI")]
+        public int COMP_SMB_MULTI { get; set; }
     }
 
 
@@ -1015,6 +1050,42 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_WIPEED")]
         public DateTime? wipeEndTime { get; set; }
 
+    }
+
+    /// <summary>
+    /// 来店者情報DTO
+    /// </summary>
+    public class VisitorInfoDTO
+    {
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("CD_UMOKUTEKI")]
+        public string cdUmokuteki { get; set; }
+
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("KB_UMATIGAISYUTU")]
+        public string kbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal cdVcl { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSgyoed { get; set; }
     }
 }
 

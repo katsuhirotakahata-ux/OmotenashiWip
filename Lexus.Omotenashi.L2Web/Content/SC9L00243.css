@@ -142,52 +142,6 @@ html, body {
 .detailsbox-reservation .plus {
 	margin: 0 0 0 20px;
 }
-.detailsbox-reservation .reservation-bigbox01 {}
-.detailsbox-reservation .reservation-bigbox01 .reservation-box01 {
-	float: left;
-	min-width: 407px;
-	font-size: 44px;
-}
-.detailsbox-reservation .reservation-bigbox01 .reservation-box02 {
-	float: left;
-	min-width: 56px;
-	padding: 10px 10px 0px 10px;
-}
-.detailsbox-reservation .reservation-bigbox01 .reservation-box03 {
-	float: left;
-	font-size: 30px;
-	padding-top: 9px;
-}
-.detailsbox-reservation .reservation-bigbox01 .reservation-box01 span,
-.detailsbox-reservation .reservation-bigbox01 .reservation-box03 span {
-	font-size: 20px;
-	color: #b5b5b5;
-	vertical-align: middle;
-}
-.detailsbox-reservation .reservation-bigbox02 {}
-.detailsbox-reservation .reservation-bigbox02 .reservation-box01 {
-	float: left;
-	min-width: 407px;
-	font-size: 30px;
-}
-.detailsbox-reservation .reservation-bigbox02 .reservation-box02 {
-	float: left;
-	min-width: 56px;
-	padding: 12px 10px 0px 10px;
-}
-.detailsbox-reservation .reservation-bigbox02 .reservation-box03 {
-	float: left;
-	font-size: 22px;
-}
-.detailsbox-reservation .reservation-bigbox02 .reservation-box01 span {
-	font-size: 20px;
-	color: #b5b5b5;
-	vertical-align: middle;
-}
-.detailsbox-reservation .reservation-bigbox02 .reservation-box03 span {
-	font-size: 30px;
-	vertical-align: middle;
-}
 .detailsbox-reservation .reservation-leftbox {
 	float: left;
 	width: 518px;
@@ -230,6 +184,78 @@ html, body {
 .detailsbox-reservation .reservation-rightbox .content-box {
 	width: 669px;
 	font-size: 44px;
+}
+
+.detailsbox-reservation .reservation-bottombox {
+	margin: 20px auto 20px;
+	padding-top: 20px;
+	border-top: 1px solid #6f6f6f;   
+}
+.detailsbox-reservation .reservation-progress-status span {
+	font-size: 20px;
+	color: #b5b5b5;
+	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-progress-status .inner {
+	background: url(../Image/bar_progress_status.png) center 80px no-repeat;
+	overflow: hidden;
+}
+.detailsbox-reservation .reservation-progress-status .step5 {
+	float: left;
+	width: 20.0%;
+	text-align: center;
+}
+.detailsbox-reservation .reservation-progress-status .step5:last-of-type {
+	width: 20.0%;
+}
+.detailsbox-reservation .reservation-progress-status .step5 span {
+	font-size: 25px;
+	color: #fff;
+}
+.detailsbox-reservation .reservation-progress-status .step7 {
+	float: left;
+	width: 13.5%;
+	text-align: center;
+}
+.detailsbox-reservation .reservation-progress-status .step7:last-of-type {
+	width: 19%;
+}
+.detailsbox-reservation .reservation-progress-status .step7 span {
+	font-size: 25px;
+	color: #fff;
+}
+.detailsbox-reservation .reservation-progress-status .status-active > span {
+	color: #9ed6ff;
+}
+.detailsbox-reservation .reservation-progress-status .status-before::after {
+	content: url(../Image/icon_step_status01.png);
+	display: block;
+	margin: 12px auto;
+	text-align: center;
+}
+.detailsbox-reservation .reservation-progress-status .status-working::after {
+	content: url(../Image/icon_step_status02.png);
+	display: block;
+	margin: 12px auto;
+}
+.detailsbox-reservation .reservation-progress-status .status-finish::after {
+	content: url(../Image/icon_step_status03.png);
+	display: block;
+	margin: 12px auto;
+}
+.detailsbox-reservation .reservation-progress-status .status-sample::after {
+	content: url(../Image/icon_step_status04.png);
+	display: block;
+	margin: 12px auto;
+}
+.detailsbox-reservation .reservation-progress-status .start-time {
+	font-size: 28px;
+	color: #fff;
+}
+.detailsbox-reservation .reservation-progress-status .finish-time {
+	font-size: 34px;
+	color: #fff;
+	text-decoration: underline;
 }
 
 /*来店者情報*/

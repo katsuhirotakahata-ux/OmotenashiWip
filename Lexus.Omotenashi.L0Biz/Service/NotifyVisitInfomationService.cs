@@ -522,6 +522,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return ResultCode.Success;
         }
+
+        /// <summary>
+        /// ご用命、メモに来店通知ID紐付け処理
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateGoyomeiMemo(decimal NotifyVisitID)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+
+            // ご用命リストテーブルに来店通知IDを更新する
+            this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+            // 申し送りリストテーブルに来店通知IDを更新する
+            this.DbContext.NotifyVisitInfomation.UpdateTVWL022TCdRtuke(NotifyVisitID);
+
+            return ResultCode.Success;
+        }
         #endregion
 
         #region 非公開メソッド

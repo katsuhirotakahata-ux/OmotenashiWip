@@ -79,6 +79,7 @@ OC9L00230.setData = function (data) {
   OC9L00230.cautionList = data.CautionList;
   OC9L00230.setGoyomeiMaster(OC9L00230.goyomeiList.GoyomeiMasterList);
   OC9L00230.setGoyomei(OC9L00230.goyomeiList.GoyomeiList);
+  OC9L00230.setGoyomeiView(OC9L00230.goyomeiList.GoyomeiViewList);
   OC9L00230.setTransferOfMaster(OC9L00230.transferOfList.TransferOfMasterList);
   OC9L00230.setTransferOf(OC9L00230.transferOfList.TransferOfList);
   OC9L00230.setCautionMaster(OC9L00230.cautionList.CautionMasterList);
@@ -115,7 +116,8 @@ OC9L00230.createTransferOf = function () {
   if (text && text.length <= 20) {
     var model = new Object();
     var index = $('.OC9L00230-pop #OC9L00230-pop-free-ul li').length;
-    var code = $('.OC9L00230-pop .edit select').val();
+    // var code = $('.OC9L00230-pop .edit select').val();
+    var code = '10'; // 今回のみ固定
     $('.edit-text').val('');
     model.CdMsoklist = '0';
     model.MjValue = text;
@@ -132,7 +134,7 @@ OC9L00230.createTransferOf = function () {
     OC9L00230.editList.push(model);
     $('#OC9L00230-pop-free-ul').append('<li></li>');
     $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text).append($('.OC9L00230-pop .edit .period'));
-    $('.OC9L00230-pop .edit .edit-text').after(OC9L00230.Calendar);
+    // $('.OC9L00230-pop .edit .edit-text').after(OC9L00230.Calendar);
     OC9L00230.setUpCalendar();
   }
 }
@@ -236,12 +238,12 @@ OC9L00230.setUpCheckbox = function () {
  * @param {Array} modelList - ご用命リスト
  */
 OC9L00230.setGoyomeiMaster = function (modelList) {
-  $('.detailsbox-order02 li').remove();
-  $.each(modelList, function (index, model) {
-      if (model.KbSelect == '1' && model.MjValue) {
-          $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
-      }
-  });
+  //$('.detailsbox-order02 li').remove();
+  //$.each(modelList, function (index, model) {
+  //    if (model.KbSelect == '1' && model.MjValue) {
+  //        $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
+  //    }
+  //});
 }
 
 /**
@@ -249,10 +251,99 @@ OC9L00230.setGoyomeiMaster = function (modelList) {
  * @param {Array} modelList - ご用命リスト
  */
 OC9L00230.setGoyomei = function (modelList) {
+  //$.each(modelList, function (index, model) {
+  //    if (model.KbDelete == '0' && model.MjValue) {
+  //        $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
+  //    }
+  //});
+}
+
+/**
+ * ご用命マスタリスト及びご用命リストを表示部分にセットします
+ * @param {Array} modelList - ご用命リスト
+ */
+OC9L00230.setGoyomeiView = function (modelList) {
+  $('.detailsbox-order02 li').remove();
   $.each(modelList, function (index, model) {
-      if (model.KbDelete == '0' && model.MjValue) {
-          $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
+    if (model.KbDelete == '0' && model.MjValue) {
+      $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
+    }
+  });
+}
+
+
+/**
+ * ご用命表示リストを更新します
+ * @param {Array} viewList - ご用命表示リスト
+ * @param {Array} masterList - ご用命マスタリスト
+ * @param {Array} modelList - ご用命リスト
+ */
+OC9L00230.updateGoyomeiView = function (viewList, masterList, modelList) {
+
+  // 今回追加されたフリー入力情報を削除
+  var freeStartIndex = -1;
+  $.each(viewList, function (viewIndex, viewModel) {
+    if (viewModel.CdGymelist == '0' && viewModel.CdGoyomei == 0) {
+      freeStartIndex = viewIndex;
+      return false;
+    }
+  });
+  if (freeStartIndex > 0) {
+    viewList.splice(freeStartIndex, viewList.length - freeStartIndex);
+  }
+
+  $.each(masterList, function (index, masterModel) {
+      var findFlg = false;
+      $.each(viewList, function (viewIndex, viewModel) {
+        if (masterModel.CdGoyomei == viewModel.CdGoyomei) {
+          findFlg = true;
+          if (masterModel.KbSelect == '1') {
+            viewModel.KbDelete = 0; // 選択されていたら削除フラグOFF
+          } else {
+            viewModel.KbDelete = 1; // 選択されていなかったら削除フラグON
+          }
+          return false; // break の代わり
+        }
+      });
+    
+      if (masterModel.KbSelect == '1' && findFlg === false) {
+        var addModel = new Object();
+        addModel.CdGymelist = '0';
+        addModel.CdRtuke = '0';
+        addModel.CdGoyomei = masterModel.CdGoyomei;
+        addModel.MjValue = masterModel.MjValue;
+        addModel.KbDelete = '0';
+        addModel.KbSmb = '0';
+        viewList.push(addModel);
       }
+  });
+
+  $.each(modelList, function (index, model) {
+    // SMBはスルー
+    if (model.KbSmb == '1') {
+      return true; // continue の代わり
+    }
+
+    if (model.CdGymelist != '0') {
+      $.each(viewList, function (viewIndex, viewModel) {
+        if (model.CdGymelist == viewModel.CdGymelist) {
+          findFlg = true;
+          viewModel.KbDelete = model.KbDelete;
+          return false; // break の代わり
+        }
+      });
+    } else {
+      if (model.KbDelete == 0) {
+        var addModel = new Object();
+        addModel.CdGymelist = '0';
+        addModel.CdRtuke = '0';
+        addModel.CdGoyomei = '0';
+        addModel.MjValue = model.MjValue;
+        addModel.KbDelete = '0';
+        addModel.KbSmb = '0';
+        viewList.push(addModel);
+      }
+    }
   });
 }
 
@@ -268,13 +359,13 @@ OC9L00230.setTransferOfMaster = function (modelList) {
       }
       if (model.KbSelect == '1' && model.MjValue) {
           $('.detailsbox-acceptance02 ul').append('<li>・' + model.MjValue + '</li>');
-          if (model.KbTuti == '10') {
-              $('.detailsbox-acceptance02 ul').append('<li>今回のみ</li>');
-          } else if (model.KbTuti == '20') {
-              $('.detailsbox-acceptance02 ul').append('<li>～' + OC9L00230.DateFormat(model.DdTutied) + '</li>');
-          } else if (model.KbTuti == '30') {
-              $('.detailsbox-acceptance02 ul').append('<li>' + OC9L00230.DateFormat(model.DtSakusei) + '～</li>');
-          }
+          //if (model.KbTuti == '10') {
+          //    $('.detailsbox-acceptance02 ul').append('<li>今回のみ</li>');
+          //} else if (model.KbTuti == '20') {
+          //    $('.detailsbox-acceptance02 ul').append('<li>～' + OC9L00230.DateFormat(model.DdTutied) + '</li>');
+          //} else if (model.KbTuti == '30') {
+          //    $('.detailsbox-acceptance02 ul').append('<li>' + OC9L00230.DateFormat(model.DtSakusei) + '～</li>');
+          //}
       }
   });
 }
@@ -287,13 +378,13 @@ OC9L00230.setTransferOf = function (modelList) {
   $.each(modelList, function (index, model) {
     if (model.KbDelete == '0' && model.MjValue) {
       $('.detailsbox-acceptance02 ul').append('<li>・' + model.MjValue + '</li>');
-      if (model.KbTuti == '10') {
-        $('.detailsbox-acceptance02 ul').append('<li>今回のみ</li>');
-      } else if (model.KbTuti == '20') {
-        $('.detailsbox-acceptance02 ul').append('<li>～' + OC9L00230.DateFormat(model.DdTutied) + '</li>');
-      } else if (model.KbTuti == '30') {
-        $('.detailsbox-acceptance02 ul').append('<li>' + OC9L00230.DateFormat(model.DtSakusei) + '～</li>');
-      }
+      //if (model.KbTuti == '10') {
+      //  $('.detailsbox-acceptance02 ul').append('<li>今回のみ</li>');
+      //} else if (model.KbTuti == '20') {
+      //  $('.detailsbox-acceptance02 ul').append('<li>～' + OC9L00230.DateFormat(model.DdTutied) + '</li>');
+      //} else if (model.KbTuti == '30') {
+      //  $('.detailsbox-acceptance02 ul').append('<li>' + OC9L00230.DateFormat(model.DtSakusei) + '～</li>');
+      //}
     }
   });
 }
@@ -407,6 +498,8 @@ $(function () {
       OC9L00230.setGoyomeiMaster(OC9L00230.goyomeiList.GoyomeiMasterList);
       OC9L00230.goyomeiList.GoyomeiList = JSON.parse(JSON.stringify(OC9L00230.editList));
       OC9L00230.setGoyomei(OC9L00230.goyomeiList.GoyomeiList);
+      OC9L00230.updateGoyomeiView(OC9L00230.goyomeiList.GoyomeiViewList, OC9L00230.goyomeiList.GoyomeiMasterList, OC9L00230.goyomeiList.GoyomeiList);
+      OC9L00230.setGoyomeiView(OC9L00230.goyomeiList.GoyomeiViewList);
       OC9L00230.hidePop();
     });
     OC9L00230.showPop();
@@ -427,8 +520,9 @@ $(function () {
         if (model.KbSelect == '1') {
             checked = ' checked="checked"';
         }
-        $('#OC9L00230-pop-choice-ul').append('<li class="TransferOfMasterLi"></li>');
-        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '')).append(OC9L00230.Calendar);
+        // $('#OC9L00230-pop-choice-ul').append('<li class="TransferOfMasterLi"></li>');
+        $('#OC9L00230-pop-choice-ul').append('<li></li>');
+        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '')); //.append(OC9L00230.Calendar);
         if (model.KbTuti == '20') {
             $('.OC9L00230-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
         }
@@ -441,14 +535,14 @@ $(function () {
         checked = ' checked="checked"';
       }
       $('#OC9L00230-pop-free-ul').append('<li></li>');
-      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || '')).append(OC9L00230.Calendar);
+      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || '')); //.append(OC9L00230.Calendar);
       if (model.KbTuti == '20') {
         $('.OC9L00230-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
       }
       $('.OC9L00230-pop li').filter(':last').find('select').val(model.KbTuti);
     });
     OC9L00230.setUpCheckbox();
-    $('.OC9L00230-pop .tit').text('申し送り');
+    $('.OC9L00230-pop .tit').text('メモ');
     $('.OC9L00230-pop .tit').removeClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').addClass('infoIconShin');
     $('.OC9L00230-pop .tit').removeClass('infoIcon');

@@ -8,6 +8,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -121,6 +122,44 @@ namespace Lexus.Omotenashi.L0DbAccess
             var dto = new TVWL101TDTO();
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
             return dto;
+        }
+
+        /// <summary>
+        /// 予約情報を元に来店通知を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        public DataTable GetRaitenTuti(decimal yoyakuCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL101T T1  ");
+                sql.AppendLine("  INNER JOIN TVWL225T T2 ");
+                sql.AppendLine("     ON T1.CD_CSTMR = T2.CD_CSTMR ");
+                sql.AppendLine("    AND T1.CD_VCL = T2.CD_VCL ");
+                sql.AppendLine("    AND T2.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("    AND T2.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30) ");
+                sql.AppendLine("  WHERE T1.CD_YOYAKU = :CD_YOYAKU "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", yoyakuCd);
+                command.Add(":DT_KENTI_ST", DateTime.Today);
+                command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
         }
     }
 }

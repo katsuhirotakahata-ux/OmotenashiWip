@@ -75,6 +75,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cstmrCd"></param>
         /// <param name="thuyoKb"></param>
         /// <param name="drinkCd"></param>
+        /// <param name="drinkCd2"></param>
+        /// <returns></returns>
+        int CreateVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2);
+
+        /// <summary>
+        /// 来店者/同伴者ステータスを更新する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="thuyoKb"></param>
+        /// <param name="drinkCd"></param>
         /// <returns></returns>
         int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2);
 

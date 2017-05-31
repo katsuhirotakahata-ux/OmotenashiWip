@@ -50,11 +50,150 @@ SC9L00243.teicyaJsonObj = {};
 SC9L00243.jsonObj = {};
 
 /**
+ * 来店詳細画面と他画面とのやり取りに使用するJSON(コピー)
+ */
+SC9L00243.copyJsonObj = {};
+
+/**
  * 来店詳細画面を管理するコントローラへのパス
  */
 SC9L00243.controllerPath = 'SC9L00243';
 SC9L00243.teicyaControllerPath = 'OC9L00216';
 SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
+
+/**
+ * エラートラップ用の関数を定義する
+ * @param {object} ns - 名前空間(namespace)
+ */
+(function (ns) {
+    /**
+      * エラートラップを行いつつ引数で指定されたアクションを実行します
+      * @param {function} action - 実行したいアクション
+      * @param {function} error - 例外発生時に行う処理
+      * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+      */
+    ns.tryAction = ns.tryAction || function (action, error, complete) {
+
+        try {
+
+            if (action) {
+
+                return action.call(this);
+            }
+
+        } catch (e) {
+
+            console.log("tryAction Error: " + e.message, e);
+
+            if (error) {
+
+                error.call(this, e);
+            }
+
+        } finally {
+
+            if (complete) {
+
+                complete.call(this);
+            }
+        }
+    };
+
+    /**
+      * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+      * @param {function} action - 実行したいアクション
+      * @param {function} error - 例外発生時に行う処理
+      * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+      */
+    ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+        return function () {
+
+            var args = arguments;
+
+            ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
+        };
+    };
+
+    /**
+      * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+      * @param {object} params - Ajaxのパラメータ
+      * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+      */
+    ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+
+        var innerSuccess = params.success;
+        var innerError = params.error;
+        var innerComplete = params.complete;
+
+        if (params.success) {
+
+            params.success = function () {
+
+                var args = arguments;
+
+                ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
+            };
+        }
+
+        if (params.error) {
+
+            params.error = function () {
+
+                var args = arguments;
+
+                ns.tryAction.call(this, function () { innerError.apply(this, args); });
+            };
+        }
+
+        params.complete = function () {
+
+            var args = arguments;
+
+            ns.tryAction.call(this, function () {
+
+                if (innerComplete) {
+
+                    innerComplete.apply(this, args);
+                }
+
+            }, null, finallyAction);
+        };
+
+        return $.ajax(params);
+    };
+
+    /** 
+     * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+     * @param {string} url - POST先URL 
+     * @param {object} data - 送信データ 
+     * @param {function} resultAction - サーバーからの応答に対する処理関数 
+     * @param {string} dataType - サーバー応答のデータ種別 
+     * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+     */
+    ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+        var innerAction = resultAction;
+
+        if (resultAction) {
+
+            resultAction = function () {
+
+                var args = arguments;
+
+                ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
+            };
+
+        } else {
+
+            resultAction = finallyAction;
+        }
+
+        return $.post(url, data, resultAction, dataType);
+    };
+})(SC9L00243);
+
+
 /**
  * ローディングアイコン表示
  */
@@ -99,61 +238,64 @@ SC9L00243.hideLoadingRightInfo = function () {
  */
 SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR) {
 
-    SC9L00243.showLoading();
+    var action = function () {
+        SC9L00243.showLoading();
 
-    // 一括で読み込み
-    $.ajax({
-        type: 'POST',
-        url: SC9L00243.controllerPath + '/LoadAll',
-        data: {
-            'cstmrCd': cstmrCd,
-            'vclCd': vclCd,
-            'yoyakuId': yoyakuId,
-            'rttCd': rttCd,
-            'modeG': modeG,
-            'modeT': modeT,
-            'modeR': modeR
-        },
-        success: function (data) {
-            // 全データの読み込みが完了
-            OC9L00230.setData(data);
+        // 一括で読み込み
+        SC9L00243.tryAjax({
+            type: 'POST',
+            url: SC9L00243.controllerPath + '/LoadAll',
+            data: {
+                'cstmrCd': cstmrCd,
+                'vclCd': vclCd,
+                'yoyakuId': yoyakuId,
+                'rttCd': rttCd,
+                'modeG': modeG,
+                'modeT': modeT,
+                'modeR': modeR
+            },
+            success: function (data) {
+                // 全データの読み込みが完了
+                OC9L00230.setData(data);
 
-            // 呈茶も再描写(横幅)
-            SC9L00243.reloadTeicya();
+                // 呈茶も再描写(横幅)
+                SC9L00243.reloadTeicya();
 
-            SC9L00243.hideLoading();
+                /////////////////////////////////////////////////////////////////////////
+                // オーバーレイイベント
+                /////////////////////////////////////////////////////////////////////////
+                // オーバーレイ押下
+                $("#overlay").on("click", function () {
 
-            /////////////////////////////////////////////////////////////////////////
-            // オーバーレイイベント
-            /////////////////////////////////////////////////////////////////////////
-            // オーバーレイ押下
-            $("#overlay").on("click", function () {
+                    // 特徴・行先登録
+                    if ($('#POPUP_SC9L00242').is(':visible')) {
+                        // 表示中の場合は閉じる
+                        SC9L00242.Hide();
+                    }
 
-                // 特徴・行先登録
-                if ($('#POPUP_SC9L00242').is(':visible')) {
-                    // 表示中の場合は閉じる
-                    SC9L00242.Hide();
-                }
+                    // 呈茶実績登録
+                    if ($('#SC9L00243_Teicya_popup').is(':visible')) {
+                        // 表示中の場合は閉じる
+                        closePopup();
+                    }
 
-                // 呈茶実績登録
-                if ($('#SC9L00243_Teicya_popup').is(':visible')) {
-                    // 表示中の場合は閉じる
-                    closePopup();
-                }
+                    // オーバーレイ表示中の場合は非表示へ
+                    if ($('#overlay').is(':visible')) {
+                        $('#overlay').hide();
+                    }
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                // エラーが発生
+                console.error(XMLHttpRequest);
+                alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            }
+        }, SC9L00243.hideLoading);
+    };
 
-                // オーバーレイ表示中の場合は非表示へ
-                if ($('#overlay').is(':visible')) {
-                    $('#overlay').hide();
-                }
-            });
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            // エラーが発生
-            console.error(XMLHttpRequest);
-            alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-            SC9L00243.hideLoading();
-        }
-    });
+    var error = SC9L00243.hideLoading;
+
+    SC9L00243.tryAction.call(this, action, error);
 };
 
 /////////////////////////////////////////////////////////////////////////
@@ -164,27 +306,36 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
  */
 SC9L00243.callSC9L00228 = function () {
 
-    // ロードアイコン表示
-    SC9L00243.showLoading();
+    var action = function () {
+        // ロードアイコン表示
+        SC9L00243.showLoading();
 
-    // 予約登録ポップアップ表示
-    SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.chipNo,
-        function () {
-            SC9L00243.hideLoading();
-            $('#overlay').show();
-        },
-        function () {
-            SC9L00243.showLoadingRightInfo();
-            $('#overlay').hide();
-            // 予約情報リロード
-            SC9L00243.reloadReservation(SC9L00243.rttId);
-            // ご用命、申送り、留意事項リロード
-            SC9L00243.reloadRightInfo();
-        },
-        function () {
-            $('#overlay').hide();
-            // キャンセル時処理なし
-        });
+        // 予約登録ポップアップ表示
+        SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.chipNo,
+            function () {
+                SC9L00243.hideLoading();
+                $('#overlay').show();
+            },
+            function () {
+                SC9L00243.showLoadingRightInfo();
+                $('#overlay').hide();
+                // ヘッダー情報リロード
+                SC9L00243.reloadHeader(SC9L00243.rttId);
+                // 予約情報リロード
+                SC9L00243.reloadReservation(SC9L00243.rttId);
+                // ご用命、申送り、留意事項リロード
+                SC9L00243.reloadRightInfo();
+            },
+            function () {
+                $('#overlay').hide();
+                // ヘッダー情報リロード
+                SC9L00243.reloadHeader(SC9L00243.rttId);
+            });
+    };
+
+    var error = SC9L00243.hideLoading;
+
+    SC9L00243.tryAction.call(this, action, error);
 }
 
 /**
@@ -198,6 +349,9 @@ SC9L00243.callSC9L00242 = function () {
     // Jsonをセット
     SC9L00243.SetCustomerList(SC9L00243.jsonObj);
 
+    // 現在のJSON情報をコピー
+    SC9L00243.copyJsonObj = $.extend(true, {}, SC9L00243.jsonObj);
+
     // 特徴・行先登録ポップアップ表示
     SC9L00242.Show("2", SC9L00243.rttId,
         function () {
@@ -210,6 +364,8 @@ SC9L00243.callSC9L00242 = function () {
             SC9L00243.jsonObj = SC9L00243.GetCustomerList();
             // 来店者情報リロード
             SC9L00243.reloadComsotore();
+            // 呈茶情報マージ
+            SC9L00243.mergeTeicya();
             // 呈茶情報リロード
             SC9L00243.reloadTeicya();
         },
@@ -247,6 +403,27 @@ SC9L00243.callOC9L00216 = function () {
 }
 
 /**
+ * 呈茶実績マージ
+ */
+SC9L00243.mergeTeicya = function () {
+
+    // 呈茶入力の反映
+    for (var j in SC9L00243.jsonObj.KyakuList) {
+        SC9L00243.jsonObj.KyakuList[j].DrinkNameList = [];
+        for (var k in SC9L00243.copyJsonObj.KyakuList) {
+            var drinkNameList = new Array(0);
+            // ドリンクコードの組み合わせが同じ飲み物名称リストを設定する
+            if (SC9L00243.jsonObj.KyakuList[j].DrinkCdList.join(',') == SC9L00243.copyJsonObj.KyakuList[k].DrinkCdList.join(',')) {
+                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[0]);
+                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[1]);
+                SC9L00243.jsonObj.KyakuList[j].DrinkNameList = drinkNameList;
+                break;
+            }
+        }
+    }
+}
+
+/**
  * 呈茶実績終了処理
  */
 closePopup = function () {
@@ -260,6 +437,8 @@ closePopup = function () {
 
     $('#overlay').hide();
 
+    // 呈茶情報リロード
+    SC9L00243.reloadTeicya();
 }
 
 /**
@@ -340,11 +519,42 @@ SC9L00243.reloadTeicya = function () {
     tag += "</tr>";
     $("#teicyaBox").width(width);
 
+    // 今回呈茶
+    tag += "<tr><td>--:--</td>";
+    for (var j in SC9L00243.jsonObj.KyakuList) {
+        var className = '';
+        if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
+            className = 'honnin Ellipsis';
+        } else {
+            className = 'douhan01 Ellipsis';
+        }
+        if (SC9L00243.jsonObj.KyakuList[j].DrinkNameList == null) {
+            tag += "<td>-</td>";
+        } else {
+            var drink = "";
+            var cnt = 2;
+            for (var i = 0; i < cnt; i++) {
+                if (typeof (SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]) != "undefined"
+                    && SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i] != "") {
+                    if (drink != "") {
+                        drink += "/";
+                    }
+                    drink += SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i];
+                }
+            }
+            if (drink == "") {
+                drink = "-";
+            }
+            tag += "<td class='" + className + "'>" + drink + "</td>";
+        }
+    }
+    tag += "</tr>";
+
     // 呈茶実績
     var output = false;
     for (var i in SC9L00243.teicyaJsonObj) {
         if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
-            SC9L00243.teicyaJsonObj[i].dtTeicyaActual = "--:--";
+            continue; // ここでやっていたことは今回呈茶で賄う
         }
         tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
         for (var j in SC9L00243.jsonObj.KyakuList) {
@@ -358,9 +568,9 @@ SC9L00243.reloadTeicya = function () {
                         className = 'douhan01 Ellipsis';
                     }
                     if (SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 != "") {
-                      tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "/" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 + "</td>";
+                        tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "/" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 + "</td>";
                     } else {
-                      tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                        tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
                     }
                     output = true;
                 }
@@ -379,8 +589,42 @@ SC9L00243.reloadTeicya = function () {
  * 予約情報リロード
  */
 SC9L00243.reloadReservation = function (cdRtt) {
+
+    var hideLoading = function () {
+
+        $("#LinkedListLoading").hide();
+    };
+
+    var action = function () {
+        // ローディングアイコン
+        $("#LinkedListLoading").show();
+
+        var postParam = {
+            cdRtt: cdRtt
+        };
+
+        SC9L00243.tryAjax({
+            type: "POST",
+            cache: false,
+            url: SC9L00243.controllerPath + '/ReloadReservation',
+            data: postParam,
+            success: function (data) {
+                $(".detailsbox-reservation").html(data);
+            }
+        }, hideLoading);
+    };
+
+    var error = hideLoading;
+
+    SC9L00243.tryAction.call(this, action, error);
+}
+
+/**
+ * ヘッダー情報リロード
+ */
+SC9L00243.reloadHeader = function (cdRtt) {
     // ローディングアイコン
-    $("#LinkedListLoading").show();
+    // $("#LinkedListLoading").show();
 
     var postParam = {
         cdRtt: cdRtt
@@ -389,11 +633,11 @@ SC9L00243.reloadReservation = function (cdRtt) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00243.controllerPath + '/ReloadReservation',
+        url: SC9L00243.controllerPath + '/ReloadHeader',
         data: postParam,
         success: function (data) {
-            $(".detailsbox-reservation").html(data);
-            $("#LinkedListLoading").hide();
+            $("#reservation-information").html(data);
+            // $("#LinkedListLoading").hide();
         }
     });
 }
@@ -404,43 +648,50 @@ SC9L00243.reloadReservation = function (cdRtt) {
  */
 SC9L00243.commit = function () {
 
-    SC9L00243.showLoading();
+    var action = function () {
+        SC9L00243.showLoading();
 
-    var dfd = jQuery.Deferred();
-    var data = {
-        CdRtt: SC9L00243.rttId,
-        ChipNo: SC9L00243.chipNo,
-        ModeC: SC9L00243.modeC,
-        CstmrCd: SC9L00243.cstmrCd,
-        VclCd: SC9L00243.vclCd,
-        Teicya: {
-            Okonomi: $('#okonomiEdit').val()
-        },
-        Json: SC9L00243.jsonObj,
-        GoyomeiList: OC9L00230.goyomeiList,
-        TransferOfList: OC9L00230.transferOfList,
-        CautionList: OC9L00230.cautionList
+        var dfd = jQuery.Deferred();
+        var data = {
+            CdRtt: SC9L00243.rttId,
+            ChipNo: SC9L00243.chipNo,
+            ModeC: SC9L00243.modeC,
+            CstmrCd: SC9L00243.cstmrCd,
+            VclCd: SC9L00243.vclCd,
+            Teicya: {
+                Okonomi: $('#okonomiEdit').val()
+            },
+            Json: SC9L00243.jsonObj,
+            GoyomeiList: OC9L00230.goyomeiList,
+            TransferOfList: OC9L00230.transferOfList,
+            CautionList: OC9L00230.cautionList
+        };
+
+        var result = SC9L00243.tryAjax({
+            type: 'POST',
+            url: SC9L00243.controllerPath + '/Commit',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function (msg) {
+                if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
+                    dfd.resolve();
+                } else {
+                    console.error(msg);
+                    dfd.reject('来店詳細情報の保存に失敗: ' + msg.Message);
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.error(XMLHttpRequest);
+                dfd.reject('来店詳細情報の保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            }
+        }, SC9L00243.hideLoading);
+
+        return dfd.promise();
     };
 
-    var result = $.ajax({
-        type: 'POST',
-        url: SC9L00243.controllerPath + '/Commit',
-        contentType: 'application/json',
-        data: JSON.stringify(data),
-        success: function (msg) {
-            if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
-                dfd.resolve();
-            } else {
-                console.error(msg);
-                dfd.reject('来店詳細情報の保存に失敗: ' + msg.Message);
-            }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.error(XMLHttpRequest);
-            dfd.reject('来店詳細情報の保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-        }
-    });
-    return dfd.promise();
+    var error = SC9L00243.hideLoading;
+
+    return SC9L00243.tryAction.call(this, action, error);
 }
 
 $(function () {
@@ -487,16 +738,24 @@ $(function () {
 
     // 登録ボタン押下
     $(document).on("click", "#btnRegist", function () {
-        SC9L00243.commit()
-        .done(function () {
-            // 全データの保存が完了
-            window.parent.SC9L00243.Regist();
-        })
-        .fail(function (msg) {
-            // エラーが発生
-            alert(msg);
-            SC9L00243.hideLoading();
-        });
+
+        var action = function () {
+
+            SC9L00243.commit()
+            .done(function () {
+                // 全データの保存が完了
+                window.parent.SC9L00243.Regist();
+            })
+            .fail(function (msg) {
+                // エラーが発生
+                alert(msg);
+                SC9L00243.hideLoading();
+            });
+        };
+
+        var error = SC9L00243.hideLoading;
+
+        SC9L00243.tryAction.call(this, action, error);
     });
 });
 

@@ -20,6 +20,8 @@
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -149,9 +151,14 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00229Controller.cs">
+      <SubType>
+      </SubType>
+    </Compile>
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00243Controller.cs" />
+    <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
@@ -221,6 +228,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00230.css">
       <Link>Content\OC9L00230.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00231.css">
+      <Link>Content\OC9L00231.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00406.css">
       <Link>Content\OC9L00406.css</Link>
     </Content>
@@ -232,6 +242,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00243.css">
       <Link>Content\SC9L00243.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00248.css">
+      <Link>Content\SC9L00248.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -386,6 +399,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_selectBox.png">
       <Link>Image\OC9L00230_selectBox.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00231_pop_tit.png">
+      <Link>Image\OC9L00231_pop_tit.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg001.png">
       <Link>Image\pop_bg001.png</Link>
     </Content>
@@ -419,11 +435,17 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\purpose_button_bg02.png">
       <Link>Image\purpose_button_bg02.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\reservation_select.png">
+      <Link>Image\reservation_select.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\textbox_tea_active.png">
       <Link>Image\textbox_tea_active.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\timeline.png">
+      <Link>Image\timeline.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\todo.png">
       <Link>Image\todo.png</Link>
@@ -491,6 +513,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00230.js">
       <Link>Scripts\OC9L00230.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00231.js">
+      <Link>Scripts\OC9L00231.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00406.js">
       <Link>Scripts\OC9L00406.js</Link>
     </Content>
@@ -512,9 +537,17 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00243PopUp.js">
       <Link>Scripts\SC9L00243PopUp.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248.js">
+      <Link>Scripts\SC9L00248.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248PopUp.js">
+      <Link>Scripts\SC9L00248PopUp.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
+    <Content Include="Content\SC9L30342.css" />
+    <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
     <Content Include="Content\SC9L30302.css" />
@@ -629,12 +662,18 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
     <Content Include="Image\DownArrow2.png" />
+    <Content Include="Image\icon_step_status01.png" />
+    <Content Include="Image\icon_step_status02.png" />
+    <Content Include="Image\icon_step_status03.png" />
+    <Content Include="Image\icon_step_status04.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
+    <Content Include="Image\List1.jpg" />
     <Content Include="Image\Memo2.png" />
     <Content Include="Image\SC9L30302\RedCircle1.png" />
     <Content Include="Image\SC9L30302\Taiten.png" />
@@ -656,6 +695,15 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30333\UketsukeCounter1.png" />
     <Content Include="Image\SC9L30334\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30336\btn_yellow.png" />
+    <Content Include="Image\SC9L30336\button_black1.png" />
+    <Content Include="Image\SC9L30336\close1.png" />
+    <Content Include="Image\SC9L30336\dustbox1.png" />
+    <Content Include="Image\SC9L30336\human1.png" />
+    <Content Include="Image\SC9L30336\memo1.png" />
+    <Content Include="Image\SC9L30336\Search1.png" />
+    <Content Include="Image\SC9L30336\vehicle1.png" />
+    <Content Include="Image\SC9L30337\tag1.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\close.png" />
     <Content Include="Image\SC9L30337\companion.png" />
@@ -663,6 +711,7 @@
     <Content Include="Image\SC9L30339\visitdate_select.png" />
     <Content Include="Image\SC9L30339\visitdate_select_check.png" />
     <Content Include="Image\SC9L30341\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30342\closebtn.png" />
     <Content Include="Image\tabHeader.png" />
     <Content Include="Image\UpArrow2.png" />
     <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
@@ -675,6 +724,7 @@
     <Content Include="Scripts\SC9L30337.js" />
     <Content Include="Scripts\SC9L30339.js" />
     <Content Include="Scripts\SC9L30341.js" />
+    <Content Include="Scripts\SC9L30342.js" />
     <Content Include="WebService\WebServices.asmx" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00242\Index.cshtml">
       <Link>Views\SC9L00242\Index.cshtml</Link>
@@ -714,6 +764,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml">
       <Link>Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00248\Index.cshtml">
+      <Link>Views\SC9L00248\Index.cshtml</Link>
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
@@ -804,7 +857,7 @@
     <Content Include="Views\SC9L30333\Table.cshtml" />
     <Content Include="Views\SC9L30333\Button.cshtml" />
     <Content Include="Views\SC9L30334\_CustomerList.cshtml" />
-    <Content Include="Views\SC9L30332\ScStaffChip.cshtml" />
+    <Content Include="Views\Shared\_ScStaffChip.cshtml" />
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <Content Include="Views\SC9L30333\Chips.cshtml" />
@@ -812,6 +865,7 @@
     <Content Include="Views\SC9L30341\Index.cshtml" />
     <Content Include="Views\SC9L30341\_TenpoOutList.cshtml" />
     <Content Include="Views\SC9L30336\Tab.cshtml" />
+    <Content Include="Views\Shared\_SC9L30342.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
@@ -864,7 +918,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>50647</DevelopmentServerPort>
+          <DevelopmentServerPort>62245</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:54388/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
@@ -879,6 +933,13 @@
   <PropertyGroup>
     <PostBuildEvent>$(ProjectDir)..\Tools\CopyLinkFile.exe $(ProjectPath)</PostBuildEvent>
   </PropertyGroup>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

@@ -253,6 +253,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                         case "TOKKI":
                             TOKKI = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "MEMO":
+                            MEMO = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         default:
                             break;
                     }
@@ -482,6 +485,22 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outTOKKI; }
                 set { outTOKKI = value; }
+            }
+
+            /// <summary>
+            /// 申し送り(MEMO)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MEMO", IsNullable = false)]
+            private String outMEMO;
+
+            /// <summary>
+            /// 申し送り(MEMO)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MEMO", IsNullable = false)]
+            public String MEMO
+            {
+                get { return outMEMO; }
+                set { outMEMO = value; }
             }
         }
     }

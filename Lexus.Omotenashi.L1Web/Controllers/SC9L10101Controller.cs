@@ -14,6 +14,7 @@ using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Text;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -39,17 +40,21 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         }
 
         [HttpPost]
-        public ActionResult Load(string date)
+        public ActionResult Load(string date, string displayMode, string searchFlag, string searchText)
         {
             if (string.IsNullOrEmpty(date))
             {
                 DateTime today = DateTime.Now;
                 date = today.ToString("yyyy/MM/dd");
             }
+            if (string.IsNullOrEmpty(displayMode))
+            {
+                displayMode = "1";
+            }
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. date:{0}", date));
+            Log.Trace(string.Format("Begin. date:{0},displayMode:[1],searchFlag:[2],searchText:[3]", date, displayMode, searchFlag, searchText));
 
-            var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date);
+            var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
             var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -79,8 +84,23 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 date = DateTime.Now;
             }
+            string displayMode = "1";
+            if (!string.IsNullOrEmpty(Request["displayMode"]))
+            {
+                displayMode = Request["displayMode"];
+            }
+            string searchFlag = "1";
+            if (!string.IsNullOrEmpty(Request["searchFlag"]))
+            {
+                searchFlag = Request["searchFlag"];
+            }
+            string searchText = "";
+            if (!string.IsNullOrEmpty(Request["searchText"]))
+            {
+                searchText = Request["searchText"];
+            }
 
-            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"));
+            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"), displayMode, searchFlag, searchText);
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
             return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
         }
@@ -139,19 +159,35 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         }
 
         [HttpPost]
-        public string Raiten(string yoyakuCd)
+        public ActionResult Raiten(string yoyakuCd)
         {
             string message = string.Empty;
+            string result = "0";
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
 
             try
             {
-                this.Context.Start();
+                // 既に来店しているかチェック
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
-                l0Context.ReservationService.CreateNotifyVisit(decimal.Parse(yoyakuCd));
-                this.Context.Success();
+
+                if (l0Context.ReservationService.IsVisit(decimal.Parse(yoyakuCd)))
+                {
+                    result = "7000";
+                    message = Message[Msg.MSG10101001];
+                }
+                else
+                {
+                    this.Context.Start();
+                    l0Context.ReservationService.CreateNotifyVisit(decimal.Parse(yoyakuCd));
+                    this.Context.Success();
+
+                    // 受付管理モニターへPushを送信する
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["CAMERACODE"] = "";
+                    l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2110", parameters);
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }
@@ -162,7 +198,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 message = ex.Message;
             }
 
-            return message;
+            return Json(new { ResultCode = result, Message = message }); ;
         }
 
         [HttpPost]
