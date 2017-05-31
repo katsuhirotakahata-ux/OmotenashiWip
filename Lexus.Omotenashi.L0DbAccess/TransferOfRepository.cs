@@ -31,9 +31,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="ddTutied">通知終了日</param>
+        /// <param name="taitenFlg">退店フラグ</param>
         /// <param name="cdRtuke">完了来店受付ID</param>
         /// <returns>申し送りリスト</returns>
-        public List<TransferOfDTO> GetTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, decimal cdRtuke = 0)
+        public List<TransferOfDTO> GetTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, string taitenFlg, decimal cdRtuke = 0)
         {
             StringBuilder sql = new StringBuilder();
             DbCommand command = this.Connection.CreateCommand();
@@ -51,7 +52,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sql.AppendLine("   AND CD_VCL = :CD_VCL");
-            sql.AppendLine("   AND ( CD_STATUS = :CD_STATUS1 OR CD_STATUS = :CD_STATUS2 )");
+            if (taitenFlg != "1")
+            {
+                // 退店していなければ、有効のみ表示（退店してたらすべて表示）
+                sql.AppendLine("   AND CD_STATUS = :CD_STATUS");
+                command.Add(":CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+            }
             sql.AppendLine("   AND (");
             sql.AppendLine("          ((KB_TUTI = :KB_THIS_TIME OR KB_TUTI = :KB_EVERY_TIME) AND CD_STATUS = :CD_STATUS)");
             sql.AppendLine("       OR (KB_TUTI = :KB_PERIOD_DESIGNATION AND (DD_TUTIED IS NULL OR DD_TUTIED >= :DD_TUTIED))");
@@ -60,8 +66,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_VCL", cdVcl);
-            command.Add(":CD_STATUS1", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
-            command.Add(":CD_STATUS2", L0Constant.TVWL022TConst.CD_STATUS.Complete);
             command.Add(":KB_THIS_TIME", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
             command.Add(":KB_EVERY_TIME", L0Constant.TVWL022TConst.KB_TUTI.EveryTime);
             command.Add(":CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
