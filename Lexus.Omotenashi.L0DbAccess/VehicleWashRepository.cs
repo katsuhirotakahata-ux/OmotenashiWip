@@ -1627,6 +1627,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA, -- 27.洗車ステータス                                ");
             sb.AppendLine("   L240V.DD_HKYOTEI,   -- 28.引渡予定日         (追加)                           ");
             sb.AppendLine("   L240V.TM_HKYOTEI,   -- 29.引渡予定時間       (追加)                           ");
+            sb.AppendLine("   L240V.DD_UMODORI,   -- 28-2.受付時戻り予定日   (追加)                         ");
+            sb.AppendLine("   L240V.TM_UMODORI,   -- 29-2.受付時戻り予定時間 (追加)                         ");
             sb.AppendLine("   L240V.KB_UMATIGAISYUTU,  -- 30.待ち外出       (追加)                          ");
             sb.AppendLine("   CASE WHEN L240V.CD_UMOKUTEKI = :CLEANING -- 21:洗車(車内清掃)                 ");
             sb.AppendLine("     THEN '1' ELSE '' END FG_SEISO,  -- 31.室内清掃のみフラグ                    ");
@@ -1714,6 +1716,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("             ELSE '整備' END AS MJ_SENSYA,  -- 27.洗車ステータス         ");
             sb.AppendLine("     L101T.DD_HKYOTEI,                   -- 28.引渡予定日                ");
             sb.AppendLine("     L101T.TM_HKYOTEI,                   -- 29.引渡予定時間              ");
+            sb.AppendLine("     null,                               -- 28-2.受付時戻り予定日        ");
+            sb.AppendLine("     null,                               -- 29-2.受付時戻り予定時間      ");
             sb.AppendLine("     CASE CD_NYUSYUKKO                                                   ");
             sb.AppendLine("       WHEN '10' THEN '1'                                                ");
             sb.AppendLine("       WHEN '11' THEN '3'                                                ");
@@ -1867,8 +1871,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.CdNyusyukko = row["CD_NYUSYUKKO"].ToString(); // 入出庫区分
                     wCstmr.mjMatigaisyutsu = row["KB_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
-                    wCstmr.ddHikiYotei = row["DD_HKYOTEI"].ToString();   // 引き渡し日
-                    wCstmr.tmHikiYotei = row["TM_HKYOTEI"].ToString();   // 引き渡し時間
+                    if (row["MJ_SENSYA"].ToString() == "無洗")
+                    {
+                        wCstmr.ddHikiYotei = row["DD_UMODORI"].ToString();   // 受付時戻り予定日
+                        wCstmr.tmHikiYotei = row["TM_UMODORI"].ToString();   // 受付時戻り予定時間
+                    }
+                    else
+                    {
+                        wCstmr.ddHikiYotei = row["DD_HKYOTEI"].ToString();   // 引き渡し日
+                        wCstmr.tmHikiYotei = row["TM_HKYOTEI"].ToString();   // 引き渡し時間
+                    }
 
                     wCstmr.MjColor = row["MJ_COLOR"].ToString();
                     wCstmr.NoNoseiri = row["NO_NOSEIRI"].ToString();
@@ -1947,6 +1959,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,                                                             ");
             sb.AppendLine("  L240V.DD_HKYOTEI,   -- 引渡予定日         (追加)                                       ");
             sb.AppendLine("  L240V.TM_HKYOTEI,   -- 引渡予定時間       (追加)                                       ");
+            sb.AppendLine("  L240V.DD_UMODORI,   -- 受付時戻り予定日   (追加)                                       ");
+            sb.AppendLine("  L240V.TM_UMODORI,   -- 受付時戻り予定時間 (追加)                                       ");
             sb.AppendLine("   L240V.KB_UMATIGAISYUTU,  -- 待ち外出       (追加)                                     ");
             sb.AppendLine("  CASE WHEN L240V.CD_UMOKUTEKI = :CLEANING -- 21:洗車(車内清掃)                          ");
             sb.AppendLine("    THEN '1' ELSE '' END FG_SEISO,  -- 室内清掃のみフラグ                                ");
@@ -2021,6 +2035,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     END MJ_SENSYA,				-- 来店目的												");
             sb.AppendLine("     L101T.DD_HKYOTEI, 			-- 引渡予定日  											");
             sb.AppendLine("     L101T.TM_HKYOTEI, 			-- 引渡予定時間											");
+            sb.AppendLine("     null,                       -- 受付時戻り予定日   (追加)                            ");
+            sb.AppendLine("     null,                       -- 受付時戻り予定時間 (追加)                            ");
             sb.AppendLine("     CASE CD_NYUSYUKKO                                                                   ");
             sb.AppendLine("       WHEN '10' THEN '1'                                                                ");
             sb.AppendLine("       WHEN '11' THEN '3'                                                                ");
@@ -2114,7 +2130,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             switch (kbTanmatsu)
             {
                 case "0":
-                    sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                ");
+                    sb.AppendLine(" ORDER BY DT_WASHED                                ");
                     break;
                 //case "1":
                 //    sb.AppendLine(" ORDER BY ODR_STATUS, L313T.DT_WIPEST, L315T.DT_WORKCOMP ASC   ");
@@ -2190,8 +2206,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.mjSensya = dt.Rows[i]["MJ_SENSYA"].ToString();  // 来店目的
                     wCstmr.mjMatigaisyutsu = dt.Rows[i]["KB_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
-                    wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString();
-                    wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString();
+                    if (dt.Rows[i]["MJ_SENSYA"].ToString() == "無洗")
+                    {
+                        wCstmr.ddHikiYotei = dt.Rows[i]["DD_UMODORI"].ToString(); // 受付時戻り予定日
+                        wCstmr.tmHikiYotei = dt.Rows[i]["TM_UMODORI"].ToString(); // 受付時戻り予定時間
+                    } else {
+                        wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString(); // 引き渡し日
+                        wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString(); // 引き渡し時間
+                    }
 
                     wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
                     wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
