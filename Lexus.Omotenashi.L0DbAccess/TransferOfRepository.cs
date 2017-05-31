@@ -51,6 +51,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sql.AppendLine("   AND CD_VCL = :CD_VCL");
+            sql.AppendLine("   AND ( CD_STATUS = :CD_STATUS1 OR CD_STATUS = :CD_STATUS2 )");
             sql.AppendLine("   AND (");
             sql.AppendLine("          ((KB_TUTI = :KB_THIS_TIME OR KB_TUTI = :KB_EVERY_TIME) AND CD_STATUS = :CD_STATUS)");
             sql.AppendLine("       OR (KB_TUTI = :KB_PERIOD_DESIGNATION AND (DD_TUTIED IS NULL OR DD_TUTIED >= :DD_TUTIED))");
@@ -59,6 +60,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_STATUS1", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+            command.Add(":CD_STATUS2", L0Constant.TVWL022TConst.CD_STATUS.Complete);
             command.Add(":KB_THIS_TIME", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
             command.Add(":KB_EVERY_TIME", L0Constant.TVWL022TConst.KB_TUTI.EveryTime);
             command.Add(":CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
