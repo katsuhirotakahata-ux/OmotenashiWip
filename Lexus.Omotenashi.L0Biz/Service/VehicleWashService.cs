@@ -1550,15 +1550,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 case ReservDiv.RESERV_SMB:    // SMB
                     dto.KbLink = L3Constant.DB.KB_LINK.SMB;
-                    canceldiv = CANCEL_RECEPT;
                     break;
                 case ReservDiv.RESERV_RECEPT:    // 予約
                     dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-                    canceldiv = CANCEL_RECEPT;
                     break;
                 case ReservDiv.RESERV_RAITEN:    // 来店
                     dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-                    canceldiv = CANCEL_RAITEN;
                     break;
 
             }
