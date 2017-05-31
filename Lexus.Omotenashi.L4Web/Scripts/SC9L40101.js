@@ -162,8 +162,14 @@ SC9L40101.SetChipList = function (data) {
     chip += '</div>';
     chip += '</div>';
     chip += '<div class="chip-schedule">';
-    chip += '<div class="chip-start ' + SC9L40101.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：<span>' + SC9L40101.GetTime(item.workStartTime) + '</span></div>';
-    chip += '<div class="chip-finish ' + SC9L40101.CheckOverTime(item.workEndTime) + '">完了：<span>' + SC9L40101.GetTime(item.workEndTime) + '</span></div>';
+    chip += '<div class="chip-start ' + SC9L40101.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
+    chip += '<span>' + SC9L40101.GetTime(item.dispStartTime) + '</span>';
+    chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
+    chip += '</div>';
+    chip += '<div class="chip-finish ' + SC9L40101.CheckOverTime(item.workEndTime) + '">完了：';
+    chip += '<span>' + SC9L40101.GetTime(item.dispEndTime) + '</span>';
+    chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
+    chip += '</div>';
     chip += '</div>';
     chip += '</div>';
     chip = $(chip);
@@ -253,22 +259,23 @@ SC9L40101.GetTime = function (date) {
   if (!date) {
     return '';
   }
-  // サーバーから送られて来た日付をyyyy/MM/dd HH:mm:ssに変換
+  // サーバーから送られて来た日付をyyyy/MM/dd HH:mmに変換
   if (date.toString().match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/)) {
     date = date.replace(/-/g, '/');
     date = date.replace(/T/g, ' ');
+    date = date.substr(0, 16);
   }
   var time = new Date(date.toString());
   return ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);
 }
 /**
- * 予定時間を超えていたら赤色になるクラス名を返します
+ * 予定時間以降なら赤色になるクラス名を返します
  */
 SC9L40101.CheckOverTime = function (schedule, record) {
   if(!record){
     record = new Date();
   }
-  if (SC9L40101.GetTime(schedule.toString()) < SC9L40101.GetTime(record.toString())) {
+  if (SC9L40101.GetTime(schedule.toString()) <= SC9L40101.GetTime(record.toString())) {
     return 'chip-over-time';
   } else {
     return '';
@@ -364,17 +371,18 @@ $(function () {
     $('#overlay').hide();
     $('#popup').hide();
   });
-  // 時間が過ぎたら赤くする処理
+  // 予定時間以降になったら赤くする処理
   $('#header-time').change(function () {
-    // 開始時間が現在の時間を過ぎたら赤くする
-    $('.schedule-chip .chip-start span').each(function (index, element) {
-      if ($(this).text() < SC9L40101.GetTime(new Date())) {
+    // 開始時間が現在の時間以降になったら赤くする
+    $('.chip-start-check').each(function (index, element) {
+      if ($(this).text() <= SC9L40101.GetTime(new Date()) &&
+        $(this).parent().parent().parent().hasClass('schedule-chip')) {
         $(this).parent().addClass('chip-over-time');
       }
     });
-    // 完了時間が現在の時間を過ぎたら赤くする
-    $('.chip-finish span').each(function (index, element) {
-      if ($(this).text() < SC9L40101.GetTime(new Date())) {
+    // 完了時間が現在の時間以降になったら赤くする
+    $('.chip-finish-check').each(function (index, element) {
+      if ($(this).text() <= SC9L40101.GetTime(new Date())) {
         $(this).parent().addClass('chip-over-time');
       }
     });

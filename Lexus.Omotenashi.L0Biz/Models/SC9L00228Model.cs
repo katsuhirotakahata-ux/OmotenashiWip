@@ -129,5 +129,35 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 車種リスト
         /// </summary>
         public List<SyameiModel> CatNameList { get; set; }
+
+        /// <summary>
+        /// 試乗車リスト
+        /// </summary>
+        public List<FacilityModel> TestCarList { get; set; }
+
+        /// <summary>
+        /// 試乗車予約リスト
+        /// </summary>
+        public List<FacilityReservationModel> TestCarReservationList { get; set; }
+
+        /// <summary>
+        /// 納車ルームリスト
+        /// </summary>
+        public List<FacilityModel> DeliveryCarRoomList { get; set; }
+
+        /// <summary>
+        /// 納車ルーム予約リスト
+        /// </summary>
+        public List<FacilityReservationModel> DeliveryCarRoomReservationList { get; set; }
+
+        /// <summary>
+        /// ラウンジリスト
+        /// </summary>
+        public List<FacilityModel> LoungeList { get; set; }
+
+        /// <summary>
+        /// ラウンジ予約リスト
+        /// </summary>
+        public List<FacilityReservationModel> LoungeReservationList { get; set; }
     }
 }

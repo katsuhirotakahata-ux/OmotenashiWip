@@ -192,6 +192,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00230.css">
       <Link>Content\OC9L00230.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00231.css">
+      <Link>Content\OC9L00231.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00406.css">
       <Link>Content\OC9L00406.css</Link>
     </Content>
@@ -348,6 +351,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_selectBox.png">
       <Link>Image\OC9L00230_selectBox.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00231_pop_tit.png">
+      <Link>Image\OC9L00231_pop_tit.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg001.png">
       <Link>Image\pop_bg001.png</Link>
     </Content>
@@ -369,6 +375,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\purpose_button_bg02.png">
       <Link>Image\purpose_button_bg02.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\reservation_select.png">
+      <Link>Image\reservation_select.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
     </Content>
@@ -389,6 +398,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
       <Link>Image\tab_btn03_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\timeline.png">
+      <Link>Image\timeline.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\todo.png">
       <Link>Image\todo.png</Link>
@@ -440,6 +452,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00230.js">
       <Link>Scripts\OC9L00230.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00231.js">
+      <Link>Scripts\OC9L00231.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00406.js">
       <Link>Scripts\OC9L00406.js</Link>
@@ -587,7 +602,11 @@
     <Content Include="Image\calendar.png" />
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\chipList_active.jpg" />
+    <Content Include="Image\Common\button_black1.png" />
     <Content Include="Image\Common\close_button2.png" />
+    <Content Include="Image\Common\human1.png" />
+    <Content Include="Image\Common\Search1.png" />
+    <Content Include="Image\Common\vehicle1.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
     <Content Include="Image\graphHeader.png" />
@@ -603,6 +622,7 @@
     <Content Include="Image\reaction_button_red_bg02.png" />
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />
+    <Content Include="Image\search.png" />
     <Content Include="Image\smb.png" />
     <Content Include="Image\testDrive.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />

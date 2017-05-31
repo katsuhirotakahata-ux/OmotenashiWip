@@ -325,5 +325,26 @@ tbody.scrollBody {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
 }
 
+.sortBtn {
+    cursor: pointer;
+}
 
+.dispNone {
+    display: none !important;
+}
 
+/**
+ * 表示対象0件メッセージ
+ */
+#chip-customer-info-board-listbox .chip-customer-info-board-list table tr.dispNoBodyRow {
+    height: 63px;
+    width: 1828px;
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table td.dispNoBodyCol {
+    height: 63px;
+    width: 1828px;
+    text-align: center;
+    color: white;
+    padding-top: 20px;
+    background: none;
+}

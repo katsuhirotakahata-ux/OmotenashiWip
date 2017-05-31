@@ -279,6 +279,7 @@ andon */
 #andonVisitCount {
     cursor:pointer;
 }
+
 .andonValUnit {
     font-size: 20px;
     padding-left: 5px;
@@ -2332,8 +2333,6 @@ Add */
     -ms-touch-action: none;
     touch-action: none;
 }
-
-
 
 .dragChipSelected
 {

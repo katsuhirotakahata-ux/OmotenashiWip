@@ -59,7 +59,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISyameiService _SyameiService;
         private IVisitPurposeInfoService _VisitPurposeInfo;
         private IMemoService _MemoService;
+        private IFacilityReservationService _FacilityReservationService;
         private IKeyTagLabelService _KeyTagLabelService;
+        private IVehicleConditionService _VehicleConditionService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -425,11 +427,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 施設予約サービスを取得する
+        /// </summary>
+        public IFacilityReservationService FacilityReservationService
+        {
+            get { return _FacilityReservationService ?? (_FacilityReservationService = new FacilityReservationService(this)); }
+        }
+
+        /// <summary>
         /// 鍵ラベル印刷サービスを取得する
         /// </summary>
         public IKeyTagLabelService KeyTagLabelService
         {
             get { return _KeyTagLabelService ?? (_KeyTagLabelService = new KeyTagLabelService(this)); }
+        }
+        
+        /// <summary>
+        /// 車両状態サービスを取得する
+        /// </summary>
+        public IVehicleConditionService VehicleConditionService
+        {
+            get { return _VehicleConditionService ?? (_VehicleConditionService = new VehicleConditionService(this)); }
         }
         #endregion
     }

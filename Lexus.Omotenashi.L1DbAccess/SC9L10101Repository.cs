@@ -190,8 +190,11 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyskuDt">予約年月日</param>
+        /// <param name="displayMode">画面表示モード</param>
+        /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
+        /// <param name="searchText">検索内容</param>
         /// <returns>来店予定リスト</returns>
-        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt)
+        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText)
         {
             DataTable dt = new DataTable();
 
@@ -200,6 +203,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT TVWL101T.CD_YOYAKU ");
+                sql.AppendLine("      , TVWL101TG.DT_YOYAKU ");
                 sql.AppendLine("      , TVWL101TG.TM_YOTEI ");
                 sql.AppendLine("      , TVWL101T.KN_OKYAKUSE AS KN_OKYAKUSE_M ");
                 sql.AppendLine("      , TVWL101T.KN_OKYAKUME AS KN_OKYAKUME_M ");
@@ -301,6 +305,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		      ,MAX(TVWL101T.MJ_DAISYAME) MJ_DAISYAME                                              --代車 ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_MOKUTEKIS     --予約目的コード ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKIS     --予約目的分類 ");
+                sql.AppendLine(" 		      ,MIN(TVWL101T.DT_YOYAKU) DT_YOYAKU --予約日付 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.TM_YOTEI) TM_YOTEI --予約時間 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.KJ_DRIKUSIM) KJ_DRIKUSIM --代車_陸支名称 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.KB_DNOSYASYU) KB_DNOSYASYU --代車_車種区分 ");
@@ -313,7 +318,24 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL101T.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI ");
                 sql.AppendLine(" 		 WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine(" 		   AND TVWL101T.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                if (displayMode == "1")
+                {
+                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                }
+                else if (displayMode == "2")
+                {
+                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU >= :DT_YOYAKU1 ");
+                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU <= :DT_YOYAKU2 ");
+                    if (searchFlag == "1")
+                    {
+                        sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                    }
+                    else if (searchFlag == "2")
+                    {
+                        sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI LIKE '%'|| :NO_NOSEIRI ||'%' ");
+                    }
+                }
                 sql.AppendLine(" 		   AND TVWL101T.MJ_MOKUP IS NOT NULL ");
                 sql.AppendLine(" 		   AND (TVWL101T.CD_NYUSYUKKO IS NULL ");
                 sql.AppendLine(" 		    OR TVWL101T.CD_NYUSYUKKO IN ('1','2','10','12','14','23','24')) ");
@@ -344,6 +366,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		      ,MAX(TVWL101T.MJ_DAISYAME) MJ_DAISYAME                                              --代車 ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_MOKUTEKIS     --予約目的コード ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKIS     --予約目的分類 ");
+                sql.AppendLine(" 		      ,MIN(TVWL101T.DT_YOYAKU) DT_YOYAKU --予約日付 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.TM_YOTEI) TM_YOTEI --予約時間 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.KJ_DRIKUSIM) KJ_DRIKUSIM --代車_陸支名称 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.KB_DNOSYASYU) KB_DNOSYASYU --代車_車種区分 ");
@@ -356,7 +379,24 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL101T.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI ");
                 sql.AppendLine(" 		 WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine(" 		   AND TVWL101T.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                if (displayMode == "1")
+                {
+                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                }
+                else if (displayMode == "2")
+                {
+                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU >= :DT_YOYAKU1 ");
+                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU <= :DT_YOYAKU2 ");
+                    if (searchFlag == "1")
+                    {
+                        sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                    }
+                    else if (searchFlag == "2")
+                    {
+                        sql.AppendLine(" 		   AND TVWL101T.NO_NOSEIRI LIKE '%'|| :NO_NOSEIRI ||'%' ");
+                    }
+                }
                 sql.AppendLine(" 		   AND TVWL101T.MJ_MOKUP IS NOT NULL ");
                 sql.AppendLine(" 		   AND (TVWL101T.CD_NYUSYUKKO IS NULL ");
                 sql.AppendLine(" 		    OR TVWL101T.CD_NYUSYUKKO IN ('1','2','10','12','14','23','24')) ");
@@ -401,7 +441,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   LEFT JOIN TBV0201M@ai21j BV201 ");
                 sql.AppendLine("     ON BV201.CD_KAISYA = MEIGI.CD_KAISYA ");
                 sql.AppendLine("    AND BV201.CD_TENPO = MEIGI.CD_STAFFTEN ");
-                sql.AppendLine("  ORDER BY TVWL101T.TM_YOTEI ");
+                sql.AppendLine("  ORDER BY TVWL101T.DT_YOYAKU ");
+                sql.AppendLine("         , TVWL101T.TM_YOTEI ");
                 sql.AppendLine("         , TVWL101T.KN_OKYAKUSE ");
                 sql.AppendLine("         , TVWL101T.KN_OKYAKUME ");
                 sql.AppendLine("         , TVWL101T.CD_YOYAKU ");
@@ -411,7 +452,26 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":DT_YOYAKU", yoyskuDt.Replace("/", ""));
+                if (displayMode == "1")
+                {
+                    command.Add(":DT_YOYAKU", yoyskuDt.Replace("/", ""));
+                }
+                else if (displayMode == "2")
+                {
+                    DateTime yoyskuDate = DateTime.Parse(yoyskuDt);
+                    DateTime startDate = yoyskuDate.AddMonths(-1);
+                    DateTime endDate = yoyskuDate.AddMonths(1);
+                    command.Add(":DT_YOYAKU1", startDate.ToString("yyyyMMdd"));
+                    command.Add(":DT_YOYAKU2", endDate.ToString("yyyyMMdd"));
+                    if (searchFlag == "1")
+                    {
+                        command.Add(":KN_OKYAKUSEME", searchText);
+                    }
+                    else if (searchFlag == "2")
+                    {
+                        command.Add(":NO_NOSEIRI", searchText);
+                    }
+                }
 
                 // 実行
                 this.Fill(dt, command);

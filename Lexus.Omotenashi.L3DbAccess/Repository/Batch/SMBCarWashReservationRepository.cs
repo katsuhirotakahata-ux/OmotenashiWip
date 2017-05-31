@@ -241,7 +241,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_LYOYAKU IS NULL
                         AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
-                        AND T101.CD_NYUSYUKKO IN (10, 11, 12, 13, 14, 15)
+                        AND T101.CD_NYUSYUKKO IN (10, 11, 12, 13, 14)
                         AND T101.KB_DELETE = '0'
                         AND T315.CD_YOYAKU IS NULL
                     UNION
@@ -265,7 +265,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU
                         AND T315.CD_KAISYA = :CD_KAISYA
                         AND T315.CD_TENPO = :CD_TENPO
-                        AND T101.CD_NYUSYUKKO IN (10, 11, 12, 13, 14, 15)
+                        AND T101.CD_NYUSYUKKO IN (10, 11, 12, 13, 14)
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_DELETE = '0'
                         AND T315.KB_DELETE = '0'

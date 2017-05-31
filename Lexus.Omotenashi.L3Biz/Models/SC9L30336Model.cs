@@ -34,6 +34,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Badge { get; set; }
 
         /// <summary>
+        /// 検索表示
+        /// </summary>
+        public string Search { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         /// <param name="l"></param>

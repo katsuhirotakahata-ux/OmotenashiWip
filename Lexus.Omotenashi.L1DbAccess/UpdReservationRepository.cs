@@ -15,6 +15,57 @@ namespace Lexus.Omotenashi.L1DbAccess
 {
     class UpdReservationRepository : BaseRepository, IUpdReservationRepository
     {
+        #region 定数
+        /// <summary>
+        /// ストール予約明細DB定数
+        /// </summary>
+        public static class TBSA005GConst
+        {
+            /// <summary>
+            /// 実績ステータス
+            /// </summary>
+            public static class CD_JISEKIST
+            {
+                /// <summary>
+                /// 未入庫
+                /// </summary>
+                public const string NoGoodsReceipt = "00";
+
+                /// <summary>
+                /// 未入庫(未来店)
+                /// </summary>
+                public const string NoGoodsReceiptNoVisit = "01";
+
+                /// <summary>
+                /// 仮置き
+                /// </summary>
+                public const string TemporarilyPlaced = "02";
+
+                /// <summary>
+                /// 移管
+                /// </summary>
+                public const string Transfer = "03";
+
+                /// <summary>
+                /// 外注
+                /// </summary>
+                public const string Outsourcing = "04";
+
+                /// <summary>
+                /// 引取中
+                /// </summary>
+                public const string TakingOver = "05";
+
+                /// <summary>
+                /// 作業待ち
+                /// </summary>
+                public const string AwaitingWork = "06";
+
+                // バッチで使う定数は上記のみのため、他の定数は現時点では定義しない
+            }
+        }
+        #endregion
+
         #region コンストラクタ
         public UpdReservationRepository(BaseDbAccessContext context)
             : base(context)
@@ -116,7 +167,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :DT_SAKUSEI AS DT_SAKUSEI,");
                         sb.AppendLine(" :DT_KOSIN AS DT_KOSIN,");
                         sb.AppendLine(" :CD_SKSIKINO AS CD_SKSIKINO,");
-                        sb.AppendLine(" :CD_KSNKINO AS CD_KSNKINO");
+                        sb.AppendLine(" :CD_KSNKINO AS CD_KSNKINO,");
+                        sb.AppendLine(" :DD_SGYOST AS DD_SGYOST,");
+                        sb.AppendLine(" :TM_SGYOST AS TM_SGYOST,");
+                        sb.AppendLine(" :CD_JISEKIST AS CD_JISEKIST");
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
@@ -175,8 +229,40 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KB_DNOSYASYU = SMB.KB_DNOSYASYU,");
                         sb.AppendLine("  TVWL101T.CD_DNOGYOTAI = SMB.CD_DNOGYOTAI,");
                         sb.AppendLine("  TVWL101T.CD_DNOGYOTAID = SMB.CD_DNOGYOTAID,");
-                        sb.AppendLine("  TVWL101T.NO_DNOSEIRI = SMB.NO_DNOSEIRI");
+                        sb.AppendLine("  TVWL101T.NO_DNOSEIRI = SMB.NO_DNOSEIRI,");
 
+                        sb.AppendLine("  TVWL101T.DD_SGYOST = (");
+                        sb.AppendLine("      CASE ");
+                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IS NULL");
+                        sb.AppendLine("                 THEN SMB.DD_SGYOST");
+                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IN (");
+                        sb.AppendLine("                   :NO_GOODS_RECEIPT ");
+                        sb.AppendLine("                 , :NO_GOODS_RECEIPT_NO_VISIT ");
+                        sb.AppendLine("                 , :TEMPORARILY_PLACED ");
+                        sb.AppendLine("                 , :TRANSFER ");
+                        sb.AppendLine("                 , :OUTSORCING ");
+                        sb.AppendLine("                 , :TAKING_OVER ");
+                        sb.AppendLine("                 , :AWAITING_WORK ");
+                        sb.AppendLine("               ) THEN SMB.DD_SGYOST ");
+                        sb.AppendLine("          ELSE TVWL101T.DD_SGYOST ");
+                        sb.AppendLine("          END ");
+                        sb.AppendLine("  ), ");
+                        sb.AppendLine("  TVWL101T.TM_SGYOST = (");
+                        sb.AppendLine("      CASE ");
+                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IS NULL");
+                        sb.AppendLine("                 THEN SMB.TM_SGYOST");
+                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IN (");
+                        sb.AppendLine("                   :NO_GOODS_RECEIPT ");
+                        sb.AppendLine("                 , :NO_GOODS_RECEIPT_NO_VISIT ");
+                        sb.AppendLine("                 , :TEMPORARILY_PLACED ");
+                        sb.AppendLine("                 , :TRANSFER ");
+                        sb.AppendLine("                 , :OUTSORCING ");
+                        sb.AppendLine("                 , :TAKING_OVER ");
+                        sb.AppendLine("                 , :AWAITING_WORK ");
+                        sb.AppendLine("               ) THEN SMB.TM_SGYOST ");
+                        sb.AppendLine("          ELSE TVWL101T.TM_SGYOST ");
+                        sb.AppendLine("          END ");
+                        sb.AppendLine("  ) ");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
@@ -238,8 +324,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" KB_DNOSYASYU, ");
                         sb.AppendLine(" CD_DNOGYOTAI, ");
                         sb.AppendLine(" CD_DNOGYOTAID, ");
-                        sb.AppendLine(" NO_DNOSEIRI) ");
+                        sb.AppendLine(" NO_DNOSEIRI, ");
 
+                        sb.AppendLine(" DD_SGYOST, ");
+                        sb.AppendLine(" TM_SGYOST ) ");
                         sb.AppendLine("  VALUES");
                         sb.AppendLine(" (SMB.CD_KAISYA,");
                         sb.AppendLine(" SMB.CD_TENPO,");
@@ -299,7 +387,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.KB_DNOSYASYU, ");
                         sb.AppendLine(" SMB.CD_DNOGYOTAI, ");
                         sb.AppendLine(" SMB.CD_DNOGYOTAID, ");
-                        sb.AppendLine(" SMB.NO_DNOSEIRI) ");
+                        sb.AppendLine(" SMB.NO_DNOSEIRI, ");
+
+                        sb.AppendLine(" SMB.DD_SGYOST,");
+                        sb.AppendLine(" SMB.TM_SGYOST ) ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
@@ -362,6 +453,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIKINO", this.ProgramId);
                         command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":DD_SGYOST", dto.DdSgyost ?? string.Empty);
+                        command.Add(":TM_SGYOST", dto.TmSgyost ?? string.Empty);
+                        command.Add(":CD_JISEKIST", dto.CdJisekiSt ?? string.Empty);
+                        command.Add(":NO_GOODS_RECEIPT", TBSA005GConst.CD_JISEKIST.NoGoodsReceipt);
+                        command.Add(":NO_GOODS_RECEIPT_NO_VISIT", TBSA005GConst.CD_JISEKIST.NoGoodsReceiptNoVisit);
+                        command.Add(":TEMPORARILY_PLACED", TBSA005GConst.CD_JISEKIST.TemporarilyPlaced);
+                        command.Add(":TRANSFER", TBSA005GConst.CD_JISEKIST.Transfer);
+                        command.Add(":OUTSORCING", TBSA005GConst.CD_JISEKIST.Outsourcing);
+                        command.Add(":TAKING_OVER", TBSA005GConst.CD_JISEKIST.TakingOver);
+                        command.Add(":AWAITING_WORK", TBSA005GConst.CD_JISEKIST.AwaitingWork);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);

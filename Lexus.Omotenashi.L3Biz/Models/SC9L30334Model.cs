@@ -75,46 +75,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string DtKentiFull { get; set; }
 
             /// <summary>
-            /// お客様名同一フラグ
-            /// </summary>
-            public string KbOnaji { get; set; }
-
-            /// <summary>
-            /// お客様名漢字
-            /// </summary>
-            public string KjMeigi { get; set; }
-
-            /// <summary>
-            /// お客様カナ姓
-            /// </summary>
-            public string KnMeigise { get; set; }
-
-            /// <summary>
-            /// お客様カナ名
-            /// </summary>
-            public string KnMeigime { get; set; }
-
-            /// <summary>
-            /// 使用者名漢字
-            /// </summary>
-            public string KjSiyo { get; set; }
-
-            /// <summary>
-            /// 使用者カナ姓
-            /// </summary>
-            public string KnSiyosei { get; set; }
-
-            /// <summary>
-            /// 使用者カナ名
-            /// </summary>
-            public string KnSiyomei { get; set; }
-
-            /// <summary>
-            /// 新規フラグ
-            /// </summary>
-            public string FgNew { get; set; }
-
-            /// <summary>
             /// 表示用お名前
             /// </summary>
             public string DispName { get; set; }
@@ -202,15 +162,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DtKenti = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
                                       : visitor.DtKenti.ToString("M/dd");
                     data.DtKentiFull = visitor.DtKenti.ToString();
-                    data.KbOnaji = visitor.KbOnaji;
-                    data.KnMeigise = visitor.KnOkyakuse;
-                    data.KnMeigime = visitor.KnOkyakume;
-                    data.KjMeigi = visitor.KjOkyaku;
-                    data.KnSiyosei = visitor.KnSiyosei;
-                    data.KnSiyomei = visitor.KnSiyomei;
-                    data.KjSiyo = visitor.KjSiyo;
-                    data.FgNew = visitor.FgNew;
-                    data.DispName = visitor.KjSiyo;
+                    data.DispName = visitor.KjOkyaku;
                     data.KjTanscmei = visitor.KjTanscmei;
                     data.MJSyamei = visitor.MjSyasyu;
                     data.MJColor = visitor.MjColor;

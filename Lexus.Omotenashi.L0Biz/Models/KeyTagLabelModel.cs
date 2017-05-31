@@ -40,7 +40,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string MjRaitenDate { get; set; }
 
-
         /// <summary>
         /// 来店時間
         /// </summary>

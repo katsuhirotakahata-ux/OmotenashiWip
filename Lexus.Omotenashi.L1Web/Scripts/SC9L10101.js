@@ -32,39 +32,204 @@ SC9L10101.noShowIntervalUnit = 60000;
 SC9L10101.storageKeyShownReservationId = 'SC9L10101.storageKeyShownReservationId';
 SC9L10101.prefixReservationId = 'RID_';
 
-SC9L10101.load = function(date) {
-  $('#divLoadingIcon').show();
-  $.ajax({
-    type: 'POST',
-    url: SC9L10101.controllerPath + '/Load',
-    data: {
-      'date': date,
-    },
-    success: function(data) {
-      SC9L10101.kaisyaCd = data.CdKaisya;
-      SC9L10101.tenpoCd = data.CdTenpo;
-      SC9L10101.kosinDt = data.DtKosin;
-      SC9L10101.LatestUpdateDate = data.DtKosin;
-      SC9L10101.setReservationList(data);
-      SC9L10101.reservationList = data.reservationList;
-      SC9L10101.setFilter(data);
-      SC9L10101.statusFilter = data.statusFilter;
-      SC9L10101.mokutekiFilter = data.mokutekiFilter;
-      SC9L10101.katudoFilter = data.katudoFilter;
-      SC9L10101.tantoFilter = data.tantoFilter;
-      SC9L10101.serviceFilter = data.serviceFilter;
-      if (data.KbService == '0') {
-        $('[id=main] option[value=5]').remove();
+
+/**
+ * 検索内容
+ */
+SC9L10101.searchText = '';
+
+/**
+ * 検索用のフラグ 1：名前, 2：車番
+ */
+SC9L10101.searchFlag = 1;
+
+/**
+ * 画面表示モード 2：名前車番検索の場合, 1：以外の場合
+ */
+SC9L10101.displayMode = 1;
+
+
+/**
+ * エラートラップ用の関数を定義する
+ * @param {object} ns - 名前空間(namespace)
+ */
+(function (ns) {
+  /**
+   * エラートラップを行いつつ引数で指定されたアクションを実行します
+   * @param {function} action - 実行したいアクション
+   * @param {function} error - 例外発生時に行う処理
+   * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.tryAction = ns.tryAction || function (action, error, complete) {
+
+    try {
+
+      if (action) {
+
+        action.call(this);
       }
-      SC9L10101.noShowInterval = data.noShowInterval;
-      SC9L10101.checkReservationTimeover(SC9L10101.noShowInterval);
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      console.error('来店予定リストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-      $('#divLoadingIcon').hide();
+
+    } catch (e) {
+
+      console.log("tryAction Error: " + e.message, e);
+
+      if (error) {
+
+        error.call(this, e);
+      }
+
+    } finally {
+
+      if (complete) {
+
+        complete.call(this);
+      }
     }
-  });
+  };
+
+  /**
+   * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+   * @param {function} action - 実行したいアクション
+   * @param {function} error - 例外発生時に行う処理
+   * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+    return function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
+    };
+  };
+
+  /**
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+   * @param {object} params - Ajaxのパラメータ
+   * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+
+    var innerSuccess = params.success;
+    var innerError = params.error;
+    var innerComplete = params.complete;
+
+    if (params.success) {
+
+      params.success = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
+      };
+    }
+
+    if (params.error) {
+
+      params.error = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerError.apply(this, args); });
+      };
+    }
+
+    params.complete = function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () {
+
+        if (innerComplete) {
+
+          innerComplete.apply(this, args);
+        }
+
+      }, null, finallyAction);
+    };
+
+    return $.ajax(params);
+  };
+
+  /** 
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+   * @param {string} url - POST先URL 
+   * @param {object} data - 送信データ 
+   * @param {function} resultAction - サーバーからの応答に対する処理関数 
+   * @param {string} dataType - サーバー応答のデータ種別 
+   * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+   */
+  ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+    var innerAction = resultAction;
+
+    if (resultAction) {
+
+      resultAction = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
+      };
+
+    } else {
+
+      resultAction = finallyAction;
+    }
+
+    return $.post(url, data, resultAction, dataType);
+  };
+})(SC9L10101);
+
+
+SC9L10101.load = function (date) {
+
+  var hideLoading = function () {
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L10101.tryAjax({
+      type: 'POST',
+      url: SC9L10101.controllerPath + '/Load',
+      data: {
+        'date': date,
+        'displayMode': SC9L10101.displayMode,
+        'searchFlag': SC9L10101.searchFlag,
+        'searchText': SC9L10101.searchText,
+      },
+      success: function (data) {
+        SC9L10101.kaisyaCd = data.CdKaisya;
+        SC9L10101.tenpoCd = data.CdTenpo;
+        SC9L10101.kosinDt = data.DtKosin;
+        SC9L10101.LatestUpdateDate = data.DtKosin;
+        SC9L10101.setReservationList(data);
+        SC9L10101.reservationList = data.reservationList;
+        SC9L10101.setFilter(data);
+        SC9L10101.statusFilter = data.statusFilter;
+        SC9L10101.mokutekiFilter = data.mokutekiFilter;
+        SC9L10101.katudoFilter = data.katudoFilter;
+        SC9L10101.tantoFilter = data.tantoFilter;
+        SC9L10101.serviceFilter = data.serviceFilter;
+        if (data.KbService == '0') {
+          $('[id=main] option[value=5]').remove();
+        }
+        SC9L10101.noShowInterval = data.noShowInterval;
+        SC9L10101.checkReservationTimeover(SC9L10101.noShowInterval);
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        console.error('来店予定リストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      }
+    },
+    hideLoading);
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -121,7 +286,17 @@ SC9L10101.setReservationList = function(data) {
     } else {
       yoteiTime = item.TmYotei.substr(0, 2) + ':' + item.TmYotei.substr(-2);
     }
-    chipMain.append('<div class="chip-date"><div class="chip-time">' + yoteiTime + '</div></div>');
+    if (SC9L10101.displayMode == "1") {
+        chipMain.append('<div class="chip-date"><div class="chip-time">' + yoteiTime + '</div></div>');
+    } else if (SC9L10101.displayMode == "2") {
+        // 予約日付
+        var yoyakuDate = item.DtYoyaku.substr(4, 2) + '月' + item.DtYoyaku.substr(-2) + '日';
+        var yoyaku = '<div class="chip-date">';
+        yoyaku += '<div class="chip-yoyaku-date">' + yoyakuDate + '</div>';
+        yoyaku += '<div class="chip-yoyaku-time">' + yoteiTime + '</div></div>';
+        chipMain.append(yoyaku);
+
+    }
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
@@ -152,13 +327,20 @@ SC9L10101.setReservationList = function(data) {
     // 顧客情報予備区分
     okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
     // 担当SC, TS
-    okyaku += '<div class="chip-car-number">';
-    if (item.KjTantoOrTenpo) {
-      okyaku += item.KjTantoOrTenpo;
-    }
     if (data.KbService == '1' && item.KjMeka) {
-      okyaku += ' ' + item.KjMeka + 'TS';
+        okyaku += '<div class="chip-car-number" style="width:125px;">';
+        if (item.KjTantoOrTenpo) {
+            okyaku += item.KjTantoOrTenpo;
+        }
+        okyaku += '</div><div class="chip-car-number1">';
+        okyaku += item.KjMeka + 'TS';
+    } else {
+        okyaku += '<div class="chip-car-number" style="width:251px;">';
+        if (item.KjTantoOrTenpo) {
+            okyaku += item.KjTantoOrTenpo;
+        }
     }
+
     okyaku += '</div></div></div>';
     chipMain.append(okyaku);
 
@@ -234,6 +416,10 @@ SC9L10101.setReservationList = function(data) {
     }
 
     // 右ボタンエリア
+    if (SC9L10101.displayMode == "2") {
+        todayStr = today.getFullYear() + ('0' + (today.getMonth() + 1)).substr(-2) + ('0' + today.getDate()).substr(-2);
+        todayFlag = item.DtYoyaku == todayStr;
+    }
     if ((!item.CdRtt || item.CdRtt == '0') && todayFlag) {
       var rightBtn = '<div class="chip-reaction-blue">';
       rightBtn += '<div class="chip-reaction-blue-button"></div>';
@@ -246,7 +432,7 @@ SC9L10101.setReservationList = function(data) {
     var parameter =
       (item.CdCstmr || '0') + ',' +
       (item.CdVcl || '0') + ',' +
-      (data.DtYoyaku.replace(/\//g, "") || '0') + ',' +
+      (item.DtYoyaku.replace(/\//g, "") || '0') + ',' +
       (item.TmYotei || '0');
     chipMain.append('<div class="chip-parameter">' + parameter + '</div>');
   }
@@ -272,9 +458,6 @@ SC9L10101.setReservationList = function(data) {
       SC9L10101.raiten($(this).parent().parent().attr('id'));
   });
 
-
-
-  $('#divLoadingIcon').hide();
   //
   $('.tying-button').click(function () {
 
@@ -510,7 +693,7 @@ function dateSubmit() {
 }
 //
 function csv() {
-  window.open(SC9L10101.controllerPath + '/Csv?date=' + $('#SC9L10101-datepicker').val());
+    window.open(SC9L10101.controllerPath + '/Csv?date=' + $('#SC9L10101-datepicker').val() + '&displayMode=' + SC9L10101.displayMode + '&searchFlag=' + SC9L10101.searchFlag + '&searchText=' + SC9L10101.searchText);
 }
 //
 $(function() {
@@ -667,21 +850,28 @@ $(function() {
   // 顧客車両検索画面を開きます。
   $(document).on('click', '#newButton', function() {
 
-    $('#divLoadingIcon').show();
-    SC9L00225.Show(
-      '',
-      function(){
-        $('#divLoadingIcon').hide();
-        $('#overlay').show();
-      },
-        function(cstId, vclId) {
-          $('#overlay').hide();
-          // 予約登録画面を呼び出します
-          SC9L10101.openEditDialog(cstId, vclId);
+    var action = function () {
+
+      $('#divLoadingIcon').show();
+      SC9L00225.Show(
+        '',
+        function () {
+          $('#divLoadingIcon').hide();
+          $('#overlay').show();
         },
-        function() {
-          $('#overlay').hide();
-        });
+          function (cstId, vclId) {
+            $('#overlay').hide();
+            // 予約登録画面を呼び出します
+            SC9L10101.openEditDialog(cstId, vclId);
+          },
+          function () {
+            $('#overlay').hide();
+          });
+    };
+
+    var error = function () { $('#divLoadingIcon').hide(); };
+
+    SC9L10101.tryAction.call(this, action, error);
   });
 
   // 左ボタン
@@ -728,6 +918,27 @@ $(function() {
       // 表示中の場合は閉じる
       $('#del-pop').hide();
     }
+  });
+
+    /**
+   * 名前
+   */
+  $('#resultSearchName').on('click', function () {
+      SC9L10101.searchFlag = 1;
+      SC9L10101.setSearch();
+  });
+    /**
+     * 車番
+     */
+  $('#resultSearchNumber').on('click', function () {
+      SC9L10101.searchFlag = 2;
+      SC9L10101.setSearch();
+  });
+    /**
+     * 検索
+     */
+  $('#resultSearchEnter').on('click', function () {
+      SC9L10101.search();
   });
 });
 // ひらがなをカタカナに変換
@@ -795,17 +1006,30 @@ SC9L10101.openGraphDialog = function() {
   if ($('#divLoadingIcon').is(':visible')) {
     return;
   }
-  $('#divLoadingIcon').show();
-  var frame = $('<iframe ' +
-    'id="' + SC9L10101.graphDialogId + '" ' +
-    'class="graph-dialog-popup" ' +
-    'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
-    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
-  $('body').append(frame);
-  frame.load(function() {
+
+  var hideLoading = function () {
+
     $('#divLoadingIcon').hide();
-    $(this).show();
-  });
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    var frame = $('<iframe ' +
+      'id="' + SC9L10101.graphDialogId + '" ' +
+      'class="graph-dialog-popup" ' +
+      'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
+      'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    $('body').append(frame);
+    frame.load(function () {
+      hideLoading();
+      $(this).show();
+    });
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -835,20 +1059,32 @@ SC9L10101.openDetailsDialog = function(parameter) {
   }
   var params = parameter.split(',');
 
-  $('#divLoadingIcon').show();
-  SC9L00227.show(
-    params[0],
-    params[1],
-    params[2],
-    params[3],
-    function() {
-      // 画面読込完了
-      $('#divLoadingIcon').hide();
-    },
-    function() {
-      // 画面更新
-      SC9L10101.load($('#SC9L10101-datepicker').val());
-    });
+  var hideLoading = function () {
+
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L00227.show(
+      params[0],
+      params[1],
+      params[2],
+      params[3],
+      function () {
+        // 画面読込完了
+        hideLoading();
+      },
+      function () {
+        // 画面更新
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      });
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -861,23 +1097,35 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
     return;
   }
 
-  $('#divLoadingIcon').show();
-  SC9L00228.showResave(
-    cstId,
-    vclId,
-    0,
-    0,
-    0,
-    function() {
-      // 画面読込完了
-      $('#divLoadingIcon').hide();
-    },
-    function() {
-      // 画面更新
-      SC9L10101.load($('#SC9L10101-datepicker').val());
-    },
-    function() {
-    });
+  var hideLoading = function () {
+
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L00228.showResave(
+      cstId,
+      vclId,
+      0,
+      0,
+      0,
+      function () {
+        // 画面読込完了
+        $('#divLoadingIcon').hide();
+      },
+      function () {
+        // 画面更新
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      },
+      function () {
+      });
+  };
+
+  var error = hideLoading();
+
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -955,37 +1203,46 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
  * 来店処理を行います。
  * @param {string} yoyakuCd - 予約ID
  */
-SC9L10101.raiten = function(yoyakuCd) {
-  $('#divLoadingIcon').show();
-  $.ajax({
-    type: 'POST',
-    url: SC9L10101.controllerPath + '/Raiten',
-    data: {
-      'yoyakuCd': yoyakuCd
-    },
-    success: function(data) {
-      if (data.ResultCode == "0") {
-        // 画面の再読み込みを行う
-        $('#divLoadingIcon').hide();
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+SC9L10101.raiten = function (yoyakuCd) {
+
+  var hideLoading = function () {
+
+    $('#divLoadingIcon').hide();
+  };
+
+  var action = function () {
+
+    $('#divLoadingIcon').show();
+    SC9L10101.tryAjax({
+      type: 'POST',
+      url: SC9L10101.controllerPath + '/Raiten',
+      data: {
+        'yoyakuCd': yoyakuCd
+      },
+      success: function (data) {
+        if (data.ResultCode == "0") {
+          // 画面の再読み込みを行う
+          SC9L10101.load($('#SC9L10101-datepicker').val());
+        }
+        else if (data.ResultCode == "7000") {
+          alert(data.Message);
+          SC9L10101.load($('#SC9L10101-datepicker').val());
+        }
+        else {
+          console.error(data.Message);
+          alert('来店処理に失敗: ' + data.Message);
+        }
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        alert('来店処理に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
       }
-      else if (data.ResultCode == "7000") {
-        alert(data.Message);
-        $('#divLoadingIcon').hide();
-        SC9L10101.load($('#SC9L10101-datepicker').val());
-      }
-      else {
-        console.error(data.Message);
-        alert('来店処理に失敗: ' + data.Message);
-        $('#divLoadingIcon').hide();
-      }
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      alert('来店処理に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-      $('#divLoadingIcon').hide();
-    }
-  });
+    }, null, hideLoading);
+  };
+
+  var error = hideLoading;
+
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -1215,4 +1472,36 @@ SC9L10101.AddShownReservationIdByChip = function (chip) {
     }
 
     return isAdd;
+};
+
+/***
+ * 検索表示
+ */
+SC9L10101.setSearch = function () {
+    if (SC9L10101.searchFlag == 1) {
+        // 名前
+        SC9L10101.noSeiriNo = '';
+        $('#resultSearchText').val('');
+        $('#resultSearchName').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
+        $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable");
+    } else if (SC9L10101.searchFlag == 2) {
+        // 車番
+        SC9L10101.knOkyakuseum = '';
+        $('#resultSearchText').val('');
+        $('#resultSearchName').removeClass("resultSearch-target-btn-enable");
+        $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
+    }
+};
+
+/***
+ * 検索
+ */
+SC9L10101.search = function () {
+    if ($('#resultSearchText').val() == "") {
+        SC9L10101.displayMode = "1";
+    } else {
+        SC9L10101.displayMode = "2";
+    }
+    SC9L10101.searchText = $('#resultSearchText').val();
+    SC9L10101.load($('#SC9L10101-datepicker').val());
 };

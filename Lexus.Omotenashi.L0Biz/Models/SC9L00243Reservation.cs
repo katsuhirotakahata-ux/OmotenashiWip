@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleCondition;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -57,6 +58,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public List<SC9L00243ReservationDetail> Detail { get; set; }
 
         /// <summary>
+        /// 作業進捗
+        /// </summary>
+        public WorkSequence WorkSequence { get; set; }
+
+        /// <summary>
         /// 来店目的にサービスが含まれるかどうかを判定する
         /// </summary>
         /// <returns>true/false</returns>
@@ -73,6 +79,25 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 }
             }
 
+            return result;
+        }
+
+        /// <summary>
+        /// 作業進捗を表示するかどうかを判定する
+        /// </summary>
+        /// <returns>true/false</returns>
+        public bool IsViewWorkSequence()
+        {
+            bool result = false;
+            foreach (SC9L00243ReservationDetail detail in Detail)
+            {
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(detail.CdUmokuteki)
+                    || L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(detail.CdUmokuteki))
+                {
+                    result = true;
+                    break;
+                }
+            }
             return result;
         }
 

@@ -42,6 +42,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string[] DrinkCdList;
 
         /// <summary>
+        /// ドリンク名リスト
+        /// </summary>
+        public string[] DrinkNameList;
+
+        /// <summary>
         /// 呈茶不要フラグ
         /// </summary>
         public string TFuyoFlag;

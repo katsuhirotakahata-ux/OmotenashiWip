@@ -5,13 +5,19 @@
     <thead class="scrollHead">
         <tr>
             <!--<th style="width:100px;">チップNo</th>-->
-            <th class="visitingtime">来店時間</th>
+            <th class="visitingtime">
+                来店時間
+                <span id="visit" class="sortBtn" data-sort="">▼</span>
+            </th>
             <th class="name">お名前</th>
             <th class="responsibleperson">担当SC</th>
             <th class="model">車種</th>
             <th class="number">登録NO</th>
             <th class="purpose">来店目的</th>
-            <th class="leavingtime">退店時間</th>
+            <th class="leavingtime">
+                退店時間
+                <span id="leave" class="sortBtn" data-sort="">▼</span>
+            </th>
         </tr>
     </thead>
 
@@ -22,7 +28,7 @@
         {
             foreach (var item in @Model.taitenCustomers)
             {
-                <tr rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr">
+                <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr">
                     <!--<td >@item.NoRchip</td>-->
                     <td class="visitingtime" data-dt="@item.DtKentiFull">@item.DtKenti</td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
@@ -34,6 +40,12 @@
                 </tr>
             }
         }
+    }
+    else
+    {
+        <tr class="dispNoBodyRow dispNone">
+            <td class="dispNoBodyCol">該当する情報が存在しません</td>
+        </tr>
     }
     </tbody>
 </table>

@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     }
                     kyaku.KaoPath = faceChipData.MjSkaoimg;
                     kyaku.DrinkCdList = new string[] { "" };
+                    kyaku.DrinkNameList = new string[] { "" };
                     kyaku.TFuyoFlag = string.Empty;
 
                     jsonData.KyakuList.Add(kyaku);
@@ -271,6 +272,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+                data.TransferOfList.CdRtt = data.Json.RttId;
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
                 l0Context.CautionService.CommitCautionList(data.CautionList);
 

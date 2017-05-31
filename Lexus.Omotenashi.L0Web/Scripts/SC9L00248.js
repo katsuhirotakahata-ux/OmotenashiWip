@@ -44,6 +44,140 @@ SC9L00248.cstmrCd = 0;
  */
 SC9L00248.vclCd = 0;
 
+/**
+ * エラートラップ用の関数を定義する
+ * @param {object} ns - 名前空間(namespace)
+ */
+(function (ns) {
+  /**
+    * エラートラップを行いつつ引数で指定されたアクションを実行します
+    * @param {function} action - 実行したいアクション
+    * @param {function} error - 例外発生時に行う処理
+    * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+    * @return {object} actionの戻り値
+    */
+  ns.tryAction = ns.tryAction || function (action, error, complete) {
+
+    try {
+
+      if (action) {
+
+        return action.call(this);
+      }
+
+    } catch (e) {
+
+      console.log("tryAction Error: " + e.message, e);
+
+      if (error) {
+
+        error.call(this, e);
+      }
+
+    } finally {
+
+      if (complete) {
+
+        complete.call(this);
+      }
+    }
+  };
+
+  /**
+    * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+    * @param {function} action - 実行したいアクション
+    * @param {function} error - 例外発生時に行う処理
+    * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+    */
+  ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+    return function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
+    };
+  };
+
+  /**
+    * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+    * @param {object} params - Ajaxのパラメータ
+    * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+    */
+  ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+
+    var innerSuccess = params.success;
+    var innerError = params.error;
+    var innerComplete = params.complete;
+
+    if (params.success) {
+
+      params.success = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
+      };
+    }
+
+    if (params.error) {
+
+      params.error = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerError.apply(this, args); });
+      };
+    }
+
+    params.complete = function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () {
+
+        if (innerComplete) {
+
+          innerComplete.apply(this, args);
+        }
+
+      }, null, finallyAction);
+    };
+
+    return $.ajax(params);
+  };
+
+  /** 
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+   * @param {string} url - POST先URL 
+   * @param {object} data - 送信データ 
+   * @param {function} resultAction - サーバーからの応答に対する処理関数 
+   * @param {string} dataType - サーバー応答のデータ種別 
+   * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+   */
+  ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+    var innerAction = resultAction;
+
+    if (resultAction) {
+
+      resultAction = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
+      };
+
+    } else {
+
+      resultAction = finallyAction;
+    }
+
+    return $.post(url, data, resultAction, dataType);
+  };
+})(SC9L00248);
+
+
 /////////////////////////////////////////////////////////////////////////
 // 初期表示
 /////////////////////////////////////////////////////////////////////////
@@ -55,30 +189,34 @@ SC9L00248.vclCd = 0;
  */
 SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
 
-  SC9L00248.showLoading();
+  var action = function () {
 
-  // 一括で読み込み
-  $.ajax({
-    type: 'POST',
-    url: window.parent.SC9L00248.controllerPath + '/LoadAll',
-    data: {
-      'cstmrCd': cstmrCd,
-      'vclCd': vclCd,
-      'rttCd': rttCd
-    },
-    success: function (data) {
-      // 全データの読み込みが完了
-      SC9L00248.setData(data);
+    SC9L00248.showLoading();
 
-      SC9L00248.hideLoading();
-    },
-    error: function (XMLHttpRequest, textStatus, errorThrown) {
-      // エラーが発生
-      console.error(XMLHttpRequest);
-      alert('読込に失敗' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-      SC9L00248.hideLoading();
-    }
-  });
+    // 一括で読み込み
+    SC9L00248.tryAjax({
+      type: 'POST',
+      url: window.parent.SC9L00248.controllerPath + '/LoadAll',
+      data: {
+        'cstmrCd': cstmrCd,
+        'vclCd': vclCd,
+        'rttCd': rttCd
+      },
+      success: function (data) {
+        // 全データの読み込みが完了
+        SC9L00248.setData(data);
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        // エラーが発生
+        console.error(XMLHttpRequest);
+        alert('読込に失敗' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      }
+    }, SC9L00248.hideLoading);
+  };
+
+  var error = SC9L00248.hideLoading;
+
+  SC9L00248.tryAction.call(this, action, error);
 };
 /**
  * ローディングアイコン表示
@@ -293,37 +431,44 @@ SC9L00248.setUpCheckbox = function () {
  */
 SC9L00248.commit = function () {
 
-  SC9L00248.showLoading();
-  SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
-  SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
+  var action = function () {
 
-  var dfd = jQuery.Deferred();
-  var data = {
-    CdRtt: SC9L00248.rttId,
-    CstmrCd: SC9L00248.cstmrCd,
-    VclCd: SC9L00248.vclCd,
-    TransferOfList: SC9L00248.transferOfList
+    SC9L00248.showLoading();
+    SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
+    SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
+
+    var dfd = jQuery.Deferred();
+    var data = {
+      CdRtt: SC9L00248.rttId,
+      CstmrCd: SC9L00248.cstmrCd,
+      VclCd: SC9L00248.vclCd,
+      TransferOfList: SC9L00248.transferOfList
+    };
+
+    var result = $.ajax({
+      type: 'POST',
+      url: window.parent.SC9L00248.controllerPath + '/Commit',
+      contentType: 'application/json',
+      data: JSON.stringify(data),
+      success: function (msg) {
+        if (msg.ResultCode == 'OK') {
+          dfd.resolve();
+        } else {
+          console.error(msg);
+          dfd.reject('メモの保存に失敗: ' + msg.Message);
+        }
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        dfd.reject('メモの保存に失敗: ' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      }
+    });
+    return dfd.promise();
   };
 
-  var result = $.ajax({
-    type: 'POST',
-    url: window.parent.SC9L00248.controllerPath + '/Commit',
-    contentType: 'application/json',
-    data: JSON.stringify(data),
-    success: function (msg) {
-      if (msg.ResultCode == 'OK') {
-        dfd.resolve();
-      } else {
-        console.error(msg);
-        dfd.reject('メモの保存に失敗: ' + msg.Message);
-      }
-    },
-    error: function (XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      dfd.reject('メモの保存に失敗: ' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-    }
-  });
-  return dfd.promise();
+  var error = SC9L00248.hideLoading;
+
+  return SC9L00248.tryAction.call(this, action, error);
 }
 
 // jQuery

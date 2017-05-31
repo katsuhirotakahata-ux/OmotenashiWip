@@ -186,6 +186,27 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WIPE_COMP = "05";
 
             }
+
+            /// <summary>
+            /// 作業進捗ステータスコード
+            /// </summary>
+            public static class CD_WORKSTATUS
+            {
+                /// <summary>
+                /// 01：実施予定
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10：実施中
+                /// </summary>
+                public const string IN = "10";
+
+                /// <summary>
+                /// 30：完了
+                /// </summary>
+                public const string COMP = "30";
+            }
         }
         #endregion
 
@@ -441,14 +462,9 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string TENPO_AREA = "01";
 
                 /// <summary>
-                /// 店内エリア区分 02：来店
+                /// 店内エリア区分 02：入店
                 /// </summary>
                 public const string RAITEN = "02";
-
-                /// <summary>
-                /// 店内エリア区分 02：入口
-                /// </summary>
-                public const string ENTRANCE = "02";
 
                 /// <summary>
                 /// 店内エリア区分 03：外出中
@@ -461,9 +477,9 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string NEGOTIATION = "04";
 
                 /// <summary>
-                /// 店内エリア区分 05：サービス受付
+                /// 店内エリア区分 05：来店
                 /// </summary>
-                public const string SERVICE_RECEPTION = "05";
+                public const string ENTRANCE = "05";
 
                 /// <summary>
                 /// 店内エリア区分 06:受付カウンタ
@@ -1321,6 +1337,32 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 表示
                 /// </summary>
                 public const string DISP = "1";
+            }
+            #endregion
+
+            #region タブ区分
+            public static class KB_VTAB 
+            {
+                /// <summary>
+                /// フロア画面
+                /// </summary>
+                public const string FLOOR_DISP = "00";
+                
+                /// <summary>
+                /// 統合画面
+                /// </summary>
+                public const string TOUGOU_DISP = "01";
+                
+                /// <summary>
+                /// 外出画面
+                /// </summary>
+                public const string OUT_DISP = "02";
+                
+                /// <summary>
+                /// 退店画面
+                /// </summary>
+                public const string TAITEN_DISP = "03";
+
             }
             #endregion
 

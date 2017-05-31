@@ -6,15 +6,28 @@
 
 @{
     ViewBag.Title = "Customer Info Board";
+    ViewBag.isEnableMemo = true;
+    ViewBag.Search = true;
     // タブ用部分レイアウト適用
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
 
     // 入店エリア
-    var entry = Model.Areas.SingleOrDefault(a => a.Category != null && a.Category == L3Constant.DB.KB_TAREA.RAITEN) as Area;
-    if (entry == null)
+    Area entry = null;
+    try {
+        entry = Model.Areas.SingleOrDefault(a => a.Category != null && 
+            (a.Category == L3Constant.DB.KB_TAREA.RAITEN || a.Category == L3Constant.DB.KB_TAREA.ENTRANCE)) as Area;
+        if (entry == null)
+        {
+            entry = new Area();
+            Log.Error("入店・来店エリアが設定されていません。");
+        }
+    }
+    catch(InvalidOperationException)
     {
         entry = new Area();
+        Log.Error("入店・来店エリアが複数設定されています。");
     }
+
     // 通常エリア
     var normal = Model.Areas.Where(a =>
     {
@@ -26,26 +39,33 @@
 @section css {
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/SC9L00243")
+    @Styles.Render("~/Content/SC9L00248")
     @Styles.Render("~/Content/SC9L30333")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30339")
+    @Styles.Render("~/Content/SC9L30342")
 }
 
 @section scripts {
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L00243") 
+    @Scripts.Render("~/bundles/SC9L00248") 
     @Scripts.Render("~/bundles/SC9L30333")
     @Scripts.Render("~/bundles/SC9L30337")
     @Scripts.Render("~/bundles/SC9L30339")
+    @Scripts.Render("~/bundles/SC9L30342")
 
     <script>
+        /* 詳細ポップアップ */
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+        /* メモ入力 */
+        SC9L00248.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00248")')
 
         L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
         L30333Model.Setting.Floor = "@Model.FloorCd";
-        L30333Model.Setting.AutoRefreshInerval = @Model.AutoRefreshInterval
+        L30333Model.Setting.AutoRefreshInterval = @Model.AutoRefreshInterval
 
         L30333Model.Setting.Action.GET_ALL_VISITOR = '@Url.Action("GetAllVisitor")';
         L30333Model.Setting.Action.GET_CHIP_DATA = '@Url.Action("GetChipData")';
@@ -60,12 +80,17 @@
         L30333Model.Setting.Action.MERGE = '@Url.Action("MergeChip")';
         L30333Model.Setting.Action.SET_COMP_STAT = '@Url.Action("SetWorkCompleteStatus")';
         L30333Model.Setting.Action.CHECK_TSIJI = '@Url.Action("CheckTsiji")';
-        L30333Model.Setting.Action.SET_RETURN_TIME = '@Url.Action("SetReturnTime")';
         L30333Model.Setting.Action.GET_FREE_WASH = '@Url.Action("GetFreeWash")';
         L30333Model.Setting.Action.CANCEL_WASH = '@Url.Action("CancelWash")';
+        L30333Model.Setting.Action.GET_ALL_PRIVATE_ROOM_RESERV = '@Url.Action("GetPrivateRoomReservAll")';
+        L30333Model.Setting.Action.GET_PRIVATE_ROOM_RESERV = '@Url.Action("GetPrivateRoomReserv")';
+        L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA = '@Url.Action("GetSearchCstmrInfo")';
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
+        L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'
+        L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
+        L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
     </script>
 }
 

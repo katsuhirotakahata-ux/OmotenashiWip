@@ -19,6 +19,7 @@ using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Util;
 using System.Data;
 using System.Data.Common;
+using System.Reflection;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -65,6 +66,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 来店目的：退店
         /// </summary>
         private const string RaitenMokutekiTaiten = "XX";
+
+        /// <summary>
+        /// 洗車を含む来店目的の重複カウント
+        /// </summary>
+        private const int CarWashDuplicateCount = 2;
 
         #endregion
         
@@ -209,6 +215,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string MandatoryError = "1101";
 
             /// <summary>
+            /// モジュール固有エラー
+            /// </summary>
+            /// <remarks>洗車を実施する目的が複数指定されている</remarks>
+            public static readonly string CarWashDuplicateInputError = "5001";
+
+            /// <summary>
+            /// モジュール固有エラー
+            /// </summary>
+            /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている</remarks>
+            public static readonly string CarWashExclusiveError = "5002";
+
+            /// <summary>
             /// データ登録エラー
             /// </summary>
             public static readonly string SaveError = "9001";
@@ -223,6 +241,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// データ存在エラー
             /// </summary>
             public static readonly string MandatoryError = "来店通知_" + WebServiceUtil.ErrorTypeMessage.Existence;
+
+            /// <summary>
+            /// モジュール固有エラー
+            /// </summary>
+            public static readonly string ModuleError = "来店通知_" + WebServiceUtil.ErrorTypeMessage.Module;
 
             /// <summary>
             /// データ登録エラー
@@ -397,15 +420,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     carWashCancelflag = false;
                                 }
                             }
-
-                            //予約ID採番
-                            dto.CdYoyaku = l0DbAc.CustomerDetails.GetYoyakuId();
-                            //来店目的
-                            dto.CdMokuteki = cdmokuteki;
-                            //来店目的ワーク登録
-                            l0DbAc.VisitPurposeInfo.InsertVisitPurposeForEdit(dto);
-                            isAddMokuteki = true;
                         }
+
+                        //来店目的ワーク登録
+                        List<string> compCdMokutekiList = new List<string>();
+                        string resultCode = l0SvcCon.VisitPurposeInfo.CreateVisitPurpose(dto.CdRtt, cdmokutekis, ref compCdMokutekiList);
+
+                        if (resultCode != VisitPurposeInfoService.ResultCode.Success)
+                        {
+                            throw new WebServiceException(ItemError.CarWashExclusiveError, ItemErrorMessage.ModuleError);
+                        }
+                        
+                        isAddMokuteki = true;
 
                         //洗車予約キャンセルを行う
                         if (carWashCancelflag)
@@ -579,6 +605,29 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return ret;  
         }
 
+        /// <summary>
+        /// モジュール固有の入力チェック
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        /// <exception cref="WebServiceException">洗車を実施する目的が複数指定されている場合に送出する</exception>
+        public void CheckModuleInput(IC9L20141RequestXmlData xmlData)
+        {
+            // 来店目的コード
+            string[] cdmokutekis = xmlData.Detail.CdRaitenMokuteki.Split(',');
+            // 洗車の実施を含む来店目的のカウント
+            int carWashCount = cdmokutekis.Count(IsCarWash);
+
+            // 洗車の実施が複数含まれる場合はエラー
+            if (CarWashDuplicateCount <= carWashCount)
+            {
+                Log.Info(string.Format("{0} CdRaitenMokuteki: {1} ",
+                                        MethodBase.GetCurrentMethod().Name,
+                                        xmlData.Detail.CdRaitenMokuteki));
+
+                throw new WebServiceException(ItemError.CarWashDuplicateInputError, ItemErrorMessage.ModuleError);
+            }
+        }
+
         #endregion
 
         #region 非公開関数
@@ -593,6 +642,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
         }
+
+        /// <summary>
+        /// 洗車の実施を含む来店目的コードか判定
+        /// </summary>
+        /// <param name="cdMokuteki">来店目的コード</param>
+        /// <returns>洗車の実施を含む場合はtrue、そうでない場合はfalse</returns>
+        private bool IsCarWash(string cdMokuteki)
+        {
+            return L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(cdMokuteki);
+        }
+
         #endregion
     }
 }

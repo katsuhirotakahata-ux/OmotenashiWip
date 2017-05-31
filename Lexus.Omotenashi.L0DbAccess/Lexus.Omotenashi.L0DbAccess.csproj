@@ -42,6 +42,8 @@
   <ItemGroup>
     <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
+    <Compile Include="DTO\FacilityDTO.cs" />
+    <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
     <Compile Include="DTO\VisitorDbTableDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
@@ -53,6 +55,7 @@
     <Compile Include="DTO\TVWL106TDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
+    <Compile Include="DTO\VehicleConditionDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs">
       <SubType>Code</SubType>
@@ -62,11 +65,13 @@
     <Compile Include="DTO\GoyomeiMasterDTO.cs" />
     <Compile Include="DTO\TransferOfMasterDTO.cs" />
     <Compile Include="DTO\TVWL108TDTO.cs" />
+    <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
     <Compile Include="Interface\ICautionRepository.cs" />
+    <Compile Include="Interface\IFacilityReservationRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\IKeyTagLabelRepository.cs" />
@@ -75,6 +80,7 @@
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
+    <Compile Include="Interface\IVehicleConditionRepository.cs" />
     <Compile Include="Interface\IVisitPurposeInfoRepository.cs" />
     <Compile Include="Interface\SC9L00243Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />
@@ -96,6 +102,7 @@
     <Compile Include="TenpoFloorRepository.cs" />
     <Compile Include="SC9L00243Repository.cs" />
     <Compile Include="SC9L00242Repository.cs" />
+    <Compile Include="VehicleConditionRepository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="VehicleWashReservationRepository.cs" />

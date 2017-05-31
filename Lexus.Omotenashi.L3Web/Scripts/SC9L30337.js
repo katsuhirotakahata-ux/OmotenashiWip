@@ -128,6 +128,28 @@ var L30337Const;
         },
 
         /**
+         *  チップクリックイベント(検索状態解除)
+         */
+        onClickChip: function (aEvent) {
+
+            var chip = $(aEvent.currentTarget);
+
+            // カスタム属性取得.
+            var attr = L30337.getChipCustomAttributes(chip);
+
+            if (L3Common.isNullOrEmpty(L30336Model.SearchCustomerInfo) === false &&
+                (L30336Model.SearchCustomerInfo.rttId == chip.data('id')&&
+                 L30336Model.SearchCustomerInfo.chipNo == attr.chipNo)) {
+
+                L30337.setSearch(chip.data('id'), attr.chipNo, false);
+
+                // 検索状態の解除
+                L30336.setSearchClear();
+                L30336.clearCustomerInfo();
+            }
+        },
+
+        /**
          * チップダブルクリックイベント.
          *
          * @param {Object} aEvent イベント要素
@@ -421,6 +443,32 @@ var L30337Const;
                 }
             });
         },
+        
+        /**
+         * 検索用時のチップ表示の切替.
+         *
+         * @param  {Number} aId       ID
+         * @param  {Number} aChipNo   チップNO
+         * @param  {bool}   setSearch 検索表示切替
+         */
+        setSearch: function (aId, aChipNo, searchBool) {
+
+            // 対象チップ検索.
+            $('.L30337-divChip').each(function (aIndex, aElement) {
+                var chip = $(aElement);
+                var id = chip.data('id');
+                var chipNo = chip.data('chip-no');
+
+                if ((id == aId) && (chipNo == aChipNo)) {
+                    if (searchBool == true) {
+                        L30337.addClass(chip, 'L30337-divChip-search');
+                    }
+                    else {
+                        L30337.removeClass(chip, 'L30337-divChip-search');
+                    }
+                }
+            });
+        },
 
         /**
          * 対象チップの作業を完了.
@@ -550,7 +598,6 @@ var L30337Const;
          */
         getChipCustomAttributes: function (aChip) {
 
-            var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
             var mCustomerNo = aChip.data('mcustomer-no');
@@ -562,7 +609,7 @@ var L30337Const;
             var completed = (aChip.data('completed') == 'True');
             var teaTime = (aChip.data('tea-time') != '') ? new Date(aChip.data('tea-time')) : null;
             var outTime = (aChip.data('out-time') != '') ? new Date(aChip.data('out-time')) : null;
-            var retTime = (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null;
+
             var scCode = aChip.data('sc-code');
             var checkCompleted = (aChip.data('check-completed') == 'True');
             var checkDelayed = (aChip.data('check-delayed') == 'True');
@@ -581,15 +628,21 @@ var L30337Const;
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                id: id, chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
+                /* 来店通知ID        */ id: aChip.data('id'),
+                chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
-                completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
+                completed: completed, teaTime: teaTime, outTime: outTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,
                 companionCount: companionCount,
                 IsWork: IsWork, isCheckTeaTimeInfo: isCheckTeaTimeInfo, scCodeTea: scCodeTea,
                 isCheckDelayedInfo: isCheckDelayedInfo, scCodeDelayed: scCodeDelayed,
                 isCheckCompletedInfo: isCheckCompletedInfo, scCodeCompleted: scCodeCompleted, endTime: endTime,
-                elapsedTimeTea: elapsedTimeTea, elapsedTimeDelayed: elapsedTimeDelayed, elapsedTimeCompleted: elapsedTimeCompleted
+                elapsedTimeTea: elapsedTimeTea, elapsedTimeDelayed: elapsedTimeDelayed, elapsedTimeCompleted: elapsedTimeCompleted,
+
+                /* 戻り時間          */ retTime: (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null,
+                /* 戻り時間(日付)    */ dtretTime: aChip.data('dtret-time'),
+                /* 戻り時間(時間)    */ tmretTime: aChip.data('tmret-time'),
+
             };
         },
 
@@ -653,6 +706,7 @@ var L30337Const;
             $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
+            $('.L30337-divChip').on('click', L30337.onClickChip);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
             $('.L30337-imgUserIcon').on('dblclick', L30337.onDblClickImage);
             $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);

@@ -113,6 +113,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
         #endregion
 
+
         #region 人の移動処理
         /// <summary>
         /// お客様情報取得(全情報取得)
@@ -275,6 +276,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsNew = (cstmr.flNew == "1" ? true : false);                    // 新規フラグ
             
             ret.RetTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
+            ret.DdRetTime = cstmr.ddUModori;
+            ret.tmRetTime = cstmr.tmUModori;
             ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
 
             ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
@@ -470,6 +473,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
         #endregion
+
 
         #region SC情報
         /// <summary>

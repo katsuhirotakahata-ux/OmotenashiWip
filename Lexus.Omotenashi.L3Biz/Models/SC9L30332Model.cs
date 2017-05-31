@@ -321,5 +321,60 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         }
     }
 
+    /// <summary>
+    /// お客様移動モデル
+    /// </summary>
+    public class SC9L30332MoveVisitor 
+    { 
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public string rttid { get; set; }
+        
+        /// <summary>
+        /// チップ番号
+        /// </summary>
+        public string chipNo { get; set; }
 
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string chipType { get; set; }
+
+        /// <summary>
+        /// 移動前フロアコード
+        /// </summary>
+        public string orgTFloor { get; set; }
+        
+        /// <summary>
+        /// 移動前エリアコード
+        /// </summary>
+        public string orgTArea { get; set; }
+        
+        /// <summary>
+        /// 移動後フロアコード
+        /// </summary>
+        public string dstTFloor { get; set; }
+
+        /// <summary>
+        /// 移動後エリアコード
+        /// </summary>
+        public string dstTArea { get; set; }
+
+        /// <summary>
+        /// 外出フラグ
+        /// </summary>
+        public string flgGaisyutu { get; set; }
+        
+        /// <summary>
+        /// 戻り日時
+        /// </summary>
+        public string dtOutTime { get; set; }
+        
+        /// <summary>
+        /// 戻り時間
+        /// </summary>
+        public string tmOutTime { get; set; }
+        
+    }
 }

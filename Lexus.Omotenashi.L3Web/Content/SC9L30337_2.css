@@ -68,6 +68,12 @@
     box-sizing: content-box;
     margin-top:8px;
 }
+
+.L30337-divChip-search {
+    background: -prefix-linear-gradient(top right, #717171, #717171);
+    background: linear-gradient(to bottom left, #717171, #717171);
+}
+
 .L30337-divChip td {
     padding: 0px;
 }

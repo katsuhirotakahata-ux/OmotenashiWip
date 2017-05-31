@@ -246,6 +246,25 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return false;
         }
 
+        /// <summary>
+        /// 外出中か判定
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>True:外出中 False:外出中ではない</returns>
+        public bool IsGoOut(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            // 外出中車両情報を取得す
+            DataTable dt = this.DbContext.IC9L20101Repository.SearchGoOutVehicle(
+                kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            return (dt != null && dt.Rows.Count != 0);
+        }
+
         ///// <summary>
         ///// 来店予定情報を取得する
         ///// </summary>

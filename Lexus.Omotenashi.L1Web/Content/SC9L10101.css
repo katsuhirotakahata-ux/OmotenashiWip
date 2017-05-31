@@ -90,10 +90,10 @@
 }
 
 .filter-box {
-  padding-top: 49px;
+  padding-top: 30px;
   width: 490px;
   margin-left: 10px;
-  height: 150px;
+  height: 85px;
   float: left;
 }
 .filter,
@@ -271,6 +271,99 @@
   box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
+/*検索*/
+.resultSearch {
+  float: right;
+  position: relative;
+}
+/*#resultSearchName,
+#resultSearchNumber {
+  width: 80px;
+  height: 40px;
+  float: left;
+  margin-top: 10px;
+  margin-right: 10px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  font-size: 25px;
+  color: #fff;
+  cursor: pointer;
+}
+  #resultSearchName:disabled,
+  #resultSearchNumber:disabled {
+    background-image: url("../image/button_blue.png");
+  }*/
+
+#resultSearchText {
+    height: 40px;
+    width: 239px;
+    padding: 0;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #000;
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.4);
+    font-size: 18px;
+    vertical-align: middle;
+    float: left;
+    cursor: auto;
+    margin-top: 10px;
+}
+
+#resultSearchEnter {
+    width: 42px;
+    height: 42px;
+    float: left;
+    margin: 10px;
+    background: none;
+    background-image: url("../Image/Common/button_black1.png");
+    cursor: pointer;
+}
+
+#resultSearchEnter_Search {
+    flex: 0 0 auto;
+    height: 16px;
+    margin-left: 12px;
+    margin-top: 14px;
+}
+
+.resultSearch-target-btn {
+    width: 80px;
+    height: 40px;
+    float: left;
+    margin-top: 10px;
+    margin-right: 10px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 25px;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+}
+
+.resultSearch-target-btn-enable {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+}
+
+.resultSearch-target-btn > img {
+    position: absolute;
+    top: 13px;
+    left: 5px;
+}
+
+.resultSearch-target-btn > p {
+    font-size: 11pt;
+    padding-left: 30px;
+    text-align: center;
+    padding-top: 10px;
+}
+
 /*リスト*/
 #chip-list-border{
 	font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
@@ -299,6 +392,15 @@
 .chip-time {
 	font-size: 38px;
 	padding-top: 38px;
+	letter-spacing: 5px;
+}
+.chip-yoyaku-date {
+	font-size: 30px;
+	padding-top: 18px;
+}
+.chip-yoyaku-time {
+	font-size: 38px;
+	padding-top: 15px;
 	letter-spacing: 5px;
 }
 
@@ -395,13 +497,29 @@
   text-overflow: ellipsis;
 }
 .chip-car-number {
-	float: left;
-	width: 251px;
-	height: 43px;
-	font-size: 22px;
-	padding-top: 12px;
-	text-align: right;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    float: left;
+    height: 43px;
+    font-size: 22px;
+    padding-top: 12px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.chip-car-number1 {
+    float: left;
+    width: 125px;
+    height: 43px;
+    font-size: 22px;
+    padding-top: 12px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-left:9px;
 }
 .chip-daisya {
 	height: 53px;

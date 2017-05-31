@@ -60,6 +60,7 @@
     width: calc(100% + 25px);
 }
 
+
 .scrollArrowUp {
     float: left;
     display: none;
@@ -288,6 +289,7 @@
 .L30332-dialog-frame .ui-dialog-titlebar {
     border: none;
     color: white;
+
     background: rgba(114,114,114,1);
     background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
     background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
@@ -312,6 +314,7 @@
     font-size: 15px;
     width: 100px;
     height: 45px;
+
 }
 
     .L30332-dialog-frame .ui-dialog-buttonset .ui-button:hover,
@@ -352,6 +355,7 @@
 .L3-dialog-frame .ui-dialog-titlebar {
     border: none;
     color: white;
+
     background: rgba(114,114,114,1);
     background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
     background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
@@ -376,6 +380,7 @@
     font-size: 15px;
     width: 100px;
     height: 45px;
+
 }
 
     .L3-dialog-frame .ui-dialog-buttonset .ui-button:hover,

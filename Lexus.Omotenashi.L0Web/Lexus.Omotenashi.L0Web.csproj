@@ -221,6 +221,7 @@
     </Content>
     <Content Include="Content\OC9L00406.css" />
     <Content Include="Content\OC9L00230.css" />
+    <Content Include="Content\OC9L00231.css" />
     <Content Include="Content\SC9L00225.css" />
     <Content Include="Content\OC9L00229.css" />
     <Content Include="Content\SC9L00227.css" />
@@ -229,6 +230,7 @@
     <Content Include="Content\SC9L00242.css" />
     <Content Include="Content\SC9L00248.css" />
     <Content Include="Image\arrow.png" />
+    <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
@@ -365,6 +367,10 @@
     <Content Include="Image\Common\pop_m4.png" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\header.png" />
+    <Content Include="Image\icon_step_status01.png" />
+    <Content Include="Image\icon_step_status02.png" />
+    <Content Include="Image\icon_step_status03.png" />
+    <Content Include="Image\icon_step_status04.png" />
     <Content Include="Image\infoIconBirthday_m.png" />
     <Content Include="Image\infoIconBirthday_xs.png" />
     <Content Include="Image\infoIconDaisya_m.png" />
@@ -410,6 +416,7 @@
     <Content Include="Image\pop_bg_purpose.png" />
     <Content Include="Image\purpose_button_bg01.png" />
     <Content Include="Image\purpose_button_bg02.png" />
+    <Content Include="Image\reservation_select.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\tab_btn01_off.png" />
     <Content Include="Image\tab_btn01_on.png" />
@@ -418,10 +425,12 @@
     <Content Include="Image\tab_btn03_off.png" />
     <Content Include="Image\tab_btn03_on.png" />
     <Content Include="Image\textbox_tea_active.png" />
+    <Content Include="Image\timeline.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
     <Content Include="Image\visitdate_select.png" />
     <Content Include="Image\visitdate_select_check.png" />
+    <Content Include="Image\OC9L00231_pop_tit.png" />
     <Content Include="Scripts\Common.js" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery.cookie.js" />
@@ -444,6 +453,7 @@
     <Content Include="Scripts\OC9L00221.js" />
     <Content Include="Scripts\OC9L00406.js" />
     <Content Include="Scripts\OC9L00230.js" />
+    <Content Include="Scripts\OC9L00231.js" />
     <Content Include="Scripts\SC9L00227.js" />
     <Content Include="Scripts\SC9L00227Popup.js" />
     <Content Include="Scripts\SC9L00228.js" />
@@ -579,9 +589,10 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>50642</DevelopmentServerPort>
+          <DevelopmentServerPort>63466</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:62347/</IISUrl>
+          <IISUrl>
+          </IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

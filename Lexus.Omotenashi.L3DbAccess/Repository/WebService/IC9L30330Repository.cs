@@ -63,9 +63,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("  L310T.NO_RCHIP,                                                                           ");
             sb.AppendLine("  L310T.KB_RCHIP,                                                                           ");
             sb.AppendLine("  L240V.FG_NEW,                                                                             ");
-            sb.AppendLine("  L240V.KN_SIYOSEI SEI,                                                                     ");
-            sb.AppendLine("  L240V.KN_SIYOMEI MEI,                                                                     ");
-            sb.AppendLine("  L240V.KJ_SIYOM   SEIMEI,                                                                  ");
+            sb.AppendLine("  L240V.KN_OKYAKUSE SEI,                                                                    ");
+            sb.AppendLine("  L240V.KN_OKYAKUME MEI,                                                                    ");
+            sb.AppendLine("  L240V.KJ_OKYAKUM  SEIMEI,                                                                 ");
             sb.AppendLine("  NVL(L226T.MJ_SSKAOIMG, '')　MJ_SSKAOIMG,                                                  ");
             sb.AppendLine("  L240V.FG_RYUUI                                                                            ");
             sb.AppendLine("FROM                                                                                        ");
