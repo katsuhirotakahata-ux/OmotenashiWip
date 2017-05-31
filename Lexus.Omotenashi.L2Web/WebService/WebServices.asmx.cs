@@ -25,6 +25,7 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Linq;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Models.Visitor;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -1847,6 +1848,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店目的の登録処理
                         l2ServiceContext.IC9L20141Service.ResistVisitPurpose(xmlData);
 
+                        // 外出の場合
+                        OutAreaModel ret = null;
+                        if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(xmlData.Detail.KbGaisyutu))
+                        {
+                            // 外出エリア移動API呼び出し
+                            CommonParameter cp = new CommonParameter("IC9L20141")
+                            {
+                                cdKaisya = xmlData.Detail.CdKaisya,
+                                cdTenpo = xmlData.Detail.CdTenpo
+                            };
+
+                            ret = l0ServiceContent.VisitorService.SetOutArea(cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), 1);
+                        }
+
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
 
@@ -1880,6 +1895,24 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                         // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
                         l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), dto.CdRtt);
+
+                        // 外出エリア移動APIの実行結果が0:成功の場合
+                        if (ret != null && ret.Result == 0)
+                        {
+                            var param = new Dictionary<string, string>();
+                            param["kaisyaCd"] = xmlData.Detail.CdKaisya;
+                            param["tenpoCd"] = xmlData.Detail.CdTenpo;
+                            param["rttCd"] = ret.RttCd.ToString();
+                            param["ChipNo"] = ret.ChipNo.ToString();
+                            param["movePrevTenpoFloor"] = ret.prevTFloorCd;
+                            param["moveNextTenpoFloor"] = ret.nextTFloorCd;
+                            param["movePrevTenpoArea"] = ret.prevTAreaCd;
+                            param["moveNextTenpoArea"] = ret.nextTAreaCd;
+                            param["tableNo"] = null;
+
+                            // 顧客情報更新通知
+                            l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "4030", param);
+                        }
                     }
                 }
                 catch (WebServiceException wex)

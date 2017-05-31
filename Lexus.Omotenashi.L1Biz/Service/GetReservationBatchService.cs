@@ -391,6 +391,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 来店予定日、予定時間、引渡予定日、引渡時間の編集
             update.DtYoyaku = string.Empty;
             update.TmYotei = string.Empty;
+
             switch (dto.KBNOUSYA)
             {
                 // 待ち
@@ -400,8 +401,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // i-Crop-J の出庫予定年月日(DTSYUKOYT)がDateTime.MinValueの場合、DBではNULLにするため、ここでは空文字をセットする
                     update.DdHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = GetWorkStart(dto.DDSIYOST, dto.CD_JISEKIST);
-                    update.TmSgyost = GetWorkStart(dto.TMSIYOST, dto.CD_JISEKIST);
+                    update.DdSgyost = dto.DDSIYOST;
+                    update.TmSgyost = dto.TMSIYOST;
+                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
 
                 // 引取納車
@@ -410,8 +412,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.HTIME ?? dto.DTNYUUKOYT.ToString("HHmm");
                     update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = GetWorkStart(dto.HDATE, dto.H_CD_JISEKIST);
-                    update.TmSgyost = GetWorkStart(dto.HTIME, dto.H_CD_JISEKIST);
+                    update.DdSgyost = dto.HDATE;
+                    update.TmSgyost = dto.HTIME;
+                    update.CdJisekiSt = dto.H_CD_JISEKIST;
                     break;
 
                 // 納車
@@ -420,8 +423,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.TMYOTEI;
                     update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = GetWorkStart(dto.DDSIYOST, dto.CD_JISEKIST);
-                    update.TmSgyost = GetWorkStart(dto.TMSIYOST, dto.CD_JISEKIST);
+                    update.DdSgyost = dto.DDSIYOST;
+                    update.TmSgyost = dto.TMSIYOST;
+                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
 
                 // 引取
@@ -430,8 +434,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.HTIME ?? dto.DTNYUUKOYT.ToString("HHmm");
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = GetWorkStart(dto.HDATE, dto.H_CD_JISEKIST);
-                    update.TmSgyost = GetWorkStart(dto.HTIME, dto.H_CD_JISEKIST);
+                    update.DdSgyost = dto.HDATE;
+                    update.TmSgyost = dto.HTIME;
+                    update.CdJisekiSt = dto.H_CD_JISEKIST;
                     break;
 
                 // 預り
@@ -440,8 +445,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.TMYOTEI;
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = GetWorkStart(dto.DDSIYOST, dto.CD_JISEKIST);
-                    update.TmSgyost = GetWorkStart(dto.TMSIYOST, dto.CD_JISEKIST);
+                    update.DdSgyost = dto.DDSIYOST;
+                    update.TmSgyost = dto.TMSIYOST;
+                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
 
                 default:
@@ -449,8 +455,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.TMYOTEI;
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = GetWorkStart(dto.DDSIYOST, dto.CD_JISEKIST);
-                    update.TmSgyost = GetWorkStart(dto.TMSIYOST, dto.CD_JISEKIST);
+                    update.DdSgyost = dto.DDSIYOST;
+                    update.TmSgyost = dto.TMSIYOST;
+                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
             }
 
@@ -796,8 +803,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
-                        update.DdSgyost = GetWorkStart(dto.NDATE, dto.N_CD_JISEKIST);
-                        update.TmSgyost = GetWorkStart(dto.NTIME, dto.N_CD_JISEKIST);
+                        update.DdSgyost = dto.NDATE;
+                        update.TmSgyost = dto.NTIME;
+                        update.CdJisekiSt = dto.N_CD_JISEKIST;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -811,8 +819,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
-                        update.DdSgyost = GetWorkStart(dto.NDATE, dto.N_CD_JISEKIST);
-                        update.TmSgyost = GetWorkStart(dto.NTIME, dto.N_CD_JISEKIST);
+                        update.DdSgyost = dto.NDATE;
+                        update.TmSgyost = dto.NTIME;
+                        update.CdJisekiSt = dto.N_CD_JISEKIST;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -828,6 +837,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         update.DdSgyost = update.DtYoyaku;
                         update.TmSgyost = update.TmYotei;
+                        update.CdJisekiSt = null;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -843,6 +853,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         update.DdSgyost = update.DtYoyaku;
                         update.TmSgyost = update.TmYotei;
+                        update.CdJisekiSt = null;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;

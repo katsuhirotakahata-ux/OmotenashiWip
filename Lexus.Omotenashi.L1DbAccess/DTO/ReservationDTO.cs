@@ -392,5 +392,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("TM_SGYOST")]
         public string TmSgyost { get; set; }
+
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        public string CdJisekiSt { get; set; }
     }
 }
