@@ -352,6 +352,9 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     flex-direction: column;
     width: 210px;
 }
+div.TFloorArea div.L30337-chip-wrap:last-child {
+    padding-bottom: 10px;
+}
 .L30337-tag {
     background-repeat: no-repeat;
     background-size: 100% 100%;
