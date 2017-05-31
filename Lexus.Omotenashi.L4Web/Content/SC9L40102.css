@@ -289,7 +289,7 @@ body {
 .chip-status-state {
   height: 97px;
   padding-top: 40px;
-  font-size: 32px;
+  font-size: 28px;
 }
 .chip-status-time {
   font-size: 23px;
@@ -440,8 +440,9 @@ body {
 }
 #popup .chip-status-state {
   padding-top: 10px;
-  font-size: 46px;
+  font-size: 44px;
   font-weight: bold;
+  white-space: nowrap;
 }
 #popup .chip-status-time >span {
   font-size: 46px;
