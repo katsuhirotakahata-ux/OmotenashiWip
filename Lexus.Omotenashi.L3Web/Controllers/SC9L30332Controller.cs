@@ -442,7 +442,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
-                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, data.orgTFloor, data.dstTArea, data.dstTFloor, data.dstTArea, "");
+                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, data.orgTFloor, data.orgTArea, data.dstTFloor, data.dstTArea, "");
 
                 if (MainOut) 
                 {
