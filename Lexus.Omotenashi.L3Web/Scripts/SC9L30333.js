@@ -977,7 +977,7 @@ var L30333Const
             var sCstInfo = L30333Model.SearchCustomerInfo;
 
             // 同じフロアの場合
-            if (L30333Model.Setting.Floor == sCstInfo.floorCd) {
+            if (L30333.getChipElement(sCstInfo.rttId, sCstInfo.chipNo).length) {
 
                 if (!L3Common.isNullOrEmpty(L30336Model.SearchCustomerInfo) &&
                         L30336Model.SearchCustomerInfo.rttId === sCstInfo.rttId &&
