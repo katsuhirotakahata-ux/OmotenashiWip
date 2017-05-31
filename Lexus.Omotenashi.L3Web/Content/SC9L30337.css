@@ -318,12 +318,14 @@
     flex-direction: row;
 }
 div.left div.L30337-chip-wrap,
-div.table .L30337-chip-wrap {
+div.table .L30337-chip-wrap,
+td[colspan="1"] div.L30337-chip-wrap {
     flex-direction: column;
     margin: 6px;
 }
 
-td[colspan="1"] div.L30337-chip-wrap {
+
+td[rowspan="1"] div.L30337-chip-wrap {
     flex-direction: column;
     margin-top: -2px;
     margin-left: 0px;
