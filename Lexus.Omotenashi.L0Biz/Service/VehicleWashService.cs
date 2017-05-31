@@ -950,7 +950,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var result = new List<WashInfoDTO>(list.Count);
             result.AddRange(working);
             result.AddRange(wait.Where(r => r.setExpressTime != null).OrderBy(r => r.setExpressTime));
-            result.AddRange(wait.Where(r => r.setExpressTime == null).OrderBy(r => r.DtWorkStart));
+            result.AddRange(wait.Where(r => r.setExpressTime == null).OrderBy(r => r.DtWorkStartDisp));
 
             // 未来店レコードの来店通知IDを設定
             result = result.Select(r =>
