@@ -33,12 +33,14 @@ namespace Lexus.Omotenashi.L3Batch
             //configから設定値を取得
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
             string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
+            int yoyakuTerm = int.Parse(ConfigurationManager.AppSettings["YoyakuTerm"]);
+            string fromDate = DateTime.Now.AddDays(-yoyakuTerm).ToString("yyyyMMdd");
 
             //設定値をログ出力
-            Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode));
+            Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}, fromDate:{2}", kaisyaCode, tenpoCode, fromDate));
 
             //設定値をコンソール出力
-            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}" , kaisyaCode, tenpoCode);
+            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, fromDate:{2}", kaisyaCode, tenpoCode, fromDate);
 
             try
             {
@@ -50,7 +52,7 @@ namespace Lexus.Omotenashi.L3Batch
                 };
 
                 // SMB作業実績登録
-                cont.VehicleWorkStatus.SetWorkStatus(commonKey);
+                cont.VehicleWorkStatus.SetWorkStatus(commonKey, fromDate);
                 
                 // コミット
                 cont.Success();
