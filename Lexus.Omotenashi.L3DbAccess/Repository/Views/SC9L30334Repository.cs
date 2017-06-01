@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
 using System.Data;
 using System.Data.Common;
+using System.Collections.Generic;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
@@ -78,7 +79,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L240V.DT_KENTI,                     -- 来店時間（検知日時）
                     L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
                     L240V.KJ_TANSCMEI,                  -- 担当SC名
-                    TRIM(L240V.MJ_SYASYU) MJ_SYASYU,    -- 車種
+                    L240V.MJ_SYASYU MJ_SYASYU,          -- 車種
                     L240V.MJ_COLOR,                     -- カラー名称
                     L240V.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
                     L240V.KB_NOSYASYU,                  -- 登録NO（車種区分）
@@ -97,15 +98,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO
                     AND L310T.KB_DELETE = :KB_DELETE
-                    AND L310T.KB_RCHIP  = :KB_PARENT_CHIP
-                    AND L310T.DD_TAITEN >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                    AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                    AND L310T.KB_RCHIP  = :KB_PARENT_CHIP                    
+                    AND L310T.DD_TAITEN >= :DD_TAITEN_DAY
+
                   " + orderStr;
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":KB_PARENT_CHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                cmd.Add(":DD_TAITEN_DAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
 
                 this.Fill(dt, cmd);
 
@@ -170,7 +172,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L240V.DT_KENTI,                     -- 来店時間（検知日時）
                     L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
                     L240V.KJ_TANSCMEI,                  -- 担当SC名
-                    TRIM(L240V.MJ_SYASYU) MJ_SYASYU,    -- 車種
+                    L240V.MJ_SYASYU MJ_SYASYU,          -- 車種
                     L240V.MJ_COLOR,                     -- カラー名称
                     L240V.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
                     L240V.KB_NOSYASYU,                  -- 登録NO（車種区分）
@@ -190,8 +192,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     AND L310T.CD_TENPO  = :CD_TENPO
                     AND L310T.KB_DELETE = :KB_DELETE
                     AND L310T.KB_RCHIP  = :KB_PARENT_CHIP
-                    AND L310T.DD_TAITEN >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                    AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                    AND L310T.DD_TAITEN >= :DD_TAITEN_DAY
                   " + condition + @"
                   " + orderStr;
 
@@ -200,6 +201,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Add(":WORD", word);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":KB_PARENT_CHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                cmd.Add(":DD_TAITEN_DAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
 
                 this.Fill(dt, cmd);
 
