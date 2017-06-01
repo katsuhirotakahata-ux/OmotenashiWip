@@ -50,23 +50,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                         SELECT L306T.CD_RTT,
-                               --L225T.DD_SGYOED,
-                               --L225T.TM_SGYOED,
                                TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD') DD_WORK_END,
                                TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI') TM_WORK_END
-                          FROM TVWL306T L306T 
+                          FROM TVWL306T L306T
                          INNER JOIN TVWL225T L225T
-                            ON L306T.CD_KAISYA = L225T.CD_KAISYA
-                           AND L306T.CD_TENPO = L225T.CD_TENPO
-                           AND L306T.CD_RTT = L225T.CD_RTT
-                           AND L306T.CD_KAISYA = :CD_KAISYA
-                           AND L306T.CD_TENPO  = :CD_TENPO
-                           AND L306T.DT_DELIVERY IS NULL
-                           AND L225T.CD_UMOKUTEKI = :SERVICE
+                            ON L306T.CD_RTT      = L225T.CD_RTT
+                           AND L225T.CD_YOYAKU > 0 AND L225T.CD_YOYAKU IS NOT NULL
                          INNER JOIN TVWL101T L101T
-                            ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
-                           AND L225T.CD_KAISYA = L101T.CD_KAISYA
-                           AND L225T.CD_TENPO = L101T.CD_TENPO
+                            ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU
+                           AND L101T.CD_MOKUTEKI = :SERVICE
+                           AND L101T.KB_DELETE  = :NOT_DELETE
                          INNER JOIN TBSA001G@ai21j TBSA001G
                             ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                            AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
@@ -79,11 +72,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
                            AND TBSA005G.KB_KOUTEI = :LAST_SAGYO
                            AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                         WHERE TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD') <> L225T.DD_SGYOED
+                         WHERE L306T.CD_KAISYA = :CD_KAISYA
+                           AND L306T.CD_TENPO  = :CD_TENPO
+                           AND L306T.DT_DELIVERY IS NULL
+                           AND ( TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD') <> L225T.DD_SGYOED
                             OR TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI') <> L225T.TM_SGYOED
                             OR L225T.DD_SGYOED IS NULL
                             OR L225T.DD_SGYOED IS NULL
-                            OR TBSA005G.DT_SIYOED IS NULL
+                            OR TBSA005G.DT_SIYOED IS NULL)
                     ";
 
                 // パラメータ設定
@@ -133,17 +129,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                              TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
                         FROM TVWL306T L306T 
                        INNER JOIN TVWL225T L225T
-                          ON L306T.CD_KAISYA = L225T.CD_KAISYA
-                         AND L306T.CD_TENPO = L225T.CD_TENPO
-                         AND L306T.CD_RTT = L225T.CD_RTT
-                         AND L306T.CD_KAISYA = :CD_KAISYA
-                         AND L306T.CD_TENPO  = :CD_TENPO
-                         AND L306T.DT_DELIVERY IS NULL
-                         AND L225T.CD_UMOKUTEKI = :SERVICE
+                          ON L306T.CD_RTT      = L225T.CD_RTT
+                         AND L225T.CD_YOYAKU > 0 AND L225T.CD_YOYAKU IS NOT NULL
                        INNER JOIN TVWL101T L101T
-                          ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
-                         AND L225T.CD_KAISYA = L101T.CD_KAISYA
-                         AND L225T.CD_TENPO = L101T.CD_TENPO
+                          ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU
+                         AND L101T.CD_MOKUTEKI = :SERVICE
+                         AND L101T.KB_DELETE  = :NOT_DELETE
                        INNER JOIN TVWL240V L240V
                           ON L306T.CD_RTT = L240V.CD_RTT
                        INNER JOIN TVWL313T L313T
@@ -166,6 +157,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID
                          AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
                          AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
+                       WHERE L306T.CD_KAISYA = :CD_KAISYA
+                         AND L306T.CD_TENPO  = :CD_TENPO
+                         AND L306T.DT_DELIVERY IS NULL
                        GROUP BY L306T.CD_RTT, L306T.CD_VCL, L313T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
                     ";  
 
@@ -379,19 +373,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                         SELECT MAX(TBSA005G.DT_KOSIN) DT_KOSIN
-                          FROM TVWL306T L306T 
+                          FROM TVWL101T L101T
                          INNER JOIN TVWL225T L225T
-                            ON L306T.CD_KAISYA = L225T.CD_KAISYA
-                           AND L306T.CD_TENPO = L225T.CD_TENPO
-                           AND L306T.CD_RTT = L225T.CD_RTT
-                           AND L306T.CD_KAISYA = :CD_KAISYA
-                           AND L306T.CD_TENPO  = :CD_TENPO
+                            ON L101T.CD_YOYAKU    = L225T.CD_YOYAKU
+                           AND L225T.CD_YOYAKU > 0
+                           AND L225T.CD_YOYAKU IS NOT NULL
+                         INNER JOIN TVWL306T L306T
+                            ON L306T.CD_RTT = L225T.CD_RTT
                            AND L306T.DT_DELIVERY IS NULL
-                           AND L225T.CD_UMOKUTEKI = :SERVICE
-                         INNER JOIN TVWL101T L101T
-                            ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
-                           AND L225T.CD_KAISYA = L101T.CD_KAISYA
-                           AND L225T.CD_TENPO = L101T.CD_TENPO
                          INNER JOIN TBSA001G@ai21j TBSA001G
                             ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                            AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
@@ -403,7 +392,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
                            AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
                            AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                           GROUP BY TBSA005G.DT_KOSIN
+                          WHERE L101T.CD_KAISYA = :CD_KAISYA
+                            AND L101T.CD_TENPO  = :CD_TENPO
+                            AND L101T.KB_DELETE = :NOT_DELETE
+                            AND L101T.CD_MOKUTEKI = :SERVICE
                     ";
 
                 // パラメータ設定
