@@ -1482,14 +1482,14 @@ SC9L10101.setSearch = function () {
         // 名前
         SC9L10101.noSeiriNo = '';
         $('#resultSearchText').val('');
-        $('#resultSearchName').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
-        $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable");
+        $('#resultSearchName').prop('disabled', true);
+        $('#resultSearchNumber').prop('disabled', false);
     } else if (SC9L10101.searchFlag == 2) {
         // 車番
         SC9L10101.knOkyakuseum = '';
         $('#resultSearchText').val('');
-        $('#resultSearchName').removeClass("resultSearch-target-btn-enable");
-        $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
+        $('#resultSearchNumber').prop('disabled', true);
+        $('#resultSearchName').prop('disabled', false);
     }
 };
 

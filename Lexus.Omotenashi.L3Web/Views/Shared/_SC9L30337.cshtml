@@ -21,6 +21,18 @@
     
     // 警告判定.
     var warningType = 0;
+    //if ((Model.IsCompleted) && (!Model.IsCheckCompleted))
+    //{
+    //    warningType = 1;
+    //}
+    //else if ((!Model.IsCompleted) && (Model.OutTime.HasValue) && (Model.OutTime.Value < DateTime.Now) && (!Model.IsCheckDelayed))
+    //{
+    //    warningType = 2;
+    //}
+    //else if ((Model.NextTeaTime.HasValue) && (Model.NextTeaTime.Value < DateTime.Now) && (!Model.IsCheckTeaTime))
+    //{
+    //    warningType = 3;
+    //}
     if ((!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
     {
         warningType = 1;
@@ -135,7 +147,10 @@
                     <td rowspan="4" class="L30337-tdImg">
                         <div class="L30337-divImgWrap">
                             <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
-                            <img class="L30337-imgfavorite@((!Model.Hasfavorite) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/drink_btn.png")" draggable="false"  alt="呈茶お好み" />
+                            <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
+                            <div class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                                <p>@Model.MjPurpose</p>
+                            </div>
                         </div>
                     </td>
                     <td colspan="3" class="L30337-tdName">
@@ -167,15 +182,14 @@
                     </td>
                 </tr>
                 <tr>
-                    <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                        <p>@Model.MjPurpose</p>
+                    <td class="L30337-tdEndTitle">
+                        <p>@((Model.IsOuted) ? "戻り" : "引渡")</p>
                     </td>
                     <td colspan="3" class="L30337-tdEndDateTime">
-                        <p>@oTime</p>
+                        <p>@((Model.IsOuted) ? rTime : oTime)</p>
                     </td>
                 </tr>
             </table>
-            <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
             <div class="L30337-divCopyChip">
                 <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
                 <span>同伴者</span>

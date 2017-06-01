@@ -11,7 +11,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227PopUp.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228PopUp.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?201705301000")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?201704181040")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201704031000")"></script>
 
   <script>
@@ -117,22 +117,12 @@
             <select id="service" class="sabFilter" style="display:none">
             </select>
         </div>
-      <div class="resultSearch">
-        <div class="resultSearch-target-btn resultSearch-target-btn-enable" id="resultSearchName">
-          <img draggable="false" src="@Url.Content("~/Image/Common/human1.png")" style="left: 11px; top: 10px;">
-          <p>名前</p>
+        <div class="resultSearch">
+            <input disabled="disabled" id="resultSearchName" type="button" value="名前">
+            <input id="resultSearchNumber" type="button" value="車番">
+            <input id="resultSearchText" type="text">
+            <input id="resultSearchEnter" type="button">
         </div>
-        <div class="resultSearch-target-btn" id="resultSearchNumber">
-          <img draggable="false" src="@Url.Content("~/Image/Common/vehicle1.png")">
-          <p>車番</p>
-        </div>
-
-
-        <input id="resultSearchText" type="text">
-        <div id="resultSearchEnter">
-          <img id="resultSearchEnter_Search" draggable="false" src="@Url.Content("~/image/Common/Search1.png")" data-mode="1">
-        </div>
-      </div>
     </div>
     <div id="chip-list-border">
         <div id="chip-list">

@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -75,16 +74,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店通知情報の取得
             var raitenTuti = ServiceContext.ReceptionService.GetRaitenTuti(rttCd);
             
-            foreach(string cdUkest in L2Constant.TVWL225TConst.CD_UKEST.BeforeCompReceptionRange )
-            {
-                // 来店通知が受付完了前であれば、来店目的の確定処理を行う
-                if (raitenTuti.CdUkest == cdUkest)
-                {
-                    // 来店目的の確定処理
-                    ServiceContext.VisitPurposeInfo.ReflectVistPurposeInReservation(raitenTuti.CdKaisya, raitenTuti.CdTenpo, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), rttCd);
-                    break;
-                }
-            }
+            // 来店目的の確定処理
+            ServiceContext.VisitPurposeInfo.ReflectVistPurposeInReservation(raitenTuti.CdKaisya, raitenTuti.CdTenpo, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), rttCd);
 
             // ステータスを更新
             this.DbContext.ReservationsCustomer.UpdateLeave(rttCd);

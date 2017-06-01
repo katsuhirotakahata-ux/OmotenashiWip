@@ -297,12 +297,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column(MJ_MOUSI)]
         public string MjMousi { get; set; }
 
-        /// <summary>
-        /// 呈茶お好み
-        /// </summary>
-        [Column("MJ_RTMEMO")]
-        public string MjRtMemo { get; set; }
-
         #endregion 列定義
     }
 

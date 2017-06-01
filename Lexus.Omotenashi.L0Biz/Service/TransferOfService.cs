@@ -103,7 +103,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (modelList.EditMode == 1)
                 {
                     decimal cdRtt = 0;
-                    string cdStatus = L0Constant.TVWL022TConst.CD_STATUS.Effectiveness;
                     if (modelList.CdRtt != 0)
                     {
                         DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtt);
@@ -114,11 +113,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 cdRtt = modelList.CdRtt;
                             }
-                            else if (L2Constant.TVWL225TConst.CD_UKEST.Leaving.Equals(cdUkest))
-                            {
-                                cdRtt = modelList.CdRtt;
-                                cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Complete;
-                            }
                         }
                     }
 
@@ -128,7 +122,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
 
                             // 申し送りリストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, model.CdMousi, cdRtt, cdStatus);
+                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, model.CdMousi, cdRtt);
                         }
                         else if (model.CdMsoklist != 0 && model.KbSelect == 0)
                         {
@@ -151,7 +145,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (model.CdMsoklist == 0 && model.KbDelete == 0)
                         {
                             // 申し送りリストIDが0、削除フラグが0の場合は作成
-                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus);
+                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt);
                         }
                         else if (model.CdMsoklist != 0 && model.KbDelete == 1)
                         {

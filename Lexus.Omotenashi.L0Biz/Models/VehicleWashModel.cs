@@ -411,7 +411,21 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             dispStartTime = dto.DtWorkStartDisp;
             dispEndTime = dto.DtWorkCompDisp;
             // 入出庫区分名称
-            mjMatigaisyutsu = dto.CstmrInfo.mjMatigaisyutsu;
+            switch (dto.CstmrInfo.mjMatigaisyutsu)
+            {
+                case "1":
+                    mjMatigaisyutsu = "待ち";
+                    break;
+                case "2":
+                    mjMatigaisyutsu = "預り";
+                    break;
+                case "3":
+                    mjMatigaisyutsu = "納車";
+                    break;
+                case "4":
+                    mjMatigaisyutsu = "引取";
+                    break;
+            }
         }
     }
 

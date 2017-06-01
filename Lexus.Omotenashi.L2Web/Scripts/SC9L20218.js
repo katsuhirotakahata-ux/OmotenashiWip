@@ -227,14 +227,14 @@ SC9L20218.setSearch = function() {
     // 名前
     SC9L20218.noSeiriNo = '';
     $('#resultSearchText').val('');
-    $('#resultSearchName').addClass('resultSearchBtn-enable');
-    $('#resultSearchNumber').removeClass('resultSearchBtn-enable');
+    $('#resultSearchName').prop('disabled', true);
+    $('#resultSearchNumber').prop('disabled', false);
   } else if (SC9L20218.searchFlag == 2) {
     // 車番
     SC9L20218.knOkyakuseum = '';
     $('#resultSearchText').val('');
-    $('#resultSearchNumber').addClass('resultSearchBtn-enable');
-    $('#resultSearchName').removeClass('resultSearchBtn-enable');
+    $('#resultSearchNumber').prop('disabled', true);
+    $('#resultSearchName').prop('disabled', false);
   }
 };
 

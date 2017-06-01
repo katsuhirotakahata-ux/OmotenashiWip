@@ -43,7 +43,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>処理結果</returns>
-        /// <remarks>本メソッドは受付完了前のみ使用可能です。受付完了後に実施すると、対象予約が直近ではなく、予約当日の別時刻の予約（次の予約）になりデータに矛盾が生じます。</remarks>
         int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt);
 
         /// <summary>

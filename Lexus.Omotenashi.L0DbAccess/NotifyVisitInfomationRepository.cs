@@ -877,7 +877,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("MERGE INTO TVWL021T T1 ");
-                    sql.AppendLine("  USING TVWL225T T2 ");
+                    sql.AppendLine("  USING TVWL240V T2 ");
                     sql.AppendLine("  ON ( ");
                     sql.AppendLine("    (T1.CD_YOYAKU = T2.CD_YOYAKU ");        //予約コードに紐づく
                     sql.AppendLine("    OR (T1.CD_KAISYA = T2.CD_KAISYA ");     //または、予約に紐づいていない未完了
@@ -933,7 +933,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("UPDATE TVWL021T ");
                     sql.AppendLine("SET");
-                    sql.AppendLine("    CD_STATUS = :CD_STATUS");
+                    sql.AppendLine("    CD_RTUKE = null");
+                    sql.AppendLine("  , CD_STATUS = :CD_STATUS");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -1041,7 +1042,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     command.CommandText = sql.ToString();
                     sql.AppendLine("     MERGE INTO TVWL022T T1 ");
-                    sql.AppendLine("      USING TVWL225T T2 ");
+                    sql.AppendLine("      USING TVWL240V T2 ");
                     sql.AppendLine("      ON ( ");
                     sql.AppendLine("        T1.CD_KAISYA = T2.CD_KAISYA ");
                     sql.AppendLine("        AND T1.CD_TENPO = T2.CD_TENPO ");
@@ -1098,7 +1099,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL022T ");
-                    sql.AppendLine("    SET CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_90 THEN :CD_STATUS_00 ");
+                    sql.AppendLine("    SET CD_RTUKE = null ");
+                    sql.AppendLine("      , CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_90 THEN :CD_STATUS_00 ");
                     sql.AppendLine("                         WHEN CD_STATUS = :CD_STATUS_91 THEN :CD_STATUS_10 ");
                     sql.AppendLine("                         ELSE CD_STATUS ");
                     sql.AppendLine("                    END ");

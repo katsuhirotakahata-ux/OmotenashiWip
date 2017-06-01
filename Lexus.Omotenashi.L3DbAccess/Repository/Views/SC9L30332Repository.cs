@@ -267,7 +267,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L307T.CD_WCOMPSC  AS CD_WCOMPSC                      -- 作業完了報告社員コード   ");
             sql.AppendLine("     , L313T.DT_MAINTED  AS DT_MAINTED                      -- 整備終了実績日時         ");
             sql.AppendLine("     , L313T.DT_WIPEED   AS DT_WIPEED                       -- 拭き上げ終了実績日時     ");
-            sql.AppendLine("     , L240V.MJ_RTMEMO   AS MJ_RTMEMO                       -- 呈茶メモ                 "); 
             sql.AppendLine("  FROM TVWL240V L240V");
             sql.AppendLine("INNER JOIN TVWL310T L310T                ");
             sql.AppendLine("     ON L240V.CD_RTT = L310T.CD_RTT      ");

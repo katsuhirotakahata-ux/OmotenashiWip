@@ -10,13 +10,13 @@
   <meta name="Author" content="" charset="utf-8" />
   <!-- Css -->
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
-  <link rel="stylesheet" type="text/css" href="~/Content/SC9L20218.css?201705301100">
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L20218.css?201704131930">
 
   <!-- Script -->
   <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")"></script>
-  <script type="text/javascript" src="~/Scripts/SC9L20218.js?201705301100"></script>
+  <script type="text/javascript" src="~/Scripts/SC9L20218.js?123456"></script>
 
   <script>
     $(function() {
@@ -68,20 +68,10 @@
             <div class="resultTitle">
               <div class="resultTitleName">洗車一覧ボード</div>
               <div class="resultSearch">
-                <div id="resultSearchName" class="resultSearchBtn resultSearchBtn-enable">
-                  <img draggable="false" src="@Url.Content("~/Image/SC9L20218/human1.png")" style="display:inline-block;"/>
-                  <p>名前</p>
-                </div>
-                <div id="resultSearchNumber" class="resultSearchBtn">
-                  <img draggable="false" src="@Url.Content("~/Image/SC9L20218/vehicle1.png")" style="display:inline-block;"/>
-                  <p>車番</p>
-                </div>
-                <div class="resultSearchText">
-                  <input id="resultSearchText" type="text" value="" />
-                </div>
-                <div id="resultSearchEnter">
-                  <img draggable="false" src="@Url.Content("~/Image/SC9L20218/Search1.png")" />
-                </div>
+                <input id="resultSearchName" type="button" value="名前" disabled="disabled" />
+                <input id="resultSearchNumber" type="button" value="車番" />
+                <input id="resultSearchText" type="text" />
+                <input id="resultSearchEnter" type="button" />
               </div>
             </div>
 

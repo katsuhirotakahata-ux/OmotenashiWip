@@ -333,16 +333,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ret.Memo = cstmr.MjMousi;
             }
 
-            // 呈茶お好み
-            if (!string.IsNullOrEmpty(cstmr.MjRtMemo))
-            {
-                ret.Hasfavorite = true;
-            }
-            else
-            {
-                ret.Hasfavorite = false;
-            }
-
             return ret;
         }
 

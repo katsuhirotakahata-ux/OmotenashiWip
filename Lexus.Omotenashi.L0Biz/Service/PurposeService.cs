@@ -569,7 +569,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店目的情報を取得
             List<PurposeModel> purposeList = GetPurposeList(0, cdRtt);
 
-            if (purposeList.Count == 0 || IsCarWashReservation(purposeList, true))
+            if (purposeList.Count == 0 || IsCarWashReservation(purposeList))
             {
                 // 変更前の目的が洗車を含む場合、処理終了
                 return;
@@ -858,10 +858,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 purpose.DdPModori = dto.DdHkyotei;
                 purpose.TmPModori = dto.TmHkyotei;
                 purpose.MjMem = dto.MjMem;
-                if (!string.IsNullOrEmpty(dto.CdRtt))
-                {
-                    purpose.CdRtt = decimal.Parse(dto.CdRtt);
-                }
 
                 if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
                 {
@@ -1101,12 +1097,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 洗車予約を行う来店目的コードか判定します。
         /// </summary>
         /// <param name="mokutekiCd">来店目的コード</param>
-        /// <param name="isService">サービスを含む</param>
         /// <returns>洗車予約を行う来店目的コードの場合は true。</returns>
-        private bool IsCarWashReservation(string mokutekiCd, bool isService)
+        private bool IsCarWashReservation(string mokutekiCd)
         {
             if (mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash ||
-                (isService && mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service ) ||
                 mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
             {
                 return true;
@@ -1128,31 +1122,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     continue;
                 }
 
-                if (IsCarWashReservation(model.CdMokuteki, false))
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// 来店目的リストの中に洗車予約を行う来店目的コードを含むか判定します。
-        /// </summary>
-        /// <param name="purposeList">来店目的リスト</param>
-        /// <param name="isService">サービスを含む</param>
-        /// <returns>洗車予約を行う来店目的コードを含む場合は true。</returns>
-        private bool IsCarWashReservation(List<PurposeModel> purposeList, bool isService)
-        {
-            foreach (PurposeModel model in purposeList)
-            {
-                if (KB_DELETE_DEL.Equals(model.KbDelete))
-                {
-                    continue;
-                }
-
-                if (IsCarWashReservation(model.CdMokuteki, isService))
+                if (IsCarWashReservation(model.CdMokuteki))
                 {
                     return true;
                 }

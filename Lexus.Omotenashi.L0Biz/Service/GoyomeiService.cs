@@ -132,7 +132,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (modelList.EditMode == 1)
                 {
                     decimal cdRtt = 0;
-                    string cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Effectiveness;
                     if (modelList.CdRtuke != 0)
                     {
                         DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtuke);
@@ -142,9 +141,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
                             {
                                 cdRtt = modelList.CdRtuke;
-                            } else if(L2Constant.TVWL225TConst.CD_UKEST.Leaving.Equals(cdUkest)) {
-                                cdRtt = modelList.CdRtuke;
-                                cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Complete;
                             }
                         }
                     }
@@ -159,7 +155,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
                             }
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei, cdStatus);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 1 && fgCallResave == "1")
                         {
@@ -189,7 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
 
                             // ご用命リストIDが0、削除フラグが0の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei, cdStatus);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
                         }
                         else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0 && fgCallResave == "1")
                         {

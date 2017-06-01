@@ -312,65 +312,55 @@ body {
   position: absolute;
 }
 .resultSearch {
-  height: 100%;
-  position: absolute;
-  left: 1500px;
-  padding-top: 10px;
+  float: right;
+  position: relative;
 }
-.resultSearchBtn {
-  display: inline-block;
-  height: 40px;
+#resultSearchName,
+#resultSearchNumber {
   width: 80px;
-  padding: 0px;
-  margin: 0px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-image: url(../Image/button_gray.png);
+  height: 40px;
+  float: left;
+  margin-top: 10px;
+  margin-right: 10px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  font-size: 25px;
+  color: #fff;
   cursor: pointer;
 }
-  .resultSearchBtn > img {
-    flex: 0 0 auto;
+  #resultSearchName:disabled,
+  #resultSearchNumber:disabled {
+    background-image: url("../image/button_blue.png");
   }
-  .resultSearchBtn > p {
-    display: inline-block;
-    flex: 0 0 auto;
-    font-size: 11pt;
-    vertical-align: middle;
-  }
-.resultSearchBtn-enable {
-  background-image: url(../Image/button_blue.png);
-}
-.resultSearchText {
-  display: inline-block;
-}
-.resultSearchText > input {
+#resultSearchText {
+  width: 10em;
   height: 40px;
-  width: 180px;
-  padding: 0px;
-  border-style: solid;
-  border-width: 1px;
-  border-color: rgb(0, 0, 0);
-  border-radius: 4px;
+  margin-top: 10px;
+  padding-left: 1em;
+  border: none;
+  border-radius: 20px;
   opacity: 0.6;
-  box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
-  font-size: 18px;
-  vertical-align: middle;
-  padding-top: 2px;
-  padding-left: 1px;
+  font-size: 25px;
+  float: left;
+  cursor: auto;
 }
 #resultSearchEnter {
-  display: inline-block;
-  height: 40px;
   width: 40px;
-  background-size: contain;
+  height: 40px;
+  float: left;
+  margin: 10px;
+  border-color: #000;
+  border-radius: 20px;
+  background: none;
+  background-color: royalBlue;
+  background-image: url("../image/SC9L20218/search.png");
+  background-size: 80% 80%;
+  background-position: 5px;
   background-repeat: no-repeat;
-  background-image: url(../Image/SC9L20218/button_black1.png);
   cursor: pointer;
 }
-  #resultSearchEnter > img {
-    flex: 0 0 auto;
-    height: 16px;
-  }
 
 /*項目タイトル*/
 .resultHead{
