@@ -58,7 +58,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             DateTime dtTaiten = this.DbContext.TransferOf.GetLeaveDate(cdRtuke);
-            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(cdKaisya, cdTenpo, cdCstmr, cdVcl, ddTutied, cdRtuke);
+            string taitenFlg = "0";
+            if (dtTaiten != DateTime.MinValue)
+            {
+                taitenFlg = "1";
+            }
+            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(cdKaisya, cdTenpo, cdCstmr, cdVcl, ddTutied, taitenFlg, cdRtuke);
 
             foreach (TransferOfDTO dto in dtoList)
             {
