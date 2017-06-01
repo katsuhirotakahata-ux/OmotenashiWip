@@ -1,0 +1,75 @@
+﻿/* 名前 */
+.L30337-tdName-small {
+    font-size: 19px;
+}
+
+.L30337-detailed .L30337-tdName-small {
+    color: #20B715;
+}
+
+.L30337-tdName-small p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 119px;
+}
+
+/* 車種 */
+.L30337-tdVehicle-small p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 40px;
+}
+
+.L30337-tdVehicle-small {
+    float: left;
+}
+
+.L30337-tdNumber-small {
+    float: right;
+}
+
+/* 目的 */
+.L30337-divPorpaseWrap-small {
+    position: absolute;
+    left: 0px;
+    height: 30px;
+    width: 99%;
+    text-align: center;
+}
+
+/* コピー */
+.L30337-divCopyChip-small {
+    visibility: hidden;
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+    font-size: x-large;
+    font-weight: bold;
+    height: 60px;
+    width: 120px;
+    text-align: center;
+}
+.L30337-divCopyChip-small span {
+    height: 60px;
+    line-height: 60px;
+}
+
+.L30337-divPorpaseWrap-small > p {
+    line-height: 30px;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* コピーチップ */
+.L30337-copy .L30337-divCopyChip-small {
+    visibility: visible;
+}
+.L30337-copy .L30337-divPorpaseWrap-small,
+.L30337-copy .L30337-tdVehicle-small,
+.L30337-copy .L30337-tdNumber-small{
+    visibility: hidden;
+}

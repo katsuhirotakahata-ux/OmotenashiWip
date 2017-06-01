@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L3Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -546,6 +546,7 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
+    <Content Include="Content\SC9L30337_Small.css" />
     <Content Include="Content\SC9L30342.css" />
     <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
@@ -866,6 +867,7 @@
     <Content Include="Views\SC9L30341\_TenpoOutList.cshtml" />
     <Content Include="Views\SC9L30336\Tab.cshtml" />
     <Content Include="Views\Shared\_SC9L30342.cshtml" />
+    <Content Include="Views\Shared\_SC9L30337_Small.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

@@ -1,0 +1,108 @@
+﻿@* お客様チップ画面(相席用縮小チップ) *@
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
+
+@{
+    ViewBag.Title = "_SC9L30337_Small";
+    var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT));
+
+    DateTime? eTime = null;
+    if (Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+    {
+        eTime = Model.MaintEndTime;
+    }
+    else if (Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
+    {
+        eTime = Model.WipeEndTime;
+    }
+
+    // 警告判定
+    var warningType = 0;
+    if ((!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
+    {
+        warningType = 1;
+    }
+    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    {
+        warningType = 2;
+    }
+    else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    {
+        warningType = 3;
+    }
+
+    var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
+    var outTime = (Model.OutTime.HasValue) ? Model.OutTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
+    var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
+    var endTime = (eTime.HasValue) ? eTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
+}
+
+<div class="L30337-chip-wrap" style="flex-direction:row;">
+    <div class="L30337-divChip @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy")"
+         @* 来店通知ID       *@ data-id="@Model.Id"
+         @* 車両ID           *@ data-vehicle-id="@Model.VehicleId"
+         @* 顧客ID(chip)     *@ data-customer-no="@Model.CustomerNo" 
+         @* 顧客ID(名義人)   *@ data-mcustomer-no="@Model.MCustomerNo" 
+         @* チップNo         *@ data-chip-no="@Model.ChipNo" 
+         @* チップ区分       *@ data-chip-type="@Model.ChipType"
+         @* フロアコード     *@ data-floor-code="@Model.FloorCode" 
+         @* エリアコード     *@ data-area-code="@Model.AreaCode" 
+         @* テーブルNo       *@ data-table-no="@Model.TableNo"
+         @*                  *@ data-completed="@Model.IsCompleted" 
+         @* 受付時間         *@ data-in-time="@inTime" 
+         @* 戻り時間         *@ data-ret-time="@Model.RetTime" data-dtret-time="@Model.DdRetTime" data-tmret-time="@Model.tmRetTime"
+         @* 引渡予定時間     *@ data-out-time="@outTime" 
+         @* 次回呈茶時間     *@ data-tea-time="@teaTime" 
+         @* 応対SCコード     *@ data-sc-code="@Model.ScCode"
+         @*                  *@ data-check-completed="@Model.IsCheckCompleted" 
+         @*                  *@ data-check-delayed="@Model.IsCheckDelayed" 
+         @*                  *@ data-check-tea-time="@Model.IsCheckTeaTime" 
+         @* 同伴者人数       *@ data-companion-count="@Model.Companions.Count()"
+         @*                  *@ data-isWork="@Model.IsWork" 
+         @*                  *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
+         @*                  *@ data-sc-code-tea="@Model.ScCodeTea" 
+         @*                  *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
+         @*                  *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
+         @*                  *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
+         @*                  *@ data-sc-code-completed="@Model.ScCodeCompleted" 
+         @*                  *@ data-end-time="@endTime"
+         @*                  *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
+         @*                  *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
+         @*                  *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+         style="width:130px;">
+        <div class="L30337-divChipSub">
+            <table class="L30337-tblChip">
+                <tr>
+                    <td colspan="2" class="L30337-tdName-small"><!--お客様名-->
+                        <p>@Model.Name</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="L30337-tdVehicle-small"><!--車種、車番-->
+                        <p>@Model.Vehicle</p>
+                    </td>
+                    <td class="L30337-tdNumber-small">
+                        <p>@Model.Number</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><!--来店目的-->
+                        <div class="L30337-divPorpaseWrap-small @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                            <p>@Model.MjPurpose</p>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="L30337-divCopyChip-small">
+                <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
+                <span>同伴者</span>
+            </div>
+        </div>
+    </div>
+    @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
+    {
+        <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
+            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");width:130px;height:105px;margin: 4px -2px;'>
+            <p data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
+        </div>
+    }
+</div>
