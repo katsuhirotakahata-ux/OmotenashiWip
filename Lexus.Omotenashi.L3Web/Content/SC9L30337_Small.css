@@ -1,6 +1,15 @@
-﻿/* 名前 */
+﻿/* チップ */
+.L30337-divChipSub-small {
+    position: absolute;
+    top: -2px;
+    bottom: 4px;
+}
+
+/* 名前 */
 .L30337-tdName-small {
     font-size: 19px;
+    height: 34%;
+    margin: 4px 0 0 4px;
 }
 
 .L30337-detailed .L30337-tdName-small {
@@ -11,57 +20,87 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 119px;
+    width: 113px;
 }
 
 /* 車種 */
+.L30337-dataVehicle-small {
+    display: flex;
+    height: 33%;
+    position: relative;
+}
+
+.L30337-tdVehicle-small {
+    font-size: 19px;
+    margin: 0 4px;
+    position: absolute;
+}
+
 .L30337-tdVehicle-small p {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 40px;
-}
-
-.L30337-tdVehicle-small {
-    float: left;
+    width: 49px;
 }
 
 .L30337-tdNumber-small {
-    float: right;
+    font-size: 19px;
+    margin: 0 4px;
+    position: absolute;
+    right: 0px;
+}
+
+/* チェック */
+.L30337-imgCheck-small {
+    bottom: 2px;
+    height: 42px;
+    left: 88px;
+    position: absolute;
+    width: 31px;
+}
+
+/* 警告 */
+.L30337-divWarning-small {
+    background-color: rgba(255, 0, 0, 0.43);
+    height: 100%;
+    position: absolute;
+    width: 100%;
+
+}
+.L30337-divWarning-small > p {
+    font-size: x-large;
+    text-align: center;
+}
+
+.L30337-divWarning-small-none {
+    display: none;
 }
 
 /* 目的 */
 .L30337-divPorpaseWrap-small {
-    position: absolute;
-    left: 0px;
+    bottom: 0px;
     height: 30px;
-    width: 99%;
+    left: 0px;
     text-align: center;
+    width: 100%;
+}
+
+.L30337-divPorpaseWrap-small > p {
+    overflow: hidden;
+    padding: 5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
 }
 
 /* コピー */
 .L30337-divCopyChip-small {
     visibility: hidden;
     position: absolute;
-    right: 0px;
-    bottom: 0px;
     font-size: x-large;
     font-weight: bold;
-    height: 60px;
-    width: 120px;
-    text-align: center;
-}
-.L30337-divCopyChip-small span {
-    height: 60px;
-    line-height: 60px;
-}
-
-.L30337-divPorpaseWrap-small > p {
-    line-height: 30px;
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    margin: 0 4px;
+    padding: 0 0 0 5px;
 }
 
 /* コピーチップ */
@@ -70,6 +109,7 @@
 }
 .L30337-copy .L30337-divPorpaseWrap-small,
 .L30337-copy .L30337-tdVehicle-small,
-.L30337-copy .L30337-tdNumber-small{
-    visibility: hidden;
+.L30337-copy .L30337-tdNumber-small,
+.L30337-copy .L30337-imgCheck-small{
+    display: none;
 }

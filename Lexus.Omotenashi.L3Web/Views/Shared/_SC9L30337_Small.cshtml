@@ -38,70 +38,73 @@
 
 <div class="L30337-chip-wrap" style="flex-direction:row;">
     <div class="L30337-divChip @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy")"
-         @* 来店通知ID       *@ data-id="@Model.Id"
-         @* 車両ID           *@ data-vehicle-id="@Model.VehicleId"
-         @* 顧客ID(chip)     *@ data-customer-no="@Model.CustomerNo" 
-         @* 顧客ID(名義人)   *@ data-mcustomer-no="@Model.MCustomerNo" 
-         @* チップNo         *@ data-chip-no="@Model.ChipNo" 
-         @* チップ区分       *@ data-chip-type="@Model.ChipType"
-         @* フロアコード     *@ data-floor-code="@Model.FloorCode" 
-         @* エリアコード     *@ data-area-code="@Model.AreaCode" 
-         @* テーブルNo       *@ data-table-no="@Model.TableNo"
-         @*                  *@ data-completed="@Model.IsCompleted" 
-         @* 受付時間         *@ data-in-time="@inTime" 
-         @* 戻り時間         *@ data-ret-time="@Model.RetTime" data-dtret-time="@Model.DdRetTime" data-tmret-time="@Model.tmRetTime"
-         @* 引渡予定時間     *@ data-out-time="@outTime" 
-         @* 次回呈茶時間     *@ data-tea-time="@teaTime" 
-         @* 応対SCコード     *@ data-sc-code="@Model.ScCode"
-         @*                  *@ data-check-completed="@Model.IsCheckCompleted" 
-         @*                  *@ data-check-delayed="@Model.IsCheckDelayed" 
-         @*                  *@ data-check-tea-time="@Model.IsCheckTeaTime" 
-         @* 同伴者人数       *@ data-companion-count="@Model.Companions.Count()"
-         @*                  *@ data-isWork="@Model.IsWork" 
-         @*                  *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
-         @*                  *@ data-sc-code-tea="@Model.ScCodeTea" 
-         @*                  *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
-         @*                  *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
-         @*                  *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
-         @*                  *@ data-sc-code-completed="@Model.ScCodeCompleted" 
-         @*                  *@ data-end-time="@endTime"
-         @*                  *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
-         @*                  *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
-         @*                  *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
-         style="width:130px;">
-        <div class="L30337-divChipSub">
-            <table class="L30337-tblChip">
-                <tr>
-                    <td colspan="2" class="L30337-tdName-small"><!--お客様名-->
-                        <p>@Model.Name</p>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="L30337-tdVehicle-small"><!--車種、車番-->
-                        <p>@Model.Vehicle</p>
-                    </td>
-                    <td class="L30337-tdNumber-small">
-                        <p>@Model.Number</p>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2"><!--来店目的-->
-                        <div class="L30337-divPorpaseWrap-small @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                            <p>@Model.MjPurpose</p>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-            <div class="L30337-divCopyChip-small">
-                <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
-                <span>同伴者</span>
+         @* 来店通知ID           *@ data-id="@Model.Id"
+         @* 車両ID               *@ data-vehicle-id="@Model.VehicleId"
+         @* 顧客ID(chip)         *@ data-customer-no="@Model.CustomerNo" 
+         @* 顧客ID(名義人)       *@ data-mcustomer-no="@Model.MCustomerNo" 
+         @* チップNo             *@ data-chip-no="@Model.ChipNo" 
+         @* チップ区分           *@ data-chip-type="@Model.ChipType"
+         @* フロアコード         *@ data-floor-code="@Model.FloorCode" 
+         @* エリアコード         *@ data-area-code="@Model.AreaCode" 
+         @* テーブルNo           *@ data-table-no="@Model.TableNo"
+         @* 作業完了フラグ       *@ data-completed="@Model.IsCompleted" 
+         @* 受付時間             *@ data-in-time="@inTime" 
+         @* 戻り時間             *@ data-ret-time="@Model.RetTime" data-dtret-time="@Model.DdRetTime" data-tmret-time="@Model.tmRetTime"
+         @* 引渡予定時間         *@ data-out-time="@outTime" 
+         @* 次回呈茶時間         *@ data-tea-time="@teaTime" 
+         @* 応対SCコード         *@ data-sc-code="@Model.ScCode"
+         @* 作業完了ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-completed="@Model.IsCheckCompleted" 
+         @* 作業遅延ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-delayed="@Model.IsCheckDelayed" 
+         @* 呈茶ﾁｪｯｸﾌﾗｸﾞ         *@ data-check-tea-time="@Model.IsCheckTeaTime" 
+         @* 同伴者人数           *@ data-companion-count="@Model.Companions.Count()"
+         @* 作業ﾁｪｯｸﾌﾗｸﾞ         *@ data-isWork="@Model.IsWork" 
+         @* 再呈茶遅延通知ﾌﾗｸﾞ   *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
+         @* 再呈茶応対社員ｺｰﾄﾞ   *@ data-sc-code-tea="@Model.ScCodeTea" 
+         @* 作業遅延報告通知ﾌﾗｸﾞ *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
+         @* 作業遅延報告社員ｺｰﾄﾞ *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
+         @* 作業完了報告通知ﾌﾗｸﾞ *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
+         @* 作業完了報告社員ｺｰﾄﾞ *@ data-sc-code-completed="@Model.ScCodeCompleted" 
+         @* 整備,拭上完了日時    *@ data-end-time="@endTime"
+         @* 再呈茶指示経過時間   *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
+         @* 作業遅延経過時間     *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
+         @* 作業完了経過時間     *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+         style="width:117px;">
+        <div class="L30337-divChipSub-small">
+            <div class="L30337-tdName-small">
+                <p>@Model.Name</p>
+            </div>
+            <div class="L30337-dataVehicle-small">
+                @*車種*@
+                <div class="L30337-tdVehicle-small">
+                    <p>@Model.Vehicle</p>
+                </div>
+                @*車番*@
+                <div class="L30337-tdNumber-small">
+                    <p>@Model.Number</p>
+                </div>
+                @*同伴者*@
+                <div class="L30337-divCopyChip-small">
+                    <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
+                    <span>同伴者</span>
+                </div>
+                @*警告*@
+                <div class="L30337-divWarning-small@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
+                    <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-divWarning-small-none")">作業完了</p>
+                    <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-divWarning-small-none")">作業遅延</p>
+                    <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-divWarning-small-none")">再呈茶</p>
+                </div>
+            </div>
+            <div class="L30337-divPorpaseWrap-small @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                <p>@Model.MjPurpose</p>
             </div>
         </div>
+        <img class="L30337-imgCheck-small@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
+
     </div>
     @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
         <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
-            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");width:130px;height:105px;margin: 4px -2px;'>
+            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");width:143px;height:105px;margin: 4px -2px;'>
             <p data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
         </div>
     }
