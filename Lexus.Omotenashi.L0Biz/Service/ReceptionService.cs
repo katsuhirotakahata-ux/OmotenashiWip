@@ -496,7 +496,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             string kbMokuteki = dt.Rows[0]["KB_MOKUTEKI"].ToString();
-            if (!L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki) && !L2Constant.TVWL221MConst.KB_MOKUTEKI.Service.Equals(kbMokuteki))
+            if (!L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki) && 
+                !L2Constant.TVWL221MConst.KB_MOKUTEKI.Service.Equals(kbMokuteki))
             {
                 // 来店目的が洗車/サービス以外の場合
                 // 無料洗車をキャンセルする
@@ -505,8 +506,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else
             {
                 // 来店目的が洗車/サービスの場合
-                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu))
+                // 外出かつ戻り予定日、戻り予定時間が共に設定されている場合
+                if (!string.IsNullOrWhiteSpace(raitenTutiDto.DdUmodori) &&
+                    !string.IsNullOrWhiteSpace(raitenTutiDto.TmUmodori) &&
+                    L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu))
                 {
+                    // 洗車枠の取り直しを実施
                     DateTime mDate;
                     DateTime mTime;
                     DateTime.TryParseExact(raitenTutiDto.DdUmodori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);

@@ -54,6 +54,7 @@ SC9L00248.vclCd = 0;
     * @param {function} action - 実行したいアクション
     * @param {function} error - 例外発生時に行う処理
     * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+    * @return {object} actionの戻り値
     */
   ns.tryAction = ns.tryAction || function (action, error, complete) {
 
@@ -61,7 +62,7 @@ SC9L00248.vclCd = 0;
 
       if (action) {
 
-        action.call(this);
+        return action.call(this);
       }
 
     } catch (e) {
@@ -467,7 +468,7 @@ SC9L00248.commit = function () {
 
   var error = SC9L00248.hideLoading;
 
-  SC9L00248.tryAction.call(this, action, error);
+  return SC9L00248.tryAction.call(this, action, error);
 }
 
 // jQuery
