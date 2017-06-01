@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("TM_SGYOST")]
         public string TmSgyost { get; set; }
-        
+
         /// <summary>
         /// 作業終了年月日
         /// </summary>
@@ -143,6 +143,270 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_TAITEN")]
         public DateTime? DtTaiten { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("P_CD_UMOKUTEKI")]
+        public string cdUmokutekiP { get; set; }
+
+        /// <summary>
+        /// 予約年月日
+        /// </summary>
+        [Column("P_DT_YOYAKU")]
+        public string DtYoyakuP { get; set; }
+
+        /// <summary>
+        /// 予約時間
+        /// </summary>
+        [Column("P_TM_YOTEI")]
+        public string TmYoteiP { get; set; }
+
+        /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("P_DD_SGYOST")]
+        public string DdSgyostP { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("P_TM_SGYOST")]
+        public string TmSgyostP { get; set; }
+        
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("P_DD_SGYOED")]
+        public string DdSgyoedP { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("P_TM_SGYOED")]
+        public string TmSgyoedP { get; set; }
+
+        /// <summary>
+        /// 引き渡し予定日
+        /// </summary>
+        [Column("P_DD_HKYOTEI")]
+        public string ddHikiYoteiP { get; set; }
+
+        /// <summary>
+        /// 引き渡し予定時間
+        /// </summary>
+        [Column("P_TM_HKYOTEI")]
+        public string tmHikiYoteiP { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("P_DD_WASHPLAN")]
+        public string DdWashPlanP { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        [Column("P_DT_WORKCOMP")]
+        public DateTime DtWorkCompP { get; set; }
+
+        /// <summary>
+        /// ゲートカメラ検知時間
+        /// </summary>
+        [Column("P_DT_KENTI")]
+        public DateTime? dtKentiP { get; set; }
+
+        /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        [Column("P_CD_MAINTSTAT")]
+        public string CdMaintStatusP { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時
+        /// </summary>
+        [Column("P_DT_MAINTST")]
+        public DateTime? DtMaintStartP { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        [Column("P_DT_MAINTED")]
+        public DateTime? DtMaintEndP { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("P_CD_WASHSTAT")]
+        public string CdWashStatusP { get; set; }
+
+        /// <summary>
+        /// 洗車開始実績日時
+        /// </summary>
+        [Column("P_DT_WASHST")]
+        public DateTime? DtWashStartP { get; set; }
+
+        ///// <summary>
+        ///// 洗車終了実績日時
+        ///// </summary>
+        //[Column("DT_WASHED")]
+        //public DateTime? DtWashEnd { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column("P_CD_WIPESTAT")]
+        public string CdWipeStatusP { get; set; }
+
+        /// <summary>
+        /// 拭上開始実績日時
+        /// </summary>
+        [Column("P_DT_WIPEST")]
+        public DateTime? DtWipeStartP { get; set; }
+
+        /// <summary>
+        /// 拭上終了実績日時
+        /// </summary>
+        [Column("P_DT_WIPEED")]
+        public DateTime? DtWipeEndP { get; set; }
+
+        /// <summary>
+        /// 退店日時
+        /// </summary>
+        [Column("P_DT_TAITEN")]
+        public DateTime? DtTaitenP { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("B_CD_UMOKUTEKI")]
+        public string cdUmokutekiB { get; set; }
+
+        /// <summary>
+        /// 予約年月日
+        /// </summary>
+        [Column("B_DT_YOYAKU")]
+        public string DtYoyakuB { get; set; }
+
+        /// <summary>
+        /// 予約時間
+        /// </summary>
+        [Column("B_TM_YOTEI")]
+        public string TmYoteiB { get; set; }
+
+        /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("B_DD_SGYOST")]
+        public string DdSgyostB { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("B_TM_SGYOST")]
+        public string TmSgyostB { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("B_DD_SGYOED")]
+        public string DdSgyoedB { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("B_TM_SGYOED")]
+        public string TmSgyoedB { get; set; }
+
+        /// <summary>
+        /// 引き渡し予定日
+        /// </summary>
+        [Column("B_DD_HKYOTEI")]
+        public string ddHikiYoteiB { get; set; }
+
+        /// <summary>
+        /// 引き渡し予定時間
+        /// </summary>
+        [Column("B_TM_HKYOTEI")]
+        public string tmHikiYoteiB { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("B_DD_WASHPLAN")]
+        public string DdWashPlanB { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        [Column("B_DT_WORKCOMP")]
+        public DateTime DtWorkCompB { get; set; }
+
+        /// <summary>
+        /// ゲートカメラ検知時間
+        /// </summary>
+        [Column("B_DT_KENTI")]
+        public DateTime? dtKentiB { get; set; }
+
+        /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        [Column("B_CD_MAINTSTAT")]
+        public string CdMaintStatusB { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時
+        /// </summary>
+        [Column("B_DT_MAINTST")]
+        public DateTime? DtMaintStartB { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        [Column("B_DT_MAINTED")]
+        public DateTime? DtMaintEndB { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("B_CD_WASHSTAT")]
+        public string CdWashStatusB { get; set; }
+
+        /// <summary>
+        /// 洗車開始実績日時
+        /// </summary>
+        [Column("B_DT_WASHST")]
+        public DateTime? DtWashStartB { get; set; }
+
+        ///// <summary>
+        ///// 洗車終了実績日時
+        ///// </summary>
+        //[Column("DT_WASHED")]
+        //public DateTime? DtWashEnd { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column("B_CD_WIPESTAT")]
+        public string CdWipeStatusB { get; set; }
+
+        /// <summary>
+        /// 拭上開始実績日時
+        /// </summary>
+        [Column("B_DT_WIPEST")]
+        public DateTime? DtWipeStartB { get; set; }
+
+        /// <summary>
+        /// 拭上終了実績日時
+        /// </summary>
+        [Column("B_DT_WIPEED")]
+        public DateTime? DtWipeEndB { get; set; }
+
+        /// <summary>
+        /// 退店日時
+        /// </summary>
+        [Column("B_DT_TAITEN")]
+        public DateTime? DtTaitenB { get; set; }
     }
 
 }
