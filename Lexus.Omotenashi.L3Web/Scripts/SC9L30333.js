@@ -658,7 +658,7 @@ var L30333Const
             Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
         },
-        
+
         //スクロール設定値
         moveY : 120,
 
@@ -1471,7 +1471,7 @@ var L30333Const
             if (!targetElm.length) {
                 L30333Biz.FailSearchTrans();
                 return;
-            }
+    }
             //検索状態へ移行
             L30333Biz.SetQuerySearch(queryObj);
 
@@ -1742,8 +1742,6 @@ $(function () {
         4290    // 個室予約情報変更通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
-    // PUSH通知キュー監視開始
-    gPushQueue.StartMonitor()
 
     // 来店情報取得
     var p = L30333.loadAllVisitor()
