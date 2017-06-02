@@ -1001,17 +1001,13 @@ var L30333Const
 
                 //クエリ文字列名オブジェクトをキャッシュ
                 var qStr = L30336Const.QUERY_STRINGS;
-                window.location.href = data.url
-                                        + "&" + qStr.searchType  + "=" + aMode
-                                        + "&" + qStr.searchValue + "=" + aKeyWord
-                                        + "&" + qStr.rttId       + "=" + data.rttId
-                                        + "&" + qStr.chipNo      + "=" + data.chipNo;
+                window.location.href = sCstInfo.url;
                 /* ! デバッグ用 ! */
                 //window.location.href = sCstInfo.url.substr(3, sCstInfo.url.length - 3)
-                //                        + "&" + qStr.searchType  + "=" + sInfo.target
-                //                        + "&" + qStr.searchValue + "=" + sInfo.word
-                //                        + "&" + qStr.rttId       + "=" + sCstInfo.rttId
-                //                        + "&" + qStr.chipNo      + "=" + sCstInfo.chipNo;
+                                        + "&" + qStr.searchType + "=" + sInfo.target
+                                        + "&" + qStr.searchValue + "=" + sInfo.word
+                                        + "&" + qStr.rttId + "=" + sCstInfo.rttId
+                                        + "&" + qStr.chipNo + "=" + sCstInfo.chipNo;
             }
             
         },
@@ -1457,7 +1453,7 @@ var L30333Const
         /**
          * クエリ文字列を確認
          */
-        CheckQueryCoidition: function () {
+        CheckQueryCondition: function () {
             //クエリ文字列をキャッシュ
             var queryObj = L30333Biz.GetQueryStrings();
 
@@ -1747,7 +1743,7 @@ $(function () {
     var p = L30333.loadAllVisitor()
     p.done(function () {
         L30333.checkAllScrollButton();
-        L30333Biz.CheckQueryCoidition();
+        L30333Biz.CheckQueryCondition();
         // PUSH通知キュー監視開始
         gPushQueue.StartMonitor();
     });
