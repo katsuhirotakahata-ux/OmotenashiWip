@@ -803,9 +803,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
-                        update.DdSgyost = dto.NDATE;
-                        update.TmSgyost = dto.NTIME;
-                        update.CdJisekiSt = dto.N_CD_JISEKIST;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -819,9 +816,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
-                        update.DdSgyost = dto.NDATE;
-                        update.TmSgyost = dto.NTIME;
-                        update.CdJisekiSt = dto.N_CD_JISEKIST;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -835,9 +829,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
-                        update.DdSgyost = update.DtYoyaku;
-                        update.TmSgyost = update.TmYotei;
-                        update.CdJisekiSt = null;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;
@@ -851,9 +842,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
-                        update.DdSgyost = update.DtYoyaku;
-                        update.TmSgyost = update.TmYotei;
-                        update.CdJisekiSt = null;
                         this.DbContext.Updreservation.UpdReservation(update);
                         newYoyaku = true;
                         break;

@@ -204,16 +204,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             KeyTagLabelModel model = new KeyTagLabelModel();
             list.Add(model);
 
-            if (!string.IsNullOrEmpty(dto.KjSiyom))
-            {
-                model.KjOkyakum = TruncateString(dto.KjSiyom, 18, true);
-            }
-            else
-            {
-                model.KjOkyakum = TruncateString(dto.KjOkyakum, 18, true);
-            }
+            model.KjOkyakum = TruncateString(dto.KjOkyakum, 18, true);
 
-            model.MjSyasyu = TruncateString(dto.MjSyasyu, 4);
+            model.MjSyasyu = TruncateString(dto.MjSyasyu, 6);
             model.NoSeiri = dto.NoSeiri;
 
             if (!string.IsNullOrEmpty(dto.MjRtmokuteki))

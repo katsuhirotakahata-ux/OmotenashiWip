@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
+        public List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU
                            AND L101T.CD_MOKUTEKI = :SERVICE
                            AND L101T.KB_DELETE  = :NOT_DELETE
+                           AND L101T.DT_YOYAKU >= :FROM_DATE
                          INNER JOIN TBSA001G@ai21j TBSA001G
                             ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                            AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
@@ -90,6 +91,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
                 cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
                 cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+                cmd.Add(":FROM_DATE", fromDate);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -114,7 +116,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
+        public List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -134,11 +136,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                        INNER JOIN TVWL101T L101T
                           ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU
                          AND L101T.CD_MOKUTEKI = :SERVICE
+                         AND L101T.DT_YOYAKU >= :FROM_DATE
                          AND L101T.KB_DELETE  = :NOT_DELETE
-                       INNER JOIN TVWL240V L240V
-                          ON L306T.CD_RTT = L240V.CD_RTT
                        INNER JOIN TVWL313T L313T
-                          ON L240V.CD_RTT = L313T.CD_RTT
+                          ON L225T.CD_KAISYA = L313T.CD_KAISYA
+                         AND L225T.CD_TENPO = L313T.CD_TENPO
+                         AND L225T.CD_RTT = L313T.CD_RTT
                        INNER JOIN TBSA001G@ai21j TBSA001G
                           ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                          AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
@@ -172,6 +175,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
                 cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
                 cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+                cmd.Add(":FROM_DATE", fromDate);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -366,7 +370,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="tenpoCd"></param>
         /// <param name="CdSrcSys"></param>
         /// <returns></returns>
-        public MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
+        public MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -385,6 +389,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                            AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
                            AND L101T.CD_TENPO = TBSA001G.CD_TENPO
+                           AND L101T.DT_YOYAKU >= :FROM_DATE
                            AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
                          INNER JOIN TBSA005G@ai21j TBSA005G
                             ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID
@@ -405,6 +410,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
                 cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+                cmd.Add(":FROM_DATE", fromDate);
 
                 // コマンド実行
                 var dt = new DataTable();

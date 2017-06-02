@@ -755,14 +755,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 洗車に置き換える
                     l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(carWashVisitPurpose.CdYoyaku, RaitenTutiId);
-                   
-                    // 外出でない場合
-                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiPurpose.KbUmatigaisyutu) == false)
-                    {
-                        // 無料洗車枠を新規で取得する
-                        l0SvcCon.ReceptionService.GetCarWashReservation(raitenTutiPurpose.CdKaisya, raitenTutiPurpose.CdTenpo,
-                                RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
-                    }
+
+                    // 無料洗車枠を新規で取得する
+                    l0SvcCon.ReceptionService.GetCarWashReservation(raitenTutiPurpose.CdKaisya, raitenTutiPurpose.CdTenpo,
+                            RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 }
 
                 // 来店目的の確定処理
