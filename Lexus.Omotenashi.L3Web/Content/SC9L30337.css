@@ -45,7 +45,7 @@
 }
 .L30337-divChipSub {
     position: absolute;
-    top: 4px;
+    top: -2px;
     right: 4px;
     bottom: 4px;
     left: 4px;
@@ -62,8 +62,8 @@
 }
 
 .L30337-tdImg {
-    height: 88px;
-    width: 92px;
+    height: 100px;
+    width: 83px;
 }
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
@@ -85,35 +85,42 @@
 .L30337-tdEndTitle {
     width: 38px;
 }
-.L30337-tdEndDateTime {
-    text-align: center;
-}
 
 
 /* 画像 */
 .L30337-divImgWrap {
     position: relative;
-    height: 88px;
-    width: 88px;
+    height: 100px;
+    width: 83px;
     overflow: hidden;
     background-color: black;
     text-align: center;
 }
 .L30337-imgUserIcon {
-    height: 58px;
-    width: auto;
+    height: 100px;
+    width: 83px;
 }
 .L30337-imgCompanionIcon {
     height: auto;
-    width: 88px;
+    width: 83px;
     cursor:pointer;
 }
 
 /* 同伴者 */
 .L30337-imgCompanionBtn {
     position: absolute;
-    left: 2px;
-    bottom: 32px;
+    left: -4px;
+    top: 2px;
+    height: 30px;
+    width: 30px;
+    cursor: pointer;
+}
+
+/* 呈茶お好み */
+.L30337-imgfavorite {
+    position: absolute;
+    right: 0px;
+    top: 0px;
     height: 30px;
     width: 30px;
     cursor: pointer;
@@ -122,10 +129,10 @@
 /* 目的 */
 .L30337-divPorpaseWrap {
     position: absolute;
-    left: 0px;
-    bottom: 0px;
-    height: 30px;
-    width: 88px;
+    left: 89px;
+    bottom: -2px;
+    height: 26px;
+    width: 102px;
     text-align: center;
 }
 
@@ -139,8 +146,8 @@
 }
 
 .L30337-divPorpaseWrap > p {
-    height: 30px;
-    line-height: 30px;
+    height: 26px;
+    line-height: 26px;
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -224,8 +231,8 @@
 /* チェック */
 .L30337-imgCheck {
     position: absolute;
-    bottom: 12px;
-    left: 80px;
+    bottom: 2px;
+    left: 185px;
     height: 42px;
     width: 31px;
 }
@@ -234,10 +241,10 @@
 .L30337-divWarning {
     position: absolute;
     top: 0px;
-    right: 0px;
     bottom: 0px;
     left: 0px;
-    background-color: rgba(255, 0, 0, 0.43);
+    width: 92px;
+    background-color: rgba(255, 0, 0, 0.3);
 }
 .L30337-divWarning > p {
     position: absolute;
@@ -245,7 +252,7 @@
     width: 100%;
     line-height: 100px;
     text-align: center;
-    font-size: x-large;
+    font-size: 145%;
     font-weight: bold;
 }
 
@@ -302,9 +309,6 @@
 .L30337-copy .L30337-tdEndDateTime {
     visibility: hidden;
 }
-.L30337-copy .L30337-imgCompanionBtn {
-    visibility: hidden;
-}
 .L30337-copy .L30337-divCheckWrap {
     visibility: hidden;
 }
@@ -318,13 +322,14 @@
     flex-direction: row;
 }
 div.left div.L30337-chip-wrap,
-div.table .L30337-chip-wrap {
+div.table .L30337-chip-wrap,
+td[colspan="1"] div.L30337-chip-wrap {
     flex-direction: column;
     margin: 6px;
 }
 
+
 td[rowspan="1"] div.L30337-chip-wrap {
-    flex-direction: column;
     margin-top: -2px;
     margin-left: 0px;
     margin-right: 0px;

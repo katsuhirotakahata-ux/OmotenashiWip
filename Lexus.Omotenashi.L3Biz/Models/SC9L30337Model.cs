@@ -246,6 +246,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Memo { get; set; }
 
         /// <summary>
+        /// 呈茶お好み
+        /// </summary>
+        public bool Hasfavorite { get; set; }
+
+        /// <summary>
         /// 同伴者画像リスト
         /// </summary>
         public IEnumerable<SC9L30337Companion> Companions { get; set; }
