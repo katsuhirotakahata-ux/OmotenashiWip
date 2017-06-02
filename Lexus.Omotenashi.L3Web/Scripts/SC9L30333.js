@@ -1001,7 +1001,7 @@ var L30333Const
 
                 //クエリ文字列名オブジェクトをキャッシュ
                 var qStr = L30336Const.QUERY_STRINGS;
-                window.location.href = sCstInfo.url;
+                window.location.href = sCstInfo.url
                 /* ! デバッグ用 ! */
                 //window.location.href = sCstInfo.url.substr(3, sCstInfo.url.length - 3)
                                         + "&" + qStr.searchType + "=" + sInfo.target
