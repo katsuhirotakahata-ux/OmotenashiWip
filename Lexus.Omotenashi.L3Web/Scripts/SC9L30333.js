@@ -1746,6 +1746,8 @@ $(function () {
     // 来店情報取得
     var p = L30333.loadAllVisitor()
     p.done(function () {
+        // PUSH通知キュー監視開始
+        gPushQueue.StartMonitor();
         L30333.checkAllScrollButton();
         L30333Biz.CheckQueryCoidition();
     });
