@@ -18,7 +18,7 @@
 
 .L30337-tdName-small p {
     overflow: hidden;
-    padding: 5px 3px;
+    padding: 5px 4px;
     text-overflow: ellipsis;
     white-space: nowrap;
     width: 113px;
@@ -64,14 +64,15 @@
 .L30337-divWarning-small {
     background-color: rgba(255, 0, 0, 0.3);
     height: 100%;
+    margin: 0 1px;
     position: absolute;
-    width: 100%;
+    width: 98%;
 
 }
 .L30337-divWarning-small > p {
     font-size: x-large;
     line-height: normal;
-    height: auto;
+    height: 100%;
     text-align: center;
 }
 
@@ -81,10 +82,12 @@
 
 /* 目的 */
 .L30337-divPorpaseWrap-small {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
     bottom: 0px;
-    height: 28%;
+    height: 32%;
     left: 0px;
-    margin: 0 4px 4px 4px;
+    margin: 0 1px;
     text-align: center;
     width: auto;
 }
