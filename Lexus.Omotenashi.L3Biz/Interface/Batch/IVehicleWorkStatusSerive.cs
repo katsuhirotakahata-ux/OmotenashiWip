@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="commonKey">共通キークラス</param>
         /// <returns></returns>
-        int SetWorkStatus(CommonKey commonKey);
+        int SetWorkStatus(CommonKey commonKey, string fromDate);
 
         List<string> GetUpdateCdRttList();
     }

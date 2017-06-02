@@ -72,15 +72,14 @@
                           <Top>0.71cm</Top>
                           <Left>0.8cm</Left>
                           <Height>0.7cm</Height>
-                          <Width>1.6cm</Width>
+                          <Width>1.95cm</Width>
                           <ZIndex>1</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingLeft>1pt</PaddingLeft>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
@@ -274,9 +273,9 @@
                           </Paragraphs>
                           <rd:DefaultName>Textbox8</rd:DefaultName>
                           <Top>0.71cm</Top>
-                          <Left>2.4cm</Left>
+                          <Left>2.75cm</Left>
                           <Height>0.71cm</Height>
-                          <Width>0.8cm</Width>
+                          <Width>0.5cm</Width>
                           <ZIndex>7</ZIndex>
                           <Style>
                             <Border>

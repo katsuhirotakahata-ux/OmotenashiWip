@@ -1672,12 +1672,12 @@ $(function () {
         4290    // 個室予約情報変更通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
-    // PUSH通知キュー監視開始
-    gPushQueue.StartMonitor()
 
     // 来店情報取得
     var p = L30333.loadAllVisitor()
     p.done(function () {
+        // PUSH通知キュー監視開始
+        gPushQueue.StartMonitor()
         L30333.checkAllScrollButton()
     })
 

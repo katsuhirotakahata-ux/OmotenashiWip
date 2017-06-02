@@ -696,6 +696,7 @@ var L30337Const;
 
             // イベント削除.
             $('.L30337-divImgWrap').off('click');
+            $('.L30337-imgCompanionBtn').off('click');
             $('.L30337-imgClose').off('click');
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
@@ -704,6 +705,7 @@ var L30337Const;
 
             // イベント追加.
             $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
+            $('.L30337-imgCompanionBtn').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('click', L30337.onClickChip);
