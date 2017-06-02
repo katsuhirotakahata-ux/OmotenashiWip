@@ -1019,7 +1019,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 出力
             var retList = new List<WashWaitVehicleInfo>();
-            retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
+            retList = result.AsParallel().AsOrdered().OrderBy(olist => olist.washEndTime).Select(row => new WashWaitVehicleInfo(row)).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

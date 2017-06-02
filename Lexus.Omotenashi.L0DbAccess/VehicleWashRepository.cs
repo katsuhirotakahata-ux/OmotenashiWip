@@ -1876,7 +1876,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.CdNyusyukko = row["CD_NYUSYUKKO"].ToString(); // 入出庫区分
                     wCstmr.mjMatigaisyutsu = row["MJ_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
-                    if (row["MJ_SENSYA"].ToString() == "無洗" && row["KB_UMATIGAISYUTU"].ToString() == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                    if (row["MJ_SENSYA"].ToString() == "無洗" && row["MJ_UMATIGAISYUTU"].ToString() == "外出")
                     {
                         wCstmr.ddHikiYotei = row["DD_UMODORI"].ToString();   // 受付時戻り予定日
                         wCstmr.tmHikiYotei = row["TM_UMODORI"].ToString();   // 受付時戻り予定時間
@@ -2137,7 +2137,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             switch (kbTanmatsu)
             {
                 case "0":
-                    sb.AppendLine(" ORDER BY DT_WASHED                                ");
+                    sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                ");
                     break;
                 //case "1":
                 //    sb.AppendLine(" ORDER BY ODR_STATUS, L313T.DT_WIPEST, L315T.DT_WORKCOMP ASC   ");
@@ -2216,7 +2216,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.mjSensya = dt.Rows[i]["MJ_SENSYA"].ToString();  // 来店目的
                     wCstmr.mjMatigaisyutsu = dt.Rows[i]["MJ_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
-                    if (dt.Rows[i]["MJ_SENSYA"].ToString() == "無洗" && dt.Rows[i]["KB_UMATIGAISYUTU"].ToString() == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                    if (dt.Rows[i]["MJ_SENSYA"].ToString() == "無洗" && dt.Rows[i]["MJ_UMATIGAISYUTU"].ToString() == "外出")
                     {
                         wCstmr.ddHikiYotei = dt.Rows[i]["DD_UMODORI"].ToString(); // 受付時戻り予定日
                         wCstmr.tmHikiYotei = dt.Rows[i]["TM_UMODORI"].ToString(); // 受付時戻り予定時間
