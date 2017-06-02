@@ -396,16 +396,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
 
             // 結果を登録し返却
-            if (t.Data.Count == 0)
+            if (DateTime.Now > washCompTime || t.Data.Count > 0)
             {
-                // 元の予約をキャンセルする
-                if (washNo.HasValue)
-                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
-                // 新たに枠を取得し返却
-                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
-            }
-            else
-            {
+                // 対象時間が現在時間よりも前になる場合は取得不可能
                 // 枠が空いていなかった場合は元々確保していた枠の情報を返す
                 if (washNo.HasValue)
                 {
@@ -424,6 +417,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 枠の確保が出来ていなかった場合
                     return ERROR;
                 }
+            }
+            else if (t.Data.Count == 0)
+            {
+                // 元の予約をキャンセルする
+                if (washNo.HasValue)
+                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
+                // 新たに枠を取得し返却
+                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
+            }
+            else
+            {
+                // 枠の確保が出来ていなかった場合
+                return ERROR;
             }
         }
 
@@ -950,7 +956,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var result = new List<WashInfoDTO>(list.Count);
             result.AddRange(working);
             result.AddRange(wait.Where(r => r.setExpressTime != null).OrderBy(r => r.setExpressTime));
-            result.AddRange(wait.Where(r => r.setExpressTime == null).OrderBy(r => r.DtWorkStart));
+            result.AddRange(wait.Where(r => r.setExpressTime == null).OrderBy(r => r.DtWorkStartDisp));
 
             // 未来店レコードの来店通知IDを設定
             result = result.Select(r =>
@@ -1526,7 +1532,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int SetFixedReservWash(SetReservWashInfo setData, ReservDiv div)
         {
             int result = 0;
-            string canceldiv = "";
 
             // 洗車予約を登録する
             var dto = new TVWL315T_DTO();
@@ -1545,15 +1550,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 case ReservDiv.RESERV_SMB:    // SMB
                     dto.KbLink = L3Constant.DB.KB_LINK.SMB;
-                    canceldiv = CANCEL_RECEPT;
                     break;
                 case ReservDiv.RESERV_RECEPT:    // 予約
                     dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-                    canceldiv = CANCEL_RECEPT;
                     break;
                 case ReservDiv.RESERV_RAITEN:    // 来店
                     dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-                    canceldiv = CANCEL_RAITEN;
                     break;
 
             }
