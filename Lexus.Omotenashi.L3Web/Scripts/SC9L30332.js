@@ -1403,16 +1403,12 @@ var L30332Const;
                 //クエリ文字列名オブジェクトをキャッシュ
                 var qStr = L30336Const.QUERY_STRINGS;
                 window.location.href = data.url
+                /* ! デバッグ用 ! */
+                //window.location.href = data.url.substr(3, data.url.length - 3)
                                         + "&" + qStr.searchType + "=" + aMode
                                         + "&" + qStr.searchValue + "=" + aKeyWord
                                         + "&" + qStr.rttId + "=" + data.rttid
                                         + "&" + qStr.chipNo + "=" + data.chipNo;
-                /* ! デバッグ用 ! */
-                //window.location.href = data.url.substr(3, data.url.length - 3)
-                //                        + "&" + qStr.searchType  + "=" + aMode
-                //                        + "&" + qStr.searchValue + "=" + aKeyWord
-                //                        + "&" + qStr.rttId       + "=" + data.rttid
-                //                        + "&" + qStr.chipNo      + "=" + data.chipNo;
             }
         },
 
