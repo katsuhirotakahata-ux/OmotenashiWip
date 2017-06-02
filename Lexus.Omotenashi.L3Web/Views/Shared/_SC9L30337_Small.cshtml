@@ -103,8 +103,8 @@
     </div>
     @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
-        <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
-            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");width:143px;height:105px;margin: 4px -2px;'>
+        <div class="L30337-tag L30337-tag-small" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
+            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>
             <p data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
         </div>
     }
