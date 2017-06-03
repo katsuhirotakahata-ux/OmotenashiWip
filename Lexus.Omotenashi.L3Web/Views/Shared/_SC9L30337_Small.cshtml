@@ -5,19 +5,9 @@
     ViewBag.Title = "_SC9L30337_Small";
     var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT));
 
-    DateTime? eTime = null;
-    if (Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
-    {
-        eTime = Model.MaintEndTime;
-    }
-    else if (Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
-    {
-        eTime = Model.WipeEndTime;
-    }
-
     // 警告判定
     var warningType = 0;
-    if ((!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now))
     {
         warningType = 1;
     }
@@ -33,7 +23,6 @@
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
     var outTime = (Model.OutTime.HasValue) ? Model.OutTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
     var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
-    var endTime = (eTime.HasValue) ? eTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
 }
 
 <div class="L30337-chip-wrap" style="flex-direction:row;">
@@ -53,18 +42,15 @@
          @* 引渡予定時間         *@ data-out-time="@outTime" 
          @* 次回呈茶時間         *@ data-tea-time="@teaTime" 
          @* 応対SCコード         *@ data-sc-code="@Model.ScCode"
+         @* 作業完了(各ｽﾃｰﾀｽ)    *@ data-workcomp="@Model.WorkComp"
          @* 作業完了ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-completed="@Model.IsCheckCompleted" 
          @* 作業遅延ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-delayed="@Model.IsCheckDelayed" 
          @* 呈茶ﾁｪｯｸﾌﾗｸﾞ         *@ data-check-tea-time="@Model.IsCheckTeaTime" 
          @* 同伴者人数           *@ data-companion-count="@Model.Companions.Count()"
          @* 作業ﾁｪｯｸﾌﾗｸﾞ         *@ data-isWork="@Model.IsWork" 
          @* 再呈茶遅延通知ﾌﾗｸﾞ   *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
-         @* 再呈茶応対社員ｺｰﾄﾞ   *@ data-sc-code-tea="@Model.ScCodeTea" 
          @* 作業遅延報告通知ﾌﾗｸﾞ *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
-         @* 作業遅延報告社員ｺｰﾄﾞ *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
          @* 作業完了報告通知ﾌﾗｸﾞ *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
-         @* 作業完了報告社員ｺｰﾄﾞ *@ data-sc-code-completed="@Model.ScCodeCompleted" 
-         @* 整備,拭上完了日時    *@ data-end-time="@endTime"
          @* 再呈茶指示経過時間   *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
          @* 作業遅延経過時間     *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
          @* 作業完了経過時間     *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"

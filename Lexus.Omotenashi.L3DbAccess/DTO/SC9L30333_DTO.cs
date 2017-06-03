@@ -95,6 +95,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_TODOID = "CD_TODOID";
         /// <summary>カラム名：申し送り事項</summary>
         public const string MJ_MOUSI = "MJ_MOUSI";
+
+
+        public const string CD_MAINTSTAT = "CD_MAINTSTAT";
+        public const string CD_WASHSTAT = "CD_WASHSTAT";
+        public const string CD_WIPESTAT = "CD_WIPESTAT";
+
         #endregion カラム名
 
         /// <summary>
@@ -303,6 +309,23 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("MJ_RTMEMO")]
         public string MjRtMemo { get; set; }
 
+        /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        [Column(CD_MAINTSTAT)]
+        public string cdMainteStatus { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column(CD_WASHSTAT)]
+        public string cdWashStatus { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column(CD_WIPESTAT)]
+        public string cdWipeStatus { get; set; }
         #endregion 列定義
     }
 

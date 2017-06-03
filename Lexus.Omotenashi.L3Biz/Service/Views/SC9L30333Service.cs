@@ -5,6 +5,7 @@ using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -686,6 +687,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsNameColorChanged = dto.CstmrColor == "1";         // お客様文字色
             ret.IsCheckCompleted = dto.KbKanryo != "0";             // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
+
+            ret.WorkComp = ConvUtil.IsWorkComplete(dto.CdUmokuteki, // 各ステータスを判断して完了か確認
+                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus); 
+
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
             ret.DdRetTime = dto.DdReturn;
@@ -700,9 +705,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckTeaTimeInfo = (dto.flTSiji == "1" ? true : false);   // 再呈茶遅延通知フラグ
             ret.IsCheckDelayedInfo = (dto.flWDelay == "1" ? true : false);  // 作業遅延報告通知フラグ
             ret.IsCheckCompletedInfo = (dto.flWComp == "1" ? true : false); // 作業完了報告通知フラグ
-            ret.ScCodeTea = dto.cdTSijiSc;                                  // 呈茶応対社員コード
-            ret.ScCodeDelayed = dto.cdWDelaySc;                             // 作業遅延報告社員コード
-            ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
+            //ret.ScCodeTea = dto.cdTSijiSc;                                  // 呈茶応対社員コード
+            //ret.ScCodeDelayed = dto.cdWDelaySc;                             // 作業遅延報告社員コード
+            //ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
             ret.MaintEndTime = dto.dtMaintEd;                               // 整備終了実績日時
             ret.WipeEndTime = dto.dtWipeEd;                                 // 拭き上げ終了実績日時
             ret.PurposeCode = dto.CdUmokuteki;

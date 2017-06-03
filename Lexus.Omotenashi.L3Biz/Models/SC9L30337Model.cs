@@ -151,6 +151,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool IsWork { get; set; }
 
         /// <summary>
+        /// 作業完了(各ステータスをチェック)
+        /// </summary>
+        public bool WorkComp { get; set; }
+
+        /// <summary>
         /// 作業完了チェックフラグ
         /// </summary>
         public bool IsCheckCompleted { get; set; }
