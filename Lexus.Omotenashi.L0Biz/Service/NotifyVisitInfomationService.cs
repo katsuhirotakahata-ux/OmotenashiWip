@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Data;
+using System.Diagnostics;
+using System.Reflection;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -483,6 +485,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         public string Leave(decimal NotifyVisitID, DateTime? LeaveTime, string CancelFlag)
         {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
             // 来店通知ID
             if (NotifyVisitID == 0)
             {
@@ -520,6 +524,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 申し送りリストテーブルにステータスを更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID);
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
         }
 
