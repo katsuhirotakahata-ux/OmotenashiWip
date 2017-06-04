@@ -373,7 +373,7 @@
         <!-- 右ボタンエリア -->
         @if (Model.dispAreaType == "00")
         {
-          if (Model.IsEnableVisitPurposeNotSet == "1" || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
+          if ((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
           {
             <div class="chip-reaction-blue visitChipCompArea">
               <div class="chip-reaction-blue-box01">
@@ -387,9 +387,9 @@
           }
           else
           {
-            <div class="chip-reaction-left">
+            @*<div class="chip-reaction-left">
               <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_gray.png")">
-            </div>
+            </div>*@
           }
         }
         <!-- 右ボタンエリア -->
