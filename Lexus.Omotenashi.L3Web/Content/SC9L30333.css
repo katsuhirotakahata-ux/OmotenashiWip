@@ -142,7 +142,7 @@ body {
 }
 
 .table {
-    align-items: center;
+    align-items: flex-start;
     display: flex;
     justify-content: center;
     box-sizing: border-box;
@@ -152,7 +152,8 @@ body {
     margin: 0;
     height: 100%;
     overflow: hidden;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
 }
 
 .table-id {
