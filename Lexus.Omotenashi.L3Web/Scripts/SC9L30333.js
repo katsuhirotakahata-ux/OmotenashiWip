@@ -1702,17 +1702,22 @@ $(function () {
                     break
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {
-                        var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
-                        if (chip.length > 0) {
-                            L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                        if (!L3Common.isNullOrEmpty(elm.para.tableNo) && elm.para.tableNo != '') {
+                            L30333.loadVisitorTable(elm.para.tAreaCd, elm.para.tableNo)
                         }
                         else {
-                            L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                            var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
+                            if (chip.length > 0) {
+                                L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                            }
+                            else {
+                                L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                            }
                         }
                         // コピー先の個室予約を消す
                         var r = L30333.getTableElement(elm.para.tAreaCd, elm.para.tableNo).find(L30333Const.PRIVATE_ROOM_RESERV);
                         if (r.length > 0) {
-                            r.css('display', 'none');
+                            r.hide();
                         }
                         L30333.closePopup(elm.para.tAreaCd)
                         
