@@ -231,7 +231,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                return PartialView("Table", new Table());
+                var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
+                var table = new Table();
+                table.Area = areaCd;
+                table.Id = tableId;
+                table.Chips = Context.SC9L30333.GetVisitorInTable(cp, areaCd, tableId).ToList();
+                return PartialView("Table", table);
             }
             catch (Exception ex)
             {

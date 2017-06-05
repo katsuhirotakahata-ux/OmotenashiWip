@@ -232,6 +232,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
         }
 
+        /// <summary>
+        /// テーブル単位取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInTable(CommonParameter cp, string area, string table)
+        {
+            Log.Trace(cp.TraceProgress("GetVisitorInTable"));
+
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInTable(cp.cdKaisya, cp.cdTenpo, area, table).Distinct())
+            {
+                yield return row.ToChipModel(cp);
+            }
+        }
+
         public IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo)
         {
             Log.Trace(cp.TraceProgress("GetCompanions"));
