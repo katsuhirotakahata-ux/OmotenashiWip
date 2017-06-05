@@ -1355,8 +1355,8 @@ SC9L00228.setDatetimeDrumroll = function (id, date, time, requiredTime) {
       initDatetimeDrumroll(id, datetime, SC9L00228.timeInterval);
     } else {
       var readOnlyFlg = false;
-      if (SC9L00228.initMatiGaisyutu != '2') {
-        readOnlyFlg = true;
+      if (SC9L00228.matiGaisyutu != '2') {
+          readOnlyFlg = true;
       }
       initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval, 1, readOnlyFlg);
     }
@@ -1375,8 +1375,6 @@ SC9L00228.setDatetimeDrumroll2 = function (purposeClass) {
         readOnlyFlg = true;
     }
     var id = purposeClass + '-returntime-ctrl';
-    $('#' + id).html("");
-    $('#' + id).html("<ul class='day'></ul><ul class='hour'></ul><ul class='min'></ul><div class='ans'><input id='puse-returntime-value' type='hidden'></div>");
     initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval, 1, readOnlyFlg);
 };
 
