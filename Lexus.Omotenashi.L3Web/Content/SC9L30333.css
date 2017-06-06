@@ -449,6 +449,10 @@ body {
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
+    margin-left: 24px;
+    margin-right: 24px;
+    flex: 0 0 auto;
+    align-self: center;
 }
 
 .L30333-private-room-main {
@@ -483,9 +487,14 @@ body {
     width: 77px;
 }
 
-.table .L30337-chip-wrap {
+td div.table div.L30337-chip-wrap {
     margin-left: 4.75%;
     margin-right: 4.75%;
     margin-top: 4%;
     margin-bottom: 4%;
+}
+
+td[rowspan="1"] .table .L30337-chip-wrap {
+    margin-top: 2px;
+    margin-bottom: 2px;
 }

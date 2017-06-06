@@ -329,6 +329,8 @@ var L30333Const
                 distance: L30333Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 zIndex: 20,
                 start: function (event, ui) {
+                    ui.helper.width(135)
+
                     // 付箋ドラッグ開始時処理
                     L30336.toDustBox()
 
@@ -467,6 +469,8 @@ var L30333Const
                     // ドラッグイベント初期化
                     L30333.resetChipEvent($('.L30337-chip-wrap'))
  
+                    L30333.displayPrivateRoomReserv()
+
                     // 全チップを配置したら完了とする
                     p.resolve()
                 })
@@ -1713,6 +1717,7 @@ $(function () {
                     break
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {
+                        // コピー
                         if (!L3Common.isNullOrEmpty(elm.para.tableNo) && elm.para.tableNo != '') {
                             L30333.loadVisitorTable(elm.para.tAreaCd, elm.para.tableNo)
                         }
@@ -1734,7 +1739,15 @@ $(function () {
                         
                     }
                     else if (elm.para.copyKb == '1') {
+                        // 統合
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                        var area = L30333.getChipElement(elm.para.rttCd, 1).parents('.area')
+                        if (area.data('disp-capa-mode') != '0') {
+                            var areaCd = area.data('area-id')
+                            var tableNo = area.find('.table').data('table-id')
+                            L30333.loadVisitorTable(areaCd, tableNo)
+                        }
+
                         L30333.displayPrivateRoomReserv();
                     }
 
