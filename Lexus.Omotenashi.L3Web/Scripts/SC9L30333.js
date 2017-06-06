@@ -1632,6 +1632,7 @@ $(function () {
                         })
                     }
                     else {
+                        // エリア
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                         src.resolve()
                     }
@@ -1642,6 +1643,7 @@ $(function () {
                             L30333.loadVisitorTable(elm.para.moveNextTenpoArea, elm.para.tableNo)
                         }
                         else {
+                            // エリア
                             L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
                         }
                         L30333.closePopup(elm.para.movePrevTenpoArea)

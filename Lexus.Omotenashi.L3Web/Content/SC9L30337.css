@@ -320,19 +320,25 @@
     flex: 0 0 auto;
     display: flex;
     flex-direction: row;
+    margin-left: 4.75%;
+    margin-right: 4.75%;
+    margin-top: 4%;
+    margin-bottom: 4%;
 }
+
 div.left div.L30337-chip-wrap,
 div.table .L30337-chip-wrap,
 td[colspan="1"] div.L30337-chip-wrap {
     flex-direction: column;
 }
 
-
 td[rowspan="1"] div.L30337-chip-wrap {
-    margin-top: -2px;
+    margin-top: 1px;
+    /*
     margin-left: 0px;
     margin-right: 0px;
-    margin-bottom: 0px;
+        */
+    margin-bottom: 1px;
 }
 
 .L30337-tag {
