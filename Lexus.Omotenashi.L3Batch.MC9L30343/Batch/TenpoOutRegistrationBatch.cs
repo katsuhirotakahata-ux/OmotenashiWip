@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3Batch
 
                         // NSKのAPI呼出
                         l0context.ReservationsCustomer.Leave(target.cdRtt);
-                        l0context.NotifyVisitInfomationService.Leave(target.cdRtt, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
+                        l0context.NotifyVisitInfomationService.Leave(target.cdRtt, DateTime.Today.AddSeconds(-1), PgConst.UketsukeTaitenCalcel.TAITEN);
                     }
                 }
 

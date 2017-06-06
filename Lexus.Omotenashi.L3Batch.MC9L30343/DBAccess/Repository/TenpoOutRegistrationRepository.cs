@@ -52,13 +52,13 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             StringBuilder sql = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();
 
-            sql.AppendLine("--退店対象リスト取得 MC9L30343             ");
-            sql.AppendLine("SELECT L310T.CD_RTT                        ");
-            sql.AppendLine("     , L310T.NO_RCHIP                      ");
-            sql.AppendLine("     , L310T.KB_RCHIP                      ");
-            sql.AppendLine("     , L310T.CD_CSTMR                      ");
-            sql.AppendLine("  FROM TVWL310T L310T                      ");
-            sql.AppendLine(" INNER JOIN TVWL301M L301M                 ");
+            sql.AppendLine("--退店対象リスト取得 MC9L30343  ");
+            sql.AppendLine("SELECT L310T.CD_RTT             ");
+            sql.AppendLine("     , L310T.NO_RCHIP           ");
+            sql.AppendLine("     , L310T.KB_RCHIP           ");
+            sql.AppendLine("     , L310T.CD_CSTMR           ");
+            sql.AppendLine("  FROM TVWL310T L310T           ");
+            sql.AppendLine(" INNER JOIN TVWL301M L301M      ");
             sql.AppendLine("    ON L310T.CD_KAISYA  =  L301M.CD_KAISYA ");
             sql.AppendLine("   AND L310T.CD_TENPO   =  L301M.CD_TENPO  ");
             sql.AppendLine("   AND L310T.CD_TAREA   =  L301M.CD_TAREA  ");
