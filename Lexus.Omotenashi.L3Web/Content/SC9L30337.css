@@ -333,11 +333,9 @@ td[colspan="1"] div.L30337-chip-wrap {
 }
 
 td[rowspan="1"] div.L30337-chip-wrap {
-    margin-top: 1px;
-    /*
+    margin-top: -2px;
     margin-left: 0px;
     margin-right: 0px;
-        */
     margin-bottom: 1px;
 }
 

@@ -524,6 +524,9 @@ var L30333Const
         },
 
         /**
+         * テーブル単位更新
+         * @param {string} areaCd - 店内エリアコード
+         * @param {string} tableNo - テーブルNo
          */
         loadVisitorTable: function (areaCd, tableNo) {
             // 部分ビュー取得
@@ -541,6 +544,7 @@ var L30333Const
                         L3Common.clampString($(elm).find('.L30337-tag > p'))
                         L30333.resetChipEvent($(elm))
                     })
+                    L30333.sortLocalChip(areaCd, tableNo)
                 })
             return p
         },
