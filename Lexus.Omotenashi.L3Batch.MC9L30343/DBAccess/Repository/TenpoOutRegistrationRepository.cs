@@ -52,27 +52,34 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             StringBuilder sql = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();
 
-            sql.AppendLine("SELECT L310T.CD_RTT        ");
-            sql.AppendLine("     , L310T.NO_RCHIP      ");
-            sql.AppendLine("     , L310T.KB_RCHIP      ");
-            sql.AppendLine("     , L310T.CD_CSTMR      ");
-            sql.AppendLine("  FROM TVWL310T L310T      ");
-            sql.AppendLine(" INNER JOIN TVWL301M L301M ");
+            sql.AppendLine("--退店対象リスト取得 MC9L30343             ");
+            sql.AppendLine("SELECT L310T.CD_RTT                        ");
+            sql.AppendLine("     , L310T.NO_RCHIP                      ");
+            sql.AppendLine("     , L310T.KB_RCHIP                      ");
+            sql.AppendLine("     , L310T.CD_CSTMR                      ");
+            sql.AppendLine("  FROM TVWL310T L310T                      ");
+            sql.AppendLine(" INNER JOIN TVWL301M L301M                 ");
             sql.AppendLine("    ON L310T.CD_KAISYA  =  L301M.CD_KAISYA ");
             sql.AppendLine("   AND L310T.CD_TENPO   =  L301M.CD_TENPO  ");
             sql.AppendLine("   AND L310T.CD_TAREA   =  L301M.CD_TAREA  ");
             sql.AppendLine(" WHERE L310T.CD_KAISYA  =  :CD_KAISYA      ");
             sql.AppendLine("   AND L310T.CD_TENPO   =  :CD_TENPO       ");
             sql.AppendLine("   AND L310T.DD_TAITEN  IS NULL            ");
-            sql.AppendLine("   AND L301M.KB_TAREA   <> :TENPO_OUT");
-            sql.AppendLine("   AND L310T.KB_DELETE  =  :KB_DELETE");
-            sql.AppendLine("   AND L310T.DT_SAKUSEI <  :NOW_DATE ");
+            sql.AppendLine("   AND ((                                  ");
+            sql.AppendLine("        L301M.KB_TAREA   <> :TENPO_OUT     ");
+            sql.AppendLine("       ) OR (                              ");
+            sql.AppendLine("        L301M.KB_TAREA   = :TENPO_OUT AND  ");
+            sql.AppendLine("        L310T.KB_RCHIP   = :CHILD          ");
+            sql.AppendLine("       ))                                  ");
+            sql.AppendLine("   AND L310T.KB_DELETE  =  :KB_DELETE      ");
+            sql.AppendLine("   AND L310T.DT_SAKUSEI <  :NOW_DATE       ");
             cmd.CommandText = sql.ToString();
 
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
             cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+            cmd.Add(":CHILD", L3Constant.DB.KB_RCHIP.CHILD);
             cmd.Add(":NOW_DATE", DateTime.Today.AddSeconds(-1));
 
             DataTable dt = new DataTable();
