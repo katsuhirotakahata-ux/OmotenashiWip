@@ -1742,9 +1742,19 @@ $(function () {
                 case 2040:  // 目的編集通知
                 case 4140:  // 顔/目的紐づけ通知
                 case 4240:  // 受付詳細情報変更通知
-                case 4360:  // メモ更新通知
                 case 4280:  // 新規お客様名変更操作
                     L30333.loadVisitorGroup(elm.para.rttCd)
+                    break
+                case 4360:  // メモ更新通知
+                    var chip = L30333.getChipElement(elm.para.rttCd, 1)
+                    if (chip.parents('.area').data('disp-capa-mode') != '0') {
+                        var areaCd = chip.parents('.area').data('area-id')
+                        var table = chip.parents('.table').data('table-id')
+                        L30333.loadVisitorTable(areaCd, table)
+                    }
+                    else {
+                        L30333.loadVisitorGroup(elm.para.rttCd)
+                    }
                     break
                 case 4200:  // 来店通知の削除通知
                 case 4220:  // 来店通知の非通知通知
