@@ -62,9 +62,34 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Service
         {
             Log.Trace("Regist start.");
 
+            // 外出エリア以外に存在する未退店客データを取得する
+
+            // 外出エリアのメインチップ以外のデータを取得する
+
             // 退店登録処理を行う
             int cnt = DbContext.TenpoOut.UpdateDtTaiten(kaisyaCd, tenpoCd, execDateTime, tenpoOutDateTime);
             Log.Info(string.Format("update count = :{0}", cnt));
+
+
+            // 予約画面の退店ステータスを更新する
+
+#if false
+            // 予約ステータス変更API実行
+            if (strchipKbn == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // 予約画面用
+                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+
+                (来店通知ID)
+                l0context.ReservationsCustomer.Leave(registOutside.RttCd);
+            }
+#endif
+
+            // 受付画面の退店ステータスを更新する
+#if false
+            // 来店画面用        (来店通知ID)
+            l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, PgConst.UketsukeTaitenCalcel.TAITEN_CANCEL);
+#endif
 
             Log.Trace("Regist end.");
 
