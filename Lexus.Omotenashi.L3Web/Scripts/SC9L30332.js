@@ -1494,10 +1494,6 @@ var L30332Const;
                                       });
                                       L30332.setChipAction(L30332Const.CSTMR_CHIP);
                                   }
-
-                                  if ($.isFunction(callback)) {
-                                      callback();
-                                  }
                               } catch (e) { }
                           },
 
