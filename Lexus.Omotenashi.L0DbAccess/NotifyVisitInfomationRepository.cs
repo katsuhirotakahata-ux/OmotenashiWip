@@ -977,7 +977,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     command.CommandText = sql.ToString();
                     sql.AppendLine("     MERGE INTO TVWL022T T1 ");
-                    sql.AppendLine("      USING TVWL240V T2 ");
+                    sql.AppendLine("      USING TVWL225T T2 ");
                     sql.AppendLine("      ON ( ");
                     sql.AppendLine("        T1.CD_KAISYA = T2.CD_KAISYA ");
                     sql.AppendLine("        AND T1.CD_TENPO = T2.CD_TENPO ");
