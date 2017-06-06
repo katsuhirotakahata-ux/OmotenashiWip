@@ -262,7 +262,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("               ) THEN SMB.TM_SGYOST ");
                         sb.AppendLine("          ELSE TVWL101T.TM_SGYOST ");
                         sb.AppendLine("          END ");
-                        sb.AppendLine("  ) ");
+                        sb.AppendLine("  ), ");
+                        sb.AppendLine("  TVWL101T.CD_JISEKIST_PREV = (");
+                        sb.AppendLine("      CASE SMB.CD_JISEKIST");
+                        sb.AppendLine("          WHEN TVWL101T.CD_JISEKIST_CURRENT");
+                        sb.AppendLine("                 THEN TVWL101T.CD_JISEKIST_PREV");
+                        sb.AppendLine("          ELSE TVWL101T.CD_JISEKIST_CURRENT ");
+                        sb.AppendLine("          END ");
+                        sb.AppendLine("  ), ");
+                        sb.AppendLine("  TVWL101T.CD_JISEKIST_CURRENT = SMB.CD_JISEKIST ");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
@@ -327,7 +335,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" NO_DNOSEIRI, ");
 
                         sb.AppendLine(" DD_SGYOST, ");
-                        sb.AppendLine(" TM_SGYOST ) ");
+                        sb.AppendLine(" TM_SGYOST,  ");
+                        sb.AppendLine(" CD_JISEKIST_PREV,  ");
+                        sb.AppendLine(" CD_JISEKIST_CURRENT ) ");
                         sb.AppendLine("  VALUES");
                         sb.AppendLine(" (SMB.CD_KAISYA,");
                         sb.AppendLine(" SMB.CD_TENPO,");
@@ -390,7 +400,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.NO_DNOSEIRI, ");
 
                         sb.AppendLine(" SMB.DD_SGYOST,");
-                        sb.AppendLine(" SMB.TM_SGYOST ) ");
+                        sb.AppendLine(" SMB.TM_SGYOST, ");
+                        sb.AppendLine(" NULL, ");
+                        sb.AppendLine(" SMB.CD_JISEKIST ) ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
