@@ -526,10 +526,8 @@ var L30333Const
         /**
          */
         loadVisitorTable: function (areaCd, tableNo) {
-            var p = new $.Deferred();
-
             // 部分ビュー取得
-            L3Common.getPartialView(L30333Model.Setting.Action.GET_TABLE_DATA,
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_TABLE_DATA,
                 {
                     areaCd: areaCd,
                     tableId: tableNo
@@ -1621,31 +1619,36 @@ $(function () {
                         L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4030:  // 人エリア移動
-                    if (!L3Common.isNullOrEmpty(elm.para.tableNo) && elm.para.tableNo != '') {
-                        var prevArea = $(L3Common.formatString('.area[data-area-cd="{0}"]', elm.para.movePrevTenpoArea))
-                        if (prevArea.data('disp-capa-mode') != '0') {
-                            var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
-                            var tableNo = chip.parents('.table').data('table-id')
-                            L30333.loadVisitorTable(elm.para.movePrevTenpoArea, tableNo)
-                        }
-                        else {
-                            L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
-                        }
-                        L30333.loadVisitorTable(elm.para.moveNextTenpoArea, elm.para.tableNo)
+                    // 移動元更新
+                    var src = new $.Deferred()
+                    var prevArea = $(L3Common.formatString('.area[data-area-id="{0}"]', elm.para.movePrevTenpoArea))
+                    if (prevArea.data('disp-capa-mode') != '0') {
+                        // テーブル
+                        var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
+                        var tableNo = chip.parents('.table').data('table-id')
+                        var p = L30333.loadVisitorTable(elm.para.movePrevTenpoArea, tableNo)
+                        p.done(function () {
+                            src.resolve()
+                        })
                     }
                     else {
-                        var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
-                        if (chip.length > 0) {
-                            L30333Biz.moveLocalChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
+                        L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                        src.resolve()
+                    }
+                    // 移動先更新
+                    src.done(function () {
+                        if (!L3Common.isNullOrEmpty(elm.para.tableNo) && elm.para.tableNo != '') {
+                            // テーブル
+                            L30333.loadVisitorTable(elm.para.moveNextTenpoArea, elm.para.tableNo)
                         }
                         else {
                             L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
                         }
-                    }
-                    L30333.closePopup(elm.para.movePrevTenpoArea)
-                    L30333.closePopup(elm.para.moveNextTenpoArea)
+                        L30333.closePopup(elm.para.movePrevTenpoArea)
+                        L30333.closePopup(elm.para.moveNextTenpoArea)
 
-                    L30333.displayPrivateRoomReserv();
+                        L30333.displayPrivateRoomReserv();
+                    })
 
                     L30336.load()
 
