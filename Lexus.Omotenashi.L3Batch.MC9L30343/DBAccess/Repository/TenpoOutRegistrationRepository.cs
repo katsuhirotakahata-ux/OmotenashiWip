@@ -5,10 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.MC9L30343;
 using Lexus.Omotenashi.MC9L30343DbAccess;
 using Lexus.Omotenashi.MC9L30343.Repository;
+using Lexus.Omotenashi.MC9L30343.Repository.DTO;
 
 
 namespace Lexus.Omotenashi.MC9L30343DbAccess
@@ -35,71 +37,97 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             : base(context)
         {
         }
-
-        #region DBConst
+        
+        #region 対象の退店客リスト取得
         /// <summary>
-        /// DB定義値
+        /// 対象の退店客リスト取得
         /// </summary>
-        const string TENPO_OUT  = "03";
-        const string NOT_DELETE = "0";
-        #endregion
-
-        #region 退店日時登録
-
-        /// <summary>
-        /// 退店日時登録
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="execDateTime"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int UpdateDtTaiten(string kaisyaCd, string tenpoCd, DateTime execDateTime, DateTime tenpoOutDateTime)
+        public List<MC9L30343DTO> GetTaitenCstmr(string cdKaisya, string cdTenpo)
+        {
+            StringBuilder sql = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            sql.AppendLine("SELECT L310T.CD_RTT        ");
+            sql.AppendLine("     , L310T.NO_RCHIP      ");
+            sql.AppendLine("     , L310T.KB_RCHIP      ");
+            sql.AppendLine("     , L310T.CD_CSTMR      ");
+            sql.AppendLine("  FROM TVWL310T L310T      ");
+            sql.AppendLine(" INNER JOIN TVWL301M L301M ");
+            sql.AppendLine("    ON L310T.CD_KAISYA  =  L301M.CD_KAISYA ");
+            sql.AppendLine("   AND L310T.CD_TENPO   =  L301M.CD_TENPO  ");
+            sql.AppendLine("   AND L310T.CD_TAREA   =  L301M.CD_TAREA  ");
+            sql.AppendLine(" WHERE L310T.CD_KAISYA  =  :CD_KAISYA      ");
+            sql.AppendLine("   AND L310T.CD_TENPO   =  :CD_TENPO       ");
+            sql.AppendLine("   AND L310T.DD_TAITEN  IS NULL            ");
+            sql.AppendLine("   AND L301M.KB_TAREA   <> :TENPO_OUT");
+            sql.AppendLine("   AND L310T.KB_DELETE  =  :KB_DELETE");
+            sql.AppendLine("   AND L310T.DT_SAKUSEI <  :NOW_DATE ");
+            cmd.CommandText = sql.ToString();
+
+            cmd.Add(":CD_KAISYA", cdKaisya);
+            cmd.Add(":CD_TENPO", cdTenpo);
+            cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
+            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+            cmd.Add(":NOW_DATE", DateTime.Today.AddSeconds(-1));
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            List<MC9L30343DTO> list = new List<MC9L30343DTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// チップ退店
+        /// </summary>
+        /// <param name="dto">アップデートデータ</param>
+        /// <param name="strchipKbn">チップ区分</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <returns></returns>
+        public int SetTaiten(string cdKaisya, string cdTenpo, decimal rttId, string kbRChip, decimal chipNo)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- 
-                    UPDATE 
-                    (
-                        SELECT L310T.DD_TAITEN DD_TAITEN,
-                               L310T.DT_SAKUSEI DT_SAKUSEI,
-                               L310T.DT_KOSIN DT_KOSIN,
-                               L310T.CD_KSNSYA CD_KSNSYA,
-                               L310T.CD_KSNKINO CD_KSNKINO
-                          FROM TVWL310T L310T
-                         INNER JOIN TVWL301M L301M
-                            ON L310T.CD_KAISYA = L301M.CD_KAISYA
-                           AND L310T.CD_TENPO = L301M.CD_TENPO
-                           AND L310T.CD_TAREA = L301M.CD_TAREA
-                         WHERE L310T.CD_KAISYA  = :CD_KAISYA
-                           AND L310T.CD_TENPO   = :CD_TENPO
-                           AND L310T.DD_TAITEN  IS NULL
-                           AND L301M.KB_TAREA   <> :TENPO_OUT
-                           AND L310T.KB_DELETE  = :KB_DELETE
-                           AND L310T.DT_SAKUSEI < TO_DATE(TO_CHAR(:EXEC_DATETIME, 'YYYY-MM-DD'), 'YYYY-MM-DD') 
-                    )
-                           SET DD_TAITEN  = :TENPOOUT_DATETIME
-                             , DT_KOSIN     = SYSTIMESTAMP
-                             , CD_KSNSYA    = :CD_KSNSYA
-                             , CD_KSNKINO   = :CD_KSNKINO
-                    ";
+                    @"--退店登録 MC9L30343
+                      UPDATE 
+                        TVWL310T
+                      SET
+                        CD_TABLENO = NULL,
+                        DD_TAITEN  = :DD_TAITEN,
+                        DT_KOSIN   = SYSTIMESTAMP,
+                        CD_KSNSYA  = :CD_KSNSYA,
+                        CD_KSNKINO = :CD_KSNKINO
+                      WHERE
+                            CD_KAISYA   = :CD_KAISYA
+                        AND CD_TENPO    = :CD_TENPO
+                        AND CD_RTT      = :CD_RTT";
 
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":TENPOOUT_DATETIME", tenpoOutDateTime);
-                cmd.Add(":EXEC_DATETIME", execDateTime);
+                if (kbRChip.Equals(L3Constant.DB.KB_RCHIP.CHILD))
+                {
+                    cmd.CommandText += "   AND NO_RCHIP    = :NO_RCHIP";
+                    cmd.Add(":NO_RCHIP", chipNo);
+                }
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_RTT", rttId);
+                cmd.Add(":DD_TAITEN", DateTime.Today.AddSeconds(-1));
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
-                cmd.Add(":TENPO_OUT", TENPO_OUT);
-                cmd.Add(":KB_DELETE", NOT_DELETE);
 
+                // コマンド実行
                 int count = this.ExecuteNonQuery(cmd);
                 return count;
             }
         }
-
         #endregion
-    
     
     }
 }

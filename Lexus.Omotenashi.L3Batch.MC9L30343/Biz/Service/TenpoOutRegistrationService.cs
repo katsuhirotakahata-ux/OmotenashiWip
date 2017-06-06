@@ -5,9 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.MC9L30343Biz.Models;
 using Lexus.Omotenashi.MC9L30343Biz.Interface;
 using Lexus.Omotenashi.MC9L30343Biz.Service;
 using Lexus.Omotenashi.MC9L30343DbAccess;
+using Lexus.Omotenashi.MC9L30343.Repository.DTO;
 
 namespace Lexus.Omotenashi.MC9L30343Biz.Service
 {
@@ -43,35 +45,53 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Service
         /// <summary>
         /// 機能ID
         /// </summary>
-        private readonly string FUNC_ID = "MC9L30901";
+        //private readonly string FUNC_ID = "MC9L30901";
 
         #endregion
-
-        #region メソッド
-
-        #region 公開メソッド
         /// <summary>
-        /// 退店登録処理
+        /// 退店リスト取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="execDateTime">処理日時</param>
         /// <param name="tenpoOutDateTime">退店日時</param>
         /// <returns>終了コード</returns>
-        public void Regist(string kaisyaCd, string tenpoCd, DateTime execDateTime, DateTime tenpoOutDateTime)
+        public MC9L30343Model GetTaitenCstmr(string kaisyaCd, string tenpoCd)
         {
-            Log.Trace("Regist start.");
 
-            // 退店登録処理を行う
-            int cnt = DbContext.TenpoOut.UpdateDtTaiten(kaisyaCd, tenpoCd, execDateTime, tenpoOutDateTime);
-            Log.Info(string.Format("update count = :{0}", cnt));
+            // モデル初期化
+            MC9L30343Model model = new MC9L30343Model();
 
-            Log.Trace("Regist end.");
+            // 退店対象のリストを取得する
+            List<MC9L30343DTO> target = DbContext.TenpoOut.GetTaitenCstmr(kaisyaCd, tenpoCd);
 
-            return ;
+
+            // 退店処理開始
+            for (int i = 0; i < target.Count; i++) 
+            {
+                MC9L30343Cstmr cstmr = new MC9L30343Cstmr();
+                cstmr.cdRtt = target[i].cdRtt;
+                cstmr.kbChip = target[i].kbChip;
+                cstmr.noChip = target[i].noChip;
+                cstmr.cstmrId = target[i].cstmrId;
+                model.list.Add(cstmr);
+            }
+
+            return model;
         }
-        #endregion 公開メソッド
 
-        #endregion メソッド
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="execDateTime">処理日時</param>
+        /// <param name="tenpoOutDateTime">退店日時</param>
+        /// <returns>終了コード</returns>
+        public int SetTaiten(string cdKaisya, string cdTenpo, MC9L30343Cstmr cstmr)
+        {
+            // 退店登録
+            return this.DbContext.TenpoOut.SetTaiten(cdKaisya, cdTenpo, cstmr.cdRtt, cstmr.kbChip, cstmr.noChip);
+        }
     }
 }
