@@ -454,9 +454,11 @@ var L30333Const
                     $('.area').each(function (index, element) {
                         var sel = $(element)
                         var a = L30333.getAreaCd(sel)
-                        if (sel.data('disp-capa-mode') == '1') {
-                            var tableNo = sel.find('.table').data('table-id')
-                            L30333.sortLocalChip(a, tableNo)
+                        if (sel.data('disp-capa-mode') != '0') {
+                            $.each(sel.find('.table'), function(j, elm) {
+                                var tableNo = $(elm).data('table-id')
+                                L30333.sortLocalChip(a, tableNo)
+                            })
                         }
                         else {
                             L30333.sortLocalChip(a)
