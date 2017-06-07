@@ -774,15 +774,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 if (ret == ReturnCode.SUCCESS)
                 {
-                    Task.Run(() =>
-                    {
-                        // お客様行先管理へのPush通知
-                        var l3context = new L3ServiceContext(FUNC_ID);
-                        l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, floor, areaCd, null, "1");
+                    // お客様行先管理へのPush通知
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, floor, areaCd, null, "1");
 
-                        var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-                    });
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
                 return Json(ret);
