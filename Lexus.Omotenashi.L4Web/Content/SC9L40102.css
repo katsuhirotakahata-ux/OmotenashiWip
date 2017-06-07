@@ -21,10 +21,6 @@ body {
   cursor: default;
 }
 
-.scrolling-touch {
-  -webkit-overflow-scrolling: touch;
-}
-
 .header {
   background: transparent;
   height: 200px;
@@ -166,7 +162,9 @@ body {
   height: 1748px;
   overflow-x: hidden;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
+
 #chip-list::-webkit-scrollbar {
   background:#303030;
   width:20px;

@@ -52,7 +52,7 @@ SC9L40101.WashWaitVehicleList = new Array();
  * 読み込み
  */
 SC9L40101.Load = function () {
-  SC9L40101.ShowLoading();
+  $('#divLoadingIcon').show();
   SC9L40101.isReception = false;
   $.ajax({
     type: 'POST',
@@ -107,7 +107,7 @@ SC9L40101.SetData = function (data) {
   SC9L40101.SetWashNumber(data.VehicleWashNumber);
   SC9L40101.WashWaitVehicleList = data.WashWaitVehicleList;
   SC9L40101.SetChipList(data.WashWaitVehicleList);
-  SC9L40101.HideLoading();
+  $('#divLoadingIcon').hide();
 }
 /**
  * アンドン画面に件数をセットします
@@ -185,7 +185,8 @@ SC9L40101.SetChipList = function (data) {
     }
     chip.click(function () {
       SC9L40101.SetPop(this.id);
-      SC9L40101.ShowPop();
+      $('#overlay').show();
+      $('#popup').show();
     });
     $('#chip-list').append(chip);
   }
@@ -209,7 +210,8 @@ SC9L40101.SetPop = function (index) {
     $('#popup-start').unbind('click');
     $('#popup-start').click(function () {
       SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_START);
-      SC9L40101.HidePop();
+      $('#overlay').hide();
+      $('#popup').hide();
     });
     // 完了ボタンの設定
     $('#popup-complete').removeClass('button-blue');
@@ -222,7 +224,8 @@ SC9L40101.SetPop = function (index) {
     $('#popup-start').unbind('click');
     $('#popup-start').click(function () {
       SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_CANCEL);
-      SC9L40101.HidePop();
+      $('#overlay').hide();
+      $('#popup').hide();
     });
     // 完了ボタンの設定
     $('#popup-complete').removeClass('button-gray');
@@ -231,7 +234,8 @@ SC9L40101.SetPop = function (index) {
     $('#popup-complete').unbind('click');
     $('#popup-complete').click(function () {
       SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_END);
-      SC9L40101.HidePop();
+      $('#overlay').hide();
+      $('#popup').hide();
     });
   }
 }
@@ -338,36 +342,6 @@ function setHeaderDateTime() {
     $('#header-time').change();
   }
 }
-/**
- * ローディングアイコンを表示する
- */
-SC9L40101.ShowLoading = function() {
-  $('#chip-list').removeClass('scrolling-touch');
-  $('#divLoadingIcon').show();
-}
-/**
- * ローディングアイコンを非表示にする
- */
-SC9L40101.HideLoading = function() {
-  $('#chip-list').addClass('scrolling-touch');
-  $('#divLoadingIcon').hide();
-}
-/**
- * ポップアップを表示する
- */
-SC9L40101.ShowPop = function () {
-  $('#chip-list').removeClass('scrolling-touch');
-  $('#overlay').show();
-  $('#popup').show();
-}
-/**
- * ポップアップを非表示にする
- */
-SC9L40101.HidePop = function () {
-  $('#chip-list').addClass('scrolling-touch');
-  $('#overlay').hide();
-  $('#popup').hide();
-}
 
 // jQuery
 $(function () {
@@ -386,14 +360,16 @@ $(function () {
     if (SC9L40101.isReception) {
       SC9L40101.Load();
     }
-    SC9L40101.HidePop();
+    $('#overlay').hide();
+    $('#popup').hide();
   });
   // ポップアップの×ボタン
   $('#btn-pop-close').click(function () {
     if (SC9L40101.isReception) {
       SC9L40101.Load();
     }
-    SC9L40101.HidePop();
+    $('#overlay').hide();
+    $('#popup').hide();
   });
   // 予定時間以降になったら赤くする処理
   $('#header-time').change(function () {
