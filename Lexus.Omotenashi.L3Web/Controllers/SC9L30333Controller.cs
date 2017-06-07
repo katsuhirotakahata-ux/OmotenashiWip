@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
@@ -765,22 +766,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                var floor = FloorCd;
+
                 Context.Start();
-                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, FloorCd, areaCd);
-
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-                }
-
+                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, floor, areaCd);
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
-                    // お客様行先管理へのPush通知
-                    var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, FloorCd, areaCd, null, "1");
+                    Task.Run(() =>
+                    {
+                        // お客様行先管理へのPush通知
+                        var l3context = new L3ServiceContext(FUNC_ID);
+                        l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, floor, areaCd, null, "1");
+
+                        var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                    });
                 }
 
                 return Json(ret);
