@@ -25,7 +25,7 @@
     var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
 }
 
-<div class="L30337-chip-wrap" style="flex-direction:row;">
+<div class="L30337-chip-wrap L30337-chip-small" style="flex-direction:row;">
     <div class="L30337-divChip @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy")"
          @* 来店通知ID           *@ data-id="@Model.Id"
          @* 車両ID               *@ data-vehicle-id="@Model.VehicleId"

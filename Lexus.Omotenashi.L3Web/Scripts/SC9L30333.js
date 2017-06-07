@@ -551,6 +551,7 @@ var L30333Const
                         L30333.resetChipEvent($(elm))
                     })
                     L30333.sortLocalChip(areaCd, tableNo)
+                    L30333.checkAllScrollButton()
                 })
             return p
         },
@@ -871,9 +872,12 @@ var L30333Const
             var tableList = L30333.changePrivateRoomReserv();
             $(L30333Const.PRIVATE_ROOM_RESERV).remove();
             $.each(tableList, function (i, table) {
-                // 個室予約HTMLを生成
-                var element = L30333Biz.createPrivateRoomReserv(table);
-                L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
+                var tblElm = L30333.getTableElement(table.TAreaCd, table.TableNo)
+                if (tblElm.find('.L30337-chip-wrap').length == 0) {
+                    // 個室予約HTMLを生成
+                    var element = L30333Biz.createPrivateRoomReserv(table);
+                    tblElm.append(element)
+                }
             });
         },
 
@@ -1101,6 +1105,7 @@ var L30333Const
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd, tableNo)
                 })
+            return p
         },
 
         /**
@@ -1629,6 +1634,14 @@ $(function () {
                         L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4030:  // 人エリア移動
+                    var onComp = function () {
+                        L30333.closePopup(elm.para.movePrevTenpoArea)
+                        L30333.closePopup(elm.para.moveNextTenpoArea)
+
+                        L30333.displayPrivateRoomReserv()
+                        L30333.checkAllScrollButton()
+                    }
+
                     // 移動元更新
                     var src = new $.Deferred()
                     var prevArea = $(L3Common.formatString('.area[data-area-id="{0}"]', elm.para.movePrevTenpoArea))
@@ -1648,18 +1661,17 @@ $(function () {
                     }
                     // 移動先更新
                     src.done(function () {
+                        var dst
                         if (!L3Common.isNullOrEmpty(elm.para.tableNo) && elm.para.tableNo != '') {
                             // テーブル
-                            L30333.loadVisitorTable(elm.para.moveNextTenpoArea, elm.para.tableNo)
+                            dst = L30333.loadVisitorTable(elm.para.moveNextTenpoArea, elm.para.tableNo)
                         }
                         else {
                             // エリア
-                            L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
+                            dst = L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
                         }
-                        L30333.closePopup(elm.para.movePrevTenpoArea)
-                        L30333.closePopup(elm.para.moveNextTenpoArea)
 
-                        L30333.displayPrivateRoomReserv();
+                        dst.done(onComp)
                     })
 
                     L30336.load()

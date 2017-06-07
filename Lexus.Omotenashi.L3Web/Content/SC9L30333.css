@@ -488,10 +488,15 @@ body {
 }
 
 td div.table div.L30337-chip-wrap {
-    margin-left: 4.75%;
-    margin-right: 4.75%;
     margin-top: 4%;
     margin-bottom: 4%;
+    margin-left: 6.5%;
+    margin-right: 6.5%;
+}
+
+td div.table div.L30337-chip-small {
+    margin-left: 4.75%;
+    margin-right: 4.75%;
 }
 
 td[rowspan="1"] .table .L30337-chip-wrap {
