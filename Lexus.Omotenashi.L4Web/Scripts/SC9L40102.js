@@ -40,10 +40,6 @@ SC9L40102.waitCount = 0;
  */
 SC9L40102.isReception = false;
 /**
- * タッチ位置保管用
- */
-SC9L40102.touchPointY = 0;
-/**
  * 洗車待ち・完了台数
  */
 SC9L40102.VehicleWipeNumber = new Object();
@@ -371,93 +367,6 @@ SC9L40102.HidePop = function() {
 $(function() {
   // 画面表示時の処理
   $(document).ready(function() {
-    // スクロールを無効にする
-    $(window).on('touchmove.noScroll', function(event) {
-      event.preventDefault();
-    });
-    // リストをタッチした時に
-    $('#chip-list').on('touchstart', function(event) {
-      // スクロールバーが出ていたらスクロール無効を解除する
-      if ($(this).get(0).offsetHeight < $(this).get(0).scrollHeight) {
-        $(window).off('.noScroll');
-        // スクロールが一番上
-        if ($('#chip-list').scrollTop() <= 0) {
-          SC9L40102.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40102.touchPointY < event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-        // スクロールが一番下
-        if ($('#chip-list').scrollTop() >= $('#chip-list').get(0).scrollHeight - $('#chip-list').get(0).offsetHeight) {
-          SC9L40102.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40102.touchPointY > event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-      }
-    });
-    // 留意事項をタッチした時に
-    $('.chip-consideration').on('touchstart', function(event) {
-      // スクロールバーが出ていたらスクロール無効を解除する
-      if ($(this).get(0).offsetHeight < $(this).get(0).scrollHeight) {
-        $(window).off('.noScroll');
-        // スクロールが一番上
-        if ($('.chip-consideration').scrollTop() <= 0) {
-          SC9L40102.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40102.touchPointY < event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-        // スクロールが一番下
-        if ($('.chip-consideration').scrollTop() >= $('.chip-consideration').get(0).scrollHeight - $('.chip-consideration').get(0).offsetHeight) {
-          SC9L40102.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40102.touchPointY > event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-      }
-    });
-    // ご用命をタッチした時に
-    $('.chip-order').on('touchstart', function(event) {
-      // スクロールバーが出ていたらスクロール無効を解除する
-      if ($(this).get(0).offsetHeight < $(this).get(0).scrollHeight) {
-        $(window).off('.noScroll');
-        // スクロールが一番上
-        if ($('.chip-order').scrollTop() <= 0) {
-          SC9L40102.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40102.touchPointY < event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-        // スクロールが一番下
-        if ($('.chip-order').scrollTop() >= $('.chip-order').get(0).scrollHeight - $('.chip-order').get(0).offsetHeight) {
-          SC9L40102.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40102.touchPointY > event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-      }
-    });
-    // タッチ終了した時にスクロールを無効にする
-    $(window).on('touchend', function(event) {
-      // スクロールを無効にする
-      $(window).off('.noScroll');
-      $(window).on('touchmove.noScroll', function(event) {
-        event.preventDefault();
-      });
-    });
     // データ取得
     SC9L40102.Load();
   });
@@ -480,7 +389,7 @@ $(function() {
     }
     SC9L40102.HidePop();
   });
-  // 予定時間以降になったら赤くする処理
+  // 予定時間以降なら赤くする処理
   $('#header-time').change(function() {
     // 開始時間が現在の時間以降になったら赤くする
     $('.schedule-chip .chip-start span').each(function(index, element) {
