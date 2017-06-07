@@ -130,5 +130,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dtRaiten">来店日</param>
         /// <returns>処理結果</returns>
         int CopyVisitPurpose(decimal cdYoyaku, string dtRaiten);
+
+        /// <summary>
+        /// 予約予定リストから来店通知IDに紐づく洗車来店と洗車を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>検索結果</returns>
+        DataTable GetCarWashAndCarWashVisit(decimal cdRtt);
+
+        /// <summary>
+        /// 洗車来店を洗車データで更新する
+        /// </summary>
+        /// <param name="carWashVisitCdYoyaku">洗車来店予約ID</param>
+        /// <param name="carWashCdYoyaku">洗車予約ID</param>
+        /// <returns>更新件数</returns>
+        int UpdateCarWashVisitFromCarWash(decimal carWashVisitCdYoyaku, decimal carWashCdYoyaku);
     }
 }

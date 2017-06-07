@@ -72,18 +72,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         // SMBの最新更新日
         private DateTime? m_DtLastUpdateSMB;
 
+        // 予約テーブル 取得対象日時
+        private string m_FromDate;
+
         // 来店通知IDリスト（更新有）
         private List<string> m_UpdateCdRttList;
-
 
         public enum LogDiv
         {
             SQL_START = 0,
             SQL_END
         }
-
-        
-        
         #endregion
 
         #region コンストラクタ
@@ -95,6 +94,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
             m_UpdateCdRttList = new List<string>();
+            m_FromDate = "";
         }
         #endregion
 
@@ -114,7 +114,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
 
             // SMBの最新更新日時を取得する
-            MC9L30501SMBRenkeiDTO renkeiSMBDTO = DbContext.VehicleWorkStatus.GetLastestUpdateSMB(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
+            MC9L30501SMBRenkeiDTO renkeiSMBDTO = DbContext.VehicleWorkStatus.GetLastestUpdateSMB(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
             if (renkeiSMBDTO != null && renkeiSMBDTO.DtLastUpdateSMB != null)
             {
                 // 最新更新日時を設定する
@@ -135,7 +135,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             // 作業完了予定日時の変更対象を取得する
-            List<MC9L30501ChangedWorkEndDateDTO> changedWorkEndDateDtoList = DbContext.VehicleWorkStatus.GetChangedWorkEnd(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
+            List<MC9L30501ChangedWorkEndDateDTO> changedWorkEndDateDtoList = DbContext.VehicleWorkStatus.GetChangedWorkEnd(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
 
             // 変更対象件数が0件の場合
             if (changedWorkEndDateDtoList != null)
@@ -158,14 +158,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
         }
 
-
         /// <summary>
         /// 作業状況更新処理
         /// </summary>
         private void UpdateWorkStatus(CommonKey ck)
         {
             // ストール予約明細変更分を取得する
-            List<MC9L30501WorkStatusDTO> workStatusDTOList = DbContext.VehicleWorkStatus.GetWorkStatusList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
+            List<MC9L30501WorkStatusDTO> workStatusDTOList = DbContext.VehicleWorkStatus.GetWorkStatusList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
             List<string> updateList = new List<string>();
             string workStatus = string.Empty;
 
@@ -288,9 +287,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck">共通キークラス</param>
         /// <param name="registOutside">退店登録クラス</param>
         /// <returns>終了コード</returns>
-        public int SetWorkStatus(CommonKey ck)
+        public int SetWorkStatus(CommonKey ck, string fromDate)
         {
             var watch = Stopwatch.StartNew();
+            this.m_FromDate = fromDate;
 
             // 最新更新日時日時・SMBの最新更新日時を取得する
             this.GetLastUpdateDate(ck);
