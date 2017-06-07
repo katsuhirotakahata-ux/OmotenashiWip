@@ -454,9 +454,9 @@ SC9L10101.setReservationList = function(data) {
   });
 
   // 来店
-  visitChips.on('RightSwipeComp', function() {
-      SC9L10101.raiten($(this).parent().parent().attr('id'));
-  });
+  //visitChips.on('RightSwipeComp', function() {
+  //    SC9L10101.raiten($(this).parent().parent().attr('id'));
+  //});
 
   //
   $('.tying-button').click(function () {
@@ -897,7 +897,7 @@ $(function() {
       $(target).removeClass("active");
     }
     else {
-      target.animate({ right: '-790px' }, { queue: false, duration: 500 });
+      target.animate({ right: '0px' }, { queue: false, duration: 500 });
       $(target).addClass("active");
     }
   });

@@ -599,6 +599,8 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
             });
 
         });
+    } else {
+        $('#' + id + ' ul').off(_start);
     }
 
     // ドラムロールの表示位置から、時刻の時を取得(指定なしの場合は --)
