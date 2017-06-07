@@ -981,6 +981,68 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 予約予定リストから来店通知IDに紐づく洗車来店と洗車を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>検索結果</returns>
+        public DataTable GetCarWashAndCarWashVisit(decimal cdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_YOYAKU ");
+                sql.AppendLine("     , CD_MOKUTEKI ");
+                sql.AppendLine("  FROM TVWL101T ");
+                sql.AppendLine(" WHERE ((CD_MOKUTEKI = '22' AND KB_LYOYAKU='1' AND KB_DELETE = '1') "); // 洗車来店
+                sql.AppendLine("    OR (CD_MOKUTEKI = '20' AND KB_LYOYAKU='2' AND KB_DELETE = '0')) "); // 洗車
+                sql.AppendLine("   AND CD_RTT=:CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", cdRtt);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 洗車来店を洗車データで更新する
+        /// </summary>
+        /// <param name="carWashVisitCdYoyaku">洗車来店予約ID</param>
+        /// <param name="carWashCdYoyaku">洗車予約ID</param>
+        /// <returns>更新件数</returns>
+        public int UpdateCarWashVisitFromCarWash(decimal carWashVisitCdYoyaku, decimal carWashCdYoyaku)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("UPDATE TVWL101T ");
+                sql.AppendLine("SET (CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, KB_DELETE, DT_KOSIN, CD_KSNSYA, CD_KSNKINO) = ( ");
+                sql.AppendLine("  SELECT CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, KB_DELETE, DT_KOSIN, CD_KSNSYA, CD_KSNKINO ");
+                sql.AppendLine("    FROM TVWL101T ");
+                sql.AppendLine("   WHERE CD_YOYAKU = :CD_YOYAKU_CAR_WASH) ");
+                sql.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU_CAR_WASH_VISIT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU_CAR_WASH", carWashCdYoyaku);
+                command.Add(":CD_YOYAKU_CAR_WASH_VISIT", carWashVisitCdYoyaku);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数
