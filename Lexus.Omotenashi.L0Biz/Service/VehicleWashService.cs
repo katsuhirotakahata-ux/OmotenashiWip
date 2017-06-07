@@ -648,18 +648,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
         }
 
-
-        /// <summary>
-        /// 予約キャンセル(洗車予約データより)
-        /// </summary>
-        public int SetReservWashCancelSMB(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
-        {
-            int cnt = 0;
-
-            //return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
-            return (int)ReservErr.OK;
-        }
-
         /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
