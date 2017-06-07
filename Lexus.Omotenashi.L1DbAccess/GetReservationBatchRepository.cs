@@ -181,11 +181,34 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",TSA.MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
             sb.AppendLine(",S.DT_KOSIN");                                                   //ストール予約DB.更新年月日
             sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
+            sb.AppendLine(",S4.DT_SIYOED");                                                 //ストール予約明細DB.予約時メモ
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
             sb.AppendLine(" LEFT JOIN TBSA003G@ai21j SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
             sb.AppendLine(" LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
             sb.AppendLine(" LEFT JOIN (SELECT * FROM TBSA005G@ai21j WHERE KB_KOUTEI='2' AND MJ_SAKUJYO='0') S2 ON S2.CD_KAISYA=S.CD_KAISYA AND S2.CD_TENPO=S.CD_TENPO AND S2.NO_YOYAKUID=S.NO_YOYAKUID");
             sb.AppendLine(" LEFT JOIN (SELECT * FROM TBSA005G@ai21j WHERE KB_KOUTEI='3' AND MJ_SAKUJYO='0') S3 ON S3.CD_KAISYA=S.CD_KAISYA AND S3.CD_TENPO=S.CD_TENPO AND S3.NO_YOYAKUID=S.NO_YOYAKUID");
+            sb.AppendLine(" LEFT JOIN ");
+            sb.AppendLine("     ( ");
+            sb.AppendLine("         SELECT ");
+            sb.AppendLine("             G005.CD_KAISYA ");
+            sb.AppendLine("         ,    G005.CD_TENPO ");
+            sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("         ,    MAX(G005.DT_SIYOED) DT_SIYOED ");
+            sb.AppendLine("         FROM ");
+            sb.AppendLine("             TBSA005G@ai21j G005 ");
+            sb.AppendLine("         WHERE ");
+            sb.AppendLine("             G005.MJ_SAKUJYO = '0' ");
+            sb.AppendLine("         GROUP BY ");
+            sb.AppendLine("             G005.CD_KAISYA ");
+            sb.AppendLine("         ,    G005.CD_TENPO ");
+            sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("     ) S4 ");
+            sb.AppendLine(" ON ");
+            sb.AppendLine("     S4.CD_KAISYA = S.CD_KAISYA ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine("     S4.CD_TENPO = S.CD_TENPO ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine("     S4.NO_YOYAKUID = S.NO_YOYAKUID ");
             sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R ON R.CD_KAISYA=S.CD_KAISYA AND R.CD_TENPO=S.CD_TENPO AND R.NO_YOYAKUID=S.NO_YOYAKUID AND R.KB_SNYUUKO <> '9'");
             sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R2 ON R2.CD_KAISYA=S.CD_KAISYA AND R2.CD_TENPO=S.CD_TENPO AND R2.NO_YOYAKUID=S.NO_YOYAKUID AND R2.KB_SNYUUKO <> '9' AND R2.CD_KATUMOKU='14'");
             sb.AppendLine(" LEFT JOIN TBV0231M@ai21j CM ON CM.CD_KAISYA=S.CD_KAISYA AND CM.MJ_KUBUNID='0030' AND CM.MJ_BLOCKID='09' AND CM.CD_KUBUN=S.KB_NOUSYA");
@@ -227,74 +250,11 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             foreach (var itm in list)
             {
-                //ストール明細.工程区分=1の使用終了日時を取得する
-                var stallMeisai = GetTBSA005G(itm.CdKaisya, itm.CDTENPO, itm.NOYOYAKUID, "1");
-                if (stallMeisai != null)
-                {
-                    itm.DT_SIYOED = stallMeisai.DT_SIYOED;
-                }
-
                 //システム由来を１(SMB)に設定する
                 itm.CDSRCSYS = 1;
             }
 
             return list;
-        }
-
-        /// <summary>
-        /// ストール予約明細DB TBSA005G を取得する
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="noYoyakuid">予約ID</param>
-        /// <param name="kbKoutei">工程区分</param>
-        /// <returns></returns>
-        private BatchTBSA005GDTO GetTBSA005G(string cdKaisya, string cdTenpo, string noYoyakuid, string kbKoutei)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" SELECT");
-            sb.AppendLine(" CD_KAISYA");            //会社コード
-            sb.AppendLine(",CD_TENPO");             //店舗コード
-            sb.AppendLine(",NO_YOYAKUID");          //予約ＩＤ
-            sb.AppendLine(",CD_YOYKMSAI");          //予約明細ＩＤ
-            sb.AppendLine(",NO_MSAIEDMX");          //明細枝番最大番号
-            sb.AppendLine(",NO_SYOHIN");            //ＳＭＢ商品番号
-            sb.AppendLine(",CD_TEITENSB");          //定点整備コード
-            sb.AppendLine(",NO_STALL");             //ストール番号
-            sb.AppendLine(",KB_DUO");               //ＤＵＯ区分
-            sb.AppendLine(",MJ_GYME");              //ご用命
-            sb.AppendLine(",KB_KOUTEI");            //工程区分
-            sb.AppendLine(",NO_SAGYJUN");           //作業順
-            sb.AppendLine(",DT_SIYOST");            //使用開始日時
-            sb.AppendLine(",DT_SIYOED");            //使用終了日時
-            sb.AppendLine(",TM_SIYOTIME");          //使用所要時間
-            sb.AppendLine(",KB_NYUUKO");	        //入庫区分
-            sb.AppendLine(",DT_KOSIN");	            //更新日時
-
-            sb.AppendLine(" FROM TBSA005G@ai21j S ");
-            //Key=6インデックスでの検索
-            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya");
-            sb.AppendLine("   AND MJ_SAKUJYO = '0'");
-            sb.AppendLine("   AND S.KB_KOUTEI=:KB_KOUTEI");
-            sb.AppendLine("   AND S.CD_TENPO=:CD_Tenpo");
-            sb.AppendLine("   AND S.NO_YOYAKUID=:NO_YOYAKUID");
-            DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sb.ToString();
-            command.Add(":CD_Kaisya", cdKaisya);
-            command.Add(":CD_TENPO", cdTenpo);
-            command.Add(":NO_YOYAKUID", noYoyakuid);
-            command.Add(":KB_KOUTEI", kbKoutei);
-
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-            var list = new List<BatchTBSA005GDTO>();
-            CommonUtil.SetDTOListValueFromDataTable<BatchTBSA005GDTO>(list, dt);
-
-            if (list.Any())
-            {
-                return list.OrderByDescending(a=>a.DT_KOSIN).First();
-            }
-            return null;
         }
 
         /// <summary>

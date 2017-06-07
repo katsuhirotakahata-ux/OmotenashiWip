@@ -3,19 +3,30 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.MC9L30343.Repository.DTO;
 
 namespace Lexus.Omotenashi.MC9L30343
 {
     public interface ITenpoOutRegistrationRepository
     {
         /// <summary>
-        /// 退店日時登録
+        /// 対象の退店客リスト取得
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="execDateTime"></param>
-        /// <param name="tenpoOutDateTime">退店日時</param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        int UpdateDtTaiten(string kaisyaCd, string tenpoCd, DateTime execDateTime, DateTime tenpoOutDateTime);
+        List<MC9L30343DTO> GetTaitenCstmr(string cdKaisya, string cdTenpo);
+
+
+        /// <summary>
+        /// 退店処理
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="kbRChip"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        int SetTaiten(string cdKaisya, string cdTenpo, decimal rttId, string kbRChip, decimal chipNo);
     }
 }
