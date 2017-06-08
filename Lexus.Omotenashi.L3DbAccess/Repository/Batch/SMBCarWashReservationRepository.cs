@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.Interface.Api;
 using Lexus.Omotenashi.L3DbAccess.Repository.Api;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -232,18 +233,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.TM_HKYOTEI
                       FROM TVWL101T T101
                       LEFT JOIN TVWL315T T315 
-                         ON T101.CD_YOYAKU = T315.CD_YOYAKU
-                        AND T315.CD_KAISYA = :CD_KAISYA
-                        AND T315.CD_TENPO = :CD_TENPO
-                        AND T315.KB_DELETE = '0'
+                         ON T101.CD_YOYAKU    = T315.CD_YOYAKU
+                        AND T315.CD_KAISYA    = :CD_KAISYA
+                        AND T315.CD_TENPO     = :CD_TENPO
+                        AND T315.KB_DELETE    = :NO_DELETE
                       WHERE T101.CD_KAISYA    = :CD_KAISYA
-                        AND T101.CD_TENPO = :CD_TENPO
+                        AND T101.CD_TENPO     = :CD_TENPO
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
-                        AND T101.KB_LYOYAKU IS NULL
-                        AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
-                        AND T101.CD_NYUSYUKKO IN (10, 11, 12, 13, 14)
-                        AND T101.KB_DELETE = '0'
-                        AND T315.CD_YOYAKU IS NULL
+                        AND T101.KB_LYOYAKU   IS NULL
+                        AND T101.DD_HKYOTEI   >= :TODAY
+                        AND T101.CD_NYUSYUKKO IN (:NYUKO_MACHI, :HIKITORI_NOSYA, :NYUKO, :HIKITORI, :NYUKO_AZUKARI)
+                        AND T101.KB_DELETE    = :NO_DELETE
+                        AND T315.CD_YOYAKU    IS NULL
                     UNION
                     -- 更新分
                      SELECT
@@ -262,21 +263,32 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.TM_HKYOTEI
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
-                         ON T101.CD_YOYAKU = T315.CD_YOYAKU
-                        AND T315.CD_KAISYA = :CD_KAISYA
-                        AND T315.CD_TENPO = :CD_TENPO
-                        AND T101.CD_NYUSYUKKO IN (10, 11, 12, 13, 14)
+                         ON T101.CD_YOYAKU       = T315.CD_YOYAKU
+                        AND T315.CD_KAISYA       = :CD_KAISYA
+                        AND T315.CD_TENPO        = :CD_TENPO
+                        AND T101.CD_NYUSYUKKO    IN (:NYUKO_MACHI, :HIKITORI_NOSYA, :NYUKO, :HIKITORI, :NYUKO_AZUKARI)
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
-                        AND T101.KB_DELETE = '0'
-                        AND T315.KB_DELETE = '0'
-                        AND (T315.DD_SGYOED <> T101.DD_SGYOED OR T315.TM_SGYOED <> T101.TM_SGYOED)
-                        AND T101.KB_LYOYAKU IS NULL
-                        AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
+                        AND T101.KB_DELETE       = :NO_DELETE
+                        AND T315.KB_DELETE       = :NO_DELETE
+                        AND (T315.DD_SGYOED      <> T101.DD_SGYOED OR T315.TM_SGYOED <> T101.TM_SGYOED)
+                        AND T101.KB_LYOYAKU      IS NULL
+                        AND T101.DD_HKYOTEI      >= :TODAY
                     ";
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
+
+                cmd.Add(":NO_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                cmd.Add(":NYUKO_MACHI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI);
+                cmd.Add(":HIKITORI_NOSYA", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI_NOSYA);
+                cmd.Add(":NYUKO", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO);
+                cmd.Add(":HIKITORI", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI);
+                cmd.Add(":NYUKO_AZUKARI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI);
+
+                cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
+                
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -295,117 +307,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
             }
         }
-#if false
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="washPlanDd">洗車計画日</param>
-        /// <param name="washNo">洗車No</param>
-        /// <returns>更新件数</returns>
-        public int CancelCarWashReservation(string kaisyaCd, string tenpoCd, string washPlanDd, string washNo)
-        {
-            int count = 0;
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                string sql = "UPDATE TVWL315T "
-                           + "   SET KB_DELETE = '1' "
-                           + "     , DT_KOSIN = SYSDATE "
-                           + "     , CD_KSNSYA = :CD_KSNSYA "
-                           + "     , CD_KSNKINO = :CD_KSNKINO "
-                           + " WHERE CD_KAISYA = :CD_KAISYA "
-                           + "   AND CD_TENPO = :CD_TENPO "
-                           + "   AND DD_WASHPLAN = :DD_WASHPLAN "
-                           + "   AND NO_WASH = :NO_WASH ";
-
-                command.CommandText = sql;
-
-                // パラメータ構築
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":DD_WASHPLAN", washPlanDd);
-                command.Add(":NO_WASH", washNo);
-
-                // 実行
-                count = this.ExecuteNonQuery(command);
-            }
-            return count;
-        }
-
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="yoyakuCd">予約ID</param>
-        /// <returns>更新件数</returns>
-        public int CancelCarWashReservationByYoyaku(string kaisyaCd, string tenpoCd, string yoyakuCd)
-        {
-            int count = 0;
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                string sql = "UPDATE TVWL315T "
-                           + "   SET KB_DELETE = '1' "
-                           + "     , DT_KOSIN = SYSDATE "
-                           + "     , CD_KSNSYA = :CD_KSNSYA "
-                           + "     , CD_KSNKINO = :CD_KSNKINO "
-                           + " WHERE CD_KAISYA = :CD_KAISYA "
-                           + "   AND CD_TENPO = :CD_TENPO "
-                           + "   AND CD_YOYAKU = :CD_YOYAKU ";
-
-                command.CommandText = sql;
-
-                // パラメータ構築
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":CD_YOYAKU", yoyakuCd);
-
-                // 実行
-                count = this.ExecuteNonQuery(command);
-            }
-            return count;
-        }
-
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <returns>更新件数</returns>
-        public int CancelCarWashReservationByRaiten(string kaisyaCd, string tenpoCd, string rttCd)
-        {
-            int count = 0;
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                string sql = "UPDATE TVWL315T "
-                           + "   SET KB_DELETE = '1' "
-                           + "     , DT_KOSIN = SYSDATE "
-                           + "     , CD_KSNSYA = :CD_KSNSYA "
-                           + "     , CD_KSNKINO = :CD_KSNKINO "
-                           + " WHERE CD_KAISYA = :CD_KAISYA "
-                           + "   AND CD_TENPO = :CD_TENPO "
-                           + "   AND CD_RTT = :CD_RTT ";
-
-                command.CommandText = sql;
-
-                // パラメータ構築
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":CD_RTT", rttCd);
-
-                // 実行
-                count = this.ExecuteNonQuery(command);
-            }
-            return count;
-        }
-#endif
     }
 }

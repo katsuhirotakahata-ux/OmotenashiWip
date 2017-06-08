@@ -2856,6 +2856,46 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        /// <summary>
+        /// 車両作業実績の洗車計画を削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="div">1:登録、2:削除</param>
+        /// <param name="cdVcl"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="no_wash"></param>
+        /// <returns></returns>
+        public int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal cdYoyaku)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" -- 車両作業実績の洗車計画を削除する(AC9L30914) --");
+                sb.AppendLine(" UPDATE TVWL313T                   ");
+                sb.AppendLine("    SET DD_WASHPLAN = :DD_WASHPLAN ");
+                sb.AppendLine("      , NO_WASH     = :NO_WASH     ");
+                sb.AppendLine("      , DT_KOSIN    = SYSTIMESTAMP ");
+                sb.AppendLine("      , CD_KSNSYA   = :CD_KSNSYA   ");
+                sb.AppendLine("      , CD_KSNKINO  = :CD_KSNKINO  ");
+                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA   ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL      ");
+                sb.AppendLine("    AND CD_YOYAKU   = :CD_YOYAKU   ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", cdVcl);
+                cmd.Add(":CD_YOYAKU", cdYoyaku);
+                cmd.Add(":DD_WASHPLAN", DBNull.Value);
+                cmd.Add(":NO_WASH", DBNull.Value);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
         #endregion
 
         /// <summary>
