@@ -33,7 +33,7 @@ SC9L20218.noSeiriNo = '';
 /***
  * 検索用のフラグ 1：名前, 2：車番
  */
-SC9L20218.searchFlag = 1;
+SC9L20218.searchFlag = 2;
 
 /**
  * 選択されている行
