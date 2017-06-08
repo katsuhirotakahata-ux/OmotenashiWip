@@ -154,11 +154,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         public void SMBCarWashReserv(string kaisyaCd, string tenpoCd) 
         {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
             // 来店予定TBLと洗車リストTBLを比較し、予約取消されたデータを削除する
             List<MC9L30901DTO> delCarWashReserv = DbContext.SMBCarWashReservation.SelectRemoveReserv(kaisyaCd, tenpoCd);
             if (delCarWashReserv != null)
             {
-                DbContext.SMBCarWashReservation.DeleteRemoveReserv(kaisyaCd, tenpoCd);
+                // 更新件数分洗車予約作成処理を行う
+                foreach (MC9L30901DTO info in delCarWashReserv)
+                {
+                    // 洗車予約のキャンセルを行う
+                    context.VehicleWash.SetReservWashCancelSMB(info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku);
+                }
             }
 
             // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
@@ -167,8 +174,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 変更対象件数が0件の場合
             if (carWashReserv != null)
             {
-                // SMBの予約テーブルに追加する
-                var context = new L0ServiceContext(FUNC_ID, ServiceContext);
                 DateTime dtWashComp = new DateTime();
 
                 // 更新件数分洗車予約作成処理を行う
