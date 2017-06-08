@@ -8,14 +8,24 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class OC9L00229Model : BaseModel
     {
         /// <summary>
-        /// お客様カナ
+        /// お客様カナ（名義人）
         /// </summary>
-        public string KnOkyaku { get; set; }
+        public string KnOkyakuMeigi { get; set; }
 
         /// <summary>
-        /// お客さま名漢字
+        /// お客さま名漢字（名義人）
         /// </summary>
-        public string KjOkyaku { get; set; }
+        public string KjOkyakuMeigi { get; set; }
+
+        /// <summary>
+        /// お客様カナ（使用人）
+        /// </summary>
+        public string KnOkyakuSiyo { get; set; }
+
+        /// <summary>
+        /// お客さま名漢字（使用人）
+        /// </summary>
+        public string KjOkyakuSiyo { get; set; }
 
         /// <summary>
         /// 顧客予備区分値

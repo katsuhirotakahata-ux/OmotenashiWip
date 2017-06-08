@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Trace("Start");
 
                 // お客様名漢字
-                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.KjOkyaku) > 120)
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.KjOkyakuMeigi) > 120)
                 {
                     return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00229001] });
                 }
@@ -122,7 +122,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Context.Start();
 
                 // お客様名漢字更新
-                l0Context.DetailCommonHeaderService.UpdateKjOkyakum(data.CdCstmr, data.CdRtt, data.KjOkyaku);
+                l0Context.DetailCommonHeaderService.UpdateKjOkyakum(data.CdCstmr, data.CdRtt, data.KjOkyakuMeigi);
 
                 this.Context.Success();
 
@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
                 pushParams.Add("rttCd", data.CdRtt.ToString());
                 pushParams.Add("vclId", data.CdVcl.ToString());
-                pushParams.Add("mjKanjimei", data.KjOkyaku);
+                pushParams.Add("mjKanjimei", data.KjOkyakuMeigi);
 
                 SendNotify("4280", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 

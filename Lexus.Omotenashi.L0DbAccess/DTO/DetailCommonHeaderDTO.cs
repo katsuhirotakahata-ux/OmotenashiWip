@@ -55,22 +55,40 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdDcstmr { get; set; }
 
         /// <summary>
-        /// お客様カナ姓
+        /// お客様カナ姓（使用者）
         /// </summary>
-        [Column("KN_OKYAKUSE")]
-        public string KnOkyakuse { get; set; }
+        [Column("KN_OKYAKUSE_SIYO")]
+        public string KnOkyakuseSiyo { get; set; }
 
         /// <summary>
-        /// お客様カナ名
+        /// お客様カナ名（使用者）
         /// </summary>
-        [Column("KN_OKYAKUME")]
-        public string KnOkyakume { get; set; }
+        [Column("KN_OKYAKUME_SIYO")]
+        public string KnOkyakumeSiyo { get; set; }
 
         /// <summary>
-        /// お客さま名漢字
+        /// お客さま名漢字（使用者）
         /// </summary>
-        [Column("KJ_OKYAKUM")]
-        public string KjOkyakum { get; set; }
+        [Column("KJ_OKYAKUM_SIYO")]
+        public string KjOkyakumSiyo { get; set; }
+
+        /// <summary>
+        /// お客様カナ姓（名義人）
+        /// </summary>
+        [Column("KN_OKYAKUSE_MEIGI")]
+        public string KnOkyakuseMeigi { get; set; }
+
+        /// <summary>
+        /// お客様カナ名（名義人）
+        /// </summary>
+        [Column("KN_OKYAKUME_MEIGI")]
+        public string KnOkyakumeMeigi { get; set; }
+
+        /// <summary>
+        /// お客さま名漢字（名義人）
+        /// </summary>
+        [Column("KJ_OKYAKUM_MEIGI")]
+        public string KjOkyakumMeigi { get; set; }
 
         /// <summary>
         /// 車両ID

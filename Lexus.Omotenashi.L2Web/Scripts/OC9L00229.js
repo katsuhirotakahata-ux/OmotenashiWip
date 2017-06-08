@@ -98,7 +98,7 @@ OC9L00229.commit = function () {
     CdCstmr: OC9L00229.cstmrCd,
     CdVcl: OC9L00229.vclCd,
     CdRtt: OC9L00229.rttCd,
-    KjOkyaku: $('#kyakuKjEdit').val()
+    KjOkyakuMeigi: $('#kyakuKjEdit').val()
   };
 
   var result = $.ajax({
@@ -138,6 +138,88 @@ OC9L00229.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   }
 };
 
+OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
+
+    var params = {};
+
+    //最大文字数が指定されている かつ 最大文字数より文字数が多い場合
+    if (maxLength && $(elementId).text().length >= maxLength) {
+
+        params.fontRatio = maxLength;
+    } else {
+
+        params.fontRatio = $(elementId).text().length;
+    };
+
+    //パラメータに値を指定
+    params.minimum = minFont * maxLength;
+    params.maximum = params.minimum;
+    params.minFont = minFont;
+    params.maxFont = maxFont;
+
+    //文字サイズを自動調節
+    $(elementId).flowtype(params);
+};
+
+/**
+  * 文字数によってフォントサイズを自動調整します。
+  * @param {Object} kjid - 取得した漢字名
+  * @param {Object} knid - 取得したカナ名
+  */
+OC9L00229.changeSizeSingle = function (kjid, knid) {
+
+    OC9L00229.changeFontSize(kjid, 28, 46, 21);
+    OC9L00229.changeFontSize(knid, 17, 30);
+};
+
+/**
+  * 文字数によってフォントサイズを自動調整します。
+  * @param {Object} kjid - 取得した漢字名
+  * @param {Object} knid - 取得したカナ名
+  */
+OC9L00229.changeSizeDouble = function (kjid, knid) {
+
+    var fSize;
+    var fSizeKana;
+
+    //文字数が１４文字以上の場合フォントを１８に指定
+    if ($(kjid).text().length >= 14) {
+
+        fSize = 14
+        //文字数が１４文字未満の場合フォントサイズを文字数に合わせて調整する
+    } else {
+
+        fSize = $(kjid).text().length
+    };
+
+    //文字数が３０文字以上の場合フォントを15に指定
+    if ($(knid).text().length >= 30) {
+
+        fSizeKana = 30
+        //文字数が３０文字未満の場合フォントサイズを文字数に合わせて調整する
+    } else {
+
+        fSizeKana = $(knid).text().length
+    };
+
+    //文字サイズを自動調節
+    $(kjid).flowtype({
+        minimum: 252,
+        maximum: 252,
+        minFont: 18,
+        maxFont: 46,
+        fontRatio: fSize
+    });
+
+    $(knid).flowtype({
+        minimum: 225,
+        maximum: 225,
+        minFont: 15,
+        maxFont: 30,
+        fontRatio: fSizeKana
+    });
+};
+
 $(function () {
 
   // 客名クリック
@@ -162,6 +244,7 @@ $(function () {
         $('#kyakuKjView').text('新規お客様');
         $('.reservation-information-shimei').children('span').css('display', 'none');
       }
+      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKjEdit').css('display', 'none');
       $('#kyakuKjView').css('display', '');
     })
@@ -170,4 +253,14 @@ $(function () {
       alert(msg);
     });
   });
+
+  //文字数によって文字サイズを変更する
+  if ($('#kyakuKjView').length === 0) {
+
+      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleMeigi', '#kyakuKnViewDoubleMeigi');
+      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleSiyo', '#kyakuKnViewDoubleSiyo');
+  } else {
+
+      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
+  }
 });

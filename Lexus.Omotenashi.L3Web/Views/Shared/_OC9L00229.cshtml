@@ -7,84 +7,244 @@
     OC9L00229.birthdayList = OC9L00229.setValue(@Html.Raw(@Model.BirthdayList));
     OC9L00229.controllerPath = OC9L00229.setValue('@Url.Content("~/OC9L00229")');
     OC9L00229.nameChangeFlg = OC9L00229.setValue('@Model.NameChangeFlg');
+
+    //window.onkeyup = function (e) {
+
+    //    if (e.keyCode == 0x20) {
+
+    //        var params = {
+    //            minimum: 46,
+    //            maximum: 252,
+    //            minfont: 18,
+    //            maxfont: 46
+    //        };
+
+    //        for (var key in params) {
+
+    //            params[key] = window.prompt(key, params[key]);
+    //        }
+
+    //        $('#kyakuKjView').html(window.prompt("value", $('#kyakuKjView').html()))
+    //        $('#kyakuKjView').flowtype(params);
+    //    }
+    //};
+
+    //文字数によって文字サイズを変更する
+    $(function () {
+
+        OC9L00229.changeSizeSi('#kyakuKjView', '#kyakuKnView');
+        changeSizeDo('#kyakuKjView2', '#kyakuKnView2');
+
+        function changeSizeDo(kjid,knid) {
+
+            var fSize;
+            var fSizeKana;
+
+            //文字数が１４文字以上の場合フォントを１８に指定
+            if ($(kjid).text().length >= 14) {
+
+                fSize = 14
+                //文字数が１４文字未満の場合フォントサイズを文字数に合わせて調整する
+            } else {
+
+                fSize = $(kjid).text().length
+            };
+
+            //文字数が３０文字以上の場合フォントを15に指定
+            if ($(knid).text().length >= 30) {
+
+                fSizeKana = 15
+                //文字数が３０文字未満の場合フォントサイズを文字数に合わせて調整する
+            } else {
+
+                fSizeKana = $(knid).text().length
+            };
+
+            //文字サイズを自動調節
+            $(kjid).flowtype({
+                minimum: 291,
+                maximum: 291,
+                minFont: 18,
+                maxFont: 46,
+                fontRatio: fSize
+            });
+
+            $(knid).flowtype({
+                minimum: 225,
+                maximum: 225,
+                minFont: 15,
+                maxFont: 30,
+                fontRatio: fSizeKana
+            });
+        }
+
+        function changeSizeSi(kjid, knid) {
+
+            var fSize;
+            var fSizeKana;
+
+            //文字数が２１文字以上の場合フォントを２８に指定
+            if ($(kjid).text().length >= 21) {
+
+                fSize = 28
+                //文字数が２１文字未満の場合フォントサイズを文字数に合わせて調整する
+            } else {
+
+                fSize = $(kjid).text().length
+            };
+
+            //文字数に合わせて調整する
+            fSizeKana = $(knid).text().length;
+
+            //文字サイズを自動調節
+            $(kjid).flowtype({
+                minimum: 588,
+                maximum: 588,
+                minFont: 28,
+                maxFont: 46,
+                fontRatio: fSize
+            });
+
+            $(knid).flowtype({
+                minimum: 510,
+                maximum: 510,
+                minFont: 17,
+                maxFont: 30,
+                fontRatio: fSizeKana
+            });
+        }
+    });
+
 </script>
 <div class="reservation-information-okyakusama">
-    <div class="reservation-information-okyakusama-name width400">
-        @if (string.IsNullOrWhiteSpace(Model.KjKyayobi))
+    @if (string.IsNullOrWhiteSpace(Model.KjOkyakuSiyo))
+    {
+        if (string.IsNullOrWhiteSpace(Model.KjOkyakuMeigi))
         {
-            if (string.IsNullOrWhiteSpace(Model.KjOkyaku))
-            {
-            <div class="reservation-information-kana Ellipsis" style="width: 680px"></div>
+          <div class="reservation-information-okyakusama-name-single">
+            <div id="kyakuKnView" class="reservation-information-kana" style="width: 680px"></div>
             <div class="reservation-information-shimei" style="width: 680px">
-                <div id="kyakuKjView" class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">新規お客様</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val" style="max-width: 625px">新規お客様</div>
                 <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 625px; width:625px;" value="" maxlength="120"/>
                 <span style="display:none">様</span>
             </div>
-            }
-            else
-            {
-            <div class="reservation-information-kana Ellipsis" style="width: 680px">@Model.KnOkyaku</div>
-            <div class="reservation-information-shimei" style="width: 680px">
-                <div id="kyakuKjView" class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">@Model.KjOkyaku</div>
-                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 625px; width:625px;" value="@Model.KjOkyaku" maxlength="120"/>
-                <span>様</span>
-            </div>
-            }
+          </div>
         }
         else
         {
-            <div class="reservation-information-kana Ellipsis">@Model.KnOkyaku</div>
-            <div class="reservation-information-shimei">
-                <div id="kyakuKjView" class="reservation-information-shimei-val Ellipsis" style="max-width: 315px">@Model.KjOkyaku</div>
-                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 315px; width:315px;" value="@Model.KjOkyaku" maxlength="120"/>
+          <div class="reservation-information-okyakusama-name-single">
+            <div id="kyakuKnView" class="reservation-information-kana" style="width: 645px">@Model.KnOkyakuMeigi</div>
+            <div class="reservation-information-shimei" style="width: 690px">
+                <div id="kyakuKjView" class="reservation-information-shimei-val" style="max-width: 645px">@Model.KjOkyakuMeigi</div>
+                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 645px; width:645px;" value="@Model.KjOkyakuMeigi" maxlength="120"/>
                 <span>様</span>
+                @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
+                {
+                        <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+                }
             </div>
+          </div>
+
         }
-    </div>
-    @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
-    {
-        <div class="reservation-information-numberPlate width310">
-            <div class="reservation-information-car-number">&emsp;</div>
-            <div class="reservation-information-car-position">@Model.KjKyayobi</div>
-        </div>
-    }
-    <div class="reservation-information-shopdetails">
+        
+         <div class="reservation-information-shopdetails">
         <ul>
             <li>担当店：</li>
             <li>
                 @{  // 5文字以上はフォントサイズ縮小
-                    string tenpoStyle = "width: 110px;";
-                    if (Model.GetDisplayValue(Model.KjTantoTenpo).Length >= 5)
-                    {
-                        tenpoStyle += " font-size: 22px;";
-                    }
+        string tenpoStyle = "width: 110px;";
+        if (Model.GetDisplayValue(Model.KjTantoTenpo).Length >= 5)
+        {
+            tenpoStyle += " font-size: 22px;";
+        }
                     <div class="Ellipsis" style="@tenpoStyle">@Model.GetDisplayValue(@Model.KjTantoTenpo)</div>
                 }
             </li>
             <li>属性：</li>
             <li>
                 @{  // 5文字以上はフォントサイズ縮小
-                    string zokuseiStyle = "width: 110px;";
-                    if (Model.GetDisplayValue(Model.KjZokusei).Length >= 5)
-                    {
-                        zokuseiStyle += " font-size: 22px;";
-                    }
+        string zokuseiStyle = "width: 110px;";
+        if (Model.GetDisplayValue(Model.KjZokusei).Length >= 5)
+        {
+            zokuseiStyle += " font-size: 22px;";
+        }
                     <div class="Ellipsis" style="@zokuseiStyle">@Model.GetDisplayValue(@Model.KjZokusei)</div>
                 }
             </li>
             <li>担当：</li>
             <li>
                 @{  // 5文字以上はフォントサイズ縮小
-                    string staffStyle = "width: 110px;";
-                    if (Model.GetDisplayValue(Model.KjStaff).Length >= 5)
-                    {
-                        staffStyle += " font-size: 22px;";
-                    }
+        string staffStyle = "width: 110px;";
+        if (Model.GetDisplayValue(Model.KjStaff).Length >= 5)
+        {
+            staffStyle += " font-size: 22px;";
+        }
                     <div class="Ellipsis" style="@staffStyle">@Model.GetDisplayValue(@Model.KjStaff)</div>
                 }
             </li>
         </ul>
     </div>
+    }
+    else
+    {
+        <div class="reservation-information-okyakusama-name width400">
+
+          <div id="kyakuKnView2" class="reservation-information-kana" style="width: 310px">@Model.KnOkyakuMeigi</div>
+            <div class="reservation-information-shimei" style="width: 355px">
+                <div id="kyakuKjView2" class="reservation-information-shimei-val" style="max-width: 310px">@Model.KjOkyakuMeigi</div>
+                <span>様</span>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
+            {
+            <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+            } 
+         </div>
+        <div class="reservation-information-okyakusama-name width400">
+          <div id="kyakuKnView2" class="reservation-information-kana" style="width: 310px">@Model.KnOkyakuSiyo</div>
+            <div class="reservation-information-shimei" style="width: 355px">
+                <div id="kyakuKjView2" class="reservation-information-shimei-val" style="max-width: 310px">@Model.KjOkyakuSiyo</div>
+                <span>様</span>
+            </div>
+        </div>
+
+        <div class="reservation-information-shopdetails">
+        <ul>
+            <li>担当店：</li>
+            <li>
+                @{  // 5文字以上はフォントサイズ縮小
+            string tenpoStyle = "width: 110px;";
+            if (Model.GetDisplayValue(Model.KjTantoTenpo).Length >= 5)
+            {
+                tenpoStyle += " font-size: 22px;";
+            }
+                    <div class="Ellipsis" style="@tenpoStyle">@Model.GetDisplayValue(@Model.KjTantoTenpo)</div>
+                }
+            </li>
+            <li>属性：</li>
+            <li>
+                @{  // 5文字以上はフォントサイズ縮小
+            string zokuseiStyle = "width: 110px;";
+            if (Model.GetDisplayValue(Model.KjZokusei).Length >= 5)
+            {
+                zokuseiStyle += " font-size: 22px;";
+            }
+                    <div class="Ellipsis" style="@zokuseiStyle">@Model.GetDisplayValue(@Model.KjZokusei)</div>
+                }
+            </li>
+            <li>担当：</li>
+            <li>
+                @{  // 5文字以上はフォントサイズ縮小
+            string staffStyle = "width: 110px;";
+            if (Model.GetDisplayValue(Model.KjStaff).Length >= 5)
+            {
+                staffStyle += " font-size: 22px;";
+            }
+                    <div class="Ellipsis" style="@staffStyle">@Model.GetDisplayValue(@Model.KjStaff)</div>
+                }
+            </li>
+        </ul>
+    </div>
+    }  
 </div>
 <!--reservation-information-okyakusama-->
 <div class="reservation-information-carinfo">

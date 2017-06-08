@@ -30,11 +30,12 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703221200")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703221200")"></script>
 
+
   <script>
     $(function() {
       SC9L00227.controllerPath = '@Url.Content("~/SC9L00227")';
         SC9L00227.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.DtYoyaku', '@Model.TmYotei');
-      });
+    });
   </script>
 </head>
 <body>

@@ -98,7 +98,7 @@ OC9L00229.commit = function () {
     CdCstmr: OC9L00229.cstmrCd,
     CdVcl: OC9L00229.vclCd,
     CdRtt: OC9L00229.rttCd,
-    KjOkyaku: $('#kyakuKjEdit').val()
+    KjOkyakuMeigi: $('#kyakuKjEdit').val()
   };
 
   var result = $.ajax({
@@ -138,6 +138,42 @@ OC9L00229.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   }
 };
 
+OC9L00229.changeSizeSi = function (kjid, knid) {
+
+    var fSize;
+    var fSizeKana;
+
+    //文字数が２１文字以上の場合フォントを２８に指定
+    if ($(kjid).text().length >= 21) {
+
+        fSize = 28
+        //文字数が２１文字未満の場合フォントサイズを文字数に合わせて調整する
+    } else {
+
+        fSize = $(kjid).text().length
+    };
+
+    //文字数に合わせて調整する
+    fSizeKana = $(knid).text().length;
+
+    //文字サイズを自動調節
+    $(kjid).flowtype({
+        minimum: 588,
+        maximum: 588,
+        minFont: 28,
+        maxFont: 46,
+        fontRatio: fSize
+    });
+
+    $(knid).flowtype({
+        minimum: 510,
+        maximum: 510,
+        minFont: 17,
+        maxFont: 30,
+        fontRatio: fSizeKana
+    });
+}
+
 $(function () {
 
   // 客名クリック
@@ -158,9 +194,11 @@ $(function () {
       if ($('#kyakuKjEdit').val() !== '') {
         $('#kyakuKjView').text($('#kyakuKjEdit').val());
         $('.reservation-information-shimei').children('span').css('display', '');
+         OC9L00229.changeSizeSi('#kyakuKjView', '#kyakuKnView');
       } else {
         $('#kyakuKjView').text('新規お客様');
         $('.reservation-information-shimei').children('span').css('display', 'none');
+        OC9L00229.changeSizeSi('#kyakuKjView', '#kyakuKnView');
       }
       $('#kyakuKjEdit').css('display', 'none');
       $('#kyakuKjView').css('display', '');

@@ -158,10 +158,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 
             StringBuilder sb = new StringBuilder();
-            sb.Append(dto.KnOkyakuse).Append(" ").Append(dto.KnOkyakume);
-            model.KnOkyaku = sb.ToString();
+            sb.Append(dto.KnOkyakuseMeigi).Append(" ").Append(dto.KnOkyakumeMeigi);
+            model.KnOkyakuMeigi = sb.ToString();
 
-            model.KjOkyaku = dto.KjOkyakum;
+            sb.Clear();
+            sb.Append(dto.KnOkyakuseSiyo).Append(" ").Append(dto.KnOkyakumeSiyo);
+            model.KnOkyakuSiyo = sb.ToString();
+
+            model.KjOkyakuMeigi = dto.KjOkyakumMeigi;
+            model.KjOkyakuSiyo = dto.KjOkyakumSiyo;
 
             sb = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(dto.KjKyayobi1) && !string.IsNullOrWhiteSpace(dto.KjKyayobi2))

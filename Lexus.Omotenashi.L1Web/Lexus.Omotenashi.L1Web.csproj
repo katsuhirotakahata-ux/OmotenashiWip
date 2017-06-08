@@ -417,6 +417,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\flowtype.js">
+      <Link>Scripts\flowtype.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\icrop.push.Lexus.js">
       <Link>Scripts\icrop.push.Lexus.js</Link>
     </Content>

@@ -58,9 +58,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");             // 車名
             sb.AppendLine("  T11.MJ_COLOR,");              // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");             // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) AS KJ_OKYAKUM_SIYO,");        // お客さま名漢字（使用者）
+            sb.AppendLine("  T10.KN_OKYAKUSE AS KN_OKYAKUSE_MEIGI,");      // お客様カナ姓（名義人）
+            sb.AppendLine("  T10.KN_OKYAKUME AS KN_OKYAKUME_MEIGI,");      // お客様カナ名（名義人）
+            sb.AppendLine("  T10.KJ_OKYAKUM AS KJ_OKYAKUM_MEIGI,");         // お客さま名漢字（名義人）
             sb.AppendLine("  T10.KJ_KYAYOBI1,");           // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");           // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");         // 担当SC
@@ -135,9 +138,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  V240.NO_DNOSEIRI MJ_DAISYAME,"); // 代車名(代車整理番号)
             sb.AppendLine("  V240.CD_SKSIKINO,");       // データ作成アプリID
             sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) AS KJ_OKYAKUM_SIYO,");        // お客さま名漢字（使用者）
+            sb.AppendLine("  T10.KN_OKYAKUSE AS KN_OKYAKUSE_MEIGI,");      // お客様カナ姓（名義人）
+            sb.AppendLine("  T10.KN_OKYAKUME AS KN_OKYAKUME_MEIGI,");      // お客様カナ名（名義人）
+            sb.AppendLine("  T10.KJ_OKYAKUM AS KJ_OKYAKUM_MEIGI,");         // お客さま名漢字（名義人）
             sb.AppendLine("  T10.KJ_KYAYOBI1,");        // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");        // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");      // 担当SC
@@ -212,9 +218,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");                 // 車名
             sb.AppendLine("  T11.MJ_COLOR,");                  // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");                 // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) AS KJ_OKYAKUM_SIYO,");        // お客さま名漢字（使用者）
+            sb.AppendLine("  T10.KN_OKYAKUSE AS KN_OKYAKUSE_MEIGI,");      // お客様カナ姓（名義人）
+            sb.AppendLine("  T10.KN_OKYAKUME AS KN_OKYAKUME_MEIGI,");      // お客様カナ名（名義人）
+            sb.AppendLine("  T10.KJ_OKYAKUM AS KJ_OKYAKUM_MEIGI,");         // お客さま名漢字（名義人）
             sb.AppendLine("  T10.KJ_KYAYOBI1,");               // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");               // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");             // 担当SC

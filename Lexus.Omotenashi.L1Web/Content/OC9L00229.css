@@ -12,6 +12,7 @@
 }
 .reservation-information-okyakusama {
 	float: left;
+
 }
 .reservation-information-carinfo {
 	float: right;
@@ -32,15 +33,35 @@
 }
 .reservation-information-okyakusama-name {
     float: left;
-    min-width: 465px;
-    height: 154px;
-    padding: 30px 0px 0 30px;
+    min-width: 355px;
+    height: 110px;
+    padding: 10px 0px 0 5px;
 }
 .reservation-information-okyakusama-name.width400 {
-    min-width: 400px;
+    max-width: 355px;
 }
+.reservation-information-okyakusama-name-single {
+    float: left;
+    min-width: 700px;
+    height: 110px;
+    padding: 10px 0px 0 5px;
+}
+
+.reservation-information-okyakusama-name:only-child {
+max-width: 710px;
+}
+
+.reservation-information-okyakusama-name:first-child:nth-last-of-type(2),
+.reservation-information-okyakusama-name:first-child:nth-last-of-type(2)~.reservation-information-okyakusama-name {
+max-width: 355px;
+}
+.reservation-information-okyakusama-name:first-child:nth-last-child(2),
+.reservation-information-okyakusama-name:first-child:nth-last-child(2)~.reservation-information-okyakusama-name {
+width: 355px
+}
+
 .reservation-information-kana {
-    width: 370px;
+    width: 340px;
 	height: 30px;
 	font-size: 30px;
 	line-height: 1;
@@ -52,6 +73,7 @@
 	line-height: 1.4;
 	letter-spacing: 3px;
     float: left;
+    word-break: break-all;
 }
 
 .reservation-information-shimei-val {
@@ -60,33 +82,21 @@
 	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
-    float: left;
+    float: left;  
+
 }
 .reservation-information-shimei span {
     font-size: 30px;
-    padding-left: 20px;
-}
-.reservation-information-numberPlate {
-	float: left;
-	width: 210px;
-	height: 154px;
-	padding: 18px 0 0 0;
-}
-.reservation-information-numberPlate.width310 {
-	width: 310px;
-}
-.reservation-information-car-number {
-    width: 310px;
-	height: 36px;
-	font-size: 24px;
+    padding-left: 10px;
 }
 .reservation-information-car-position {
-    width: 310px;
-	height: 89px;
+    width: 700px;
+	height: 40px;
 	font-size: 25px;
 	color: #daba24;
 	line-height: 1.2;
     overflow: hidden;
+    padding: 10px 0px 0px 5px;
 }
 .reservation-information-store {
 	float: left;
@@ -135,7 +145,7 @@
 .reservation-information-shopdetails ul {}
 .reservation-information-shopdetails li {
 	float: left;
-	min-width: 110px;
+	min-width: 100px;
 	text-align: right;
 	margin: 3px 0;
 }
