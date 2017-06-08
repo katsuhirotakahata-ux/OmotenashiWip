@@ -938,8 +938,18 @@ $(function() {
      * 検索
      */
   $('#resultSearchEnter').on('click', function () {
+      if ($('#divLoadingIcon').is(':visible')) {
+          return;
+      }
+
       SC9L10101.search();
   });
+
+  /* 検索条件テキストボックスでエンター押下 */
+  $("#resultSearchText").on("keydown", function (e) {
+      if (e.which == 13 || e.which == 123) $("#resultSearchEnter").click();
+  });
+
 });
 // ひらがなをカタカナに変換
 function changeKatakana(str) {
