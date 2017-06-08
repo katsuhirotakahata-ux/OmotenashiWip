@@ -481,6 +481,20 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     return;
                 }
 
+                //出力対象アプリID
+                string targetAppIdStr = ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.appIds"];
+
+                if (string.IsNullOrEmpty(targetAppIdStr))
+                {
+                    return;
+                }
+                
+                string[] targetAppIds = targetAppIdStr.Split(',');
+
+                // web.configに定義されたIDでないと出力しない
+                if (-1 == Array.IndexOf(targetAppIds, appId))
+                    return;
+
                 folderPath = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd"), appId);
 
                 // フォルダがない場合は作成する

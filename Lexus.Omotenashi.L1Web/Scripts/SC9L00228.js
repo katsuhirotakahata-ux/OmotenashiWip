@@ -1355,12 +1355,27 @@ SC9L00228.setDatetimeDrumroll = function (id, date, time, requiredTime) {
       initDatetimeDrumroll(id, datetime, SC9L00228.timeInterval);
     } else {
       var readOnlyFlg = false;
-      if (SC9L00228.initMatiGaisyutu == '2') {
-        readOnlyFlg = true;
+      if (SC9L00228.matiGaisyutu != '2') {
+          readOnlyFlg = true;
       }
       initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval, 1, readOnlyFlg);
     }
   }
+};
+
+/**
+ * 日時ドラムロールに活性を設定します。
+ * @param {string} purposeClass - 来店目的クラス
+ */
+SC9L00228.setDatetimeDrumroll2 = function (purposeClass) {
+
+    var datetime = $('#' + purposeClass + '-returntime-value').val();
+    var readOnlyFlg = false;
+    if (SC9L00228.matiGaisyutu != "2") {
+        readOnlyFlg = true;
+    }
+    var id = purposeClass + '-returntime-ctrl';
+    initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval, 1, readOnlyFlg);
 };
 
 /**
@@ -1465,6 +1480,7 @@ SC9L00228.getMatiGaisyutu = function(purposeClass) {
  */
 SC9L00228.clickMati = function (purposeClass) {
     SC9L00228.matiGaisyutu = "1";
+    SC9L00228.setDatetimeDrumroll2(purposeClass);
     SC9L00228.setAllMatiGaisyutu("1");
     if ($("button." + SC9L00228.CARWASH_CLASS + ", button." + SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
         SC9L00228.getCarWashReservation();
@@ -1477,6 +1493,7 @@ SC9L00228.clickMati = function (purposeClass) {
  */
 SC9L00228.clickGaisyutu = function (purposeClass) {
     SC9L00228.matiGaisyutu = "2";
+    SC9L00228.setDatetimeDrumroll2(purposeClass);
     SC9L00228.setAllMatiGaisyutu("2");
     if ($("button." + SC9L00228.CARWASH_CLASS + ", button." + SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
         SC9L00228.getCarWashReservation();
