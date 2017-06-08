@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     public class VisitPurposeInfoService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitPurposeInfoService
     {
         #region コンストラクタ
-        
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error(string.Format("{0} End. Invalid value of argument [cdRtt]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 throw new ArgumentException("Invalid value of argument [cdRtt]");
             }
-            
+
             // 来店通知情報を取得する
             var visitData = ServiceContext.ReceptionService.GetRaitenTuti(cdRtt);
             if (visitData == null || visitData.CdRtt == 0)
@@ -217,10 +217,59 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店目的ワークから、来店予定リストにマージ（削除）
             DbContext.VisitPurposeInfo.UpdateVisitPurposeDelete(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
 
+            // 予約予定リスト。洗車来店、洗車マージ処理
+            MergeCarWashAndCarWashVisit(cdRtt);
+
             // ワークテーブルの削除
             DbContext.VisitPurposeInfo.DeleteVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr);
 
             return 0;
+        }
+
+        /// <summary>
+        /// 来店通知IDが設定された予約予定リストの中に、洗車と洗車来店があれば、洗車来店に洗車をマージする
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理件数</returns>
+        private int MergeCarWashAndCarWashVisit(decimal cdRtt)
+        {
+
+            // 予約予定リスト。洗車来店、洗車マージ処理
+
+            // 洗車来店、洗車のデータを取得
+            DataTable dt = DbContext.VisitPurposeInfo.GetCarWashAndCarWashVisit(cdRtt);
+
+            // 対象となる洗車来店と洗車がなければ抜ける
+            if (dt.Rows.Count != 2)
+            {
+                return 0;
+            }
+
+            // 洗車来店に洗車のデータをマージ
+            decimal carWashVisitCdYoyaku = 0;
+            decimal carWashCdYoyaku = 0;
+            foreach (DataRow dr in dt.Rows)
+            {
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(dr["CD_MOKUTEKI"].ToString()))
+                {
+                    carWashCdYoyaku = decimal.Parse(dr["CD_YOYAKU"].ToString());
+                }
+                else if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(dr["CD_MOKUTEKI"].ToString()))
+                {
+                    carWashVisitCdYoyaku = decimal.Parse(dr["CD_YOYAKU"].ToString());
+                }
+            }
+
+            if (carWashCdYoyaku == 0 || carWashCdYoyaku == 0)
+            {
+                return 0;
+            }
+            DbContext.VisitPurposeInfo.UpdateCarWashVisitFromCarWash(carWashVisitCdYoyaku, carWashCdYoyaku);
+
+            // 洗車データ削除
+            this.ServiceContext.PurposeService.DeleteReservation(carWashCdYoyaku);
+
+            return 1;
         }
 
         /// <summary>
@@ -326,8 +375,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CdMokuteki = cdMokuteki,
                     CdRtt = cdRtt,
                     CdKaisya = rttDto.CdKaisya,
-                    CdTenpo =rttDto.CdTenpo,
-                    CdVcl =rttDto.CdVcl,
+                    CdTenpo = rttDto.CdTenpo,
+                    CdVcl = rttDto.CdVcl,
                     CdCstmr = rttDto.CdCstmr,
                     DtRaiten = rttDto.DtKenti.ToString("yyyyMMdd")
                 };

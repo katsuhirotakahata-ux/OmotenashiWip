@@ -680,6 +680,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return list.Count > 0 ? true : false;
         }
 
+        /// <summary>
+        /// 予約を物理削除する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void DeleteReservation(decimal cdYoyaku)
+        {
+            this.DbContext.PurposeRepository.DeleteReservation(cdYoyaku, string.Empty);
+        }
+
         #endregion
 
         #region 非公開関数
