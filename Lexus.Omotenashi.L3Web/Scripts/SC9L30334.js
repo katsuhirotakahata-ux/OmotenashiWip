@@ -141,7 +141,17 @@ var app = {
              * 検索文字列
              * @type {number}
              */
-            word: ''
+            word: '',
+            /**
+             * 来店通知ID
+             * @type {number}
+             */
+            rttId: '',
+            /**
+             * チップ番号
+             * @type {number}
+             */
+            chipNo: ''
         },
 
         /**
@@ -187,8 +197,11 @@ var app = {
             var sStat = L30334Model.SortInfo;   //並び替え情報
 
             //検索状態によって引数を変更
-            var p = (sInfo.status) ? L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
-                                    : L30334Biz.getClosedCustomerData(sStat);
+            var p = (sInfo.status)
+                    ? (sInfo.rttId)
+                    ? L30334Biz.getAssignClosedCustomerData(sStat, sInfo)
+                    : L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
+                    : L30334Biz.getClosedCustomerData(sStat);
 
             //通信完了時
             p.done(function (response) {
@@ -280,6 +293,26 @@ var app = {
                 order: sStat[sStat.currentSort],
                 searchTarget: sInfo.target,
                 word: sInfo.word
+            });
+            return p;
+        },
+
+
+        /**
+         * 退店リスト並び替え結果取得(お客様検索ダイアログからの遷移状態)
+         * 
+         * @param {object} sStat   - 並び替え情報
+         * @param {object} sInfo   - 検索情報
+         */
+        getAssignClosedCustomerData: function (sStat, sInfo) {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetAssignClosedCustomerData, {
+                sortTarget: sStat.currentSort,
+                order: sStat[sStat.currentSort],
+                searchTarget: sInfo.target,
+                word: sInfo.word,
+                rttId: sInfo.rttId,
+                chipNo: sInfo.chipNo
             });
             return p;
         },
@@ -639,7 +672,11 @@ var app = {
                 //検索対象
                 target: '',
                 //検索文字列
-                word: ''
+                word: '',
+                //来店通知ID
+                rttId: '',
+                //チップ番号
+                chipNo: ''
             }
         },
 
@@ -756,14 +793,22 @@ var app = {
          */
         setQueryToObject: function (key, value) {
             switch (key) {
-                case "type":
+                case "searchType":
                     //検索対象
                     L30334Model.SearchInfo.target = value;
                     break;
-                case "value":
+                case "searchValue":
                     //検索条件
-                    //TODO: 必要であればでコード処理を追加
+                    //TODO: 必要であればデコード処理を追加
                     L30334Model.SearchInfo.word = value;
+                    break;
+                case "rttId":
+                    //来店通知ID
+                    L30334Model.SearchInfo.rttId = value;
+                    break;
+                case "chipNo":
+                    //チップNo
+                    L30334Model.SearchInfo.chipNo = value;
                     break;
                 default:
                     break;
@@ -777,6 +822,23 @@ var app = {
             //検索情報をキャッシュ
             var sInfo = L30334Model.SearchInfo;
             sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+        },
+
+        /**
+         * クエリ文字列検索実行時
+         */
+        isQuerySearch: function () {
+            var sInfo = L30334Model.SearchInfo;
+
+            //検索実行状態でない場合は処理を抜ける
+            if (!sInfo.status) return;
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sInfo.target));
+
+            //検索状態画面に変更
+            L30336.setSearch(sInfo.word);
+
         },
 
         /**
@@ -880,7 +942,8 @@ $(function () {
     ).done(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();
-        if (L30334Model.SearchInfo.status) L30336.setSearch(L30334Model.SearchInfo.word);
+        //画面状態を変更
+        L30334Biz.isQuerySearch();
     }).fail(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();

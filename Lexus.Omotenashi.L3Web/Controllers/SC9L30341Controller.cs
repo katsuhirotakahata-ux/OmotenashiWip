@@ -136,6 +136,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 外出客リストデータ取得（顧客指定）
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetAssignOutSideCustomerData(int target, string word, decimal rttId, decimal chipNo)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
+
+            var ret = new SC9L30341Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
+                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word, rttId, chipNo);
+                return PartialView("_TenpoOutList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
         /// 外出戻り客　店内エリア移動
         /// </summary>
         /// <param name="rttid">来店通知ID</param>

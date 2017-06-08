@@ -130,6 +130,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word)
         {
+            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, null, null);
+        }
+
+        /// <summary>
+        /// 検索退店客リスト情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="order">並び順(ASC, DESC)</param>
+        /// <param name="target">検索対象項目(名前、車番)</param>
+        /// <param name="word">検索条件</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップ番号</param>
+        /// <returns></returns>
+        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo)
+        {
+            return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, rttId, chipNo);
+        }
+        
+        /// <summary>
+        /// 検索退店客リスト情報の取得実行
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="order">並び順(ASC, DESC)</param>
+        /// <param name="target">検索対象項目(名前、車番)</param>
+        /// <param name="word">検索条件</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップ番号</param>
+        /// <returns></returns>
+        private List<SC9L30334_Visitor_DTO> ExcuteClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int? searchTarget, string word, decimal? rttId, decimal? chipNo)
+        {
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -163,12 +197,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         break;
                 }
 
+                if (rttId != null)
+                {
+                    //来店通知IDが指定されている場合
+                    condition += " AND L240V.CD_RTT = :CD_RTT ";
+                }
+                if (chipNo != null)
+                {
+                    //チップ番号が指定されている場合
+                    condition += " AND L310T.NO_RCHIP = :NO_RCHIP ";
+                }
+                
+
                 cmd.CommandText =
                   @"-- 退店客リスト画面(SC9L30334)
                   SELECT
                     L310T.CD_RTT,                       -- 来店通知ID
                     L310T.NO_RCHIP,                     -- チップNO
-                    L310T.CD_CSTMR,                     -- 顧客ID   
+                    L310T.CD_CSTMR,                     -- 顧客ID
                     L240V.DT_KENTI,                     -- 来店時間（検知日時）
                     L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
                     L240V.KJ_TANSCMEI,                  -- 担当SC名
@@ -198,9 +244,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":WORD", word);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":KB_PARENT_CHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                if (!string.IsNullOrEmpty(word))
+                {
+                    //検索条件を持っている場合
+                    cmd.Add(":WORD", word);
+                }
+                if (rttId != null)
+                {
+                    //来店通知IDを持っている場合
+                    cmd.Add(":CD_RTT", rttId);
+                }
+                if (chipNo != null)
+                {
+                    //チップ番号を持っている場合
+                    cmd.Add(":NO_RCHIP", chipNo);
+                }
                 cmd.Add(":DD_TAITEN_DAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
 
                 this.Fill(dt, cmd);

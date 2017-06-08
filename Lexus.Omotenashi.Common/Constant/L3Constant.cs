@@ -1356,12 +1356,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 外出画面
                 /// </summary>
-                public const string OUT_DISP = "02";
+                public const string OUT_DISP = "03";
                 
                 /// <summary>
                 /// 退店画面
                 /// </summary>
-                public const string TAITEN_DISP = "03";
+                public const string TAITEN_DISP = "02";
 
             }
             #endregion

@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("TM_SGYOST")]
         public string TmSgyost { get; set; }
-        
+
         /// <summary>
         /// 作業終了年月日
         /// </summary>
