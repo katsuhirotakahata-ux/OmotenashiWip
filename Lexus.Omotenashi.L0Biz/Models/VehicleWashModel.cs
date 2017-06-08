@@ -76,6 +76,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime WashCompleteTime { get; set; }
 
         /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        public string DdSaGyoEnd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        public string TmSagyoEnd { get; set; }
+
+        /// <summary>
         /// 引渡予定日
         /// </summary>
         public string DdHYotei { get; set; }
@@ -89,6 +99,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 実績ステータス
         /// </summary>
         public string CdJisekiSt { get; set; }
+
+        /// <summary>
+        /// 洗車フラグ
+        /// </summary>
+        public string FlVeWash { get; set; }
+
+        /// <summary>
+        /// 洗車フラグ(前回)
+        /// </summary>
+        public string FlVeWashPrev { get; set; }
     }
 
     /// <summary>
@@ -227,6 +247,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 実績ステータス
         /// </summary>
         public string CdJisekiSt { get; set; }
+
+        /// <summary>
+        /// 洗車フラグ
+        /// </summary>
+        public string FlVeWash { get; set; }
+
+        /// <summary>
+        /// 洗車フラグ(前回)
+        /// </summary>
+        public string FlVeWashPrev { get; set; }
     }
 
     /// <summary>

@@ -176,6 +176,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateWorkActual(string kaisyaCd, string tenpoCd, decimal yoyakuId, string beforePlan, int beforeNo, string afterPlan, int afterNo);
 
         /// <summary>
+        /// 作業実績紐付け・洗車実績初期化
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        int UpdateWorkActualWashClear(string cdKaisya, string cdTenpo, decimal yoyakuId, string beforePlan, int beforeNo, string afterPlan, int afterNo);
+
+        /// <summary>
         /// 車両ステータス更新
         /// </summary>
         /// <param name="kaisyaCd"></param>

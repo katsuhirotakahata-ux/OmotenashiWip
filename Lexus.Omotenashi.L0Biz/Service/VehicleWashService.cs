@@ -302,7 +302,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
-                                    DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei, string cdJisekiSt)
+                                    DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
+                                    string CdJisekiSt, string flVeWash, string flVeWashPrev)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -328,13 +329,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbLink = L3Constant.DB.KB_LINK.SMB,
                 RttId = rttId,
                 WashCompleteTime = WashCompTime,
+                DdSaGyoEnd = ddSeibiComp,
+                TmSagyoEnd = tmSeibiComp,
                 DdHYotei = ddHYotei,
                 TmHYotei = tmHYotei,
-                CdJisekiSt = cdJisekiSt
+                CdJisekiSt = CdJisekiSt,
+                FlVeWash = flVeWash,
+                FlVeWashPrev = flVeWashPrev
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, ReservDiv.RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
+            WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, ReservDiv.RESERV_SMB, vehicleWashReservInfoData);
 
             return washWaitInfodata.Result;
         }
@@ -1492,9 +1497,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
                                                ReservDiv div,
-                                               VehicleWashReservInfo reservData,
-                                               string ddSeibiComp = null,
-                                               string tmSeibiComp = null)
+                                               VehicleWashReservInfo reservData)
         {
             var rData = new WashWaitInfo();
             rData.Result = (int)ReservErr.OK;
@@ -1517,11 +1520,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.WashStartTime = wData.DtWorkStart;
             setData.WashEndTime = wData.DtWorkComp;
             setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
-            setData.DdSeibiComp = ddSeibiComp;
-            setData.TmSeibiComp = tmSeibiComp;
+            setData.DdSeibiComp = reservData.DdSaGyoEnd;
+            setData.TmSeibiComp = reservData.TmSagyoEnd;
             setData.DdHYotei = reservData.DdHYotei;
             setData.TmHYotei = reservData.TmHYotei;
             setData.CdJisekiSt = reservData.CdJisekiSt;
+            setData.FlVeWash = reservData.FlVeWash;
+            setData.FlVeWashPrev = reservData.FlVeWashPrev;
 
             // 作業開始時間の時刻を取得
             int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
@@ -1658,10 +1663,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     commonProc();
 
-                    if (true)
+                    if (setData.FlVeWash == L0Constant.TVWL026MConst.FL_VEWASH.ON &&
+                        setData.FlVeWashPrev == L0Constant.TVWL026MConst.FL_VEWASH.OFF)
                     {   /* SMBサブエリアから上位テーブルに移動時 */
                         // 車両作業実績をキャンセル前の予約と紐付け、洗車実績を初期化する
-                        DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
+                        DbContext.VehicleWash.UpdateWorkActualWashClear(setData.CdKaisya,
                             setData.CdTenpo,
                             setData.YoyakuId.Value,
                             chgDto.DdWashPlan,
@@ -1698,7 +1704,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Info(String.Format("SMB Yoyaku Change "));
                 }
                 else
-                {   /* 無料洗車（外出時）*/
+                {   /* 無料洗車（外出時）、整備洗車（洗車予約 新規作成時）*/
                     // メモ：外出時の洗車情報の紐づけは、上位関数にて実施している
                     commonProc();
                 }

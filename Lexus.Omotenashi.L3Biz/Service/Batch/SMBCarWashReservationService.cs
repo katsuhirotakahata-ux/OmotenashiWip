@@ -184,7 +184,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                     // 洗車予約作成を行う
                     context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
-                                                         dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi, info.CdJisekiSt);
+                                                         dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
+                                                         info.CdJisekiSt, info.FlVeWash, info.FlVeWashPrev);
 
                     // 更新された洗車予約リストに追加する
                     m_UpdateRttList.Add(info.CdRtt.ToString());

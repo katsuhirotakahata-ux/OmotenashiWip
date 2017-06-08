@@ -85,6 +85,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_JISEKIST")]
         public string CdJisekiSt { get; set; }
+
+        /// <summary>
+        /// 実績ステータス(前回)
+        /// </summary>
+        [Column("CD_JISEKIST_PREV")]
+        public string CdJisekiStPrev { get; set; }
+
+        /// <summary>
+        /// 洗車フラグ
+        /// </summary>
+        [Column("FL_VEWASH")]
+        public string FlVeWash { get; set; }
+
+        /// <summary>
+        /// 洗車フラグ(前回)
+        /// </summary>
+        [Column("FL_VEWASH_PREV")]
+        public string FlVeWashPrev { get; set; }
     }
 
 
