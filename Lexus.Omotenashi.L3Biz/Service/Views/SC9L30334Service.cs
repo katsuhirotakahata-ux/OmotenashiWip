@@ -148,8 +148,60 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
 
             // 顧客・車両Noを検索
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSearchViewInfo"));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
             List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word);
+
+            SC9L30334Model ResultData = new SC9L30334Model();
+            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.Result = ReturnCode.SUCCESS;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ResultData;
+        }
+
+        /// <summary>
+        /// 退店客リスト検索取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
+        /// <param name="order">並び順(ASC, DESC)</param>
+        /// <param name="searchTarget">検索対象項目(名前、車番)</param>
+        /// <param name="word">検索条件</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップ番号</param>
+        /// <returns></returns>
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+            {
+                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  cdKaisya)");
+            }
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  cdTenpo)");
+            }
+            //並び替え対象
+            if (string.IsNullOrEmpty(sortTarget))
+            {
+                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  sortTarget)");
+            }
+            //並び順
+            if (string.IsNullOrEmpty(order))
+            {
+                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  order)");
+            }
+            //検索条件
+            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
+
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
