@@ -203,6 +203,24 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_SETEXPR")]
         public DateTime? dtSetExpr { get; set; }
 
+        /// <summary>
+        /// SMB引渡年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string ddHYotei { get; set; }
+
+        /// <summary>
+        /// SMB引渡時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string tmHYotei { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string cdJisekiSt { get; set; }
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]

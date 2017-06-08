@@ -783,6 +783,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_SKSIKINO  ");
             sql.AppendLine("      , CD_KSNKINO   ");
             sql.AppendLine("      , DT_SETEXPR   ");
+            sql.AppendLine("      , DD_HKYOTEI   ");
+            sql.AppendLine("      , TM_HKYOTEI   ");
+            sql.AppendLine("      , CD_JISEKIST  ");
             sql.AppendLine(" ) ");
             sql.AppendLine(" VALUES ( ");
             sql.AppendLine("        :CD_KAISYA    ");
@@ -805,7 +808,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , :CD_KSNSYA    ");
             sql.AppendLine("      , :CD_SKSIKINO  ");
             sql.AppendLine("      , :CD_KSNKINO   ");
-            sql.AppendLine("      , :DT_SETEXPR ) ");
+            sql.AppendLine("      , :DT_SETEXPR   ");
+            sql.AppendLine("      , :DD_HKYOTEI   ");
+            sql.AppendLine("      , :TM_HKYOTEI   ");
+            sql.AppendLine("      , :CD_JISEKIST  ");
+            sql.AppendLine("      )               ");
 
             try
             {
@@ -871,6 +878,31 @@ namespace Lexus.Omotenashi.L0DbAccess
                     else
                     {
                         cmd.Add(":DT_SETEXPR", DBNull.Value);
+                    }
+
+                    if (data.ddHYotei != null)
+                    {
+                        cmd.Add(":DD_HKYOTEI", data.ddHYotei);
+                    }
+                    else
+                    {
+                        cmd.Add(":DD_HKYOTEI", DBNull.Value);
+                    }
+                    if (data.tmHYotei != null)
+                    {
+                        cmd.Add(":TM_HKYOTEI", data.tmHYotei);
+                    }
+                    else
+                    {
+                        cmd.Add(":TM_HKYOTEI", DBNull.Value);
+                    }
+                    if (data.cdJisekiSt != null)
+                    {
+                        cmd.Add(":CD_JISEKIST", data.cdJisekiSt);
+                    }
+                    else
+                    {
+                        cmd.Add(":CD_JISEKIST", DBNull.Value);
                     }
 
                     ret = this.ExecuteNonQuery(cmd);

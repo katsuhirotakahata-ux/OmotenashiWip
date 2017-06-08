@@ -46,9 +46,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cdYoyaku"></param>
         /// <param name="cdVcl"></param>
+        /// <param name="cdRtt"></param>
         /// <param name="WashCompTime"></param>
+        /// <param name="ddSeibiComp"></param>
+        /// <param name="tmSeibiComp"></param>
+        /// <param name="ddHYotei"></param>
+        /// <param name="tmHYotei"></param>
+        /// <param name="cdJisekiSt"></param>
         /// <returns></returns>
-        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string hkDate, string hkTime);
+        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
+                             DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei, string cdJisekiSt);
 
         /// <summary>
         /// サービス洗車予約(預り用)

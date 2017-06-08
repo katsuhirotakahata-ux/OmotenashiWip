@@ -223,14 +223,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_VCL,
                         T101.CD_YOYAKU,
                         T101.CD_RTT,
-                        TO_DATE(CONCAT(DD_HKYOTEI, TM_HKYOTEI), 'YYYYMMDDHH24MISS') DT_WORKCOMP,
                         T101.DD_SGYOED,
                         T101.TM_SGYOED,
                         T101.DT_YOYAKU,
                         T101.TM_YOTEI,
                         T101.CD_NYUSYUKKO,
                         T101.DD_HKYOTEI,
-                        T101.TM_HKYOTEI
+                        T101.TM_HKYOTEI,
+                        T101.CD_JISEKIST
                       FROM TVWL101T T101
                       LEFT JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU    = T315.CD_YOYAKU
@@ -253,14 +253,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_VCL,
                         T101.CD_YOYAKU,
                         T101.CD_RTT,
-                        TO_DATE(CONCAT(DD_HKYOTEI, TM_HKYOTEI), 'YYYYMMDDHH24MISS') DT_WORKCOMP,
                         T101.DD_SGYOED,
                         T101.TM_SGYOED,
                         T101.DT_YOYAKU,
                         T101.TM_YOTEI,
                         T101.CD_NYUSYUKKO,
                         T101.DD_HKYOTEI,
-                        T101.TM_HKYOTEI
+                        T101.TM_HKYOTEI,
+                        T101.CD_JISEKIST
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU       = T315.CD_YOYAKU
@@ -270,7 +270,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_DELETE       = :NO_DELETE
                         AND T315.KB_DELETE       = :NO_DELETE
-                        AND (T315.DD_SGYOED      <> T101.DD_SGYOED OR T315.TM_SGYOED <> T101.TM_SGYOED)
+                        AND ((T315.DD_SGYOED     <> T101.DD_SGYOED  OR T315.TM_SGYOED <> T101.TM_SGYOED)   OR 
+                             (T315.DD_HKYOTEI    <> T101.DD_HKYOTEI OR T315.TM_HKYOTEI <> T101.TM_HKYOTEI) OR 
+                             (T101.CD_JISEKIST   <> T315.CD_JISEKIST))
                         AND T101.KB_LYOYAKU      IS NULL
                         AND T101.DD_HKYOTEI      >= :TODAY
                     ";

@@ -301,7 +301,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <returns></returns>
-        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp)
+        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
+                                    DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei, string cdJisekiSt)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -326,7 +327,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 YoyakuId = cdYoyaku,
                 KbLink = L3Constant.DB.KB_LINK.SMB,
                 RttId = rttId,
-                WashCompleteTime = WashCompTime
+                WashCompleteTime = WashCompTime,
+                DdHYotei = ddHYotei,
+                TmHYotei = tmHYotei,
+                CdJisekiSt = cdJisekiSt
             };
 
             // 予約登録
@@ -677,7 +681,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Info(string.Format("UpdateReservCancelVehicleStatus param=(cdKaisya:{0} cdTenpo:{1} div:{2} cdVcl:{3})", cdKaisya, cdTenpo, CLEAR, cdVcl));
 
             // 洗車予約をキャンセルする
-            int ret = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, cdYoyaku, null); 
+            int ret = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, cdYoyaku, null);
 
             return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
         }
@@ -1515,6 +1519,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
             setData.DdSeibiComp = ddSeibiComp;
             setData.TmSeibiComp = tmSeibiComp;
+            setData.DdHYotei = reservData.DdHYotei;
+            setData.TmHYotei = reservData.TmHYotei;
+            setData.CdJisekiSt = reservData.CdJisekiSt;
 
             // 作業開始時間の時刻を取得
             int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
@@ -1579,6 +1586,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.KbReserv = L3Constant.DB.KB_RESERV.RESERV;
             dto.ddSeibiComp = setData.DdSeibiComp;
             dto.tmSeibiComp = setData.TmSeibiComp;
+            dto.ddHYotei = setData.DdHYotei;
+            dto.tmHYotei = setData.TmHYotei;
+            dto.cdJisekiSt = setData.CdJisekiSt;
 
             switch (div)
             {
