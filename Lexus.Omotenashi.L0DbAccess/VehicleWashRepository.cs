@@ -1380,6 +1380,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        #endregion
+
+        #region 洗車/拭上リスト取得 アンドン取得
         /// <summary>
         /// 洗車計画リストを取得する
         /// </summary>
@@ -1390,25 +1393,20 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<WashInfoDTO> SelectCarWashList(string cdKaisya, string cdTenpo, string ddWashPlan)
         {
             var sb = new StringBuilder();
-            sb.AppendLine(" SELECT L315T.DD_WASHPLAN,   ");
-            sb.AppendLine("        L315T.NO_WASH,   ");
-            sb.AppendLine("        L315T.CD_VCL,   ");
-            sb.AppendLine("        L315T.CD_YOYAKU,   ");
-            sb.AppendLine("        L315T.CD_RTT,   ");
-            sb.AppendLine("        L315T.KB_RESERV,   ");
-            sb.AppendLine("        L315T.KB_LINK,   ");
-            sb.AppendLine("        L315T.DT_WORKCOMP   ");
-            sb.AppendLine("   FROM TVWL315T L315T   ");
-            sb.AppendLine("   LEFT JOIN TVWL313T L313T   ");
-            sb.AppendLine("     ON L315T.CD_KAISYA    = L313T.CD_KAISYA   ");
-            sb.AppendLine("    AND L315T.CD_VCL       = L313T.CD_VCL   ");
-            sb.AppendLine("    AND L315T.DD_WASHPLAN  = L313T.DD_WASHPLAN      ");
-            sb.AppendLine("    AND L315T.NO_WASH      = L313T.NO_WASH     ");
-            sb.AppendLine("  WHERE L315T.CD_KAISYA    = :CD_KAISYA       ");
-            sb.AppendLine("    AND L315T.CD_TENPO     = :CD_TENPO       ");
-            sb.AppendLine("    AND L315T.DD_WASHPLAN  = :DD_WASHPLAN       ");
-            sb.AppendLine("    AND L315T.KB_DELETE    = :KB_DELETE       ");
-            sb.AppendLine("    AND (L313T.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) OR L313T.CD_WIPESTAT IS NULL) ");
+            sb.AppendLine("  SELECT L315V.DD_WASHPLAN,               ");
+            sb.AppendLine("         L315V.NO_WASH,                   ");
+            sb.AppendLine("         L315V.P_CD_VCL    AS CD_VCL,     ");
+            sb.AppendLine("         L315V.P_CD_YOYAKU AS CD_YOYAKU,  ");
+            sb.AppendLine("         L315V.P_CD_RTT    AS CD_RTT,     ");
+            sb.AppendLine("         L315V.KB_RESERV,                 ");
+            sb.AppendLine("         L315V.KB_LINK,                   ");
+            sb.AppendLine("         L315V.DT_WORKCOMP                ");
+            sb.AppendLine("    FROM TVWL315V L315V                   ");
+            sb.AppendLine("   WHERE L315V.CD_KAISYA    = :CD_KAISYA  ");
+            sb.AppendLine("     AND L315V.CD_TENPO     = :CD_TENPO   ");
+            //sb.AppendLine("     AND L315V.DT_SETEXPR IS NULL         ");
+            sb.AppendLine("     AND (L315V.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) ");
+            sb.AppendLine("          OR L315V.CD_WIPESTAT IS NULL) ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1416,10 +1414,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":WIPE_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
                 cmd.Add(":WIPE_IN", L3Constant.DB.CD_WIPESTAT.WORKING);
-                cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                 Fill(dt, cmd);
                 var dto = new List<WashInfoDTO>();
@@ -1429,9 +1425,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
-        #endregion
 
-        #region 洗車/拭上リスト取得 アンドン取得
         /// <summary>
         /// アンドン情報を取得する
         /// </summary>
