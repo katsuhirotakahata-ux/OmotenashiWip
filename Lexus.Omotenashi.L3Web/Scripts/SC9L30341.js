@@ -568,6 +568,7 @@ var app = {
                     //検索状態解除をタブに保存
                     L30336.setSearchClear();
                 }).always(function () {
+                    L30341Biz.CreateLocationSelect();
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete();
                 });
@@ -609,6 +610,7 @@ var app = {
                 //検索状態解除をタブに保存
                 L30336.setSearchClear();
             }).always(function () {
+                L30341Biz.CreateLocationSelect();
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete();
             });
