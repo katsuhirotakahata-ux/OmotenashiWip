@@ -164,6 +164,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// 実績ステータス：作業中
         /// </summary>
         const int STATUS_WORKING = 7;
+
+        /// <summary>
+        /// CustomerInfoBoard、洗車ボードに通知するID
+        /// </summary>
+        const string TUTI_ID = "3300";
         #endregion
 
         /// <summary>
@@ -321,6 +326,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     Console.WriteLine("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i);
                     Log.Info(string.Format("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i));
                 }
+            }
+
+            // 処理対象の予約データが存在する場合
+            if (Getlist.Any())
+            {
+                // 通知
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(strProgramId);
+                l0ServiceContext.GeneralPurposeNotification.Notify(strKaisya, strTenpo, TUTI_ID);
             }
         }
 
