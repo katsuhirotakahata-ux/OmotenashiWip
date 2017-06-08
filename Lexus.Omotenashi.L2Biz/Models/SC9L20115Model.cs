@@ -109,6 +109,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string isDispKCSetting { get; set; }
 
         /// <summary>
+        /// ラウンジ残席管理実施有無区分
+        /// </summary>
+        public string IsDispLoungeAndon { get; set; }
+
+        /// <summary>
         /// 洗車待ち時間取得間隔
         /// </summary>
         public string DelayTime { get; set; }

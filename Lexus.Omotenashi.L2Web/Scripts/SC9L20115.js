@@ -1289,6 +1289,11 @@ function ReloadAndonArea() {
 
 // 店内エリア状況非同期更新
 function ReloadInStoreArea() {
+    var isDisp = $("#IsDispLoungeAndon").val();
+    if (isDisp !== "1") {
+        return;
+    }
+
     // アンドン情報取得      
     L2Common.executePost(
         SC9L20115.ACTIONS.RELOAD_INSTORE_AREA,
