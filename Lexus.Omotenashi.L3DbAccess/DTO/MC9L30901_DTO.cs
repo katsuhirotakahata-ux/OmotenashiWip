@@ -39,12 +39,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public decimal? CdRtt { get; set; }
 
         /// <summary>
-        /// 作業完了予定時間(洗車の完了予定時間)
-        /// </summary>
-        [Column("DT_WORKCOMP")]
-        public DateTime DtWorkcomp { get; set; }
-
-        /// <summary>
         /// 作業終了年月日
         /// </summary>
         [Column("DD_SGYOED")]
@@ -85,6 +79,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyoi { get; set; }
+
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdJisekiSt { get; set; }
     }
 
 

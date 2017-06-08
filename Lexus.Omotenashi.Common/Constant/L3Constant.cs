@@ -353,6 +353,65 @@ namespace Lexus.Omotenashi.Common.Constant
         #endregion
 
         #region DB定数
+        public static class DB_L1
+        {
+            /// <summary>
+            /// 入出庫区分
+            /// </summary>
+            public static class CD_NYUSYUKKO
+            {
+                /// <summary>
+                /// 入庫 待ち
+                /// </summary>
+                public const string NYUKO_MACHI = "10";
+
+                /// <summary>
+                /// 引取 納車
+                /// </summary>
+                public const string HIKITORI_NOSYA = "11";
+
+                /// <summary>
+                /// 入庫
+                /// </summary>
+                public const string NYUKO = "12";
+
+                /// <summary>
+                /// 引取
+                /// </summary>
+                public const string HIKITORI = "13";
+
+                /// <summary>
+                /// 入庫 預り
+                /// </summary>
+                public const string NYUKO_AZUKARI = "14";
+
+                /// <summary>
+                /// 商品車整備
+                /// </summary>
+                public const string SYOHINSEIBI = "15";
+
+                /// <summary>
+                /// 引取納車
+                /// </summary>
+                public const string HIKITORINOSYA = "21";
+
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public const string NOSYA = "22";
+
+                /// <summary>
+                /// 引渡(引取)
+                /// </summary>
+                public const string HIKIWATASHI_HIKITORI = "23";
+
+                /// <summary>
+                /// 引渡(預り)
+                /// </summary>
+                public const string HIKIWATASHI_AZUKARI = "24";
+            }
+        }
+
         public static class DB_L2
         {
 

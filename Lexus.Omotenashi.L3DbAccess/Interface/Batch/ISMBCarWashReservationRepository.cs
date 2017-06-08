@@ -14,11 +14,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Api
         void DeleteRemoveReserv(string kaisyaCd, string tenpoCd);
 
         List<MC9L30901DTO> SelectCarWashResev(string kaisyaCd, string tenpoCd);
-
-#if false
-        int CancelCarWashReservation(string kaisyaCd, string tenpoCd, string washPlanDd, string washNo);
-        int CancelCarWashReservationByYoyaku(string kaisyaCd, string tenpoCd, string yoyakuCd);
-        int CancelCarWashReservationByRaiten(string kaisyaCd, string tenpoCd, string rttCd);
-#endif
     }
 }
