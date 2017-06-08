@@ -1212,6 +1212,41 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
+        /// バッチで作成した予約を取得する
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Smbyoyaku">SMB予約ID</param>
+        /// <returns>予約情報</returns>
+        public ReservationDTO GetYoyaku(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT *");
+            sb.AppendLine("  FROM TVWL101T");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", CD_Kaisya);
+            command.Add(":CD_TENPO", CD_Tenpo);
+            command.Add(":CD_SMBYOYAKU", CD_Smbyoyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            ReservationDTO dto = new ReservationDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        /// <summary>
         /// サービス飛び込みの来店通知IDを取得します
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
