@@ -44,6 +44,16 @@ SC9L40101.isReception = false;
  */
 SC9L40101.touchPointY = 0;
 /**
+ * スクロール位置調整のフラグ
+ */
+SC9L40101.listScrollFlag = true;
+SC9L40101.considerationScrollFlag = true;
+SC9L40101.orderScrollFlag = true;
+/**
+ * スクロール位置の初期化フラグ
+ */
+SC9L40101.resetScrollFlag = false;
+/**
  * 洗車待ち・完了台数
  */
 SC9L40101.VehicleWashNumber = new Object();
@@ -193,6 +203,7 @@ SC9L40101.SetChipList = function(data) {
     });
     $('#chip-list').append(chip);
   }
+  $('#chip-list').scrollTop(1);
 }
 /**
  * ポップアップにデータをセットします
@@ -363,6 +374,8 @@ SC9L40101.ShowPop = function() {
   $('#chip-list').removeClass('scrolling-touch');
   $('#overlay').show();
   $('#popup').show();
+  $('.chip-consideration').scrollTop(1);
+  $('.chip-order').scrollTop(1);
 }
 /**
  * ポップアップを非表示にする
@@ -371,6 +384,20 @@ SC9L40101.HidePop = function() {
   $('#chip-list').addClass('scrolling-touch');
   $('#overlay').hide();
   $('#popup').hide();
+}
+/**
+ * スクロール位置を初期位置にする
+ */
+SC9L40101.defaultScroll = function(eventName) {
+  // スクロールが上の場合
+  if ($(eventName).scrollTop() <= 1) {
+    $(eventName).scrollTop(1);
+  }
+  // スクロールの一番下の場合
+  var scrollBottom = $(eventName).get(0).scrollHeight - $(eventName).get(0).offsetHeight - 1;
+  if ($(eventName).scrollTop() >= scrollBottom) {
+    $(eventName).scrollTop(scrollBottom);
+  }
 }
 
 // jQuery
@@ -381,88 +408,84 @@ $(function() {
     $(window).on('touchmove.noScroll', function(event) {
       event.preventDefault();
     });
+    $(window).on('touchstart', function(event) {
+      if (SC9L40101.resetScrollFlag) {
+        SC9L40101.defaultScroll('#chip-list');
+        SC9L40101.defaultScroll('.chip-consideration');
+        SC9L40101.defaultScroll('.chip-order');
+        SC9L40101.resetScrollFlag = false;
+      }
+    });
     // リストをタッチした時に
     $('#chip-list').on('touchstart', function(event) {
       // スクロールバーが出ていたらスクロール無効を解除する
       if ($(this).get(0).offsetHeight < $(this).get(0).scrollHeight) {
+        SC9L40101.listScrollFlag = false;
         $(window).off('.noScroll');
-        // スクロールが一番上
-        if ($('#chip-list').scrollTop() <= 0) {
-          SC9L40101.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40101.touchPointY < event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-        // スクロールが一番下
-        if ($('#chip-list').scrollTop() >= $('#chip-list').get(0).scrollHeight - $('#chip-list').get(0).offsetHeight) {
-          SC9L40101.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40101.touchPointY > event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
+        $(window).on('touchmove.noScroll', function(event) {
+          if (event.originalEvent.changedTouches[0].clientY <= 0) {
+            SC9L40101.resetScrollFlag = true;
+          }
+        });
       }
     });
     // 留意事項をタッチした時に
     $('.chip-consideration').on('touchstart', function(event) {
       // スクロールバーが出ていたらスクロール無効を解除する
       if ($(this).get(0).offsetHeight < $(this).get(0).scrollHeight) {
+        SC9L40101.considerationScrollFlag = false;
         $(window).off('.noScroll');
-        // スクロールが一番上
-        if ($('.chip-consideration').scrollTop() <= 0) {
-          SC9L40101.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40101.touchPointY < event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-        // スクロールが一番下
-        if ($('.chip-consideration').scrollTop() >= $('.chip-consideration').get(0).scrollHeight - $('.chip-consideration').get(0).offsetHeight) {
-          SC9L40101.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40101.touchPointY > event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
+        $(window).on('touchmove.noScroll', function(event) {
+          if (event.originalEvent.changedTouches[0].clientY <= 0) {
+            SC9L40101.resetScrollFlag = true;
+          }
+        });
       }
     });
     // ご用命をタッチした時に
     $('.chip-order').on('touchstart', function(event) {
       // スクロールバーが出ていたらスクロール無効を解除する
       if ($(this).get(0).offsetHeight < $(this).get(0).scrollHeight) {
+        SC9L40101.orderScrollFlag = false;
         $(window).off('.noScroll');
-        // スクロールが一番上
-        if ($('.chip-order').scrollTop() <= 0) {
-          SC9L40101.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40101.touchPointY < event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
-        // スクロールが一番下
-        if ($('.chip-order').scrollTop() >= $('.chip-order').get(0).scrollHeight - $('.chip-order').get(0).offsetHeight) {
-          SC9L40101.touchPointY = event.originalEvent.changedTouches[0].clientY;
-          $(window).on('touchmove.noScroll', function(event) {
-            if (SC9L40101.touchPointY > event.originalEvent.changedTouches[0].clientY) {
-              event.preventDefault();
-            }
-          });
-        }
+        $(window).on('touchmove.noScroll', function(event) {
+          if (event.originalEvent.changedTouches[0].clientY <= 0) {
+            SC9L40101.resetScrollFlag = true;
+          }
+        });
       }
     });
     // タッチ終了した時にスクロールを無効にする
     $(window).on('touchend', function(event) {
+      SC9L40101.listScrollFlag = true;
+      SC9L40101.considerationScrollFlag = true;
+      SC9L40101.orderScrollFlag = true;
       // スクロールを無効にする
       $(window).off('.noScroll');
       $(window).on('touchmove.noScroll', function(event) {
         event.preventDefault();
       });
+    });
+    $(window).on('touchcancel', function(event) {
+      $(window).on('touchmove.noScroll', function(event) {
+        event.preventDefault();
+      });
+      SC9L40101.resetScrollFlag = true;
+    });
+    $('#chip-list').on('scroll', function() {
+      if (SC9L40101.listScrollFlag) {
+        SC9L40101.defaultScroll('#chip-list');
+      }
+    });
+    $('.chip-consideration').on('scroll', function() {
+      if (SC9L40101.considerationScrollFlag) {
+        SC9L40101.defaultScroll('.chip-consideration');
+      }
+    });
+    $('.chip-order').on('scroll', function() {
+      if (SC9L40101.orderScrollFlag) {
+        SC9L40101.defaultScroll('.chip-order');
+      }
     });
     // データ取得
     SC9L40101.Load();
