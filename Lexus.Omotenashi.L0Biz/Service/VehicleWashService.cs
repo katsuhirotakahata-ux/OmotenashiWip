@@ -653,7 +653,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
 
         /// <summary>
-        /// SMB洗車予約キャンセル(洗車予約データより)
+        /// SMB洗車予約キャンセル
         /// </summary>
         public int SetReservWashCancelSMB(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku)
         {

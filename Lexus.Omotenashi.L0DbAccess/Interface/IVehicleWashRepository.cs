@@ -260,7 +260,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdVcl"></param>
         /// <param name="cdYoyaku"></param>
         /// <returns></returns>
-        public int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal cdYoyaku);
+        int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal cdYoyaku);
 
         /// <summary>
         /// 拭上待ち車両と対象の拭上作業員が作業中の車両情報取得
