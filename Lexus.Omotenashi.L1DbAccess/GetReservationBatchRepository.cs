@@ -1261,8 +1261,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("  FROM TVWL240V");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
-            sb.AppendLine("   AND (DT_UKETSIKE > :DT_TODAY");
-            sb.AppendLine("    OR DT_UKETSIKE < :DT_NEXTDAY)");
+            sb.AppendLine("   AND (DT_UKETSIKE >= :DT_TODAY");
+            sb.AppendLine("   AND  DT_UKETSIKE < :DT_NEXTDAY)");
             sb.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sb.AppendLine("   AND CD_VCL = :CD_VCL");
             sb.AppendLine("   AND CD_UMOKUTEKI_ALL LIKE '%' || :CD_UMOKUTEKI || '%'");
