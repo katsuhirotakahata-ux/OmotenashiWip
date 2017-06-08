@@ -1725,7 +1725,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND L315V.P_CD_VCL    = L013T.CD_VCL");
             sb.AppendLine("      AND L013T.KB_ZOKUGARA = :KB_ZOKUGARA");
             sb.AppendLine("LEFT JOIN TVWL010T L010T");
-            sb.AppendLine("       ON L013T.CD_CSTMR    = L010T.CD_CSTMR");
+            sb.AppendLine("       ON L013T.CD_KANRENCSTMR = L010T.CD_CSTMR");
             sb.AppendLine("--予約テーブルより来店目的数を算出");
             sb.AppendLine("LEFT JOIN");
             sb.AppendLine("    (SELECT");
