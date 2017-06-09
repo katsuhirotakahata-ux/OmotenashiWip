@@ -76,6 +76,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime WashCompleteTime { get; set; }
 
         /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        public string DdSaGyoEnd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        public string TmSagyoEnd { get; set; }
+
+        /// <summary>
         /// 引渡予定日
         /// </summary>
         public string DdHYotei { get; set; }

@@ -302,7 +302,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
-                                    DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei, string cdJisekiSt)
+                                    DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
+                                    string CdJisekiSt)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -328,13 +329,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbLink = L3Constant.DB.KB_LINK.SMB,
                 RttId = rttId,
                 WashCompleteTime = WashCompTime,
+                DdSaGyoEnd = ddSeibiComp,
+                TmSagyoEnd = tmSeibiComp,
                 DdHYotei = ddHYotei,
                 TmHYotei = tmHYotei,
-                CdJisekiSt = cdJisekiSt
+                CdJisekiSt = CdJisekiSt
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, ReservDiv.RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
+            WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, ReservDiv.RESERV_SMB, vehicleWashReservInfoData);
 
             return washWaitInfodata.Result;
         }
@@ -885,6 +888,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return ret;
         }
+
+        /// <summary>
+        /// 洗車作業実績の初期化
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public int ClearWorkActualWash(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash) 
+        {
+            // 洗車実績を初期化する
+            int cnt = DbContext.VehicleWash.UpdateWorkActualWashClear(cdKaisya, cdTenpo, ddwashPlan, noWash);
+
+            // 作業実績初期化log出力
+            Log.Info(String.Format("SMB SubArea → workArea"));
+
+            return cnt;
+        }
+
         #endregion
 
         #region データリスト取得
@@ -1492,9 +1513,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
                                                ReservDiv div,
-                                               VehicleWashReservInfo reservData,
-                                               string ddSeibiComp = null,
-                                               string tmSeibiComp = null)
+                                               VehicleWashReservInfo reservData)
         {
             var rData = new WashWaitInfo();
             rData.Result = (int)ReservErr.OK;
@@ -1517,8 +1536,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.WashStartTime = wData.DtWorkStart;
             setData.WashEndTime = wData.DtWorkComp;
             setData.KbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
-            setData.DdSeibiComp = ddSeibiComp;
-            setData.TmSeibiComp = tmSeibiComp;
+            setData.DdSeibiComp = reservData.DdSaGyoEnd;
+            setData.TmSeibiComp = reservData.TmSagyoEnd;
             setData.DdHYotei = reservData.DdHYotei;
             setData.TmHYotei = reservData.TmHYotei;
             setData.CdJisekiSt = reservData.CdJisekiSt;
@@ -1658,34 +1677,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     commonProc();
 
-                    if (true)
-                    {   /* SMBサブエリアから上位テーブルに移動時 */
-                        // 車両作業実績をキャンセル前の予約と紐付け、洗車実績を初期化する
-                        DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
-                            setData.CdTenpo,
-                            setData.YoyakuId.Value,
-                            chgDto.DdWashPlan,
-                            chgDto.NoWash,
-                            setData.WashDate,
-                            setData.WashNo);
-
-                        // 洗車計画変更log出力
-                        Log.Info(String.Format("SMB SubArea"));
-                    }
-                    else 
-                    {
-                        // 車両作業実績をキャンセル前の予約と紐付ける
-                        DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
-                            setData.CdTenpo,
-                            setData.YoyakuId.Value,
-                            chgDto.DdWashPlan,
-                            chgDto.NoWash,
-                            setData.WashDate,
-                            setData.WashNo);
-
-                        // 洗車計画変更log出力
-                        Log.Info(String.Format("SMB Not SubArea"));
-                    }
+                    // 車両作業実績をキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.YoyakuId.Value,
+                        chgDto.DdWashPlan,
+                        chgDto.NoWash,
+                        setData.WashDate,
+                        setData.WashNo);
 
                     // 車両ステータスをキャンセル前の予約と紐付ける
                     DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,
@@ -1698,7 +1697,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Info(String.Format("SMB Yoyaku Change "));
                 }
                 else
-                {   /* 無料洗車（外出時）*/
+                {   /* 無料洗車（外出時）、整備洗車（洗車予約 新規作成時）*/
                     // メモ：外出時の洗車情報の紐づけは、上位関数にて実施している
                     commonProc();
                 }
