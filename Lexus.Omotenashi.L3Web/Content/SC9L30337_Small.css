@@ -1,0 +1,127 @@
+﻿/* チップ */
+.L30337-divChipSub-small {
+    position: absolute;
+    top: -2px;
+    bottom: 4px;
+    width: 100%;
+}
+
+/* 名前 */
+.L30337-tdName-small {
+    font-size: 19px;
+    height: 35%;
+}
+
+.L30337-detailed .L30337-tdName-small {
+    color: #20B715;
+}
+
+.L30337-tdName-small p {
+    overflow: hidden;
+    padding: 5px 4px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 113px;
+}
+
+/* 車種 */
+.L30337-dataVehicle-small {
+    display: flex;
+    height: 37%;
+    position: relative;
+}
+
+.L30337-tdVehicle-small {
+    font-size: 19px;
+    margin: 0 4px;
+    position: absolute;
+}
+
+.L30337-tdVehicle-small p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 49px;
+}
+
+.L30337-tdNumber-small {
+    font-size: 19px;
+    margin: 0 4px;
+    position: absolute;
+    right: 0px;
+}
+
+/* チェック */
+.L30337-imgCheck-small {
+    bottom: -31px;
+    height: 42px;
+    left: 86px;
+    position: absolute;
+    width: 31px;
+}
+
+/* 警告 */
+.L30337-divWarning-small {
+    background-color: rgba(255, 0, 0, 0.3);
+    height: 100%;
+    margin: 0 1px;
+    position: absolute;
+    width: 98%;
+
+}
+.L30337-divWarning-small > p {
+    font-size: x-large;
+    line-height: normal;
+    height: 100%;
+    text-align: center;
+}
+
+/* 目的 */
+.L30337-divPorpaseWrap-small {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    bottom: 0px;
+    height: 32%;
+    left: 0px;
+    margin: 0 1px;
+    text-align: center;
+    width: auto;
+}
+
+.L30337-divPorpaseWrap-small > p {
+    overflow: hidden;
+    padding: 5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: auto;
+}
+
+/* コピー */
+.L30337-divCopyChip-small {
+    visibility: hidden;
+    position: absolute;
+    font-size: x-large;
+    font-weight: bold;
+    margin: 0 4px;
+    padding: 0 0 0 5px;
+}
+
+/* コピーチップ */
+.L30337-copy .L30337-divCopyChip-small {
+    visibility: visible;
+}
+.L30337-copy .L30337-divPorpaseWrap-small,
+.L30337-copy .L30337-tdVehicle-small,
+.L30337-copy .L30337-tdNumber-small,
+.L30337-copy .L30337-imgCheck-small {
+    display: none;
+}
+
+/* 付箋 */
+div.left div.L30337-chip-wrap .L30337-tag-small,
+div.table .L30337-tag-small,
+td[colspan="1"] div.L30337-chip-wrap .L30337-tag-small {
+    height: 100px;
+    margin: 4px -2px;
+    width: 143px;
+}

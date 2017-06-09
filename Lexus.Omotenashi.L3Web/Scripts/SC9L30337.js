@@ -357,7 +357,7 @@ var L30337Const;
                 //if (attr.completed) {
                 //if (attr.isCheckCompletedInfo) {
 
-                    if ((attr.endTime != null) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1") {
+                    if ((attr.workComp == true) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1") {
 
                         // 作業完了を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -588,9 +588,7 @@ var L30337Const;
          *                  isCheckTeaTimeInfo   再呈茶遅延通知フラグ
          *                  scCodeTea            再呈茶応対社員コード
          *                  isCheckDelayedInfo   作業遅延報告通知フラグ
-         *                  scCodeDelayed        作業遅延報告社員コード
          *                  isCheckCompletedInfo 作業完了報告通知フラグ
-         *                  scCodeCompleted      作業完了報告社員コード
          *                  endTime              終了実績日時
          *                  elapsedTimeTea       再呈茶遅延経過時間
          *                  elapsedTimeDelayed   再呈茶遅延経過時間
@@ -601,7 +599,6 @@ var L30337Const;
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
             var mCustomerNo = aChip.data('mcustomer-no');
-            var vclId = aChip.data('vehicle-id');
             var chipType = aChip.data('chip-type');
             var floorCode = aChip.data('floor-code');
             var areaCode = aChip.data('area-code');
@@ -617,31 +614,32 @@ var L30337Const;
             var companionCount = aChip.data('companion-count');
             var IsWork = (aChip.data('iswork') == 'True');
             var isCheckTeaTimeInfo = (aChip.data('ischeckteatimeinfo') == 'True');
-            var scCodeTea = aChip.data('sc-code-tea');
             var isCheckDelayedInfo = (aChip.data('ischeckdelayedinfo') == 'True');
-            var scCodeDelayed = aChip.data('sc-code-delayed');
             var isCheckCompletedInfo = (aChip.data('ischeckcompletedinfo') == 'True');
-            var scCodeCompleted = aChip.data('sc-code-completed');
-            var endTime = (aChip.data('end-time') != '') ? new Date(aChip.data('end-time')) : null;
+
             var elapsedTimeTea = aChip.data('elapsed-time-tea');
             var elapsedTimeDelayed = aChip.data('elapsed-time-delayed');
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                /* 来店通知ID        */ id: aChip.data('id'),
-                chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
+                chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo,  chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
                 completed: completed, teaTime: teaTime, outTime: outTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,
                 companionCount: companionCount,
-                IsWork: IsWork, isCheckTeaTimeInfo: isCheckTeaTimeInfo, scCodeTea: scCodeTea,
-                isCheckDelayedInfo: isCheckDelayedInfo, scCodeDelayed: scCodeDelayed,
-                isCheckCompletedInfo: isCheckCompletedInfo, scCodeCompleted: scCodeCompleted, endTime: endTime,
+                IsWork: IsWork, isCheckTeaTimeInfo: isCheckTeaTimeInfo, 
+                isCheckDelayedInfo: isCheckDelayedInfo, 
+                isCheckCompletedInfo: isCheckCompletedInfo, 
                 elapsedTimeTea: elapsedTimeTea, elapsedTimeDelayed: elapsedTimeDelayed, elapsedTimeCompleted: elapsedTimeCompleted,
 
-                /* 戻り時間          */ retTime: (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null,
-                /* 戻り時間(日付)    */ dtretTime: aChip.data('dtret-time'),
-                /* 戻り時間(時間)    */ tmretTime: aChip.data('tmret-time'),
+                /* 来店通知ID        */  id: aChip.data('id'),
+                /* 車両ID            */  vehicleId: aChip.data('vehicle-id'),
+
+                /* 作業完了(各ｽﾃｰﾀｽ) */  workComp: (aChip.data('workcomp') == 'True'),
+
+                /* 戻り時間          */  retTime: (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null,
+                /* 戻り時間(日付)    */  dtretTime: aChip.data('dtret-time'),
+                /* 戻り時間(時間)    */  tmretTime: aChip.data('tmret-time'),
 
             };
         },

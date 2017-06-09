@@ -53,6 +53,8 @@ var L30332Const;
         CHIP_SIZE: 92,
 
         DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
+
+
     },
 
     /**
@@ -1337,7 +1339,6 @@ var L30332Const;
             L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
                              L30336Model.SearchCustomerInfo.chipNo, false);
 
-
             // 検索キャンセル
             if (searchClear != false) {
                 L30336.setSearchClear();
@@ -2120,5 +2121,6 @@ $(function () {
 
     // 同伴者の画像を取得する
     L30337.CompanionView = L30332.getCompanion;
+
 });
 

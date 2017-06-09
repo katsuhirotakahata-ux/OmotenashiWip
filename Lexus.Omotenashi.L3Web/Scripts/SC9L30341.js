@@ -319,6 +319,7 @@ var app = {
              * @type {number}
              */
             chipNo: ''
+
         },
 
         /** ロケマスタ情報
@@ -1289,6 +1290,7 @@ var app = {
         CheckFreeWash: function (selectData) {
             
             var d = L30341Biz.getFreeWash(selectData);
+
             d.done(function (ret) {
                 if (ret == -2)
                 {
@@ -1393,7 +1395,6 @@ var app = {
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });
-
         },
 
         //------------------------------
@@ -1596,7 +1597,6 @@ var app = {
                 chipNo: ''
             }
         },
-
 
         /**
          * クエリ文字列を確認

@@ -40,15 +40,31 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetVehicleWashPlanLink(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link);
 
         /// <summary>
+        /// 洗車作業実績の初期化
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        int ClearWorkActualWash(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash);
+
+        /// <summary>
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="cdYoyaku"></param>
         /// <param name="cdVcl"></param>
+        /// <param name="cdRtt"></param>
         /// <param name="WashCompTime"></param>
+        /// <param name="ddSeibiComp"></param>
+        /// <param name="tmSeibiComp"></param>
+        /// <param name="ddHYotei"></param>
+        /// <param name="tmHYotei"></param>
+        /// <param name="cdJisekiSt"></param>
         /// <returns></returns>
-        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string hkDate, string hkTime);
+        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
+                             DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
+                             string CdJisekiSt);
 
         /// <summary>
         /// サービス洗車予約(預り用)
@@ -102,6 +118,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="washNo"></param>
         /// <returns></returns>
         int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo);
+
+        /// <summary>
+        /// SMB洗車予約キャンセル
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        int SetReservWashCancelSMB(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku);
 
         /// <summary>
         /// 予約キャンセル(受付完了前の洗車予約を洗車予約データからキャンセルする)
