@@ -669,14 +669,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 洗車待ち：無料（複数来店目的）
         /// </summary>
-        [Column("WAIT_OMOTENASHI_MULTI")]
-        public int WAIT_OMOTENASHI_MULTI { get; set; }
-
-        /// <summary>
-        /// 洗車待ち：SMB（複数来店目的）
-        /// </summary>
-        [Column("WAIT_SMB_MULTI")]
-        public int WAIT_SMB_MULTI { get; set; }
+        [Column("WAIT_MULTI")]
+        public int WAIT_MULTI { get; set; }
 
         /// <summary>
         /// 洗車完了合計
@@ -699,14 +693,9 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 洗車完了：無料（複数来店目的）
         /// </summary>
-        [Column("COMP_OMOTENASHI_MULTI")]
-        public int COMP_OMOTENASHI_MULTI { get; set; }
+        [Column("COMP_MULTI")]
+        public int COMP_MULTI { get; set; }
 
-        /// <summary>
-        /// 洗車完了：SMB（複数来店目的）
-        /// </summary>
-        [Column("COMP_SMB_MULTI")]
-        public int COMP_SMB_MULTI { get; set; }
     }
 
 
