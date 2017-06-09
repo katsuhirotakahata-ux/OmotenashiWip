@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3Biz.Interface.Api;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.Common.Constant;
 using FL_VEWASH = Lexus.Omotenashi.Common.Constant.L0Constant.TVWL026MConst.FL_VEWASH;
 
 namespace Lexus.Omotenashi.L3Biz.Service
@@ -67,7 +68,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             DateTime washCompDt = new DateTime();
 
             // 待ち判定
-            if (CdNyusyuko == "10")
+            if (CdNyusyuko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI)
             {   // 待ちの場合
                 washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":"));
             }
@@ -144,6 +145,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                                 info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash));
                     }
 
+                    // 作業ステータスが変更され、作業完了日時、引渡予定日時が変更されていない時
                     if ((info.DdSgyoEdWash == info.DdSgyoEdYoyaku && info.TmSgyoEdWash == info.TmSgyoEdYoyaku) &&
                         (info.DdHyoteiWash == info.DdHyoteiYoyaku && info.TmHyoteiWash == info.TmHyoteiYoyaku))
                     {
@@ -185,7 +187,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                                 dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi, info.CdJisekiSt));
 
                     // 更新された洗車予約リストに追加する
-                    m_UpdateRttList.Add(info.CdRtt.ToString());
+                    if(info.CdRtt.HasValue)
+                        m_UpdateRttList.Add(info.CdRtt.ToString());
                 }
             }
         }
