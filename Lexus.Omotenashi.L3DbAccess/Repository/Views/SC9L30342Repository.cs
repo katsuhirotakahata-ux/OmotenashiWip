@@ -121,7 +121,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sb.AppendLine("    AND L310T.KB_RCHIP  = :KB_RCHIP       ");
             sb.AppendLine("    AND L310T.KB_DELETE = :KB_DELETE      ");
             sb.AppendLine("    AND (L310T.DT_SAKUSEI >= :DT_SAKUSEI_DAY ");
-            sb.AppendLine("         OR ( L310T.DD_TAITEN IS NULL AND L301M.KB_TAREA = :KB_TAREA_OUT))           ");
+            sb.AppendLine("         OR ( L310T.DD_TAITEN IS NULL AND L301M.KB_TAREA = :KB_TAREA_OUT)           ");
+            sb.AppendLine("         OR ( L310T.DD_TAITEN IS NOT NULL AND L310T.DD_TAITEN >= :DT_SAKUSEI_DAY))           ");
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {

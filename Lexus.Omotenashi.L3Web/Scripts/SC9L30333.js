@@ -1659,8 +1659,9 @@ $(function () {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                         src.resolve()
                     }
+
                     // 移動先更新
-                    src.done(function () {
+                    var updateDst = function () {
                         var dst
                         if (!L3Common.isNullOrEmpty(elm.para.tableNo) && elm.para.tableNo != '') {
                             // テーブル
@@ -1672,7 +1673,8 @@ $(function () {
                         }
 
                         dst.done(onComp)
-                    })
+                    }
+                    src.done(updateDst)
 
                     L30336.load()
 
@@ -1752,15 +1754,28 @@ $(function () {
                     }
                     else if (elm.para.copyKb == '1') {
                         // 統合
-                        L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
-                        var area = L30333.getChipElement(elm.para.rttCd, 1).parents('.area')
-                        if (area.data('disp-capa-mode') != '0') {
-                            var areaCd = area.data('area-id')
-                            var tableNo = area.find('.table').data('table-id')
-                            L30333.loadVisitorTable(areaCd, tableNo)
+                        var updateTable = function (chipNo) {
+                            var d = new $.Deferred()
+                            var chip = L30333.getChipElement(elm.para.rttCd, chipNo)
+                            var area = chip.parents('.area')
+                            if (area.data('disp-capa-mode') != '0') {
+                                var areaCd = area.data('area-id')
+                                var tableNo = chip.parents('.table').data('table-id')
+                                L30333.loadVisitorTable(areaCd, tableNo)
+                                d.resolve()
+                            }
+                            else if (chipNo != 1) {
+                                L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                                d.resolve()
+                            }
+                            return d
                         }
 
-                        L30333.displayPrivateRoomReserv();
+                        $.when(updateTable(1),
+                               updateTable(elm.para.ChipNo))
+                            .done(function () {
+                                L30333.displayPrivateRoomReserv();
+                            })
                     }
 
                     break

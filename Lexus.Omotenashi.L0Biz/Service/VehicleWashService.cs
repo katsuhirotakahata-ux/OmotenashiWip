@@ -648,18 +648,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
         }
 
-
-        /// <summary>
-        /// 予約キャンセル(洗車予約データより)
-        /// </summary>
-        public int SetReservWashCancelSMB(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
-        {
-            int cnt = 0;
-
-            //return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
-            return (int)ReservErr.OK;
-        }
-
         /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
@@ -2269,6 +2257,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // web.configが定義されてないと出力しない
             if (cfg == null || cfg.Equals(""))
+                return;
+
+            //出力対象アプリID
+            string targetAppIdStr = ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.appIds"];
+
+            if (string.IsNullOrEmpty(targetAppIdStr))
+            {
+                return;
+            }
+
+            string[] targetAppIds = targetAppIdStr.Split(',');
+
+            // web.configに定義されたIDでないと出力しない
+            if (-1 == Array.IndexOf(targetAppIds, appId))
                 return;
 
             string folderPath = Path.Combine(cfg, DateTime.Now.ToString("yyyyMMdd"), appId);

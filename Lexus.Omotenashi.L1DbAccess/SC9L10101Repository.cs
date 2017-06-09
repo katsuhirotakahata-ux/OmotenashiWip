@@ -160,8 +160,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '14'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '23'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '24')");
-                sql.AppendLine("   AND (TVWL101T.KB_DELETE IS NULL");
+                sql.AppendLine("   AND ((TVWL101T.KB_DELETE IS NULL");
                 sql.AppendLine("    OR TVWL101T.KB_DELETE = '0')");
+                sql.AppendLine("    OR (TVWL101T.KB_DELETE = '1'");      // 受付完了後の目的削除に対応
+                sql.AppendLine("   AND TVWL101T.CD_RTT IS NOT NULL))");
+                sql.AppendLine("   AND TVWL101T.KB_LYOYAKU <> '2'");
                 sql.AppendLine(" ORDER BY TVWL101T.TM_YOTEI");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUSE");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUME");
@@ -441,8 +444,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   LEFT JOIN TBV0201M@ai21j BV201 ");
                 sql.AppendLine("     ON BV201.CD_KAISYA = MEIGI.CD_KAISYA ");
                 sql.AppendLine("    AND BV201.CD_TENPO = MEIGI.CD_STAFFTEN ");
-                sql.AppendLine("  ORDER BY TVWL101T.DT_YOYAKU ");
-                sql.AppendLine("         , TVWL101T.TM_YOTEI ");
+                sql.AppendLine("  ORDER BY TVWL101TG.DT_YOYAKU ");
+                sql.AppendLine("         , TVWL101TG.TM_YOTEI ");
                 sql.AppendLine("         , TVWL101T.KN_OKYAKUSE ");
                 sql.AppendLine("         , TVWL101T.KN_OKYAKUME ");
                 sql.AppendLine("         , TVWL101T.CD_YOYAKU ");
