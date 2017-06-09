@@ -21,6 +21,14 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 
         List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
 
+        /// <summary>
+        /// バッチで作成した予約を取得する
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Smbyoyaku">SMB予約ID</param>
+        /// <returns>予約情報</returns>
+        Lexus.Omotenashi.L1DbAccess.DTO.ReservationDTO GetYoyaku(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku);
         string GetYoyakuId(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku);
         string GetWalkInServiceId(string CD_Kaisya, string CD_Tenpo, string CD_Cstmr, string CD_Vcl);
     }

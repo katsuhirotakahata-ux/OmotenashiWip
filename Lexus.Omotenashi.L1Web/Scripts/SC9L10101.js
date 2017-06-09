@@ -41,7 +41,7 @@ SC9L10101.searchText = '';
 /**
  * 検索用のフラグ 1：名前, 2：車番
  */
-SC9L10101.searchFlag = 1;
+SC9L10101.searchFlag = 2;
 
 /**
  * 画面表示モード 2：名前車番検索の場合, 1：以外の場合
@@ -454,9 +454,9 @@ SC9L10101.setReservationList = function(data) {
   });
 
   // 来店
-  visitChips.on('RightSwipeComp', function() {
-      SC9L10101.raiten($(this).parent().parent().attr('id'));
-  });
+  //visitChips.on('RightSwipeComp', function() {
+  //    SC9L10101.raiten($(this).parent().parent().attr('id'));
+  //});
 
   //
   $('.tying-button').click(function () {
@@ -897,7 +897,7 @@ $(function() {
       $(target).removeClass("active");
     }
     else {
-      target.animate({ right: '-790px' }, { queue: false, duration: 500 });
+      target.animate({ right: '0px' }, { queue: false, duration: 500 });
       $(target).addClass("active");
     }
   });
@@ -938,8 +938,18 @@ $(function() {
      * 検索
      */
   $('#resultSearchEnter').on('click', function () {
+      if ($('#divLoadingIcon').is(':visible')) {
+          return;
+      }
+
       SC9L10101.search();
   });
+
+  /* 検索条件テキストボックスでエンター押下 */
+  $("#resultSearchText").on("keydown", function (e) {
+      if (e.which == 13 || e.which == 123) $("#resultSearchEnter").click();
+  });
+
 });
 // ひらがなをカタカナに変換
 function changeKatakana(str) {

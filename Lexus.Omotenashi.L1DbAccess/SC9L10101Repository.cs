@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    OR TVWL101T.KB_DELETE = '0')");
                 sql.AppendLine("    OR (TVWL101T.KB_DELETE = '1'");      // 受付完了後の目的削除に対応
                 sql.AppendLine("   AND TVWL101T.CD_RTT IS NOT NULL))");
-                sql.AppendLine("   AND TVWL101T.KB_LYOYAKU <> '2'");
+                sql.AppendLine("   AND (TVWL101T.KB_LYOYAKU <> '2' OR TVWL101T.KB_LYOYAKU IS NULL)");
                 sql.AppendLine(" ORDER BY TVWL101T.TM_YOTEI");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUSE");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUME");

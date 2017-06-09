@@ -129,6 +129,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 folderPath = Path.Combine(folderPath, DateTime.Now.ToString("yyyyMMdd"), FUNC_ID);
 
+
+
                 // フォルダがない場合は作成する
                 if (!Directory.Exists(folderPath))
                 {
