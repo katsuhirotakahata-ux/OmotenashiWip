@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work.planTime = null;
                         }
                         work.resultTime = workSequence.DtMaintStart;
-                        work.status = (workSequence.CdMaintStatus == null ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdMaintStatus);
+                        work.status = (string.IsNullOrEmpty(workSequence.CdMaintStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdMaintStatus);
                         work.fromFlg = false;
                     }
                     else if (flgService && i == (int)WorkNameService.整備完了)
@@ -256,7 +256,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work.planTime = workTime.washStartTime;
                         }
                         work.resultTime = workSequence.DtWashStart;
-                        work.status = (workSequence.CdWashStatus == null ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWashStatus);
+                        work.status = (string.IsNullOrEmpty(workSequence.CdWashStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWashStatus);
                         work.fromFlg = false;
                     }
                     else if ((flgService && i == (int)WorkNameService.拭上開始) || (flgWash && i == (int)WorkNameWash.拭上開始))
@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work.planTime = workTime.wipeStartTime;
                         }
                         work.resultTime = workSequence.DtWipeStart;
-                        work.status = (workSequence.CdWipeStatus == null ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWipeStatus);
+                        work.status = (string.IsNullOrEmpty(workSequence.CdWipeStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWipeStatus);
                         work.fromFlg = true;
                     }
                     else if ((flgService && i == (int)WorkNameService.作業完了) || (flgWash && i == (int)WorkNameWash.作業完了))
