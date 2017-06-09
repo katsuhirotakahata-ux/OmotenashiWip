@@ -1051,22 +1051,19 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 作業実績紐付け・洗車実績初期化
+        /// 洗車実績の初期化
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        public int UpdateWorkActualWashClear(string cdKaisya, string cdTenpo, decimal yoyakuId, string beforePlan, int beforeNo, string afterPlan, int afterNo)
+        public int UpdateWorkActualWashClear(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- 作業実績を紐付け、洗車実績を初期化(AC9L30914) ");
             sb.AppendLine(" UPDATE TVWL313T                         ");
-            sb.AppendLine("    SET DD_WASHPLAN  = :AFTER_PLAN       ");
-            sb.AppendLine("      , NO_WASH      = :AFTER_NO         ");
-            sb.AppendLine("      , CD_YOYAKU    = :CD_YOYAKU        ");
-            sb.AppendLine("      , DT_WASHST    = NULL              ");
+            sb.AppendLine("    SET DT_WASHST    = NULL              ");
             sb.AppendLine("      , DT_WASHED    = NULL              ");
             sb.AppendLine("      , CD_WASHSTAT  = :WASH_WAIT        ");
-            sb.AppendLine("      , CD_WASHSYAIN  = NULL             ");
+            sb.AppendLine("      , CD_WASHSYAIN = NULL              ");
             sb.AppendLine("      , DT_WIPEST    = NULL              ");
             sb.AppendLine("      , DT_WIPEED    = NULL              ");
             sb.AppendLine("      , CD_WIPESTAT  = :WIPE_WAIT        ");
@@ -1079,17 +1076,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA   ");
                 sb.AppendLine("    AND CD_TENPO    = :CD_TENPO    ");
-                sb.AppendLine("    AND DD_WASHPLAN = :BEFORE_PLAN ");
-                sb.AppendLine("    AND NO_WASH     = :BEFORE_NO   ");
+                sb.AppendLine("    AND DD_WASHPLAN = :DD_WASHPLAN ");
+                sb.AppendLine("    AND NO_WASH     = :NO_WASH     ");
 
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":CD_YOYAKU", yoyakuId);
-                cmd.Add(":BEFORE_PLAN", beforePlan);
-                cmd.Add(":BEFORE_NO", beforeNo);
-                cmd.Add(":AFTER_PLAN", afterPlan);
-                cmd.Add(":AFTER_NO", afterNo);
+                cmd.Add(":DD_WASHPLAN", ddwashPlan);
+                cmd.Add(":NO_WASH", noWash);
                 cmd.Add(":WASH_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":WIPE_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
                 cmd.Add(":CD_KSNSYA", UserId);

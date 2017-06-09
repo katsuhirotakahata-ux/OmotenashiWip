@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        int UpdateWorkActualWashClear(string cdKaisya, string cdTenpo, decimal yoyakuId, string beforePlan, int beforeNo, string afterPlan, int afterNo);
+        int UpdateWorkActualWashClear(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash);
 
         /// <summary>
         /// 車両ステータス更新

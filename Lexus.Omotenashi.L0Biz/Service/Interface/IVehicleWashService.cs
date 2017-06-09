@@ -40,6 +40,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetVehicleWashPlanLink(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link);
 
         /// <summary>
+        /// 洗車作業実績の初期化
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        int ClearWorkActualWash(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash);
+
+        /// <summary>
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <param name="cdKaisya"></param>
@@ -53,12 +61,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="ddHYotei"></param>
         /// <param name="tmHYotei"></param>
         /// <param name="cdJisekiSt"></param>
-        /// <param name="flVeWash"></param>
-        /// <param name="flVeWashPrev"></param>
         /// <returns></returns>
         int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
                              DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
-                             string CdJisekiSt, string flVeWash, string flVeWashPrev);
+                             string CdJisekiSt);
 
         /// <summary>
         /// サービス洗車予約(預り用)

@@ -124,24 +124,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_NYUSYUKKO,
                         T101.DD_HKYOTEI,
                         T101.TM_HKYOTEI,
-                        T101.CD_JISEKIST,
-                        NVL(M026_1.FL_VEWASH,'0') FL_VEWASH,
-                        T101.CD_JISEKIST_PREV,
-                        NVL(M026_2.FL_VEWASH,'0') FL_VEWASH_PREV
+                        T101.CD_JISEKIST
                       FROM TVWL101T T101
                       LEFT JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU    = T315.CD_YOYAKU
                         AND T315.CD_KAISYA    = :CD_KAISYA
                         AND T315.CD_TENPO     = :CD_TENPO
                         AND T315.KB_DELETE    = :NO_DELETE
-                      LEFT JOIN TVWL026M M026_1
-                         ON T101.CD_KAISYA    = M026_1.CD_KAISYA
-                        AND T101.CD_TENPO     = M026_1.CD_TENPO
-                        AND T101.CD_JISEKIST  = M026_1.CD_JISEKIST
-                      LEFT JOIN TVWL026M M026_2
-                         ON T101.CD_KAISYA    = M026_2.CD_KAISYA
-                        AND T101.CD_TENPO     = M026_2.CD_TENPO
-                        AND T101.CD_JISEKIST  = M026_2.CD_JISEKIST
                       WHERE T101.CD_KAISYA    = :CD_KAISYA
                         AND T101.CD_TENPO     = :CD_TENPO
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
@@ -165,30 +154,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_NYUSYUKKO,
                         T101.DD_HKYOTEI,
                         T101.TM_HKYOTEI,
-                        T101.CD_JISEKIST,
-                        NVL(M026_1.FL_VEWASH,'0') FL_VEWASH,
-                        T101.CD_JISEKIST_PREV,
-                        NVL(M026_2.FL_VEWASH,'0') FL_VEWASH_PREV
+                        T101.CD_JISEKIST
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU       = T315.CD_YOYAKU
                         AND T315.CD_KAISYA       = :CD_KAISYA
                         AND T315.CD_TENPO        = :CD_TENPO
-                      LEFT JOIN TVWL026M M026_1
-                         ON T101.CD_KAISYA    = M026_1.CD_KAISYA
-                        AND T101.CD_TENPO     = M026_1.CD_TENPO
-                        AND T101.CD_JISEKIST  = M026_1.CD_JISEKIST
-                      LEFT JOIN TVWL026M M026_2
-                         ON T101.CD_KAISYA    = M026_2.CD_KAISYA
-                        AND T101.CD_TENPO     = M026_2.CD_TENPO
-                        AND T101.CD_JISEKIST_PREV  = M026_2.CD_JISEKIST
                       WHERE T101.CD_NYUSYUKKO    IN (:NYUKO_MACHI, :HIKITORI_NOSYA, :NYUKO, :HIKITORI, :NYUKO_AZUKARI)
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_DELETE       = :NO_DELETE
                         AND T315.KB_DELETE       = :NO_DELETE
                         AND ((T315.DD_SGYOED     <> T101.DD_SGYOED  OR T315.TM_SGYOED  <> T101.TM_SGYOED ) OR 
-                             (T315.DD_HKYOTEI    <> T101.DD_HKYOTEI OR T315.TM_HKYOTEI <> T101.TM_HKYOTEI) OR 
-                             (T101.CD_JISEKIST   <> T315.CD_JISEKIST))
+                             (T315.DD_HKYOTEI    <> T101.DD_HKYOTEI OR T315.TM_HKYOTEI <> T101.TM_HKYOTEI))
                         AND T101.KB_LYOYAKU      IS NULL
                         AND T101.DD_HKYOTEI      >= :TODAY
                     ";
@@ -205,7 +182,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":HIKITORI", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI);
                 cmd.Add(":NYUKO_AZUKARI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI);
 
-                cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
+                //cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
+                cmd.Add(":TODAY", DateTime.Now.AddDays(-90).ToString("yyyyMMdd"));
                 
 
                 // コマンド実行
@@ -225,5 +203,83 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
             }
         }
+
+        /// <summary>
+        /// おもてなし洗車予約追加/更新対象
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        public List<MC9L30901DTO> SelectChangeJisekiSt(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+
+                    @"-- おもてなし洗車予約 実績ステータス更新対象　
+                     SELECT
+                        T101.CD_KAISYA,
+                        T101.CD_TENPO,
+                        T315.DD_WASHPLAN,
+                        T315.NO_WASH,
+                        T101.CD_JISEKIST,
+                        NVL(M026_1.FL_VEWASH,'0') FL_VEWASH,
+                        T101.CD_JISEKIST_PREV,
+                        NVL(M026_2.FL_VEWASH,'0') FL_VEWASH_PREV
+                      FROM TVWL101T T101
+                      INNER JOIN TVWL315T T315 
+                         ON T101.CD_YOYAKU       = T315.CD_YOYAKU
+                        AND T315.CD_KAISYA       = :CD_KAISYA
+                        AND T315.CD_TENPO        = :CD_TENPO
+                      LEFT JOIN TVWL026M M026_1
+                         ON T101.CD_KAISYA    = M026_1.CD_KAISYA
+                        AND T101.CD_TENPO     = M026_1.CD_TENPO
+                        AND T101.CD_JISEKIST  = M026_1.CD_JISEKIST
+                      LEFT JOIN TVWL026M M026_2
+                         ON T101.CD_KAISYA    = M026_2.CD_KAISYA
+                        AND T101.CD_TENPO     = M026_2.CD_TENPO
+                        AND T101.CD_JISEKIST_PREV  = M026_2.CD_JISEKIST
+                      WHERE T101.CD_NYUSYUKKO    IN (:NYUKO_MACHI, :HIKITORI_NOSYA, :NYUKO, :HIKITORI, :NYUKO_AZUKARI)
+                        AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
+                        AND T101.KB_DELETE      = :NO_DELETE
+                        AND T315.KB_DELETE      = :NO_DELETE
+                        --AND T101.CD_JISEKIST    <> T315.CD_JISEKIST
+                        AND T101.KB_LYOYAKU     IS NULL
+                        AND T101.DD_HKYOTEI     >= :TODAY
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                cmd.Add(":NO_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                cmd.Add(":NYUKO_MACHI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI);
+                cmd.Add(":HIKITORI_NOSYA", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI_NOSYA);
+                cmd.Add(":NYUKO", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO);
+                cmd.Add(":HIKITORI", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI);
+                cmd.Add(":NYUKO_AZUKARI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI);
+
+                //cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
+                cmd.Add(":TODAY", DateTime.Now.AddDays(-90).ToString("yyyyMMdd"));
+                
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                if (dt.Rows.Count == 0)
+                {
+                    return null;
+                }
+
+                // データの領域確保
+                List<MC9L30901DTO> carWashResevList = new List<MC9L30901DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(carWashResevList, dt);
+
+                return carWashResevList;
+
+            }
+        }
+
     }
 }

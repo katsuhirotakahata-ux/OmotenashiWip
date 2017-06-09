@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3Biz.Interface.Api;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using FL_VEWASH = Lexus.Omotenashi.Common.Constant.L0Constant.TVWL026MConst.FL_VEWASH;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -168,6 +169,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 }
             }
 
+            // 来店予定TBLと洗車リストTBLを比較し、実績ステータスが変更されたデータを取得する
+            List<MC9L30901DTO> changeJisekiSt = DbContext.SMBCarWashReservation.SelectChangeJisekiSt(kaisyaCd, tenpoCd);
+            if (changeJisekiSt != null)
+            {
+                // 更新件数分洗車予約作成処理を行う
+                foreach (MC9L30901DTO info in changeJisekiSt)
+                {
+                    // 実績でサブエリアから上位テーブルに移動した車両は洗車実績を初期化する
+                    if (info.CdJisekiStPrev == FL_VEWASH.OFF && info.CdJisekiSt == FL_VEWASH.ON)
+                    {
+                        context.VehicleWash.ClearWorkActualWash(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash);
+                    }
+                }
+            }
+
             // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
             List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
 
@@ -185,7 +201,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     // 洗車予約作成を行う
                     context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
                                                          dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
-                                                         info.CdJisekiSt, info.FlVeWash, info.FlVeWashPrev);
+                                                         info.CdJisekiSt);
 
                     // 更新された洗車予約リストに追加する
                     m_UpdateRttList.Add(info.CdRtt.ToString());

@@ -303,7 +303,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
                                     DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
-                                    string CdJisekiSt, string flVeWash, string flVeWashPrev)
+                                    string CdJisekiSt)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -333,9 +333,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 TmSagyoEnd = tmSeibiComp,
                 DdHYotei = ddHYotei,
                 TmHYotei = tmHYotei,
-                CdJisekiSt = CdJisekiSt,
-                FlVeWash = flVeWash,
-                FlVeWashPrev = flVeWashPrev
+                CdJisekiSt = CdJisekiSt
             };
 
             // 予約登録
@@ -890,6 +888,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return ret;
         }
+
+        /// <summary>
+        /// 洗車作業実績の初期化
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public int ClearWorkActualWash(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash) 
+        {
+            // 洗車実績を初期化する
+            int cnt = DbContext.VehicleWash.UpdateWorkActualWashClear(cdKaisya, cdTenpo, ddwashPlan, noWash);
+
+            // 作業実績初期化log出力
+            Log.Info(String.Format("SMB SubArea → workArea"));
+
+            return cnt;
+        }
+
         #endregion
 
         #region データリスト取得
@@ -1525,8 +1541,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.DdHYotei = reservData.DdHYotei;
             setData.TmHYotei = reservData.TmHYotei;
             setData.CdJisekiSt = reservData.CdJisekiSt;
-            setData.FlVeWash = reservData.FlVeWash;
-            setData.FlVeWashPrev = reservData.FlVeWashPrev;
 
             // 作業開始時間の時刻を取得
             int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
@@ -1663,35 +1677,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     commonProc();
 
-                    if (setData.FlVeWash == L0Constant.TVWL026MConst.FL_VEWASH.ON &&
-                        setData.FlVeWashPrev == L0Constant.TVWL026MConst.FL_VEWASH.OFF)
-                    {   /* SMBサブエリアから上位テーブルに移動時 */
-                        // 車両作業実績をキャンセル前の予約と紐付け、洗車実績を初期化する
-                        DbContext.VehicleWash.UpdateWorkActualWashClear(setData.CdKaisya,
-                            setData.CdTenpo,
-                            setData.YoyakuId.Value,
-                            chgDto.DdWashPlan,
-                            chgDto.NoWash,
-                            setData.WashDate,
-                            setData.WashNo);
-
-                        // 洗車計画変更log出力
-                        Log.Info(String.Format("SMB SubArea"));
-                    }
-                    else 
-                    {
-                        // 車両作業実績をキャンセル前の予約と紐付ける
-                        DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
-                            setData.CdTenpo,
-                            setData.YoyakuId.Value,
-                            chgDto.DdWashPlan,
-                            chgDto.NoWash,
-                            setData.WashDate,
-                            setData.WashNo);
-
-                        // 洗車計画変更log出力
-                        Log.Info(String.Format("SMB Not SubArea"));
-                    }
+                    // 車両作業実績をキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.YoyakuId.Value,
+                        chgDto.DdWashPlan,
+                        chgDto.NoWash,
+                        setData.WashDate,
+                        setData.WashNo);
 
                     // 車両ステータスをキャンセル前の予約と紐付ける
                     DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,

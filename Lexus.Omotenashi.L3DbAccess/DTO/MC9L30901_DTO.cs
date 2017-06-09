@@ -87,6 +87,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdJisekiSt { get; set; }
 
         /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("DD_WASHPLAN")]
+        public string ddWashPlan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public int noWash { get; set; }
+
+        /// <summary>
         /// 実績ステータス(前回)
         /// </summary>
         [Column("CD_JISEKIST_PREV")]
