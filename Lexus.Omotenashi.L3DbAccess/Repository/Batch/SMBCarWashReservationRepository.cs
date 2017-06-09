@@ -182,8 +182,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":HIKITORI", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI);
                 cmd.Add(":NYUKO_AZUKARI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI);
 
-                //cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
-                cmd.Add(":TODAY", DateTime.Now.AddDays(-90).ToString("yyyyMMdd"));
+                cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
                 
 
                 // コマンド実行
@@ -259,8 +258,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":HIKITORI", L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORI);
                 cmd.Add(":NYUKO_AZUKARI", L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI);
 
-                //cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
-                cmd.Add(":TODAY", DateTime.Now.AddDays(-90).ToString("yyyyMMdd"));
+                cmd.Add(":TODAY", DateTime.Now.ToString("yyyyMMdd"));
                 
 
                 // コマンド実行
