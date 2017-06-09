@@ -241,7 +241,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_DELETE      = :NO_DELETE
                         AND T315.KB_DELETE      = :NO_DELETE
-                        --AND T101.CD_JISEKIST    <> T315.CD_JISEKIST
+                        AND (T315.DD_SGYOED     = T101.DD_SGYOED  AND T315.TM_SGYOED  = T101.TM_SGYOED ) 
+                        AND (T315.DD_HKYOTEI    = T101.DD_HKYOTEI AND T315.TM_HKYOTEI = T101.TM_HKYOTEI)
+                        AND T101.CD_JISEKIST    <> T315.CD_JISEKIST
                         AND T101.KB_LYOYAKU     IS NULL
                         AND T101.DD_HKYOTEI     >= :TODAY
                     ";
@@ -279,5 +281,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
 
+        /// <summary>
+        /// 実績ステータス更新
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        public int UpdateJisekiSt(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash, string cdJisekiSt) 
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 実績ステータスを更新する(AC9L30914)   ");
+            sb.AppendLine(" UPDATE TVWL315T                      ");
+            sb.AppendLine("    SET CD_JISEKIST = :CD_JISEKIST  ");
+            sb.AppendLine("      , DT_KOSIN    = SYSTIMESTAMP  ");
+            sb.AppendLine("      , CD_KSNSYA   = :CD_KSNSYA    ");
+            sb.AppendLine("      , CD_KSNKINO  = :CD_KSNKINO   ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                sb.AppendLine("  WHERE CD_KAISYA    = :CD_KAISYA   ");
+                sb.AppendLine("    AND CD_TENPO     = :CD_TENPO    ");
+                sb.AppendLine("    AND DD_WASHPLAN  = :DD_WASHPLAN ");
+                sb.AppendLine("    AND NO_WASH      = :NO_WASH     ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":DD_WASHPLAN", ddWashPlan);
+                cmd.Add(":NO_WASH", noWash);
+                cmd.Add(":CD_JISEKIST", cdJisekiSt);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }        
+        }
     }
 }

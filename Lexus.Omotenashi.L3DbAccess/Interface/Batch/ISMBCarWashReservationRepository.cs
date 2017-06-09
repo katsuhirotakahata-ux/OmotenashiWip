@@ -30,5 +30,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Api
         /// <param name="tenpoCd">店舗コード</param>
         List<MC9L30901DTO> SelectChangeJisekiSt(string kaisyaCd, string tenpoCd);
 
+        /// <summary>
+        /// 実績ステータス更新
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        int UpdateJisekiSt(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash, string cdJisekiSt);
     }
 }

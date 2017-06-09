@@ -166,6 +166,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 {
                     // 洗車予約のキャンセルを行う
                     context.VehicleWash.SetReservWashCancelSMB(info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku);
+                    Log.Info(string.Format("** SetReservWashCancelSMB ** CdKaisya={0} CdTenpo={1} CdVcl={2} CdYoyaku={3}", 
+                                            info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku));
                 }
             }
 
@@ -177,17 +179,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 foreach (MC9L30901DTO info in changeJisekiSt)
                 {
                     // 実績でサブエリアから上位テーブルに移動した車両は洗車実績を初期化する
-                    if (info.CdJisekiStPrev == FL_VEWASH.OFF && info.CdJisekiSt == FL_VEWASH.ON)
+                    if (info.FlVeWashPrev == FL_VEWASH.OFF && info.FlVeWash == FL_VEWASH.ON)
                     {
                         context.VehicleWash.ClearWorkActualWash(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash);
+                        Log.Info(string.Format("** ClearWorkActualWash ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3}",
+                                                info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash));
+
                     }
+
+                    // 実績ステータスを更新する
+                    DbContext.SMBCarWashReservation.UpdateJisekiSt(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt);
+                    Log.Info(string.Format("** UpdateJisekiSt ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3} CdJisekiSt={4}",
+                                            info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt));
                 }
             }
 
             // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
             List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
-
-            // 変更対象件数が0件の場合
             if (carWashReserv != null)
             {
                 DateTime dtWashComp = new DateTime();
@@ -202,6 +210,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
                                                          dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
                                                          info.CdJisekiSt);
+                    Log.Info(string.Format(@"** SetReservWashSMB ** CdKaisya={0} CdTenpo={1} CdYoyaku={2} CdVcl={3} CdRtt={4}
+                                                dtWashComp={5} DdSgyoEd={6} TmSgyoEd={7} DdHyotei={8} TmHkyoi={9} CdJisekiSt={10}",
+                                                info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
+                                                dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi, info.CdJisekiSt));
 
                     // 更新された洗車予約リストに追加する
                     m_UpdateRttList.Add(info.CdRtt.ToString());

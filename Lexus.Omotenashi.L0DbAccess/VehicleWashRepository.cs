@@ -1060,7 +1060,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             var sb = new StringBuilder();
             sb.AppendLine(" -- 作業実績を紐付け、洗車実績を初期化(AC9L30914) ");
             sb.AppendLine(" UPDATE TVWL313T                         ");
-            sb.AppendLine("    SET DT_WASHST    = NULL              ");
+            sb.AppendLine("    SET CD_RTT       = NULL              ");
+            sb.AppendLine("      , DT_WASHST    = NULL              ");
             sb.AppendLine("      , DT_WASHED    = NULL              ");
             sb.AppendLine("      , CD_WASHSTAT  = :WASH_WAIT        ");
             sb.AppendLine("      , CD_WASHSYAIN = NULL              ");
