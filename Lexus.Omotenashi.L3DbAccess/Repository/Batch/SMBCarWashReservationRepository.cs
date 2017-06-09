@@ -208,7 +208,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        public List<MC9L30901DTO> SelectChangeJisekiSt(string kaisyaCd, string tenpoCd)
+        public List<MC9L30901DTOJiseki> SelectChangeJisekiSt(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -221,6 +221,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T315.DD_WASHPLAN,
                         T315.NO_WASH,
                         T101.CD_JISEKIST,
+                        T315.DD_SGYOED W_DD_SGYOED,
+                        T101.DD_SGYOED Y_DD_SGYOED,
+                        T315.TM_SGYOED W_TM_SGYOED,
+                        T101.TM_SGYOED Y_TM_SGYOED,
+                        T315.DD_HKYOTEI W_DD_HKYOTEI,
+                        T101.DD_HKYOTEI Y_DD_HKYOTEI,
+                        T315.TM_HKYOTEI W_TM_HKYOTEI,
+                        T101.TM_HKYOTEI Y_TM_HKYOTEI,
                         NVL(M026_1.FL_VEWASH,'0') FL_VEWASH,
                         T101.CD_JISEKIST_PREV,
                         NVL(M026_2.FL_VEWASH,'0') FL_VEWASH_PREV
@@ -241,8 +249,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_DELETE      = :NO_DELETE
                         AND T315.KB_DELETE      = :NO_DELETE
-                        AND (T315.DD_SGYOED     = T101.DD_SGYOED  AND T315.TM_SGYOED  = T101.TM_SGYOED ) 
-                        AND (T315.DD_HKYOTEI    = T101.DD_HKYOTEI AND T315.TM_HKYOTEI = T101.TM_HKYOTEI)
                         AND T101.CD_JISEKIST    <> T315.CD_JISEKIST
                         AND T101.KB_LYOYAKU     IS NULL
                         AND T101.DD_HKYOTEI     >= :TODAY
@@ -273,7 +279,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                List<MC9L30901DTO> carWashResevList = new List<MC9L30901DTO>();
+                List<MC9L30901DTOJiseki> carWashResevList = new List<MC9L30901DTOJiseki>();
                 CommonUtil.SetDTOListValueFromDataTable(carWashResevList, dt);
 
                 return carWashResevList;

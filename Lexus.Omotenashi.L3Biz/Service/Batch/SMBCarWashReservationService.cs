@@ -51,83 +51,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private readonly string FUNC_ID = "MC9L30901";
 
+        private string m_CdKaisya;
+        private string m_CdTenpo;
 
         /// <summary>
         /// 更新有り来店通知IDリスト
         /// </summary>
         private List<string> m_UpdateRttList;
-
-#if false
-        /// <summary>
-        /// 項目コード：会社コード
-        /// </summary>
-        private const string KAISYA_CD_CODE = "001";
-
-        /// <summary>
-        /// 項目コード：店舗コード
-        /// </summary>
-        private const string TENPO_CD_CODE = "002";
-
-        /// <summary>
-        /// 項目コード：洗車計画日
-        /// </summary>
-        private const string WASHPLAN_DD_CODE = "003";
-
-        /// <summary>
-        /// 項目コード：洗車No
-        /// </summary>
-        private const string WASH_NO_CODE = "004";
-
-        /// <summary>
-        /// 項目コード：予約ID
-        /// </summary>
-        private const string YOYAKU_CD_CODE = "005";
-
-        /// <summary>
-        /// 項目コード：来店通知ID
-        /// </summary>
-        private const string RTT_CD_CODE = "006";
-
-        /// <summary>
-        /// 項目サイズ：会社コード
-        /// </summary>
-        private const int KAISYA_CD_SIZE = 2;
-
-        /// <summary>
-        /// 項目サイズ：店舗コード
-        /// </summary>
-        private const int TENPO_CD_SIZE = 3;
-
-        /// <summary>
-        /// 項目サイズ：洗車計画日
-        /// </summary>
-        private const int WASHPLAN_DD_SIZE = 8;
-
-        /// <summary>
-        /// 項目サイズ：洗車No
-        /// </summary>
-        private const int WASH_NO_SIZE = 4;
-
-        /// <summary>
-        /// 項目サイズ：予約ID
-        /// </summary>
-        private const int YOYAKU_CD_SIZE = 10;
-
-        /// <summary>
-        /// 項目サイズ：来店通知ID
-        /// </summary>
-        private const int RTT_CD_SIZE = 10;
-
-        /// <summary>
-        /// デフォルトの年月日
-        /// </summary>
-        private const string DEFAULT_DD = "20000101";
-
-        /// <summary>
-        /// デフォルトの数値
-        /// </summary>
-        private const string DEFAULT_NO = "0";
-#endif
         #endregion
 
         #region メソッド
@@ -155,10 +85,30 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         public void SMBCarWashReserv(string kaisyaCd, string tenpoCd) 
         {
+            m_CdKaisya = kaisyaCd;
+            m_CdTenpo = tenpoCd;
+
+            // 洗車予約をキャンセルする
+            CancelCarWashReserv();
+
+            // 洗車予約の実績ステータスを更新する
+            UpdateCdJisekiStatus();
+
+            // 洗車予約を作成する
+            MakeCarWashReserv();
+
+            return ;
+        }
+
+        /// <summary>
+        /// 洗車予約キャンセル処理
+        /// </summary>
+        private void CancelCarWashReserv() 
+        {
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             // 来店予定TBLと洗車リストTBLを比較し、予約取消されたデータを削除する
-            List<MC9L30901DTO> delCarWashReserv = DbContext.SMBCarWashReservation.SelectRemoveReserv(kaisyaCd, tenpoCd);
+            List<MC9L30901DTO> delCarWashReserv = DbContext.SMBCarWashReservation.SelectRemoveReserv(m_CdKaisya, m_CdTenpo);
             if (delCarWashReserv != null)
             {
                 // 更新件数分洗車予約作成処理を行う
@@ -166,17 +116,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 {
                     // 洗車予約のキャンセルを行う
                     context.VehicleWash.SetReservWashCancelSMB(info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku);
-                    Log.Info(string.Format("** SetReservWashCancelSMB ** CdKaisya={0} CdTenpo={1} CdVcl={2} CdYoyaku={3}", 
+                    Log.Info(string.Format("** SetReservWashCancelSMB ** CdKaisya={0} CdTenpo={1} CdVcl={2} CdYoyaku={3}",
                                             info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku));
                 }
             }
+        }
+
+        /// <summary>
+        /// 実績ステータス更新処理
+        /// </summary>
+        private void UpdateCdJisekiStatus()
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             // 来店予定TBLと洗車リストTBLを比較し、実績ステータスが変更されたデータを取得する
-            List<MC9L30901DTO> changeJisekiSt = DbContext.SMBCarWashReservation.SelectChangeJisekiSt(kaisyaCd, tenpoCd);
+            List<MC9L30901DTOJiseki> changeJisekiSt = DbContext.SMBCarWashReservation.SelectChangeJisekiSt(m_CdKaisya, m_CdTenpo);
             if (changeJisekiSt != null)
             {
                 // 更新件数分洗車予約作成処理を行う
-                foreach (MC9L30901DTO info in changeJisekiSt)
+                foreach (MC9L30901DTOJiseki info in changeJisekiSt)
                 {
                     // 実績でサブエリアから上位テーブルに移動した車両は洗車実績を初期化する
                     if (info.FlVeWashPrev == FL_VEWASH.OFF && info.FlVeWash == FL_VEWASH.ON)
@@ -184,18 +142,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         context.VehicleWash.ClearWorkActualWash(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash);
                         Log.Info(string.Format("** ClearWorkActualWash ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3}",
                                                 info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash));
-
                     }
 
-                    // 実績ステータスを更新する
-                    DbContext.SMBCarWashReservation.UpdateJisekiSt(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt);
-                    Log.Info(string.Format("** UpdateJisekiSt ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3} CdJisekiSt={4}",
-                                            info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt));
+                    if ((info.DdSgyoEdWash == info.DdSgyoEdYoyaku && info.TmSgyoEdWash == info.TmSgyoEdYoyaku) &&
+                        (info.DdHyoteiWash == info.DdHyoteiYoyaku && info.TmHyoteiWash == info.TmHyoteiYoyaku))
+                    {
+                        // 実績ステータスを更新する
+                        DbContext.SMBCarWashReservation.UpdateJisekiSt(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt);
+                        Log.Info(string.Format("** UpdateJisekiSt ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3} CdJisekiSt={4}",
+                                                info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt));
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// 洗車予約作成処理
+        /// </summary>
+        private void MakeCarWashReserv() 
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
-            List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
+            List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(m_CdKaisya, m_CdTenpo);
             if (carWashReserv != null)
             {
                 DateTime dtWashComp = new DateTime();
@@ -219,8 +188,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     m_UpdateRttList.Add(info.CdRtt.ToString());
                 }
             }
-            
-            return ;
         }
 
         /// <summary>
