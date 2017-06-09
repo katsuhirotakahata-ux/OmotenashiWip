@@ -325,6 +325,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SC戻り時間日付期間
             /// </summary>
             public const string SC_STAFF_RETURN_DATE = "0022";
+
+            /// <summary>
+            /// 洗車業務開始時刻
+            /// </summary>
+            public const string WASH_START_TIME = "0025";
         }
 
 
