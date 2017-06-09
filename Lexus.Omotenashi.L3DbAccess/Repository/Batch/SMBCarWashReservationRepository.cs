@@ -249,6 +249,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_DELETE      = :NO_DELETE
                         AND T315.KB_DELETE      = :NO_DELETE
+                        AND T315.CD_JISEKIST    IS NOT NULL
                         AND T101.CD_JISEKIST    <> T315.CD_JISEKIST
                         AND T101.KB_LYOYAKU     IS NULL
                         AND T101.DD_HKYOTEI     >= :TODAY
