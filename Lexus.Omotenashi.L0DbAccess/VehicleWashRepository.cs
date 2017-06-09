@@ -1696,7 +1696,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND ( L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT -- 01:待ち");
             sb.AppendLine("       OR ( L315V.CD_WASHSTAT = :CD_WASHSTAT_WORK");
             sb.AppendLine("            AND L315V.CD_WASHSYAIN = :CD_WASHSYAIN ) ) -- 10:作業中");
-            sb.AppendLine("  AND L315V.P_CD_RTT IS NOT NULL");
             sb.AppendLine("  AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店");
             sb.AppendLine("UNION");
             sb.AppendLine("-- 予約IDから辿ることができる洗車情報");
@@ -1804,7 +1803,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("      L315V.CD_KAISYA       = :CD_KAISYA");
             sb.AppendLine("  AND L315V.CD_TENPO        = :CD_TENPO");
-            sb.AppendLine("  AND L315V.P_CD_RTT          IS NULL");
             sb.AppendLine("  AND L315V.KB_LINK         = :KB_LINK");
             sb.AppendLine("  AND (   L315V.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK)");
             sb.AppendLine("       OR L315V.CD_WASHSTAT IS NULL)");
