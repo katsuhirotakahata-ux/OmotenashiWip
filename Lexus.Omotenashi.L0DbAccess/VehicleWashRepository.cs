@@ -2122,15 +2122,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" ");
 
 
-            switch (kbTanmatsu)
-            {
-                case "0":
-                    sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                ");
-                    break;
-                //case "1":
-                //    sb.AppendLine(" ORDER BY ODR_STATUS, L313T.DT_WIPEST, L315T.DT_WORKCOMP ASC   ");
-                //    break;
-            }
+            //switch (kbTanmatsu)
+            //{
+            //    case "0":
+            //        sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                ");
+            //        break;
+            //    //case "1":
+            //    //    sb.AppendLine(" ORDER BY ODR_STATUS, L313T.DT_WIPEST, L315T.DT_WORKCOMP ASC   ");
+            //    //    break;
+            //}
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -2204,8 +2204,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.mjSensya = dt.Rows[i]["MJ_SENSYA"].ToString();  // 来店目的
                     wCstmr.mjMatigaisyutsu = dt.Rows[i]["MJ_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
-                    wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString();
-                    wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString();
+                    wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString(); // 引き渡し日
+                    wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString(); // 引き渡し時間
 
                     wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
                     wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
