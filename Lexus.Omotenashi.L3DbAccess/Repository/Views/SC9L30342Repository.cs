@@ -120,8 +120,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sb.AppendLine("    AND L310T.CD_TENPO  = :CD_TENPO       ");
             sb.AppendLine("    AND L310T.KB_RCHIP  = :KB_RCHIP       ");
             sb.AppendLine("    AND L310T.KB_DELETE = :KB_DELETE      ");
-            sb.AppendLine("    AND (L310T.DT_SAKUSEI >= :TODAY ");
-            sb.AppendLine("         OR ( L310T.DD_TAITEN IS NULL AND L301M.KB_TAREA = :KB_TAREA_OUT))           ");
+            sb.AppendLine("    AND (L310T.DT_SAKUSEI >= :DT_SAKUSEI_DAY ");
+            sb.AppendLine("         OR ( L310T.DD_TAITEN IS NULL AND L301M.KB_TAREA = :KB_TAREA_OUT)           ");
+            sb.AppendLine("         OR ( L310T.DD_TAITEN IS NOT NULL AND L310T.DD_TAITEN >= :DT_SAKUSEI_DAY))           ");
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -146,7 +147,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":KB_TAREA_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
                 cmd.Add(":KB_VTAB_TAITEN", L3Constant.DB.KB_VTAB.TAITEN_DISP);
-                cmd.Add(":TODAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
+                cmd.Add(":DT_SAKUSEI_DAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
 
                 List<SC9L30342_DTO> list = new List<SC9L30342_DTO>();
                 DataTable dt = new DataTable();

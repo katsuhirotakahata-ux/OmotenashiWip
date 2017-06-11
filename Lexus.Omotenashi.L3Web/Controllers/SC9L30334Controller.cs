@@ -134,6 +134,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 退店客リストデータ検索取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetAssignClosedCustomerData(string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
+
+            var ret = new SC9L30334Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo);
+                return PartialView("_CustomerList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+
+        /// <summary>
         /// 退店キャンセル
         /// </summary>
         /// <param name="id"></param>

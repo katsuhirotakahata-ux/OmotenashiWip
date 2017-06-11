@@ -1,5 +1,16 @@
 ﻿"use strict";
 
+var L30336Const = {
+
+    QUERY_STRINGS: {
+        searchType: "searchType",
+        searchValue: "searchValue",
+        rttId: "rttId",
+        chipNo: "chipNo"
+    }
+
+}
+
 var L30336Model = {
     ActionPath: {
         GetTab: '',
@@ -13,7 +24,12 @@ var L30336Model = {
     SearchCallBack: null,          // 検索コールバック
     SearchClearCallBack: null,     // 検索キャンセルコールバック 
 
-    SearchCustomerInfo: {},
+    SearchCustomerInfo: {
+        rttId   : "",
+        chipNo  : "",
+        floorCd : "",
+        url     : ""
+    },
 }
 
 var L30336 = {
@@ -188,6 +204,11 @@ $(function () {
     $("#L30336_btnSearch").on("click", function () {
         L30336.search();
     }),
+
+    /* 検索条件テキストボックスでエンター押下 */
+    $("#L30336_SearchText").on("keydown", function (e) {
+        if (e.which == 13 || e.which == 123) $("#L30336_btnSearch").click();
+    });
 
     $('.L30336-memo').draggable({
         cursor: 'move',

@@ -164,6 +164,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// 実績ステータス：作業中
         /// </summary>
         const int STATUS_WORKING = 7;
+
+        /// <summary>
+        /// CustomerInfoBoard、洗車ボードに通知するID
+        /// </summary>
+        const string TUTI_ID = "3300";
         #endregion
 
         /// <summary>
@@ -321,6 +326,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     Console.WriteLine("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i);
                     Log.Info(string.Format("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i));
                 }
+            }
+
+            // 処理対象の予約データが存在する場合
+            if (Getlist.Any())
+            {
+                // 通知
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(strProgramId);
+                l0ServiceContext.GeneralPurposeNotification.Notify(strKaisya, strTenpo, TUTI_ID);
             }
         }
 
@@ -752,8 +765,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             //お客様属性登録
             l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
 
+            //おもてなしに取り込み済みのSMB予約を取得
+            ReservationDTO omotenashiYoyaku = this.DbContext.GetReservationBatch.GetYoyaku(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
+
             //その他ご用命登録
-            update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
+            update.CdYoyaku = omotenashiYoyaku == null ? null : omotenashiYoyaku.CdYoyaku;
             if (!string.IsNullOrEmpty(update.CdYoyaku))
             {
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
@@ -761,7 +777,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             // サービス飛び込みとの紐付け
-            if (update.DtYoyaku == DateTime.Now.ToString("yyyyMMdd"))
+            // (既に紐づけ済みの場合は更新しない)
+            if (omotenashiYoyaku != null &&
+                string.IsNullOrWhiteSpace(omotenashiYoyaku.CdRtt) &&
+                update.DtYoyaku == DateTime.Now.ToString("yyyyMMdd"))
             {
                 update.CdRtt = this.DbContext.GetReservationBatch.GetWalkInServiceId(update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl);
                 if (!string.IsNullOrEmpty(update.CdRtt))

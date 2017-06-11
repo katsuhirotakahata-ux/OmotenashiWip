@@ -140,5 +140,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="yoteiTm">予約時刻</param>
         /// <returns>True/False</returns>
         bool CheckAlive(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm);
+
+        /// <summary>
+        /// 予約を物理削除する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        void DeleteReservation(decimal cdYoyaku);
     }
 }
