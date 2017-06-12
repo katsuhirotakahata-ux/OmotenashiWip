@@ -279,6 +279,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string zokusei = string.Empty;          //客属性
                 string wTantoTen = string.Empty;         //ウォッチ用担当者/社
                 string staffTen = string.Empty;         //担当店舗コード
+                string okonomi = string.Empty;          //お好み
 
                 //登録した来店通知情報を取得する
                 var registData = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(info.Notification.CdRtt);
@@ -300,6 +301,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     zokusei = registRow["KB_KYAKUZOKUSEI"].ToString();              //客属性
                     wTantoTen = registRow["MJ_WTANTO"].ToString();                  //ウォッチ用担当者/社
                     staffTen = registRow["CD_STAFFTEN"].ToString();                 //担当店舗コード
+                }
+
+                // お好み取得
+                if (notifyEntity.CdCstmr != 0)
+                {
+                    okonomi = this.DbContext.SC9L00243Repository.GetMjRtMemo(notifyEntity.CdCstmr);
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
@@ -488,6 +495,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["MOUSIOKURI"] = mousi;
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
+                        //お好み
+                        Parameter["OKONOMI"] = okonomi;
 
                         if (loanerReservation == null)
                         {
