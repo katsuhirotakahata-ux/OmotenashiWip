@@ -343,6 +343,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 外出時間に応じた洗車時間を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="back"></param>
+        /// <param name="tt"></param>
+        /// <returns></returns>
+        private DateTime GetWashReservTime(string cdKaisya, string cdTenpo, DateTime back)
+        {
+            List<TimeTable> tt = CreateTimeSchedule(cdKaisya, cdTenpo, back.ToWashPlan());
+
+            //設定値マスタから「外出時のN分前着工時間」を取得する
+            SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_OUT);
+
+            //取得設定値チェック
+            int beforeTime;
+            if (setting == null)
+            {
+                throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster)");
+            }
+            if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue) || !int.TryParse(setting.SettingValue, out beforeTime))
+            {
+                throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster setting.SettingValue)");
+            }
+
+            var washCompTime = back.AddMinutes(-1 * beforeTime);
+            washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
+
+            return washCompTime;
+        }
+
+        /// <summary>
         /// 洗車計画開始時刻取得
         /// </summary>
         /// <param name="cdKaisya"></param>
@@ -395,25 +427,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車リストを取得する
             List<WashInfoDTO> carWashList = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
 
-            // 指定時間のN分前に開始する予約を試る
-            List<TimeTable> tt = CreateTimeSchedule(cdKaisya, cdTenpo, washCompTimeStr);
-
-            //設定値マスタから「外出時のN分前着工時間」を取得する
-            SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_OUT);
-
-            //取得設定値チェック
-            int beforeTime;
-            if (setting == null)
-            {
-                throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster)");
-            }
-            if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue) || !int.TryParse(setting.SettingValue, out beforeTime))
-            {
-                throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster setting.SettingValue)");
-            }
-
-            var washCompTime = washCompTimeOrg.AddMinutes(-1 * beforeTime);
-            washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
+            // 戻り時間に応じた洗車完了時間を取得
+            var washCompTime = GetWashReservTime(cdKaisya, cdTenpo, washCompTimeOrg);
 
             // 洗車計画作成時刻取得
             DateTime begin = GetWashWorkStartTime(cdKaisya, cdTenpo, washCompTimeOrg);
