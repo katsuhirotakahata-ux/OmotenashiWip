@@ -375,9 +375,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車リストを取得する
             List<WashInfoDTO> carWashList = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
 
-            // 指定時間の1時間前に開始する予約を試る
+            // 指定時間のN分前に開始する予約を試る
             List<TimeTable> tt = CreateTimeSchedule(cdKaisya, cdTenpo, washCompTimeStr);
-            var washCompTime = washCompTimeOrg.AddHours(-1);
+
+            //設定値マスタから「外出時のN分前着工時間」を取得する
+            SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_OUT);
+
+            //取得設定値チェック
+            int beforeTime;
+            if (setting == null)
+            {
+                throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster)");
+            }
+            if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue) || !int.TryParse(setting.SettingValue, out beforeTime))
+            {
+                throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster setting.SettingValue)");
+            }
+
+            var washCompTime = washCompTimeOrg.AddHours(-1 * beforeTime);
             washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
 
             DateTime begin = DateTime.Now;

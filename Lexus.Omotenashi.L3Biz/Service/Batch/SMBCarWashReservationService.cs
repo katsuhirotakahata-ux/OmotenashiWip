@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3Biz.Interface.Api;
@@ -74,8 +75,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             else 
             {   // 預り作業の場合
-                // 作業完了予定日時を洗車完了予定日時に設定する
-                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-45);
+                //設定値マスタから「外出時のN分前着工時間」を取得する
+                var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                SettingMasterModel setting = context.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
+
+                //取得設定値チェック
+                int beforeTime;
+                if (setting == null)
+                {
+                    throw new InvalidOperationException("InvalidOperation Err (MC9L30901  SettingMaster)");
+                }
+                if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue) || !int.TryParse(setting.SettingValue, out beforeTime))
+                {
+                    throw new InvalidOperationException("InvalidOperation Err (MC9L30901  SettingMaster setting.SettingValue)");
+                }
+
+                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-1 * beforeTime);
+
             }
             
             return washCompDt;        
