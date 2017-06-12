@@ -179,6 +179,7 @@
     <Compile Include="Models\SC9L00248Model.cs" />
     <Compile Include="Models\ReservationInfoModel.cs" />
     <Compile Include="Models\VisitorDbTableModel.cs" />
+    <Compile Include="Models\VehicleWashMasterModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
@@ -203,6 +204,7 @@
     <Compile Include="Service\Interface\IVisitPurposeInfoService.cs" />
     <Compile Include="Service\Interface\IMemoService.cs" />
     <Compile Include="Service\Interface\IVisitorDbTableService.cs" />
+    <Compile Include="Service\Interface\IVehicleWashMasterService.cs" />
     <Compile Include="Service\KeyTagLabelService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
@@ -286,6 +288,7 @@
     <Compile Include="Service\VisitPurposeInfoService.cs" />
     <Compile Include="Service\MemoService.cs" />
     <Compile Include="Service\VisitorDbTableService.cs" />
+    <Compile Include="Service\VehicleWashMasterService.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />

@@ -62,6 +62,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IFacilityReservationService _FacilityReservationService;
         private IKeyTagLabelService _KeyTagLabelService;
         private IVehicleConditionService _VehicleConditionService;
+        private IVehicleWashMasterService _VehicleWashMaster;
+
         #endregion
 
         public L0ServiceContext(string programId)
@@ -448,6 +450,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IVehicleConditionService VehicleConditionService
         {
             get { return _VehicleConditionService ?? (_VehicleConditionService = new VehicleConditionService(this)); }
+        }
+
+        /// <summary>
+        /// 洗車マスタメンテ
+        /// </summary>
+        public IVehicleWashMasterService VehicleWashMaster
+        {
+            get { return _VehicleWashMaster ?? (_VehicleWashMaster = new VehicleWashMasterService((L0ServiceContext)this)); }
         }
         #endregion
     }
