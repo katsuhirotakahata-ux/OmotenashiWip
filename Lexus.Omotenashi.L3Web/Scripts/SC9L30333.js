@@ -329,7 +329,8 @@ var L30333Const
                 distance: L30333Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 zIndex: 20,
                 start: function (event, ui) {
-                    ui.helper.width(135)
+                    if (ui.helper.hasClass('L30337-tag-small'))
+                        ui.helper.width(135)
 
                     // 付箋ドラッグ開始時処理
                     L30336.toDustBox()

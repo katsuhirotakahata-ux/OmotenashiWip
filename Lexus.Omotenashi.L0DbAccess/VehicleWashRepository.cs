@@ -1471,20 +1471,36 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<WashInfoDTO> SelectCarWashList(string cdKaisya, string cdTenpo, string ddWashPlan)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("  SELECT L315V.DD_WASHPLAN,               ");
-            sb.AppendLine("         L315V.NO_WASH,                   ");
-            sb.AppendLine("         L315V.P_CD_VCL    AS CD_VCL,     ");
-            sb.AppendLine("         L315V.P_CD_YOYAKU AS CD_YOYAKU,  ");
-            sb.AppendLine("         L315V.P_CD_RTT    AS CD_RTT,     ");
-            sb.AppendLine("         L315V.KB_RESERV,                 ");
-            sb.AppendLine("         L315V.KB_LINK,                   ");
-            sb.AppendLine("         L315V.DT_WORKCOMP                ");
-            sb.AppendLine("    FROM TVWL315V L315V                   ");
-            sb.AppendLine("   WHERE L315V.CD_KAISYA    = :CD_KAISYA  ");
-            sb.AppendLine("     AND L315V.CD_TENPO     = :CD_TENPO   ");
+            sb.AppendLine("  SELECT L315T.DD_WASHPLAN                       ");
+            sb.AppendLine("       , L315T.NO_WASH                           ");
+            sb.AppendLine("       , L315T.CD_VCL                            ");
+            sb.AppendLine("       , L315T.CD_YOYAKU                         ");
+            sb.AppendLine("       , L315T.CD_RTT                            ");
+            sb.AppendLine("       , L315T.KB_RESERV                         ");
+            sb.AppendLine("       , L315T.KB_LINK                           ");
+            sb.AppendLine("       , L315T.DT_WORKCOMP                       ");
+            sb.AppendLine("    FROM TVWL315T L315T                          ");
+            sb.AppendLine("LEFT JOIN TVWL313T L313T                         ");
+            sb.AppendLine("       ON L315T.NO_WASH     = L313T.NO_WASH      ");
+            sb.AppendLine("      AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN  ");
+            sb.AppendLine("      AND L315T.CD_KAISYA   = L313T.CD_KAISYA    ");
+            sb.AppendLine("      AND L315T.CD_TENPO    = L313T.CD_TENPO     ");
+            sb.AppendLine("LEFT JOIN TVWL101T L101T      -- 来店予定リスト  ");
+            sb.AppendLine("       ON L101T.CD_YOYAKU   = L315T.CD_YOYAKU    ");
+            sb.AppendLine("      AND L101T.KB_DELETE   = '0'                ");
+            sb.AppendLine("LEFT JOIN TVWL026M L026M                         ");
+            sb.AppendLine("       ON L101T.CD_KAISYA   = L026M.CD_KAISYA    ");
+            sb.AppendLine("      AND L101T.CD_TENPO    = L026M.CD_TENPO     ");
+            sb.AppendLine("      AND L101T.CD_JISEKIST = L026M.CD_JISEKIST  ");
+            sb.AppendLine("   WHERE L315T.CD_KAISYA    = :CD_KAISYA         ");
+            sb.AppendLine("     AND L315T.CD_TENPO     = :CD_TENPO          ");
+            sb.AppendLine("     AND L315T.DD_WASHPLAN  = :DD_WASHPLAN       ");
+            sb.AppendLine("     AND L315T.KB_DELETE    = '0'                ");
             //sb.AppendLine("     AND L315V.DT_SETEXPR IS NULL         ");
-            sb.AppendLine("     AND (L315V.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) ");
-            sb.AppendLine("          OR L315V.CD_WIPESTAT IS NULL) ");
+            sb.AppendLine("     AND (L313T.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) ");
+            sb.AppendLine("          OR L313T.CD_WIPESTAT IS NULL)               ");
+            sb.AppendLine("-- SMBのサブエリア以外か無料洗車                      ");
+            sb.AppendLine("     AND ((L315T.KB_LINK = '01' AND (L026M.FL_VEWASH = '0' OR L026M.FL_VEWASH IS NULL)) OR L315T.KB_LINK = '02')");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1492,6 +1508,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":DD_WASHPLAN", ddWashPlan);
                 cmd.Add(":WIPE_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
                 cmd.Add(":WIPE_IN", L3Constant.DB.CD_WIPESTAT.WORKING);
 
@@ -2873,7 +2890,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="washPlan"></param>
         /// <param name="cdVcl"></param>
         /// <returns></returns>
-        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, string ddWashplan, decimal? cdYoyaku, decimal? rttId)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2881,11 +2898,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var sb = new StringBuilder();
 
                 sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
-                sb.AppendLine(" SELECT NO_WASH                  ");
-                sb.AppendLine("   FROM TVWL315T                 ");
-                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
-                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
-                sb.AppendLine("    AND CD_VCL      = :CD_VCL    ");
+                sb.AppendLine(" SELECT NO_WASH                    ");
+                sb.AppendLine("   FROM TVWL315T                   ");
+                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA   ");
+                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO    ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL      ");
+                sb.AppendLine("    AND DD_WASHPLAN = :DD_WASHPLAN ");
                 if (cdYoyaku.HasValue)
                     sb.AppendLine("    AND CD_YOYAKU   = :CD_YOYAKU ");
                 if (rttId.HasValue)
@@ -2895,6 +2913,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_VCL", cdVcl);
+                cmd.Add(":DD_WASHPLAN", ddWashplan);
                 if (cdYoyaku.HasValue)
                     cmd.Add(":CD_YOYAKU", cdYoyaku);
                 if (rttId.HasValue)
