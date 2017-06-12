@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {   // 預り作業の場合
                 //設定値マスタから「外出時のN分前着工時間」を取得する
                 var context = new L0ServiceContext(FUNC_ID, ServiceContext);
-                SettingMasterModel setting = context.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
+                SettingMasterModel setting = context.SettingMaster.GetSettingMaster(m_CdKaisya, m_CdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
 
                 //取得設定値チェック
                 int beforeTime;
