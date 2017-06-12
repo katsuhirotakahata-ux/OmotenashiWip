@@ -343,15 +343,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// サービス洗車予約枠確認(外出用)
+        /// 洗車計画開始時刻取得
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="div"></param>
-        /// <param name="cdVcl"></param>
-        /// <param name="cdYoyaku"></param>
-        /// <param name="rttId"></param>
-        /// <param name="washCompTime"></param>
+        /// <param name="back"></param>
+        /// <returns></returns>
+        private DateTime GetWashWorkStartTime(string cdKaisya, string cdTenpo, DateTime back)
+        {
+            DateTime begin = DateTime.Now;
+            if (DateTime.Now.Date < back.Date)
+            {
+                // 日付が違う場合は業務開始時刻まで遡る
+                var model = ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.WASH_START_TIME);
+                begin = DateTime.ParseExact(back.Date.ToString("yyyyMMdd") + model.SettingValue, "yyyyMMddHHmm", null);
+            }
+            return begin;
+        }
+
+        /// <summary>
+        /// サービス洗車予約枠確認(外出用)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="div">動作区分</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="washCompTimeOrg">戻り指定時間</param>
         /// <returns></returns>
         public WashWaitInfo SetReservWashKeep(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime washCompTimeOrg)
         {
@@ -369,7 +388,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string washCompTimeStr = washCompTimeOrg.ToWashPlan();
 
             // 取得済み洗車枠を取得
-            int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, washCompTimeStr, cdYoyaku, rttId);
+            int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
             if (!washNo.HasValue)
                 return ERROR;
             // 洗車リストを取得する
@@ -392,16 +411,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new InvalidOperationException("InvalidOperation Err (AC9L30914  SettingMaster setting.SettingValue)");
             }
 
-            var washCompTime = washCompTimeOrg.AddHours(-1 * beforeTime);
+            var washCompTime = washCompTimeOrg.AddMinutes(-1 * beforeTime);
             washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
 
-            DateTime begin = DateTime.Now;
-            if (DateTime.Now.Date < washCompTime.Date)
-            {
-                // 日付が違う場合は業務開始時刻まで遡る
-                var model = ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.WASH_START_TIME);
-                begin = DateTime.ParseExact(washCompTime.Date.ToString("yyyyMMdd") + model.SettingValue, "yyyyMMddHHmm", null);
-            }
+            // 洗車計画作成時刻取得
+            DateTime begin = GetWashWorkStartTime(cdKaisya, cdTenpo, washCompTimeOrg);
 
             WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, begin, WashListType.WashReservKeep, carWashList);
 
@@ -432,7 +446,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TimeSchedule t = schedules.Where(s => begin <= s.StartTime && s.EndTime < washCompTimeOrg)
                 .FirstOrDefault(s => s.StartTime.TimeOfDay <= start.TimeOfDay && start.TimeOfDay < s.EndTime.TimeOfDay);
             // 該当枠が空いていない場合
-            if (t == null || t.Data.Count != 0)
+            if (t == null || t.Data.Count > 0)
             {
                 // 過去リスト
                 var past = schedules.Where(r => begin <= r.StartTime && r.EndTime <= start);
@@ -446,9 +460,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 結果を登録し返却
-            if (DateTime.Now > washCompTime || t == null || t.Data.Count > 0)
+            if (begin > washCompTime || t == null || t.Data.Count > 0)
             {
-                // 対象時間が現在時間よりも前になる場合は取得不可能
+                // 対象時間が現在時間(翌日以降の場合は業務開始時刻)よりも前になる場合は取得不可能
                 // 枠が空いていなかった場合は元々確保していた枠の情報を返す
                 if (washNo.HasValue)
                 {
@@ -471,6 +485,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else if (t.Data.Count == 0)
             {
                 vehicleWashReservInfoData.WashCompleteTime = t.EndTime;
+                // 元の予約をキャンセルする
+                if (washNo.HasValue)
+                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
+                // 新たに枠を取得し返却
+                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, ReservDiv.RESERV_RAITEN, vehicleWashReservInfoData);
+            }
+            else if (DateTime.Now.Date < begin.Date)
+            {
+                // 翌日以降で空きがない場合は業務開始時刻に予約
+                vehicleWashReservInfoData.WashCompleteTime = begin.AddMinutes(washWaitList.TimeTable[begin.Hour].Param.SpecTime);
                 // 元の予約をキャンセルする
                 if (washNo.HasValue)
                     SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);

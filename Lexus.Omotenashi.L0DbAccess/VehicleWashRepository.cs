@@ -2887,10 +2887,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="washPlan"></param>
         /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
         /// <returns></returns>
-        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, string ddWashplan, decimal? cdYoyaku, decimal? rttId)
+        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2903,7 +2904,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA   ");
                 sb.AppendLine("    AND CD_TENPO    = :CD_TENPO    ");
                 sb.AppendLine("    AND CD_VCL      = :CD_VCL      ");
-                sb.AppendLine("    AND DD_WASHPLAN = :DD_WASHPLAN ");
                 if (cdYoyaku.HasValue)
                     sb.AppendLine("    AND CD_YOYAKU   = :CD_YOYAKU ");
                 if (rttId.HasValue)
@@ -2913,7 +2913,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_VCL", cdVcl);
-                cmd.Add(":DD_WASHPLAN", ddWashplan);
                 if (cdYoyaku.HasValue)
                     cmd.Add(":CD_YOYAKU", cdYoyaku);
                 if (rttId.HasValue)
