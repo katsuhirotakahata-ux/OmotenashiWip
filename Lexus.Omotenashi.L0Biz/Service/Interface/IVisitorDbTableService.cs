@@ -109,4 +109,48 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
     }
     #endregion
 
+    #region マスタ
+
+    #region 洗車作業人数マスタ(TVWL320M)
+    public interface ITVWL320MService
+    {
+        /// <summary>
+        /// 人数単位のデータを取得する
+        /// </summary>
+        TVWL320MModel GetTable(string cdKaisya, string cdTenpo, int noPeople);
+
+        /// <summary>
+        /// 洗車作業人数マスタに登録
+        /// </summary>
+        int InsertTable(TVWL320MModel model);
+
+        /// <summary>
+        /// 洗車作業人数マスタから削除
+        /// </summary>
+        int DeleteTable(string cdKaisya, string cdTenpo, decimal noPeople);
+    }
+    #endregion
+
+    #region 洗車作業時間マスタ(TVWL321M)
+    public interface ITVWL321MService
+    {
+        /// <summary>
+        /// 洗車枠計画単位で取得
+        /// </summary>
+        TVWL321MModel GetTable(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting);
+
+        /// <summary>
+        /// 洗車作業時間マスタに登録
+        /// </summary>
+        /// <returns></returns>
+        int InsertTable(TVWL321MModel model);
+
+        /// <summary>
+        /// 洗車作業時間マスタから削除
+        /// </summary>
+        int DeleteTable(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting);
+    }
+    #endregion
+
+    #endregion
 }
