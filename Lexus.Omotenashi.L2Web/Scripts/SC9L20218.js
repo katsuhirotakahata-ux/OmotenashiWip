@@ -33,7 +33,7 @@ SC9L20218.noSeiriNo = '';
 /***
  * 検索用のフラグ 1：名前, 2：車番
  */
-SC9L20218.searchFlag = 1;
+SC9L20218.searchFlag = 2;
 
 /**
  * 選択されている行
@@ -445,8 +445,16 @@ $(function() {
   /**
    * 検索
    */
-  $('#resultSearchEnter').on('click', function() {
+  $('#resultSearchEnter').on('click', function () {
+    if ($('#divLoadingIcon').is(':visible')) {
+      return;
+    }
     SC9L20218.search();
+  });
+
+  /* 検索条件テキストボックスでエンター押下 */
+  $("#resultSearchText").on("keydown", function (e) {
+      if (e.which == 13 || e.which == 123) $("#resultSearchEnter").click();
   });
 
   /**
