@@ -113,18 +113,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 m_DtLastUpdate = (DateTime)renkeiDTO.DtLastUpdate;
             }
 
-            // SMBの最新更新日時を取得する
-            MC9L30501SMBRenkeiDTO renkeiSMBDTO = DbContext.VehicleWorkStatus.GetLastestUpdateSMB(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
-            if (renkeiSMBDTO != null && renkeiSMBDTO.DtLastUpdateSMB != null)
-            {
-                // 最新更新日時を設定する
-                m_DtLastUpdateSMB = (DateTime)renkeiSMBDTO.DtLastUpdateSMB;
-            }
-
             // ログを出力する
-            Log.Trace(string.Format("GetLastUpdateDate End. m_DtLastUpdateSMB{0}, m_DtLastUpdateSMB{1}"
-                                      , m_DtLastUpdate, m_DtLastUpdateSMB));
-
+            Log.Trace(string.Format("GetLastUpdateDate End. m_DtLastUpdateSMB{0}", m_DtLastUpdate));
         }
         
         /// <summary>
@@ -149,12 +139,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     m_UpdateCdRttList.Add(info.CdRtt);
 
                     // 更新対象を出力する
-                    Log.Trace(string.Format("UpdateChangedWorkEnd End. info.CdRtt:{0}", info.CdRtt.ToString()));
+                    Log.Trace(string.Format("** 作業完了日時 変更 **  info.CdRtt:{0}", info.CdRtt.ToString()));
                 }
 
                 // 更新件数を出力する
-                Log.Trace(string.Format("UpdateChangedWorkEnd End. m_UpdateCdRttList.Count:{0}", m_UpdateCdRttList.Count().ToString()));
-
+                Log.Trace(string.Format("作業完了日時 更新件数=[m_UpdateCdRttList.Count:{0}]", m_UpdateCdRttList.Count().ToString()));
+            }
+            else 
+            {
+                // 更新件数を出力する
+                Log.Trace(string.Format("作業完了日時 更新件数 COUNT=[0]"));
             }
         }
 
@@ -171,6 +165,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 変更件数が0件の場合
             if (workStatusDTOList != null)
             {
+                // SMBの更新日時に変更が有無判定
+                if (m_DtLastUpdate < workStatusDTOList.Max().DtKosin)
+                {   /* SMBの更新日時に変更が有る場合 */
+                    // 最終更新日を更新する
+                    m_DtLastUpdateSMB = workStatusDTOList.Max().DtKosin;
+
+                    // ログを出力する
+                    Log.Trace(string.Format("*** SMB作業更新日時 更新*** m_DtLastUpdateSMB{0}", m_DtLastUpdateSMB));
+                }
+
                 // 変更件数だけ作業実績の変更有無をチェックし、更新対象リストを作成する
                 foreach (MC9L30501WorkStatusDTO info in workStatusDTOList)
                 {
@@ -186,11 +190,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         Log.Trace(string.Format("*** 作業実績登録 更新 *** CD_RTT:{0}", info.CdRtt));
                     }
                 }
+
+                // 更新件数を出力する
+                Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", m_UpdateCdRttList.Count()));
             }
-
-            // 更新件数を出力する
-            Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", m_UpdateCdRttList.Count()));
-
+            else
+            {
+                // 更新件数を出力する
+                Log.Trace(string.Format("作業実績登録 更新件数=[0]"));
+            }
         }
 
         /// <summary>
@@ -292,18 +300,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var watch = Stopwatch.StartNew();
             this.m_FromDate = fromDate;
 
-            // 最新更新日時日時・SMBの最新更新日時を取得する
+            // 最新更新日時日時を取得する
             this.GetLastUpdateDate(ck);
+
+            // 作業完了予定日時更新処理
+            this.UpdateChangedWorkEnd(ck);
+
+            // 作業実績更新処理
+            this.UpdateWorkStatus(ck);
 
             // SMBの更新日時に変更が有無判定
             if (m_DtLastUpdate < m_DtLastUpdateSMB)
             {   // SMBの更新日時に変更が有る場合
-
-                // 作業完了予定日時更新処理
-                this.UpdateChangedWorkEnd(ck);
-
-                // 作業実績更新処理
-                this.UpdateWorkStatus(ck);
 
                 // 最新更新日時を更新する
                 this.UpdateLastUpdateDate(ck);
