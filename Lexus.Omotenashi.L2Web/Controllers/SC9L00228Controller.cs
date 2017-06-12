@@ -171,6 +171,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             model.DeliveryCarRoomReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, yoyakuId, model.DtYoyaku, rttCd);
             model.LoungeReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, yoyakuId, model.DtYoyaku, rttCd);
 
+            // お好み取得
+            model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
+
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -241,6 +244,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 model.TransferOfList.CdRtt = model.CdRtt;
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
+
+                // お好み更新
+                l0Context.SC9L00243Service.UpdateOkonomiJoho(model.CdCstmr, model.Okonomi);
 
                 this.Context.Success();
 

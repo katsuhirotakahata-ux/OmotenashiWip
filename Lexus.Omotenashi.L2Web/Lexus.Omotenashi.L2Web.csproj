@@ -577,6 +577,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
       <Link>Image\pop_bg010.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg011.png">
+      <Link>Image\pop_bg011.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>

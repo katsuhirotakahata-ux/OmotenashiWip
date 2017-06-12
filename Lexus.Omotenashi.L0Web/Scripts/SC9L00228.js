@@ -648,6 +648,10 @@ SC9L00228.setData = function(data) {
   SC9L00228.initDataLuse(data);
 
   SC9L00228.setPurposeData(data.PurposeList);
+
+  // お好み表示
+  $('#okonomiView').text(data.Okonomi);
+  $('#okonomiEdit').val(data.Okonomi);
 };
 
 /**
@@ -669,6 +673,8 @@ SC9L00228.getData = function() {
   data.GoyomeiList = OC9L00230.goyomeiList;
   data.TransferOfList = OC9L00230.transferOfList;
   data.CautionList = OC9L00230.cautionList;
+
+  data.Okonomi = $('#okonomiEdit').val();
 
   return data;
 };
@@ -3098,6 +3104,20 @@ $(function() {
   // キャンセル
   $('.SC9L00228-cancel').click(function () {
     SC9L00228.cancelCarWashReservation();
+  });
+
+    // お好みボタン押下
+  $('#btnFavorite').click( function () {
+      if ($('#okonomiView').css('display') == 'none') {
+          $('#okonomiView').text($('#okonomiEdit').val());
+          $('#okonomiView').css('display', '');
+          $('#okonomiEdit').css('display', 'none');
+      } else {
+          $('#okonomiView').css('display', 'none');
+          $('#okonomiEdit').css('display', '');
+          $('#okonomiEdit').focus();
+          document.getElementById("okonomiEdit").value += '';
+      }
   });
 });
 
