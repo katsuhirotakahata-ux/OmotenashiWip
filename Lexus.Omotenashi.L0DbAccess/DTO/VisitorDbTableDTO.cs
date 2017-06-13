@@ -385,6 +385,57 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
 
     #region マスタテーブル
 
+    #region 洗車時間枠マスタ(TVWL314M)
+    /// <summary>
+    /// 洗車時間枠マスタ
+    /// </summary>
+    public class TVWL314MDTO : BasicDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("DD_WASHPLAN")]
+        public string DdWashplan { get; set; }
+
+        /// <summary>
+        /// 洗車計画時間
+        /// </summary>
+        [Column("TM_WASHHOUR")]
+        public int TmWashHour { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの洗車作業可能台数
+        /// </summary>
+        [Column("NO_HOURSPEC")]
+        public int NoHourSpec { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの作業人数
+        /// </summary>
+        [Column("NO_WPEOPLE")]
+        public int NoWPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL314MDTO(string user = null, string program = null)
+            : base("TVWL314M", user, program)
+        {
+    }
+    #endregion
+
     #region 洗車作業時間マスタ(TVWL320M)
     /// <summary>
     /// SC応対リスト

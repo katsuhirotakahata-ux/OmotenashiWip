@@ -111,6 +111,26 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
 
     #region マスタ
 
+    #region 洗車時間枠マスタ(TVWL314M)
+    public interface ITVWL314MService
+    {
+        /// <summary>
+        /// 洗車計画日単位のデータを取得する
+        /// </summary>
+        TVWL314MModel GetTable(string cdKaisya, string cdTenpo, string ddWashPlan);
+
+        /// <summary>
+        /// 洗車時間枠マスタに登録
+        /// </summary>
+        int InsertTable(TVWL314MModel model);
+
+        /// <summary>
+        /// 洗車時間枠マスタから削除
+        /// </summary>
+        int DeleteTable(string cdKaisya, string cdTenpo, string ddWashPlan);
+    }
+    #endregion
+
     #region 洗車作業人数マスタ(TVWL320M)
     public interface ITVWL320MService
     {

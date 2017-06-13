@@ -603,6 +603,86 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
     }
     #endregion
 
+    #region 洗車時間枠マスタ(TVWL314M)
+    /// <summary>
+    /// 洗車時間枠マスタ
+    /// </summary> 
+    public class TVWL314MModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string ddWashPlan { get; set; }
+
+        /// <summary>
+        /// 洗車計画時間
+        /// </summary>
+        public int tmWashHour { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの洗車台数
+        /// </summary>
+        public int noHourSpec { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの作業人数
+        /// </summary>
+        public int noWPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL314MModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL314MDTO cnvDto()
+        {
+            TVWL314MDTO dto = new TVWL314MDTO();
+            dto.rCnt = this.rCnt;
+            dto.CdKaisya = this.cdKaisya;
+            dto.CdTenpo = this.cdTenpo;
+            dto.DdWashplan = this.ddWashPlan;
+            dto.TmWashHour = this.tmWashHour;
+            dto.NoHourSpec = this.noHourSpec;
+            dto.NoWPeople = this.noWPeople;
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL314MDTO dto)
+        {
+            this.rCnt = dto.rCnt;
+            this.cdKaisya = dto.CdKaisya;
+            this.cdTenpo = dto.CdTenpo;
+            this.ddWashPlan = dto.DdWashplan;
+            this.tmWashHour = dto.TmWashHour;
+            this.noHourSpec = dto.NoHourSpec;
+            this.noWPeople = dto.NoWPeople;
+        }
+    }
+    #endregion
+
     #region 洗車作業人数マスタ(TVWL320M)
     /// <summary>
     /// 洗車作業人数マスタ

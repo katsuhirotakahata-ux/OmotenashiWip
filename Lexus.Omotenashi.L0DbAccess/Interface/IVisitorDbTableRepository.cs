@@ -77,6 +77,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         #region マスタ
+        /* 洗車時間枠マスタ(TVWL314M)  */
+        private ITVWL314MRepository _TVWL314M;
+        public ITVWL314MRepository TVWL314M
+        {
+            get { return _TVWL314M ?? (_TVWL314M = new TVWL314MRepository(this)); }
+        }
+
         /* 洗車作業人数マスタ(TVWL320M)  */
         private ITVWL320MRepository _TVWL320M;
         public ITVWL320MRepository TVWL320M
@@ -207,6 +214,38 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
     #region マスタ
 
+    #region 洗車時間枠マスタ(TVWL314M)
+    public interface ITVWL314MRepository
+    {
+        /// <summary>
+        /// 洗車計画日単位のデータを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="noPeople"></param>
+        /// <returns></returns>
+        List<TVWL314MDTO> Select(string cdKaisya, string cdTenpo, string ddWashPlan);
+
+        /// <summary>
+        /// 洗車作業人数マスタの追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int Insert(TVWL314MDTO dto);
+
+        /// <summary>
+        /// 洗車作業人数マスタの削除
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="ddWashSpec"></param>
+        /// <param name="noWashSetting"></param>
+        /// <returns></returns>
+        int Delete(string cdKaisya, string cdTenpo, string ddWashPlan);
+    }
+    #endregion
+
     #region 洗車作業人数マスタ(TVWL320M)
     public interface ITVWL320MRepository
     {
@@ -267,6 +306,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vehicleId"></param>
         /// <returns></returns>
         int Delete(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting);
+
+        /// <summary>
+        /// 洗車作業時間マスタの削除
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int Delete(string cdKaisya, string cdTenpo);
     }
     #endregion
 
