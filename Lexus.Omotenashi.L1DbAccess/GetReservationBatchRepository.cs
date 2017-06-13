@@ -124,7 +124,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'HH24MI') TM_YOTEI");    //ストール予約DB.来店予定時間
             sb.AppendLine(",TO_CHAR(SR.DT_SIYOST,'YYYYMMDD') DD_SIYOST");                   //ストール予約明細ＤＢ.使用開始日
             sb.AppendLine(",TO_CHAR(SR.DT_SIYOST,'HH24MI')   TM_SIYOST");                   //ストール予約明細ＤＢ.使用開始日時間
-            sb.AppendLine(",SR.CD_JISEKIST CD_JISEKIST");                                   //ストール予約明細ＤＢ.実績ステータス
+            sb.AppendLine(",COALESCE ( ");
+            sb.AppendLine("   SR.CD_JISEKIST ");
+            sb.AppendLine(" , S2.CD_JISEKIST ");
+            sb.AppendLine(" , S3.CD_JISEKIST ");
+            sb.AppendLine(" ) CD_JISEKIST ");                                               //ストール予約明細ＤＢ.実績ステータス
             sb.AppendLine(",R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
             sb.AppendLine(",S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
             sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");                                     //コード区分DB.納車名称
