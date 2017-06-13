@@ -14,6 +14,7 @@
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/css")
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00252.css")" />
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
@@ -23,13 +24,87 @@
     <script>
 
     </script>
-
     <style>
-        body {
-            background-image: url(../Image/background1.png);
-        }
     </style>
 </head>
 <body>
+
+    @* マスタエリア *@
+    <div class="topArea">
+        <table style="height:100%;width:100%;padding-top:10px;">
+            <tr style="height:100%;width:100%;">
+                <td class="partialArea">
+                    <div class="leftArea">
+                        @* タイトル *@
+                        <div class="topArea-title">作業時間設定</div>
+                        @* ヘッダー *@
+                        <div class="leftArea-header">
+                            <div id="btnleftAdd" class="L00252btn btnleftAdd">
+                                <p style="position:relative;padding-top:3%;">追加</p>
+                            </div>
+                            <div class="leftArea-header1">
+                                <div style="display:inline-block;width:49%;text-align:center;">人数</div>
+                                <div style="display:inline-block;width:49%;text-align:center;">洗車台数/ｈ</div>
+                            </div>
+                        </div>
+                        @* リスト *@
+                        <div class="leftArea-body">
+                            <div style="padding-top:10px;" ></div>
+                            <div class="leftArea-scroll">
+                                @{
+                                    for (int i = 0; i < 20; i++)
+                                    {
+                                        var cnt = i + 1;
+                                <div class="leftArea-list">
+
+                                    @if (i != 0) { 
+                                        <div class="leftArea-list-Area1">
+                                            <img class="leftArea-list-Area1-del" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
+                                        </div>
+                                    }
+                                    <div class="leftArea-list-Area2 @(i == 0 ? "leftArea-list-top" : "")">
+                                        <div class="leftArea-list-Area-data">
+                                            @*  人数  *@
+                                            <div id="" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>
+                                            <div id="" class ="visitor">
+                                                <p class="arrow">@cnt 人</p>
+                                            </div>
+                                            <div id="" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>
+
+                                            @*  台数  *@
+                                            <div id="" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>
+                                            <div id="" class ="vehicle">
+                                                <p class="arrow">@cnt 台</p>
+                                            </div>
+                                            <div id="" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td class="partialArea">
+                    <div class="rightArea">
+                        <div class="topArea-title">作業人数設定</div>
+                        <div class="leftArea-header">
+                        </div>
+                        <div class="leftArea-body">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    @* ボタンエリア *@
+    <div class="bottomArea">
+        <div id="detailsbox-btn">
+            <div id="btnCancel" class="L00252btn btn-box-left">キャンセル</div>
+            <div id="btnRegist" class="L00252btn btn-box-right">登　録</div>
+        </div>
+    </div>
 </body>
 </html>

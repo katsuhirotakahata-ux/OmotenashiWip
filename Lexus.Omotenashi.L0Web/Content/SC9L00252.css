@@ -1,1 +1,225 @@
-﻿
+﻿html {
+    height:100%;
+    width:100%;
+}
+
+/* body */
+body {
+    background-repeat:round;
+    background-image: url(../Image/background1.png);
+    height:100%;
+    width:100%;
+    overflow:hidden;
+}
+
+/**********************/
+/*      画面上部      */
+/**********************/
+.topArea{
+    height:93%;
+    width:100%;
+    min-width:1080px;
+    margin-left:0.5%;
+}
+
+.partialArea {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_bg_info.png);
+    height:100%;
+    margin-top:20px;
+    width:49%;
+}
+
+/* 作業時間設定   */
+.topArea-title{
+    position:relative;
+    width:100%;
+    text-align:center;
+    font-size:100%;
+    margin-top:5px;
+}
+
+/* 作業時間設定   */
+.leftArea{
+    position:relative;
+    height:100%;
+    width:100%;
+}
+
+.leftArea-header {
+    position:relative;
+    height:8.5%;
+    width:95%;
+    padding-left:5%;
+    padding-top:4%;
+    margin-top:15px;
+}
+
+.leftArea-header > div{
+    display:inline-block;
+}
+
+.leftArea-body {
+    position:relative;
+    height:835px;
+    width:900px;
+    overflow-x:hidden;
+    overflow-y:hidden;
+}
+
+.leftArea-scroll {
+    position:relative;
+    overflow-x:scroll;
+    overflow-y:scroll;
+    height:842px;
+    width:920px;
+}
+
+.leftArea-header1 {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_header2.png);
+    height:98%;
+    width:78%;
+    padding-top:0.7%;
+}
+
+.leftArea-list-top {
+    margin-left:228px;
+}
+
+.leftArea-list {
+    margin-bottom:10px;
+    height:70px;
+    width:100%;
+}
+
+.leftArea-list-Area1 {
+    height:100%;
+    /*width:calc(23% + 1px);*/
+    display:inline-block;
+    text-align:right;
+    width:220px;
+}
+
+.leftArea-list-Area1-del {
+    padding-right:5px; 
+    padding-bottom:18px;
+}
+
+.leftArea-list-Area2 {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/featuresListBg2.png);
+    margin-top:10px;
+    height:100%;
+    /*width:70%;*/
+    display:inline-block;
+    width:671px;
+}
+
+.leftArea-list-Area-data {
+    position:relative;
+}
+
+.leftArea-list-Area-data > div {
+    display:inline-block;
+    position:absolute;
+    margin-top:10px;
+}
+
+.visitor-left {
+    margin-left:10px;
+}
+
+.visitor {
+    margin-left:130px;
+}
+
+.visitor-right {
+    margin-left:270px;
+}
+
+.vehicle-left {
+    margin-left:340px;
+}
+
+.vehicle {
+    margin-left:460px;
+}
+
+.vehicle-right {
+    margin-left:600px;
+}
+
+.arrowbtn {
+    height:50px;
+    width:50px;
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/blackbox.png);
+    cursor:pointer;
+}
+
+.arrow {
+    text-align:center;
+    padding:7px;
+    cursor:pointer;
+}
+
+#btnleftAdd {
+    position:relative;
+    width:20%;
+    background-size:100% 100%;
+}
+
+/* 作業人数設定 */
+.rightArea{
+    margin-right:0.5%;
+}
+
+/**********************/
+/*      画面下部      */
+/**********************/
+.bottomArea{
+    height:9%;
+    width:100%;
+}
+
+/* 共通ボタン */
+#detailsbox-btn {
+    padding-top:15px;
+	height: 47px;
+	width: 32%;
+	margin: 0 auto;
+    min-width:600px;
+}
+#detailsbox-btn .btn-box-left {
+	float: left;
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+}
+#detailsbox-btn .btn-box-right {
+	float: right;
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+}
+
+/**********************/
+/*    共通スタイル    */
+/**********************/
+.L00252btn {
+	font-weight: bold;
+	background-image: url(../Image/calendarButton2.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+	cursor: pointer;
+
+}
+
