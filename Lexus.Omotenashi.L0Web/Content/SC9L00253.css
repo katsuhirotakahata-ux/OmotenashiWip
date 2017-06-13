@@ -1,0 +1,21 @@
+﻿.SC9L00253 {
+    background-color: #414141;
+    border: 4px #A6A6A6 solid;
+    border-radius: 5px;
+    color: white;
+    font-family: 'Meiryo UI';
+    margin: 0;
+}
+
+.SC9L00253-Head {
+    background: -ms-linear-gradient(top, #000000, #303030);
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    color: white;
+    text-align:center;
+
+    font-size: 18pt;
+    height: 40px;
+    position: relative;
+    padding-top: 5px;
+}
