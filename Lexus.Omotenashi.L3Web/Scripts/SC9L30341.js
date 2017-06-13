@@ -818,7 +818,7 @@ var app = {
 
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,
-                location.href,
+                "",
                 "2", "2", "2", "2", "2", "2",
                 L30341Biz.detailLoadComp,
                 L30341Biz.detailRegist,

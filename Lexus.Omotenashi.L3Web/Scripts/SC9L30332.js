@@ -823,7 +823,7 @@ var L30332Const;
 
             // 詳細画面を表示する
             SC9L00243.Show(id, chipno,
-                location.href,
+                "",
                 "2", "2", "2", "2", "2", "2",
                 L30332.detailLoadComp,
                 L30332.detailRegist,
