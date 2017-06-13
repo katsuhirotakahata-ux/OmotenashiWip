@@ -363,4 +363,112 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
 
     }
     #endregion
+
+    #region マスタ
+
+    #region 洗車作業人数マスタ(TVWL320M)
+    public class TVWL320MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL320MService
+    {
+        #region コンストラクタ
+        public TVWL320MService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        /// <summary>
+        /// 人数単位のデータを取得する
+        /// </summary>
+        /// <returns></returns>
+        public TVWL320MModel GetTable(string cdKaisya, string cdTenpo, int noPeople)
+        {
+            TVWL320MDTO dto = this.DbContext.TVWL320M.Select(cdKaisya, cdTenpo, noPeople);
+            TVWL320MModel model = new TVWL320MModel();
+            model.setModel(dto);
+            return model;
+        }
+        #endregion
+
+        #region INSERT
+        /// <summary>
+        /// 洗車作業人数マスタに登録
+        /// </summary>
+        /// <returns></returns>
+        public int InsertTable(TVWL320MModel model)
+        {
+            return this.DbContext.TVWL320M.Insert(model.cnvDto());
+        }
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        /// <summary>
+        /// 洗車作業人数マスタから削除
+        /// </summary>
+        /// <returns></returns>
+        public int DeleteTable(string cdKaisya, string cdTenpo, decimal noPeople)
+        {
+            return this.DbContext.TVWL320M.Delete(cdKaisya, cdTenpo, noPeople);
+        }
+        #endregion
+
+    }
+    #endregion
+
+    #region 洗車作業時間マスタ(TVWL321M)
+    public class TVWL321MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL321MService
+    {
+        #region コンストラクタ
+        public TVWL321MService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        /// <summary>
+        /// 洗車枠計画単位で取得
+        /// </summary>
+        /// <returns></returns>
+        public TVWL321MModel GetTable(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting)
+        {
+            TVWL321MDTO dto = this.DbContext.TVWL321M.Select(cdKaisya, cdTenpo, ddWashSpec, noWashSetting);
+            TVWL321MModel model = new TVWL321MModel();
+            model.setModel(dto);
+            return model;
+        }
+        #endregion
+
+        #region INSERT
+        /// <summary>
+        /// 洗車作業時間マスタに登録
+        /// </summary>
+        /// <returns></returns>
+        public int InsertTable(TVWL321MModel model)
+        {
+            return this.DbContext.TVWL321M.Insert(model.cnvDto());
+        }
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        /// <summary>
+        /// 洗車作業時間マスタから削除
+        /// </summary>
+        /// <returns></returns>
+        public int DeleteTable(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting)
+        {
+            return this.DbContext.TVWL321M.Delete(cdKaisya, cdTenpo, ddWashSpec, noWashSetting);
+        }
+        #endregion
+
+    }
+    #endregion
+
+    #endregion
 }

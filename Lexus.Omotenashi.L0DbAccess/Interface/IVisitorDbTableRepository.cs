@@ -75,6 +75,22 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _TVWL318T ?? (_TVWL318T = new TVWL318TRepository(this)); }
         }
+
+        #region マスタ
+        /* 洗車作業人数マスタ(TVWL320M)  */
+        private ITVWL320MRepository _TVWL320M;
+        public ITVWL320MRepository TVWL320M
+        {
+            get { return _TVWL320M ?? (_TVWL320M = new TVWL320MRepository(this)); }
+        }
+
+        /* 洗車作業時間マスタ(TVWL321M)  */
+        private ITVWL321MRepository _TVWL321M;
+        public ITVWL321MRepository TVWL321M
+        {
+            get { return _TVWL321M ?? (_TVWL321M = new TVWL321MRepository(this)); }
+        }
+        #endregion
         #endregion
     }
 }
@@ -187,5 +203,72 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface ITVWL318TRepository
     {
     }
+    #endregion
+
+    #region マスタ
+
+    #region 洗車作業人数マスタ(TVWL320M)
+    public interface ITVWL320MRepository
+    {
+        /// <summary>
+        /// 人数単位のデータを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="noPeople"></param>
+        /// <returns></returns>
+        TVWL320MDTO Select(string cdKaisya, string cdTenpo, decimal noPeople);
+
+        /// <summary>
+        /// 洗車作業人数マスタの追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int Insert(TVWL320MDTO dto);
+
+        /// <summary>
+        /// 洗車作業人数マスタの削除
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="ddWashSpec"></param>
+        /// <param name="noWashSetting"></param>
+        /// <returns></returns>
+        int Delete(string cdKaisya, string cdTenpo, decimal noPeople);
+    }
+    #endregion
+
+    #region 洗車作業時間マスタ(TVWL321M)
+    public interface ITVWL321MRepository
+    {
+        /// <summary>
+        /// 洗車枠計画単位で取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="ddWashSpec"></param>
+        /// <param name="noWashSpec"></param>
+        /// <returns></returns>
+        TVWL321MDTO Select(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting);
+
+        /// <summary>
+        /// 洗車作業時間マスタの追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int Insert(TVWL321MDTO dto);
+
+        /// <summary>
+        /// 洗車作業時間マスタの削除
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int Delete(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting);
+    }
+    #endregion
+
     #endregion
 }

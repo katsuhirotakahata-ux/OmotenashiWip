@@ -603,4 +603,163 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
     }
     #endregion
 
+    #region 洗車作業人数マスタ(TVWL320M)
+    /// <summary>
+    /// 洗車作業人数マスタ
+    /// </summary> 
+    public class TVWL320MModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの作業人数
+        /// </summary>
+        public decimal noWashPeople { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの洗車台数
+        /// </summary>
+        public decimal noHourSpec { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL320MModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL320MDTO cnvDto()
+        {
+            TVWL320MDTO dto = new TVWL320MDTO();
+            dto.rCnt = this.rCnt;
+            dto.cdKaisya = this.cdKaisya;
+            dto.cdTenpo = this.cdTenpo;
+            dto.noWashPeople = this.noWashPeople;
+            dto.noHourSpec = this.noHourSpec;
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL320MDTO dto)
+        {
+            this.rCnt = dto.rCnt;
+            this.cdKaisya = dto.cdKaisya;
+            this.cdTenpo = dto.cdTenpo;
+            this.noWashPeople = dto.noWashPeople;
+            this.noHourSpec = dto.noHourSpec;
+        }
+    }
+    #endregion
+
+    #region 洗車作業時間マスタ(TVWL321M)
+    /// <summary>
+    /// 洗車作業時間マスタ
+    /// </summary> 
+    public class TVWL321MModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車枠計画日
+        /// </summary>
+        public string ddWashSpec { get; set; }
+
+        /// <summary>
+        /// 洗車枠設定番号
+        /// </summary>
+        public decimal noWashSetting { get; set; }
+
+        /// <summary>
+        /// 基本設定フラグ
+        /// </summary>
+        public string flWashDefault { get; set; }
+
+        /// <summary>
+        /// 洗車枠開始時間
+        /// </summary>
+        public string tmWashSpecStart { get; set; }
+
+        /// <summary>
+        /// 洗車枠終了時間
+        /// </summary>
+        public string tmWashSpecEnd { get; set; }
+
+        /// <summary>
+        /// 1台当たりの人数
+        /// </summary>
+        public decimal noWashPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL321MModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL321MDTO cnvDto()
+        {
+            TVWL321MDTO dto = new TVWL321MDTO();
+            dto.rCnt = this.rCnt;
+            dto.cdKaisya = this.cdKaisya;
+            dto.cdTenpo = this.cdTenpo;
+            dto.ddWashSpec = this.ddWashSpec;
+            dto.noWashSetting = this.noWashSetting;
+            dto.flWashDefault = this.flWashDefault;
+            dto.tmWashSpecStart = this.tmWashSpecStart;
+            dto.tmWashSpecEnd = this.tmWashSpecEnd;
+            dto.noWashPeople = this.noWashPeople;
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL321MDTO dto)
+        {
+            this.rCnt = dto.rCnt;
+            this.cdKaisya = dto.cdKaisya;
+            this.cdTenpo = dto.cdTenpo;
+            this.ddWashSpec = dto.ddWashSpec;
+            this.noWashSetting = dto.noWashSetting;
+            this.flWashDefault = dto.flWashDefault;
+            this.tmWashSpecStart = dto.tmWashSpecStart;
+            this.tmWashSpecEnd = dto.tmWashSpecEnd;
+            this.noWashPeople = dto.noWashPeople;
+        }
+    }
+    #endregion
 }
