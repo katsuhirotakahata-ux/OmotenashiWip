@@ -107,7 +107,6 @@
     <Compile Include="VehicleConditionRepository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
-    <Compile Include="VehicleWashReservationRepository.cs" />
     <Compile Include="CreateReservationRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
     <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
@@ -153,7 +152,6 @@
     <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="Interface\ICreateReservationRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
-    <Compile Include="Interface\IVehicleWashReservationRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IFaceAuthenticationRepository.cs" />
