@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
         /// <summary>
         /// 洗車計画日単位のデータを取得する
         /// </summary>
-        TVWL314MModel GetTable(string cdKaisya, string cdTenpo, string ddWashPlan);
+        List<TVWL314MModel> GetTable(string cdKaisya, string cdTenpo, string ddWashPlan);
 
         /// <summary>
         /// 洗車時間枠マスタに登録
