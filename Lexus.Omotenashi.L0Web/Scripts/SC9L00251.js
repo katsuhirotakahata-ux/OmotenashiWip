@@ -3,16 +3,21 @@
 var L00251;
 
 L00251 = {
+    Action: {
+        Commit: '',
+        Load: ''
+    },
+
     /**
      * 追加行番号取得
      */
     getNewRowNum: function () {
-        return $('.L00251-row[data-row-num]').toArray().reduce(function(acc, val) {
+        return $('.L00251-row[data-row-num]').toArray().reduce(function (acc, val) {
             return Math.max(acc, $(val).data('row-num'))
         }, 0) + 1
     },
 
-    getRow: function(num) {
+    getRow: function (num) {
         var row = $('.L00251-row[data-row-num="' + num + '"]')
         return row
     },
@@ -192,7 +197,7 @@ L00251 = {
         }, [])
         return list
     },
-    
+
     /**
      * 登録
      */
@@ -203,6 +208,14 @@ L00251 = {
      * 読み込み
      */
     load: function () {
+        var p = $.ajax({
+                url: L00251.Action.Load,
+                type: 'GET',
+                async: true,
+                success: function (data) {
+                    var d = $.parseJSON(data)
+                }
+            })
     }
 }
 
@@ -220,4 +233,6 @@ $(function () {
     })
 
     L00251.setButtonEventHandler()
+
+    L00251.load()
 })

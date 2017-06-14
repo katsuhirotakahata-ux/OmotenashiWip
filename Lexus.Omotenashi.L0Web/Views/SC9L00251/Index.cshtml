@@ -9,6 +9,11 @@
     @Styles.Render("~/Content/SC9L00251")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/SC9L00251")
+
+    <script>
+        L00251.Action.Load = '@Url.Action("Load")'
+        L00251.Action.Commit = '@Url.Action("Commit")'
+    </script>
 </head>
 <body>
     <div id="L00251-root">
