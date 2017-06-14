@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 担当SC社員名
             /// </summary>
-            public string KjSyainMeiYaku { get; set; }
+            public string MjWtanto { get; set; }
 
             /// <summary>
             /// 車名
@@ -256,7 +256,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KnSiyomei    = visitor.KnOkyakumei;
                     data.KjSiyo       = visitor.KjOkyaku;
                     data.DispName     = visitor.KjOkyaku;
-                    data.KjSyainMeiYaku = visitor.KjSyainMeiYaku;
+                    data.MjWtanto = visitor.MjWtanto;
                     data.MJSyamei     = visitor.MjSyasyu;
                     data.MJColor      = visitor.MjColor;
                     data.MJSyasyu     = data.MJSyamei;
