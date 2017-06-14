@@ -139,7 +139,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            , L240V.KN_OKYAKUSE AS KN_OKYAKUSE                     -- お名前（お客様カナ姓)        
                            , L240V.KN_OKYAKUME AS KN_OKYAKUME                     -- お名前（お客様カナ名)        
                            , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)      
-                           , L240V.KJ_TANSCMEI AS KJ_TANSCMEI                     -- 担当SC名
+                           , L224V.SYAINSEIYAKU AS SYAINSEIYAKU                     -- 担当SC名
                            , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     
                            , L240V.MJ_COLOR   AS MJ_COLOR                         -- 車色                     
                            , L240V.KJ_RIKUSIM  AS KJ_RIKUSIM                      -- 登録NO（陸支名称）        
@@ -180,7 +180,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                              ON L306T.CD_KAISYA  = L319M.CD_KAISYA 
                              AND L306T.CD_TENPO  = L319M.CD_TENPO
                              AND L306T.CD_PAREA  = L319M.CD_PAREA
-                       WHERE L310T.CD_KAISYA    = :CD_KAISYA
+                        LEFT JOIN TVWL224V L224V
+                             ON  L310T.CD_KAISYA = L224V.CD_KAISYA
+                             AND L240V.CD_STAFF  = L224V.CD_SYAIN
+                       WHERE L310T.CD_KAISYA      = :CD_KAISYA
                              AND L310T.CD_TENPO   = :CD_TENPO
                              AND L310T.KB_RCHIP   = :KB_PARENT_CHIP
                              AND L310T.KB_DELETE  = :KB_DELETE           

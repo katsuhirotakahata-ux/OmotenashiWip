@@ -80,8 +80,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// <summary>
         /// 担当SC社員名
         /// </summary>
-        [Column("KJ_TANSCMEI")]
-        public string KjTanscmei { get; set; }
+        [Column("SYAINSEIYAKU")]
+        public string KjSyainMeiYaku { get; set; }
 
         /// <summary>
         /// 車名

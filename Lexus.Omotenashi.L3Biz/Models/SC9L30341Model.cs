@@ -17,7 +17,7 @@ using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
 namespace Lexus.Omotenashi.L3Biz.Models
 {
     /// <summary>
-    /// お客様行先管理画面(退店客リストタブ)モデル
+    /// お客様行先管理画面(外出客リストタブ)モデル
     /// </summary>
     public class SC9L30341Model
     {
@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
 
         /// <summary>
-        /// 退店チップ情報
+        /// 外出チップ情報
         /// </summary>
         public class TaitenCustomers
         {
@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 担当SC社員名
             /// </summary>
-            public string KjTanscmei { get; set; }
+            public string KjSyainMeiYaku { get; set; }
 
             /// <summary>
             /// 車名
@@ -256,7 +256,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KnSiyomei    = visitor.KnOkyakumei;
                     data.KjSiyo       = visitor.KjOkyaku;
                     data.DispName     = visitor.KjOkyaku;
-                    data.KjTanscmei   = visitor.KjTanscmei;
+                    data.KjSyainMeiYaku = visitor.KjSyainMeiYaku;
                     data.MJSyamei     = visitor.MjSyasyu;
                     data.MJColor      = visitor.MjColor;
                     data.MJSyasyu     = data.MJSyamei;
