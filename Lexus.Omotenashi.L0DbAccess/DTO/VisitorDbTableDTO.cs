@@ -433,6 +433,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public TVWL314MDTO(string user = null, string program = null)
             : base("TVWL314M", user, program)
         {
+        }
     }
     #endregion
 

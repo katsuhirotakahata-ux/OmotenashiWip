@@ -1095,12 +1095,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 /* 主キー */
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
-                cmd.Add(":DD_WASHPLAN", dto.CdTenpo);
-                cmd.Add(":TM_WASHHOUR", dto.CdTenpo);
+                cmd.Add(":DD_WASHPLAN", dto.DdWashplan);
+                cmd.Add(":TM_WASHHOUR", dto.TmWashHour);
 
                 /* DB登録パラメータ */
-                cmd.Add(":NO_HOURSPEC", dto.CdTenpo);
-                cmd.Add(":NO_WPEOPLE", dto.CdTenpo);
+                cmd.Add(":NO_HOURSPEC", dto.NoHourSpec);
+                cmd.Add(":NO_WPEOPLE", dto.NoWPeople);
                 cmd.Add(":CD_SKSISYA", dto.CdSksisya == null ? UserId : (object)dto.CdSksisya);
                 cmd.Add(":CD_SKSIKINO", dto.CdSksikino == null ? ProgramId : (object)dto.CdSksikino);
                 cmd.Add(":CD_KSNSYA", dto.CdKsnsya == null ? UserId : (object)dto.CdKsnsya);
@@ -1130,8 +1130,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" DELETE FROM TVWL314M                   ");
             sb.AppendLine("       WHERE CD_KAISYA   = :CD_KAISYA   ");
             sb.AppendLine("         AND CD_TENPO    = :CD_TENPO    ");
-            sb.AppendLine("         AND NO_WPEOPLE  = :NO_WPEOPLE  ");
-            sb.AppendLine("         AND DD_WASHPLAN = :DD_WASHPLAN ");
+            sb.AppendLine("         AND TRIM(DD_WASHPLAN) = :DD_WASHPLAN ");
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -1414,7 +1413,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" INSERT INTO TVWL321M(  ");
             sb.AppendLine("   CD_KAISYA,           ");
             sb.AppendLine("   CD_TENPO,            ");
-            sb.AppendLine("   DD_WASHSPEC,         ");
+            //sb.AppendLine("   DD_WASHSPEC,         ");
             sb.AppendLine("   NO_WSETTING,         ");
             sb.AppendLine("   FL_WDEFAULT,         ");
             sb.AppendLine("   TM_WSPECST,          ");
@@ -1429,7 +1428,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" ) VALUES(              ");
             sb.AppendLine("   :CD_KAISYA,          ");
             sb.AppendLine("   :CD_TENPO,           ");
-            sb.AppendLine("   :DD_WASHSPEC,        ");
+            //sb.AppendLine("   :DD_WASHSPEC,        ");
             sb.AppendLine("   :NO_WSETTING,        ");
             sb.AppendLine("   :FL_WDEFAULT,        ");
             sb.AppendLine("   :TM_WSPECST,         ");
@@ -1451,7 +1450,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_TENPO", dto.cdTenpo);
 
-                cmd.Add(":DD_WASHSPEC", dto.ddWashSpec);
+                //cmd.Add(":DD_WASHSPEC", dto.ddWashSpec);
                 cmd.Add(":NO_WSETTING", dto.noWashSetting);
                 cmd.Add(":FL_WDEFAULT", (dto.flWashDefault == null ? "0" : dto.flWashDefault));
                 cmd.Add(":TM_WSPECST", dto.tmWashSpecStart);
