@@ -254,6 +254,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        List<TVWL320MDTO> SelectAll(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 人数単位のデータを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
         /// <param name="noPeople"></param>
         /// <returns></returns>
         TVWL320MDTO Select(string cdKaisya, string cdTenpo, decimal noPeople);
@@ -265,6 +273,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vehicleId"></param>
         /// <returns></returns>
         int Insert(TVWL320MDTO dto);
+
+        /// <summary>
+        /// 洗車作業人数マスタの削除
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        int DeleteAll(string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 洗車作業人数マスタの削除

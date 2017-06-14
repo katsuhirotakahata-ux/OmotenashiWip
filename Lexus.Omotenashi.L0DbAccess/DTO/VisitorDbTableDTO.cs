@@ -470,6 +470,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// <summary>
         /// コンストラクタ
         /// </summary>
+        public TVWL320MDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public TVWL320MDTO(string user = null, string program = null)
             : base("TVWL320M", user, program)
         {
@@ -530,6 +537,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// </summary>
         [Column("NO_WPEOPLE")]
         public decimal noWashPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL321MDTO()
+        {
+        }
 
         /// <summary>
         /// コンストラクタ

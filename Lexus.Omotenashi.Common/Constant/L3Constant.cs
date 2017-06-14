@@ -1440,6 +1440,21 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 基本設定フラグ
+            public static class FL_WDEFAULT
+            {
+                /// <summary>
+                /// 追加設定
+                /// </summary>
+                public const string ADD_SETTING = "0";
+
+                /// <summary>
+                /// 基本設定
+                /// </summary>
+                public const string DEFAULT_SETTING = "1";
+            }
+            #endregion
+
         }
 
         public static class DB_SMB
