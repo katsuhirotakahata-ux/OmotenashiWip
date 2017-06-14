@@ -44,16 +44,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 洗車マスタチェック
+
         /// <summary>
-        /// 洗車マスタの排他チェック
+        /// 洗車作業時間情報の排他チェック
         /// </summary>
         /// <param name="commonParam"></param>
         /// <param name="washWorkInfo"></param>
         /// <param name="washWorkerNum"></param>
-        /// <returns>true:変更有,false:変更無</returns>
-        public bool isChangedWashMaster(CommonParameter commonParam, 
-                                        List<NumberofWashWorkInfo> washWorkInfo,
-                                        List<WashWorkerNumInfo> washWorkerNum)
+        /// <returns></returns>
+        public bool isChangedWashTimeMaster(CommonParameter commonParam, List<WashWorkerNumInfo> washWorkerNum)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(commonParam.cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(commonParam.cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            return false;
+        }
+
+        /// <summary>
+        /// 洗車作業人数情報の排他チェック
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo"></param>
+        /// <param name="washWorkerNum"></param>
+        /// <returns></returns>
+        public bool isChangedWashWorkerNumMaster(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(commonParam.cdKaisya))
@@ -77,9 +94,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public List<WashWorkerNumInfo> GetWashWorkerNumList(CommonParameter commonParam)
         {
-            List<WashWorkerNumInfo> model = new List<WashWorkerNumInfo>();
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(commonParam.cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(commonParam.cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
 
-            return model;
+            // 洗車リストを取得する
+            List<TVWL320MDTO> resultDTO = this.DbContext.TVWL320M.SelectAll(commonParam.cdKaisya, commonParam.cdTenpo);
+            List<WashWorkerNumInfo> returnModel = new List<WashWorkerNumInfo>();
+
+            if (0 < resultDTO.Count)
+            {
+                // リクエストの件数だけ結果をセットする
+                foreach (var info in resultDTO)
+                {
+                    returnModel.Add(new WashWorkerNumInfo()
+                    {
+                        noHourSpec = info.noHourSpec,
+                        noWPeople  = info.noWashPeople,
+                        dtkoshin   = info.DtKosin
+                    });
+                }
+            }
+
+            return returnModel;
         }
 
         #endregion
@@ -172,8 +211,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 取得した洗車枠情報を戻り値に格納する
             var retList = list.AsParallel().AsOrdered().Select(row => new NumberofWashWorkInfo()
             {
-                cdKaisya = kaisyaCd,            // 会社コード
-                cdTenpo = tenpoCd,              // 店舗コード
                 noSetting = row.NoSetting,      // 洗車枠設定行番号
                 flWDefault = row.FlWDefault,    // 基本設定フラグ
                 dtWSpecSt = row.DtWSpecSt,      // 洗車枠開始時間

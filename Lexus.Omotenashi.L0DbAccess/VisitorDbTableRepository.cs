@@ -1162,7 +1162,22 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region 定数
         #endregion
 
-        #region SELET
+        #region SELECT
+        /// <summary>
+        /// 人数単位のデータを取得する
+        /// </summary>
+        /// <param name="aDto"></param>
+        /// <returns></returns>
+        public List<TVWL320MDTO> SelectAll(string cdKaisya, string cdTenpo)
+        {
+            TVWL320MDTO dto = new TVWL320MDTO()
+            {
+                cdKaisya = cdKaisya,
+                cdTenpo = cdTenpo
+            };
+            return this.SelectAll(dto);
+        }
+
         /// <summary>
         /// 人数単位のデータを取得する
         /// </summary>
@@ -1177,6 +1192,47 @@ namespace Lexus.Omotenashi.L0DbAccess
             };
             return this.Select(dto);
         }
+
+        /// <summary>
+        /// 洗車作業人数マスタを1件取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        private List<TVWL320MDTO> SelectAll(TVWL320MDTO aDto)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA     ");
+                sb.AppendLine("      , CD_TENPO      ");
+                sb.AppendLine("      , NO_WPEOPLE    ");
+                sb.AppendLine("      , NO_HOURSPEC   ");
+                sb.AppendLine("      , DT_SAKUSEI    ");
+                sb.AppendLine("      , DT_KOSIN      ");
+                sb.AppendLine("      , CD_SKSISYA    ");
+                sb.AppendLine("      , CD_KSNSYA     ");
+                sb.AppendLine("      , CD_SKSIKINO   ");
+                sb.AppendLine("      , CD_KSNKINO    ");
+                sb.AppendLine("   FROM TVWL320M      ");
+                sb.AppendLine("   WHERE CD_KAISYA  = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_TENPO   = :CD_TENPO   ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", aDto.cdKaisya);
+                cmd.Add(":CD_TENPO", aDto.cdTenpo);
+                Fill(dt, cmd);
+
+                List<TVWL320MDTO> rDtoList = new List<TVWL320MDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(rDtoList, dt);
+
+                return rDtoList;
+            }
+        }
+
 
         /// <summary>
         /// 洗車作業人数マスタを1件取得する

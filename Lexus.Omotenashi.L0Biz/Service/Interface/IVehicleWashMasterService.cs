@@ -37,6 +37,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         int SetNumberofWashWork(List<NumberofWashWorkInfo> washWorkInfo);
 
+        /// 洗車作業時間情報の排他チェック
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo"></param>
+        /// <param name="washWorkerNum"></param>
+        /// <returns></returns>
+        bool isChangedWashTimeMaster(CommonParameter commonParam, List<WashWorkerNumInfo> washWorkerNum);
+
         /// <summary>
         /// 洗車作業人数情報の排他チェック
         /// </summary>
@@ -44,7 +52,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="washWorkInfo"></param>
         /// <param name="washWorkerNum"></param>
         /// <returns></returns>
-        bool isChangedWashMaster(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo, List<WashWorkerNumInfo> washWorkerNum);
+        bool isChangedWashWorkerNumMaster(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo);
 
         /// <summary>
         /// 洗車作業人数マスタ取得
