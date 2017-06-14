@@ -369,6 +369,10 @@ var app = {
             p.done(function (response) {
                 //検索結果表示
                 if (response != "" && !L3Common.isNullOrEmpty(response)) {
+
+                    //スクロール量を保存
+                    var listScroll = $(".scrollBody").scrollTop();
+
                     var updateTag = null;
                     updateTag = $("#chip-customer-info-board-listbox");
 
@@ -376,6 +380,9 @@ var app = {
 
                     //表示対象0件時、メッセージを表示
                     $(".dispNoBodyRow").removeClass("dispNone");
+
+                    //スクロール量を反映
+                    $(".scrollBody").scrollTop(listScroll);
 
                     //正常終了
                     dfd.resolve(response);
