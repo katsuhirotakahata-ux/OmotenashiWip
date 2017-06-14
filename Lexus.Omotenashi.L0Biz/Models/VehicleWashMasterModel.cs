@@ -11,16 +11,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
     public class NumberofWashWorkInfo
     {
         ///// <summary>
-        ///// 会社コード
-        ///// </summary>
-        public string cdKaisya { get; set; }
-
-        ///// <summary>
-        ///// 店舗コード
-        ///// </summary>
-        public string cdTenpo { get; set; }
-
-        ///// <summary>
         ///// 洗車枠計画日
         ///// </summary>
         //public string ddWashSpec { get; set; }

@@ -15,27 +15,26 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// 洗車作業時間マスタを検索し、対象時間の作業人数を取得する
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="commonParam"></param>
         /// <param name="targetTime">対象時間</param>
         /// <returns></returns>
-        int GetVehicleWashWorkerCount(string kaisyaCd, string tenpoCd, DateTime targetTime);
+        int GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime);
 
         /// <summary>
         /// 洗車作業時間マスタを検索し、時間毎の作業人数を取得する。
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="commonParam"></param>
         /// <param name="targetTime">対象日</param>
         /// <returns></returns>
-        List<NumberofWashWorkInfo> GetNumberofWashWorkList(string kaisyaCd, string tenpoCd, string targetDate);
+        List<NumberofWashWorkInfo> GetNumberofWashWorkList(CommonParameter commonParam, string targetDate);
 
         /// <summary>
         /// 洗車作業時間マスタと洗車時間枠マスタの内容を洗い替える。
         /// </summary>
+        /// <param name="commonParam"></param>
         /// <param name="washWorkInfo">洗車作業時間情報</param>
         /// <returns></returns>
-        int SetNumberofWashWork(List<NumberofWashWorkInfo> washWorkInfo);
+        int SetNumberofWashWork(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo);
 
         /// 洗車作業時間情報の排他チェック
         /// </summary>
