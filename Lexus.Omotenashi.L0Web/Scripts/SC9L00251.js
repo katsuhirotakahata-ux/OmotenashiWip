@@ -77,10 +77,10 @@ L00251 = {
             'class': 'L00251-minus-btn'
         })
         var numberInput = $('<input>', {
-            type: 'number',
+            type: 'text',
             'class': 'L00251-number-input',
             value: num,
-            maxlength: 2,
+            maxlength: '2',
             title: ''
         })
         var numberLabel = $('<div>', {
@@ -106,6 +106,9 @@ L00251 = {
         return numberDiv;
     },
 
+    /**
+     * 行生成
+     */
     createRow: function (record) {
         var delBtn = L00251.createDeleteButton()
         var left = $('<div>', {
@@ -156,6 +159,30 @@ L00251 = {
         }
     },
 
+    setButtonEventHandler: function () {
+        var plus = function (old) {
+            return Math.min(99, old + 1)
+        }
+        var minus = function (old) {
+            return Math.max(1, old - 1)
+        }
+        var handler = function (action) {
+            return function (event) {
+                var row = $(event.target).parents('.L00251-row')
+                var num = row.data('row-num')
+                var old = parseInt(row.find('.L00251-number-input').val().trim())
+                var newNum = action(old)
+                row.find('.L00251-number-input').val(newNum)
+            }
+        }
+
+        $('.L00251-plus-btn').off('click')
+        $('.L00251-plus-btn').on('click', handler(plus))
+
+        $('.L00251-minus-btn').off('click')
+        $('.L00251-minus-btn').on('click', handler(minus))
+    },
+
     /**
      * 登録データ取得
      */
@@ -183,6 +210,7 @@ $(function () {
     $('#L00251-add-btn').on('click', function (event) {
         var row = L00251.createRow()
         $('#L00251-scroll').append(row)
+        L00251.setButtonEventHandler()
     })
 
     $('.L00251-regist-btn').on('click', function (event) {
@@ -191,9 +219,5 @@ $(function () {
     $('.L00251-cancel-btn').on('click', function (event) {
     })
 
-    $('.L00251-plus-btn').on('click', function (event) {
-        var num = $(event.target).parents('.L00251-row').data('row-num')
-    })
-    $('.L00251-minus-btn').on('click', function (event) {
-    })
+    L00251.setButtonEventHandler()
 })

@@ -62,6 +62,15 @@
     padding: 2px;
 }
 
+.L00251-minus-btn,
+.L00251-plus-btn,
+#L00251-add-btn,
+#L00251-cancel-btn,
+#L00251-regist-btn {
+    user-select: none;
+    cursor: pointer;
+}
+
 #L00251-hour-title,
 #L00251-number-title,
 #L00251-default-lbl {
