@@ -36,7 +36,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="washWorkInfo">洗車作業時間情報</param>
         /// <returns></returns>
         int SetNumberofWashWork(List<NumberofWashWorkInfo> washWorkInfo);
-        }
 
         /// <summary>
         /// 洗車作業人数情報の排他チェック
@@ -64,5 +63,5 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="washWorkerNum"></param>
         /// <returns></returns>
         int SetWashWasterInfo(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo, List<WashWorkerNumInfo> washWorkerNum);
-
+    }
 }

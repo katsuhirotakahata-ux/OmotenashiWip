@@ -10,16 +10,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
     /// </summary>
     public class NumberofWashWorkInfo
     {
-        /// <summary>
-        /// 会社コード
-        /// </summary>
-        public string cdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        public string cdTenpo { get; set; }
-
         ///// <summary>
         ///// 洗車枠計画日
         ///// </summary>
@@ -51,29 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
         public int noWPeople { get; set; }
 
         /// <summary>
-        /// 更新日時
-        /// </summary>
-        public DateTime dtkoshin { get; set; }
-    }
-
-
-    /// <summary>
-    /// 洗車作業人数情報
-    /// </summary>
-    public class WashWorkerNumInfo
-    {
-        /// <summary>
-        /// 1時間あたりの作業人数
-        /// </summary>
-        public int noWPeople { get; set; }
-
-        /// <summary>
-        /// 1時間あたりの洗車台数
-        /// </summary>
-        public int noHourSpec { get; set; }
-
-        /// <summary>
-        /// 更新日時
+        /// データ更新日時
         /// </summary>
         public DateTime dtkoshin { get; set; }
     }
