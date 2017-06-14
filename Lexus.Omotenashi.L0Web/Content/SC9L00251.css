@@ -1,4 +1,9 @@
-﻿html {
+﻿* {
+    maring: 0;
+    padding: 0;
+}
+
+html {
     position: relative;
     width: 1536px;
     height: 100%;
@@ -24,12 +29,13 @@
 }
 
 #L00251-scroll-parent {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
     overflow: hidden;
+    height: 100%;
 }
 
 #L00251-scroll {
-    height: auto;
+    height: 100%;
     width: calc(100% + 18px);
     display: flex;
     flex-direction: column;
@@ -99,14 +105,17 @@ div.L00251-col-right {
 }
 
 div.L00251-col-left {
+    display: flex;
     flex: 0 0 20%;
 }
 
 div.L00251-col-center {
+    display: flex;
     flex: 0 0 50%;
 }
 
 div.L00251-col-right {
+    display: flex;
     flex: 0 0 30%;
 }
 
@@ -125,16 +134,13 @@ img.L00251-del-btn {
 .L00251-time-start,
 .L00251-time-tilde,
 .L00251-time-end {
-    flex: 1 1 auto;
+    flex: 0 0 content;
     vertical-align: middle;
     text-align: center;
 }
 
 .L00251-time-tilde {
-    flex: 1 1 auto;
     align-self: center;
-    margin: 0;
-    padding: 0;
 }
 
 .L00251-time-start,
@@ -147,9 +153,11 @@ img.L00251-del-btn {
 }
 
 .L00251-time {
+    flex: 0 0 content;
 }
 
 .L00251-number {
+    flex: 0 0 content;
 }
 
 .L00251-time,

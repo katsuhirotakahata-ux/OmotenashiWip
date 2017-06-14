@@ -425,6 +425,8 @@
     <Content Include="Image\SC9L00251\black_button.png" />
     <Content Include="Image\SC9L00251\close_button2.png" />
     <Content Include="Image\SC9L00251\featuresListBg2.png" />
+    <Content Include="Image\SC9L00251\header_hour.png" />
+    <Content Include="Image\SC9L00251\header_people.png" />
     <Content Include="Image\SC9L00251\pop_header1.png" />
     <Content Include="Image\SC9L00252\basic_Label1.png" />
     <Content Include="Image\SC9L00252\blackbox.png" />

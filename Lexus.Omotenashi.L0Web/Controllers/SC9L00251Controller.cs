@@ -105,20 +105,20 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 sb.Append("\"power\": [");
                 sb.Append(String.Join(",", data.Select(d =>
                 {
-                    return string.Format("{{ \"people\": \"{0}\", \"hour\": \"{1}\", \"update\":\"{2}\" }}",
-                        d.noWPeople,
-                        d.noHourSpec,
-                        d.dtkoshin.ToString());
+                    return string.Format("{{ \"{0}\": \"{1}\", \"{2}\": \"{3}\", \"{4}\":\"{5}\" }}",
+                        "people", d.noWPeople,
+                        "hour", d.noHourSpec,
+                        "update", d.dtkoshin.ToString());
                 })));
                 sb.Append("],");
                 sb.Append("\"hour\": [");
                 sb.Append(String.Join(",", time.Select(d =>
                 {
-                    return string.Format("{{ \"start\": \"{0}\", \"end\": \"{0}\", \"people\": \"{0}\", \"update\": \"{0}\" }}",
-                         d.dtWSpecSt,
-                         d.dtWSpecEd,
-                         d.noWPeople,
-                         d.dtkoshin.ToString());
+                    return string.Format("{{ \"{0}\": \"{1}\", \"{2}\": \"{3}\", \"{4}\": \"{5}\", \"{6}\": \"{7}\" }}",
+                         "start", d.dtWSpecSt,
+                         "end", d.dtWSpecEd,
+                         "people", d.noWPeople,
+                         "update", d.dtkoshin.ToString());
                 })));
                 sb.Append("]");
                 sb.Append("}");
