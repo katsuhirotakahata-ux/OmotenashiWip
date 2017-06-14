@@ -649,7 +649,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var workCompTime = DateTime.MaxValue; // 作業完了日時
             DateTime.TryParseExact(visitorDTO.ddSgyoed + visitorDTO.tmSgyoed, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out workCompTime);
 
-            if (visitorDTO.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&          // 来店目的：洗車
+            if (visitorDTO.kbReserv == L3Constant.DB.KB_RESERV.FREE &&                  // 予約区分：無料洗車
                 visitorDTO.kbUmatigaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT &&  // 待ち外出区分：外出
                 (dto313t.CdWashStatus == null ||                                        // 洗車ステータス：Null
                  dto313t.CdWashStatus == L3Constant.DB.CD_WASHSTAT.WAIT) &&             // 洗車ステータス：待ち

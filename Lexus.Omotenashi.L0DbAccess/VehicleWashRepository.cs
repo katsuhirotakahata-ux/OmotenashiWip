@@ -120,15 +120,18 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sb.AppendLine("-- 来店者情報の取得");
                 sb.AppendLine("SELECT");
-                sb.AppendLine("  CD_UMOKUTEKI,");
-                sb.AppendLine("  KB_UMATIGAISYUTU,");
-                sb.AppendLine("  CD_VCL,");
-                sb.AppendLine("  DD_SGYOED,");
-                sb.AppendLine("  TM_SGYOED");
+                sb.AppendLine("  L240V.CD_UMOKUTEKI,");
+                sb.AppendLine("  L240V.KB_UMATIGAISYUTU,");
+                sb.AppendLine("  L240V.CD_VCL,");
+                sb.AppendLine("  L240V.DD_SGYOED,");
+                sb.AppendLine("  L240V.TM_SGYOED,");
+                sb.AppendLine("  L315V.KB_RESERV");
                 sb.AppendLine("FROM");
-                sb.AppendLine("  TVWL240V");
+                sb.AppendLine("  TVWL240V L240V");
+                sb.AppendLine("LEFT JOIN TVWL315V L315V");
+                sb.AppendLine("       ON L240V.CD_RTT = L315V.P_CD_RTT");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("      CD_RTT = :CD_RTT");
+                sb.AppendLine("      L240V.CD_RTT    = :CD_RTT");
 
                 cmd.Add(":CD_RTT", rttId);
                 cmd.CommandText = sb.ToString();
