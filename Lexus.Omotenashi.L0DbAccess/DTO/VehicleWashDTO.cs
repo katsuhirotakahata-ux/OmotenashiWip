@@ -1093,6 +1093,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("TM_SGYOED")]
         public string tmSgyoed { get; set; }
+
+        /// <summary>
+        /// 予約区分
+        /// </summary>
+        [Column("KB_RESERV")]
+        public string kbReserv { get; set; }
     }
 }
 

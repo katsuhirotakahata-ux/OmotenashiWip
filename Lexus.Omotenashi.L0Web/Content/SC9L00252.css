@@ -117,6 +117,9 @@ body {
     cursor:default;
     height:60px;
     width:172px;
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/basic_Label1.png);
 }
 
 .leftArea-list-Area2 {

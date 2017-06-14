@@ -422,6 +422,14 @@
     <Content Include="Image\purpose_button_bg01.png" />
     <Content Include="Image\purpose_button_bg02.png" />
     <Content Include="Image\reservation_select.png" />
+    <Content Include="Image\SC9L00252\basic_Label1.png" />
+    <Content Include="Image\SC9L00252\blackbox.png" />
+    <Content Include="Image\SC9L00252\close_button2.png" />
+    <Content Include="Image\SC9L00252\featuresListBg.png" />
+    <Content Include="Image\SC9L00252\featuresListBg2.png" />
+    <Content Include="Image\SC9L00252\pop_bg_info.png" />
+    <Content Include="Image\SC9L00252\pop_header1.png" />
+    <Content Include="Image\SC9L00252\pop_header2.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\tab_btn01_off.png" />
     <Content Include="Image\tab_btn01_on.png" />
@@ -567,7 +575,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Image\SC9L00252\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />

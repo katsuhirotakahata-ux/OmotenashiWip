@@ -1870,7 +1870,7 @@ $(function () {
 
         // 詳細表示
         gPushQueue.StopMonitor();
-        SC9L00243.Show(id, chipNo, window.location, '2', '2', '2', '2', '2', '2',
+        SC9L00243.Show(id, chipNo, "", '2', '2', '2', '2', '2', '2',
             // callBackLoadComplete
             function () {
                 L3Common.LoadComplete()
