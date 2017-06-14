@@ -146,6 +146,7 @@
     <Compile Include="Models\SC9L00242Detail.cs" />
     <Compile Include="Models\SC9L00242Model.cs" />
     <Compile Include="Models\SC9L00242SelectItems.cs" />
+    <Compile Include="Models\SC9L00251Model.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />

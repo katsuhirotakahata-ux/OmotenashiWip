@@ -1,0 +1,60 @@
+﻿body {
+    height: 980px;
+}
+
+#L00251-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: flex-start;
+    align-content: center;
+}
+
+#L00251-main {
+    flex: 1 0 auto;
+}
+
+#L00251-bottom {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-content: center;
+}
+
+#L00251-scroll {
+    flex: 1 0 100%;
+    overflow-y: scroll;
+}
+
+#L00251-add-btn {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+#L00251-cancel-btn,
+#L00251-regist-btn {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    flex: 0 0 150px;
+    text-align: center;
+}
+
+div.L00251-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+div.L00251-col-left {
+    flex: 1 0 25%;
+}
+
+div.L00251-col-center {
+    flex: 1 0 50%;
+}
+
+div.L00251-col-right {
+    flex: 1 0 25%;
+}
