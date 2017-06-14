@@ -138,6 +138,13 @@ OC9L00229.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   }
 };
 
+/**
+  * 文字数によりフォントサイズを自動調整します。
+  * @param {Object} elementId - 取得した漢字名orカナ名
+  * @param {Object} minFont - 最小のフォントサイズ
+  * @param {Object} maxFont - 最大のフォントサイズ
+  * @param {Object} maxLength - 最大文字数
+  */
 OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
 
     var params = {};
@@ -162,7 +169,7 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
 };
 
 /**
-  * 文字数によってフォントサイズを自動調整します。
+  * 名義人のみの場合に文字数を自動調整します。
   * @param {Object} kjid - 取得した漢字名
   * @param {Object} knid - 取得したカナ名
   */
@@ -173,51 +180,14 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
 };
 
 /**
-  * 文字数によってフォントサイズを自動調整します。
+  * 名義人と使用者の二人が存在する場合に文字数を自動調整します。
   * @param {Object} kjid - 取得した漢字名
   * @param {Object} knid - 取得したカナ名
   */
 OC9L00229.changeSizeDouble = function (kjid, knid) {
-
-    var fSize;
-    var fSizeKana;
-
-    //文字数が１４文字以上の場合フォントを１８に指定
-    if ($(kjid).text().length >= 14) {
-
-        fSize = 14
-        //文字数が１４文字未満の場合フォントサイズを文字数に合わせて調整する
-    } else {
-
-        fSize = $(kjid).text().length
-    };
-
-    //文字数が３０文字以上の場合フォントを15に指定
-    if ($(knid).text().length >= 30) {
-
-        fSizeKana = 30
-        //文字数が３０文字未満の場合フォントサイズを文字数に合わせて調整する
-    } else {
-
-        fSizeKana = $(knid).text().length
-    };
-
-    //文字サイズを自動調節
-    $(kjid).flowtype({
-        minimum: 252,
-        maximum: 252,
-        minFont: 18,
-        maxFont: 46,
-        fontRatio: fSize
-    });
-
-    $(knid).flowtype({
-        minimum: 225,
-        maximum: 225,
-        minFont: 15,
-        maxFont: 30,
-        fontRatio: fSizeKana
-    });
+    
+    OC9L00229.changeFontSize(kjid, 18, 46, 21);
+    OC9L00229.changeFontSize(knid, 15, 30);
 };
 
 $(function () {
