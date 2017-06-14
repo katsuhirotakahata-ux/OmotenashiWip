@@ -40,25 +40,24 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="targetDate">対象日</param>
         /// <returns></returns>
-        List<TVWL321M_DTO> GetNumberofWashWorkList(string kaisyaCd, string tenpoCd, string targetDate);
+        List<TVWL321M_DTO> GetNumberofWashWorkList(string kaisyaCd, string tenpoCd);
 
         //int SetNumberofWashWork(List<NumberofWashWorkInfo> washWorkInfo);
 
-            /// <summary>
-        /// 洗車時間枠マスタ削除
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        void DeleteWashHourMaster(string kaisyaCd, string tenpoCd);
+        ///// <summary>
+        ///// 洗車時間枠マスタ削除
+        ///// </summary>
+        ///// <param name="kaisyaCd"></param>
+        ///// <param name="tenpoCd"></param>
+        ///// <returns></returns>
+        //void DeleteWashHourMaster(string kaisyaCd, string tenpoCd);
 
-        /// <summary>
-        /// 洗車時間枠マスタ登録
-        /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
-        void InsertWashHourMaster(TVWL314M_DTO dto);
+        ///// <summary>
+        ///// 洗車時間枠マスタ登録
+        ///// </summary>
+        ///// <param name="dto"></param>
+        ///// <returns></returns>
+        //void InsertWashHourMaster(TVWL314M_DTO dto);
     }
 }

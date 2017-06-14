@@ -121,6 +121,84 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return returnModel;
         }
 
+        /// <summary>
+        /// 洗車作業時間マスタを検索し、対象時間の作業人数を取得する
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="targetTime">対象時間</param>
+        /// <returns></returns>
+        public int GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime)
+        {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, targetTime:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetTime));
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(commonParam.cdKaisya))
+                throw new ArgumentException("Argument Err (commonParam.cdKaisya)");
+
+            if (String.IsNullOrEmpty(commonParam.cdTenpo))
+                throw new ArgumentException("Argument Err (commonParam.cdTenpo)");
+
+            // 作業人数取得
+            List<TVWL321M_DTO> list = DbContext.VehicleWashMaster.GetVehicleWashWorkerCount(commonParam.cdKaisya, commonParam.cdTenpo, targetTime.ToString("HHmm"));
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            // 洗車作業時間マスタ.基本設定フラグが0：追加設定のレコードが取得できた場合
+            if (list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.ADD_SETTING).Count() > 0)
+            {
+                return list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.ADD_SETTING).Single().NoWPeople;
+            }
+            // 洗車作業時間マスタ.基本設定フラグが1：基本設定のレコードのみの場合
+            else if (list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING).Count() > 0)
+            {
+                return list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING).Single().NoWPeople;
+            }
+            //レコードが取得できなかった場合
+            else
+            {
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// 洗車作業時間マスタを検索し、時間毎の作業人数を取得する。
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <returns></returns>
+        public List<NumberofWashWorkInfo> GetNumberofWashWorkList(CommonParameter commonParam)
+        {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}", commonParam.cdKaisya, commonParam.cdTenpo));
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(commonParam.cdKaisya))
+                throw new ArgumentException("Argument Err (commonParam.cdKaisya)");
+
+            if (String.IsNullOrEmpty(commonParam.cdTenpo))
+                throw new ArgumentException("Argument Err (commonParam.cdTenpo)");
+
+            // 洗車枠情報取得
+            List<TVWL321M_DTO> list = DbContext.VehicleWashMaster.GetNumberofWashWorkList(commonParam.cdKaisya, commonParam.cdTenpo);
+
+
+            // 取得した洗車枠情報を戻り値に格納する
+            var retList = list.AsParallel().AsOrdered().Select(row => new NumberofWashWorkInfo()
+            {
+                noSetting = row.NoSetting,      // 洗車枠設定行番号
+                flWDefault = row.FlWDefault,    // 基本設定フラグ
+                dtWSpecSt = row.DtWSpecSt,      // 洗車枠開始時間
+                dtWSpecEd = row.DtWSpecEd,      // 洗車枠終了時間
+                noWPeople = row.NoWPeople       // 1時間あたりの作業人数
+            }).ToList();
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return retList;
+        }
+
         #endregion
 
         #region 洗車マスタ登録
@@ -174,91 +252,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return 0;
         }
-        #endregion
-
-        /// <summary>
-        /// 洗車作業時間マスタを検索し、対象時間の作業人数を取得する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="targetTime">対象時間</param>
-        /// <returns></returns>
-        public int GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime)
-        {
-
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, targetTime:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetTime));
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (commonParam.cdKaisya)");
-
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (commonParam.cdTenpo)");
-
-            // 作業人数取得
-            List<TVWL321M_DTO> list = DbContext.VehicleWashMaster.GetVehicleWashWorkerCount(commonParam.cdKaisya, commonParam.cdTenpo, targetTime.ToString("HHmm"));
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            // 洗車作業時間マスタ.基本設定フラグが0：追加設定のレコードが取得できた場合
-            if (list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.ADD_SETTING).Count() > 0)
-            {
-                return list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.ADD_SETTING).Single().NoWPeople;
-            }
-            // 洗車作業時間マスタ.基本設定フラグが1：基本設定のレコードのみの場合
-            else if (list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING).Count() > 0)
-            {
-                return list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING).Single().NoWPeople;
-            }
-            //レコードが取得できなかった場合
-            else
-            {
-                return 0;
-            }
-        }
-
-        /// <summary>
-        /// 洗車作業時間マスタを検索し、時間毎の作業人数を取得する。
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="targetTime">対象日</param>
-        /// <returns></returns>
-        public List<NumberofWashWorkInfo> GetNumberofWashWorkList(CommonParameter commonParam, string targetDate)
-        {
-
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, targetDate:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetDate));
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (commonParam.cdKaisya)");
-
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (commonParam.cdTenpo)");
-
-            if (String.IsNullOrEmpty(targetDate))
-                throw new ArgumentException("Argument Err (targetDate)");
-
-            // 洗車枠情報取得
-            List<TVWL321M_DTO> list = DbContext.VehicleWashMaster.GetNumberofWashWorkList(commonParam.cdKaisya, commonParam.cdTenpo, targetDate);
-
-
-            // 取得した洗車枠情報を戻り値に格納する
-            var retList = list.AsParallel().AsOrdered().Select(row => new NumberofWashWorkInfo()
-            {
-                noSetting = row.NoSetting,      // 洗車枠設定行番号
-                flWDefault = row.FlWDefault,    // 基本設定フラグ
-                dtWSpecSt = row.DtWSpecSt,      // 洗車枠開始時間
-                dtWSpecEd = row.DtWSpecEd,      // 洗車枠終了時間
-                noWPeople = row.NoWPeople       // 1時間あたりの作業人数
-            }).ToList();
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            
-            return retList;
-        }
 
         /// <summary>
         /// 洗車作業時間マスタと洗車時間枠マスタの内容を洗い替える。
@@ -295,8 +288,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             for (int i = 0; i < washWorkInfo.Count(); i++)
             {
                 var dto = new TVWL321MDTO(UserId, ProgramId);
-                dto.cdKaisya = commonParam.cdKaisya;            // 会社コード
-                dto.cdTenpo = commonParam.cdTenpo;              // 店舗コード
+                dto.cdKaisya = commonParam.cdKaisya;                // 会社コード
+                dto.cdTenpo = commonParam.cdTenpo;                  // 店舗コード
                 dto.noWashSetting = washWorkInfo[i].noSetting;      // 洗車枠設定行番号
                 dto.flWashDefault = washWorkInfo[i].flWDefault;     // 基本設定フラグ
                 dto.tmWashSpecStart = washWorkInfo[i].dtWSpecSt;    // 洗車枠開始時間
@@ -320,19 +313,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車時間枠マスタに1：基本設定のレコードを追加する
             var defaultSetting = washWorkInfo.Where(s => s.flWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING);
             var listdefaultSetting = new List<TVWL314MDTO>();
-            int stratTime = int.Parse(defaultSetting.Single().dtWSpecSt.Substring(0,2));
+            int stratTime = int.Parse(defaultSetting.Single().dtWSpecSt.Substring(0, 2));
             int endTime = int.Parse(defaultSetting.Single().dtWSpecEd.Substring(0, 2));
 
             // 洗車枠終了時間 - 洗車枠開始時間の分、以下の処理を行う
             for (int i = 0; i < endTime - stratTime; i++)
             {
                 var dto = new TVWL314MDTO();
-                dto.CdKaisya = commonParam.cdKaisya;                                // 会社コード
-                dto.CdTenpo = commonParam.cdTenpo;                                  // 店舗コード
-                dto.DdWashplan = "*";                                                           // 洗車計画日
-                dto.TmWashHour = i + stratTime;                                                 // 洗車計画時間
-                dto.NoHourSpec = int.Parse(noCar[defaultSetting.Single().noWPeople].ToString());   // 1時間あたりの洗車台数
-                dto.NoWPeople = defaultSetting.Single().noWPeople;                              // 1時間あたりの作業人数
+                dto.CdKaisya = commonParam.cdKaisya;                                                // 会社コード
+                dto.CdTenpo = commonParam.cdTenpo;                                                  // 店舗コード
+                dto.DdWashplan = "*";                                                               // 洗車計画日
+                dto.TmWashHour = i + stratTime;                                                     // 洗車計画時間
+                dto.NoHourSpec = int.Parse(noCar[defaultSetting.Single().noWPeople].ToString());    // 1時間あたりの洗車台数
+                dto.NoWPeople = defaultSetting.Single().noWPeople;                                  // 1時間あたりの作業人数
                 //this.DbContext.VehicleWashMaster.InsertWashHourMaster(dto);
                 this.DbContext.TVWL314M.Insert(dto);
                 listdefaultSetting.Add(dto);
@@ -348,20 +341,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 for (int i = 0; i < endTime - stratTime; i++)
                 {
                     var dto = new TVWL314MDTO();
-                    dto.CdKaisya = commonParam.cdKaisya;                            // 会社コード
-                    dto.CdTenpo = commonParam.cdTenpo;                              // 店舗コード
-                    dto.DdWashplan = DateTime.Now.ToWashPlan();                                 // 洗車計画日
-                    dto.TmWashHour = i + stratTime;                                             // 洗車計画時間
+                    dto.CdKaisya = commonParam.cdKaisya;                                                    // 会社コード
+                    dto.CdTenpo = commonParam.cdTenpo;                                                      // 店舗コード
+                    dto.DdWashplan = DateTime.Now.ToWashPlan();                                             // 洗車計画日
+                    dto.TmWashHour = i + stratTime;                                                         // 洗車計画時間
                     var add = addSetting.Where(s => int.Parse(s.dtWSpecSt.Substring(0, 2)) <= i + stratTime && int.Parse(s.dtWSpecEd.Substring(0, 2)) > i + stratTime);
                     if (add.Count() > 0)
                     {
-                        dto.NoHourSpec = int.Parse(noCar[add.Single().noWPeople].ToString());      // 1時間あたりの洗車台数
-                        dto.NoWPeople = add.Single().noWPeople;                                 // 1時間あたりの作業人数
+                        dto.NoHourSpec = int.Parse(noCar[add.Single().noWPeople].ToString());               // 1時間あたりの洗車台数
+                        dto.NoWPeople = add.Single().noWPeople;                                             // 1時間あたりの作業人数
                     }
                     else
                     {
-                        dto.NoHourSpec = int.Parse(noCar[defaultSetting.Single().noWPeople].ToString());   // 1時間あたりの洗車台数
-                        dto.NoWPeople = defaultSetting.Single().noWPeople;                              // 1時間あたりの作業人数
+                        dto.NoHourSpec = int.Parse(noCar[defaultSetting.Single().noWPeople].ToString());    // 1時間あたりの洗車台数
+                        dto.NoWPeople = defaultSetting.Single().noWPeople;                                  // 1時間あたりの作業人数
                     }
                     //this.DbContext.VehicleWashMaster.InsertWashHourMaster(dto);
                     this.DbContext.TVWL314M.Insert(dto);
@@ -380,12 +373,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 break;
                             }
                             var dto = new TVWL314MDTO();
-                            dto.CdKaisya = commonParam.cdKaisya;                                 // 会社コード
-                            dto.CdTenpo = commonParam.cdTenpo;                                   // 店舗コード
-                            dto.DdWashplan = DateTime.Now.ToWashPlan();                                     // 洗車計画日
-                            dto.TmWashHour = j + int.Parse(addbefore.ElementAt(i).dtWSpecSt.Substring(0, 2));               // 洗車計画時間
-                            dto.NoHourSpec = int.Parse(noCar[addbefore.ElementAt(i).noWPeople].ToString());    // 1時間あたりの洗車台数
-                            dto.NoWPeople = addbefore.ElementAt(i).noWPeople;                               // 1時間あたりの作業人数
+                            dto.CdKaisya = commonParam.cdKaisya;                                                // 会社コード
+                            dto.CdTenpo = commonParam.cdTenpo;                                                  // 店舗コード
+                            dto.DdWashplan = DateTime.Now.ToWashPlan();                                         // 洗車計画日
+                            dto.TmWashHour = j + int.Parse(addbefore.ElementAt(i).dtWSpecSt.Substring(0, 2));   // 洗車計画時間
+                            dto.NoHourSpec = int.Parse(noCar[addbefore.ElementAt(i).noWPeople].ToString());     // 1時間あたりの洗車台数
+                            dto.NoWPeople = addbefore.ElementAt(i).noWPeople;                                   // 1時間あたりの作業人数
                             this.DbContext.TVWL314M.Insert(dto);
                         }
                     }
@@ -403,11 +396,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 break;
                             }
                             var dto = new TVWL314MDTO();
-                            dto.CdKaisya = commonParam.cdKaisya;                                  // 会社コード
-                            dto.CdTenpo = commonParam.cdTenpo;                                    // 店舗コード
+                            dto.CdKaisya = commonParam.cdKaisya;                                            // 会社コード
+                            dto.CdTenpo = commonParam.cdTenpo;                                              // 店舗コード
                             dto.DdWashplan = DateTime.Now.ToWashPlan();                                     // 洗車計画日
-                            dto.TmWashHour = j;                // 洗車計画時間
-                            dto.NoHourSpec = int.Parse(noCar[addafter.ElementAt(i).noWPeople].ToString());     // 1時間あたりの洗車台数
+                            dto.TmWashHour = j;                                                             // 洗車計画時間
+                            dto.NoHourSpec = int.Parse(noCar[addafter.ElementAt(i).noWPeople].ToString());  // 1時間あたりの洗車台数
                             dto.NoWPeople = addafter.ElementAt(i).noWPeople;                                // 1時間あたりの作業人数
                             this.DbContext.TVWL314M.Insert(dto);
                         }
@@ -419,5 +412,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return 0;
         }
+        #endregion
+
     }
 }

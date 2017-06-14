@@ -30,12 +30,39 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 cdKaisya = "02",
                 cdTenpo = "108"
             };
-            DateTime dt = new DateTime(2017, 06, 12, 14, 0, 0);
+            DateTime dt = new DateTime(2017, 06, 14, 1, 0, 0);
             var l0Context = new L0ServiceContext("TEST01");
             try
             {
                 //l0context.Start();
-                var ret = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp.cdKaisya, cp.cdTenpo, dt);
+                var ret = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, dt);
+                //l0context.Success();
+                        }
+            catch (Exception e)
+            {
+                //l0context.Abort();
+                Log.Error(e.Message);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// çÏã∆êiíªó\é¿éÊìæAPI
+        /// </summary>
+        [TestMethod]
+        public void GetNumberofWashWorkListTest()
+        {
+            var cp = new CommonParameter("TEST00")
+            {
+                cdKaisya = "03",
+                cdTenpo = "108"
+            };
+            string dt = "*";
+            var l0Context = new L0ServiceContext("TEST01");
+            try
+            {
+                //l0context.Start();
+                var ret = l0Context.VehicleWashMaster.GetNumberofWashWorkList(cp);
                 //l0context.Success();
             }
             catch (Exception e)
@@ -106,7 +133,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             try
             {
                 //l0context.Start();
-                var ret = l0Context.VehicleWashMaster.SetNumberofWashWork(washWorkInfoList);
+                var ret = l0Context.VehicleWashMaster.SetNumberofWashWork(cp, washWorkInfoList);
                 //l0context.Success();
             }
             catch (Exception e)
