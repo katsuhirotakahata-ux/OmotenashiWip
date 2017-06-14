@@ -1343,6 +1343,31 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 洗車作業人数マスタの削除
         /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public int DeleteAll(string cdKaisya, string cdTenpo)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine(" -- 洗車作業時間マスタの削除            ");
+            sb.AppendLine(" DELETE FROM TVWL320M                   ");
+            sb.AppendLine("       WHERE CD_KAISYA   = :CD_KAISYA   ");
+            sb.AppendLine("         AND CD_TENPO    = :CD_TENPO    ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 洗車作業人数マスタの削除
+        /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>

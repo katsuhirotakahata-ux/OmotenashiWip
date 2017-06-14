@@ -279,6 +279,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        int DeleteAll(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 洗車作業人数マスタの削除
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
         /// <param name="ddWashSpec"></param>
         /// <param name="noWashSetting"></param>
         /// <returns></returns>

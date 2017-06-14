@@ -100,7 +100,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(commonParam.cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
-            // 洗車リストを取得する
+            // 洗車作業人数マスタを取得する
             List<TVWL320MDTO> resultDTO = this.DbContext.TVWL320M.SelectAll(commonParam.cdKaisya, commonParam.cdTenpo);
             List<WashWorkerNumInfo> returnModel = new List<WashWorkerNumInfo>();
 
@@ -135,6 +135,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                      List<NumberofWashWorkInfo> washWorkInfo,
                                      List<WashWorkerNumInfo> washWorkerNum)
         {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(commonParam.cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(commonParam.cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 必須項目チェック
+            foreach (var data in washWorkInfo)
+            {
+            }
+            // 必須項目チェック
+            foreach (var data in washWorkerNum)
+            {
+            }
+
+            // 洗車作業人数マスタを削除する
+            this.DbContext.TVWL320M.DeleteAll(commonParam.cdKaisya, commonParam.cdTenpo);
+
+            // 洗車作業人数マスタを新規作成する
+            foreach (var data in washWorkerNum) 
+            {
+                TVWL320MDTO insertModel = new TVWL320MDTO()
+                {
+                    cdKaisya = commonParam.cdKaisya,
+                    cdTenpo = commonParam.cdTenpo,
+                    noHourSpec = data.noHourSpec,
+                    noWashPeople = data.noWPeople,
+                    DtKosin = DateTime.Now,
+                };
+
+                // 洗車作業人数マスタにデータを作成する
+                this.DbContext.TVWL320M.Insert(insertModel);
+            }
+
+            // 洗車作業時間マスタの更新、洗車時間枠マスタの更新を行う
+            this.SetNumberofWashWork(commonParam, washWorkInfo);
+
             return 0;
         }
         #endregion
