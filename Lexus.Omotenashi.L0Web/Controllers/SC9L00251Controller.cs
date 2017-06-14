@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             try
             {
-                return View(this.Model);
+                return View(Model);
             }
             catch (Exception e)
             {
@@ -55,6 +55,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// 登録
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Commit()
+        {
+            return new EmptyResult();
         }
         #endregion
 

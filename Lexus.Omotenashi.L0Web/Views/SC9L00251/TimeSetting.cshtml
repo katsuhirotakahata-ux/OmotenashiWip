@@ -1,24 +1,43 @@
 ﻿<div id="L00251-main">
-    <div class="L00251-row">
+    <!-- ヘッダー行 -->
+    <div class="L00251-row" data-row-num="0">
         <div class="L00251-col-left">
             <div id="L00251-add-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>追加</div>
         </div>
         <div class="L00251-col-center">
-            <div id="L00251-hour-title">時間</div>
+            <div id="L00251-hour-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/black_button.png"));'>時間</div>
         </div>
         <div class="L00251-col-right">
-            <div id="L00251-number-title">人数</div>
+            <div id="L00251-number-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/black_button.png"));'>人数</div>
         </div>
     </div>
-    <div class="L00251-row">
+    <!-- 基本設定行 -->
+    <div class="L00251-row" data-row-num="1" data-is-default="true">
         <div class="L00251-col-left">
-            <div id="L00251-default-lbl">基本設定</div>
+            <div id="L00251-default-lbl" style='background-image: url(@Url.Content("~/Image/SC9L00251/black_button.png"));'>基本設定</div>
         </div>
-        <div class="L00251-col-center"></div>
-        <div class="L00251-col-right"></div>
+        <div class="L00251-col-center">
+            <div class="L00251-time">
+                <div class="L00251-time-start" data-start="0800">08:00</div>
+                <div class="L00251-time-tilde">～</div>
+                <div class="L00251-time-end" data-end="2000">20:00</div>
+            </div>
+        </div>
+
+        <div class="L00251-col-right">
+            <div class="L00251-number">
+                <div class="L00251-minus-btn">＜</div>
+                <div class="L00251-row">
+                    <input class="L00251-number-input" type="text" inputmode="numeric" title="" value="1" min="1" max="99" />
+                    <div style="margin-left:4px;">人</div>
+                </div>
+                <div class="L00251-plus-btn">＞</div>
+            </div>
+        </div>
     </div>
 
-    <div id="L00251-scroll">
-
+    <div id="L00251-scroll-parent">
+        <div id="L00251-scroll">
+        </div>
     </div>
 </div>

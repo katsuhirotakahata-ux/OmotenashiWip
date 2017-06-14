@@ -1,1 +1,199 @@
-﻿
+﻿'use strict';
+
+var L00251;
+
+L00251 = {
+    /**
+     * 追加行番号取得
+     */
+    getNewRowNum: function () {
+        return $('.L00251-row[data-row-num]').toArray().reduce(function(acc, val) {
+            return Math.max(acc, $(val).data('row-num'))
+        }, 0) + 1
+    },
+
+    getRow: function(num) {
+        var row = $('.L00251-row[data-row-num="' + num + '"]')
+        return row
+    },
+
+    /**
+     * 削除ボタン生成
+     */
+    createDeleteButton: function () {
+        var imgDiv = $('<div>', {
+            "class": 'L00251-del-div'
+        })
+        var img = $('<img>',
+            {
+                "class": 'L00251-del-btn',
+                src: '/Image/SC9L00251/close_button2.png',
+                on: {
+                    click: function (event) {
+                        var no = $(event.target).parents('.L00251-row').data('row-num')
+                        $('.L00251-row[data-row-num="' + no + '"]').remove()
+                    }
+                }
+            })
+        imgDiv.append(img)
+        return imgDiv
+    },
+
+    /**
+     * 時間範囲要素生成
+     */
+    createTimeDiv: function (start, end) {
+        var startTime = $('<div>', {
+            text: start.substr(0, 2) + ':' + start.substr(2, 2),
+            'class': 'L00251-time-start'
+        })
+        var tilde = $('<p>', {
+            text: '～',
+            'class': 'L00251-time-tilde'
+        })
+        var endTime = $('<div>', {
+            text: end.substr(0, 2) + ':' + end.substr(2, 2),
+            'class': 'L00251-time-end'
+        })
+
+        var timeDiv = $('<div>', {
+            'class': 'L00251-time',
+            'data-time-start': start,
+            'data-time-end': end
+        })
+        timeDiv.append(startTime)
+        timeDiv.append(tilde)
+        timeDiv.append(endTime)
+
+        return timeDiv;
+    },
+
+    /**
+     * 人数設定要素生成
+     */
+    createNumberDiv: function (num) {
+        var minusBtn = $('<div>', {
+            text: '＜',
+            'class': 'L00251-minus-btn'
+        })
+        var numberInput = $('<input>', {
+            type: 'number',
+            'class': 'L00251-number-input',
+            value: num,
+            maxlength: 2,
+            title: ''
+        })
+        var numberLabel = $('<div>', {
+            text: '人'
+        })
+        var div = $('<div>', {
+            'class': 'L00251-row'
+        })
+        div.append(numberInput)
+        div.append(numberLabel)
+        var plusBtn = $('<div>', {
+            text: '＞',
+            'class': 'L00251-plus-btn'
+        })
+        var numberDiv = $('<div>', {
+            'class': 'L00251-number',
+            'data-number': num
+        })
+        numberDiv.append(minusBtn)
+        numberDiv.append(div)
+        numberDiv.append(plusBtn)
+
+        return numberDiv;
+    },
+
+    createRow: function (record) {
+        var delBtn = L00251.createDeleteButton()
+        var left = $('<div>', {
+            "class": 'L00251-col-left'
+        })
+        left.append(delBtn)
+
+        var timeDiv = L00251.createTimeDiv('0800', '0900');
+        var center = $('<div>', {
+            "class": 'L00251-col-center'
+        })
+        center.append(timeDiv)
+
+        var numberDiv = L00251.createNumberDiv(1);
+        var right = $('<div>', {
+            "class": 'L00251-col-right'
+        })
+        right.append(numberDiv)
+
+        var row = $('<div>', {
+            "class": 'L00251-row',
+            'data-row-num': L00251.getNewRowNum(),
+            'data-is-default': false
+        })
+
+        row.append(left)
+        row.append(center)
+        row.append(right)
+
+        return row
+    },
+
+    getRecord: function (row) {
+        var elm = $(row)
+        return {
+            //洗車枠設定行番号
+            noSetting: elm.data('row-num'),
+            //基本設定フラグ
+            flWDefault: elm.data('is-default'),
+            //洗車枠開始時間
+            tmStart: elm.find('.L00251-time-start').data('start'),
+            //洗車枠終了時間
+            tmEnd: elm.find('.L00251-time-end').data('end'),
+            //1時間あたりの作業人数
+            people: elm.find('.L00251-number').data('number'),
+            //更新日時
+            update: new Date()
+        }
+    },
+
+    /**
+     * 登録データ取得
+     */
+    getData: function () {
+        var list = $('.L00251-row[data-row-num!="0"]').toArray().reduce(function (acc, elm) {
+            acc.push(L00251.getRecord(elm))
+        }, [])
+        return list
+    },
+    
+    /**
+     * 登録
+     */
+    commit: function () {
+    },
+
+    /**
+     * 読み込み
+     */
+    load: function () {
+    }
+}
+
+$(function () {
+    $('#L00251-add-btn').on('click', function (event) {
+        var row = L00251.createRow()
+        $('#L00251-scroll').append(row)
+    })
+
+    $('.L00251-regist-btn').on('click', function (event) {
+    })
+
+    $('.L00251-cancel-btn').on('click', function (event) {
+    })
+
+    $('.L00251-plus-btn').on('click', function (event) {
+        var num = $(event.target).parents('.L00251-row').data('row-num')
+    })
+    $('.L00251-minus-btn').on('click', function (event) {
+    })
+})

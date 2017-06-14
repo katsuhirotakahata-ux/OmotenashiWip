@@ -1,20 +1,23 @@
 ﻿@{
     ViewBag.Title = "作業人数設定";
+    Layout = null;
 }
 
-@section header {
+<html>
+<head>
+    <title>@ViewBag.Title</title>
     @Styles.Render("~/Content/SC9L00251")
-}
-
-@section scripts {
+    @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/SC9L00251")
-}
+</head>
+<body>
+    <div id="L00251-root">
+        @Html.Partial("TimeSetting")
 
-<div id="L00251-root">
-    @Html.Partial("TimeSetting")
-
-    <div id="L00251-bottom">
-        <div id="L00251-cancel-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>キャンセル</div>
-        <div id="L00251-regist-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>登録</div>
+        <div id="L00251-bottom">
+            <div id="L00251-cancel-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>キャンセル</div>
+            <div id="L00251-regist-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>登録</div>
+        </div>
     </div>
-</div>
+</body>
+</html>

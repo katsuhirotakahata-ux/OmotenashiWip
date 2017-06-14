@@ -1,5 +1,11 @@
-﻿body {
-    height: 980px;
+﻿html {
+    position: relative;
+    width: 1536px;
+    height: 100%;
+    overflow: hidden;
+    background-color: #414141;
+    color: white;
+    font-size: 36px;
 }
 
 #L00251-root {
@@ -11,7 +17,24 @@
 }
 
 #L00251-main {
-    flex: 1 0 auto;
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+#L00251-scroll-parent {
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+#L00251-scroll {
+    height: auto;
+    width: calc(100% + 18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: scroll;
 }
 
 #L00251-bottom {
@@ -22,39 +45,146 @@
     align-content: center;
 }
 
-#L00251-scroll {
-    flex: 1 0 100%;
-    overflow-y: scroll;
-}
-
 #L00251-add-btn {
+    flex: 0 0 auto;
     background-size: 100% 100%;
     background-repeat: no-repeat;
     text-align: center;
+    width: 100%;
 }
 
 #L00251-cancel-btn,
 #L00251-regist-btn {
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    flex: 0 0 150px;
+    flex: 0 0 300px;
     text-align: center;
+    padding: 2px;
+}
+
+#L00251-hour-title,
+#L00251-number-title,
+#L00251-default-lbl {
+    flex: 0 0 auto;
+    text-align: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    padding: 2px;
+    height: auto;
+    vertical-align: middle;
 }
 
 div.L00251-row {
+    flex: 0 0 82px;
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
 }
 
+div.L00251-col-left,
+div.L00251-col-center,
+div.L00251-col-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 div.L00251-col-left {
-    flex: 1 0 25%;
+    flex: 0 0 20%;
 }
 
 div.L00251-col-center {
-    flex: 1 0 50%;
+    flex: 0 0 50%;
 }
 
 div.L00251-col-right {
-    flex: 1 0 25%;
+    flex: 0 0 30%;
+}
+
+.L00251-del-div {
+    flex: 0 0 auto;
+    width: auto;
+    align-self: flex-end;
+}
+
+img.L00251-del-btn {
+    width: auto;
+    height: auto;
+    margin: 4px;
+}
+
+.L00251-time-start,
+.L00251-time-tilde,
+.L00251-time-end {
+    flex: 1 1 auto;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.L00251-time-tilde {
+    flex: 1 1 auto;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+}
+
+.L00251-time-start,
+.L00251-time-end {
+    width: 208px;
+    background-image: url("/image/SC9L00251/black_button.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 4px;
+}
+
+.L00251-time {
+}
+
+.L00251-number {
+}
+
+.L00251-time,
+.L00251-number {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    border-radius: 5px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: dimgray;
+    background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+    padding: 8px;
+}
+
+.L00251-minus-btn,
+.L00251-plus-btn,
+.L00251-number-lbl {
+    flex: 0 0 auto;
+}
+
+.L00251-number-input {
+    font-size: 36px;
+    width: 64px;
+    text-align: center;
+}
+
+.L00251-number-input::after {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    background: transparent;
+    color: white;
+    font-size: 36px;
+    content: "人";
+    width: 36px;
+    height: 100%;
+}
+
+.L00251-minus-btn,
+.L00251-plus-btn {
+    background-image: url("/image/SC9L00251/black_button.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 4px;
 }
