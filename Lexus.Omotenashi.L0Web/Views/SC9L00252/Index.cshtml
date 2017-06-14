@@ -2,32 +2,43 @@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00252Model
 @using Lexus.Omotenashi.L0Biz.Models;
 @{
+    ViewBag.Title = "Vehicle Wash Master";
     Layout = null;
 }
 
 <!DOCTYPE html>
 <html lang="">
 <head>
-    <title>来店詳細</title>
+    <title>洗車マスタメンテ</title>
 
     <!-- CSS -->
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/css")
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00252.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00401.css")" />
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/jqueryui")
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00252.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")"></script>
     <script>
 
+        /* データの初期化 */
+        L00252Model.LIdxCnt = 0;
+        L00252Model.RIdxCnt = 0;
+
     </script>
+
     <style>
     </style>
 </head>
 <body>
+
+    @Html.Partial("SC9L00401")
 
     @* マスタエリア *@
     <div class="topArea">
@@ -54,29 +65,39 @@
                                 @{
                                     for (int i = 0; i < 20; i++)
                                     {
-                                        var cnt = i + 1;
+                                        var LVisitorCnt = i + 1;
+                                        var LVehicleCnt = i + 1;
+                                        
                                 <div class="leftArea-list">
 
-                                    @if (i != 0) { 
                                         <div class="leftArea-list-Area1">
+                                    @if (i != 0)
+                                    { 
                                             <img class="leftArea-list-Area1-del" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
+                                    } else {
+                                        <div>
+                                            <div>
+                                                基本設定
+                                            </div>
+                                            <img class="leftArea-list-Area1-basic" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/basic_Label1.png")"/>
                                         </div>
                                     }
-                                    <div class="leftArea-list-Area2 @(i == 0 ? "leftArea-list-top" : "")">
+                                        </div>
+                                    <div class="leftArea-list-Area2">
                                         <div class="leftArea-list-Area-data">
                                             @*  人数  *@
-                                            <div id="" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>
-                                            <div id="" class ="visitor">
-                                                <p class="arrow">@cnt 人</p>
+                                            <div id="LVisitorPlus@(LVisitorCnt)" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>
+                                            <div class ="visitor">
+                                                <p id="LVisitor@(LVisitorCnt)" class="lblData">@LVisitorCnt 人</p>
                                             </div>
-                                            <div id="" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>
+                                            <div id="LVisitorMinus@(LVisitorCnt)" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>
 
                                             @*  台数  *@
-                                            <div id="" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>
-                                            <div id="" class ="vehicle">
-                                                <p class="arrow">@cnt 台</p>
+                                            <div id="LVehiclePlus@(LVisitorCnt)" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>
+                                            <div class ="vehicle">
+                                                <p id="LVehicle@(LVisitorCnt)" class="lblData">@LVehicleCnt 台</p>
                                             </div>
-                                            <div id="" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>
+                                            <div id="LVehicleMinus@(LVisitorCnt)" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>
                                         </div>
                                     </div>
                                 </div>
@@ -88,8 +109,17 @@
                 </td>
                 <td class="partialArea">
                     <div class="rightArea">
+                        @* タイトル *@
                         <div class="topArea-title">作業人数設定</div>
-                        <div class="leftArea-header">
+                        @* ヘッダー *@
+                        <div class="rightArea-header">
+                            <div id="btnrightAdd" class="L00252btn btnleftAdd">
+                                <p style="position:relative;padding-top:3%;">追加</p>
+                            </div>
+                            <div class="rightArea-header1">
+                                <div style="display:inline-block;width:49%;text-align:center;">人数</div>
+                                <div style="display:inline-block;width:49%;text-align:center;">洗車台数/ｈ</div>
+                            </div>
                         </div>
                         <div class="leftArea-body">
                         </div>
@@ -105,6 +135,11 @@
             <div id="btnCancel" class="L00252btn btn-box-left">キャンセル</div>
             <div id="btnRegist" class="L00252btn btn-box-right">登　録</div>
         </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon" style="display:none">
+        <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
     </div>
 </body>
 </html>

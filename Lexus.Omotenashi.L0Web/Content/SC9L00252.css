@@ -16,7 +16,7 @@ body {
 /*      画面上部      */
 /**********************/
 .topArea{
-    height:93%;
+    height:86%;
     width:100%;
     min-width:1080px;
     margin-left:0.5%;
@@ -40,7 +40,9 @@ body {
     margin-top:5px;
 }
 
-/* 作業時間設定   */
+/**********************/
+/*   作業時間設定     */
+/**********************/
 .leftArea{
     position:relative;
     height:100%;
@@ -62,7 +64,7 @@ body {
 
 .leftArea-body {
     position:relative;
-    height:835px;
+    height:740px;
     width:900px;
     overflow-x:hidden;
     overflow-y:hidden;
@@ -72,7 +74,7 @@ body {
     position:relative;
     overflow-x:scroll;
     overflow-y:scroll;
-    height:842px;
+    height:747px;
     width:920px;
 }
 
@@ -80,7 +82,7 @@ body {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/pop_header2.png);
-    height:98%;
+    height:108%;
     width:78%;
     padding-top:0.7%;
 }
@@ -106,6 +108,15 @@ body {
 .leftArea-list-Area1-del {
     padding-right:5px; 
     padding-bottom:18px;
+    cursor:pointer;
+}
+
+.leftArea-list-Area1-basic {
+    padding-right:5px; 
+    padding-bottom:10px;
+    cursor:default;
+    height:60px;
+    width:172px;
 }
 
 .leftArea-list-Area2 {
@@ -168,15 +179,53 @@ body {
     cursor:pointer;
 }
 
+.lblData {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+}
+
 #btnleftAdd {
     position:relative;
     width:20%;
     background-size:100% 100%;
 }
 
-/* 作業人数設定 */
+/**********************/
+/*    作業人数設定    */
+/**********************/
 .rightArea{
-    margin-right:0.5%;
+    position:relative;
+    height:100%;
+    width:100%;
+}
+
+.rightArea-header {
+    position:relative;
+    height:8.5%;
+    width:95%;
+    padding-left:5%;
+    padding-top:4%;
+    margin-top:15px;
+}
+
+.rightArea-header > div{
+    display:inline-block;
+}
+
+.rightArea-header1 {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_header1.png);
+    height:98%;
+    width:78%;
+    padding-top:0.7%;
+}
+
+#btnrightAdd {
+    position:relative;
+    width:20%;
+    background-size:100% 100%;
 }
 
 /**********************/
@@ -223,3 +272,26 @@ body {
 
 }
 
+/* 画面ローディング */
+#divLoadingIcon {
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    z-index: 100;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+    border-radius: 5px;
+}
+
+#imgLoadingIcon {
+    animation: LoadingAnimation 2s linear infinite;
+    left: 48%;
+    top: 45%;
+    width: 75px;
+    height: 75px;
+    position: absolute;
+}
