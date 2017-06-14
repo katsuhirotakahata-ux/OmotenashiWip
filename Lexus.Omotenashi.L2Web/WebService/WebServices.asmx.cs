@@ -1129,7 +1129,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 FgToho = CONST_FGTOHO_NO,
                 FgSraiten = kbn > 0 ? "1" : "0",
                 DtZraiten = kbn > 0 ? (DateTime?)notifyEntity.DtKenti : null
-            });
+            }, true);
 
             if (resultCode != WebServiceUtil.Succeed)
             {
