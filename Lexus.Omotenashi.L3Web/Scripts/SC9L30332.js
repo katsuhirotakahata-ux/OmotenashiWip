@@ -726,6 +726,9 @@ var L30332Const;
                                     L30337Model.draggingData.rttId = obj.id
                                     L30337Model.draggingData.chipNo = obj.chipNo
                                     L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
+                                    var dd = $(event.target)
+                                    L30337Model.draggingData.areaCode = obj.areaCode
+                                    L30337Model.draggingData.tableNo = obj.tableNo
 
                                 },
                                 stop: function (event, ui) {
@@ -1984,12 +1987,14 @@ $(function () {
             }
             else {
 
-                // コピーチップ作成
-                L30332Biz.SetCopyChip(L30337Model.draggingData.rttId,
-                                      L30337Model.draggingData.chipNo,
-                                      L30337Model.draggingData.customerNo,
-                                      dstTFloor,
-                                      dstTArea, "");
+                if (dstTArea != L30337Model.draggingData.areaCode) {
+                    // コピーチップ作成
+                    L30332Biz.SetCopyChip(L30337Model.draggingData.rttId,
+                                          L30337Model.draggingData.chipNo,
+                                          L30337Model.draggingData.customerNo,
+                                          dstTFloor,
+                                          dstTArea, "");
+                }
 
                 L30337Model.draggingData.rttId = -1;
                 L30337Model.draggingData.chipNo = -1;
