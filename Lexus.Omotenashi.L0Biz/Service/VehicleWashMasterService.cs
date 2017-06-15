@@ -60,6 +60,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(commonParam.cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
+            // 引数とマスタの
+            List<WashWorkerNumInfo> masterWashWorkerNum = this.GetWashWorkerNumList(commonParam);
+
             return false;
         }
 
@@ -81,8 +84,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return false;
         }
         #endregion
-
-
 
         #region 洗車マスタ取得
         /// <summary>
@@ -116,7 +117,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         noHourSpec = info.noHourSpec,
                         noWPeople  = info.noWashPeople,
-                        dtkoshin   = info.DtKosin
+                        flWDefault = info.flWashDefault,
+                        dtkoshin = info.DtKosin
                     });
                 }
             }
@@ -243,6 +245,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     cdTenpo = commonParam.cdTenpo,
                     noHourSpec = data.noHourSpec,
                     noWashPeople = data.noWPeople,
+                    flWashDefault = data.flWDefault,
                     DtKosin = DateTime.Now,
                 };
 

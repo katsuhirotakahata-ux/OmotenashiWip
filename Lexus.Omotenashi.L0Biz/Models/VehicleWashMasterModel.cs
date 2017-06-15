@@ -62,6 +62,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
         public decimal noHourSpec { get; set; }
 
         /// <summary>
+        /// 基本設定フラグ
+        /// </summary>
+        public string flWDefault { get; set; }
+
+        /// <summary>
         /// データ更新日時
         /// </summary>
         public DateTime? dtkoshin { get; set; }

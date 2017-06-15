@@ -468,6 +468,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public decimal noHourSpec { get; set; }
 
         /// <summary>
+        /// 基本設定フラグ
+        /// </summary>
+        [Column("FL_WDEFAULT")]
+        public string flWashDefault { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL320MDTO()
