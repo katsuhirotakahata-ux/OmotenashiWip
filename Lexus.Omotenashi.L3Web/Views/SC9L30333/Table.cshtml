@@ -3,9 +3,14 @@
 <div class="table chip-scrollable" data-table-id="@Model.Id">
     <div class="table-id">@Model.Name</div>
 
-    @foreach (var chip in Model.Chips)
-    {
-        @Html.Partial("_SC9L30337", chip)
+    @if (Model.Chips.Count > 1) {
+        foreach (var chip in Model.Chips)
+        {
+            @Html.Partial("_SC9L30337_Small", chip)
+        }
+    }
+    else if (Model.Chips.Count == 1) {
+        @Html.Partial("_SC9L30337", Model.Chips.First())
     }
     <div class="scrollArrow  scrollArrowUp">
         <img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")">

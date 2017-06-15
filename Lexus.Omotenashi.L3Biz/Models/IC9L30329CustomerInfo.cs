@@ -151,10 +151,22 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string TmYoyaku { get; set; }
 
         /// <summary>
-        /// 車両ステータス
+        /// 整備ステータス
         /// </summary>
-        [Column("CD_STTSWORK")]
-        public string cdSttswork { get; set; }
+        [Column("CD_MAINTSTAT")]
+        public string cdSttsmaint { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string cdSttswash { get; set; }
+
+        /// <summary>
+        /// 拭き上げステータス
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string cdSttswipe { get; set; }
 
         /// <summary>
         /// 受付時来店目的コード

@@ -416,7 +416,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("HHmm");
                     update.DdSgyost = dto.DDSIYOST;
                     update.TmSgyost = dto.TMSIYOST;
-                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
 
                 // 引取納車
@@ -427,7 +426,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                     update.DdSgyost = dto.HDATE;
                     update.TmSgyost = dto.HTIME;
-                    update.CdJisekiSt = dto.H_CD_JISEKIST;
                     break;
 
                 // 納車
@@ -438,7 +436,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                     update.DdSgyost = dto.DDSIYOST;
                     update.TmSgyost = dto.TMSIYOST;
-                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
 
                 // 引取
@@ -449,7 +446,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     update.DdSgyost = dto.HDATE;
                     update.TmSgyost = dto.HTIME;
-                    update.CdJisekiSt = dto.H_CD_JISEKIST;
                     break;
 
                 // 預り
@@ -460,7 +456,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     update.DdSgyost = dto.DDSIYOST;
                     update.TmSgyost = dto.TMSIYOST;
-                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
 
                 default:
@@ -470,9 +465,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     update.DdSgyost = dto.DDSIYOST;
                     update.TmSgyost = dto.TMSIYOST;
-                    update.CdJisekiSt = dto.CD_JISEKIST;
                     break;
             }
+
+            update.CdJisekiSt = dto.CD_JISEKIST;
 
             // お客様名カナ（ユーティリティを使用）
             update.KnOkyakuse = dto.KNOKYAKUSE ?? string.Empty;

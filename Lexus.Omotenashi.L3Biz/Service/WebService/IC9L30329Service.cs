@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
                     CarNumber = customerInfo.noNoseiri ?? "",
                     WarehousingTime = cnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku),
-                    WorkSituation = customerInfo.cdSttswork != null ? ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttswork) : "",
+                    WorkSituation =  ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttsmaint, customerInfo.cdSttswash, customerInfo.cdSttswipe),
                     WorkCompletionTime = cnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
 
