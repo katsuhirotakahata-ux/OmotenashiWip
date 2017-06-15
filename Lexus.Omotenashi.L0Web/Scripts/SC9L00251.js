@@ -190,6 +190,23 @@ L00251 = {
         }
     },
 
+    updateTime: function (num, start, end) {
+        var row = L00251.getRow(num)
+        var s = new Date(start)
+        var e = new Date(end)
+
+        var pad = function (num) {
+            return ('0' + num.toString()).substr(-2)
+        }
+
+        var timeDiv = row.find('.L00251-time')
+        timeDiv.data('time-start', pad(s.getHours()) + pad(s.getMinutes()))
+        timeDiv.data('time-end', pad(e.getHours()) + pad(e.getMinutes()))
+
+        timeDiv.find('.L00251-time-start').text(pad(s.getHours()) + ':' + pad(s.getMinutes()))
+        timeDiv.find('.L00251-time-end').text(pad(e.getHours()) + ':' + pad(e.getMinutes()))
+    },
+
     setButtonEventHandler: function () {
         var plus = function (old) {
             return Math.min(99, old + 1)
@@ -214,6 +231,45 @@ L00251 = {
         $('.L00251-minus-btn').on('click', handler(minus))
     },
 
+    timeEventHandler: function(event) {
+        $.when(
+            $.ajax({
+                url: L00251.Action.GetTimeView,
+                type: 'GET',
+                async: true,
+                success: function (data) { }
+            })
+        ).done(function (data) {
+            $("body").append(data);
+
+            var time = $(event.target).parents('.L00251-time')
+            var num = time.parents('.L00251-row').data('row-num')
+            var start = time.data('time-start').toString()
+            var end = time.data('time-end').toString()
+            var now = new Date()
+            L00253.OpenDialog({
+                Title: '洗車時間指定',
+                StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start.substr(0, 2) + ':' + start.substr(2, 2),
+                EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end.substr(0, 2) + ':' + end.substr(2, 2),
+                DispDateFlag: false,
+                Interval: 60
+            },
+            function (data) {
+                L00251.updateTime(num, data.StartTime, data.EndTime)
+            },
+            function () {
+            })
+        })
+    },
+
+    setTimeEventHandler: function () {
+        $('.L00251-time-start').off()
+        $('.L00251-time-end').off()
+
+        $('.L00251-time-start').on('click', L00251.timeEventHandler);
+        $('.L00251-time-end').on('click', L00251.timeEventHandler);
+    },
+
     /**
      * 登録データ取得
      */
@@ -234,7 +290,6 @@ L00251 = {
      * 読み込み
      */
     load: function () {
-        
         var p = $.ajax({
             url: L00251.Action.Load,
             type: 'GET',
@@ -251,47 +306,18 @@ $(function () {
         var row = L00251.createRow()
         $('#L00251-scroll').append(row)
         L00251.setButtonEventHandler()
+        L00251.setTimeEventHandler()
     })
 
     $('.L00251-regist-btn').on('click', function (event) {
+        L00251.commit()
     })
 
     $('.L00251-cancel-btn').on('click', function (event) {
     })
 
-    $('.L00251-time').on('click', function (event) {
-        if (event.target.className != 'L00251-time')
-            return true
-
-        $.when(
-            $.ajax({
-                url: L00251.Action.GetTimeView,
-                type: 'GET',
-                async: true,
-                success: function (data) { }
-            })
-        ).done(function (data) {
-            $("body").append(data);
-
-            var time = $(event.target)
-            var start = time.data('time-start').toString()
-            var end = time.data('time-end').toString()
-            var now = new Date()
-            L00253.OpenDialog({
-                    Title: '洗車時間指定',
-                    StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start.substr(0, 2) + ':' + start.substr(2, 2),
-                    EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end.substr(0, 2) + ':' + end.substr(2, 2),
-                    DispDateFlag: false,
-                    Interval: 60
-                },
-                function () {
-                },
-                function () {
-                })
-        });
-    })
-
     L00251.setButtonEventHandler()
+    L00251.setTimeEventHandler()
 
     L00251.load()
 })
