@@ -53,6 +53,121 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 洗車マスタチェック
+        /// <summary>
+        /// 一致判定
+        /// </summary>
+        private bool IsChanged(List<WashWorkerNumInfo> checkDataList, List<WashWorkerNumInfo> masterDataList)
+        {
+            bool isChecked = false;
+
+            foreach (var checkData in checkDataList)
+            {
+                isChecked = false;
+
+                foreach (var masterData in masterDataList)
+                {
+                    if (checkData.noWPeople == masterData.noWPeople)
+                    {
+                        if (!this.Equal(checkData, masterData))
+                        {
+                            // 変更が有った場合は、変更有りで取得する
+                            return true;
+                        }
+
+                        isChecked = true;
+                        break;
+                    }
+                }
+
+                // チェックデータがマスタに存在しない場合
+                if (isChecked == false) 
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 一致判定
+        /// </summary>
+        private bool IsChanged(List<NumberofWashWorkInfo> checkDataList, List<NumberofWashWorkInfo> masterDataList)
+        {
+            bool isChecked = false;
+
+            foreach (var checkData in checkDataList)
+            {
+                isChecked = false;
+
+                foreach (var masterData in masterDataList)
+                {
+                    if (checkData.noSetting == masterData.noSetting)
+                    {
+                        if (!this.Equal(checkData, masterData))
+                        {
+                            // 変更が有った場合は、変更有りで取得する
+                            return true;
+                        }
+
+                        isChecked = true;
+                        break;
+                    }
+                }
+
+                // チェックデータがマスタに存在しない場合
+                if (isChecked == false)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 一致判定
+        /// </summary>
+        private bool Equal(WashWorkerNumInfo checkData, WashWorkerNumInfo masterData)
+        {
+            if (checkData.noWPeople != masterData.noWPeople)
+                return false;
+
+            if (checkData.noHourSpec != masterData.noHourSpec)
+                return false;
+
+            if (checkData.flWDefault != masterData.flWDefault)
+                return false;
+
+            if (checkData.dtkoshin != masterData.dtkoshin)
+                return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// 一致判定
+        /// </summary>
+        private bool Equal(NumberofWashWorkInfo checkData, NumberofWashWorkInfo masterData)
+        {
+            if (checkData.noSetting != masterData.noSetting)
+                return false;
+
+            if (checkData.flWDefault != masterData.flWDefault)
+                return false;
+
+            if (checkData.tmWSpecSt != masterData.tmWSpecSt)
+                return false;
+
+            if (checkData.tmWSpecEd != masterData.tmWSpecEd)
+                return false;
+
+            if (checkData.dtkoshin != masterData.dtkoshin)
+                return false;
+
+            return true;
+        }
+
 
         /// <summary>
         /// 洗車作業時間情報の排他チェック
@@ -61,7 +176,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="washWorkInfo"></param>
         /// <param name="washWorkerNum"></param>
         /// <returns></returns>
-        public bool isChangedWashTimeMaster(CommonParameter commonParam, List<WashWorkerNumInfo> washWorkerNum)
+        public bool IsChangedWashTimeMaster(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(commonParam.cdKaisya))
@@ -69,8 +184,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(commonParam.cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
-            // 引数とマスタの
-            List<WashWorkerNumInfo> masterWashWorkerNum = this.GetWashWorkerNumList(commonParam);
+            // 引数とマスタを比較する
+            List<NumberofWashWorkInfo> master = this.GetWashTimeMasterList(commonParam);
+
+            if (washWorkInfo.Count() != master.Count())
+            {
+                return true;
+            }
+
+            if (IsChanged(washWorkInfo, master) == true)
+            {
+                return true;
+            }
 
             return false;
         }
@@ -82,13 +207,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="washWorkInfo"></param>
         /// <param name="washWorkerNum"></param>
         /// <returns></returns>
-        public bool isChangedWashWorkerNumMaster(CommonParameter commonParam, List<NumberofWashWorkInfo> washWorkInfo)
+        public bool IsChangedWashWorkerNumMaster(CommonParameter commonParam, List<WashWorkerNumInfo> washWorkInfo)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(commonParam.cdKaisya))
                 throw new ArgumentException("Argument Err (cdKaisya)");
             if (String.IsNullOrEmpty(commonParam.cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // 引数とマスタを比較する
+            List<WashWorkerNumInfo> masterWashWorkerNum = this.GetWashWorkerNumList(commonParam);
+
+            if (washWorkInfo.Count() != masterWashWorkerNum.Count())
+            {
+                return true;
+            }
+
+            if (IsChanged(washWorkInfo, masterWashWorkerNum) == true)
+            {
+                return true;
+            }
 
             return false;
         }
