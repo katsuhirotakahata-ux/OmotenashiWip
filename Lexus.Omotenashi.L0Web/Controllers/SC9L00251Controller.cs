@@ -76,6 +76,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
+        public ActionResult GetTimeView()
+        {
+            return PartialView("_SC9L00253");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         public ActionResult Load()
         {

@@ -450,68 +450,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         //}
 
         #endregion
-        
-        #region 作業完了予定日時取得[洗車＆待ち](AC9L30905)
-        [HttpGet]
-        public ActionResult AC9L30905()
-        {
-            var l0Context = new L0ServiceContext("AC9L30905", Context);
-
-            var ret = DateTime.Now;
-            try
-            {
-                // データ抽出
-                ret = l0Context.VehicleWashScheduleService.GetCarWashWaitSchedule("01", "77 ", 13090501);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-        #endregion
-
-        #region 作業完了予定日時取得[洗車＆外出](AC9L30906)
-        [HttpGet]
-        public ActionResult AC9L30906()
-        {
-            var l0Context = new L0ServiceContext("AC9L30906", Context);
-
-            var ret = DateTime.Now;
-            try
-            {
-                // データ抽出
-                ret = l0Context.VehicleWashScheduleService.GetCarWashOutSchedule("01", "77 ", 13090601);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-        #endregion
 
         #region 洗車待ちリスト取得テストメソッド
         /// <summary>

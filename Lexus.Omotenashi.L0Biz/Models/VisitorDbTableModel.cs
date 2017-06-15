@@ -715,6 +715,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         public decimal noHourSpec { get; set; }
 
         /// <summary>
+        /// 基本設定フラグ
+        /// </summary>
+        public string flWashDefault { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL320MModel()
@@ -732,6 +737,8 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
             dto.cdTenpo = this.cdTenpo;
             dto.noWashPeople = this.noWashPeople;
             dto.noHourSpec = this.noHourSpec;
+            dto.flWashDefault = this.flWashDefault;
+
             return dto;
         }
 
