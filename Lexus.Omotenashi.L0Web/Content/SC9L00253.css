@@ -31,7 +31,7 @@
     flex-direction: row;
     justify-content: space-around;
     align-content: center;
-    margin: 35px auto;
+    padding: 18px 0;
 }
 
 .L00253-Cancel,
@@ -40,7 +40,7 @@
     background-size: 100% 100%;
     cursor: pointer;
     flex: 0 0 300px;
-    font-size: 30px;
+    font-size: 36px;
     text-align: center;
     padding: 2px;
 }
@@ -107,4 +107,8 @@
     vertical-align: middle;
     width: 70px;
     padding-left: 10px;
+}
+
+.L00253-Column th {
+    padding: 0 11px 10px 0;
 }

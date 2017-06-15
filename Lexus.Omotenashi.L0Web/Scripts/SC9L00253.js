@@ -82,10 +82,12 @@ L00253 = {
 
         if (!L00253.SpecifiedTime.DispDateFlag) {
             // 日付部分非表示の追加css
-            $('.L00253-td').css('width', '300px');
-            $('.L00253-Column th').css('padding-left', '11px');
-            $('.L00253-Column th').css({ 'padding-left': '11px', 'padding-bottom': '10px' });
-            $('.L00253-DrumrollBox').css('width', '55%');
+            $('.L00253-td').css('width', '330px');
+            $('#L00253-th-left').css('padding-left', '55px');
+            $('#L00253-th-right').css('padding-right', '40px');
+            $('.L00253-DrumrollBox').css({ 'width': '55%' });
+            $('#L00253-DrumrollBox-left').css('margin-left', '27%');
+            $('#L00253-DrumrollBox-right').css('margin-right', '27%');
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
             $('.L00253-DrumrollBox ul.hour').css('left', '0px');
             $('.L00253-DrumrollBox ul.min').css('left', '87px');
@@ -129,7 +131,25 @@ L00253Biz = {
             modal: true,          //背面モーダル
             dialogClass: "L00253-Dialog", //ダイアログのclass
             draggable: false,
+            position: { my: 'center', at: 'center', of: window },
         });
+
+        //画面幅取得
+        var width = window.innerWidth;
+        var height = window.innerHeight;
+
+        //ダイアログ幅取得
+        var digWidth = $(".L00253-Dialog").width();
+        var digHeight = $(".L00253-Dialog").height();
+
+        //画面の中での真ん中位置
+        var left = (width - digWidth) / 2;
+        var top = (height - digHeight) / 2;
+
+        // 表示位置を指定
+        $(".L00253-Dialog").css("left", left + "px");
+        $(".L00253-Dialog").css("top", top + "px");
+
         return dlg;
     },
 
