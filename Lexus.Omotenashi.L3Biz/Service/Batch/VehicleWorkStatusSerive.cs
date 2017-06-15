@@ -166,10 +166,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (workStatusDTOList != null)
             {
                 // SMBの更新日時に変更が有無判定
-                if (m_DtLastUpdate < workStatusDTOList.Max().DtKosin)
+                if (m_DtLastUpdate < workStatusDTOList.Select(s => s.DtKosin).Max())
                 {   /* SMBの更新日時に変更が有る場合 */
                     // 最終更新日を更新する
-                    m_DtLastUpdateSMB = workStatusDTOList.Max().DtKosin;
+                    m_DtLastUpdateSMB = workStatusDTOList.Select(s => s.DtKosin).Max();
 
                     // ログを出力する
                     Log.Trace(string.Format("*** SMB作業更新日時 更新*** m_DtLastUpdateSMB{0}", m_DtLastUpdateSMB));
