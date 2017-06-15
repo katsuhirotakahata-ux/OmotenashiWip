@@ -121,7 +121,7 @@ L00251 = {
     /**
      * 行生成
      */
-    createRow: function (record) {
+    createNewRow: function () {
         // 直前の行
         var lastRow = L00251.getRow(L00251.getMaxRowNum())
 
@@ -172,6 +172,48 @@ L00251 = {
         return row
     },
 
+    createRow: function (record) {
+        // 削除ボタン生成
+        var delBtn = L00251.createDeleteButton()
+        var left = $('<div>', {
+            "class": 'L00251-col-left'
+        })
+        left.append(delBtn)
+
+        // 時間設定生成
+        var newStart = ('0' + Math.min(2300, parseInt(record.start))).slice(-4)
+        var newEnd = ('0' + Math.min(2400, parseInt(record.end))).slice(-4)
+
+        var timeDiv = L00251.createTimeDiv(newStart, newEnd);
+        var center = $('<div>', {
+            "class": 'L00251-col-center'
+        })
+        center.append(timeDiv)
+
+        // 人数設定
+        var numberDiv = L00251.createNumberDiv(record.people);
+        var right = $('<div>', {
+            "class": 'L00251-col-right'
+        })
+        right.append(numberDiv)
+
+        // 行生成
+        var row = $('<div>', {
+            "class": 'L00251-row',
+            'data-row-num': L00251.getNewRowNum(record.no),
+            'data-is-default': false
+        })
+
+        row.append(left)
+        row.append(center)
+        row.append(right)
+
+        return row
+    },
+
+    /**
+     * 行単位データ取得
+     */
     getRecord: function (row) {
         var elm = $(row)
         return {
@@ -180,33 +222,48 @@ L00251 = {
             //基本設定フラグ
             flWDefault: elm.data('is-default'),
             //洗車枠開始時間
-            tmStart: elm.find('.L00251-time-start').data('start'),
+            tmStart: elm.find('.L00251-time').data('time-start'),
             //洗車枠終了時間
-            tmEnd: elm.find('.L00251-time-end').data('end'),
+            tmEnd: elm.find('.L00251-time').data('time-end'),
             //1時間あたりの作業人数
-            people: elm.find('.L00251-number').data('number'),
+            people: elm.find('.L00251-number-input').val(),
             //更新日時
             update: new Date()
         }
     },
 
+    /**
+     * 時刻表示更新
+     * @param {number} num - 行番号
+     * @param {string} start - 開始時刻
+     * @param {string} end - 終了時刻
+     */
     updateTime: function (num, start, end) {
-        var row = L00251.getRow(num)
         var s = new Date(start)
         var e = new Date(end)
 
         var pad = function (num) {
             return ('0' + num.toString()).substr(-2)
         }
-
-        var timeDiv = row.find('.L00251-time')
-        timeDiv.data('time-start', pad(s.getHours()) + pad(s.getMinutes()))
-        timeDiv.data('time-end', pad(e.getHours()) + pad(e.getMinutes()))
-
-        timeDiv.find('.L00251-time-start').text(pad(s.getHours()) + ':' + pad(s.getMinutes()))
-        timeDiv.find('.L00251-time-end').text(pad(e.getHours()) + ':' + pad(e.getMinutes()))
+        var s = pad(start.getHours()) + pad(start.getMinutes())
+        var e = pad(end.getHours()) + pad(end.getMinutes())
+        L00251.updateTimeRaw(num, s, e)
     },
 
+    updateTimeRaw: function (num, start, end) {
+        var row = L00251.getRow(num)
+        var timeDiv = row.find('.L00251-time')
+
+        timeDiv.data('time-start', start)
+        timeDiv.data('time-end', end)
+
+        timeDiv.find('.L00251-time-start').text(start.substr(0, 2) + ':' + start.substr(2, 2))
+        timeDiv.find('.L00251-time-end').text(end.substr(0, 2) + ':' + end.substr(2, 2))
+    },
+
+    /**
+     * ボタンイベントハンドラ追加
+     */
     setButtonEventHandler: function () {
         var plus = function (old) {
             return Math.min(99, old + 1)
@@ -231,6 +288,9 @@ L00251 = {
         $('.L00251-minus-btn').on('click', handler(minus))
     },
 
+    /**
+     * 時刻表示イベントハンドラ
+     */
     timeEventHandler: function(event) {
         $.when(
             $.ajax({
@@ -262,6 +322,9 @@ L00251 = {
         })
     },
 
+    /**
+     * 時刻表示イベントハンドラ追加
+     */
     setTimeEventHandler: function () {
         $('.L00251-time-start').off()
         $('.L00251-time-end').off()
@@ -284,26 +347,39 @@ L00251 = {
      * 登録
      */
     commit: function () {
+        // TODO
     },
 
     /**
      * 読み込み
      */
     load: function () {
+        var list = $('#L00251-scroll')
         var p = $.ajax({
             url: L00251.Action.Load,
             type: 'GET',
             async: true,
             success: function (data) {
                 var d = $.parseJSON(data)
+                $.each(d.hour, function (index, elm) {
+                    if (elm.isDefault == '1') {
+                        var def = $('.L00251-row[data-is-default="true"]')
+                        L00251.updateTimeRaw(0, elm.start, elm.end)
+                        def.find('.L00251-number-input').val(elm.people)
+                    }
+                    else {
+                        L00251.createRow(elm).appendTo(list)
+                    }
+                })
             }
         })
     }
 }
 
+// 初期化
 $(function () {
     $('#L00251-add-btn').on('click', function (event) {
-        var row = L00251.createRow()
+        var row = L00251.createNewRow()
         $('#L00251-scroll').append(row)
         L00251.setButtonEventHandler()
         L00251.setTimeEventHandler()

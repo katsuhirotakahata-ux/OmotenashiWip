@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             get
             {
                 if (_cp == null)
-                    _cp = new CommonParameter("SC9L00251", UserInfo.CdKaisya, UserInfo.CdDealer);
+                    _cp = new CommonParameter("SC9L00251", UserInfo.CdKaisya, UserInfo.CdSyozoTen);
                 return _cp;
             }
         }
@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             if (Request.IsAjaxRequest())
             {
                 //List<WashWorkerNumInfo> num = Context.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
-                //List<NumberofWashWorkInfo> time = Context.VehicleWashMaster.GetNumberofWashWorkList(CommonParam, DateTime.Now.Date.ToString("yyyyMMdd"));
+                List<NumberofWashWorkInfo> time = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
                 
                 List<WashWorkerNumInfo> data = new List<WashWorkerNumInfo>();
                 var t = new WashWorkerNumInfo();
@@ -99,15 +99,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 t.noHourSpec = 1;
                 t.noWPeople = 1;
                 data.Add(t);
-
-                List<NumberofWashWorkInfo> time = new List<NumberofWashWorkInfo>();
-                var tt = new NumberofWashWorkInfo();
-                tt.flWDefault = "1";
-                tt.noSetting = 1;
-                tt.noWPeople = 1;
-                tt.dtWSpecSt = "0800";
-                tt.dtWSpecEd = "2000";
-                time.Add(tt);
 
                 var sb = new StringBuilder();
                 sb.Append("{");
@@ -123,11 +114,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 sb.Append("\"hour\": [");
                 sb.Append(String.Join(",", time.Select(d =>
                 {
-                    return string.Format("{{ \"{0}\": \"{1}\", \"{2}\": \"{3}\", \"{4}\": \"{5}\", \"{6}\": \"{7}\" }}",
-                         "start", d.dtWSpecSt,
-                         "end", d.dtWSpecEd,
+                    return string.Format("{{ \"{0}\": \"{1}\", \"{2}\": \"{3}\", \"{4}\": \"{5}\", \"{6}\": \"{7}\", \"{8}\": \"{9}\", \"{10}\": \"{11}\" }}",
+                         "start", d.tmWSpecSt,
+                         "end", d.tmWSpecEd,
                          "people", d.noWPeople,
-                         "update", d.dtkoshin.ToString());
+                         "update", d.dtkoshin.ToString(),
+                         "no", d.noSetting,
+                         "isDefault", d.flWDefault);
                 })));
                 sb.Append("]");
                 sb.Append("}");
