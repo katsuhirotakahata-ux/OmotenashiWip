@@ -220,7 +220,7 @@ L00251 = {
             //洗車枠設定行番号
             noSetting: elm.data('row-num'),
             //基本設定フラグ
-            flWDefault: elm.data('is-default'),
+            flWDefault: elm.data('is-default') ? '1' : '0',
             //洗車枠開始時間
             tmWSpecSt: elm.find('.L00251-time').data('time-start'),
             //洗車枠終了時間

@@ -142,9 +142,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             try
             {
+                Context.Start();
                 Context.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
+                Context.Success();
             }
             catch(Exception) {
+                Context.Abort();
             }
             return new EmptyResult();
         }

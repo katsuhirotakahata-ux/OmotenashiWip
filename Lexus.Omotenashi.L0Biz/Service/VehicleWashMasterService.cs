@@ -453,7 +453,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 受け取った洗車作業人数情報の件数分、以下の処理を行う
             for (int i = 0; i < washWorkInfo.Count(); i++)
             {
-                var dto = new TVWL321MDTO(UserId, ProgramId);
+                var dto = new TVWL321MDTO(ProgramId, UserId);
                 dto.cdKaisya = commonParam.cdKaisya;                // 会社コード
                 dto.cdTenpo = commonParam.cdTenpo;                  // 店舗コード
                 dto.noWashSetting = washWorkInfo[i].noSetting;      // 洗車枠設定行番号
