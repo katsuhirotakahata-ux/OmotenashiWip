@@ -154,6 +154,7 @@ img.L00251-del-btn {
     background-repeat: no-repeat;
     background-size: 100% 100%;
     padding: 4px;
+    cursor: pointer;
 }
 
 .L00251-time {

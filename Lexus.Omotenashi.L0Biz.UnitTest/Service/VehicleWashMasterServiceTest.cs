@@ -25,8 +25,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var washWorkInfo = new NumberofWashWorkInfo();
             washWorkInfo.noSetting = noSetting;
             washWorkInfo.flWDefault = flWDefault;
-            //washWorkInfo.dtWSpecSt = dtWSpecSt;
-            //washWorkInfo.dtWSpecEd = dtWSpecEd;
+            washWorkInfo.tmWSpecSt = dtWSpecSt;
+            washWorkInfo.tmWSpecEd = dtWSpecEd;
             washWorkInfo.noWPeople = noWPeople;
             data.Add(washWorkInfo);
         }
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 this.AddWashWorkerNumInfo(washWorkerNumInfoList, 5, 8, "0", new DateTime(2017, 06, 15, 16, 18, 50));
                 this.AddWashWorkerNumInfo(washWorkerNumInfoList, 6, 10, "0", new DateTime(2017, 06, 15, 16, 18, 50));
 
-                var ret = l0Context.VehicleWashMaster.isChangedWashTimeMaster(cp, washWorkerNumInfoList);
+                //var ret = l0Context.VehicleWashMaster.IsChangedWashTimeMaster(cp, washWorkerNumInfoList);
                 //l0context.Success();
             }
             catch (Exception e)
