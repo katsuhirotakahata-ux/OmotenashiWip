@@ -149,7 +149,7 @@
                                         <div style="text-align: center;">基本設定</div>
                                     </div>
                                 </div>
-                                <div class="vt-list-Area2">
+                                <div class="vt-list-Area2" style="height:81%;">
                                     <div class="vt-Input-Area-data">
                                         @*  時間  *@
                                         <div class="vt-time-btn vt-time-left">
@@ -178,11 +178,14 @@
 
                             @* 追加 *@
                             <div class="vt-list-scroll">
+
+                                @{
+                                    for (int i = 0; i < 20; i++)
+                                    {
                                 <div id="" class="vt-list">
-                                    <div style="padding-top: 10px;"></div>
                                     <div class="vt-list-Area1">
-                                        <div class="vt-list-Area1-basic">
-                                            <div style="text-align: center;">基本設定</div>
+                                        <div id="vt-row-del@(i)" class="vt-list-Area1-del">
+                                            <img class="vt-list-Area1-del-btn" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
                                         </div>
                                     </div>
                                     <div class="vt-list-Area2">
@@ -211,6 +214,8 @@
                                         </div>
                                     </div>
                                 </div>
+                                    }
+                                }
                             </div>
                         </div>
                     </div>

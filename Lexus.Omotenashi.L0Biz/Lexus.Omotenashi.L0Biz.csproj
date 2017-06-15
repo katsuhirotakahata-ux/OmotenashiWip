@@ -226,7 +226,6 @@
     <Compile Include="Service\TransferOfService.cs" />
     <Compile Include="Service\VehicleConditionSerivce.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
-    <Compile Include="Service\VehicleWashScheduleService.cs" />
     <Compile Include="Service\CreateReservationService.cs" />
     <Compile Include="Service\CustomerDetailsService.cs" />
     <Compile Include="Service\ECareService.cs" />
@@ -238,7 +237,6 @@
     <Compile Include="Service\Interface\IVehicleWashService.cs" />
     <Compile Include="Service\IC9L00303Service.cs" />
     <Compile Include="Service\IC9L00304Service.cs" />
-    <Compile Include="Service\Interface\IVehicleWashScheduleService.cs" />
     <Compile Include="Service\Interface\ICreateReservationService.cs" />
     <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
     <Compile Include="Service\Interface\IECareService.cs" />
