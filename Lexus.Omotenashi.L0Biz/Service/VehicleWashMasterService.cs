@@ -82,8 +82,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-
-
         #region 洗車マスタ取得
         /// <summary>
         /// 洗車作業人数マスタ情報取得
@@ -106,6 +104,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (0 < resultDTO.Count)
             {
+                // 作業人数
+                resultDTO.OrderBy(data => data.noWashPeople);
+
                 // リクエストの件数だけ結果をセットする
                 foreach (var info in resultDTO)
                 {

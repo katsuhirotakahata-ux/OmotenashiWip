@@ -73,6 +73,33 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             }
         }
 
+
+        /// <summary>
+        /// 洗車作業人数マスタ情報取得API
+        /// </summary>
+        [TestMethod]
+        public void GetWashWorkerNumListTest()
+        {
+            var cp = new CommonParameter("TEST00")
+            {
+                cdKaisya = "02",
+                cdTenpo = "108"
+            };
+            var l0Context = new L0ServiceContext("TEST01");
+            try
+            {
+                //l0context.Start();
+                var ret = l0Context.VehicleWashMaster.GetWashWorkerNumList(cp);
+                //l0context.Success();
+            }
+            catch (Exception e)
+            {
+                //l0context.Abort();
+                Log.Error(e.Message);
+                throw;
+            }
+        }
+
         /// <summary>
         /// 作業進捗予実取得API
         /// </summary>
