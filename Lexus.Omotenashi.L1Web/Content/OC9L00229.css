@@ -12,7 +12,6 @@
 }
 .reservation-information-okyakusama {
 	float: left;
-
 }
 .reservation-information-carinfo {
 	float: right;
@@ -33,13 +32,11 @@
 }
 .reservation-information-okyakusama-name {
     float: left;
-    min-width: 355px;
+    width: 355px;
     height: 110px;
     padding: 10px 0px 0 5px;
 }
-.reservation-information-okyakusama-name.width400 {
-    max-width: 355px;
-}
+
 .reservation-information-okyakusama-name-single {
     float: left;
     min-width: 700px;
@@ -47,27 +44,14 @@
     padding: 10px 0px 0 5px;
 }
 
-.reservation-information-okyakusama-name:only-child {
-max-width: 710px;
-}
-
-.reservation-information-okyakusama-name:first-child:nth-last-of-type(2),
-.reservation-information-okyakusama-name:first-child:nth-last-of-type(2)~.reservation-information-okyakusama-name {
-max-width: 355px;
-}
-.reservation-information-okyakusama-name:first-child:nth-last-child(2),
-.reservation-information-okyakusama-name:first-child:nth-last-child(2)~.reservation-information-okyakusama-name {
-width: 355px
-}
-
 .reservation-information-kana {
-    width: 340px;
+    width: 305px;
 	height: 30px;
 	font-size: 30px;
 	line-height: 1;
 }
 .reservation-information-shimei {
-    width: 370px;
+    width: 350px;
 	height: 70px;
 	font-size: 46px;
 	line-height: 1.4;
@@ -77,13 +61,12 @@ width: 355px
 }
 
 .reservation-information-shimei-val {
-    max-width: 370px;
+    max-width: 305px;
 	height: 70px;
 	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
-    float: left;  
-
+    float: left;
 }
 .reservation-information-shimei span {
     font-size: 30px;
@@ -145,7 +128,7 @@ width: 355px
 .reservation-information-shopdetails ul {}
 .reservation-information-shopdetails li {
 	float: left;
-	min-width: 100px;
+	min-width: 110px;
 	text-align: right;
 	margin: 3px 0;
 }

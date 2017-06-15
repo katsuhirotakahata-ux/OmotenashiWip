@@ -138,41 +138,57 @@ OC9L00229.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   }
 };
 
-OC9L00229.changeSizeSi = function (kjid, knid) {
+/**
+  * 文字数によりフォントサイズを自動調整します。
+  * @param {Object} elementId - 取得した漢字名orカナ名
+  * @param {Object} minFont - 最小のフォントサイズ
+  * @param {Object} maxFont - 最大のフォントサイズ
+  * @param {Object} maxLength - 最大文字数
+  */
+OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
 
-    var fSize;
-    var fSizeKana;
+    var params = {};
 
-    //文字数が２１文字以上の場合フォントを２８に指定
-    if ($(kjid).text().length >= 21) {
+    //最大文字数が指定されている かつ 最大文字数より文字数が多い場合
+    if (maxLength && $(elementId).text().length >= maxLength) {
 
-        fSize = 28
-        //文字数が２１文字未満の場合フォントサイズを文字数に合わせて調整する
+        params.fontRatio = maxLength;
     } else {
 
-        fSize = $(kjid).text().length
+        params.fontRatio = $(elementId).text().length;
     };
 
-    //文字数に合わせて調整する
-    fSizeKana = $(knid).text().length;
+    //パラメータに値を指定
+    params.minimum = minFont * maxLength;
+    params.maximum = params.minimum;
+    params.minFont = minFont;
+    params.maxFont = maxFont;
 
     //文字サイズを自動調節
-    $(kjid).flowtype({
-        minimum: 588,
-        maximum: 588,
-        minFont: 28,
-        maxFont: 46,
-        fontRatio: fSize
-    });
+    $(elementId).flowtype(params);
+};
 
-    $(knid).flowtype({
-        minimum: 510,
-        maximum: 510,
-        minFont: 17,
-        maxFont: 30,
-        fontRatio: fSizeKana
-    });
-}
+/**
+  * 名義人のみの場合に文字数を自動調整します。
+  * @param {Object} kjid - 取得した漢字名
+  * @param {Object} knid - 取得したカナ名
+  */
+OC9L00229.changeSizeSingle = function (kjid, knid) {
+
+    OC9L00229.changeFontSize(kjid, 27, 46, 21);
+    OC9L00229.changeFontSize(knid, 17, 30);
+};
+
+/**
+  * 名義人と使用者の二人が存在する場合に文字数を自動調整します。
+  * @param {Object} kjid - 取得した漢字名
+  * @param {Object} knid - 取得したカナ名
+  */
+OC9L00229.changeSizeDouble = function (kjid, knid) {
+    
+    OC9L00229.changeFontSize(kjid, 18, 46, 21);
+    OC9L00229.changeFontSize(knid, 15, 30);
+};
 
 $(function () {
 
@@ -194,12 +210,11 @@ $(function () {
       if ($('#kyakuKjEdit').val() !== '') {
         $('#kyakuKjView').text($('#kyakuKjEdit').val());
         $('.reservation-information-shimei').children('span').css('display', '');
-         OC9L00229.changeSizeSi('#kyakuKjView', '#kyakuKnView');
       } else {
         $('#kyakuKjView').text('新規お客様');
         $('.reservation-information-shimei').children('span').css('display', 'none');
-        OC9L00229.changeSizeSi('#kyakuKjView', '#kyakuKnView');
       }
+      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKjEdit').css('display', 'none');
       $('#kyakuKjView').css('display', '');
     })
@@ -208,4 +223,14 @@ $(function () {
       alert(msg);
     });
   });
+
+  //文字数によって文字サイズを変更する
+  if ($('#kyakuKjView').length === 0) {
+
+      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleMeigi', '#kyakuKnViewDoubleMeigi');
+      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleSiyo', '#kyakuKnViewDoubleSiyo');
+  } else {
+
+      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
+  }
 });

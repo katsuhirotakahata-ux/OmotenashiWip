@@ -175,7 +175,7 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
   */
 OC9L00229.changeSizeSingle = function (kjid, knid) {
 
-    OC9L00229.changeFontSize(kjid, 28, 46, 21);
+    OC9L00229.changeFontSize(kjid, 27, 46, 21);
     OC9L00229.changeFontSize(knid, 17, 30);
 };
 
