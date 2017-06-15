@@ -258,6 +258,24 @@ $(function () {
     $('.L00251-cancel-btn').on('click', function (event) {
     })
 
+    $('.L00251-time').on('click', function (event) {
+        var time = $(event.target)
+        var start = time.data('time-start').toString()
+        var end = time.data('time-end').toString()
+        var now = new Date()
+        L00253.OpenDialog({
+            Title: '洗車時間指定',
+            StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start.substr(0, 2) + ':' + start.substr(2, 2),
+            EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end.substr(0, 2) + ':' + end.substr(2, 2),
+            DispDateFlag: false,
+            Interval: 60
+        },
+        function() {
+        },
+        function () {
+        })
+    })
+
     L00251.setButtonEventHandler()
 
     L00251.load()
