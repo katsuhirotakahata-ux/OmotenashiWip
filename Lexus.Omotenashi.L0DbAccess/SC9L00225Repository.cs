@@ -609,7 +609,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                sql.AppendLine("          AND TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%'");
+                sql.AppendLine("          OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%')");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
             if (!string.IsNullOrEmpty(NoTel))
@@ -632,13 +633,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND P008.CD_STAFFTEN = :CD_TENPO");
             }
 
-            sql.AppendLine(" ORDER BY ");
-            sql.AppendLine("   case P008.CD_STAFFTEN when :CD_TENPO THEN 1 ELSE 2 END "); // 担当店が自店舗のものを上位に
-            if (!string.IsNullOrEmpty(CdDealer))
-            {
-                sql.AppendLine(" , case M018.CD_HANKAISY when :CD_HANKAISY THEN 1 ELSE 2 END "); // 販売が他販社のものを下位に
-                command.Add(":CD_HANKAISY", CdDealer);
-            }
+            //sql.AppendLine(" ORDER BY ");
+            //sql.AppendLine("   case P008.CD_STAFFTEN when :CD_TENPO THEN 1 ELSE 2 END "); // 担当店が自店舗のものを上位に
+            //if (!string.IsNullOrEmpty(CdDealer))
+            //{
+            //    sql.AppendLine(" , case M018.CD_HANKAISY when :CD_HANKAISY THEN 1 ELSE 2 END "); // 販売が他販社のものを下位に
+            //    command.Add(":CD_HANKAISY", CdDealer);
+            //}
             command.CommandText = sql.ToString();
 
             // パラメータ構築
@@ -700,6 +701,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1  ");
             sql.AppendLine("    , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2  ");
             sql.AppendLine("    , M018.CD_HANTENPO AS CD_HANTENPO  ");
+            sql.AppendLine("    , M018.MJ_SIYOSYA ");
             sql.AppendLine("    , NVL(M201.KJ_TENTANMS, M201J.KJ_TENTANMS) AS KJ_TENPOMEI  ");
             sql.AppendLine("  FROM  ");
             sql.AppendLine("    TBTEC04G@ai21j T04 /* 顧客管理ＤＢ */  ");
@@ -826,7 +828,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                sql.AppendLine("          AND TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%'");
+                sql.AppendLine("          OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%')");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
             if (!string.IsNullOrEmpty(NoTel))
@@ -960,7 +963,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND (TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
                 string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
                             Microsoft.VisualBasic.VbStrConv.Wide,
                             0x411);
@@ -972,7 +976,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND (TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
                 string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
                              Microsoft.VisualBasic.VbStrConv.Wide,
                              0x411);
@@ -984,7 +989,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                sql.AppendLine("          AND TRIM(T10.KJ_OKYAKUM) LIKE '%'|| :KJ_OKYAKUM ||'%'");
+                sql.AppendLine("          AND (TRIM(T10.KJ_OKYAKUM) LIKE '%'|| :KJ_OKYAKUM ||'%' OR TRIM(T10_2.KJ_OKYAKUM) LIKE '%'|| :KJ_OKYAKUM ||'%')");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
             if (!string.IsNullOrEmpty(NoTel))
