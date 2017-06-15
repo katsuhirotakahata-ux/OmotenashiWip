@@ -120,15 +120,18 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sb.AppendLine("-- 来店者情報の取得");
                 sb.AppendLine("SELECT");
-                sb.AppendLine("  CD_UMOKUTEKI,");
-                sb.AppendLine("  KB_UMATIGAISYUTU,");
-                sb.AppendLine("  CD_VCL,");
-                sb.AppendLine("  DD_SGYOED,");
-                sb.AppendLine("  TM_SGYOED");
+                sb.AppendLine("  L240V.CD_UMOKUTEKI,");
+                sb.AppendLine("  L240V.KB_UMATIGAISYUTU,");
+                sb.AppendLine("  L240V.CD_VCL,");
+                sb.AppendLine("  L240V.DD_SGYOED,");
+                sb.AppendLine("  L240V.TM_SGYOED,");
+                sb.AppendLine("  L315V.KB_RESERV");
                 sb.AppendLine("FROM");
-                sb.AppendLine("  TVWL240V");
+                sb.AppendLine("  TVWL240V L240V");
+                sb.AppendLine("LEFT JOIN TVWL315V L315V");
+                sb.AppendLine("       ON L240V.CD_RTT = L315V.P_CD_RTT");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("      CD_RTT = :CD_RTT");
+                sb.AppendLine("      L240V.CD_RTT    = :CD_RTT");
 
                 cmd.Add(":CD_RTT", rttId);
                 cmd.CommandText = sb.ToString();
@@ -1060,8 +1063,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             var sb = new StringBuilder();
             sb.AppendLine(" -- 作業実績を紐付け、洗車実績を初期化(AC9L30914) ");
             sb.AppendLine(" UPDATE TVWL313T                         ");
-            sb.AppendLine("    SET CD_RTT       = NULL              ");
-            sb.AppendLine("      , DT_WASHST    = NULL              ");
+            sb.AppendLine("    SET DT_WASHST    = NULL              ");
             sb.AppendLine("      , DT_WASHED    = NULL              ");
             sb.AppendLine("      , CD_WASHSTAT  = :WASH_WAIT        ");
             sb.AppendLine("      , CD_WASHSYAIN = NULL              ");
@@ -1821,6 +1823,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      L315V.CD_KAISYA       = :CD_KAISYA");
             sb.AppendLine("  AND L315V.CD_TENPO        = :CD_TENPO");
             sb.AppendLine("  AND L315V.KB_LINK         = :KB_LINK");
+            sb.AppendLine("  AND L315V.P_CD_RTT          IS NULL");
             sb.AppendLine("  AND (   L315V.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK)");
             sb.AppendLine("       OR L315V.CD_WASHSTAT IS NULL)");
   
