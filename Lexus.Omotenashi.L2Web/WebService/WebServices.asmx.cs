@@ -1418,16 +1418,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0 || dto.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
-                            {
-                                // 来店予約がない場合、洗車予約取得処理実行
-                                WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
-                                    xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
+                            // 来店予約がない場合、洗車予約取得処理実行
+                            WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
+                                xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
 
-                                tmSagyoed = washInfo.WashEndTime.ToString("HHmm");
+                            tmSagyoed = washInfo.WashEndTime.ToString("HHmm");
 
-                                l2ServiceContext.IC9L20134Service.UpdateCarWashInfo(dto.CdRtt, washInfo, false);
-                            }
+                            l2ServiceContext.IC9L20134Service.UpdateCarWashInfo(dto.CdRtt, washInfo, false);
 
                             // お出迎え対応スタッフ情報の更新
                             resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
@@ -1444,14 +1441,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
-                            {
-                                // 来店予約がない場合、洗車予約キャンセル処理を実施
-                                l0ServiceContext.ReceptionService.CarWashReservationCancel(
-                                    xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
+                            // 来店予約がない場合、洗車予約キャンセル処理を実施
+                            l0ServiceContext.ReceptionService.CarWashReservationCancel(
+                                xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
 
-                                l2ServiceContext.IC9L20134Service.UpdateCarWashInfo(dto.CdRtt, null, true);
-                            }
+                            l2ServiceContext.IC9L20134Service.UpdateCarWashInfo(dto.CdRtt, null, true);
 
                             // お出迎え対応スタッフ情報の更新
                             resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
