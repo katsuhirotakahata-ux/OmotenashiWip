@@ -3,6 +3,7 @@
     Layout = null;
 }
 
+<!DOCTYPE html>
 <html>
 <head>
     <title>@ViewBag.Title</title>
@@ -17,6 +18,7 @@
     @Scripts.Render("~/bundles/SC9L00251")
 
     <script>
+        L00251.Action.GetTimeView = '@Url.Action("GetTimeView")'
         L00251.Action.Load = '@Url.Action("Load")'
         L00251.Action.Commit = '@Url.Action("Commit")'
     </script>

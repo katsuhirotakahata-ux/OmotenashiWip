@@ -8,7 +8,7 @@ L00251 = {
         Load: ''
     },
 
-    getMaxRowNum: function() {
+    getMaxRowNum: function () {
         return $('.L00251-row[data-row-num]').toArray().reduce(function (acc, val) {
             return Math.max(acc, $(val).data('row-num'))
         }, 0)
@@ -131,7 +131,7 @@ L00251 = {
             "class": 'L00251-col-left'
         })
         left.append(delBtn)
-        
+
         // 時間設定生成
         var newStart = '0000'
         var newEnd = '0000'
@@ -234,14 +234,15 @@ L00251 = {
      * 読み込み
      */
     load: function () {
+        
         var p = $.ajax({
-                url: L00251.Action.Load,
-                type: 'GET',
-                async: true,
-                success: function (data) {
-                    var d = $.parseJSON(data)
-                }
-            })
+            url: L00251.Action.Load,
+            type: 'GET',
+            async: true,
+            success: function (data) {
+                var d = $.parseJSON(data)
+            }
+        })
     }
 }
 
@@ -259,21 +260,35 @@ $(function () {
     })
 
     $('.L00251-time').on('click', function (event) {
-        var time = $(event.target)
-        var start = time.data('time-start').toString()
-        var end = time.data('time-end').toString()
-        var now = new Date()
-        L00253.OpenDialog({
-            Title: '洗車時間指定',
-            StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start.substr(0, 2) + ':' + start.substr(2, 2),
-            EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end.substr(0, 2) + ':' + end.substr(2, 2),
-            DispDateFlag: false,
-            Interval: 60
-        },
-        function() {
-        },
-        function () {
-        })
+        if (event.target.className != 'L00251-time')
+            return true
+
+        $.when(
+            $.ajax({
+                url: L00251.Action.GetTimeView,
+                type: 'GET',
+                async: true,
+                success: function (data) { }
+            })
+        ).done(function (data) {
+            $("body").append(data);
+
+            var time = $(event.target)
+            var start = time.data('time-start').toString()
+            var end = time.data('time-end').toString()
+            var now = new Date()
+            L00253.OpenDialog({
+                    Title: '洗車時間指定',
+                    StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start.substr(0, 2) + ':' + start.substr(2, 2),
+                    EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end.substr(0, 2) + ':' + end.substr(2, 2),
+                    DispDateFlag: false,
+                    Interval: 60
+                },
+                function () {
+                },
+                function () {
+                })
+        });
     })
 
     L00251.setButtonEventHandler()
