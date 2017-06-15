@@ -222,13 +222,13 @@ L00251 = {
             //基本設定フラグ
             flWDefault: elm.data('is-default'),
             //洗車枠開始時間
-            tmStart: elm.find('.L00251-time').data('time-start'),
+            tmWSpecSt: elm.find('.L00251-time').data('time-start'),
             //洗車枠終了時間
-            tmEnd: elm.find('.L00251-time').data('time-end'),
+            tmWSpecEd: elm.find('.L00251-time').data('time-end'),
             //1時間あたりの作業人数
-            people: elm.find('.L00251-number-input').val(),
+            noWPeople: elm.find('.L00251-number-input').val(),
             //更新日時
-            update: new Date()
+            dtkoshin: new Date()
         }
     },
 
@@ -337,8 +337,11 @@ L00251 = {
      * 登録データ取得
      */
     getData: function () {
-        var list = $('.L00251-row[data-row-num!="0"]').toArray().reduce(function (acc, elm) {
-            acc.push(L00251.getRecord(elm))
+        var list = $('.L00251-row[data-row-num]').toArray().reduce(function (acc, elm) {
+            if ($(elm).data('row-num') >= 0) {
+                acc.push(L00251.getRecord(elm))
+            }
+            return acc
         }, [])
         return list
     },
@@ -348,6 +351,16 @@ L00251 = {
      */
     commit: function () {
         // TODO
+        var data = L00251.getData()
+        $.ajax({
+            url: L00251.Action.Commit,
+            type: 'POST',
+            data: JSON.stringify(data),
+            dataType: 'json',
+            contentType: 'application/json',
+            success: function () {
+            }
+        })
     },
 
     /**
@@ -385,11 +398,11 @@ $(function () {
         L00251.setTimeEventHandler()
     })
 
-    $('.L00251-regist-btn').on('click', function (event) {
+    $('#L00251-regist-btn').on('click', function (event) {
         L00251.commit()
     })
 
-    $('.L00251-cancel-btn').on('click', function (event) {
+    $('#L00251-cancel-btn').on('click', function (event) {
     })
 
     L00251.setButtonEventHandler()

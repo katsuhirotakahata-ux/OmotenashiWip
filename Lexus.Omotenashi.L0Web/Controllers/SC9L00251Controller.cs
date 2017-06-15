@@ -138,8 +138,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Commit()
+        public ActionResult Commit(List<NumberofWashWorkInfo> data)
         {
+            try
+            {
+                Context.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
+            }
+            catch(Exception) {
+            }
             return new EmptyResult();
         }
         #endregion
