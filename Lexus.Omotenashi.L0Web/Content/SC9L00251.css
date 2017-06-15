@@ -1,5 +1,5 @@
 ﻿* {
-    maring: 0;
+    margin: 0;
     padding: 0;
 }
 
@@ -36,7 +36,7 @@ html {
 
 #L00251-scroll {
     height: 100%;
-    width: calc(100% + 18px);
+    width: calc(100% + 0px);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;

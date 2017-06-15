@@ -1,8 +1,8 @@
 ﻿<div id="L00251-main">
     <!-- ヘッダー行 -->
-    <div class="L00251-row" data-row-num="0">
+    <div class="L00251-row" data-row-num="-1">
         <div class="L00251-col-left">
-            <div id="L00251-add-btn" tex style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>追加</div>
+            <div id="L00251-add-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>追加</div>
         </div>
         <div class="L00251-col-center">
             <div id="L00251-hour-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/header_hour.png"));'>時間</div>
@@ -12,15 +12,15 @@
         </div>
     </div>
     <!-- 基本設定行 -->
-    <div class="L00251-row" data-row-num="1" data-is-default="true">
+    <div class="L00251-row" data-row-num="0" data-is-default="true">
         <div class="L00251-col-left">
             <div id="L00251-default-lbl" style='background-image: url(@Url.Content("~/Image/SC9L00251/black_button.png"));'>基本設定</div>
         </div>
         <div class="L00251-col-center">
-            <div class="L00251-time">
-                <div class="L00251-time-start" data-start="0800">08:00</div>
-                <div class="L00251-time-tilde">～</div>
-                <div class="L00251-time-end" data-end="2000">20:00</div>
+            <div class="L00251-time" data-time-start="0800" data-time-end="2000">
+                <div class="L00251-time-start">08:00</div>
+                <p class="L00251-time-tilde">～</p>
+                <div class="L00251-time-end">20:00</div>
             </div>
         </div>
 

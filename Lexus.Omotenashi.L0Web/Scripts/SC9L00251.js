@@ -8,15 +8,22 @@ L00251 = {
         Load: ''
     },
 
+    getMaxRowNum: function() {
+        return $('.L00251-row[data-row-num]').toArray().reduce(function (acc, val) {
+            return Math.max(acc, $(val).data('row-num'))
+        }, 0)
+    },
+
     /**
      * 追加行番号取得
      */
     getNewRowNum: function () {
-        return $('.L00251-row[data-row-num]').toArray().reduce(function (acc, val) {
-            return Math.max(acc, $(val).data('row-num'))
-        }, 0) + 1
+        return L00251.getMaxRowNum() + 1
     },
 
+    /**
+     * 行取得
+     */
     getRow: function (num) {
         var row = $('.L00251-row[data-row-num="' + num + '"]')
         return row
@@ -115,24 +122,43 @@ L00251 = {
      * 行生成
      */
     createRow: function (record) {
+        // 直前の行
+        var lastRow = L00251.getRow(L00251.getMaxRowNum())
+
+        // 削除ボタン生成
         var delBtn = L00251.createDeleteButton()
         var left = $('<div>', {
             "class": 'L00251-col-left'
         })
         left.append(delBtn)
+        
+        // 時間設定生成
+        var newStart = '0000'
+        var newEnd = '0000'
+        if (lastRow.data('is-default') == true) {
+            newStart = lastRow.find('.L00251-time').data('time-start').toString()
+            newEnd = ('0' + Math.min(2400, parseInt(newStart) + 100)).slice(-4)
+        }
+        else {
+            newStart = ('0' + Math.min(2300, lastRow.find('.L00251-time').data('time-end'))).slice(-4)
+            newEnd = ('0' + Math.min(2400, parseInt(newStart) + 100)).slice(-4)
+        }
 
-        var timeDiv = L00251.createTimeDiv('0800', '0900');
+        var timeDiv = L00251.createTimeDiv(newStart, newEnd);
         var center = $('<div>', {
             "class": 'L00251-col-center'
         })
         center.append(timeDiv)
 
-        var numberDiv = L00251.createNumberDiv(1);
+        // 人数設定
+        var lastNumber = lastRow.find('.L00251-number-input').val()
+        var numberDiv = L00251.createNumberDiv(lastNumber);
         var right = $('<div>', {
             "class": 'L00251-col-right'
         })
         right.append(numberDiv)
 
+        // 行生成
         var row = $('<div>', {
             "class": 'L00251-row',
             'data-row-num': L00251.getNewRowNum(),
