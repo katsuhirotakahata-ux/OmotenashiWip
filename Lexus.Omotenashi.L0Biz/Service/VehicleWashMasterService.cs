@@ -82,8 +82,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-
-
         #region 洗車マスタ取得
         /// <summary>
         /// 洗車作業人数マスタ情報取得
@@ -243,6 +241,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     cdTenpo = commonParam.cdTenpo,
                     noHourSpec = data.noHourSpec,
                     noWashPeople = data.noWPeople,
+                    flWashDefault = data.flWDefault,
                     DtKosin = DateTime.Now,
                 };
 

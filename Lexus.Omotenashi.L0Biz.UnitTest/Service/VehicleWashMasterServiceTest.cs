@@ -170,5 +170,71 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 throw;
             }
         }
+
+
+        private void AddNumberofWashWorkInfo(List<NumberofWashWorkInfo> data, int noSetting, string flWDefault, string dtWSpecSt, string dtWSpecEd, int noWPeople)
+        {
+            var washWorkInfo = new NumberofWashWorkInfo();
+            washWorkInfo.noSetting = noSetting;
+            washWorkInfo.flWDefault = flWDefault;
+            washWorkInfo.dtWSpecSt = dtWSpecSt;
+            washWorkInfo.dtWSpecEd = dtWSpecEd;
+            washWorkInfo.noWPeople = noWPeople;
+            data.Add(washWorkInfo);
+        }
+
+        private void AddWashWorkerNumInfo(List<WashWorkerNumInfo> list, decimal noWPeople, decimal noHourSpec, string flWDefault)
+        {
+            var washWorkerNumInfo = new WashWorkerNumInfo();
+            washWorkerNumInfo.noWPeople = noWPeople;
+            washWorkerNumInfo.noHourSpec = noHourSpec;
+            washWorkerNumInfo.flWDefault = flWDefault;
+            list.Add(washWorkerNumInfo);
+        }
+
+
+        /// <summary>
+        /// êÙé‘òg/çÏã∆êlêîìoò^API
+        /// </summary>
+        [TestMethod]
+        public void SetWashWasterInfoTest()
+        {
+            var cp = new CommonParameter("TEST00")
+            {
+                cdKaisya = "02",
+                cdTenpo = "108"
+            };
+            DateTime dt = new DateTime(2017, 06, 12, 15, 0, 0);
+            var l0Context = new L0ServiceContext("TEST01");
+
+            List<NumberofWashWorkInfo> washWorkInfoList = new List<NumberofWashWorkInfo>();
+            List<WashWorkerNumInfo> washWorkerNumInfoList = new List<WashWorkerNumInfo>();
+
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 0, "1", "0800", "2000", 3);
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 1, "0", "1300", "1700", 5);
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 2, "0", "0200", "0400", 1);
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 3, "0", "0400", "0900", 2);
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 4, "0", "1900", "2100", 2);
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 5, "0", "2100", "2300", 1);
+
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 1, 2, "1");
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 2, 3, "0");
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 3, 4, "0");
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 4, 6, "0");
+
+            try
+            {
+                l0context.Start();
+                var ret = l0Context.VehicleWashMaster.SetWashWasterInfo(cp, washWorkInfoList, washWorkerNumInfoList);
+                l0context.Success();
+            }
+            catch (Exception e)
+            {
+                l0context.Abort();
+                Log.Error(e.Message);
+                throw;
+            }
+        }
+
     }
 }

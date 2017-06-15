@@ -1295,6 +1295,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_TENPO,            ");
             sb.AppendLine("   NO_WPEOPLE,          ");
             sb.AppendLine("   NO_HOURSPEC,         ");
+            sb.AppendLine("   FL_WDEFAULT,         ");
             sb.AppendLine("   DT_SAKUSEI,          ");
             sb.AppendLine("   DT_KOSIN,            ");
             sb.AppendLine("   CD_SKSISYA,          ");
@@ -1306,6 +1307,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   :CD_TENPO,           ");
             sb.AppendLine("   :NO_WPEOPLE,         ");
             sb.AppendLine("   :NO_HOURSPEC,        ");
+            sb.AppendLine("   :FL_WDEFAULT,        ");
             sb.AppendLine("   SYSTIMESTAMP,        ");
             sb.AppendLine("   SYSTIMESTAMP,        ");
             sb.AppendLine("   :CD_SKSISYA,         ");
@@ -1322,9 +1324,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", dto.cdKaisya);
                 cmd.Add(":CD_TENPO", dto.cdTenpo);
                 cmd.Add(":NO_WPEOPLE", dto.noWashPeople);
-                cmd.Add(":NO_HOURSPEC", dto.noHourSpec);
 
                 /* DB登録パラメータ */
+                cmd.Add(":NO_HOURSPEC", dto.noHourSpec);
+                cmd.Add(":FL_WDEFAULT", dto.flWashDefault);
                 cmd.Add(":CD_SKSISYA", dto.CdSksisya == null ? UserId : (object)dto.CdSksisya);
                 cmd.Add(":CD_SKSIKINO", dto.CdSksikino == null ? ProgramId : (object)dto.CdSksikino);
                 cmd.Add(":CD_KSNSYA", dto.CdKsnsya == null ? UserId : (object)dto.CdKsnsya);
