@@ -325,6 +325,21 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SC戻り時間日付期間
             /// </summary>
             public const string SC_STAFF_RETURN_DATE = "0022";
+
+            /// <summary>
+            /// SMB洗車引渡時のN分前着工時間
+            /// </summary>
+            public const string BEFORE_SAGYO_START_TIME_SMB = "0023";
+
+            /// <summary>
+            /// 外出時のN分前着工時間
+            /// </summary>
+            public const string BEFORE_SAGYO_START_TIME_OUT = "0024";
+
+            /// <summary>
+            /// 洗車業務開始時刻
+            /// </summary>
+            public const string WASH_START_TIME = "0025";
         }
 
 
@@ -353,6 +368,65 @@ namespace Lexus.Omotenashi.Common.Constant
         #endregion
 
         #region DB定数
+        public static class DB_L1
+        {
+            /// <summary>
+            /// 入出庫区分
+            /// </summary>
+            public static class CD_NYUSYUKKO
+            {
+                /// <summary>
+                /// 入庫 待ち
+                /// </summary>
+                public const string NYUKO_MACHI = "10";
+
+                /// <summary>
+                /// 引取 納車
+                /// </summary>
+                public const string HIKITORI_NOSYA = "11";
+
+                /// <summary>
+                /// 入庫
+                /// </summary>
+                public const string NYUKO = "12";
+
+                /// <summary>
+                /// 引取
+                /// </summary>
+                public const string HIKITORI = "13";
+
+                /// <summary>
+                /// 入庫 預り
+                /// </summary>
+                public const string NYUKO_AZUKARI = "14";
+
+                /// <summary>
+                /// 商品車整備
+                /// </summary>
+                public const string SYOHINSEIBI = "15";
+
+                /// <summary>
+                /// 引取納車
+                /// </summary>
+                public const string HIKITORINOSYA = "21";
+
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public const string NOSYA = "22";
+
+                /// <summary>
+                /// 引渡(引取)
+                /// </summary>
+                public const string HIKIWATASHI_HIKITORI = "23";
+
+                /// <summary>
+                /// 引渡(預り)
+                /// </summary>
+                public const string HIKIWATASHI_AZUKARI = "24";
+            }
+        }
+
         public static class DB_L2
         {
 
@@ -1356,12 +1430,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 外出画面
                 /// </summary>
-                public const string OUT_DISP = "02";
+                public const string OUT_DISP = "03";
                 
                 /// <summary>
                 /// 退店画面
                 /// </summary>
-                public const string TAITEN_DISP = "03";
+                public const string TAITEN_DISP = "02";
 
             }
             #endregion

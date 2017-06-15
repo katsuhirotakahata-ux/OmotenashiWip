@@ -306,9 +306,20 @@ var app = {
             target: '',
             /**
              * 検索文字列
+             * @type {string}
+             */
+            word: '',
+            /**
+             * 来店通知ID
              * @type {number}
              */
-            word: ''
+            rttId: '',
+            /**
+             * チップ番号
+             * @type {number}
+             */
+            chipNo: ''
+
         },
 
         /** ロケマスタ情報
@@ -348,13 +359,20 @@ var app = {
             var sInfo = L30341Model.SearchInfo; //検索情報
 
             //検索状態によって引数を変更
-            var p = (sInfo.status) ? L30341Biz.getSearchVisitorData(sInfo)
-                                    : L30341Biz.getVisitorData();
+            var p = (sInfo.status)
+                    ? (sInfo.rttId) 
+                    ? L30341Biz.getAssignVisitorData(sInfo)
+                    : L30341Biz.getSearchVisitorData(sInfo)
+                    : L30341Biz.getVisitorData();
 
             //通信完了時
             p.done(function (response) {
                 //検索結果表示
                 if (response != "" && !L3Common.isNullOrEmpty(response)) {
+
+                    //スクロール量を保存
+                    var listScroll = $(".scrollBody").scrollTop();
+
                     var updateTag = null;
                     updateTag = $("#chip-customer-info-board-listbox");
 
@@ -362,6 +380,9 @@ var app = {
 
                     //表示対象0件時、メッセージを表示
                     $(".dispNoBodyRow").removeClass("dispNone");
+
+                    //スクロール量を反映
+                    $(".scrollBody").scrollTop(listScroll);
 
                     //正常終了
                     dfd.resolve(response);
@@ -422,8 +443,8 @@ var app = {
                 // リスト選択色解除
                 L30341Biz.tr_default("#resultTblDetail");
                 // エラー処理
-                Common.errorLog('退出客リスト取得失敗');
-                L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
+                Common.errorLog('外出客リスト取得失敗');
+                L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
                 //初期化
                 L30341Biz.clearSearchInfo();        //検索情報
                 L30341Biz.ClearSelectData();        //選択情報
@@ -437,7 +458,7 @@ var app = {
         },
 
         /**
-         * 退店リスト並び替え結果取得
+         * 外出リスト並び替え結果取得
          * 
          */
         getVisitorData: function () {
@@ -448,7 +469,7 @@ var app = {
         },
 
         /**
-         * 退店リスト並び替え結果取得(検索状態)
+         * 外出リスト並び替え結果取得(検索状態)
          * 
          * @param {object} sInfo   - 検索情報
          */
@@ -457,6 +478,23 @@ var app = {
             var p = L3Common.getPartialView(L30341Model.Setting.Action.GetSearchVisitorData, {
                 target: sInfo.target,
                 word: sInfo.word
+            });
+            return p;
+        },
+
+        /**
+         * 外出リスト並び替え結果取得(お客様検索ダイアログからの遷移状態)
+         * 
+         * @param {object} sInfo   - 検索情報
+         */
+        getAssignVisitorData: function (sInfo) {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30341Model.Setting.Action.GetAssignVisitorData, {
+                target: sInfo.target,
+                word: sInfo.word,
+                rttId: sInfo.rttId,
+                chipNo: sInfo.chipNo
+
             });
             return p;
         },
@@ -787,7 +825,7 @@ var app = {
 
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,
-                location.href,
+                "",
                 "2", "2", "2", "2", "2", "2",
                 L30341Biz.detailLoadComp,
                 L30341Biz.detailRegist,
@@ -1247,98 +1285,53 @@ var app = {
             // 画面用データからサーバー用データへ変換
             L30341Biz.SetData(selectData, selectVisitors);
 
+            //洗車枠確認処理
+            L30341Biz.CheckFreeWash(selectData);
+
+        },
+
+        /**
+         * 洗車枠確認処理
+         * @param {array} selectData - 選択顧客情報配列
+         */
+        CheckFreeWash: function (selectData) {
+            
             var d = L30341Biz.getFreeWash(selectData);
+
             d.done(function (ret) {
-                if (ret == -2)   // 異常終了
+                if (ret == -2)
                 {
+                    /* 異常終了 */
                     // エラー処理
                     Common.errorLog('洗車枠取得API失敗');
                     L3Common.ErrDailog(L30341Model.ErrMsg[5]);
                     // 処理中パネル非表示
                     L3Common.LoadComplete();
 
-                } else if (ret.length == 0) {
-                    var q = L30341Biz.registOutside(selectData);
+                } else if (ret.length == 0) {   
+                    /* 退店登録処理 */
+                    L30341Biz.RegistCustomerOutside(selectData);
 
-                    q.done(function (ret) {
-                        if (ret != "0") {
-                            // エラー処理
-                            Common.errorLog('退店処理API失敗');
-                            L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
-                        } else {
-                            //選択顧客データクリア
-                            L30341Biz.ClearSelectData();
-                            L30341Biz.CheckSelectedRows();
-                            L30341Biz.changeButtons();
-                        }
-
-                        // 処理中パネル非表示 
-                        L3Common.LoadComplete();
-                    });
-
-                    q.fail(function (ret) {
-                        // エラー処理
-                        Common.errorLog('退店処理API失敗');
-                        L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
-                        // 処理中パネル非表示 
-                        L3Common.LoadComplete();
-                    });
                 } else {
+                    /* 退店登録処理 */
 
                     // 処理中パネル非表示 
                     L3Common.LoadComplete();
-
+                    //確認ダイアログ表示
                     L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
-
-                            /* 処理中パネル表示 */
-                            L3Common.Loading();
-
-                            var cancelData = [];
-
-                            // 画面用データからサーバー用データへ変換
-                            L30341Biz.Convert(cancelData, ret);
-
-                            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
-                                {
-                                    tList: cancelData
-                                });
-                            cancel.done(function (ret) {
-                                if (ret != "0") {
-                                    // エラー処理
-                                    Common.errorLog('退店処理API失敗');
-                                    L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
-
-                                    // 処理中パネル非表示 
-                                    L3Common.LoadComplete();
-                                } else {
-                                    var regist = L30341Biz.registOutside(selectData);
-                                    regist.done(function (ret) {
-                                        if (ret != "0") {
-                                            // エラー処理
-                                            Common.errorLog('退店処理API失敗');
-                                            L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
-                                        } else {
-                                            //選択顧客データクリア
-                                            L30341Biz.ClearSelectData();
-                                            L30341Biz.CheckSelectedRows();
-                                            L30341Biz.changeButtons();
-                                        }
-                                        // 処理中パネル非表示 
-                                        L3Common.LoadComplete();
-                                    });
-                                }
-                            });
+                            //はい押下時
+                            //退店登録処理
+                            L30341Biz.RegistCancelWash(ret, selectData);
                         },
                         function () {
+                            //キャンセル押下時
                             return;
                         },
                         true
                     );
                 }
-            });
-            d.fail(function (response) {
-
+            }).fail(function (response) {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
                 L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
@@ -1346,6 +1339,69 @@ var app = {
                 L3Common.LoadComplete();
             });
 
+        },
+
+        /**
+         * 洗車枠キャンセル処理
+         */
+        RegistCancelWash: function (ret, selectData) {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            var cancelData = [];
+
+            // 画面用データからサーバー用データへ変換
+            L30341Biz.Convert(cancelData, ret);
+
+            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
+                {
+                    tList: cancelData
+                });
+            cancel.done(function (ret) {
+                if (ret != "0") {
+                    // エラー処理
+                    Common.errorLog('退店処理API失敗');
+                    L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
+
+                    // 処理中パネル非表示 
+                    L3Common.LoadComplete();
+                } else {
+                    //退店処理
+                    L30341Biz.RegistCustomerOutside(selectData);
+                }
+            });
+        },
+
+        /**
+         * 退店登録処理
+         */
+        RegistCustomerOutside: function (selectData) {
+            var q = L30341Biz.registOutside(selectData);
+
+            q.done(function (ret) {
+                if (ret != "0") {
+                    // エラー処理
+                    Common.errorLog('退店処理API失敗');
+                    L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
+                } else {
+                    //選択顧客データクリア
+                    L30341Biz.ClearSelectData();
+                    L30341Biz.CheckSelectedRows();
+                    L30341Biz.changeButtons();
+                }
+
+                // 処理中パネル非表示 
+                L3Common.LoadComplete();
+            });
+
+            q.fail(function (ret) {
+                // エラー処理
+                Common.errorLog('退店処理API失敗');
+                L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
+                // 処理中パネル非表示 
+                L3Common.LoadComplete();
+            });
         },
 
         //------------------------------
@@ -1541,10 +1597,13 @@ var app = {
                 //検索対象
                 target: '',
                 //検索文字列
-                word: ''
+                word: '',
+                //来店通知ID
+                rttId: '',
+                //チップ番号
+                chipNo: ''
             }
         },
-
 
         /**
          * クエリ文字列を確認
@@ -1566,7 +1625,7 @@ var app = {
          * @return {object} クエリ文字列オブジェクト key: value
          */
         getQueryStrings: function () {
-            var retAry = {};
+            var retObj = {};
 
             //クエリ文字列取得
             var url = window.location.search;
@@ -1578,9 +1637,9 @@ var app = {
             for (var i = 0; i < qLength; i++) {
                 //index 0: key, 1: valueの配列
                 var setAry = querys[i].split("=");
-                retAry[setAry[0]] = setAry[1];
+                retObj[setAry[0]] = setAry[1];
             }
-            return retAry;
+            return retObj;
         },
 
         /**
@@ -1591,14 +1650,22 @@ var app = {
          */
         setQueryToObject: function (key, value) {
             switch (key) {
-                case "type":
+                case "searchType":
                     //検索対象
                     L30341Model.SearchInfo.target = value;
                     break;
-                case "value":
+                case "searchValue":
                     //検索条件
                     //TODO: 必要であればデコード処理を追加
                     L30341Model.SearchInfo.word = value;
+                    break;
+                case "rttId":
+                    //来店通知ID
+                    L30341Model.SearchInfo.rttId = value;
+                    break;
+                case "chipNo":
+                    //チップNo
+                    L30341Model.SearchInfo.chipNo = value;
                     break;
                 default:
                     break;
@@ -1612,6 +1679,23 @@ var app = {
             //検索情報をキャッシュ
             var sInfo = L30341Model.SearchInfo;
             sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+        },
+
+        /**
+         * クエリ文字列検索実行時
+         */
+        isQuerySearch: function () {
+            var sInfo = L30341Model.SearchInfo;
+
+            //検索実行状態でない場合は処理を抜ける
+            if (!sInfo.status) return;
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sInfo.target));
+
+            //検索状態画面に変更
+            L30336.setSearch(sInfo.word);
+            
         },
 
         /**
@@ -1690,6 +1774,8 @@ $(function () {
         //セレクトボックスオブジェクト生成
         //---------------------------------
         L30341Biz.CreateLocationSelect();
+        //画面状態を変更
+        L30341Biz.isQuerySearch();
     }).fail(function () {
     }).always(function () {
         /* 処理中パネル非表示 */

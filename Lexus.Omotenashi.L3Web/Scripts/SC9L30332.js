@@ -53,6 +53,8 @@ var L30332Const;
         CHIP_SIZE: 92,
 
         DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
+
+
     },
 
     /**
@@ -210,8 +212,14 @@ var L30332Const;
             // 通知ID設定
             gPushQueue.SetPushAbleId(L30332Model.pushIds);
 
-            // お客様情報取得
-            L30332Biz.GetAllCstmrInfo(L30332.InitCompCallback);
+
+            $.when(
+                // お客様情報取得
+                L30332Biz.GetAllCstmrInfo(L30332.InitCompCallback)
+            ).done(
+                //検索遷移処理
+                L30332Biz.CheckQueryCoidition
+            );
 
             // SC情報取得
             L30332Biz.GetScInfo();
@@ -702,7 +710,6 @@ var L30332Const;
                     chipNo: obj.chipNo
                 },
                 function (response) {
-                    console.log(response)
                     if (/L30337-imgCompanion/.test(response)) {
                         var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
@@ -816,7 +823,7 @@ var L30332Const;
 
             // 詳細画面を表示する
             SC9L00243.Show(id, chipno,
-                location.href,
+                "",
                 "2", "2", "2", "2", "2", "2",
                 L30332.detailLoadComp,
                 L30332.detailRegist,
@@ -1054,11 +1061,6 @@ var L30332Const;
                     var ret = SC9L30339.getUnSelectDateTimeValue();
                     L30332Model.outTime.dt = ret.dt;
                     L30332Model.outTime.tm = ret.tm;
-
-                    console.log(L30332Model.outTime)
-                    console.log(L30332Model.outTime.dt)
-                    console.log(L30332Model.outTime.tm)
-
                     p.resolve()
                 },
                 'drumroll', 15, 0, 0)
@@ -1337,7 +1339,6 @@ var L30332Const;
             L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
                              L30336Model.SearchCustomerInfo.chipNo, false);
 
-
             // 検索キャンセル
             if (searchClear != false) {
                 L30336.setSearchClear();
@@ -1356,7 +1357,7 @@ var L30332Const;
         /**
          * 検索結果選択
          */
-        searchSelect: function (data) {
+        searchSelect: function (aMode, aKeyWord, data) {
             
             // 対象フロアが表示されている
             var IsTargetTFloor = false;
@@ -1391,25 +1392,23 @@ var L30332Const;
                     L30332.scrollChipPosition($(L30332.GetChipElementChip(L30336Model.SearchCustomerInfo.rttId,
                                             L30336Model.SearchCustomerInfo.chipNo)));
 
-                    // スクロールバーがチラ見するので隠す
-                    $.each($('.floor-wrap'), function (i, e) {
-                        if (this.getAttribute('data-tFloor') == data.floorCd) {
-                            e.scrollLeft = 0
-                        }
-                    })
-
                     cnt ++;
                 }
             });
 
             if (cnt == 0) {
                 // データが0件の時
-                L3Common.ErrDailog("別フロアにいます");
+                //対象データのある画面へ遷移
 
-                // 検索状態解除
-                L30332.searchClear();
-                // 検索キャンセル
-                L30336.setSearchClear();
+                //クエリ文字列名オブジェクトをキャッシュ
+                var qStr = L30336Const.QUERY_STRINGS;
+                window.location.href = data.url
+                /* ! デバッグ用 ! */
+                //window.location.href = data.url.substr(3, data.url.length - 3)
+                                        + "&" + qStr.searchType + "=" + aMode
+                                        + "&" + qStr.searchValue + "=" + aKeyWord
+                                        + "&" + qStr.rttId + "=" + data.rttid
+                                        + "&" + qStr.chipNo + "=" + data.chipNo;
             }
         },
 
@@ -1456,6 +1455,7 @@ var L30332Const;
 
         /* 全顧客情報を取得する */
         GetAllCstmrInfo: function (callback) {
+            var dfd = $.Deferred();
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetAllCstmr, {},
                          function (data, textStatus, xhr) {
@@ -1471,7 +1471,8 @@ var L30332Const;
                                  if ($.isFunction(callback)) {
                                      callback();
                                  }
-                             } catch (e) { }
+                                 dfd.resolve();
+                             } catch (e) { dfd.reject(); }
                          },
 
                          function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1479,7 +1480,9 @@ var L30332Const;
                                  callback();
                              }
                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown);
+                             dfd.reject();
                          });
+            return dfd.promise();
         },
 
         /* フロア単位の顧客情報を取得する */
@@ -1775,7 +1778,7 @@ var L30332Const;
                                       floorCd: data.CdTFloor,
                                       url: data.Url
                                   };
-                                  L30332.searchSelect(obj);
+                                  L30332.searchSelect(aMode, aKeyWord, obj);
                               } else {
                                   $("body").append(data);
 
@@ -1790,7 +1793,7 @@ var L30332Const;
                                               floorCd: data.floorCd,
                                               url: data.url
                                           };
-                                          L30332.searchSelect(obj);
+                                          L30332.searchSelect(aMode, aKeyWord, obj);
 
                                           //L30333.highlightChip();
                                       },
@@ -1810,7 +1813,88 @@ var L30332Const;
                           });
         },
 
+        /**
+         * クエリ文字列を確認
+         */
+        CheckQueryCoidition: function () {
+            //クエリ文字列をキャッシュ
+            var queryObj = L30332Biz.GetQueryStrings();
 
+            //アクセスが検索遷移であるか判別(来店通知ID有無)
+            if (!queryObj.rttId) return;
+
+            //該当データ存在チェック
+            var targetElm = L30332.GetChipElementChip(queryObj.rttId, queryObj.chipNo);
+
+            //該当データがない場合、検索遷移失敗処理
+            if (!targetElm.length) {
+                L30332Biz.FailSearchTrans();
+                return;
+            }
+
+            //検索状態へ移行
+            L30332Biz.SetQuerySearch(queryObj);
+            //対象のチップをハイライト
+            L30332.searchSelect(queryObj.searchType,
+                                queryObj.searchValue,
+                                L30332Biz.ReplaceQueryObject(queryObj));
+        },
+
+        /**
+         * クエリ文字列取得
+         * @return {object} クエリ文字列オブジェクト key: value
+         */
+        GetQueryStrings: function () {
+            var retObj = {};
+
+            //クエリ文字列取得
+            var url = window.location.search;
+            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
+            var querys = url.slice(1).split("&");
+            //クエリ数
+            var qLength = querys.length;
+
+            for (var i = 0; i < qLength; i++) {
+                //index 0: key, 1: valueの配列
+                var setAry = querys[i].split("=");
+                retObj[setAry[0]] = setAry[1];
+            }
+            return retObj;
+        },
+
+        /**
+         * クエリ文字列オブジェクトのプロパティを処理用に変更 
+         *
+         */
+        ReplaceQueryObject: function (qObj) {
+            return {
+                rttid: qObj.rttId,
+                chipNo: qObj.chipNo,
+                floorCd: qObj.floorCd,
+                url: location.pathname + "?Tab=" + qObj.Tab
+            };
+        },
+
+        /**
+         * クエリ文字列検索実行時
+         */
+        SetQuerySearch: function (qObj) {
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(qObj.searchType));
+
+            //検索状態画面に変更
+            L30336.setSearch(qObj.searchValue);
+
+        },
+
+        /**
+         * 検索遷移失敗処理
+         */
+        FailSearchTrans: function () {
+            //エラーアラート表示
+            L3Common.ErrDailog(L30332Model.ErrMsg[12]);
+        },
 
         /* aJaxエラー時の処理 */
         aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
@@ -2037,5 +2121,6 @@ $(function () {
 
     // 同伴者の画像を取得する
     L30337.CompanionView = L30332.getCompanion;
+
 });
 

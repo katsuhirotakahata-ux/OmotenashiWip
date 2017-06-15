@@ -92,13 +92,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.NO_NOSEIRI,");                    // 整理番号
                 sql.AppendLine("    L101T.DT_YOYAKU,");                     // 予約年月日
                 sql.AppendLine("    L101T.TM_YOTEI,");                      // 予約時間
-                sql.AppendLine("    CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR"); 
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");    
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
-                sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
-                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L313T.CD_MAINTSTAT CD_MAINTSTAT,");     // 整備ステータス
+                sql.AppendLine("    L313T.CD_WASHSTAT CD_WASHSTAT,");       // 洗車ステータス
+                sql.AppendLine("    L313T.CD_WIPESTAT CD_WIPESTAT,");       // 拭上ステータス
+                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 来店目的コード
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
@@ -147,10 +144,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":CD_UMOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
-                command.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
-                command.Add(":CD_UMOKUTEKI_CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
-                command.Add(":CD_UMOKUTEKI_SERVICE_TOBI", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
 
                 // 実行
                 this.Fill(dt, command);
@@ -210,13 +203,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.NO_NOSEIRI,");                    // 整理番号
                 sql.AppendLine("    L101T.DT_YOYAKU,");                     // 予約年月日
                 sql.AppendLine("    L101T.TM_YOTEI,");                      // 予約時間
-                sql.AppendLine("    CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
-                sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
-                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L313T.CD_MAINTSTAT CD_MAINTSTAT,");     // 整備ステータス
+                sql.AppendLine("    L313T.CD_WASHSTAT CD_WASHSTAT,");       // 洗車ステータス
+                sql.AppendLine("    L313T.CD_WIPESTAT CD_WIPESTAT,");       // 拭上ステータス
+                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 来店目的コード
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
@@ -262,10 +252,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":CD_UMOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
-                command.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
-                command.Add(":CD_UMOKUTEKI_CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
-                command.Add(":CD_UMOKUTEKI_SERVICE_TOBI", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
 
 
                 // 実行

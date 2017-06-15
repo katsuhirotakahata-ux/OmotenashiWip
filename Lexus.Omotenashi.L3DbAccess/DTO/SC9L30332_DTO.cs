@@ -375,7 +375,25 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("MJ_RTMEMO")]
         public string MjRtMemo { get; set; }
-        
+
+        /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        [Column("CD_MAINTSTAT")]
+        public string cdMainteStatus { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string cdWashStatus { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string cdWipeStatus { get; set; }
+
         /// <summary>
         /// コンストラクタ
         /// </summary>

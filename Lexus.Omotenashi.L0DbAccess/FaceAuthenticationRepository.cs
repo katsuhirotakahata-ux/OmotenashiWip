@@ -622,6 +622,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          , T1.KB_ZYOUTAI ");
                 sql.AppendLine("          , T1.DT_KAOTUTI ");
                 sql.AppendLine("          , T1.CD_GROUP ");
+                sql.AppendLine("          , T1.CD_KCAMERA ");
                 sql.AppendLine("          , CASE WHEN T2.NO_COUNT > 1 THEN '1' ");
                 sql.AppendLine("                 ELSE '0' ");
                 sql.AppendLine("            END AS FG_GROUPING ");
