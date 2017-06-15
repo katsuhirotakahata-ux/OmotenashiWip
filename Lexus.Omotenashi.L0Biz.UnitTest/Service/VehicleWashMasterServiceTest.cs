@@ -19,6 +19,64 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
         private L0ServiceContext l0context = new L0ServiceContext("MOCK");
 
+
+        private void AddNumberofWashWorkInfo(List<NumberofWashWorkInfo> data, int noSetting, string flWDefault, string dtWSpecSt, string dtWSpecEd, int noWPeople)
+        {
+            var washWorkInfo = new NumberofWashWorkInfo();
+            washWorkInfo.noSetting = noSetting;
+            washWorkInfo.flWDefault = flWDefault;
+            washWorkInfo.dtWSpecSt = dtWSpecSt;
+            washWorkInfo.dtWSpecEd = dtWSpecEd;
+            washWorkInfo.noWPeople = noWPeople;
+            data.Add(washWorkInfo);
+        }
+
+        private void AddWashWorkerNumInfo(List<WashWorkerNumInfo> list, decimal noWPeople, decimal noHourSpec, string flWDefault, DateTime dtKosin)
+        {
+            var washWorkerNumInfo = new WashWorkerNumInfo();
+            washWorkerNumInfo.noWPeople = noWPeople;
+            washWorkerNumInfo.noHourSpec = noHourSpec;
+            washWorkerNumInfo.flWDefault = flWDefault;
+            washWorkerNumInfo.dtkoshin = dtKosin;
+            list.Add(washWorkerNumInfo);
+        }
+
+
+        /// <summary>
+        /// êÙé‘çÏã∆êlêîÉ}ÉXÉ^èÓïÒéÊìæAPI
+        /// </summary>
+        [TestMethod]
+        public void isChangedWashTimeMasterTest()
+        {
+            var cp = new CommonParameter("TEST00")
+            {
+                cdKaisya = "02",
+                cdTenpo = "108"
+            };
+            var l0Context = new L0ServiceContext("TEST01");
+            try
+            {
+                //l0context.Start();
+                List<WashWorkerNumInfo> washWorkerNumInfoList = new List<WashWorkerNumInfo>();
+
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 1, 2, "1", new DateTime(2017, 06, 15, 16, 18, 45));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 2, 3, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 3, 4, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+                //this.AddWashWorkerNumInfo(washWorkerNumInfoList, 4, 6, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 5, 8, "0", new DateTime(2017, 06, 15, 16, 18, 50));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 6, 10, "0", new DateTime(2017, 06, 15, 16, 18, 50));
+
+                var ret = l0Context.VehicleWashMaster.isChangedWashTimeMaster(cp, washWorkerNumInfoList);
+                //l0context.Success();
+            }
+            catch (Exception e)
+            {
+                //l0context.Abort();
+                Log.Error(e.Message);
+                throw;
+            }
+        }
+
         /// <summary>
         /// çÏã∆êiíªó\é¿éÊìæAPI
         /// </summary>
@@ -172,27 +230,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         }
 
 
-        private void AddNumberofWashWorkInfo(List<NumberofWashWorkInfo> data, int noSetting, string flWDefault, string dtWSpecSt, string dtWSpecEd, int noWPeople)
-        {
-            var washWorkInfo = new NumberofWashWorkInfo();
-            washWorkInfo.noSetting = noSetting;
-            washWorkInfo.flWDefault = flWDefault;
-            washWorkInfo.dtWSpecSt = dtWSpecSt;
-            washWorkInfo.dtWSpecEd = dtWSpecEd;
-            washWorkInfo.noWPeople = noWPeople;
-            data.Add(washWorkInfo);
-        }
-
-        private void AddWashWorkerNumInfo(List<WashWorkerNumInfo> list, decimal noWPeople, decimal noHourSpec, string flWDefault)
-        {
-            var washWorkerNumInfo = new WashWorkerNumInfo();
-            washWorkerNumInfo.noWPeople = noWPeople;
-            washWorkerNumInfo.noHourSpec = noHourSpec;
-            washWorkerNumInfo.flWDefault = flWDefault;
-            list.Add(washWorkerNumInfo);
-        }
-
-
         /// <summary>
         /// êÙé‘òg/çÏã∆êlêîìoò^API
         /// </summary>
@@ -217,10 +254,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             this.AddNumberofWashWorkInfo(washWorkInfoList, 4, "0", "1900", "2100", 2);
             this.AddNumberofWashWorkInfo(washWorkInfoList, 5, "0", "2100", "2300", 1);
 
-            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 1, 2, "1");
-            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 2, 3, "0");
-            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 3, 4, "0");
-            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 4, 6, "0");
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 1, 2, "1", new DateTime(2017, 06, 15, 16, 18, 45));
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 2, 3, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 3, 4, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+            this.AddWashWorkerNumInfo(washWorkerNumInfoList, 4, 6, "0", new DateTime(2017, 06, 15, 16, 18, 45));
 
             try
             {

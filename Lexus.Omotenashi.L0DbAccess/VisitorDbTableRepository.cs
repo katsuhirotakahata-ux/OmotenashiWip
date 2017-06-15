@@ -1212,6 +1212,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("      , NO_WPEOPLE    ");
                 sb.AppendLine("      , NO_HOURSPEC   ");
                 sb.AppendLine("      , DT_SAKUSEI    ");
+                sb.AppendLine("      , FL_WDEFAULT   ");
                 sb.AppendLine("      , DT_KOSIN      ");
                 sb.AppendLine("      , CD_SKSISYA    ");
                 sb.AppendLine("      , CD_KSNSYA     ");
