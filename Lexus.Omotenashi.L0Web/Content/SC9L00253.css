@@ -10,6 +10,8 @@
 }
 
 .L00253-DrumrollBox {
+    background-image: -moz-linear-gradient( 90deg, rgb(76,76,76) 0%, rgb(88,88,88) 45%, rgb(122,122,122) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(76,76,76) 0%, rgb(88,88,88) 45%, rgb(122,122,122) 70%);
     background-image: -ms-linear-gradient( 90deg, rgb(76,76,76) 0%, rgb(88,88,88) 45%, rgb(122,122,122) 70%);
     border-radius: 5px;
     height: 100%;
