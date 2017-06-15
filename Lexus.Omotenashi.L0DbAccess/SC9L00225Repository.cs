@@ -444,8 +444,19 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="CdDealer">ディーラーコード</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
         /// <returns>車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr)
+        public DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string CdDealer, string allStoreFlg = "1")
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -616,6 +627,18 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND P008.CD_STAFF = :CD_STAFF");
                 command.Add(":CD_STAFF", CdTantoSc);
             }
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("          AND P008.CD_STAFFTEN = :CD_TENPO");
+            }
+
+            sql.AppendLine(" ORDER BY ");
+            sql.AppendLine("   case P008.CD_STAFFTEN when :CD_TENPO THEN 1 ELSE 2 END "); // 担当店が自店舗のものを上位に
+            if (!string.IsNullOrEmpty(CdDealer))
+            {
+                sql.AppendLine(" , case M018.CD_HANKAISY when :CD_HANKAISY THEN 1 ELSE 2 END "); // 販売が他販社のものを下位に
+                command.Add(":CD_HANKAISY", CdDealer);
+            }
             command.CommandText = sql.ToString();
 
             // パラメータ構築
@@ -639,7 +662,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr)
+        public DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+            string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1")
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -818,6 +844,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND (P008.CD_STAFF = :CD_STAFF OR T08.CD_JTSTAFF = :CD_STAFF )");
                 command.Add(":CD_STAFF", CdTantoSc);
             }
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("          AND P008.CD_STAFFTEN = :CD_TENPO");
+            }
+
             command.CommandText = sql.ToString();
 
             // パラメータ構築
@@ -846,7 +877,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="KjOkyakum">漢字氏名</param>
         /// <param name="NoTel">電話番号</param>
         /// <returns>顧客・車両情報</returns>
-        public DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc)
+        public DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1")
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -875,12 +908,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , T10.KJ_OKYAKUM");
             sql.AppendLine("      , TRIM(T10.KN_OKYAKUSE) AS KN_OKYAKUSE");
             sql.AppendLine("      , TRIM(T10.KN_OKYAKUME) AS KN_OKYAKUME");
+            sql.AppendLine("      , DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) MJ_SIYOSYA ");
             sql.AppendLine("      , M201.KJ_TENTANMS KJ_TENPOMEI");
-            sql.AppendLine("  , 3 AS KB_DB");
+            sql.AppendLine("      , 3 AS KB_DB");
             sql.AppendLine("    FROM");
-            sql.AppendLine("      TVWL011T T11");
-            sql.AppendLine("      INNER JOIN TVWL010T T10");
-            sql.AppendLine("        ON T11.CD_CSTMR = T10.CD_CSTMR");
+            sql.AppendLine("    TVWL011T T11 /* おもてなし_車両基本 */");
+            sql.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
+            sql.AppendLine("      ON T11.CD_VCL = T13.CD_VCL AND T11.CD_CSTMR = T13.CD_CSTMR");
+            sql.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
+            sql.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sql.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sql.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sql.AppendLine("      LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
             sql.AppendLine("        ON T10.CD_KAISYA = M2141.CD_KAISYA");
             sql.AppendLine("        AND T10.CD_STAFF = M2141.CD_SYAIN");
@@ -964,7 +1002,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
                 command.Add(":CD_STAFF", CdTantoSc);
             }
-
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");
+            }
             command.CommandText = sql.ToString();
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
@@ -1196,6 +1237,52 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
+
+        /// <summary>
+        /// 陸支名称リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns>スタッフ情報</returns>
+        public DataTable GetRikusiList(string kaisyaCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT ");
+                sb.AppendLine("    RTRIM(KJ_RIKUSIM,' 　') AS CD");
+                sb.AppendLine("  , RTRIM(KJ_RIKUSIM,' 　') AS VALUE");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TBV0213M@AI21J");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  AND MJ_SYASYUKT = '1'");
+                sb.AppendLine("GROUP BY");
+                sb.AppendLine("  MJ_SYASYUKT, KJ_RIKUSIM, KJ_SIYOHONK");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  case RTRIM(KJ_SIYOHONK,' 　') ");
+                sb.AppendLine("    when '愛知県' then 1 ");
+                sb.AppendLine("    when '岐阜県' then 2 ");
+                sb.AppendLine("    when '三重県' then 3 ");
+                sb.AppendLine("    when '静岡県' then 4 ");
+                sb.AppendLine("    when '福井県' then 5 ");
+                sb.AppendLine("    else 99 end ");
+                sb.AppendLine("  , MIN(CD_RIKUSI)");
+
+                command.Add(":CD_KAISYA", kaisyaCd);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
         #endregion
     }
 }

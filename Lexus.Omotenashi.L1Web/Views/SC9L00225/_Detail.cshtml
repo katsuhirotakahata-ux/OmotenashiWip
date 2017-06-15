@@ -26,7 +26,12 @@
                 }
             }
 
-            <td>@item.GetCustNameForDisplay()</td>
+            <td>
+                @item.GetCustNameForDisplay()
+                @if (!string.IsNullOrWhiteSpace(item.KjSiyosya)) {
+                    <br />@item.KjSiyosya
+                }
+            </td>
             <td>@item.NoTel</td>
             <td class="Ellipsis">@item.KjTenpomei</td>
             <td class="Ellipsis">@item.KjTntsc</td>

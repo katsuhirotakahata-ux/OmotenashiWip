@@ -58,10 +58,22 @@
                 }
                 <ul class="inputRow">
                     <li>
-                        <div class="inputTitle">登録ナンバー（下4桁）</div>
+                        <div class="inputTitle">登録ナンバー</div>
                     </li>
                     <li>
-                        <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                        <select id="rikusimKj" class="selectBoxRikusi" size="1">
+                            <option value=""></option>
+                            @if (Model.RikusiList != null)
+                            {
+                                foreach (var item in Model.RikusiList)
+                                {
+                                    <option value="@item.code">@item.value</option>
+                                }
+                            }
+                        </select>
+                        <input id="noSyasyuKb" class="regnumTxt imeDisabled" maxlength="3" type="text" value="">
+                        <input id="noGyotaiCd" class="regnumTxt imeActive" maxlength="1" type="text" value="">
+                        <input id="noSeiriNo" class="regnumTxt imeDisabled" maxlength="4" type="text" value="">
                     </li>
                 </ul>
                 <ul class="inputRow">
@@ -69,8 +81,19 @@
                       <div class="inputTitle">カナ氏名</div>
                   </li>
                   <li>
-                      <input id="KnOkyakuse" class="cstinfoTxt2" maxlength="30" type="text" value="">
-                      <input id="KnOkyakume" class="cstinfoTxt2" maxlength="30" type="text" value="">
+                      <input id="KnOkyakuse" class="cstinfoTxt2 imeActive" maxlength="30" type="text" value="">
+                      <input id="KnOkyakume" class="cstinfoTxt2 imeActive" maxlength="30" type="text" value="">
+                  </li>
+                </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">漢字氏名</div>
+                  </li>
+                  <li class="liLongWidth">
+                      <input id="KjOkyakum" class="cstinfoTxt imeActive" type="text" maxlength="120" value="">
+                  </li>
+                  <li>
+                      <div id="createVcl" class="popupButton2 graybutton">新規顧客</div>
                   </li>
                 </ul>
                 <ul class="inputRow">
@@ -78,22 +101,25 @@
                       <div class="inputTitle">TEL(下4桁）</div>
                   </li>
                   <li>
-                      <input id="NoTel" class="cstinfoTxt" maxlength="4" type="text" value="" />
+                      <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="4" type="text" value="" />
                   </li>
                </ul>
                 <ul class="inputRow">
                   <li>
                       <div class="inputTitle">車種</div>
                   </li>
+                  <li class="liLongWidth">
+                        <input id="NoSaysyu" class="cstinfoTxt imeInActive" maxlength="20" type="text" value="" />
+                    </li>
                     <li>
-                        <input id="NoSaysyu" class="cstinfoTxt" maxlength="20" type="text" value="" />
+                        <div id="searchCstVclMyStore" class="popupButton2 graybutton">自店検索</div>
                     </li>
                </ul>
                 <ul class="inputRow">
                   <li>
                       <div class="inputTitle">担当SC</div>
                   </li>
-                  <li>
+                  <li class="liLongWidth">
                       <select id="CdTantoSc" class="selectBox" size="1">
                           <option value=""></option>
                           @if (Model.ScList != null)
@@ -105,9 +131,10 @@
                           }
                       </select>
                   </li>
+                    <li>
+                        <div id="searchCstVclAllStore" class="popupButton2 graybutton">全店検索</div>
+                    </li>
                </ul>
-                    <div id="searchCstVcl" class="popupButton2 graybutton">検索</div>
-                    <div id="createVcl" class="popupButton2 graybutton">新規登録</div>
                 <ul class="searchResultRow">
                     <li>
                         <div class="searchResultHeader">
