@@ -12,18 +12,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.VehicleWashMaster
     /// </summary>
     public class TVWL321M_DTO
     {
-        /// <summary>
-        /// 会社コード
-        /// </summary>
-        [Column("CD_KAISYA")]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        [Column("CD_TENPO")]
-        public string CdTenpo { get; set; }
-
         ///// <summary>
         ///// 洗車枠計画日
         ///// </summary>
@@ -45,13 +33,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.VehicleWashMaster
         /// <summary>
         /// 洗車枠開始時間
         /// </summary>
-        [Column("DT_WSPECST")]
+        [Column("TM_WSPECST")]
         public string DtWSpecSt { get; set; }
 
         /// <summary>
         /// 洗車枠終了時間
         /// </summary>
-        [Column("DT_WSPECED")]
+        [Column("TM_WSPECED")]
         public string DtWSpecEd { get; set; }
 
         /// <summary>
@@ -59,6 +47,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.VehicleWashMaster
         /// </summary>
         [Column("NO_WPEOPLE")]
         public int NoWPeople { get; set; }
+
+        /// <summary>
+        /// データ更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
     }
 
     /// <summary>

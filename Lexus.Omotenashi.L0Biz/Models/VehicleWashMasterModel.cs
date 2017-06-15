@@ -28,12 +28,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
         /// <summary>
         /// 洗車枠開始時間
         /// </summary>
-        public string dtWSpecSt { get; set; }
+        public string tmWSpecSt { get; set; }
 
         /// <summary>
         /// 洗車枠終了時間
         /// </summary>
-        public string dtWSpecEd { get; set; }
+        public string tmWSpecEd { get; set; }
 
         /// <summary>
         /// 1時間あたりの作業人数

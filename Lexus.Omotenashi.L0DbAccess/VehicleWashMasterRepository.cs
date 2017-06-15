@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("     L321M.NO_WSETTING                        ");
                 sb.AppendLine("   , L321M.FL_WDEFAULT                        ");
                 sb.AppendLine("   , L321M.TM_WSPECST                         ");
-                sb.AppendLine("   , L321M.TM_WSPECST                         ");
+                sb.AppendLine("   , L321M.TM_WSPECED                         ");
                 sb.AppendLine("   , L321M.NO_WPEOPLE                         ");
                 sb.AppendLine("   , L321M.DT_KOSIN                           ");
                 sb.AppendLine("   FROM TVWL321M L321M                        ");
