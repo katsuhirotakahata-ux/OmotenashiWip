@@ -28,8 +28,8 @@
     <script>
 
         /* データの初期化 */
-        L00252Model.LIdxCnt = 0;
-        L00252Model.RIdxCnt = 0;
+        L00252Model.WorkTimeIdxCnt = 21;
+        L00252Model.PeopleWorkIdxCnt = 21;
 
     </script>
 
@@ -50,7 +50,7 @@
                         <div class="topArea-title">作業時間設定</div>
                         @* ヘッダー *@
                         <div class="leftArea-header">
-                            <div id="btnleftAdd" class="L00252btn btnleftAdd">
+                            <div id="btnWorkTimeAdd" class="L00252btn btnleftAdd">
                                 <p style="position:relative;padding-top:3%;">追加</p>
                             </div>
                             <div class="leftArea-header1">
@@ -60,41 +60,60 @@
                         </div>
                         @* リスト *@
                         <div class="leftArea-body">
-                            <div style="padding-top:10px;" ></div>
-                            <div class="leftArea-scroll">
+                            @*　基本設定　*@
+                            <div id="WorkTimeRow0" style="height:90px;width:100%; padding-bottom:10px;">
+                                <div style="padding-top:10px;" ></div>
+                                <div class="leftArea-list-Area1" style="padding-top:23px;">
+                                    <div class="leftArea-list-Area1-basic" style="padding-top:8px;margin-left:48px;position:absolute;">
+                                       <div style="text-align:center;">基本設定</div>
+                                    </div>
+                                </div>
+                                <div class="leftArea-list-Area2" style="height:80%;">
+                                    <div class="leftArea-list-Area-data">
+                                        @*  人数  *@
+                                        <div id="WTVisitorMinus0" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>
+                                        <div class ="visitor">
+                                            <input id="WTVisitor0" class="lblData" value="0" maxlength="2" /><p class="lblData">人</p>
+                                        </div>
+                                        <div id="WTVisitorPlus0" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>
+
+                                        @*  台数  *@
+                                        <div id="WTVehicleMinus0" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>
+                                        <div class ="vehicle">
+                                            <input id="WTVehicle0" class="lblData" value="0" maxlength="2" /><p class="lblData">台</p>
+                                        </div>
+                                        <div id="WTVehiclePlus0" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*　追加設定　*@
+                            <div id="WorkTimeAddArea" class="leftArea-scroll">
                                 @{
                                     for (int i = 0; i < 20; i++)
                                     {
                                         var LVisitorCnt = i + 1;
                                         var LVehicleCnt = i + 1;
                                         
-                                <div class="leftArea-list">
-
-                                        <div class="leftArea-list-Area1">
-                                    @if (i != 0)
-                                    { 
-                                            <img class="leftArea-list-Area1-del" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
-                                    } else {
-                                            <div class="leftArea-list-Area1-basic">
-                                                基本設定
-                                            </div>
-                                    }
-                                        </div>
+                                <div id="WorkTimeRow@(LVisitorCnt)" class="leftArea-list">
+                                    <div id="WorkTimeDel@(LVisitorCnt)" class="leftArea-list-Area1">
+                                        <img class="leftArea-list-Area1-del" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
+                                    </div>
                                     <div class="leftArea-list-Area2">
                                         <div class="leftArea-list-Area-data">
                                             @*  人数  *@
-                                            <div id="LVisitorPlus@(LVisitorCnt)" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>
+                                            <div id="WTVisitorMinus@(LVisitorCnt)" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>
                                             <div class ="visitor">
-                                                <p id="LVisitor@(LVisitorCnt)" class="lblData">@LVisitorCnt 人</p>
+                                                <input id="WTVisitor@(LVisitorCnt)" class="lblData" value="@LVisitorCnt" maxlength="2" /><p class="lblData">人</p>
                                             </div>
-                                            <div id="LVisitorMinus@(LVisitorCnt)" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>
+                                            <div id="WTVisitorPlus@(LVisitorCnt)" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>
 
                                             @*  台数  *@
-                                            <div id="LVehiclePlus@(LVisitorCnt)" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>
+                                            <div id="WTVehicleMinus@(LVisitorCnt)" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>
                                             <div class ="vehicle">
-                                                <p id="LVehicle@(LVisitorCnt)" class="lblData">@LVehicleCnt 台</p>
+                                                <input id="WTVehicle@(LVisitorCnt)" class="lblData" value="@LVisitorCnt" maxlength="2" /><p class="lblData">台</p>
                                             </div>
-                                            <div id="LVehicleMinus@(LVisitorCnt)" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>
+                                            <div id="WTVehiclePlus@(LVisitorCnt)" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>
                                         </div>
                                     </div>
                                 </div>
@@ -104,21 +123,95 @@
                         </div>
                     </div>
                 </td>
+
+                @*  作業人数設定  *@
                 <td class="partialArea">
-                    <div class="rightArea">
+                    <div class="vt-Area">
                         @* タイトル *@
                         <div class="topArea-title">作業人数設定</div>
                         @* ヘッダー *@
-                        <div class="rightArea-header">
-                            <div id="btnrightAdd" class="L00252btn btnleftAdd">
-                                <p style="position:relative;padding-top:3%;">追加</p>
+                        <div class="vt-header">
+                            <div id="btnVtAdd" class="L00252btn">
+                                <p style="position: relative; padding-top: 3%;">追加</p>
                             </div>
-                            <div class="rightArea-header1">
-                                <div style="display:inline-block;width:49%;text-align:center;">人数</div>
-                                <div style="display:inline-block;width:49%;text-align:center;">洗車台数/ｈ</div>
+                            <div class="vt-header1">
+                                <div style="display: inline-block; width: 57%; text-align: center;">時間</div>
+                                <div style="display: inline-block; width: 41%; text-align: center;">人数</div>
                             </div>
                         </div>
-                        <div class="leftArea-body">
+                        <div class="vt-list-body">
+
+                            @* 基本設定 *@
+                            <div id="" class="vt-list-top" style="height: 90px; width: 100%; padding-bottom: 10px;">
+                                <div style="padding-top: 10px;"></div>
+                                <div class="vt-list-Area1">
+                                    <div class="vt-list-Area1-basic">
+                                        <div style="text-align: center;">基本設定</div>
+                                    </div>
+                                </div>
+                                <div class="vt-list-Area2">
+                                    <div class="vt-Input-Area-data">
+                                        @*  時間  *@
+                                        <div class="vt-time-btn vt-time-left">
+                                            <p class="vt-time-left-data">8:00</p>
+                                        </div>
+                                        <div>
+                                            <p class="vt-time-scope">～</p>
+                                        </div>
+                                        <div class="vt-time-btn vt-time-right">
+                                            <p class="vt-time-right-data">20:00</p>
+                                        </div>
+
+                                        @*  人数  *@
+                                        <div id="" class="vt-arrow vt-vtime-left">
+                                            <p class="arrow">＜</p>
+                                        </div>
+                                        <div class="vt-vtime">
+                                            <input id="" class="vt-vtime-data" value="" maxlength="2" /><p class="vt-vtime-data">人</p>
+                                        </div>
+                                        <div id="" class="vt-arrow vt-vtime-right">
+                                            <p class="arrow">＞</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* 追加 *@
+                            <div class="vt-list-scroll">
+                                <div id="" class="vt-list">
+                                    <div style="padding-top: 10px;"></div>
+                                    <div class="vt-list-Area1">
+                                        <div class="vt-list-Area1-basic">
+                                            <div style="text-align: center;">基本設定</div>
+                                        </div>
+                                    </div>
+                                    <div class="vt-list-Area2">
+                                        <div class="vt-Input-Area-data">
+                                            @*  時間  *@
+                                            <div class="vt-time-btn vt-time-left">
+                                                <p class="vt-time-left-data">8:00</p>
+                                            </div>
+                                            <div>
+                                                <p class="vt-time-scope">～</p>
+                                            </div>
+                                            <div class="vt-time-btn vt-time-right">
+                                                <p class="vt-time-right-data">20:00</p>
+                                            </div>
+
+                                            @*  人数  *@
+                                            <div id="" class="vt-arrow vt-vtime-left">
+                                                <p class="arrow">＜</p>
+                                            </div>
+                                            <div class="vt-vtime">
+                                                <input id="" class="vt-vtime-data" value="" maxlength="2" /><p class="vt-vtime-data">人</p>
+                                            </div>
+                                            <div id="" class="vt-arrow vt-vtime-right">
+                                                <p class="arrow">＞</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </td>

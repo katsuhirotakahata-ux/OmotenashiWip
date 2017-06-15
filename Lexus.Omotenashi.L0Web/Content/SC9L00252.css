@@ -64,7 +64,7 @@ body {
 
 .leftArea-body {
     position:relative;
-    height:740px;
+    height:750px;
     width:900px;
     overflow-x:hidden;
     overflow-y:hidden;
@@ -74,7 +74,7 @@ body {
     position:relative;
     overflow-x:scroll;
     overflow-y:scroll;
-    height:747px;
+    height:680px;
     width:920px;
 }
 
@@ -93,7 +93,7 @@ body {
 
 .leftArea-list {
     margin-bottom:10px;
-    height:70px;
+    height:65px;
     width:100%;
 }
 
@@ -115,7 +115,7 @@ body {
     padding-right:5px; 
     padding-bottom:10px;
     cursor:default;
-    height:60px;
+    height:50px;
     width:172px;
     background-repeat:no-repeat;
     background-size:98% 100%;
@@ -172,7 +172,7 @@ body {
     width:50px;
     background-repeat:no-repeat;
     background-size:98% 100%;
-    background-image: url(../Image/SC9L00252/blackbox.png);
+    background-image: url(../Image/SC9L00252/blackbox1.png);
     cursor:pointer;
 }
 
@@ -186,9 +186,14 @@ body {
     text-align:center;
     padding:7px;
     cursor:default;
+    width:60px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
 }
 
-#btnleftAdd {
+#btnWorkTimeAdd {
     position:relative;
     width:20%;
     background-size:100% 100%;
@@ -197,13 +202,14 @@ body {
 /**********************/
 /*    作業人数設定    */
 /**********************/
-.rightArea{
+.vt-Area{
     position:relative;
     height:100%;
     width:100%;
 }
 
-.rightArea-header {
+/* ヘッダー */
+.vt-header {
     position:relative;
     height:8.5%;
     width:95%;
@@ -211,21 +217,158 @@ body {
     padding-top:4%;
     margin-top:15px;
 }
-
-.rightArea-header > div{
+.vt-header > div{
     display:inline-block;
 }
-
-.rightArea-header1 {
+.vt-header1 {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/pop_header1.png);
-    height:98%;
+    height:108%;
     width:78%;
     padding-top:0.7%;
 }
+/************/
 
-#btnrightAdd {
+/*  リスト  */
+.vt-list-body {
+    position:relative;
+    height:750px;
+    width:900px;
+    overflow-x:hidden;
+    overflow-y:hidden;
+}
+.vt-list-scroll {
+    position:relative;
+    overflow-x:scroll;
+    overflow-y:scroll;
+    height:680px;
+    width:920px;
+}
+.vt-list {
+    height: 90px; 
+    width: 100%; 
+    padding-bottom: 10px;
+}
+.vt-list-Area1 {
+    height:100%;
+    /*width:calc(23% + 1px);*/
+    padding-top: 23px;
+    display:inline-block;
+    text-align:right;
+    width:220px;
+}
+.vt-list-Area1-del {
+    padding-right:5px; 
+    padding-bottom:18px;
+    cursor:pointer;
+}
+.vt-list-Area1-basic {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/basic_Label1.png);
+    position: absolute;
+    margin-left: 48px; 
+    padding-top: 8px; 
+    padding-right:5px; 
+    padding-bottom:10px;
+    cursor:default;
+    height:50px;
+    width:172px;
+}
+.vt-list-Area2 {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/featuresListBg1.png);
+    margin-top:10px;
+    /*width:70%;*/
+    display:inline-block;
+    height: 80%;
+    width:671px;
+}
+/************/
+
+/* 入力エリア */
+.vt-Input-Area-data {
+    position:relative;
+}
+.vt-Input-Area-data > div {
+    display:inline-block;
+    position:absolute;
+    margin-top:8px;
+    cursor:pointer;
+}
+/************/
+
+/* 時間設定 */
+.vt-time-left {
+    margin-left:10px;
+}
+.vt-time-left-data {
+    text-align:center;
+    padding-top:6px;
+}
+.vt-time-scope {
+}
+.vt-time-right {
+    margin-left:225px;
+}
+.vt-time-right-data {
+    text-align:center;
+    padding-top:6px;
+}
+.vt-time-btn {
+    height:50px;
+    width:150px;
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/blackbox2.png);
+    cursor:pointer;
+}
+.vt-time-scope {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+    width:60px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
+    margin-left:159px;
+}
+/************/
+
+/* 人数設定 */
+.vt-arrow {
+    height:50px;
+    width:50px;
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/blackbox1.png);
+    cursor:pointer;
+}
+.vt-vtime-left {
+    margin-left:400px;
+}
+.vt-vtime {
+    margin-left:480px;
+}
+.vt-vtime-right {
+    margin-left:598px;
+}
+.vt-vtime-data {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+    width:60px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
+}
+/************/
+
+#btnVtAdd {
     position:relative;
     width:20%;
     background-size:100% 100%;
