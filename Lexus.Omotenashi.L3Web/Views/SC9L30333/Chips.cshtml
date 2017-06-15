@@ -1,6 +1,22 @@
 ﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Chips
 
-@foreach (var chip in Model.List)
+@foreach (var area in Model.List.GroupBy(c => c.AreaCode))
 {
-    @Html.Partial("_SC9L30337", chip)
+    if (String.IsNullOrEmpty(area.First().TableNo)) {
+        foreach(var chip in area) {
+            @Html.Partial("_SC9L30337", chip)
+        }
+    }
+    else {
+        foreach (var table in area.GroupBy(a => a.TableNo)) {
+            if (table.Count() > 1) {
+                foreach(var c in table) {
+                    @Html.Partial("_SC9L30337_Small", c)
+                }
+            }
+            else {
+                @Html.Partial("_SC9L30337", table.First())
+            }
+        }
+    }
 }

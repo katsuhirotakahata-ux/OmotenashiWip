@@ -142,9 +142,10 @@ body {
 }
 
 .table {
-    align-items: center;
+    align-content: space-around; /* 複数行 */
+    align-items: flex-start;/* 単一行 */
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     box-sizing: border-box;
     border-style: solid;
     border-width: 1px;
@@ -152,7 +153,8 @@ body {
     margin: 0;
     height: 100%;
     overflow: hidden;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
 }
 
 .table-id {
@@ -447,6 +449,10 @@ body {
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
+    margin-left: 24px;
+    margin-right: 24px;
+    flex: 0 0 auto;
+    align-self: center;
 }
 
 .L30333-private-room-main {
@@ -479,4 +485,21 @@ body {
     text-overflow: ellipsis;
     white-space: nowrap;
     width: 77px;
+}
+
+td div.table div.L30337-chip-wrap {
+    margin-top: 4%;
+    margin-bottom: 4%;
+    margin-left: 6.5%;
+    margin-right: 6.5%;
+}
+
+td div.table div.L30337-chip-small {
+    margin-left: 4.75%;
+    margin-right: 4.75%;
+}
+
+td[rowspan="1"] .table .L30337-chip-wrap {
+    margin-top: 2px;
+    margin-bottom: 2px;
 }

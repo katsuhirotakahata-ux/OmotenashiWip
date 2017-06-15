@@ -319,6 +319,7 @@ var app = {
              * @type {number}
              */
             chipNo: ''
+
         },
 
         /** ロケマスタ情報
@@ -368,6 +369,10 @@ var app = {
             p.done(function (response) {
                 //検索結果表示
                 if (response != "" && !L3Common.isNullOrEmpty(response)) {
+
+                    //スクロール量を保存
+                    var listScroll = $(".scrollBody").scrollTop();
+
                     var updateTag = null;
                     updateTag = $("#chip-customer-info-board-listbox");
 
@@ -375,6 +380,9 @@ var app = {
 
                     //表示対象0件時、メッセージを表示
                     $(".dispNoBodyRow").removeClass("dispNone");
+
+                    //スクロール量を反映
+                    $(".scrollBody").scrollTop(listScroll);
 
                     //正常終了
                     dfd.resolve(response);
@@ -817,7 +825,7 @@ var app = {
 
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,
-                location.href,
+                "",
                 "2", "2", "2", "2", "2", "2",
                 L30341Biz.detailLoadComp,
                 L30341Biz.detailRegist,
@@ -1289,6 +1297,7 @@ var app = {
         CheckFreeWash: function (selectData) {
             
             var d = L30341Biz.getFreeWash(selectData);
+
             d.done(function (ret) {
                 if (ret == -2)
                 {
@@ -1393,7 +1402,6 @@ var app = {
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });
-
         },
 
         //------------------------------
@@ -1596,7 +1604,6 @@ var app = {
                 chipNo: ''
             }
         },
-
 
         /**
          * クエリ文字列を確認

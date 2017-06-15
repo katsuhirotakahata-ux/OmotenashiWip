@@ -53,6 +53,8 @@ var L30332Const;
         CHIP_SIZE: 92,
 
         DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
+
+
     },
 
     /**
@@ -821,7 +823,7 @@ var L30332Const;
 
             // 詳細画面を表示する
             SC9L00243.Show(id, chipno,
-                location.href,
+                "",
                 "2", "2", "2", "2", "2", "2",
                 L30332.detailLoadComp,
                 L30332.detailRegist,
@@ -1336,7 +1338,6 @@ var L30332Const;
             // 検索結果クリア
             L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
                              L30336Model.SearchCustomerInfo.chipNo, false);
-
 
             // 検索キャンセル
             if (searchClear != false) {
@@ -2120,5 +2121,6 @@ $(function () {
 
     // 同伴者の画像を取得する
     L30337.CompanionView = L30332.getCompanion;
+
 });
 

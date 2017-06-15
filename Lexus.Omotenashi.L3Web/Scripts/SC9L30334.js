@@ -496,7 +496,7 @@ var app = {
 
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,
-                location.href,
+                "",
                 "1", "1", "2", "2", "2", "1",
                 L30334Biz.detailLoadComp,
                 L30334Biz.detailRegist,
@@ -822,6 +822,23 @@ var app = {
             //検索情報をキャッシュ
             var sInfo = L30334Model.SearchInfo;
             sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+        },
+
+        /**
+         * クエリ文字列検索実行時
+         */
+        isQuerySearch: function () {
+            var sInfo = L30334Model.SearchInfo;
+
+            //検索実行状態でない場合は処理を抜ける
+            if (!sInfo.status) return;
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sInfo.target));
+
+            //検索状態画面に変更
+            L30336.setSearch(sInfo.word);
+
         },
 
         /**

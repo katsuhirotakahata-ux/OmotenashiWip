@@ -563,5 +563,32 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region SMB実績ステータスマスタ(TVWL026M) 定数値
+
+        /// <summary>
+        /// 申し送り入力マスタクラス
+        /// </summary>
+        public static class TVWL026MConst
+        {
+            /// <summary>
+            /// 洗車フラグ
+            /// </summary>
+            public static class FL_VEWASH
+            {
+                /// <summary>
+                /// 洗車有り
+                /// </summary>
+                public static readonly string ON = "0";
+
+                /// <summary>
+                /// 洗車無し
+                /// </summary>
+                public static readonly string OFF = "1";
+            }
+        }
+
+        #endregion
+
     }
 }

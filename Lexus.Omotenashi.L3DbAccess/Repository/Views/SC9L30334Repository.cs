@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L310T.CD_CSTMR,                     -- 顧客ID
                     L240V.DT_KENTI,                     -- 来店時間（検知日時）
                     L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
-                    L240V.KJ_TANSCMEI,                  -- 担当SC名
+                    L240V.MJ_WTANTO,                    -- 担当SC名
                     L240V.MJ_SYASYU MJ_SYASYU,          -- 車種
                     L240V.MJ_COLOR,                     -- カラー名称
                     L240V.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L310T.CD_CSTMR,                     -- 顧客ID
                     L240V.DT_KENTI,                     -- 来店時間（検知日時）
                     L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
-                    L240V.KJ_TANSCMEI,                  -- 担当SC名
+                    L240V.MJ_WTANTO,                    -- 担当SC名
                     L240V.MJ_SYASYU MJ_SYASYU,          -- 車種
                     L240V.MJ_COLOR,                     -- カラー名称
                     L240V.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
