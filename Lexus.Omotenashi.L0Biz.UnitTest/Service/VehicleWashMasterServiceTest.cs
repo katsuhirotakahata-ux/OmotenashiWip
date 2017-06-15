@@ -25,8 +25,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var washWorkInfo = new NumberofWashWorkInfo();
             washWorkInfo.noSetting = noSetting;
             washWorkInfo.flWDefault = flWDefault;
-            washWorkInfo.dtWSpecSt = dtWSpecSt;
-            washWorkInfo.dtWSpecEd = dtWSpecEd;
+            //washWorkInfo.dtWSpecSt = dtWSpecSt;
+            //washWorkInfo.dtWSpecEd = dtWSpecEd;
             washWorkInfo.noWPeople = noWPeople;
             data.Add(washWorkInfo);
         }

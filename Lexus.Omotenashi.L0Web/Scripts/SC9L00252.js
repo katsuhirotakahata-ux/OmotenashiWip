@@ -40,10 +40,10 @@ var L00252Const;
     L00252Model = {
 
         /* 作業時間設定id件数 */
-        WorkTimeIdxCnt:0,
+        IdxWorkTime: 0,
         
         /* 作業人数設定id件数 */
-        PeopleWorkIdxCnt: 0,
+        IdxVisitorTime: 0,
         
         /* 設定 */
         Setting: {
@@ -129,7 +129,7 @@ var L00252Const;
             html.push('</div>');
 
             // テーブルに追加する
-            $("#WorkTimeAddArea").append(html.join(''));
+            $("#wwnList").append(html.join(''));
 
             // ボタンのイベントを有効化
             L00252.setWorkTimeEventBind();
@@ -141,35 +141,35 @@ var L00252Const;
         // 作業時間設定エリアのエベント有効化
         setWorkTimeEventBind: function () {
 
-            $('[id*=WTVisitorPlus]').off('click');
-            $('[id*=WTVisitorMinus]').off('click');
-            $('[id*=WTVehiclePlus]').off('click');
-            $('[id*=WTVehicleMinus]').off('click');
-            $('[id*=WorkTimeDel]').off('click');
 
             // 人数プラス
-            $('[id*=WTVisitorPlus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VISITOR, 1, $('#WTVisitor' + $(this)[0].id.replace('WTVisitorPlus', '')));
+            $('[id*=wwn_vtr_plus]').off('click');
+            $('[id*=wwn_vtr_plus]').on("click", function () {
+                L00252.setChangeCntType(L00252Const.VISITOR, 1, $('#wwn_vtr' + $(this)[0].id.replace('wwn_vtr_plus', '')));
             });
 
             // 人数マイナス
-            $('[id*=WTVisitorMinus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VISITOR, -1, $('#WTVisitor' + $(this)[0].id.replace('WTVisitorMinus', '')));
+            $('[id*=wwn_vtr_minus]').off('click');
+            $('[id*=wwn_vtr_minus]').on("click", function () {
+                L00252.setChangeCntType(L00252Const.VISITOR, -1, $('#wwn_vtr' + $(this)[0].id.replace('wwn_vtr_minus', '')));
             });
 
             // 台数プラス
-            $('[id*=WTVehiclePlus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#WTVehicle' + $(this)[0].id.replace('WTVehiclePlus', '')), 1);
+            $('[id*=wwn_ve_plus]').off('click');
+            $('[id*=wwn_ve_plus]').on("click", function () {
+                L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_plus', '')), 1);
             });
 
             // 台数マイナス
-            $('[id*=WTVehicleMinus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VEHICLE, -1, $('#WTVehicle' + $(this)[0].id.replace('WTVehicleMinus', '')), -1);
+            $('[id*=wwn_ve_minus]').off('click');
+            $('[id*=wwn_ve_minus]').on("click", function () {
+                L00252.setChangeCntType(L00252Const.VEHICLE, -1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_minus', '')), -1);
             });
 
             // 削除ボタン
-            $('[id*=WorkTimeDel]').on("click", function () {
-                $('#WorkTimeRow' + $(this)[0].id.replace('WorkTimeDel', '')).remove();
+            $('[id*=wwn_del]').off('click');
+            $('[id*=wwn_del]').on("click", function () {
+                $('#WorkTimeRow' + $(this)[0].id.replace('wwn-del', '')).remove();
             });
         },
 
@@ -193,7 +193,7 @@ $(function () {
     L00252.setWorkTimeEventBind();
 
     // 追加ボタン
-    $('#btnWorkTimeAdd').on("click", function () {
+    $('#btnWwnAdd').on("click", function () {
         L00252.setInertRow();
     });
 

@@ -12,5 +12,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     /// </summary>
     public interface ISC9L00252Service
     {
+        /// <summary>
+        /// 洗車マスタの情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        SC9L00252Model GetVehicleMaster(CommonParameter cp);
     }
 }

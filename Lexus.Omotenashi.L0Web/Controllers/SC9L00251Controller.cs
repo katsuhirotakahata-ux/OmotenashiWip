@@ -105,8 +105,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 tt.flWDefault = "1";
                 tt.noSetting = 1;
                 tt.noWPeople = 1;
-                tt.dtWSpecSt = "0800";
-                tt.dtWSpecEd = "2000";
+                //tt.dtWSpecSt = "0800";
+                //tt.dtWSpecEd = "2000";
                 time.Add(tt);
 
                 var sb = new StringBuilder();
@@ -124,8 +124,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 sb.Append(String.Join(",", time.Select(d =>
                 {
                     return string.Format("{{ \"{0}\": \"{1}\", \"{2}\": \"{3}\", \"{4}\": \"{5}\", \"{6}\": \"{7}\" }}",
-                         "start", d.dtWSpecSt,
-                         "end", d.dtWSpecEd,
+                         //"start", d.dtWSpecSt,
+                         //"end", d.dtWSpecEd,
                          "people", d.noWPeople,
                          "update", d.dtkoshin.ToString());
                 })));

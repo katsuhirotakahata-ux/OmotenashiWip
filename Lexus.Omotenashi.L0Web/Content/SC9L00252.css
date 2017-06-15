@@ -43,13 +43,14 @@ body {
 /**********************/
 /*   作業時間設定     */
 /**********************/
-.leftArea{
+.wwn-Area{
     position:relative;
     height:100%;
     width:100%;
 }
 
-.leftArea-header {
+/* ヘッダー */
+.wwn-header {
     position:relative;
     height:8.5%;
     width:95%;
@@ -57,28 +58,10 @@ body {
     padding-top:4%;
     margin-top:15px;
 }
-
-.leftArea-header > div{
+.wwn-header > div{
     display:inline-block;
 }
-
-.leftArea-body {
-    position:relative;
-    height:750px;
-    width:900px;
-    overflow-x:hidden;
-    overflow-y:hidden;
-}
-
-.leftArea-scroll {
-    position:relative;
-    overflow-x:scroll;
-    overflow-y:scroll;
-    height:680px;
-    width:920px;
-}
-
-.leftArea-header1 {
+.wwn-header1 {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/pop_header2.png);
@@ -86,6 +69,27 @@ body {
     width:78%;
     padding-top:0.7%;
 }
+
+.wwn-body {
+    position:relative;
+    height:750px;
+    width:900px;
+    overflow-x:hidden;
+    overflow-y:hidden;
+}
+/************/
+
+
+
+
+.wwn-scroll {
+    position:relative;
+    overflow-x:scroll;
+    overflow-y:scroll;
+    height:680px;
+    width:920px;
+}
+
 
 .leftArea-list-top {
     margin-left:228px;
@@ -193,7 +197,7 @@ body {
     font-size:18pt;
 }
 
-#btnWorkTimeAdd {
+#btnWwnAdd {
     position:relative;
     width:20%;
     background-size:100% 100%;
@@ -202,14 +206,14 @@ body {
 /**********************/
 /*    作業人数設定    */
 /**********************/
-.vt-Area{
+.wt-Area{
     position:relative;
     height:100%;
     width:100%;
 }
 
 /* ヘッダー */
-.vt-header {
+.wt-header {
     position:relative;
     height:8.5%;
     width:95%;
@@ -217,10 +221,10 @@ body {
     padding-top:4%;
     margin-top:15px;
 }
-.vt-header > div{
+.wt-header > div{
     display:inline-block;
 }
-.vt-header1 {
+.wt-header1 {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/pop_header1.png);
@@ -231,25 +235,25 @@ body {
 /************/
 
 /*  リスト  */
-.vt-list-body {
+.wt-list-body {
     position:relative;
     height:750px;
     width:900px;
     overflow-x:hidden;
     overflow-y:hidden;
 }
-.vt-list-scroll {
+.wt-list-scroll {
     position:relative;
     overflow-x:scroll;
     overflow-y:scroll;
     height:680px;
     width:920px;
 }
-.vt-list {
+.wt-list {
     height: 75px; 
     width: 100%; 
 }
-.vt-list-Area1 {
+.wt-list-Area1 {
     height:100%;
     /*width:calc(23% + 1px);*/
     padding-top: 21px;
@@ -257,12 +261,12 @@ body {
     text-align:right;
     width:220px;
 }
-.vt-list-Area1-del {
+.wt-list-Area1-del {
     padding-right:5px; 
     padding-bottom:18px;
     cursor:pointer;
 }
-.vt-list-Area1-basic {
+.wt-list-Area1-basic {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/basic_Label1.png);
@@ -275,7 +279,7 @@ body {
     height:50px;
     width:172px;
 }
-.vt-list-Area2 {
+.wt-list-Area2 {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/featuresListBg1.png);
@@ -289,10 +293,10 @@ body {
 /************/
 
 /* 入力エリア */
-.vt-Input-Area-data {
+.wt-Input-Area-data {
     position:relative;
 }
-.vt-Input-Area-data > div {
+.wt-Input-Area-data > div {
     display:inline-block;
     position:absolute;
     margin-top:8px;
@@ -301,7 +305,7 @@ body {
 /************/
 
 /* 削除ボタン */
-.vt-list-Area1-del {
+.wt-list-Area1-del {
     height:100%;
     /*width:calc(23% + 1px);*/
     display:inline-block;
@@ -309,7 +313,7 @@ body {
     width:220px;
 }
 
-.vt-list-Area1-del-btn {
+.wt-list-Area1-del-btn {
     padding-right:5px; 
     padding-bottom:18px;
     cursor:pointer;
@@ -317,23 +321,23 @@ body {
 /************/
 
 /* 時間設定 */
-.vt-time-left {
+.wt-time-left {
     margin-left:10px;
 }
-.vt-time-left-data {
+.wt-time-left-data {
     text-align:center;
     padding-top:6px;
 }
-.vt-time-scope {
+.wt-time-scope {
 }
-.vt-time-right {
+.wt-time-right {
     margin-left:225px;
 }
-.vt-time-right-data {
+.wt-time-right-data {
     text-align:center;
     padding-top:6px;
 }
-.vt-time-btn {
+.wt-time-btn {
     height:50px;
     width:150px;
     background-repeat:no-repeat;
@@ -341,7 +345,7 @@ body {
     background-image: url(../Image/SC9L00252/blackbox2.png);
     cursor:pointer;
 }
-.vt-time-scope {
+.wt-time-scope {
     text-align:center;
     padding:7px;
     cursor:default;
@@ -355,7 +359,7 @@ body {
 /************/
 
 /* 人数設定 */
-.vt-arrow {
+.wt-arrow {
     height:50px;
     width:50px;
     background-repeat:no-repeat;
@@ -363,16 +367,16 @@ body {
     background-image: url(../Image/SC9L00252/blackbox1.png);
     cursor:pointer;
 }
-.vt-vtime-left {
+.wt-vtime-left {
     margin-left:400px;
 }
-.vt-vtime {
+.wt-vtime {
     margin-left:480px;
 }
-.vt-vtime-right {
+.wt-vtime-right {
     margin-left:598px;
 }
-.vt-vtime-data {
+.wt-vtime-data {
     text-align:center;
     padding:7px;
     cursor:default;

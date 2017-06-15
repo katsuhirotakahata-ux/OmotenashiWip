@@ -10,7 +10,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class L0ServiceContext : BaseServiceContext
+    public partial class L0ServiceContext : BaseServiceContext
     {
         #region 変数定義
         private ILoginService _loginService;
