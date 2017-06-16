@@ -280,7 +280,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (rttCd != 0)
             {
                 string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
-                if (string.IsNullOrEmpty(kjOkyakum))
+                if (string.IsNullOrEmpty(kjOkyakum) && string.IsNullOrEmpty(knOkyakuse) && string.IsNullOrEmpty(knOkyakume))
                 {
                     // 入力内容が空であれば、新規フラグを新規で更新
                     newFlg = L2Constant.TVWL225TConst.FG_NEW.New;

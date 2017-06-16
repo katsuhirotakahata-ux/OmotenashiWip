@@ -16,10 +16,10 @@
             <div id="kyakuKnView" class="reservation-information-kana" style="width: 645px">@Model.KnOkyakuMeigi</div>
             <input id="kyakuKnEdit" class="reservation-information-kana imeActive" type="text" style="display:none; max-width: 645px; width:645px; height:45px;" value="@Model.KnOkyakuMeigi" maxlength="61"/>
           </div>
-        @if (string.IsNullOrWhiteSpace(Model.KjOkyakuMeigi))
+        @if (string.IsNullOrWhiteSpace(Model.KjOkyakuMeigi) && string.IsNullOrWhiteSpace(Model.KnOkyakuMeigi))
         {
             <div class="reservation-information-shimei" style="width: 690px">
-                <div id="kyakuKjView" class="reservation-information-shimei-val" style="max-width: 645px">新規お客様</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val" style="min-width:200px; max-width: 645px">新規お客様</div>
                 <input id="kyakuKjEdit" class="reservation-information-shimei-val imeActive" type="text" style="display:none; max-width: 645px; width:645px;" value="" maxlength="120"/>
                 <span style="display:none">様</span>
             </div>
@@ -27,7 +27,7 @@
         else
         {
             <div class="reservation-information-shimei" style="width: 690px">
-                <div id="kyakuKjView" class="reservation-information-shimei-val" style="max-width: 645px">@Model.KjOkyakuMeigi</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val" style="min-width:200px; max-width: 645px">@Model.KjOkyakuMeigi</div>
                 <input id="kyakuKjEdit" class="reservation-information-shimei-val imeActive" type="text" style="display:none; max-width: 645px; width:645px;" value="@Model.KjOkyakuMeigi" maxlength="120"/>
                 <span>様</span>
                 @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
