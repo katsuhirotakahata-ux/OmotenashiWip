@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             if (Request.IsAjaxRequest())
             {
                 //List<WashWorkerNumInfo> num = Context.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
-                List<NumberofWashWorkInfo> time = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
+                List<WashTimeMasterInfo> time = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
                 
                 List<WashWorkerNumInfo> data = new List<WashWorkerNumInfo>();
                 var t = new WashWorkerNumInfo();
@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Commit(List<NumberofWashWorkInfo> data)
+        public ActionResult Commit(List<WashTimeMasterInfo> data)
         {
             try
         {

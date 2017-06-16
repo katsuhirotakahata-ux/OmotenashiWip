@@ -233,7 +233,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vehicleId"></param>
         /// <returns></returns>
         int Insert(TVWL314MDTO dto);
-
+        int InsertAll(List<TVWL314MDTO> dto);
         /// <summary>
         /// 洗車作業人数マスタの削除
         /// </summary>

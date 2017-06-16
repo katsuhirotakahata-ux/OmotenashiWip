@@ -8,7 +8,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
     /// <summary>
     /// 洗車作業時間情報
     /// </summary>
-    public class NumberofWashWorkInfo
+    public class WashTimeMasterInfo
     {
         ///// <summary>
         ///// 洗車枠計画日

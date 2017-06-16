@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 作業時間設定情報
         /// </summary>
-        public List<NumberofWashWorkInfo> rWorkTime { get; set; }
+        public List<WashTimeMasterInfo> rWorkTime { get; set; }
 
         /// <summary>
         /// 作業人数設定情報(追加設定)
@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public SC9L00252Model() 
         {
             lWashWorkerNum = new List<WashWorkerNumInfo>();
-            rWorkTime = new List<NumberofWashWorkInfo>();
+            rWorkTime = new List<WashTimeMasterInfo>();
         }
     }
 }

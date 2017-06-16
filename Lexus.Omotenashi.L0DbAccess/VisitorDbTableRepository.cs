@@ -1110,6 +1110,75 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
         }
+
+        /// <summary>
+        /// 洗車時間枠マスタの追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public int InsertAll(List<TVWL314MDTO> dto)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine("-- 洗車時間枠マスタ登録(AC9L00250)              ");
+            sb.AppendLine(" INSERT ");
+            sb.AppendLine("   INTO TVWL314M (   ");
+            sb.AppendLine("        CD_KAISYA    ");
+            sb.AppendLine("      , CD_TENPO     ");
+            sb.AppendLine("      , DD_WASHPLAN  ");
+            sb.AppendLine("      , TM_WASHHOUR  ");
+            sb.AppendLine("      , NO_HOURSPEC  ");
+            sb.AppendLine("      , NO_WPEOPLE   ");
+            sb.AppendLine("      , DT_SAKUSEI   ");
+            sb.AppendLine("      , DT_KOSIN     ");
+            sb.AppendLine("      , CD_SKSISYA   ");
+            sb.AppendLine("      , CD_KSNSYA    ");
+            sb.AppendLine("      , CD_SKSIKINO  ");
+            sb.AppendLine("      , CD_KSNKINO   ");
+            sb.AppendLine(" ) ");
+            sb.AppendLine(" VALUES ( ");
+            sb.AppendLine("        :CD_KAISYA    ");
+            sb.AppendLine("      , :CD_TENPO     ");
+            sb.AppendLine("      , :DD_WASHPLAN  ");
+            sb.AppendLine("      , :TM_WASHHOUR  ");
+            sb.AppendLine("      , :NO_HOURSPEC  ");
+            sb.AppendLine("      , :NO_WPEOPLE   ");
+            sb.AppendLine("      , SYSTIMESTAMP  ");
+            sb.AppendLine("      , SYSTIMESTAMP  ");
+            sb.AppendLine("      , :CD_SKSISYA   ");
+            sb.AppendLine("      , :CD_KSNSYA    ");
+            sb.AppendLine("      , :CD_SKSIKINO  ");
+            sb.AppendLine("      , :CD_KSNKINO   ");
+            sb.AppendLine(" )                      ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+
+                foreach (var data in dto)
+                {
+                    /* 主キー */
+                    cmd.Add(":CD_KAISYA", data.CdKaisya);
+                    cmd.Add(":CD_TENPO", data.CdTenpo);
+                    cmd.Add(":DD_WASHPLAN", data.DdWashplan);
+                    cmd.Add(":TM_WASHHOUR", data.TmWashHour);
+
+                    /* DB登録パラメータ */
+                    cmd.Add(":NO_HOURSPEC", data.NoHourSpec);
+                    cmd.Add(":NO_WPEOPLE", data.NoWPeople);
+                    cmd.Add(":CD_SKSISYA", data.CdSksisya == null ? UserId : (object)data.CdSksisya);
+                    cmd.Add(":CD_SKSIKINO", data.CdSksikino == null ? ProgramId : (object)data.CdSksikino);
+                    cmd.Add(":CD_KSNSYA", data.CdKsnsya == null ? UserId : (object)data.CdKsnsya);
+                    cmd.Add(":CD_KSNKINO", data.CdKsnkino == null ? ProgramId : (object)data.CdKsnkino);
+
+                    int ret = ExecuteNonQuery(cmd);
+                }
+
+                return dto.Count;
+            }
+
+        }
         #endregion
 
         #region UPDATE

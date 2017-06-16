@@ -20,9 +20,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         private L0ServiceContext l0context = new L0ServiceContext("MOCK");
 
 
-        private void AddNumberofWashWorkInfo(List<NumberofWashWorkInfo> data, int noSetting, string flWDefault, string dtWSpecSt, string dtWSpecEd, int noWPeople)
+        private void AddNumberofWashWorkInfo(List<WashTimeMasterInfo> data, int noSetting, string flWDefault, string dtWSpecSt, string dtWSpecEd, int noWPeople)
         {
-            var washWorkInfo = new NumberofWashWorkInfo();
+            var washWorkInfo = new WashTimeMasterInfo();
             washWorkInfo.noSetting = noSetting;
             washWorkInfo.flWDefault = flWDefault;
             washWorkInfo.tmWSpecSt = dtWSpecSt;
@@ -168,43 +168,43 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime dt = new DateTime(2017, 06, 12, 14, 0, 0);
             var l0Context = new L0ServiceContext("TEST01");
             
-            List<NumberofWashWorkInfo> washWorkInfoList = new List<NumberofWashWorkInfo>();
-            var washWorkInfo1 = new NumberofWashWorkInfo();
+            List<WashTimeMasterInfo> washWorkInfoList = new List<WashTimeMasterInfo>();
+            var washWorkInfo1 = new WashTimeMasterInfo();
             washWorkInfo1.noSetting = 0;
             washWorkInfo1.flWDefault = "1";
             washWorkInfo1.tmWSpecSt = "0800";
             washWorkInfo1.tmWSpecEd = "2000";
             washWorkInfo1.noWPeople = 3;
             washWorkInfoList.Add(washWorkInfo1);
-            var washWorkInfo2 = new NumberofWashWorkInfo();
+            var washWorkInfo2 = new WashTimeMasterInfo();
             washWorkInfo2.noSetting = 1;
             washWorkInfo2.flWDefault = "0";
             washWorkInfo2.tmWSpecSt = "1300";
             washWorkInfo2.tmWSpecEd = "1700";
             washWorkInfo2.noWPeople = 4;
             washWorkInfoList.Add(washWorkInfo2);
-            var washWorkInfo3 = new NumberofWashWorkInfo();
+            var washWorkInfo3 = new WashTimeMasterInfo();
             washWorkInfo3.noSetting = 2;
             washWorkInfo3.flWDefault = "0";
             washWorkInfo3.tmWSpecSt = "0200";
             washWorkInfo3.tmWSpecEd = "0300";
             washWorkInfo3.noWPeople = 1;
             washWorkInfoList.Add(washWorkInfo3);
-            var washWorkInfo4 = new NumberofWashWorkInfo();
+            var washWorkInfo4 = new WashTimeMasterInfo();
             washWorkInfo4.noSetting = 3;
             washWorkInfo4.flWDefault = "0";
             washWorkInfo4.tmWSpecSt = "0400";
             washWorkInfo4.tmWSpecEd = "0900";
             washWorkInfo4.noWPeople = 2;
             washWorkInfoList.Add(washWorkInfo4);
-            var washWorkInfo5 = new NumberofWashWorkInfo();
+            var washWorkInfo5 = new WashTimeMasterInfo();
             washWorkInfo5.noSetting = 4;
             washWorkInfo5.flWDefault = "0";
             washWorkInfo5.tmWSpecSt = "1900";
             washWorkInfo5.tmWSpecEd = "2100";
             washWorkInfo5.noWPeople = 2;
             washWorkInfoList.Add(washWorkInfo5);
-            var washWorkInfo6 = new NumberofWashWorkInfo();
+            var washWorkInfo6 = new WashTimeMasterInfo();
             washWorkInfo6.noSetting = 5;
             washWorkInfo6.flWDefault = "0";
             washWorkInfo6.tmWSpecSt = "2100";
@@ -239,7 +239,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime dt = new DateTime(2017, 06, 12, 15, 0, 0);
             var l0Context = new L0ServiceContext("TEST01");
 
-            List<NumberofWashWorkInfo> washWorkInfoList = new List<NumberofWashWorkInfo>();
+            List<WashTimeMasterInfo> washWorkInfoList = new List<WashTimeMasterInfo>();
             List<WashWorkerNumInfo> washWorkerNumInfoList = new List<WashWorkerNumInfo>();
 
             this.AddNumberofWashWorkInfo(washWorkInfoList, 0, "1", "0800", "2000", 3);
