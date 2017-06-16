@@ -19,7 +19,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd);
 
         /// <summary>
-        /// おもてなし_顧客基本と来店通知のお客さま名漢字とカナを更新します
+        /// 以下のDBの客さま名漢字とカナを更新します
+        /// おもてなし_顧客基本、来店通知、来店予約
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>

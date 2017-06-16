@@ -262,7 +262,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// おもてなし_顧客基本と来店通知のお客さま名漢字を更新します
+        /// 以下のDBの客さま名漢字とカナを更新します
+        /// おもてなし_顧客基本、来店通知、来店予約
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
@@ -286,6 +287,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 this.DbContext.DetailCommonHeader.UpdateKjSiyom(rttCd, kjOkyakum, knOkyakuse, knOkyakume, newFlg);
             }
+
+            // 来店予定リスト更新
+            this.DbContext.DetailCommonHeader.UpdateKjSiyomToReservation(cstmrCd, kjOkyakum, knOkyakuse, knOkyakume);
 
             return "OK";
         }

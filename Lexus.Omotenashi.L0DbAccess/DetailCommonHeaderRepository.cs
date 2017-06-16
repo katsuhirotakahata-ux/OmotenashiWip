@@ -441,6 +441,54 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店予定リストのお客さま名漢字、使用者名漢字を更新します
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
+        /// <returns>更新件数</returns>
+        public int UpdateKjSiyomToReservation(decimal cdCstmr, string kjOkyakum, string knOkyakuse, string knOkyakume)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL101T T1 ");
+                    sql.AppendLine("    SET T1.KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , T1.KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , T1.KJ_OKYAKUM1 = :KJ_OKYAKUM1 ");
+                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", knOkyakume ?? string.Empty);
+                    command.Add(":KJ_OKYAKUM1", kjOkyakum ?? string.Empty);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", cdCstmr);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL101T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }

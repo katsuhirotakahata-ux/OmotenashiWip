@@ -145,6 +145,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 名前変更可能フラグ
         /// </summary>
         public string NameChangeFlg { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
     }
 
 }

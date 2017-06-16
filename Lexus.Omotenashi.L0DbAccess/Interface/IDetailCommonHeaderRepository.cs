@@ -51,5 +51,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="newFlg">新規フラグ</param>
         /// <returns>更新件数</returns>
         int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string knOkyakuse, string knOkyakume, string newFlg);
+
+        /// <summary>
+        /// 来店予定リストのお客さま名漢字、使用者名漢字を更新します
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
+        /// <returns>更新件数</returns>
+        int UpdateKjSiyomToReservation(decimal cdCstmr, string kjOkyakum, string knOkyakuse, string knOkyakume);
     }
 }
