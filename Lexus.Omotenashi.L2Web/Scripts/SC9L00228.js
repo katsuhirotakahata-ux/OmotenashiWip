@@ -1297,7 +1297,9 @@ SC9L00228.checkInputData = function () {
       if (SC9L00228.rttCd > 0 &&
         purposeClass != SC9L00228.OPPORTUNITY_CLASS &&
         purposeClass != SC9L00228.TESTDRIVE_CLASS &&
-        purposeClass != SC9L00228.LUSE_CLASS) {
+        purposeClass != SC9L00228.LUSE_CLASS &&
+        purposeClass != SC9L00228.PUSE_CLASS &&
+        purposeClass != SC9L00228.DELIVERYCAR_CLASS) {
         if (!SC9L00228.getMatiGaisyutu(purposeClass)) {
           SC9L00228.confirmDialog('確認', '待ち・外出を選択してください。');
           checkFlg = "2";
@@ -2058,11 +2060,6 @@ SC9L00228.clearPurposeDataDeliverycar = function() {
   SC9L00228.DeliveryCarRoomReservationList = new Array();
 
   SC9L00228.initDataDeliverycarBox(SC9L00228.raitenDateTime);
-
-  if (SC9L00228.rttCd > 0) {
-      SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.matiGaisyutu);
-      SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.modoriDd, SC9L00228.modoriTm);
-  }
 };
 
 /**
@@ -2075,23 +2072,6 @@ SC9L00228.setPurposeDataDeliverycar = function(data) {
   }
 
   SC9L00228.initDataDeliverycarBox(SC9L00228.raitenDateTime);
-
-  if (SC9L00228.rttCd > 0) {
-      SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
-      SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, data.KbMatigaisyutu);
-      SC9L00228.modoriDd = data.DdModori;
-      SC9L00228.modoriTm = data.TmModori;
-      SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, data.DdModori, data.TmModori);
-  } else {
-      if (SC9L00228.matiGaisyutu != '') {
-          SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.matiGaisyutu);
-          if (SC9L00228.matiGaisyutu == '2') {
-              if (SC9L00228.modoriDd != '' && SC9L00228.modoriTm != '') {
-                  SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.modoriDd, SC9L00228.modoriTm);
-              }
-          }
-      }
-  }
 };
 
 /**
@@ -2103,13 +2083,6 @@ SC9L00228.getPurposeDataDeliverycar = function() {
   data.CdMokuteki = SC9L00228.DELIVERYCAR_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.DELIVERYCAR_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.DELIVERYCAR_CD);
-  if (SC9L00228.rttCd > 0) {
-    data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS);
-    if (data.KbMatigaisyutu == '2') {
-      data.DdModori = SC9L00228.getReturnDate(SC9L00228.DELIVERYCAR_CLASS);
-      data.TmModori = SC9L00228.getReturnTime(SC9L00228.DELIVERYCAR_CLASS);
-    }
-  }
   data.FacilityReservationList = SC9L00228.DeliveryCarRoomReservationList;
   return data;
 };
@@ -2172,11 +2145,6 @@ SC9L00228.checkPurposeDataDeliverycar = function(date, index, facilityId, kaisiD
  * @return {boolean} データが入力されている場合は true
  */
 SC9L00228.isInputedPurposeDataDeliverycar = function() {
-  if (SC9L00228.rttCd > 0) {
-    if (SC9L00228.getMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS)) {
-      return true;
-    }
-  }
   // 納車予約入力判定
   if (SC9L00228.DeliveryCarRoomReservationList.length) {
     return true;
@@ -2994,16 +2962,6 @@ $(function() {
   // SMB：外出を選択
   $('#' + SC9L00228.SMB_CLASS + '-gaisyutu').click(function() {
     SC9L00228.clickGaisyutu(SC9L00228.SMB_CLASS);
-  });
-
-  // 納車：待ちを選択
-  $('#' + SC9L00228.DELIVERYCAR_CLASS + '-mati').click(function() {
-    SC9L00228.clickMati(SC9L00228.DELIVERYCAR_CLASS);
-  });
-
-  // 納車：外出を選択
-  $('#' + SC9L00228.DELIVERYCAR_CLASS + '-gaisyutu').click(function() {
-    SC9L00228.clickGaisyutu(SC9L00228.DELIVERYCAR_CLASS);
   });
 
   // 洗車：待ちを選択
