@@ -21,6 +21,8 @@ OC9L00229.birthdayList = {};
 
 OC9L00229.nameChangeFlg = '0';
 
+OC9L00229.editNow = '0';
+
 /**
  * 一週間を示すミリ秒
  * @const {number}
@@ -201,7 +203,8 @@ $(function () {
 
   // 客名漢字クリック
   $(document).on("click", "#kyakuKjView", function () {
-    if (OC9L00229.nameChangeFlg === '1') {
+    if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
+      OC9L00229.editNow = '1';
       $('#kyakuKjView').css('display', 'none');
       $('#kyakuKjEdit').css('display', '');
       $('#kyakuKjEdit').focus();
@@ -211,7 +214,8 @@ $(function () {
 
   // 客名カナクリック
   $(document).on("click", "#kyakuKnView", function () {
-    if (OC9L00229.nameChangeFlg === '1') {
+    if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
+      OC9L00229.editNow = '1';
       $('#kyakuKnView').css('display', 'none');
       $('#kyakuKnEdit').css('display', '');
       $('#kyakuKnEdit').focus();
@@ -228,16 +232,22 @@ $(function () {
         $('#kyakuKjView').text($('#kyakuKjEdit').val());
         $('.reservation-information-shimei').children('span').css('display', '');
       } else {
-        $('#kyakuKjView').text('新規お客様');
+        if ($('#kyakuKnEdit').val() !== '') {
+          $('#kyakuKjView').text($('#kyakuKjEdit').val());
+        } else {
+          $('#kyakuKjView').text('新規お客様');
+        }
         $('.reservation-information-shimei').children('span').css('display', 'none');
       }
       OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKjEdit').css('display', 'none');
       $('#kyakuKjView').css('display', '');
+      OC9L00229.editNow = '0';
     })
     .fail(function (msg) {
       // エラーが発生
       alert(msg);
+      $('#kyakuKjEdit').focus();
     });
   });
 
@@ -247,13 +257,23 @@ $(function () {
     .done(function () {
       // 全データの保存が完了
       $('#kyakuKnView').text($('#kyakuKnEdit').val());
+      if ($('#kyakuKjEdit').val() === '') {
+        if ($('#kyakuKnEdit').val() !== '') {
+          $('#kyakuKjView').text('');
+        } else {
+          $('#kyakuKjView').text('新規お客様');
+        }
+        $('.reservation-information-shimei').children('span').css('display', 'none');
+      }
       OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKnEdit').css('display', 'none');
       $('#kyakuKnView').css('display', '');
+      OC9L00229.editNow = '0';
     })
     .fail(function (msg) {
       // エラーが発生
       alert(msg);
+      $('#kyakuKnEdit').focus();
     });
   });
 
