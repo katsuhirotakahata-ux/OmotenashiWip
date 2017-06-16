@@ -491,7 +491,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   , M018.CD_HANKAISY AS CD_HANKAISY ");
             sql.AppendLine("   , M018.CD_HANTENPO AS CD_HANTENPO ");
             sql.AppendLine("   , M018.KB_SYRYSKBT AS KB_SYRYSKBT ");
-            sql.AppendLine("   , M018.MJ_SIYOSYA ");
+            sql.AppendLine("   , DECODE(LTRIM(RTRIM(T04.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(T04.KJ_OKYAKUM2,' 　'),' 　'), NVL(LTRIM(RTRIM(M082.MJ_SIYOSYA,' 　'),' 　'), LTRIM(RTRIM(M018.MJ_SIYOSYA,' 　'),' 　')), NULL, NVL(LTRIM(RTRIM(M082.MJ_SIYOSYA,' 　'),' 　'), LTRIM(RTRIM(M018.MJ_SIYOSYA,' 　'),' 　'))) MJ_SIYOSYA ");
             sql.AppendLine("   , M201.KJ_TENTANMS KJ_TENPOMEI ");
             sql.AppendLine(" FROM ");
             sql.AppendLine("   TBAZ000M@ai21j T04 /* 顧客基本ＤＢ */ ");
@@ -543,6 +543,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     AND T05.KB_NOSYASYU = M018.KB_NOSYASYU ");
             sql.AppendLine("     AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI ");
             sql.AppendLine("     AND T05.NO_NOSEIRI = M018.NO_NOSEIRI ");
+            sql.AppendLine("   LEFT JOIN TBAZ082M@AI21J M082 /* 車検証情報ＤＢ */ ");
+            sql.AppendLine("     ON T05.CD_KAISYA = M082.CD_KAISYA ");
+            sql.AppendLine("     AND T05.CD_OKYAKU = M082.CD_OKYAKU ");
+            sql.AppendLine("     AND T05.CD_NORIKUSI = M082.CD_NORIKUSI ");
+            sql.AppendLine("     AND T05.KB_NOSYASYU = M082.KB_NOSYASYU ");
+            sql.AppendLine("     AND T05.CD_NOGYOTAI = M082.CD_NOGYOTAI ");
+            sql.AppendLine("     AND T05.NO_NOSEIRI = M082.NO_NOSEIRI ");
             sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("     ON P008.CD_KAISYA = M201.CD_KAISYA ");
             sql.AppendLine("     AND P008.CD_STAFFTEN = M201.CD_TENPO "); 
@@ -701,7 +708,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1  ");
             sql.AppendLine("    , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2  ");
             sql.AppendLine("    , M018.CD_HANTENPO AS CD_HANTENPO  ");
-            sql.AppendLine("    , M018.MJ_SIYOSYA ");
+            sql.AppendLine("    , NULL MJ_SIYOSYA "); // i-Crop-Jで使用者が取得されることはないので、NULLを返しておく
             sql.AppendLine("    , NVL(M201.KJ_TENTANMS, M201J.KJ_TENTANMS) AS KJ_TENPOMEI  ");
             sql.AppendLine("  FROM  ");
             sql.AppendLine("    TBTEC04G@ai21j T04 /* 顧客管理ＤＢ */  ");
