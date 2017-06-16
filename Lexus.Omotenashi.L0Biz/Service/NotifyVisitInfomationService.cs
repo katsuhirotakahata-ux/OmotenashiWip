@@ -510,6 +510,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 退店日時を更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, LeaveTime);
+                // 来店通知の取得
+                var model = GetRaitenTuti(NotifyVisitID);
+                // 洗車枠の確認
+                if(model.NoWash != null && model.NoWash.Value != 0) {
+                    var washList = this.ServiceContext.VehicleWash.GetWashPlanInfo(model.CdKaisya, model.CdTenpo, model.CdVcl, null, NotifyVisitID);
+                    // 洗車枠がなければ、来店通知の洗車枠情報をクリア
+                    // ※すでに洗車が完了している場合など、洗車枠が残っている場合は、クリアしない
+                    if (washList.Count == 0)
+                    {
+                        CancelWashReservation(NotifyVisitID);
+                    }
+                }
                 // ご用命リストテーブルにステータスを更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, "90");
                 // 申し送りリストテーブルにステータスを更新する
