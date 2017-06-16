@@ -152,12 +152,19 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
 
     //最大文字数が指定されている かつ 最大文字数より文字数が多い場合
     if (maxLength && $(elementId).text().length >= maxLength) {
-
-        params.fontRatio = maxLength;
+      params.fontRatio = maxLength;
     } else {
-
         params.fontRatio = $(elementId).text().length;
     };
+    // 漢字のみ縦位置を調整
+    if (elementId.match(/Kj/)) {
+      if($(elementId).text().length / maxLength > 2) {
+      } else if ($(elementId).text().length / maxLength > 1) {
+        $(elementId).css('line-height', '1.8');
+      } else {
+        $(elementId).css('line-height', '1.9');
+      }
+    }
 
     //パラメータに値を指定
     params.minimum = minFont * maxLength;
