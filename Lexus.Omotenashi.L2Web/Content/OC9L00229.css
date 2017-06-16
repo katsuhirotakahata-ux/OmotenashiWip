@@ -270,6 +270,9 @@
 	font-size: 24px;
 }
 
+.imeActive {
+    ime-mode: active;
+}
 
 .Ellipsis {
     overflow: hidden;

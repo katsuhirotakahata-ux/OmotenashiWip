@@ -236,9 +236,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 名前変更フラグ
             model.CdRtt = dto.CdRtt;
-            if (model.CdRtt != 0 && CHANGEABLE_ID.Equals(dto.CdSksikino.Trim()) && string.IsNullOrWhiteSpace(dto.CdDcstmr))
+            if (model.CdRtt != 0 && string.IsNullOrWhiteSpace(dto.CdDcstmr))
             {
-                // 基幹顧客IDがなくカメラ検知された来店通知ならば変更可能
+                // 来店以降で基幹顧客IDがなければ変更可能
                 model.NameChangeFlg = "1";
             }
             else
@@ -267,20 +267,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
         /// <returns>処理結果</returns>
-        public string UpdateKjOkyakum(decimal cstmrCd, decimal rttCd, string kjOkyakum)
+        public string UpdateKjOkyakum(decimal cstmrCd, decimal rttCd, string kjOkyakum, string knOkyakuse, string knOkyakume)
         {
             // おもてなし_顧客基本
-            this.DbContext.DetailCommonHeader.UpdateKjOkyakum(cstmrCd, kjOkyakum);
+            this.DbContext.DetailCommonHeader.UpdateKjOkyakum(cstmrCd, kjOkyakum, knOkyakuse, knOkyakume);
 
             // 来店通知更新
-            string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
-            if (string.IsNullOrEmpty(kjOkyakum))
+            if (rttCd != 0)
             {
-                // 入力内容が空であれば、新規フラグを新規で更新
-                newFlg = L2Constant.TVWL225TConst.FG_NEW.New;
+                string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
+                if (string.IsNullOrEmpty(kjOkyakum))
+                {
+                    // 入力内容が空であれば、新規フラグを新規で更新
+                    newFlg = L2Constant.TVWL225TConst.FG_NEW.New;
+                }
+                this.DbContext.DetailCommonHeader.UpdateKjSiyom(rttCd, kjOkyakum, knOkyakuse, knOkyakume, newFlg);
             }
-            this.DbContext.DetailCommonHeader.UpdateKjSiyom(rttCd, kjOkyakum, newFlg);
 
             return "OK";
         }

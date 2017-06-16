@@ -226,7 +226,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ITenpoFloorRepository TenpoFloorRepository
         {
             get { return _TenpoFloorRepository ?? (_TenpoFloorRepository = new TenpoFloorRepository(this)); }
-        }        public IDetailCommonHeaderRepository DetailCommonHeader
+        }        
+        public IDetailCommonHeaderRepository DetailCommonHeader
         {
             get { return _DetailCommonHeader ?? (_DetailCommonHeader = new DetailCommonHeaderRepository(this)); }
         }

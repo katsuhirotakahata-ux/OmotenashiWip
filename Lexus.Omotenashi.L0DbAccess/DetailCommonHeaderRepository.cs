@@ -346,8 +346,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
-        public int UpdateKjOkyakum(decimal cstmrCd, string kjOkyakum)
+        public int UpdateKjOkyakum(decimal cstmrCd, string kjOkyakum, string knOkyakuse, string knOkyakume)
         {
             int ret = 0;
             try
@@ -357,7 +359,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL010T T1 ");
-                    sql.AppendLine("    SET KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -366,6 +370,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", knOkyakume ?? string.Empty);
                     command.Add(":KJ_OKYAKUM", kjOkyakum ?? string.Empty);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
@@ -389,7 +395,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kjOkyakum">お客さま名漢字</param>
         /// <param name="newFlg">新規フラグ</param>
         /// <returns>更新件数</returns>
-        public int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string newFlg)
+        public int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string knOkyakuse, string knOkyakume, string newFlg)
         {
             int ret = 0;
             try
@@ -399,7 +405,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL225T T1 ");
-                    sql.AppendLine("    SET KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("      , KN_SIYOSEI = :KN_SIYOSEI ");
+                    sql.AppendLine("      , KN_SIYOMEI = :KN_SIYOMEI ");
                     sql.AppendLine("      , KJ_SIYOM = :KJ_SIYOM ");
                     sql.AppendLine("      , FG_NEW = :FG_NEW ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
@@ -410,7 +420,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", knOkyakume ?? string.Empty);
                     command.Add(":KJ_OKYAKUM", kjOkyakum ?? string.Empty);
+                    command.Add(":KN_SIYOSEI", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_SIYOMEI", knOkyakume ?? string.Empty);
                     command.Add(":KJ_SIYOM", kjOkyakum ?? string.Empty);
                     command.Add(":FG_NEW", newFlg);
                     command.Add(":CD_KSNSYA", this.UserId);

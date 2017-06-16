@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -115,6 +116,51 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00229001] });
                 }
 
+                string knOkyakuse = string.Empty;
+                string knOkyakume = string.Empty;
+
+                if (!string.IsNullOrEmpty(data.KnOkyakuMeigi))
+                {
+                    int index = data.KnOkyakuMeigi.IndexOf(' ');
+                    if (index == -1)
+                    {
+                        knOkyakuse = data.KnOkyakuMeigi;
+                    }
+                    else
+                    {
+                        knOkyakuse = data.KnOkyakuMeigi.Substring(0, index);
+                        knOkyakume = data.KnOkyakuMeigi.Substring(index + 1);
+                    }
+                }
+
+                // カナ氏名（姓）
+                if (!string.IsNullOrEmpty(knOkyakuse))
+                {
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
+                    if (!regex.IsMatch(knOkyakuse))
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123006] });
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(knOkyakuse) > 30)
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123007] });
+                    }
+                }
+
+                // カナ氏名（名）
+                if (!string.IsNullOrEmpty(knOkyakume))
+                {
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
+                    if (!regex.IsMatch(knOkyakume))
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123008] });
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(knOkyakume) > 30)
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123009] });
+                    }
+                }
+
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
@@ -122,7 +168,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // お客様名漢字更新
-                l0Context.DetailCommonHeaderService.UpdateKjOkyakum(data.CdCstmr, data.CdRtt, data.KjOkyakuMeigi);
+                l0Context.DetailCommonHeaderService.UpdateKjOkyakum(data.CdCstmr, data.CdRtt, data.KjOkyakuMeigi, knOkyakuse, knOkyakume);
 
                 this.Context.Success();
 

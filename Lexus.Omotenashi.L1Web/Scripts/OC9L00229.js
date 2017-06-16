@@ -98,8 +98,9 @@ OC9L00229.commit = function () {
     CdCstmr: OC9L00229.cstmrCd,
     CdVcl: OC9L00229.vclCd,
     CdRtt: OC9L00229.rttCd,
-    KjOkyakuMeigi: $('#kyakuKjEdit').val()
-  };
+    KjOkyakuMeigi: $('#kyakuKjEdit').val(),
+    KnOkyakuMeigi: $('#kyakuKnEdit').val()
+};
 
   var result = $.ajax({
     type: 'POST',
@@ -192,7 +193,7 @@ OC9L00229.changeSizeDouble = function (kjid, knid) {
 
 $(function () {
 
-  // 客名クリック
+  // 客名漢字クリック
   $(document).on("click", "#kyakuKjView", function () {
     if (OC9L00229.nameChangeFlg === '1') {
       $('#kyakuKjView').css('display', 'none');
@@ -202,7 +203,17 @@ $(function () {
     }
   });
 
-  // 客名入力ロストフォーカス
+  // 客名カナクリック
+  $(document).on("click", "#kyakuKnView", function () {
+    if (OC9L00229.nameChangeFlg === '1') {
+      $('#kyakuKnView').css('display', 'none');
+      $('#kyakuKnEdit').css('display', '');
+      $('#kyakuKnEdit').focus();
+      document.getElementById("kyakuKnEdit").value += '';
+    }
+  });
+
+  // 客名漢字入力ロストフォーカス
   $(document).on("blur", "#kyakuKjEdit", function () {
     OC9L00229.commit()
     .done(function () {
@@ -217,6 +228,22 @@ $(function () {
       OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKjEdit').css('display', 'none');
       $('#kyakuKjView').css('display', '');
+    })
+    .fail(function (msg) {
+      // エラーが発生
+      alert(msg);
+    });
+  });
+
+  // 客名カナ入力ロストフォーカス
+  $(document).on("blur", "#kyakuKnEdit", function () {
+    OC9L00229.commit()
+    .done(function () {
+      // 全データの保存が完了
+      $('#kyakuKnView').text($('#kyakuKnEdit').val());
+      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
+      $('#kyakuKnEdit').css('display', 'none');
+      $('#kyakuKnView').css('display', '');
     })
     .fail(function (msg) {
       // エラーが発生

@@ -14,9 +14,13 @@
         if (string.IsNullOrWhiteSpace(Model.KjOkyakuMeigi))
         {
           <div class="reservation-information-okyakusama-name-single">
+            <div>
+                <div id="kyakuKnView" class="reservation-information-kana" style="width: 645px"></div>
+                <input id="kyakuKnEdit" class="reservation-information-kana imeActive" type="text" style="display:none; max-width: 645px; width:645px; height:45px;" maxlength="61"/>
+            </div>
             <div class="reservation-information-shimei" style="width: 690px">
                 <div id="kyakuKjView" class="reservation-information-shimei-val" style="max-width: 645px">新規お客様</div>
-                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 645px; width:645px;" value="" maxlength="120"/>
+                <input id="kyakuKjEdit" class="reservation-information-shimei-val imeActive" type="text" style="display:none; max-width: 645px; width:645px;" value="" maxlength="120"/>
                 <span style="display:none">様</span>
             </div>
           </div>
@@ -24,10 +28,13 @@
         else
         {
           <div class="reservation-information-okyakusama-name-single">
-            <div id="kyakuKnView" class="reservation-information-kana" style="width: 645px">@Model.KnOkyakuMeigi</div>
+            <div>
+                <div id="kyakuKnView" class="reservation-information-kana" style="width: 645px">@Model.KnOkyakuMeigi</div>
+                <input id="kyakuKnEdit" class="reservation-information-kana imeActive" type="text" style="display:none; max-width: 645px; width:645px; height:45px;" value="@Model.KnOkyakuMeigi" maxlength="61"/>
+            </div>
             <div class="reservation-information-shimei" style="width: 690px">
                 <div id="kyakuKjView" class="reservation-information-shimei-val" style="max-width: 645px">@Model.KjOkyakuMeigi</div>
-                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 645px; width:645px;" value="@Model.KjOkyakuMeigi" maxlength="120"/>
+                <input id="kyakuKjEdit" class="reservation-information-shimei-val imeActive" type="text" style="display:none; max-width: 645px; width:645px;" value="@Model.KjOkyakuMeigi" maxlength="120"/>
                 <span>様</span>
                 @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                 {
@@ -211,4 +218,82 @@
         </div>
     </div>
 </div>
+
+<script type="text/javascript">
+    $(function () {
+
+        Common.convertHankakuKanaAll = function (text, maxLength) {
+            var s = $(text).val();
+
+            // 全角記号を半角記号に変換
+            s = s.replace(/[！-～]/g, function (match) {
+                return String.fromCharCode(match.charCodeAt(0) - 0xFEE0);
+            });
+            s = s.replace(/”/g, "\"")
+              .replace(/’/g, "'")
+              .replace(/‘/g, "`")
+              .replace(/￥/g, "\\")
+              .replace(/　/g, " ")
+              .replace(/〜/g, "~");
+
+            // ひらがなを全角カナに変換
+            s = s.replace(/[\u3041-\u3096]/g, function (match) {
+                return String.fromCharCode(match.charCodeAt(0) + 0x60);
+            });
+
+            // 全角カナを半角カナに変換
+            var han = '';
+            var plus = 0;
+            for (var i = 0; i < s.length; i++) {
+                var c = s.charAt(i);
+                var pos = Common.zenKana.indexOf(c, 0);
+                if (pos == -1) {
+                    han += c;
+                } else {
+                    han += Common.hanKana[pos];
+                    plus += Common.hanKana[pos].length - 1;
+                }
+            }
+
+            if (han.length > maxLength) {
+                han = han.substr(0, maxLength);
+            }
+
+            if ($(text).val() != han) {
+                var cp = text.selectionStart + plus;
+                $(text).val(han).change();
+                text.setSelectionRange(cp, cp);
+            }
+        };
+
+        Common.setEisuKanabox = function (element, maxLength) {
+            // 日本語入力中は制御しない
+            element.on('compositionstart', function () {
+                Common.convertKanaMode = false;
+            });
+
+            // 日本語入力確定で半角カナ変換を行う
+            element.on('compositionend', function () {
+                Common.convertKanaMode = true;
+                Common.convertHankakuKanaAll(this, maxLength);
+            });
+
+            // 日本語入力中でない文字入力で半角カナ変換を行う
+            element.on('keyup', function () {
+                if (Common.convertKanaMode) {
+                    Common.convertHankakuKanaAll(this, maxLength);
+                }
+            });
+
+            // フォーカス喪失時は必ず半角カナ変換を行う
+            element.on('blur', function () {
+                Common.convertHankakuKanaAll(this, maxLength);
+            });
+        };
+
+        // 半角カナの入力制御
+        Common.setKanabox($('#kyakuKnEdit'), 61);
+    });
+</script>
+
 <!--reservation-information-carinfo-->
