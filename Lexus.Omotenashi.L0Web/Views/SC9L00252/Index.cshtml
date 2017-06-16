@@ -1,4 +1,5 @@
 ﻿@*来店詳細(SC9L00243)*@
+@using System.Web.Script.Serialization;
 @using Lexus.Omotenashi.L0Biz.Models;
 @using Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster;
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00252Model
@@ -35,9 +36,18 @@
         /* データの初期データ */
         L00252Model.IdxWorkTime = @Model.lWashWorkerNum.Count
         L00252Model.IdxVisitorTime = @Model.rWorkTime.Count 
+        
+        @{
+            var serializer = new JavaScriptSerializer();
+            var wwn = serializer.Serialize(Model.lWashWorkerNum);
+            var wt = serializer.Serialize(Model.rWorkTime);
+        }
+        //L00252Model.bwwn = @wwn
+        //L00252Model.bwt = @wt
 
         /* アクションビュー */
         L00252Model.Action.GetTimeView = '@Url.Action("GetTimeView")'
+        L00252Model.Action.Commit = '@Url.Action("Commit")'
 
     </script>
 
@@ -131,8 +141,8 @@
                                         var vcnt = i + 1;
                                         
                                 <div id="wwn_row@(vcnt)" class="leftArea-list">
-                                    <div id="wwn_del@(vcnt)" class="wwn-list-Area1">
-                                        <img class="wwn-list-Area1-del" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
+                                    <div class="wwn-list-Area1">
+                                        <img id="wwn_del@(vcnt)" class="wwn-list-Area1-del" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
                                     </div>
                                     <div class="leftArea-list-Area2">
                                         <div class="leftArea-list-Area-data">
@@ -179,7 +189,7 @@
                         <div class="wt-list-body">
                             
                             @{
-                                List<NumberofWashWorkInfo> rbData = Model.rWorkTime.Where(o => o.flWDefault == "1").ToList();
+                                List<WashTimeMasterInfo> rbData = Model.rWorkTime.Where(o => o.flWDefault == "1").ToList();
                                 decimal rbVisitor = 0;
                                 string rbSt = ""; string rbStData = "";
                                 string rbEd = ""; string rbEdData = "";
@@ -234,7 +244,7 @@
                             <div id="wtList"  class="wt-list-scroll">
 
                                 @{
-                                    List<NumberofWashWorkInfo> rData = Model.rWorkTime.Where(o => o.flWDefault == "0").ToList();
+                                    List<WashTimeMasterInfo> rData = Model.rWorkTime.Where(o => o.flWDefault == "0").ToList();
                                     for (int i = 0; i < rData.Count; i++)
                                     {
                                         var vcnt = i + 1;
@@ -246,8 +256,8 @@
                                 <div id="wt_row@(vcnt)" class="wt-list">
                                     <div class="wt-list-Area1">
                                         @*  削除ボタン  *@
-                                        <div id="wt-row-del@(i)" class="wt-list-Area1-del">
-                                            <img class="wt-list-Area1-del-btn" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
+                                        <div class="wt-list-Area1-del">
+                                            <img id="wt-row-del@(vcnt)" class="wt-list-Area1-del-btn" draggable="false" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L00252/close_button2.png")"/>
                                         </div>
                                     </div>
                                     <div class="wt-list-Area2">

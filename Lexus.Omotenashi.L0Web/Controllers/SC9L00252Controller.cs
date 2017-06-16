@@ -9,6 +9,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster;
 
 
 namespace Lexus.Omotenashi.L0Web.Controllers
@@ -82,6 +83,68 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         public ActionResult GetTimeView()
         {
             return PartialView("_SC9L00253");
+        }
+
+        /// <summary>
+        /// コミット
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Commit(List<SC9L00252WashWorkerNumber> WWN, List<SC9L00252WashTime> WT)
+        {
+
+            try
+            {
+                Log.Trace(cp.TraceStart("SC9L00253 Commit"));
+
+                this.Context.Start();
+
+                // 作業時間データ
+                List<WashWorkerNumInfo> tWWN = new List<WashWorkerNumInfo>();
+                foreach (SC9L00252WashWorkerNumber obj in WWN){
+                    WashWorkerNumInfo work = new WashWorkerNumInfo()
+                    {
+                        flWDefault = obj.flbase,
+                        noWPeople = obj.pNumber,
+                        noHourSpec = obj.vehicle
+                    };
+                    tWWN.Add(work);
+                }
+
+                // 作業人数データ
+                int i = 0;
+                List<WashTimeMasterInfo> tWT = new List<WashTimeMasterInfo>();
+                foreach (SC9L00252WashTime obj in WT){
+
+                    int wInt = 0;
+                    if (int.TryParse(obj.pNumber.ToString(), out wInt) == false)
+                        return Json("1");
+
+                    WashTimeMasterInfo work = new WashTimeMasterInfo()
+                    {
+                        noSetting = i,
+                        flWDefault = obj.flbase,
+                        tmWSpecSt = obj.start.Replace(":" ,""),
+                        tmWSpecEd = obj.end.Replace(":", ""),
+                        noWPeople = (int)obj.pNumber
+                    };
+                    tWT.Add(work);
+                    i++;
+                }
+
+                // 洗車枠登録
+                int ret = this.Context.VehicleWashMaster.SetWashWasterInfo(cp, tWT, tWWN);
+
+                this.Context.Success();
+
+                Log.Trace(cp.TraceStart("SC9L00253 Commit"));
+                return Json("0");
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex.Message);
+                return Json("1");
+            }
         }
         #endregion
 

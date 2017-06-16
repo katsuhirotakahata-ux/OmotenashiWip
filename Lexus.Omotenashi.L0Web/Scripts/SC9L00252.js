@@ -45,6 +45,10 @@ var L00252Const;
         /* 作業人数設定id件数 */
         IdxVisitorTime: 0,
         
+        /* 取得時データ */
+        bwwn: [],
+        bwt: [],
+
         /* Action URL  */
         Action: {
 
@@ -52,8 +56,7 @@ var L00252Const;
             GetTimeView: '',
 
             /* マスタデータ登録 */
-            SetMasterData: '',
-
+            Commit: '',
         },
     },
 
@@ -94,7 +97,9 @@ var L00252Const;
             }
         },
 
-        // 人数設定画面を登録する
+        /*********************************/
+        /*     人数設定画面を登録する    */
+        /*********************************/
         setWashWorkNumRow: function () {
 
             var idx = L00252Model.IdxWorkTime;
@@ -104,8 +109,8 @@ var L00252Const;
 
             var html = [];
             html.push('<div id="wwn_row' + idx + '" class="leftArea-list">');
-            html.push('    <div id="wwn_del' + idx + '" class="wwn-list-Area1">');
-            html.push('        <img class="wwn-list-Area1-del" draggable="false" src="/Image/SC9L00252/close_button2.png"/>');
+            html.push('    <div class="wwn-list-Area1">');
+            html.push('        <img id="wwn_del' + idx + '" class="wwn-list-Area1-del" draggable="false" src="/Image/SC9L00252/close_button2.png"/>');
             html.push('    </div>');
             html.push('    <div class="leftArea-list-Area2">');
             html.push('        <div class="leftArea-list-Area-data">');
@@ -162,21 +167,74 @@ var L00252Const;
             // 削除ボタン
             $('[id*=wwn_del]').off('click');
             $('[id*=wwn_del]').on("click", function () {
-                $('#WorkTimeRow' + $(this)[0].id.replace('wwn-del', '')).remove();
+                $('#wwn_row' + $(this)[0].id.replace('wwn_del', '')).remove();
             });
         },
         
-        // 人数設定画面を登録する
+        /*********************************/
+        /*     人数設定画面を登録する    */
+        /*********************************/
         setWashTimeRow: function () {
 
             var idx = L00252Model.IdxVisitorTime;
 
-            var st = $('#wt_start0').val();
-            var ed = $('#wt_end0').val();
+            var st = ""; var ed = "";
+
+            // 開始時間の最後のリストを取得
+            var stlist = $('[id*=wt_start_data]');
+            var stObj = stlist[stlist.length - 1];
+
+            // 終了時間の最後のリストを取得
+            var edlist = $('[id*=wt_end_data]');
+            var edObj = edlist[edlist.length - 1];
+
+            if (stObj.id == "" || edObj.id == "") {
+            } else if (stObj.id == 'wt_start_data0') {
+                // 基本データ時
+                st = stObj.innerText;
+                var time = parseInt(stObj.innerText.substring(0, 2)) + 1;
+                if (time > 23) time = 23;
+                ed = L00252Biz.pad(time, 2) + ":" + edObj.innerText.substring(3, 5);
+            } else {
+                // 追加データ時
+                st = edObj.innerText;
+                var time = parseInt(edObj.innerText.substring(0, 2)) + 1;
+                if (time > 23) time = 23;
+                ed = L00252Biz.pad(time, 2) + ":" + edObj.innerText.substring(3, 5);
+            }
+
             var vtr = $('#wt_vtr0').val();
 
             var html = [];
-            html.push('');
+            html.push('<div id="wt_row' + idx + '" class="wt-list">');
+            html.push('    <div class="wt-list-Area1">');
+            html.push('        <div class="wt-list-Area1-del">');
+            html.push('            <img id="wt-row-del' + idx + '" class="wt-list-Area1-del-btn" draggable="false" src="/Image/SC9L00252/close_button2.png"/>');
+            html.push('        </div>');
+            html.push('    </div>');
+            html.push('    <div class="wt-list-Area2">');
+            html.push('        <div class="wt-Input-Area-data">');
+            html.push('            <div class="wt-time-btn wt-time-left">');
+            html.push('                <p id="wt_start_data' + idx + '" class="wt-time-left-data" data-vcnt="' + idx + '">' + st + '</p>');
+            html.push('            </div>');
+            html.push('            <div class="wt-time-scope">');
+            html.push('                <p>～</p>');
+            html.push('            </div>');
+            html.push('            <div class="wt-time-btn wt-time-right">');
+            html.push('                <p id="wt_end_data' + idx + '" class="wt-time-right-data" data-vcnt="' + idx + '">' + ed + '</p>');
+            html.push('            </div>');
+            html.push('            <div id="wt_vtr_minus' + idx + '" class="wt-arrow wt-vtime-left">');
+            html.push('                <p class="arrow">＜</p>');
+            html.push('            </div>');
+            html.push('            <div class="wt-vtime">');
+            html.push('                <input id="wt_vtr' + idx + '" class="wt-vtime-data" value="' + vtr + '" maxlength="2" /><p class="wt-vtime-data">人</p>');
+            html.push('            </div>');
+            html.push('            <div id="wt_vtr_plus' + idx + '" class="wt-arrow wt-vtime-right">');
+            html.push('                <p class="arrow">＞</p>');
+            html.push('            </div>');
+            html.push('        </div>');
+            html.push('    </div>');
+            html.push('</div>');
 
             // テーブルに追加する
             $("#wtList").append(html.join(''));
@@ -203,9 +261,9 @@ var L00252Const;
             });
 
             // 削除ボタン
-            $('[id*=wwn_del]').off('click');
-            $('[id*=wwn_del]').on("click", function () {
-                $('#WorkTimeRow' + $(this)[0].id.replace('wwn-del', '')).remove();
+            $('[id*=wt-row-del]').off('click');
+            $('[id*=wt-row-del]').on("click", function () {
+                $('#wt_row' + $(this)[0].id.replace('wt-row-del', '')).remove();
             });
             
             /* 時刻表示イベントハンドラ追加 */
@@ -218,7 +276,6 @@ var L00252Const;
          * 時刻表示イベントハンドラ
          */
         timeEventHandler: function (event) {
-            var a = 1;
             $.when(
                 $.ajax({
                     url: L00252Model.Action.GetTimeView,
@@ -249,6 +306,190 @@ var L00252Const;
             })
         },
 
+        /* 処理中onパネル */
+        onLoadingPanel: function () {
+            $('#divLoadingIcon').show();
+        },
+        /* 処理中offパネル */
+        offLoadingPanel: function () {
+            $('#divLoadingIcon').hide();
+        },
+        
+        /* 作業時間設定画面の行データを取得 */
+        getWashWorkNumberRowData: function (rIdx) {
+            return {
+                row: rIdx,
+                flbase: rIdx == "0" ? "1" : "0",
+                pNumber: $('#wwn_vtr' + rIdx).val(),
+                vehicle: $('#wwn_ve' + rIdx).val(),
+            }
+        },
+        
+        /* 作業時間設定画面の行データを取得 */
+        getWashWorkNumberAllRow: function () {
+
+            // データバッファ
+            var list = [];
+
+            // 作業人数設定画面のデータ
+            $.each($('[id*=wwn_row]'), function () {
+                list.push(L00252.getWashWorkNumberRowData(this.id.replace('wwn_row', '')));
+            });
+
+            return list;
+        },
+
+        /* 作業人数設定画面の行データを取得 */
+        getWorkTimeRowData: function (rIdx) {
+            return {
+                row: rIdx,
+                flbase: rIdx == "0" ? "1" : "0",
+                start: $('#wt_start_data' + rIdx)[0].innerText,
+                end: $('#wt_end_data' + rIdx)[0].innerText,
+                pNumber: $('#wt_vtr' + rIdx).val(),
+            }
+        },
+
+        /* 作業時間設定画面の行データを取得 */
+        getWorkTimeAllRow: function () {
+
+            // データバッファ
+            var list = [];
+
+            // 作業人数設定画面のデータ
+            $.each($('[id*=wt_row]'), function () {
+                list.push(L00252.getWorkTimeRowData(this.id.replace('wt_row', '')));
+            });
+
+            return list;
+        },
+
+
+        /* 登録ボタン処理 */
+        onbtnRegist: function () {
+
+            // 処理中パネル表示
+            L00252.onLoadingPanel();
+
+            // 作業人数データ
+            var wwn = L00252.getWashWorkNumberAllRow();
+            // 作業時間データ
+            var wt = L00252.getWorkTimeAllRow();
+
+            // 登録可能なデータか確認
+            var errmsg = L00252.isRegist(wwn, wt);
+            if (errmsg != "") {
+                alert(errmsg);
+                L00252.offLoadingPanel();
+                return;
+            }
+
+            // データ登録
+            $.ajax({
+                url: L00252Model.Action.Commit,
+                type: 'POST',
+                data: JSON.stringify({
+                    WWN: wwn,
+                    WT: wt
+                }),
+                dataType: 'json',
+                contentType: 'application/json',
+                success: function (data) {
+
+                    // データの登録失敗
+                    if (data == "1") {
+                        alert("マスタの登録に失敗しました");
+                    }
+
+                    // 処理中パネル表示
+                    L00252.offLoadingPanel();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+
+                    alert("マスタの登録に失敗しました");
+                    // 処理中パネル表示
+                    L00252.offLoadingPanel();
+                },
+                
+            })
+
+
+        },
+
+        /* 登録ボタン処理 */
+        isRegist: function (wwn, wt) {
+
+            // 人数の重複チェック
+            for (var i = 0; i < wwn.length; i++) {
+                for (var j = 0; j < wwn.length; j++) {
+
+                    // 同一行は対象外とする
+                    if (i == j) continue;
+                    if (wwn[i].pNumber == wwn[j].pNumber)
+                        return "洗車人数が重複しております \n( " + wwn[i].pNumber + " 人)";
+                }
+            }
+
+            // 人数設定確認
+            for (var i = 0; i < wt.length; i++) {
+                var isExist = false;
+                for (var j = 0; j < wwn.length; j++) {
+                    if (wt[i].pNumber == wwn[j].pNumber) {
+                        isExist = true;
+                    }
+                }
+                if (isExist == false) {
+                    return "作業時間設定されてない人数が作業人数設定に登録されています\n(人数:" + wt[i].pNumber + ")";
+                }
+            }
+            
+            //時間帯確認
+            for (var i = 0; i < wt.length; i++) {
+
+                // 基本設定は除外する
+                if (wt[i].row == "0") continue;
+
+                /* 未登録チェック */
+                if (wt[i].start == "" || wt[i].end == "")
+                    return "作業人数設定されていないデータがあります";
+
+                var stn = parseInt(wt[i].start.substring(0, 2));
+                var edn = parseInt(wt[i].end.substring(0, 2));
+
+                for (var j = 0; j < wt.length; j++) {
+
+                    // 基本設定orチェックの同一行は除外する
+                    if (wt[j].row == "0" || i == j) continue;
+
+                    /* 未登録チェック */
+                    if (wt[i].start == "" || wt[i].end == "")
+                        return "作業人数設定されていないデータがあります";
+
+                    var stn2 = parseInt(wt[j].start.substring(0, 2));
+                    var edn2 = parseInt(wt[j].end.substring(0, 2));
+
+                    for (stn2; stn2 < edn2; stn2++) {
+
+                        if (stn <= stn2 && stn2 < edn) {
+                            return "下記のデータは重複しております" +
+                                "\n     " + wt[i].start + " ～" + wt[i].end +
+                                "\n     " + wt[j].start + " ～" + wt[j].end;
+                        }
+                    }
+                }
+            }
+            return "";
+        },
+
+        /* キャンセルボタン処理 */
+        onbtnCancel: function () {
+
+            // 処理中パネル表示
+            L00252.onLoadingPanel();
+
+            // 親画面にクローズの依頼
+            $(location).attr("href", document.URL);
+        },
     };
 
     /**
@@ -262,7 +503,7 @@ var L00252Const;
             return L00252Biz.pad(s.getHours(), 2) + ':' + L00252Biz.pad(s.getMinutes(), 2);
 
         },
-        
+
         pad: function (str, max) {
             str = str.toString();
             return str.length < max ? L00252Biz.pad("0" + str, max) : str;
@@ -292,6 +533,14 @@ $(function () {
         L00252.setWashTimeRow();
     });
 
+    // 登録ボタン
+    $('#btnRegist').on('click', function () {
+        L00252.onbtnRegist();
+    });
 
+    // キャンセルボタン
+    $('#btnCancel').on('click', function () {
+        L00252.onbtnCancel();
+    });
 });
 
