@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             StringBuilder sb = new StringBuilder();
             sb.Append(dto.KnOkyakuseMeigi).Append(" ").Append(dto.KnOkyakumeMeigi);
-            model.KnOkyakuMeigi = sb.ToString();
+            model.KnOkyakuMeigi = sb.ToString().Trim();
 
             sb.Clear();
             sb.Append(dto.KnOkyakuseSiyo).Append(" ").Append(dto.KnOkyakumeSiyo);
