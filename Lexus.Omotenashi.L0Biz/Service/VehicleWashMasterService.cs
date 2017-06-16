@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-        #region 洗車マスタチェック
+        #region 非公開関数
         /// <summary>
         /// 一致判定
         /// </summary>
@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // チェックデータがマスタに存在しない場合
-                if (isChecked == false) 
+                if (isChecked == false)
                 {
                     return true;
                 }
@@ -156,7 +156,69 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return true;
         }
 
+        /// <summary>
+        /// 必須入力チェック
+        /// </summary>
+        private void CheckSetData(List<NumberofWashWorkInfo> washWorkInfoList)
+        {
+            // 必須項目チェック
+            foreach (var data in washWorkInfoList)
+            {
+                CheckSetData(data);
+            }
+        }
 
+        /// <summary>
+        /// 必須入力チェック
+        /// </summary>
+        private void CheckSetData(NumberofWashWorkInfo washWorkInfo)
+        {
+            if (String.IsNullOrEmpty(washWorkInfo.tmWSpecSt))
+                throw new ArgumentException("Argument Err (dtWSpecSt)");
+
+            if (String.IsNullOrEmpty(washWorkInfo.tmWSpecEd))
+                throw new ArgumentException("Argument Err (dtWSpecEd)");
+
+            if (String.IsNullOrEmpty(washWorkInfo.flWDefault))
+                throw new ArgumentException("Argument Err (flWDefault)");
+        }
+
+        /// <summary>
+        /// 必須入力チェック
+        /// </summary>
+        private void CheckSetData(List<WashWorkerNumInfo> washWorkerNumList)
+        {
+            foreach (var data in washWorkerNumList)
+            {
+                CheckSetData(data);
+            }
+        }
+
+        /// <summary>
+        /// 必須入力チェック
+        /// </summary>
+        private void CheckSetData(WashWorkerNumInfo washWorkerNum)
+        {
+            Log.Info(string.Format("Begin. dtWSpecSt:{0}, dtWSpecEd:{1}, flWDefault:{2}", washWorkerNum.noWPeople, washWorkerNum.noHourSpec, washWorkerNum.flWDefault));
+
+            if (String.IsNullOrEmpty(washWorkerNum.flWDefault))
+                throw new ArgumentException("Argument Err (flWDefault)");
+        }
+
+        /// <summary>
+        /// 必須入力チェック
+        /// </summary>
+        private void CheckSetData(CommonParameter commonParam)
+        {
+            if (String.IsNullOrEmpty(commonParam.cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(commonParam.cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+        }
+        #endregion 非公開関数
+
+        #region 洗車マスタチェック
         /// <summary>
         /// 洗車作業時間情報の排他チェック
         /// </summary>
@@ -354,20 +416,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                      List<NumberofWashWorkInfo> washWorkInfo,
                                      List<WashWorkerNumInfo> washWorkerNum)
         {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 必須項目チェック
-            foreach (var data in washWorkInfo)
-            {
-            }
-            // 必須項目チェック
-            foreach (var data in washWorkerNum)
-            {
-            }
+            // 入力必須
+            CheckSetData(commonParam);
+            CheckSetData(washWorkInfo);
+            CheckSetData(washWorkerNum);
 
             // 洗車作業人数マスタを削除する
             this.DbContext.TVWL320M.DeleteAll(commonParam.cdKaisya, commonParam.cdTenpo);
@@ -407,28 +459,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Hashtable noCar = new Hashtable();      // 1時間あたりの洗車台数用
             Hashtable washTime = new Hashtable();   // 0：追加設定用
 
-            // 必須項目チェック
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}", commonParam.cdKaisya, commonParam.cdTenpo));
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            for (int i = 0; i < washWorkInfo.Count(); i++)
-            {
-                Log.Info(string.Format("Begin. dtWSpecSt:{0}, dtWSpecEd:{1}, flWDefault:{2}, {3}レコード目", washWorkInfo[i].tmWSpecSt, washWorkInfo[i].tmWSpecEd, washWorkInfo[i].flWDefault, i + 1));
-
-
-                if (String.IsNullOrEmpty(washWorkInfo[i].tmWSpecSt))
-                    throw new ArgumentException("Argument Err (dtWSpecSt)");
-
-                if (String.IsNullOrEmpty(washWorkInfo[i].tmWSpecEd))
-                    throw new ArgumentException("Argument Err (dtWSpecEd)");
-
-                if (String.IsNullOrEmpty(washWorkInfo[i].flWDefault))
-                    throw new ArgumentException("Argument Err (flWDefault)");
-            }
+            // 入力必須
+            CheckSetData(commonParam);
+            CheckSetData(washWorkInfo);
 
             // 洗車作業時間マスタ登録
             // 洗車作業時間マスタから洗車作業人数情報を削除する
