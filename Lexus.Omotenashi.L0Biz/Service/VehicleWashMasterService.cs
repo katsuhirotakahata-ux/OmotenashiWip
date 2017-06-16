@@ -173,7 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private void CheckSetData(WashTimeMasterInfo washWorkInfo)
         {
-            Log.Info(string.Format("Begin. tmWSpecSt:{0}, tmWSpecEd:{1}, flWDefault:{2}, {3}レコード目", washWorkInfo[i].tmWSpecSt, washWorkInfo[i].tmWSpecEd, washWorkInfo[i].flWDefault, i + 1));
+            Log.Info(string.Format("Begin. tmWSpecSt:{0}, tmWSpecEd:{1}, flWDefault:{2}", washWorkInfo.tmWSpecSt, washWorkInfo.tmWSpecEd, washWorkInfo.flWDefault));
 
             if (String.IsNullOrEmpty(washWorkInfo.tmWSpecSt))
                 throw new ArgumentException("Argument Err (dtWSpecSt)");
