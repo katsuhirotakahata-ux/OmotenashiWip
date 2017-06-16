@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
         /// <returns></returns>
-        public List<TVWL321M_DTO> GetNumberofWashWorkList(string kaisyaCd, string tenpoCd)
+        public List<TVWL321M_DTO> GetWashTimeMasterList(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())

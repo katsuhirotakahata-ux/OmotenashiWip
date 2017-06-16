@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        List<TVWL321M_DTO> GetNumberofWashWorkList(string kaisyaCd, string tenpoCd);
+        List<TVWL321M_DTO> GetWashTimeMasterList(string kaisyaCd, string tenpoCd);
 
         //int SetNumberofWashWork(List<NumberofWashWorkInfo> washWorkInfo);
 

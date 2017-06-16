@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         /// ôÔ˜gî•ñæ“¾API
         /// </summary>
         [TestMethod]
-        public void GetNumberofWashWorkListTest()
+        public void GetWashTimeMasterListTest()
         {
             var cp = new CommonParameter("TEST00")
             {
@@ -158,7 +158,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         /// ôÔ˜gî•ñ“o˜^API
         /// </summary>
         [TestMethod]
-        public void SetNumberofWashWorkTest()
+        public void SetWashTimeMasterTest()
         {
             var cp = new CommonParameter("TEST00")
             {
