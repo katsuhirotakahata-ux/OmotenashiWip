@@ -29,7 +29,11 @@
             <div class="reservation-information-shimei" style="width: 690px">
                 <div id="kyakuKjView" class="reservation-information-shimei-val" style="min-width:200px; max-width: 645px">@Model.KjOkyakuMeigi</div>
                 <input id="kyakuKjEdit" class="reservation-information-shimei-val imeActive" type="text" style="display:none; max-width: 645px; width:645px;" value="@Model.KjOkyakuMeigi" maxlength="120"/>
+                @if (string.IsNullOrWhiteSpace(Model.KjOkyakuMeigi)) {
+                <span style="display:none">様</span>
+                }else{
                 <span>様</span>
+                }
                 @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                 {
                         <div class="reservation-information-car-position">@Model.KjKyayobi</div>
