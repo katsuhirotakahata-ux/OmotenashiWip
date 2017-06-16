@@ -1,5 +1,6 @@
 ﻿@*来店詳細(SC9L00243)*@
 @using System.Web.Script.Serialization;
+@using System.Web.Mvc;
 @using Lexus.Omotenashi.L0Biz.Models;
 @using Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster;
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00252Model
@@ -36,16 +37,9 @@
         /* データの初期データ */
         L00252Model.IdxWorkTime = @Model.lWashWorkerNum.Count
         L00252Model.IdxVisitorTime = @Model.rWorkTime.Count 
-        
-        @{
-            var serializer = new JavaScriptSerializer();
-            var wwn = serializer.Serialize(Model.lWashWorkerNum);
-            var wt = serializer.Serialize(Model.rWorkTime);
-        }
-        //L00252Model.bwwn = @wwn
-        //L00252Model.bwt = @wt
 
         /* アクションビュー */
+        L00252Model.Action.GetMasterData = '@Url.Action("GetMasterData")'
         L00252Model.Action.GetTimeView = '@Url.Action("GetTimeView")'
         L00252Model.Action.Commit = '@Url.Action("Commit")'
 

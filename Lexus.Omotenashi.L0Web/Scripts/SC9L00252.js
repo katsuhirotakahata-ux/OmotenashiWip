@@ -46,11 +46,13 @@ var L00252Const;
         IdxVisitorTime: 0,
         
         /* 取得時データ */
-        bwwn: [],
-        bwt: [],
+        befData: null,
 
         /* Action URL  */
         Action: {
+
+            /* 洗車設定取得 */
+            GetMasterData: '',
 
             /* 時間設定画面取得 */
             GetTimeView: '',
@@ -305,6 +307,23 @@ var L00252Const;
                 })
             })
         },
+        
+        /**
+         * マスタデータを取得
+         */
+        getMasterData: function () {
+            $.ajax({
+                url: L00252Model.Action.GetMasterData,
+                type: 'POST',
+                data: "",
+                async: true,
+                dataType: 'json',
+                contentType: 'application/json',
+                success: function (data) {
+                    L00252Model.befData = data;
+                }
+            })
+        },
 
         /* 処理中onパネル */
         onLoadingPanel: function () {
@@ -328,10 +347,8 @@ var L00252Const;
         /* 作業時間設定画面の行データを取得 */
         getWashWorkNumberAllRow: function () {
 
-            // データバッファ
-            var list = [];
-
             // 作業人数設定画面のデータ
+            var list = [];
             $.each($('[id*=wwn_row]'), function () {
                 list.push(L00252.getWashWorkNumberRowData(this.id.replace('wwn_row', '')));
             });
@@ -353,10 +370,8 @@ var L00252Const;
         /* 作業時間設定画面の行データを取得 */
         getWorkTimeAllRow: function () {
 
-            // データバッファ
-            var list = [];
-
             // 作業人数設定画面のデータ
+            var list = [];
             $.each($('[id*=wt_row]'), function () {
                 list.push(L00252.getWorkTimeRowData(this.id.replace('wt_row', '')));
             });
@@ -389,6 +404,7 @@ var L00252Const;
                 url: L00252Model.Action.Commit,
                 type: 'POST',
                 data: JSON.stringify({
+                    model: L00252Model.befData,
                     WWN: wwn,
                     WT: wt
                 }),
@@ -398,6 +414,8 @@ var L00252Const;
 
                     // データの登録失敗
                     if (data == "1") {
+                        alert("他端末で更新されましたので登録できません");
+                    } else if (data == "2") {
                         alert("マスタの登録に失敗しました");
                     }
 
@@ -428,6 +446,12 @@ var L00252Const;
                     if (wwn[i].pNumber == wwn[j].pNumber)
                         return "洗車人数が重複しております \n( " + wwn[i].pNumber + " 人)";
                 }
+            }
+
+            // 同一時間チェック
+            for (var i = 0; i < wt.length; i++) {
+                if (wt[i].start == wt[i].end)
+                    return "同一時間は登録できません \n( " + wt[i].start + " ～ " + wt[i].end + ")";
             }
 
             // 人数設定確認
@@ -516,6 +540,9 @@ var L00252Const;
  * 画面イベント処理.
  */
 $(function () {
+
+    // 初期データを取得する
+    L00252.getMasterData();
 
     // 作業時間設定エリアのエベント有効化
     L00252.setWashWorkNumEventBind();

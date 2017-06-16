@@ -25,6 +25,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FUNC_ID = "SC9L00252";
+
+        private const string OK = "0";
+        private const string TERMINAL_ERR = "1";
+        private const string SERVER_ERR = "2";
+
         #endregion
 
         #region コンストラクタ
@@ -77,6 +82,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// 洗車設定を取得
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult GetMasterData()
+        {
+            return Json(this.Context.SC9L00252Service.GetVehicleMaster(cp));
+        }
+
+        /// <summary>
         /// 時間設定画面取得
         /// </summary>
         /// <returns></returns>
@@ -89,7 +103,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// コミット
         /// </summary>
         /// <returns></returns>
-        public ActionResult Commit(List<SC9L00252WashWorkerNumber> WWN, List<SC9L00252WashTime> WT)
+        public ActionResult Commit(SC9L00252Model model, List<SC9L00252WashWorkerNumber> WWN, List<SC9L00252WashTime> WT)
         {
 
             try
@@ -97,6 +111,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Trace(cp.TraceStart("SC9L00253 Commit"));
 
                 this.Context.Start();
+
+                // 排他制御チェック
+                if (this.Context.VehicleWashMaster.IsChangedWashTimeMaster(cp, model.rWorkTime) == false &&
+                    this.Context.VehicleWashMaster.IsChangedWashWorkerNumMaster(cp, model.lWashWorkerNum) == false)
+                {
+                    return Json(TERMINAL_ERR);
+                }
 
                 // 作業時間データ
                 List<WashWorkerNumInfo> tWWN = new List<WashWorkerNumInfo>();
@@ -117,7 +138,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                     int wInt = 0;
                     if (int.TryParse(obj.pNumber.ToString(), out wInt) == false)
-                        return Json("1");
+                        return Json(SERVER_ERR);
 
                     WashTimeMasterInfo work = new WashTimeMasterInfo()
                     {
@@ -137,13 +158,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Context.Success();
 
                 Log.Trace(cp.TraceStart("SC9L00253 Commit"));
-                return Json("0");
+                return Json(OK);
             }
             catch (Exception ex)
             {
                 this.Context.Abort();
                 Log.Error(ex.Message);
-                return Json("1");
+                return Json(SERVER_ERR);
             }
         }
         #endregion
