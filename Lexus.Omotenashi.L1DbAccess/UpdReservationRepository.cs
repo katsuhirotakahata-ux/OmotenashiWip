@@ -761,6 +761,61 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
+        /// ご用命を削除します。
+        /// </summary>
+        /// <param name="kaisya">会社コード</param>
+        /// <param name="tenpo">店舗コード</param>
+        /// <param name="yoyakuId">予約ID</param>
+        public void DeleteGoyomei(string kaisya, string tenpo, string yoyakuId)
+        {
+            if (string.IsNullOrEmpty(kaisya) || string.IsNullOrEmpty(tenpo) || string.IsNullOrEmpty(yoyakuId))
+            {
+                return;
+            }
+
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+
+                        sb.AppendLine("  DELETE FROM TVWL021T");
+                        sb.AppendLine("  WHERE TVWL021T.CD_KAISYA = :CD_KAISYA ");
+                        sb.AppendLine("  AND TVWL021T.CD_TENPO = :CD_TENPO ");
+                        sb.AppendLine("  AND TVWL021T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_KAISYA", kaisya);
+                        command.Add(":CD_TENPO", tenpo);
+                        command.Add(":CD_YOYAKU", yoyakuId);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},YoyakuId:{1}", ex.Message, yoyakuId));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
         /// サービス飛び込みとの紐付けをします
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
