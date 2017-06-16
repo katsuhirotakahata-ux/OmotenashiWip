@@ -43,10 +43,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
 
         /// <summary>
-        /// 洗車作業人数マスタ情報取得API
+        /// 洗車作業時間マスタ 排他確認
         /// </summary>
         [TestMethod]
-        public void isChangedWashTimeMasterTest()
+        public void IsChangedWashTimeMasterTest()
         {
             var cp = new CommonParameter("TEST00")
             {
@@ -67,6 +67,42 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 this.AddWashWorkerNumInfo(washWorkerNumInfoList, 6, 10, "0", new DateTime(2017, 06, 15, 16, 18, 50));
 
                 //var ret = l0Context.VehicleWashMaster.IsChangedWashTimeMaster(cp, washWorkerNumInfoList);
+                //l0context.Success();
+            }
+            catch (Exception e)
+            {
+                //l0context.Abort();
+                Log.Error(e.Message);
+                throw;
+            }
+        }
+
+
+        /// <summary>
+        /// 洗車作業人数マスタ 排他確認
+        /// </summary>
+        [TestMethod]
+        public void IsChangedWashWorkerNumMasterTest()
+        {
+            var cp = new CommonParameter("TEST00")
+            {
+                cdKaisya = "02",
+                cdTenpo = "108"
+            };
+            var l0Context = new L0ServiceContext("TEST01");
+            try
+            {
+                //l0context.Start();
+                List<WashWorkerNumInfo> washWorkerNumInfoList = new List<WashWorkerNumInfo>();
+
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 1, 2, "1", new DateTime(2017, 06, 15, 16, 18, 45));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 2, 3, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 3, 4, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+                this.AddWashWorkerNumInfo(washWorkerNumInfoList, 4, 6, "0", new DateTime(2017, 06, 15, 16, 18, 45));
+                //this.AddWashWorkerNumInfo(washWorkerNumInfoList, 5, 8, "0", new DateTime(2017, 06, 15, 16, 18, 50));
+                //this.AddWashWorkerNumInfo(washWorkerNumInfoList, 6, 10, "0", new DateTime(2017, 06, 15, 16, 18, 50));
+
+                var ret = l0Context.VehicleWashMaster.IsChangedWashWorkerNumMaster(cp, washWorkerNumInfoList);
                 //l0context.Success();
             }
             catch (Exception e)
@@ -243,7 +279,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             List<WashWorkerNumInfo> washWorkerNumInfoList = new List<WashWorkerNumInfo>();
 
             this.AddNumberofWashWorkInfo(washWorkInfoList, 0, "1", "0800", "2000", 3);
-            this.AddNumberofWashWorkInfo(washWorkInfoList, 1, "0", "1300", "1700", 5);
+            this.AddNumberofWashWorkInfo(washWorkInfoList, 1, "0", "1300", "1700", 4);
             this.AddNumberofWashWorkInfo(washWorkInfoList, 2, "0", "0200", "0400", 1);
             this.AddNumberofWashWorkInfo(washWorkInfoList, 3, "0", "0400", "0900", 2);
             this.AddNumberofWashWorkInfo(washWorkInfoList, 4, "0", "1900", "2100", 2);
@@ -257,7 +293,12 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             try
             {
                 l0context.Start();
-                var ret = l0Context.VehicleWashMaster.SetWashWasterInfo(cp, washWorkInfoList, washWorkerNumInfoList);
+
+                //if (l0Context.VehicleWashMaster.IsChangedWashWorkerNumMaster(cp, washWorkerNumInfoList) == false &&
+                //    l0Context.VehicleWashMaster.IsChangedWashTimeMaster(cp, washWorkInfoList) == false)
+                //{
+                    var ret = l0Context.VehicleWashMaster.SetWashWasterInfo(cp, washWorkInfoList, washWorkerNumInfoList);
+                //}
                 l0context.Success();
             }
             catch (Exception e)
