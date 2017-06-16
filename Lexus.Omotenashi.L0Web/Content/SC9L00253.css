@@ -1,7 +1,14 @@
 ﻿#L00253 {
+    border-top-width: 0px;
+    border-right-color: rgb(170, 170, 170);
+    border-bottom-color: rgb(170, 170, 170);
+    border-left-color: rgb(170, 170, 170);
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
     color: white;
     width: 800px;
-    height:500px;
+    height: 500px;
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 }
 
 .L00253-td {
@@ -36,13 +43,18 @@
 
 .L00253-Cancel,
 .L00253-Register {
-    background: url("../Image/button_blue.png") no-repeat center;
-    background-size: 100% 100%;
-    cursor: pointer;
-    flex: 0 0 300px;
-    font-size: 36px;
+    width: 274px;
+    height: 47px;
+    padding: 9px 0 0 0;
+    font-size: 21px;
+    font-weight: bold;
+    border: none;
     text-align: center;
-    padding: 2px;
+    background: none;
+    background-image: url(../Image/calendarButton2.png);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    background-size: 100% 100%;
 }
 
 .L00253-Dialog.ui-widget-content.ui-widget {
@@ -52,22 +64,22 @@
     background: none;
 }
 
-
 .L00253-Dialog .ui-dialog-titlebar-close {
     display: none;
 }
 
 .L00253-Dialog .ui-dialog-titlebar {
-    color: rgb(255, 255, 255);
+    color: rgb(222, 225, 227);
     text-align: center;
     text-shadow: 0px 1px 1px rgba(35,28,26,0.004);
     background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
     background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
     background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-    height: 30px;
+    height: 100%;
     max-height: 50px;
     border-radius: 0;
     border-width: 0;
+    padding: 3px;
     position: relative;
 }
 
@@ -93,22 +105,20 @@
     border-style: solid;
     border-width: 2px;
     border-color: rgb(255, 255, 255);
-    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(220,220,220) 70%);
-    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(220,220,220) 70%);
-    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(220,220,220) 70%);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(172,172,172) 45%, rgb(220,220,220) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(172,172,172) 45%, rgb(220,220,220) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(172,172,172) 45%, rgb(220,220,220) 70%);
 }
 
 
 .L00253-Column {
     color: black;
-    font-size: 30px;
     font-weight: bold;
     text-align: center;
     vertical-align: middle;
-    width: 70px;
-    padding-left: 10px;
 }
 
-.L00253-Column th {
-    padding: 0 11px 10px 0;
+td.L00253-Column {
+    font-size: 40px;
+    width: 100px;
 }

@@ -234,6 +234,7 @@
     <Content Include="Content\SC9L00251.css" />
     <Content Include="Content\SC9L00252.css" />
     <Content Include="Content\SC9L00253.css" />
+    <Content Include="Content\SC9L00253_ipad.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
