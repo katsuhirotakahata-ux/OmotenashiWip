@@ -187,7 +187,7 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
   */
 OC9L00229.changeSizeDouble = function (kjid, knid) {
     
-    OC9L00229.changeFontSize(kjid, 18, 46, 21);
+    OC9L00229.changeFontSize(kjid, 18, 46, 14);
     OC9L00229.changeFontSize(knid, 15, 30);
 };
 
