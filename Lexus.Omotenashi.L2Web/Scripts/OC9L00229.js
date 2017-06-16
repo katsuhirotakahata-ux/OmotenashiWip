@@ -156,15 +156,6 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
     } else {
         params.fontRatio = $(elementId).text().length;
     };
-    // 漢字のみ縦位置を調整
-    if (elementId.match(/Kj/)) {
-      if($(elementId).text().length / maxLength > 2) {
-      } else if ($(elementId).text().length / maxLength > 1) {
-        $(elementId).css('line-height', '1.8');
-      } else {
-        $(elementId).css('line-height', '1.9');
-      }
-    }
 
     //パラメータに値を指定
     params.minimum = minFont * maxLength;
@@ -194,7 +185,15 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
   */
 OC9L00229.changeSizeDouble = function (kjid, knid) {
     
-    OC9L00229.changeFontSize(kjid, 18, 46, 14);
+    var maxLength = 14;
+    OC9L00229.changeFontSize(kjid, 18, 46, maxLength);
+    // 漢字のみ縦位置を調整
+    if ($(kjid).text().length / maxLength > 2) {
+    } else if ($(kjid).text().length / maxLength > 1) {
+      $(kjid).css('line-height', '1.8');
+    } else {
+      $(kjid).css('line-height', '70px');
+    }
     OC9L00229.changeFontSize(knid, 15, 30);
 };
 
