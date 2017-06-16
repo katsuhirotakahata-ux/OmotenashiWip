@@ -74,6 +74,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 throw;
             }
         }
+
+        /// <summary>
+        /// 時間設定画面取得
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult GetTimeView()
+        {
+            return PartialView("_SC9L00253");
+        }
         #endregion
 
     }

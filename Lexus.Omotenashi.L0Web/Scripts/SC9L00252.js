@@ -45,19 +45,15 @@ var L00252Const;
         /* 作業人数設定id件数 */
         IdxVisitorTime: 0,
         
-        /* 設定 */
-        Setting: {
+        /* Action URL  */
+        Action: {
 
-            /* Action URL  */
-            Action: {
+            /* 時間設定画面取得 */
+            GetTimeView: '',
 
-                /* マスタデータ取得 */
-                GetMasterData: '',
+            /* マスタデータ登録 */
+            SetMasterData: '',
 
-                /* マスタデータ登録 */
-                SetMasterData: '',
-
-            },
         },
     },
 
@@ -99,31 +95,31 @@ var L00252Const;
         },
 
         // 人数設定画面を登録する
-        setInertRow: function () {
+        setWashWorkNumRow: function () {
 
-            var idx = L00252Model.WorkTimeIdxCnt;
+            var idx = L00252Model.IdxWorkTime;
 
-            var visitor = $('#WTVisitor0').val();
-            var vehicle = $('#WTVehicle0').val();
+            var visitor = $('#wwn_vtr0').val();
+            var vehicle = $('#wwn_ve0').val();
 
             var html = [];
-            html.push('<div id="WorkTimeRow' + idx + '" class="leftArea-list">');
-            html.push('    <div id="WorkTimeDel' + idx + '" class="leftArea-list-Area1">');
-            html.push('        <img class="leftArea-list-Area1-del" draggable="false" src="Image/SC9L00252/close_button2.png"/>');
+            html.push('<div id="wwn_row' + idx + '" class="leftArea-list">');
+            html.push('    <div id="wwn_del' + idx + '" class="wwn-list-Area1">');
+            html.push('        <img class="wwn-list-Area1-del" draggable="false" src="/Image/SC9L00252/close_button2.png"/>');
             html.push('    </div>');
             html.push('    <div class="leftArea-list-Area2">');
             html.push('        <div class="leftArea-list-Area-data">');
-            html.push('            <div id="WTVisitorMinus' + idx + '" class ="arrowbtn visitor-left"><p class="arrow">＜</p></div>');
-            html.push('            <div class ="visitor">');
-            html.push('                <input id="WTVisitor' + idx + '" class="lblData" value="' + visitor + '" maxlength="2" /><p class="lblData">人</p>');
+            html.push('            <div id="wwn_vtr_minus' + idx + '" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>');
+            html.push('            <div class ="wwn-vtr">');
+            html.push('                <input id="wwn_vtr' + idx + '" class="wwn-data" value="' + visitor + '" maxlength="2" /><p class="wwn-data">人</p>');
             html.push('            </div>');
-            html.push('            <div id="WTVisitorPlus' + idx + '" class ="arrowbtn visitor-right"><p class="arrow">＞</p></div>');
+            html.push('            <div id="wwn_vtr_plus' + idx + '" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>');
             html.push('');
-            html.push('            <div id="WTVehicleMinus' + idx + '" class ="arrowbtn vehicle-left"><p class="arrow">＜</p></div>');
-            html.push('            <div class ="vehicle">');
-            html.push('                <input id="WTVehicle' + idx + '" class="lblData" value="' + vehicle + '" maxlength="2" /><p class="lblData">台</p>');
+            html.push('            <div id="wwn_ve_minus' + idx + '" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>');
+            html.push('            <div class ="wwn-ve">');
+            html.push('                <input id="wwn_ve' + idx + '" class="wwn-data" value="' + vehicle + '" maxlength="2" /><p class="wwn-data">台</p>');
             html.push('            </div>');
-            html.push('            <div id="WTVehiclePlus' + idx + '" class ="arrowbtn vehicle-right"><p class="arrow">＞</p></div>');
+            html.push('            <div id="wwn_ve_plus' + idx + '" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>');
             html.push('        </div>');
             html.push('    </div>');
             html.push('</div>');
@@ -132,22 +128,20 @@ var L00252Const;
             $("#wwnList").append(html.join(''));
 
             // ボタンのイベントを有効化
-            L00252.setWorkTimeEventBind();
+            L00252.setWashWorkNumEventBind();
 
             // id使用分をカウントする
-            L00252Model.WorkTimeIdxCnt += 1;
+            L00252Model.IdxWorkTime += 1;
         },
 
         // 作業時間設定エリアのエベント有効化
-        setWorkTimeEventBind: function () {
-
+        setWashWorkNumEventBind: function () {
 
             // 人数プラス
             $('[id*=wwn_vtr_plus]').off('click');
             $('[id*=wwn_vtr_plus]').on("click", function () {
                 L00252.setChangeCntType(L00252Const.VISITOR, 1, $('#wwn_vtr' + $(this)[0].id.replace('wwn_vtr_plus', '')));
             });
-
             // 人数マイナス
             $('[id*=wwn_vtr_minus]').off('click');
             $('[id*=wwn_vtr_minus]').on("click", function () {
@@ -159,7 +153,6 @@ var L00252Const;
             $('[id*=wwn_ve_plus]').on("click", function () {
                 L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_plus', '')), 1);
             });
-
             // 台数マイナス
             $('[id*=wwn_ve_minus]').off('click');
             $('[id*=wwn_ve_minus]').on("click", function () {
@@ -172,6 +165,89 @@ var L00252Const;
                 $('#WorkTimeRow' + $(this)[0].id.replace('wwn-del', '')).remove();
             });
         },
+        
+        // 人数設定画面を登録する
+        setWashTimeRow: function () {
+
+            var idx = L00252Model.IdxVisitorTime;
+
+            var st = $('#wt_start0').val();
+            var ed = $('#wt_end0').val();
+            var vtr = $('#wt_vtr0').val();
+
+            var html = [];
+            html.push('');
+
+            // テーブルに追加する
+            $("#wtList").append(html.join(''));
+
+            // ボタンのイベントを有効化
+            L00252.setWorkTimeEventBind();
+
+            // id使用分をカウントする
+            L00252Model.IdxVisitorTime += 1;
+        },
+
+        // 作業時間設定エリアのエベント有効化
+        setWorkTimeEventBind: function () {
+
+            // 台数プラス
+            $('[id*=wt_vtr_plus]').off('click');
+            $('[id*=wt_vtr_plus]').on("click", function () {
+                L00252.setChangeCntType(L00252Const.VISITOR, 1, $('#wt_vtr' + $(this)[0].id.replace('wt_vtr_plus', '')), 1);
+            });
+            // 台数マイナス
+            $('[id*=wt_vtr_minus]').off('click');
+            $('[id*=wt_vtr_minus]').on("click", function () {
+                L00252.setChangeCntType(L00252Const.VISITOR, -1, $('#wt_vtr' + $(this)[0].id.replace('wt_vtr_minus', '')), -1);
+            });
+
+            // 削除ボタン
+            $('[id*=wwn_del]').off('click');
+            $('[id*=wwn_del]').on("click", function () {
+                $('#WorkTimeRow' + $(this)[0].id.replace('wwn-del', '')).remove();
+            });
+            
+            /* 時刻表示イベントハンドラ追加 */
+            $('.wt-time-btn').off()
+            $('.wt-time-btn').on('click', L00252.timeEventHandler);
+
+        },
+        
+        /**
+         * 時刻表示イベントハンドラ
+         */
+        timeEventHandler: function (event) {
+            var a = 1;
+            $.when(
+                $.ajax({
+                    url: L00252Model.Action.GetTimeView,
+                    type: 'GET',
+                    async: true,
+                    success: function (data) { }
+                })
+            ).done(function (data) {
+                $("body").append(data);
+
+                var target = event.target.getAttribute('data-vcnt');
+                var start = $('#wt_start_data' + target)[0].innerText;
+                var end = $('#wt_end_data' + target)[0].innerText;
+                var now = new Date()
+                L00253.OpenDialog({
+                    Title: '洗車時間指定',
+                    StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start,
+                    EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end,
+                    DispDateFlag: false,
+                    Interval: 60
+                },
+                function (data) {
+                    $('#wt_start_data' + target)[0].innerText = L00252Biz.cnvTime(data.StartTime);
+                    $('#wt_end_data' + target)[0].innerText =  L00252Biz.cnvTime(data.EndTime);
+                },
+                function () {
+                })
+            })
+        },
 
     };
 
@@ -180,6 +256,17 @@ var L00252Const;
      */
     L00252Biz = {
 
+        // 時間変換
+        cnvTime: function (date) {
+            var s = new Date(date)
+            return L00252Biz.pad(s.getHours(), 2) + ':' + L00252Biz.pad(s.getMinutes(), 2);
+
+        },
+        
+        pad: function (str, max) {
+            str = str.toString();
+            return str.length < max ? L00252Biz.pad("0" + str, max) : str;
+        },
     };
 
 })();
@@ -190,11 +277,19 @@ var L00252Const;
 $(function () {
 
     // 作業時間設定エリアのエベント有効化
+    L00252.setWashWorkNumEventBind();
+
+    // 作業人数設定エリアのエベント有効化
     L00252.setWorkTimeEventBind();
 
-    // 追加ボタン
+    // 作業時間設定 - 追加ボタン
     $('#btnWwnAdd').on("click", function () {
-        L00252.setInertRow();
+        L00252.setWashWorkNumRow();
+    });
+
+    // 作業人数設定 - 追加ボタン
+    $('#btnWtAdd').on("click", function () {
+        L00252.setWashTimeRow();
     });
 
 

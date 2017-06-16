@@ -79,9 +79,7 @@ body {
 }
 /************/
 
-
-
-
+/*  リスト  */
 .wwn-scroll {
     position:relative;
     overflow-x:scroll;
@@ -89,7 +87,31 @@ body {
     height:680px;
     width:920px;
 }
+.wwn-list-Area1 {
+    height:100%;
+    /*width:calc(23% + 1px);*/
+    display:inline-block;
+    text-align:right;
+    width:220px;
+}
 
+.wwn-list-Area1-del {
+    padding-right:5px; 
+    padding-bottom:13px;
+    cursor:pointer;
+}
+
+.wwn-list-Area1-basic {
+    padding-right:5px; 
+    padding-bottom:10px;
+    cursor:default;
+    height:50px;
+    width:172px;
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/basic_Label1.png);
+}
+/************/
 
 .leftArea-list-top {
     margin-left:228px;
@@ -99,31 +121,6 @@ body {
     margin-bottom:10px;
     height:65px;
     width:100%;
-}
-
-.leftArea-list-Area1 {
-    height:100%;
-    /*width:calc(23% + 1px);*/
-    display:inline-block;
-    text-align:right;
-    width:220px;
-}
-
-.leftArea-list-Area1-del {
-    padding-right:5px; 
-    padding-bottom:13px;
-    cursor:pointer;
-}
-
-.leftArea-list-Area1-basic {
-    padding-right:5px; 
-    padding-bottom:10px;
-    cursor:default;
-    height:50px;
-    width:172px;
-    background-repeat:no-repeat;
-    background-size:98% 100%;
-    background-image: url(../Image/SC9L00252/basic_Label1.png);
 }
 
 .leftArea-list-Area2 {
@@ -147,31 +144,32 @@ body {
     margin-top:10px;
 }
 
-.visitor-left {
+.wwn-vtr-left {
     margin-left:10px;
 }
 
-.visitor {
+.wwn-vtr {
     margin-left:130px;
 }
 
-.visitor-right {
+.wwn-vtr-right {
     margin-left:270px;
 }
 
-.vehicle-left {
+.wwn-ve-left {
     margin-left:340px;
 }
 
-.vehicle {
+.wwn-ve {
     margin-left:460px;
 }
 
-.vehicle-right {
+.wwn-ve-right {
     margin-left:600px;
 }
 
-.arrowbtn {
+/* リスト */
+.wwn-arrow {
     height:50px;
     width:50px;
     background-repeat:no-repeat;
@@ -179,6 +177,7 @@ body {
     background-image: url(../Image/SC9L00252/blackbox1.png);
     cursor:pointer;
 }
+/************/
 
 .arrow {
     text-align:center;
@@ -186,7 +185,7 @@ body {
     cursor:pointer;
 }
 
-.lblData {
+.wwn-data {
     text-align:center;
     padding:7px;
     cursor:default;
@@ -328,8 +327,6 @@ body {
     text-align:center;
     padding-top:6px;
 }
-.wt-time-scope {
-}
 .wt-time-right {
     margin-left:225px;
 }
@@ -388,7 +385,7 @@ body {
 }
 /************/
 
-#btnVtAdd {
+#btnWtAdd {
     position:relative;
     width:20%;
     background-size:100% 100%;
