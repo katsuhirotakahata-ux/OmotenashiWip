@@ -83,14 +83,12 @@ L00253 = {
         if (!L00253.SpecifiedTime.DispDateFlag) {
             // 日付部分非表示の追加css
             $('.L00253-td').css('width', '330px');
-            $('#L00253-th-left').css('padding-left', '55px');
-            $('#L00253-th-right').css('padding-right', '40px');
-            $('.L00253-DrumrollBox').css({ 'width': '55%' });
-            $('#L00253-DrumrollBox-left').css('margin-left', '27%');
-            $('#L00253-DrumrollBox-right').css('margin-right', '27%');
+            $('.L00253-DrumrollBox').css({ 'width': '190px' });
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
             $('.L00253-DrumrollBox ul.hour').css('left', '0px');
             $('.L00253-DrumrollBox ul.min').css('left', '87px');
+            $('.L00253-DrumrollBox .ans').css('top', '96px');
+            $('.L00253-Btn').css('justify-content', 'space-between');
         }
     },
 
@@ -101,12 +99,12 @@ L00253 = {
      */
     EnableDialogFunction: function (registerClickCallBack, cancelClickCallBack) {
 
-        $('#btnRegister').on('click', function () {
+        $('#L00253-btnRegister').on('click', function () {
             L00253Biz.RegisterClickCallBack(this, event, registerClickCallBack);
             return;
         });
 
-        $('#btnCancel').on('click', function () {
+        $('#L00253-btnCancel').on('click', function () {
             L00253Biz.CancelClickCallBack(this, event, cancelClickCallBack);
         });
     },
@@ -204,7 +202,7 @@ L00253Const = {
     /**
      *  画面サイズ
      */
-    HEIGHT: "500",       // 高さ
+    HEIGHT: "470",       // 高さ
     LARGE_WIDTH: "1000", // 幅(日付けあり)
-    SMALL_WIDTH: "760"   // 幅(日付けなし)
+    SMALL_WIDTH: "650"   // 幅(日付けなし)
 };
