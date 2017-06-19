@@ -8,6 +8,9 @@ L00251 = {
         Load: ''
     },
 
+    // 作業人数設定されているもの
+    peopleList: [],
+
     getMaxRowNum: function () {
         return $('.L00251-row[data-row-num]').toArray().reduce(function (acc, val) {
             return Math.max(acc, $(val).data('row-num'))
@@ -93,7 +96,7 @@ L00251 = {
             'class': 'L00251-number-input',
             value: num,
             maxlength: '2',
-            title: ''
+            title: '',
         })
         var numberLabel = $('<div>', {
             text: '人'
@@ -109,7 +112,7 @@ L00251 = {
         })
         var numberDiv = $('<div>', {
             'class': 'L00251-number',
-            'data-number': num
+            'data-number': L00251.peopleList[num]
         })
         numberDiv.append(minusBtn)
         numberDiv.append(div)
@@ -201,7 +204,8 @@ L00251 = {
         var row = $('<div>', {
             "class": 'L00251-row',
             'data-row-num': L00251.getNewRowNum(record.no),
-            'data-is-default': false
+            'data-is-default': false,
+            'data-update': record.update
         })
 
         row.append(left)
@@ -228,7 +232,7 @@ L00251 = {
             //1時間あたりの作業人数
             noWPeople: elm.find('.L00251-number-input').val(),
             //更新日時
-            dtkoshin: new Date()
+            dtkoshin: elm.data('update')
         }
     },
 
@@ -245,9 +249,9 @@ L00251 = {
         var pad = function (num) {
             return ('0' + num.toString()).substr(-2)
         }
-        var s = pad(start.getHours()) + pad(start.getMinutes())
-        var e = pad(end.getHours()) + pad(end.getMinutes())
-        L00251.updateTimeRaw(num, s, e)
+        var a = pad(s.getHours()) + pad(s.getMinutes())
+        var b = pad(e.getHours()) + pad(e.getMinutes())
+        L00251.updateTimeRaw(num, a, b)
     },
 
     updateTimeRaw: function (num, start, end) {
@@ -266,10 +270,12 @@ L00251 = {
      */
     setButtonEventHandler: function () {
         var plus = function (old) {
-            return Math.min(99, old + 1)
+            var index = L00251.peopleList.indexOf(old.toString())
+            return L00251.peopleList[Math.min(index + 1, L00251.peopleList.length - 1)]
         }
         var minus = function (old) {
-            return Math.max(1, old - 1)
+            var index = L00251.peopleList.indexOf(old.toString())
+            return L00251.peopleList[Math.max(index - 1, 0)]
         }
         var handler = function (action) {
             return function (event) {
@@ -291,7 +297,7 @@ L00251 = {
     /**
      * 時刻表示イベントハンドラ
      */
-    timeEventHandler: function(event) {
+    timeEventHandler: function (event) {
         $.when(
             $.ajax({
                 url: L00251.Action.GetTimeView,
@@ -346,21 +352,56 @@ L00251 = {
         return list
     },
 
+    checkData: function (data) {
+        var times = new Array(24)
+        times.fill(0)
+        $.each(data, function (index, elm) {
+            if (elm.flWDefault == '1')
+                return;
+
+            var s = parseInt(elm.tmWSpecSt) / 100
+            var len = parseInt(elm.tmWSpecEd) / 100 - s
+
+            times = times.map(function (cur, index, array) {
+                if (s <= index && index < s + len) {
+                    return cur + 1;
+                }
+                else {
+                    return cur;
+                }
+            })
+        })
+
+        if (times.every(function (cur, index, array) {
+            return cur <= 1
+        })) {
+            return true;
+        }
+        else {
+            alert(times.indexOf(2) + '時の設定が重複しています')
+            return false;
+        }
+    },
+
     /**
      * 登録
      */
     commit: function () {
         // TODO
         var data = L00251.getData()
-        $.ajax({
-            url: L00251.Action.Commit,
-            type: 'POST',
-            data: JSON.stringify(data),
-            dataType: 'json',
-            contentType: 'application/json',
-            success: function () {
-            }
-        })
+
+        if (L00251.checkData(data)) {
+            $.ajax({
+                url: L00251.Action.Commit,
+                type: 'POST',
+                data: JSON.stringify(data),
+                dataType: 'json',
+                contentType: 'application/json'
+            })
+            .done(function (data, xhr, status) {
+                alert('設定を保存しました')
+            })
+        }
     },
 
     /**
@@ -378,14 +419,19 @@ L00251 = {
                     if (elm.isDefault == '1') {
                         var def = $('.L00251-row[data-is-default="true"]')
                         L00251.updateTimeRaw(0, elm.start, elm.end)
+                        def.data('update', elm.update)
                         def.find('.L00251-number-input').val(elm.people)
                     }
                     else {
                         L00251.createRow(elm).appendTo(list)
                     }
                 })
+                $.each(d.power, function (index, elm) {
+                    L00251.peopleList.push(elm.people.toString())
+                })
             }
         })
+        return p
     }
 }
 
@@ -399,14 +445,16 @@ $(function () {
     })
 
     $('#L00251-regist-btn').on('click', function (event) {
-        L00251.commit()
+        L00251.commit();
+        return false;
     })
 
     $('#L00251-cancel-btn').on('click', function (event) {
     })
 
-    L00251.setButtonEventHandler()
-    L00251.setTimeEventHandler()
-
     L00251.load()
+    .done(function() {
+        L00251.setButtonEventHandler()
+        L00251.setTimeEventHandler()
+    })
 })

@@ -26,6 +26,13 @@ body {
     align-content: center;
 }
 
+#L00251-title {
+    flex: 0 0 content;
+    width: 100%;
+    align-self: center;
+    text-align: center;
+}
+
 #L00251-main {
     display: flex;
     flex: 1 1 100%;

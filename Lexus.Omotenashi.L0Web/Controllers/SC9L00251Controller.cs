@@ -90,24 +90,17 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             if (Request.IsAjaxRequest())
             {
-                //List<WashWorkerNumInfo> num = Context.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
+                List<WashWorkerNumInfo> num = Context.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
                 List<WashTimeMasterInfo> time = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
-                
-                List<WashWorkerNumInfo> data = new List<WashWorkerNumInfo>();
-                var t = new WashWorkerNumInfo();
-                t.dtkoshin = DateTime.Now;
-                t.noHourSpec = 1;
-                t.noWPeople = 1;
-                data.Add(t);
 
                 var sb = new StringBuilder();
                 sb.Append("{");
                 sb.Append("\"power\": [");
-                sb.Append(String.Join(",", data.Select(d =>
+                sb.Append(String.Join(",", num.Select(d =>
                 {
                     return string.Format("{{ \"{0}\": \"{1}\", \"{2}\": \"{3}\", \"{4}\":\"{5}\" }}",
                         "people", d.noWPeople,
-                        "hour", d.noHourSpec,
+                        "spec", d.noHourSpec,
                         "update", d.dtkoshin.ToString());
                 })));
                 sb.Append("],");
@@ -124,7 +117,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 })));
                 sb.Append("]");
                 sb.Append("}");
-                
+
                 return Content(sb.ToString());
             }
             else
@@ -141,15 +134,18 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         public ActionResult Commit(List<WashTimeMasterInfo> data)
         {
             try
-        {
+            {
                 Context.Start();
-                Context.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
+                List<WashTimeMasterInfo> before = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
+                if (before.Single(r => r.flWDefault == "1").dtkoshin == data.Single(r => r.flWDefault == "1").dtkoshin)
+                    Context.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
                 Context.Success();
             }
-            catch(Exception) {
+            catch (Exception)
+            {
                 Context.Abort();
             }
-            return new EmptyResult();
+            return Json(true);
         }
         #endregion
 
