@@ -125,7 +125,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  L240V.CD_VCL,");
                 sb.AppendLine("  L240V.DD_SGYOED,");
                 sb.AppendLine("  L240V.TM_SGYOED,");
-                sb.AppendLine("  L315V.KB_RESERV");
+                sb.AppendLine("  L315V.KB_RESERV,");
+                sb.AppendLine("  L315V.KB_LINK");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL240V L240V");
                 sb.AppendLine("LEFT JOIN TVWL315V L315V");
