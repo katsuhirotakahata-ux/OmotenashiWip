@@ -203,33 +203,33 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 {
                     _msgDictJisseki = new Dictionary<Tuple<string, string, string, string>, string>();
                     #region サービス
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT    , CD_WASHSTAT.WAIT    , CD_WIPESTAT.WAIT    ), "整備待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING , CD_WASHSTAT.WAIT    , CD_WIPESTAT.WAIT    ), "整備中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING , CD_WASHSTAT.WORKING , CD_WIPESTAT.WAIT    ), "洗車中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING , CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT    ), "拭上待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING , CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING ), "拭上中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING , CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "拭上完了");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WAIT    , CD_WIPESTAT.WAIT    ), "洗車待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WORKING , CD_WIPESTAT.WAIT    ), "洗車中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT    ), "拭上待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING ), "拭上中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "整備待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "整備中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "拭上完了");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "洗車待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
                     _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "完了");
                     #endregion
 
                     #region サービス飛込み
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT    , CD_WIPESTAT.WAIT    ), "整備待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING , CD_WIPESTAT.WAIT    ), "洗車中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT    ), "拭上待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING ), "拭上中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "整備待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
                     _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "整備待ち");
                     #endregion
 
                     #region 洗車
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH             , CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT    , CD_WIPESTAT.WAIT    ), "洗車待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH             , CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING , CD_WIPESTAT.WAIT    ), "洗車中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH             , CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT    ), "拭上待ち");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH             , CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING ), "拭上中");
-                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH             , CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "完了");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "洗車待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
+                    _msgDictJisseki.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "完了");
                     #endregion
                 }
                 return _msgDictJisseki;

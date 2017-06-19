@@ -92,6 +92,7 @@
     @Html.HiddenFor(model => model.MSG20115011)
     @Html.HiddenFor(model => model.MSG20115012)
     @Html.HiddenFor(model => model.MSG20115013)
+    @Html.HiddenFor(model => model.IsDispLoungeAndon)
     
     <input id="hdnCarWashTime" type="hidden" />
 
@@ -115,9 +116,12 @@
             </div>
             <!-- End AndonArea -->
             <!-- InStoreInfoAndonArea -->
-            <div id="InStoreInformationAndonArea">
+            @if (L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.On.Equals(Model.IsDispLoungeAndon))
+            {
+              <div id="InStoreInformationAndonArea">
                 @Html.Partial("_InStoreInfoAndonArea", Model)
-            </div>
+              </div>
+            }
             <!-- End InStoreInfoAndonArea -->
             
             <!-- ContorlerArea -->
