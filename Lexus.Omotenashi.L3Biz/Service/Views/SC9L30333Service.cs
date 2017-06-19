@@ -708,6 +708,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.WorkComp = ConvUtil.IsWorkComplete(dto.CdUmokuteki, // 各ステータスを判断して完了か確認
                                                    dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus); 
 
+            // 入店時間
+            ret.VisitingTime = dto.DtComeback == null ? dto.DtKenti : dto.DtComeback;
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
             ret.DdRetTime = dto.DdReturn;

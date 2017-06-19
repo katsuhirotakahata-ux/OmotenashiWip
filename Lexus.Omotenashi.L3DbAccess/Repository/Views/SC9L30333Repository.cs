@@ -48,6 +48,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的
                     , L240V.MJ_MOKUP AS MJ_UMOKUTEKI                       -- 来店目的
                     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
+                    , L240V.DT_KENTI AS DT_KENTI                           -- 検知日時
+                    , NULL AS DT_COMEBACK                                  -- 外出戻り時間
                
                     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
                     
