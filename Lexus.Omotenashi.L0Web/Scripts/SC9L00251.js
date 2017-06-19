@@ -11,6 +11,9 @@ L00251 = {
     // 作業人数設定されているもの
     peopleList: [],
 
+    /**
+     * 最大行番号取得
+     */
     getMaxRowNum: function () {
         return $('.L00251-row[data-row-num]').toArray().reduce(function (acc, val) {
             return Math.max(acc, $(val).data('row-num'))
@@ -26,6 +29,7 @@ L00251 = {
 
     /**
      * 行取得
+     * @param {number} num - 行番号
      */
     getRow: function (num) {
         var row = $('.L00251-row[data-row-num="' + num + '"]')
@@ -56,6 +60,8 @@ L00251 = {
 
     /**
      * 時間範囲要素生成
+     * @param {string} start - 開始時間(hhmm)
+     * @param {string} end - 終了時間(hhmm)
      */
     createTimeDiv: function (start, end) {
         var startTime = $('<div>', {
@@ -85,6 +91,7 @@ L00251 = {
 
     /**
      * 人数設定要素生成
+     * @param {number} num - 人数
      */
     createNumberDiv: function (num) {
         var minusBtn = $('<div>', {
@@ -175,6 +182,9 @@ L00251 = {
         return row
     },
 
+    /**
+     * 行生成(データ読み込み)
+     */
     createRow: function (record) {
         // 削除ボタン生成
         var delBtn = L00251.createDeleteButton()
@@ -239,8 +249,8 @@ L00251 = {
     /**
      * 時刻表示更新
      * @param {number} num - 行番号
-     * @param {string} start - 開始時刻
-     * @param {string} end - 終了時刻
+     * @param {string} start - 開始時刻(yyyy/MM/dd hh:mm)
+     * @param {string} end - 終了時刻(yyyy/MM/dd hh:mm)
      */
     updateTime: function (num, start, end) {
         var s = new Date(start)
@@ -254,6 +264,12 @@ L00251 = {
         L00251.updateTimeRaw(num, a, b)
     },
 
+    /**
+     * 時刻表示更新
+     * @param {number} num - 行番号
+     * @param {string} start - 開始時刻(hhmm)
+     * @param {string} end - 終了時刻(hhmm)
+     */
     updateTimeRaw: function (num, start, end) {
         var row = L00251.getRow(num)
         var timeDiv = row.find('.L00251-time')
@@ -352,16 +368,32 @@ L00251 = {
         return list
     },
 
+    /**
+     * 時間設定重複チェック
+     * @param {Object} data - 時間設定レコード配列
+     */
     checkData: function (data) {
+        // 作業人数が設定可能なものか確認
+        if (!data.every(function (elm, index, array) {
+            return L00251.peopleList.indexOf(elm.noWPeople) != -1
+        })) {
+            return false;
+        }
+
+        // 使用時間確認用の配列を用意
         var times = new Array(24)
         times.fill(0)
+
+        // レコードを走査
         $.each(data, function (index, elm) {
+            // 基本設定は除外
             if (elm.flWDefault == '1')
                 return;
 
-            var s = parseInt(elm.tmWSpecSt) / 100
-            var len = parseInt(elm.tmWSpecEd) / 100 - s
+            var s = parseInt(elm.tmWSpecSt) / 100       // 開始時
+            var len = parseInt(elm.tmWSpecEd) / 100 - s // 長さ
 
+            // 設定済みの時間をカウント
             times = times.map(function (cur, index, array) {
                 if (s <= index && index < s + len) {
                     return cur + 1;
@@ -372,9 +404,11 @@ L00251 = {
             })
         })
 
+        // カウントした結果を判定
         if (times.every(function (cur, index, array) {
             return cur <= 1
         })) {
+            // 全て１件以下の場合は重複無し
             return true;
         }
         else {
