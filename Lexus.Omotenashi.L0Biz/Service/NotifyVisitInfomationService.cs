@@ -407,10 +407,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //{
             //    throw new ArgumentException("Invalid value of argument [TmSgyoed]");
             //}
-            if (DdUmodori == null && TmUmodori == null && DdSgyoed == null && TmSgyoed == null)
-            {
-                return ResultCode.Success;
-            }
+            //if (DdUmodori == null && TmUmodori == null && DdSgyoed == null && TmSgyoed == null)
+            //{
+            //    return ResultCode.Success;
+            //}
 
             // 対象の来店通知を検索する、取得した来店通知を更新する
             this.DbContext.NotifyVisitInfomation.UpdateWorkEndDateTimeInfo(NotifyVisitID,DdUmodori , TmUmodori, DdSgyoed, TmSgyoed);
