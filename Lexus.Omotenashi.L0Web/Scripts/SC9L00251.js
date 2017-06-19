@@ -421,9 +421,10 @@ L00251 = {
      * 登録
      */
     commit: function () {
-        // TODO
+        // 入力内容取得
         var data = L00251.getData()
 
+        // エラーチェック後登録
         if (L00251.checkData(data)) {
             $.ajax({
                 url: L00251.Action.Commit,
@@ -484,6 +485,12 @@ $(function () {
     })
 
     $('#L00251-cancel-btn').on('click', function (event) {
+        $('.L00251-row[data-is-default=false]').remove()
+        L00251.load()
+        .done(function () {
+            L00251.setButtonEventHandler()
+            L00251.setTimeEventHandler()
+        })
     })
 
     L00251.load()
