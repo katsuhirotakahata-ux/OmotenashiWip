@@ -176,8 +176,11 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
   */
 OC9L00229.changeSizeSingle = function (kjid, knid) {
 
-    OC9L00229.changeFontSize(kjid, 27, 46, 21);
+  var maxLength = 21;
+  OC9L00229.changeFontSize(kjid, 27, 46, maxLength);
     OC9L00229.changeFontSize(knid, 17, 30);
+
+    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
 };
 
 /**
@@ -190,12 +193,8 @@ OC9L00229.changeSizeDouble = function (kjid, knid) {
     var maxLength = 14;
     OC9L00229.changeFontSize(kjid, 18, 46, maxLength);
     // 漢字のみ縦位置を調整
-    if ($(kjid).text().length / maxLength > 2) {
-    } else if ($(kjid).text().length / maxLength > 1) {
-      $(kjid).css('line-height', '1.8');
-    } else {
-      $(kjid).css('line-height', '70px');
-    }
+    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
+
     OC9L00229.changeFontSize(knid, 15, 30);
 };
 
@@ -276,14 +275,4 @@ $(function () {
       $('#kyakuKnEdit').focus();
     });
   });
-
-  //文字数によって文字サイズを変更する
-  if ($('#kyakuKjView').length === 0) {
-
-      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleMeigi', '#kyakuKnViewDoubleMeigi');
-      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleSiyo', '#kyakuKnViewDoubleSiyo');
-  } else {
-
-      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
-  }
 });

@@ -7,6 +7,19 @@
     OC9L00229.birthdayList = OC9L00229.setValue(@Html.Raw(@Model.BirthdayList));
     OC9L00229.controllerPath = OC9L00229.setValue('@Url.Content("~/OC9L00229")');
     OC9L00229.nameChangeFlg = OC9L00229.setValue('@Model.NameChangeFlg');
+
+    $(function () {
+
+        //文字数によって文字サイズを変更する
+        if ($('#kyakuKjView').length === 0) {
+
+            OC9L00229.changeSizeDouble('#kyakuKjViewDoubleMeigi', '#kyakuKnViewDoubleMeigi');
+            OC9L00229.changeSizeDouble('#kyakuKjViewDoubleSiyo', '#kyakuKnViewDoubleSiyo');
+        } else {
+
+            OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
+        }
+    });
 </script>
 <div class="reservation-information-okyakusama">
     @if (string.IsNullOrWhiteSpace(Model.KjOkyakuSiyo))
