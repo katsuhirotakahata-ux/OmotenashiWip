@@ -150,6 +150,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (checkData.tmWSpecEd != masterData.tmWSpecEd)
                 return false;
 
+            if (checkData.noWPeople != masterData.noWPeople)
+                return false;
+
             if (checkData.dtkoshin != masterData.dtkoshin)
                 return false;
 
@@ -230,11 +233,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public bool IsChangedWashTimeMaster(CommonParameter commonParam, List<WashTimeMasterInfo> washWorkInfo)
         {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
+            // 入力チェック
+            CheckSetData(commonParam);
 
             // 引数とマスタを比較する
             List<WashTimeMasterInfo> master = this.GetWashTimeMasterList(commonParam);
@@ -261,11 +261,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public bool IsChangedWashWorkerNumMaster(CommonParameter commonParam, List<WashWorkerNumInfo> washWorkInfo)
         {
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
+            // 入力チェック
+            CheckSetData(commonParam);
 
             // 引数とマスタを比較する
             List<WashWorkerNumInfo> masterWashWorkerNum = this.GetWashWorkerNumList(commonParam);
@@ -295,10 +292,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<WashWorkerNumInfo> GetWashWorkerNumList(CommonParameter commonParam)
         {
             // 必須項目チェック
-            if (String.IsNullOrEmpty(commonParam.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-            if (String.IsNullOrEmpty(commonParam.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
+            CheckSetData(commonParam);
 
             // 洗車作業人数マスタを取得する
             List<TVWL320MDTO> resultDTO = this.DbContext.TVWL320M.SelectAll(commonParam.cdKaisya, commonParam.cdTenpo);
