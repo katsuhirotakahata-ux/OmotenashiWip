@@ -245,6 +245,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 model.NameChangeFlg = "0";
             }
+
+            // 名前なし時表示名称
+            if (dto.CdYoyaku != 0)
+            {
+                model.KjOkyakuDefault = "予約お客様";
+            }
+            else
+            {
+                model.KjOkyakuDefault = "新規お客様";
+            }
         }
 
         /// <summary>

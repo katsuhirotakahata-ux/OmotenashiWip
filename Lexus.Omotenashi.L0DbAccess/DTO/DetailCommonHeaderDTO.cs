@@ -205,6 +205,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
         /// データ作成アプリＩＤ
         /// </summary>
         [Column("CD_SKSIKINO")]

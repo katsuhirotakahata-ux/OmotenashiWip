@@ -150,6 +150,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約ID
         /// </summary>
         public decimal CdYoyaku { get; set; }
+
+        /// <summary>
+        /// お客さま名漢字（デフォルト）
+        /// </summary>
+        public string KjOkyakuDefault { get; set; }
     }
 
 }

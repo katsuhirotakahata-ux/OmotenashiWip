@@ -46,6 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  0 CD_RTT,");                  // 来店通知ID
+            sb.AppendLine("  0 CD_YOYAKU,");               // 予約ID　※名前未入力時の予約有無確認用
             sb.AppendLine("  '' CD_SKSIKINO,");            // データ作成アプリID
             sb.AppendLine("  LOCALTIMESTAMP DT_KENTI,");   // 今回来店日時　※前回来店日時取得用
             sb.AppendLine("  T11.CD_KAISYA,");             // 会社コード
@@ -125,6 +126,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  V240.CD_RTT,");            // 来店通知ID
+            sb.AppendLine("  V240.CD_YOYAKU,");         // 予約ID　※名前未入力時の予約有無確認用
             sb.AppendLine("  V240.CD_KAISYA,");         // 会社コード
             sb.AppendLine("  V240.CD_TENPO,");          // 店舗コード
             sb.AppendLine("  V240.DT_KENTI,");          // 今回来店日時　※前回来店日時取得用
@@ -201,6 +203,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 別名は来店通知の項目名に合わせている
             sb.AppendLine("SELECT");
             sb.AppendLine("  0 CD_RTT,");                      // 来店通知ID
+            sb.AppendLine("  :CD_YOYAKU CD_YOYAKU,");          // 予約ID　※名前未入力時の予約有無確認用
             sb.AppendLine("  '' CD_SKSIKINO,");                // データ作成アプリID
             sb.AppendLine("  T101.CD_KAISYA,");                // 会社コード
             sb.AppendLine("  T101.CD_TENPO,");                 // 店舗コード

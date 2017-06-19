@@ -234,7 +234,7 @@ $(function () {
         if ($('#kyakuKnEdit').val() !== '') {
           $('#kyakuKjView').text($('#kyakuKjEdit').val());
         } else {
-          $('#kyakuKjView').text('新規お客様');
+          $('#kyakuKjView').text(OC9L00229.defaultName);
         }
         $('.reservation-information-shimei').children('span').css('display', 'none');
       }
@@ -260,7 +260,7 @@ $(function () {
         if ($('#kyakuKnEdit').val() !== '') {
           $('#kyakuKjView').text('');
         } else {
-          $('#kyakuKjView').text('新規お客様');
+          $('#kyakuKjView').text(OC9L00229.defaultName);
         }
         $('.reservation-information-shimei').children('span').css('display', 'none');
       }

@@ -7,6 +7,7 @@
     OC9L00229.birthdayList = OC9L00229.setValue(@Html.Raw(@Model.BirthdayList));
     OC9L00229.controllerPath = OC9L00229.setValue('@Url.Content("~/OC9L00229")');
     OC9L00229.nameChangeFlg = OC9L00229.setValue('@Model.NameChangeFlg');
+    OC9L00229.defaultName = OC9L00229.setValue('@Model.KjOkyakuDefault');
 
     $(function () {
 
@@ -32,7 +33,7 @@
         @if (string.IsNullOrWhiteSpace(Model.KjOkyakuMeigi) && string.IsNullOrWhiteSpace(Model.KnOkyakuMeigi))
         {
             <div class="reservation-information-shimei" style="width: 690px">
-                <div id="kyakuKjView" class="reservation-information-shimei-val" style="min-width:200px; max-width: 645px">新規お客様</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val" style="min-width:200px; max-width: 645px">@Model.KjOkyakuDefault</div>
                 <input id="kyakuKjEdit" class="reservation-information-shimei-val imeActive" type="text" style="display:none; max-width: 645px; width:645px;" value="" maxlength="120"/>
                 <span style="display:none">様</span>
             </div>
