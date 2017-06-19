@@ -105,11 +105,16 @@
 }
 .L30337-tdStartDateTime,
 .L30337-tdEndDateTime {
+    display: flex;
     position: absolute;
-    left: 153px;
+    left: 155px;
 }
 .L30337-tdStartDateTime {
     bottom: 12px;
+}
+.L30337-tdDateTIme {
+    text-align: center;
+    width: 36px;
 }
 .L30337-tdName {
     font-size: 15px;

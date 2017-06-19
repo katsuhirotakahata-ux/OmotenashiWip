@@ -153,16 +153,20 @@
                     <td class="L30337-tdNote">
                         <p>@Model.Note</p>
                     </td>
-                    <td colspan="3" class="L30337-tdStartDateTime">
-                        <p>入 @iTime</p>
+                    @*<td><p>入</p></td>*@
+                    <td colspan="2" class="L30337-tdStartDateTime">
+                        <p>入</p>
+                        <p class="L30337-tdDateTIme">@iTime</p>
                     </td>
                 </tr>
                 <tr>
                     <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
                         <p>@Model.MjPurpose</p>
                     </td>
-                    <td colspan="3" class="L30337-tdEndDateTime">
-                        <p>渡 @oTime</p>
+                    @*<td><p>渡</p></td>*@
+                    <td colspan="2" class="L30337-tdEndDateTime">
+                        <p>渡</p>
+                        <p class="L30337-tdDateTIme">@oTime</p>
                     </td>
                 </tr>
             </table>
