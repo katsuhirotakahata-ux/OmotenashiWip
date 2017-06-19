@@ -226,6 +226,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime? ElapseTimeComplete { get; set; }
 
         /// <summary>
+        /// 入店日時
+        /// </summary>
+        public DateTime? VisitingTime { get; set; }
+
+        /// <summary>
         /// 外出フラグ
         /// </summary>
         public bool IsOuted { get; set; }

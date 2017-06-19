@@ -9,6 +9,7 @@
 
     string oTime = GetDispDate(Model.OutTime);
     string rTime = GetDispDate(Model.DdRetTime, Model.tmRetTime);
+    string iTime = GetDispDate(Model.VisitingTime);
     
     // 警告判定.
     var warningType = 0;
@@ -149,8 +150,11 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="4" class="L30337-tdNote">
+                    <td class="L30337-tdNote">
                         <p>@Model.Note</p>
+                    </td>
+                    <td colspan="3" class="L30337-tdStartDateTime">
+                        <p>入 @iTime</p>
                     </td>
                 </tr>
                 <tr>
@@ -158,7 +162,7 @@
                         <p>@Model.MjPurpose</p>
                     </td>
                     <td colspan="3" class="L30337-tdEndDateTime">
-                        <p>引 @oTime</p>
+                        <p>渡 @oTime</p>
                     </td>
                 </tr>
             </table>
