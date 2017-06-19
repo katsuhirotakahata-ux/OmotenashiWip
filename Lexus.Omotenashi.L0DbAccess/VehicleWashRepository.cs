@@ -1665,6 +1665,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.CD_WASHSTAT,            -- 09.作業ステータス");
             sb.AppendLine("  L240V.KN_OKYAKUSE,            -- 10.お客様姓");
             sb.AppendLine("  L240V.KN_OKYAKUME,            -- 11.お客様名");
+            sb.AppendLine("  L240V.KJ_OKYAKUM,             -- 36.お客様姓名");
             sb.AppendLine("  L240V.KN_SIYOSEI,             -- 12.使用者姓");
             sb.AppendLine("  L240V.KN_SIYOMEI,             -- 13.使用者名");
             sb.AppendLine("  L240V.KJ_SIYOM,               -- 14.使用者姓名");
@@ -1730,6 +1731,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  NVL(L315V.CD_WASHSTAT, '01') CD_WASHSTAT,   -- 09.作業ステータス");
             sb.AppendLine("  L315V.Y_KN_OKYAKUSE  KN_OKYAKUSE,          -- 10.お客様姓");
             sb.AppendLine("  L315V.Y_KN_OKYAKUME  KN_OKYAKUME,          -- 11.お客様名");
+            /* ここに洗車リストビューのお客様名漢字を取り込む */
+            sb.AppendLine("NULL KJ_OKYAKUM,");
+            /* ここに洗車リストビューのお客様名漢字を取り込む */
             sb.AppendLine("  L010T.KN_OKYAKUSE    KN_SIYOSEI,           -- 12.使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME    KN_SIYOMEI,           -- 13.使用者名");
             sb.AppendLine("  L010T.KJ_OKYAKUM     KJ_SIYOM,             -- 14.使用者姓名");
@@ -1882,11 +1886,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.CdVcl = work.CdVcl;
                     wCstmr.CdRtt = work.CdRtt;
                     wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
-                    wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
-                    wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyosei = row["KN_SIYOSEI"].ToString();
-                    wCstmr.KnSiyomei = row["KN_SIYOMEI"].ToString();
-                    wCstmr.knSiyosya = row["KJ_SIYOM"].ToString();       // 使用者
+                    //wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
+                    //wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyomei = row["KN_OKYAKUME"].ToString();
+                    wCstmr.knSiyosya = row["KJ_OKYAKUM"].ToString();       // 使用者
                     wCstmr.MjSyasyu = row["MJ_SYASYU"].ToString();
                     wCstmr.kjRikusim = row["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
                     wCstmr.kbNosyasyu = row["KB_NOSYASYU"].ToString();   // 登録ＮＯ車種区分
@@ -1956,6 +1960,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L313T.CD_WIPESTAT  AS CD_WASHSTAT,  -- 作業ステータス                                  ");
             sb.AppendLine("  L240V.KN_OKYAKUSE,  -- お客様姓                                                        ");
             sb.AppendLine("  L240V.KN_OKYAKUME,  -- お客様名                                                        ");
+            sb.AppendLine("  L240V.KJ_OKYAKUM,   -- お客様名漢字                                                    ");
             sb.AppendLine("  L240V.KN_SIYOSEI,   -- 使用者姓                                                        ");
             sb.AppendLine("  L240V.KN_SIYOMEI,   -- 使用者名                                                        ");
             sb.AppendLine("  L240V.KJ_SIYOM,     -- 使用者姓名         (追加)                                       ");
@@ -2029,6 +2034,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     L313T.CD_WIPESTAT AS CD_WASHSTAT,	-- 作業ステータス                				");
             sb.AppendLine("     L101T.KN_OKYAKUSE,					-- 10.お客様姓                   				");
             sb.AppendLine("     L101T.KN_OKYAKUME, 					-- 11.お客様名                   				");
+            /* ここに洗車リストビューのお客様名漢字を取り込む */
+            sb.AppendLine("NULL KJ_OKYAKUM,");
+            /* ここに洗車リストビューのお客様名漢字を取り込む */
             sb.AppendLine("     L010T.KN_OKYAKUSE AS KN_SIYOSEI, 	-- 12.使用者姓                   				");
             sb.AppendLine("     L010T.KN_OKYAKUME AS KN_SIYOMEI, 	-- 13.使用者名                   				");
             sb.AppendLine("     L010T.KJ_OKYAKUM AS KJ_SIYOM, 		-- 14.使用者姓名                 				");
@@ -2210,11 +2218,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                         wCstmr.CdRtt = (decimal)work.CdRtt;
                     }
                     wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
-                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
-                    wCstmr.KnSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
-                    wCstmr.knSiyosya = dt.Rows[i]["KJ_SIYOM"].ToString();       // 使用者
+                    //wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    //wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyomei = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    wCstmr.knSiyosya = dt.Rows[i]["KJ_OKYAKUM"].ToString();       // 使用者
 
                     wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
                     wCstmr.kjRikusim = dt.Rows[i]["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
