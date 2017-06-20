@@ -1731,9 +1731,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  NVL(L315V.CD_WASHSTAT, '01') CD_WASHSTAT,   -- 09.作業ステータス");
             sb.AppendLine("  L315V.Y_KN_OKYAKUSE  KN_OKYAKUSE,          -- 10.お客様姓");
             sb.AppendLine("  L315V.Y_KN_OKYAKUME  KN_OKYAKUME,          -- 11.お客様名");
-            /* ここに洗車リストビューのお客様名漢字を取り込む */
-            sb.AppendLine("NULL KJ_OKYAKUM,");
-            /* ここに洗車リストビューのお客様名漢字を取り込む */
+            sb.AppendLine("  LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
             sb.AppendLine("  L010T.KN_OKYAKUSE    KN_SIYOSEI,           -- 12.使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME    KN_SIYOMEI,           -- 13.使用者名");
             sb.AppendLine("  L010T.KJ_OKYAKUM     KJ_SIYOM,             -- 14.使用者姓名");
@@ -1886,8 +1884,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.CdVcl = work.CdVcl;
                     wCstmr.CdRtt = work.CdRtt;
                     wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
-                    //wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
-                    //wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
                     wCstmr.KnSiyosei = row["KN_OKYAKUSE"].ToString();
                     wCstmr.KnSiyomei = row["KN_OKYAKUME"].ToString();
                     wCstmr.knSiyosya = row["KJ_OKYAKUM"].ToString();       // 使用者
@@ -2034,9 +2032,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     L313T.CD_WIPESTAT AS CD_WASHSTAT,	-- 作業ステータス                				");
             sb.AppendLine("     L101T.KN_OKYAKUSE,					-- 10.お客様姓                   				");
             sb.AppendLine("     L101T.KN_OKYAKUME, 					-- 11.お客様名                   				");
-            /* ここに洗車リストビューのお客様名漢字を取り込む */
-            sb.AppendLine("NULL KJ_OKYAKUM,");
-            /* ここに洗車リストビューのお客様名漢字を取り込む */
+            sb.AppendLine("     LTRIM(RTRIM(L101T.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L101T.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
             sb.AppendLine("     L010T.KN_OKYAKUSE AS KN_SIYOSEI, 	-- 12.使用者姓                   				");
             sb.AppendLine("     L010T.KN_OKYAKUME AS KN_SIYOMEI, 	-- 13.使用者名                   				");
             sb.AppendLine("     L010T.KJ_OKYAKUM AS KJ_SIYOM, 		-- 14.使用者姓名                 				");
@@ -2218,8 +2214,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         wCstmr.CdRtt = (decimal)work.CdRtt;
                     }
                     wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
-                    //wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    //wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
                     wCstmr.KnSiyosei = dt.Rows[i]["KN_OKYAKUSE"].ToString();
                     wCstmr.KnSiyomei = dt.Rows[i]["KN_OKYAKUME"].ToString();
                     wCstmr.knSiyosya = dt.Rows[i]["KJ_OKYAKUM"].ToString();       // 使用者
@@ -2380,7 +2376,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_KN_OKYAKUME KN_OKYAKUME,  -- お客様名");
             sb.AppendLine("  L010T.KN_OKYAKUSE KN_SIYOSEI, -- 使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME KN_SIYOMEI, -- 使用者名");
-            sb.AppendLine("  L010T.KJ_OKYAKUM,   -- お客さま名漢字");
+            sb.AppendLine("  LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
             sb.AppendLine("  L315V.Y_DD_SGYOED DD_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.Y_TM_SGYOED TM_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.DT_WASHST,    -- 作業開始実績時間");
@@ -2450,7 +2446,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (!string.IsNullOrEmpty(user))
             {
-                sb.AppendLine("   AND L010T.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                sb.AppendLine("   AND KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
             }
 
             if (!string.IsNullOrEmpty(addNumber))
