@@ -138,12 +138,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Context.Start();
                 List<WashTimeMasterInfo> before = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
                 if (before.Single(r => r.flWDefault == "1").dtkoshin == data.Single(r => r.flWDefault == "1").dtkoshin)
+                {
                     Context.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
-                Context.Success();
+                    Context.Success();
+                }
+                else
+                {
+                    throw new InvalidOperationException();
+                }
             }
             catch (Exception)
             {
                 Context.Abort();
+                return Json(false);
             }
             return Json(true);
         }

@@ -5,7 +5,8 @@ var L00251;
 L00251 = {
     Action: {
         Commit: '',
-        Load: ''
+        Load: '',
+        GetTimeView: ''
     },
 
     // 作業人数設定されているもの
@@ -275,7 +276,9 @@ L00251 = {
         var timeDiv = row.find('.L00251-time')
 
         timeDiv.data('time-start', start)
+        timeDiv.attr('data-time-start', start)
         timeDiv.data('time-end', end)
+        timeDiv.attr('data-time-end', end)
 
         timeDiv.find('.L00251-time-start').text(start.substr(0, 2) + ':' + start.substr(2, 2))
         timeDiv.find('.L00251-time-end').text(end.substr(0, 2) + ':' + end.substr(2, 2))
