@@ -556,12 +556,14 @@ $(function () {
     })
 
     $('#L00251-cancel-btn').on('click', function (event) {
-        $('.L00251-row[data-is-default=false]').remove()
-        L00251.load()
-        .done(function () {
-            L00251.setButtonEventHandler()
-            L00251.setTimeEventHandler()
-        })
+        //$('.L00251-row[data-is-default=false]').remove()
+        //L00251.load()
+        //.done(function () {
+        //    L00251.setButtonEventHandler()
+        //    L00251.setTimeEventHandler()
+        //})
+        window.history.back(-1);
+        return false;
     })
 
     L00251.load()
