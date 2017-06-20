@@ -194,5 +194,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>処理結果コード</returns>
         int UpdateTVWL022TCdRtuke(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 外出戻り日時を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdGmodori">外出戻り年月日(yyyyMMdd)</param>
+        /// <param name="TmGmodori">外出戻り時間(HHmm)</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateGaisyutuModoriDt(decimal NotifyVisitID, string DdGmodori, string TmGmodori);
     }
 }

@@ -138,5 +138,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string UpdateGoyomeiMemo(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 来店通知テーブルの外出戻り日時を更新する処理
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdGmodori">外出戻り年月日(yyyyMMdd)</param>
+        /// <param name="TmGmodori">外出戻り時間(HHmm)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateGaisyutuModoriDataTime(decimal NotifyVisitID, string DdGmodori, string TmGmodori);
     }
 }
