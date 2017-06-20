@@ -604,5 +604,31 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 throw;
             }
         }
+
+        #region UT374テスト
+        [TestMethod]
+        public void GetVehicleWashList()
+        {
+            var l0Context = new L0ServiceContext("GetVehicleWashList");
+            var ret = l0Context.VehicleWash.GetVehicleWashList("02", "108", "      ");
+            var tmp = "";
+        }
+
+        [TestMethod]
+        public void GetVehicleWipeList()
+        {
+            var l0Context = new L0ServiceContext("GetVehicleWipeList");
+            var ret = l0Context.VehicleWash.GetVehicleWipeList("02", "108", "      ");
+            var tmp = "";
+        }
+
+        [TestMethod]
+        public void GetVehicleWashAllList()
+        {
+            var l0Context = new L0ServiceContext("GetVehicleWashAllList");
+            var ret = l0Context.VehicleWash.GetVehicleWashAllList("02", "108");
+            var tmp = "";
+        }
+        #endregion
     }
 }
