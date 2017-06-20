@@ -437,6 +437,31 @@ var L00252Const;
         /* 登録ボタン処理 */
         isRegist: function (wwn, wt) {
 
+
+            // 同一時間チェック
+            for (var i = 0; i < wt.length; i++) {
+                if (wt[i].start == wt[i].end)
+                    return "同一時間は登録できません \n( " + wt[i].start + " ～ " + wt[i].end + ")";
+                if (wt[i].pNumber == "" || isNaN(parseInt(wt[i].pNumber) === NaN))
+                    return "人数が入力が正しくありません";
+            }
+
+            // 同一時間チェック
+            for (var i = 0; i < wwn.length; i++) {
+                if (wwn[i].pNumber == "" || isNaN(parseInt(wwn[i].pNumber)))
+                    return "人数が入力が正しくありません";
+
+                if (parseInt(wwn[i].pNumber) <= 0 || 99 < parseInt(wwn[i].pNumber))
+                    return "人数が入力が範囲外です\n(範囲:1～99)";
+
+                if (wwn[i].vehicle == "" || isNaN(parseInt(wwn[i].vehicle)))
+                    return "台数が入力が正しくありません";
+
+                if (parseInt(wwn[i].vehicle) <= 0 || 60 < parseInt(wwn[i].vehicle))
+                    return "台数が入力が範囲外です\n(範囲:1～60)";
+
+            }
+
             // 人数の重複チェック
             for (var i = 0; i < wwn.length; i++) {
                 for (var j = 0; j < wwn.length; j++) {
@@ -446,12 +471,6 @@ var L00252Const;
                     if (wwn[i].pNumber == wwn[j].pNumber)
                         return "洗車人数が重複しております \n( " + wwn[i].pNumber + " 人)";
                 }
-            }
-
-            // 同一時間チェック
-            for (var i = 0; i < wt.length; i++) {
-                if (wt[i].start == wt[i].end)
-                    return "同一時間は登録できません \n( " + wt[i].start + " ～ " + wt[i].end + ")";
             }
 
             // 人数設定確認
