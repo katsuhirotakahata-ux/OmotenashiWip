@@ -7,9 +7,8 @@
 html {
     position: relative;
     width: 1536px;
-    height: 100%;
     overflow: hidden;
-    background-color: #414141;
+    background: linear-gradient(185deg, rgb(208, 208, 208), rgb(95, 95, 95));
     color: white;
     font-size: 36px;
 }
@@ -21,9 +20,15 @@ body {
 #L00251-root {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 1967px;
     justify-content: space-between;
     align-content: center;
+    margin: 12px;
+    border-radius: 6px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: black;
+    background: linear-gradient(185deg, rgb(100, 100, 100), rgb(50, 50, 50));
 }
 
 #L00251-title {
@@ -61,6 +66,8 @@ body {
     flex-direction: row;
     justify-content: space-around;
     align-content: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 #L00251-add-btn {
@@ -188,7 +195,8 @@ img.L00251-del-btn {
 .L00251-minus-btn,
 .L00251-plus-btn,
 .L00251-number-lbl {
-    flex: 0 0 auto;
+    flex: 0 0 content;
+    background-size: 100% 100%;
 }
 
 .L00251-number-input {
@@ -213,8 +221,11 @@ img.L00251-del-btn {
 
 .L00251-minus-btn,
 .L00251-plus-btn {
-    background-image: url("/image/SC9L00251/black_button.png");
+    background-image: url("/image/SC9L00251/blackbox1.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    padding: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+    text-align: center;
+    flex: 0 0 content;
 }
