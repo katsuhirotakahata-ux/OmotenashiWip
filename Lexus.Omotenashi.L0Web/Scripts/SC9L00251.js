@@ -185,8 +185,8 @@ L00251 = {
         center.append(timeDiv)
 
         // 人数設定
-        var lastNumber = lastRow.find('.L00251-number-input').val()
-        var numberDiv = L00251.createNumberDiv(lastNumber);
+        var defNumber = $('.L00251-row[data-is-default="true"] .L00251-number-input').val()
+        var numberDiv = L00251.createNumberDiv(defNumber);
         var right = $('<div>', {
             "class": 'L00251-col-right'
         })
@@ -403,6 +403,7 @@ L00251 = {
         if (!data.every(function (elm, index, array) {
             return L00251.peopleList.indexOf(elm.noWPeople) != -1
         })) {
+            alert('無効な作業人数が設定されています')
             return false;
         }
 
@@ -460,7 +461,12 @@ L00251 = {
                 contentType: 'application/json'
             })
             .done(function (data, xhr, status) {
-                alert('設定を保存しました')
+                if (data) {
+                    alert('設定を保存しました')
+                }
+                else {
+                    alert('設定を保存できませんでした')
+                }
             })
         }
     },

@@ -36,6 +36,8 @@ body {
     width: 100%;
     align-self: center;
     text-align: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 }
 
 #L00251-main {
@@ -196,7 +198,11 @@ img.L00251-del-btn {
 .L00251-plus-btn,
 .L00251-number-lbl {
     flex: 0 0 content;
+    font-size: 36px;
+    height: 100%;
     background-size: 100% 100%;
+    vertical-align: middle;
+    padding: 4px;
 }
 
 .L00251-number-input {
@@ -204,19 +210,6 @@ img.L00251-del-btn {
     width: 64px;
     text-align: center;
     ime-mode: disabled;
-}
-
-.L00251-number-input::after {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: block;
-    background: transparent;
-    color: white;
-    font-size: 36px;
-    content: "人";
-    width: 36px;
-    height: 100%;
 }
 
 .L00251-minus-btn,
