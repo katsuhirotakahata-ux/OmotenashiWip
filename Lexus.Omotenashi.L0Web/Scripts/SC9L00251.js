@@ -178,11 +178,11 @@ L00251 = {
         var newEnd = '0000'
         if (lastRow.data('is-default') == true) {
             newStart = lastRow.find('.L00251-time').data('time-start').toString()
-            newEnd = ('0' + Math.min(2400, parseInt(newStart) + 100)).slice(-4)
+            newEnd = ('0' + Math.min(2300, parseInt(newStart) + 100)).slice(-4)
         }
         else {
             newStart = ('0' + Math.min(2300, lastRow.find('.L00251-time').data('time-end'))).slice(-4)
-            newEnd = ('0' + Math.min(2400, parseInt(newStart) + 100)).slice(-4)
+            newEnd = ('0' + Math.min(2300, parseInt(newStart) + 100)).slice(-4)
         }
 
         var timeDiv = L00251.createTimeDiv(newStart, newEnd);
