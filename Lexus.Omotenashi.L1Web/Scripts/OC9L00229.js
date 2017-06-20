@@ -21,6 +21,8 @@ OC9L00229.birthdayList = {};
 
 OC9L00229.nameChangeFlg = '0';
 
+OC9L00229.editNow = '0';
+
 /**
  * 一週間を示すミリ秒
  * @const {number}
@@ -152,10 +154,8 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
 
     //最大文字数が指定されている かつ 最大文字数より文字数が多い場合
     if (maxLength && $(elementId).text().length >= maxLength) {
-
-        params.fontRatio = maxLength;
+      params.fontRatio = maxLength;
     } else {
-
         params.fontRatio = $(elementId).text().length;
     };
 
@@ -176,8 +176,11 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
   */
 OC9L00229.changeSizeSingle = function (kjid, knid) {
 
-    OC9L00229.changeFontSize(kjid, 27, 46, 21);
+  var maxLength = 21;
+  OC9L00229.changeFontSize(kjid, 27, 46, maxLength);
     OC9L00229.changeFontSize(knid, 17, 30);
+
+    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
 };
 
 /**
@@ -187,7 +190,11 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
   */
 OC9L00229.changeSizeDouble = function (kjid, knid) {
     
-    OC9L00229.changeFontSize(kjid, 18, 46, 14);
+    var maxLength = 14;
+    OC9L00229.changeFontSize(kjid, 18, 46, maxLength);
+    // 漢字のみ縦位置を調整
+    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
+
     OC9L00229.changeFontSize(knid, 15, 30);
 };
 
@@ -195,7 +202,8 @@ $(function () {
 
   // 客名漢字クリック
   $(document).on("click", "#kyakuKjView", function () {
-    if (OC9L00229.nameChangeFlg === '1') {
+    if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
+      OC9L00229.editNow = '1';
       $('#kyakuKjView').css('display', 'none');
       $('#kyakuKjEdit').css('display', '');
       $('#kyakuKjEdit').focus();
@@ -205,7 +213,8 @@ $(function () {
 
   // 客名カナクリック
   $(document).on("click", "#kyakuKnView", function () {
-    if (OC9L00229.nameChangeFlg === '1') {
+    if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
+      OC9L00229.editNow = '1';
       $('#kyakuKnView').css('display', 'none');
       $('#kyakuKnEdit').css('display', '');
       $('#kyakuKnEdit').focus();
@@ -222,16 +231,22 @@ $(function () {
         $('#kyakuKjView').text($('#kyakuKjEdit').val());
         $('.reservation-information-shimei').children('span').css('display', '');
       } else {
-        $('#kyakuKjView').text('新規お客様');
+        if ($('#kyakuKnEdit').val() !== '') {
+          $('#kyakuKjView').text($('#kyakuKjEdit').val());
+        } else {
+          $('#kyakuKjView').text(OC9L00229.defaultName);
+        }
         $('.reservation-information-shimei').children('span').css('display', 'none');
       }
       OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKjEdit').css('display', 'none');
       $('#kyakuKjView').css('display', '');
+      OC9L00229.editNow = '0';
     })
     .fail(function (msg) {
       // エラーが発生
       alert(msg);
+      $('#kyakuKjEdit').focus();
     });
   });
 
@@ -241,23 +256,23 @@ $(function () {
     .done(function () {
       // 全データの保存が完了
       $('#kyakuKnView').text($('#kyakuKnEdit').val());
+      if ($('#kyakuKjEdit').val() === '') {
+        if ($('#kyakuKnEdit').val() !== '') {
+          $('#kyakuKjView').text('');
+        } else {
+          $('#kyakuKjView').text(OC9L00229.defaultName);
+        }
+        $('.reservation-information-shimei').children('span').css('display', 'none');
+      }
       OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
       $('#kyakuKnEdit').css('display', 'none');
       $('#kyakuKnView').css('display', '');
+      OC9L00229.editNow = '0';
     })
     .fail(function (msg) {
       // エラーが発生
       alert(msg);
+      $('#kyakuKnEdit').focus();
     });
   });
-
-  //文字数によって文字サイズを変更する
-  if ($('#kyakuKjView').length === 0) {
-
-      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleMeigi', '#kyakuKnViewDoubleMeigi');
-      OC9L00229.changeSizeDouble('#kyakuKjViewDoubleSiyo', '#kyakuKnViewDoubleSiyo');
-  } else {
-
-      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
-  }
 });

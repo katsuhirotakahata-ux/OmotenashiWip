@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             StringBuilder sb = new StringBuilder();
             sb.Append(dto.KnOkyakuseMeigi).Append(" ").Append(dto.KnOkyakumeMeigi);
-            model.KnOkyakuMeigi = sb.ToString();
+            model.KnOkyakuMeigi = sb.ToString().Trim();
 
             sb.Clear();
             sb.Append(dto.KnOkyakuseSiyo).Append(" ").Append(dto.KnOkyakumeSiyo);
@@ -245,6 +245,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 model.NameChangeFlg = "0";
             }
+
+            // 名前なし時表示名称
+            if (dto.CdYoyaku != 0)
+            {
+                model.KjOkyakuDefault = "予約お客様";
+            }
+            else
+            {
+                model.KjOkyakuDefault = "新規お客様";
+            }
         }
 
         /// <summary>
@@ -280,7 +290,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (rttCd != 0)
             {
                 string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
-                if (string.IsNullOrEmpty(kjOkyakum))
+                if (string.IsNullOrEmpty(kjOkyakum) && string.IsNullOrEmpty(knOkyakuse) && string.IsNullOrEmpty(knOkyakume))
                 {
                     // 入力内容が空であれば、新規フラグを新規で更新
                     newFlg = L2Constant.TVWL225TConst.FG_NEW.New;
