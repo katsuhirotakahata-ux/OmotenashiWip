@@ -380,8 +380,10 @@ var L30333Const
          * 同伴者リスト取得
          * @param {number} id - 来店通知ID
          * @param {number} no - チップNo
+         * @param {number} ar - 店内エリアコード
+         * @param {number} tb - テーブルNo
          */
-        getCompanionView: function (id, no) {
+        getCompanionView: function (id, no, ar, tb) {
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
                 {
                     rttId: id,
@@ -412,6 +414,9 @@ var L30333Const
                                     L30337Model.draggingData.id = id
                                     L30337Model.draggingData.chipNo = no
                                     L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
+                                    var dd = $(event.target)
+                                    L30337Model.draggingData.areaCode = ar
+                                    L30337Model.draggingData.tableNo = tb
                                     gPushQueue.StopMonitor()
                                 },
                                 stop: function (event, ui) {
@@ -1907,7 +1912,7 @@ $(function () {
     // 同伴者リスト表示イベントハンドラ設定
     L30337.CompanionView = function (attr) {
         var d = new $.Deferred()
-        var p = L30333.getCompanionView(attr.id, attr.chipNo)
+        var p = L30333.getCompanionView(attr.id, attr.chipNo, attr.areaCode, attr.tableNo)
         p.done(function () { d.resolve() })
         p.fail(function () { d.reject() })
         return d
@@ -2002,7 +2007,9 @@ $(function () {
             else {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
-                L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+                if (areaCd != L30337Model.draggingData.areaCode || tableNo != L30337Model.draggingData.tableNo) {
+                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+                }
             }
 
             event.stopPropagation()
@@ -2032,7 +2039,9 @@ $(function () {
             else {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
-                L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
+                if (areaCd != L30337Model.draggingData.areaCode) {
+                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
+                }
             }
 
             event.stopPropagation()
