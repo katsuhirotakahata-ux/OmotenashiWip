@@ -43,8 +43,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string DT_UKETSIKE = "DT_UKETSIKE";
         /// <summary>カラム名：検知時間</summary>
         public const string DT_KENTI = "DT_KENTI";
-        /// <summary>カラム名：外出戻り時間</summary>
-        public const string DT_COMEBACK = "DT_COMEBACK";
+        /// <summary>カラム名：外出戻り日時</summary>
+        public const string DT_GMODORI = "DT_GMODORI";
         /// <summary>カラム名：外出フラグ</summary>
         public const string FL_RETURN = "FL_RETURN";
         /// <summary>カラム名：戻り予定月日</summary>
@@ -129,8 +129,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public DateTime DtUketsike { get; set; }
         [Column(DT_KENTI)]
         public DateTime DtKenti { get; set; }
-        [Column(DT_COMEBACK)]
-        public DateTime? DtComeback { get; set; }
+        [Column(DT_GMODORI)]
+        public DateTime? DtGmodori { get; set; }
         [Column(NO_NOSEIRI)]
         public string NoNoseiri { get; set; }
         /// <summary>

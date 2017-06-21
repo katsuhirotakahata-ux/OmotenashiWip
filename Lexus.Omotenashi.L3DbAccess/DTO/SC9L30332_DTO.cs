@@ -185,10 +185,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public DateTime dtKenti { get; set; }
 
         /// <summary>
-        /// 外出戻り時間
+        /// 外出戻り日時
         /// </summary>
-        [Column("DT_COMEBACK")]
-        public DateTime? dtComeBack { get; set; }
+        [Column("DT_GMODORI")]
+        public DateTime? dtGmodori { get; set; }
 
         /// <summary>
         /// 外出フラグ

@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的コード           ");
             sql.AppendLine("     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間                 ");
             sql.AppendLine("     , L240V.DT_KENTI  AS DT_KENTI                          -- 検知日時                 ");
-            sql.AppendLine("     , NULL  AS DT_COMEBACK                                 -- 外出戻り時間                 ");
+            sql.AppendLine("     , L240V.DT_GMODORI                                     -- 外出戻り日時             ");
             sql.AppendLine("     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN       -- 外出フラグ          ");
             sql.AppendLine("     , L240V.DD_UMODORI AS DD_UMODORI  -- 戻り日           ");
             sql.AppendLine("     , L240V.TM_UMODORI AS TM_UMODORI  -- 戻り時間         ");

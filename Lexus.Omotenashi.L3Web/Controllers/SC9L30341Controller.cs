@@ -203,6 +203,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 外出戻り客時のエリア移動処理
                 ret = Context.SC9L30341.ReturnVisitor(CommonParam, va);
+                //TODO:ここら辺に外出戻り日時更新APIを呼び出す
 
                 if (ret == ReturnCode.SUCCESS)
                 {
