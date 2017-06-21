@@ -49,15 +49,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         MC9L30501RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys);
 
         /// <summary>
-        /// SMB最新更新日時取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate);
-
-        /// <summary>
-        /// SMB最新更新日時取得
+        /// SMB最新更新日時更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>

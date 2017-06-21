@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 更新日時
         /// </summary>
         [Column("DT_KOSIN")]
-        public string DtKosin { get; set; }
+        public DateTime DtKosin { get; set; }
 
         /// <summary>
         /// 中断日時
