@@ -340,6 +340,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車業務開始時刻
             /// </summary>
             public const string WASH_START_TIME = "0025";
+
+            /// <summary>
+            /// 外出戻り客移動先店内エリアコード
+            /// </summary>
+            public const string RETURN_VISITOR_AREA = "0026";
         }
 
 

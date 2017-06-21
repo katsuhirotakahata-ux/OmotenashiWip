@@ -494,12 +494,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string custmrMei { get; set; }
 
         /// <summary>
-        /// 使用者 - 性
+        /// 名義人 - 性
         /// </summary>
         public string userSei { get; set; }
 
         /// <summary>
-        /// 使用者 - 名 
+        /// 名義人 - 名 
         /// </summary>
         public string userMei { get; set; }
 

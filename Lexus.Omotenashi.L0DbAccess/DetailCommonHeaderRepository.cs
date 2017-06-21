@@ -46,6 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  0 CD_RTT,");                  // 来店通知ID
+            sb.AppendLine("  0 CD_YOYAKU,");               // 予約ID　※名前未入力時の予約有無確認用
             sb.AppendLine("  '' CD_SKSIKINO,");            // データ作成アプリID
             sb.AppendLine("  LOCALTIMESTAMP DT_KENTI,");   // 今回来店日時　※前回来店日時取得用
             sb.AppendLine("  T11.CD_KAISYA,");             // 会社コード
@@ -58,9 +59,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");             // 車名
             sb.AppendLine("  T11.MJ_COLOR,");              // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");             // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) AS KJ_OKYAKUM_SIYO,");        // お客さま名漢字（使用者）
+            sb.AppendLine("  T10.KN_OKYAKUSE AS KN_OKYAKUSE_MEIGI,");      // お客様カナ姓（名義人）
+            sb.AppendLine("  T10.KN_OKYAKUME AS KN_OKYAKUME_MEIGI,");      // お客様カナ名（名義人）
+            sb.AppendLine("  T10.KJ_OKYAKUM AS KJ_OKYAKUM_MEIGI,");         // お客さま名漢字（名義人）
             sb.AppendLine("  T10.KJ_KYAYOBI1,");           // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");           // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");         // 担当SC
@@ -122,6 +126,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  V240.CD_RTT,");            // 来店通知ID
+            sb.AppendLine("  V240.CD_YOYAKU,");         // 予約ID　※名前未入力時の予約有無確認用
             sb.AppendLine("  V240.CD_KAISYA,");         // 会社コード
             sb.AppendLine("  V240.CD_TENPO,");          // 店舗コード
             sb.AppendLine("  V240.DT_KENTI,");          // 今回来店日時　※前回来店日時取得用
@@ -135,9 +140,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  V240.NO_DNOSEIRI MJ_DAISYAME,"); // 代車名(代車整理番号)
             sb.AppendLine("  V240.CD_SKSIKINO,");       // データ作成アプリID
             sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) AS KJ_OKYAKUM_SIYO,");        // お客さま名漢字（使用者）
+            sb.AppendLine("  T10.KN_OKYAKUSE AS KN_OKYAKUSE_MEIGI,");      // お客様カナ姓（名義人）
+            sb.AppendLine("  T10.KN_OKYAKUME AS KN_OKYAKUME_MEIGI,");      // お客様カナ名（名義人）
+            sb.AppendLine("  T10.KJ_OKYAKUM AS KJ_OKYAKUM_MEIGI,");         // お客さま名漢字（名義人）
             sb.AppendLine("  T10.KJ_KYAYOBI1,");        // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");        // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");      // 担当SC
@@ -195,6 +203,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 別名は来店通知の項目名に合わせている
             sb.AppendLine("SELECT");
             sb.AppendLine("  0 CD_RTT,");                      // 来店通知ID
+            sb.AppendLine("  :CD_YOYAKU CD_YOYAKU,");          // 予約ID　※名前未入力時の予約有無確認用
             sb.AppendLine("  '' CD_SKSIKINO,");                // データ作成アプリID
             sb.AppendLine("  T101.CD_KAISYA,");                // 会社コード
             sb.AppendLine("  T101.CD_TENPO,");                 // 店舗コード
@@ -212,9 +221,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");                 // 車名
             sb.AppendLine("  T11.MJ_COLOR,");                  // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");                 // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
+            sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KJ_OKYAKUM) AS KJ_OKYAKUM_SIYO,");        // お客さま名漢字（使用者）
+            sb.AppendLine("  T10.KN_OKYAKUSE AS KN_OKYAKUSE_MEIGI,");      // お客様カナ姓（名義人）
+            sb.AppendLine("  T10.KN_OKYAKUME AS KN_OKYAKUME_MEIGI,");      // お客様カナ名（名義人）
+            sb.AppendLine("  T10.KJ_OKYAKUM AS KJ_OKYAKUM_MEIGI,");         // お客さま名漢字（名義人）
             sb.AppendLine("  T10.KJ_KYAYOBI1,");               // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");               // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");             // 担当SC
@@ -337,8 +349,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
-        public int UpdateKjOkyakum(decimal cstmrCd, string kjOkyakum)
+        public int UpdateKjOkyakum(decimal cstmrCd, string kjOkyakum, string knOkyakuse, string knOkyakume)
         {
             int ret = 0;
             try
@@ -348,7 +362,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL010T T1 ");
-                    sql.AppendLine("    SET KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -357,6 +373,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", knOkyakume ?? string.Empty);
                     command.Add(":KJ_OKYAKUM", kjOkyakum ?? string.Empty);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
@@ -380,7 +398,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kjOkyakum">お客さま名漢字</param>
         /// <param name="newFlg">新規フラグ</param>
         /// <returns>更新件数</returns>
-        public int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string newFlg)
+        public int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string knOkyakuse, string knOkyakume, string newFlg)
         {
             int ret = 0;
             try
@@ -390,7 +408,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL225T T1 ");
-                    sql.AppendLine("    SET KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("      , KN_SIYOSEI = :KN_SIYOSEI ");
+                    sql.AppendLine("      , KN_SIYOMEI = :KN_SIYOMEI ");
                     sql.AppendLine("      , KJ_SIYOM = :KJ_SIYOM ");
                     sql.AppendLine("      , FG_NEW = :FG_NEW ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
@@ -401,7 +423,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", knOkyakume ?? string.Empty);
                     command.Add(":KJ_OKYAKUM", kjOkyakum ?? string.Empty);
+                    command.Add(":KN_SIYOSEI", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_SIYOMEI", knOkyakume ?? string.Empty);
                     command.Add(":KJ_SIYOM", kjOkyakum ?? string.Empty);
                     command.Add(":FG_NEW", newFlg);
                     command.Add(":CD_KSNSYA", this.UserId);
@@ -418,6 +444,54 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店予定リストのお客さま名漢字、使用者名漢字を更新します
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
+        /// <returns>更新件数</returns>
+        public int UpdateKjSiyomToReservation(decimal cdCstmr, string kjOkyakum, string knOkyakuse, string knOkyakume)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL101T T1 ");
+                    sql.AppendLine("    SET T1.KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , T1.KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , T1.KJ_OKYAKUM1 = :KJ_OKYAKUM1 ");
+                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", knOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", knOkyakume ?? string.Empty);
+                    command.Add(":KJ_OKYAKUM1", kjOkyakum ?? string.Empty);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", cdCstmr);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL101T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }

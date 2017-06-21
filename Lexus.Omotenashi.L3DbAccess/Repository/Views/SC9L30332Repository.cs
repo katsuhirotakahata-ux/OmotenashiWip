@@ -340,10 +340,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             }
 
             sql.AppendLine("  ORDER BY L301M.CD_TFLOOR     ");
-            sql.AppendLine("       , WORK_STATUS DESC");
-            sql.AppendLine("       , DD_HKYOTEI");
-            sql.AppendLine("       , TM_HKYOTEI");
-            sql.AppendLine("       , L240V.DT_UKETSIKE");
+            sql.AppendLine("       , DT_KENTI");
             sql.AppendLine("       , L310T.NO_RCHIP");
             sql.AppendLine("");
             //sql.AppendLine("ORDER BY L301M.CD_TFLOOR");

@@ -163,6 +163,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
+            // お好み取得
+            model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

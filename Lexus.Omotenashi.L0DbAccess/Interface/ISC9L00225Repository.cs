@@ -34,8 +34,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="CdDealer">ディーラーコード</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
         /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr);
+        DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string CdDealer = "", string allStoreFlg = "1");
        
         /// <summary>
         /// 顧客車両情報を取得
@@ -47,7 +56,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr);
+        DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
 
         /// <summary>
         /// 基幹、おもてなしSysの顧客・車両を検索する
@@ -64,7 +73,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="KjOkyakum">漢字氏名</param>
         /// <param name="NoTel">電話番号</param>
         /// <returns>顧客・車両情報</returns>
-        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc);
+        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1");
        
         /// <summary>
         /// 顧客車両情報を取得
@@ -103,5 +112,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>スタッフ情報</returns>
         DataTable GetSCSyainList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 陸支名称リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns>スタッフ情報</returns>
+        DataTable GetRikusiList(string kaisyaCd);
+
         }
 }

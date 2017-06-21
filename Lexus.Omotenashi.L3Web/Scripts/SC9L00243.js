@@ -325,6 +325,8 @@ SC9L00243.callSC9L00228 = function () {
                 SC9L00243.reloadReservation(SC9L00243.rttId);
                 // ご用命、申送り、留意事項リロード
                 SC9L00243.reloadRightInfo();
+                // お好み情報リロード
+                SC9L00243.reloadOkonomi(SC9L00243.cstmrCd);
             },
             function () {
                 $('#overlay').hide();
@@ -638,6 +640,28 @@ SC9L00243.reloadHeader = function (cdRtt) {
         success: function (data) {
             $("#reservation-information").html(data);
             // $("#LinkedListLoading").hide();
+        }
+    });
+}
+
+/**
+ * お好み情報リロード
+ */
+SC9L00243.reloadOkonomi = function (cstmrCd) {
+
+    var postParam = {
+        cstmrCd: cstmrCd
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: SC9L00243.controllerPath + '/ReloadOkonomi',
+        data: postParam,
+        success: function (data) {
+            // お好み表示
+            $('#okonomiView').text(data.Okonomi);
+            $('#okonomiEdit').val(data.Okonomi);
         }
     });
 }
