@@ -434,6 +434,11 @@ SC9L00248.commit = function () {
   var action = function () {
 
     SC9L00248.showLoading();
+    if ($('.edit-text').val()) {
+        SC9L00248.createTransferOf();
+        SC9L00248.setUpCheckbox();
+        $('.edit-text').focus();
+    }
     SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
     SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
 

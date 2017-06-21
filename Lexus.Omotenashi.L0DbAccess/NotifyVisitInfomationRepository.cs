@@ -343,9 +343,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
-
-
-
         /// <summary>
         /// 来店通知テーブルの車両情報に関連する部分
         /// </summary>
@@ -677,10 +674,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("UPDATE TVWL225T");
                     sql.AppendLine("SET");
-                    sql.AppendLine("    DD_UMODORI = NVL(:DD_UMODORI,DD_UMODORI)");
-                    sql.AppendLine("  , TM_UMODORI = NVL(:TM_UMODORI,TM_UMODORI)");
-                    sql.AppendLine("  , DD_SGYOED = NVL(:DD_SGYOED,DD_SGYOED)");
-                    sql.AppendLine("  , TM_SGYOED = NVL(:TM_SGYOED,TM_SGYOED)");
+                    sql.AppendLine("    DD_UMODORI = :DD_UMODORI");
+                    sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
+                    sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
+                    sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -1130,6 +1127,55 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         }
 
+        /// <summary>
+        /// 外出戻り日時を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DtGmodori">外出戻り日時</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateGaisyutuModoriDt(decimal NotifyVisitID, DateTime? DtGmodori)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("    DT_GMODORI = :DT_GMODORI");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", NotifyVisitID);
+                    if (DtGmodori == null)
+                    {
+                        command.Add(":DT_GMODORI", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DT_GMODORI", DtGmodori);
+                    }
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
         #endregion
     }
 }
