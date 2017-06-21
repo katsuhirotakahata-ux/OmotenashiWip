@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
         /// <sammary>
-        /// TVWL109Vから車名情報を取得する。
+        /// TVWL245Cから車名情報を取得する。
         /// <param name="kaisyaCd">会社コード</param>
         /// </sammary>
         public DataTable GetSyamei(string kaisyaCd)
@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
             sb.AppendLine(" KJ_SYAMEKNJ, KN_MEISYOU, KN_HINMEI, MIN(SU_HYOJIJUN)");
-            sb.AppendLine(" FROM TVWL109V");
+            sb.AppendLine(" FROM TVWL245C");
             sb.AppendLine(" WHERE");
             sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" GROUP BY");

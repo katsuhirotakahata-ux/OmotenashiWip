@@ -122,8 +122,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.DT_SYUKOYT");                                                 //ストール予約DB.出庫予定日時
             sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'YYYYMMDD') DD_YOTEI");  //ストール予約DB.来店予定日
             sb.AppendLine(",TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'HH24MI') TM_YOTEI");    //ストール予約DB.来店予定時間
-            sb.AppendLine(",TO_CHAR(SR.DT_SIYOST,'YYYYMMDD') DD_SIYOST");                   //ストール予約明細ＤＢ.使用開始日
-            sb.AppendLine(",TO_CHAR(SR.DT_SIYOST,'HH24MI')   TM_SIYOST");                   //ストール予約明細ＤＢ.使用開始日時間
+            sb.AppendLine(",TO_CHAR(S4.DT_SIYOST,'YYYYMMDD') DD_SIYOST");                   //ストール予約明細ＤＢ.使用開始日
+            sb.AppendLine(",TO_CHAR(S4.DT_SIYOST,'HH24MI')   TM_SIYOST");                   //ストール予約明細ＤＢ.使用開始日時間
             sb.AppendLine(",SR.CD_JISEKIST ");                                              //ストール予約明細ＤＢ.実績ステータス
             sb.AppendLine(",R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
             sb.AppendLine(",S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
@@ -193,11 +193,16 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("             G005.CD_KAISYA ");
             sb.AppendLine("         ,    G005.CD_TENPO ");
             sb.AppendLine("         ,    G005.NO_YOYAKUID ");
+            sb.AppendLine("         ,    MIN(G005.DT_SIYOST) DT_SIYOST ");
             sb.AppendLine("         ,    MAX(G005.DT_SIYOED) DT_SIYOED ");
             sb.AppendLine("         FROM ");
             sb.AppendLine("             TBSA005G@ai21j G005 ");
             sb.AppendLine("         WHERE ");
             sb.AppendLine("             G005.MJ_SAKUJYO = '0' ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G005.KB_KOUTEI <> '2' ");
+            sb.AppendLine("         AND ");
+            sb.AppendLine("             G005.KB_KOUTEI <> '3' ");
             sb.AppendLine("         GROUP BY ");
             sb.AppendLine("             G005.CD_KAISYA ");
             sb.AppendLine("         ,    G005.CD_TENPO ");
