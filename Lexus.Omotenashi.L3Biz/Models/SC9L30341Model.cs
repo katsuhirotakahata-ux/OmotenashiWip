@@ -267,6 +267,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoNoseiri    = visitor.NoNoseiri;
                     data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki  = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
+                    data.CdTAreaShoki = visitor.CdTAreaShoki;
+                    data.CdTFloor     = visitor.CdTFloor;
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
 

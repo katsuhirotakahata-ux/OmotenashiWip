@@ -172,7 +172,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         [HttpPost]
         public ActionResult SetMoveVisitor(string rttid, string chipNo,
-                                           string orgTFloor, string orgTArea)
+                                           string orgTFloor, string orgTArea, string tAreaShokiCd)
         {
             Log.Trace(CommonParam.TraceStart("SetVisitorMove"));
 
@@ -192,7 +192,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 外出戻り客時のエリア移動処理
-                outTenpoData = Context.SC9L30341.GetReturnTAreaCd(CommonParam);
+                outTenpoData = Context.SC9L30341.GetReturnTAreaCd(CommonParam, tAreaShokiCd);
 
                 var va = new VisitorAreaInfo()
                 {

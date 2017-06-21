@@ -276,7 +276,17 @@ var app = {
              * 顧客ID
              * @type {number}
              */
-            cstmerCd: ''
+            cstmerCd: '',
+            /**
+             * 移動先エリアコード
+             * @type {number}
+             */
+            tAreaShokiCd: '',
+            /**
+             * 移動先フロアコード
+             * @type {number}
+             */
+            tFloorShokiCd: '',
         },
 
         /**
@@ -448,7 +458,7 @@ var app = {
         },
 
         /**
-         * 外出リスト結果取得
+         * 外出リスト並び替え結果取得
          * 
          */
         getVisitorData: function () {
@@ -459,7 +469,7 @@ var app = {
         },
 
         /**
-         * 外出リスト結果取得(検索状態)
+         * 外出リスト並び替え結果取得(検索状態)
          * 
          * @param {object} sInfo   - 検索情報
          */
@@ -473,7 +483,7 @@ var app = {
         },
 
         /**
-         * 外出リスト結果取得(お客様検索ダイアログからの遷移状態)
+         * 外出リスト並び替え結果取得(お客様検索ダイアログからの遷移状態)
          * 
          * @param {object} sInfo   - 検索情報
          */
@@ -712,6 +722,8 @@ var app = {
             visitor.cdRtt = $(self).attr("rttid");
             visitor.chipNo = $(self).attr("chipNo");
             visitor.cstmerCd = $(self).attr("cstmerCd");
+            visitor.tAreaShokiCd = $(self).attr("tAreaShokiCd");
+            visitor.tFloorShokiCd = $(self).attr("tfloorCd");
 
             L30341Model.SelectVisitors.push(visitor);
         },
@@ -856,14 +868,15 @@ var app = {
         /**
          * 店内エリア移動
          */
-        SetMoveVisitor: function (id, no, orgFloor, orgTArea) {
+        SetMoveVisitor: function (id, no, orgFloor, orgTArea, tAreaShokiCd) {
 
             return L3Common.post(L30341Model.Setting.Action.SetMoveVisitor,
                 {
                     rttid: id,
                     chipNo: no,
                     orgTFloor: orgFloor,
-                    orgTArea: orgTArea
+                    orgTArea: orgTArea,
+                    tAreaShokiCd: tAreaShokiCd,
                 })
         },
 
@@ -1137,7 +1150,10 @@ var app = {
             var selectVisitor = L30341Model.SelectVisitors[0];
 
             var d = L30341Biz.SetMoveVisitor(selectVisitor.cdRtt,
-                                             selectVisitor.chipNo)
+                                             selectVisitor.chipNo,
+                                             L30341Model.Setting.CdOutTenpoFloor,
+                                             L30341Model.Setting.CdOutTenpoArea,
+                                             selectVisitor.tAreaShokiCd)
             d.done(function (ret) {
                 if (ret != "0") {
                     // エラー処理
@@ -1220,7 +1236,15 @@ var app = {
                     /**
                      * 顧客ID
                      */
-                    CdCstmr: currentData.cstmerCd
+                    CdCstmr: currentData.cstmerCd,
+                    /**
+                     * 移動先エリアコード
+                     */
+                    CdTAreaShoki: currentData.tAreaShokiCd,
+                    /**
+                     * 移動先フロアコード
+                     */
+                    CdTFloor: currentData.tFloorShokiCd
                 }
 
                 setData.push(dt);

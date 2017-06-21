@@ -150,6 +150,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string CdWipeStts { get; set; }
 
         /// <summary>
+        /// 戻り時店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA_SHOKI")]
+        public string CdTAreaShoki { get; set; }
+
+        /// <summary>
+        /// 戻り時フロアコード
+        /// </summary>
+        [Column("CD_TFLOOR")]
+        public string CdTFloor { get; set; }
+
+        /// <summary>
         /// 鍵区分(00: なし、　01: 預かり)
         /// </summary>
         [Column("KB_VEKEY")]

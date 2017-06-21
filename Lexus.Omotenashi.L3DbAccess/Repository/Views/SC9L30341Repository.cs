@@ -151,6 +151,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            , L313T.CD_MAINTSTAT AS CD_MAINTSTAT                   -- 整備ステータス
                            , L313T.CD_WASHSTAT AS CD_WASHSTAT                     -- 洗車ステータス
                            , L313T.CD_WIPESTAT AS CD_WIPESTAT                     -- 拭上ステータス
+                           , L240V.CD_TAREA_SHOKI AS CD_TAREA_SHOKI               -- 戻り時店内エリアコード
                            , L306T.CD_PAREA    AS CD_PAREA                        -- 駐車エリアコード
                            , L319M.MJ_PANAMEP    AS MJ_PANAMEP                    -- 駐車場名称(PC表示名称)
                            , L306T.KB_VEKEY    KB_VEKEY                           -- 鍵ステータス
@@ -270,7 +271,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd)
+        public SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd, string returnTAreaCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 入口エリアコード(AC9L30312)                               ");
@@ -279,14 +280,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sb.AppendLine("  FROM TVWL301M L301M                                         ");
             sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
             sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
-            sb.AppendLine("   AND L301M.KB_TAREA = :RECEPTION_COUNTER                    ");
+            sb.AppendLine("   AND (L301M.KB_TAREA = :NYUTEN                              ");
+            sb.AppendLine("     OR L301M.KB_TAREA = :RAITEN)                             ");
+            sb.AppendLine("   AND L301M.CD_TFLOOR = (SELECT L301M.CD_TFLOOR              ");
+            sb.AppendLine("                            FROM TVWL301M L301M               ");
+            sb.AppendLine("                           WHERE L301M.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("                             AND L301M.CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("                             AND L301M.CD_TAREA  = :CD_TAREA) ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                cmd.Add(":RECEPTION_COUNTER", L3Constant.DB.KB_TAREA.RECEPTION_COUNTER);
+                cmd.Add(":NYUTEN", L3Constant.DB.KB_TAREA.RAITEN);
+                cmd.Add(":RAITEN", L3Constant.DB.KB_TAREA.ENTRANCE);
+                cmd.Add(":CD_TAREA", returnTAreaCd);
 
                 using (DataTable dt = new DataTable())
                 {
