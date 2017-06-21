@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             try
             {
                 Model.CdKaisya = cdKaisya;
-                Model.CdTenpo = cdTenpo;
+                Model.CdTenpo = cdTenpo.PadRight(3, ' ');
                 Model.BackURL = backUrl;
                 return View(Model);
             }
@@ -94,7 +94,8 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             if (Request.IsAjaxRequest())
             {
                 Model.CdKaisya = cdKaisya;
-                Model.CdTenpo = cdTenpo;
+                Model.CdTenpo = cdTenpo.PadRight(3, ' ');
+
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
                 List<WashWorkerNumInfo> num = l0.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
                 List<WashTimeMasterInfo> time = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
@@ -142,7 +143,8 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             try
             {
                 Model.CdKaisya = cdKaisya;
-                Model.CdTenpo = cdTenpo;
+                Model.CdTenpo = cdTenpo.PadRight(3, ' ');
+
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
                 Context.Start();
                 List<WashTimeMasterInfo> before = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
