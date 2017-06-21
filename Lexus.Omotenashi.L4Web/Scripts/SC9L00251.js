@@ -573,7 +573,7 @@ $(function () {
         //    L00251.setButtonEventHandler()
         //    L00251.setTimeEventHandler()
         //})
-        window.location = L00251.backUrl;
+        window.location = decodeURIComponent(L00251.backUrl);
         return false;
     })
 

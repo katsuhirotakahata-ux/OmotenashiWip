@@ -57,6 +57,9 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <summary>
         /// 初期表示
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="backUrl">キャンセル時の戻り先URL(encodeURIComponent済み)</param>
         /// <returns></returns>
         public ActionResult Index(string cdKaisya, string cdTenpo, string backUrl)
         {
@@ -152,6 +155,9 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 {
                     l0.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
                     Context.Success();
+
+                    l0.GeneralPurposeNotification.Notify(Model.CdKaisya, Model.CdTenpo, "2330");
+                    l0.GeneralPurposeNotification.Notify(Model.CdKaisya, Model.CdTenpo, "4350");
                 }
                 else
                 {
