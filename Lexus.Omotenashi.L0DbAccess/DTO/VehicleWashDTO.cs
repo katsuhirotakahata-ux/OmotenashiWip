@@ -450,21 +450,21 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KnOkyakume { get; set; }
 
         /// <summary>
-        /// 使用者姓(カナ)
+        /// 名義人姓(カナ)
         /// </summary>
-        [Column("KN_SIYOSEI")]
+        [Column("KN_OKYAKUSE")]
         public string KnSiyosei { get; set; }
 
         /// <summary>
-        /// 使用者名(カナ)
+        /// 名義人名(カナ)
         /// </summary>
-        [Column("KN_SIYOMEI")]
+        [Column("KN_OKYAKUME")]
         public string KnSiyomei { get; set; }
 
         /// <summary>
-        /// 使用者名
+        /// 名義人名(漢字)
         /// </summary>
-        [Column("KJ_SIYOM")]
+        [Column("KJ_OKYAKUM")]
         public string knSiyosya { get; set; }
 
         /// <summary>
