@@ -375,6 +375,37 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// お好み再描画処理
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns></returns>
+        public ActionResult ReloadOkonomi(decimal cstmrCd)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+
+                // お好み取得
+                string Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return Json(new { Okonomi = Okonomi });
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
         /// データを読み込みます。
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>

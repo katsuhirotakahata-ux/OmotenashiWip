@@ -95,6 +95,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjOkyakum { get; set; }
 
         /// <summary>
+        /// 使用者名
+        /// </summary>
+        [Column("MJ_SIYOSYA")]
+        public string KjSiyosya { get; set; }
+
+        /// <summary>
         /// 電話番号
         /// </summary>
         [Column("NO_TEL")]

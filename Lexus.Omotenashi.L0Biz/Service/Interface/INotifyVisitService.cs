@@ -17,8 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// 来店通知関連処理用のインターフェース
         /// </summary>
         /// <param name="info">来店通知情報データクラス</param>
+        /// <param name="isSendMail">メール送信フラグ</param>
         /// <returns>終了コード</returns>
-        string Notify(NotifyVisitInfo info);
+        string Notify(NotifyVisitInfo info, bool isSendMail = false);
 
         // TODO
         // これ以降の処理はL2のナンバー受信と共通化したほうがいい
