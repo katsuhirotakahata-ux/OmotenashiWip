@@ -111,6 +111,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime InTime { get; set; }
 
         /// <summary>
+        /// 検知日時
+        /// </summary>
+        public DateTime KentiTime { get; set; }
+
+        /// <summary>
         /// 戻り時間
         /// </summary>
         public DateTime? RetTime { get; set; }
