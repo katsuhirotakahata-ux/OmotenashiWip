@@ -569,12 +569,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 来店通知テーブルの外出戻り日時を更新する処理
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
-        /// <param name="DdGmodori">外出戻り年月日(yyyyMMdd)</param>
-        /// <param name="TmGmodori">外出戻り時間(HHmm)</param>
+        /// <param name="DtGmodori">外出戻り日時</param>
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
-        public string UpdateGaisyutuModoriDataTime(decimal NotifyVisitID, string DdGmodori, string TmGmodori)
+        public string UpdateGaisyutuModoriDataTime(decimal NotifyVisitID, DateTime? DtGmodori)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
@@ -585,28 +584,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
             }
 
-            // 外出戻り年月日
-            if (!string.IsNullOrWhiteSpace(DdGmodori))
-            {
-                DateTime dtmCheck;
-                if (DateTime.TryParseExact(DdGmodori, "yyyyMMdd", null, DateTimeStyles.None, out dtmCheck) == false)
-                {
-                    throw new ArgumentException("Invalid value of argument [DdGmodori]");
-                }
-            }
-
-            // 外出戻り時間
-            if (!string.IsNullOrWhiteSpace(TmGmodori))
-            {
-                DateTime dtmCheck;
-                if (DateTime.TryParseExact(TmGmodori, "HHmm", null, DateTimeStyles.None, out dtmCheck) == false)
-                {
-                    throw new ArgumentException("Invalid value of argument [TmGmodori]");
-                }
-            }
-
             // 来店通知を更新する
-            int result = this.DbContext.NotifyVisitInfomation.UpdateGaisyutuModoriDt(NotifyVisitID, DdGmodori, TmGmodori);
+            int result = this.DbContext.NotifyVisitInfomation.UpdateGaisyutuModoriDt(NotifyVisitID, DtGmodori);
 
             // 更新されていない場合
             if (result == 0)
