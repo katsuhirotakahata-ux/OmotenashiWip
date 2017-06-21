@@ -558,6 +558,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     this.DbContext.TVWL314M.Insert(dto);
                 }
             }
+            else 
+            {
+                foreach (TVWL314MDTO dto in washTime.Values)
+                {
+                    // 当日洗車枠を登録する
+                    dto.DdWashplan = DateTime.Now.ToWashPlan();
+                    this.DbContext.TVWL314M.Insert(dto);
+                }
+            }
 
             // 基本洗車枠を登録する
             foreach (TVWL314MDTO dto in washTime.Values)
