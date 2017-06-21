@@ -199,9 +199,9 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("             TBSA005G@ai21j G005 ");
             sb.AppendLine("         WHERE ");
             sb.AppendLine("             G005.MJ_SAKUJYO = '0' ");
-            sb.AppendLine(" AND ");
+            sb.AppendLine("         AND ");
             sb.AppendLine("             G005.KB_KOUTEI <> '2' ");
-            sb.AppendLine(" AND ");
+            sb.AppendLine("         AND ");
             sb.AppendLine("             G005.KB_KOUTEI <> '3' ");
             sb.AppendLine("         GROUP BY ");
             sb.AppendLine("             G005.CD_KAISYA ");
