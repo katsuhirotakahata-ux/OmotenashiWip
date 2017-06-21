@@ -157,6 +157,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 this.Context.Success();
 
+                // 通知送信
+                if (ret == 0)
+                    CommitSendNotify();
+
                 Log.Trace(cp.TraceStart("SC9L00253 Commit"));
                 return Json(OK);
             }
@@ -167,6 +171,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return Json(SERVER_ERR);
             }
         }
+
+        /// <summary>
+        /// 登録時の通知処理
+        /// </summary>
+        public void CommitSendNotify() 
+        {
+            try
+            {
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+
+                context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "2340", new Dictionary<string, string>() { });
+                context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "4380", new Dictionary<string, string>() { });
+
+                Log.Info(String.Format("Push Notify Send Complete (Id:2340,4380)"));
+            }
+            catch (Exception ex) 
+            {
+                Log.Error(ex.Message);
+            }
+        }
+
         #endregion
 
     }
