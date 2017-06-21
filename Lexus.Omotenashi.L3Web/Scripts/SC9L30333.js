@@ -395,12 +395,10 @@ var L30333Const
                         var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
 
                         // 存在チェック
-                        if (list.length == 0) {
-                            list = $('body').append(elm)
+                        if (list.length > 0) {
+                            list.remove()
                         }
-                        else {
-                            list.load(elm)
-                        }
+                        list = $('body').append(elm)
 
                         var images = list.find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {

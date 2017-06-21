@@ -252,7 +252,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L240V.CD_KAISYA = :kaisya
                         AND L240V.CD_TENPO  = :tenpo
-                        AND L301M.CD_TFLOOR = :floor";
+                        AND L301M.CD_TFLOOR = :floor
+                      ORDER BY DT_KENTI
+                      ";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);

@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -171,7 +172,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         [HttpPost]
         public ActionResult SetMoveVisitor(string rttid, string chipNo,
-                                           string orgTFloor, string orgTArea, string tAreaShokiCd)
+                                           string orgTFloor, string orgTArea)
         {
             Log.Trace(CommonParam.TraceStart("SetVisitorMove"));
 
@@ -191,7 +192,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 外出戻り客時のエリア移動処理
-                outTenpoData = Context.SC9L30341.GetReturnTAreaCd(CommonParam, tAreaShokiCd);
+                outTenpoData = Context.SC9L30341.GetReturnTAreaCd(CommonParam);
 
                 var va = new VisitorAreaInfo()
                 {
@@ -296,21 +297,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+                // トランザクション処理の開始
+                this.Context.Start();
+
                 var ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId,
                                                                                         returnDate,
                                                                                         returnTime,
                                                                                         null, null);
                 if (ret == ReturnCode.SUCCESS.ToString()) 
                 {
-                    //　戻時間更新通知
-                    var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyRetuenTimeUpdate(FUNC_ID, CommonParam, rttId);
+                    WashWaitInfo washInfo = new WashWaitInfo();
+                    washInfo.Result = (int)VehicleWashService.RetakeErr.OK;
+
+                    DateTime cnvOutTime;
+                    var isValidDate = DateTime.TryParse(String.Format("{0} {1}", Util.CnvDBDateToString(returnDate), Util.CnvDBTimeToString(returnTime)), out cnvOutTime);
+
+                    if (isValidDate && !string.IsNullOrEmpty(returnTime))
+                    {
+                        // 外出時洗車枠取り直し
+                        washInfo = l0context.VehicleWash.SetReservWashRetake(CommonParam, rttId, cnvOutTime);
+                    }
+
+                    if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
+                    {
+                        //　戻時間更新通知
+                        var l3context = new L3ServiceContext(FUNC_ID);
+                        l3context.L3PushNotify.SendNotifyRetuenTimeUpdate(FUNC_ID, CommonParam, rttId);
+                    }
                 }
+
+                // コミット
+                this.Context.Success();
 
                 return Json(ret);
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(_cp.TraceProgress(ex.ToString()));
                 return Json(-2);
             }
