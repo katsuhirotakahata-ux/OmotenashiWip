@@ -156,8 +156,8 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                     l0.VehicleWashMaster.SetWashTimeMaster(CommonParam, data);
                     Context.Success();
 
-                    l0.GeneralPurposeNotification.Notify(Model.CdKaisya, Model.CdTenpo, "2330");
-                    l0.GeneralPurposeNotification.Notify(Model.CdKaisya, Model.CdTenpo, "4350");
+                    l0.GeneralPurposeNotification.Notify(Model.CdKaisya, Model.CdTenpo, "2340");
+                    l0.GeneralPurposeNotification.Notify(Model.CdKaisya, Model.CdTenpo, "4380");
                 }
                 else
                 {
