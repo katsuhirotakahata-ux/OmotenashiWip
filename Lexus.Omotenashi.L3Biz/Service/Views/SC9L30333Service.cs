@@ -710,7 +710,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                                                    dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus); 
 
             // 入店時間
-            ret.VisitingTime = dto.DtGmodori == null ? dto.DtKenti : dto.DtGmodori;
+            ret.VisitingTime = dto.DtGmodori == null ? dto.dtKenti : dto.DtGmodori;
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
             ret.DdRetTime = dto.DdReturn;
