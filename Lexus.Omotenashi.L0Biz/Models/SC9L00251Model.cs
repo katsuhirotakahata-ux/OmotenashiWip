@@ -8,5 +8,17 @@ namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class SC9L00251Model : BaseModel
     {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+        /// <summary>
+        /// 戻り先URL
+        /// </summary>
+        public string BackURL { get; set; }
     }
 }

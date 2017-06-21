@@ -31,6 +31,9 @@ L00251 = {
         Load: '',
         GetTimeView: ''
     },
+    cdKaisya: '',
+    cdTenpo: '',
+    backUrl: '',
 
     // 作業人数設定されているもの
     peopleList: [],
@@ -492,7 +495,11 @@ L00251 = {
             $.ajax({
                 url: L00251.Action.Commit,
                 type: 'POST',
-                data: JSON.stringify(data),
+                data: JSON.stringify({
+                    cdKaisya: L00251.cdKaisya,
+                    cdTenpo: L00251.cdTenpo,
+                    data: data
+                }),
                 dataType: 'json',
                 contentType: 'application/json'
             })
@@ -517,7 +524,11 @@ L00251 = {
         var list = $('#L00251-scroll')
         var p = $.ajax({
             url: L00251.Action.Load,
-            type: 'GET',
+            type: 'POST',
+            data: {
+                cdKaisya: L00251.cdKaisya,
+                cdTenpo: L00251.cdTenpo
+            },
             async: true,
             success: function (data) {
                 var d = $.parseJSON(data)
@@ -562,7 +573,7 @@ $(function () {
         //    L00251.setButtonEventHandler()
         //    L00251.setTimeEventHandler()
         //})
-        window.history.back(-1);
+        window.location = L00251.backUrl;
         return false;
     })
 

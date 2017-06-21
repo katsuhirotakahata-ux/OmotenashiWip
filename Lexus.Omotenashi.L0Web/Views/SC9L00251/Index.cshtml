@@ -1,4 +1,5 @@
-﻿@{
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00251Model
+@{
     ViewBag.Title = "作業人数設定";
     Layout = null;
 }
@@ -18,6 +19,9 @@
     @Scripts.Render("~/bundles/SC9L00251")
 
     <script>
+        L00251.cdKaisya = '@Model.CdKaisya'
+        L00251.cdTenpo = '@Model.CdTenpo'
+        L00251.backUrl = '@Model.BackURL'
         L00251.Action.GetTimeView = '@Url.Action("GetTimeView")'
         L00251.Action.Load = '@Url.Action("Load")'
         L00251.Action.Commit = '@Url.Action("Commit")'

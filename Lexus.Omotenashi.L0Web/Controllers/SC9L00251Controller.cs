@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             get
             {
                 if (_cp == null)
-                    _cp = new CommonParameter("SC9L00251", UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                    _cp = new CommonParameter("SC9L00251", Model.CdKaisya, Model.CdTenpo);
                 return _cp;
             }
         }
@@ -58,10 +58,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 初期表示
         /// </summary>
         /// <returns></returns>
-        public ActionResult Index()
+        public ActionResult Index(string cdKaisya, string cdTenpo, string backUrl)
         {
             try
             {
+                Model.CdKaisya = cdKaisya;
+                Model.CdTenpo = cdTenpo;
+                Model.BackURL = backUrl;
                 return View(Model);
             }
             catch (Exception e)
@@ -86,10 +89,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult Load()
+        public ActionResult Load(string cdKaisya, string cdTenpo)
         {
             if (Request.IsAjaxRequest())
             {
+                Model.CdKaisya = cdKaisya;
+                Model.CdTenpo = cdTenpo;
+
                 List<WashWorkerNumInfo> num = Context.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
                 List<WashTimeMasterInfo> time = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
 
@@ -131,10 +137,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Commit(List<WashTimeMasterInfo> data)
+        public ActionResult Commit(string cdKaisya, string cdTenpo, List<WashTimeMasterInfo> data)
         {
             try
             {
+                Model.CdKaisya = cdKaisya;
+                Model.CdTenpo = cdTenpo;
                 Context.Start();
                 List<WashTimeMasterInfo> before = Context.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
                 if (before.Single(r => r.flWDefault == "1").dtkoshin == data.Single(r => r.flWDefault == "1").dtkoshin)
