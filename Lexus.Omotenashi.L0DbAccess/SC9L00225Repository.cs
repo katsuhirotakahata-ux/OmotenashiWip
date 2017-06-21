@@ -1273,15 +1273,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  AND MJ_SYASYUKT = '1'");
                 sb.AppendLine("GROUP BY");
-                sb.AppendLine("  MJ_SYASYUKT, KJ_RIKUSIM, KJ_SIYOHONK");
+                sb.AppendLine("  KJ_RIKUSIM");
                 sb.AppendLine("ORDER BY");
-                sb.AppendLine("  case RTRIM(KJ_SIYOHONK,' 　') ");
-                sb.AppendLine("    when '愛知県' then 1 ");
-                sb.AppendLine("    when '岐阜県' then 2 ");
-                sb.AppendLine("    when '三重県' then 3 ");
-                sb.AppendLine("    when '静岡県' then 4 ");
-                sb.AppendLine("    when '福井県' then 5 ");
-                sb.AppendLine("    else 99 end ");
+                sb.AppendLine("  CASE WHEN ");
+                sb.AppendLine("    MIN(MJ_NARABIJY) = '  ' THEN 1 ELSE 0 END ");
+                sb.AppendLine("  , MIN(MJ_NARABIJY) ");
                 sb.AppendLine("  , MIN(CD_RIKUSI)");
 
                 command.Add(":CD_KAISYA", kaisyaCd);
