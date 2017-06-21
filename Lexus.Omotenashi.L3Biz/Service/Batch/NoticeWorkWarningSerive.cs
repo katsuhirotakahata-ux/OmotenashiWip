@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void NoticeWorkTien(List<MC9L30340DTO> warningList)
         {
             // 作業遅延対象抽出
-            List<MC9L30340DTO> workTienList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&               // 作業完了日時が現在日付より過去
+            List<MC9L30340DTO> workTienList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去
                                                                                            warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
                                                                                            IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
                                                                                            IsWorkComped(warning) == false &&                                        // 作業完了していない
