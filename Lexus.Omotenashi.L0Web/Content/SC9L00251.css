@@ -176,7 +176,6 @@ img.L00251-del-btn {
     background-image: url("/image/SC9L00251/black_button.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    padding: 4px;
     cursor: pointer;
 }
 
@@ -208,7 +207,6 @@ img.L00251-del-btn {
     height: auto;
     background-size: 100% 100%;
     vertical-align: middle;
-    padding: 4px;
 }
 
 .L00251-number-input {
