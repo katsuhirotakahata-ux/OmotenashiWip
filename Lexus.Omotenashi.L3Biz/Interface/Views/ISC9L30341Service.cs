@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// 戻り先エリアのエリアコード、フロアコード取得
         /// </summary>
         /// <returns></returns>
-        OutTAreaCode GetReturnTAreaCd(CommonParameter cp);
+        OutTAreaCode GetReturnTFloorCd(CommonParameter cp, string tAreaCd);
 
         /// <summary>
         /// 外出エリアのエリアコード、フロアコード取得

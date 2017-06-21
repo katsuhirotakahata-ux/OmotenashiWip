@@ -191,8 +191,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 this.Context.Start();
 
-                // 外出戻り客時のエリア移動処理
-                outTenpoData = Context.SC9L30341.GetReturnTAreaCd(CommonParam);
+                //設定値マスタにある外出客戻り先を取得
+                CommonParam.GetSettingMaster(L3Constant.L03, l0context);
+                string tAreaCd = CommonParam.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.RETURN_VISITOR_AREA);
+
+                //外出客戻り先のフロアコードを取得
+                outTenpoData = Context.SC9L30341.GetReturnTFloorCd(CommonParam, tAreaCd);
 
                 var va = new VisitorAreaInfo()
                 {

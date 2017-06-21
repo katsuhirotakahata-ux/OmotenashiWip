@@ -154,7 +154,7 @@
                 {
                   <div class="cstName" style="width: 490px">
                     <div class="cstName-Mei Ellipsis" style="max-width: 456px">@meigiMei</div>
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
                     {
                       <span class="cstName-Keisyo">様</span>
                     }
@@ -164,11 +164,17 @@
                 {
                   <div class="cstName">
                     <div class="cstName-Mei Ellipsis">@meigiMei</div>
-                    <span class="cstName-Keisyo">様</span>
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                    {
+                      <span class="cstName-Keisyo">様</span>
+                    }
                   </div>
                   <div class="cstName">
                     <div class="cstName-Mei Ellipsis">@shiyoMei</div>
-                    <span class="cstName-Keisyo">様</span>
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                    {
+                      <span class="cstName-Keisyo">様</span>
+                    }
                   </div>
                 }
               }
@@ -177,7 +183,10 @@
                 // 代車有りの場合
                 <div class="cstName">
                   <div class="cstName-Mei Ellipsis">@meigiMei</div>
-                  <span class="cstName-Keisyo">様</span>
+                  @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                  {
+                    <span class="cstName-Keisyo">様</span>
+                  }
                 </div>
                 
                 <div class="daisyaVclName Ellipsis">@item.MjDaisyame</div>
