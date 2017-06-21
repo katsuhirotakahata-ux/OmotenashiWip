@@ -95,6 +95,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_TODOID = "CD_TODOID";
         /// <summary>カラム名：申し送り事項</summary>
         public const string MJ_MOUSI = "MJ_MOUSI";
+        /// <summary>カラム名：検知時間</summary>
+        public const string DT_KENTI = "DT_KENTI";
 
 
         public const string CD_MAINTSTAT = "CD_MAINTSTAT";
@@ -326,6 +328,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(CD_WIPESTAT)]
         public string cdWipeStatus { get; set; }
+
+        /// <summary>
+        /// 検知時間
+        /// </summary>
+        [Column(DT_KENTI)]
+        public DateTime dtKenti { get; set; }
+
         #endregion 列定義
     }
 
