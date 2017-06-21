@@ -1131,10 +1131,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 外出戻り日時を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
-        /// <param name="DdGmodori">外出戻り年月日(yyyyMMdd)</param>
-        /// <param name="TmGmodori">外出戻り時間(HHmm)</param>
+        /// <param name="DtGmodori">外出戻り日時</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateGaisyutuModoriDt(decimal NotifyVisitID, string DdGmodori, string TmGmodori)
+        public int UpdateGaisyutuModoriDt(decimal NotifyVisitID, DateTime? DtGmodori)
         {
             int ret = 0;
             try
@@ -1145,8 +1144,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("UPDATE TVWL225T");
                     sql.AppendLine("SET");
-                    sql.AppendLine("    DD_GMODORI = :DD_GMODORI");
-                    sql.AppendLine("  , TM_GMODORI = :TM_GMODORI");
+                    sql.AppendLine("    DT_GMODORI = :DT_GMODORI");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -1157,8 +1155,14 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
-                    command.Add(":DD_GMODORI", DdGmodori == null ? DBNull.Value : (object)DdGmodori);
-                    command.Add(":TM_GMODORI", TmGmodori == null ? DBNull.Value : (object)TmGmodori);
+                    if (DtGmodori == null)
+                    {
+                        command.Add(":DT_GMODORI", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DT_GMODORI", DtGmodori);
+                    }
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 
