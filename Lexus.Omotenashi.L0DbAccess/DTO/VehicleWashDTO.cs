@@ -1099,6 +1099,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_RESERV")]
         public string kbReserv { get; set; }
+
+        /// <summary>
+        /// 連携区分
+        /// </summary>
+        [Column("KB_LINK")]
+        public string kblink { get; set; }
     }
 }
 
