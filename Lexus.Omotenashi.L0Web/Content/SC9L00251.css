@@ -10,7 +10,7 @@ html {
     overflow: hidden;
     background: linear-gradient(185deg, rgb(208, 208, 208), rgb(95, 95, 95));
     color: white;
-    font-size: 36px;
+    font-size: 64px;
 }
 
 body {
@@ -20,7 +20,7 @@ body {
 #L00251-root {
     display: flex;
     flex-direction: column;
-    height: 1967px;
+    height: 1910px;
     justify-content: space-between;
     align-content: center;
     margin: 12px;
@@ -29,6 +29,7 @@ body {
     border-width: 1px;
     border-color: black;
     background: linear-gradient(185deg, rgb(100, 100, 100), rgb(50, 50, 50));
+    padding: 8px;
 }
 
 /* タイトル */
@@ -64,13 +65,13 @@ body {
 }
 
 #L00251-bottom {
-    flex: 0 0 auto;
+    flex: 0 0 content;
     display: flex;
     flex-direction: row;
     justify-content: space-around;
     align-content: center;
     margin-top: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 64px;
 }
 
 /* 追加ボタン */
@@ -87,7 +88,7 @@ body {
 #L00251-regist-btn {
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    flex: 0 0 300px;
+    flex: 0 0 480px;
     text-align: center;
     padding: 2px;
 }
@@ -114,7 +115,7 @@ body {
 }
 
 div.L00251-row {
-    flex: 0 0 82px;
+    flex: 0 0 108px;
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
@@ -144,7 +145,7 @@ div.L00251-col-right {
 }
 
 .L00251-del-div {
-    flex: 0 0 auto;
+    flex: 1 1 content;
     width: auto;
     align-self: flex-end;
 }
@@ -202,16 +203,15 @@ img.L00251-del-btn {
 .L00251-plus-btn,
 .L00251-number-lbl {
     flex: 0 0 content;
-    font-size: 36px;
-    height: 100%;
+    height: auto;
     background-size: 100% 100%;
     vertical-align: middle;
     padding: 4px;
 }
 
 .L00251-number-input {
-    font-size: 36px;
-    width: 64px;
+    font-size: 64px;
+    width: 108px;
     text-align: center;
     ime-mode: disabled;
 }
