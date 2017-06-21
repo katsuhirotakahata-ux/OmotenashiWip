@@ -36,6 +36,13 @@ L00251 = {
     peopleList: [],
 
     /**
+     * 4桁の数字文字列にコロンを挿入する
+     */
+    _insertColon: function (timeStr) {
+        return timeStr.substr(0, 2) + ':' + timeStr.substr(2, 2)
+    },
+
+    /**
      * 最大行番号取得
      */
     getMaxRowNum: function () {
@@ -89,7 +96,7 @@ L00251 = {
      */
     createTimeDiv: function (start, end) {
         var startTime = $('<div>', {
-            text: start.substr(0, 2) + ':' + start.substr(2, 2),
+            text: L00251._insertColon(start),
             'class': 'L00251-time-start'
         })
         var tilde = $('<p>', {
@@ -97,7 +104,7 @@ L00251 = {
             'class': 'L00251-time-tilde'
         })
         var endTime = $('<div>', {
-            text: end.substr(0, 2) + ':' + end.substr(2, 2),
+            text: L00251._insertColon(end),
             'class': 'L00251-time-end'
         })
 
@@ -171,11 +178,11 @@ L00251 = {
         var newEnd = '0000'
         if (lastRow.data('is-default') == true) {
             newStart = lastRow.find('.L00251-time').data('time-start').toString()
-            newEnd = ('0' + Math.min(2400, parseInt(newStart) + 100)).slice(-4)
+            newEnd = ('0' + Math.min(2300, parseInt(newStart) + 100)).slice(-4)
         }
         else {
             newStart = ('0' + Math.min(2300, lastRow.find('.L00251-time').data('time-end'))).slice(-4)
-            newEnd = ('0' + Math.min(2400, parseInt(newStart) + 100)).slice(-4)
+            newEnd = ('0' + Math.min(2300, parseInt(newStart) + 100)).slice(-4)
         }
 
         var timeDiv = L00251.createTimeDiv(newStart, newEnd);
@@ -303,8 +310,8 @@ L00251 = {
         timeDiv.data('time-end', end)
         timeDiv.attr('data-time-end', end)
 
-        timeDiv.find('.L00251-time-start').text(start.substr(0, 2) + ':' + start.substr(2, 2))
-        timeDiv.find('.L00251-time-end').text(end.substr(0, 2) + ':' + end.substr(2, 2))
+        timeDiv.find('.L00251-time-start').text(L00251._insertColon(start))
+        timeDiv.find('.L00251-time-end').text(L00251._insertColon(end))
     },
 
     /**
@@ -357,8 +364,8 @@ L00251 = {
             var now = new Date()
             L00253.OpenDialog({
                 Title: '洗車時間指定',
-                StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + start.substr(0, 2) + ':' + start.substr(2, 2),
-                EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + end.substr(0, 2) + ':' + end.substr(2, 2),
+                StartTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + L00251._insertColon(start),
+                EndTime: now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDay() + ' ' + L00251._insertColon(end),
                 DispDateFlag: false,
                 Interval: 60
             },
@@ -379,6 +386,15 @@ L00251 = {
 
         $('.L00251-time-start').on('click', L00251.timeEventHandler);
         $('.L00251-time-end').on('click', L00251.timeEventHandler);
+    },
+
+    /* 処理中onパネル */
+    onLoadingPanel: function () {
+        $('#divLoadingIcon').show();
+    },
+    /* 処理中offパネル */
+    offLoadingPanel: function () {
+        $('#divLoadingIcon').hide();
     },
 
     /**
@@ -439,8 +455,27 @@ L00251 = {
             return true;
         }
         else {
-            alert(times.findIndex(function (elm, i, a) { return elm >= 2 }) + '時の設定が重複しています')
-            return false; 
+            // 重複設定抽出
+            var conflicts = data.filter(function (setting) {
+                // 設定対象時間範囲を切り出し
+                var t = times.filter(function (time, idx) {
+                    return setting.flWDefault == '0' &&
+                        (parseInt(setting.tmWSpecSt) / 100 <= idx && idx < parseInt(setting.tmWSpecEd) / 100)
+                })
+                // 重複判定
+                return t.some(function (time) {
+                    return time > 1
+                })
+            })
+            alert('下記のデータは重複しております\n' +
+                // 文字列化
+                conflicts.map(function (elm) {
+                    return L00251._insertColon(elm.tmWSpecSt)
+                        + ' ～ '
+                        + L00251._insertColon(elm.tmWSpecEd)
+                })
+                .join('\n'))
+            return false;
         }
     },
 
@@ -453,6 +488,7 @@ L00251 = {
 
         // エラーチェック後登録
         if (L00251.checkData(data)) {
+            L00251.onLoadingPanel()
             $.ajax({
                 url: L00251.Action.Commit,
                 type: 'POST',
@@ -465,8 +501,11 @@ L00251 = {
                     alert('設定を保存しました')
                 }
                 else {
-                    alert('設定を保存できませんでした')
+                    alert("マスタの登録に失敗しました");
                 }
+            })
+            .always(function () {
+                L00251.offLoadingPanel()
             })
         }
     },
@@ -517,16 +556,18 @@ $(function () {
     })
 
     $('#L00251-cancel-btn').on('click', function (event) {
-        $('.L00251-row[data-is-default=false]').remove()
-        L00251.load()
-        .done(function () {
-            L00251.setButtonEventHandler()
-            L00251.setTimeEventHandler()
-        })
+        //$('.L00251-row[data-is-default=false]').remove()
+        //L00251.load()
+        //.done(function () {
+        //    L00251.setButtonEventHandler()
+        //    L00251.setTimeEventHandler()
+        //})
+        window.history.back(-1);
+        return false;
     })
 
     L00251.load()
-    .done(function() {
+    .done(function () {
         L00251.setButtonEventHandler()
         L00251.setTimeEventHandler()
     })

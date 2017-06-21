@@ -31,6 +31,7 @@ body {
     background: linear-gradient(185deg, rgb(100, 100, 100), rgb(50, 50, 50));
 }
 
+/* タイトル */
 #L00251-title {
     flex: 0 0 content;
     width: 100%;
@@ -72,6 +73,7 @@ body {
     margin-bottom: 10px;
 }
 
+/* 追加ボタン */
 #L00251-add-btn {
     flex: 0 0 auto;
     background-size: 100% 100%;
@@ -80,6 +82,7 @@ body {
     width: 100%;
 }
 
+/* 登録・キャンセルボタン */
 #L00251-cancel-btn,
 #L00251-regist-btn {
     background-size: 100% 100%;
@@ -89,6 +92,7 @@ body {
     padding: 2px;
 }
 
+/* 登録、キャンセル、＜、＞、追加ボタン*/
 .L00251-minus-btn,
 .L00251-plus-btn,
 #L00251-add-btn,
@@ -212,6 +216,7 @@ img.L00251-del-btn {
     ime-mode: disabled;
 }
 
+/* ＜ボタン、＞ボタン */
 .L00251-minus-btn,
 .L00251-plus-btn {
     background-image: url("/image/SC9L00251/blackbox1.png");
@@ -221,4 +226,28 @@ img.L00251-del-btn {
     padding-right: 8px;
     text-align: center;
     flex: 0 0 content;
+}
+
+/* 画面ローディング */
+#divLoadingIcon {
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    z-index: 100;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+    border-radius: 5px;
+}
+
+#imgLoadingIcon {
+    animation: LoadingAnimation 2s linear infinite;
+    left: 48%;
+    top: 45%;
+    width: 75px;
+    height: 75px;
+    position: absolute;
 }
