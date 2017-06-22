@@ -7,6 +7,9 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=1536, maximum-scale=1, user-scalable=0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <title>@ViewBag.Title</title>
     @Styles.Render("~/Content/themes/base/css")
     @Scripts.Render("~/bundles/jquery")
@@ -25,6 +28,10 @@
         L00251.Action.GetTimeView = '@Url.Action("GetTimeView")'
         L00251.Action.Load = '@Url.Action("Load")'
         L00251.Action.Commit = '@Url.Action("Commit")'
+
+        L00251.Image.del = encodeURIComponent('@Url.Content("~/Image/SC9L00251/close_button2.png")')
+        L00251.Image.box = encodeURIComponent('@Url.Content("~/Image/SC9L00251/blackbox1.png")')
+        L00251.Image.button = encodeURIComponent('@Url.Content("~/Image/SC9L00251/black_button.png")')
     </script>
 </head>
 <body>
