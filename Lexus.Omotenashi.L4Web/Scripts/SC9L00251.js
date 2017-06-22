@@ -39,7 +39,7 @@ L00251 = {
     cdKaisya: '',
     cdTenpo: '',
     backUrl: '',
-    listScrollFlag: false,
+    listScrollFlag: true,
     resetScrollFlag: false,
 
     // 作業人数設定されているもの
@@ -582,40 +582,12 @@ L00251 = {
 $(function () {
     // スクロールを無効にする
     $(window).on('touchmove.noScroll', function (event) {
-        event.preventDefault();
-    });
-    $('#L00251-scroll').on('scroll', function () {
-        if (L00251.listScrollFlag) {
-            L00251.defaultScroll('#L00251-scroll');
+        if (event.target == $('#L00251-scroll')) {
+            event.stopPropagation();
         }
-    });
-    // リストをタッチした時に
-    $('#L00251-scroll').on('touchstart', function (event) {
-        // スクロールバーが出ていたらスクロール無効を解除する
-        if ($(event.target).get(0).offsetHeight < $(event.target).get(0).scrollHeight) {
-            L00251.listScrollFlag = false;
-            $(window).off('.noScroll');
-            $(window).on('touchmove.noScroll', function (event) {
-                if (event.originalEvent.changedTouches[0].clientY <= 0) {
-                    L00251.resetScrollFlag = true;
-                }
-            });
+        else {
+            event.preventDefault();
         }
-    });
-    // タッチ終了した時にスクロールを無効にする
-    $(window).on('touchend', function (event) {
-        L00251.listScrollFlag = true;
-        // スクロールを無効にする
-        $(window).off('.noScroll');
-        $(window).on('touchmove.noScroll', function (event) {
-            event.preventDefault();
-        });
-    });
-    $(window).on('touchcancel', function (event) {
-        $(window).on('touchmove.noScroll', function (event) {
-            event.preventDefault();
-        });
-        L00251.resetScrollFlag = true;
     });
 
     // 追加ボタン
@@ -638,7 +610,7 @@ $(function () {
         //    L00251.setButtonEventHandler()
         //    L00251.setTimeEventHandler()
         //})
-        window.location = decodeURIComponent(L00251.backUrl);
+        window.location = L00251.backUrl;
         return false;
     })
 
