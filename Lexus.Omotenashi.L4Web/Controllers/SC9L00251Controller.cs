@@ -100,7 +100,8 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 Model.CdTenpo = cdTenpo.PadRight(3, ' ');
 
                 var l0 = new L0ServiceContext(FUNC_ID, Context);
-                List<WashWorkerNumInfo> num = l0.VehicleWashMaster.GetWashWorkerNumList(CommonParam);
+                List<WashWorkerNumInfo> num = l0.VehicleWashMaster.GetWashWorkerNumList(CommonParam)
+                    .OrderBy(r => r.noWPeople).ToList();
                 List<WashTimeMasterInfo> time = l0.VehicleWashMaster.GetWashTimeMasterList(CommonParam);
 
                 var sb = new StringBuilder();
