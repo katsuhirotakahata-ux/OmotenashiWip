@@ -581,14 +581,18 @@ L00251 = {
 // 初期化
 $(function () {
     // スクロールを無効にする
-    $(window).on('touchmove.noScroll', function (event) {
-        if (event.target == $('#L00251-scroll')) {
-            event.stopPropagation();
-        }
-        else {
-            event.preventDefault();
-        }
-    });
+    $(window).on('touchmove', function (event) {
+        event.preventDefault();
+    })
+    $('#L00251-scroll').on('touchstart', function (event) {
+        event.stopPropagation();
+    })
+    $('#L00251-scroll').on('touchmove', function (event) {
+        event.stopPropagation();
+    })
+    $('#L00251-scroll').on('touchend', function (event) {
+        event.stopPropagation();
+    })
 
     // 追加ボタン
     $('#L00251-add-btn').on('touchstart', function (event) {
@@ -610,6 +614,7 @@ $(function () {
         //    L00251.setButtonEventHandler()
         //    L00251.setTimeEventHandler()
         //})
+        L00251.onLoadingPanel()
         window.location = L00251.backUrl;
         return false;
     })
