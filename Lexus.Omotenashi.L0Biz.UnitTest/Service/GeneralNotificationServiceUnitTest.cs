@@ -59,6 +59,15 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         #endregion
 
         [TestMethod]
+        public void Notify2340()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+
+            context.GeneralPurposeNotification.Notify("02", "108", "2340", parameters);
+        }
+
+        [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void NotifyKaisyaCdIsNull()
         {
