@@ -434,9 +434,11 @@
     <Content Include="Image\SC9L00251\header_people.png" />
     <Content Include="Image\SC9L00251\pop_header1.png" />
     <Content Include="Image\SC9L00252\basic_Label1.png" />
-    <Content Include="Image\SC9L00252\blackbox.png" />
+    <Content Include="Image\SC9L00252\blackbox1.png" />
+    <Content Include="Image\SC9L00252\blackbox2.png" />
     <Content Include="Image\SC9L00252\close_button2.png" />
     <Content Include="Image\SC9L00252\featuresListBg.png" />
+    <Content Include="Image\SC9L00252\featuresListBg1.png" />
     <Content Include="Image\SC9L00252\featuresListBg2.png" />
     <Content Include="Image\SC9L00252\pop_bg_info.png" />
     <Content Include="Image\SC9L00252\pop_header1.png" />
