@@ -41,7 +41,7 @@
 }
 
 .L30337-divChip td {
-    padding: 0px;
+    /*padding: 0px;*/
 }
 .L30337-divChipSub {
     position: absolute;
@@ -68,8 +68,21 @@
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
 }
-.L30337-tdNumber, .L30337-tdEndDateTime {
+.L30337-tdNumber {
     text-align: right;
+}
+.L30337-tdStartDateTime,
+.L30337-tdEndDateTime {
+    display: flex;
+    position: absolute;
+    left: 190px;
+}
+.L30337-tdStartDateTime {
+    bottom: 15px;
+}
+.L30337-tdDateTIme {
+    text-align: center;
+    width: 46px;
 }
 .L30337-tdName {
     font-size: 19px;
@@ -81,6 +94,7 @@
 }
 .L30337-tdNote {
     color: #DABA24;
+    padding-bottom: 10px;
 }
 .L30337-tdEndTitle {
     width: 38px;
@@ -132,7 +146,7 @@
     left: 89px;
     bottom: -2px;
     height: 26px;
-    width: 102px;
+    width: 90px;
     text-align: center;
 }
 
@@ -159,10 +173,10 @@
 .L30337-divModelWrap {
     position: relative;
     height: 100%;
-    width: 100%;
+    width: 120%;
 }
 .L30337-divModelWrap p {
-    width: 106px;
+    width: 95px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -171,6 +185,7 @@
 
 /* 番号 */
 .L30337-tdNumber p {
+    margin-left: 20px;
     width: 46px;
 }
 
@@ -189,7 +204,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 154px;
+    width: 90px;
 }
 
 /* 名前 */
@@ -200,7 +215,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 110px;
+    width: 100px;
 }
 .L30337-tdMrMs p {
     width: 18px;
@@ -304,6 +319,9 @@
     visibility: hidden;
 }
 .L30337-copy .L30337-tdEndTitle {
+    visibility: hidden;
+}
+.L30337-copy .L30337-tdStartDateTime {
     visibility: hidden;
 }
 .L30337-copy .L30337-tdEndDateTime {
