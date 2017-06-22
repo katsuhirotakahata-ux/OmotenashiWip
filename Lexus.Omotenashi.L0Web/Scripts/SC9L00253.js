@@ -146,7 +146,7 @@ L00253Biz = {
             closeOnEscape: false, //ESCキー押下で閉じない
             modal: true,          //背面モーダル
             dialogClass: "L00253-Dialog", //ダイアログのclass
-            draggable: true,
+            draggable: false,
             position: { my: 'center', at: 'center', of: window },
         });
 
