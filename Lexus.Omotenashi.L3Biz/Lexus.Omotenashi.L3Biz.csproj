@@ -171,7 +171,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="DTO\" />
     <Folder Include="Interface\mobile\" />
     <Folder Include="Service\mobile\" />
   </ItemGroup>

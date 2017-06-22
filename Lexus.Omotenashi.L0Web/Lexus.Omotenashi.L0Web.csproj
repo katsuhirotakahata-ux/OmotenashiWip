@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L0Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -187,11 +187,13 @@
     <Compile Include="Controllers\SC9L00227Controller.cs" />
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
+    <Compile Include="Controllers\SC9L00251Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
+    <Compile Include="Controllers\SC9L00252Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -229,6 +231,10 @@
     <Content Include="Content\SC9L00243.css" />
     <Content Include="Content\SC9L00242.css" />
     <Content Include="Content\SC9L00248.css" />
+    <Content Include="Content\SC9L00251.css" />
+    <Content Include="Content\SC9L00252.css" />
+    <Content Include="Content\SC9L00253.css" />
+    <Content Include="Content\SC9L00253_ipad.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
@@ -418,6 +424,25 @@
     <Content Include="Image\purpose_button_bg01.png" />
     <Content Include="Image\purpose_button_bg02.png" />
     <Content Include="Image\reservation_select.png" />
+    <Content Include="Image\SC9L00251\basic_Label1.png" />
+    <Content Include="Image\SC9L00251\blackbox1.png" />
+    <Content Include="Image\SC9L00251\black_button.png" />
+    <Content Include="Image\SC9L00251\close_button2.png" />
+    <Content Include="Image\SC9L00251\featuresListBg2.png" />
+    <Content Include="Image\SC9L00251\header.png" />
+    <Content Include="Image\SC9L00251\header_hour.png" />
+    <Content Include="Image\SC9L00251\header_people.png" />
+    <Content Include="Image\SC9L00251\pop_header1.png" />
+    <Content Include="Image\SC9L00252\basic_Label1.png" />
+    <Content Include="Image\SC9L00252\blackbox1.png" />
+    <Content Include="Image\SC9L00252\blackbox2.png" />
+    <Content Include="Image\SC9L00252\close_button2.png" />
+    <Content Include="Image\SC9L00252\featuresListBg.png" />
+    <Content Include="Image\SC9L00252\featuresListBg1.png" />
+    <Content Include="Image\SC9L00252\featuresListBg2.png" />
+    <Content Include="Image\SC9L00252\pop_bg_info.png" />
+    <Content Include="Image\SC9L00252\pop_header1.png" />
+    <Content Include="Image\SC9L00252\pop_header2.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\tab_btn01_off.png" />
     <Content Include="Image\tab_btn01_on.png" />
@@ -463,6 +488,8 @@
     <Content Include="Scripts\SC9L00242.js" />
     <Content Include="Scripts\SC9L00242PopUp.js" />
     <Content Include="Scripts\SC9L00243.js" />
+    <Content Include="Scripts\SC9L00251.js" />
+    <Content Include="Scripts\SC9L00253.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -480,6 +507,7 @@
     <Content Include="Scripts\OC9L00229.js" />
     <Content Include="Scripts\SC9L00248PopUp.js" />
     <Content Include="Scripts\SC9L00248.js" />
+    <Content Include="Scripts\SC9L00252.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
@@ -554,6 +582,10 @@
     <Content Include="Views\Shared\_OC9L00230.cshtml" />
     <Content Include="Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml" />
     <Content Include="Views\SC9L00248\Index.cshtml" />
+    <Content Include="Views\SC9L00252\Index.cshtml" />
+    <Content Include="Views\SC9L00251\Index.cshtml" />
+    <Content Include="Views\SC9L00251\TimeSetting.cshtml" />
+    <Content Include="Views\Shared\_SC9L00253.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -591,7 +623,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>63466</DevelopmentServerPort>
+          <DevelopmentServerPort>54165</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>
