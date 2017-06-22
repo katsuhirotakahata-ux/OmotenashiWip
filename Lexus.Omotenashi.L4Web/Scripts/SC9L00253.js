@@ -91,7 +91,7 @@ L00253 = {
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
             $('.L00253-DrumrollBox ul.hour').css('left', '0px');
             $('.L00253-DrumrollBox ul.min').css('left', '87px');
-            $('.L00253-DrumrollBox .ans').css('top', '96px');
+            $('.L00253-DrumrollBox .ans').css('top', L00253.iPadFlag ? '104px' : '96px');
         }
     },
 
