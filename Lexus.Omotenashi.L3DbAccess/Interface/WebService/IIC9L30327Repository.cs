@@ -21,6 +21,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="startindex">リスト取得開始位置</param>
         /// <param name="getcount">リスト要求数</param>
         /// <returns>エリア情報</returns>
-        List<IC9L30327_DTO> GetCustomerInfo(string kaisyaCd, string tenpoCd, string areaCd, string startindex, string getcount);
+        List<IC9L30327_DTO> GetCustomerInfo(string kaisyaCd, string tenpoCd, string areaCd);
     }
 }

@@ -34,19 +34,24 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// レコード総数
-        /// </summary>
-        public string Count { get; set; }
-
-        /// <summary>
-        /// リスト開始位置
-        /// </summary>
-        public string Index { get; set; }
-
-        /// <summary>
         /// 
         /// </summary>
-        public List<L30327_CustomerInfoData> Data { get; set; }
+        public List<L30327_AreaListData> Data { get; set; }
+
+        ///// <summary>
+        ///// レコード総数
+        ///// </summary>
+        //public string Count { get; set; }
+
+        ///// <summary>
+        ///// リスト開始位置
+        ///// </summary>
+        //public string Index { get; set; }
+
+        ///// <summary>
+        ///// 
+        ///// </summary>
+        //public List<L30327_CustomerInfoData> Data { get; set; }
         #endregion
 
         #region メソッド
@@ -89,6 +94,74 @@ namespace Lexus.Omotenashi.L3Biz.Models
         #endregion
     }
 
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public class L30327_AreaListData
+    {
+        #region プロパティ
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名(AW)
+        /// </summary>
+        [Column("MJ_TANAMEA")]
+        public string MjTANameA { get; set; }
+
+        /// <summary>
+        /// テーブルリスト
+        /// </summary>
+        public List<L30327_TableListData> Table { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public L30327_AreaListData()
+        {
+            Table = new List<L30327_TableListData>();
+        }
+        #endregion
+
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public class L30327_TableListData
+    {
+        #region プロパティ
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// テーブル名称
+        /// </summary>
+        [Column("MJ_TABLENO")]
+        public string MjTableNo { get; set; }
+
+        /// <summary>
+        /// 顧客情報
+        /// </summary>
+        public List<L30327_CustomerInfoData> Customer { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public L30327_TableListData()
+        {
+            Customer = new List<L30327_CustomerInfoData>();
+        }
+        #endregion
+
+    }
 
     /// <summary>
     /// 
@@ -149,6 +222,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("FG_RYUUI")]
         public string RyuuiFlag { get; set; }
+
+        /// <summary>
+        /// 申し送りフラグ (0:申し送りが存在しない 1:申し送りが存在する)
+        /// </summary>
+        [Column("FG_MOUSI")]
+        public string MousiFlag { get; set; }
         #endregion
     
     }

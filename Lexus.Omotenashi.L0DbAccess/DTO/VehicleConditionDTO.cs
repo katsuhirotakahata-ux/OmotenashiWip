@@ -143,6 +143,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_TAITEN")]
         public DateTime? DtTaiten { get; set; }
+
     }
 
 }
