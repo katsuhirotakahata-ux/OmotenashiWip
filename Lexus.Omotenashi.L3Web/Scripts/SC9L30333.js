@@ -366,7 +366,7 @@ var L30333Const
                         if (list.length > 0) {
                             list.remove()
                         }
-                        list = $('body').append(elm)
+                            list = $('body').append(elm)
 
                         var images = list.find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
@@ -1974,8 +1974,8 @@ $(function () {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
                 if (areaCd != L30337Model.draggingData.areaCode || tableNo != L30337Model.draggingData.tableNo) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
-                }
+                L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+            }
             }
 
             event.stopPropagation()
@@ -2006,8 +2006,8 @@ $(function () {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
                 if (areaCd != L30337Model.draggingData.areaCode) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
-                }
+                L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
+            }
             }
 
             event.stopPropagation()
