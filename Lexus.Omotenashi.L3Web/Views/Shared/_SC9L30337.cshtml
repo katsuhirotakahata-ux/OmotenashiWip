@@ -9,6 +9,7 @@
 
     string oTime = GetDispDate(Model.OutTime);
     string rTime = GetDispDate(Model.DdRetTime, Model.tmRetTime);
+    string iTime = GetDispDate(Model.VisitingTime);
     
     // 警告判定.
     var warningType = 0;
@@ -150,16 +151,23 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="4" class="L30337-tdNote">
+                    <td class="L30337-tdNote">
                         <p>@Model.Note</p>
+                    </td>
+                    @*<td><p>入</p></td>*@
+                    <td colspan="2" class="L30337-tdStartDateTime">
+                        <p>入</p>
+                        <p class="L30337-tdDateTIme">@iTime</p>
                     </td>
                 </tr>
                 <tr>
                     <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
                         <p>@Model.MjPurpose</p>
                     </td>
-                    <td colspan="3" class="L30337-tdEndDateTime">
-                        <p>@oTime</p>
+                    @*<td><p>渡</p></td>*@
+                    <td colspan="2" class="L30337-tdEndDateTime">
+                        <p>渡</p>
+                        <p class="L30337-tdDateTIme">@oTime</p>
                     </td>
                 </tr>
             </table>

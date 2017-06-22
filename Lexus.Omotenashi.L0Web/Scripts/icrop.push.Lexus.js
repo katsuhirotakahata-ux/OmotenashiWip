@@ -516,44 +516,24 @@ icrop.push._initializeWebSocket = function() {
       return;
     }
 
-    // WebSocketID通知
+    // WebSocketID通知応答
     var start = aEvent.data.indexOf('<WebSocketID>');
     if (start != -1) {
-      webSocketId = icrop.push.GetTagValue(aEvent.data, 'WebSocketID');
-      var ipAddress = icrop.push.GetTagValue(aEvent.data, 'IpAddress');
-      icrop.push.CreateDevicdID(webSocketId, ipAddress);
-      webSocketId = '[WebSocketID:' + webSocketId;
-      if (ipAddress) {
-        webSocketId = webSocketId + ',IpAddress:' + ipAddress;
-      }
-      webSocketId = webSocketId + ']';
-      var sendMessage = '[DeviceID:' + icrop.push.GetDeviceID() + '], ' + webSocketId + ', [UserID:' + icrop.getUser() + ']';
-      icrop.push._log(sendMessage);
-      pongFlag = true;
+      icrop.push.WebSocketIdResult(aEvent);
       return;
     }
 
     // ログインコマンド受信応答
     var loginResult = aEvent.data.indexOf('<FunctionID>LoginResult</FunctionID>');
     if (loginResult != -1) {
-      var to = icrop.push.GetTagValue(aEvent.data, 'TransferOptions');
-      var t1String = icrop.push.GetTagValue(to, 'T1');
-      var t2String = icrop.push.GetTagValue(to, 'T2');
-      var t3String = icrop.push.GetTagValue(to, 'T3');
-      var t1 = icrop.push.ToDate(t1String);
-      var t2 = icrop.push.ToDate(t2String);
-      var t3 = icrop.push.ToDate(t3String);
-      var t4 = icrop.push.UtcDateTime();
-      var offset = ((t1.getTime() - t2.getTime()) + (t4.getTime() - t3.getTime())) / 2;
-      var roundtrip = t4.getTime() - t1.getTime();
-      var dest = icrop.push.GetTagValue(aEvent.data, 'Destination');
-      var user = icrop.push.GetTagValue(dest, 'UserID');
-      var command = icrop.push._generateOffsetXml(user, t1, t2, t3, t4, offset, roundtrip);
-      icrop.push._websocket.send(command);
-      icrop.push._log('icrop.push._executeWithWebSoket send aCommandString=' + command);
-      icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId +
-        ' Offset:' + (offset * 0.001).toFixed(3) + ', Roundtrip:' + (roundtrip * 0.001).toFixed(3));
+      icrop.push.LoginResult(aEvent);
       return;
+    }
+
+    // 受信確認応答
+    var ack = aEvent.data.indexOf('<MessageID>');
+    if (ack != -1) {
+      icrop.push.SendAck(aEvent);
     }
 
     // 既存の処理
@@ -610,6 +590,55 @@ icrop.push._initializeWebSocket = function() {
     icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnError. ' + webSocketId);
     icrop.push._log('called WebSocket#onerror');
     icrop.push._log(aEvent);
+  };
+
+  // WebSocketID通知応答
+  icrop.push.WebSocketIdResult = function (aEvent) {
+    webSocketId = icrop.push.GetTagValue(aEvent.data, 'WebSocketID');
+    var ipAddress = icrop.push.GetTagValue(aEvent.data, 'IpAddress');
+    icrop.push.CreateDevicdID(webSocketId, ipAddress);
+    webSocketId = '[WebSocketID:' + webSocketId;
+    if (ipAddress) {
+      webSocketId = webSocketId + ',IpAddress:' + ipAddress;
+    }
+    webSocketId = webSocketId + ']';
+    var sendMessage = '[DeviceID:' + icrop.push.GetDeviceID() + '], ' + webSocketId + ', [UserID:' + icrop.getUser() + ']';
+    icrop.push._log(sendMessage);
+    pongFlag = true;
+  };
+
+  // ログインコマンド受信応答
+  icrop.push.LoginResult = function (aEvent) {
+    var to = icrop.push.GetTagValue(aEvent.data, 'TransferOptions');
+    var t1String = icrop.push.GetTagValue(to, 'T1');
+    var t2String = icrop.push.GetTagValue(to, 'T2');
+    var t3String = icrop.push.GetTagValue(to, 'T3');
+    var t1 = icrop.push.ToDate(t1String);
+    var t2 = icrop.push.ToDate(t2String);
+    var t3 = icrop.push.ToDate(t3String);
+    var t4 = icrop.push.UtcDateTime();
+    var offset = ((t1.getTime() - t2.getTime()) + (t4.getTime() - t3.getTime())) / 2;
+    var roundtrip = t4.getTime() - t1.getTime();
+    var dest = icrop.push.GetTagValue(aEvent.data, 'Destination');
+    var user = icrop.push.GetTagValue(dest, 'UserID');
+    var command = icrop.push._generateOffsetXml(user, t1, t2, t3, t4, offset, roundtrip);
+    icrop.push._websocket.send(command);
+    icrop.push._log('icrop.push._executeWithWebSoket send aCommandString=' + command);
+    icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId +
+      ' Offset:' + (offset * 0.001).toFixed(3) + ', Roundtrip:' + (roundtrip * 0.001).toFixed(3));
+  };
+
+  // 受信確認応答
+  icrop.push.SendAck = function (aEvent) {
+    var to = icrop.push.GetTagValue(aEvent.data, 'TransferOptions');
+    var messageId = icrop.push.GetTagValue(to, 'MessageID');
+    if (messageId) {
+      var dest = icrop.push.GetTagValue(aEvent.data, 'Destination');
+      var user = icrop.push.GetTagValue(dest, 'UserID');
+      var command = icrop.push._generateAckXml(user, messageId);
+      icrop.push._websocket.send(command);
+      icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId + ' ACK MessageID:' + messageId);
+    }
   };
 
   // pingを送信する
@@ -880,6 +909,7 @@ icrop.push._generateLoginXml = function(aUserId) {
   returnXml += '  <Detail>';
   returnXml += '    <Push>';
   returnXml += '      <FunctionID>Login</FunctionID>';
+  returnXml += '      <DeviceID>' + icrop.push.GetDeviceID() + '</DeviceID>';
   returnXml += '    </Push>';
   returnXml += '  </Detail>';
   returnXml += '</CommonCommunication>';
@@ -964,6 +994,41 @@ icrop.push._generateOffsetXml = function(aUserId, t1, t2, t3, t4, offset, roundt
   returnXml += '      <FunctionID>Offset</FunctionID>';
   returnXml += '      <Offset>' + offsetString + '</Offset>';
   returnXml += '      <Roundtrip>' + roundtripString + '</Roundtrip>';
+  returnXml += '    </Push>';
+  returnXml += '  </Detail>';
+  returnXml += '</CommonCommunication>';
+  return returnXml;
+};
+
+/**
+ * 受信確認応答用XMLを生成
+ * @param {String} aUserId - ユーザID
+ * @param {String} messageId - メッセージID
+ */
+icrop.push._generateAckXml = function (aUserId, messageId) {
+  var returnXml = '';
+  returnXml += '<?xml version="1.0" encoding="utf-8" ?>';
+  returnXml += '<CommonCommunication>';
+  returnXml += '  <Head>';
+  returnXml += '    <Origin>';
+  returnXml += '      <UserID>' + aUserId + '</UserID>';
+  returnXml += '      <ApplicationID>iCROP</ApplicationID>';
+  returnXml += '    </Origin>';
+  returnXml += '    <Destination>';
+  returnXml += '      <UserID>#PushService#</UserID>';
+  returnXml += '      <ApplicationID>Push</ApplicationID>';
+  returnXml += '    </Destination>';
+  returnXml += '    <TransferOptions>';
+  returnXml += '      <APNsText />';
+  returnXml += '      <APNsPayload />';
+  returnXml += '      <IsTransmit />';
+  returnXml += '      <Root>server</Root>';
+  returnXml += '    </TransferOptions>';
+  returnXml += '  </Head>';
+  returnXml += '  <Detail>';
+  returnXml += '    <Push>';
+  returnXml += '      <FunctionID>Ack</FunctionID>';
+  returnXml += '      <MessageID>' + messageId + '</MessageID>';
   returnXml += '    </Push>';
   returnXml += '  </Detail>';
   returnXml += '</CommonCommunication>';

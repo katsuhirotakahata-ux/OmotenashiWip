@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             DbUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
 
             // 予約情報を取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReservationList"));
+            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReservationList"));
             //customer.Reservation = L0Service.Reservation.GetReservationListForInsideManagement(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
 
             // 呈茶実績の取得
