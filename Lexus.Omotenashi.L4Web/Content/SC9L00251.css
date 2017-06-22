@@ -138,8 +138,8 @@ body {
 }
 
 div.L00251-row {
-    -webkit-flex: 0 0 108px;
-            flex: 0 0 108px;
+    -webkit-flex: 0 0 116px;
+            flex: 0 0 116px;
     display: flex;
     display: -webkit-flex;
     -webkit-flex-direction: row;
@@ -257,9 +257,11 @@ img.L00251-del-btn {
 
 .L00251-number-input {
     font-size: 64px;
-    width: 108px;
+    width: 124px;
     text-align: center;
     ime-mode: disabled;
+    -webkit-user-select: auto;
+            user-select: auto;
 }
 
 /* ＜ボタン、＞ボタン */
