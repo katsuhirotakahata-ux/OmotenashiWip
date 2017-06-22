@@ -102,12 +102,14 @@ L00253 = {
      */
     EnableDialogFunction: function (registerClickCallBack, cancelClickCallBack) {
 
-        $('#L00253-btnRegister').on('click', function () {
+        var event = L00253.iPadFlag ? L00253Const.TAP : L00253Const.CLICK;
+
+        $('#L00253-btnRegister').on(event, function () {
             L00253Biz.RegisterClickCallBack(this, event, registerClickCallBack);
             return;
         });
 
-        $('#L00253-btnCancel').on('click', function () {
+        $('#L00253-btnCancel').on(event, function () {
             L00253Biz.CancelClickCallBack(this, event, cancelClickCallBack);
         });
     },
@@ -227,5 +229,8 @@ L00253Const = {
     IPAD_HEIGHT: "600",
     IPAD_LARGE_WIDTH: "1350", // 幅(日付けあり)
     IPAD_SMALL_WIDTH: "900",  // 幅(日付けなし)
+
+    CLICK: 'click',
+    TAP: 'touchstart',
 
 };
