@@ -76,7 +76,6 @@
     <Compile Include="Service\ReservationsCustomerServiceUnitTest.cs" />
     <Compile Include="Service\IC9L20101UnitTest.cs" />
     <Compile Include="Service\VehicleConditionSerivceTest.cs" />
-    <Compile Include="Service\VehicleWashMasterServiceTest.cs" />
     <Compile Include="Service\VehicleWashServiceUnitTest.cs" />
     <Compile Include="Service\VisitorServiceUnitTest.cs" />
     <Compile Include="Util\ConvUtilTest.cs" />

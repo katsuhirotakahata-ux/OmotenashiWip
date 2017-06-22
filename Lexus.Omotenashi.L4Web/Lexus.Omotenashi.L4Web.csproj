@@ -166,9 +166,6 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00253.css">
       <Link>Content\SC9L00253.css</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00253_ipad.css">
-      <Link>Content\SC9L00253_ipad.css</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
