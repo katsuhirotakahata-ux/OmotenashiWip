@@ -1137,7 +1137,9 @@ var app = {
             var selectVisitor = L30341Model.SelectVisitors[0];
 
             var d = L30341Biz.SetMoveVisitor(selectVisitor.cdRtt,
-                                             selectVisitor.chipNo)
+                                             selectVisitor.chipNo,
+                                             L30341Model.Setting.CdOutTenpoFloor,
+                                             L30341Model.Setting.CdOutTenpoArea)
             d.done(function (ret) {
                 if (ret != "0") {
                     // エラー処理
