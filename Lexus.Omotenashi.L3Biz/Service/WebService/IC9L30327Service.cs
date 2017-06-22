@@ -142,7 +142,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             string saveAreaCd = "";
             string saveTableNo = "";
             string[] arrAreaCode = AreaCode.Split(',');
-            bool continueflg = false;
             L30327_AreaListData area = new L30327_AreaListData();
             L30327_TableListData table = new L30327_TableListData();
             foreach (IC9L30327_DTO data in list) 
@@ -164,7 +163,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 customer.KjOkyaku = data.KjOkyaku;
                 customer.ImageUrl = data.ImageUrl;
                 customer.RyuuiFlag = data.RyuuiFlag;
-                
+                customer.MousiFlag = data.MousiFlag;
 
                 if (saveAreaCd.Trim().Length == 0)
                 {
@@ -300,6 +299,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                 customerinfo.Kanjimei = customer.KjOkyaku != null ? customer.KjOkyaku : "";
                                 customerinfo.ImageUrl = customer.ImageUrl != null ? System.IO.Path.Combine(strFacePath, customer.ImageUrl.Replace(@"\", "/")) : "";
                                 customerinfo.RyuuiFlag = customer.RyuuiFlag != null ? customer.RyuuiFlag : "";
+                                customerinfo.MousiFlag = customer.MousiFlag != null ? customer.MousiFlag : "";
                                 tableinfo.CustomerInfo.Add(customerinfo);
                             }
                             arealist.TableListInfo.Add(tableinfo);

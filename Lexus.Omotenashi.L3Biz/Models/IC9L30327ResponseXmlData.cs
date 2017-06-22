@@ -389,6 +389,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "RyuuiFlag", IsNullable = false)]
             private string outRyuuiFlag;
 
+            /// <summary>
+            /// RyuuiFlagタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MousiFlag", IsNullable = false)]
+            private string outMousiFlag;
+
             #endregion
 
             #region プロパティ
@@ -470,6 +476,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outRyuuiFlag; }
                 set { outRyuuiFlag = value; }
+            }
+
+            /// <summary>
+            /// RyuuiFlagタグ用のプロパティ 
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MousiFlag", IsNullable = false)]
+            public string MousiFlag
+            {
+                get { return outMousiFlag; }
+                set { outMousiFlag = value; }
             }
 
             #endregion
