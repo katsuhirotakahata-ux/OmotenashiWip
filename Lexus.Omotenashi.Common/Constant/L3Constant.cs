@@ -1402,12 +1402,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 無し
                 /// </summary>
-                public const string NONE = "0";
+                public const string NONE = "00";
                 
                 /// <summary>
                 /// 外出中人数(コピー以外)
                 /// </summary>
-                public const string OUT = "1";
+                public const string OUT = "01";
             }
             #endregion
 
