@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="areaCd">エリアコード</param>
         /// <returns>エリア情報</returns>
-        IC9L30327Model GetAreaVisitors(string kaisyaCd, string tenpoCd, string AreaCode, string Index, string Size, string TransmissionDate);
+        IC9L30327Model GetAreaVisitors(string kaisyaCd, string tenpoCd, string AreaCode, string TransmissionDate);
 
         /// <summary>
         /// ResponseXMLの生成
