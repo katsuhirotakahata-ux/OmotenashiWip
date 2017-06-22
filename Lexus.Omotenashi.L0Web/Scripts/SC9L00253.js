@@ -87,7 +87,7 @@ L00253 = {
 
         if (!L00253.SpecifiedTime.DispDateFlag) {
             // 日付部分非表示の追加css
-            $('.L00253-DrumrollBox').css({ 'width': '190px' });
+            $('.L00253-DrumrollBox').css({ 'width': '190px', 'transform': 'scale(1.1)' });
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
             $('.L00253-DrumrollBox ul.hour').css('left', '0px');
             $('.L00253-DrumrollBox ul.min').css('left', '87px');
