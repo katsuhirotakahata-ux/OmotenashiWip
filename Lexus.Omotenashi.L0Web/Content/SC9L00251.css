@@ -19,6 +19,7 @@ body {
 
 #L00251-root {
     display: flex;
+    display: -webkit-flex;
     flex-direction: column;
     height: 1910px;
     justify-content: space-between;
@@ -44,6 +45,7 @@ body {
 
 #L00251-main {
     display: flex;
+    display: -webkit-flex;
     flex: 1 1 100%;
     flex-direction: column;
     justify-content: flex-start;
@@ -59,6 +61,7 @@ body {
     height: 100%;
     width: calc(100% + 0px);
     display: flex;
+    display: -webkit-flex;
     flex-direction: column;
     justify-content: flex-start;
     overflow-y: scroll;
@@ -67,6 +70,7 @@ body {
 #L00251-bottom {
     flex: 0 0 content;
     display: flex;
+    display: -webkit-flex;
     flex-direction: row;
     justify-content: space-around;
     align-content: center;
@@ -117,6 +121,7 @@ body {
 div.L00251-row {
     flex: 0 0 108px;
     display: flex;
+    display: -webkit-flex;
     flex-direction: row;
     justify-content: flex-start;
 }
@@ -125,22 +130,26 @@ div.L00251-col-left,
 div.L00251-col-center,
 div.L00251-col-right {
     display: flex;
+    display: -webkit-flex;
     flex-direction: column;
     justify-content: center;
 }
 
 div.L00251-col-left {
     display: flex;
+    display: -webkit-flex;
     flex: 0 0 20%;
 }
 
 div.L00251-col-center {
     display: flex;
+    display: -webkit-flex;
     flex: 0 0 50%;
 }
 
 div.L00251-col-right {
     display: flex;
+    display: -webkit-flex;
     flex: 0 0 30%;
 }
 
@@ -190,6 +199,7 @@ img.L00251-del-btn {
 .L00251-time,
 .L00251-number {
     display: flex;
+    display: -webkit-flex;
     justify-content: space-between;
     flex-direction: row;
     border-radius: 5px;
