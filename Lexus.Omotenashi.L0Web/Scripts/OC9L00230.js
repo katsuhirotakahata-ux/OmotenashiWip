@@ -494,6 +494,13 @@ $(function () {
     // 登録
     $('.OC9L00230-commit').unbind('click');
     $('.OC9L00230-commit').click(function () {
+
+        if ($('.edit-text').val()) {
+            OC9L00230.createGoyomei();
+            OC9L00230.setUpCheckbox();
+            $('.edit-text').focus();
+        }
+
       OC9L00230.goyomeiList.GoyomeiMasterList = JSON.parse(JSON.stringify(OC9L00230.editMasterList));
       OC9L00230.setGoyomeiMaster(OC9L00230.goyomeiList.GoyomeiMasterList);
       OC9L00230.goyomeiList.GoyomeiList = JSON.parse(JSON.stringify(OC9L00230.editList));
@@ -558,6 +565,11 @@ $(function () {
     // 登録
     $('.OC9L00230-commit').unbind('click');
     $('.OC9L00230-commit').click(function () {
+        if ($('.edit-text').val()) {
+            OC9L00230.createTransferOf();
+            OC9L00230.setUpCheckbox();
+            $('.edit-text').focus();
+        }
       OC9L00230.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(OC9L00230.editMasterList));
       OC9L00230.setTransferOfMaster(OC9L00230.transferOfList.TransferOfMasterList);
       OC9L00230.transferOfList.TransferOfList = JSON.parse(JSON.stringify(OC9L00230.editList));
@@ -611,6 +623,11 @@ $(function () {
     // 登録
     $('.OC9L00230-commit').unbind('click');
     $('.OC9L00230-commit').click(function () {
+        if ($('.edit-text').val()) {
+            OC9L00230.createCaution();
+            OC9L00230.setUpCheckbox();
+            $('.edit-text').focus();
+        }
       OC9L00230.cautionList.CautionMasterList = JSON.parse(JSON.stringify(OC9L00230.editMasterList));
       OC9L00230.setCautionMaster(OC9L00230.cautionList.CautionMasterList);
       OC9L00230.cautionList.CautionList = JSON.parse(JSON.stringify(OC9L00230.editList));

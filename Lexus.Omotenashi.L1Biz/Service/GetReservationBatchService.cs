@@ -430,8 +430,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // i-Crop-J の出庫予定年月日(DTSYUKOYT)がDateTime.MinValueの場合、DBではNULLにするため、ここでは空文字をセットする
                     update.DdHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = dto.DDSIYOST;
-                    update.TmSgyost = dto.TMSIYOST;
+
                     break;
 
                 // 引取納車
@@ -440,8 +439,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.HTIME ?? dto.DTNYUUKOYT.ToString("HHmm");
                     update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = dto.HDATE;
-                    update.TmSgyost = dto.HTIME;
                     break;
 
                 // 納車
@@ -450,8 +447,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.TMYOTEI;
                     update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = dto.DDSIYOST;
-                    update.TmSgyost = dto.TMSIYOST;
                     break;
 
                 // 引取
@@ -460,8 +455,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.HTIME ?? dto.DTNYUUKOYT.ToString("HHmm");
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = dto.HDATE;
-                    update.TmSgyost = dto.HTIME;
                     break;
 
                 // 預り
@@ -470,8 +463,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.TMYOTEI;
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = dto.DDSIYOST;
-                    update.TmSgyost = dto.TMSIYOST;
                     break;
 
                 default:
@@ -479,11 +470,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmYotei = dto.TMYOTEI;
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
-                    update.DdSgyost = dto.DDSIYOST;
-                    update.TmSgyost = dto.TMSIYOST;
                     break;
             }
 
+            update.DdSgyost = dto.DDSIYOST;
+            update.TmSgyost = dto.TMSIYOST;
             update.CdJisekiSt = dto.CD_JISEKIST;
 
             // お客様名カナ（ユーティリティを使用）

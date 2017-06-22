@@ -252,46 +252,14 @@ var L30333Const
             chips.sort(function (a, b) {
                 a = $(a).find('.' + L30333Const.C_CLASS_CHIP)[0]
                 b = $(b).find('.' + L30333Const.C_CLASS_CHIP)[0]
-                // 作業完了比較
-                var aWorkComp = a.getAttribute('data-completed')
-                var bWorkComp = b.getAttribute('data-completed')
-                if (aWorkComp == 'True' && bWorkComp == 'False')
-                    return -1
-                else if (aWorkComp == 'False' && bWorkComp == 'True')
-                    return 1
 
-                // 引渡予定時間比較
-                var aOutTime = a.getAttribute('data-out-time')
-                var bOutTime = b.getAttribute('data-out-time')
-                if (aOutTime != bOutTime) {
-                    if ("" == bOutTime)
-                        return -1
-                    else if ("" == aOutTime)
-                        return 1
-
-                    return (new Date(aOutTime)).getTime() -
-                           (new Date(bOutTime)).getTime()
+                // 検知日時を比較
+                var aKentiTime = a.getAttribute('data-kenti-time')
+                var bKentiTime = b.getAttribute('data-kenti-time')
+                if (aKentiTime != bKentiTime) {
+                    return (new Date(aKentiTime)).getTime() -
+                           (new Date(bKentiTime)).getTime()
                 }
-
-                // 受付日時を比較
-                var aInTime = a.getAttribute('data-in-time')
-                var bInTime = b.getAttribute('data-in-time')
-                if (aInTime != bInTime) {
-                    return (new Date(aInTime)).getTime() -
-                           (new Date(bInTime)).getTime()
-                }
-                
-                // チップ区分比較
-                var aChipType = a.getAttribute('data-chip-type')
-                var bChipType = b.getAttribute('data-chip-type')
-                if (aChipType != bChipType)
-                    return aChipType - bChipType
-
-                // チップ番号比較
-                var aChipNo = a.getAttribute('data-chip-no')
-                var bChipNo = b.getAttribute('data-chip-no')
-                if (aChipNo != bChipNo)
-                    return aChipNo - bChipNo
             })
 
             chips.appendTo(root)
@@ -395,12 +363,10 @@ var L30333Const
                         var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
 
                         // 存在チェック
-                        if (list.length == 0) {
+                        if (list.length > 0) {
+                            list.remove()
+                        }
                             list = $('body').append(elm)
-                        }
-                        else {
-                            list.load(elm)
-                        }
 
                         var images = list.find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
@@ -2008,8 +1974,8 @@ $(function () {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
                 if (areaCd != L30337Model.draggingData.areaCode || tableNo != L30337Model.draggingData.tableNo) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
-                }
+                L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+            }
             }
 
             event.stopPropagation()
@@ -2040,8 +2006,8 @@ $(function () {
                 // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
                 if (areaCd != L30337Model.draggingData.areaCode) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
-                }
+                L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
+            }
             }
 
             event.stopPropagation()

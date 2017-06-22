@@ -694,9 +694,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCode = dto.CdOutaisc;                             // SC応対コード
             ret.ScName = dto.KjSyainmei;                            // SC応対社員名称
             ret.Note = dto.Note;                                    // 特記事項
-            ret.MjPurpose = 
+            ret.MjPurpose =
             (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : dto.MjUmokuteki;              // 来店目的名称
             ret.InTime = dto.DtUketsike;                            // 受付時間
+            ret.KentiTime = dto.dtKenti;                            // 検知時間
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
             ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
