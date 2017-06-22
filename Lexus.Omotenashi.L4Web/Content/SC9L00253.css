@@ -11,9 +11,13 @@
     font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 }
 
+.L00253-table {
+    width: 100%;
+}
+
 .L00253-td {
     height: 270px;
-    width: 420px;
+    width: 45%;
 }
 
 .L00253-DrumrollBox {
@@ -120,5 +124,5 @@
 
 td.L00253-Column {
     font-size: 40px;
-    width: 100px;
+    width: 10%;
 }
