@@ -24,6 +24,11 @@ L00253 = {
     },
 
     /**
+     *  iPad判定フラグ
+     */
+    iPadFlag: false,
+
+    /**
      *  ダイアログ初期表示
      * @param {Function} registerClickCallBack - 登録ボタン押下コールバック関数
      * @param {Function} cancelClickCallBack   - キャンセルボタン押下コールバック関数
@@ -32,14 +37,14 @@ L00253 = {
 
         L00253.SetSpecifiedTime(SpecifiedTime);
 
+        var dlg = L00253Biz.DispDialog();
+
         L00253.SetDrumroll();
 
         var registerCallBack = (registerClickCallBack && typeof registerClickCallBack == "function")    //左ボタンコールバック関数
                                     ? registerClickCallBack : function () { return; };
         var cancelCallBack = (cancelClickCallBack && typeof cancelClickCallBack == "function")          //右ボタンコールバック関数
                             ? cancelClickCallBack : function () { return; };
-
-        var dlg = L00253Biz.DispDialog();
 
         L00253.EnableDialogFunction(registerCallBack, cancelCallBack);
     },
@@ -82,13 +87,11 @@ L00253 = {
 
         if (!L00253.SpecifiedTime.DispDateFlag) {
             // 日付部分非表示の追加css
-            $('.L00253-td').css('width', '330px');
             $('.L00253-DrumrollBox').css({ 'width': '190px' });
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
             $('.L00253-DrumrollBox ul.hour').css('left', '0px');
             $('.L00253-DrumrollBox ul.min').css('left', '87px');
             $('.L00253-DrumrollBox .ans').css('top', '96px');
-            $('.L00253-Btn').css('justify-content', 'space-between');
         }
     },
 
@@ -120,10 +123,25 @@ L00253Biz = {
      */
     DispDialog: function () {
 
+        var height = L00253Const.HEIGHT;
+        var width = L00253.SpecifiedTime.DispDateFlag ? L00253Const.LARGE_WIDTH : L00253Const.SMALL_WIDTH;
+
+        // 解像度を取得
+        var sh = window.screen.height;
+        var sw = window.screen.width;
+
+        // 解像度からiPadと判断した場合、ダイアログサイズを変更
+        if (sh == '1024' && sw == '768') {
+            L00253.iPadFlag = true;
+            height = L00253Const.IPAD_HEIGHT;
+            width = L00253.SpecifiedTime.DispDateFlag ? L00253Const.IPAD_LARGE_WIDTH : L00253Const.IPAD_SMALL_WIDTH;
+        }
+
+
         var dlg = $('#L00253').dialog({
             title: L00253.SpecifiedTime.Title,
-            height: L00253Const.HEIGHT,
-            width: L00253.SpecifiedTime.DispDateFlag ? L00253Const.LARGE_WIDTH : L00253Const.SMALL_WIDTH,
+            height: height,
+            width: width,
             resizable: false,     //サイズ変更
             closeOnEscape: false, //ESCキー押下で閉じない
             modal: true,          //背面モーダル
@@ -204,5 +222,10 @@ L00253Const = {
      */
     HEIGHT: "470",       // 高さ
     LARGE_WIDTH: "1000", // 幅(日付けあり)
-    SMALL_WIDTH: "650"   // 幅(日付けなし)
+    SMALL_WIDTH: "650",  // 幅(日付けなし)
+
+    IPAD_HEIGHT: "600",
+    IPAD_LARGE_WIDTH: "1350", // 幅(日付けあり)
+    IPAD_SMALL_WIDTH: "900",  // 幅(日付けなし)
+
 };

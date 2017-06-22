@@ -222,6 +222,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("FG_RYUUI")]
         public string RyuuiFlag { get; set; }
+
+        /// <summary>
+        /// 申し送りフラグ (0:申し送りが存在しない 1:申し送りが存在する)
+        /// </summary>
+        [Column("FG_MOUSI")]
+        public string MousiFlag { get; set; }
         #endregion
     
     }

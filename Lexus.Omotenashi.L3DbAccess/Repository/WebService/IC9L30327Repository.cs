@@ -55,6 +55,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         public List<IC9L30327_DTO> GetCustomerInfo(string kaisyaCd, string tenpoCd, string areaCd)
         {
             DataTable dt = new DataTable();
+            string[] arrAreaCd = areaCd.Split(',');
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -73,13 +74,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                       L240V.KN_OKYAKUSE SEI,
                       L240V.KJ_OKYAKUM  SEIMEI,
                       NVL(L241V.MJ_SSKAOIMG, '') MJ_SKAOIMG,
-                      CASE WHEN L240V.FG_RYUUI = '1' OR L240V.CD_TODOID = 1 OR TRIM(NVL(L240V.KJ_KYAYOBI1,'') || NVL(L240V.KJ_KYAYOBI2, '')) is not null THEN '1'
+                      CASE WHEN L240V.FG_RYUUI = '1' OR TRIM(NVL(L240V.KJ_KYAYOBI1,'') || NVL(L240V.KJ_KYAYOBI2, '')) is not null THEN '1'
                       ELSE '0' END FG_RYUUI,
+                      CASE WHEN L240V.CD_TODOID = 1 THEN '1'
+                      ELSE '0' END FG_MOUSI,
                       --L240V.FG_RYUUI
-                      L310T.CD_TAREA,
-                      L301M.MJ_TANAMEA,
-                      L310T.CD_TABLENO,
-                      L302M.MJ_TABLENO MJ_TABLENO
+                      DECODE(L310T.DD_TAITEN , NULL,L310T.CD_TAREA,:CD_TAITEN) CD_TAREA,
+                      DECODE(L310T.DD_TAITEN , NULL,L301M.MJ_TANAMEA,:MJ_TAITEN) MJ_TANAMEA,
+                      DECODE(L310T.DD_TAITEN , NULL,L310T.CD_TABLENO,'') CD_TABLENO,
+                      DECODE(L310T.DD_TAITEN , NULL,L302M.MJ_TABLENO,'') MJ_TABLENO
                     FROM
                       TVWL310T L310T
                     INNER JOIN TVWL240V L240V
@@ -99,20 +102,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     WHERE
                           L310T.CD_KAISYA   = :CD_KAISYA
                       AND L310T.CD_TENPO    = :CD_TENPO
-                      AND L310T.DD_TAITEN  IS NULL
                       AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
                       AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
 
+                // 全エリア指定か退店エリアを含む検索
+                if ((arrAreaCd.Length == 1 && arrAreaCd[0].Trim().Length == 0) || (arrAreaCd.Length > 1 && areaCd.Contains(L3Constant.API_CONST.CD_VTENPOAREA.TAITEN)))
+                {
+                    cmd.CommandText += @"
+                      AND (L310T.DD_TAITEN  IS NULL
+                      OR TO_CHAR(L310T.DD_TAITEN,'YYYYMMDD')  = TO_CHAR(SYSDATE,   'YYYYMMDD'))";
+                }
+                // 退店エリアのみの検索
+                else if (arrAreaCd.Length == 1 && areaCd.Contains(L3Constant.API_CONST.CD_VTENPOAREA.TAITEN))
+                {
+                    cmd.CommandText += @"
+                      AND TO_CHAR(L310T.DD_TAITEN,'YYYYMMDD')  = TO_CHAR(SYSDATE,   'YYYYMMDD')";
+                }
+                // 退店エリアを含まない検索
+                else
+                {
+                    cmd.CommandText += @"
+                      AND L310T.DD_TAITEN  IS NULL";
+                }
 
                 cmd.CommandText += @"
                       AND L310T.KB_DELETE   = :KB_DELETE
                     ORDER BY
-                      L301M.NU_DSPORDRA, L310T.CD_TABLENO NULLS LAST, L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP";
+                      DECODE(L310T.DD_TAITEN , NULL,L301M.NU_DSPORDRA,NULL) NULLS LAST, L310T.CD_TABLENO NULLS LAST, L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP";
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":CD_TAITEN", L3Constant.API_CONST.CD_VTENPOAREA.TAITEN);
+                cmd.Add(":MJ_TAITEN", L3Constant.API_CONST.MJ_VTENPOAREA.TAITEN);
 
                 // コマンド実行
                 this.Fill(dt, cmd);

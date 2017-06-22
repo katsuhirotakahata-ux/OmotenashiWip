@@ -207,6 +207,28 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string COMP = "30";
             }
+
+            /// <summary>
+            /// 仮想店舗エリアコード
+            /// </summary>
+            public static class CD_VTENPOAREA
+            {
+                /// <summary>
+                /// TA：退店エリア
+                /// </summary>
+                public const string TAITEN = "TA";
+            }
+
+            /// <summary>
+            /// 仮想店舗エリア名
+            /// </summary>
+            public static class MJ_VTENPOAREA
+            {
+                /// <summary>
+                /// 退店：退店エリア名
+                /// </summary>
+                public const string TAITEN = "退店";
+            }
         }
         #endregion
 
