@@ -31,7 +31,7 @@ body {
 }
 
     .inputRow li:first-child {
-        width: 280px;
+        width: 200px;
         text-align: left;
     }
 
@@ -74,7 +74,6 @@ body {
 }
 
 .popupButton2 {
-    position: absolute;
     float: right;
     right: 100px;
     width: 250px;
@@ -86,8 +85,6 @@ body {
     border-radius: 10px;
     border: none;
     background-size: 103% 110%;
-    /*font-size:20px;*/
-    margin: 0 10px;
 }
 
 .graybutton {
@@ -95,6 +92,10 @@ body {
     background-size: 103% 110%;
     color: rgba(235, 235, 235,0.5);
     pointer-events: none;
+}
+
+.liLongWidth {
+    width:700px
 }
 
 .closebtn {
@@ -108,14 +109,19 @@ body {
     width: 30px;
     height: 30px;
 }
+/*
+#searchCstVclMyStore{
+    top: 430px;
+}
 
-#searchCstVcl{
-    top: 300px;
+#searchCstVclAllStore{
+    top: 505px;
 }
 
 #createVcl{
-    top: 375px;
+    top: 280px;
 }
+    */
 .regnumTxt {
     border-style: solid;
     border-width: 1px;
@@ -147,12 +153,27 @@ body {
     font-size: 38px;
     float: left;
     margin: 0 5px;
+}
+
+.imeActive {
     ime-mode: active;
+}
+
+.imeInActive {
+    ime-mode: inactive;
+}
+
+.imeDisabled {
+    ime-mode: disabled;
 }
 
 #KnOkyakuse {
     background-color: rgb(247,215,79);
 }
+#KjOkyakum{
+    background-color: rgb(247,215,79);
+}
+
 input[type='radio']{
     margin: 0 15px;
     width: 24px;
@@ -171,7 +192,6 @@ input[type='radio']{
     font-size: 38px;
     float: left;
     margin: 0 5px;
-    ime-mode:inactive;
 }
 
 .active {
@@ -190,6 +210,19 @@ input[type='radio']{
     font-size: 25px;
 }
 
+.selectBoxRikusi {
+    border-radius: 5px;
+    border: none;
+    background: url("../Image/Common/dropdown2.png") no-repeat;
+    background-size: 100% 100%;
+    /*color:#ffffff;*/
+    padding: 5px 102px 5px 5px;
+    width: 280px;
+    height: 60px;
+    font-size: 38px;
+    float:left;
+}
+
 select::-ms-expand {
     display: none;
 }
@@ -205,7 +238,7 @@ select, .popupButton, .popupButton2, .closebtn {
     -ms-flex-direction: column;
     padding-right: 25px;
     /*padding-top: 15px;*/
-    height: 420px;
+    height: 348px;
 }
 
 .resultTblHead {
@@ -313,7 +346,7 @@ ul {
 .searchResultDetail {
     -ms-overflow-style: -ms-autohiding-scrollbar;
     overflow-y: auto;
-    height: 350px;
+    height: 280px;
 }
 
 #SC9L00225_Loading {

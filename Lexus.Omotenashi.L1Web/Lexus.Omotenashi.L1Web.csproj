@@ -228,6 +228,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton2.png">
       <Link>Image\calendarButton2.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton4.png">
+      <Link>Image\calendarButton4.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton.png">
       <Link>Image\calendarDayButton.png</Link>
     </Content>
@@ -366,6 +369,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
       <Link>Image\pop_bg010.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg011.png">
+      <Link>Image\pop_bg011.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -399,6 +405,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
       <Link>Image\tab_btn03_on.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\textbox_tea_active.png">
+      <Link>Image\textbox_tea_active.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\timeline.png">
       <Link>Image\timeline.png</Link>
     </Content>
@@ -416,6 +425,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\flowtype.js">
+      <Link>Scripts\flowtype.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\icrop.push.Lexus.js">
       <Link>Scripts\icrop.push.Lexus.js</Link>

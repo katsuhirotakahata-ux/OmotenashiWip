@@ -55,8 +55,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="tAreaCd">戻り先店内エリアコード</param>
         /// <returns></returns>
-        SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd, string returnTAreaCd);
+        SC9L30341_TENPO_OUT_DTO GetReturnTFloorCd(string kaisyaCd, string tenpoCd, string tAreaCd);
 
         /// <summary>
         /// 駐車エリアマスタ取得

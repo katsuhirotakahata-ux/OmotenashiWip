@@ -6,6 +6,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Reflection;
 using System.Threading.Tasks;
+using System.Globalization;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.Common.DbUtil;
@@ -407,10 +408,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //{
             //    throw new ArgumentException("Invalid value of argument [TmSgyoed]");
             //}
-            if (DdUmodori == null && TmUmodori == null && DdSgyoed == null && TmSgyoed == null)
-            {
-                return ResultCode.Success;
-            }
+            //if (DdUmodori == null && TmUmodori == null && DdSgyoed == null && TmSgyoed == null)
+            //{
+            //    return ResultCode.Success;
+            //}
 
             // 対象の来店通知を検索する、取得した来店通知を更新する
             this.DbContext.NotifyVisitInfomation.UpdateWorkEndDateTimeInfo(NotifyVisitID,DdUmodori , TmUmodori, DdSgyoed, TmSgyoed);
@@ -510,6 +511,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 退店日時を更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, LeaveTime);
+                // 来店通知の取得
+                var model = GetRaitenTuti(NotifyVisitID);
+                // 洗車枠の確認
+                if(model.NoWash != null && model.NoWash.Value != 0) {
+                    var washList = this.ServiceContext.VehicleWash.GetWashPlanInfo(model.CdKaisya, model.CdTenpo, model.CdVcl, null, NotifyVisitID);
+                    // 洗車枠がなければ、来店通知の洗車枠情報をクリア
+                    // ※すでに洗車が完了している場合など、洗車枠が残っている場合は、クリアしない
+                    if (washList.Count == 0)
+                    {
+                        CancelWashReservation(NotifyVisitID);
+                    }
+                }
                 // ご用命リストテーブルにステータスを更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, "90");
                 // 申し送りリストテーブルにステータスを更新する
@@ -549,6 +562,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 申し送りリストテーブルに来店通知IDを更新する
             this.DbContext.NotifyVisitInfomation.UpdateTVWL022TCdRtuke(NotifyVisitID);
 
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの外出戻り日時を更新する処理
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DtGmodori">外出戻り日時</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateGaisyutuModoriDataTime(decimal NotifyVisitID, DateTime? DtGmodori)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
+
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+
+            // 来店通知を更新する
+            int result = this.DbContext.NotifyVisitInfomation.UpdateGaisyutuModoriDt(NotifyVisitID, DtGmodori);
+
+            // 更新されていない場合
+            if (result == 0)
+            {
+                throw new ApplicationException("Invalid value of TVWL225T Data.");                
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
         }
         #endregion

@@ -34,7 +34,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201705221445")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703221200")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/jquery.flickEndless-1.0.3.js")"></script>
-
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
   <script>
     $(function() {
       SC9L00228.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00228")';
@@ -165,7 +165,6 @@
                         <!-- 商談 -->
                         <div class="purpose-info opportunity-panel">
                             @*<div class="purpose-info-title">商談予約</div>*@
-                            <hr />
                             <div class="infoCar">
                                 <table>
                                 </table>
@@ -250,34 +249,11 @@
                   </div>
                 </div>
               </div>
-
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td><button id="deliverycar-mati" class="mati-gaisyutu-button">待ち</button></td>
-                    <td><button id="deliverycar-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
-                  </tr>
-                  <tr>
-                    <td></td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="deliverycar-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="deliverycar-returntime-value" type="hidden"></div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
             </div>
 
             <!-- 洗車来店 -->
             <div class="purpose-info carwash-panel">
-              <div class="purpose-info-title">洗車来店</div>
+              @*<div class="purpose-info-title">洗車来店</div>*@
               <table>
                 <tr>
                   <th>待ち時間</th>
@@ -355,28 +331,6 @@
                   </td>
                 </tr>
               </table>
-              <div class="mati-gaisyutu">
-                <table>
-                  <tr>
-                    <td><button id="puse-mati" class="mati-gaisyutu-button">待ち</button></td>
-                    <td><button id="puse-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
-                  </tr>
-                  <tr>
-                    <td></td>
-                    <td>
-                      <div class="returntime-box">
-                        <div id="puse-returntime-ctrl" class="drumroll">
-                          <ul class="day"></ul>
-                          <ul class="hour"></ul>
-                          <ul class="min"></ul>
-                          <div class="ans">
-                            <input id="puse-returntime-value" type="hidden"></div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
             </div>
 
             <!-- その他 -->
@@ -416,7 +370,7 @@
 
             <!-- サービス飛び込み -->
             <div class="purpose-info service-panel">
-              <div class="purpose-info-title">サービス飛び込み</div>
+              @*<div class="purpose-info-title">サービス飛び込み</div>*@
               <table>
                 <tr>
                   <th>メモ</th>
@@ -450,6 +404,17 @@
             </div>
 
           </div>
+        </div>
+
+        <div class="detailsbox-tea">
+            <div class="tit">呈茶情報</div>
+            <div class="inner">
+                <div class="textBox">
+                    <div class="editBtn" id="btnFavorite">お好み</div>
+                    <div id="okonomiView" class="okonomi view"></div>
+                    <input id="okonomiEdit" class="okonomi edit" value="" style="display:none" />
+                </div>
+            </div>
         </div>
 
       </div>
