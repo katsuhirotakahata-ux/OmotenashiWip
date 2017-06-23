@@ -95,7 +95,7 @@ L00253 = {
 
             // iPad用の追加css
             if (L00253.iPadFlag == true) {
-                $('.L00253-DrumrollBox').css({ 'width': '180px', 'transform': 'scale(2)'});
+                $('.L00253-DrumrollBox').css({ 'width': '180px', 'zoom': '200%', 'height': '100%' });
                 $('.L00253-DrumrollBox .ans').css('top', '73px');
                 $('.L00253-td').css('width', '45%');
             }
