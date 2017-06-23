@@ -129,8 +129,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<string> birthdayList = new List<string>();
             if (!string.IsNullOrEmpty(dto.CdDcstmr) && dto.CdDcstmr != "0")
             {
+                var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(dto.CdKaisya, dto.CdDcstmr);
+                if (birth != null)
+                {
+                    birthdayList.Add(birth.DdSeinen);
+                }
+
                 // 基幹顧客IDがある場合のみ、家族と本人の誕生日を取得する
-                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, true);
+                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
 
                 foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
                 {
