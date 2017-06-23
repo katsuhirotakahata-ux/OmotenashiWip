@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             
             model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
             model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
-            //model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
+            model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
             CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
             model.WorkerNumber = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
 
