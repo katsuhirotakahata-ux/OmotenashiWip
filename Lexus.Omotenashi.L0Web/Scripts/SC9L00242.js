@@ -678,6 +678,8 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
                     "</li>");
         $("#GroupCd", html).val(groupCd);
         $("#KaoTutiId", html).val(KaoTutiId);
+        $("#KaoTourokuId", html).val("0");
+        $("#KaoKokyakuId", html).val("0");
         $(".faceimg", html).attr("src", mjSkaoimg);
         html.draggable({
             helper: "clone",

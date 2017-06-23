@@ -87,11 +87,18 @@ L00253 = {
 
         if (!L00253.SpecifiedTime.DispDateFlag) {
             // 日付部分非表示の追加css
-            $('.L00253-DrumrollBox').css({ 'width': '190px', 'transform': 'scale(1.1)' });
+            $('.L00253-DrumrollBox').css({ 'width': '190px' });
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
             $('.L00253-DrumrollBox ul.hour').css('left', '0px');
             $('.L00253-DrumrollBox ul.min').css('left', '87px');
-            $('.L00253-DrumrollBox .ans').css('top', L00253.iPadFlag ? '104px' : '96px');
+            $('.L00253-DrumrollBox .ans').css('top', '96px');
+
+            // iPad用の追加css
+            if (L00253.iPadFlag == true) {
+                $('.L00253-DrumrollBox').css({ 'width': '180px', 'transform': 'scale(2)'});
+                $('.L00253-DrumrollBox .ans').css('top', '73px');
+                $('.L00253-td').css('width', '45%');
+            }
         }
     },
 
@@ -136,7 +143,7 @@ L00253Biz = {
         if (sh == '1024' && sw == '768') {
             L00253.iPadFlag = true;
             height = L00253Const.IPAD_HEIGHT;
-            width = L00253.SpecifiedTime.DispDateFlag ? L00253Const.IPAD_LARGE_WIDTH : L00253Const.IPAD_SMALL_WIDTH;
+            width = L00253Const.IPAD_WIDTH;
         }
 
 
@@ -226,9 +233,11 @@ L00253Const = {
     LARGE_WIDTH: "1000", // 幅(日付けあり)
     SMALL_WIDTH: "650",  // 幅(日付けなし)
 
-    IPAD_HEIGHT: "600",
-    IPAD_LARGE_WIDTH: "1350", // 幅(日付けあり)
-    IPAD_SMALL_WIDTH: "900",  // 幅(日付けなし)
+    /**
+     *  画面サイズ(iPad)
+     */
+    IPAD_HEIGHT: "1000",
+    IPAD_WIDTH: "1200",
 
     CLICK: 'click',
     TAP: 'touchstart',
