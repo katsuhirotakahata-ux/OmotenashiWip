@@ -477,7 +477,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.DdSgyost = dto.DDSIYOST;
             update.TmSgyost = dto.TMSIYOST;
             update.CdJisekiSt = dto.CD_JISEKIST;
-            update.DtSyukoyt = dto.DTSYUKOYT;
 
             // お客様名カナ（ユーティリティを使用）
             update.KnOkyakuse = dto.KNOKYAKUSE ?? string.Empty;
