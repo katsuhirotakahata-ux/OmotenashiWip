@@ -39,7 +39,7 @@ L00251 = {
     cdKaisya: '',
     cdTenpo: '',
     backUrl: '',
-    listScrollFlag: false,
+    listScrollFlag: true,
     resetScrollFlag: false,
 
     // 作業人数設定されているもの
@@ -581,42 +581,18 @@ L00251 = {
 // 初期化
 $(function () {
     // スクロールを無効にする
-    $(window).on('touchmove.noScroll', function (event) {
+    $(window).on('touchmove', function (event) {
         event.preventDefault();
-    });
-    $('#L00251-scroll').on('scroll', function () {
-        if (L00251.listScrollFlag) {
-            L00251.defaultScroll('#L00251-scroll');
-        }
-    });
-    // リストをタッチした時に
+    })
     $('#L00251-scroll').on('touchstart', function (event) {
-        // スクロールバーが出ていたらスクロール無効を解除する
-        if ($(event.target).get(0).offsetHeight < $(event.target).get(0).scrollHeight) {
-            L00251.listScrollFlag = false;
-            $(window).off('.noScroll');
-            $(window).on('touchmove.noScroll', function (event) {
-                if (event.originalEvent.changedTouches[0].clientY <= 0) {
-                    L00251.resetScrollFlag = true;
-                }
-            });
-        }
-    });
-    // タッチ終了した時にスクロールを無効にする
-    $(window).on('touchend', function (event) {
-        L00251.listScrollFlag = true;
-        // スクロールを無効にする
-        $(window).off('.noScroll');
-        $(window).on('touchmove.noScroll', function (event) {
-            event.preventDefault();
-        });
-    });
-    $(window).on('touchcancel', function (event) {
-        $(window).on('touchmove.noScroll', function (event) {
-            event.preventDefault();
-        });
-        L00251.resetScrollFlag = true;
-    });
+        event.stopPropagation();
+    })
+    $('#L00251-scroll').on('touchmove', function (event) {
+        event.stopPropagation();
+    })
+    $('#L00251-scroll').on('touchend', function (event) {
+        event.stopPropagation();
+    })
 
     // 追加ボタン
     $('#L00251-add-btn').on('touchstart', function (event) {
@@ -638,7 +614,8 @@ $(function () {
         //    L00251.setButtonEventHandler()
         //    L00251.setTimeEventHandler()
         //})
-        window.location = decodeURIComponent(L00251.backUrl);
+        L00251.onLoadingPanel()
+        window.location = L00251.backUrl;
         return false;
     })
 
