@@ -95,7 +95,7 @@ L00253 = {
 
             // iPad用の追加css
             if (L00253.iPadFlag == true) {
-                $('.L00253-DrumrollBox').css({ 'width': '180px', 'transform': 'scale(2)'});
+                $('.L00253-DrumrollBox').css({ 'width': '180px', 'zoom': '200%', 'height': '100%' });
                 $('.L00253-DrumrollBox .ans').css('top', '73px');
                 $('.L00253-td').css('width', '45%');
             }
@@ -206,7 +206,7 @@ L00253Biz = {
 
             L00253Biz.CloseDialog();
         } else {
-            alert("終了時間は開始時間より後の時間を入力してください");
+            setTimeout(function () { alert("終了時間は開始時間より後の時間を入力してください"); }, 0);
         }
     },
 
