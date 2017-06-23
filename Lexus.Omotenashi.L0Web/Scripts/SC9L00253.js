@@ -206,7 +206,7 @@ L00253Biz = {
 
             L00253Biz.CloseDialog();
         } else {
-            alert("終了時間は開始時間より後の時間を入力してください");
+            setTimeout(function () { alert("終了時間は開始時間より後の時間を入力してください"); }, 0);
         }
     },
 
