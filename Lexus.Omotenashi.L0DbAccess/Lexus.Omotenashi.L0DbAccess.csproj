@@ -65,6 +65,8 @@
     <Compile Include="DTO\GoyomeiMasterDTO.cs" />
     <Compile Include="DTO\TransferOfMasterDTO.cs" />
     <Compile Include="DTO\TVWL108TDTO.cs" />
+    <Compile Include="DTO\VehicleWashMasterDTO.cs" />
+    <Compile Include="DTO\SC9L00252DTO.cs" />
     <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
@@ -91,6 +93,8 @@
     <Compile Include="Interface\ITransferOfMasterRepository.cs" />
     <Compile Include="Interface\IMemoRepository.cs" />
     <Compile Include="Interface\IVisitorDbTableRepository.cs" />
+    <Compile Include="Interface\IVehicleWashMasterRepository.cs" />
+    <Compile Include="Interface\ISC9L00252Repository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
@@ -105,7 +109,6 @@
     <Compile Include="VehicleConditionRepository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
-    <Compile Include="VehicleWashReservationRepository.cs" />
     <Compile Include="CreateReservationRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
     <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
@@ -151,7 +154,6 @@
     <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="Interface\ICreateReservationRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
-    <Compile Include="Interface\IVehicleWashReservationRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IFaceAuthenticationRepository.cs" />
@@ -204,6 +206,8 @@
     <Compile Include="TransferOfMasterRepository.cs" />
     <Compile Include="VisitPurposeInfoRepository.cs" />
     <Compile Include="MemoRepository.cs" />
+    <Compile Include="VehicleWashMasterRepository.cs" />
+    <Compile Include="SC9L00252Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

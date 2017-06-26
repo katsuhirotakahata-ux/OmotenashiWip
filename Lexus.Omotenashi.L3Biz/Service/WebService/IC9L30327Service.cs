@@ -128,29 +128,98 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 顧客情報一覧を取得する
         /// <param name="xmlData">IC9L30327RequestXmlData</param>
         /// <returns>エリア情報</returns>
-        public IC9L30327Model GetAreaVisitors(string kaisyaCd, string tenpoCd, string AreaCode, string Index, string Size, string TransmissionDate)
+        public IC9L30327Model GetAreaVisitors(string kaisyaCd, string tenpoCd, string AreaCode, string TransmissionDate)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             //データ取得
             List<IC9L30327_DTO> list = new List<IC9L30327_DTO>();
-            list = DbContext.IC9L30327.GetCustomerInfo(kaisyaCd, tenpoCd, AreaCode, Index, Size);
+            list = DbContext.IC9L30327.GetCustomerInfo(kaisyaCd, tenpoCd, AreaCode);
 
+
+            //変換
+            var aList = new List<L30327_AreaListData>();
+            string saveAreaCd = "";
+            string saveTableNo = "";
+            string[] arrAreaCode = AreaCode.Split(',');
+            L30327_AreaListData area = new L30327_AreaListData();
+            L30327_TableListData table = new L30327_TableListData();
+            foreach (IC9L30327_DTO data in list) 
+            {
+                // 引数のエリアコードに無いデータは飛ばす
+                if (AreaCode.Trim().Length > 0 && !AreaCode.Contains(data.CdTArea))
+                {
+                    continue;
+                }
+
+                L30327_CustomerInfoData customer = new L30327_CustomerInfoData();
+                
+                customer.CdRtt = data.CdRtt.ToString();
+                customer.CdCstmr = data.CdCstmr.ToString();
+                customer.NoRChip = data.NoRChip;
+                customer.KbRChip = data.KbRChip;
+                customer.KnOkyakuse = data.KnOkyakuse;
+                customer.KnOkyakume = data.KnOkyakume;
+                customer.KjOkyaku = data.KjOkyaku;
+                customer.ImageUrl = data.ImageUrl;
+                customer.RyuuiFlag = data.RyuuiFlag;
+                customer.MousiFlag = data.MousiFlag;
+
+                if (saveAreaCd.Trim().Length == 0)
+                {
+                    area.CdTArea = data.CdTArea;
+                    area.MjTANameA = data.MjTANameA;
+                    table.CdTableNo = data.CdTableNo;
+                    table.MjTableNo = data.MjTableNo;
+                    table.Customer.Add(customer);
+                    saveAreaCd = data.CdTArea;
+                    saveTableNo = data.CdTableNo;
+                }
+                else if (saveAreaCd == data.CdTArea)
+                {
+                    if (saveTableNo == data.CdTableNo)
+                    {
+                        table.Customer.Add(customer);
+                    }
+                    else
+                    {
+                        area.Table.Add(table);
+                        table = new L30327_TableListData();
+                        table.CdTableNo = data.CdTableNo;
+                        table.MjTableNo = data.MjTableNo;
+                        table.Customer.Add(customer);
+                        saveTableNo = data.CdTableNo;
+                    }
+                }
+                else
+                {
+                    area.Table.Add(table);
+                    aList.Add(area);
+                    table = new L30327_TableListData();
+                    area = new L30327_AreaListData();
+                    area.CdTArea = data.CdTArea;
+                    area.MjTANameA = data.MjTANameA;
+                    table.CdTableNo = data.CdTableNo;
+                    table.MjTableNo = data.MjTableNo;
+                    table.Customer.Add(customer);
+                    saveAreaCd = data.CdTArea;
+                    saveTableNo = data.CdTableNo;
+                }
+            }
+
+            if (area.CdTArea != null && area.CdTArea.Trim().Length > 0)
+            {
+                if (table.Customer !=  null && table.Customer.Count > 0)
+                {
+                    area.Table.Add(table);
+                }
+                aList.Add(area);
+            }
             List<L30327_CustomerInfoData> tList = new List<L30327_CustomerInfoData>();
             IC9L30327Model ResultData = new IC9L30327Model();
-            ResultData.Count = "0";
-            //ResultData.ResultCode = "0000";
-            //ResultData.Message = string.Empty;
-
-            if (list != null && list.Count > 0)
-            {
-                //変換
-                DbUtil.SetDTOListValueFromDTOList<L30327_CustomerInfoData, IC9L30327_DTO>(tList, list);
-            }
             ResultData.ReceivedDate = TransmissionDate;
             ResultData.TransmissionDate = DateTime.Now.ToString();
-            ResultData.Count = tList.Count.ToString();
-            ResultData.Data = (tList.Count != 0) ? tList : null;
+            ResultData.Data = (aList.Count != 0) ? aList : null;
 
             //ResultData.setParameter(xmlData.Head.TransmissionDate, "0000", string.Empty, list);
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -194,50 +263,48 @@ namespace Lexus.Omotenashi.L3Biz.Service
             string strFacePath = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW];
 
             // CustomerList値の設定
-            createRespDetail.CustomerList = new IC9L30327ResponseXmlData.CustomerList();
-            createRespDetail.CustomerList.Count = "0";
-            if (xmlData != null &&
-                xmlData.Detail != null &&
-                string.IsNullOrEmpty(xmlData.Detail.Index))
-            {
-                createRespDetail.CustomerList.Index = "0";
-            }
-            else if (!string.IsNullOrEmpty(xmlData.Detail.Index))
-            {
-                createRespDetail.CustomerList.Index = xmlData.Detail.Index;
-            }
-            else
-            {
-                createRespDetail.CustomerList.Index = "";
-            }
+            createRespDetail.AreaList = new List<IC9L30327ResponseXmlData.AreaList>();
 
             if (tCustomerInfoData != null)
             {
-                //データ件数をセット
-                createRespDetail.CustomerList.Count = tCustomerInfoData.Count;
-
                 if (tCustomerInfoData.Data != null)
                 {
                     string dispNameKana = "";
 
-                    // リクエストの件数だけ結果をセットする
-                    foreach (L30327_CustomerInfoData info in tCustomerInfoData.Data)
+                    // 取得したエリア内顧客情報をエリア内顧客情報一覧取得IF（Response）に入れる
+                    foreach (L30327_AreaListData info in tCustomerInfoData.Data)
                     {
-                        // お客様カナ 姓・名 生成
-                        dispNameKana = info.KnOkyakuse;
-                        dispNameKana = (!string.IsNullOrEmpty(dispNameKana)) ? dispNameKana + " " + info.KnOkyakume : info.KnOkyakume;
-
-                        createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
+                        // AreaList作成
+                        IC9L30327ResponseXmlData.AreaList arealist = new IC9L30327ResponseXmlData.AreaList();
+                        arealist.AreaCode = info.CdTArea != null ? info.CdTArea : "";
+                        arealist.AreaName = info.MjTANameA != null ? info.MjTANameA : "";
+                        foreach (L30327_TableListData table in info.Table)
                         {
-                            CdNotifyVisit = info.CdRtt != null ? info.CdRtt: "",
-                            CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
-                            TipNo = info.NoRChip != null ? info.NoRChip : "",
-                            TipKbn = info.KbRChip != null ? info.KbRChip : "",
-                            Kanamei = dispNameKana != null ? dispNameKana : "",
-                            Kanjimei = info.KjOkyaku != null ? info.KjOkyaku : "",
-                            ImageUrl = info.ImageUrl != null ? System.IO.Path.Combine(strFacePath,  info.ImageUrl.Replace(@"\","/")) : "",
-                            RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
-                        });
+                            // TableListInfo作成
+                            IC9L30327ResponseXmlData.TableListInfo tableinfo = new IC9L30327ResponseXmlData.TableListInfo();
+                            tableinfo.TableNo = table.CdTableNo != null ? table.CdTableNo : "";
+                            tableinfo.TableName = table.MjTableNo != null ? table.MjTableNo : "";
+                            foreach (L30327_CustomerInfoData customer in table.Customer)
+                            {
+                                // CustomerInfo作成
+                                // お客様カナ 姓・名 生成
+                                dispNameKana = customer.KnOkyakuse;
+                                dispNameKana = (!string.IsNullOrEmpty(dispNameKana)) ? dispNameKana + " " + customer.KnOkyakume : customer.KnOkyakume;
+                                IC9L30327ResponseXmlData.CustomerInfo customerinfo = new IC9L30327ResponseXmlData.CustomerInfo();
+                                customerinfo.CdNotifyVisit = customer.CdRtt != null ? customer.CdRtt : "";
+                                customerinfo.CustomerId = customer.CdCstmr != null ? customer.CdCstmr : "";
+                                customerinfo.TipNo = customer.NoRChip != null ? customer.NoRChip : "";
+                                customerinfo.TipKbn = customer.KbRChip != null ? customer.KbRChip : "";
+                                customerinfo.Kanamei = dispNameKana != null ? dispNameKana : "";
+                                customerinfo.Kanjimei = customer.KjOkyaku != null ? customer.KjOkyaku : "";
+                                customerinfo.ImageUrl = customer.ImageUrl != null ? System.IO.Path.Combine(strFacePath, customer.ImageUrl.Replace(@"\", "/")) : "";
+                                customerinfo.RyuuiFlag = customer.RyuuiFlag != null ? customer.RyuuiFlag : "";
+                                customerinfo.MousiFlag = customer.MousiFlag != null ? customer.MousiFlag : "";
+                                tableinfo.CustomerInfo.Add(customerinfo);
+                            }
+                            arealist.TableListInfo.Add(tableinfo);
+                        }
+                        createRespDetail.AreaList.Add(arealist);
                     }
                 }
             }
@@ -278,13 +345,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
             //エリアコード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
+            string[] arrayAreaCode = xmlData.Detail.AreaCode.Split(',');
+            for (int i = 0; i < arrayAreaCode.Length; i++)
+            {
+                WebServiceUtil.CheckItemValue(arrayAreaCode[i], ItemID.AreaCode, WebServiceUtil.ItemType.OPTIONAL, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
+            }
 
-            // リスト取得開始位置
-            WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Index, WebServiceUtil.ValueType.NUMERIC);
+            //// リスト取得開始位置
+            //WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Index, WebServiceUtil.ValueType.NUMERIC);
 
-            //要求数
-            WebServiceUtil.CheckItemValue(xmlData.Detail.Size, ItemID.Size, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Size, WebServiceUtil.ValueType.NUMERIC);
+            ////要求数
+            //WebServiceUtil.CheckItemValue(xmlData.Detail.Size, ItemID.Size, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Size, WebServiceUtil.ValueType.NUMERIC);
         }
 
         #endregion

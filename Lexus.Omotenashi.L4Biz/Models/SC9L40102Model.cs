@@ -38,5 +38,15 @@ namespace Lexus.Omotenashi.L4Biz.Models
         /// 拭上情報リスト
         /// </summary>
         public List<WashWaitVehicleInfo> WipeWaitVehicleList { set; get; }
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int WashWaitTime { get; set; }
+
+        /// <summary>
+        /// 作業人数
+        /// </summary>
+        public int WorkerNumber { get; set; }
     }
 }

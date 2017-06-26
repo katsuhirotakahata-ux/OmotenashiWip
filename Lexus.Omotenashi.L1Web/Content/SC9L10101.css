@@ -128,7 +128,8 @@
   background-size: 100% 100%;
   width: 168px;
   height: 44px;
-  padding-left: 4px;
+  padding-left: 10px!important;
+  background-color:transparent!important;
   font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
   font-size: 22px;
 }

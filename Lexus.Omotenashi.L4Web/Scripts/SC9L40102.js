@@ -20,6 +20,10 @@ SC9L40102.STATUS_END = '32';
  */
 SC9L40102.ControllerPath = '/SC9L40102';
 /**
+ * マスタメンテナンス画面のパス
+ */
+SC9L40102.MasterMaintenancePath = '/SC9L00251'
+/**
  * 会社コード
  */
 SC9L40102.cdKaisya = '';
@@ -114,11 +118,34 @@ SC9L40102.Commit = function(cdVcl, rttId, cdStatus) {
   });
 }
 /**
+ * 作業人数取得
+ */
+SC9L40102.GetWorkerNumber = function () {
+  $.ajax({
+    type: 'POST',
+    url: SC9L40102.ControllerPath + '/GetWorkerNumber',
+    data: {
+      'cdKaisya': SC9L40102.cdKaisya,
+      'cdTenpo': SC9L40102.cdTenpo,
+    },
+    success: function (data) {
+      // 作業人数セット
+      SC9L40102.SetWorkerNumber(data);
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+    }
+  });
+}
+/**
  * 読み込んだデータをセットします
  */
 SC9L40102.SetData = function(data) {
   SC9L40102.VehicleWipeNumber = data.VehicleWipeNumber;
   SC9L40102.SetWashNumber(data.VehicleWipeNumber);
+  SC9L40102.SetWaitTime(data.WashWaitTime);
+  SC9L40102.SetWorkerNumber(data.WorkerNumber);
   SC9L40102.WipeWaitVehicleList = data.WipeWaitVehicleList;
   SC9L40102.SetChipList(data.WipeWaitVehicleList);
   SC9L40102.HideLoading();
@@ -129,14 +156,38 @@ SC9L40102.SetData = function(data) {
 SC9L40102.SetWashNumber = function(data) {
   // 予定
   $('#wait-num').text(data.wait.TotalNumber);
-  $('#sensya-num').text(data.wait.FreeNumber);
-  $('#seibi-num').text(data.wait.MaintNumber);
-  $('#sonota-num').text(data.wait.OtherNumber);
   // 完了
   $('#finish-num').text(data.comp.TotalNumber);
-  $('#sensya-num2').text(data.comp.FreeNumber);
-  $('#seibi-num2').text(data.comp.MaintNumber);
-  $('#sonota-num2').text(data.comp.OtherNumber);
+}
+/**
+ * アンドン画面に洗車待ち時間をセットします
+ */
+SC9L40102.SetWaitTime = function (waitTime) {
+  // 洗車待ち時間
+  $('#wait-time').text(waitTime);
+}
+/**
+ * アンドン画面に作業人数をセットします。
+ */
+SC9L40102.SetWorkerNumber = function (workerNumber) {
+  // 作業人数
+  $('#worker-num').text(workerNumber);
+}
+/**
+ * 作業人数を毎時0分に更新します
+ */
+SC9L40102.UpdateWorkerNumber = function () {
+  SC9L40102.GetWorkerNumber();
+  var delay;
+  var time = new Date();
+  if (time.getMinutes() < 3) {
+    // 時刻ズレを考慮して0～3分の間は1分間隔で更新する
+    delay = 60000;
+  } else {
+    // 次の0分で更新する
+    delay = (60 - time.getMinutes()) * 60000 - time.getSeconds() * 1000;
+  }
+  setTimeout(SC9L40102.UpdateWorkerNumber, delay);
 }
 /**
  * リストにチップをセットします
@@ -489,6 +540,13 @@ $(function() {
     // 再読み込み
     location.reload();
   });
+  // 作業人数
+  $('#worker-num-box').click(function () {
+    // マスタメンテナンス画面へ遷移
+    location.href = SC9L40102.MasterMaintenancePath + '?cdKaisya=' + SC9L40102.cdKaisya + '&cdTenpo=' + SC9L40102.cdTenpo + '&backUrl=' + encodeURIComponent(location.href);
+  });
+  // 作業人数定期更新
+  SC9L40102.UpdateWorkerNumber();
   // ポップアップの黒背景
   $('#overlay').click(function() {
     if (SC9L40102.isReception) {
