@@ -508,6 +508,7 @@
     <Content Include="Scripts\SC9L00248PopUp.js" />
     <Content Include="Scripts\SC9L00248.js" />
     <Content Include="Scripts\SC9L00252.js" />
+    <Content Include="Scripts\SessionStorage.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
