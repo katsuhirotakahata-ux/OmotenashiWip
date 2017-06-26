@@ -409,6 +409,17 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string CdStatus { get; set; }
 
         /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        public string DdUmodori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        public string TmUmodori { get; set; }
+
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashWaitVehicleInfo()
@@ -450,6 +461,9 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             dispEndTime = dto.DtWorkCompDisp;
             // 入出庫区分名称
             mjMatigaisyutsu = dto.CstmrInfo.mjMatigaisyutsu;
+            // 外出戻り情報
+            DdUmodori = dto.DdUmodori;
+            TmUmodori = dto.TmUmodori;
         }
     }
 

@@ -387,6 +387,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime DtWorkCompDisp { get; set; }
 
         /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        public string DdUmodori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        public string TmUmodori { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO() 

@@ -1702,7 +1702,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        THEN L315V.DT_SETEXPR ELSE NULL END FG_EXPRESS,");
             sb.AppendLine("   CASE WHEN L315V.CD_WASHSTAT =  '10'      -- 34.ソート条件作成");
             sb.AppendLine("        THEN 1  ELSE 2 END ODR_STATUS,");
-            sb.AppendLine("   L240V.CD_NYUSYUKKO -- 35.入出庫区分");
+            sb.AppendLine("   L240V.CD_NYUSYUKKO, -- 35.入出庫区分");
+            sb.AppendLine("   L240V.DD_UMODORI,   -- 37.受付時戻り予定日");
+            sb.AppendLine("   L240V.TM_UMODORI    -- 38.受付時戻り予定時間");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine("LEFT JOIN TVWL240V L240V");
@@ -1776,7 +1778,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        ELSE NULL END FG_EXPRESS,            -- 33.特急車フラグ");
             sb.AppendLine("   CASE WHEN L315V.CD_WASHSTAT =  '10'");
             sb.AppendLine("        THEN 1  ELSE 2 END ODR_STATUS,       -- 34.ソート条件作成");
-            sb.AppendLine("   L315V.Y_CD_NYUSYUKKO CD_NYUSYUKKO         -- 35.入出庫区分");
+            sb.AppendLine("   L315V.Y_CD_NYUSYUKKO CD_NYUSYUKKO,        -- 35.入出庫区分");
+            sb.AppendLine("   NULL DD_UMODORI,                          -- 37.受付時戻り予定日");
+            sb.AppendLine("   NULL TM_UMODORI                           -- 38.受付時戻り予定時間");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine("LEFT JOIN TVWL013T L013T");
@@ -1881,6 +1885,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.setExpressTime = (DateTime)row["FG_EXPRESS"];
                     }
+                    work.DdUmodori = row["DD_UMODORI"] != DBNull.Value ? row["DD_UMODORI"].ToString() : "";
+                    work.TmUmodori = row["TM_UMODORI"] != DBNull.Value ? row["TM_UMODORI"].ToString() : "";
                     var wCstmr = new WashCustomerInfo();
                     wCstmr.CdVcl = work.CdVcl;
                     wCstmr.CdRtt = work.CdRtt;

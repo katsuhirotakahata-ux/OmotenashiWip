@@ -1101,6 +1101,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
                 dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                dto.DdUmodori = r.DdUmodori;
+                dto.TmUmodori = r.TmUmodori;
                 if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                 {
                     // 予約が割り当てられた枠の情報を取得
