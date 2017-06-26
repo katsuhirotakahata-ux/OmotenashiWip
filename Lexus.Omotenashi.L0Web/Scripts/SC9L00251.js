@@ -482,15 +482,16 @@ L00251 = {
                     return time > 1
                 })
             })
-            setTimeout(function () {
-                alert('下記のデータは重複しております\n' +
-                    // 文字列化
+            // 文字列化
+            var msg = '下記のデータは重複しております\n' +
                     conflicts.map(function (elm) {
-                        return L00251._insertColon(elm.tmWSpecSt)
+                        return L00251._insertColon(elm.tmWSpecSt.toString())
                             + ' ～ '
-                            + L00251._insertColon(elm.tmWSpecEd)
+                            + L00251._insertColon(elm.tmWSpecEd.toString())
                     })
-                    .join('\n'))
+                    .join('\n')
+            setTimeout(function () {
+                alert(msg)
             }, 10)
             return false;
         }
