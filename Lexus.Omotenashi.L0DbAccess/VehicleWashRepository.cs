@@ -2123,13 +2123,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                 AND L101T.CD_CSTMR = YOYAKU_WORK.CD_CSTMR								");
             sb.AppendLine("         ) YOYAKU																		");
             sb.AppendLine("     ON  L315T.CD_YOYAKU = YOYAKU.CD_YOYAKU												");
-            sb.AppendLine("     LEFT JOIN																			");
-            sb.AppendLine("         TVWL313T L313T        -- 車両作業実績                             				");
-            sb.AppendLine("     ON  L315T.CD_KAISYA = L313T.CD_KAISYA												");
-            sb.AppendLine("     AND L315T.CD_TENPO = L313T.CD_TENPO													");
-            sb.AppendLine("     AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN											");
-            sb.AppendLine("     AND L315T.NO_WASH = L313T.NO_WASH													");
-            sb.AppendLine("LEFT JOIN TVWL105M L105M  -- 入出庫区分名称マスタ                                        ");
+            sb.AppendLine("LEFT JOIN TVWL313T L313T        -- 車両作業実績             								");
+            sb.AppendLine("       ON L315T.CD_KAISYA = L313T.CD_KAISYA												");
+            sb.AppendLine("      AND L315T.CD_TENPO = L313T.CD_TENPO											    ");
+            sb.AppendLine("      AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN											");
+            sb.AppendLine("      AND L315T.NO_WASH = L313T.NO_WASH													");
+            sb.AppendLine("LEFT JOIN TVWL105M L105M  -- 入出庫区分名称マスタ                                            ");
             sb.AppendLine("       ON L101T.CD_KAISYA      = L105M.CD_KAISYA                                         ");
             sb.AppendLine("      AND L101T.CD_TENPO       = L105M.CD_TENPO                                          ");
             sb.AppendLine("      AND L101T.CD_NYUSYUKKO   = L105M.CD_NYUSYUKKO                                      ");
@@ -2150,6 +2149,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN               -- 拭上社員コード			");
             sb.AppendLine("         )																				");
             sb.AppendLine("     )																					");
+            sb.AppendLine(" ORDER BY ");
+            sb.AppendLine("     17 ASC NULLS LAST, 34 ASC, 18 ASC");
             sb.AppendLine(" ");
 
 
@@ -2209,6 +2210,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                         work.DT_WASH_START = (DateTime)dt.Rows[i]["DT_WASHST"];
                     }
                     work.washEndTime = (DateTime)dt.Rows[i]["DT_WASHED"];
+
+                    work.DdUmodori = dt.Rows[i]["DD_HKYOTEI"].ToString(); // 引き渡し日
+                    work.TmUmodori = dt.Rows[i]["TM_HKYOTEI"].ToString(); // 引き渡し時間
+
                     var wCstmr = new WashCustomerInfo();
                     // 特急車対応 20170420追加
                     if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)

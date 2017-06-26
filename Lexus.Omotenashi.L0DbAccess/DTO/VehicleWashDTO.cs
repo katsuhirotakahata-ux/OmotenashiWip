@@ -389,11 +389,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 受付時戻り予定日
         /// </summary>
+        [Column("DD_HKYOTEI")]
         public string DdUmodori { get; set; }
 
         /// <summary>
         /// 受付時戻り予定時間
         /// </summary>
+        [Column("TM_HKYOTEI")]
         public string TmUmodori { get; set; }
 
         /// <summary>
