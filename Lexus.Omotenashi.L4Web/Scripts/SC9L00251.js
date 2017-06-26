@@ -434,7 +434,7 @@ L00251 = {
         if (!data.every(function (elm, index, array) {
             return L00251.peopleList.indexOf(elm.noWPeople) != -1
         })) {
-            alert('無効な作業人数が設定されています')
+            setTimeout(function () { alert('無効な作業人数が設定されています') }, 10)
             return false;
         }
 
@@ -482,14 +482,16 @@ L00251 = {
                     return time > 1
                 })
             })
-            alert('下記のデータは重複しております\n' +
-                // 文字列化
-                conflicts.map(function (elm) {
-                    return L00251._insertColon(elm.tmWSpecSt)
-                        + ' ～ '
-                        + L00251._insertColon(elm.tmWSpecEd)
-                })
-                .join('\n'))
+            setTimeout(function () {
+                alert('下記のデータは重複しております\n' +
+                    // 文字列化
+                    conflicts.map(function (elm) {
+                        return L00251._insertColon(elm.tmWSpecSt)
+                            + ' ～ '
+                            + L00251._insertColon(elm.tmWSpecEd)
+                    })
+                    .join('\n'))
+            }, 10)
             return false;
         }
     },
