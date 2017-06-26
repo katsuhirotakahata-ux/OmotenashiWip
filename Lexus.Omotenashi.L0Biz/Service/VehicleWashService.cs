@@ -1818,55 +1818,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return result;
         }
-
-        /// <summary>
-        /// 予約の作業開始時間を算出
-        /// </summary>
-        /// <param name="timeSchedule"></param>
-        /// <param name="reserv"></param>
-        private WashInfoDTO SetWorkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data)
-        {
-            for (int j = 0; j < timeSchedule.Count; j++)
-            {
-                // 作業終了時間
-                int hour = int.Parse(data.DtWorkComp.ToString("HH"));
-
-                // 作業時間
-                if (hour == timeSchedule[j].Param.TmWashHour)
-                {
-                    // 開始時間を算出
-                    DateTime startTime = data.DtWorkComp.AddMinutes(-timeSchedule[j].Param.SpecTime);
-                    data.DtWorkStart = startTime;
-
-                    // 開始の時間
-                    var starthour = int.Parse(startTime.ToString("HH"));
-
-                    // 開始時と終了時が異なる時
-                    if (starthour != hour)
-                    {
-                        int idx = j - 1;
-                        if (idx < 0)
-                        {
-                            // 作業終了時間の頭とする
-                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
-                        }
-                        else if (starthour < hour)
-                        {
-                            // 作業完了時間の前の時間帯の処理時間を完了時間から引く
-                            data.DtWorkStart = data.DtWorkComp.AddMinutes(-(timeSchedule[idx].Param.SpecTime));
-                        }
-                        else if (starthour > hour)
-                        {
-                            // 作業終了時間の頭とする
-                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
-                        }
-                    }
-                    break;
-                }
-            }
-            return data;
-        }
-
+        
         /// <summary>
         /// 次の洗車番号を取得する
         /// </summary>
@@ -1977,6 +1929,84 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return data;
         }
+        #endregion
+
+        #region 洗車時間算出
+        /// <summary>
+        /// 予約の作業開始時間を算出
+        /// </summary>
+        /// <param name="timeSchedule"></param>
+        /// <param name="reserv"></param>
+        private WashInfoDTO SetWorkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data)
+        {
+            for (int j = 0; j < timeSchedule.Count; j++)
+            {
+                // 作業終了時間
+                int hour = int.Parse(data.DtWorkComp.ToString("HH"));
+
+                // 作業時間
+                if (hour == timeSchedule[j].Param.TmWashHour)
+                {
+                    // 開始時間を算出
+                    DateTime startTime = data.DtWorkComp.AddMinutes(-timeSchedule[j].Param.SpecTime);
+                    data.DtWorkStart = startTime;
+
+                    // 開始の時間
+                    var starthour = int.Parse(startTime.ToString("HH"));
+
+                    // 開始時と終了時が異なる時
+                    if (starthour != hour)
+                    {
+                        int idx = j - 1;
+                        if (idx < 0)
+                        {
+                            // 作業終了時間の頭とする
+                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                        }
+                        else if (starthour < hour)
+                        {
+                            // 作業完了時間の前の時間帯の処理時間を完了時間から引く
+                            data.DtWorkStart = data.DtWorkComp.AddMinutes(-(timeSchedule[idx].Param.SpecTime));
+                        }
+                        else if (starthour > hour)
+                        {
+                            // 作業終了時間の頭とする
+                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                        }
+                    }
+                    break;
+                }
+            }
+            return data;
+        }
+
+        /// <summary>
+        /// 作業開始時間から作業完了時間を算出する
+        /// </summary>
+        /// <param name="timeSchedule"></param>
+        /// <param name="StartTime"></param>
+        /// <returns></returns>
+        private DateTime GetWorkEndTime(List<TimeTable> timeSchedule, DateTime StartTime) 
+        {
+
+            DateTime ret = StartTime;
+            int hour = ret.Hour;
+
+            // 時間割
+            for (int i = 0; i < timeSchedule.Count; i++) 
+            {
+                // 時間帯情報を取得
+                if (hour != timeSchedule[i].Param.TmWashHour)
+                    continue;
+
+                // その時間帯の能力値を足す
+                ret.AddMinutes(timeSchedule[i].Param.SpecTime);
+
+            }
+
+            return ret;
+        }
+
         #endregion
 
         #region 洗車実績登録

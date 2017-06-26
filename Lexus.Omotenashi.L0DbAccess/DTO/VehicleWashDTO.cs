@@ -257,14 +257,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             {
                 if (NoHourSpec == 0)
                 {
-                return 60;
-            }
-            else
-            {
+                    return 60;
+                }
+                else
+                {
                     return 60.0 / this.NoHourSpec;
+                }
             }
         }
-    }
     }
 
     /// <summary>
