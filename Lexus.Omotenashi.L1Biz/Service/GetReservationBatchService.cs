@@ -507,7 +507,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 if (!string.IsNullOrEmpty(dto.MJICHKKKN))
                 {
-                    update.KnOkyakuse = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
+                    int colSize = 30;
+                    string mjIchkkkn = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
+                    Encoding e = Encoding.GetEncoding("Shift_JIS");
+
+                    if (e.GetByteCount(mjIchkkkn) > colSize)
+                    {
+                        update.KnOkyakuse = new String(mjIchkkkn.TakeWhile((c, i) => e.GetByteCount(mjIchkkkn.Substring(0, i + 1)) <= colSize).ToArray());
+                        update.KnOkyakume = mjIchkkkn.Replace(update.KnOkyakuse, ""); // 30バイト分取得した残り
+                    }
+                    else
+                    {
+                        update.KnOkyakuse = mjIchkkkn;
+                    }
                 }
 
                 if (!string.IsNullOrEmpty(dto.MJICHKKKJ))
