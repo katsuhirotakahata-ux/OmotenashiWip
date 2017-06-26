@@ -434,7 +434,7 @@ L00251 = {
         if (!data.every(function (elm, index, array) {
             return L00251.peopleList.indexOf(elm.noWPeople) != -1
         })) {
-            alert('無効な作業人数が設定されています')
+            setTimeout(function () { alert('無効な作業人数が設定されています') }, 10)
             return false;
         }
 
@@ -482,14 +482,17 @@ L00251 = {
                     return time > 1
                 })
             })
-            alert('下記のデータは重複しております\n' +
-                // 文字列化
-                conflicts.map(function (elm) {
-                    return L00251._insertColon(elm.tmWSpecSt)
-                        + ' ～ '
-                        + L00251._insertColon(elm.tmWSpecEd)
-                })
-                .join('\n'))
+            // 文字列化
+            var msg = '下記のデータは重複しております\n' +
+                    conflicts.map(function (elm) {
+                        return L00251._insertColon(elm.tmWSpecSt.toString())
+                            + ' ～ '
+                            + L00251._insertColon(elm.tmWSpecEd.toString())
+                    })
+                    .join('\n')
+            setTimeout(function () {
+                alert(msg)
+            }, 10)
             return false;
         }
     },
@@ -521,7 +524,7 @@ L00251 = {
                     window.location = L00251.backUrl;
                 }
                 else {
-                    alert("マスタの登録に失敗しました");
+                    setTimeout(function () { alert("マスタの登録に失敗しました") }, 10);
                 }
             })
             .always(function () {
