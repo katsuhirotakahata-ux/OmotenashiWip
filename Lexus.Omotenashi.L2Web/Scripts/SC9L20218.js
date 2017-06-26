@@ -431,14 +431,20 @@ $(function() {
   /**
    * 名前
    */
-  $('#resultSearchName').on('click', function() {
+  $('#resultSearchName').on('click', function () {
+    if ($('#resultSearchClear').is(':visible')) {
+      return;
+    }
     SC9L20218.searchFlag = 1;
     SC9L20218.setSearch();
   });
   /**
    * 車番
    */
-  $('#resultSearchNumber').on('click', function() {
+  $('#resultSearchNumber').on('click', function () {
+    if ($('#resultSearchClear').is(':visible')) {
+      return;
+    }
     SC9L20218.searchFlag = 2;
     SC9L20218.setSearch();
   });
@@ -449,6 +455,10 @@ $(function() {
     if ($('#divLoadingIcon').is(':visible')) {
       return;
     }
+    // 検索条件を固定化する
+    $('#resultSearchEnter').css("display", "none");
+    $('#resultSearchClear').css("display", "inline-block");
+    $("#resultSearchText").prop('disabled', true);
     SC9L20218.search();
   });
 
@@ -457,6 +467,20 @@ $(function() {
       if (e.which == 13 || e.which == 123) $("#resultSearchEnter").click();
   });
 
+ /**
+ * 検索クリア
+ */
+  $('#resultSearchClear').on('click', function () {
+      if ($('#divLoadingIcon').is(':visible')) {
+          return;
+      }
+      // 検索条件を初期化する
+      $('#resultSearchEnter').css("display", "inline-block");
+      $('#resultSearchClear').css("display", "none");
+      $("#resultSearchText").prop('disabled', false);
+      $('#resultSearchText').val('');
+      SC9L20218.search();
+  });
   /**
    * 来店目的
    */
