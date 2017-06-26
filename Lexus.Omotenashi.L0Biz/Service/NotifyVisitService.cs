@@ -255,7 +255,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 各種端末に通知
             #region AppleWatchへの通知処理
             //※予定リストが存在する場合は、
-            //  予定リストテーブルEntity.入出庫区分が「１１、１３」のみである場合は処理をしない
+            //  予定リストテーブルEntity.入出庫区分が「１１、１３、２１、２２」のみである場合は処理をしない
             if (info.TutiIds == null || info.TutiIds.Contains("2090"))
             {
                 var sendPushAppWatch = Stopwatch.StartNew();
@@ -263,12 +263,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 List<TVWL101TDTO> planInfoListTarget = new List<TVWL101TDTO>();
 
-                // 入出庫区分「11,13」以外に絞る
+                // 入出庫区分「11,13,21,22」以外に絞る
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                 {
                     planInfoListTarget = info.PlanInfoList.FindAll(t =>
                            t.CdNyusyukko != "11"
                         && t.CdNyusyukko != "13"
+                        && t.CdNyusyukko != "21"
+                        && t.CdNyusyukko != "22"
                     );
                 }
 
