@@ -268,20 +268,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 //テーブルNO
                 Parameter["TABLE"] = data.CdTableNo;
 
-#if false       // 要件変更により削除
-                //// 特記事項
-                //Parameter["TOKKI"] = data.MjTokki;
-                //// 留意事項
-                //Parameter["RYUI"] = data.MjRyuui;
-                //引渡時間
-                Parameter["HIKYOTEI"] = data.DdHYotei + data.TmHYotei;
-                ////予定時間
-                //Parameter["YOTEI"] = data.DdNyuko + data.TmNyuko;
-                ////入庫時間
-                //Parameter["NYUKO"] = string.Empty;
-                ////メモ 
-                //Parameter["MEM"] = data.MjMem;
-#endif
+
                 //3-1.	iPhone（AS用)へ来店通知する
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
                 SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);
@@ -401,29 +388,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         CdStaff = info.CdStaff != null ? info.CdStaff : "",
                         CdStaffTen = info.CdStaffTen != null ? info.CdStaffTen : "",
                         MjUMokuteki = info.MjUMokuteki != null ? info.MjUMokuteki : "",
-
-#if false
-                        MjRyuui = info.MjRyuui != null ? info.MjRyuui : "",
-                        MjTokki = info.MjTokki != null ? info.MjTokki : "",
-                        DdNyuko = info.DdNyuko != null ? info.DdNyuko : "",
-                        TmNyuko = info.TmNyuko != null ? info.TmNyuko : "",
-#endif
                         DdSagyoEnd = info.DdSagyoEnd != null ? info.DdSagyoEnd : "",
                         TmSagyoEnd = info.TmSagyoEnd != null ? info.TmSagyoEnd : "",
-#if false
-                        DdHYotei = info.DdHYotei != null ? info.DdHYotei : "",
-                        TmHYotei = info.TmHYotei != null ? info.TmHYotei : "",
-#endif
 
                         CdTArea = info.CdTArea != null ? info.CdTArea : "",
                         KbTArea = info.KbTArea != null ? info.KbTArea : "",
 
+                        MjSKaoImg = info.MjSKaoImg != null ? info.MjSKaoImg : "",
+
                         MjTANameWatch = info.MjTANameWatch != null ? info.MjTANameWatch : "",
                         CdTableNo = info.CdTableNo != null ? info.CdTableNo : "",
+                        MjTableNo = info.MjTableNo != null ? info.MjTableNo : "",
 
-#if false
-                        CdSttsWork = info.CdSttsWork != null ? info.CdSttsWork : "",
-#endif
+                        DtTJisseki = info.DtTJisseki != null ? info.DtTJisseki : null,
+                        MjDName = info.MjDName != null ? info.MjDName : "",
+                        MjRtMemo = info.MjRtMemo != null ? info.MjRtMemo : "",
+
                         DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : null,
                         KbTeicyaHuyo = info.KbTeicyaHuyo != null ? info.KbTeicyaHuyo : "",
                         KbTienHokoku = info.KbTienHokoku != null ? info.KbTienHokoku : "",

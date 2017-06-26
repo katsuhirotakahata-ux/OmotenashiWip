@@ -76,48 +76,69 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L301M.KB_TAREA,
                             L301M.MJ_TANAMEA,
                             L310T.CD_TABLENO,
+                            L302M.MJ_TABLENO,
                             L313T.CD_MAINTSTAT,
                             L313T.CD_WASHSTAT,
                             L313T.CD_WIPESTAT,
-                            CASE WHEN COMPANION.HISSU_SUM IS NULL OR 
-                                      COMPANION.HISSU_SUM > 0 THEN 1          
+                            CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          
                                  ELSE 0 END TEICYA_HUYO,
-                            NVL(L307T.KB_YOTEI, '0') TIEN_HOKOKU,
+                            NVL(L307T.KB_YOTEI,    '0') TIEN_HOKOKU,
                             NVL(L307T.FL_WDELAYPH, '0') FL_WDELAYPH,
-                            NVL(L307T.KB_KANRYO, '0') KANRYO_HOKOKU,
-                            NVL(L307T.FL_WCOMPPH, '0') FL_WCOMPPH
-                       FROM TVWL240V L240V
-                      INNER JOIN TVWL310T L310T
-                         ON L240V.CD_RTT = L310T.CD_RTT
-                        AND L240V.CD_KAISYA = L310T.CD_KAISYA
-                        AND L240V.CD_TENPO = L310T.CD_TENPO
-                       LEFT JOIN TVWL313T L313T
-                         ON L240V.CD_RTT = L313T.CD_RTT
-                        AND L240V.CD_KAISYA = L313T.CD_KAISYA
-                        AND L240V.CD_TENPO = L313T.CD_TENPO
-                       LEFT JOIN TVWL301M L301M
-                         ON L310T.CD_KAISYA = L301M.CD_KAISYA
-                        AND L310T.CD_TENPO = L301M.CD_TENPO
-                        AND L310T.CD_TAREA = L301M.CD_TAREA
-                       LEFT JOIN TVWL307T L307T
-                         ON L240V.CD_KAISYA = L307T.CD_KAISYA
-                        AND L240V.CD_TENPO  = L307T.CD_TENPO
-                        AND L240V.CD_RTT    = L307T.CD_RTT
-                       LEFT JOIN ( SELECT L241V.CD_RTT
-                                        , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 --呈茶必要者の総数
-                                                    ELSE 0 END) AS HISSU_SUM 
-                                     FROM TVWL241V L241V
-                                     LEFT JOIN TVWL301T L301T
-                                       ON L241V.CD_CSTMR = L301T.CD_CSTMR
-                                      AND TO_CHAR(L241V.DT_SAKUSEI, :FORMAT) = DD_RAITEN
-                                      AND TO_CHAR(SYSTIMESTAMP, :FORMAT) = DD_RAITEN
-                                    GROUP BY L241V.CD_RTT ) COMPANION
-                         ON L240V.CD_RTT = COMPANION.CD_RTT
-                      WHERE L301M.CD_KAISYA = :CD_KAISYA
-                        AND L301M.CD_TENPO = :CD_TENPO
-                        AND L310T.NO_RCHIP = :PARENT
-                        AND L310T.KB_DELETE = :NOT_DELETE
-                        AND L310T.DD_TAITEN IS NULL
+                            NVL(L307T.KB_KANRYO,   '0') KANRYO_HOKOKU,
+                            NVL(L307T.FL_WCOMPPH,  '0') FL_WCOMPPH，
+                            L301T.DT_TJISSEKI,
+                            L303M.MJ_DNAMEA,
+                            L241V.MJ_SSKAOIMG AS MJ_SKAOIMG,
+                            L240V.MJ_RTMEMO   AS MJ_RTMEMO
+                       FROM TVWL310T L310T
+                 INNER JOIN TVWL240V L240V   -- 来店通知View
+                         ON L240V.CD_RTT     = L310T.CD_RTT
+                        AND L240V.CD_KAISYA  = L310T.CD_KAISYA
+                        AND L240V.CD_TENPO   = L310T.CD_TENPO
+                 INNER JOIN TVWL301T L301T   -- 来店者/同伴者ステータス
+                         ON L310T.CD_KAISYA  = L301T.CD_KAISYA
+                        AND L310T.CD_TENPO   = L301T.CD_TENPO
+                        AND L310T.CD_CSTMR   = L301T.CD_CSTMR
+                        AND L301T.DD_RAITEN  = :NOW_DATE
+                  LEFT JOIN TVWL303M L303M   -- 呈茶マスタ
+                         ON L301T.CD_KAISYA  = L303M.CD_KAISYA
+                        AND L301T.CD_TENPO   = L303M.CD_TENPO
+                        AND L301T.CD_DRINK   = L303M.CD_DRINK
+                  LEFT JOIN TVWL313T L313T   -- 作業実績
+                         ON L240V.CD_RTT     = L313T.CD_RTT
+                        AND L240V.CD_KAISYA  = L313T.CD_KAISYA
+                        AND L240V.CD_TENPO   = L313T.CD_TENPO
+                  LEFT JOIN TVWL241V L241V   -- 顔リストView
+                         ON L241V.CD_RTT     = L310T.CD_RTT
+                        AND L241V.CD_CSTMR   = L310T.CD_CSTMR
+                  LEFT JOIN TVWL301M L301M   -- 店内エリアマスタ
+                         ON L310T.CD_KAISYA  = L301M.CD_KAISYA
+                        AND L310T.CD_TENPO   = L301M.CD_TENPO
+                        AND L310T.CD_TAREA   = L301M.CD_TAREA
+                  LEFT JOIN TVWL302M L302M   -- 店内テーブルマスタ
+                         ON L310T.CD_KAISYA  = L302M.CD_KAISYA      
+                        AND L310T.CD_TENPO   = L302M.CD_TENPO       
+                        AND L310T.CD_TAREA   = L302M.CD_TAREA       
+                        AND L310T.CD_TABLENO = L302M.CD_TABLENO   
+                  LEFT JOIN TVWL307T L307T   -- 作業報告実績
+                         ON L240V.CD_KAISYA  = L307T.CD_KAISYA
+                        AND L240V.CD_TENPO   = L307T.CD_TENPO
+                        AND L240V.CD_RTT     = L307T.CD_RTT
+                  LEFT JOIN ( SELECT L241V.CD_RTT
+                                   , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 --呈茶必要者の総数
+                                               ELSE 0 END) AS HISSU_SUM 
+                                FROM TVWL241V L241V
+                                LEFT JOIN TVWL301T L301T
+                                  ON L241V.CD_CSTMR                     = L301T.CD_CSTMR
+                                 AND TO_CHAR(L241V.DT_SAKUSEI, :FORMAT) = DD_RAITEN
+                                 AND TO_CHAR(SYSTIMESTAMP,     :FORMAT) = DD_RAITEN
+                               GROUP BY L241V.CD_RTT ) COMPANION
+                         ON L240V.CD_RTT     = COMPANION.CD_RTT
+                      WHERE L310T.CD_KAISYA  = :CD_KAISYA
+                        AND L310T.CD_TENPO   = :CD_TENPO
+                        AND L310T.NO_RCHIP   = :PARENT
+                        AND L310T.KB_DELETE  = :NOT_DELETE
+                        AND L310T.DD_TAITEN  IS NULL
                         AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   :FORMAT), :FORMAT)
                     ";
 
@@ -127,6 +148,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":PARENT", L3Constant.DB.KB_RCHIP.PARENT);
                 cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":FORMAT", L3Constant.Format.DD_RAITEN_SQL);
+                cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
                 // コマンド実行
                 var dt = new DataTable();
