@@ -229,12 +229,16 @@ SC9L20218.setSearch = function() {
     $('#resultSearchText').val('');
     $('#resultSearchName').addClass('resultSearchBtn-enable');
     $('#resultSearchNumber').removeClass('resultSearchBtn-enable');
+
+    SessionStorage.setSearchType(0);
   } else if (SC9L20218.searchFlag == 2) {
     // 車番
     SC9L20218.knOkyakuseum = '';
     $('#resultSearchText').val('');
     $('#resultSearchNumber').addClass('resultSearchBtn-enable');
     $('#resultSearchName').removeClass('resultSearchBtn-enable');
+
+    SessionStorage.setSearchType(1);
   }
 };
 
@@ -429,32 +433,26 @@ $(function() {
     SC9L20218.filterCancel();
 
     // セッションストレージより値を取得
-    // 入力値の取得
-    var value = SessionStorage.getSearchValue();
-    if (value != null) {
-      // 検索種別の取得
-      var type = SessionStorage.getSearchType();
-      if (type == 0) {
-        SC9L20218.searchFlag = 1;
-        SC9L20218.setSearch();
-        SC9L20218.knOkyakuseum = value;
-      } else {
-        SC9L20218.searchFlag = 2;
-        SC9L20218.setSearch();
-        SC9L20218.noSeiriNo = value;
-      }
-      $('#resultSearchText').val(value);
-      $('#resultSearchEnter').css("display", "none");
-      $('#resultSearchClear').css("display", "inline-block");
-      $("#resultSearchText").prop('disabled', true);
-    }
-    else {
+    // 検索種別の取得
+    var type = SessionStorage.getSearchType();
+    if (type == 0) {
+      SC9L20218.searchFlag = 1;
+      SC9L20218.setSearch();
+    } else {
       SC9L20218.searchFlag = 2;
       SC9L20218.setSearch();
     }
 
-    // 初期描画処理
-    SC9L20218.reload();
+    // 入力値の取得
+    var value = SessionStorage.getSearchValue();
+    if (value != null) {
+      $('#resultSearchText').val(value);
+      if (type == 0) {
+        SC9L20218.knOkyakuseum = value;
+      } else {
+        SC9L20218.noSeiriNo = value;
+      }
+    }
   });
   /**
    * 名前
@@ -465,6 +463,9 @@ $(function() {
     }
     SC9L20218.searchFlag = 1;
     SC9L20218.setSearch();
+
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
   });
   /**
    * 車番
@@ -475,6 +476,9 @@ $(function() {
     }
     SC9L20218.searchFlag = 2;
     SC9L20218.setSearch();
+
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
   });
   /**
    * 検索
@@ -488,24 +492,25 @@ $(function() {
     $('#resultSearchClear').css("display", "inline-block");
     $("#resultSearchText").prop('disabled', true);
 
-    // SessionStorageに検索条件を格納する。 
-    // 検索種別の設定。0:名前   1:車番
-    if (SC9L20218.searchFlag == 1) {
-      SessionStorage.setSearchType(0);
-    } else if (SC9L20218.searchFlag == 2) {
-      SessionStorage.setSearchType(1);
-    }
-    // 入力値の設定
-    SessionStorage.setSearchValue($('#resultSearchText').val());
-
     SC9L20218.search();
   });
 
   /* 検索条件テキストボックスでエンター押下 */
   $("#resultSearchText").on("keydown", function (e) {
-      if (e.which == 13 || e.which == 123) $("#resultSearchEnter").click();
+    if (e.which == 13 || e.which == 123) {
+      // SessionStorageへテキスト入力値を保存
+      SessionStorage.setSearchValue($('#resultSearchText').val());
+
+      $("#resultSearchEnter").click();
+    } 
   });
 
+  /* 検索条件テキストボックスのフォーカス外れた処理 */
+  $("#resultSearchText").on("focusout", function (e) {
+
+    // SessionStorageへテキスト入力値を保存
+    SessionStorage.setSearchValue($('#resultSearchText').val());
+  });
  /**
  * 検索クリア
  */
