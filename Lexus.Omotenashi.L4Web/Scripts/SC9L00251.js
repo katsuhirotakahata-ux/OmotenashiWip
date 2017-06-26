@@ -521,7 +521,7 @@ L00251 = {
                     window.location = L00251.backUrl;
                 }
                 else {
-                    alert("マスタの登録に失敗しました");
+                    setTimeout(function () { alert("マスタの登録に失敗しました") }, 10);
                 }
             })
             .always(function () {
