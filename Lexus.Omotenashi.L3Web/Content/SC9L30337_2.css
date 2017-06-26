@@ -107,14 +107,14 @@
 .L30337-tdEndDateTime {
     display: flex;
     position: absolute;
-    left: 155px;
+    left: 153px;
 }
 .L30337-tdStartDateTime {
     bottom: 12px;
 }
 .L30337-tdDateTIme {
     text-align: center;
-    width: 36px;
+    width: 38px;
 }
 .L30337-tdName {
     font-size: 15px;

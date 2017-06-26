@@ -31,9 +31,16 @@ L00251 = {
         Load: '',
         GetTimeView: ''
     },
+    Image: {
+        del: '',
+        button: '',
+        box: ''
+    },
     cdKaisya: '',
     cdTenpo: '',
     backUrl: '',
+    listScrollFlag: false,
+    resetScrollFlag: false,
 
     // 作業人数設定されているもの
     peopleList: [],
@@ -80,11 +87,12 @@ L00251 = {
         var img = $('<img>',
             {
                 "class": 'L00251-del-btn',
-                src: '/Image/SC9L00251/close_button2.png',
+                src: decodeURIComponent(L00251.Image.del),
                 on: {
-                    click: function (event) {
+                    touchstart: function (event) {
                         var no = $(event.target).parents('.L00251-row').data('row-num')
                         $('.L00251-row[data-row-num="' + no + '"]').remove()
+                        L00251.setScrollEvent()
                     }
                 }
             })
@@ -100,7 +108,8 @@ L00251 = {
     createTimeDiv: function (start, end) {
         var startTime = $('<div>', {
             text: L00251._insertColon(start),
-            'class': 'L00251-time-start'
+            'class': 'L00251-time-start',
+            css: { 'background-image': 'url("' + decodeURIComponent(L00251.Image.button) + '")' }
         })
         var tilde = $('<p>', {
             text: '～',
@@ -108,7 +117,8 @@ L00251 = {
         })
         var endTime = $('<div>', {
             text: L00251._insertColon(end),
-            'class': 'L00251-time-end'
+            'class': 'L00251-time-end',
+            css: { 'background-image': 'url("' + decodeURIComponent(L00251.Image.button) + '")' }
         })
 
         var timeDiv = $('<div>', {
@@ -130,7 +140,8 @@ L00251 = {
     createNumberDiv: function (num) {
         var minusBtn = $('<div>', {
             text: '＜',
-            'class': 'L00251-minus-btn'
+            'class': 'L00251-minus-btn',
+            css: { 'background-image': 'url("' + decodeURIComponent(L00251.Image.box) + '")' }
         })
         var numberInput = $('<input>', {
             type: 'text',
@@ -149,7 +160,8 @@ L00251 = {
         div.append(numberLabel)
         var plusBtn = $('<div>', {
             text: '＞',
-            'class': 'L00251-plus-btn'
+            'class': 'L00251-plus-btn',
+            css: { 'background-image': 'url("' + decodeURIComponent(L00251.Image.box) + '")' }
         })
         var numberDiv = $('<div>', {
             'class': 'L00251-number',
@@ -339,11 +351,11 @@ L00251 = {
             }
         }
 
-        $('.L00251-plus-btn').off('click')
-        $('.L00251-plus-btn').on('click', handler(plus))
+        $('.L00251-plus-btn').off('touchstart')
+        $('.L00251-plus-btn').on('touchstart', handler(plus))
 
-        $('.L00251-minus-btn').off('click')
-        $('.L00251-minus-btn').on('click', handler(minus))
+        $('.L00251-minus-btn').off('touchstart')
+        $('.L00251-minus-btn').on('touchstart', handler(minus))
     },
 
     /**
@@ -387,8 +399,8 @@ L00251 = {
         $('.L00251-time-start').off()
         $('.L00251-time-end').off()
 
-        $('.L00251-time-start').on('click', L00251.timeEventHandler);
-        $('.L00251-time-end').on('click', L00251.timeEventHandler);
+        $('.L00251-time-start').on('touchstart', L00251.timeEventHandler);
+        $('.L00251-time-end').on('touchstart', L00251.timeEventHandler);
     },
 
     /* 処理中onパネル */
@@ -505,7 +517,8 @@ L00251 = {
             })
             .done(function (data, xhr, status) {
                 if (data) {
-                    alert('設定を保存しました')
+                    L00251.onLoadingPanel()
+                    window.location = L00251.backUrl;
                 }
                 else {
                     alert("マスタの登録に失敗しました");
@@ -549,31 +562,97 @@ L00251 = {
             }
         })
         return p
+    },
+
+    /**
+     * スクロール位置を初期位置にする
+     */
+    defaultScroll: function(eventName) {
+        // スクロールが上の場合
+        if ($(eventName).scrollTop() <= 1) {
+            $(eventName).scrollTop(1);
+        }
+        // スクロールの一番下の場合
+        var scrollBottom = $(eventName).get(0).scrollHeight - $(eventName).get(0).offsetHeight - 1;
+        if ($(eventName).scrollTop() >= scrollBottom) {
+            $(eventName).scrollTop(scrollBottom);
+        }
+    },
+
+    setScrollEvent: function () {
+
     }
 }
 
 // 初期化
 $(function () {
-    $('#L00251-add-btn').on('click', function (event) {
+    // スクロールを無効にする
+    $(window).on('touchmove.noScroll', function (event) {
+        event.preventDefault();
+    })
+
+    $(window).on('touchstart', function (event) {
+        if (L00251.resetScrollFlag) {
+            L00251.defaultScroll('#L00251-scroll');
+            L00251.resetScrollFlag = false;
+        }
+    });
+    // リストをタッチした時に
+    $('#L00251-scroll').on('touchstart', function (event) {
+        // スクロールバーが出ていたらスクロール無効を解除する
+        if ($('#L00251-scroll').get(0).offsetHeight < $('#L00251-scroll').get(0).scrollHeight) {
+            L00251.listScrollFlag = false;
+            $(window).off('.noScroll');
+            $(window).on('touchmove.noScroll', function (event) {
+                if (event.originalEvent.changedTouches[0].clientY <= 0) {
+                    L00251.resetScrollFlag = true;
+                }
+            });
+        }
+    });
+    $('#L00251-scroll').on('scroll', function () {
+        if (L00251.listScrollFlag) {
+            L00251.defaultScroll('#L00251-scroll');
+        }
+    });
+    // タッチ終了した時にスクロールを無効にする
+    $(window).on('touchend', function (event) {
+        L00251.listScrollFlag = true;
+        // スクロールを無効にする
+        $(window).off('.noScroll');
+        $(window).on('touchmove.noScroll', function (event) {
+            event.preventDefault();
+        });
+    });
+    $('#L00251-scroll').on('scroll', function () {
+        if (L00251.listScrollFlag) {
+            L00251.defaultScroll('#L00251-scroll');
+        }
+    });
+
+    // 追加ボタン
+    $('#L00251-add-btn').on('touchstart', function (event) {
         var row = L00251.createNewRow()
         $('#L00251-scroll').append(row)
         L00251.setButtonEventHandler()
         L00251.setTimeEventHandler()
+        L00251.setScrollEvent()
     })
 
-    $('#L00251-regist-btn').on('click', function (event) {
+    $('#L00251-regist-btn').on('touchstart', function (event) {
         L00251.commit();
         return false;
     })
 
-    $('#L00251-cancel-btn').on('click', function (event) {
+    $('#L00251-cancel-btn').on('touchstart', function (event) {
         //$('.L00251-row[data-is-default=false]').remove()
         //L00251.load()
         //.done(function () {
         //    L00251.setButtonEventHandler()
         //    L00251.setTimeEventHandler()
         //})
-        window.location = decodeURIComponent(L00251.backUrl);
+        L00251.onLoadingPanel()
+        window.location = L00251.backUrl;
         return false;
     })
 

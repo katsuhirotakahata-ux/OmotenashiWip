@@ -75,14 +75,14 @@
 .L30337-tdEndDateTime {
     display: flex;
     position: absolute;
-    left: 190px;
+    left: 185px;
 }
 .L30337-tdStartDateTime {
     bottom: 15px;
 }
 .L30337-tdDateTIme {
     text-align: center;
-    width: 46px;
+    width: 52px;
 }
 .L30337-tdName {
     font-size: 19px;
@@ -247,9 +247,9 @@
 .L30337-imgCheck {
     position: absolute;
     bottom: 2px;
-    left: 185px;
-    height: 42px;
-    width: 31px;
+    left: 170px;
+    height: 36px;
+    width: 26px;
 }
 
 /* 警告 */

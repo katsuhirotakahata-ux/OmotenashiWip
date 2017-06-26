@@ -11,6 +11,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L4Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L4Web.Controllers
 {
@@ -109,6 +110,9 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             
             model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
             model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
+            model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
+            CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
+            model.WorkerNumber = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -172,6 +176,34 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return code;
+        }
+
+        /// <summary>
+        /// 作業人数取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>作業人数</returns>
+        public int GetWorkerNumber(string cdKaisya, string cdTenpo)
+        {
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+            var watch = Stopwatch.StartNew();
+
+            int workerNumber = 0;
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
+                workerNumber = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                throw;
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return workerNumber;
         }
     }
 }

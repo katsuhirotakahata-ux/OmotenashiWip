@@ -385,3 +385,11 @@ ul {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+input[type='text'], textarea, #okonomiEdit {
+    padding-left: 5px!important;
+}
+
+    input[type='text']:focus, textarea:focus, #okonomiEdit:focus {
+        background-color: #00ffff!important;
+    }
