@@ -152,10 +152,10 @@ var L30336 = {
         $('#L30336_SearchVehicle').removeClass(tEnableCss);
 
         switch (target) {
-            case 1:
+            case 0:
                 $('#L30336_SearchHName').addClass(tEnableCss);
                 break;
-            case 2:
+            case 1:
                 $('#L30336_SearchVehicle').addClass(tEnableCss);
                 break;
         }
@@ -184,6 +184,7 @@ var L30336 = {
             url: ""
         };
     },
+
 }
 
 $(function () {
