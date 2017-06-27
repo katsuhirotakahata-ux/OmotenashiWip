@@ -682,6 +682,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 p["RYUI"] = dto.Note;
+
             // メモ(申し送り事項)
             if (!string.IsNullOrEmpty(dto.Mousiokuri))
                 p["MEMO"] = dto.Mousiokuri;
@@ -1169,6 +1170,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // メモ(申し送り事項)
             if (!string.IsNullOrEmpty(dto.Mousiokuri))
                 param["MEMO"] = dto.Mousiokuri;
+            // 担当
+            param["TANTO"] = dto.Tanto;
+            //担当SCコード
+            param["TANTOCODE"] = dto.CdStaff;
+            //自店舗客フラグ
+            param["FGOWN"] = (dto.CdStaffTenpo == cp.cdTenpo ? "1" : "0");
+            // 来店時刻
+            param["RAITENJIKOKU"] = dto.Raiten;
+            // 作業完了時間
+            param["KANRYO"] = dto.DdSagyo + dto.TmSagyo;
 
             wPush = SendNotify(pushId, funcId, cp, param);
             if (wPush.Result == PushNotify.ERR)
