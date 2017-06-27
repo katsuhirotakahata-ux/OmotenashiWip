@@ -1984,7 +1984,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 時間帯情報を取得
                 if (hour != timeSchedule[i].Param.TmWashHour)
+                {
                     continue;
+                }
                 else
                 {
                     // その時間帯の能力値を足す
