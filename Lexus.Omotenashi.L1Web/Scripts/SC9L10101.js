@@ -957,6 +957,11 @@ $(function() {
      * 検索
      */
   $('#resultSearchEnter').on('click', function () {
+      if (jQuery.trim($("#resultSearchText").val()) == '') {
+          SC9L10101.setSearch(null);
+          return;
+      }
+
       if ($('#divLoadingIcon').is(':visible')) {
           return;
       }
