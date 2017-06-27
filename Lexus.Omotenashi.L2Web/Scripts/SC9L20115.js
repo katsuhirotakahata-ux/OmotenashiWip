@@ -837,6 +837,9 @@ function DragVisitChip(raitenTutiId, cameraCode) {
                 // 来店エリア更新
                 ReloadChipArea("", false, false);
 
+                // 洗車待ち時間更新
+                ReloadCarWaitTime();
+
                 // チップの選択状態解除
                 InitSelectChips();
             }
