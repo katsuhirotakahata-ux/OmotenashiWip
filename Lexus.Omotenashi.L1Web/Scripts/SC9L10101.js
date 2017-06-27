@@ -191,6 +191,7 @@ SC9L10101.load = function (date) {
   var action = function () {
 
     $('#divLoadingIcon').show();
+
     SC9L10101.tryAjax({
       type: 'POST',
       url: SC9L10101.controllerPath + '/Load',
@@ -843,7 +844,19 @@ $(function() {
     SC9L10101.openGraphDialog();
   });
   // 画面読み込み時に実行
-  $(document).ready(function() {
+  $(document).ready(function () {
+    // セッションストレージより値を取得
+    // 検索種別の取得
+    var type = SessionStorage.getSearchType();
+    if (type == 0) {
+      SC9L10101.searchFlag = 1;
+    } else {
+      SC9L10101.searchFlag = 2;
+    }
+
+    // 入力値の取得
+    var value = SessionStorage.getSearchValue();
+    SC9L10101.setSearch(value);
     SC9L10101.load($('#SC9L10101-datepicker').val());
     setInterval(SC9L10101.checkLatestUpdateDate, 1000);
   });
@@ -924,15 +937,21 @@ $(function() {
    * 名前
    */
   $('#resultSearchName').on('click', function () {
+      if ($('#resultSearchClear').is(':visible')) {
+        return;
+      }
       SC9L10101.searchFlag = 1;
-      SC9L10101.setSearch();
+      SC9L10101.setSearch(null);
   });
     /**
      * 車番
      */
   $('#resultSearchNumber').on('click', function () {
+      if ($('#resultSearchClear').is(':visible')) {
+        return;
+      }
       SC9L10101.searchFlag = 2;
-      SC9L10101.setSearch();
+      SC9L10101.setSearch(null);
   });
     /**
      * 検索
@@ -942,14 +961,55 @@ $(function() {
           return;
       }
 
+      // 検索条件を固定化する
+      $('#resultSearchEnter').css("display", "none");
+      $('#resultSearchClear').css("display", "inline-block");
+      $("#resultSearchText").prop('disabled', true);
+
       SC9L10101.search();
   });
 
   /* 検索条件テキストボックスでエンター押下 */
   $("#resultSearchText").on("keydown", function (e) {
-      if (e.which == 13 || e.which == 123) $("#resultSearchEnter").click();
+    if (e.which == 13 || e.which == 123) {
+      // SessionStorageへテキスト入力値を保存
+      SessionStorage.setSearchValue($('#resultSearchText').val());
+
+      $("#resultSearchEnter").click();
+    }
   });
 
+  /* 検索条件テキストボックスのフォーカス外れた処理 */
+  $("#resultSearchText").on("focusout", function (e) {
+
+    // SessionStorageへテキスト入力値を保存
+    SessionStorage.setSearchValue($('#resultSearchText').val());
+  });
+
+  /**
+   * 検索クリア
+   */
+  $('#resultSearchClear').on('click', function () {
+    if ($('#divLoadingIcon').is(':visible')) {
+      return;
+    }
+    // 検索条件を初期化する
+    $('#resultSearchEnter').css("display", "inline-block");
+    $('#resultSearchClear').css("display", "none");
+    $("#resultSearchText").prop('disabled', false);
+    $('#resultSearchText').val('');
+
+    // SessionStorageの情報をクリアする。
+    // 検索種別の削除 
+    SessionStorage.removeSearchType();
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
+
+    SC9L10101.setSearch(null);
+
+    SC9L10101.search();
+
+  });
 });
 // ひらがなをカタカナに変換
 function changeKatakana(str) {
@@ -1487,19 +1547,30 @@ SC9L10101.AddShownReservationIdByChip = function (chip) {
 /***
  * 検索表示
  */
-SC9L10101.setSearch = function () {
+SC9L10101.setSearch = function (val) {
+    if (val == null) {
+        val = '';
+    }
     if (SC9L10101.searchFlag == 1) {
         // 名前
-        SC9L10101.noSeiriNo = '';
-        $('#resultSearchText').val('');
+        SC9L10101.noSeiriNo = val;
+        $('#resultSearchText').val(val);
         $('#resultSearchName').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
         $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable");
+
+        SessionStorage.setSearchType(0);
     } else if (SC9L10101.searchFlag == 2) {
         // 車番
-        SC9L10101.knOkyakuseum = '';
-        $('#resultSearchText').val('');
+        SC9L10101.knOkyakuseum = val;
+        $('#resultSearchText').val(val);
         $('#resultSearchName').removeClass("resultSearch-target-btn-enable");
         $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
+
+        SessionStorage.setSearchType(1);
+    }
+    if (val == '') {
+      // 入力値の削除
+      SessionStorage.removeSearchValue();
     }
 };
 
