@@ -1341,11 +1341,11 @@ var L30332Const;
             L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
                              L30336Model.SearchCustomerInfo.chipNo, false);
 
-            //SessionStorage情報クリア
-            L3Common.clearSessionStorage();
-
             // 検索キャンセル
             if (searchClear != false) {
+                //SessionStorage情報クリア
+                L3Common.clearSessionStorage();
+
                 L30336.setSearchClear();
             }
         },
@@ -1380,10 +1380,6 @@ var L30332Const;
                 floorCd: data.floorCd,
                 url: data.url
             };
-
-            //検索情報をSessionStorageに格納
-            L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE, aMode);         //検索対象
-            L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE, aKeyWord);     //検索条件
 
             // 対象チップ検索.
             var cnt = 0;
@@ -1829,11 +1825,11 @@ var L30332Const;
             //検索条件があるか判別
             if (sessionObj.searchType == null || sessionObj.searchType == undefined) return;
 
-            //検索対象ボタンを活性させる
-            L30336._changeSearchBtn(parseInt(sessionObj.searchType));
-
             //検索条件を入力
             $("#L30336_SearchText").val(sessionObj.searchValue);
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sessionObj.searchType));
 
             //アクセスが検索遷移であるか判別(来店通知ID有無)
             if (sessionObj.rttId) {

@@ -475,8 +475,25 @@ L3Common = {
      * @param {string} key - 指定するキー名
      */
     existsSessionStorage: function (key) {
-
-        var target = L3Common.getShareSessionStorage(key);
+        //確認対象値
+        var target;
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                target = SessionStorage.getSearchType();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                target = SessionStorage.getSearchValue();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                target = SessionStorage.getSearchRtt();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                target = SessionStorage.getSearchChipNo();
+                break;
+            default:
+                target = null;
+                break;
+        }
 
         //共通部品呼び出し
         return (target != null || target != undefined) ? true : false;
@@ -487,8 +504,27 @@ L3Common = {
      * @param {string} key - 指定するキー名
      */
     getSessionStorage: function (key) {
-        //共通部品呼び出し
-        return L3Common.getShareSessionStorage(key);
+        //戻り値
+        var ret;
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                ret = SessionStorage.getSearchType();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                ret = SessionStorage.getSearchValue();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                ret = SessionStorage.getSearchRtt();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                ret = SessionStorage.getSearchChipNo();
+                break;
+            default:
+                ret = null;
+                break;
+        }
+
+        return (ret) ? ret : undefined;
     },
 
     /**
@@ -497,8 +533,22 @@ L3Common = {
      * @param {string} value - 格納する値
      */
     setSessionStorage: function (key, value) {
-        //共通部品呼び出し
-        L3Common.setShareSessionStorage(key, value);
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                SessionStorage.setSearchType(value);
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                SessionStorage.setSearchValue(value);
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                SessionStorage.setSearchRtt(value);
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                SessionStorage.setSearchChipNo(value);
+                break;
+            default:
+                break;
+        }
     },
 
     /**
@@ -506,59 +556,30 @@ L3Common = {
      * @param {string} key - 指定するキー名
      */
     delSessionStorage: function (key) {
-        L3Common.delShareSessionStorage(key);
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                SessionStorage.removeSearchType();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                SessionStorage.removeSearchValue();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                SessionStorage.removeSearchRtt();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                SessionStorage.removeSearchChipNo();
+                break;
+            default:
+                break;
+        }
     },
 
     /**
      * SessionStorageを初期化する
      */
     clearSessionStorage: function () {
-        L3Common.clearShareSessionStorage();
+        SessionStorage.clearSession();
     },
-
-    /***            SessionStorage           ***/
-    /*** 以下、共通部品ができたら削除します ***/
-
-
-        /**
-         * SessionStorageの指定キーから値を取得
-         * @param {string} key - 指定するキー名
-         */
-       getShareSessionStorage: function (key) {
-                //共通部品呼び出し
-           return (sessionStorage.getItem(key)) ? sessionStorage.getItem(key) : undefined;
-        },
-
-        /**
-         * SessionStorageの指定キーに値を格納する
-         * @param {string} key   - 指定するキー名
-         * @param {string} value - 格納する値
-         */
-       setShareSessionStorage: function (key, value) {
-            //共通部品呼び出し
-            sessionStorage.setItem(key, value)
-        },
-
-        /**
-         * SessionStorageの指定キーから値を削除する
-         * @param {string} key - 指定するキー名
-         */
-       delShareSessionStorage: function (key) {
-            sessionStorage.removeItem(key)
-        },
-
-        /**
-         * SessionStorageを初期化する
-         */
-       clearShareSessionStorage: function () {
-            sessionStorage.clear();
-       }
-
-
-    /***         ここまで削除します         ***/
-
-
-
 
 };
 
@@ -640,13 +661,13 @@ L3Const2 = {
     },
 
     /**
-     * SessionStorage用オリジン名
+     * SessionStorage用共通定数
      */
     SESSION_STRAGE: {
-        SEARCH_TYPE: "LOmotenashi.Search.Type",
-        SEARCH_VALUE: "LOmotenashi.Search.Value",
-        SEARCH_RTT: "LOmotenashi.Search.Rttid",
-        SEARCH_CHIPNO: "LOmotenashi.Search.Chipno"
+        SEARCH_TYPE: SessionStorage.CONST.SEARCH_TYPE,
+        SEARCH_VALUE: SessionStorage.CONST.SEARCH_VALUE,
+        SEARCH_RTT: SessionStorage.CONST.SEARCH_RTT,
+        SEARCH_CHIPNO: SessionStorage.CONST.SEARCH_CHIPNO
     }
 
 };

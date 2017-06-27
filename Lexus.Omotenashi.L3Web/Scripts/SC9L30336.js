@@ -159,6 +159,9 @@ var L30336 = {
                 $('#L30336_SearchVehicle').addClass(tEnableCss);
                 break;
         }
+
+        L30336.setSearchInfo();
+
     },
 
     /**
@@ -185,6 +188,16 @@ var L30336 = {
         };
     },
 
+    /**
+     * 検索情報のSessionStorageへの格納
+     */
+    setSearchInfo: function () {
+        //検索情報をSessionStorageに格納
+        L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE,
+                                   $(".L30336-search-target-btn-enable").data("search-mode"));              //検索対象
+        L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE, $("#L30336_SearchText").val());    //検索条件
+    }
+
 }
 
 $(function () {
@@ -208,7 +221,18 @@ $(function () {
 
     /* 検索条件テキストボックスでエンター押下 */
     $("#L30336_SearchText").on("keydown", function (e) {
-        if (e.which == 13 || e.which == 123) $("#L30336_btnSearch").click();
+        if (e.which == 13 || e.which == 123) {
+            //検索情報をSessionStorageに格納
+            L30336.setSearchInfo();
+            //検索ボタン押下処理発火
+            $("#L30336_btnSearch").click();
+        }
+    });
+
+    /* 検索条件テキストボックスからカーソルが外れたとき */
+    $("#L30336_SearchText").blur(function () {
+        //検索情報をSessionStorageに格納
+        L30336.setSearchInfo();
     });
 
     $('.L30336-memo').draggable({

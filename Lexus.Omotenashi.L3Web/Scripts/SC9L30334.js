@@ -530,10 +530,7 @@ var app = {
                     L30334Biz.GetData()
                 ).done(function () {
                     //検索状態をタブに保存
-                    L30336.setSearch(word),
-                    //検索条件をSessionStorageに格納
-                    L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE, type);      //検索対象
-                    L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE, word);     //検索条件
+                    L30336.setSearch(word);
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete()
                 }).fail(function () {
@@ -831,11 +828,11 @@ var app = {
             //検索実行状態でない且つ、検索対象もない場合は処理を抜ける
             if (!sInfo.status && (sInfo.target == null || sInfo.target == undefined)) return;
 
-            //検索対象ボタンを活性させる
-            L30336._changeSearchBtn(parseInt(sInfo.target));
-
             //検索条件を入力
             $("#L30336_SearchText").val(sInfo.word);
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sInfo.target));
 
             //SessionStorageに来店通知IDが無い場合は処理を抜ける
             if (!sInfo.rttId) return;
