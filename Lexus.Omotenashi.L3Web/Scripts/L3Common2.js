@@ -468,7 +468,98 @@ L3Common = {
             }
         }
         console.debug('clampString() end')
-    }
+    },
+
+    /**
+     * SessionStorageの指定キー名に値が格納されているか確認
+     * @param {string} key - 指定するキー名
+     */
+    existsSessionStorage: function (key) {
+
+        var target = L3Common.getShareSessionStorage(key);
+
+        //共通部品呼び出し
+        return (target != null || target != undefined) ? true : false;
+    },
+
+    /**
+     * SessionStorageの指定キーから値を取得
+     * @param {string} key - 指定するキー名
+     */
+    getSessionStorage: function (key) {
+        //共通部品呼び出し
+        return L3Common.getShareSessionStorage(key);
+    },
+
+    /**
+     * SessionStorageの指定キーに値を格納する
+     * @param {string} key   - 指定するキー名
+     * @param {string} value - 格納する値
+     */
+    setSessionStorage: function (key, value) {
+        //共通部品呼び出し
+        L3Common.setShareSessionStorage(key, value);
+    },
+
+    /**
+     * SessionStorageの指定キーから値を削除する
+     * @param {string} key - 指定するキー名
+     */
+    delSessionStorage: function (key) {
+        L3Common.delShareSessionStorage(key);
+    },
+
+    /**
+     * SessionStorageを初期化する
+     */
+    clearSessionStorage: function () {
+        L3Common.clearShareSessionStorage();
+    },
+
+    /***            SessionStorage           ***/
+    /*** 以下、共通部品ができたら削除します ***/
+
+
+        /**
+         * SessionStorageの指定キーから値を取得
+         * @param {string} key - 指定するキー名
+         */
+       getShareSessionStorage: function (key) {
+                //共通部品呼び出し
+           return (sessionStorage.getItem(key)) ? sessionStorage.getItem(key) : undefined;
+        },
+
+        /**
+         * SessionStorageの指定キーに値を格納する
+         * @param {string} key   - 指定するキー名
+         * @param {string} value - 格納する値
+         */
+       setShareSessionStorage: function (key, value) {
+            //共通部品呼び出し
+            sessionStorage.setItem(key, value)
+        },
+
+        /**
+         * SessionStorageの指定キーから値を削除する
+         * @param {string} key - 指定するキー名
+         */
+       delShareSessionStorage: function (key) {
+            sessionStorage.removeItem(key)
+        },
+
+        /**
+         * SessionStorageを初期化する
+         */
+       clearShareSessionStorage: function () {
+            sessionStorage.clear();
+       }
+
+
+    /***         ここまで削除します         ***/
+
+
+
+
 };
 
 /**
@@ -547,6 +638,17 @@ L3Const2 = {
 
         SEQUENCE: 9300,             // シーケンスエラー
     },
+
+    /**
+     * SessionStorage用オリジン名
+     */
+    SESSION_STRAGE: {
+        SEARCH_TYPE: "LOmotenashi.Search.Type",
+        SEARCH_VALUE: "LOmotenashi.Search.Value",
+        SEARCH_RTT: "LOmotenashi.Search.Rttid",
+        SEARCH_CHIPNO: "LOmotenashi.Search.Chipno"
+    }
+
 };
 
 /**

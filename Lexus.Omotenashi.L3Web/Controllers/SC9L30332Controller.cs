@@ -337,10 +337,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 switch (mode)
                 {
-                    case "1":       // 顧客検索
+                    case "0":       // 顧客検索
                         searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
                         break;
-                    case "2":       // 車名検索
+                    case "1":       // 車名検索
                         searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, keyWord);
                         break;
                 }

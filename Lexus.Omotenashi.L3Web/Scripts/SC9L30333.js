@@ -965,7 +965,7 @@ var L30333Const
         onclickSearchClear: function () {
 
             //検索状態解除をタブに保存
-            L30336.setSearchClear()
+            L30336.setSearchClear();
 
             // お客様チップの選択状態を解除
             L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, false);
@@ -975,6 +975,9 @@ var L30333Const
 
             // 検索結果情報初期化
             L30333Biz.ClearSearchCustomerInfo();
+
+            //SessionStorage情報クリア
+            L3Common.clearSessionStorage();
         },
 
         /**
@@ -983,6 +986,13 @@ var L30333Const
         highlightChip: function () {
             //選択顧客情報をキャッシュ
             var sCstInfo = L30333Model.SearchCustomerInfo;
+
+            //検索情報をキャッシュ
+            var sInfo = L30333Model.SearchInfo;
+
+            //検索情報をSessionStorageに格納
+            L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE, sInfo.target);      //検索対象
+            L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE, sInfo.word);       //検索条件
 
             // 同じフロアの場合
             if (L30333.getChipElement(sCstInfo.rttId, sCstInfo.chipNo).length) {
@@ -1004,18 +1014,12 @@ var L30333Const
             } else {
                 //対象データのある画面へ遷移
 
-                //検索情報をキャッシュ
-                var sInfo = L30333Model.SearchInfo;
+                //検索顧客情報をSessionStorageに格納
+                L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT, sCstInfo.rttId);     //来店通知ID
+                L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO, sCstInfo.chipNo); //チップNO
 
-                //クエリ文字列名オブジェクトをキャッシュ
-                var qStr = L30336Const.QUERY_STRINGS;
-                window.location.href = sCstInfo.url
-                /* ! デバッグ用 ! */
-                //window.location.href = sCstInfo.url.substr(3, sCstInfo.url.length - 3)
-                                        + "&" + qStr.searchType + "=" + sInfo.target
-                                        + "&" + qStr.searchValue + "=" + sInfo.word
-                                        + "&" + qStr.rttId + "=" + sCstInfo.rttId
-                                        + "&" + qStr.chipNo + "=" + sCstInfo.chipNo;
+                //自動遷移
+                window.location.href = sCstInfo.url;
             }
             
         },
@@ -1462,67 +1466,75 @@ var L30333Const
         /**
          * クエリ文字列を確認
          */
-        CheckQueryCondition: function () {
+        CheckSessionCondition: function () {
             //クエリ文字列をキャッシュ
-            var queryObj = L30333Biz.GetQueryStrings();
+            var sessionObj = L30333Biz.GetSessionObject();
 
-            //アクセスが検索遷移であるか判別(来店通知ID有無)
-            if (!queryObj.rttId) return;
-
-            //該当データ存在チェック
-            var targetElm = L30333.getChipElement(queryObj.rttId, queryObj.chipNo);
-
-            //該当データがない場合、検索遷移失敗処理
-            if (!targetElm.length) {
-                L30333Biz.FailSearchTrans();
-                return;
-    }
-            //検索状態へ移行
-            L30333Biz.SetQuerySearch(queryObj);
-
-            L30333Biz.SetSearchCustomerInfo(queryObj.rttId,
-                                            queryObj.chipNo,
-                                            queryObj.Floor,
-                                            location.pathname + "?Tab=" + queryObj.Tab + "&Floor=" + queryObj.Floor);
-            // 検索結果をタブに保存
-            L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
-
-            //対象チップを点灯
-            L30333.highlightChip();
-        },
-
-        /**
-         * クエリ文字列取得
-         * @return {object} クエリ文字列オブジェクト key: value
-         */
-        GetQueryStrings: function () {
-            var retObj = {};
-
-            //クエリ文字列取得
-            var url = window.location.search;
-            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
-            var querys = url.slice(1).split("&");
-            //クエリ数
-            var qLength = querys.length;
-
-            for (var i = 0; i < qLength; i++) {
-                //index 0: key, 1: valueの配列
-                var setAry = querys[i].split("=");
-                retObj[setAry[0]] = setAry[1];
-            }
-            return retObj;
-        },
-
-        /**
-         * クエリ文字列検索実行時
-         */
-        SetQuerySearch: function (qObj) {
+            //検索条件があるか判別
+            if (sessionObj.searchType == null || sessionObj.searchType == undefined) return;
 
             //検索対象ボタンを活性させる
-            L30336._changeSearchBtn(parseInt(qObj.searchType));
+            L30336._changeSearchBtn(parseInt(sessionObj.searchType));
+
+            //検索条件を入力
+            $("#L30336_SearchText").val(sessionObj.searchValue);
+
+            L30333Biz.setSearchInfo(sessionObj.searchType, sessionObj.searchValue);
+
+            if (sessionObj.rttId) {
+                //該当データ存在チェック
+                var targetElm = L30333.getChipElement(sessionObj.rttId, sessionObj.chipNo);
+
+                //該当データがない場合、検索遷移失敗処理
+                if (!targetElm.length) {
+                    L30333Biz.FailSearchTrans();
+                    return;
+                }
+
+                //検索状態へ移行
+                L30333Biz.SetSessionSearch(sessionObj);
+
+                L30333Biz.SetSearchCustomerInfo(sessionObj.rttId,
+                                                sessionObj.chipNo,
+                                                sessionObj.Floor,
+                                                location.pathname + "?Tab=" + sessionObj.Tab + "&Floor=" + sessionObj.Floor);
+
+                // 検索結果をタブに保存
+                L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                //対象チップを点灯
+                L30333.highlightChip();
+
+                //検索に利用した来店通知IDとチップNoを削除
+                L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT);
+                L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO);
+
+            }
+        },
+
+        /**
+         * SessionStorage情報取得
+         * @return {object} SessionStorage情報オブジェクト key: value
+         */
+        GetSessionObject: function () {
+            return {
+                searchType: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE),
+                searchValue: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE),
+                rttId: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT),
+                chipNo: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO)
+            }
+        },
+
+        /**
+         * SessionStorage情報検索実行時
+         */
+        SetSessionSearch: function (sObj) {
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sObj.searchType));
 
             //検索状態画面に変更
-            L30336.setSearch(qObj.searchValue);
+            L30336.setSearch(sObj.searchValue);
 
         },
 
@@ -1648,21 +1660,6 @@ $(function () {
                     }
                     src.done(updateDst)
 
-                    L30336.load()
-
-                    // 検索状態のチップが移動した場合、検索状態を解除する
-                    if (L30333Model.Setting.Floor !== elm.para.moveNextTenpoFloor) {
-                        // 検索情報初期化
-                        L30333Biz.clearSearchInfo();
-
-                        // 検索結果情報初期化
-                        L30333Biz.ClearSearchCustomerInfo();
-
-                        // 検索キャンセル
-                        if ($.isFunction(L30336Model.SearchClearCallBack)) {
-                            L30336Model.SearchClearCallBack();
-                        }
-                    }
                     break
                 case 4040:  // 作業状況通知
                     var i = 1;
@@ -1819,7 +1816,7 @@ $(function () {
     var p = L30333.loadAllVisitor()
     p.done(function () {
         L30333.checkAllScrollButton();
-        L30333Biz.CheckQueryCondition();
+        L30333Biz.CheckSessionCondition();
         // PUSH通知キュー監視開始
         gPushQueue.StartMonitor();
     });
