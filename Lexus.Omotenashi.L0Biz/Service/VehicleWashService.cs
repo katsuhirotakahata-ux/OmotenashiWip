@@ -1101,21 +1101,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.wipeEndTime = r.wipeEndTime;
                 dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
-                dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                dto.DtWorkComp = GetWorkEndTime(data.TimeTable, dto.DtWorkStart);
                 dto.DdUmodori = r.DdUmodori;
                 dto.TmUmodori = r.TmUmodori;
-                if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                // おもてなし無料洗車かつ洗車開始済みの場合
+                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
+                    r.DT_WASH_START != null)
                 {
-                    // 予約が割り当てられた枠の情報を取得
-                    var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
-                    // 取得した枠の開始・終了時間を渡す
-                    dto.DtWorkStartDisp = frame.StartTime;
-                    dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
+                    dto.DtWorkStartDisp = (DateTime)r.DT_WASH_START;
+                    dto.DtWorkCompDisp = GetWorkEndTime(data.TimeTable, ((DateTime)r.DT_WASH_START));
                 }
                 else
                 {
-                    dto.DtWorkStartDisp = r.DtWorkStart;
-                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                    if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                    {
+                        // 予約が割り当てられた枠の情報を取得
+                        var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
+                        // 取得した枠の開始・終了時間を渡す
+                        dto.DtWorkStartDisp = frame.StartTime;
+                        dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
+                    }
+                    else
+                    {
+                        dto.DtWorkStartDisp = r.DtWorkStart;
+                        dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                    }
                 }
                 return dto;
             }).ToList();
