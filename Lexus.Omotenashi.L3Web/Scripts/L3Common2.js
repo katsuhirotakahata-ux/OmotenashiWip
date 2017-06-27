@@ -581,6 +581,18 @@ L3Common = {
         SessionStorage.clearSession();
     },
 
+    /**
+     * SessionStorage用定数オブジェクト取得処理
+     */
+    getSessionConst: function () {
+        L3Const2.SESSION_STRAGE = {
+            SEARCH_TYPE: SessionStorage.CONST.SEARCH_TYPE,
+            SEARCH_VALUE: SessionStorage.CONST.SEARCH_VALUE,
+            SEARCH_RTT: SessionStorage.CONST.SEARCH_RTT,
+            SEARCH_CHIPNO: SessionStorage.CONST.SEARCH_CHIPNO
+        };
+    }
+
 };
 
 /**
@@ -664,10 +676,10 @@ L3Const2 = {
      * SessionStorage用共通定数
      */
     SESSION_STRAGE: {
-        SEARCH_TYPE: SessionStorage.CONST.SEARCH_TYPE,
-        SEARCH_VALUE: SessionStorage.CONST.SEARCH_VALUE,
-        SEARCH_RTT: SessionStorage.CONST.SEARCH_RTT,
-        SEARCH_CHIPNO: SessionStorage.CONST.SEARCH_CHIPNO
+        SEARCH_TYPE: "",
+        SEARCH_VALUE: "",
+        SEARCH_RTT: "",
+        SEARCH_CHIPNO: ""
     }
 
 };

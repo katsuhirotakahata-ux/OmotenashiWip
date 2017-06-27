@@ -212,6 +212,8 @@ var L30332Const;
             // 通知ID設定
             gPushQueue.SetPushAbleId(L30332Model.pushIds);
 
+            //SessionStorage用定数をCommonConstに取得
+            L3Common.getSessionConst();
 
             $.when(
                 // お客様情報取得

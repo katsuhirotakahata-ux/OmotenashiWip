@@ -1808,6 +1808,9 @@ $(function () {
     ]
     gPushQueue.SetPushAbleId(pushIds)
 
+    //SessionStorage用定数をCommonConstに取得
+    L3Common.getSessionConst();
+
     // 来店情報取得
     var p = L30333.loadAllVisitor()
     p.done(function () {

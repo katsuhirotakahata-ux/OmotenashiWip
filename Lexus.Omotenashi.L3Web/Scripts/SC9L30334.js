@@ -937,6 +937,9 @@ $(function () {
     L30336.setSearchCallBack(L30334Biz.onclickSearch);
     L30336.setSearchClearCallBack(L30334Biz.onclickSearchClear);
 
+    //SessionStorage用定数をCommonConstに取得
+    L3Common.getSessionConst();
+
     //SessionStorage確認
     L30334Biz.checkSessionCoidition();
 
