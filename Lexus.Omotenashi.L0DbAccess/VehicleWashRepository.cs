@@ -183,7 +183,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             return GetVehicleWashPlan(kaisyaCd, tenpoCd, null, null, ddWashPlan, noWash);
         }
-        
+
         /// <summary>
         /// 洗車計画情報を取得する
         /// </summary>
@@ -573,7 +573,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":DD_WASHPLAN", washPlan);
                     cmd.Add(":NO_WASH", noWash);
                 }
-                else 
+                else
                 {
                     cmd.Add(":DD_WASHPLAN", DBNull.Value);
                     cmd.Add(":NO_WASH", DBNull.Value);
@@ -662,15 +662,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                 Fill(dt, cmd);
-                    if (dt.Rows[0][0] == DBNull.Value)
-                    {
+                if (dt.Rows[0][0] == DBNull.Value)
+                {
                     return 1;
-                    }
-                    else
-                    {
-                        return int.Parse(dt.Rows[0][0].ToString());
-                    }
                 }
+                else
+                {
+                    return int.Parse(dt.Rows[0][0].ToString());
+                }
+            }
         }
 
         ///// <summary>
@@ -1247,7 +1247,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("                 ELSE :CD_STATUS END,                                    ");
                     cmd.Add(":MAINTE_COMP", L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE);
                 }
-                else 
+                else
                 {
                     sb.AppendLine("   CD_STTSWORK = :CD_STATUS,");
                 }
@@ -1286,7 +1286,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return count;
             }
         }
-        
+
         /// <summary>
         /// 洗車実績登録
         /// </summary>
@@ -1304,11 +1304,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rtt, null, null, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
         }
-        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService) 
-        { 
-            return UpdateCarWashWipeUp( cdKaisya,  cdTenpo,  cdVcl, null, washPlan, washNo, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
+        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService)
+        {
+            return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, null, washPlan, washNo, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
         }
-         /// <summary>
+        /// <summary>
         /// 洗車拭上実績を登録する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -1384,11 +1384,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    DT_KOSIN       = SYSDATE,    ");
                 sb.AppendLine("    CD_KSNSYA      = :CD_SYAIN,  ");
                 sb.AppendLine("    CD_KSNKINO     = 'AC9L30909' ");
-                                                                
+
                 sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA  ");
                 sb.AppendLine("   AND CD_VCL      = :CD_VCL     ");
                 sb.AppendLine("   AND CD_TENPO    = :CD_TENPO   ");
-                if (rtt != null) 
+                if (rtt != null)
                 {
                     sb.AppendLine(" AND CD_RTT  = :CD_RTT       ");
                     cmd.Add(":CD_RTT", rtt);
@@ -1833,7 +1833,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND L315V.P_CD_RTT          IS NULL");
             sb.AppendLine("  AND (   L315V.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK)");
             sb.AppendLine("       OR L315V.CD_WASHSTAT IS NULL)");
-  
+
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -1858,7 +1858,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var dtoList = new List<WashInfoDTO>();
 
                 // 洗車リストを作成する
-                foreach(DataRow row in dt.Rows)
+                foreach (DataRow row in dt.Rows)
                 {
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
@@ -2185,74 +2185,74 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
 
                 Fill(dt, cmd);
-                var dtoList = new List<WashInfoDTO>();
+                var dtoList = new List<WashInfoDTO>(dt.Rows.Count);
 
                 // 洗車リストを作成する
-                for (int i = 0; i < dt.Rows.Count; i++)
+                foreach (DataRow row in dt.Rows)
                 {
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
-                    work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
-                    work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CdVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
-                    if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
+                    work.DdWashplan = row["DD_WASHPLAN"].ToString();
+                    work.NoWash = int.Parse(row["NO_WASH"].ToString());
+                    work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
+                    if (row["CD_YOYAKU"] != DBNull.Value)
                     {
-                        work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
+                        work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
                     }
-                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
+                    if (row["CD_RTT"] != DBNull.Value)
                     {
-                        work.CdRtt = (decimal?)dt.Rows[i]["CD_RTT"];
+                        work.CdRtt = (decimal?)row["CD_RTT"];
                     }
-                    work.KbReserv = dt.Rows[i]["KB_RESERV"].ToString();
-                    work.DtWorkComp = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
-                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    work.KbReserv = row["KB_RESERV"].ToString();
+                    work.DtWorkComp = (DateTime)row["DT_WORKCOMP"];
+                    if (row["DT_WASHST"] != DBNull.Value)
                     {
-                        work.DT_WASH_START = (DateTime)dt.Rows[i]["DT_WASHST"];
+                        work.DT_WASH_START = (DateTime)row["DT_WASHST"];
                     }
-                    work.washEndTime = (DateTime)dt.Rows[i]["DT_WASHED"];
+                    work.washEndTime = (DateTime)row["DT_WASHED"];
 
-                    work.DdUmodori = dt.Rows[i]["DD_HKYOTEI"].ToString(); // 引き渡し日
-                    work.TmUmodori = dt.Rows[i]["TM_HKYOTEI"].ToString(); // 引き渡し時間
+                    work.DdUmodori = row["DD_HKYOTEI"].ToString(); // 引き渡し日
+                    work.TmUmodori = row["TM_HKYOTEI"].ToString(); // 引き渡し時間
 
                     var wCstmr = new WashCustomerInfo();
                     // 特急車対応 20170420追加
-                    if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)
+                    if (row["FG_EXPRESS"] != DBNull.Value)
                     {
-                        work.setExpressTime = (DateTime)dt.Rows[i]["FG_EXPRESS"];
+                        work.setExpressTime = (DateTime)row["FG_EXPRESS"];
                     }
                     wCstmr.CdVcl = work.CdVcl;
                     if (work.CdRtt != null)
                     {
                         wCstmr.CdRtt = (decimal)work.CdRtt;
                     }
-                    wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
-                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyosei = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyomei = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    wCstmr.knSiyosya = dt.Rows[i]["KJ_OKYAKUM"].ToString();       // 使用者
+                    wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
+                    wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyomei = row["KN_OKYAKUME"].ToString();
+                    wCstmr.knSiyosya = row["KJ_OKYAKUM"].ToString();       // 使用者
 
-                    wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
-                    wCstmr.kjRikusim = dt.Rows[i]["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
-                    wCstmr.kbNosyasyu = dt.Rows[i]["KB_NOSYASYU"].ToString();   // 登録ＮＯ車種区分
-                    wCstmr.cdNogyotai = dt.Rows[i]["CD_NOGYOTAI"].ToString();   // 登録ＮＯ業態コード
+                    wCstmr.MjSyasyu = row["MJ_SYASYU"].ToString();
+                    wCstmr.kjRikusim = row["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
+                    wCstmr.kbNosyasyu = row["KB_NOSYASYU"].ToString();   // 登録ＮＯ車種区分
+                    wCstmr.cdNogyotai = row["CD_NOGYOTAI"].ToString();   // 登録ＮＯ業態コード
 
-                    wCstmr.mjSensya = dt.Rows[i]["MJ_SENSYA"].ToString();  // 来店目的
-                    wCstmr.mjMatigaisyutsu = dt.Rows[i]["MJ_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
+                    wCstmr.mjSensya = row["MJ_SENSYA"].ToString();  // 来店目的
+                    wCstmr.mjMatigaisyutsu = row["MJ_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
-                    wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString(); // 引き渡し日
-                    wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString(); // 引き渡し時間
+                    wCstmr.ddHikiYotei = row["DD_HKYOTEI"].ToString(); // 引き渡し日
+                    wCstmr.tmHikiYotei = row["TM_HKYOTEI"].ToString(); // 引き渡し時間
 
-                    wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
-                    wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
-                    wCstmr.FgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
-                    wCstmr.MjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
+                    wCstmr.MjColor = row["MJ_COLOR"].ToString();
+                    wCstmr.NoNoseiri = row["NO_NOSEIRI"].ToString();
+                    wCstmr.FgRyuui = row["MJ_RYUUI"].ToString();
+                    wCstmr.MjSntagyme = row["MJ_SNTAGYME"].ToString();
 
-                    wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
-                    wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
+                    wCstmr.FgSeiso = row["FG_SEISO"].ToString();
+                    wCstmr.FgService = row["FG_SERVICE"].ToString();
 
                     // 特急車対応 20170420追加
-                    if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)
+                    if (row["FG_EXPRESS"] != DBNull.Value)
                     {
                         wCstmr.FgExpress = "1";
                     }
@@ -2545,10 +2545,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
 
                     var wCstmr = new WashCustomerInfo();
-                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value) {
+                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
+                    {
                         wCstmr.CdRtt = (decimal)dt.Rows[i]["CD_RTT"];
                     }
-                    else {
+                    else
+                    {
                         wCstmr.CdRtt = null;
                     }
                     switch (dt.Rows[i]["CD_STATUS"].ToString())
@@ -3053,7 +3055,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
                     cmd.Add(":CD_RTT", rttId);
                 }
-                
+
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_VCL", cdVcl);
