@@ -1116,6 +1116,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     dto.DtWorkStartDisp = r.DtWorkStart;
                     dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
                 }
+                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
+                {
+                    dto.DtWorkStartDisp = r.DT_WASH_START != null ? (DateTime)r.DT_WASH_START : dto.DtWorkStartDisp;
+                    dto.DtWorkCompDisp = r.DT_WASH_START != null
+                        ? GetWorkEndTime(data.TimeTable, ((DateTime)r.DT_WASH_START))
+                        : dto.DtWorkCompDisp;
+                }
                 return dto;
             }).ToList();
             // 作業中
