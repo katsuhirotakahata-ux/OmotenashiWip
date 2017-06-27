@@ -1176,7 +1176,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車計画を時間順に走査して予約を取得する
             var result = list.Select(r =>
             {
-                if (r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WIPESTAT.WORKING)
+                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                 {
                     r.DtWorkStartDisp = r.DT_WASH_START.Value;
                     r.DtWorkCompDisp = GetWorkEndTime(timeTable, r.DT_WASH_START.Value);
@@ -1186,16 +1186,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    r.DtWorkStart = GetWorkTime(cdKaisya, cdTenpo, targetDate, r.DtWorkComp).washStartTime;
                     r.DtWorkStartDisp = GetWorkTime(cdKaisya, cdTenpo, targetDate, r.DtWorkComp).washStartTime;
-
                     r.DtWorkCompDisp = r.DtWorkComp;
+
+                    r.DtWorkStart = GetWorkTime(cdKaisya, cdTenpo, targetDate, r.DtWorkComp).washStartTime;
                 }
                 return r;
             });
 
             // 未来店レコードの来店通知IDを設定
-            result = result.Select(r =>
+            result = result.AsParallel().AsOrdered().Select(r =>
             {
                 if (!r.CdRtt.HasValue)
                 {

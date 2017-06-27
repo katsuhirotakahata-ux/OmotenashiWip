@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Linq;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
@@ -1970,7 +1971,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.KN_SIYOMEI,   -- 使用者名                                                        ");
             sb.AppendLine("  L240V.KJ_SIYOM,     -- 使用者姓名         (追加)                                       ");
             sb.AppendLine("  L240V.DD_SGYOED,    -- 作業完了時間                                                    ");
-            sb.AppendLine("  L313T.DT_WIPEST AS DT_WASHST,    -- 作業開始実績時間   (追加)                          ");
+            sb.AppendLine("  L313T.DT_WASHST,    -- 作業開始実績時間	(洗車)							");
+            sb.AppendLine("  L313T.DT_WIPEST,    -- 作業開始実績時間	(拭き上げ)					");
             sb.AppendLine("  L313T.DT_WASHED,    -- 洗車終了時間                                                    ");
             sb.AppendLine("  L240V.TM_SGYOED,    -- 作業完了時間                                                    ");
             sb.AppendLine("  L240V.MJ_SYASYU,    -- 車種                                                            ");
@@ -2044,7 +2046,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     L010T.KN_OKYAKUME AS KN_SIYOMEI, 	-- 13.使用者名                   				");
             sb.AppendLine("     L010T.KJ_OKYAKUM AS KJ_SIYOM, 		-- 14.使用者姓名                 				");
             sb.AppendLine("     L101T.DD_SGYOED, 					-- 作業完了時間                                 ");
-            sb.AppendLine("     L313T.DT_WIPEST AS DT_WASHST,  		-- 作業開始実績時間								");
+            sb.AppendLine("     L313T.DT_WASHST,             		-- 作業開始実績時間	(洗車)							");
+            sb.AppendLine("     L313T.DT_WIPEST,             		-- 作業開始実績時間	(拭き上げ)					");
             sb.AppendLine("     L313T.DT_WASHED, 					-- 洗車終了時間                                 ");
             sb.AppendLine("     L101T.TM_SGYOED, 					-- 作業完了時間									");
             sb.AppendLine("     L101T.MJ_SYAMEI as MJ_SYASYU, 		-- 車種											");
@@ -2150,7 +2153,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         )																				");
             sb.AppendLine("     )																					");
             sb.AppendLine(" ORDER BY ");
-            sb.AppendLine("     17 ASC NULLS LAST, 34 ASC, 18 ASC");
+            sb.AppendLine("     18 ASC NULLS LAST, 35 ASC, 19 ASC");
             sb.AppendLine(" ");
 
 
@@ -2188,7 +2191,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var dtoList = new List<WashInfoDTO>(dt.Rows.Count);
 
                 // 洗車リストを作成する
-                foreach (DataRow row in dt.Rows)
+                foreach (DataRow row in dt.Rows.AsParallel().AsOrdered())
                 {
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
@@ -2220,6 +2223,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.setExpressTime = (DateTime)row["FG_EXPRESS"];
                     }
+                    work.KbLink = row["KB_LINK"].ToString();
                     wCstmr.CdVcl = work.CdVcl;
                     if (work.CdRtt != null)
                     {
