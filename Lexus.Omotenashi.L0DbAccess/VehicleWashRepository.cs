@@ -2263,9 +2263,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
-        /// <param name="syainCd"></param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string user = null, string addNumber = null)
+        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, bool isKanji, string user = null, string addNumber = null)
         {
             var sb = new StringBuilder();
 
@@ -2352,7 +2352,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (!string.IsNullOrEmpty(user))
             {
-                sb.AppendLine("   AND L240V.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                if (isKanji == true)
+                {
+                    sb.AppendLine("   AND L240V.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                }
+                else
+                {
+                    sb.AppendLine("   AND (L240V.KN_OKYAKUSE   LIKE :KJ_OKYAKUM                        ");
+                    sb.AppendLine("   OR L240V.KN_OKYAKUME   LIKE :KJ_OKYAKUM )                        ");
+                }
             }
 
             if (!string.IsNullOrEmpty(addNumber))
@@ -2447,7 +2455,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (!string.IsNullOrEmpty(user))
             {
-                sb.AppendLine("   AND KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                if (isKanji == true)
+                {
+                    sb.AppendLine("   AND KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                }
+                else
+                {
+                    sb.AppendLine("   AND (L010T.KN_OKYAKUSE   LIKE :KJ_OKYAKUM                        ");
+                    sb.AppendLine("   OR L010T.KN_OKYAKUME   LIKE :KJ_OKYAKUM )                        ");
+                }
             }
 
             if (!string.IsNullOrEmpty(addNumber))
