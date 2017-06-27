@@ -238,7 +238,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 洗車能力マスタ
     /// </summary>
-    public class WashHourMasterDTO 
+    public class WashHourMasterDTO
     {
         [Column("DD_WASHPLAN")]
         public string DdWashplan { get; set; }
@@ -252,7 +252,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         /// <returns></returns>
         public double SpecTime
-        { 
+        {
             get
             {
                 if (NoHourSpec == 0)
@@ -289,7 +289,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_VCL")]
         public decimal CdVcl { get; set; }
-        
+
         /// <summary>
         /// 予約ID
         /// </summary>
@@ -401,7 +401,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public WashInfoDTO() 
+        public WashInfoDTO()
         {
             CstmrInfo = new WashCustomerInfo();
             Delete = false;
