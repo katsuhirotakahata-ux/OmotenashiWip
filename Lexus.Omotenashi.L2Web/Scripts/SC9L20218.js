@@ -487,6 +487,12 @@ $(function() {
     if ($('#divLoadingIcon').is(':visible')) {
       return;
     }
+
+    var val = $('#resultSearchText').val().trim();
+    if (val == "" || val == null) {
+      return;
+    }
+
     // 検索条件を固定化する
     $('#resultSearchEnter').css("display", "none");
     $('#resultSearchClear').css("display", "inline-block");
@@ -498,8 +504,13 @@ $(function() {
   /* 検索条件テキストボックスでエンター押下 */
   $("#resultSearchText").on("keydown", function (e) {
     if (e.which == 13 || e.which == 123) {
+      var val = $('#resultSearchText').val().trim();
+      if (val == "" || val == null) {
+        return;
+      }
+
       // SessionStorageへテキスト入力値を保存
-      SessionStorage.setSearchValue($('#resultSearchText').val());
+      SessionStorage.setSearchValue(val);
 
       $("#resultSearchEnter").click();
     } 
