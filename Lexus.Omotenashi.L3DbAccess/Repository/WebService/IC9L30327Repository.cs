@@ -130,7 +130,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     ORDER BY
                       DECODE(L310T.DD_TAITEN , NULL,L301M.CD_TAREA,NULL) NULLS LAST, L310T.CD_TABLENO NULLS LAST, L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP";
 
-
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);

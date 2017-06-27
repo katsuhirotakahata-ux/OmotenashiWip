@@ -2329,7 +2329,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // targetErr
             if (cnvRtt >= 0)
             {
-                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                Log.Trace(string.Format("Wash Plan Decode Rtt : rtt:{0}", cnvRtt));
                 ret.result = (int)cnvWashPlanErr.rtt;
                 return ret;
             }

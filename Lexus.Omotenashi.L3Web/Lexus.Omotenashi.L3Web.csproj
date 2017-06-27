@@ -555,6 +555,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SessionStorage.js">
+      <Link>Scripts\SessionStorage.js</Link>
+    </Content>
     <Content Include="Content\SC9L30337_Small.css" />
     <Content Include="Content\SC9L30342.css" />
     <Content Include="Content\ScStaffChip.css" />
