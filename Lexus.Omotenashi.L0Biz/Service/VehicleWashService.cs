@@ -1100,9 +1100,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.wipeEndTime = r.wipeEndTime;
                 dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
-                dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                dto.DtWorkComp = GetWorkEndTime(data.TimeTable, dto.DtWorkStart);
                 dto.DdUmodori = r.DdUmodori;
                 dto.TmUmodori = r.TmUmodori;
+                // 洗車開始前の着工・完了時間
                 if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                 {
                     // 予約が割り当てられた枠の情報を取得
@@ -1116,6 +1117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     dto.DtWorkStartDisp = r.DtWorkStart;
                     dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
                 }
+                // 洗車開始後の着工・完了時間
                 if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                 {
                     dto.DtWorkStartDisp = r.DT_WASH_START != null ? (DateTime)r.DT_WASH_START : dto.DtWorkStartDisp;
