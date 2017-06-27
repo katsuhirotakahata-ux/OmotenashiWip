@@ -169,6 +169,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// CustomerInfoBoard、洗車ボードに通知するID
         /// </summary>
         const string TUTI_ID = "3300";
+
+        /// <summary>
+        /// お客様カナ姓の最大バイト数
+        /// </summary>
+        const int KN_SEI_BYTE_LEN = 30;
         #endregion
 
         /// <summary>
@@ -507,13 +512,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 if (!string.IsNullOrEmpty(dto.MJICHKKKN))
                 {
-                    int colSize = 30;
                     string mjIchkkkn = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
                     Encoding e = Encoding.GetEncoding("Shift_JIS");
 
-                    if (e.GetByteCount(mjIchkkkn) > colSize)
+                    if (e.GetByteCount(mjIchkkkn) > KN_SEI_BYTE_LEN)
                     {
-                        update.KnOkyakuse = new String(mjIchkkkn.TakeWhile((c, i) => e.GetByteCount(mjIchkkkn.Substring(0, i + 1)) <= colSize).ToArray());
+                        update.KnOkyakuse = new String(mjIchkkkn.TakeWhile((c, i) => e.GetByteCount(mjIchkkkn.Substring(0, i + 1)) <= KN_SEI_BYTE_LEN).ToArray());
                         update.KnOkyakume = mjIchkkkn.Replace(update.KnOkyakuse, ""); // 30バイト分取得した残り
                     }
                     else
@@ -1077,8 +1081,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 if (!string.IsNullOrEmpty(dto.MJICHKKKN))
                 {
-                    knOkyakuse = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
-                    knOkyakume = string.Empty;
+                    string mjIchkkkn = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
+                    Encoding e = Encoding.GetEncoding("Shift_JIS");
+
+                    if (e.GetByteCount(mjIchkkkn) > KN_SEI_BYTE_LEN)
+                    {
+                        knOkyakuse = new String(mjIchkkkn.TakeWhile((c, i) => e.GetByteCount(mjIchkkkn.Substring(0, i + 1)) <= KN_SEI_BYTE_LEN).ToArray());
+                        knOkyakume = mjIchkkkn.Replace(knOkyakuse, ""); // 30バイト分取得した残り
+                    }
+                    else
+                    {
+                        knOkyakuse = mjIchkkkn;
+                        knOkyakume = string.Empty;
+                    }
                 }
                 if (!string.IsNullOrEmpty(dto.MJICHKKKJ))
                 {
