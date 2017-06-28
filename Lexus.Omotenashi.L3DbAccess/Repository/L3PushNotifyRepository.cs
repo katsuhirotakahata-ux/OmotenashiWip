@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CdStaff       = dt.Rows[0]["CD_STAFF"].ToString();
                     result.CdStaffTenpo  = dt.Rows[0]["CD_STAFFTEN"].ToString();
                     result.Tanto         = dt.Rows[0]["MJ_WTANTO"].ToString();
-                    result.Raiten        = dt.Rows[0]["DT_KENTI"].ToString();
+                    result.Raiten        = (DateTime)dt.Rows[0]["DT_KENTI"];
                     result.DdSagyo       = dt.Rows[0]["DD_SGYOED"].ToString();
                     result.TmSagyo       = dt.Rows[0]["TM_SGYOED"].ToString();
                     result.MjTable       = dt.Rows[0]["MJ_TABLENO"].ToString();

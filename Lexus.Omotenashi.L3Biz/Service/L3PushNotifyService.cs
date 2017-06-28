@@ -1177,7 +1177,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //自店舗客フラグ
             param["FGOWN"] = (dto.CdStaffTenpo == cp.cdTenpo ? "1" : "0");
             // 来店時刻
-            param["RAITENJIKOKU"] = dto.Raiten;
+            param["RAITENJIKOKU"] = dto.Raiten.ToString("yyyyMMddHHmm");
             // 作業完了時間
             param["KANRYO"] = dto.DdSagyo + dto.TmSagyo;
 

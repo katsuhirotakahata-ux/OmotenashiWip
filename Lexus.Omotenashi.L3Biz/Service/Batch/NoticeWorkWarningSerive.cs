@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
 using PushNotify = Lexus.Omotenashi.L3Biz.Common.PushNotify;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -267,8 +268,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Parameter["AREA"] = data.CdTArea;
                 //テーブルNO
                 Parameter["TABLE"] = data.CdTableNo;
+                //テーブルNO
+                Parameter["TABLENAME"] = data.MjTableNo;
+                // 画像URL
+                if (!string.IsNullOrEmpty(data.MjSKaoImg))
+                    Parameter["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + data.MjSKaoImg;
+                // 前回呈茶内容
+                Parameter["TEANAME"] = data.MjDName;
+
+                // 前回呈茶時間
+                DateTime dtTJisseki = new DateTime();
+                if (data.DtTJisseki.HasValue) 
+                {
+                    dtTJisseki = (DateTime)data.DtTJisseki;
+                }
+                Parameter["TEADATE"] = data.DtTJisseki.HasValue ? dtTJisseki.ToString("yyyyMMddHHmm") : "";
 
 
+                // お好み
+                Parameter["TEAFAV"] = data.MjRtMemo;
                 //3-1.	iPhone（AS用)へ来店通知する
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
                 SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);

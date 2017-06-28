@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 来店日時
         /// </summary>
-        public string Raiten { get; set; }
+        public DateTime Raiten { get; set; }
         /// <summary>
         /// 作業完了予定年月日
         /// </summary>
