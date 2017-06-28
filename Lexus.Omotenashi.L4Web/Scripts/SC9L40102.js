@@ -230,8 +230,14 @@ SC9L40102.SetChipList = function(data) {
     chip += '</div>';
     chip += '</div>';
     chip += '<div class="chip-schedule">';
-    chip += '<div class="chip-start ' + SC9L40102.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：<span>' + SC9L40102.GetTime(item.workStartTime) + '</span></div>';
-    chip += '<div class="chip-finish ' + SC9L40102.CheckOverTime(item.workEndTime) + '">完了：<span>' + SC9L40102.GetTime(item.workEndTime) + '</span></div>';
+    chip += '<div class="chip-start ' + SC9L40102.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
+    chip += '<span>' + SC9L40102.GetTime(item.dispStartTime) + '</span>';
+    chip += '<span class="chip-start-check">' + SC9L40102.GetTime(item.workStartTime) + '</span>';
+    chip += '</div>';
+    chip += '<div class="chip-finish ' + SC9L40102.CheckOverTime(item.workEndTime) + '">完了：';
+    chip += '<span>' + SC9L40102.GetTime(item.dispEndTime) + '</span>';
+    chip += '<span class="chip-finish-check">' + SC9L40102.GetTime(item.workEndTime) + '</span>';
+    chip += '</div>';
     chip += '</div>';
     chip += '</div>';
     chip = $(chip);
@@ -589,14 +595,14 @@ $(function() {
   // 予定時間以降になったら赤くする処理
   $('#header-time').change(function() {
     // 開始時間が現在の時間以降になったら赤くする
-    $('.schedule-chip .chip-start span').each(function(index, element) {
+    $('.chip-start-check').each(function (index, element) {
       if ($(this).text() <= SC9L40102.GetTime(new Date()) &&
           $(this).parent().parent().parent().hasClass('schedule-chip')) {
         $(this).parent().addClass('chip-over-time');
       }
     });
     // 完了時間が現在の時間以降になったら赤くする
-    $('.chip-finish span').each(function(index, element) {
+    $('.chip-finish-check').each(function (index, element) {
       if ($(this).text() <= SC9L40102.GetTime(new Date())) {
         $(this).parent().addClass('chip-over-time');
       }
