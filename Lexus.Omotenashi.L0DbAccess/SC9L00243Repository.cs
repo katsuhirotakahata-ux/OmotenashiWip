@@ -112,7 +112,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  TVWL107V.KJ_MEKA, ");
                 sb.AppendLine("  TVWL107V.MJ_DAISYAME, ");
                 sb.AppendLine("  TVWL107V.DD_HKYOTEI, ");
-                sb.AppendLine("  TVWL107V.TM_HKYOTEI ");
+                sb.AppendLine("  TVWL107V.TM_HKYOTEI, ");
+                sb.AppendLine("  TVWL107V.DT_SYUKOYT");
                 sb.AppendLine("FROM ");
                 sb.AppendLine("  TVWL107V ");
                 sb.AppendLine("    INNER JOIN ");
@@ -175,7 +176,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  T101.KJ_MEKA,");
                 sb.AppendLine("  T101.MJ_DAISYAME,");
                 sb.AppendLine("  T101.DD_HKYOTEI,");
-                sb.AppendLine("  T101.TM_HKYOTEI");
+                sb.AppendLine("  T101.TM_HKYOTEI,");
+                sb.AppendLine("  T101.DT_SYUKOYT");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL225T T225");
                 sb.AppendLine("    INNER JOIN TVWL101T T101");

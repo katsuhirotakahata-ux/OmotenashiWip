@@ -59,7 +59,7 @@
                     if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
                     {   // サービス
                 <tr>
-                    <td class="column-box">引渡予定時刻：</td>
+                    <td class="column-box">お伝えした納期：</td>
                     <td class="content-box">@Html.Raw(@detail.DtHkyotei)</td>
                 </tr>
                         if (!string.IsNullOrEmpty(detail.MjDaisyame))
@@ -75,7 +75,7 @@
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
                     {   // 洗車
                 <tr>
-                    <td class="column-box">引渡予定時刻：</td>
+                    <td class="column-box">お伝えした納期：</td>
                     <td class="content-box">@Html.Raw(@detail.DtHkyotei)</td>
                 </tr>
                     }
