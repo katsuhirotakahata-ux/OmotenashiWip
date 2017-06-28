@@ -60,6 +60,7 @@
     <Compile Include="Service\CreateReservationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitInfomationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\OmotenashiKokyakuServiceUnitTest.cs" />
     <Compile Include="Service\TeicyaServiceUnitTest.cs" />
     <Compile Include="Service\TenpoFloorServiceUnitTest.cs" />
     <Compile Include="Service\GeneralNotificationServiceUnitTest.cs" />
