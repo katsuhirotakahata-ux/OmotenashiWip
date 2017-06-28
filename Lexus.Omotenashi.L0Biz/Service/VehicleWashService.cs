@@ -1254,53 +1254,72 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             int rowCnt = 1;
             int waitCnt = 1;
-            return sortlist.Select(row => new WashVehicleInfo()
-            {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,    // 登録番号
-                cdVcl = row.CdVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
-                mjMatigaisyutsu = row.CstmrInfo.mjMatigaisyutsu, // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,                         // 整備フラグ（元々はfgServiceと同じ値をセット）
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : ecodeWashPlan(new ConvertWashPlan() { no = row.NoWash, plan = row.DdWashplan }),
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,                       // 作業終了予定時間
-                workStartTime = row.DtWorkStart,                    // 作業開始予定時間
-                workActStartTime = row.CstmrInfo.workActStartTime,  // 作業開始時間
-                workActEndTime = row.CstmrInfo.workActEndTime,      // 作業終了時間
-                fgService = row.CstmrInfo.FgService,                // サービス判断フラグ
-                Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
-                CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
-                mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
-                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && row.CstmrInfo.FgService != "1" ? "1" : "0",
-                FgExpress = row.CstmrInfo.FgExpress,
-                rowNum = rowCnt++,
-                kentiTime = row.CstmrInfo.kentiTime,
-                uketsukeTime = row.CstmrInfo.uketsukeTime,
-                noWash = row.NoWash.ToString(),
-                washPlanDate = row.DdWashplan,
-                mjMokuteki = row.CstmrInfo.mjMokuteki,
-                noWorkAct = row.CstmrInfo.noWorkact,
-                maintStartTime = row.CstmrInfo.maintStartTime,
-                maintEndTime = row.CstmrInfo.maintEndTime,
-                washStartTime = row.CstmrInfo.washStartTime,
-                washEndTime = row.washEndTime,
-                wipeStartTime = row.wipeStartTime,
-                wipeEndTime = row.wipeEndTime
-            }).ToList();
-            //return list.ToList();
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            List<WashVehicleInfo> washlist = new List<WashVehicleInfo>();
+            foreach (WashInfoDTO dto in sortlist) 
+            { 
+                WashVehicleInfo work =  new WashVehicleInfo();
+                work.riksim = dto.CstmrInfo.kjRikusim;                            // 陸支コード
+                work.gyotai = dto.CstmrInfo.cdNogyotai;                           // 業態コード
+                work.kbsyasyu = dto.CstmrInfo.kbNosyasyu;                         // 車種区分
+                work.addNumber = dto.CstmrInfo.NoNoseiri;                         // 登録番号
+                work.cdVcl = dto.CdVcl;
+                work.color = dto.CstmrInfo.MjColor;
+                work.mjSensya = dto.CstmrInfo.mjSensya;                           // 洗車名称
+                work.mjMatigaisyutsu = dto.CstmrInfo.mjMatigaisyutsu;             // 待ち外出名称
+
+                if (dto.KbLink == L3Constant.DB.KB_LINK.SMB)
+                {
+                    // SMBの洗車予約は引渡時間(SMB出庫日時)
+                    work.Hikiwatasi = dto.CstmrInfo.tmHikiYotei;
+                }
+                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT)
+                {
+                    // 洗車枠の作業完了時間
+                    work.Hikiwatasi = dto.DtWorkComp.ToString("HHmm");
+                }
+                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                {
+                    // 外出時の戻り時間
+                    work.Hikiwatasi = dto.CstmrInfo.tmUModori;
+                }
+                work.custmrMei = dto.CstmrInfo.KnOkyakume;
+                work.custmrSei = dto.CstmrInfo.KnOkyakuse;
+                work.interiorOnly = dto.CstmrInfo.FgSeiso;
+                work.mainteFlg = dto.CstmrInfo.FgService;                         // 整備フラグ（元々はfgServiceと同じ値をセット）
+                work.model = dto.CstmrInfo.MjSyasyu;
+                work.rttId = dto.CdRtt.HasValue ? dto.CdRtt.Value : ecodeWashPlan(new ConvertWashPlan() { no = dto.NoWash, plan = dto.DdWashplan });
+                work.ryui = dto.CstmrInfo.FgRyuui;
+                work.userMei = dto.CstmrInfo.KnSiyomei;
+                work.userSei = dto.CstmrInfo.KnSiyosei;
+                work.user = dto.CstmrInfo.knSiyosya;                              // 使用者
+                work.workEndTime = dto.DtWorkComp;                                // 作業終了予定時間
+                work.workStartTime = dto.DtWorkStart;                             // 作業開始予定時間
+                work.workActStartTime = dto.CstmrInfo.workActStartTime;           // 作業開始時間
+                work.workActEndTime = dto.CstmrInfo.workActEndTime;               // 作業終了時間
+                work.fgService = dto.CstmrInfo.FgService;                         // サービス判断フラグ
+                work.Sntagyme = dto.CstmrInfo.MjSntagyme;                         // その他ご用命
+                work.CdStatus = dto.CstmrInfo.CdStatus;                           // 作業ステータスコード
+                work.mjStatus = (dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? dto.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : dto.CstmrInfo.CdWashStat;
+                work.IsChangeExpress = dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && dto.CstmrInfo.FgService != "1" ? "1" : "0";
+                work.FgExpress = dto.CstmrInfo.FgExpress;
+                work.rowNum = rowCnt++;
+                work.kentiTime = dto.CstmrInfo.kentiTime;
+                work.uketsukeTime = dto.CstmrInfo.uketsukeTime;
+                work.noWash = dto.NoWash.ToString();
+                work.washPlanDate = dto.DdWashplan;
+                work.mjMokuteki = dto.CstmrInfo.mjMokuteki;
+                work.noWorkAct = dto.CstmrInfo.noWorkact;
+                work.maintStartTime = dto.CstmrInfo.maintStartTime;
+                work.maintEndTime = dto.CstmrInfo.maintEndTime;
+                work.washStartTime = dto.CstmrInfo.washStartTime;
+                work.washEndTime = dto.washEndTime;
+                work.wipeStartTime = dto.wipeStartTime;
+                work.wipeEndTime = dto.wipeEndTime;
+                washlist.Add(work);
+            }
+
+            return washlist;
         }
         #endregion
 

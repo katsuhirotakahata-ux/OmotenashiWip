@@ -576,6 +576,24 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string mjSensya { get; set; }
 
         /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("KB_UMATIGAISYUTU")]
+        public string kbMatigaisyutsu { get; set; }
+
+        /// <summary>
+        /// 受付時戻り時間(日)
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string ddUModori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り時間(時分)
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUModori { get; set; }
+
+        /// <summary>
         /// 入出庫名称
         /// </summary>
         [Column("MJ_NYUSYUKKO")]
