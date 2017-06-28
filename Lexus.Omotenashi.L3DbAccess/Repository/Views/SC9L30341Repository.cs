@@ -28,6 +28,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
     /// </summary>
     public class SC9L30341Repository : L3BaseRepository, ISC9L30341Repository
     {
+        #region 定数
+        private enum sMode
+        {
+            cstmrName = 0,
+            noSeiri = 1,
+        }
+        #endregion
 
         #region コンストラクタ
         /// <summary>
@@ -50,7 +57,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd)
         {
-            return ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, null, null, null, null);
+            return ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, null, null, null, null, null);
         }
 
         /// <summary>
@@ -60,10 +67,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="target">検索対象</param>
         /// <param name="word">検索条件</param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word)
+        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, bool isKanji)
         {
-            return ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, target, word, null, null);
+            return ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, target, word, null, null, isKanji);
         }
 
         /// <summary>
@@ -75,10 +83,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="word">検索条件</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, decimal rttId, decimal chipNo)
+        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, decimal rttId, decimal chipNo, bool isKanji)
         {
-            return  ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, target, word, rttId, chipNo);
+            return  ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, target, word, rttId, chipNo, isKanji);
         }
 
         /// <summary>
@@ -90,9 +99,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="word">検索条件</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
         /// 
-        private List<SC9L30341_Visitor_DTO> ExcuteTenpoOutCustomer(string kaisyaCd, string tenpoCd, int? target, string word, decimal? rttId, decimal? chipNo)
+        private List<SC9L30341_Visitor_DTO> ExcuteTenpoOutCustomer(string kaisyaCd, string tenpoCd, int? target, string word, decimal? rttId, decimal? chipNo, bool? isKanji)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -102,11 +112,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 string condition = "";
                 switch (target)
                 {
-                    case 1:
+                    case (int)sMode.cstmrName:
                         //名前検索の場合
-                        condition = "   AND L240V.KJ_OKYAKUM    LIKE :WORD                         ";
+                        if (isKanji == true)
+                        {
+                            //漢字の場合
+                            condition += "   AND L240V.KJ_OKYAKUM   LIKE :WORD   ";
+                        }
+                        else
+                        {
+                            condition += "   AND (L240V.KN_OKYAKUSE   LIKE :WORD ";
+                            condition += "   OR L240V.KN_OKYAKUME   LIKE :WORD ) ";
+                        }
                         break;
-                    case 2:
+                    case (int)sMode.noSeiri:
                         //車番検索の場合
                         condition += "   AND L240V.NO_NOSEIRI    LIKE :WORD                         ";
                         break;

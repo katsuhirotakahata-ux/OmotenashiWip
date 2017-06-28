@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 cmd.CommandText += @"
                       AND L310T.KB_DELETE   = :KB_DELETE
                     ORDER BY
-                      DECODE(L310T.DD_TAITEN , NULL,L301M.CD_TAREA,NULL) NULLS LAST, L310T.CD_TABLENO NULLS LAST, L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP";
+                      DECODE(L310T.DD_TAITEN , NULL,L301M.NU_DSPORDRA,NULL) NULLS LAST, L310T.CD_TABLENO NULLS LAST, L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP";
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);

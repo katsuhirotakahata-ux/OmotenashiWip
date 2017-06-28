@@ -397,5 +397,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 実績ステータス
         /// </summary>
         public string CdJisekiSt { get; set; }
+
+        /// <summary>
+        /// 出庫予定日時
+        /// </summary>
+        [Column("DT_SYUKOYT")]
+        public DateTime DtSyukoyt { get; set; }
     }
 }

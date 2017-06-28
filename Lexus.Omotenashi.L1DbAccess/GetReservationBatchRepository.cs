@@ -1325,5 +1325,61 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             return result;
         }
+
+        /// <summary>
+        /// ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public DataTable GetCarAndCostomerInfoForOmotenashi(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // 登録NO車種区分(右半角スペース埋め)
+            string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+            // 登録NO整理番号(左0埋め)
+            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  T1.*");
+            sql.AppendLine("  , T2.*");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL011T T1");
+            sql.AppendLine("  INNER JOIN TVWL010T T2");
+            sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
+            sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
+            sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
+            sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
+            sql.AppendLine("  AND T2.KB_ITIGEN = '1'"); // 一見客データのみ対象
+            sql.AppendLine("ORDER BY T1.DT_SAKUSEI DESC");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            //command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":KJ_RIKUSIM", rikusimKj);
+            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            command.Add(":CD_NOGYOTAID", noGyotaiCd);
+            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
     }
 }

@@ -396,12 +396,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // お客様コード
             update.CdOkyaku = dto.CDOKYAKU ?? string.Empty;
-            //if (string.IsNullOrEmpty(update.CdOkyaku))
-            //{
-            //    // お客様コードがnullの場合は処理を中断
-            //    // TODO: 一見顧客対応時に修正
-            //    return;
-            //}
+            if (string.IsNullOrEmpty(update.CdOkyaku))
+            {
+                var omotenashiData = this.DbContext.GetReservationBatch.GetCarAndCostomerInfoForOmotenashi(
+                    update.CdKaisya, update.CdTenpo, dto.KJRIKUSIM, dto.KBNOSYASYU, ConvertGyotaiCd(dto.CDNOGYOTAI), dto.NONOSEIRI);
+
+                if (omotenashiData.Rows.Count > 0)
+                {
+                    dto.CDCSTMR = Decimal.Parse(omotenashiData.Rows[0]["CD_CSTMR"].ToString());
+                    dto.CDVCL = Decimal.Parse(omotenashiData.Rows[0]["CD_VCL"].ToString());
+                }
+            }
 
             // 電話番号
             update.NoTel = dto.NOTEL ?? string.Empty;
@@ -482,6 +487,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.DdSgyost = dto.DDSIYOST;
             update.TmSgyost = dto.TMSIYOST;
             update.CdJisekiSt = dto.CD_JISEKIST;
+            update.DtSyukoyt = dto.DTSYUKOYT;
 
             // お客様名カナ（ユーティリティを使用）
             update.KnOkyakuse = dto.KNOKYAKUSE ?? string.Empty;
@@ -1068,10 +1074,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
-            //if (string.IsNullOrEmpty(dto.CDOKYAKU))
-            //{
-            //    return;
-            //}
+            String kbItigen = null;
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                kbItigen = "1"; // お客様コードがない場合一見客
+            }
             string knOkyakuse = ChangeUtility.ChangecompanyName(dto.KNOKYAKUSE);
             string knOkyakume = ChangeUtility.ChangecompanyName(dto.KNOKYAKUME);
             string kjOkyakum = ChangeUtility.ChangecompanyName(dto.KJOKYAKUM1) + ChangeUtility.ChangecompanyName(dto.KJOKYAKUM2);
@@ -1120,7 +1127,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 CdKaotoroku = 0,
                 MjSkaoimg = string.Empty,
                 MjLkaoimg = string.Empty,
-                MjRtmemo = string.Empty
+                MjRtmemo = string.Empty,
+                KbItigen = kbItigen
             };
 
             // 顧客予備区分10件のDictionaryを取得する
