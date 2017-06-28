@@ -48,6 +48,7 @@
 }
 
 @section scripts {
+    @Scripts.Render("~/bundles/SessionStorage")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L00243") 

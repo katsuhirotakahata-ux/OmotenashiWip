@@ -27,8 +27,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="target">検索対象</param>
         /// <param name="word">検索条件</param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word);
+        List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, bool isKanji);
 
         /// <summary>
         /// 外出客リストの取得
@@ -39,8 +40,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="word">検索条件</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, decimal rttId, decimal chipNo);
+        List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, decimal rttId, decimal chipNo, bool isKanji);
 
         /// <summary>
         /// 外出エリア情報の取得

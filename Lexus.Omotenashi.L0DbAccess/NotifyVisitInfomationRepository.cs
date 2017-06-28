@@ -674,10 +674,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("UPDATE TVWL225T");
                     sql.AppendLine("SET");
-                    sql.AppendLine("    DD_UMODORI = :DD_UMODORI");
-                    sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
-                    sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
-                    sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
+                    sql.AppendLine("    DD_UMODORI = NVL(:DD_UMODORI,DD_UMODORI)");
+                    sql.AppendLine("  , TM_UMODORI = NVL(:TM_UMODORI,TM_UMODORI)");
+                    sql.AppendLine("  , DD_SGYOED = NVL(:DD_SGYOED,DD_SGYOED)");
+                    sql.AppendLine("  , TM_SGYOED = NVL(:TM_SGYOED,TM_SGYOED)");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
