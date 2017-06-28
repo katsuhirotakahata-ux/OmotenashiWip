@@ -2216,6 +2216,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.DT_WASH_START = (DateTime)row["DT_WASHST"];
                     }
+                    if (row["DT_WIPEST"] != DBNull.Value)
+                    {
+                        work.DT_WIPE_START = (DateTime)row["DT_WIPEST"];
+                    }
                     work.washEndTime = (DateTime)row["DT_WASHED"];
 
                     work.DdUmodori = row["DD_UMODORI"] != DBNull.Value ? row["DD_UMODORI"].ToString() : "";
