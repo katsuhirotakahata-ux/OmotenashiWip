@@ -143,13 +143,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  order)");
             }
+
+            //検索条件漢字チェック
+            bool isKanji = IsKanji(word);
+
+            if (isKanji == false)
+            {
+                //検索条件がかな・カナだったとき、ｶﾅに変換する
+                word = ConvertKana(word);
+            }
+
             //検索条件
             word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
 
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, isKanji);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -195,13 +205,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  order)");
             }
+
+            //検索条件漢字チェック
+            bool isKanji = IsKanji(word);
+
+            if (isKanji == false)
+            {
+                //検索条件がかな・カナだったとき、ｶﾅに変換する
+                word = ConvertKana(word);
+            }
+
             //検索条件
             word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
 
-
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo, isKanji);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -244,6 +263,37 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
+        }
+
+        /// <summary>
+        /// 検索条件漢字判別
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private bool IsKanji(string keyword)
+        {
+            bool isKanji = false;
+            //漢字が含まれていないか調べる
+            if (System.Text.RegularExpressions.Regex.IsMatch(keyword,
+                @"[\p{IsCJKUnifiedIdeographs}" +
+                @"\p{IsCJKCompatibilityIdeographs}" +
+                @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
+                @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]"))
+            {
+                isKanji = true;
+            }
+
+            return isKanji;
+        }
+
+        /// <summary>
+        /// 検索条件かな・カナ→ｶﾅ変換
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private string ConvertKana(string keyword)
+        {
+            return Microsoft.VisualBasic.Strings.StrConv(keyword, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
         }
 
         #endregion
