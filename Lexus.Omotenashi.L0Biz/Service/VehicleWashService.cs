@@ -1177,21 +1177,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車計画を時間順に走査して予約を取得する
             var result = list.Select(r =>
             {
-                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
+                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
+                    r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                 {
                     r.DtWorkStartDisp = r.DT_WASH_START.Value;
                     r.DtWorkCompDisp = GetWorkEndTime(timeTable, r.DT_WASH_START.Value);
-
-                    r.DtWorkStart = r.DT_WASH_START.Value;
-                    r.DtWorkComp = GetWorkEndTime(timeTable, r.DT_WASH_START.Value);
                 }
                 else
                 {
-                    r.DtWorkStartDisp = GetWorkTime(cdKaisya, cdTenpo, targetDate, r.DtWorkComp).washStartTime;
+                    r.DtWorkStartDisp = GetWashStartTime(timeTable, r.DtWorkComp);
                     r.DtWorkCompDisp = r.DtWorkComp;
-
-                    r.DtWorkStart = GetWorkTime(cdKaisya, cdTenpo, targetDate, r.DtWorkComp).washStartTime;
                 }
+
+                r.DtWorkStart = GetWashStartTime(timeTable, r.DtWorkComp);
+                
                 return r;
             });
 
