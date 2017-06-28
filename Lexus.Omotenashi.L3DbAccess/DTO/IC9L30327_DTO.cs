@@ -69,5 +69,34 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("FG_RYUUI")]
         public string RyuuiFlag { get; set; }
 
+        /// <summary>
+        /// 申し送りフラグ (0:申し送りが存在しない 1:申し送りが存在する)
+        /// </summary>
+        [Column("FG_MOUSI")]
+        public string MousiFlag { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名(AW)
+        /// </summary>
+        [Column("MJ_TANAMEA")]
+        public string MjTANameA { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// テーブル名称
+        /// </summary>
+        [Column("MJ_TABLENO")]
+        public string MjTableNo { get; set; }
     }
 }

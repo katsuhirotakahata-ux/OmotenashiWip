@@ -649,7 +649,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var workCompTime = DateTime.MaxValue; // 作業完了日時
             DateTime.TryParseExact(visitorDTO.ddSgyoed + visitorDTO.tmSgyoed, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out workCompTime);
 
-            if (visitorDTO.kbReserv == L3Constant.DB.KB_RESERV.FREE &&                  // 予約区分：無料洗車
+            if (visitorDTO.kblink == L3Constant.DB.KB_LINK.OMOTENASHI &&                // 連携区分：おもてなし
                 visitorDTO.kbUmatigaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT &&  // 待ち外出区分：外出
                 (dto313t.CdWashStatus == null ||                                        // 洗車ステータス：Null
                  dto313t.CdWashStatus == L3Constant.DB.CD_WASHSTAT.WAIT) &&             // 洗車ステータス：待ち
@@ -1211,11 +1211,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
-            user = !String.IsNullOrEmpty(user) ? "%" + user + "%" : user;
+            bool isKanji = false;
+            if (!String.IsNullOrEmpty(user))
+            {
+               isKanji = IsKanji(user);
+               user = !isKanji ? "%" + ConvertKana(user) + "%" : "%" + user + "%";
+            }
+
             addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
 
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, user, addNumber);
+            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, isKanji, user, addNumber);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
@@ -2310,7 +2316,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // targetErr
             if (cnvRtt >= 0)
             {
-                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                Log.Trace(string.Format("Wash Plan Decode Rtt : rtt:{0}", cnvRtt));
                 ret.result = (int)cnvWashPlanErr.rtt;
                 return ret;
             }
@@ -2335,6 +2341,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             ret.result = (int)cnvWashPlanErr.OK;
             return ret;
+        }
+
+        /// <summary>
+        /// 検索条件漢字判別
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private bool IsKanji(string keyword)
+        {
+            bool isKanji = false;
+            //漢字が含まれていないか調べる
+            if (System.Text.RegularExpressions.Regex.IsMatch(keyword,
+                @"[\p{IsCJKUnifiedIdeographs}" +
+                @"\p{IsCJKCompatibilityIdeographs}" +
+                @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
+                @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]"))
+            {
+                isKanji = true;
+            }
+
+            return isKanji;
+        }
+
+        /// <summary>
+        /// 検索条件かな・カナ→ｶﾅ変換
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private string ConvertKana(string keyword)
+        {
+            return Microsoft.VisualBasic.Strings.StrConv(keyword, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
         }
         #endregion
 

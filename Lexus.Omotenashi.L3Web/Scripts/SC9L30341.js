@@ -276,17 +276,7 @@ var app = {
              * 顧客ID
              * @type {number}
              */
-            cstmerCd: '',
-            /**
-             * 移動先エリアコード
-             * @type {number}
-             */
-            tAreaShokiCd: '',
-            /**
-             * 移動先フロアコード
-             * @type {number}
-             */
-            tFloorShokiCd: '',
+            cstmerCd: ''
         },
 
         /**
@@ -458,7 +448,7 @@ var app = {
         },
 
         /**
-         * 外出リスト並び替え結果取得
+         * 外出リスト結果取得
          * 
          */
         getVisitorData: function () {
@@ -469,7 +459,7 @@ var app = {
         },
 
         /**
-         * 外出リスト並び替え結果取得(検索状態)
+         * 外出リスト結果取得(検索状態)
          * 
          * @param {object} sInfo   - 検索情報
          */
@@ -483,7 +473,7 @@ var app = {
         },
 
         /**
-         * 外出リスト並び替え結果取得(お客様検索ダイアログからの遷移状態)
+         * 外出リスト結果取得(お客様検索ダイアログからの遷移状態)
          * 
          * @param {object} sInfo   - 検索情報
          */
@@ -638,6 +628,9 @@ var app = {
             //検索情報初期化
             L30341Biz.clearSearchInfo();
 
+            //SessionStorage情報をクリア
+            L3Common.clearSessionStorage();
+
             $.when(
                 //データ全件表示
                 L30341Biz.GetData()
@@ -722,8 +715,6 @@ var app = {
             visitor.cdRtt = $(self).attr("rttid");
             visitor.chipNo = $(self).attr("chipNo");
             visitor.cstmerCd = $(self).attr("cstmerCd");
-            visitor.tAreaShokiCd = $(self).attr("tAreaShokiCd");
-            visitor.tFloorShokiCd = $(self).attr("tfloorCd");
 
             L30341Model.SelectVisitors.push(visitor);
         },
@@ -868,15 +859,14 @@ var app = {
         /**
          * 店内エリア移動
          */
-        SetMoveVisitor: function (id, no, orgFloor, orgTArea, tAreaShokiCd) {
+        SetMoveVisitor: function (id, no, orgFloor, orgTArea) {
 
             return L3Common.post(L30341Model.Setting.Action.SetMoveVisitor,
                 {
                     rttid: id,
                     chipNo: no,
                     orgTFloor: orgFloor,
-                    orgTArea: orgTArea,
-                    tAreaShokiCd: tAreaShokiCd,
+                    orgTArea: orgTArea
                 })
         },
 
@@ -1050,6 +1040,7 @@ var app = {
 
                 // 来店通知ID取得
                 var rttId = $(self).closest("tr").attr("rttid");
+
                 // 車両ID取得
                 var vclCd = $(self).closest("tr").attr("vclCd");
 
@@ -1152,8 +1143,7 @@ var app = {
             var d = L30341Biz.SetMoveVisitor(selectVisitor.cdRtt,
                                              selectVisitor.chipNo,
                                              L30341Model.Setting.CdOutTenpoFloor,
-                                             L30341Model.Setting.CdOutTenpoArea,
-                                             selectVisitor.tAreaShokiCd)
+                                             L30341Model.Setting.CdOutTenpoArea)
             d.done(function (ret) {
                 if (ret != "0") {
                     // エラー処理
@@ -1236,15 +1226,7 @@ var app = {
                     /**
                      * 顧客ID
                      */
-                    CdCstmr: currentData.cstmerCd,
-                    /**
-                     * 移動先エリアコード
-                     */
-                    CdTAreaShoki: currentData.tAreaShokiCd,
-                    /**
-                     * 移動先フロアコード
-                     */
-                    CdTFloor: currentData.tFloorShokiCd
+                    CdCstmr: currentData.cstmerCd
                 }
 
                 setData.push(dt);
@@ -1606,49 +1588,40 @@ var app = {
         },
 
         /**
-         * クエリ文字列を確認
+         * SessionStorage情報を確認
          */
-        checkQueryCoidition: function () {
-            //クエリ文字列をキャッシュ
-            var queryObj = L30341Biz.getQueryStrings();
+        checkSessionCoidition: function () {
+            //SessionStorage情報をキャッシュ
+            var sessionObj = L30341Biz.getSessionObject();
 
-            Object.keys(queryObj).forEach(function (key, index) {
-                L30341Biz.setQueryToObject(key, queryObj[key]);
-            }, queryObj);
+            Object.keys(sessionObj).forEach(function (key, index) {
+                L30341Biz.setSessionToObject(key, sessionObj[key]);
+            }, sessionObj);
 
             //検索できる状態か確認
             L30341Biz.isSearchStatus();
         },
         
         /**
-         * クエリ文字列取得
-         * @return {object} クエリ文字列オブジェクト key: value
+         * SessionStorage情報取得
+         * @return {object} SessionStorage情報オブジェクト key: value
          */
-        getQueryStrings: function () {
-            var retObj = {};
-
-            //クエリ文字列取得
-            var url = window.location.search;
-            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
-            var querys = url.slice(1).split("&");
-            //クエリ数
-            var qLength = querys.length;
-
-            for (var i = 0; i < qLength; i++) {
-                //index 0: key, 1: valueの配列
-                var setAry = querys[i].split("=");
-                retObj[setAry[0]] = setAry[1];
+        getSessionObject: function () {
+            return {
+                searchType: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE),
+                searchValue: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE),
+                rttId: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT),
+                chipNo: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO)
             }
-            return retObj;
         },
 
         /**
-         * クエリ文字列の値を設定情報へ格納
+         * Session情報の値を設定情報へ格納
          * 
          * @param {string} key   - 変数名
          * @param {string} value - 値
          */
-        setQueryToObject: function (key, value) {
+        setSessionToObject: function (key, value) {
             switch (key) {
                 case "searchType":
                     //検索対象
@@ -1678,23 +1651,33 @@ var app = {
         isSearchStatus: function () {
             //検索情報をキャッシュ
             var sInfo = L30341Model.SearchInfo;
-            sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+            sInfo.status = (sInfo.rttId) ? true : false;
         },
 
         /**
-         * クエリ文字列検索実行時
+         * SessionStorage検索実行時
          */
-        isQuerySearch: function () {
+        isSessionSearch: function () {
             var sInfo = L30341Model.SearchInfo;
 
-            //検索実行状態でない場合は処理を抜ける
-            if (!sInfo.status) return;
+            //検索実行状態でない且つ、検索対象もない場合は処理を抜ける
+            if (!sInfo.status && (sInfo.target == null || sInfo.target == undefined)) return;
+
+            //検索条件を入力
+            $("#L30336_SearchText").val(sInfo.word);
 
             //検索対象ボタンを活性させる
             L30336._changeSearchBtn(parseInt(sInfo.target));
 
+            //SessionStorageに来店通知IDが無い場合は処理を抜ける
+            if (!sInfo.rttId) return;
+
             //検索状態画面に変更
             L30336.setSearch(sInfo.word);
+
+            //SessionStorageから来店通知ID・チップNOを削除
+            L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT);
+            L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO);
             
         },
 
@@ -1757,8 +1740,11 @@ $(function () {
     L30336.setSearchCallBack(L30341Biz.onclickSearch);
     L30336.setSearchClearCallBack(L30341Biz.onclickSearchClear);
 
-    //クエリ文字列確認
-    L30341Biz.checkQueryCoidition();
+    //SessionStorage用定数をCommonConstに取得
+    L3Common.getSessionConst();
+
+    //SessionStorage確認
+    L30341Biz.checkSessionCoidition();
 
     $.when(
         //---------------------
@@ -1775,7 +1761,7 @@ $(function () {
         //---------------------------------
         L30341Biz.CreateLocationSelect();
         //画面状態を変更
-        L30341Biz.isQuerySearch();
+        L30341Biz.isSessionSearch();
     }).fail(function () {
     }).always(function () {
         /* 処理中パネル非表示 */

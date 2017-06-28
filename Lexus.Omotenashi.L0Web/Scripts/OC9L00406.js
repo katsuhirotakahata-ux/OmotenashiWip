@@ -177,7 +177,12 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
               mT = mT - (dr_ans_h - pT);
             }
           } else {
-            mT = mT - (dr_ans_h - pT);
+              if (0 < pT && pT <= dr_ans_h / 2) {
+                  mT = mT + pT;
+              }
+              if (dr_ans_h / 2 < pT) {
+                  mT = mT - (dr_ans_h - pT);
+              }
           }
           //上
           if (pP > -1) {
@@ -188,7 +193,12 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
               mT = mT + (dr_ans_h + pT);
             }
           } else {
-            mT = mT + (dr_ans_h + pT);
+              if (dr_ans_h / 2 * -1 < pT && pT <= 0) {
+                  mT = mT - pT * -1;
+              }
+              if (pT <= dr_ans_h / 2 * -1) {
+                  mT = mT + (dr_ans_h + pT);
+              }
           }
           if (mT > dr_cen) {
             mT = dr_cen;
@@ -207,6 +217,17 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
         }
       });
 
+    });
+      
+    $('#' + id + ' ul li').on("dblclick", function (e) {
+        Du = $(this).parent();
+        mT = $(this).position().top;
+        mT = 0 - mT + 103;
+        At = 200;
+        // ドラムロールの操作完了後に、ロール位置調整
+        Du.animate({ 'top': mT + 'px' }, At, function () {
+            resultCalc(tD);
+        });
     });
   }
 
@@ -542,7 +563,12 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
                             mT = mT - (dr_ans_h - pT);
                         }
                     } else {
-                        mT = mT - (dr_ans_h - pT);
+                        if (0 < pT && pT <= dr_ans_h / 2) {
+                            mT = mT + pT;
+                        }
+                        if (dr_ans_h / 2 < pT) {
+                            mT = mT - (dr_ans_h - pT);
+                        }
                     }
                     //上
                     if (pP > -1) {
@@ -553,7 +579,12 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
                             mT = mT + (dr_ans_h + pT);
                         }
                     } else {
-                        mT = mT + (dr_ans_h + pT);
+                        if (dr_ans_h / 2 * -1 < pT && pT <= 0) {
+                            mT = mT - pT * -1;
+                        }
+                        if (pT <= dr_ans_h / 2 * -1) {
+                            mT = mT + (dr_ans_h + pT);
+                        }
                     }
                     if (mT > dr_cen) {
                         mT = dr_cen;
@@ -597,7 +628,41 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
 
                 }
             });
+        });
 
+        $('#' + id + ' ul li').on("dblclick", function (e) {
+            Du = $(this).parent();
+            mT = $(this).position().top;
+            mT = 0 - mT + 103;
+            At = Constants.ANIMATE_DURATION;
+            // ドラムロールの操作完了後に、ロール位置調整
+            Du.animate({ 'top': mT + 'px' }, At, function () {
+
+                // イベントの発生元が時の場合true
+                var isHour = Du.hasClass('hour');
+                // イベントの発生元が分の場合true
+                var isMinute = Du.hasClass('min');
+                // イベントの発生元が時刻(時または分)の場合true
+                var isTime = isHour || isMinute;
+
+                // イベントの発生元に対して、指定なしか判定
+                if (isUnspecified(tD, isHour, isMinute)) {
+
+                    // 指定なしになった要素の反対(時の場合は分、分の場合は時)を指定なしに設定
+                    setTimeValue(tD, Constants.UNSPECIFIED, !isHour, !isMinute, resultCalc);
+
+                    // イベントの発生元が時刻指定 かつ
+                    // 反対の要素(時の場合は分、分の場合は時)が指定なしの場合
+                } else if (isTime && isUnspecified(tD, !isHour, !isMinute)) {
+
+                    // 指定なしを、00にする
+                    setTimeValue(tD, 0, !isHour, !isMinute, resultCalc);
+
+                } else {
+
+                    resultCalc(tD);
+                }
+            });
         });
     } else {
         $('#' + id + ' ul').off(_start);

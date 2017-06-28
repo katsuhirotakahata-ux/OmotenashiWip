@@ -208,8 +208,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" SELECT TVWL101T.CD_YOYAKU ");
                 sql.AppendLine("      , TVWL101TG.DT_YOYAKU ");
                 sql.AppendLine("      , TVWL101TG.TM_YOTEI ");
-                sql.AppendLine("      , TVWL101T.KN_OKYAKUSE AS KN_OKYAKUSE_M ");
-                sql.AppendLine("      , TVWL101T.KN_OKYAKUME AS KN_OKYAKUME_M ");
+                sql.AppendLine("      , MEIGI.KN_OKYAKUSE AS KN_OKYAKUSE_M ");
+                sql.AppendLine("      , MEIGI.KN_OKYAKUME AS KN_OKYAKUME_M ");
                 sql.AppendLine("      , MEIGI.KJ_OKYAKUM AS KJ_OKYAKUM_M ");
                 sql.AppendLine("      , SIYOSYA.KN_OKYAKUSE AS KN_OKYAKUSE_S ");
                 sql.AppendLine("      , SIYOSYA.KN_OKYAKUME AS KN_OKYAKUME_S ");

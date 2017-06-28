@@ -10,7 +10,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class L0ServiceContext : BaseServiceContext
+    public partial class L0ServiceContext : BaseServiceContext
     {
         #region 変数定義
         private ILoginService _loginService;
@@ -42,8 +42,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
         private IIC9L00304Service _IC9L00304Service;
-        private IVehicleWashReservationService _VehicleWashReservationService;
-        private IVehicleWashScheduleService _VehicleWashScheduleService;
         private IVehicleWashService _VehicleWash = null;
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
@@ -62,6 +60,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IFacilityReservationService _FacilityReservationService;
         private IKeyTagLabelService _KeyTagLabelService;
         private IVehicleConditionService _VehicleConditionService;
+        private IVehicleWashMasterService _VehicleWashMaster;
+
         #endregion
 
         public L0ServiceContext(string programId)
@@ -292,22 +292,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 洗車予約を作成する
-        /// </summary>
-        public IVehicleWashReservationService VehicleWashReservationService
-        {
-            get { return _VehicleWashReservationService ?? (_VehicleWashReservationService = new VehicleWashReservationService(this)); }
-        }
-
-        /// <summary>
-        /// 洗車予約を作成する
-        /// </summary>
-        public IVehicleWashScheduleService VehicleWashScheduleService
-        {
-            get { return _VehicleWashScheduleService ?? (_VehicleWashScheduleService = new VehicleWashScheduleService(this)); }
-        }
-
-        /// <summary>
         /// 洗車計画および洗車待ち時間の算出をする
         /// </summary>
         public IVehicleWashService VehicleWash
@@ -448,6 +432,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IVehicleConditionService VehicleConditionService
         {
             get { return _VehicleConditionService ?? (_VehicleConditionService = new VehicleConditionService(this)); }
+        }
+
+        /// <summary>
+        /// 洗車マスタメンテ
+        /// </summary>
+        public IVehicleWashMasterService VehicleWashMaster
+        {
+            get { return _VehicleWashMaster ?? (_VehicleWashMaster = new VehicleWashMasterService((L0ServiceContext)this)); }
         }
         #endregion
     }

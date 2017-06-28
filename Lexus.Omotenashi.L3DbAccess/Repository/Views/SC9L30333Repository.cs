@@ -48,6 +48,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的
                     , L240V.MJ_MOKUP AS MJ_UMOKUTEKI                       -- 来店目的
                     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
+                    , L240V.DT_GMODORI                                     -- 外出戻り日時
+                    , L240V.DT_KENTI     AS DT_KENTI                       -- 検知時間
                
                     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
                     
@@ -218,7 +220,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L310T.CD_KAISYA = :kaisya
                         AND L310T.CD_TENPO  = :tenpo
-                        AND L310T.CD_RTT    = :rttID
+                        AND L310T.CD_RTT    = :rttId
                         AND L310T.NO_RCHIP  = :chipNo";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
@@ -252,7 +254,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L240V.CD_KAISYA = :kaisya
                         AND L240V.CD_TENPO  = :tenpo
-                        AND L301M.CD_TFLOOR = :floor";
+                        AND L301M.CD_TFLOOR = :floor
+                      ";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);

@@ -159,5 +159,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ラウンジ予約リスト
         /// </summary>
         public List<FacilityReservationModel> LoungeReservationList { get; set; }
+
+        /// <summary>
+        /// お好み
+        /// </summary>
+        public string Okonomi;
     }
 }

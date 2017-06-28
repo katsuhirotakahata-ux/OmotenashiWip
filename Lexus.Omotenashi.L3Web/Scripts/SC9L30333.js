@@ -252,46 +252,14 @@ var L30333Const
             chips.sort(function (a, b) {
                 a = $(a).find('.' + L30333Const.C_CLASS_CHIP)[0]
                 b = $(b).find('.' + L30333Const.C_CLASS_CHIP)[0]
-                // 作業完了比較
-                var aWorkComp = a.getAttribute('data-completed')
-                var bWorkComp = b.getAttribute('data-completed')
-                if (aWorkComp == 'True' && bWorkComp == 'False')
-                    return -1
-                else if (aWorkComp == 'False' && bWorkComp == 'True')
-                    return 1
 
-                // 引渡予定時間比較
-                var aOutTime = a.getAttribute('data-out-time')
-                var bOutTime = b.getAttribute('data-out-time')
-                if (aOutTime != bOutTime) {
-                    if ("" == bOutTime)
-                        return -1
-                    else if ("" == aOutTime)
-                        return 1
-
-                    return (new Date(aOutTime)).getTime() -
-                           (new Date(bOutTime)).getTime()
+                // 検知日時を比較
+                var aKentiTime = a.getAttribute('data-kenti-time')
+                var bKentiTime = b.getAttribute('data-kenti-time')
+                if (aKentiTime != bKentiTime) {
+                    return (new Date(aKentiTime)).getTime() -
+                           (new Date(bKentiTime)).getTime()
                 }
-
-                // 受付日時を比較
-                var aInTime = a.getAttribute('data-in-time')
-                var bInTime = b.getAttribute('data-in-time')
-                if (aInTime != bInTime) {
-                    return (new Date(aInTime)).getTime() -
-                           (new Date(bInTime)).getTime()
-                }
-                
-                // チップ区分比較
-                var aChipType = a.getAttribute('data-chip-type')
-                var bChipType = b.getAttribute('data-chip-type')
-                if (aChipType != bChipType)
-                    return aChipType - bChipType
-
-                // チップ番号比較
-                var aChipNo = a.getAttribute('data-chip-no')
-                var bChipNo = b.getAttribute('data-chip-no')
-                if (aChipNo != bChipNo)
-                    return aChipNo - bChipNo
             })
 
             chips.appendTo(root)
@@ -395,12 +363,10 @@ var L30333Const
                         var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
 
                         // 存在チェック
-                        if (list.length == 0) {
-                            list = $('body').append(elm)
+                        if (list.length > 0) {
+                            list.remove()
                         }
-                        else {
-                            list.load(elm)
-                        }
+                        list = $('body').append(elm)
 
                         var images = list.find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
@@ -999,7 +965,7 @@ var L30333Const
         onclickSearchClear: function () {
 
             //検索状態解除をタブに保存
-            L30336.setSearchClear()
+            L30336.setSearchClear();
 
             // お客様チップの選択状態を解除
             L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, false);
@@ -1009,6 +975,9 @@ var L30333Const
 
             // 検索結果情報初期化
             L30333Biz.ClearSearchCustomerInfo();
+
+            //SessionStorage情報クリア
+            L3Common.clearSessionStorage();
         },
 
         /**
@@ -1017,6 +986,9 @@ var L30333Const
         highlightChip: function () {
             //選択顧客情報をキャッシュ
             var sCstInfo = L30333Model.SearchCustomerInfo;
+
+            //検索情報をキャッシュ
+            var sInfo = L30333Model.SearchInfo;
 
             // 同じフロアの場合
             if (L30333.getChipElement(sCstInfo.rttId, sCstInfo.chipNo).length) {
@@ -1038,18 +1010,12 @@ var L30333Const
             } else {
                 //対象データのある画面へ遷移
 
-                //検索情報をキャッシュ
-                var sInfo = L30333Model.SearchInfo;
+                //検索顧客情報をSessionStorageに格納
+                L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT, sCstInfo.rttId);     //来店通知ID
+                L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO, sCstInfo.chipNo); //チップNO
 
-                //クエリ文字列名オブジェクトをキャッシュ
-                var qStr = L30336Const.QUERY_STRINGS;
-                window.location.href = sCstInfo.url
-                /* ! デバッグ用 ! */
-                //window.location.href = sCstInfo.url.substr(3, sCstInfo.url.length - 3)
-                                        + "&" + qStr.searchType + "=" + sInfo.target
-                                        + "&" + qStr.searchValue + "=" + sInfo.word
-                                        + "&" + qStr.rttId + "=" + sCstInfo.rttId
-                                        + "&" + qStr.chipNo + "=" + sCstInfo.chipNo;
+                //自動遷移
+                window.location.href = sCstInfo.url;
             }
             
         },
@@ -1496,67 +1462,75 @@ var L30333Const
         /**
          * クエリ文字列を確認
          */
-        CheckQueryCondition: function () {
+        CheckSessionCondition: function () {
             //クエリ文字列をキャッシュ
-            var queryObj = L30333Biz.GetQueryStrings();
+            var sessionObj = L30333Biz.GetSessionObject();
 
-            //アクセスが検索遷移であるか判別(来店通知ID有無)
-            if (!queryObj.rttId) return;
+            //検索条件があるか判別
+            if (sessionObj.searchType == null || sessionObj.searchType == undefined) return;
 
-            //該当データ存在チェック
-            var targetElm = L30333.getChipElement(queryObj.rttId, queryObj.chipNo);
-
-            //該当データがない場合、検索遷移失敗処理
-            if (!targetElm.length) {
-                L30333Biz.FailSearchTrans();
-                return;
-    }
-            //検索状態へ移行
-            L30333Biz.SetQuerySearch(queryObj);
-
-            L30333Biz.SetSearchCustomerInfo(queryObj.rttId,
-                                            queryObj.chipNo,
-                                            queryObj.Floor,
-                                            location.pathname + "?Tab=" + queryObj.Tab + "&Floor=" + queryObj.Floor);
-            // 検索結果をタブに保存
-            L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
-
-            //対象チップを点灯
-            L30333.highlightChip();
-        },
-
-        /**
-         * クエリ文字列取得
-         * @return {object} クエリ文字列オブジェクト key: value
-         */
-        GetQueryStrings: function () {
-            var retObj = {};
-
-            //クエリ文字列取得
-            var url = window.location.search;
-            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
-            var querys = url.slice(1).split("&");
-            //クエリ数
-            var qLength = querys.length;
-
-            for (var i = 0; i < qLength; i++) {
-                //index 0: key, 1: valueの配列
-                var setAry = querys[i].split("=");
-                retObj[setAry[0]] = setAry[1];
-            }
-            return retObj;
-        },
-
-        /**
-         * クエリ文字列検索実行時
-         */
-        SetQuerySearch: function (qObj) {
+            //検索条件を入力
+            $("#L30336_SearchText").val(sessionObj.searchValue);
 
             //検索対象ボタンを活性させる
-            L30336._changeSearchBtn(parseInt(qObj.searchType));
+            L30336._changeSearchBtn(parseInt(sessionObj.searchType));
+
+            L30333Biz.setSearchInfo(sessionObj.searchType, sessionObj.searchValue);
+
+            if (sessionObj.rttId) {
+                //該当データ存在チェック
+                var targetElm = L30333.getChipElement(sessionObj.rttId, sessionObj.chipNo);
+
+                //該当データがない場合、検索遷移失敗処理
+                if (!targetElm.length) {
+                    L30333Biz.FailSearchTrans();
+                    return;
+                }
+
+                //検索状態へ移行
+                L30333Biz.SetSessionSearch(sessionObj);
+
+                L30333Biz.SetSearchCustomerInfo(sessionObj.rttId,
+                                                sessionObj.chipNo,
+                                                sessionObj.Floor,
+                                                location.pathname + "?Tab=" + sessionObj.Tab + "&Floor=" + sessionObj.Floor);
+
+                // 検索結果をタブに保存
+                L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                //対象チップを点灯
+                L30333.highlightChip();
+
+                //検索に利用した来店通知IDとチップNoを削除
+                L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT);
+                L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO);
+
+            }
+        },
+
+        /**
+         * SessionStorage情報取得
+         * @return {object} SessionStorage情報オブジェクト key: value
+         */
+        GetSessionObject: function () {
+            return {
+                searchType: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE),
+                searchValue: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE),
+                rttId: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT),
+                chipNo: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO)
+            }
+        },
+
+        /**
+         * SessionStorage情報検索実行時
+         */
+        SetSessionSearch: function (sObj) {
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sObj.searchType));
 
             //検索状態画面に変更
-            L30336.setSearch(qObj.searchValue);
+            L30336.setSearch(sObj.searchValue);
 
         },
 
@@ -1651,7 +1625,11 @@ $(function () {
                     // 移動元更新
                     var src = new $.Deferred()
                     var prevArea = $(L3Common.formatString('.area[data-area-id="{0}"]', elm.para.movePrevTenpoArea))
-                    if (prevArea.data('disp-capa-mode') != '0') {
+                    if (prevArea.length == 0) {
+                        // 別フロアからの移動時は移動元更新は無し
+                        src.resolve()
+                    }
+                    else if (prevArea.data('disp-capa-mode') != '0') {
                         // テーブル
                         var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
                         var tableNo = chip.parents('.table').data('table-id')
@@ -1682,21 +1660,6 @@ $(function () {
                     }
                     src.done(updateDst)
 
-                    L30336.load()
-
-                    // 検索状態のチップが移動した場合、検索状態を解除する
-                    if (L30333Model.Setting.Floor !== elm.para.moveNextTenpoFloor) {
-                        // 検索情報初期化
-                        L30333Biz.clearSearchInfo();
-
-                        // 検索結果情報初期化
-                        L30333Biz.ClearSearchCustomerInfo();
-
-                        // 検索キャンセル
-                        if ($.isFunction(L30336Model.SearchClearCallBack)) {
-                            L30336Model.SearchClearCallBack();
-                        }
-                    }
                     break
                 case 4040:  // 作業状況通知
                     var i = 1;
@@ -1849,11 +1812,14 @@ $(function () {
     ]
     gPushQueue.SetPushAbleId(pushIds)
 
+    //SessionStorage用定数をCommonConstに取得
+    L3Common.getSessionConst();
+
     // 来店情報取得
     var p = L30333.loadAllVisitor()
     p.done(function () {
         L30333.checkAllScrollButton();
-        L30333Biz.CheckQueryCondition();
+        L30333Biz.CheckSessionCondition();
         // PUSH通知キュー監視開始
         gPushQueue.StartMonitor();
     });

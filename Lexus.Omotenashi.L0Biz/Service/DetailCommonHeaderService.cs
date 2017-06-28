@@ -129,8 +129,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<string> birthdayList = new List<string>();
             if (!string.IsNullOrEmpty(dto.CdDcstmr) && dto.CdDcstmr != "0")
             {
+                var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(dto.CdKaisya, dto.CdDcstmr);
+                if (birth != null)
+                {
+                    birthdayList.Add(birth.DdSeinen);
+                }
+
                 // 基幹顧客IDがある場合のみ、家族と本人の誕生日を取得する
-                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, true);
+                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
 
                 foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
                 {
@@ -158,10 +164,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 
             StringBuilder sb = new StringBuilder();
-            sb.Append(dto.KnOkyakuse).Append(" ").Append(dto.KnOkyakume);
-            model.KnOkyaku = sb.ToString();
+            sb.Append(dto.KnOkyakuseMeigi).Append(" ").Append(dto.KnOkyakumeMeigi);
+            model.KnOkyakuMeigi = sb.ToString().Trim();
 
-            model.KjOkyaku = dto.KjOkyakum;
+            sb.Clear();
+            sb.Append(dto.KnOkyakuseSiyo).Append(" ").Append(dto.KnOkyakumeSiyo);
+            model.KnOkyakuSiyo = sb.ToString();
+
+            model.KjOkyakuMeigi = dto.KjOkyakumMeigi;
+            model.KjOkyakuSiyo = dto.KjOkyakumSiyo;
 
             sb = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(dto.KjKyayobi1) && !string.IsNullOrWhiteSpace(dto.KjKyayobi2))
@@ -231,14 +242,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 名前変更フラグ
             model.CdRtt = dto.CdRtt;
-            if (model.CdRtt != 0 && CHANGEABLE_ID.Equals(dto.CdSksikino.Trim()) && string.IsNullOrWhiteSpace(dto.CdDcstmr))
+            if (model.CdRtt != 0 && string.IsNullOrWhiteSpace(dto.CdDcstmr))
             {
-                // 基幹顧客IDがなくカメラ検知された来店通知ならば変更可能
+                // 来店以降で基幹顧客IDがなければ変更可能
                 model.NameChangeFlg = "1";
             }
             else
             {
                 model.NameChangeFlg = "0";
+            }
+
+            // 名前なし時表示名称
+            if (dto.CdYoyaku != 0)
+            {
+                model.KjOkyakuDefault = "予約お客様";
+            }
+            else
+            {
+                model.KjOkyakuDefault = "新規お客様";
             }
         }
 
@@ -257,25 +278,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// おもてなし_顧客基本と来店通知のお客さま名漢字を更新します
+        /// 以下のDBの客さま名漢字とカナを更新します
+        /// おもてなし_顧客基本、来店通知、来店予約
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="knOkyakuse">お客さま名カナ姓</param>
+        /// <param name="knOkyakume">お客さま名カナ名</param>
         /// <returns>処理結果</returns>
-        public string UpdateKjOkyakum(decimal cstmrCd, decimal rttCd, string kjOkyakum)
+        public string UpdateKjOkyakum(decimal cstmrCd, decimal rttCd, string kjOkyakum, string knOkyakuse, string knOkyakume)
         {
             // おもてなし_顧客基本
-            this.DbContext.DetailCommonHeader.UpdateKjOkyakum(cstmrCd, kjOkyakum);
+            this.DbContext.DetailCommonHeader.UpdateKjOkyakum(cstmrCd, kjOkyakum, knOkyakuse, knOkyakume);
 
             // 来店通知更新
-            string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
-            if (string.IsNullOrEmpty(kjOkyakum))
+            if (rttCd != 0)
             {
-                // 入力内容が空であれば、新規フラグを新規で更新
-                newFlg = L2Constant.TVWL225TConst.FG_NEW.New;
+                string newFlg = L2Constant.TVWL225TConst.FG_NEW.Existing;
+                if (string.IsNullOrEmpty(kjOkyakum) && string.IsNullOrEmpty(knOkyakuse) && string.IsNullOrEmpty(knOkyakume))
+                {
+                    // 入力内容が空であれば、新規フラグを新規で更新
+                    newFlg = L2Constant.TVWL225TConst.FG_NEW.New;
+                }
+                this.DbContext.DetailCommonHeader.UpdateKjSiyom(rttCd, kjOkyakum, knOkyakuse, knOkyakume, newFlg);
             }
-            this.DbContext.DetailCommonHeader.UpdateKjSiyom(rttCd, kjOkyakum, newFlg);
+
+            // 来店予定リスト更新
+            this.DbContext.DetailCommonHeader.UpdateKjSiyomToReservation(cstmrCd, kjOkyakum, knOkyakuse, knOkyakume);
 
             return "OK";
         }

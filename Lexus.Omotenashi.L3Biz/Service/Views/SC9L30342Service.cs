@@ -56,8 +56,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public enum SearchMode 
         { 
-            cstmrName = 1,
-            noSeiri = 2,
+            cstmrName = 0,
+            noSeiri = 1,
         }
         #endregion
 
@@ -89,7 +89,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             switch (mode) 
             { 
                 case SearchMode.cstmrName:
-                    ldto = this.DbContext.SC9L30342.GetSearchCstmrInfoCstmrName(cp.cdKaisya, cp.cdTenpo, keyWord);
+                    bool isKanji = IsKanji(keyWord);
+                    if (isKanji == false)
+                    {
+                        //検索条件がかな・カナだったとき、ｶﾅに変換する
+                        keyWord = ConvertKana(keyWord);
+                    }
+                    ldto = this.DbContext.SC9L30342.GetSearchCstmrInfoCstmrName(cp.cdKaisya, cp.cdTenpo, keyWord, isKanji);
                     break;
                 case SearchMode.noSeiri:
                     ldto = this.DbContext.SC9L30342.GetSearchCstmrInfoNoSeiri(cp.cdKaisya, cp.cdTenpo, keyWord);
@@ -115,6 +121,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             return model;
         }
+
+
+        /// <summary>
+        /// 検索条件漢字判別
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private bool IsKanji(string keyword)
+        {
+            bool isKanji = false;
+            //漢字が含まれていないか調べる
+            if (System.Text.RegularExpressions.Regex.IsMatch(keyword,
+                @"[\p{IsCJKUnifiedIdeographs}" +
+                @"\p{IsCJKCompatibilityIdeographs}" +
+                @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
+                @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]"))
+            {
+                isKanji = true;
+            }
+
+            return isKanji;
+        }
+
+        /// <summary>
+        /// 検索条件かな・カナ→ｶﾅ変換
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private string ConvertKana(string keyword)
+        {
+            return Microsoft.VisualBasic.Strings.StrConv(keyword, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+        }
+
         #endregion
 
     }

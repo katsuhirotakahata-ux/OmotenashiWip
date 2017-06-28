@@ -81,5 +81,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 留意事項リスト
         /// </summary>
         public CautionListModel CautionList { get; set; }
+
+        /// <summary>
+        /// お好み
+        /// </summary>
+        public string Okonomi;
     }
 }

@@ -125,7 +125,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  L240V.CD_VCL,");
                 sb.AppendLine("  L240V.DD_SGYOED,");
                 sb.AppendLine("  L240V.TM_SGYOED,");
-                sb.AppendLine("  L315V.KB_RESERV");
+                sb.AppendLine("  L315V.KB_RESERV,");
+                sb.AppendLine("  L315V.KB_LINK");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL240V L240V");
                 sb.AppendLine("LEFT JOIN TVWL315V L315V");
@@ -1665,6 +1666,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.CD_WASHSTAT,            -- 09.作業ステータス");
             sb.AppendLine("  L240V.KN_OKYAKUSE,            -- 10.お客様姓");
             sb.AppendLine("  L240V.KN_OKYAKUME,            -- 11.お客様名");
+            sb.AppendLine("  L240V.KJ_OKYAKUM,             -- 36.お客様姓名");
             sb.AppendLine("  L240V.KN_SIYOSEI,             -- 12.使用者姓");
             sb.AppendLine("  L240V.KN_SIYOMEI,             -- 13.使用者名");
             sb.AppendLine("  L240V.KJ_SIYOM,               -- 14.使用者姓名");
@@ -1681,7 +1683,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.MJ_RYUUI,               -- 25.留意事項");
             sb.AppendLine("  L240V.MJ_SNTAGYME,            -- 26.受付時その他ご用命");
             sb.AppendLine("  CASE WHEN L240V.NO_UMOKUTEKI > 1 THEN 'その他'");
-            sb.AppendLine("       WHEN L315V.KB_LINK = '02'   THEN '無洗'");
+            sb.AppendLine("       WHEN L315V.KB_LINK = '02'   THEN '洗車'");
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,    -- 27.洗車ステータス");
             sb.AppendLine("   L240V.DD_HKYOTEI,            -- 28.引渡予定日");
             sb.AppendLine("   L240V.TM_HKYOTEI,            -- 29.引渡予定時間");
@@ -1730,6 +1732,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  NVL(L315V.CD_WASHSTAT, '01') CD_WASHSTAT,   -- 09.作業ステータス");
             sb.AppendLine("  L315V.Y_KN_OKYAKUSE  KN_OKYAKUSE,          -- 10.お客様姓");
             sb.AppendLine("  L315V.Y_KN_OKYAKUME  KN_OKYAKUME,          -- 11.お客様名");
+            sb.AppendLine("  LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
             sb.AppendLine("  L010T.KN_OKYAKUSE    KN_SIYOSEI,           -- 12.使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME    KN_SIYOMEI,           -- 13.使用者名");
             sb.AppendLine("  L010T.KJ_OKYAKUM     KJ_SIYOM,             -- 14.使用者姓名");
@@ -1884,9 +1887,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
                     wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
                     wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyosei = row["KN_SIYOSEI"].ToString();
-                    wCstmr.KnSiyomei = row["KN_SIYOMEI"].ToString();
-                    wCstmr.knSiyosya = row["KJ_SIYOM"].ToString();       // 使用者
+                    wCstmr.KnSiyosei = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyomei = row["KN_OKYAKUME"].ToString();
+                    wCstmr.knSiyosya = row["KJ_OKYAKUM"].ToString();       // 使用者
                     wCstmr.MjSyasyu = row["MJ_SYASYU"].ToString();
                     wCstmr.kjRikusim = row["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
                     wCstmr.kbNosyasyu = row["KB_NOSYASYU"].ToString();   // 登録ＮＯ車種区分
@@ -1956,6 +1959,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L313T.CD_WIPESTAT  AS CD_WASHSTAT,  -- 作業ステータス                                  ");
             sb.AppendLine("  L240V.KN_OKYAKUSE,  -- お客様姓                                                        ");
             sb.AppendLine("  L240V.KN_OKYAKUME,  -- お客様名                                                        ");
+            sb.AppendLine("  L240V.KJ_OKYAKUM,   -- お客様名漢字                                                    ");
             sb.AppendLine("  L240V.KN_SIYOSEI,   -- 使用者姓                                                        ");
             sb.AppendLine("  L240V.KN_SIYOMEI,   -- 使用者名                                                        ");
             sb.AppendLine("  L240V.KJ_SIYOM,     -- 使用者姓名         (追加)                                       ");
@@ -1972,7 +1976,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.MJ_RYUUI,     -- 留意事項                                                        ");
             sb.AppendLine("  L240V.MJ_SNTAGYME,  -- 受付時その他ご用命                                              ");
             sb.AppendLine("  CASE WHEN L240V.NO_UMOKUTEKI > 1 THEN 'その他'                                         ");
-            sb.AppendLine("       WHEN L315T.KB_LINK = '02'   THEN '無洗'                                           ");
+            sb.AppendLine("       WHEN L315T.KB_LINK = '02'   THEN '洗車'                                           ");
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,                                                             ");
             sb.AppendLine("  L240V.DD_HKYOTEI,   -- 引渡予定日         (追加)                                       ");
             sb.AppendLine("  L240V.TM_HKYOTEI,   -- 引渡予定時間       (追加)                                       ");
@@ -2029,6 +2033,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     L313T.CD_WIPESTAT AS CD_WASHSTAT,	-- 作業ステータス                				");
             sb.AppendLine("     L101T.KN_OKYAKUSE,					-- 10.お客様姓                   				");
             sb.AppendLine("     L101T.KN_OKYAKUME, 					-- 11.お客様名                   				");
+            sb.AppendLine("     LTRIM(RTRIM(L101T.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L101T.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
             sb.AppendLine("     L010T.KN_OKYAKUSE AS KN_SIYOSEI, 	-- 12.使用者姓                   				");
             sb.AppendLine("     L010T.KN_OKYAKUME AS KN_SIYOMEI, 	-- 13.使用者名                   				");
             sb.AppendLine("     L010T.KJ_OKYAKUM AS KJ_SIYOM, 		-- 14.使用者姓名                 				");
@@ -2212,9 +2217,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
                     wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
                     wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
-                    wCstmr.KnSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
-                    wCstmr.knSiyosya = dt.Rows[i]["KJ_SIYOM"].ToString();       // 使用者
+                    wCstmr.KnSiyosei = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyomei = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    wCstmr.knSiyosya = dt.Rows[i]["KJ_OKYAKUM"].ToString();       // 使用者
 
                     wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
                     wCstmr.kjRikusim = dt.Rows[i]["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
@@ -2258,9 +2263,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
-        /// <param name="syainCd"></param>
+        /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string user = null, string addNumber = null)
+        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, bool isKanji, string user = null, string addNumber = null)
         {
             var sb = new StringBuilder();
 
@@ -2296,7 +2301,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L240V.MJ_UMOKUTEKI, -- 受付時来店目的名称");
             sb.AppendLine("   L240V.MJ_SNTAGYME,  -- 受付時その他ご用命");
             sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_OMOTENASHI");
-            sb.AppendLine("     THEN '無洗' ELSE '整備' END MJ_SENSYA,");
+            sb.AppendLine("     THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("   L240V.DD_HKYOTEI,   -- 引渡予定日");
             sb.AppendLine("   L240V.TM_HKYOTEI,   -- 引渡予定時間");
             sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_SMB -- 01:SMB");
@@ -2347,7 +2352,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (!string.IsNullOrEmpty(user))
             {
-                sb.AppendLine("   AND L240V.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                if (isKanji == true)
+                {
+                    sb.AppendLine("   AND L240V.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                }
+                else
+                {
+                    sb.AppendLine("   AND (L240V.KN_OKYAKUSE   LIKE :KJ_OKYAKUM                        ");
+                    sb.AppendLine("   OR L240V.KN_OKYAKUME   LIKE :KJ_OKYAKUM )                        ");
+                }
             }
 
             if (!string.IsNullOrEmpty(addNumber))
@@ -2372,7 +2385,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_KN_OKYAKUME KN_OKYAKUME,  -- お客様名");
             sb.AppendLine("  L010T.KN_OKYAKUSE KN_SIYOSEI, -- 使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME KN_SIYOMEI, -- 使用者名");
-            sb.AppendLine("  L010T.KJ_OKYAKUM,   -- お客さま名漢字");
+            sb.AppendLine("  LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
             sb.AppendLine("  L315V.Y_DD_SGYOED DD_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.Y_TM_SGYOED TM_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.DT_WASHST,    -- 作業開始実績時間");
@@ -2394,7 +2407,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_MJ_UMOKUTEKI MJ_UMOKUTEKI, -- 予約時来店目的名称");
             sb.AppendLine("  L315V.Y_MJ_SNTAGYME  MJ_SNTAGYME,  -- 予約時その他ご用命");
             sb.AppendLine("  CASE WHEN L315V.KB_LINK = :LINK_OMOTENASHI");
-            sb.AppendLine("    THEN '無洗' ELSE '整備' END MJ_SENSYA,");
+            sb.AppendLine("    THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("  L315V.Y_DD_HKYOTEI DD_HKYOTEI,         -- 引渡予定日");
             sb.AppendLine("  L315V.Y_TM_HKYOTEI TM_HKYOTEI,         -- 引渡予定時間");
             sb.AppendLine("  L315V.Y_MJ_NYUSYUKKO MJ_MATIGAISYUTSU, -- 待ち外出区分名称");
@@ -2442,7 +2455,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (!string.IsNullOrEmpty(user))
             {
-                sb.AppendLine("   AND L010T.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                if (isKanji == true)
+                {
+                    sb.AppendLine("   AND KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+                }
+                else
+                {
+                    sb.AppendLine("   AND (L010T.KN_OKYAKUSE   LIKE :KJ_OKYAKUM                        ");
+                    sb.AppendLine("   OR L010T.KN_OKYAKUME   LIKE :KJ_OKYAKUM )                        ");
+                }
             }
 
             if (!string.IsNullOrEmpty(addNumber))

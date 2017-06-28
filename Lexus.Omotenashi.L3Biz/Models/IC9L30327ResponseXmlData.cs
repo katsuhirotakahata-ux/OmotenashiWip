@@ -106,10 +106,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private DetailCommon outCommon;
 
             /// <summary>
-            /// CustomerListタグの定義
+            /// AreaListタグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerList", IsNullable = false)]
-            private CustomerList outAreaList;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaList", IsNullable = false)]
+            private List<AreaList> outAreaList;
             #endregion
 
             #region プロパティ
@@ -124,10 +124,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// CustomerListタグ用のプロパティ
+            /// AreaListタグ用のプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerList", IsNullable = false)]
-            public CustomerList CustomerList
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaList", IsNullable = false)]
+            public List<AreaList> AreaList
             {
                 get { return outAreaList; }
                 set { outAreaList = value; }
@@ -189,13 +189,86 @@ namespace Lexus.Omotenashi.L3Biz.Models
         }
 
         /// <summary>
-        /// CustomerListタグ用クラス
+        /// AreaListタグ用クラス
         /// </summary>
         /// <remarks></remarks>
-        public class CustomerList
+        public class AreaList
         {
             #region コンストラクタ
-            public CustomerList()
+            public AreaList()
+            {
+                outTableListInfo = new List<TableListInfo>();
+            }
+            #endregion
+
+            #region 変数
+            /// <summary>
+            /// AreaCodeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaCode", IsNullable = false)]
+            private string outAreaCode;
+
+            /// <summary>
+            /// AreaNameタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaName", IsNullable = false)]
+            private string outAreaName;
+
+
+            /// <summary>
+            /// TableListタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TableList", IsNullable = false)]
+            private List<TableListInfo> outTableListInfo;
+
+            #endregion
+
+            #region プロパティ
+            /// <summary>
+            /// AreaCodeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaCode", IsNullable = false)]
+            public string AreaCode
+            {
+                get { return outAreaCode; }
+                set { outAreaCode = value; }
+            }
+
+            /// <summary>
+            /// AreaNameタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaName", IsNullable = false)]
+            public string AreaName
+            {
+                get { return outAreaName; }
+                set { outAreaName = value; }
+            }
+
+
+            /// <summary>
+            /// TableListタグ用のプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TableList", IsNullable = false)]
+            public List<TableListInfo> TableListInfo
+            {
+                get { return outTableListInfo; }
+                set { outTableListInfo = value; }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// AreaListタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
+        public class TableListInfo
+        {
+            #region コンストラクタ
+            public TableListInfo()
             {
                 outCustomerInfo = new List<CustomerInfo>();
             }
@@ -203,17 +276,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
             #region 変数
             /// <summary>
-            /// Countタグの定義
+            /// TableNoタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Count", IsNullable = false)]
-            private string outCount;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TableNo", IsNullable = false)]
+            private string outTableNo;
 
             /// <summary>
-            /// Indexタグの定義
+            /// TableNameタグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = false)]
-            private string outIndex;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TableName", IsNullable = false)]
+            private string outTableName;
 
 
             /// <summary>
@@ -226,30 +299,30 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
             #region プロパティ
             /// <summary>
-            /// Countタグ用のプロパティ
+            /// TableNoタグ用のプロパティ
             /// </summary>
             /// <value></value>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Count", IsNullable = false)]
-            public string Count
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TableNo", IsNullable = false)]
+            public string TableNo
             {
-                get { return outCount; }
-                set { outCount = value; }
+                get { return outTableNo; }
+                set { outTableNo = value; }
             }
 
             /// <summary>
-            /// Indexタグ用のプロパティ
+            /// TableNameタグ用のプロパティ
             /// </summary>
             /// <value></value>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = false)]
-            public string Index
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TableName", IsNullable = false)]
+            public string TableName
             {
-                get { return outIndex; }
-                set { outIndex = value; }
+                get { return outTableName; }
+                set { outTableName = value; }
             }
 
 
             /// <summary>
-            /// outCustomerInfoタグ用のプロパティ
+            /// CustomerInfoタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerInfo", IsNullable = false)]
             public List<CustomerInfo> CustomerInfo
@@ -315,6 +388,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "RyuuiFlag", IsNullable = false)]
             private string outRyuuiFlag;
+
+            /// <summary>
+            /// RyuuiFlagタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MousiFlag", IsNullable = false)]
+            private string outMousiFlag;
 
             #endregion
 
@@ -397,6 +476,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outRyuuiFlag; }
                 set { outRyuuiFlag = value; }
+            }
+
+            /// <summary>
+            /// RyuuiFlagタグ用のプロパティ 
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MousiFlag", IsNullable = false)]
+            public string MousiFlag
+            {
+                get { return outMousiFlag; }
+                set { outMousiFlag = value; }
             }
 
             #endregion

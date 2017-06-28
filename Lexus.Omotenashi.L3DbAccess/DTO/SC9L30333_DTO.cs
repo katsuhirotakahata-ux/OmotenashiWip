@@ -41,6 +41,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string MJ_UMOKUTEKI = "MJ_UMOKUTEKI";
         /// <summary>カラム名：受付日時</summary>
         public const string DT_UKETSIKE = "DT_UKETSIKE";
+        /// <summary>カラム名：外出戻り日時</summary>
+        public const string DT_GMODORI = "DT_GMODORI";
         /// <summary>カラム名：外出フラグ</summary>
         public const string FL_RETURN = "FL_RETURN";
         /// <summary>カラム名：戻り予定月日</summary>
@@ -95,6 +97,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_TODOID = "CD_TODOID";
         /// <summary>カラム名：申し送り事項</summary>
         public const string MJ_MOUSI = "MJ_MOUSI";
+        /// <summary>カラム名：検知時間</summary>
+        public const string DT_KENTI = "DT_KENTI";
 
 
         public const string CD_MAINTSTAT = "CD_MAINTSTAT";
@@ -123,6 +127,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdTenpo { get; set; }
         [Column(DT_UKETSIKE)]
         public DateTime DtUketsike { get; set; }
+        [Column(DT_GMODORI)]
+        public DateTime? DtGmodori { get; set; }
         [Column(NO_NOSEIRI)]
         public string NoNoseiri { get; set; }
         /// <summary>
@@ -326,6 +332,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(CD_WIPESTAT)]
         public string cdWipeStatus { get; set; }
+
+        /// <summary>
+        /// 検知時間
+        /// </summary>
+        [Column(DT_KENTI)]
+        public DateTime dtKenti { get; set; }
+
         #endregion 列定義
     }
 

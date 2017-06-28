@@ -577,6 +577,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
       <Link>Image\pop_bg010.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg011.png">
+      <Link>Image\pop_bg011.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -633,6 +636,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\flowtype.js">
+      <Link>Scripts\flowtype.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\icrop.push.Lexus.js">
       <Link>Scripts\icrop.push.Lexus.js</Link>
@@ -717,6 +723,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00402PopUp.js">
       <Link>Scripts\SC9L00402PopUp.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SessionStorage.js">
+      <Link>Scripts\SessionStorage.js</Link>
     </Content>
     <Content Include="..\packages\Microsoft.SqlServer.Types.11.0.2\nativeBinaries\x64\msvcr100.dll">
       <Link>SqlServerTypes\x64\msvcr100.dll</Link>
@@ -1171,12 +1180,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>57117</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>
-          </IISUrl>
+          <IISUrl>http://localhost:57117/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

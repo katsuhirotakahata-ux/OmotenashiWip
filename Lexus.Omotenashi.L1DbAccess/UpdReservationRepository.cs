@@ -231,38 +231,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.CD_DNOGYOTAID = SMB.CD_DNOGYOTAID,");
                         sb.AppendLine("  TVWL101T.NO_DNOSEIRI = SMB.NO_DNOSEIRI,");
 
-                        sb.AppendLine("  TVWL101T.DD_SGYOST = (");
-                        sb.AppendLine("      CASE ");
-                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IS NULL");
-                        sb.AppendLine("                 THEN SMB.DD_SGYOST");
-                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IN (");
-                        sb.AppendLine("                   :NO_GOODS_RECEIPT ");
-                        sb.AppendLine("                 , :NO_GOODS_RECEIPT_NO_VISIT ");
-                        sb.AppendLine("                 , :TEMPORARILY_PLACED ");
-                        sb.AppendLine("                 , :TRANSFER ");
-                        sb.AppendLine("                 , :OUTSORCING ");
-                        sb.AppendLine("                 , :TAKING_OVER ");
-                        sb.AppendLine("                 , :AWAITING_WORK ");
-                        sb.AppendLine("               ) THEN SMB.DD_SGYOST ");
-                        sb.AppendLine("          ELSE TVWL101T.DD_SGYOST ");
-                        sb.AppendLine("          END ");
-                        sb.AppendLine("  ), ");
-                        sb.AppendLine("  TVWL101T.TM_SGYOST = (");
-                        sb.AppendLine("      CASE ");
-                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IS NULL");
-                        sb.AppendLine("                 THEN SMB.TM_SGYOST");
-                        sb.AppendLine("          WHEN SMB.CD_JISEKIST IN (");
-                        sb.AppendLine("                   :NO_GOODS_RECEIPT ");
-                        sb.AppendLine("                 , :NO_GOODS_RECEIPT_NO_VISIT ");
-                        sb.AppendLine("                 , :TEMPORARILY_PLACED ");
-                        sb.AppendLine("                 , :TRANSFER ");
-                        sb.AppendLine("                 , :OUTSORCING ");
-                        sb.AppendLine("                 , :TAKING_OVER ");
-                        sb.AppendLine("                 , :AWAITING_WORK ");
-                        sb.AppendLine("               ) THEN SMB.TM_SGYOST ");
-                        sb.AppendLine("          ELSE TVWL101T.TM_SGYOST ");
-                        sb.AppendLine("          END ");
-                        sb.AppendLine("  ), ");
+                        sb.AppendLine("  TVWL101T.DD_SGYOST = SMB.DD_SGYOST,");
+                        sb.AppendLine("  TVWL101T.TM_SGYOST = SMB.TM_SGYOST,");
                         sb.AppendLine("  TVWL101T.CD_JISEKIST_PREV = (");
                         sb.AppendLine("      CASE SMB.CD_JISEKIST");
                         sb.AppendLine("          WHEN TVWL101T.CD_JISEKIST");
@@ -468,13 +438,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":DD_SGYOST", dto.DdSgyost ?? string.Empty);
                         command.Add(":TM_SGYOST", dto.TmSgyost ?? string.Empty);
                         command.Add(":CD_JISEKIST", dto.CdJisekiSt ?? string.Empty);
-                        command.Add(":NO_GOODS_RECEIPT", TBSA005GConst.CD_JISEKIST.NoGoodsReceipt);
-                        command.Add(":NO_GOODS_RECEIPT_NO_VISIT", TBSA005GConst.CD_JISEKIST.NoGoodsReceiptNoVisit);
-                        command.Add(":TEMPORARILY_PLACED", TBSA005GConst.CD_JISEKIST.TemporarilyPlaced);
-                        command.Add(":TRANSFER", TBSA005GConst.CD_JISEKIST.Transfer);
-                        command.Add(":OUTSORCING", TBSA005GConst.CD_JISEKIST.Outsourcing);
-                        command.Add(":TAKING_OVER", TBSA005GConst.CD_JISEKIST.TakingOver);
-                        command.Add(":AWAITING_WORK", TBSA005GConst.CD_JISEKIST.AwaitingWork);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -485,7 +448,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdSmbyoyaku));
+                        Log.Error(string.Format("OracleErr. message{0},CdSmbyoyaku:{1}", ex.Message, dto.CdSmbyoyaku));
                         throw;
                     }
                 }
@@ -750,6 +713,61 @@ namespace Lexus.Omotenashi.L1DbAccess
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
                         Log.Error(string.Format("OracleErr. message{0},SmbYoyaku:{1}", ex.Message, smbyoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// ご用命を削除します。
+        /// </summary>
+        /// <param name="kaisya">会社コード</param>
+        /// <param name="tenpo">店舗コード</param>
+        /// <param name="yoyakuId">予約ID</param>
+        public void DeleteGoyomei(string kaisya, string tenpo, string yoyakuId)
+        {
+            if (string.IsNullOrEmpty(kaisya) || string.IsNullOrEmpty(tenpo) || string.IsNullOrEmpty(yoyakuId))
+            {
+                return;
+            }
+
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+
+                        sb.AppendLine("  DELETE FROM TVWL021T");
+                        sb.AppendLine("  WHERE TVWL021T.CD_KAISYA = :CD_KAISYA ");
+                        sb.AppendLine("  AND TVWL021T.CD_TENPO = :CD_TENPO ");
+                        sb.AppendLine("  AND TVWL021T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_KAISYA", kaisya);
+                        command.Add(":CD_TENPO", tenpo);
+                        command.Add(":CD_YOYAKU", yoyakuId);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},YoyakuId:{1}", ex.Message, yoyakuId));
                         throw;
                     }
                 }

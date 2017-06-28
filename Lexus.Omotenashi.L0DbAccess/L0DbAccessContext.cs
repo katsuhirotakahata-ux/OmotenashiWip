@@ -43,7 +43,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
         private IIC9L00303Repository _IC9L00303Repository;
         private IIC9L00304Repository _IC9L00304Repository;
-        private IVehicleWashReservationRepository _VehicleWashReservationRepository;
         private IVehicleWashRepository _VehicleWash;
         private IReceptionRepository _ReceptionRepository;
         private ICreateReservationRepository _CreateReservation;
@@ -199,10 +198,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _IC9L00304Repository ?? (_IC9L00304Repository = new IC9L00304Repository(this)); }
         }
-        public IVehicleWashReservationRepository VehicleWashReservationRepository
-        {
-            get { return _VehicleWashReservationRepository ?? (_VehicleWashReservationRepository = new VehicleWashReservationRepository(this)); }
-        }
         public IVehicleWashRepository VehicleWash
         {
             get { return _VehicleWash ?? (_VehicleWash = new VehicleWashRepository(this)); }
@@ -226,7 +221,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ITenpoFloorRepository TenpoFloorRepository
         {
             get { return _TenpoFloorRepository ?? (_TenpoFloorRepository = new TenpoFloorRepository(this)); }
-        }        public IDetailCommonHeaderRepository DetailCommonHeader
+        }        
+        public IDetailCommonHeaderRepository DetailCommonHeader
         {
             get { return _DetailCommonHeader ?? (_DetailCommonHeader = new DetailCommonHeaderRepository(this)); }
         }

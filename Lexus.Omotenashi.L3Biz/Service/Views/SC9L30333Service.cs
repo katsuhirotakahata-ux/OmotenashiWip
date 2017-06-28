@@ -548,10 +548,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = new SC9L30342Model();
             switch (target)
             {
-                case "1":
+                case "0":
                     ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, word);
                     break;
-                case "2":
+                case "1":
                     ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, word);
                     break;
                 default:
@@ -694,9 +694,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCode = dto.CdOutaisc;                             // SC応対コード
             ret.ScName = dto.KjSyainmei;                            // SC応対社員名称
             ret.Note = dto.Note;                                    // 特記事項
-            ret.MjPurpose = 
+            ret.MjPurpose =
             (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : dto.MjUmokuteki;              // 来店目的名称
             ret.InTime = dto.DtUketsike;                            // 受付時間
+            ret.KentiTime = dto.dtKenti;                            // 検知時間
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
             ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
@@ -708,6 +709,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.WorkComp = ConvUtil.IsWorkComplete(dto.CdUmokuteki, // 各ステータスを判断して完了か確認
                                                    dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus); 
 
+            // 入店時間
+            ret.VisitingTime = dto.DtGmodori == null ? dto.dtKenti : dto.DtGmodori;
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
             ret.DdRetTime = dto.DdReturn;

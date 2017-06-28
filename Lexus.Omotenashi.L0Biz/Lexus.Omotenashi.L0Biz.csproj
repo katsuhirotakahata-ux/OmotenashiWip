@@ -146,6 +146,7 @@
     <Compile Include="Models\SC9L00242Detail.cs" />
     <Compile Include="Models\SC9L00242Model.cs" />
     <Compile Include="Models\SC9L00242SelectItems.cs" />
+    <Compile Include="Models\SC9L00251Model.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
@@ -179,6 +180,8 @@
     <Compile Include="Models\SC9L00248Model.cs" />
     <Compile Include="Models\ReservationInfoModel.cs" />
     <Compile Include="Models\VisitorDbTableModel.cs" />
+    <Compile Include="Models\VehicleWashMasterModel.cs" />
+    <Compile Include="Models\SC9L00252Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
@@ -203,6 +206,8 @@
     <Compile Include="Service\Interface\IVisitPurposeInfoService.cs" />
     <Compile Include="Service\Interface\IMemoService.cs" />
     <Compile Include="Service\Interface\IVisitorDbTableService.cs" />
+    <Compile Include="Service\Interface\IVehicleWashMasterService.cs" />
+    <Compile Include="Service\Interface\ISC9L00252Service.cs" />
     <Compile Include="Service\KeyTagLabelService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
@@ -221,8 +226,6 @@
     <Compile Include="Service\TransferOfService.cs" />
     <Compile Include="Service\VehicleConditionSerivce.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
-    <Compile Include="Service\VehicleWashReservationService.cs" />
-    <Compile Include="Service\VehicleWashScheduleService.cs" />
     <Compile Include="Service\CreateReservationService.cs" />
     <Compile Include="Service\CustomerDetailsService.cs" />
     <Compile Include="Service\ECareService.cs" />
@@ -234,8 +237,6 @@
     <Compile Include="Service\Interface\IVehicleWashService.cs" />
     <Compile Include="Service\IC9L00303Service.cs" />
     <Compile Include="Service\IC9L00304Service.cs" />
-    <Compile Include="Service\Interface\IVehicleWashReservationService.cs" />
-    <Compile Include="Service\Interface\IVehicleWashScheduleService.cs" />
     <Compile Include="Service\Interface\ICreateReservationService.cs" />
     <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
     <Compile Include="Service\Interface\IECareService.cs" />
@@ -286,6 +287,8 @@
     <Compile Include="Service\VisitPurposeInfoService.cs" />
     <Compile Include="Service\MemoService.cs" />
     <Compile Include="Service\VisitorDbTableService.cs" />
+    <Compile Include="Service\VehicleWashMasterService.cs" />
+    <Compile Include="Service\SC9L00252Service.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />

@@ -1,0 +1,41 @@
+﻿<div id="L00251-main">
+    <!-- ヘッダー行 -->
+    <div class="L00251-row">
+        <div class="L00251-col-left">
+            <div id="L00251-add-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>追加</div>
+        </div>
+        <div class="L00251-col-center">
+            <div id="L00251-hour-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/header_hour.png"));'>時間</div>
+        </div>
+        <div class="L00251-col-right">
+            <div id="L00251-number-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/header_people.png"));'>人数</div>
+        </div>
+    </div>
+    <!-- 基本設定行 -->
+    <div class="L00251-row" data-row-num="0" data-is-default="true">
+        <div class="L00251-col-left">
+            <div id="L00251-default-lbl" style='background-image: url(@Url.Content("~/Image/SC9L00251/basic_label1.png"));'>基本設定</div>
+        </div>
+        <div class="L00251-col-center">
+            <div class="L00251-time" data-time-start="0800" data-time-end="2000">
+                <div class="L00251-time-start" style='background-image: url(@Url.Content("~/Image/SC9L00251/black_button.png"));'>08:00</div>
+                <p class="L00251-time-tilde">～</p>
+                <div class="L00251-time-end" style='background-image: url(@Url.Content("~/Image/SC9L00251/black_button.png"));'>20:00</div>
+            </div>
+        </div>
+
+        <div class="L00251-col-right">
+            <div class="L00251-number">
+                <div class="L00251-minus-btn" style='background-image: url(@Url.Content("~/Image/SC9L00251/blackbox1.png"));'>＜</div>
+                <div class="L00251-row">
+                    <input class="L00251-number-input" type="text" title="" value="1" min="1" maxlength="2" />
+                    <div style="margin-left:4px;">人</div>
+                </div>
+                <div class="L00251-plus-btn" style='background-image: url(@Url.Content("~/Image/SC9L00251/blackbox1.png"));'>＞</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="L00251-scroll">
+    </div>
+</div>

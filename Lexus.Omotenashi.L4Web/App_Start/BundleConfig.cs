@@ -42,6 +42,18 @@ namespace Lexus.Omotenashi.L4Web
                         "~/Content/themes/base/theme.css"));
 
             bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
+
+            bundles.Add(new StyleBundle("~/Content/SC9L00251").Include(
+                 "~/Content/SC9L00251.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L00251").Include(
+                "~/Scripts/SC9L00251.js"));
+
+            bundles.Add(new StyleBundle("~/Content/SC9L00253").Include(
+                "~/Content/OC9L00406.css",
+                "~/Content/SC9L00253.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L00253").Include(
+                "~/Scripts/OC9L00406.js",
+                "~/Scripts/SC9L00253.js"));
         }
     }
 }
