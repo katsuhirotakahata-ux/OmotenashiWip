@@ -1207,7 +1207,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 出力
             List<WashWaitVehicleInfo> retList =
-                result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
+                result.AsParallel().AsOrdered().Select(row => {
+                    var info = new WashWaitVehicleInfo(row);
+                    info.workActStartTime = row.DT_WIPE_START;
+                    return info;
+                }).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -1287,7 +1291,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
                 {
                     // 外出時の戻り時間
-                    work.Hikiwatasi = string.IsNullOrEmpty(dto.CstmrInfo.tmUModori) ? "----" : dto.CstmrInfo.tmUModori;
+                    work.Hikiwatasi = dto.CstmrInfo.tmUModori;
                 }
                 work.custmrMei = dto.CstmrInfo.KnOkyakume;
                 work.custmrSei = dto.CstmrInfo.KnOkyakuse;
