@@ -332,6 +332,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime? DT_WASH_START { get; set; }
 
         /// <summary>
+        /// 拭上開始時間(実績)
+        /// </summary>
+        [Column("DT_WIPEST")]
+        public DateTime? DT_WIPE_START { get; set; }
+
+        /// <summary>
         /// SC応援区分
         /// </summary>
         [Column("KB_SCSUPPORT")]
