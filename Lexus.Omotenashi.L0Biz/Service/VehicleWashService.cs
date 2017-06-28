@@ -1101,13 +1101,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.wipeEndTime = r.wipeEndTime;
                 dto.DT_WASH_START = r.DT_WASH_START;
                 dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
-                dto.DtWorkComp = GetWorkEndTime(data.TimeTable, dto.DtWorkStart);
+                dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
                 dto.DdUmodori = r.DdUmodori;
                 dto.TmUmodori = r.TmUmodori;
                 // おもてなし無料洗車かつ洗車開始済みの場合
                 if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
                     r.DT_WASH_START != null)
                 {
+                    dto.DtWorkComp = GetWorkEndTime(data.TimeTable, dto.DtWorkStart);
                     dto.DtWorkStartDisp = (DateTime)r.DT_WASH_START;
                     dto.DtWorkCompDisp = GetWorkEndTime(data.TimeTable, ((DateTime)r.DT_WASH_START));
                 }
