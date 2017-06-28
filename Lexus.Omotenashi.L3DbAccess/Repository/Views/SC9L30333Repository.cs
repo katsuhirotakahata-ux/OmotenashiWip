@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L310T.CD_KAISYA = :kaisya
                         AND L310T.CD_TENPO  = :tenpo
-                        AND L310T.CD_RTT    = :rttID
+                        AND L310T.CD_RTT    = :rttId
                         AND L310T.NO_RCHIP  = :chipNo";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
