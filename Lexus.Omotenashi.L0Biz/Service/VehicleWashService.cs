@@ -1175,8 +1175,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // タイムスケジュールを作成
             List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
             // 洗車計画を時間順に走査して予約を取得する
-            var result = list.Select(r =>
+            var result = list.AsParallel().AsOrdered().Select(r =>
             {
+                // 未来店レコードの来店通知IDを設定
+                if (!r.CdRtt.HasValue)
+                {
+                    var plan = new ConvertWashPlan(r.DdWashplan, r.NoWash);
+                    r.CdRtt = ecodeWashPlan(plan);
+                }
                 if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
                     r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                 {
@@ -1190,24 +1196,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 r.DtWorkStart = GetWashStartTime(timeTable, r.DtWorkComp);
-                
+
                 return r;
             });
 
-            // 未来店レコードの来店通知IDを設定
-            result = result.AsParallel().AsOrdered().Select(r =>
-            {
-                if (!r.CdRtt.HasValue)
-                {
-                    var plan = new ConvertWashPlan(r.DdWashplan, r.NoWash);
-                    r.CdRtt = ecodeWashPlan(plan);
-                }
-                return r;
-            }).ToList();
-
             // 出力
             List<WashWaitVehicleInfo> retList =
-                result.AsParallel().AsOrdered().Select(row => {
+                result.AsParallel().AsOrdered().Select(row =>
+                {
                     var info = new WashWaitVehicleInfo(row);
                     info.workActStartTime = row.DT_WIPE_START;
                     return info;
@@ -1238,8 +1234,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             bool isKanji = false;
             if (!String.IsNullOrEmpty(user))
             {
-               isKanji = IsKanji(user);
-               user = !isKanji ? "%" + ConvertKana(user) + "%" : "%" + user + "%";
+                isKanji = IsKanji(user);
+                user = !isKanji ? "%" + ConvertKana(user) + "%" : "%" + user + "%";
             }
 
             addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
@@ -1266,9 +1262,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int waitCnt = 1;
 
             List<WashVehicleInfo> washlist = new List<WashVehicleInfo>();
-            foreach (WashInfoDTO dto in sortlist) 
-            { 
-                WashVehicleInfo work =  new WashVehicleInfo();
+            foreach (WashInfoDTO dto in sortlist)
+            {
+                WashVehicleInfo work = new WashVehicleInfo();
                 work.riksim = dto.CstmrInfo.kjRikusim;                            // 陸支コード
                 work.gyotai = dto.CstmrInfo.cdNogyotai;                           // 業態コード
                 work.kbsyasyu = dto.CstmrInfo.kbNosyasyu;                         // 車種区分
