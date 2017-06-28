@@ -1625,7 +1625,11 @@ $(function () {
                     // 移動元更新
                     var src = new $.Deferred()
                     var prevArea = $(L3Common.formatString('.area[data-area-id="{0}"]', elm.para.movePrevTenpoArea))
-                    if (prevArea.data('disp-capa-mode') != '0') {
+                    if (prevArea.length == 0) {
+                        // 別フロアからの移動時は移動元更新は無し
+                        src.resolve()
+                    }
+                    else if (prevArea.data('disp-capa-mode') != '0') {
                         // テーブル
                         var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
                         var tableNo = chip.parents('.table').data('table-id')
