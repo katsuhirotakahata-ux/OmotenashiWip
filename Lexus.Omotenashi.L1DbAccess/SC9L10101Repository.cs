@@ -196,8 +196,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="displayMode">画面表示モード</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
+        /// <param name="searchTextKn">検索内容（カナ）</param>
         /// <returns>来店予定リスト</returns>
-        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText)
+        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText, string searchTextKn)
         {
             DataTable dt = new DataTable();
 
@@ -332,7 +333,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (searchFlag == "1")
                     {
                         sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
@@ -393,7 +396,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (searchFlag == "1")
                     {
                         sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
@@ -468,7 +473,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                     command.Add(":DT_YOYAKU2", endDate.ToString("yyyyMMdd"));
                     if (searchFlag == "1")
                     {
-                        command.Add(":KN_OKYAKUSEME", searchText);
+                        command.Add(":KN_OKYAKUSEME", searchTextKn);
+                        command.Add(":KJ_OKYAKUM", searchText);
                     }
                     else if (searchFlag == "2")
                     {
