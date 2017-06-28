@@ -81,16 +81,16 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <returns></returns>
         public void UpdReservation(ReservationDTO dto)
         {
-            if (string.IsNullOrEmpty(dto.CdOkyaku))
-            {
-                // CdOkyakuがnullの場合、テーブルに書き込まず、ログ記録
-                string logcontents = string.Format("DT_YOYAKU:{0},CD_SMBYOYAKU:{1},TM_YOTEI:{2},,CD_NORIKUSI:{3},KJ_RIKUSIM:{4},KB_NOSYASYU:{5},CD_NOGYOTAI:{6},NO_NOSEIRI:{7},MJ_SYAMEI:{8},KJ_COLOR:{9},CD_COLOR:{10},KJ_SYARYOPOINT:{11},CD_MOKUTEKI:{12},MJ_MOKUA:{13},MJ_MOKUP:{14}",
-                    dto.DtYoyaku, dto.CdSmbyoyaku, dto.TmYotei, dto.CdNorikusi, dto.KjRikusim, dto.KbNosyasyu, dto.CdNogyotai, dto.NoNoseiri, dto.MjSyamei, dto.KjColor, dto.CdColor, dto.KjSyaryopoint, dto.CdMokuteki, dto.MjMokua, dto.MjMokup);
+            //if (string.IsNullOrEmpty(dto.CdOkyaku))
+            //{
+            //    // CdOkyakuがnullの場合、テーブルに書き込まず、ログ記録
+            //    string logcontents = string.Format("DT_YOYAKU:{0},CD_SMBYOYAKU:{1},TM_YOTEI:{2},,CD_NORIKUSI:{3},KJ_RIKUSIM:{4},KB_NOSYASYU:{5},CD_NOGYOTAI:{6},NO_NOSEIRI:{7},MJ_SYAMEI:{8},KJ_COLOR:{9},CD_COLOR:{10},KJ_SYARYOPOINT:{11},CD_MOKUTEKI:{12},MJ_MOKUA:{13},MJ_MOKUP:{14}",
+            //        dto.DtYoyaku, dto.CdSmbyoyaku, dto.TmYotei, dto.CdNorikusi, dto.KjRikusim, dto.KbNosyasyu, dto.CdNogyotai, dto.NoNoseiri, dto.MjSyamei, dto.KjColor, dto.CdColor, dto.KjSyaryopoint, dto.CdMokuteki, dto.MjMokua, dto.MjMokup);
 
-                Log.Info(string.Format("CD_OKYAKU is null. {0}", logcontents));
+            //    Log.Info(string.Format("CD_OKYAKU is null. {0}", logcontents));
 
-                return;
-            }
+            //    return;
+            //}
 
             try
             {

@@ -548,10 +548,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = new SC9L30342Model();
             switch (target)
             {
-                case "1":
+                case "0":
                     ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, word);
                     break;
-                case "2":
+                case "1":
                     ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, word);
                     break;
                 default:

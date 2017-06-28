@@ -165,6 +165,10 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Content/SC9L30342.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30342").Include(
                 "~/Scripts/SC9L30342.js"));
+
+            //SessionStorage共通部品
+            bundles.Add(new StyleBundle("~/bundles/SessionStorage").Include(
+                "~/Scripts/SessionStorage.js"));
         }
     }
 }
