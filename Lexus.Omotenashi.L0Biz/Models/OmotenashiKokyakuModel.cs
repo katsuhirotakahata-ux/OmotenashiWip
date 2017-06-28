@@ -131,5 +131,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("MJ_RTMEMO")]
         public string MjRtmemo { get; set; }
+
+        /// <summary>
+        /// 一見客区分
+        /// </summary>
+        [Column("KB_ITIGEN")]
+        public string KbItigen { get; set; }
     }
 }

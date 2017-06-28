@@ -550,7 +550,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaotoroku = target.CdKaotoroku,
                 MjSkaoimg = target.MjSkaoimg,
                 MjLkaoimg = target.MjLkaoimg,
-                MjRtmemo = target.MjRtmemo
+                MjRtmemo = target.MjRtmemo,
+                KbItigen = target.KbItigen
             };
         }
 

@@ -185,5 +185,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_SSKAOIMG")]
         public string MjSSkaoimg { get; set; }
+
+        /// <summary>
+        /// 一見客区分
+        /// </summary>
+        [Column("KB_ITIGEN")]
+        public string KbItigen { get; set; }
     }
 }
