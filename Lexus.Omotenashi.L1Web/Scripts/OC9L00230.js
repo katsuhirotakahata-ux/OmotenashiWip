@@ -104,7 +104,7 @@ OC9L00230.createGoyomei = function () {
     model.KbSmb = '0';
     OC9L00230.editList.push(model);
     $('#OC9L00230-pop-free-ul').append('<li></li>');
-    $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text);
+    $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text + '</label>');
   }
 }
 
@@ -133,7 +133,7 @@ OC9L00230.createTransferOf = function () {
     model.DtSakusei = OC9L00230.today;
     OC9L00230.editList.push(model);
     $('#OC9L00230-pop-free-ul').append('<li></li>');
-    $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text).append($('.OC9L00230-pop .edit .period'));
+    $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text + '</label>').append($('.OC9L00230-pop .edit .period'));
     // $('.OC9L00230-pop .edit .edit-text').after(OC9L00230.Calendar);
     OC9L00230.setUpCalendar();
   }
@@ -154,7 +154,7 @@ OC9L00230.createCaution = function () {
     model.KbDelete = '0';
     OC9L00230.editList.push(model);
     $('#OC9L00230-pop-free-ul').append('<li></li>');
-    $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text);
+    $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text + '</label>');
   }
 }
 
@@ -463,7 +463,7 @@ $(function () {
             checked = ' checked="checked"';
         }
         $('#OC9L00230-pop-choice-ul').append('<li></li>');
-        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || ''));
+        $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '') + '</label>');
     });
     // リストの内容を表示
     $.each(OC9L00230.editList, function (index, model) {
@@ -476,7 +476,7 @@ $(function () {
           disable = ' disabled="disabled"';
       }
       $('.OC9L00230-pop ul').append('<li></li>');
-      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + disable + '/>' + (model.MjValue || ''));
+      $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + disable + '/>' + (model.MjValue || '') + '</label>');
     });
     OC9L00230.setUpCheckbox();
     $('.OC9L00230-pop .tit').text('ご用命');
@@ -529,7 +529,7 @@ $(function () {
         }
         // $('#OC9L00230-pop-choice-ul').append('<li class="TransferOfMasterLi"></li>');
         $('#OC9L00230-pop-choice-ul').append('<li></li>');
-        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '')); //.append(OC9L00230.Calendar);
+        $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '') + '</label>'); //.append(OC9L00230.Calendar);
         if (model.KbTuti == '20') {
             $('.OC9L00230-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
         }
@@ -542,7 +542,7 @@ $(function () {
         checked = ' checked="checked"';
       }
       $('#OC9L00230-pop-free-ul').append('<li></li>');
-      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || '')); //.append(OC9L00230.Calendar);
+      $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || '') + '</label>'); //.append(OC9L00230.Calendar);
       if (model.KbTuti == '20') {
         $('.OC9L00230-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
       }
@@ -596,7 +596,7 @@ $(function () {
             checked = ' checked="checked"';
         }
         $('#OC9L00230-pop-choice-ul').append('<li></li>');
-        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || ''));
+        $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '') + '</label>');
     });
     // リストの内容を表示
     $.each(OC9L00230.editList, function (index, model) {
@@ -605,7 +605,7 @@ $(function () {
         checked = ' checked="checked"';
       }
       $('#OC9L00230-pop-free-ul').append('<li></li>');
-      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjRyuui || ''));
+      $('.OC9L00230-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjRyuui || '') + '</label>');
     });
     OC9L00230.setUpCheckbox();
     $('.OC9L00230-pop .tit').text('留意事項');
