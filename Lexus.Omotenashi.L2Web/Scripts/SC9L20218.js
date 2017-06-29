@@ -466,6 +466,8 @@ $(function() {
 
     // 入力値の削除
     SessionStorage.removeSearchValue();
+
+    $("#resultSearchText").focus();
   });
   /**
    * 車番
@@ -479,6 +481,8 @@ $(function() {
 
     // 入力値の削除
     SessionStorage.removeSearchValue();
+
+    $("#resultSearchText").focus();
   });
   /**
    * 検索
