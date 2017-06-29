@@ -218,7 +218,7 @@ SC9L40102.SetChipList = function(data) {
     chip += '<div class="chip-status-state">' + (item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || '') + '</div>';
     chip += '<div class="chip-status-time">納期：<span>' + SC9L40102.FormatTime(item.Hikiwatasi) + '</span></div>';
     if (item.DdUmodori) {
-      chip += '<div class="chip-status-time">戻り：<span>' + SC9L40102.FormatTime(item.DdUmodori, item.TmUmodori) + '</span></div>';
+      chip += '<div class="chip-status-time">戻り：<span>' + SC9L40102.GetTimeOrDate(item.DdUmodori, item.TmUmodori) + '</span></div>';
     }
     chip += '</div>';
     chip += '<div class="chip-okyakusama">';
