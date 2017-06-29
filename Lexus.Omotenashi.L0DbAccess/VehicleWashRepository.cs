@@ -1886,8 +1886,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.setExpressTime = (DateTime)row["FG_EXPRESS"];
                     }
-                    work.DdUmodori = row["DD_UMODORI"] != DBNull.Value ? row["DD_UMODORI"].ToString() : "";
-                    work.TmUmodori = row["TM_UMODORI"] != DBNull.Value ? row["TM_UMODORI"].ToString() : "";
+                    work.DdUmodori = row["DD_UMODORI"] != DBNull.Value ? row["DD_UMODORI"].ToString() : null;
+                    work.TmUmodori = row["TM_UMODORI"] != DBNull.Value ? row["TM_UMODORI"].ToString() : null;
                     var wCstmr = new WashCustomerInfo();
                     wCstmr.CdVcl = work.CdVcl;
                     wCstmr.CdRtt = work.CdRtt;
@@ -2222,8 +2222,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
                     work.washEndTime = (DateTime)row["DT_WASHED"];
 
-                    work.DdUmodori = row["DD_UMODORI"] != DBNull.Value ? row["DD_UMODORI"].ToString() : "";
-                    work.TmUmodori = row["TM_UMODORI"] != DBNull.Value ? row["TM_UMODORI"].ToString() : "";
+                    work.DdUmodori = row["DD_UMODORI"] != DBNull.Value ? row["DD_UMODORI"].ToString() : null;
+                    work.TmUmodori = row["TM_UMODORI"] != DBNull.Value ? row["TM_UMODORI"].ToString() : null;
 
                     var wCstmr = new WashCustomerInfo();
                     // 特急車対応 20170420追加
