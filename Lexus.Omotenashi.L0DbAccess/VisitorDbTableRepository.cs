@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region 定数
         #endregion
 
-        #region SELECT
+        #region SELET
         #endregion
 
         #region INSERT
@@ -982,26 +982,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region 定数
-        private const int TMWASHHOUR_DEFAULT = 999;
         #endregion
 
         #region SELET
         /// <summary>
         /// 洗車計画日単位のデータを取得する
         /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="ddWashPlan"></param>
-        /// <param name="tmWashHour"></param>
-        /// <returns>List<TVWL314MDTO></returns>
-        public List<TVWL314MDTO> Select(string cdKaisya, string cdTenpo, string ddWashPlan, int tmWashHour = TMWASHHOUR_DEFAULT)
+        /// <param name="aDto"></param>
+        /// <returns></returns>
+        public List<TVWL314MDTO> Select(string cdKaisya, string cdTenpo, string ddWashPlan)
         {
             TVWL314MDTO dto = new TVWL314MDTO()
             {
                 CdKaisya = cdKaisya,
                 CdTenpo = cdTenpo,
-                DdWashplan = ddWashPlan,
-                TmWashHour = tmWashHour
+                DdWashplan = ddWashPlan
             };
             return this.Select(dto);
         }
@@ -1009,8 +1004,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 洗車時間枠マスタを取得する
         /// </summary>
-        /// <param name="aDto"></param>
-        /// <returns>List<TVWL314MDTO></returns>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returnsTVWL314M_DTOreturns>
         private List<TVWL314MDTO> Select(TVWL314MDTO aDto)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
@@ -1032,23 +1030,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   FROM TVWL314M      ");
                 sb.AppendLine("   WHERE CD_KAISYA   = :CD_KAISYA  ");
                 sb.AppendLine("     AND CD_TENPO    = :CD_TENPO   ");
-                sb.AppendLine("     AND TRIM(DD_WASHPLAN) = :DD_WASHPLAN ");
-                if (aDto.TmWashHour != TMWASHHOUR_DEFAULT)
-                {
-                    sb.AppendLine("     AND TM_WASHHOUR = :TM_WASHHOUR");
-                }
+                sb.AppendLine("     AND DD_WASHPLAN = :DD_WASHPLAN");
+
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", aDto.CdKaisya);
                 cmd.Add(":CD_TENPO", aDto.CdTenpo);
                 cmd.Add(":DD_WASHPLAN", aDto.DdWashplan);
-                if (aDto.TmWashHour != TMWASHHOUR_DEFAULT)
-                {
-                    cmd.Add(":TM_WASHHOUR", aDto.TmWashHour);
-                }
                 Fill(dt, cmd);
 
                 List<TVWL314MDTO> rDto = new List<TVWL314MDTO>();
-                CommonUtil.SetDTOListValueFromDataTable(rDto, dt);
+                CommonUtil.SetDTOValueFromDataTable(rDto, dt);
 
                 return rDto;
             }
@@ -1059,7 +1050,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 洗車時間枠マスタの追加
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
         /// <returns></returns>
         public int Insert(TVWL314MDTO dto)
         {
@@ -1122,7 +1114,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 洗車時間枠マスタの追加
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
         /// <returns></returns>
         public int InsertAll(List<TVWL314MDTO> dto)
         {

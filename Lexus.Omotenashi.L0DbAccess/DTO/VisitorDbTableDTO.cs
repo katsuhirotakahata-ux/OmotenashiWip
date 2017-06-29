@@ -430,13 +430,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL314MDTO()
-        {
-        }
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
         public TVWL314MDTO(string user = null, string program = null)
             : base("TVWL314M", user, program)
         {
