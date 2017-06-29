@@ -307,11 +307,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
         /// <param name="syainCd"></param>
-        /// <param name="isKanji">漢字フラグ</param>
         /// <param name="user"></param>
         /// <param name="addNumber"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, bool isKanji, string user = null, string addNumber = null);
+        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate);
 
         /// <summary>
         /// 洗車NO取得

@@ -1211,17 +1211,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
-            bool isKanji = false;
-            if (!String.IsNullOrEmpty(user))
-            {
-               isKanji = IsKanji(user);
-               user = !isKanji ? "%" + ConvertKana(user) + "%" : "%" + user + "%";
-            }
-
-            addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
-
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, isKanji, user, addNumber);
+            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
@@ -1240,7 +1231,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             int rowCnt = 1;
             int waitCnt = 1;
-            return sortlist.Select(row => new WashVehicleInfo()
+            var retList = sortlist.Select(row => new WashVehicleInfo()
             {
                 riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
                 gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
@@ -1285,8 +1276,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 wipeStartTime = row.wipeStartTime,
                 wipeEndTime = row.wipeEndTime
             }).ToList();
-            //return list.ToList();
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            if (!string.IsNullOrEmpty(user))
+            {
+                // 引数の名前が設定されている場合、その名前を含むレコードのみを返却
+                //文字列に漢字を含むか判定
+                bool isKanji = false;
+                isKanji = IsKanji(user);
+                user = !isKanji ? ConvertKana(user) : user;
+                if (isKanji)
+                {
+                    //漢字の場合、使用者名漢字から検索
+                    return retList.Where(s => s.user.Contains(user)).ToList();
+                }
+                else
+                {
+                    //かな・カナ・ｶﾅの場合、使用者名性・名から検索
+                    return retList.Where(s => s.userMei.Contains(user)||s.userSei.Contains(user)).ToList();
+                }
+
+            }
+            else if (!string.IsNullOrEmpty(addNumber))
+            {
+                // 引数の車番が設定されている場合、その車番を含むレコードのみを返却
+                return retList.Where(s => s.addNumber.Contains(addNumber)).ToList();
+            }
+            else
+            {
+                // 引数の名前と車番が設定されていない場合、全てのレコードを返却
+                return retList;
+            }
         }
         #endregion
 

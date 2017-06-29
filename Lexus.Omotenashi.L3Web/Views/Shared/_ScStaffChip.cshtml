@@ -2,16 +2,27 @@
 
 @{
     string syainGroup = "";
-    for (int i = 0; i < Model.staff.Count; i ++ )
+    string timeGroup = "";
+    for (int i = 0; i < Model.actionList.Count(); i++)
+    {
+        // 時間入力のステータスコードをセット
+        if (Model.actionList.ElementAt(i).KbDetail2 == "1")
+        {
+            timeGroup = (timeGroup.Trim().Length == 0 ? Model.actionList.ElementAt(i).KbAction : timeGroup + "," + Model.actionList.ElementAt(i).KbAction);
+        }
+    }
+    for (int i = 0; i < Model.staff.Count; i++)
     {
         // 初期値セット
-        if (i == 0) {
+        if (i == 0)
+        {
             syainGroup = Model.staff[i].SyainGroupId;
         }
-        
+
         string backColor = "divScChip-blue";
         string actName = Model.staff[i].MjAction != null ? Model.staff[i].MjAction : "出勤";
-        if (Model.staff[i].kbColor != null) {
+        if (Model.staff[i].kbColor != null)
+        {
             // 0:灰、1:青、2:黄、3:緑、4:紫
             switch (Model.staff[i].kbColor)
             {
@@ -39,7 +50,7 @@
             syainGroup = Model.staff[i].SyainGroupId;
         }
         
-        <div id="staff_@Model.staff[i].CdSyain" data-sc-code="@Model.staff[i].CdSyain" data-sc-name="@Model.staff[i].KjSyainMeiYaku" class="ScStaffChip">
+        <div id="staff_@Model.staff[i].CdSyain" data-sc-code="@Model.staff[i].CdSyain" data-sc-name="@Model.staff[i].KjSyainMeiYaku" data-time-kb="@timeGroup" class="ScStaffChip">
             <div class="divScChip @backColor">
                 <!-- SC名称 -->
                 <div class="divScName">
@@ -58,13 +69,13 @@
                             {
                                 <option value="@action.KbAction">@action.MjAction</option>
                             }
-                            
+
                         }
                     </select>
                 </div>
                 <!-- SC戻り時間 -->
                 <div class="divScRetTime">
-                    @{ string disp = (Model.staff[i].KbAction == "02") ? "" : "none";}
+                    @{ string disp = (Model.staff[i].kbDetail2 == "1") ? "" : "none";}
                     @{ bool isExist = Model.staff[i].KbScModori == "1" && Model.staff[i].dtScModori <= DateTime.Now ? true : false;}
                     <select id="ScOutTime-@i" style="display:@disp">
                         <option value=""></option>
