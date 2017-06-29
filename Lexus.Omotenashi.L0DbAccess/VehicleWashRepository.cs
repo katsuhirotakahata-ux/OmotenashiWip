@@ -184,7 +184,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             return GetVehicleWashPlan(kaisyaCd, tenpoCd, null, null, ddWashPlan, noWash);
         }
-
+        
         /// <summary>
         /// 洗車計画情報を取得する
         /// </summary>
@@ -574,7 +574,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":DD_WASHPLAN", washPlan);
                     cmd.Add(":NO_WASH", noWash);
                 }
-                else
+                else 
                 {
                     cmd.Add(":DD_WASHPLAN", DBNull.Value);
                     cmd.Add(":NO_WASH", DBNull.Value);
@@ -663,15 +663,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                 Fill(dt, cmd);
-                if (dt.Rows[0][0] == DBNull.Value)
-                {
+                    if (dt.Rows[0][0] == DBNull.Value)
+                    {
                     return 1;
+                    }
+                    else
+                    {
+                        return int.Parse(dt.Rows[0][0].ToString());
+                    }
                 }
-                else
-                {
-                    return int.Parse(dt.Rows[0][0].ToString());
-                }
-            }
         }
 
         ///// <summary>
@@ -1248,7 +1248,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("                 ELSE :CD_STATUS END,                                    ");
                     cmd.Add(":MAINTE_COMP", L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE);
                 }
-                else
+                else 
                 {
                     sb.AppendLine("   CD_STTSWORK = :CD_STATUS,");
                 }
@@ -1287,7 +1287,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return count;
             }
         }
-
+        
         /// <summary>
         /// 洗車実績登録
         /// </summary>
@@ -1305,11 +1305,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rtt, null, null, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
         }
-        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService)
-        {
+        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService) 
+        { 
             return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, null, washPlan, washNo, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
         }
-        /// <summary>
+         /// <summary>
         /// 洗車拭上実績を登録する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -1385,11 +1385,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    DT_KOSIN       = SYSDATE,    ");
                 sb.AppendLine("    CD_KSNSYA      = :CD_SYAIN,  ");
                 sb.AppendLine("    CD_KSNKINO     = 'AC9L30909' ");
-
+                                                                
                 sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA  ");
                 sb.AppendLine("   AND CD_VCL      = :CD_VCL     ");
                 sb.AppendLine("   AND CD_TENPO    = :CD_TENPO   ");
-                if (rtt != null)
+                if (rtt != null) 
                 {
                     sb.AppendLine(" AND CD_RTT  = :CD_RTT       ");
                     cmd.Add(":CD_RTT", rtt);
@@ -1834,7 +1834,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND L315V.P_CD_RTT          IS NULL");
             sb.AppendLine("  AND (   L315V.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK)");
             sb.AppendLine("       OR L315V.CD_WASHSTAT IS NULL)");
-
+  
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -2286,9 +2286,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
-        /// <param name="isKanji">漢字フラグ</param>
+        /// <param name="syainCd"></param>
         /// <returns></returns>
-        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, bool isKanji, string user = null, string addNumber = null)
+        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate)
         {
             var sb = new StringBuilder();
 
@@ -2376,27 +2376,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND L315V.P_CD_RTT IS NOT NULL");
             sb.AppendLine("   AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店");
 
-            if (!string.IsNullOrEmpty(user))
-            {
-                if (isKanji == true)
-                {
-                    sb.AppendLine("   AND L240V.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
-                }
-                else
-                {
-                    sb.AppendLine("   AND (L240V.KN_OKYAKUSE   LIKE :KJ_OKYAKUM                        ");
-                    sb.AppendLine("   OR L240V.KN_OKYAKUME   LIKE :KJ_OKYAKUM )                        ");
-                }
-            }
-
-            if (!string.IsNullOrEmpty(addNumber))
-            {
-                sb.AppendLine("   AND L240V.NO_NOSEIRI    LIKE :NO_NOSEIRI                         ");
-            }
-
             sb.AppendLine(")UNION(");
 
-            sb.AppendLine("-- 洗車計画日に該当する洗車の車両リスト取得(IC9L30907)");
+            sb.AppendLine("-- 洗車計画日に該当する洗車の車両リスト取得(AC9L30914)");
             sb.AppendLine("SELECT");
             sb.AppendLine("  L315V.DD_WASHPLAN,  -- 洗車計画日");
             sb.AppendLine("  L315V.NO_WASH,      -- 洗車No");
@@ -2411,7 +2393,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_KN_OKYAKUME KN_OKYAKUME,  -- お客様名");
             sb.AppendLine("  L010T.KN_OKYAKUSE KN_SIYOSEI, -- 使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME KN_SIYOMEI, -- 使用者名");
-            sb.AppendLine("  LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,");
+            sb.AppendLine("  L010T.KJ_OKYAKUM,   -- お客さま名漢字");
             sb.AppendLine("  L315V.Y_DD_SGYOED DD_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.Y_TM_SGYOED TM_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.DT_WASHST,    -- 作業開始実績時間");
@@ -2482,27 +2464,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND L315V.P_CD_YOYAKU    IS NOT NULL");
             sb.AppendLine("  AND L315V.P_CD_RTT       IS NULL");
 
-            if (!string.IsNullOrEmpty(user))
-            {
-                if (isKanji == true)
-                {
-                    sb.AppendLine("   AND KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
-                }
-                else
-                {
-                    sb.AppendLine("   AND (L010T.KN_OKYAKUSE   LIKE :KJ_OKYAKUM                        ");
-                    sb.AppendLine("   OR L010T.KN_OKYAKUME   LIKE :KJ_OKYAKUM )                        ");
-                }
-            }
-
-            if (!string.IsNullOrEmpty(addNumber))
-            {
-                sb.AppendLine("   AND L315V.Y_NO_NOSEIRI  LIKE :NO_NOSEIRI                         ");
-            }
-
             sb.AppendLine(")");
-
-            sb.AppendLine(" ORDER BY ODR_STATUS, NO_WASH ASC                                  ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2525,15 +2487,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_WASHSTAT_IN", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_WASHSTAT_COMP", L3Constant.DB.CD_WASHSTAT.COMPLETE);
                 cmd.Add(":CD_WIPESTAT_COMP", L3Constant.DB.CD_WIPESTAT.COMPLETE);
-                if (!string.IsNullOrEmpty(user))
-                {
-                    cmd.Add(":KJ_OKYAKUM", user);
-                }
-
-                if (!string.IsNullOrEmpty(addNumber))
-                {
-                    cmd.Add(":NO_NOSEIRI", addNumber);
-                }
 
                 Fill(dt, cmd);
                 var dtoList = new List<WashInfoDTO>();
@@ -3095,7 +3048,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
                     cmd.Add(":CD_RTT", rttId);
                 }
-
+                
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_VCL", cdVcl);

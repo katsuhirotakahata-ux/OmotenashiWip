@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.MC9L30343.Repository.DTO
@@ -33,5 +32,6 @@ namespace Lexus.Omotenashi.MC9L30343.Repository.DTO
         [Column("CD_CSTMR")]
         public decimal cstmrId { get; set; }
     }
+
 
 }
