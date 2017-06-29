@@ -65,6 +65,10 @@ SC9L40101.VehicleWashNumber = new Object();
  * 洗車情報リスト
  */
 SC9L40101.WashWaitVehicleList = new Array();
+/**
+ * 一時間当たりの洗車台数
+ */
+SC9L40101.WashNumberPerHour = 0;
 
 /**
  * 読み込み
@@ -148,6 +152,8 @@ SC9L40101.SetData = function(data) {
   SC9L40101.SetWorkerNumber(data.WorkerNumber);
   SC9L40101.WashWaitVehicleList = data.WashWaitVehicleList;
   SC9L40101.SetChipList(data.WashWaitVehicleList);
+  SC9L40101.WashNumberPerHour = data.WashNumberPerHour;
+  SC9L40101.SetUpdateWashFrameTimer();
   SC9L40101.HideLoading();
 }
 /**
@@ -188,6 +194,45 @@ SC9L40101.UpdateWorkerNumber = function () {
     delay = (60 - time.getMinutes()) * 60000 - time.getSeconds() * 1000;
   }
   setTimeout(SC9L40101.UpdateWorkerNumber, delay);
+}
+/**
+ * 洗車枠更新タイミングで画面を更新します
+ */
+SC9L40101.UpdateWashFrame = function () {
+  SC9L40101.UpdateWashFrameId = null;
+  // 画面操作中かの判定
+  if ($('#overlay').is(':visible')) {
+    // 操作中ならフラグを立てる
+    SC9L40101.isReception = true;
+  } else {
+    // 画面更新
+    SC9L40101.Load();
+  }
+  SC9L40101.SetUpdateWashFrameTimer();
+}
+/**
+ * 洗車枠更新タイミングのタイマーID
+ */
+SC9L40101.UpdateWashFrameId = null;
+/**
+ * 洗車枠更新タイミングのタイマーを設定します
+ */
+SC9L40101.SetUpdateWashFrameTimer = function () {
+  if (SC9L40101.UpdateWashFrameId) {
+    // 動作中のタイマーを停止
+    clearTimeout(SC9L40101.UpdateWashFrameId);
+  }
+  if (SC9L40101.WashNumberPerHour == 0) {
+    // 1時間当たりの洗車台数が0の場合は更新しない
+    return;
+  }
+  var time = new Date;
+  var secUnit = 60 * 60 / SC9L40101.WashNumberPerHour;
+  var currentSec = time.getMinutes() * 60 + time.getSeconds();
+  var nextSec = (Math.floor(currentSec / secUnit) + 1) * secUnit;
+  // 時刻ズレを考慮して1分後に更新する
+  var delay = (nextSec - currentSec + 60) * 1000;
+  SC9L40101.UpdateWashFrameId = setTimeout(SC9L40101.UpdateWashFrame, delay);
 }
 /**
  * リストにチップをセットします
