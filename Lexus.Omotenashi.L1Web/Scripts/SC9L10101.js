@@ -942,6 +942,8 @@ $(function() {
       }
       SC9L10101.searchFlag = 1;
       SC9L10101.setSearch(null);
+
+      $("#resultSearchText").focus();
   });
     /**
      * 車番
@@ -952,6 +954,8 @@ $(function() {
       }
       SC9L10101.searchFlag = 2;
       SC9L10101.setSearch(null);
+
+      $("#resultSearchText").focus();
   });
     /**
      * 検索
