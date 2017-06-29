@@ -224,7 +224,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="noPeople"></param>
         /// <returns></returns>
-        List<TVWL314MDTO> Select(string cdKaisya, string cdTenpo, string ddWashPlan);
+        List<TVWL314MDTO> Select(string cdKaisya, string cdTenpo, string ddWashPlan, int tmWashHour = 99);
 
         /// <summary>
         /// 洗車作業人数マスタの追加

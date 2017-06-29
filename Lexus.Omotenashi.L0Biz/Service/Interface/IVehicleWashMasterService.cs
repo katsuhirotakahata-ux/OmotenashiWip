@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="commonParam"></param>
         /// <param name="targetTime">対象時間</param>
         /// <returns></returns>
-        int GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime);
+        VehicleWashNumInfo GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime);
 
         /// <summary>
         /// 洗車作業時間マスタを検索し、時間毎の作業人数を取得する。
