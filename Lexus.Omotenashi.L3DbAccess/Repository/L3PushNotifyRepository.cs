@@ -91,8 +91,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
                       ELSE NULL END TOKKI, -- 特記事項
-                      L240V.MJ_MOUSI,     --申し送り事項
-                      L240V.MJ_UMOKUTEKI  -- 来店目的
+                      L240V.MJ_MOUSI,      -- 申し送り事項
+                      L240V.CD_STAFF,      -- スタッフコード
+                      L240V.CD_STAFFTEN,   -- スタッフ店舗コード
+                      L240V.MJ_WTANTO,     -- 担当SC
+                      L240V.MJ_UMOKUTEKI,  -- 来店目的
+                      L240V.DT_KENTI,      -- 来店時間
+                      L240V.DD_SGYOED,     -- 作業完了予定年月日
+                      L240V.TM_SGYOED,     -- 作業完了予定時間
+                      L302M.MJ_TABLENO     -- テーブル名称
                     FROM 
                       TVWL310T L310T
                     LEFT JOIN 
@@ -105,16 +112,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     LEFT JOIN
                       TVWL226T L226T
                       ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-                    LEFT JOIN
-                      TVWL012T L012T1
-                      ON L240V.CD_CSTMR = L012T1.CD_CSTMR
-                      AND L012T1.CD_KAISYA = :kaisyaCd
-                     AND L012T1.CD_KOTEI = :HIKIWATASHI
-                    LEFT JOIN
-                      TVWL012T L012T2
-                      ON L240V.CD_CSTMR = L012T2.CD_CSTMR
-                      AND L012T2.CD_KAISYA = :kaisyaCd
-                     AND L012T2.CD_KOTEI = :KYOTSU
+                    LEFT JOIN 
+                      TVWL302M L302M 
+                      ON  L310T.CD_KAISYA   = L302M.CD_KAISYA
+                      AND L310T.CD_TENPO    = L302M.CD_TENPO 
+                      AND L310T.CD_TAREA    = L302M.CD_TAREA 
+                      AND L310T.CD_TABLENO  = L302M.CD_TABLENO
                     WHERE 
                            L310T.CD_KAISYA    = :kaisyaCd
                        AND L310T.CD_TENPO = :tenpoCd
@@ -125,8 +128,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":noChip", noChip));
-                cmd.Parameters.Add(new OracleParameter(":HIKIWATASHI", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
-                cmd.Parameters.Add(new OracleParameter(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -134,21 +135,28 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 if (dt.Rows.Count > 0)
                 {
-                    result.Number = dt.Rows[0]["NO_NOSEIRI"].ToString();
-                    result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
-                    result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
-                    result.Purpose = dt.Rows[0]["MJ_UMOKUTEKI"].ToString();
-                    result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
-                    result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
-                    result.oyakuMeiKana = dt.Rows[0]["KN_OKYAKUSE"].ToString();
+                    result.Number        = dt.Rows[0]["NO_NOSEIRI"].ToString();
+                    result.CarName       = dt.Rows[0]["MJ_SYASYU"].ToString();
+                    result.Color         = dt.Rows[0]["MJ_COLOR"].ToString();
+                    result.Purpose       = dt.Rows[0]["MJ_UMOKUTEKI"].ToString();
+                    result.Note          = dt.Rows[0]["MJ_RYUUI"].ToString();
+                    result.ImageUrl      = dt.Rows[0]["MJ_LKAOIMG"].ToString();
+                    result.oyakuMeiKana  = dt.Rows[0]["KN_OKYAKUSE"].ToString();
                     if (!string.IsNullOrEmpty(dt.Rows[0]["KN_OKYAKUME"].ToString()))
                     {
                         result.oyakuMeiKana += " " + dt.Rows[0]["KN_OKYAKUME"].ToString();
                     }
                     result.oyakuMeiKanji = dt.Rows[0]["KJ_OKYAKUM"].ToString();
-                    result.newFlag = dt.Rows[0]["FG_NEW"].ToString();
-                    result.Tokki = dt.Rows[0]["TOKKI"].ToString();
-                    result.Mousiokuri = dt.Rows[0]["MJ_MOUSI"].ToString();
+                    result.newFlag       = dt.Rows[0]["FG_NEW"].ToString();
+                    result.Tokki         = dt.Rows[0]["TOKKI"].ToString();
+                    result.Mousiokuri    = dt.Rows[0]["MJ_MOUSI"].ToString();
+                    result.CdStaff       = dt.Rows[0]["CD_STAFF"].ToString();
+                    result.CdStaffTenpo  = dt.Rows[0]["CD_STAFFTEN"].ToString();
+                    result.Tanto         = dt.Rows[0]["MJ_WTANTO"].ToString();
+                    result.Raiten        = (DateTime)dt.Rows[0]["DT_KENTI"];
+                    result.DdSagyo       = dt.Rows[0]["DD_SGYOED"].ToString();
+                    result.TmSagyo       = dt.Rows[0]["TM_SGYOED"].ToString();
+                    result.MjTable       = dt.Rows[0]["MJ_TABLENO"].ToString();
                 }
 
                 return result;
