@@ -1023,9 +1023,11 @@ var L30332Const;
             var syainCd = scChip.attr('data-sc-code');
             // SCステータス
             var actionKb = scChip.find('[id^=ScStatusList] option:selected').val();
+            // 時間入力対象SCステータス
+            var timekb = scChip.attr('data-time-kb').split(",");
             var modori = "";    // 戻り区分
             var time = "";      // 戻り時間
-            if (actionKb === '02') {
+            if ($.inArray(actionKb, timekb) >= 0) {
                 modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori')
                             ? scChip.find('[id^=ScOutTime] option:selected').attr('modori')
                             : "0";
@@ -1309,6 +1311,7 @@ var L30332Const;
             }
         },
 
+        
         /**
          * 子ウインドウからクローズに呼び出される処理
          * @param {bool} updated - 更新フラグ
