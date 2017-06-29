@@ -61,7 +61,11 @@ namespace Lexus.Omotenashi.Common.Util
             {
                 LoggerProvider.instance = new LoggerProvider();
             }
-            string userId = instance.userIdFunc();
+            string userId = null;
+            if (instance.userIdFunc != null)
+            {
+                userId = instance.userIdFunc();
+            }
             if (!string.IsNullOrWhiteSpace(userId))
             {
                 log4net.ThreadContext.Properties["LoginUserName"] = userId;
