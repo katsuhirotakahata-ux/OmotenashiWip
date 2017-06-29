@@ -238,7 +238,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 洗車能力マスタ
     /// </summary>
-    public class WashHourMasterDTO 
+    public class WashHourMasterDTO
     {
         [Column("DD_WASHPLAN")]
         public string DdWashplan { get; set; }
@@ -252,19 +252,19 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         /// <returns></returns>
         public double SpecTime
-        { 
+        {
             get
             {
                 if (NoHourSpec == 0)
                 {
-                return 60;
-            }
-            else
-            {
+                    return 60;
+                }
+                else
+                {
                     return 60.0 / this.NoHourSpec;
+                }
             }
         }
-    }
     }
 
     /// <summary>
@@ -289,7 +289,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_VCL")]
         public decimal CdVcl { get; set; }
-        
+
         /// <summary>
         /// 予約ID
         /// </summary>
@@ -330,6 +330,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_WASHST")]
         public DateTime? DT_WASH_START { get; set; }
+
+        /// <summary>
+        /// 拭上開始時間(実績)
+        /// </summary>
+        [Column("DT_WIPEST")]
+        public DateTime? DT_WIPE_START { get; set; }
 
         /// <summary>
         /// SC応援区分
@@ -387,9 +393,21 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime DtWorkCompDisp { get; set; }
 
         /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdUmodori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmUmodori { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
-        public WashInfoDTO() 
+        public WashInfoDTO()
         {
             CstmrInfo = new WashCustomerInfo();
             Delete = false;
@@ -562,6 +580,24 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_SENSYA")]
         public string mjSensya { get; set; }
+
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("KB_UMATIGAISYUTU")]
+        public string kbMatigaisyutsu { get; set; }
+
+        /// <summary>
+        /// 受付時戻り時間(日)
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string ddUModori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り時間(時分)
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUModori { get; set; }
 
         /// <summary>
         /// 入出庫名称

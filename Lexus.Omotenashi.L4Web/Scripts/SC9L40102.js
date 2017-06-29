@@ -216,7 +216,10 @@ SC9L40102.SetChipList = function(data) {
     chip += '</div>';
     chip += '<div class="chip-status">';
     chip += '<div class="chip-status-state">' + (item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || '') + '</div>';
-    chip += '<div class="chip-status-time">引渡：<span>' + SC9L40102.FormatTime(item.Hikiwatasi) + '</span></div>';
+    chip += '<div class="chip-status-time">納期：<span>' + SC9L40102.FormatTime(item.Hikiwatasi) + '</span></div>';
+    if (item.DdUmodori) {
+      chip += '<div class="chip-status-time">戻り：<span>' + SC9L40102.GetTimeOrDate(item.DdUmodori, item.TmUmodori) + '</span></div>';
+    }
     chip += '</div>';
     chip += '<div class="chip-okyakusama">';
     chip += '<div class="chip-okyakusama-name">';
@@ -227,8 +230,14 @@ SC9L40102.SetChipList = function(data) {
     chip += '</div>';
     chip += '</div>';
     chip += '<div class="chip-schedule">';
-    chip += '<div class="chip-start ' + SC9L40102.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：<span>' + SC9L40102.GetTime(item.workStartTime) + '</span></div>';
-    chip += '<div class="chip-finish ' + SC9L40102.CheckOverTime(item.workEndTime) + '">完了：<span>' + SC9L40102.GetTime(item.workEndTime) + '</span></div>';
+    chip += '<div class="chip-start ' + SC9L40102.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
+    chip += '<span>' + SC9L40102.GetTime(item.dispStartTime) + '</span>';
+    chip += '<span class="chip-start-check">' + SC9L40102.GetTime(item.workStartTime) + '</span>';
+    chip += '</div>';
+    chip += '<div class="chip-finish ' + SC9L40102.CheckOverTime(item.workEndTime) + '">完了：';
+    chip += '<span>' + SC9L40102.GetTime(item.dispEndTime) + '</span>';
+    chip += '<span class="chip-finish-check">' + SC9L40102.GetTime(item.workEndTime) + '</span>';
+    chip += '</div>';
     chip += '</div>';
     chip += '</div>';
     chip = $(chip);
@@ -260,7 +269,13 @@ SC9L40102.SetPop = function(index) {
   $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
   $('#popup .chip-carinfo-number02').text(item.addNumber || '');
   $('#popup .chip-status-state').text((item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || ''));
-  $('#popup .chip-status-time span').text(SC9L40102.FormatTime(item.Hikiwatasi));
+  $('#popup-noki span').text(SC9L40102.FormatTime(item.Hikiwatasi));
+  if (item.DdUmodori) {
+    $('#popup-modori').show();
+    $('#popup-modori span').text(SC9L40102.GetTimeOrDate(item.DdUmodori, item.TmUmodori));
+  } else {
+    $('#popup-modori').hide();
+  }
   $('#popup .chip-consideration').html(SC9L40102.CommaToNewLine(item.ryui));
   $('#popup .chip-order').html(SC9L40102.CommaToNewLine(item.Sntagyme));
   if (item.CdStatus == '01') {
@@ -323,6 +338,28 @@ SC9L40102.GetTime = function(date) {
   }
   var time = new Date(date.toString());
   return ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);
+}
+/**
+ * 当日なら時間、当日でなければ日付を取得します
+ */
+SC9L40102.GetTimeOrDate = function (dd, tm) {
+  if (!dd) {
+    return '';
+  }
+  var today = new Date();
+  if (today.getFullYear() == dd.substr(0, 4) &&
+    today.getMonth() + 1 == dd.substr(4, 2) &&
+    today.getDate() == dd.substr(6, 2)) {
+    // 当日なので HH:mm を返す
+    if (tm) {
+      return tm.substr(0, 2) + ':' + tm.substr(2, 2);
+    } else {
+      return '--:--';
+    }
+  } else {
+    // 当日でないので MM/dd を返す
+    return dd.substr(4, 2) + '/' + dd.substr(6, 2);
+  }
 }
 /**
  * 予定時間以降なら赤色になるクラス名を返します
@@ -564,14 +601,14 @@ $(function() {
   // 予定時間以降になったら赤くする処理
   $('#header-time').change(function() {
     // 開始時間が現在の時間以降になったら赤くする
-    $('.schedule-chip .chip-start span').each(function(index, element) {
+    $('.chip-start-check').each(function (index, element) {
       if ($(this).text() <= SC9L40102.GetTime(new Date()) &&
           $(this).parent().parent().parent().hasClass('schedule-chip')) {
         $(this).parent().addClass('chip-over-time');
       }
     });
     // 完了時間が現在の時間以降になったら赤くする
-    $('.chip-finish span').each(function(index, element) {
+    $('.chip-finish-check').each(function (index, element) {
       if ($(this).text() <= SC9L40102.GetTime(new Date())) {
         $(this).parent().addClass('chip-over-time');
       }
