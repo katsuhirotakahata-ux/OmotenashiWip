@@ -3,6 +3,7 @@ using System.Data;
 using System.Data.Common;
 using System.Collections.Generic;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
@@ -15,7 +16,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30334Repository _SC9L30334 = null;
         public ISC9L30334Repository SC9L30334
         {
-            get { return _SC9L30334 ?? (_SC9L30334 = new SC9L30334Repository(this)); }
+            get { return _SC9L30334 ?? (_SC9L30334 = DbProxy<ISC9L30334Repository>.Create(new SC9L30334Repository(this))); }
         }
     }
 }

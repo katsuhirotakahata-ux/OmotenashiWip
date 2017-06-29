@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Data.OracleClient;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30304;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
@@ -16,7 +17,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30304Repository _SC9L30304 = null;
         public ISC9L30304Repository SC9L30304
         {
-            get { return _SC9L30304 ?? (_SC9L30304 = new SC9L30304Repository(this)); }
+            get { return _SC9L30304 ?? (_SC9L30304 = DbProxy<ISC9L30304Repository>.Create(new SC9L30304Repository(this))); }
         }
     }
 }
