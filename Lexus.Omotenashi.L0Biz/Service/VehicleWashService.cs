@@ -1183,8 +1183,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     var plan = new ConvertWashPlan(r.DdWashplan, r.NoWash);
                     r.CdRtt = ecodeWashPlan(plan);
                 }
-                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
-                    r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                if (r.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                 {
                     r.DtWorkStartDisp = r.DT_WASH_START.Value;
                     r.DtWorkCompDisp = GetWorkEndTime(timeTable, r.DT_WASH_START.Value);
