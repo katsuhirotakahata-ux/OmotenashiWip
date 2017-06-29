@@ -63,6 +63,12 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
         [Column("KB_COLOR")]
         public string kbColor { get; set; }
 
+        /// <summary>
+        /// 詳細項目2
+        /// </summary>
+        [Column("KB_DETAIL2")]
+        public string kbDetail2 { get; set; }
+
     }
 
     /// <summary>
@@ -81,6 +87,12 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
         /// </summary>
         [Column("MJ_ACTION")]
         public string MjAction { get; set; }
+
+        /// <summary>
+        /// 詳細項目2
+        /// </summary>
+        [Column("KB_DETAIL2")]
+        public string KbDetail2 { get; set; }
     }
 
     /// <summary>
