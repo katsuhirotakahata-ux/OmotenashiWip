@@ -450,7 +450,7 @@ body {
 
 #popup > div {
   clear: both;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   overflow: hidden;
 }
 
@@ -460,6 +460,7 @@ body {
 }
 #popup .chip-status {
   width: 370px;
+  height: 210px;
   padding: 0 35px;
   border-right: none;
 }
