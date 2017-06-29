@@ -71,4 +71,20 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster
         /// </summary>
         public DateTime? dtkoshin { get; set; }
     }
+
+    /// <summary>
+    /// 洗車台数作業人数情報
+    /// </summary>
+    public class VehicleWashNumInfo
+    {
+        /// <summary>
+        /// 1時間あたりの作業人数
+        /// </summary>
+        public int noWPeople { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの洗車台数
+        /// </summary>
+        public int noHourSpec { get; set; }
+    }
 }
