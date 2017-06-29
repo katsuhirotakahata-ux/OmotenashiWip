@@ -682,6 +682,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 p["RYUI"] = dto.Note;
+
             // メモ(申し送り事項)
             if (!string.IsNullOrEmpty(dto.Mousiokuri))
                 p["MEMO"] = dto.Mousiokuri;
