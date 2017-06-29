@@ -464,7 +464,8 @@ body {
   border-right: none;
 }
 #popup .chip-status-state {
-  padding-top: 10px;
+  height: 68px;
+  padding-top: 0px;
   font-size: 44px;
   font-weight: bold;
   white-space: nowrap;
