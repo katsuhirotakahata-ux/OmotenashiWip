@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L3Batch
             string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"].PadRight(3, ' ');
             DateTime tenpoOutDateTime = DateTime.Today.AddSeconds(-1);
 
+
             //設定値をログ出力
             Log.Info(string.Format("[KaisyaCode]:{0}, [TenpoCode]:{1}, [NowTime]:{2}, [tenpoOutDateTime]:{3}", kaisyaCode, tenpoCode, System.DateTime.Now, tenpoOutDateTime));
 
