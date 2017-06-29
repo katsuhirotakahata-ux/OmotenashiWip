@@ -105,6 +105,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_SKSIKINO ");
                     sql.AppendLine("      , CD_KSNKINO ");
                     sql.AppendLine("      , MJ_SSKAOIMG ");
+                    sql.AppendLine("      , KB_ITIGEN ");
                     sql.AppendLine(" ) ");
                     sql.AppendLine(" VALUES ( ");
                     sql.AppendLine("        :CD_CSTMR ");
@@ -133,6 +134,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_SKSIKINO ");
                     sql.AppendLine("      , :CD_KSNKINO ");
                     sql.AppendLine("      , :MJ_SSKAOIMG ");
+                    sql.AppendLine("      , :KB_ITIGEN ");
                     sql.AppendLine(" ) ");
 
                     command.CommandText = sql.ToString();
@@ -162,6 +164,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_SKSIKINO", this.ProgramId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":MJ_SSKAOIMG", dto.MjSSkaoimg ?? string.Empty);
+                    command.Add(":KB_ITIGEN", dto.KbItigen ?? string.Empty);
 
                     ret = this.ExecuteNonQuery(command);
                 }
