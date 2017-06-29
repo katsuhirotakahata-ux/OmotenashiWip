@@ -63,7 +63,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sql.AppendLine("        L317T.KB_SCMODORI,      ");
                 sql.AppendLine("        L317T.DT_SCMODORI,      ");
                 sql.AppendLine("        L313M.MJ_ACTION,        ");
-                sql.AppendLine("        L313M.KB_COLOR          ");
+                sql.AppendLine("        L313M.KB_COLOR,         ");
+                sql.AppendLine("        L313M.KB_DETAIL2        ");
                 sql.AppendLine("   FROM TVWL224V L224V          ");
                 sql.AppendLine("   LEFT JOIN TVWL317T L317T     ");
                 sql.AppendLine("          ON L224V.CD_KAISYA = L317T.CD_KAISYA ");
@@ -119,7 +120,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sql.AppendLine("-- スタッフのステータス一覧取得(AC9L30339:GetStaffAction)");
                 sql.AppendLine("SELECT");
                 sql.AppendLine("  KB_ACTION,");
-                sql.AppendLine("  MJ_ACTION");
+                sql.AppendLine("  MJ_ACTION,");
+                sql.AppendLine("  NVL(KB_DETAIL2,'0') KB_DETAIL2");
                 sql.AppendLine("FROM");
                 sql.AppendLine("  TVWL313M");
                 sql.AppendLine("WHERE");
