@@ -1014,6 +1014,8 @@ $(function() {
     // 入力値の削除
     SessionStorage.removeSearchValue();
 
+    $("#resultSearchText").focus();
+
     SC9L10101.setSearch(null);
 
     SC9L10101.search();

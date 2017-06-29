@@ -545,6 +545,8 @@ $(function() {
     // 入力値の削除
     SessionStorage.removeSearchValue();
 
+    $("#resultSearchText").focus();
+
     SC9L20218.search();
   });
   /**
