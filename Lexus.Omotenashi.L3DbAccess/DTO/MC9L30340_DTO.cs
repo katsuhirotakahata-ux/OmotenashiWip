@@ -243,6 +243,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string MjDName { get; set; }
 
         ///// <summary>
+        ///// 先回呈茶内容２
+        ///// </summary>
+        [Column("MJ_DNAMEA2")]
+        public string MjDName2 { get; set; }
+
+        ///// <summary>
         ///// お好み
         ///// </summary>
         [Column("MJ_RTMEMO")]

@@ -274,8 +274,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 if (!string.IsNullOrEmpty(data.MjSKaoImg))
                     Parameter["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + data.MjSKaoImg;
                 // 前回呈茶内容
-                Parameter["TEANAME"] = data.MjDName;
-
+                Parameter["TEANAME"] = string.IsNullOrEmpty(data.MjDName2) ? data.MjDName : data.MjDName + "/" + data.MjDName2;
                 // 前回呈茶時間
                 DateTime dtTJisseki = new DateTime();
                 if (data.DtTJisseki.HasValue) 
@@ -283,8 +282,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     dtTJisseki = (DateTime)data.DtTJisseki;
                 }
                 Parameter["TEADATE"] = data.DtTJisseki.HasValue ? dtTJisseki.ToString("yyyyMMddHHmm") : "";
-
-
                 // お好み
                 Parameter["TEAFAV"] = data.MjRtMemo;
                 //3-1.	iPhone（AS用)へ来店通知する
@@ -420,6 +417,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                         DtTJisseki = info.DtTJisseki != null ? info.DtTJisseki : null,
                         MjDName = info.MjDName != null ? info.MjDName : "",
+                        MjDName2 = info.MjDName2 != null ? info.MjDName2 : "",
                         MjRtMemo = info.MjRtMemo != null ? info.MjRtMemo : "",
 
                         DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : null,

@@ -187,6 +187,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjDName { get; set; }
 
         ///// <summary>
+        ///// 先回呈茶内容2
+        ///// </summary>
+        public string MjDName2 { get; set; }
+
+        ///// <summary>
         ///// お好み
         ///// </summary>
         public string MjRtMemo { get; set; }

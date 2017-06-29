@@ -87,7 +87,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             NVL(L307T.KB_KANRYO,   '0') KANRYO_HOKOKU,
                             NVL(L307T.FL_WCOMPPH,  '0') FL_WCOMPPH，
                             L301T.DT_TJISSEKI,
+                            L301T.CD_DRINK,
                             L303M.MJ_DNAMEA,
+                            L301T.CD_DRINK2,
+                            L303M2.MJ_DNAMEA MJ_DNAMEA2,
                             L241V.MJ_SSKAOIMG AS MJ_SKAOIMG,
                             L240V.MJ_RTMEMO   AS MJ_RTMEMO
                        FROM TVWL310T L310T
@@ -104,6 +107,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON L301T.CD_KAISYA  = L303M.CD_KAISYA
                         AND L301T.CD_TENPO   = L303M.CD_TENPO
                         AND L301T.CD_DRINK   = L303M.CD_DRINK
+                  LEFT JOIN TVWL303M L303M2  -- 呈茶マスタ
+                         ON L301T.CD_KAISYA  = L303M2.CD_KAISYA
+                        AND L301T.CD_TENPO   = L303M2.CD_TENPO
+                        AND L301T.CD_DRINK2  = L303M2.CD_DRINK
                   LEFT JOIN TVWL313T L313T   -- 作業実績
                          ON L240V.CD_RTT     = L313T.CD_RTT
                         AND L240V.CD_KAISYA  = L313T.CD_KAISYA
