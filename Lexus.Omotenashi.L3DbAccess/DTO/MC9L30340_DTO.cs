@@ -110,30 +110,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("MJ_UMOKUTEKI")]
         public string MjUMokuteki { get; set; }
 
-        ///// <summary>
-        ///// 留意事項
-        ///// </summary>
-        //[Column("MJ_RYUUI")]
-        //public string MjRyuui { get; set; }
-
-        ///// <summary>
-        ///// 特記事項
-        ///// </summary>
-        //[Column("TOKKI")]
-        //public string MjTokki { get; set; }
-
-        ///// <summary>
-        ///// 入庫年月日
-        ///// </summary>
-        //[Column("DT_YOYAKU")]
-        //public string DdNyuko { get; set; }
-
-        ///// <summary>
-        ///// 入庫時分
-        ///// </summary>
-        //[Column("TM_YOTEI")]
-        //public string TmNyuko { get; set; }
-
         /// <summary>
         /// 作業完了予定年月日
         /// </summary>
@@ -158,12 +134,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("TM_HKYOTEI")]
         public string TmHYotei { get; set; }
 
-        ///// <summary>
-        ///// メモ
-        ///// </summary>
-        //[Column("MJ_MEM")]
-        //public string MjMem { get; set; }
-
         /// <summary>
         /// 店内エリアコード
         /// </summary>
@@ -187,12 +157,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_TABLENO")]
         public string CdTableNo { get; set; }
-
-        ///// <summary>
-        ///// 作業ステータス
-        ///// </summary>
-        //[Column("CD_STTSWORK")]
-        //public string CdSttsWork { get; set; }
 
         /// <summary>
         /// 整備ステータス
@@ -219,7 +183,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string FlgTSiji { get; set; }
 
         /// <summary>
-        /// 再呈茶遅延通知フラグ
+        /// 次回呈茶日時
         /// </summary>
         [Column("DT_NTEICYA")]
         public DateTime? DtNTeicya { get; set; }
@@ -253,6 +217,42 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("FL_WCOMPPH")]
         public string FlgWCompph { get; set; }
+
+        ///// <summary>
+        ///// お客様顔写真
+        ///// </summary>
+        [Column("MJ_SKAOIMG")]
+        public string MjSKaoImg { get; set; }
+
+        ///// <summary>
+        ///// テーブル名称
+        ///// </summary>
+        [Column("MJ_TABLENO")]
+        public string MjTableNo { get; set; }
+
+        ///// <summary>
+        ///// 先回呈茶日時
+        ///// </summary>
+        [Column("DT_TJISSEKI")]
+        public DateTime? DtTJisseki { get; set; }
+
+        ///// <summary>
+        ///// 先回呈茶内容
+        ///// </summary>
+        [Column("MJ_DNAMEA")]
+        public string MjDName { get; set; }
+
+        ///// <summary>
+        ///// 先回呈茶内容２
+        ///// </summary>
+        [Column("MJ_DNAMEA2")]
+        public string MjDName2 { get; set; }
+
+        ///// <summary>
+        ///// お好み
+        ///// </summary>
+        [Column("MJ_RTMEMO")]
+        public string MjRtMemo { get; set; }
     }
 
 }

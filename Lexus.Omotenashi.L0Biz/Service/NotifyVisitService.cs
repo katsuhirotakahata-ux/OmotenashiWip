@@ -502,7 +502,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
                         //お好み
-                        Parameter["OKONOMI"] = okonomi;
+                        Parameter["TEAFAV"] = okonomi;
 
                         if (loanerReservation == null)
                         {
