@@ -55,11 +55,42 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 特記事項
         /// </summary>
         public string Tokki { get; set; }
-
         /// <summary>
         /// メモ(申し送り事項)
         /// </summary>
         public string Mousiokuri { get; set; }
+        /// <summary>
+        /// 担当SC
+        /// </summary>
+        public string Tanto { get; set; }
+        /// <summary>
+        /// 来店日時
+        /// </summary>
+        public DateTime Raiten { get; set; }
+        /// <summary>
+        /// 作業完了予定年月日
+        /// </summary>
+        public string DdSagyo { get; set; }
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        public string TmSagyo { get; set; }
+        /// <summary>
+        /// テーブル名称
+        /// </summary>
+        public string MjTable { get; set; }
+        /// <summary>
+        /// スタッフコード
+        /// </summary>
+        public string CdStaff { get; set; }
+        /// <summary>
+        /// スタッフ店舗コード
+        /// </summary>
+        public string CdStaffTenpo { get; set; }
+        /// <summary>
+        /// 担当SC
+        /// </summary>
+        public string MjWTanto { get; set; }
     }
 
     /// <summary>

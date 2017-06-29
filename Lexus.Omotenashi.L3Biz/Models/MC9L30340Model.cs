@@ -102,26 +102,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjUMokuteki { get; set; }
 
         /// <summary>
-        /// 特記事項
-        /// </summary>
-        //public string MjRyuui { get; set; }
-
-        /// <summary>
-        /// 特記事項
-        /// </summary>
-        //public string MjTokki { get; set; }
-
-        /// <summary>
-        /// 入庫年月日
-        /// </summary>
-        //public string DdNyuko { get; set; }
-
-        /// <summary>
-        /// 入庫時分
-        /// </summary>
-        //public string TmNyuko { get; set; }
-
-        /// <summary>
         /// 作業完了予定年月日
         /// </summary>
         public string DdSagyoEnd { get; set; }
@@ -140,11 +120,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 引渡予定日時
         /// </summary>
         public string TmHYotei { get; set; }
-
-        /// <summary>
-        /// メモ
-        /// </summary>
-        //public string MjMem { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -190,6 +165,36 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業完了報告
         /// </summary>
         public string KbKanryoHokoku { get; set; }
+
+        ///// <summary>
+        ///// お客様顔写真
+        ///// </summary>
+        public string MjSKaoImg { get; set; }
+
+        ///// <summary>
+        ///// テーブル名称
+        ///// </summary>
+        public string MjTableNo { get; set; }
+
+        ///// <summary>
+        ///// 先回呈茶日時
+        ///// </summary>
+        public DateTime? DtTJisseki { get; set; }
+
+        ///// <summary>
+        ///// 先回呈茶内容
+        ///// </summary>
+        public string MjDName { get; set; }
+
+        ///// <summary>
+        ///// 先回呈茶内容2
+        ///// </summary>
+        public string MjDName2 { get; set; }
+
+        ///// <summary>
+        ///// お好み
+        ///// </summary>
+        public string MjRtMemo { get; set; }
 
         #endregion
 
