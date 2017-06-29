@@ -272,7 +272,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="cdNotifyVisit">来店通知ID</param>
         /// <param name="customerId">顧客ID</param>
         /// <returns>呈茶実績情報</returns>
-        public List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
+        public List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, decimal customerId)
         {
             DataTable dt = new DataTable();
 
@@ -298,6 +298,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("   AND L303T.CD_TENPO  = :CD_TENPO  ");
                 sql.AppendLine("   AND L303T.CD_RTT    = :CD_RTT  ");
                 sql.AppendLine("   AND L303T.CD_CSTMR  = :CD_CSTMR ");
+                // TODO: 削除フラグが追加される予定(UT(2次)-507)
                 sql.AppendLine(" ORDER BY L303T.DT_TEICYA DESC ");
 
                 command.CommandText = sql.ToString();
@@ -353,6 +354,51 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             CommonUtil.SetDTOListValueFromDataTable(List, dt);
 
             return List;
+        }
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<IC9L30329_CustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, string rttId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("--顧客詳細情報取得IF(IC9L30329-5)");
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_CSTMR,");
+                sb.AppendLine("  MJ_SSKAOIMG,");
+                sb.AppendLine("  MIN(KB_ZOKUGARA) KB_ZOKUGARA");
+                sb.AppendLine("FROM TVWL241V");
+                sb.AppendLine("WHERE CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
+                sb.AppendLine("  AND CD_RTT    = :CD_RTT");
+                sb.AppendLine("GROUP BY");
+                sb.AppendLine("  CD_CSTMR, MJ_SSKAOIMG");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  KB_ZOKUGARA  ASC");
+
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<IC9L30329_CustomerDTO> list = new List<IC9L30329_CustomerDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<IC9L30329_CustomerDTO>(list, dt);
+
+                return list;
+            }
         }
 
 

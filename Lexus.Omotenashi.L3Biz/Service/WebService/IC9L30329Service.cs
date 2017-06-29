@@ -151,13 +151,43 @@ namespace Lexus.Omotenashi.L3Biz.Service
             //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReservationList"));
             //customer.Reservation = L0Service.Reservation.GetReservationListForInsideManagement(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
 
-            // 呈茶実績の取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
-            List<IC9L30329DrinkInfoDataDTO> drinkInfoDTO = DbContext.IC9L30329.GetDrinkInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+            //// 呈茶実績の取得
+            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
+            //List<IC9L30329DrinkInfoDataDTO> drinkInfoDTO = DbContext.IC9L30329.GetDrinkInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
 
-            // 変換
-            customer.DrinkInfoDataList = new List<IC9L30329DrinkInfoData>();
-            DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(customer.DrinkInfoDataList, drinkInfoDTO);
+            //// 変換
+            //customer.DrinkInfoDataList = new List<IC9L30329DrinkInfoData>();
+            //DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(customer.DrinkInfoDataList, drinkInfoDTO);
+
+            List<IC9L30329_CustomerDTO> teicyaCus = DbContext.IC9L30329.GetTeicyaCustomer(kaisyaCd, tenpoCd, cdNotifyVisit);
+            DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkCustomerInfo, IC9L30329_CustomerDTO>(customer.DrinkCustomerInfo, teicyaCus);
+
+            for (int i = 0; i < customer.DrinkCustomerInfo.Count; i++)
+            {
+                if (customer.DrinkCustomerInfo[i].KbZokugara == "0") // 本人以外
+                {
+                    customer.DrinkCustomerInfo[i].KnOkyakuse = customer.DispNameKanaSei;
+                    customer.DrinkCustomerInfo[i].KnOkyakume = customer.DispNameKanaMei;
+                    customer.DrinkCustomerInfo[i].KjOkyakum = customer.DispNameKanji;
+                }
+                else
+                {
+                    customer.DrinkCustomerInfo[i].KnOkyakuse = "Oturesama" + i;
+                    customer.DrinkCustomerInfo[i].KnOkyakume = "";
+                    customer.DrinkCustomerInfo[i].KjOkyakum = "お連れ様" + i;
+                }
+
+                // 呈茶実績の取得
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo: " + i));
+                List<IC9L30329DrinkInfoDataDTO> drinkInfoDTO = DbContext.IC9L30329.GetDrinkInfo(
+                                                                    kaisyaCd, 
+                                                                    tenpoCd, 
+                                                                    cdNotifyVisit, 
+                                                                    customer.DrinkCustomerInfo[i].CdCstmr);
+
+                DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(
+                                            customer.DrinkCustomerInfo[i].DrinkInfoDataList, drinkInfoDTO);
+            }
 
             return customer;
         }
@@ -256,20 +286,28 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // 引渡時間を設定する
                 //SetHikiwatashi(createRespDetail.CustomerInfo, customerInfo);
 
-                // Results値の設定
-                createRespDetail.CustomerInfo.DrinkInfo.Results = new List<IC9L30329ResponseXmlData.Results>();
-                if (customerInfo.DrinkInfoDataList != null)
+                // DrinkCustomer値の設定
+                createRespDetail.CustomerInfo.DrinkInfo.DrinkCustomer = new List<IC9L30329ResponseXmlData.DrinkCustomer>();
+
+                foreach (var drinkCustomerInfo in customerInfo.DrinkCustomerInfo)
                 {
-                    // リクエストの件数だけ結果をセットする
-                    foreach (IC9L30329DrinkInfoData info in customerInfo.DrinkInfoDataList)
+                    var drinkCustomer = new IC9L30329ResponseXmlData.DrinkCustomer();
+                    drinkCustomer.Kanamei = drinkCustomerInfo.KnOkyakuse + (string.IsNullOrEmpty(drinkCustomerInfo.KnOkyakume) ? "" : " " + drinkCustomerInfo.KnOkyakume);
+                    drinkCustomer.Kanjimei = drinkCustomerInfo.KjOkyakum;
+                    drinkCustomer.ImageUrl = drinkCustomerInfo.MjSskaoimg;
+
+                    var results = new List<IC9L30329ResponseXmlData.Results>();
+                    foreach (var drinkInfo in drinkCustomerInfo.DrinkInfoDataList)
                     {
-                        createRespDetail.CustomerInfo.DrinkInfo.Results.Add(new IC9L30329ResponseXmlData.Results()
-                        {
-                            TeichaDate = info.TeicyaDate != null ? info.TeicyaDate.ToString("yyyy/MM/dd HH:mm:ss") : "",
-                            DrinkName = Util.CnvNullToString(info.DrinkName),
-                            DrinkName2 = Util.CnvNullToString(info.DrinkName2)
-                        });
+                        var result = new IC9L30329ResponseXmlData.Results();
+                        result.TeichaDate = drinkInfo.TeicyaDate != null ? drinkInfo.TeicyaDate.ToString("yyyy/MM/dd HH:mm:ss") : "";
+                        result.DrinkName = drinkInfo.DrinkName;
+                        result.DrinkName2 = drinkInfo.DrinkName2;
+                        results.Add(result);
                     }
+                    drinkCustomer.Results = results;
+
+                    createRespDetail.CustomerInfo.DrinkInfo.DrinkCustomer.Add(drinkCustomer);
                 }
 
                 // BussinessInfo値の設定

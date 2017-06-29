@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="cdNotifyVisit">来店通知ID</param>
         /// <param name="customerId">顧客ID</param>
         /// <returns>呈茶実績情報</returns>
-        List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId);
+        List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, decimal customerId);
 
         /// <summary>
         /// 入出庫区分のリストを取得する
@@ -48,5 +48,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
         List<IC9L30329NyusyukkoDataDTO> GetNyusyukkoNameInfo(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<IC9L30329_CustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, string rttId);
     }
 }
