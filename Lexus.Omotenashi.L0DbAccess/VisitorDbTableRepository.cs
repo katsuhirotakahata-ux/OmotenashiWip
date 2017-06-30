@@ -484,7 +484,80 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region 定数
         #endregion
 
-        #region SELET
+        #region SELECT
+        /// <summary>
+        /// 来店通知単位のデータを取得する
+        /// </summary>
+        /// <param name="aDto"></param>
+        /// <returns></returns>
+        public List<TVWL310TDTO> Select(string cdKaisya, string cdTenpo, decimal rttCd)
+        {
+            TVWL310TDTO dto = new TVWL310TDTO()
+            {
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
+                CdRtt = rttCd
+            };
+            return this.Select(dto);
+        }
+
+        /// <summary>
+        /// 来店者_店内情報を取得する
+        /// </summary>
+        /// <param name="aDto"></param>
+        /// <returns>TVWL310TDTO</returns>
+        private List<TVWL310TDTO> Select(TVWL310TDTO aDto)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA    ");
+                sb.AppendLine("      , CD_TENPO     ");
+                sb.AppendLine("      , CD_RTT       ");
+                sb.AppendLine("      , NO_RCHIP     ");
+                sb.AppendLine("      , CD_CSTMR     ");
+                sb.AppendLine("      , KB_RCHIP     ");
+                sb.AppendLine("      , CD_TAREA     ");
+                sb.AppendLine("      , CD_TABLENO   ");
+                sb.AppendLine("      , KB_TSIJI     ");
+                sb.AppendLine("      , FL_TSIJI     ");
+                sb.AppendLine("      , CD_TSIJISC   ");
+                sb.AppendLine("      , DT_NTEICYA   ");
+                sb.AppendLine("      , KB_DELETE    ");
+                sb.AppendLine("      , DD_TAITEN    ");
+                sb.AppendLine("      , DT_SAKUSEI   ");
+                sb.AppendLine("      , DT_KOSIN     ");
+                sb.AppendLine("      , CD_SKSISYA   ");
+                sb.AppendLine("      , CD_KSNSYA    ");
+                sb.AppendLine("      , CD_SKSIKINO  ");
+                sb.AppendLine("      , CD_KSNKINO   ");
+                sb.AppendLine("   FROM TVWL310T     ");
+                sb.AppendLine("   WHERE CD_KAISYA   = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_TENPO    = :CD_TENPO   ");
+
+                if (aDto.CdRtt != 0)
+                {
+                    sb.AppendLine("     AND CD_RTT = :CD_RTT");
+                }
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", aDto.CdKaisya);
+                cmd.Add(":CD_TENPO", aDto.CdTenpo);
+
+                if (aDto.CdRtt != 0)
+                {
+                    cmd.Add(":CD_RTT", aDto.CdRtt);
+                }
+
+                Fill(dt, cmd);
+
+                List<TVWL310TDTO> rDto = new List<TVWL310TDTO>();
+                CommonUtil.SetDTOValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
+        }
         #endregion
 
         #region INSERT

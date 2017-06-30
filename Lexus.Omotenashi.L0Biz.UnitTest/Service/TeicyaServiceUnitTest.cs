@@ -327,6 +327,107 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
         #endregion
 
+        #region 呈茶実績削除API
+        /// <summary>
+        /// 呈茶不要区分が「呈茶必要」な場合
+        /// </summary>
+        [TestMethod]
+        public void testSetJisseki1()
+        {
+            // 顧客1
+            var c1 = new CustomerTeicyaInfo()
+            {
+                CstmrCd = 4099,
+                DrinkId = "01",
+                DrinkId2 = "02",
+                HuyoKbn = "0"   // 呈茶必要
+            };
+
+            var cstmrs = new List<CustomerTeicyaInfo>();
+            cstmrs.Add(c1);
+
+            // 顧客2
+            var c2 = new CustomerTeicyaInfo()
+            {
+                CstmrCd = 4100,
+                DrinkId = "11",
+                DrinkId2 = "12",
+                HuyoKbn = "0"   // 呈茶必要
+            };
+            cstmrs.Add(c2);
+
+            var sr = new ServingResultInfo()
+            {
+                RttCd = 3614,
+                RchipNo = 1,
+                CustomerTeicyaInfoArray = cstmrs.ToArray()
+            };
+
+            var ret = -1;
+            try
+            {
+
+                l0Context.Start();
+                ret = l0Context.TeicyaService.SetJisseki(cp, sr);
+                l0Context.Success();
+            }
+            catch (Exception e)
+            {
+                l0Context.Abort();
+                throw;
+            }
+
+            Assert.AreEqual(0, ret);
+        }
+        /// <summary>
+        /// 呈茶実績削除
+        /// </summary>
+        [TestMethod]
+        public void testDelJisseki1_01()
+        {
+
+            var ret = -1;
+            var RttCd = 3614;
+            try
+            {
+
+                l0Context.Start();
+                ret = l0Context.TeicyaService.DeleteJisseki(cp, RttCd);
+                l0Context.Success();
+            }
+            catch (Exception e)
+            {
+                l0Context.Abort();
+                throw;
+            }
+
+            Assert.AreEqual(0, ret);
+        }
+
+        /// <summary>
+        /// 呈茶実績削除
+        /// </summary>
+        [TestMethod]
+        public void testGetTeicyaActual1_01()
+        {
+
+            //var ret = -1;
+            var RttCd = 3614;
+            try
+            {
+
+                var ret = l0Context.TeicyaService.GetTeicyaActual(cp.cdKaisya,cp.cdTenpo, RttCd,1,10);
+            }
+            catch (Exception e)
+            {
+                l0Context.Abort();
+                throw;
+            }
+
+            //Assert.AreEqual(0, ret);
+        }
+        #endregion        #endregion
+
         #region 呈茶情報取得
         [TestMethod]
         public void GetJisseki()

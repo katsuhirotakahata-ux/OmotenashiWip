@@ -160,6 +160,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     #region 店内情報(TVWL310T)
     public interface ITVWL310TRepository
     {
+        /// <summary>
+        /// 来店通知単位のデータを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        List<TVWL310TDTO> Select(string cdKaisya, string cdTenpo, decimal rttCd);
     }
     #endregion
 
