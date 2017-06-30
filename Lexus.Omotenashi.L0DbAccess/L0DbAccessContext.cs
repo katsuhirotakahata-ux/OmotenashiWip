@@ -11,7 +11,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public partial class L0DbAccessContext : BaseDbAccessContext
+    public class L0DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
         private IAtscLoginRepository _AtscLogin;
@@ -65,6 +65,23 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IFacilityReservationRepository _FacilityReservation;
         private IKeyTagLabelRepository _KeyTagLabel;
         private IVehicleConditionRepository _VehicleCondition;
+
+        private IVehicleWashMasterRepository _VehicleWashMaster;
+
+        #region テーブル
+        private ITVWL301TRepository _TVWL301T;
+        private ITVWL303TRepository _TVWL303T;
+        private ITVWL306TRepository _TVWL306T;
+        private ITVWL307TRepository _TVWL307T;
+        private ITVWL310TRepository _TVWL310T;
+        private ITVWL313TRepository _TVWL313T;
+        private ITVWL315TRepository _TVWL315T;
+        private ITVWL317TRepository _TVWL317T;
+        private ITVWL318TRepository _TVWL318T;
+        private ITVWL314MRepository _TVWL314M;
+        private ITVWL320MRepository _TVWL320M;
+        private ITVWL321MRepository _TVWL321M;
+        #endregion
         #endregion
 
         #region コンストラクタ
@@ -285,6 +302,89 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _VehicleCondition ?? (_VehicleCondition = DbProxy<IVehicleConditionRepository>.Create(new VehicleConditionRepository(this))); }
         }
+
+
+        /* 来店者/同伴者ステータス  */
+        public IVehicleWashMasterRepository VehicleWashMaster
+        {
+            get { return _VehicleWashMaster ?? (_VehicleWashMaster = DbProxy<IVehicleConditionRepository>.Create(new VehicleWashMasterRepository(this))); }
+        }
+
+        #region テーブルアクセス
+        /* 来店者/同伴者ステータス  */
+        public ITVWL301TRepository TVWL301T
+        {
+            get { return _TVWL301T ?? (_TVWL301T = DbProxy<IVehicleConditionRepository>.Create(new TVWL301TRepository(this))); }
+        }
+
+        /* 呈茶実績履歴  */
+        public ITVWL303TRepository TVWL303T
+        {
+            get { return _TVWL303T ?? (_TVWL303T = DbProxy<IVehicleConditionRepository>.Create(new TVWL303TRepository(this))); }
+        }
+
+        /* 車両ステータス     */
+        public ITVWL306TRepository TVWL306T
+        {
+            get { return _TVWL306T ?? (_TVWL306T = DbProxy<IVehicleConditionRepository>.Create(new TVWL306TRepository(this))); }
+        }
+
+        /* 作業報告実績  */
+        public ITVWL307TRepository TVWL307T
+        {
+            get { return _TVWL307T ?? (_TVWL307T = DbProxy<IVehicleConditionRepository>.Create(new TVWL307TRepository(this))); }
+        }
+
+        /* 店内情報  */
+        public ITVWL310TRepository TVWL310T
+        {
+            get { return _TVWL310T ?? (_TVWL310T = DbProxy<IVehicleConditionRepository>.Create(new TVWL310TRepository(this))); }
+        }
+
+        /* 作業実績           */
+        public ITVWL313TRepository TVWL313T
+        {
+            get { return _TVWL313T ?? (_TVWL313T = DbProxy<IVehicleConditionRepository>.Create(new TVWL313TRepository(this))); }
+        }
+
+        /* 洗車リスト         */
+        public ITVWL315TRepository TVWL315T
+        {
+            get { return _TVWL315T ?? (_TVWL315T = DbProxy<IVehicleConditionRepository>.Create(new TVWL315TRepository(this))); }
+        }
+
+        /* スタッフスケジュール  */
+        public ITVWL317TRepository TVWL317T
+        {
+            get { return _TVWL317T ?? (_TVWL317T = DbProxy<IVehicleConditionRepository>.Create(new TVWL317TRepository(this))); }
+        }
+
+        /* SC応対リスト  */
+        public ITVWL318TRepository TVWL318T
+        {
+            get { return _TVWL318T ?? (_TVWL318T = DbProxy<IVehicleConditionRepository>.Create(new TVWL318TRepository(this))); }
+        }
+
+        #region マスタ
+        /* 洗車時間枠マスタ(TVWL314M)  */
+        public ITVWL314MRepository TVWL314M
+        {
+            get { return _TVWL314M ?? (_TVWL314M = DbProxy<IVehicleConditionRepository>.Create(new TVWL314MRepository(this))); }
+        }
+
+        /* 洗車作業人数マスタ(TVWL320M)  */
+        public ITVWL320MRepository TVWL320M
+        {
+            get { return _TVWL320M ?? (_TVWL320M = DbProxy<IVehicleConditionRepository>.Create(new TVWL320MRepository(this))); }
+        }
+
+        /* 洗車作業時間マスタ(TVWL321M)  */
+        public ITVWL321MRepository TVWL321M
+        {
+            get { return _TVWL321M ?? (_TVWL321M = DbProxy<IVehicleConditionRepository>.Create(new TVWL321MRepository(this))); }
+        }
+        #endregion
+        #endregion
         #endregion
     }
 }

@@ -10,7 +10,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public partial class L0ServiceContext : BaseServiceContext
+    public class L0ServiceContext : BaseServiceContext
     {
         #region 変数定義
         private ILoginService _loginService;
@@ -61,6 +61,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IKeyTagLabelService _KeyTagLabelService;
         private IVehicleConditionService _VehicleConditionService;
         private IVehicleWashMasterService _VehicleWashMaster;
+
+        private ISC9L00252Service _SC9L00252Service = null;
 
         #endregion
 
@@ -440,6 +442,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IVehicleWashMasterService VehicleWashMaster
         {
             get { return _VehicleWashMaster ?? (_VehicleWashMaster = BizProxy<IKeyTagLabelService>.Create(new VehicleWashMasterService((L0ServiceContext)this))); }
+        }
+
+        public ISC9L00252Service SC9L00252Service
+        {
+            get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<IKeyTagLabelService>.Create(new SC9L00252Service((L0ServiceContext)this))); }
         }
         #endregion
     }
