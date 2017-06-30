@@ -308,10 +308,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 this.Context.Start();
 
-                var ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId,
-                                                                                        returnDate,
-                                                                                        returnTime,
-                                                                                        null, null);
+                // 戻時間を更新する
+                var ret = l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", returnDate, returnTime);
+
                 if (ret == ReturnCode.SUCCESS.ToString()) 
                 {
                     WashWaitInfo washInfo = new WashWaitInfo();

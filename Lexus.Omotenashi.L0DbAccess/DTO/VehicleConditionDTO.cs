@@ -67,6 +67,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string tmHikiYotei { get; set; }
 
         /// <summary>
+        /// 戻予定年月日
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string ddUModori { get; set; }
+
+        /// <summary>
+        /// 戻予定時間
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUModori { get; set; }
+
+        /// <summary>
         /// 洗車計画日
         /// </summary>
         [Column("DD_WASHPLAN")]
