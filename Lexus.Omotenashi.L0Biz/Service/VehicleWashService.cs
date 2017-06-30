@@ -1211,11 +1211,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
-            user = !String.IsNullOrEmpty(user) ? "%" + user + "%" : user;
-            addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
-
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, user, addNumber);
+            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
@@ -1234,7 +1231,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             int rowCnt = 1;
             int waitCnt = 1;
-            return sortlist.Select(row => new WashVehicleInfo()
+            var retList = sortlist.Select(row => new WashVehicleInfo()
             {
                 riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
                 gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
@@ -1279,8 +1276,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 wipeStartTime = row.wipeStartTime,
                 wipeEndTime = row.wipeEndTime
             }).ToList();
-            //return list.ToList();
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            if (!string.IsNullOrEmpty(user))
+            {
+                // 引数の名前が設定されている場合、その名前を含むレコードのみを返却
+                //文字列に漢字を含むか判定
+                bool isKanji = false;
+                isKanji = IsKanji(user);
+                user = !isKanji ? ConvertKana(user) : user;
+                if (isKanji)
+                {
+                    //漢字の場合、使用者名漢字から検索
+                    return retList.Where(s => s.user.Contains(user)).ToList();
+                }
+                else
+                {
+                    //かな・カナ・ｶﾅの場合、使用者名性・名から検索
+                    return retList.Where(s => s.userMei.Contains(user)||s.userSei.Contains(user)).ToList();
+                }
+
+            }
+            else if (!string.IsNullOrEmpty(addNumber))
+            {
+                // 引数の車番が設定されている場合、その車番を含むレコードのみを返却
+                return retList.Where(s => s.addNumber.Contains(addNumber)).ToList();
+            }
+            else
+            {
+                // 引数の名前と車番が設定されていない場合、全てのレコードを返却
+                return retList;
+            }
         }
         #endregion
 
@@ -2310,7 +2337,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // targetErr
             if (cnvRtt >= 0)
             {
-                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                Log.Trace(string.Format("Wash Plan Decode Rtt : rtt:{0}", cnvRtt));
                 ret.result = (int)cnvWashPlanErr.rtt;
                 return ret;
             }
@@ -2335,6 +2362,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             ret.result = (int)cnvWashPlanErr.OK;
             return ret;
+        }
+
+        /// <summary>
+        /// 検索条件漢字判別
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private bool IsKanji(string keyword)
+        {
+            bool isKanji = false;
+            //漢字が含まれていないか調べる
+            if (System.Text.RegularExpressions.Regex.IsMatch(keyword,
+                @"[\p{IsCJKUnifiedIdeographs}" +
+                @"\p{IsCJKCompatibilityIdeographs}" +
+                @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
+                @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]"))
+            {
+                isKanji = true;
+            }
+
+            return isKanji;
+        }
+
+        /// <summary>
+        /// 検索条件かな・カナ→ｶﾅ変換
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private string ConvertKana(string keyword)
+        {
+            return Microsoft.VisualBasic.Strings.StrConv(keyword, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
         }
         #endregion
 

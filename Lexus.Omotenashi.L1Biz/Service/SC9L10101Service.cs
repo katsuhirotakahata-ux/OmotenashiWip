@@ -102,11 +102,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.CdKaisya = kaisyaCd;
             model.CdTenpo = tenpoCd;
             model.DtYoyaku = yoyskuDt;
+            string searchTextKn = string.Empty;
             if (!string.IsNullOrEmpty(searchText))
             {
-                searchText = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+                searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
-            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, displayMode, searchFlag, searchText);
+            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, displayMode, searchFlag, searchText, searchTextKn);
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
             model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
             model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
@@ -474,12 +475,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             StringBuilder csv = new StringBuilder();
             csv.AppendLine(string.Join(",", CsvItemList.Select(item => item.Name)));
 
+            // データの設定
+            string searchTextKn = string.Empty;
             if (!string.IsNullOrEmpty(searchText))
             {
-                searchText = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+                searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
-            // データの設定
-            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, displayMode, searchFlag, searchText);
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, displayMode, searchFlag, searchText, searchTextKn);
             foreach (var dto in list)
             {
                 csv.AppendLine(string.Join(",", CsvItemList.Select(item => GetCsvValue(item, dto, yoyskuDt))));

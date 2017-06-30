@@ -212,13 +212,15 @@ var L30332Const;
             // 通知ID設定
             gPushQueue.SetPushAbleId(L30332Model.pushIds);
 
+            //SessionStorage用定数をCommonConstに取得
+            L3Common.getSessionConst();
 
             $.when(
                 // お客様情報取得
                 L30332Biz.GetAllCstmrInfo(L30332.InitCompCallback)
             ).done(
                 //検索遷移処理
-                L30332Biz.CheckQueryCoidition
+                L30332Biz.CheckSessionCondition
             );
 
             // SC情報取得
@@ -1021,9 +1023,11 @@ var L30332Const;
             var syainCd = scChip.attr('data-sc-code');
             // SCステータス
             var actionKb = scChip.find('[id^=ScStatusList] option:selected').val();
+            // 時間入力対象SCステータス
+            var timekb = scChip.attr('data-time-kb').split(",");
             var modori = "";    // 戻り区分
             var time = "";      // 戻り時間
-            if (actionKb === '02') {
+            if ($.inArray(actionKb, timekb) >= 0) {
                 modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori')
                             ? scChip.find('[id^=ScOutTime] option:selected').attr('modori')
                             : "0";
@@ -1344,6 +1348,9 @@ var L30332Const;
 
             // 検索キャンセル
             if (searchClear != false) {
+                //SessionStorage情報クリア
+                L3Common.clearSessionStorage();
+
                 L30336.setSearchClear();
             }
         },
@@ -1403,15 +1410,12 @@ var L30332Const;
                 // データが0件の時
                 //対象データのある画面へ遷移
 
-                //クエリ文字列名オブジェクトをキャッシュ
-                var qStr = L30336Const.QUERY_STRINGS;
-                window.location.href = data.url
-                /* ! デバッグ用 ! */
-                //window.location.href = data.url.substr(3, data.url.length - 3)
-                                        + "&" + qStr.searchType + "=" + aMode
-                                        + "&" + qStr.searchValue + "=" + aKeyWord
-                                        + "&" + qStr.rttId + "=" + data.rttid
-                                        + "&" + qStr.chipNo + "=" + data.chipNo;
+                //検索顧客情報をSessionStorageに格納
+                L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT, data.rttid);     //来店通知ID
+                L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO, data.chipNo); //チップNO
+
+                //画面遷移
+                window.location.href = data.url;
             }
         },
 
@@ -1817,77 +1821,83 @@ var L30332Const;
         },
 
         /**
-         * クエリ文字列を確認
+         * SessionStorageを確認
          */
-        CheckQueryCoidition: function () {
-            //クエリ文字列をキャッシュ
-            var queryObj = L30332Biz.GetQueryStrings();
+        CheckSessionCondition: function () {
+            //SessionStorage内をキャッシュ
+            var sessionObj = L30332Biz.GetSessionObject();
+
+            //検索条件があるか判別
+            if (sessionObj.searchType == null || sessionObj.searchType == undefined) return;
+
+            //検索条件を入力
+            $("#L30336_SearchText").val(sessionObj.searchValue);
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sessionObj.searchType));
 
             //アクセスが検索遷移であるか判別(来店通知ID有無)
-            if (!queryObj.rttId) return;
+            if (sessionObj.rttId) {
+                //該当データ存在チェック
+                var targetElm = L30332.GetChipElementChip(sessionObj.rttId, sessionObj.chipNo);
 
-            //該当データ存在チェック
-            var targetElm = L30332.GetChipElementChip(queryObj.rttId, queryObj.chipNo);
+                //該当データがない場合、検索遷移失敗処理
+                if (!targetElm.length) {
+                    L30332Biz.FailSearchTrans();
+                    return;
+                }
 
-            //該当データがない場合、検索遷移失敗処理
-            if (!targetElm.length) {
-                L30332Biz.FailSearchTrans();
-                return;
+                //検索状態へ移行
+                L30332Biz.SetSessionSearch(sessionObj);
+
+                //対象のチップをハイライト
+                L30332.searchSelect(sessionObj.searchType,
+                                    sessionObj.searchValue,
+                                    L30332Biz.ReplaceSessionObject(sessionObj));
+
+                //検索に利用した来店通知IDとチップNoを削除
+                L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT);
+                L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO);
+
             }
-
-            //検索状態へ移行
-            L30332Biz.SetQuerySearch(queryObj);
-            //対象のチップをハイライト
-            L30332.searchSelect(queryObj.searchType,
-                                queryObj.searchValue,
-                                L30332Biz.ReplaceQueryObject(queryObj));
         },
 
         /**
-         * クエリ文字列取得
-         * @return {object} クエリ文字列オブジェクト key: value
+         * SessionStorage取得
          */
-        GetQueryStrings: function () {
-            var retObj = {};
-
-            //クエリ文字列取得
-            var url = window.location.search;
-            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
-            var querys = url.slice(1).split("&");
-            //クエリ数
-            var qLength = querys.length;
-
-            for (var i = 0; i < qLength; i++) {
-                //index 0: key, 1: valueの配列
-                var setAry = querys[i].split("=");
-                retObj[setAry[0]] = setAry[1];
-            }
-            return retObj;
-        },
-
-        /**
-         * クエリ文字列オブジェクトのプロパティを処理用に変更 
-         *
-         */
-        ReplaceQueryObject: function (qObj) {
+        GetSessionObject: function () {
             return {
-                rttid: qObj.rttId,
-                chipNo: qObj.chipNo,
-                floorCd: qObj.floorCd,
-                url: location.pathname + "?Tab=" + qObj.Tab
+                searchType: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE),
+                searchValue: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE),
+                rttId: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT),
+                chipNo: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO)
+            }
+        },
+
+        /**
+         * SessionStorageオブジェクトのプロパティを処理用に変更 
+         *　@param {object} sObj - SessionStorageから受け取った情報
+         */
+        ReplaceSessionObject: function (sObj) {
+            return {
+                rttid: sObj.rttId,
+                chipNo: sObj.chipNo,
+                floorCd: sObj.floorCd,
+                url: location.pathname + location.search
             };
         },
 
         /**
-         * クエリ文字列検索実行時
+         * SessionStorage検索実行時
+         *　@param {object} sObj - SessionStorageから受け取った情報
          */
-        SetQuerySearch: function (qObj) {
+        SetSessionSearch: function (sObj) {
 
             //検索対象ボタンを活性させる
-            L30336._changeSearchBtn(parseInt(qObj.searchType));
+            L30336._changeSearchBtn(parseInt(sObj.searchType));
 
             //検索状態画面に変更
-            L30336.setSearch(qObj.searchValue);
+            L30336.setSearch(sObj.searchValue);
 
         },
 

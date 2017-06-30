@@ -498,6 +498,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00402PopUp.js">
       <Link>Scripts\SC9L00402PopUp.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SessionStorage.js">
+      <Link>Scripts\SessionStorage.js</Link>
+    </Content>
     <Content Include="Content\Common.css" />
     <Content Include="Content\L1Common.css" />
     <Content Include="Content\SC9L10103.css" />
@@ -615,6 +618,7 @@
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\chipList_active.jpg" />
     <Content Include="Image\Common\button_black1.png" />
+    <Content Include="Image\Common\close1.png" />
     <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\Common\human1.png" />
     <Content Include="Image\Common\Search1.png" />

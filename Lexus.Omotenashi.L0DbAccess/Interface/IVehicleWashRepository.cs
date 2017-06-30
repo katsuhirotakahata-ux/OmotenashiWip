@@ -310,7 +310,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="user"></param>
         /// <param name="addNumber"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string user = null, string addNumber = null);
+        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate);
 
         /// <summary>
         /// 洗車NO取得
