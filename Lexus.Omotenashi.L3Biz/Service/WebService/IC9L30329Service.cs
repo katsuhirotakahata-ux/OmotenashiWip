@@ -147,18 +147,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             IC9L30329CustomerInfoData customer = new IC9L30329CustomerInfoData();
             DbUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
 
-            // 予約情報を取得
-            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReservationList"));
-            //customer.Reservation = L0Service.Reservation.GetReservationListForInsideManagement(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
-
-            //// 呈茶実績の取得
-            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
-            //List<IC9L30329DrinkInfoDataDTO> drinkInfoDTO = DbContext.IC9L30329.GetDrinkInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
-
-            //// 変換
-            //customer.DrinkInfoDataList = new List<IC9L30329DrinkInfoData>();
-            //DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(customer.DrinkInfoDataList, drinkInfoDTO);
-
+            // 呈茶リスト取得
             List<IC9L30329_CustomerDTO> teicyaCus = DbContext.IC9L30329.GetTeicyaCustomer(kaisyaCd, tenpoCd, cdNotifyVisit);
             DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkCustomerInfo, IC9L30329_CustomerDTO>(customer.DrinkCustomerInfo, teicyaCus);
 
@@ -172,7 +161,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 }
                 else
                 {
-                    customer.DrinkCustomerInfo[i].KnOkyakuse = "Oturesama" + i;
+                    customer.DrinkCustomerInfo[i].KnOkyakuse = "ｵﾂﾚｻﾏ" + i;
                     customer.DrinkCustomerInfo[i].KnOkyakume = "";
                     customer.DrinkCustomerInfo[i].KjOkyakum = "お連れ様" + i;
                 }
@@ -251,7 +240,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Daisya = "",
                     Mokuteki = (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING)
                              ? ""
-                             : cnvNullToString(customerInfo.MokutekiMei),
+                             : Util.CnvNullToString(customerInfo.MokutekiMei),
                     FgMokutekiColor = (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
                                        customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
                                     ? "1"
@@ -262,29 +251,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // DrinkInfo値の設定
                 createRespDetail.CustomerInfo.DrinkInfo = new IC9L30329ResponseXmlData.DrinkInfo();
                 if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value.ToString("yyyy/MM/dd HH:mm:ss"); }
+                var latestTJisseki = customerInfo.TJisseki; // 呈茶日時(最新)
                 createRespDetail.CustomerInfo.DrinkInfo.Memo = customerInfo.RTMemo;
-
-                // CarInfo値の設定
-                createRespDetail.CustomerInfo.CarInfo = new IC9L30329ResponseXmlData.CarInfo()
-                {
-                    CarId = customerInfo.cdVcl.ToString() != null ? customerInfo.cdVcl.ToString() : "",
-                    CarName = customerInfo.mjSyasyu != null ? Util.GetShortenVehicleModelName(customerInfo.mjSyasyu) : "",
-                    CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
-                    CarNumber = customerInfo.noNoseiri ?? "",
-                    WarehousingTime = cnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku),
-                    WorkSituation =  ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttsmaint, customerInfo.cdSttswash, customerInfo.cdSttswipe),
-                    WorkCompletionTime = cnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
-                    ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
-
-                    DeliveryTime = customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait ? cnvNullToString(customerInfo.ddUHkyotei + customerInfo.tmUHkyotei)
-                                 : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? cnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
-                                 : " "
-                                 ,
-                };
-
-
-                // 引渡時間を設定する
-                //SetHikiwatashi(createRespDetail.CustomerInfo, customerInfo);
 
                 // DrinkCustomer値の設定
                 createRespDetail.CustomerInfo.DrinkInfo.DrinkCustomer = new List<IC9L30329ResponseXmlData.DrinkCustomer>();
@@ -294,21 +262,55 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     var drinkCustomer = new IC9L30329ResponseXmlData.DrinkCustomer();
                     drinkCustomer.Kanamei = drinkCustomerInfo.KnOkyakuse + (string.IsNullOrEmpty(drinkCustomerInfo.KnOkyakume) ? "" : " " + drinkCustomerInfo.KnOkyakume);
                     drinkCustomer.Kanjimei = drinkCustomerInfo.KjOkyakum;
-                    drinkCustomer.ImageUrl = drinkCustomerInfo.MjSskaoimg;
+                    drinkCustomer.ImageUrl = drinkCustomerInfo.MjSskaoimg != null ? System.IO.Path.Combine(strFacePath, drinkCustomerInfo.MjSskaoimg.Replace(@"\", "/")) : "";
 
                     var results = new List<IC9L30329ResponseXmlData.Results>();
                     foreach (var drinkInfo in drinkCustomerInfo.DrinkInfoDataList)
                     {
                         var result = new IC9L30329ResponseXmlData.Results();
                         result.TeichaDate = drinkInfo.TeicyaDate != null ? drinkInfo.TeicyaDate.ToString("yyyy/MM/dd HH:mm:ss") : "";
-                        result.DrinkName = drinkInfo.DrinkName;
-                        result.DrinkName2 = drinkInfo.DrinkName2;
+                        result.DrinkName = Util.CnvNullToString(drinkInfo.DrinkName);
+                        result.DrinkName2 = Util.CnvNullToString(drinkInfo.DrinkName2);
                         results.Add(result);
+                        // 呈茶時刻の最新と比較
+                        if (latestTJisseki == null ||
+                            latestTJisseki < drinkInfo.TeicyaDate)
+                        {
+                            latestTJisseki = drinkInfo.TeicyaDate;
+                        }
                     }
                     drinkCustomer.Results = results;
+                    // 呈茶0件の場合でもタグのみ生成する
+                    if (drinkCustomer.Results.Count == 0)
+                    {
+                        drinkCustomer.Results.Add(new IC9L30329ResponseXmlData.Results {
+                            TeichaDate = "",
+                            DrinkName = "",
+                            DrinkName2 = ""
+                        });
+                    }
 
                     createRespDetail.CustomerInfo.DrinkInfo.DrinkCustomer.Add(drinkCustomer);
                 }
+                createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = latestTJisseki != null ? ((DateTime)latestTJisseki).ToString("yyyy/MM/dd HH:mm:ss") : "";
+
+                // CarInfo値の設定
+                createRespDetail.CustomerInfo.CarInfo = new IC9L30329ResponseXmlData.CarInfo()
+                {
+                    CarId = customerInfo.cdVcl.ToString() != null ? customerInfo.cdVcl.ToString() : "",
+                    CarName = customerInfo.mjSyasyu != null ? Util.GetShortenVehicleModelName(customerInfo.mjSyasyu) : "",
+                    CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
+                    CarNumber = customerInfo.noNoseiri ?? "",
+                    WarehousingTime = Util.CnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku),
+                    WorkSituation = ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttsmaint, customerInfo.cdSttswash, customerInfo.cdSttswipe),
+                    WorkCompletionTime = Util.CnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
+                    ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
+
+                    DeliveryTime = customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait ? Util.CnvNullToString(customerInfo.ddUHkyotei + customerInfo.tmUHkyotei)
+                                 : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
+                                 : " "
+                                 ,
+                };
 
                 // BussinessInfo値の設定
                 createRespDetail.CustomerInfo.BusinessInfo = new IC9L30329ResponseXmlData.BusinessInfo()
@@ -323,49 +325,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             //生成したResponseオブジェクトを返却
             return createResponse;
-        }
-
-        /// <summary>
-        /// 引渡時間を設定する
-        /// </summary>
-        /// <param name="CstmrInfo"></param>
-        /// <param name="reservationList"></param>
-        /// <returns></returns>
-        private IC9L30329ResponseXmlData.CustomerInfo SetHikiwatashi(IC9L30329ResponseXmlData.CustomerInfo CstmrInfo,
-                                                                     IC9L30329CustomerInfoData cstmerInfoData)
-        {
-            // 待ち外出区分が「待ち」の場合
-            if (cstmerInfoData.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
-            {
-                CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.ddUHkyotei + cstmerInfoData.tmUHkyotei);
-            }
-            // 待ち外出区分が「外出」の場合
-            else if (cstmerInfoData.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-            {
-                CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.ddUmodori + cstmerInfoData.tmUmodori);
-            }
-            else
-            {
-                CstmrInfo.CarInfo.DeliveryTime = " ";
-            }
-
-            return CstmrInfo;
-        }
-
-        /// <summary>
-        /// 対象データがnull または string.Emptyの時は半角スペースを入れる
-        /// </summary>
-        /// <param name="cdNyusyukko"></param>
-        /// <param name="Nyusyukko"></param>
-        /// <returns></returns>
-        private string cnvNullToString(string val)
-        {
-            string ret = " ";
-            if (string.IsNullOrEmpty(val) == false)
-            {
-                ret = val;
-            }
-            return ret;
         }
 
         /// <summary>

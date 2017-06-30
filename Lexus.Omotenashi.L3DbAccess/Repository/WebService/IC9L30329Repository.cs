@@ -322,41 +322,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         }
 
         /// <summary>
-        /// 入出庫区分のリストを取得する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        public List<IC9L30329NyusyukkoDataDTO> GetNyusyukkoNameInfo(string kaisyaCd, string tenpoCd)
-        {
-            DataTable dt = new DataTable();
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-
-                sql.AppendLine("-- 入出庫区分のリスト取得(IC9L30329-4)");
-                sql.AppendLine(" SELECT CD_NYUSYUKKO ");
-                sql.AppendLine("      , MJ_NYUSYUKKO ");
-                sql.AppendLine("   FROM TVWL105M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
-                command.CommandText = sql.ToString();
-
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
-
-                this.Fill(dt, command);
-            }
-
-            List<IC9L30329NyusyukkoDataDTO> List = new List<IC9L30329NyusyukkoDataDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(List, dt);
-
-            return List;
-        }
-
-        /// <summary>
         /// 来店通知IDより来店者リストを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
