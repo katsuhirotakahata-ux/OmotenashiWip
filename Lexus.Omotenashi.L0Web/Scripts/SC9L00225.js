@@ -151,6 +151,7 @@ $(function () {
             var KnOkyakume = $("#KnOkyakume").val();
             var KjOkyakum = $("#KjOkyakum").val();
             var NoTel = $("#NoTel").val();
+            var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
 
             SC9L00225.tryAjax({
@@ -166,6 +167,7 @@ $(function () {
                     KnOkyakume: KnOkyakume,
                     KjOkyakum: KjOkyakum,
                     NoTel: NoTel,
+                    NoSaysyu: NoSaysyu,
                     CdTantoSc: CdTantoSc,
                     AllStoreFlg: '0'
                 },
@@ -200,6 +202,7 @@ $(function () {
         var KnOkyakume = $("#KnOkyakume").val();
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
+        var NoSaysyu = $("#NoSaysyu").val();
         var CdTantoSc = $("#CdTantoSc").val();
 
         SC9L00225.tryAjax({
@@ -215,6 +218,7 @@ $(function () {
             KnOkyakume: KnOkyakume,
             KjOkyakum: KjOkyakum,
             NoTel: NoTel,
+            NoSaysyu: NoSaysyu,
             CdTantoSc: CdTantoSc,
             AllStoreFlg: '1'
           },
