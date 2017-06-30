@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L2DbAccess
@@ -41,71 +42,71 @@ namespace Lexus.Omotenashi.L2DbAccess
         #region リポジトリ
         public ISC9L20124Repository SC9L20124Repository
         {
-            get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(this)); }
+            get { return _SC9L20124Repository ?? (_SC9L20124Repository = DbProxy<ISC9L20124Repository>.Create(new SC9L20124Repository(this))); }
         }
         public IIC9L20101Repository IC9L20101Repository
         {
-            get { return _IC9L20101Repository ?? (_IC9L20101Repository = new IC9L20101Repository(this)); }
+            get { return _IC9L20101Repository ?? (_IC9L20101Repository = DbProxy<IIC9L20101Repository>.Create(new IC9L20101Repository(this))); }
         }
         public ISC9L20125Repository SC9L20125Repository
         {
-            get { return _SC9L20125Repository ?? (_SC9L20125Repository = new SC9L20125Repository(this)); }
+            get { return _SC9L20125Repository ?? (_SC9L20125Repository = DbProxy<ISC9L20125Repository>.Create(new SC9L20125Repository(this))); }
         }
         public ISC9L20115Repository SC9L20115Repository
         {
-            get { return _SC9L20115Repository ?? (_SC9L20115Repository = new SC9L20115Repository(this)); }
+            get { return _SC9L20115Repository ?? (_SC9L20115Repository = DbProxy<ISC9L20115Repository>.Create(new SC9L20115Repository(this))); }
         }
         public ISC9L20116Repository SC9L20116Repository
         {
-            get { return _SC9L20116Repository ?? (_SC9L20116Repository = new SC9L20116Repository(this)); }
+            get { return _SC9L20116Repository ?? (_SC9L20116Repository = DbProxy<ISC9L20116Repository>.Create(new SC9L20116Repository(this))); }
         }
         public ISC9L20117Repository SC9L20117Repository
         {
-            get { return _SC9L20117Repository ?? (_SC9L20117Repository = new SC9L20117Repository(this)); }
+            get { return _SC9L20117Repository ?? (_SC9L20117Repository = DbProxy<ISC9L20117Repository>.Create(new SC9L20117Repository(this))); }
         }
         public ISC9L20121Repository SC9L20121Repository
         {
-            get { return _SC9L20121Repository ?? (_SC9L20121Repository = new SC9L20121Repository(this)); }
+            get { return _SC9L20121Repository ?? (_SC9L20121Repository = DbProxy<ISC9L20121Repository>.Create(new SC9L20121Repository(this))); }
         }
         public IIC9L20130Repository IC9L20130Repository
         {
-            get { return _IC9L20130Repository ?? (_IC9L20130Repository = new IC9L20130Repository(this)); }
+            get { return _IC9L20130Repository ?? (_IC9L20130Repository = DbProxy<IIC9L20130Repository>.Create(new IC9L20130Repository(this))); }
         }
         public IIC9L20132Repository IC9L20132Repository
         {
-            get { return _IC9L20132Repository ?? (_IC9L20132Repository = new IC9L20132Repository(this)); }
+            get { return _IC9L20132Repository ?? (_IC9L20132Repository = DbProxy<IIC9L20132Repository>.Create(new IC9L20132Repository(this))); }
         }
         public IIC9L20134Repository IC9L20134Repository
         {
-            get { return _IC9L20134Repository ?? (_IC9L20134Repository = new IC9L20134Repository(this)); }
+            get { return _IC9L20134Repository ?? (_IC9L20134Repository = DbProxy<IIC9L20134Repository>.Create(new IC9L20134Repository(this))); }
         }
         public IIC9L20136Repository IC9L20136Repository
         {
-            get { return _IC9L20136Repository ?? (_IC9L20136Repository = new IC9L20136Repository(this)); }
+            get { return _IC9L20136Repository ?? (_IC9L20136Repository = DbProxy<IIC9L20136Repository>.Create(new IC9L20136Repository(this))); }
         }
         public IIC9L20137Repository IC9L20137Repository
         {
-            get { return _IC9L20137Repository ?? (_IC9L20137Repository = new IC9L20137Repository(this)); }
+            get { return _IC9L20137Repository ?? (_IC9L20137Repository = DbProxy<IIC9L20137Repository>.Create(new IC9L20137Repository(this))); }
         }
         public IIC9L20141Repository IC9L20141Repository
         {
-            get { return _IC9L20141Repository ?? (_IC9L20141Repository = new IC9L20141Repository(this)); }
+            get { return _IC9L20141Repository ?? (_IC9L20141Repository = DbProxy<IIC9L20141Repository>.Create(new IC9L20141Repository(this))); }
         }
         public IIC9L20144Repository IC9L20144Repository
         {
-            get { return _IC9L20144Repository ?? (_IC9L20144Repository = new IC9L20144Repository(this)); }
+            get { return _IC9L20144Repository ?? (_IC9L20144Repository = DbProxy<IIC9L20144Repository>.Create(new IC9L20144Repository(this))); }
         }
         public IIC9L20153Repository IC9L20153Repository
         {
-            get { return _IC9L20153Repository ?? (_IC9L20153Repository = new IC9L20153Repository(this)); }
+            get { return _IC9L20153Repository ?? (_IC9L20153Repository = DbProxy<IIC9L20153Repository>.Create(new IC9L20153Repository(this))); }
         }
         public ISC9L20145Repository SC9L20145Repository
         {
-            get { return _SC9L20145Repository ?? (_SC9L20145Repository = new SC9L20145Repository(this)); }
+            get { return _SC9L20145Repository ?? (_SC9L20145Repository = DbProxy<ISC9L20145Repository>.Create(new SC9L20145Repository(this))); }
         }
         public IBC9L20140Repository BC9L20140Repository
         {
-            get { return _BC9L20140Repository ?? (_BC9L20140Repository = new BC9L20140Repository(this)); }
+            get { return _BC9L20140Repository ?? (_BC9L20140Repository = DbProxy<IBC9L20140Repository>.Create(new BC9L20140Repository(this))); }
         }
         #endregion
     }

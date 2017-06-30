@@ -31,15 +31,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
         #region サービスコンテキスト取得
         public IGetReservationBatchService GetReservationBatch
         {
-            get { return _GetReservationBatchService ?? (_GetReservationBatchService = new GetReservationBatchService(this)); }
+            get { return _GetReservationBatchService ?? (_GetReservationBatchService = BizProxy<IGetReservationBatchService>.Create(new GetReservationBatchService(this))); }
         }
         public IReservationRefreshBatchService ReservationRefreshBatch
         {
-            get { return _ReservationRefreshBatchService ?? (_ReservationRefreshBatchService = new ReservationRefreshBatchService(this)); }
+            get { return _ReservationRefreshBatchService ?? (_ReservationRefreshBatchService = BizProxy<IReservationRefreshBatchService>.Create(new ReservationRefreshBatchService(this))); }
         }
         public ISC9L10101Service SC9L10101Service
         {
-            get { return _SC9L10101Service ?? (_SC9L10101Service = new SC9L10101Service((L1ServiceContext)this)); }
+            get { return _SC9L10101Service ?? (_SC9L10101Service = BizProxy<ISC9L10101Service>.Create(new SC9L10101Service((L1ServiceContext)this))); }
         }
         #endregion
     }

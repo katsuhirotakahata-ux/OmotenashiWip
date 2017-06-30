@@ -48,5 +48,10 @@ namespace Lexus.Omotenashi.L4Biz.Models
         /// 作業人数
         /// </summary>
         public int WorkerNumber { get; set; }
+
+        /// <summary>
+        /// 一時間当たりの洗車台数
+        /// </summary>
+        public int WashNumberPerHour { get; set; }
     }
 }

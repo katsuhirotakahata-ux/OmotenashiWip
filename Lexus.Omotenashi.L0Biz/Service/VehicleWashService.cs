@@ -1174,6 +1174,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // タイムスケジュールを作成
             List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
+
             // 洗車計画を時間順に走査して予約を取得する
             var result = list.AsParallel().AsOrdered().Select(r =>
             {

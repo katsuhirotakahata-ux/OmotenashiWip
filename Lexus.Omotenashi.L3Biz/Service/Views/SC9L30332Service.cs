@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
         public ISC9L30332Service SC9L30332
         {
-            get { return _SC9L30332 ?? (_SC9L30332 = new SC9L30332Service((L3ServiceContext)this)); }
+            get { return _SC9L30332 ?? (_SC9L30332 = BizProxy<ISC9L30332Service>.Create(new SC9L30332Service((L3ServiceContext)this))); }
         }
     }
 }
