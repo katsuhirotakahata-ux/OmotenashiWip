@@ -51,18 +51,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
             sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":KB_TSIJI"  , tsiji);
-            cmd.Add(":CD_KAISYA" , kaisyaCd);
-            cmd.Add(":CD_TENPO"  , tenpoCd);
-            cmd.Add(":CD_RTT"    , rttCd);
-            cmd.Add(":DT_KOSIN"  , now);
-            cmd.Add(":CD_KSNSYA" , UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":KB_TSIJI", tsiji);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -109,23 +111,25 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   :CD_KSNKINO, ");
             sb.AppendLine("   TVWL302S.NEXTVAL)");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":CD_KAISYA"  , kaisyaCd);
-            cmd.Add(":CD_TENPO"   , tenpoCd);
-            cmd.Add(":CD_RTT"     , rttCd);
-            cmd.Add(":NO_RCHIP"   , chipNo);
-            cmd.Add(":KB_TSIJIOPR", instructKbn);
-            cmd.Add(":DT_TSIJI"   , now);
-            cmd.Add(":DT_SAKUSEI", now);
-            cmd.Add(":DT_KOSIN", now);
-            cmd.Add(":CD_SKSISYA" , UserId);
-            cmd.Add(":CD_KSNSYA"  , UserId);
-            cmd.Add(":CD_SKSIKINO", ProgramId);
-            cmd.Add(":CD_KSNKINO" , ProgramId);
-            
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":NO_RCHIP", chipNo);
+                cmd.Add(":KB_TSIJIOPR", instructKbn);
+                cmd.Add(":DT_TSIJI", now);
+                cmd.Add(":DT_SAKUSEI", now);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_SKSISYA", UserId);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_SKSIKINO", ProgramId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -162,20 +166,22 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                        FROM TVWL227T                 ");
             sb.AppendLine("                       WHERE CD_RTT = :CD_RTT ) = 0)) ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+                cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
-            cmd.Add(":DT_KOSIN", now);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         #endregion
@@ -219,25 +225,27 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND CD_RTT    = :CD_RTT");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
 
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":KB_TSIJI", teicyaSijiKb);
-            cmd.Add(":FL_TSIJI", L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":KB_TSIJI", teicyaSijiKb);
+                cmd.Add(":FL_TSIJI", L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            cmd.Add(":KB_TEI", isTeicyaTime);
-            cmd.Add(":ACT", L3Constant.MJ_SETVALUE.ID_0002.ACT);
-            cmd.Add(":DT_NEXT", nextTeicyaTime);
+                cmd.Add(":KB_TEI", isTeicyaTime);
+                cmd.Add(":ACT", L3Constant.MJ_SETVALUE.ID_0002.ACT);
+                cmd.Add(":DT_NEXT", nextTeicyaTime);
 
-            // コマンド実行
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -285,27 +293,29 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND CD_CSTMR   = :CD_CSTMR");
             sb.AppendLine("  AND DD_RAITEN  = :NOW_DATE");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
-            // 更新内容
-            cmd.Add(":KB_THUYO", thuyoKb);
-            cmd.Add(":CD_DRINK", drinkCd);
-            cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+                // 更新内容
+                cmd.Add(":KB_THUYO", thuyoKb);
+                cmd.Add(":CD_DRINK", drinkCd);
+                cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            // 更新条件
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_CSTMR", cstmrCd);
-            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-            cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-            cmd.Add(":DRINK_NONE", "00"); // 呈茶不要のドリンクCD
+                // 更新条件
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_CSTMR", cstmrCd);
+                cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+                cmd.Add(":DRINK_NONE", "00"); // 呈茶不要のドリンクCD
 
-            // コマンド実行
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -338,26 +348,28 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND CD_CSTMR   = :CD_CSTMR");
             sb.AppendLine("  AND DD_RAITEN  = :NOW_DATE");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
-            // 更新内容
-            cmd.Add(":KB_THUYO", thuyoKb);
-            cmd.Add(":DT_TJISSEKI", dtJisseki == null ? DBNull.Value : (object)dtJisseki);
-            cmd.Add(":CD_DRINK", drinkCd ?? DBNull.Value.ToString());
-            cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+                // 更新内容
+                cmd.Add(":KB_THUYO", thuyoKb);
+                cmd.Add(":DT_TJISSEKI", dtJisseki == null ? DBNull.Value : (object)dtJisseki);
+                cmd.Add(":CD_DRINK", drinkCd ?? DBNull.Value.ToString());
+                cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            // 更新条件
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_CSTMR", cstmrCd);
-            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                // 更新条件
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_CSTMR", cstmrCd);
+                cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
-            // コマンド実行
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -496,27 +508,29 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  :APP_ID,           ");
             sb.AppendLine("  :APP_ID)           ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
-            cmd.Add(":NO_SEQ", seq);
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":NO_RCHIP", chipNo);
-            cmd.Add(":CD_CSTMR", cstmrCd);
-            cmd.Add(":CD_DRINK", drinkCd);
-            cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
-            cmd.Add(":CD_TAREA", tareaCd ?? DBNull.Value.ToString());
-            cmd.Add(":CD_TABLENO", tableNo ?? DBNull.Value.ToString());
-            cmd.Add(":DT_NTEICYA", nextTeicya == null ? DBNull.Value : (object)nextTeicya);
-            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-            cmd.Add(":USER_ID", UserId);
-            cmd.Add(":APP_ID", ProgramId);
+                cmd.Add(":NO_SEQ", seq);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":NO_RCHIP", chipNo);
+                cmd.Add(":CD_CSTMR", cstmrCd);
+                cmd.Add(":CD_DRINK", drinkCd);
+                cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
+                cmd.Add(":CD_TAREA", tareaCd ?? DBNull.Value.ToString());
+                cmd.Add(":CD_TABLENO", tableNo ?? DBNull.Value.ToString());
+                cmd.Add(":DT_NTEICYA", nextTeicya == null ? DBNull.Value : (object)nextTeicya);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":APP_ID", ProgramId);
 
-            // コマンド実行
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -542,19 +556,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND CD_RTT      = :CD_RTT      ");
             sb.AppendLine("  AND NO_SEQ      = :NO_SEQ      ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.DELETE);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.DELETE);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttId);
-            cmd.Add(":NO_SEQ", Seq);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+                cmd.Add(":NO_SEQ", Seq);
 
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -581,19 +597,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND CD_RTT    = :CD_RTT");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
-            cmd.Add(":DT_NTEICYA", nextTeicyaTime == null ? DBNull.Value : (object)nextTeicyaTime);
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":DT_NTEICYA", nextTeicyaTime == null ? DBNull.Value : (object)nextTeicyaTime);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            // コマンド実行
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
@@ -606,19 +624,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("-- 呈茶実績登録(AC9L30316)(TVWL303Sの次の値を取得)");
             sb.AppendLine("SELECT TVWL303S.NEXTVAL FROM DUAL");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-
-            var dt = new DataTable();
-
-            Fill(dt, cmd);
-            if (dt.Rows.Count > 0)
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                return int.Parse(dt.Rows[0][0].ToString());
-            }
-            else
-            {
-                throw new Exception("TVWL303S.NEXTVALの取得に失敗しました");
+                cmd.CommandText = sb.ToString();
+
+                var dt = new DataTable();
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    return int.Parse(dt.Rows[0][0].ToString());
+                }
+                else
+                {
+                    throw new Exception("TVWL303S.NEXTVALの取得に失敗しました");
+                }
             }
         }
 
@@ -645,21 +665,23 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
             sb.AppendLine("   AND NO_RCHIP  = :NO_RCHIP  ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
 
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":NO_RCHIP", noChip);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":NO_RCHIP", noChip);
 
-            var dt = new DataTable();
-            Fill(dt, cmd);
-            var dto = new TeicyaAreaDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                var dt = new DataTable();
+                Fill(dt, cmd);
+                var dto = new TeicyaAreaDTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
-            return dto;
+                return dto;
+            }
         }
 
         #endregion
@@ -675,8 +697,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public List<TeicyaServiceCustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, decimal rttId)
         {
-            DataTable dt = new DataTable();
-
+            using (DataTable dt = new DataTable())
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 DbCommand cmd = this.Connection.CreateCommand();
@@ -719,8 +740,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId)
         {
-            DataTable dt = new DataTable();
-
+            using (DataTable dt = new DataTable())
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 DbCommand cmd = this.Connection.CreateCommand();
@@ -793,8 +813,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public List<TeicyaJissekiDeleteDTO> GetNextTeicya(string kaisyaCd, string tenpoCd, decimal rttId)
         {
-            DataTable dt = new DataTable();
-
+            using (DataTable dt = new DataTable())
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 DbCommand cmd = this.Connection.CreateCommand();
@@ -831,8 +850,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public List<TeicyaJissekiDeleteDTO> GetLatestTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId)
         {
-            DataTable dt = new DataTable();
-
+            using (DataTable dt = new DataTable())
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 DbCommand cmd = this.Connection.CreateCommand();

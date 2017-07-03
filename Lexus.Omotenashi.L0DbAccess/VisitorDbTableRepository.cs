@@ -187,7 +187,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   FROM TVWL306T        ");
                 sb.AppendLine("   WHERE CD_KAISYA  = :CD_KAISYA  ");
                 sb.AppendLine("     AND CD_VCL     = :CD_VCL     ");
-                if (aDto.cdTenpo != null) 
+                if (aDto.cdTenpo != null)
                 {
                     sb.AppendLine("     AND CD_TENPO = :CD_TENPO  ");
                     cmd.Add(":CD_TENPO", aDto.cdTenpo);
@@ -381,7 +381,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA      ");
             sb.AppendLine("  AND CD_VCL    = :CD_VCL         ");
 
-            using(DbCommand cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
@@ -492,13 +492,55 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public List<TVWL310TDTO> Select(string cdKaisya, string cdTenpo, decimal rttCd)
         {
-            TVWL310TDTO dto = new TVWL310TDTO()
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
             {
-                CdKaisya = cdKaisya,
-                CdTenpo = cdTenpo,
-                CdRtt = rttCd
-            };
-            return this.Select(dto);
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA    ");
+                sb.AppendLine("      , CD_TENPO     ");
+                sb.AppendLine("      , CD_RTT       ");
+                sb.AppendLine("      , NO_RCHIP     ");
+                sb.AppendLine("      , CD_CSTMR     ");
+                sb.AppendLine("      , KB_RCHIP     ");
+                sb.AppendLine("      , CD_TAREA     ");
+                sb.AppendLine("      , CD_TABLENO   ");
+                sb.AppendLine("      , KB_TSIJI     ");
+                sb.AppendLine("      , FL_TSIJI     ");
+                sb.AppendLine("      , CD_TSIJISC   ");
+                sb.AppendLine("      , DT_NTEICYA   ");
+                sb.AppendLine("      , KB_DELETE    ");
+                sb.AppendLine("      , DD_TAITEN    ");
+                sb.AppendLine("      , DT_SAKUSEI   ");
+                sb.AppendLine("      , DT_KOSIN     ");
+                sb.AppendLine("      , CD_SKSISYA   ");
+                sb.AppendLine("      , CD_KSNSYA    ");
+                sb.AppendLine("      , CD_SKSIKINO  ");
+                sb.AppendLine("      , CD_KSNKINO   ");
+                sb.AppendLine("   FROM TVWL310T     ");
+                sb.AppendLine("   WHERE CD_KAISYA   = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_TENPO    = :CD_TENPO   ");
+
+                if (rttCd != 0)
+                {
+                    sb.AppendLine("     AND CD_RTT = :CD_RTT");
+                }
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+
+                if (rttCd != 0)
+                {
+                    cmd.Add(":CD_RTT", rttCd);
+                }
+
+                Fill(dt, cmd);
+
+                List<TVWL310TDTO> rDto = new List<TVWL310TDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
         }
 
         /// <summary>
@@ -735,7 +777,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 if (dt.Rows.Count > 0)
                     return int.Parse(dt.Rows[0][0].ToString()) + 1;
-                else 
+                else
                     return 1;
             }
 
@@ -1008,7 +1050,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
     }
     #endregion
-    
+
     #region SC応対リスト(TVWL318T)
     public class TVWL318TRepository : BaseRepository, ITVWL318TRepository
     {
@@ -1333,8 +1375,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="aDto"></param>
         /// <returns></returns>
         public TVWL320MDTO Select(string cdKaisya, string cdTenpo, decimal noPeople)
-        { 
-            TVWL320MDTO dto = new TVWL320MDTO(){
+        {
+            TVWL320MDTO dto = new TVWL320MDTO()
+            {
                 cdKaisya = cdKaisya,
                 cdTenpo = cdTenpo,
                 noWashPeople = noPeople
@@ -1714,7 +1757,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="vehicleId"></param>
         /// <returns></returns>
         public int Delete(string cdKaisya, string cdTenpo, string ddWashSpec, decimal noWashSetting)
-        { 
+        {
             var sb = new StringBuilder();
 
             sb.AppendLine(" -- 洗車作業時間マスタの削除              ");
