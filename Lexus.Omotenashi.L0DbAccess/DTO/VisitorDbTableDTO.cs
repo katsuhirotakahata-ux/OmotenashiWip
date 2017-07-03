@@ -272,6 +272,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
             : base("TVWL310T", user, program)
         {
         }
+
+        public TVWL310TDTO()
+            : base("TVWL310T", null, null)
+        {
+        }
     }
     #endregion
 
