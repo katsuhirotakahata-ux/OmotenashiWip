@@ -286,6 +286,77 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         public decimal rCnt { get; set; }
 
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal cdRtt { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public int noRChip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal cdCustomer { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        public int kbRChip { get; set; }
+
+
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        public string cdTableNo { get; set; }
+
+        /// <summary>
+        /// 呈茶指示フラグ
+        /// </summary>
+        public string kbTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
+        public string flTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延応対社員コード
+        /// </summary>
+        public string cdTSijiSc { get; set; }
+
+        /// <summary>
+        /// 次回呈茶予定日時
+        /// </summary>
+        public DateTime? dtNextTeicya { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        public string kbDelete { get; set; }
+
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        public DateTime? ddTaiten { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL310TModel()
@@ -298,6 +369,22 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         public TVWL310TDTO cnvDto()
         {
             TVWL310TDTO dto = new TVWL310TDTO();
+            dto.rCnt = this.rCnt;
+            dto.CdKaisya = this.cdKaisya;
+            dto.CdTenpo = this.cdTenpo;
+            dto.CdRtt = this.cdRtt;
+            dto.NoRChip = this.noRChip;
+            dto.CdCustomer = this.cdCustomer;
+            dto.KbRChip = this.kbRChip;
+            dto.CdTArea = this.cdTArea;
+            dto.CdTableNo = this.cdTableNo;
+            dto.KbTSiji = this.kbTSiji;
+            dto.FlTSiji = this.flTSiji;
+            dto.CdTSijiSc = this.cdTSijiSc;
+            dto.DtNextTeicya = this.dtNextTeicya;
+            dto.KbDelete = this.kbDelete;
+            dto.DdTaiten = this.ddTaiten;
+            
             return dto;
         }
 
@@ -306,6 +393,21 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         /// </summary>
         public void setModel(TVWL310TDTO dto)
         {
+            this.rCnt = dto.rCnt;
+            this.cdKaisya = dto.CdKaisya;
+            this.cdTenpo = dto.CdTenpo;
+            this.cdRtt = dto.CdRtt;
+            this.noRChip = dto.NoRChip;
+            this.cdCustomer = dto.CdCustomer;
+            this.kbRChip = dto.KbRChip;
+            this.cdTArea = dto.CdTArea;
+            this.cdTableNo = dto.CdTableNo;
+            this.kbTSiji = dto.KbTSiji;
+            this.flTSiji = dto.FlTSiji;
+            this.cdTSijiSc = dto.CdTSijiSc;
+            this.dtNextTeicya = dto.DtNextTeicya;
+            this.kbDelete = dto.KbDelete;
+            this.ddTaiten = dto.DdTaiten;
         }
     }
     #endregion
