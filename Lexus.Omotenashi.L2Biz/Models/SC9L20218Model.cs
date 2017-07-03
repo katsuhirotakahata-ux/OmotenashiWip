@@ -38,6 +38,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public VehicleWashNumberModel VehicleWashNumber { set; get; }
 
         /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int CarWashWaitTime { get; set; }
+
+        /// <summary>
+        /// 作業人数
+        /// </summary>
+        public int WorkerNumber { get; set; }
+
+        /// <summary>
         /// 詳細
         /// </summary>
         public List<SC9L20218Detail> Details { get; set; }
