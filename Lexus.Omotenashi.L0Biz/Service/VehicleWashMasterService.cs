@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="commonParam"></param>
         /// <param name="targetTime">対象時間</param>
         /// <returns></returns>
-        public int GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime)
+        public VehicleWashNumInfo GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime)
         {
 
             var watch = Stopwatch.StartNew();
@@ -339,25 +339,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
             // 作業人数取得
-            List<TVWL321M_DTO> list = DbContext.VehicleWashMaster.GetVehicleWashWorkerCount(commonParam.cdKaisya, commonParam.cdTenpo, targetTime.ToString("HHmm"));
+            //List<TVWL321M_DTO> list = DbContext.VehicleWashMaster.GetVehicleWashWorkerCount(commonParam.cdKaisya, commonParam.cdTenpo, targetTime.ToString("HHmm"));
+            List<TVWL314MDTO> list = DbContext.TVWL314M.Select(commonParam.cdKaisya, commonParam.cdTenpo, "*", int.Parse(targetTime.ToString("HH")));
+
+            VehicleWashNumInfo ret = new VehicleWashNumInfo();
+            if (list.Count == 0)
+            {
+                ret.noWPeople = 0;
+                ret.noHourSpec = 0;
+            }
+            else
+            {
+                ret.noWPeople = list.ElementAt(0).NoWPeople;
+                ret.noHourSpec = list.ElementAt(0).NoHourSpec;
+            }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            // 洗車作業時間マスタ.基本設定フラグが0：追加設定のレコードが取得できた場合
-            if (list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.ADD_SETTING).Count() > 0)
-            {
-                return list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.ADD_SETTING).Single().NoWPeople;
-            }
-            // 洗車作業時間マスタ.基本設定フラグが1：基本設定のレコードのみの場合
-            else if (list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING).Count() > 0)
-            {
-                return list.Where(S => S.FlWDefault == L3Constant.DB.FL_WDEFAULT.DEFAULT_SETTING).Single().NoWPeople;
-            }
-            //レコードが取得できなかった場合
-            else
-            {
-                return 0;
-            }
+            return ret;
         }
 
         /// <summary>

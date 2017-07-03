@@ -1340,11 +1340,6 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             DbCommand command = this.Connection.CreateCommand();
 
-            // 登録NO車種区分(右半角スペース埋め)
-            string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
-            // 登録NO整理番号(左0埋め)
-            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
-
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
@@ -1358,7 +1353,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sql.AppendLine("WHERE");
             sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
             sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
+            sql.AppendLine("  AND RTRIM(T1.KJ_RIKUSIM,' 　') = :KJ_RIKUSIM");
             sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
             sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
             sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
@@ -1370,10 +1365,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             //command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", rikusimKj);
-            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
-            command.Add(":CD_NOGYOTAID", noGyotaiCd);
-            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
+            command.Add(":KJ_RIKUSIM", rikusimKj ?? string.Empty);
+            command.Add(":KB_NOSYASYU", noSyasyuKb ?? string.Empty);
+            command.Add(":CD_NOGYOTAID", noGyotaiCd ?? string.Empty);
+            command.Add(":NO_NOSEIRI", noSeiriNo ?? string.Empty);
 
             // 実行
             DataTable dt = new DataTable();

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.Common.MVCUtil
 {
@@ -55,6 +56,7 @@ namespace Lexus.Omotenashi.Common.MVCUtil
         {
             this._userIdFunc = func;
             this._context.SetUserIdFunc(func);
+            LoggerProvider.SetUserIdFunc(func);
         }
 
         public Func<string> UserIdFunc

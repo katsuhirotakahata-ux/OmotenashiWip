@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="home.png">
 <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
-<link rel="stylesheet" href="@Url.Content("~/Content/SC9L40101.css?201706201000")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/SC9L40101.css?201706291030")" />
 @Scripts.Render("~/bundles/modernizr")
 @Scripts.Render("~/bundles/jquery")
 @Scripts.Render("~/bundles/jqueryui")
@@ -26,7 +26,7 @@
 <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js")"></script>
 
 <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L00401.js")"></script>
-<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40101.js?201706201000")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40101.js?201706291030")"></script>
 <script>
     icrop.getUser = function () {
         return '@Model.PushUserId';
@@ -103,7 +103,8 @@
     </div>
      <div class="chip-status">
        <div class="chip-status-state"></div>
-       <div class="chip-status-time">引渡：<span></span></div>
+       <div class="chip-status-time" id="popup-noki">納期：<span></span></div>
+       <div class="chip-status-time" id="popup-modori">戻り：<span></span></div>
      </div>
     </div>
     <div class="consideration">
