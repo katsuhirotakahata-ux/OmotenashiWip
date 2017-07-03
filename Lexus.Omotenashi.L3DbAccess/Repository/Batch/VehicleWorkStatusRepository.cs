@@ -201,7 +201,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="tenpoCd"></param>
         /// <param name="workStatus"></param>
         /// <returns></returns>
-        public void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki)
+        public void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki, DateTime dtKosin)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -215,16 +215,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                   L313T.DT_MAINTST M_DT_MAINTST,
                                   L313T.DT_MAINTED M_DT_MAINTED,
                                   L313T.CD_MAINTSTAT M_CD_MAINTSTAT,
+                                   -- 作業開始日時の更新
                                    CASE :WORK_JISEKI
                                       WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
                                       WHEN :JISEKI_MAINTENANCE_IN       THEN SYSDATE
-                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN L313T.DT_MAINTST 
+                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN NVL(L313T.DT_MAINTST, :DT_KOSIN)
                                       END  N_DT_MAINTST,
+                                   -- 作業終了日時の更新
                                    CASE :WORK_JISEKI 
                                       WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
                                       WHEN :JISEKI_MAINTENANCE_IN       THEN NULL
-                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN SYSDATE
+                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN :DT_KOSIN
                                       END N_DT_MAINTED ,
+                                   -- ステータスの更新
                                    CASE :WORK_JISEKI
                                       WHEN :JISEKI_MAINTENANCE_WAIT     THEN :MAINTENANCE_WAIT
                                       WHEN :JISEKI_MAINTENANCE_IN       THEN :MAINTENANCE_WORKING
@@ -259,6 +262,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
                 cmd.Add(":WORK_JISEKI", workJiseki);
+                cmd.Add(":DT_KOSIN", dtKosin);
                 cmd.Add(":CD_KSNSYA", this.UserId);
                 cmd.Add(":CD_KSNKINO", this.ProgramId);
 

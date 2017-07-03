@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="vclCd"></param>
         /// <param name="workJiseki"></param>
         /// <returns></returns>
-        void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki);
+        void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki, DateTime dtKosin);
 
         /// <summary>
         /// 他シス連携最新更新日時取得

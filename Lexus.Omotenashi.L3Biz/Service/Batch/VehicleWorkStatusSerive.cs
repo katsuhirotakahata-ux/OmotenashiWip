@@ -182,7 +182,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
                     {   // 差異が有る場合
                         // 作業実績テーブルへの更新を行う
-                        DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+                        DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus, info.DtKosin);
 
                         m_UpdateCdRttList.Add(info.CdRtt);
 
