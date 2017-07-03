@@ -303,9 +303,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     else if ((flgService && i == (int)WorkNameService.引き渡し予定) || (flgWash && i == (int)WorkNameWash.引き渡し予定))
                     {
-                        if ((!string.IsNullOrEmpty(workSequence.ddHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.ddHikiYotei)) && (!string.IsNullOrEmpty(workSequence.tmHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.tmHikiYotei)))
+                        if ((!string.IsNullOrEmpty(workSequence.ddHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.ddHikiYotei)) &&
+                            (!string.IsNullOrEmpty(workSequence.tmHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.tmHikiYotei)))
                         {
-                            work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
+                            if ((!string.IsNullOrEmpty(workSequence.ddUModori) || !string.IsNullOrWhiteSpace(workSequence.ddUModori)) &&
+                                (!string.IsNullOrEmpty(workSequence.tmUModori) || !string.IsNullOrWhiteSpace(workSequence.tmUModori)))
+                            {
+                                DateTime dtHikiyotei = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
+                                DateTime dtUModori = DateTime.ParseExact(workSequence.ddUModori + workSequence.tmUModori, "yyyyMMddHHmm", null);
+
+                                work.planTime = dtHikiyotei < dtUModori ? dtUModori : dtHikiyotei;
+                            }
+                            else
+                            {
+                                work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
+                            }
                         }
                         else
                         {
