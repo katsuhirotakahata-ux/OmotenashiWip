@@ -909,6 +909,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     /// </summary>
     public class VehicleWashWait
     {
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int CarWashWaitTime { get; set; }
+
         /// <summary>
         /// 総計
         /// </summary>
@@ -928,6 +934,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// その他の待ち件数
         /// </summary>
         public int OtherNumber { get; set; }
+
+        /// <summary>
+        /// 作業人数
+        /// </summary>
+        public int WorkerNumber { get; set; }
     }
 
     /// <summary>

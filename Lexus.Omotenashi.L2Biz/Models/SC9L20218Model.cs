@@ -41,5 +41,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 詳細
         /// </summary>
         public List<SC9L20218Detail> Details { get; set; }
+
     }
 }
