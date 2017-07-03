@@ -15,17 +15,6 @@ using Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    /// <summary>
-    /// サービス提供
-    /// </summary>
-    public partial class L0ServiceContext : BaseServiceContext
-    {
-        private ISC9L00252Service _SC9L00252Service = null;
-        public ISC9L00252Service SC9L00252Service
-        {
-            get { return _SC9L00252Service ?? (_SC9L00252Service = new SC9L00252Service((L0ServiceContext)this)); }
-        }
-    }
 
     /// <summary>
     /// 洗車マスタメンテ
