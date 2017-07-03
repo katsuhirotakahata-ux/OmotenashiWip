@@ -174,6 +174,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// お客様カナ姓の最大バイト数
         /// </summary>
         const int KN_SEI_BYTE_LEN = 30;
+
+        /// <summary>
+        /// 特別な陸支コード
+        /// このコードの場合、陸支名称はコードと同じにする
+        /// </summary>
+        const string SPECIAL_NORIKUSI = "9999";
         #endregion
 
         /// <summary>
@@ -398,8 +404,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdOkyaku = dto.CDOKYAKU ?? string.Empty;
             if (string.IsNullOrEmpty(update.CdOkyaku))
             {
+                // 陸支コード"9999"の場合、陸支名称を"9999"に設定
+                if (!string.IsNullOrEmpty(dto.CDNORIKUSI))
+                {
+                    if (SPECIAL_NORIKUSI.Equals(dto.CDNORIKUSI.Trim()))
+                    {
+                        dto.KJRIKUSIM = SPECIAL_NORIKUSI;
+                    }
+                }
+
                 var omotenashiData = this.DbContext.GetReservationBatch.GetCarAndCostomerInfoForOmotenashi(
-                    update.CdKaisya, update.CdTenpo, dto.KJRIKUSIM, dto.KBNOSYASYU, ConvertGyotaiCd(dto.CDNOGYOTAI), dto.NONOSEIRI);
+                    update.CdKaisya, update.CdTenpo, dto.KJRIKUSIM, dto.KBNOSYASYU, ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty), dto.NONOSEIRI);
 
                 if (omotenashiData.Rows.Count > 0)
                 {
