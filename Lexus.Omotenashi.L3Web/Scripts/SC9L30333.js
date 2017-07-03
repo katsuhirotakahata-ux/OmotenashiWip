@@ -1660,6 +1660,9 @@ $(function () {
                     }
                     src.done(updateDst)
 
+                    // タブを更新
+                    L30336.load();
+
                     break
                 case 4040:  // 作業状況通知
                     var i = 1;
