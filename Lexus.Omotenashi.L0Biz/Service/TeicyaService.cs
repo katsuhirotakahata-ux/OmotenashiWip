@@ -663,7 +663,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     TeicyaInfoList = new List<TeicyaInfo>();
                     data = new TeicyaActual();
                     data.dtTeicyaActual = tj.DtTeicya.ToString("HH:mm");
-                    if (intCnt == 1)
+                    if (intCnt == 0)
                     {
                         data.fgDelete = (tj.KbDelete == "0" ? "1" : "0");
                     }
