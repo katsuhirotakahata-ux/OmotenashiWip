@@ -649,7 +649,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             decimal intseq = -1;
             int intCnt = 0;
             int intJisseki = 0;
-            string fgDelete = "0";
             foreach (TeicyaServiceJissekiDTO tj in retJisseki)
             {
                 //Seq変更時にTeicyaActualを生成
@@ -660,23 +659,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
                     }
 
-                    intCnt += 1;
-                    if (getCnt < intCnt) break;
-
                     intseq = tj.CdSeq;
                     TeicyaInfoList = new List<TeicyaInfo>();
                     data = new TeicyaActual();
                     data.dtTeicyaActual = tj.DtTeicya.ToString("HH:mm");
-                    if (intCnt == 1)
+                    if (intCnt == 0)
                     {
-                        fgDelete = (tj.KbDelete == "0" ? "1" : "0");
-                        //data.fgDelete = (tj.KbDelete == "0" ? "1" : "0");
+                        data.fgDelete = (tj.KbDelete == "0" ? "1" : "0");
                     }
-                    //else
-                    //{
-                    //    data.fgDelete = "0";
-                    //}
-                    data.fgDelete = fgDelete;
+                    else
+                    {
+                        data.fgDelete = "0";
+                    }
+
                 }
                 if (tj.KbDelete == "0")
                 {
@@ -692,6 +687,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (intJisseki == retJisseki.Count && TeicyaInfoList.Count != 0)
                 {
                     CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
+                }
+
+                // 件数チェック
+                if (getCnt <= TeicyaList.Count())
+                {
+                    break;
                 }
             }
 
@@ -723,12 +724,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 
+        /// 呈茶実績に要素を追加
         /// </summary>
-        /// <param name="TeicyaInfoList"></param>
-        /// <param name="dicCustomer"></param>
-        /// <param name="data"></param>
-        /// <param name="TeicyaList"></param>
+        /// <param name="TeicyaInfoList">呈茶リスト</param>
+        /// <param name="dicCustomer">同伴者情報</param>
+        /// <param name="data">呈茶実績</param>
+        /// <param name="TeicyaList">呈茶実績情報リスト</param>
         private void CheckDrinkRireki(ref List<TeicyaInfo> TeicyaInfoList
                                         , Dictionary<decimal, string> dicCustomer
                                         , ref TeicyaActual data
