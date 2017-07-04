@@ -647,7 +647,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TeicyaInfo> TeicyaInfoList = new List<TeicyaInfo>();
 
             decimal intseq = -1;
-            int intCnt = 0;
             int intJisseki = 0;
             foreach (TeicyaServiceJissekiDTO tj in retJisseki)
             {
@@ -663,7 +662,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     TeicyaInfoList = new List<TeicyaInfo>();
                     data = new TeicyaActual();
                     data.dtTeicyaActual = tj.DtTeicya.ToString("HH:mm");
-                    if (intCnt == 0)
+                    if (intJisseki == 0)
                     {
                         data.fgDelete = (tj.KbDelete == "0" ? "1" : "0");
                     }
@@ -671,7 +670,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         data.fgDelete = "0";
                     }
-
                 }
                 if (tj.KbDelete == "0")
                 {
