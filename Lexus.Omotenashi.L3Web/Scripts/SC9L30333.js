@@ -46,7 +46,7 @@ var L30333Const
         Setting: {
             CdKaisya: '',
             CdTenpo: '',
-            Floor: '',
+            Floor: '01',
             AutoRefreshInterval: 10,
 
             // アクションパス保持用
@@ -1086,6 +1086,10 @@ var L30333Const
          * @param {number} chipNo - チップNo
          */
         updateChip: function (rttId, chipNo) {
+            var elm = L30333.getChipElement(rttId, chipNo)
+            if (elm.length == 0)
+                return
+
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA,
                 {
                     rttId: rttId,
@@ -1659,6 +1663,9 @@ $(function () {
                         dst.done(onComp)
                     }
                     src.done(updateDst)
+
+                    // タブを更新
+                    L30336.load();
 
                     break
                 case 4040:  // 作業状況通知

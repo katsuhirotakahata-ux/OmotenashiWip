@@ -298,6 +298,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("   AND L303T.CD_TENPO  = :CD_TENPO  ");
                 sql.AppendLine("   AND L303T.CD_RTT    = :CD_RTT  ");
                 sql.AppendLine("   AND L303T.CD_CSTMR  = :CD_CSTMR ");
+                sql.AppendLine("   AND L303T.KB_DELETE = :KB_DELETE ");
                 sql.AppendLine(" ORDER BY L303T.DT_TEICYA DESC ");
 
                 command.CommandText = sql.ToString();
@@ -307,6 +308,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
+                command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
                 // 実行
                 this.Fill(dt, command);
