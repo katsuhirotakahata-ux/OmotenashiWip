@@ -288,19 +288,70 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns>加工後の引取予定日時</returns>
         public string GetHikitoriDateTime(SC9L20115VisitChipData item)
         {
-            if (string.IsNullOrWhiteSpace(item.DdHkyotei) && string.IsNullOrWhiteSpace(item.TmHkyotei))
+            string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
+            if (cdMokutekiList == null || cdMokutekiList.Length == 0)
+            {
+                return string.Empty;
+            }
+            
+            // サービス及びP利用が含まれない場合
+            if (!cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) &&
+                !cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking))
             {
                 return string.Empty;
             }
 
-            // 引取予定日が本日の場合
-            string nowDate = DateTime.Now.ToString("yyyyMMdd");
-            if (string.IsNullOrWhiteSpace(item.DdHkyotei) || item.DdHkyotei == nowDate)
+            DateTime? dt1 = null;
+            DateTime? dt2 = null;
+
+            // サービス
+            if (cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.Service))
             {
-                return GetHikitoriTime(item.TmHkyotei);
+                // 出庫予定日時が設定されている場合
+                if (item.DtSyukoyt != null)
+                {
+                    dt1 = item.DtSyukoyt;
+                }
+
+                // 戻り予定日時が設定されている場合
+                if (!string.IsNullOrWhiteSpace(item.DdUmodori) && !string.IsNullOrWhiteSpace(item.TmUmodori))
+                {
+                    dt2 = DateTime.ParseExact(item.DdUmodori + item.TmUmodori, "yyyyMMddHHmm", null);
+                }
+            }
+            // P利用
+            else if (cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking))
+            {
+                // 引取予定日が設定されている場合
+                if (!string.IsNullOrWhiteSpace(item.DdHkyotei) && !string.IsNullOrWhiteSpace(item.TmHkyotei))
+                {
+                    dt1 = DateTime.ParseExact(item.DdHkyotei + item.TmHkyotei, "yyyyMMddHHmm", null);
+                }
+
+                // 戻り予定日時が設定されている場合
+                if (!string.IsNullOrWhiteSpace(item.DdUmodori) && !string.IsNullOrWhiteSpace(item.TmUmodori))
+                {
+                    dt2 = DateTime.ParseExact(item.DdUmodori + item.TmUmodori, "yyyyMMddHHmm", null);
+                }
             }
 
-            return GetHikitoriDate(item.DdHkyotei) + " " + GetHikitoriTime(item.TmHkyotei);
+            // 共に指定されている場合
+            if (dt1 != null && dt2 != null)
+            {
+                return GetDisplayValueOfDateTime(dt1 < dt2 ? dt2 : dt1);
+            }
+            if (dt1 != null && dt2 == null)
+            {
+                return GetDisplayValueOfDateTime(dt1);
+            }
+            else if (dt1 == null && dt2 != null)
+            {
+                return GetDisplayValueOfDateTime(dt2);
+            }
+            else
+            {
+                return string.Empty;
+            }
         }
 
         /// <summary>
