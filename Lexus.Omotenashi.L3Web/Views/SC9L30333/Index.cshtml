@@ -66,7 +66,7 @@
 
         L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
-        L30333Model.Setting.Floor = "@Model.FloorCd";
+        L30333Model.Setting.Floor = L3Common.getUrlVars()['Floor'];
         L30333Model.Setting.AutoRefreshInterval = @Model.AutoRefreshInterval
 
         L30333Model.Setting.Action.GET_ALL_VISITOR = '@Url.Action("GetAllVisitor")';
