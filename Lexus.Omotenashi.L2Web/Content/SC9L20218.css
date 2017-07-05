@@ -28,10 +28,9 @@ body {
 
 .page-header {
   background: transparent;
-  height: 160px;
-  width: 1850px;
+  height: 61px;
+  width: 1920px;
   margin-top: 10px;
-  margin-left: 10px;
   position: relative;
 }
 
@@ -42,12 +41,35 @@ body {
   width: 360px;
 }
 
+.title {
+  font-family: Nobel;
+  color: #fff;
+  font-size: 50px;
+  font-weight: 400;
+  text-align: center;
+  text-shadow: none;
+  padding-top: 0px;
+}
+
 .page-header-title-logo {
   cursor: pointer;
   margin-left: 0;
   margin-top: 5.5px;
-  width: 312px;
   height: 45px;
+  padding-left: 10px;
+  position: absolute;
+}
+
+.CarWashTxt2 {
+    color: rgb(255, 255, 255);
+    font-size: 22px;
+    left: 130px;
+    top: 200px;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .SC9L20218-menu {
@@ -125,22 +147,24 @@ body {
 .schedule-number {
   background-image: url("../image/SC9L20218/scheduleNumber.png");
   background-size: 100% 100%;
-  margin-top: 18px;
-  padding-top: 7px;
+  margin-top: 0px;
+  padding-top: 0px;
   margin-left: 15px;
   float: left;
-  width: 115px;
-  height: 125px;
-  font-size: 20px;
+  width: 150px;
+  height: 150px;
+  font-size: 22px;
   text-align: center;
 }
 
 .schedule-number-name {
   height: 30px;
   text-align: center;
+  margin-top: 12px;
 }
 
 .schedule-number-num {
+  margin-top: 12px;
   font-size: 60px;
   font-weight: bold;
   height: 75px;
@@ -151,16 +175,26 @@ body {
 }
 
 .header-datetime {
-  float: left;
-  display: inline-block;
-  font-size: 40px;
-  margin-left: 20px;
+  border: none;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-size: 30px;
+  top: 18px;
+  right: 10px;
+  padding-top: 8px;
+  padding-right: 10px;
+}
+
+#andon {
+  padding-top: 10px;
 }
 
 /*データ部分*/
 .searchResultHeader {
   width: 1920px;
-  height: 820px;
+  height: 930px;
   margin-bottom: 30px;
   background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
   background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
@@ -300,7 +334,7 @@ body {
 
 /*タイトルバー*/
 .resultTitle {
-  height: 60px;
+  height: 170px;
   background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
   background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
   background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
@@ -315,7 +349,7 @@ body {
   height: 100%;
   position: absolute;
   left: 1500px;
-  padding-top: 10px;
+  padding-top: 100px;
 }
 .resultSearchBtn {
   display: inline-block;

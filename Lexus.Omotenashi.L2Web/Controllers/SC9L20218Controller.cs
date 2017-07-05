@@ -1,10 +1,13 @@
 ﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Web;
 using System.Web.Mvc;
@@ -20,6 +23,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             : base(new SC9L20218Model())
         {
         }
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FuncId = "SC9L20218";
 
         public ActionResult Index(string kaisyaCd, string tenpoCd, string knOkyakuseum, string noSeiriNo)
         {
@@ -43,6 +51,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.KnOkyakuseum = knOkyakuseum;
             Model.NoSeiriNo = noSeiriNo;
             Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
+            Model.CarWashWaitTime = GetCarWashWaitTime();
+            Model.WorkerNumber = GetWorkerNumber(kaisyaCd, tenpoCd);
             Model.Details = Context.SC9L20218Service.GetWashCarList(kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -95,6 +105,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.KaisyaCd = kaisyaCd;
             Model.TenpoCd = tenpoCd;
             Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
+            Model.CarWashWaitTime = GetCarWashWaitTime();
+            Model.WorkerNumber = GetWorkerNumber(kaisyaCd, tenpoCd);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -168,6 +180,65 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             return message;
+        }
+
+        /// <summary>
+        /// 洗車待ち時間取得
+        /// </summary>
+        /// <returns></returns>
+        private int GetCarWashWaitTime()
+        {
+            int carWashWaitTime;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+                // 洗車待ち時間取得API
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
+                carWashWaitTime = l0SvcCon.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return carWashWaitTime;
+
+        }
+
+        /// <summary>
+        /// 作業人数取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>作業人数</returns>
+        public int GetWorkerNumber(string cdKaisya, string cdTenpo)
+        {
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+            var watch = Stopwatch.StartNew();
+
+            int workerNumber = 0;
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
+                var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
+                workerNumber = washNum.noWPeople;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                throw;
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return workerNumber;
         }
     }
 }
