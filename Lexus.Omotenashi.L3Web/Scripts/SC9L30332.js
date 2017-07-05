@@ -467,6 +467,8 @@ var L30332Const;
                         var tFloor = elm.para.tFloorCd;
                         // フロアを更新
                         L30332Biz.GetTFloorCstmrInfo(tFloor);
+
+                        L30336.load();
                         break;
 
                     case 3460:  // 拭上完了通知
@@ -584,6 +586,7 @@ var L30332Const;
                                 }
                             });
                         }
+                        L30336.load();
                         break;
                     case 4150:  // チップコピー通知
 
@@ -652,6 +655,7 @@ var L30332Const;
                             // 来店通知の削除取消/来店通知の非通知取消
                             L30332Biz.GetAllCstmrInfo();
                         }
+                        L30336.load()
                         break;
                     case 4270:  // 作業報告通知
 
