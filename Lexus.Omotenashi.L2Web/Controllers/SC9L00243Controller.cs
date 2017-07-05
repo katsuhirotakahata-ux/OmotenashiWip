@@ -56,6 +56,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         private const string MODE_VIEW = "1";
 
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        private const string DEL_FLG = "1";
+
         #endregion
 
         #region 公開関数
@@ -242,15 +247,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                 }
 
+                // 呈茶実績削除
+                CommonParameter cp = new CommonParameter(FUNC_ID)
+                {
+                    cdKaisya = UserInfo.CdKaisya,
+                    cdTenpo = UserInfo.CdSyozoTen
+                };
+
+                if (DEL_FLG.Equals(data.Teicya.TeicyaDelFlg))
+                {
+                    // 削除処理呼出
+                    l0Context.TeicyaService.DeleteJisseki(cp, data.Json.RttId);
+                }
+
                 // 呈茶実績登録
                 if (customerTeicyaInfoList.Count > 0)
                 {
-                    CommonParameter cp = new CommonParameter(FUNC_ID)
-                    {
-                        cdKaisya = UserInfo.CdKaisya,
-                        cdTenpo = UserInfo.CdSyozoTen
-                    };
-
                     ServingResultInfo servingResultInfo = new ServingResultInfo()
                     {
                         RttCd = data.Json.RttId,

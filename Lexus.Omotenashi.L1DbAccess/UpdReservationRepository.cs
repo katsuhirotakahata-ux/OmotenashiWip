@@ -891,6 +891,41 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             this.ExecuteNonQuery(command);
         }
+
+        /// <summary>
+        /// ステータスコードを取得する
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public string GetStatus(ReservationDTO dto)
+        {
+            DbCommand command = this.Connection.CreateCommand();            
+            StringBuilder sb = new StringBuilder();
+
+            //ステータスコード取得
+            sb.AppendLine("SELECT CD_STATUS");
+            sb.AppendLine("  FROM TVWL101T");
+            sb.AppendLine("  WHERE TVWL101T.CD_SMBYOYAKU = :CD_SMBYOYAKU");
+            sb.AppendLine("  AND TVWL101T.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO");
+
+            //パラメータ構築
+            command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
+            command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
+            command.Add(":CD_TENPO", dto.CdTenpo ?? string.Empty);
+
+            command.CommandText = sb.ToString();
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return string.Empty;
+        }
         #endregion
     }
 }
