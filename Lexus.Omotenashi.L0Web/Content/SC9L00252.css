@@ -22,13 +22,31 @@ body {
     margin-left:0.5%;
 }
 
-.partialArea {
+.partialArea1 {
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/pop_bg_info.png);
     height:100%;
     margin-top:20px;
-    width:49%;
+    width:30%;
+}
+
+.partialArea2 {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_bg_info.png);
+    height:100%;
+    margin-top:20px;
+    width:43%;
+}
+
+.partialArea3 {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_bg_info2.png);
+    height:100%;
+    margin-top:20px;
+    width:22%;
 }
 
 /* 作業時間設定   */
@@ -67,13 +85,13 @@ body {
     background-image: url(../Image/SC9L00252/pop_header2.png);
     height:108%;
     width:78%;
-    padding-top:0.7%;
+    padding-top:1.8%;
 }
 
 .wwn-body {
     position:relative;
     height:750px;
-    width:900px;
+    width:740px;
     overflow-x:hidden;
     overflow-y:hidden;
 }
@@ -92,7 +110,7 @@ body {
     /*width:calc(23% + 1px);*/
     display:inline-block;
     text-align:right;
-    width:220px;
+    width:175px;
 }
 
 .wwn-list-Area1-del {
@@ -106,7 +124,7 @@ body {
     padding-bottom:10px;
     cursor:default;
     height:50px;
-    width:172px;
+    width:140px;
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/basic_Label1.png);
@@ -131,7 +149,8 @@ body {
     height:100%;
     /*width:70%;*/
     display:inline-block;
-    width:671px;
+    width:520px;
+    margin-left:-5px;
 }
 
 .leftArea-list-Area-data {
@@ -149,23 +168,23 @@ body {
 }
 
 .wwn-vtr {
-    margin-left:130px;
+    margin-left:90px;
 }
 
 .wwn-vtr-right {
-    margin-left:270px;
+    margin-left:198px;
 }
 
 .wwn-ve-left {
-    margin-left:340px;
+    margin-left:265px;
 }
 
 .wwn-ve {
-    margin-left:460px;
+    margin-left:345px;
 }
 
 .wwn-ve-right {
-    margin-left:600px;
+    margin-left:453px;
 }
 
 /* リスト */
@@ -196,6 +215,16 @@ body {
     font-size:18pt;
 }
 
+.wwn-lbldata {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+    width:40px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
+}
 #btnWwnAdd {
     position:relative;
     width:20%;
@@ -229,7 +258,7 @@ body {
     background-image: url(../Image/SC9L00252/pop_header1.png);
     height:108%;
     width:78%;
-    padding-top:0.7%;
+    padding-top:1.3%;
 }
 /************/
 
@@ -237,7 +266,7 @@ body {
 .wt-list-body {
     position:relative;
     height:750px;
-    width:900px;
+    width:810px;
     overflow-x:hidden;
     overflow-y:hidden;
 }
@@ -258,12 +287,7 @@ body {
     padding-top: 21px;
     display:inline-block;
     text-align:right;
-    width:220px;
-}
-.wt-list-Area1-del {
-    padding-right:5px; 
-    padding-bottom:18px;
-    cursor:pointer;
+    width:185px;
 }
 .wt-list-Area1-basic {
     background-repeat:no-repeat;
@@ -276,7 +300,7 @@ body {
     padding-bottom:10px;
     cursor:default;
     height:50px;
-    width:172px;
+    width:140px;
 }
 .wt-list-Area2 {
     background-repeat:no-repeat;
@@ -287,7 +311,7 @@ body {
     display:inline-block;
     /*height: 81%;*/
     height: 88%;
-    width:671px;
+    width:569px;
 }
 /************/
 
@@ -299,7 +323,7 @@ body {
     display:inline-block;
     position:absolute;
     margin-top:8px;
-    cursor:pointer;
+    /*cursor:pointer;*/
 }
 /************/
 
@@ -309,7 +333,7 @@ body {
     /*width:calc(23% + 1px);*/
     display:inline-block;
     text-align:right;
-    width:220px;
+    width:192px;
 }
 
 .wt-list-Area1-del-btn {
@@ -328,15 +352,15 @@ body {
     padding-top:6px;
 }
 .wt-time-right {
-    margin-left:225px;
+    margin-left:215px;
 }
-.wt-time-right-data {
+.wt-time-right-data {   
     text-align:center;
     padding-top:6px;
 }
 .wt-time-btn {
     height:50px;
-    width:150px;
+    width:110px;
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/blackbox2.png);
@@ -351,7 +375,7 @@ body {
     ime-mode:disabled;
     vertical-align:middle; 
     font-size:18pt;
-    margin-left:159px;
+    margin-left:135px;
 }
 /************/
 
@@ -365,13 +389,13 @@ body {
     cursor:pointer;
 }
 .wt-vtime-left {
-    margin-left:400px;
+    margin-left:340px;
 }
 .wt-vtime {
-    margin-left:480px;
+    margin-left:403px;
 }
 .wt-vtime-right {
-    margin-left:598px;
+    margin-left:503px;
 }
 .wt-vtime-data {
     text-align:center;
@@ -383,12 +407,133 @@ body {
     vertical-align:middle; 
     font-size:18pt;
 }
+
+.wt-vtime-lbldata {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+    width:45px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
+}
+
 /************/
 
 #btnWtAdd {
     position:relative;
     width:20%;
     background-size:100% 100%;
+}
+
+
+/**********************/
+/*  洗車完了時間設定  */
+/**********************/
+
+.ve-header-text {
+    text-align:center;
+    padding-top:10px;
+}
+
+.ve-const-word1 {
+    text-align:left;
+    padding-top:15px;
+    padding-left:7.5%;
+}
+.ve-const-word2 {
+    text-align:right;
+    padding-top:20px;
+    padding-right:7.5%;
+}
+
+.ve-arrow {
+    height:50px;
+    width:50px;
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/blackbox1.png);
+    cursor:pointer;
+}
+
+.ve-intput-out {
+    margin-top:25px;
+    margin-left:18px;
+}
+
+.ve-intput-out > div{
+    display:inline-block;
+}
+
+.ve-time-input-area {
+    padding-left:15px;
+}
+
+.ve-data {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+    width:60px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
+}
+
+.ve-lbldata {
+    text-align:center;
+    padding:7px;
+    cursor:default;
+    width:65px;
+    display:inline-block;
+    ime-mode:disabled;
+    vertical-align:middle; 
+    font-size:18pt;
+}
+
+/* 外出時 */
+.veout-header {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_header3.png);
+    cursor:default;
+    height:50px;
+    width:86%;
+    margin-top:48px;
+    margin-left:7.5%;
+}
+
+.veout-body {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/featuresListBg3.png);
+    cursor:default;
+    height:200px;
+    width:86%;
+    margin-left:7.5%;
+}
+
+/* 預かり時 */
+.vekeep-header {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/pop_header3.png);
+    cursor:default;
+    height:50px;
+    width:86%;
+    margin-top:30px;
+    margin-left:7.5%;
+}
+
+.vekeep-body {
+    background-repeat:no-repeat;
+    background-size:98% 100%;
+    background-image: url(../Image/SC9L00252/featuresListBg3.png);
+    cursor:default;
+    height:200px;
+    width:86%;
+    margin-left:7.5%;
 }
 
 /**********************/

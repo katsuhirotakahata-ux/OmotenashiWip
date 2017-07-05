@@ -30,8 +30,10 @@ var L00252Const;
      * 画面内定数.
      */
     L00252Const = {
-        VISITOR : "1",    // 人数変更
-        VEHICLE : "2",    // 台数変更
+        VISITOR : "1",     // 人数変更
+        VEHICLE : "2",     // 台数変更
+        OUTTIME : "3",     // 外出戻り時間変更
+        KEEPTIME : "4",    // SMB預かり時間変更
     },
 
     /**
@@ -78,6 +80,12 @@ var L00252Const;
                 case L00252Const.VEHICLE:   // 台数変更時
                     min = 1; max = 60;
                     break;
+                case L00252Const.OUTTIME:   // 戻り時間変更
+                    min = 0; max = 60;
+                    break;
+                case L00252Const.KEEPTIME:  // 預かり時間変更
+                    min = 0; max = 60;
+                    break;
             }
 
             // 増減させる
@@ -96,6 +104,10 @@ var L00252Const;
             targetVal += val;
             if (min <= targetVal && targetVal <= max) {
                 target.val(targetVal);
+            } else if(min >= targetVal) {
+                target.val(min);
+            } else if (targetVal >= max) {
+                target.val(max);
             }
         },
 
@@ -118,13 +130,13 @@ var L00252Const;
             html.push('        <div class="leftArea-list-Area-data">');
             html.push('            <div id="wwn_vtr_minus' + idx + '" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>');
             html.push('            <div class ="wwn-vtr">');
-            html.push('                <input id="wwn_vtr' + idx + '" class="wwn-data" value="' + visitor + '" maxlength="2" /><p class="wwn-data">人</p>');
+            html.push('                <input type="text" id="wwn_vtr' + idx + '" class="wwn-data" value="' + visitor + '" maxlength="2" /><p class="wwn-lbldata">人</p>');
             html.push('            </div>');
             html.push('            <div id="wwn_vtr_plus' + idx + '" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>');
             html.push('');
             html.push('            <div id="wwn_ve_minus' + idx + '" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>');
             html.push('            <div class ="wwn-ve">');
-            html.push('                <input id="wwn_ve' + idx + '" class="wwn-data" value="' + vehicle + '" maxlength="2" /><p class="wwn-data">台</p>');
+            html.push('                <input type="text" id="wwn_ve' + idx + '" class="wwn-data" value="' + vehicle + '" maxlength="2" /><p class="wwn-lbldata">台</p>');
             html.push('            </div>');
             html.push('            <div id="wwn_ve_plus' + idx + '" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>');
             html.push('        </div>');
@@ -158,12 +170,12 @@ var L00252Const;
             // 台数プラス
             $('[id*=wwn_ve_plus]').off('click');
             $('[id*=wwn_ve_plus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_plus', '')), 1);
+                L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_plus', '')));
             });
             // 台数マイナス
             $('[id*=wwn_ve_minus]').off('click');
             $('[id*=wwn_ve_minus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VEHICLE, -1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_minus', '')), -1);
+                L00252.setChangeCntType(L00252Const.VEHICLE, -1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_minus', '')));
             });
 
             // 削除ボタン
@@ -229,7 +241,7 @@ var L00252Const;
             html.push('                <p class="arrow">＜</p>');
             html.push('            </div>');
             html.push('            <div class="wt-vtime">');
-            html.push('                <input id="wt_vtr' + idx + '" class="wt-vtime-data" value="' + vtr + '" maxlength="2" /><p class="wt-vtime-data">人</p>');
+            html.push('                <input type="text" id="wt_vtr' + idx + '" class="wt-vtime-data" value="' + vtr + '" maxlength="2" /><p class="wt-vtime-lbldata">人</p>');
             html.push('            </div>');
             html.push('            <div id="wt_vtr_plus' + idx + '" class="wt-arrow wt-vtime-right">');
             html.push('                <p class="arrow">＞</p>');
@@ -577,6 +589,23 @@ $(function () {
     // 作業人数設定 - 追加ボタン
     $('#btnWtAdd').on("click", function () {
         L00252.setWashTimeRow();
+    });
+
+
+    // 戻り時間のN分まえ変更処理
+    $('#veout-time-minus').on("click", function () {  //  L00252Const.KEEPTIME
+        L00252.setChangeCntType(L00252Const.OUTTIME, -5, $('#veout-time'));
+    });
+    $('#veout-time-plus').on("click", function () {
+        L00252.setChangeCntType(L00252Const.OUTTIME, 5, $('#veout-time'));
+    });
+
+    // SMB預かり時間のN分まえ変更処理
+    $('#vekeep-time-minus').on("click", function () {
+        L00252.setChangeCntType(L00252Const.KEEPTIME, -5, $('#vekeep-time'));
+    });
+    $('#vekeep-time-plus').on("click", function () {
+        L00252.setChangeCntType(L00252Const.KEEPTIME, 5, $('#vekeep-time'));
     });
 
     // 登録ボタン

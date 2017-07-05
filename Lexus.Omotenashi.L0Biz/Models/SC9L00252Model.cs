@@ -11,6 +11,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class SC9L00252Model : BaseModel
     {
+        /// <summary>
+        /// 設定値マスタ(L3-0023:SMB洗車引渡時のN分前着工時間)
+        /// </summary>
+        public string SMBHikiBefTime { get; set; }
+
+        /// <summary>
+        /// 設定値マスタ(L3-0024:外出時のN分前着工時間)
+        /// </summary>
+        public string TenpoRetBefTime { get; set; }
 
         /// <summary>
         /// 作業時間設定情報

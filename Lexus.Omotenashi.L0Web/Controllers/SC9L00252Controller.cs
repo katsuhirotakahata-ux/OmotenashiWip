@@ -48,13 +48,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 共通パラメータ
         /// </summary>
-        private CommonParameter cp
+        public CommonParameter cp = null;
+        private void getCommomParameter() 
         {
-            get
-            {
-                StackFrame stackFrame = new StackFrame(1);
-                return new CommonParameter(stackFrame.GetMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
-            }
+            StackFrame stackFrame = new StackFrame(1);
+            cp = new CommonParameter(stackFrame.GetMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
         }
 
         #endregion
@@ -66,19 +64,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            try
-            {
-                // 洗車マスタ情報取得
-                Model = this.Context.SC9L00252Service.GetVehicleMaster(cp);
-
-                return View(this.Model);
-            }
-            catch (Exception e)
-            {
-                Log.Error(e);
-                Log.Error(e.StackTrace);
-                throw;
-            }
+            return View(GetModel());
         }
 
         /// <summary>
@@ -87,7 +73,35 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns></returns>
         public ActionResult GetMasterData()
         {
-            return Json(this.Context.SC9L00252Service.GetVehicleMaster(cp));
+            return Json(GetModel());
+        }
+
+        /// <summary>
+        /// モデルを取得する
+        /// </summary>
+        /// <returns></returns>
+        private SC9L00252Model GetModel() 
+        {
+            SC9L00252Model model = new SC9L00252Model();
+
+            try
+            {
+                // CommonParameter初期化
+                getCommomParameter();
+
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
+                // 洗車マスタ情報取得
+                model = this.Context.SC9L00252Service.GetVehicleMaster(cp);
+
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+            }
+            return model;
         }
 
         /// <summary>

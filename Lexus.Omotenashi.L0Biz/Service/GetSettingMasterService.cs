@@ -18,6 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     {
         // 店舗コードの項目長定義
         const int tenpoItemLength = 3;
+        const int settingValueMaxLength = 27;
 
         #region コンストラクタ
         public GetSettingMasterService(L0ServiceContext serviceContext)
@@ -108,6 +109,55 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SettingValue = dto.SettingValue
             };
             return settingMaster;
+        }
+
+        /// <sammary>
+        /// 設定値マスタより一意の設定値情報を取得する。
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="gmblockCd">業務ブロックコード</param>
+        /// <param name="settingCd">設定値コード</param>
+        /// <param name="settingValue">設定値</param>
+        /// </sammary>
+        public int SetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd, string settingValue)
+        {
+            // kaisyaCd, tenpoCd, gmblockCdいずれかがNULLあるいは空白の場合、例外処理
+            if (String.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("parameter err (kaisyaCd)");
+            }
+            if (String.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("parameter err (tenpoCd)");
+            }
+            if (String.IsNullOrEmpty(gmblockCd))
+            {
+                throw new ArgumentException("parameter err (gmblockCd)");
+            }
+            if (String.IsNullOrEmpty(settingCd))
+            {
+                throw new ArgumentException("parameter err (settingCd)");
+            }
+            if (settingValue.Length >= settingValueMaxLength)
+            {
+                throw new ArgumentException("parameter err (settingValue Length Err)");
+            }
+            // 店舗コード桁合わせ
+            string changedTenpoCd = tenpoCd.PadRight(tenpoItemLength);
+
+            // 設定値の更新
+            int returnCode = 0;
+            int upcnt = this.DbContext.GetSettingMaster.SetSettingMaster(kaisyaCd, changedTenpoCd, gmblockCd, settingCd, settingValue);
+            if (upcnt == 0) 
+            {
+                returnCode = -1;   // 更新エラー(更新０件)
+            }
+            else if (upcnt > 1)
+            {
+                returnCode = -2;   // 更新エラー(複数更新)
+            }
+
+            return returnCode;
         }
         #endregion
     }
