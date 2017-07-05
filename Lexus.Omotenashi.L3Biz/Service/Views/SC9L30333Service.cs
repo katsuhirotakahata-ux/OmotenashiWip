@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId)
         {
             Log.Trace(cp.TraceProgress("GetVisitorGroup"));
-        
+
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorGroup(cp.cdKaisya, cp.cdTenpo, rttId).Distinct())
             {
                 yield return row.ToChipModel(cp);
@@ -266,10 +266,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public decimal GetFreeWash(CommonParameter cp, decimal rttId)
         {
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
-            if (dto == null) {
+            if (dto == null)
+            {
                 return -1;
             }
-            else {
+            else
+            {
                 return dto.NoWash;
             }
         }
@@ -406,7 +408,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             sii.chipNo = chipNo;
             sii.instructKbn = tsiji;
             var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new[] { sii });
-            
+
             return ret;
         }
 
@@ -707,7 +709,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
 
             ret.WorkComp = ConvUtil.IsWorkComplete(dto.CdUmokuteki, // 各ステータスを判断して完了か確認
-                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus); 
+                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus);
 
             // 入店時間
             ret.VisitingTime = dto.DtGmodori == null ? dto.dtKenti : dto.DtGmodori;
@@ -754,8 +756,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
-                                    dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
-                                 ? true 
+                                    dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
+                                 ? true
                                  : false;
 
             // 呈茶お好み

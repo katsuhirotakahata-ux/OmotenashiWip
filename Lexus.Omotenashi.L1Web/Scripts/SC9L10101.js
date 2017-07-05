@@ -278,6 +278,11 @@ SC9L10101.setReservationList = function(data) {
       rearArray.push(chip);
     }
 
+    // 削除の場合
+    if (item.CdStatus == '04') {
+      chip.addClass('delete-chip');
+    }
+
     var chipMain = new $('<div></div>');
 
     // 時刻情報
@@ -376,39 +381,46 @@ SC9L10101.setReservationList = function(data) {
     mokuteki += '</div></div>';
     chipMain.append(mokuteki);
 
-    // アイコン
-    var icons = '<div class="chip-icons"><ul class="chip-icons-list"><li>';
-    if (item.KbRyui != '0') {
-      icons += '<img src="' + SC9L10101.cautionImg + '" alt="留意事項">';
+    if (item.CdStatus == '04') {
+      // 削除の場合、復元ボタン表示
+      var delBtn = '<div class="visDeleteArea"><input type="button" class="deleteCancel" value="復 元"/></div>';
+      chipMain.append(delBtn);
     }
-    icons += '</li><li>';
-    if (item.KbGoyomei != '0') {
-      icons += '<img src="' + SC9L10101.goyomeiImg + '" alt="ご用命">';
-    }
-    icons += '</li><li>';
-    if (item.KbTransfer != '0') {
-      icons += '<img src="' + SC9L10101.transferImg + '" alt="申し送り">';
-    }
-    icons += '</li><li>';
-    if (item.KbExtbirth == 1) {
-      icons += '<img src="' + SC9L10101.cakeImg + '" alt="誕生日">';
-    }
-    icons += '</li><li>';
-    if (item.KbExtecare == 1) {
-      icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
-    }
-    icons += '</li><li>';
-    if (item.NoDnoseiri) {
-      icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
-    }
-    icons += '</li></ul></div>';
-    chipMain.append(icons);
+    else {
+      // 削除以外の場合、アイコンを表示
+      var icons = '<div class="chip-icons"><ul class="chip-icons-list"><li>';
+      if (item.KbRyui != '0') {
+        icons += '<img src="' + SC9L10101.cautionImg + '" alt="留意事項">';
+      }
+      icons += '</li><li>';
+      if (item.KbGoyomei != '0') {
+        icons += '<img src="' + SC9L10101.goyomeiImg + '" alt="ご用命">';
+      }
+      icons += '</li><li>';
+      if (item.KbTransfer != '0') {
+        icons += '<img src="' + SC9L10101.transferImg + '" alt="申し送り">';
+      }
+      icons += '</li><li>';
+      if (item.KbExtbirth == 1) {
+        icons += '<img src="' + SC9L10101.cakeImg + '" alt="誕生日">';
+      }
+      icons += '</li><li>';
+      if (item.KbExtecare == 1) {
+        icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
+      }
+      icons += '</li><li>';
+      if (item.NoDnoseiri) {
+        icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
+      }
+      icons += '</li></ul></div>';
+      chipMain.append(icons);
 
-    chipMain.append($('<div class="reservation-chip-swipe-area"></div>'));
+      chipMain.append($('<div class="reservation-chip-swipe-area"></div>'));
+    }
     chip.append(chipMain);
 
     // 左ボタンエリア
-    if (item.KbLyoyaku == '1' && item.CdStatus == '01') {
+    if (item.CdStatus == '01') {
       var leftBtn = '<div class="chip-reaction-red">';
       leftBtn += '<div class="chip-reaction-red-delete">削除</div>';
       leftBtn += '<div class="chip-reaction-red-button"></div>';
@@ -421,7 +433,7 @@ SC9L10101.setReservationList = function(data) {
         todayStr = today.getFullYear() + ('0' + (today.getMonth() + 1)).substr(-2) + ('0' + today.getDate()).substr(-2);
         todayFlag = item.DtYoyaku == todayStr;
     }
-    if ((!item.CdRtt || item.CdRtt == '0') && todayFlag) {
+    if ((!item.CdRtt || item.CdRtt == '0') && todayFlag && item.CdStatus != '04') {
       var rightBtn = '<div class="chip-reaction-blue">';
       rightBtn += '<div class="chip-reaction-blue-button"></div>';
       rightBtn += '<div class="chip-reaction-blue-raiten"><div class="chip-reaction-blue-raitentext">来店</div></div>';
@@ -447,6 +459,12 @@ SC9L10101.setReservationList = function(data) {
   visitChips.on('ChipTap', function () {
 
     var chip = $(this).parents('.reservation-chip');
+
+    // 削除チップは詳細開かない
+    if (chip.hasClass('delete-chip')) {
+      return;
+    }
+
     chip.removeClass('active');
     SC9L10101.AddShownReservationIdByChip(chip);
 
@@ -485,6 +503,12 @@ SC9L10101.setReservationList = function(data) {
       // 表示中の場合は閉じる
       $('#del-pop').hide();
     }
+  });
+
+  // 復元ボタンボタンを押した時の処理
+  $('.deleteCancel').on('click', function () {
+    SC9L10101.deleteCancelReservation($(this).parent().parent().parent().data('cdyoyakus'));
+    return false;
   });
 }
 
@@ -1260,14 +1284,50 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
       'yoyakuCd': yoyakuCd,
     },
     success: function (data) {
-      if (data) {
+      if (data.ResultCode == "9999") {
         console.error(data);
         alert('予約の削除に失敗しました');
+      } else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
       } else if (close) {
         // 詳細画面のキャンセル処理を行う
         document.getElementById(SC9L10101.detailsDialogId).contentWindow.SC9L10103.cancel();
         // 詳細画面を閉じる
         SC9L10101.registDetailsDialog();
+      }
+      else {
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      }
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      alert('来店予定リストの削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+}
+
+/**
+ * 来店予定リストを復元します
+ * @param {string} yoyakuCd - 予約ID
+ */
+SC9L10101.deleteCancelReservation = function (yoyakuCd) {
+  $.ajax({
+    type: 'POST',
+    url: SC9L10101.controllerPath + '/DeleteCancelReservation',
+    data: {
+      'yoyakuCd': yoyakuCd,
+    },
+    success: function (data) {
+      if (data.ResultCode == "9999") {
+        console.error(data);
+        alert('予約の復元に失敗しました');
+      } else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
       } else {
         // 画面の再読み込みを行う
         SC9L10101.load($('#SC9L10101-datepicker').val());
