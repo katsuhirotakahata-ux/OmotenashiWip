@@ -33,6 +33,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 退店済
                 /// </summary>
                 public static readonly string Leaving = "03";
+
+                /// <summary>
+                /// 削除済
+                /// </summary>
+                public static readonly string Delete = "04";
             }
 
             /// <summary>

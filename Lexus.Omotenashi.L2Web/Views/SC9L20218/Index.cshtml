@@ -42,20 +42,19 @@
     <!-- Header -->
     <div class="page-header">
       <div class="page-header-title">
-        <img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
         <ul class="SC9L20218-menu">
           <script type="text/javascript">
             writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
           </script>
         </ul>
+          <div class="title">Car Washing Board</div>
+        <img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
       </div>
 
-      <div id="andon">
-        @Html.Partial("_Andon", Model)
-      </div>
+
 
       <div class="header-datetime">
-        <span id="header-date"></span><br />
+        <div id="header-date" style="width: 1793px; float: left;"></div>
         <span id="header-time"></span>
       </div>
     </div>
@@ -64,10 +63,11 @@
     <div class="popupContentsArea">
       <div class="popupInputArea">
         <div class="searchResultRow">
-
           <div class="searchResultHeader">
             <div class="resultTitle">
-              <div class="resultTitleName">洗車一覧ボード</div>
+            <div id="andon">
+                @Html.Partial("_Andon", Model)
+            </div>
               <div class="resultSearch">
                 <div id="resultSearchName" class="resultSearchBtn">
                   <img draggable="false" src="@Url.Content("~/Image/SC9L20218/human1.png")" style="display:inline-block;"/>
