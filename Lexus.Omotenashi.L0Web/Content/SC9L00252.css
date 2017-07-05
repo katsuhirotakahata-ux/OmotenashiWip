@@ -120,14 +120,17 @@ body {
 }
 
 .wwn-list-Area1-basic {
-    padding-right:5px; 
-    padding-bottom:10px;
-    cursor:default;
-    height:50px;
-    width:140px;
     background-repeat:no-repeat;
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/basic_Label1.png);
+    margin-left:37px;
+    padding-top:8px;
+    padding-bottom:10px;
+    padding-right:5px; 
+    cursor:default;
+    height:50px;
+    width:136px;
+    position:absolute;
 }
 /************/
 
@@ -207,7 +210,7 @@ body {
 .wwn-data {
     text-align:center;
     padding:7px;
-    cursor:default;
+    /*cursor:default;*/
     width:60px;
     display:inline-block;
     ime-mode:disabled;
@@ -294,13 +297,13 @@ body {
     background-size:98% 100%;
     background-image: url(../Image/SC9L00252/basic_Label1.png);
     position: absolute;
-    margin-left: 48px; 
+    margin-left: 40px; 
     padding-top: 8px; 
     padding-right:5px; 
     padding-bottom:10px;
     cursor:default;
     height:50px;
-    width:140px;
+    width:148px;
 }
 .wt-list-Area2 {
     background-repeat:no-repeat;
@@ -400,7 +403,7 @@ body {
 .wt-vtime-data {
     text-align:center;
     padding:7px;
-    cursor:default;
+    /*cursor:default;*/
     width:60px;
     display:inline-block;
     ime-mode:disabled;
@@ -473,7 +476,7 @@ body {
 .ve-data {
     text-align:center;
     padding:7px;
-    cursor:default;
+    /*cursor:default;*/
     width:60px;
     display:inline-block;
     ime-mode:disabled;
