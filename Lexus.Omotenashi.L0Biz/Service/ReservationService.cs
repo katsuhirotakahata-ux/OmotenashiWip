@@ -84,9 +84,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 予約情報を元に既に来店済みか判断
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        public bool IsVisit(decimal yoyakuCd)
+        /// <param name="checkType">判断タイプ(1:来店 2:削除)</param>
+        public bool IsVisit(decimal yoyakuCd, string checkType)
         {
             DataTable dt = DbContext.ReservationRepository.GetRaitenTuti(yoyakuCd);
+            if (checkType == "1")
+            {
+                dt = DbContext.ReservationRepository.GetRaitenTuti(yoyakuCd);
+            }
+            else
+            {
+                dt = DbContext.ReservationRepository.GetRaitenTutiToReserv(yoyakuCd);
+            }
 
             if (dt == null || dt.Rows.Count == 0)
             {
