@@ -41,5 +41,12 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// 来店通知に対して、予約IDをひもづける際に利用します。
         /// </remarks>
         void UpdateVisitReservation(string cdRtt, string cdYoyaku);
+
+        /// <summary>
+        /// ステータスコードを取得する
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        string GetStatus(ReservationDTO dto);
     }
 }
