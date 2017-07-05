@@ -299,38 +299,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult GetAllVisitor(string floorCd)
         {
-            if (Request.IsAjaxRequest() && !string.IsNullOrEmpty(floorCd))
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
             {
-                var cp = CommonParam;
-                Log.Trace(cp.TraceStart());
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
 
-                try
-                {
-                    // 設定値を取得する
-                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+                // 来店者情報取得
+                var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
 
-                    // 来店者情報取得
-                    var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
+                var model = new Chips();
 
-                    var model = new Chips();
+                model.List = visitors.ToList();
 
-                    model.List = visitors.ToList();
-
-                    return PartialView("Chips", model);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(cp.TraceProgress(ex.ToString()));
-                    return new EmptyResult();
-                }
-                finally
-                {
-                    Log.Trace(cp.TraceEnd());
-                }
+                return PartialView("Chips", model);
             }
-            else
+            catch (Exception ex)
             {
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return new EmptyResult();
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
             }
         }
 
