@@ -1269,14 +1269,15 @@ var L30332Const;
         },
         //下スクロールボタン表示判定
         judgeDispArrowDown: function (tFloorChipArea) {
-            //チップ表示前のチップ表示エリアの高さ
-            var initFloorHeight = $(tFloorChipArea).height();
-            //チップ表示後のチップ表示エリアの高さ
-            var ChipDispFloorHeight = tFloorChipArea.scrollHeight;
-            if (initFloorHeight < ChipDispFloorHeight) {
-                return true;
-            } else {
+
+            // スクロールされたピクセル数
+            var scroll = tFloorChipArea.scrollTop;
+            // スクロール範囲の最大のピクセル数
+            var range = tFloorChipArea.scrollHeight - tFloorChipArea.offsetHeight;
+            if (range <= scroll) {
                 return false;
+            } else {
+                return true;
             }
         },
 
