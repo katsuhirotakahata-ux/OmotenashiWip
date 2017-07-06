@@ -10,29 +10,14 @@ using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 
 namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private ISC9L30332Service _SC9L30332 = null;
-
-        public ISC9L30332Service SC9L30332
-        {
-            get { return _SC9L30332 ?? (_SC9L30332 = BizProxy<ISC9L30332Service>.Create(new SC9L30332Service((L3ServiceContext)this))); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3Biz.Service.Views
 {
     /// <summary>
     /// 統合画面

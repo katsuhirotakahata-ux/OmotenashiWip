@@ -241,20 +241,81 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjGoyomei { get; set; }
 
         /// <summary>
+        /// 呈茶情報リスト
+        /// </summary>
+        public List<IC9L30329DrinkCustomerInfo> DrinkCustomerInfo { get; set; }
+
+        /// <summary>
+        /// 呈茶実績
+        /// </summary>
+        public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }
+
+        ///// <summary>
+        ///// 予約情報
+        ///// </summary>
+        //public List<ReservationModel> Reservation { get; set; }
+
+        public IC9L30329CustomerInfoData() 
+        {
+            DrinkCustomerInfo = new List<IC9L30329DrinkCustomerInfo>();
+            //this.Reservation = new List<ReservationModel>();
+        }
+
+    }
+
+    /// <summary>
+    /// 呈茶情報リスト
+    /// </summary>
+    public class IC9L30329DrinkCustomerInfo 
+    {
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// お客様カナ姓
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
+
+        /// <summary>
+        /// お客様カナ名
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakume { get; set; }
+
+        /// <summary>
+        /// お客さま名漢字
+        /// </summary>
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
+
+        /// <summary>
+        /// 顔画像URL
+        /// </summary>
+        [Column("MJ_SSKAOIMG")]
+        public string MjSskaoimg { get; set; }
+
+        /// <summary>
+        /// 続柄区分
+        /// </summary>
+        [Column("KB_ZOKUGARA")]
+        public string KbZokugara { get; set; }
+        
+        /// <summary>
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }
 
         /// <summary>
-        /// 予約情報
+        /// コンストラクタ
         /// </summary>
-        public List<ReservationModel> Reservation { get; set; }
-
-        public IC9L30329CustomerInfoData() 
+        public IC9L30329DrinkCustomerInfo()
         {
-            this.Reservation = new List<ReservationModel>();
+            DrinkInfoDataList = new List<IC9L30329DrinkInfoData>();
         }
-
     }
 
     /// <summary>

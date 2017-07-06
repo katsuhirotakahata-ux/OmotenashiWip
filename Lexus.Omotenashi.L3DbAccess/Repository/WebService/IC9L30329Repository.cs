@@ -272,7 +272,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="cdNotifyVisit">来店通知ID</param>
         /// <param name="customerId">顧客ID</param>
         /// <returns>呈茶実績情報</returns>
-        public List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
+        public List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, decimal customerId)
         {
             DataTable dt = new DataTable();
 
@@ -323,38 +323,48 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         }
 
         /// <summary>
-        /// 入出庫区分のリストを取得する
+        /// 来店通知IDより来店者リストを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
         /// <returns></returns>
-        public List<IC9L30329NyusyukkoDataDTO> GetNyusyukkoNameInfo(string kaisyaCd, string tenpoCd)
+        public List<IC9L30329_CustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, string rttId)
         {
             DataTable dt = new DataTable();
 
-            using (DbCommand command = this.Connection.CreateCommand())
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
+                var sb = new StringBuilder();
+                sb.AppendLine("--顧客詳細情報取得IF(IC9L30329-5)");
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_CSTMR,");
+                sb.AppendLine("  MJ_SSKAOIMG,");
+                sb.AppendLine("  MIN(KB_ZOKUGARA) KB_ZOKUGARA");
+                sb.AppendLine("FROM TVWL241V");
+                sb.AppendLine("WHERE CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
+                sb.AppendLine("  AND CD_RTT    = :CD_RTT");
+                sb.AppendLine("GROUP BY");
+                sb.AppendLine("  CD_CSTMR, MJ_SSKAOIMG");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  KB_ZOKUGARA  ASC");
 
-                sql.AppendLine("-- 入出庫区分のリスト取得(IC9L30329-4)");
-                sql.AppendLine(" SELECT CD_NYUSYUKKO ");
-                sql.AppendLine("      , MJ_NYUSYUKKO ");
-                sql.AppendLine("   FROM TVWL105M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
-                command.CommandText = sql.ToString();
+                cmd.CommandText = sb.ToString();
 
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
 
-                this.Fill(dt, command);
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<IC9L30329_CustomerDTO> list = new List<IC9L30329_CustomerDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<IC9L30329_CustomerDTO>(list, dt);
+
+                return list;
             }
-
-            List<IC9L30329NyusyukkoDataDTO> List = new List<IC9L30329NyusyukkoDataDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(List, dt);
-
-            return List;
         }
 
 

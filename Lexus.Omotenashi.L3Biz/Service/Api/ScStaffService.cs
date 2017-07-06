@@ -15,23 +15,6 @@ using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.ScStaff;
 
-namespace Lexus.Omotenashi.L3Biz.Service
-{
-    #region サービスコンテキスト
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private IScStaffService _scStaff = null;
-        public IScStaffService scStaff
-        {
-            get { return _scStaff ?? (_scStaff = new ScStaffService(this)); }
-        }
-    }
-    #endregion
-
-    #region 引数クラス
-    #endregion
-}
-
 namespace Lexus.Omotenashi.L3Biz.Service.Api
 {
     public class ScStaffService : BaseService<L3ServiceContext, L3DbAccessContext>, IScStaffService

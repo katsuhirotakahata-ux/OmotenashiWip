@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             {
                                 if (ga.Tables.Count() == 0)
                                 {
-                                    var table = new Table();
+                                    var table = new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table();
                                     table.Area = areaGroup.Key;
                                     ga.Tables.Add(table);
                                 }
@@ -233,7 +233,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
-                var table = new Table();
+                var table = new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table();
                 table.Area = areaCd;
                 table.Id = tableId;
                 table.Chips = Context.SC9L30333.GetVisitorInTable(cp, areaCd, tableId).ToList();

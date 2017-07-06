@@ -19,17 +19,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30326;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IIC9L30326Service _IC9L30326 = null;
-        public IIC9L30326Service IC9L30326Service
-        {
-            get { return _IC9L30326 ?? (_IC9L30326 = new IC9L30326Service((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
-
     class IC9L30326Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30326Service
     {
         #region 変数
