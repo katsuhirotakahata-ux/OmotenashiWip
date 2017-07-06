@@ -16,12 +16,25 @@ namespace Lexus.Omotenashi.L3Biz.Service
         #region 変数定義
 
         #region Views
+        private ISC9L30302Service _SC9L30302 = null;                      // (廃止)顧客管理画面
+        private ISC9L30303Service _SC9L30303 = null;                      // (廃止)お客様詳細画面
+        private ISC9L30305Service _SC9L30305 = null;                      // (廃止)退店画面
+        private ISC9L30313Service _SC9L30313 = null;                      // (廃止)車両検索リスト画面
+        private ISC9L30321Service _SC9L30321 = null;                      // (廃止)スタッフスケジュール登録画面
+        private ISC9L30328Service _SC9L30328 = null;                      // (廃止)店内利用状況詳細データの取得画面
+        private ISC9L30332Service _SC9L30332 = null;                      // 統合画面
+        private ISC9L30333Service _SC9L30333 = null;                      // フロア画面
+        private ISC9L30334Service _SC9L30334 = null;                      // 退店一覧画面
+        private SC9L30336Service _SC9L30336 = null;                       // お客様チップ
+        private ISC9L30341Service _SC9L30341 = null;                      // 外出一覧画面
+        private ISC9L30342Service _SC9L30342 = null;                      // お客様検索結果一覧画面
         #endregion
 
         #region Batch
         #endregion
 
         #region Aplication
+        private IL3VisitorService _l3Visitor = null;                      // 顧客管理共通処理
         private IScStaffService _scStaff = null;                          // スタッフAPI
         private IVisitorAreaSetPosiService _visitorAreaSetPosi = null;    // 来店者ステータス更新
         private IVisitorTenpoOutService _visitorTenpoOut = null;          // 退店API
@@ -51,12 +64,115 @@ namespace Lexus.Omotenashi.L3Biz.Service
         #region サービスコンテキスト取得
 
         #region Views
+        /// <summary>
+        /// 顧客管理画面
+        /// </summary>
+        public ISC9L30302Service SC9L30302
+        {
+            get { return _SC9L30302 ?? (_SC9L30302 = BizProxy<ISC9L30302Service>.Create(new SC9L30302Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// お客様詳細画面
+        /// </summary>
+        public ISC9L30303Service SC9L30303
+        {
+            get { return _SC9L30303 ?? (_SC9L30303 = BizProxy<ISC9L30303Service>.Create(new SC9L30303Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 退店画面
+        /// </summary>
+        public ISC9L30305Service SC9L30305
+        {
+            get { return _SC9L30305 ?? (_SC9L30305 = BizProxy<ISC9L30305Service>.Create(new SC9L30305Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 車両検索結果一覧画面
+        /// </summary>
+        public ISC9L30313Service SC9L30313
+        {
+            get { return _SC9L30313 ?? (_SC9L30313 = BizProxy<ISC9L30313Service>.Create(new SC9L30313Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// スタッフスケジュール登録画面
+        /// </summary>
+        public ISC9L30321Service SC9L30321
+        {
+            get { return _SC9L30321 ?? (_SC9L30321 = BizProxy<ISC9L30321Service>.Create(new SC9L30321Service(this))); }
+        }
+
+        /// <summary>
+        /// 店内利用状況表示画面
+        /// </summary>
+        public ISC9L30328Service SC9L30328
+        {
+            get { return _SC9L30328 ?? (_SC9L30328 = BizProxy<ISC9L30328Service>.Create(new SC9L30328Service(this))); }
+        }
+
+        /// <summary>
+        /// 統合画面
+        /// </summary>
+        public ISC9L30332Service SC9L30332
+        {
+            get { return _SC9L30332 ?? (_SC9L30332 = BizProxy<ISC9L30332Service>.Create(new SC9L30332Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// フロア画面
+        /// </summary>
+        public ISC9L30333Service SC9L30333
+        {
+            get { return _SC9L30333 ?? (_SC9L30333 = BizProxy<ISC9L30333Service>.Create(new SC9L30333Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 退店一覧
+        /// </summary>
+        public ISC9L30334Service SC9L30334
+        {
+            get { return _SC9L30334 ?? (_SC9L30334 = BizProxy<ISC9L30334Service>.Create(new SC9L30334Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// お客様チップ
+        /// </summary>
+        public SC9L30336Service SC9L30336
+        {
+            get { return _SC9L30336 ?? (_SC9L30336 = BizProxy<SC9L30336Service>.Create(new SC9L30336Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 外出一覧画面
+        /// </summary>
+        public ISC9L30341Service SC9L30341
+        {
+            get { return _SC9L30341 ?? (_SC9L30341 = BizProxy<ISC9L30341Service>.Create(new SC9L30341Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// お客様検索リスト
+        /// </summary>
+        public ISC9L30342Service SC9L30342
+        {
+            get { return _SC9L30342 ?? (_SC9L30342 = BizProxy<ISC9L30342Service>.Create(new SC9L30342Service((L3ServiceContext)this))); }
+        }
         #endregion
 
         #region Batch
         #endregion
 
         #region Aplication
+        /// <summary>
+        /// 顧客共通処理
+        /// </summary>
+        public IL3VisitorService L3Visitor
+        {
+            get { return _l3Visitor ?? (_l3Visitor = new L3VisitorService(this)); }
+        }
+
         /// <summary>
         /// スタッフAPI
         /// </summary>

@@ -1,6 +1,6 @@
 ﻿using Lexus.Omotenashi.L3Biz.Models;
 
-namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// 店内利用状況詳細Model
