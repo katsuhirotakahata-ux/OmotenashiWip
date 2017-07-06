@@ -544,23 +544,23 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// Resultsタグの定義
+            /// DrinkCustomerタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Results", IsNullable = false)]
-            private List<Results> outResults;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DrinkCustomer", IsNullable = false)]
+            private List<DrinkCustomer> outDrinkCustomer;
 
             /// <summary>
-            /// Resultsタグ用のプロパティ
+            /// DrinkCustomerタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Results", IsNullable = false)]
-            public List<Results> Results
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DrinkCustomer", IsNullable = false)]
+            public List<DrinkCustomer> DrinkCustomer
             {
-                get { return outResults; }
-                set { outResults = value; }
+                get { return outDrinkCustomer; }
+                set { outDrinkCustomer = value; }
             }
         }
 
@@ -748,6 +748,92 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outParkingArea; }
                 set { outParkingArea = value; }
+            }
+        }
+
+        /// <summary>
+        /// DrinkCustomerタグ用クラス
+        /// </summary>
+        public class DrinkCustomer
+        {
+            /// <summary>
+            /// Kanameiタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanamei", IsNullable = false)]
+            private string outKanamei;
+
+            /// <summary>
+            /// Kanameiタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanamei", IsNullable = false)]
+            public string Kanamei
+            {
+                get { return outKanamei; }
+                set { outKanamei = value; }
+            }
+
+            /// <summary>
+            /// Kanjimeiタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanjimei", IsNullable = false)]
+            private string outKanjimei;
+
+            /// <summary>
+            /// Kanameiタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanjimei", IsNullable = false)]
+            public string Kanjimei
+            {
+                get { return outKanjimei; }
+                set { outKanjimei = value; }
+            }
+
+            /// <summary>
+            /// ImageUrlタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ImageUrl", IsNullable = false)]
+            private string outImageUrl;
+
+            /// <summary>
+            /// Kanameiタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ImageUrl", IsNullable = false)]
+            public string ImageUrl
+            {
+                get { return outImageUrl; }
+                set { outImageUrl = value; }
+            }
+
+            /// <summary>
+            /// Resultsタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Results", IsNullable = false)]
+            private List<Results> outResults;
+
+            /// <summary>
+            /// Resultsタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Results", IsNullable = false)]
+            public List<Results> Results
+            {
+                get { return outResults; }
+                set { outResults = value; }
             }
         }
 
