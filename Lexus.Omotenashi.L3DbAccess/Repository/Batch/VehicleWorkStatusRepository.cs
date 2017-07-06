@@ -218,7 +218,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                    -- 作業開始日時の更新
                                    CASE :WORK_JISEKI
                                       WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
-                                      WHEN :JISEKI_MAINTENANCE_IN       THEN SYSDATE
+                                      WHEN :JISEKI_MAINTENANCE_IN       THEN :DT_KOSIN
                                       WHEN :JISEKI_MAINTENANCE_COMPLETE THEN NVL(L313T.DT_MAINTST, :DT_KOSIN)
                                       END  N_DT_MAINTST,
                                    -- 作業終了日時の更新
