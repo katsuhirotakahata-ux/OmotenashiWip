@@ -146,7 +146,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 foreach (var cdyoyaku in cdyoyakus)
                 {
                     // 来店中か判断
-                    if (l0Context.ReservationService.IsVisit(decimal.Parse(cdyoyaku)))
+                    if (l0Context.ReservationService.IsVisit(decimal.Parse(cdyoyaku), "2"))
                     {
                         result = "7000";
                         message = Message[Msg.MSG10101002];
@@ -195,7 +195,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // 既に来店しているかチェック
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
 
-                if (l0Context.ReservationService.IsVisit(decimal.Parse(yoyakuCd)))
+                if (l0Context.ReservationService.IsVisit(decimal.Parse(yoyakuCd), "1"))
                 {
                     result = "7000";
                     message = Message[Msg.MSG10101001];
