@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
             else
             {
-                return target.Value.ToString("mm/dd HH:mm");
+                return target.Value.ToString("MM/dd HH:mm");
             }
         }
 
