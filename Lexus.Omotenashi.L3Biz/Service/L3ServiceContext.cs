@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IScStaffService scStaff
         {
-            get { return _scStaff ?? (_scStaff = new ScStaffService(this)); }
+            get { return _scStaff ?? (_scStaff = BizProxy<IScStaffService>.Create(new ScStaffService(this))); }
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IVisitorAreaSetPosiService VisitorAreaSetPosi
         {
-            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = new VisitorAreaSetPosiService((L3ServiceContext)this)); }
+            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = BizProxy<IVisitorAreaSetPosiService>.Create(new VisitorAreaSetPosiService((L3ServiceContext)this))); }
         }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IVisitorTenpoOutService visitorTenpoOut
         {
-            get { return _visitorTenpoOut ?? (_visitorTenpoOut = new VisitorTenpoOutService(this)); }
+            get { return _visitorTenpoOut ?? (_visitorTenpoOut = BizProxy<IVisitorTenpoOutService>.Create(new VisitorTenpoOutService(this))); }
         }
         #endregion
 
@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IIC9L30326Service IC9L30326Service
         {
-            get { return _IC9L30326 ?? (_IC9L30326 = new IC9L30326Service((L3ServiceContext)this)); }
+            get { return _IC9L30326 ?? (_IC9L30326 = BizProxy<IIC9L30326Service>.Create(new IC9L30326Service((L3ServiceContext)this))); }
         }
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IIC9L30327Service IC9L30327Service
         {
-            get { return _IC9L30327 ?? (_IC9L30327 = new IC9L30327Service((L3ServiceContext)this)); }
+            get { return _IC9L30327 ?? (_IC9L30327 = BizProxy<IIC9L30327Service>.Create(new IC9L30327Service((L3ServiceContext)this))); }
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IIC9L30329Service IC9L30329Service
         {
-            get { return _IC9L30329 ?? (_IC9L30329 = new IC9L30329Service((L3ServiceContext)this)); }
+            get { return _IC9L30329 ?? (_IC9L30329 = BizProxy<IIC9L30329Service>.Create(new IC9L30329Service((L3ServiceContext)this))); }
         }
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IIC9L30330Service IC9L30330Service
         {
-            get { return _IC9L30330 ?? (_IC9L30330 = new IC9L30330Service((L3ServiceContext)this)); }
+            get { return _IC9L30330 ?? (_IC9L30330 = BizProxy<IIC9L30330Service>.Create(new IC9L30330Service((L3ServiceContext)this))); }
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IIC9L30414Service IC9L30414Service
         {
-            get { return _IC9L30414 ?? (_IC9L30414 = new IC9L30414Service((L3ServiceContext)this)); }
+            get { return _IC9L30414 ?? (_IC9L30414 = BizProxy<IIC9L30414Service>.Create(new IC9L30414Service((L3ServiceContext)this))); }
         }
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public IIC9L30505Service IC9L30505Service
         {
-            get { return _IC9L30505 ?? (_IC9L30505 = new IC9L30505Service((L3ServiceContext)this)); }
+            get { return _IC9L30505 ?? (_IC9L30505 = BizProxy<IIC9L30505Service>.Create(new IC9L30505Service((L3ServiceContext)this))); }
         }
         #endregion
 
