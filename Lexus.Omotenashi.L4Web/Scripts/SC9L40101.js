@@ -65,6 +65,10 @@ SC9L40101.VehicleWashNumber = new Object();
  * 洗車情報リスト
  */
 SC9L40101.WashWaitVehicleList = new Array();
+/**
+ * 一時間当たりの洗車台数
+ */
+SC9L40101.WashNumberPerHour = 0;
 
 /**
  * 読み込み
@@ -148,6 +152,8 @@ SC9L40101.SetData = function(data) {
   SC9L40101.SetWorkerNumber(data.WorkerNumber);
   SC9L40101.WashWaitVehicleList = data.WashWaitVehicleList;
   SC9L40101.SetChipList(data.WashWaitVehicleList);
+  SC9L40101.WashNumberPerHour = data.WashNumberPerHour;
+  SC9L40101.SetUpdateWashFrameTimer();
   SC9L40101.HideLoading();
 }
 /**
@@ -190,6 +196,45 @@ SC9L40101.UpdateWorkerNumber = function () {
   setTimeout(SC9L40101.UpdateWorkerNumber, delay);
 }
 /**
+ * 洗車枠更新タイミングで画面を更新します
+ */
+SC9L40101.UpdateWashFrame = function () {
+  SC9L40101.UpdateWashFrameId = null;
+  // 画面操作中かの判定
+  if ($('#overlay').is(':visible')) {
+    // 操作中ならフラグを立てる
+    SC9L40101.isReception = true;
+  } else {
+    // 画面更新
+    SC9L40101.Load();
+  }
+  SC9L40101.SetUpdateWashFrameTimer();
+}
+/**
+ * 洗車枠更新タイミングのタイマーID
+ */
+SC9L40101.UpdateWashFrameId = null;
+/**
+ * 洗車枠更新タイミングのタイマーを設定します
+ */
+SC9L40101.SetUpdateWashFrameTimer = function () {
+  if (SC9L40101.UpdateWashFrameId) {
+    // 動作中のタイマーを停止
+    clearTimeout(SC9L40101.UpdateWashFrameId);
+  }
+  if (SC9L40101.WashNumberPerHour == 0) {
+    // 1時間当たりの洗車台数が0の場合は更新しない
+    return;
+  }
+  var time = new Date;
+  var secUnit = 60 * 60 / SC9L40101.WashNumberPerHour;
+  var currentSec = time.getMinutes() * 60 + time.getSeconds();
+  var nextSec = (Math.floor(currentSec / secUnit) + 1) * secUnit;
+  // 時刻ズレを考慮して1分後に更新する
+  var delay = (nextSec - currentSec + 60) * 1000;
+  SC9L40101.UpdateWashFrameId = setTimeout(SC9L40101.UpdateWashFrame, delay);
+}
+/**
  * リストにチップをセットします
  */
 SC9L40101.SetChipList = function(data) {
@@ -216,7 +261,10 @@ SC9L40101.SetChipList = function(data) {
     chip += '</div>';
     chip += '<div class="chip-status">';
     chip += '<div class="chip-status-state">' + (item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || '') + '</div>';
-    chip += '<div class="chip-status-time">引渡：<span>' + SC9L40101.FormatTime(item.Hikiwatasi) + '</span></div>';
+    chip += '<div class="chip-status-time">納期：<span>' + SC9L40101.FormatTime(item.Hikiwatasi) + '</span></div>';
+    if (item.DdUmodori) {
+      chip += '<div class="chip-status-time">戻り：<span>' + SC9L40101.GetTimeOrDate(item.DdUmodori, item.TmUmodori) + '</span></div>';
+    }
     chip += '</div>';
     chip += '<div class="chip-okyakusama">';
     chip += '<div class="chip-okyakusama-name">';
@@ -266,7 +314,13 @@ SC9L40101.SetPop = function(index) {
   $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
   $('#popup .chip-carinfo-number02').text(item.addNumber || '');
   $('#popup .chip-status-state').text((item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || ''));
-  $('#popup .chip-status-time span').text(SC9L40101.FormatTime(item.Hikiwatasi));
+  $('#popup-noki span').text(SC9L40101.FormatTime(item.Hikiwatasi));
+  if (item.DdUmodori) {
+    $('#popup-modori').show();
+    $('#popup-modori span').text(SC9L40101.GetTimeOrDate(item.DdUmodori, item.TmUmodori));
+  } else {
+    $('#popup-modori').hide();
+  }
   $('#popup .chip-consideration').html(SC9L40101.CommaToNewLine(item.ryui));
   $('#popup .chip-order').html(SC9L40101.CommaToNewLine(item.Sntagyme));
   if (item.CdStatus == '01') {
@@ -329,6 +383,28 @@ SC9L40101.GetTime = function(date) {
   }
   var time = new Date(date.toString());
   return ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);
+}
+/**
+ * 当日なら時間、当日でなければ日付を取得します
+ */
+SC9L40101.GetTimeOrDate = function (dd, tm) {
+  if (!dd) {
+    return '';
+  }
+  var today = new Date();
+  if (today.getFullYear() == dd.substr(0, 4) &&
+    today.getMonth() + 1 == dd.substr(4, 2) &&
+    today.getDate() == dd.substr(6, 2)) {
+    // 当日なので HH:mm を返す
+    if (tm) {
+      return tm.substr(0, 2) + ':' + tm.substr(2, 2);
+    } else {
+      return '--:--';
+    }
+  } else {
+    // 当日でないので MM/dd を返す
+    return dd.substr(4, 2) + '/' + dd.substr(6, 2);
+  }
 }
 /**
  * 予定時間以降なら赤色になるクラス名を返します

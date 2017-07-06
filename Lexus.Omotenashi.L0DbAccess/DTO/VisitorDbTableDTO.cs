@@ -182,10 +182,99 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
     public class TVWL310TDTO : BasicDTO
     {
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public int NoRChip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCustomer { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column("KB_RCHIP")]
+        public int KbRChip { get; set; }
+
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 呈茶指示フラグ
+        /// </summary>
+        [Column("KB_TSIJI")]
+        public string KbTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
+        [Column("FL_TSIJI")]
+        public string FlTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延応対社員コード
+        /// </summary>
+        [Column("CD_TSIJISC")]
+        public string CdTSijiSc { get; set; }
+
+        /// <summary>
+        /// 次回呈茶予定日時
+        /// </summary>
+        [Column("DT_NTEICYA")]
+        public DateTime? DtNextTeicya { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string KbDelete { get; set; }
+
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        [Column("DD_TAITEN")]
+        public DateTime? DdTaiten { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL310TDTO(string user = null, string program = null)
             : base("TVWL310T", user, program)
+        {
+        }
+
+        public TVWL310TDTO()
+            : base("TVWL310T", null, null)
         {
         }
     }
@@ -426,6 +515,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// </summary>
         [Column("NO_WPEOPLE")]
         public int NoWPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL314MDTO()
+        {
+        }
 
         /// <summary>
         /// コンストラクタ

@@ -86,5 +86,48 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_ZOKUGARA")]
         public string CdZokugara { get; set; }
 
+        /// <summary>
+        /// 削除区分(1:削除、0:使用)
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string KbDelete { get; set; }
+
+    }
+
+    /// <summary>
+    /// 呈茶実績削除
+    /// </summary>
+    public class TeicyaJissekiDeleteDTO
+    {
+        /// <summary>SEQ</summary>
+        [Column("NO_SEQ")]
+        public decimal CdSeq { get; set; }
+
+        /// <summary>顧客ID</summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>呈茶実績日</summary>
+        [Column("DT_NTEICYA")]
+        public DateTime? DtNTeicya { get; set; }
+
+        /// <summary>ドリンクID1</summary>
+        [Column("CD_DRINK")]
+        public string CdDrink { get; set; }
+
+        /// <summary>ドリンクID2</summary>
+        [Column("CD_DRINK2")]
+        public string CdDrink2 { get; set; }
+
+        /// <summary>呈茶実績日</summary>
+        [Column("DT_TEICYA")]
+        public DateTime DtTeicya { get; set; }
+
+        /// <summary>
+        /// 削除区分(1:削除、0:使用)
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string KbDelete { get; set; }
+
     }
 }

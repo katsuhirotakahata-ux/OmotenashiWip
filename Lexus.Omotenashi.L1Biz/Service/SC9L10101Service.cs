@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
@@ -575,9 +576,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             // 現在の予約情報を取得
             SC9L10101DTO dto = this.DbContext.SC9L10101Repository.GetReservationList(yoyakuCd);
-            
+
             // 来店予定リストを削除
-            int del101tCount = this.DbContext.SC9L10101Repository.DeleteTVWL101T(yoyakuCd);
+            int del101tCount =
+                this.DbContext.SC9L10101Repository.UpdateReservStatus(
+                    yoyakuCd
+                  , L1Constant.TVWL101TConst.CD_STATUS.NonVisit
+                  , L1Constant.TVWL101TConst.CD_STATUS.Delete);
+
             // 削除出来なかった場合はエラーを返します
             if (del101tCount == 0)
             {
@@ -598,6 +604,31 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt)
         {
             return this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyakuDt);
+        }
+
+        /// <summary>
+        /// 予約の復元処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        public int DeleteCancelReservation(string kaisyaCd, string tenpoCd, string yoyakuCd)
+        {
+            // 来店予定リストを復元
+            int del101tCount = 
+                this.DbContext.SC9L10101Repository.UpdateReservStatus(
+                    yoyakuCd
+                  , L1Constant.TVWL101TConst.CD_STATUS.Delete
+                  , L1Constant.TVWL101TConst.CD_STATUS.NonVisit);
+
+            // 復元出来なかった場合はエラーを返します
+            if (del101tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+            }
+
+            return 0;
         }
     }
 }

@@ -9,7 +9,7 @@ using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.Common.DbUtil
 {
-    public abstract class BaseRepository
+    public abstract class BaseRepository : MarshalByRefObject
     {
         BaseDbAccessContext _context;
         private string _programId;

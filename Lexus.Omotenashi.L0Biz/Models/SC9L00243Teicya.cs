@@ -17,6 +17,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string Okonomi;
 
         /// <summary>
+        /// 呈茶削除フラグ
+        /// </summary>
+        public string TeicyaDelFlg;
+
+        /// <summary>
         /// 呈茶実績動作モード（1:参照、2:編集）
         /// </summary>
         public string ModeC { get; set; }
