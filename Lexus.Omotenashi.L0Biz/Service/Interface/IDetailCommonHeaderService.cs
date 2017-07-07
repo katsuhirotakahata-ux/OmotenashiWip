@@ -15,8 +15,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
-        OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd);
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd, string nameChangeFlgScreen);
 
         /// <summary>
         /// 以下のDBの客さま名漢字とカナを更新します

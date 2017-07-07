@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         null,
                         GetNullableId(Model.CdVcl),
                         GetNullableId(Model.CdCstmr),
-                        Model.CdTenpo);
+                        Model.CdTenpo, "0");
                 }
                 else
                 {
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         null,
                         GetNullableId(Model.CdVcl),
                         GetNullableId(Model.CdCstmr),
-                        Model.CdTenpo);
+                        Model.CdTenpo, "0");
                 }
 
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
