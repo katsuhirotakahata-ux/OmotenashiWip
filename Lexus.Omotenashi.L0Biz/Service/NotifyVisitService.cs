@@ -441,7 +441,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 来店目的
                             sbMokuteki.Remove(sbMokuteki.Length - 1, 1);
-                        } 
+                        }
+
                         // 文字列の長さが0ではない場合
                         if (sbMokutekiCd.Length != 0)
                         {
@@ -535,7 +536,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter["DAISYABAN"] = Parameter["DAISYABAN"].PadLeft(4, '0');
                         }
                     }
-                    
+                    //予約情報無しの場合
+                    else
+                    {
+                        // 未来予定有りの場合
+                        if (registRow["DD_MIRAIYOTEI"] != DBNull.Value)
+                        {
+                            // 未来予約日付
+                            Parameter["MIRAIDATE"] = registRow["DD_MIRAIYOTEI"].ToString().Substring(4);
+                            // 来店目的
+                            Parameter["MOKUTEKI"] = registRow["MJ_MIRAIYOTEI"].ToString();
+                        }
+                    }
+
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Trace(" iPhone（AppleWatch用)へ来店通知 開始");
                     SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
@@ -1275,6 +1288,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     notifyEntity.DdSgyoed = plan.DdSgyoed;
                     notifyEntity.TmSgyoed = plan.TmSgyoed;
 
+                }
+
+                // 未来予定取得月数を取得
+                SettingMasterModel setMst = this.ServiceContext.SettingMaster.GetSettingMaster(
+                    notifyEntity.CdKaisya, notifyEntity.CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, "0016");
+                int addMonthCnt = 1;
+                if (setMst == null || string.IsNullOrWhiteSpace(setMst.SettingValue))
+                {
+                    Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L00, CD_SETTING=0016]", MethodBase.GetCurrentMethod().Name));
+                }
+                else
+                {
+                    addMonthCnt = int.Parse(setMst.SettingValue);
+                }
+
+                var miraiYotei = this.DbContext.NotifyVisitRepository.GetMiraiYotei(
+                    notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdCstmr, notifyEntity.CdVcl, addMonthCnt);
+
+                if (miraiYotei.Rows.Count > 0)
+                {
+                    notifyEntity.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();
+                    notifyEntity.TmMiraiyotei = miraiYotei.Rows[0]["TM_YOTEI"].ToString();
+                    notifyEntity.MjMiraiyotei = miraiYotei.Rows[0]["MJ_MOKUTEKI_YDAY"].ToString();
                 }
 
                 var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity);

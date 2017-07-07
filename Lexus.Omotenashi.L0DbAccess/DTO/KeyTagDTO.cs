@@ -25,6 +25,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string FgNew { get; set; }
 
         /// <summary>
+        /// 通知区分
+        /// </summary>
+        [Column("KB_RTT")]
+        public string KbRtt { get; set; }
+
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        [Column("CD_UKEST")]
+        public string CdUkest { get; set; }
+
+        /// <summary>
         /// 受付時来店目的コード
         /// </summary>
         [Column("CD_UMOKUTEKI")]
