@@ -91,6 +91,49 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return settingmaster;
         }
+
+
+        /// <sammary>
+        /// 設定値マスタの値を更新する
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="gmblockCd">業務ブロックコード</param>
+        /// <param name="settingCd">設定値コード</param>
+        /// <param name="settingValue">設定値</param>
+        /// </sammary>
+        public int SetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd, string settingValue)
+        {
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" -- 設定値マスタ変更 ");
+                sb.AppendLine(" UPDATE TVWL003M     ");
+                sb.AppendLine("    SET MJ_SETVALUE  = :MJ_SETVALUE ");
+                sb.AppendLine("      , DT_KOSIN     = SYSTIMESTAMP ");
+                sb.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA   ");
+                sb.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO  ");
+                sb.AppendLine("  WHERE CD_KAISYA    = :CD_KAISYA   ");
+                sb.AppendLine("    AND CD_TENPO     = :CD_TENPO    ");
+                sb.AppendLine("    AND CD_GMBLOCK   = :CD_GMBLOCK  ");
+                sb.AppendLine("    AND CD_SETTING   = :CD_SETTING  ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_GMBLOCK", gmblockCd);
+                cmd.Add(":CD_SETTING", settingCd);
+                cmd.Add(":MJ_SETVALUE", settingValue);
+
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }
+
+        }
+
         #endregion
     }
 }
