@@ -30,7 +30,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         public KeyTagDTO GetKagiTag(decimal rttCd)
         {
             string sql =
-                "SELECT CD_RTT, FG_NEW, CD_UMOKUTEKI, KJ_OKYAKUM, KJ_SIYOM, MJ_SYASYU, NO_NOSEIRI, MJ_RTMOKUTEKI, KB_UMATIGAISYUTU, DT_KENTI, DD_UMODORI, TM_UMODORI, MJ_RYUUI, MJ_SNTAGYME "
+                "SELECT CD_RTT, FG_NEW, KB_RTT, CD_UKEST, CD_UMOKUTEKI, "
+              + "KJ_OKYAKUM, KJ_SIYOM, MJ_SYASYU, NO_NOSEIRI, MJ_RTMOKUTEKI, KB_UMATIGAISYUTU, DT_KENTI, DD_UMODORI, TM_UMODORI, MJ_RYUUI, MJ_SNTAGYME "
               + "FROM TVWL240V "
               + "WHERE CD_RTT = :CD_RTT ";
 
