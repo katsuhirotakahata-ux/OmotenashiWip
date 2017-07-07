@@ -207,5 +207,32 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return workerNumber;
         }
+
+        /// <summary>
+        /// 洗車待ち時間取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>洗車待ち時間</returns>
+        public int GetWashWaitTime(string cdKaisya, string cdTenpo)
+        {
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+            var watch = Stopwatch.StartNew();
+
+            int washWaitTime = 0;
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                washWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                throw;
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return washWaitTime;
+        }
     }
 }
