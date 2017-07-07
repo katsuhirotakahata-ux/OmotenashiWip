@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {

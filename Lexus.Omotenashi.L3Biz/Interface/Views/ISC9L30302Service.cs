@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
-namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     public interface ISC9L30302Service
     {
