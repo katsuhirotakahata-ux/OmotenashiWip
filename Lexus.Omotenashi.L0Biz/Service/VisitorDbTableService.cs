@@ -184,6 +184,23 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
         #endregion
 
         #region SELECT
+        /// <summary>
+        /// 来店通知単位のデータを取得する
+        /// </summary>
+        /// <returns></returns>
+        public List<TVWL310TModel> GetTable(string cdKaisya, string cdTenpo, decimal rttCd)
+        {
+            List<TVWL310TDTO> dto = this.DbContext.TVWL310T.Select(cdKaisya, cdTenpo, rttCd);
+            List<TVWL310TModel> model = new List<TVWL310TModel>();
+            for (int i = 0; i < dto.Count(); i++)
+            {
+                var work = new TVWL310TModel();
+                work.setModel(dto[i]);
+                model.Add(work);
+            }
+
+            return model;
+        }
         #endregion
 
         #region INSERT

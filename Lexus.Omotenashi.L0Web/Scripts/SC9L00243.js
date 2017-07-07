@@ -55,6 +55,11 @@ SC9L00243.jsonObj = {};
 SC9L00243.copyJsonObj = {};
 
 /**
+ * 呈茶実績削除
+ */
+SC9L00243.teicyaDelFlg = '';
+
+/**
  * 来店詳細画面を管理するコントローラへのパス
  */
 SC9L00243.controllerPath = 'SC9L00243';
@@ -508,6 +513,7 @@ SC9L00243.reloadTeicya = function () {
     // ヘッダー
     var tag = "<tr><th class='teicha'>呈茶時刻</th>";
     var width = 196;
+    var viewDeleteButton = false;
     for (var i in SC9L00243.jsonObj.KyakuList) {
 
         if (SC9L00243.jsonObj.KyakuList[i].ZokugaraKb == "0") {
@@ -518,11 +524,22 @@ SC9L00243.reloadTeicya = function () {
             width += 170;
         }
     }
+    for (var i in SC9L00243.teicyaJsonObj) {
+        // 削除可能フラグが立っており、まだ削除がされていない場合、削除ボタンの列を追加
+        if (SC9L00243.teicyaJsonObj[i].fgDelete == "1" && SC9L00243.teicyaDelFlg == "") {
+            tag += "<th class='delBtn'></th>";
+            width += 50;
+            viewDeleteButton = true;
+            break;
+        }
+    }
+
     tag += "</tr>";
     $("#teicyaBox").width(width);
 
     // 今回呈茶
-    tag += "<tr><td>--:--</td>";
+    var konkaiTag = "<tr><td>--:--</td>";
+    var konkaiViewFlg = "0";
     for (var j in SC9L00243.jsonObj.KyakuList) {
         var className = '';
         if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
@@ -531,7 +548,7 @@ SC9L00243.reloadTeicya = function () {
             className = 'douhan01 Ellipsis';
         }
         if (SC9L00243.jsonObj.KyakuList[j].DrinkNameList == null) {
-            tag += "<td>-</td>";
+            konkaiTag += "<td>-</td>";
         } else {
             var drink = "";
             var cnt = 2;
@@ -546,17 +563,37 @@ SC9L00243.reloadTeicya = function () {
             }
             if (drink == "") {
                 drink = "-";
+            } else {
+                konkaiViewFlg = "1";
             }
-            tag += "<td class='" + className + "'>" + drink + "</td>";
+            konkaiTag += "<td class='" + className + "'>" + drink + "</td>";
         }
     }
-    tag += "</tr>";
+    if (viewDeleteButton) {
+        konkaiTag += "<td class='delcol'></td>";
+    }
+
+    konkaiTag += "</tr>";
+
+    if (konkaiViewFlg == "1") {
+        tag += konkaiTag
+    } else {
+        if (SC9L00243.teicyaJsonObj.length == 1) {
+            if (SC9L00243.teicyaJsonObj[0].dtTeicyaActual == ""
+                || (viewDeleteButton == false && SC9L00243.teicyaJsonObj[0].fgDelete == "1")) {
+                tag += konkaiTag
+            }
+        }
+    }
 
     // 呈茶実績
     var output = false;
     for (var i in SC9L00243.teicyaJsonObj) {
         if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
             continue; // ここでやっていたことは今回呈茶で賄う
+        }
+        if (SC9L00243.teicyaJsonObj[i].fgDelete == "1" && SC9L00243.teicyaDelFlg == "1") {
+            continue; // 削除されていた場合には、再表示しない
         }
         tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
         for (var j in SC9L00243.jsonObj.KyakuList) {
@@ -582,9 +619,24 @@ SC9L00243.reloadTeicya = function () {
             }
             output = false;
         }
+        if (viewDeleteButton) {
+            if (SC9L00243.teicyaJsonObj[i].fgDelete == "1") {
+                tag += "<td class='delcol'><div class='closebtn'></div></td>";
+            } else {
+                tag += "<td class='delcol'></td>";
+            }
+        }
         tag += "</tr>";
     }
     $('#teicyaContent').append(tag);
+}
+
+/**
+ * 呈茶情報削除
+ */
+SC9L00243.deleteTeicya = function (btnObj) {
+    SC9L00243.teicyaDelFlg = '1';
+    SC9L00243.reloadTeicya();
 }
 
 /**
@@ -683,7 +735,8 @@ SC9L00243.commit = function () {
             CstmrCd: SC9L00243.cstmrCd,
             VclCd: SC9L00243.vclCd,
             Teicya: {
-                Okonomi: $('#okonomiEdit').val()
+                Okonomi: $('#okonomiEdit').val(),
+                TeicyaDelFlg: SC9L00243.teicyaDelFlg
             },
             Json: SC9L00243.jsonObj,
             GoyomeiList: OC9L00230.goyomeiList,
@@ -780,6 +833,11 @@ $(function () {
         var error = SC9L00243.hideLoading;
 
         SC9L00243.tryAction.call(this, action, error);
+    });
+
+    // 呈茶実績削除ボタン押下
+    $(document).on("click", ".closebtn", function () {
+        SC9L00243.deleteTeicya($(this));
     });
 });
 

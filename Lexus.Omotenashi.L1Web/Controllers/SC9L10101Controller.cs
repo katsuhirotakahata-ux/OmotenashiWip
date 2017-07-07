@@ -127,14 +127,17 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         }
 
         [HttpPost]
-        public string DeleteReservation(string yoyakuCd)
+        public ActionResult DeleteReservation(string yoyakuCd)
         {
             string message = string.Empty;
+            string result = "0";
 
             try
             {
                 var watch = Stopwatch.StartNew();
                 Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
+
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
 
                 this.Context.Start();
 
@@ -142,9 +145,28 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 foreach (var cdyoyaku in cdyoyakus)
                 {
+                    // 来店中か判断
+                    if (l0Context.ReservationService.IsVisit(decimal.Parse(cdyoyaku), "2"))
+                    {
+                        result = "7000";
+                        message = Message[Msg.MSG10101002];
+                        break;
+                    }
+
                     this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
                 }
-                this.Context.Success();
+
+                // 正常終了時
+                if (result == "0")
+                {
+                    // コミット
+                    this.Context.Success();
+                }
+                else
+                {
+                    // ロールバック
+                    this.Context.Abort();
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }
@@ -152,10 +174,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(ex);
+                result = "9999";
                 message = ex.Message;
             }
 
-            return message;
+            return Json(new { ResultCode = result, Message = message });
         }
 
         [HttpPost]
@@ -172,7 +195,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // 既に来店しているかチェック
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
 
-                if (l0Context.ReservationService.IsVisit(decimal.Parse(yoyakuCd)))
+                if (l0Context.ReservationService.IsVisit(decimal.Parse(yoyakuCd), "1"))
                 {
                     result = "7000";
                     message = Message[Msg.MSG10101001];
@@ -198,7 +221,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 message = ex.Message;
             }
 
-            return Json(new { ResultCode = result, Message = message }); ;
+            return Json(new { ResultCode = result, Message = message });
         }
 
         [HttpPost]
@@ -206,5 +229,49 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         {
             return this.Context.SC9L10101Service.GetLatestUpdateDate(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuDt);
         }
+
+        /// <summary>
+        /// 予約チップの復元処理
+        /// </summary>
+        /// <param name="yoyakuCd">復元対象の予約ID(複数の場合は[,]区切り)</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult DeleteCancelReservation(string yoyakuCd)
+        {
+            string message = string.Empty;
+            string result = "0";
+
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
+
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
+
+                this.Context.Start();
+
+                var cdyoyakus = yoyakuCd.Split(',');
+
+                foreach (var cdyoyaku in cdyoyakus)
+                {
+                    this.Context.SC9L10101Service.DeleteCancelReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                }
+
+                // コミット
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                result = "9999";
+                message = ex.Message;
+            }
+
+            return Json(new { ResultCode = result, Message = message });
+        }
+
     }
 }

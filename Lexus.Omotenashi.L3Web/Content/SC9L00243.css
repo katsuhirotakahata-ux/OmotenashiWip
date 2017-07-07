@@ -446,8 +446,7 @@ html, body {
 .detailsbox-tea .tableBox table .teicha { width: 196px; padding-left: 25px;}
 .detailsbox-tea .tableBox table .honnin { width: 130px; max-width: 130px;}
 .detailsbox-tea .tableBox table .douhan01 { width: 170px; max-width: 170px;}
-.detailsbox-tea .tableBox table .douhan02 { width: 170px;}
-.detailsbox-tea .tableBox table .douhan03 { width: 153px;}
+.detailsbox-tea .tableBox table .delBtn { width: 33px; max-width: 33px;}
 .detailsbox-tea .tableBox table th{
 	font-size: 21px;
 	font-weight: normal;
@@ -471,6 +470,18 @@ html, body {
 .detailsbox-tea .tableBox table tr:first-child :last-child{ border-top-right-radius: 6px;}
 .detailsbox-tea .tableBox table tr:last-child :first-child{ border-bottom-left-radius: 6px;}
 .detailsbox-tea .tableBox table tr:last-child :last-child{ border-bottom-right-radius: 6px;}
+
+.detailsbox-tea .tableBox table tr td.delcol {
+    background: #000000;
+    padding: 0px;
+}
+
+.detailsbox-tea .tableBox table tr .closebtn {
+    background: url("../Image/Common/closebtn.png") no-repeat center;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
 
 /*下部box*/
 #detailsbox-btn {
