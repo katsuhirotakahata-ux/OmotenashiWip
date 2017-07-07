@@ -110,71 +110,50 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
 
+
         /// <summary>
-        /// 作業実績取得
+        /// 作業実績取得対象取得（おもてなし）
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="fromDate"></param>
         /// <returns></returns>
-        public List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate)
+        public List<WorkStatusOmotenashiDTO> GetWorkStatusOmotenashiList(string kaisyaCd, string tenpoCd, string fromDate) 
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
-                      SELECT L306T.CD_RTT,
-                             L306T.CD_VCL,
-                             L313T.CD_STTSWORK,
-                             TBSA005G.KB_KOUTEI,
-                             TBSA005G.CD_JISEKIST,
-                             TBSA005G.DT_KOSIN,
-                             TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
-                        FROM TVWL306T L306T 
+                      SELECT L101T.CD_KAISYA,
+                             L101T.CD_TENPO,
+                             TO_NUMBER(L101T.CD_SMBYOYAKU) CD_SMBYOYAKU,
+                             L101T.CD_RTT,
+                             L101T.CD_VCL,
+                             L313T.CD_STTSWORK
+                        FROM TVWL306T L306T
                        INNER JOIN TVWL225T L225T
-                          ON L306T.CD_RTT      = L225T.CD_RTT
-                         AND L225T.CD_YOYAKU > 0 AND L225T.CD_YOYAKU IS NOT NULL
+                          ON L306T.CD_RTT       = L225T.CD_RTT
+                         AND L225T.CD_YOYAKU    > 0 
+                         AND L225T.CD_YOYAKU   IS NOT NULL
                        INNER JOIN TVWL101T L101T
-                          ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU
-                         AND L101T.CD_MOKUTEKI = :SERVICE
-                         AND L101T.DT_YOYAKU >= :FROM_DATE
-                         AND L101T.KB_DELETE  = :NOT_DELETE
+                          ON L225T.CD_YOYAKU    = L101T.CD_YOYAKU
+                         AND L101T.CD_MOKUTEKI  = :SERVICE
+                         AND L101T.DT_YOYAKU    >= :FROM_DATE
+                         AND L101T.KB_DELETE    = :NOT_DELETE
                        INNER JOIN TVWL313T L313T
-                          ON L225T.CD_KAISYA = L313T.CD_KAISYA
-                         AND L225T.CD_TENPO = L313T.CD_TENPO
-                         AND L225T.CD_RTT = L313T.CD_RTT
-                       INNER JOIN TBSA001G@ai21j TBSA001G
-                          ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
-                         AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
-                         AND L101T.CD_TENPO = TBSA001G.CD_TENPO
-                         AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
-                       INNER JOIN TBSA005G@ai21j TBSA005G
-                          ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID
-                         AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
-                         AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
-                         AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
-                         AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)
-                         AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                        LEFT JOIN TBSA010G@ai21j TBSA010G
-                          ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA
-                         AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO
-                         AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID
-                         AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
-                         AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
-                       WHERE L306T.CD_KAISYA = :CD_KAISYA
-                         AND L306T.CD_TENPO  = :CD_TENPO
+                          ON L225T.CD_KAISYA    = L313T.CD_KAISYA
+                         AND L225T.CD_TENPO     = L313T.CD_TENPO
+                         AND L225T.CD_RTT       = L313T.CD_RTT
+                       WHERE L306T.CD_KAISYA    = :CD_KAISYA
+                         AND L306T.CD_TENPO     = :CD_TENPO
                          AND L306T.DT_DELIVERY IS NULL
-                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L313T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
-                    ";  
+                    ";
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
-                cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
-                cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
-                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
-                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
                 cmd.Add(":FROM_DATE", fromDate);
 
                 // コマンド実行
@@ -187,7 +166,73 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                List<MC9L30501WorkStatusDTO> workStatusList = new List<MC9L30501WorkStatusDTO>();
+                List<WorkStatusOmotenashiDTO> workStatusList = new List<WorkStatusOmotenashiDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(workStatusList, dt);
+
+                return workStatusList;
+            }
+        }
+
+        /// <summary>
+        /// 作業実績取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public List<WorkStatusSMBDTO> GetWorkStatusSMBList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, List<string> cdSMBYoyakuList)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                string cdYoyakuId = String.Join(",", cdSMBYoyakuList);
+                cmd.CommandText =
+                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
+                      SELECT TBSA001G.NO_YOYAKUID,
+                             TBSA005G.KB_KOUTEI,
+                             TBSA005G.CD_JISEKIST,
+                             TBSA005G.DT_KOSIN,
+                             TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
+                        FROM TBSA001G@ai21j TBSA001G
+                       INNER JOIN TBSA006G@ai21j TBSA005G
+                          ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID
+                         AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
+                         AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
+                         AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
+                         AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)
+                         AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
+                        LEFT JOIN TBSA010G@ai21j TBSA010G
+                          ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA
+                         AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO
+                         AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID
+                         AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
+                         AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
+                       WHERE TBSA001G.NO_YOYAKUID IN ("+ cdYoyakuId +@")
+                         AND TBSA001G.CD_KAISYA  = :CD_KAISYA
+                         AND TBSA001G.CD_TENPO   = :CD_TENPO
+                         AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
+                       GROUP BY TBSA001G.NO_YOYAKUID, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
+                       ORDER BY TBSA005G.DT_KOSIN
+                    ";  
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
+                cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
+                cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
+                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
+                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                if (dt.Rows.Count == 0)
+                {
+                    return null;
+                }
+
+                // データの領域確保
+                List<WorkStatusSMBDTO> workStatusList = new List<WorkStatusSMBDTO>();
                 CommonUtil.SetDTOListValueFromDataTable(workStatusList, dt);
 
                 return workStatusList;
@@ -218,8 +263,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                    -- 作業開始日時の更新
                                    CASE :WORK_JISEKI
                                       WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
-                                      WHEN :JISEKI_MAINTENANCE_IN       THEN :DT_KOSIN
-                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN NVL(L313T.DT_MAINTST, :DT_KOSIN)
+                                      WHEN :JISEKI_MAINTENANCE_IN       THEN TO_CHAR(:DT_KOSIN, 'yyyy/mm/dd hh24:mi:ss')
+                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN TO_CHAR(L313T.DT_MAINTST, 'yyyy/mm/dd hh24:mi:ss')
                                       END  N_DT_MAINTST,
                                    -- 作業終了日時の更新
                                    CASE :WORK_JISEKI 
