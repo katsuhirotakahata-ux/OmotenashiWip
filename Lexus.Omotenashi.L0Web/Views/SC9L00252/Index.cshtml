@@ -17,20 +17,21 @@
     <!-- CSS -->
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/css")
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00401.css?var=201707061100")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css?var=201707061100")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00252.css?var=201707061100")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00253.css?var=201707061100")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00401.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00252.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00253.css")" />
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/jqueryui")
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00252.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00253.js?var=201707061100")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00252.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00253.js")"></script>
     <script>
 
         /* データの初期データ */
@@ -63,20 +64,20 @@
 
     @* マスタエリア *@
     <div class="topArea">
-        <table style="height:100%;width:99.2%;padding-top:10px;">
+        <table style="height:100%;width:100%;padding-top:10px;">
             <tr style="height:100%;width:100%;">
 
                 @************************************@
                 @*          作業時間設定            *@
                 @************************************@
-                <td class="partialArea1">
+                <td class="partialArea">
                     <div class="wwn-Area">
                         @* タイトル *@
                         <div class="topArea-title">作業時間設定</div>
                         @* ヘッダー *@
                         <div class="wwn-header">
                             <div id="btnWwnAdd" class="L00252btn">
-                                <p style="position:relative;padding-top:4%;">追加</p>
+                                <p style="position:relative;padding-top:3%;">追加</p>
                             </div>
                             <div class="wwn-header1">
                                 <div style="display:inline-block;width:49%;text-align:center;">人数</div>
@@ -100,7 +101,7 @@
                             <div id="wwn_row0" style="height:90px;width:100%; padding-bottom:10px;">
                                 <div style="padding-top:10px;" ></div>
                                 <div class="wwn-list-Area1" style="padding-top:23px;">
-                                    <div class="wwn-list-Area1-basic" style="">
+                                    <div class="wwn-list-Area1-basic" style="padding-top:8px;margin-left:48px;position:absolute;">
                                        <div style="text-align:center;">基本設定</div>
                                     </div>
                                 </div>
@@ -109,14 +110,14 @@
                                         @*  人数  *@
                                         <div id="wwn_vtr_minus0" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>
                                         <div class ="wwn-vtr">
-                                            <input type="text" id="wwn_vtr0" class="wwn-data" value="@lbVisitor" maxlength="2" /><p class="wwn-lbldata">人</p>
+                                            <input id="wwn_vtr0" class="wwn-data" value="@lbVisitor" maxlength="2" /><p class="wwn-data">人</p>
                                         </div>
                                         <div id="wwn_vtr_plus0" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>
 
                                         @*  台数  *@
                                         <div id="wwn_ve_minus0" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>
                                         <div class ="wwn-ve">
-                                            <input type="text" id="wwn_ve0" class="wwn-data" value="@lbVehicle" maxlength="2" /><p class="wwn-lbldata">台</p>
+                                            <input id="wwn_ve0" class="wwn-data" value="@lbVehicle" maxlength="2" /><p class="wwn-data">台</p>
                                         </div>
                                         <div id="wwn_ve_plus0" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>
                                     </div>
@@ -142,14 +143,14 @@
                                             @*  人数  *@
                                             <div id="wwn_vtr_minus@(vcnt)" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>
                                             <div class ="wwn-vtr">
-                                                <input type="text" id="wwn_vtr@(vcnt)" class="wwn-data" value="@lData[i].noWPeople" maxlength="2" /><p class="wwn-lbldata">人</p>
+                                                <input id="wwn_vtr@(vcnt)" class="wwn-data" value="@lData[i].noWPeople" maxlength="2" /><p class="wwn-data">人</p>
                                             </div>
                                             <div id="wwn_vtr_plus@(vcnt)" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>
 
                                             @*  台数  *@
                                             <div id="wwn_ve_minus@(vcnt)" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>
                                             <div class ="wwn-ve">
-                                                <input type="text" id="wwn_ve@(vcnt)" class="wwn-data" value="@lData[i].noHourSpec" maxlength="2" /><p class="wwn-lbldata">台</p>
+                                                <input id="wwn_ve@(vcnt)" class="wwn-data" value="@lData[i].noHourSpec" maxlength="2" /><p class="wwn-data">台</p>
                                             </div>
                                             <div id="wwn_ve_plus@(vcnt)" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>
                                         </div>
@@ -165,7 +166,7 @@
                 @************************************@
                 @*          作業人数設定            *@
                 @************************************@
-                <td class="partialArea2">
+                <td class="partialArea">
                     <div class="wt-Area">
                         @* タイトル *@
                         <div class="topArea-title">作業人数設定</div>
@@ -224,7 +225,7 @@
                                             <p class="arrow">＜</p>
                                         </div>
                                         <div class="wt-vtime">
-                                            <input type="text" id="wt_vtr0" class="wt-vtime-data" value="@rbVisitor" maxlength="2" /><p class="wt-vtime-lbldata">人</p>
+                                            <input id="wt_vtr0" class="wt-vtime-data" value="@rbVisitor" maxlength="2" /><p class="wt-vtime-data">人</p>
                                         </div>
                                         <div id="wt_vtr_plus0" class="wt-arrow wt-vtime-right">
                                             <p class="arrow">＞</p>
@@ -271,7 +272,7 @@
                                                 <p class="arrow">＜</p>
                                             </div>
                                             <div class="wt-vtime">
-                                                <input type="text" id="wt_vtr@(vcnt)" class="wt-vtime-data" value="@rData[i].noWPeople" maxlength="2" /><p class="wt-vtime-lbldata">人</p>
+                                                <input id="wt_vtr@(vcnt)" class="wt-vtime-data" value="@rData[i].noWPeople" maxlength="2" /><p class="wt-vtime-data">人</p>
                                             </div>
                                             <div id="wt_vtr_plus@(vcnt)" class="wt-arrow wt-vtime-right">
                                                 <p class="arrow">＞</p>
@@ -282,49 +283,6 @@
                                     }
                                     }
                             </div>
-                        </div>
-                    </div>
-                </td>
-                @* 洗車完了時間設定 *@
-                <td class="partialArea3">
-                    <div style="height:100%;width:100%;">
-                        @* タイトル *@
-                        <div class="topArea-title">洗車完了時間設定</div>
-                        <div class="veout-header">
-                            <p class="ve-header-text">洗車外出</p>
-                        </div>
-                        <div class="veout-body">
-                            <p class="ve-const-word1">戻り時間の</p>
-                            <div class="ve-intput-out">
-                                <div id="veout-time-minus" class="ve-intput-out-l">
-                                    <p class="ve-arrow arrow">＜</p>
-                                </div>
-                                <div class="ve-time-input-area">
-                                    <input type="text" id="veout-time" class="ve-data" value="@Model.TenpoRetBefTime" maxlength="2" /><p class="ve-lbldata">分前</p>
-                                </div>
-                                <div id="veout-time-plus" class="ve-intput-out-r">
-                                    <p class="ve-arrow arrow">＞</p>
-                                </div>
-                            </div>
-                            <p class="ve-const-word2">に完了</p>
-                        </div>
-                        <div class="vekeep-header">
-                            <p class="ve-header-text">整備預り</p>
-                        </div>
-                        <div class="vekeep-body">
-                            <p class="ve-const-word1">引渡し時間の</p>
-                            <div class="ve-intput-out">
-                                <div id="vekeep-time-minus" class="ve-intput-out-l">
-                                    <p class="ve-arrow arrow">＜</p>
-                                </div>
-                                <div class="ve-time-input-area">
-                                    <input type="text" id="vekeep-time" class="ve-data" value="@Model.SMBHikiBefTime" maxlength="2" /><p class="ve-lbldata">分前</p>
-                                </div>
-                                <div id="vekeep-time-plus" class="ve-intput-out-r">
-                                    <p class="ve-arrow arrow">＞</p>
-                                </div>
-                            </div>
-                            <p class="ve-const-word2">に完了</p>
                         </div>
                     </div>
                 </td>

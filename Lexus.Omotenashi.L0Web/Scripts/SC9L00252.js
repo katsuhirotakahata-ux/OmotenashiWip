@@ -30,12 +30,8 @@ var L00252Const;
      * 画面内定数.
      */
     L00252Const = {
-        VISITOR : "1",     // 人数変更
-        VEHICLE : "2",     // 台数変更
-        OUTTIME : "3",     // 外出戻り時間変更
-        KEEPTIME: "4",     // SMB預かり時間変更
-
-        OK: "",
+        VISITOR : "1",    // 人数変更
+        VEHICLE : "2",    // 台数変更
     },
 
     /**
@@ -70,10 +66,8 @@ var L00252Const;
      * 画面処理.
      */
     L00252 = {
-
-        /**************************************/
-        /*      増減させた値をセットする      */
-        /**************************************/
+                
+        // 数値を増減させる
         setChangeCntType: function (type, val, target) {
             
             var min = 0; var max = 0;
@@ -84,15 +78,13 @@ var L00252Const;
                 case L00252Const.VEHICLE:   // 台数変更時
                     min = 1; max = 60;
                     break;
-                case L00252Const.OUTTIME:   // 戻り時間変更
-                case L00252Const.KEEPTIME:  // 預かり時間変更
-                    min = 0; max = 60;
-                    break;
             }
 
             // 増減させる
             L00252.setChangeCntValue(target, val, min, max);
         },
+
+        // 増減させた値をセットする
         setChangeCntValue: function (target, val, min, max) {
             // 文字列チェック
             var targetVal = parseInt(target.val());
@@ -104,15 +96,11 @@ var L00252Const;
             targetVal += val;
             if (min <= targetVal && targetVal <= max) {
                 target.val(targetVal);
-            } else if(min >= targetVal) {
-                target.val(min);
-            } else if (targetVal >= max) {
-                target.val(max);
             }
         },
 
         /*********************************/
-        /*     人数設定画面を追加する    */
+        /*     人数設定画面を登録する    */
         /*********************************/
         setWashWorkNumRow: function () {
 
@@ -130,13 +118,13 @@ var L00252Const;
             html.push('        <div class="leftArea-list-Area-data">');
             html.push('            <div id="wwn_vtr_minus' + idx + '" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>');
             html.push('            <div class ="wwn-vtr">');
-            html.push('                <input type="text" id="wwn_vtr' + idx + '" class="wwn-data" value="' + visitor + '" maxlength="2" /><p class="wwn-lbldata">人</p>');
+            html.push('                <input id="wwn_vtr' + idx + '" class="wwn-data" value="' + visitor + '" maxlength="2" /><p class="wwn-data">人</p>');
             html.push('            </div>');
             html.push('            <div id="wwn_vtr_plus' + idx + '" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>');
             html.push('');
             html.push('            <div id="wwn_ve_minus' + idx + '" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>');
             html.push('            <div class ="wwn-ve">');
-            html.push('                <input type="text" id="wwn_ve' + idx + '" class="wwn-data" value="' + vehicle + '" maxlength="2" /><p class="wwn-lbldata">台</p>');
+            html.push('                <input id="wwn_ve' + idx + '" class="wwn-data" value="' + vehicle + '" maxlength="2" /><p class="wwn-data">台</p>');
             html.push('            </div>');
             html.push('            <div id="wwn_ve_plus' + idx + '" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>');
             html.push('        </div>');
@@ -153,9 +141,7 @@ var L00252Const;
             L00252Model.IdxWorkTime += 1;
         },
 
-        /**************************************/
-        /* 作業時間設定エリアのエベント有効化 */
-        /**************************************/
+        // 作業時間設定エリアのエベント有効化
         setWashWorkNumEventBind: function () {
 
             // 人数プラス
@@ -172,12 +158,12 @@ var L00252Const;
             // 台数プラス
             $('[id*=wwn_ve_plus]').off('click');
             $('[id*=wwn_ve_plus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_plus', '')));
+                L00252.setChangeCntType(L00252Const.VEHICLE, 1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_plus', '')), 1);
             });
             // 台数マイナス
             $('[id*=wwn_ve_minus]').off('click');
             $('[id*=wwn_ve_minus]').on("click", function () {
-                L00252.setChangeCntType(L00252Const.VEHICLE, -1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_minus', '')));
+                L00252.setChangeCntType(L00252Const.VEHICLE, -1, $('#wwn_ve' + $(this)[0].id.replace('wwn_ve_minus', '')), -1);
             });
 
             // 削除ボタン
@@ -188,7 +174,7 @@ var L00252Const;
         },
         
         /*********************************/
-        /*     人数設定画面を追加する    */
+        /*     人数設定画面を登録する    */
         /*********************************/
         setWashTimeRow: function () {
 
@@ -243,7 +229,7 @@ var L00252Const;
             html.push('                <p class="arrow">＜</p>');
             html.push('            </div>');
             html.push('            <div class="wt-vtime">');
-            html.push('                <input type="text" id="wt_vtr' + idx + '" class="wt-vtime-data" value="' + vtr + '" maxlength="2" /><p class="wt-vtime-lbldata">人</p>');
+            html.push('                <input id="wt_vtr' + idx + '" class="wt-vtime-data" value="' + vtr + '" maxlength="2" /><p class="wt-vtime-data">人</p>');
             html.push('            </div>');
             html.push('            <div id="wt_vtr_plus' + idx + '" class="wt-arrow wt-vtime-right">');
             html.push('                <p class="arrow">＞</p>');
@@ -262,9 +248,7 @@ var L00252Const;
             L00252Model.IdxVisitorTime += 1;
         },
 
-        /**************************************/
-        /* 作業時間設定エリアのイベント有効化 */
-        /**************************************/
+        // 作業時間設定エリアのエベント有効化
         setWorkTimeEventBind: function () {
 
             // 台数プラス
@@ -290,9 +274,9 @@ var L00252Const;
 
         },
         
-        /****************************/
-        /* 時刻表示イベントハンドラ */
-        /****************************/
+        /**
+         * 時刻表示イベントハンドラ
+         */
         timeEventHandler: function (event) {
             $.when(
                 $.ajax({
@@ -324,9 +308,9 @@ var L00252Const;
             })
         },
         
-        /************************************/
-        /*        マスタデータを取得        */
-        /************************************/
+        /**
+         * マスタデータを取得
+         */
         getMasterData: function () {
             $.ajax({
                 url: L00252Model.Action.GetMasterData,
@@ -341,9 +325,16 @@ var L00252Const;
             })
         },
 
-        /************************************/
+        /* 処理中onパネル */
+        onLoadingPanel: function () {
+            $('#divLoadingIcon').show();
+        },
+        /* 処理中offパネル */
+        offLoadingPanel: function () {
+            $('#divLoadingIcon').hide();
+        },
+        
         /* 作業時間設定画面の行データを取得 */
-        /************************************/
         getWashWorkNumberRowData: function (rIdx) {
             return {
                 row: rIdx,
@@ -352,10 +343,8 @@ var L00252Const;
                 vehicle: $('#wwn_ve' + rIdx).val(),
             }
         },
-
-        /************************************/
+        
         /* 作業時間設定画面の行データを取得 */
-        /************************************/
         getWashWorkNumberAllRow: function () {
 
             // 作業人数設定画面のデータ
@@ -367,9 +356,7 @@ var L00252Const;
             return list;
         },
 
-        /************************************/
         /* 作業人数設定画面の行データを取得 */
-        /************************************/
         getWorkTimeRowData: function (rIdx) {
             return {
                 row: rIdx,
@@ -380,9 +367,7 @@ var L00252Const;
             }
         },
 
-        /************************************/
         /* 作業時間設定画面の行データを取得 */
-        /************************************/
         getWorkTimeAllRow: function () {
 
             // 作業人数設定画面のデータ
@@ -395,27 +380,20 @@ var L00252Const;
         },
 
 
-        /**************************/
-        /*     登録ボタン処理     */
-        /**************************/
+        /* 登録ボタン処理 */
         onbtnRegist: function () {
 
             // 処理中パネル表示
             L00252.onLoadingPanel();
 
-            // 作業時間設定
-            var wt = L00252.getWorkTimeAllRow();
-            // 作業人数設定
+            // 作業人数データ
             var wwn = L00252.getWashWorkNumberAllRow();
-            // 洗車完了時間設定
-            var sp = {
-                SMBHikiBefTime: $('#vekeep-time').val(),
-                TenpoRetBefTime: $('#veout-time').val()
-            }
+            // 作業時間データ
+            var wt = L00252.getWorkTimeAllRow();
 
             // 登録可能なデータか確認
-            var errmsg = L00252.isRegist(wwn, wt, sp);
-            if (errmsg != L00252Const.OK) {
+            var errmsg = L00252.isRegist(wwn, wt);
+            if (errmsg != "") {
                 alert(errmsg);
                 L00252.offLoadingPanel();
                 return;
@@ -428,8 +406,7 @@ var L00252Const;
                 data: JSON.stringify({
                     model: L00252Model.befData,
                     WWN: wwn,
-                    WT: wt,
-                    SP: sp
+                    WT: wt
                 }),
                 dataType: 'json',
                 contentType: 'application/json',
@@ -453,97 +430,59 @@ var L00252Const;
                 },
                 
             })
+
+
         },
 
-        /**************************/
-        /*     登録ボタン処理     */
-        /**************************/
-        isRegist: function (wwn, wt, sp) {
+        /* 登録ボタン処理 */
+        isRegist: function (wwn, wt) {
 
-            var errMsg = L00252Const.OK
 
-            // 作業時間設定の入力確認
-            errMsg = L00252.IsWashWorkNumber(wwn);
-            if (errMsg != L00252Const.OK)
-                return errMsg;
-
-            // 作業人数設定の入力確認
-            errMsg = L00252.IsWashFrame(wwn, wt);
-            if (errMsg != L00252Const.OK)
-                return errMsg;
-
-            // 洗車完了時間の入力チェック
-            errMsg = L00252.IsWashCompTime(sp);
-            if (errMsg != L00252Const.OK)
-                return errMsg;
-
-            return L00252Const.OK;
-        },
-        
-        /**************************/
-        /* 作業時間設定の入力確認 */ 
-        /**************************/
-        IsWashWorkNumber: function (wwn) {
-
-            var errMsg = L00252Const.OK;
-            var numbers = [];
-
-            // 作業人数の入力チェック
-            for (var i = 0; i < wwn.length; i++) {
-                // 人数の入力チェック
-                errMsg = L00252Biz.IsValueScope(wwn[i].pNumber, 1, 99, "人数");
-                if (errMsg != L00252Const.OK) {
-                    return errMsg;
-                }
-
-                // 台数の入力チェック
-                errMsg = L00252Biz.IsValueScope(wwn[i].vehicle, 1, 60, "台数");
-                if (errMsg != L00252Const.OK) {
-                    return errMsg;
-                }
-
-                // 人数の重複チェック
-                if ($.inArray(parseInt(wwn[i].pNumber), numbers) == -1) {
-                    numbers.push(parseInt(wwn[i].pNumber));
-                } else {
-                    return "洗車人数が重複しております \n( " + wwn[i].pNumber + " 人)";
-                }
-            }
-            return L00252Const.OK;
-        },
-
-        /**************************/
-        /* 作業人数設定の入力確認 */
-        /**************************/
-        IsWashFrame: function (wwn, wt) {
-
-            var errMsg = L00252Const.OK;
-            var numbers = [];
-            for (var i = 0; i < wwn.length; i++) {
-                numbers.push(parseInt(wwn[i].pNumber));
-            }
-
+            // 同一時間チェック
             for (var i = 0; i < wt.length; i++) {
-
-                // 人数の入力チェック
-                errMsg = L00252Biz.IsNumeric(wt[i].pNumber);
-                if (errMsg != L00252Const.OK) {
-                    return "人数" + errMsg;
-                }
-
-                // 人数設定確認
-                if ($.inArray(parseInt(wt[i].pNumber), numbers) == -1) {
-                    return "作業時間設定されてない人数が作業人数設定に登録されています\n(人数:" + wt[i].pNumber + ")";
-                }
-
-                // 未登録チェック
-                if (wt[i].start == "" || wt[i].end == "") {
-                    return "作業人数設定されていないデータがあります";
-                }
-
-                // 同一時間チェック
-                if (wt[i].start == wt[i].end) {
+                if (wt[i].start == wt[i].end)
                     return "同一時間は登録できません \n( " + wt[i].start + " ～ " + wt[i].end + ")";
+                if (wt[i].pNumber == "" || isNaN(parseInt(wt[i].pNumber) === NaN))
+                    return "人数が入力が正しくありません";
+            }
+
+            // 同一時間チェック
+            for (var i = 0; i < wwn.length; i++) {
+                if (wwn[i].pNumber == "" || isNaN(parseInt(wwn[i].pNumber)))
+                    return "人数が入力が正しくありません";
+
+                if (parseInt(wwn[i].pNumber) <= 0 || 99 < parseInt(wwn[i].pNumber))
+                    return "人数が入力が範囲外です\n(範囲:1～99)";
+
+                if (wwn[i].vehicle == "" || isNaN(parseInt(wwn[i].vehicle)))
+                    return "台数が入力が正しくありません";
+
+                if (parseInt(wwn[i].vehicle) <= 0 || 60 < parseInt(wwn[i].vehicle))
+                    return "台数が入力が範囲外です\n(範囲:1～60)";
+
+            }
+
+            // 人数の重複チェック
+            for (var i = 0; i < wwn.length; i++) {
+                for (var j = 0; j < wwn.length; j++) {
+
+                    // 同一行は対象外とする
+                    if (i == j) continue;
+                    if (wwn[i].pNumber == wwn[j].pNumber)
+                        return "洗車人数が重複しております \n( " + wwn[i].pNumber + " 人)";
+                }
+            }
+
+            // 人数設定確認
+            for (var i = 0; i < wt.length; i++) {
+                var isExist = false;
+                for (var j = 0; j < wwn.length; j++) {
+                    if (wt[i].pNumber == wwn[j].pNumber) {
+                        isExist = true;
+                    }
+                }
+                if (isExist == false) {
+                    return "作業時間設定されてない人数が作業人数設定に登録されています\n(人数:" + wt[i].pNumber + ")";
                 }
             }
             
@@ -553,21 +492,27 @@ var L00252Const;
                 // 基本設定は除外する
                 if (wt[i].row == "0") continue;
 
+                /* 未登録チェック */
+                if (wt[i].start == "" || wt[i].end == "")
+                    return "作業人数設定されていないデータがあります";
+
+                var stn = parseInt(wt[i].start.substring(0, 2));
+                var edn = parseInt(wt[i].end.substring(0, 2));
+
                 for (var j = 0; j < wt.length; j++) {
 
                     // 基本設定orチェックの同一行は除外する
                     if (wt[j].row == "0" || i == j) continue;
 
-                    // 時間帯重複:target1
-                    var stn = parseInt(wt[i].start.substring(0, 2));
-                    var edn = parseInt(wt[i].end.substring(0, 2));
+                    /* 未登録チェック */
+                    if (wt[i].start == "" || wt[i].end == "")
+                        return "作業人数設定されていないデータがあります";
 
-                    // 時間帯重複:target2
                     var stn2 = parseInt(wt[j].start.substring(0, 2));
                     var edn2 = parseInt(wt[j].end.substring(0, 2));
 
-                    // 同一時間チェック
                     for (stn2; stn2 < edn2; stn2++) {
+
                         if (stn <= stn2 && stn2 < edn) {
                             return "下記のデータは重複しております" +
                                 "\n     " + wt[i].start + " ～" + wt[i].end +
@@ -576,34 +521,10 @@ var L00252Const;
                     }
                 }
             }
-
-            return L00252Const.OK;
+            return "";
         },
 
-        /**************************/
-        /* 洗車完了時間の入力確認 */
-        /**************************/
-        IsWashCompTime: function (sp) {
-            
-            var errMsg = "";
-            // 洗車外出の入力/範囲チェック
-            errMsg = L00252Biz.IsValueScope(sp.TenpoRetBefTime, 0, 60, "洗車外出");
-            if (errMsg != L00252Const.OK) {
-                return errMsg;
-            }
-
-            // 洗車外出の入力/範囲チェック
-            errMsg = L00252Biz.IsValueScope(sp.SMBHikiBefTime, 0, 60, "整備預り");
-            if (errMsg != L00252Const.OK) {
-                return errMsg;
-            }
-
-            return errMsg;
-        },
-
-        /**************************/
-        /*  キャンセルボタン処理  */
-        /**************************/
+        /* キャンセルボタン処理 */
         onbtnCancel: function () {
 
             // 処理中パネル表示
@@ -611,19 +532,6 @@ var L00252Const;
 
             // 親画面にクローズの依頼
             $(location).attr("href", document.URL);
-        },
-
-        /**************************/
-        /*     処理中onパネル     */
-        /**************************/
-        onLoadingPanel: function () {
-            $('#divLoadingIcon').show();
-        },
-        /**************************/
-        /*     処理中offパネル    */
-        /**************************/
-        offLoadingPanel: function () {
-            $('#divLoadingIcon').hide();
         },
     };
 
@@ -643,43 +551,6 @@ var L00252Const;
             str = str.toString();
             return str.length < max ? L00252Biz.pad("0" + str, max) : str;
         },
-
-        IsValueScope: function (val, min, max, topMsg) {
-            var errmsg = "";
-
-            // 数値チェック
-            errmsg = L00252Biz.IsNumeric(val);
-            if (errmsg != L00252Const.OK)
-                return topMsg + errmsg;
-
-            // 数値チェック
-            errmsg = L00252Biz.IsScope(val, min, max);
-            if (errmsg != L00252Const.OK)
-                return topMsg + errmsg;
-
-            return L00252Const.OK;
-        },
-
-        // 数値チェック
-        IsNumeric: function (val) {
-            // 文字列エラー
-            if ($.isNumeric(val) == false) {
-                return "の設定が正しくありません";
-            } else {
-                return L00252Const.OK;
-            }
-        },
-
-        // 範囲チェック
-        IsScope: function (val, min, max) {
-            // 範囲異常
-            if (parseInt(val) < min || max < parseInt(val)) {
-                return "の設定が範囲外です\n(範囲:" + min + "～" + max + ")";
-            } else {
-                return L00252Const.OK;
-            }
-        },
-
     };
 
 })();
@@ -706,23 +577,6 @@ $(function () {
     // 作業人数設定 - 追加ボタン
     $('#btnWtAdd').on("click", function () {
         L00252.setWashTimeRow();
-    });
-
-
-    // 戻り時間のN分まえ変更処理
-    $('#veout-time-minus').on("click", function () {  //  L00252Const.KEEPTIME
-        L00252.setChangeCntType(L00252Const.OUTTIME, -5, $('#veout-time'));
-    });
-    $('#veout-time-plus').on("click", function () {
-        L00252.setChangeCntType(L00252Const.OUTTIME, 5, $('#veout-time'));
-    });
-
-    // SMB預かり時間のN分まえ変更処理
-    $('#vekeep-time-minus').on("click", function () {
-        L00252.setChangeCntType(L00252Const.KEEPTIME, -5, $('#vekeep-time'));
-    });
-    $('#vekeep-time-plus').on("click", function () {
-        L00252.setChangeCntType(L00252Const.KEEPTIME, 5, $('#vekeep-time'));
     });
 
     // 登録ボタン

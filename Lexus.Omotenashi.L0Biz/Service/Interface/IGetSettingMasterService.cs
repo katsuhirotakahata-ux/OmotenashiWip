@@ -14,10 +14,5 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<SettingMasterModel> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd);
 
         SettingMasterModel GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd);
-
-        /// <summary>
-        /// 設定値を更新する
-        /// </summary>
-        int SetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd, string settingValue);
     }
 }

@@ -238,119 +238,133 @@ namespace Lexus.Omotenashi.Common.Constant
         /// </summary>
         public static class CD_SETTING
         {
+            /// <summary>
+            /// 洗車待ち時間取得 :一時間以内
+            /// </summary>
+            public const string L30503_WASH_BEFORE = "ST01";
 
             /// <summary>
-            /// 0001:次回呈茶予定の間隔
+            /// 洗車待ち時間取得 :一時間以上
+            /// </summary>
+            public const string L30503_WASH_AFTER = "ST02";
+
+            /// <summary>
+            /// 洗車待ち時間取得 :待ち時間
+            /// </summary>
+            public const string L30503_WASH_WAIT = "ST03";
+
+            /// <summary>
+            /// 次回呈茶予定の間隔
             /// </summary>
             public const string NEXT_TEICYA_TIME = "0001";
 
             /// <summary>
-            /// 0002:時間経過による呈茶必要/不要区分
+            /// 時間経過による呈茶必要/不要区分
             /// </summary>
             public const string IS_TEICYA_TIME = "0002";
 
             /// <summary>
-            /// 0003:作業直前通知基準
+            /// 作業直前通知基準
             /// </summary>
             public const string DELAY_ALERT_TIME = "0003";
 
             /// <summary>
-            /// 0004:カメラ使用区分
+            /// カメラ使用区分
             /// </summary>
             public const string ENABLE_CAMERA = "0004";
 
             /// <summary>
-            /// 0005:画面自動リフレッシュ間隔
+            /// 画面自動リフレッシュ間隔
             /// </summary>
             public const string AUTO_REFRESH_INTERVAL = "0005";
 
             /// <summary>
-            /// 0006:商談時の初期店内エリアコード
+            /// 商談時の初期店内エリアコード
             /// </summary>
             public const string INIT_POS_NEGO = "0006";
 
             /// <summary>
-            /// 0007:SCスタッフの役職区分コード
+            /// SCスタッフの役職区分コード
             /// </summary>
             public const string SC_STAFF_KB = "0007";
 
             /// <summary>
-            /// 0013:SCスタッフ在店設定画面戻り時間間隔
+            /// SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
 
             /// <summary>
-            /// 0014:SCスタッフの表示エリアの対象役職コード
+            /// SCスタッフの表示エリアの対象役職コード
             /// </summary>
             public const string SCAREA_DISP_KB = "0014";
             
             /// <summary>
-            /// 0014:洗車開始時間
+            /// 洗車開始時間
             /// </summary>
             public const string WASH_START = "0014";
 
             /// <summary>
-            /// 0015:洗車終了時間
+            /// 洗車終了時間
             /// </summary>
             public const string WASH_END = "0015";
 
             /// <summary>
-            /// 0015:受付表示アンドン対象人掛数
+            /// 受付表示アンドン対象人掛数
             /// </summary>
             public const string SEAT_NUMBERS = "0015";
 
             /// <summary>
-            /// 0016:再呈茶指示経過時間
+            /// 再呈茶指示経過時間
             /// </summary>
             public const string TEA_WARNING = "0016";
 
             /// <summary>
-            /// 0017:作業遅延経過時間
+            /// 作業遅延経過時間
             /// </summary>
             public const string DELAY_WARNING = "0017";
 
             /// <summary>
-            /// 0018:作業完了経過時間
+            /// 作業完了経過時間
             /// </summary>
             public const string COMPLETE_WARNING = "0018";
 
             /// <summary>
-            /// 0019:退店キャンセル時行先店内エリアコード
+            /// 退店キャンセル時行先店内エリアコード
             /// </summary>
             public const string LEAVE_CANCEL_AREA = "0019";
 
             /// <summary>
-            /// 0020:チップ作成店内エリアコード
+            /// チップ作成店内エリアコード
             /// </summary>
             public const string CHIP_CREATE_AREA = "0020";
 
             /// <summary>
-            /// 0021:SC戻り時間日付開始時間
+            /// SC戻り時間日付開始時間
             /// </summary>
             public const string SC_STAFF_RETURN_TIME_END = "0021";
 
             /// <summary>
-            /// 0022:SC戻り時間日付期間
+            /// SC戻り時間日付期間
             /// </summary>
             public const string SC_STAFF_RETURN_DATE = "0022";
 
             /// <summary>
-            /// 0023:SMB洗車引渡時のN分前着工時間
+            /// SMB洗車引渡時のN分前着工時間
             /// </summary>
             public const string BEFORE_SAGYO_START_TIME_SMB = "0023";
 
             /// <summary>
-            /// 0024:外出時のN分前着工時間
+            /// 外出時のN分前着工時間
             /// </summary>
             public const string BEFORE_SAGYO_START_TIME_OUT = "0024";
 
             /// <summary>
-            /// 0025:洗車業務開始時刻
+            /// 洗車業務開始時刻
             /// </summary>
             public const string WASH_START_TIME = "0025";
 
             /// <summary>
-            /// 0026:外出戻り客移動先店内エリアコード
+            /// 外出戻り客移動先店内エリアコード
             /// </summary>
             public const string RETURN_VISITOR_AREA = "0026";
         }
