@@ -3,8 +3,8 @@
 
 @if (Model != null && Model.VisitChipList != null)
 {
-  foreach (var item in Model.VisitChipList)
-  {
+    foreach (var item in Model.VisitChipList)
+    {
     <div class="visitChip">
       <div class="@Model.GetVisitChipClassName(Model.dispAreaType)">
         <!-- 隠し項目 -->
@@ -59,21 +59,21 @@
               }
               else
               {
-                if (L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
-                {
-                  if (string.IsNullOrWhiteSpace(item.MjVclpicnm))
+                  if (L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
                   {
+                      if (string.IsNullOrWhiteSpace(item.MjVclpicnm))
+                      {
                     <img class="gkCarPic" src='@Url.Content("~/Image/SC9L20115/Car000.png")'>
+                      }
+                      else
+                      {
+                    <img class="gkCarPic" src='@Url.Content(item.MjVclpicnm)' onerror="carPicReload(this, '@Url.Content(item.MjVclpicnm)');">
+                      }
                   }
                   else
                   {
-                    <img class="gkCarPic" src='@Url.Content(item.MjVclpicnm)' onerror="carPicReload(this, '@Url.Content(item.MjVclpicnm)');">
-                  }
-                }
-                else
-                {
                   <img src="@Url.Content("~/Image/SC9L20115/chiplistPhoto002.jpg")" src="@Url.Content("~/Image/SC9L20115/chiplistPhoto002.jpg")">
-                }
+                  }
               }
             </div>
 
@@ -90,108 +90,129 @@
             @if (Model.dispAreaType != "4" && L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
             {
               <!-- 削除エリア以外かつ徒歩来店以外かつウォッチお出迎え機能が有効の場合表示 -->
-              if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(item.CdUkest))
-              {
-                <div id="hurryUp">Hurry Up !!</div>
-              }
-              else if (L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(item.CdUkest))
-              {
-                <div id="answering" class="Ellipsis">@item.MjWelst</div>
-              }
-              else if (L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(item.CdUkest))
-              {
-                <div id="complete" class="Ellipsis">@item.MjWelst</div>
-              }
-              else
-              {
-                if (!string.IsNullOrWhiteSpace(item.MjWelst))
+                if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(item.CdUkest))
                 {
-                  <div id="complete" class="Ellipsis">@item.MjWelst</div>
+                <div id="hurryUp">Hurry Up !!</div>
                 }
-              }
+                else if (L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(item.CdUkest))
+                {
+                <div id="answering" class="Ellipsis">@item.MjWelst</div>
+                }
+                else if (L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(item.CdUkest))
+                {
+                <div id="complete" class="Ellipsis">@item.MjWelst</div>
+                }
+                else
+                {
+                    if (!string.IsNullOrWhiteSpace(item.MjWelst))
+                    {
+                  <div id="complete" class="Ellipsis">@item.MjWelst</div>
+                    }
+                }
             }
           </li>
         </ul>
           
         @*顧客情報エリア*@
         <ul class="visCstInfoArea">
-          @{
+          @{  
             var meigiKana = Model.GetMiegiKana(item);
             var meigiMei = Model.GetMiegiMei(item);
             var shiyoKana = Model.GetSiyosyaKana(item);
             var shiyoMei = Model.GetSiyosyaMei(item);
+            
 
             <li>
               @if (L2Constant.TVWL240VConst.KB_DAISYA.NoSubstituteCar.Equals(item.KbDaisya))
               {
-                // 代車無しの場合
-                if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
-                {
-                  <div class="cstKana Ellipsis" style="width: 490px">@meigiKana</div>
-                }
-                else
-                {
-                  <div class="cstKana Ellipsis">@meigiKana</div>
-                  <div class="cstKana Ellipsis">@shiyoKana</div>
-                }
+                  //「代車無し」の場合 
+                  <div class="cstName" style="width: 490px">
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                    {
+                      <span class="cstName-Title">(名)</span>
+                    }
+
+                    <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
+
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                    {
+                      <span class="cstName-Keisyo">様</span>
+                    }
+                  </div>
               }
               else
               {
-                // 代車有りの場合
-                var daisyaTitle = string.Empty;
-                daisyaTitle = L2Constant.TVWL240VConst.KB_DAISYA.ComingSubstituteCar.Equals(item.KbDaisya) ? "代車来店" : "代車あり";
-                
-                <div class="cstKana Ellipsis">@meigiKana</div>
-                <img class="daisyaIcon" alt="代車" src="@Url.Content("~/Image/SC9L20115/infoIconDaisya_s2.png")">
-                <div class="daisyaTitle Ellipsis">@daisyaTitle</div>
+                  //「代車有り」「代車来店」の場合 
+                  <div class="cstName">
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                    {
+                      <span class="cstName-Title">(名)</span>
+                    }
+
+                    <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
+
+                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                    {
+                      <span class="cstName-Keisyo">様</span>
+                    }
+                  </div>
+                  
+                    var daisyaTitle = string.Empty;
+                    daisyaTitle = L2Constant.TVWL240VConst.KB_DAISYA.ComingSubstituteCar.Equals(item.KbDaisya) ? "代車来店" : "代車あり";
+                  
+                  <img class="daisyaIcon" alt="代車" src="@Url.Content("~/Image/SC9L20115/infoIconDaisya_s2.png")">
+                  <div class="daisyaTitle Ellipsis">@daisyaTitle</div>
               }
             </li>
             <li>
               @if (L2Constant.TVWL240VConst.KB_DAISYA.NoSubstituteCar.Equals(item.KbDaisya))
               {
-                // 代車無しの場合
-                if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
-                {
-                  <div class="cstName" style="width: 490px">
-                    <div class="cstName-Mei Ellipsis" style="max-width: 456px">@meigiMei</div>
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Keisyo">様</span>
-                    }
-                  </div>
-                }
-                else
-                {
-                  <div class="cstName">
-                    <div class="cstName-Mei Ellipsis">@meigiMei</div>
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Keisyo">様</span>
-                    }
-                  </div>
-                  <div class="cstName">
-                    <div class="cstName-Mei Ellipsis">@shiyoMei</div>
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Keisyo">様</span>
-                    }
-                  </div>
-                }
+                  //「代車無し」の場合 
+                  if (!L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  {
+                      <div class="cstName" style="width: 490px">
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                        {
+                          <span class="cstName-Title">(使)</span>
+                        }
+
+                        <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                        {
+                          <span class="cstName-Keisyo">様</span>
+                        }
+                      </div>
+                  }
               }
               else
               {
-                // 代車有りの場合
-                <div class="cstName">
-                  <div class="cstName-Mei Ellipsis">@meigiMei</div>
-                  @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                  //「代車有り」「代車来店」の場合
+                  if (!L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
                   {
-                    <span class="cstName-Keisyo">様</span>
+                      <div class="cstName">
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                        {
+                          <span class="cstName-Title">(使)</span>
+                        }
+
+                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                        {
+                          <span class="cstName-Keisyo">様</span>
+                        }
+                      </div>
                   }
-                </div>
-                
-                <div class="daisyaVclName Ellipsis">@item.MjDaisyame</div>
-                <div class="daisyaRegNum">@item.KjDRikusim @item.KbDNoSyasyu @item.CdDNoGyotaiD</div>
-                <div class="daisyaRegNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoDNoSeiri)</div>
+                  else
+                  {
+                      <div class="cstName">
+                      </div>
+                  }
+                  
+                  <div class="daisyaVclName Ellipsis">@item.MjDaisyame</div>
+                  <div class="daisyaRegNum">@item.KjDRikusim @item.KbDNoSyasyu @item.CdDNoGyotaiD</div>
+                  <div class="daisyaRegNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoDNoSeiri)</div>
               }
             </li>
             <li>
@@ -213,14 +234,14 @@
               else
               {
                   <div class="notices Ellipsis" style="width: 375px">@notices</div>
-                if (!string.IsNullOrWhiteSpace(scName))
-                {
+                  if (!string.IsNullOrWhiteSpace(scName))
+                  {
                     <div class="scName Ellipsis">@scName</div>
-                }
-                else
-                {
+                  }
+                  else
+                  {
                     <div class="tcName Ellipsis">@tsName</div>
-                }
+                  }
               }
               }
             </li>
@@ -240,24 +261,24 @@
 
               switch (item.KbCtl)
               {
-                case "0":
+                  case "0":
                   @:<!-- 予約なしの場合 -->
                   if (string.IsNullOrEmpty(miraiYoyei))
                   {
-                    resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
+                      resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
                   }
                   else
                   {
-                    resvContents = miraiYoyei;
+                      resvContents = miraiYoyei;
                   }
                   resvContentsCss = "fCYellow";
                   break;
-                case "1":
+                  case "1":
                   @:<!-- 洗車来店の場合 -->
                   resvContents = item.MjUmokuteki;
                   resvContentsCss = "fCYellow";
                   break;
-                default:
+                  default:
 
                   resvContents = item.MjUmokuteki;
                   resvState = item.MjKatudo;
@@ -268,11 +289,11 @@
                     @:<!-- 来店目的に「サービス」又は「P利用」が含まれる場合、引渡日時を表示する -->
                     if (cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) || cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking))
                     {
-                      pickUpTime = Model.GetHikitoriDateTime(item);
-                      if (!string.IsNullOrWhiteSpace(pickUpTime))
-                      {
-                        pickUpTimeTitle = "引渡:";
-                      }
+                        pickUpTime = Model.GetHikitoriDateTime(item);
+                        if (!string.IsNullOrWhiteSpace(pickUpTime))
+                        {
+                            pickUpTimeTitle = "引渡:";
+                        }
                     }
                   }
                   break;
@@ -281,15 +302,15 @@
               @:<!-- 待ち外出区分を表示 -->
               if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
               {
-                resvMatiGaishutu = "外出";
+                  resvMatiGaishutu = "外出";
               }
               else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
               {
-                resvMatiGaishutu = "待ち";
+                  resvMatiGaishutu = "待ち";
               }
               else
               {
-                resvMatiGaishutu = "";
+                  resvMatiGaishutu = "";
               }
 
             <li>
@@ -382,8 +403,8 @@
         <!-- 右ボタンエリア -->
         @if (Model.dispAreaType == "00")
         {
-          if ((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
-          {
+            if ((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
+            {
             <div class="chip-reaction-blue visitChipCompArea">
               <div class="chip-reaction-blue-box01">
                 <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_blue.png")">
@@ -393,18 +414,18 @@
                 </div>
               </div>
             </div>
-          }
-          else
-          {
+            }
+            else
+            {
             @*<div class="chip-reaction-left">
               <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_gray.png")">
             </div>*@
-          }
+            }
         }
         <!-- 右ボタンエリア -->
       </div>
     </div>
-  }
+    }
 }
 
 <script type="text/javascript">
@@ -435,6 +456,46 @@
         rightTarget.animate({ right: '0px' }, { queue: false, duration: 0 });
         rightTarget.addClass("active");
       }
+    });
+
+    $(".cstName-Mei").each(function () {
+        var kbDaisya = $(this).data("kbdaisya");
+        var params = {};
+        var maxlength = 0;
+        if (kbDaisya == "9")
+        {
+            maxlength = 24;
+            params.minimum = 415;
+            params.maximum = 415;
+            params.minFont = 17;
+            params.maxFont = 34;
+        }
+        else
+        {
+            maxlength = 15;
+            params.minimum = 180;
+            params.maximum = 180;
+            params.minFont = 12;
+            params.maxFont = 34;
+        }
+        
+        if ($(this).text().length > (maxlength * 2))
+        {
+            params.fontRatio = maxlength;
+            $(this).css('line-height', '16px');
+        }
+        else if ($(this).text().length > maxlength)
+        {
+            params.fontRatio = maxlength;
+            $(this).css('line-height', '25px');
+        }
+        else
+        {
+            params.fontRatio = $(this).text().length;
+            $(this).css('line-height', '50px');
+        };
+
+        $(this).flowtype(params);
     });
   });
 

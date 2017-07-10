@@ -437,7 +437,10 @@
 }
 .chip-okyakusama-name {
     height: 90px;
-	padding-top: 6px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+.chip-okyakusama-numberPlate {
+    height: 45px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-meiginin-name {
@@ -451,7 +454,7 @@
     width: 284px;
   }
   .chip-meiginin-name .chip-shimei-name {
-    max-width: 243px;
+    max-width: 205px;
   }
 .chip-meiginin-name-side {
 	float: left;
@@ -468,16 +471,16 @@
   }
 .chip-meiginin-name-full {
 	float: left;
-	width: 535px;
+	width: 537px;
 }
   .chip-meiginin-name-full .chip-kana {
     width: 535px;
   }
   .chip-meiginin-name-full .chip-shimei {
-    width: 535px;
+    width: 537px;
   }
   .chip-meiginin-name-full .chip-shimei-name {
-    max-width: 504px;
+    max-width: 468px;
   }
 .chip-kana {
 	height: 24px;
@@ -488,23 +491,27 @@
   text-overflow: ellipsis;
 }
 .chip-shimei {
-	height: 53px;
-	line-height: 53px;
+	height: 45px;
+	line-height: 45px;
 }
 .chip-shimei-name {
-	font-size: 39px;
-	height: 53px;
-	line-height: 53px;
-	letter-spacing: 2px;
+  font-size: 34px;
+  height: 45px;
+  line-height: 45px;
+  letter-spacing: 2px;
   float: left;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
-.chip-shimei span {
+.chip-shimei .chip-shimei-sama {
 	font-size: 20px;
-	padding-left: 10px;
+	padding-left: 5px;
+    float: left;
 }
+.chip-shimei .chip-shimei-title {
+	font-size: 20px;
+	padding-right: 5px;
+    float: left;
+}
+
 .chip-car-position {
 	float: left;
 	width: 284px;

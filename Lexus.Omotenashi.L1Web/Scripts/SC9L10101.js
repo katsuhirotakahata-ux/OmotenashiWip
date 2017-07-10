@@ -306,8 +306,9 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
-        okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2"))
+    {
+        okyaku += SC9L10101.getCstNameElement('chip-meiginin-name', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum);
         var daisyaType = "";
         if (item.CdNyusyukko.substr(0, 1) == "1") {
             daisyaType = "代車あり";
@@ -324,10 +325,9 @@ SC9L10101.setReservationList = function(data) {
     }else if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
         item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name-side', item.SiyosyaKnOkyakuse, item.SiyosyaKnOkyakume, item.SiyosyaKjOkyakum);
+      okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum);
     } else {
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name-full', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+      okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, "");
     }
     okyaku += '</div><div class="chip-okyakusama-numberPlate">';
     // 顧客情報予備区分
@@ -472,6 +472,62 @@ SC9L10101.setReservationList = function(data) {
     SC9L10101.openDetailsDialog(para);
   });
 
+  // お客様名のフォント調整
+  $(".chip-meiginin-name-full").find(".chip-shimei-name").each(function () {
+    var params = {};
+    var maxlength = 24;
+    
+    params.minimum = 425;
+    params.maximum = 425;
+    params.minFont = 16;
+    params.maxFont = 34;
+
+    if ($(this).text().length > (maxlength * 2)) {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '15px');
+    }
+    else if ($(this).text().length > maxlength) {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    }
+    else {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    };
+
+    $(this).flowtype(params);
+  });
+
+  $(".chip-meiginin-name").find(".chip-shimei-name").each(function () {
+    var params = {};
+    var maxlength = 15;
+
+    params.minimum = 165;
+    params.maximum = 165;
+    params.minFont = 11;
+    params.maxFont = 34;
+
+    if ($(this).text().length > (maxlength * 2)) {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '15px');
+    }
+    else if ($(this).text().length > maxlength) {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    }
+    else {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    };
+
+    $(this).flowtype(params);
+  });
+
+
+
+
+
+
   // 来店
   //visitChips.on('RightSwipeComp', function() {
   //    SC9L10101.raiten($(this).parent().parent().attr('id'));
@@ -518,25 +574,54 @@ SC9L10101.setReservationList = function(data) {
  * @param {string} kanaSei - カナ姓
  * @param {string} kanaMei - カナ名
  * @param {string} kanjiName - 漢字氏名
+ * @param {bool} isMeiginin - 名義人名か否か
  * @return {string} 名前のチップ要素
  */
-SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName) {
+SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName, isMeiginin) {
   var nameElement = '<div class="' + className + '">';
   
-  // カナ
-  var kana = (kanaSei || '');
-  if (kanaMei) {
-    if (kana) {
-      kana = kana + ' ' + kanaMei;
-    } else {
-      kana = kanaMei;
-    }
+  var titleText = "";
+
+  if (isMeiginin) {
+    titleText = "(名)";
   }
-  nameElement += '<div class="chip-kana">' + kana + '</div>';
+  else {
+    titleText = "(使)";
+  }
 
   // 漢字
   if (kanjiName) {
-    nameElement += '<div class="chip-shimei"><div class="chip-shimei-name">' + kanjiName + '</div><span class="chip-shimei-sama">様</span></div>'
+    nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">' + titleText + '</span><div class="chip-shimei-name">' + kanjiName + '</div><span class="chip-shimei-sama">様</span></div>'
+  } else {
+    nameElement += '<div class="chip-shimei"></div>'
+  }
+
+  nameElement += '</div>'
+  return nameElement;
+};
+
+/**
+ * お客様名カナのチップ要素を取得します。
+ * @param {string} className - 名義人・利用者を区別するクラス名
+ * @param {string} maigiName - 名義人名
+ * @param {string} shiyoName - 使用者名
+ * @return {string} 名前のチップ要素
+ */
+SC9L10101.getCstNameElement = function (className, maigiName, shiyoName) {
+  var nameElement = '<div class="' + className + '">';
+
+  var titleText = "";
+
+  // 名義人名
+  if (maigiName) {
+    nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(名)</span><div class="chip-shimei-name">' + maigiName + '</div><span class="chip-shimei-sama">様</span></div>'
+  } else {
+    nameElement += '<div class="chip-shimei"></div>'
+  }
+
+  // 使用者名
+  if (shiyoName) {
+    nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(使)</span><div class="chip-shimei-name">' + shiyoName + '</div><span class="chip-shimei-sama">様</span></div>'
   } else {
     nameElement += '<div class="chip-shimei"></div>'
   }

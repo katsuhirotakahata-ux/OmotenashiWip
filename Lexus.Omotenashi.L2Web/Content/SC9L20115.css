@@ -773,12 +773,13 @@ visitNotifyList */
     width: 250px;
     height: 50px;
     line-height: 50px;
-    font-size: 35px;
+    font-size: 34px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .cstName-Mei {
-    max-width: 210px;
+    max-width: 180px;
+    height: 50px;
     float: left;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
@@ -786,7 +787,14 @@ visitNotifyList */
 .cstName-Keisyo {
     font-size: 20px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-    margin-left: 10px;
+    margin-left: 5px;
+}
+
+.cstName-Title {
+    font-size: 18px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    margin-right: 5px;
+    float: left;
 }
 
 .cstKeisyo{
