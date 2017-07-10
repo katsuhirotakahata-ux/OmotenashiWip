@@ -840,6 +840,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
                 }
 
+                if (delayCheck == "0" && compCheck == "1")
+                {
+                    // AppleWatchへ作業完了通知を送信する
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, "1");
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)
