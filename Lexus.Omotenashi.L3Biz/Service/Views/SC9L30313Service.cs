@@ -13,27 +13,11 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 
-
 namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext
-    {
-        private ISC9L30313Service _SC9L30313 = null;
-
-        public ISC9L30313Service SC9L30313
-        {
-            get { return _SC9L30313 ?? (_SC9L30313 = BizProxy<ISC9L30313Service>.Create(new SC9L30313Service((L3ServiceContext)this))); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3Biz.Service.Views
 {
     /// <summary>
     /// 車両検索結果一覧画面のサービス

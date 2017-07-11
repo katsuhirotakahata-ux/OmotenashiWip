@@ -12,16 +12,6 @@ using Lexus.Omotenashi.L3DbAccess;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IIC9L30414Service _IC9L30414 = null;
-        public IIC9L30414Service IC9L30414Service
-        {
-            get { return _IC9L30414 ?? (_IC9L30414 = new IC9L30414Service((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
         
     /// <summary>
     /// 洗車待ち時間取得IFのサービスクラスのインターフェース

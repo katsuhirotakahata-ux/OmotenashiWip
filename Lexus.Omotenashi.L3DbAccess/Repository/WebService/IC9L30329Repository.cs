@@ -348,7 +348,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sb.AppendLine("GROUP BY");
                 sb.AppendLine("  CD_CSTMR, MJ_SSKAOIMG");
                 sb.AppendLine("ORDER BY");
-                sb.AppendLine("  KB_ZOKUGARA  ASC");
+                sb.AppendLine("  KB_ZOKUGARA , CD_CSTMR  ASC");
 
                 cmd.CommandText = sb.ToString();
 

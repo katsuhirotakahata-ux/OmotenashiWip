@@ -20,16 +20,6 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IIC9L30327Service _IC9L30327 = null;
-        public IIC9L30327Service IC9L30327Service
-        {
-            get { return _IC9L30327 ?? (_IC9L30327 = new IC9L30327Service((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
 
     class IC9L30327Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30327Service
     {
