@@ -193,5 +193,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdKanrencstmr">関連顧客ID</param>
         /// <returns></returns>
         int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr);
+
+        /// <summary>
+        /// 未来目的取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="addMonth">未来予約を取得する対象にする月数</param>
+        /// <returns>未来予約情報</returns>
+        DataTable GetMiraiYotei(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int addMonth);
     }
 }

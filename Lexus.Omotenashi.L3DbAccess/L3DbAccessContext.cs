@@ -15,7 +15,19 @@ namespace Lexus.Omotenashi.L3DbAccess
     public partial class L3DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
-        // 変数とプロパティ定義は各リポジトリクラスに記述してください
+
+        #region Views
+        #endregion
+
+        #region Batch
+        #endregion
+
+        #region Aplication
+        #endregion
+
+        #region WebService
+        #endregion 
+
         #endregion
 
         #region コンストラクタ
@@ -31,9 +43,22 @@ namespace Lexus.Omotenashi.L3DbAccess
         #endregion
 
         #region リポジトリ
-        // 変数とプロパティ定義は各リポジトリクラスに記述してください
+
+        #region Views
         #endregion
 
+        #region Batch
+        #endregion
+
+        #region Aplication
+        #endregion
+
+        #region WebService
+        #endregion
+
+        #endregion
+
+        #region 共通処理
         /// <summary>
         /// 件数取得
         /// </summary>
@@ -363,5 +388,6 @@ namespace Lexus.Omotenashi.L3DbAccess
 
             return count;
         }
+        #endregion
     }
 }

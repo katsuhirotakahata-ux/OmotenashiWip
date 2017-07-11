@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Models;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.WebService
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// 洗車待ち時間取得IFのサービスクラスのインターフェース

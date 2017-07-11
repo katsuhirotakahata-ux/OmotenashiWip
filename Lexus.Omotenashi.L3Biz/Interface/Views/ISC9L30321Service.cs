@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
 
-namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// 出退勤情報

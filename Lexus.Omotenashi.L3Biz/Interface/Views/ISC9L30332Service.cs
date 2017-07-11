@@ -5,7 +5,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Service;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// 統合画面
