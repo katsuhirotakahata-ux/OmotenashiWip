@@ -13,17 +13,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private IVisitorTenpoOutService _visitorTenpoOut = null;
-        public IVisitorTenpoOutService visitorTenpoOut
-        {
-            get { return _visitorTenpoOut ?? (_visitorTenpoOut = new VisitorTenpoOutService(this)); }
-        }
-    }
-    #endregion
-
     #region 引数クラス
     /// <summary>
     /// 退店登録クラス

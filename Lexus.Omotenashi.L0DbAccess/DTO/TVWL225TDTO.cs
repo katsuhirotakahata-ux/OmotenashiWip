@@ -431,5 +431,24 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("FG_RUIJIYOYAKU")]
         public string FgRuijiyoyaku { get; set; }
+
+        /// <summary>
+        /// 未来来店予定日
+        /// </summary>
+        [Column("DD_MIRAIYOTEI")]
+        public string DdMiraiyotei { get; set; }
+
+        /// <summary>
+        /// 未来来店予定時
+        /// </summary>
+        [Column("TM_MIRAIYOTEI")]
+        public string TmMiraiyotei { get; set; }
+
+        /// <summary>
+        /// 未来来店予定目的
+        /// </summary>
+        [Column("MJ_MIRAIYOTEI")]
+        public string MjMiraiyotei { get; set; }
+
     }
 }

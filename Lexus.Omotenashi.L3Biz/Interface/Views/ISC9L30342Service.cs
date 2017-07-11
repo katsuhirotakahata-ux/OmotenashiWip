@@ -2,11 +2,10 @@
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// お客様検索結果リスト

@@ -74,6 +74,29 @@ namespace Lexus.Omotenashi.L2Biz.Models
         }
 
         /// <summary>
+        /// DateTime型を画面表示用に「mm/dd hh:mm」形式に変換します。
+        /// </summary>
+        /// <param name="target">変換対象のDateTime</param>
+        /// <returns>返還後の文字列(mm/dd hh:mm)</returns>
+        public string GetDisplayValueOfDateTime(DateTime? target)
+        {
+            if (target == null)
+            {
+                return string.Empty;
+            }
+
+            // 本日の場合
+            if (target.Value.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd"))
+            {
+                return target.Value.ToString("HH:mm");
+            }
+            else
+            {
+                return target.Value.ToString("MM/dd HH:mm");
+            }
+        }
+
+        /// <summary>
         /// 登録ＮＯ整理番号を画面表示用に0埋め形式に変換します。
         /// </summary>
         /// <param name="target">登録ＮＯ整理番号</param>

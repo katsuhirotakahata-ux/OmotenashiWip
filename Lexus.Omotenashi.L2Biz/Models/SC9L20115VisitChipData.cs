@@ -451,6 +451,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("MJ_MIRAIYOTEI")]
         public string MjMiraiYotei { get; set; }
+
+        /// <summary>
+        /// 出庫予定日時
+        /// </summary>
+        [Column("DT_SYUKOYT")]
+        public DateTime? DtSyukoyt { get; set; }
         #endregion
     }
 }

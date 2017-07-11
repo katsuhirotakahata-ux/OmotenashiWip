@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
 
-namespace Lexus.Omotenashi.L3Biz.Interface
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     public interface IL3VisitorService
     {
@@ -53,7 +52,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="ck"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        IEnumerable<Area> GetAreas(string funcId, CommonParameter ck, string floor);
+        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreas(string funcId, CommonParameter ck, string floor);
 
         /// <summary>
         /// 
@@ -62,7 +61,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="cp"></param>
         /// <param name="area"></param>
         /// <returns></returns>
-        IEnumerable<Table> GetAreaTableMaster(string funcId, CommonParameter cp);
+        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table> GetAreaTableMaster(string funcId, CommonParameter cp);
 
         /// <summary>
         /// 

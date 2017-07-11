@@ -15,8 +15,6 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30303;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
-using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
