@@ -24,16 +24,6 @@ using System.Globalization;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IIC9L30329Service _IC9L30329 = null;
-        public IIC9L30329Service IC9L30329Service
-        {
-            get { return _IC9L30329 ?? (_IC9L30329 = new IC9L30329Service((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
 
     class IC9L30329Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30329Service
     {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.WebService
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     public interface IIC9L30330Service
     {

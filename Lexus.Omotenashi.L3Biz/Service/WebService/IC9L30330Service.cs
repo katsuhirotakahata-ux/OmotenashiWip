@@ -15,17 +15,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IIC9L30330Service _IC9L30330 = null;
-        public IIC9L30330Service IC9L30330Service
-        {
-            get { return _IC9L30330 ?? (_IC9L30330 = new IC9L30330Service((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
-
     /// <summary>
     /// IC9L30330 近辺エリア顧客情報一覧取得
     /// </summary>

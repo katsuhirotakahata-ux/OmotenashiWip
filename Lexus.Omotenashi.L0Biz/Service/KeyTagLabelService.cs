@@ -86,7 +86,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
-            if (dto.FgNew == L2Constant.TVWL225TConst.FG_NEW.New)
+            if (IsPrintableCar(dto) == false)
+            {
+                // 印刷しない
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return;
+            }
+
+            if (dto.FgNew == L2Constant.TVWL225TConst.FG_NEW.New &&
+                IsPrintableNewCustomer(kaisyaCd, tenpoCd) == false)
             {
                 // 新規お客様の場合は印刷しない
                 Log.Trace(string.Format("来店通知ID {0} は新規お客様なので印刷しない", rttCd));
@@ -131,6 +139,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private bool IsEnable(string kaisyaCd, string tenpoCd)
         {
             SettingMasterModel sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0012");
+            if (sm != null && sm.SettingValue == "1")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 印刷対象の車両か判定します。
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        private bool IsPrintableCar(KeyTagDTO dto)
+        {
+            if (dto.KbRtt != L2Constant.TVWL225TConst.KB_RTT.NotificationTarget)
+            {
+                // 通知対象以外は印刷しない
+                return false;
+            }
+
+            if (L2Constant.TVWL225TConst.CD_UKEST.BeforeCompReceptionRange.Contains(dto.CdUkest) == false)
+            {
+                // 受付完了前でなければ印刷しない
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 新規お客様の印刷を行うか判定します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        private bool IsPrintableNewCustomer(string kaisyaCd, string tenpoCd)
+        {
+            SettingMasterModel sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0015");
             if (sm != null && sm.SettingValue == "1")
             {
                 return true;
@@ -204,19 +253,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
             KeyTagLabelModel model = new KeyTagLabelModel();
             list.Add(model);
 
-            model.KjOkyakum = TruncateString(dto.KjOkyakum, 18, true);
-
-            model.MjSyasyu = TruncateString(dto.MjSyasyu, 6);
-            model.NoSeiri = dto.NoSeiri;
-
-            if (!string.IsNullOrEmpty(dto.MjRtmokuteki))
+            if (dto.FgNew == L2Constant.TVWL225TConst.FG_NEW.New)
             {
-                model.MjRtmokuteki = TruncateString(dto.MjRtmokuteki, 16);
+                // 新規お客様の場合、名前・車種・予約は空欄
+                model.KjOkyakum = string.Empty;
+                model.MjSyasyu = string.Empty;
+                model.MjRtmokuteki = string.Empty;
             }
             else
             {
-                model.MjRtmokuteki = "予約なし";
+                model.KjOkyakum = TruncateString(dto.KjOkyakum, 18, true);
+                model.MjSyasyu = TruncateString(dto.MjSyasyu, 6);
+                if (!string.IsNullOrEmpty(dto.MjRtmokuteki))
+                {
+                    model.MjRtmokuteki = TruncateString(dto.MjRtmokuteki, 16);
+                }
+                else
+                {
+                    model.MjRtmokuteki = "予約なし";
+                }
             }
+
+            model.NoSeiri = dto.NoSeiri;
 
             if (dto.DtKenti != DateTime.MinValue)
             {
