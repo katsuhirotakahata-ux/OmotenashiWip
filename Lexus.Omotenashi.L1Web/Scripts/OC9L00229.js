@@ -180,7 +180,13 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
     OC9L00229.changeFontSize(kjid, 27, 46, maxLength);
     OC9L00229.changeFontSize(knid, 17, 30);
 
-    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
+    var kjLen = $(kjid).text().length;
+    var addRow = 0;
+    if (kjLen % maxLength != 0) {
+        addRow = 1;
+    }
+
+    $(kjid).css('line-height', 70 / (Math.floor(kjLen / maxLength) + addRow) + 'px');
 };
 
 /**
