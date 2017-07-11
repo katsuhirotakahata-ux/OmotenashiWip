@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Reflection;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
@@ -38,7 +39,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         #region 公開関数
 
         /// <summary>
-        /// 予約登録画面 初期表示処理
+        /// 予約確認画面 初期表示処理
         /// </summary>
         /// <returns></returns>
         public ActionResult Index()
@@ -64,15 +65,17 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 if (yoyakuCdList.Count > 0)
                 {
+                    Model.CdYoyaku = yoyakuCdList[0];
                     Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
-                        yoyakuCdList[0],
-                        null,
-                        GetNullableId(Model.CdVcl),
-                        GetNullableId(Model.CdCstmr),
-                        Model.CdTenpo, "0");
+                    Model.CdYoyaku,
+                    null,
+                    GetNullableId(Model.CdVcl),
+                    GetNullableId(Model.CdCstmr),
+                    Model.CdTenpo, "0");
                 }
                 else
                 {
+                    Model.CdYoyaku = 0;
                     Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                         null,
                         null,
@@ -84,6 +87,40 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+
+        /// <summary>
+        /// ヘッダー再描画処理
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>ビュー</returns>
+        public ActionResult ReloadHeader(decimal cdYoyaku, decimal cdVcl, decimal cdCstmr)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
+
+                // 詳細共通ヘッダー作成処理
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(cdYoyaku, null, cdVcl, cdCstmr, UserInfo.CdSyozoTen, "0");
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return PartialView("_OC9L00229", this.Model.DetailCommonHeader);
             }
             catch (Exception e)
             {
