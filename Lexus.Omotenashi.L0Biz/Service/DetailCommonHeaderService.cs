@@ -65,9 +65,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
-        public OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd)
+        public OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd, string nameChangeFlgScreen)
         {
 
             OC9L00229Model headerInfo = new OC9L00229Model();
@@ -147,7 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            SetModel(headerInfo, dto, ryuuiList, recall, birthdayList);
+            SetModel(headerInfo, dto, ryuuiList, recall, birthdayList, nameChangeFlgScreen);
 
             return headerInfo;
         }
@@ -158,9 +159,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="model">詳細画面共通ヘッダモデル</param>
         /// <param name="dto">検索結果</param>
         /// <param name="ryuuiList">留意事項リスト</param>
-        /// <param name="HasRecallSC">リコールキャンペーンフラグ</param>
+        /// <param name="hasRecallSC">リコールキャンペーンフラグ</param>
         /// <param name="birthdayList">誕生日リスト</param>
-        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList, bool HasRecallSC, List<string> birthdayList)
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
+        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList, bool hasRecallSC, List<string> birthdayList, string nameChangeFlgScreen)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -204,7 +206,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             model.FgEkea = dto.FgEkea;
             model.Zenkairaitenbi = dto.DtUketsike;
             model.Zenkairaitenmokuteki = dto.MjUmokuteki;
-            if (HasRecallSC)
+            if (hasRecallSC)
             {
                 model.Campaign = "あり"; // キャンペーン
             }
@@ -236,13 +238,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             model.CdCstmr = dto.CdCstmr;
             model.CdVcl = dto.CdVcl;
+            model.CdRtt = dto.CdRtt;
 
             // 誕生日リスト
             model.BirthdayList = JsonConvert.SerializeObject(birthdayList);
 
             // 名前変更フラグ
-            model.CdRtt = dto.CdRtt;
-            if (model.CdRtt != 0 && string.IsNullOrWhiteSpace(dto.CdDcstmr))
+            if (nameChangeFlgScreen == "1" && string.IsNullOrWhiteSpace(dto.CdDcstmr))
             {
                 // 来店以降で基幹顧客IDがなければ変更可能
                 model.NameChangeFlg = "1";
