@@ -158,36 +158,59 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void UpdateWorkStatus(CommonKey ck)
         {
             // ストール予約明細変更分を取得する
-            List<MC9L30501WorkStatusDTO> workStatusDTOList = DbContext.VehicleWorkStatus.GetWorkStatusList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
-            List<string> updateList = new List<string>();
-            string workStatus = string.Empty;
+
+            // 作業実績登録対象の取得（おもてなし）
+            List<WorkStatusOmotenashiDTO> workStatusOmotenashiList = DbContext.VehicleWorkStatus.GetWorkStatusOmotenashiList(ck.KaisyaCd, ck.TenpoCd, m_FromDate);
 
             // 変更件数が0件の場合
-            if (workStatusDTOList != null)
+            if (workStatusOmotenashiList != null)
             {
-                // SMBの更新日時に変更が有無判定
-                if (m_DtLastUpdate < workStatusDTOList.Select(s => s.DtKosin).Max())
-                {   /* SMBの更新日時に変更が有る場合 */
-                    // 最終更新日を更新する
-                    m_DtLastUpdateSMB = workStatusDTOList.Select(s => s.DtKosin).Max();
+                // 表SMBから作業実績を取得する
+                List<string> cdSMBYoyakuList = workStatusOmotenashiList.Select(data => data.CdSMBYoyaku).ToList();
+                List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, cdSMBYoyakuList);
 
-                    // ログを出力する
-                    Log.Trace(string.Format("*** SMB作業更新日時 更新*** m_DtLastUpdateSMB{0}", m_DtLastUpdateSMB));
-                }
-
-                // 変更件数だけ作業実績の変更有無をチェックし、更新対象リストを作成する
-                foreach (MC9L30501WorkStatusDTO info in workStatusDTOList)
+                if (workStatusSMBList != null)
                 {
-                    // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
-                    if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
-                    {   // 差異が有る場合
-                        // 作業実績テーブルへの更新を行う
-                        DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+                    // SMBの更新日時に変更が有無判定
+                    if (m_DtLastUpdate < workStatusSMBList.Select(s => s.DtKosin).Max())
+                    {   /* SMBの更新日時に変更が有る場合 */
+                        // 最終更新日を更新する
+                        m_DtLastUpdateSMB = workStatusSMBList.Select(s => s.DtKosin).Max();
 
-                        m_UpdateCdRttList.Add(info.CdRtt);
+                        // ログを出力する
+                        Log.Trace(string.Format("*** SMB作業更新日時 更新*** m_DtLastUpdateSMB{0}", m_DtLastUpdateSMB));
+                    }
 
-                        // 更新対象を出力する
-                        Log.Trace(string.Format("*** 作業実績登録 更新 *** CD_RTT:{0}", info.CdRtt));
+                    // コレクションを結合する
+                    var workStatusDTOList = workStatusSMBList.Join(workStatusOmotenashiList, 
+                                                                   smb => smb.noYoyakuID,
+                                                                   omotenashi => omotenashi.CdSMBYoyaku,
+                                                                   (smb, omotenashi) => new MC9L30501WorkStatusDTO()
+                    {
+                        CdJissekiStatus = smb.CdJissekiStatus,
+                        CdWorkStatus    = omotenashi.CdSttsWork,
+                        DtChudan        = smb.DtChudan,
+                        DtKosin         = smb.DtKosin,
+                        KbKoutei        = smb.KbKoutei,
+                        CdRtt = omotenashi.CdRtt,
+                        CdVcl = omotenashi.CdVcl,
+                    });
+
+                    string workStatus = string.Empty;
+                    // 変更件数だけ作業実績の変更有無をチェックし、更新対象リストを作成する
+                    foreach (MC9L30501WorkStatusDTO info in workStatusDTOList)
+                    {
+                        // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
+                        if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
+                        {   // 差異が有る場合
+                            // 作業実績テーブルへの更新を行う
+                            DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus, info.DtKosin);
+
+                            m_UpdateCdRttList.Add(info.CdRtt);
+
+                            // 更新対象を出力する
+                            Log.Trace(string.Format("*** 作業実績登録 更新 *** CD_RTT:{0}", info.CdRtt));
+                        }
                     }
                 }
 
