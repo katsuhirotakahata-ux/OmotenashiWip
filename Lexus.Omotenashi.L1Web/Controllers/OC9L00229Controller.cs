@@ -52,18 +52,19 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
         [HttpPost]
-        public ActionResult Load(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd)
+        public ActionResult Load(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string nameChangeFlgScreen)
         {
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}, rttCd{1}, cstmrCd:{2}, vclCd:{3}", yoyakuCd, rttCd, cstmrCd, vclCd));
 
             L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
-            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen);
+            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen, nameChangeFlgScreen);
             var content = Content(JsonConvert.SerializeObject(headerInfo), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -76,16 +77,17 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
-        public OC9L00229Model GetModel(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd)
+        public OC9L00229Model GetModel(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string nameChangeFlgScreen)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}, rttCd{1}, cstmrCd:{2}, vclCd:{3}", yoyakuCd, rttCd, cstmrCd, vclCd));
 
             L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
-            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen);
+            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen, nameChangeFlgScreen);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
