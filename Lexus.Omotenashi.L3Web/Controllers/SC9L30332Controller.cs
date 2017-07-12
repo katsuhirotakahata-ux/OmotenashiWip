@@ -691,13 +691,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 顧客管理画面へ作業応対通知を送信する
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rtt, chipno, kbn);
 
-                    if (comp == "1")   // 作業完了応対完了時
+                    string watchKbn = comp   == "1" && delay  == "0" ? "1"
+                                    : comp   == "0" && delay  == "1" ? "2"
+                                                                     : "0";
+                    if (watchKbn != "-1") 
                     {
                         // AppleWatchへ作業完了通知を送信する
-                        l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rtt, chipno, "1");
+                        l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rtt, chipno, watchKbn);
                     }
                 }
-
             }
             catch (Exception ex)
             {
@@ -739,7 +741,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
                 L3ServiceContext l3Context = new L3ServiceContext(FUNC_ID);
+
+                // 顧客画面へ通知を送信する
                 l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+
+                // AppleWatchへ作業完了通知を送信する
+                l3Context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, "3");
 
                 return Json(ret);
             }
