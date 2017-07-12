@@ -174,6 +174,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
-        int IsReceptionAcceptComp(decimal rttId);
+        string IsReceptionAcceptComp(decimal rttId);
     }
 }

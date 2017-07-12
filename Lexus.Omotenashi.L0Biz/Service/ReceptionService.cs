@@ -51,6 +51,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly string Success = "0";
 
             /// <summary>
+            /// 受付未完了エラー
+            /// </summary>
+            public static readonly string ReceptionCompError = "1";
+
+            /// <summary>
             /// 排他エラー
             /// </summary>
             public static readonly string ExclusiveError = "7000";
@@ -670,18 +675,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public int IsReceptionAcceptComp(decimal rttId)
+        public string IsReceptionAcceptComp(decimal rttId)
         {
             // 来店通知テーブル(TVWL225T)の情報を取得する
             TVWL225TDTO dto = this.DbContext.ReceptionRepository.GetRaitenTutiReal(rttId);
 
-            // 受付済 or 退店済 であれば受付完了している
+            // 受付済 or 退店済
             if ((dto.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete) ||
                 (dto.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.Leaving))
-                return 0;
+                // 受付完了済
+                return ResultCode.Success;
             else 
                 // 受付未完了
-                return 1;
+                return ResultCode.ReceptionCompError;
         }
 
         #endregion
