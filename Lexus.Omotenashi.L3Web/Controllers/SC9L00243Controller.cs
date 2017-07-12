@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen);
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen, "1");
                 this.Model.CstmrCd = this.Model.DetailCommonHeader.CdCstmr;
                 this.Model.VclCd = this.Model.DetailCommonHeader.CdVcl;
 
@@ -372,7 +372,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
 
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen);
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen, "1");
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

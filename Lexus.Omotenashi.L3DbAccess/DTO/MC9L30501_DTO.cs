@@ -52,6 +52,84 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     }
 
     /// <summary>
+    /// 作業実績登録対象（おもてなし）
+    /// </summary>
+    public class WorkStatusOmotenashiDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSMBYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public string CdRtt { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 作業ステータス
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdSttsWork { get; set; }
+    }
+
+    /// <summary>
+    /// 作業実績登録対象（SMB）
+    /// </summary>
+    public class WorkStatusSMBDTO
+    {
+        /// <summary>
+        /// SMB工程区分
+        /// </summary>
+        [Column("NO_YOYAKUID")]
+        public string noYoyakuID { get; set; }
+
+        /// <summary>
+        /// SMB工程区分
+        /// </summary>
+        [Column("KB_KOUTEI")]
+        public string KbKoutei { get; set; }
+
+        /// <summary>
+        /// SMB作業実績
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdJissekiStatus { get; set; }
+
+        /// <summary>
+        /// 更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
+
+        /// <summary>
+        /// 中断日時
+        /// </summary>
+        [Column("DT_CHUDAN")]
+        public string DtChudan { get; set; }
+    }
+
+    /// <summary>
     /// 作業実績
     /// </summary>
     public class MC9L30501WorkStatusDTO
