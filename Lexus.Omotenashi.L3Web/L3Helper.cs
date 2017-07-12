@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L3Web
             var script = new TagBuilder("link");
             script.MergeAttribute("href", GetPath(UrlHelper.GenerateContentUrl(path, helper.ViewContext.HttpContext)));
             script.MergeAttribute("rel", "stylesheet");
-            return MvcHtmlString.Create(script.ToString());
+            return MvcHtmlString.Create(script.ToString(TagRenderMode.SelfClosing));
         }
 
         public static IHtmlString Js(this HtmlHelper helper, string path)
