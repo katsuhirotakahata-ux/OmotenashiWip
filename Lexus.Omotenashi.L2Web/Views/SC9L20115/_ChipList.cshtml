@@ -126,57 +126,21 @@
               @if (L2Constant.TVWL240VConst.KB_DAISYA.NoSubstituteCar.Equals(item.KbDaisya))
               {
                   //「代車無し」の場合 
-                  <div class="cstName" style="width: 490px">
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Title">(名)</span>
-                    }
-
-                    <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
-
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Keisyo">様</span>
-                    }
-                  </div>
-              }
-              else
-              {
-                  //「代車有り」「代車来店」の場合 
-                  <div class="cstName">
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Title">(名)</span>
-                    }
-
-                    <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
-
-                    @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                    {
-                      <span class="cstName-Keisyo">様</span>
-                    }
-                  </div>
-                  
-                    var daisyaTitle = string.Empty;
-                    daisyaTitle = L2Constant.TVWL240VConst.KB_DAISYA.ComingSubstituteCar.Equals(item.KbDaisya) ? "代車来店" : "代車あり";
-                  
-                  <img class="daisyaIcon" alt="代車" src="@Url.Content("~/Image/SC9L20115/infoIconDaisya_s2.png")">
-                  <div class="daisyaTitle Ellipsis">@daisyaTitle</div>
-              }
-            </li>
-            <li>
-              @if (L2Constant.TVWL240VConst.KB_DAISYA.NoSubstituteCar.Equals(item.KbDaisya))
-              {
-                  //「代車無し」の場合 
-                  if (!L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  {
+                      <div class="cstName" style="width: 490px">
+                        <div class="cstKana" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@meigiKana</div>
+                      </div>
+                  }
+                  else
                   {
                       <div class="cstName" style="width: 490px">
                         @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
                         {
-                          <span class="cstName-Title">(使)</span>
+                          <span class="cstName-Title">(名)</span>
                         }
 
-                        <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+                        <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
 
                         @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
                         {
@@ -187,16 +151,75 @@
               }
               else
               {
-                  //「代車有り」「代車来店」の場合
-                  if (!L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  //「代車有り」「代車来店」の場合 
+                  if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  {
+                      <div class="cstName">
+                        <div class="cstKana" data-kbdaisya="@item.KbDaisya">@meigiKana</div>
+                      </div>
+                  }
+                  else
                   {
                       <div class="cstName">
                         @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
                         {
+                          <span class="cstName-Title">(名)</span>
+                        }
+
+                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
+
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                        {
+                          <span class="cstName-Keisyo">様</span>
+                        }
+                      </div>
+                  }
+
+                  var daisyaTitle = string.Empty;
+                  daisyaTitle = L2Constant.TVWL240VConst.KB_DAISYA.ComingSubstituteCar.Equals(item.KbDaisya) ? "代車来店" : "代車あり";
+                  
+                  <img class="daisyaIcon" alt="代車" src="@Url.Content("~/Image/SC9L20115/infoIconDaisya_s2.png")">
+                  <div class="daisyaTitle Ellipsis">@daisyaTitle</div>
+              }
+            </li>
+            <li>
+              @if (L2Constant.TVWL240VConst.KB_DAISYA.NoSubstituteCar.Equals(item.KbDaisya))
+              {
+                  //「代車無し」の場合 
+                  if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  {
+                      <div class="cstName" style="width: 490px">
+                        <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                        {
+                          <span class="cstName-Keisyo">様</span>
+                        }
+                      </div>
+                  }
+                  else
+                  {
+                      <div class="cstName" style="width: 490px">
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                        {
                           <span class="cstName-Title">(使)</span>
                         }
 
-                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+                        <div class="cstName-Mei" style="max-width: 415px" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                        {
+                          <span class="cstName-Keisyo">様</span>
+                        }
+                      </div>
+                  }
+              }
+              else
+              {
+                  //「代車有り」「代車来店」の場合
+                  if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                  {
+                      <div class="cstName">
+                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
 
                         @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
                         {
@@ -207,6 +230,17 @@
                   else
                   {
                       <div class="cstName">
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                        {
+                          <span class="cstName-Title">(使)</span>
+                        }
+
+                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+
+                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                        {
+                          <span class="cstName-Keisyo">様</span>
+                        }
                       </div>
                   }
                   
@@ -472,27 +506,53 @@
         }
         else
         {
-            maxlength = 15;
+            maxlength = 10;
             params.minimum = 179;
             params.maximum = 179;
-            params.minFont = 12;
+            params.minFont = 17;
             params.maxFont = 34;
         }
         
-        if ($(this).text().length > (maxlength * 2))
-        {
-            params.fontRatio = maxlength;
-            $(this).css('line-height', '16px');
-        }
-        else if ($(this).text().length > maxlength)
-        {
-            params.fontRatio = maxlength;
-            $(this).css('line-height', '25px');
-        }
-        else
-        {
+        if ($(this).text().length <= maxlength) {
             params.fontRatio = $(this).text().length;
             $(this).css('line-height', '50px');
+
+        }
+        else {
+            params.fontRatio = maxlength;
+            $(this).css('line-height', '25px');
+        };
+
+        $(this).flowtype(params);
+    });
+
+    $(".cstKana").each(function () {
+        var kbDaisya = $(this).data("kbdaisya");
+        var params = {};
+        var maxlength = 0;
+        if (kbDaisya == "9") {
+            maxlength = 48;
+            params.minimum = 490;
+            params.maximum = 490;
+            params.minFont = 17;
+            params.maxFont = 17;
+        }
+        else {
+            maxlength = 20;
+            params.minimum = 179;
+            params.maximum = 179;
+            params.minFont = 17;
+            params.maxFont = 17;
+        }
+
+        if ($(this).text().length <= maxlength) {
+            params.fontRatio = $(this).text().length;
+            $(this).css('line-height', '50px');
+
+        }
+        else {
+            params.fontRatio = maxlength;
+            $(this).css('line-height', '25px');
         };
 
         $(this).flowtype(params);
