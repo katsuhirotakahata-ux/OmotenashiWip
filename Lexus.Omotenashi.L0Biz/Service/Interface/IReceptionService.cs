@@ -165,5 +165,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// 正常終了："0"
         /// </returns>
         string KokyakuKakunin(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string FgRuijiyoyaku, string YoyakuCd);
+
+
+        /// <summary>
+        /// 受付完了しているか確認する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns></returns>
+        int IsReceptionAcceptComp(decimal rttId);
     }
 }

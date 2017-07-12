@@ -662,6 +662,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <create>NTPS</create>
+        /// <summary>
+        /// 受付完了しているか確認する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int IsReceptionAcceptComp(decimal rttId)
+        {
+            // 来店通知テーブル(TVWL225T)の情報を取得する
+            TVWL225TDTO dto = this.DbContext.ReceptionRepository.GetRaitenTutiReal(rttId);
+
+            // 受付済 or 退店済 であれば受付完了している
+            if ((dto.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete) ||
+                (dto.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.Leaving))
+                return 0;
+            else 
+                // 受付未完了
+                return 1;
+        }
+
         #endregion
     }
 }

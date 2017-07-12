@@ -630,6 +630,37 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
+
+        /// <create>NTPS</create>
+        /// <summary>
+        /// 来店通知テーブル(TVWL225T)を取得する
+        /// </summary>
+        /// <param name="rttId">来店通知ID</param>
+        public TVWL225TDTO GetRaitenTutiReal(decimal rttId)
+        {
+            TVWL225TDTO dto = new TVWL225TDTO();
+
+            using (DataTable dt = new DataTable())
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT *                ");
+                sql.AppendLine("   FROM TVWL225T         ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttId);
+
+                // 実行
+                this.Fill(dt, command);
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            }
+            return dto;
+        }
+
         #endregion
 
         #region 非公開メソッド
