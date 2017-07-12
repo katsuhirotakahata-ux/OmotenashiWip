@@ -22,7 +22,11 @@ SC9L40102.ControllerPath = '/SC9L40102';
 /**
  * マスタメンテナンス画面のパス
  */
-SC9L40102.MasterMaintenancePath = '/SC9L00251'
+SC9L40102.MasterMaintenancePath = '/SC9L00251';
+/**
+ * 洗車待ち時間を更新する通知ID
+ */
+SC9L40102.UpdateWashWaitTimeTutiId = ['2150', '2320', '2340'];
 /**
  * 会社コード
  */
@@ -112,6 +116,27 @@ SC9L40102.Commit = function(cdVcl, rttId, cdStatus) {
       }
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+    }
+  });
+}
+/**
+ * 洗車待ち時間取得
+ */
+SC9L40102.GetWashWaitTime = function () {
+  $.ajax({
+    type: 'POST',
+    url: SC9L40102.ControllerPath + '/GetWashWaitTime',
+    data: {
+      'cdKaisya': SC9L40102.cdKaisya,
+      'cdTenpo': SC9L40102.cdTenpo,
+    },
+    success: function (data) {
+      // 洗車待ち時間セット
+      SC9L40102.SetWaitTime(data);
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
       // エラーが発生
       console.error(XMLHttpRequest);
     }
@@ -627,23 +652,15 @@ function ReceiveXML(aXmlDocument) {
     xml = $.parseXML(aXmlDocument);
 
     var tutiId = "";
-    var cameraCode = "";
     if ($(xml) != null && $(xml).length > 0) {
-
       tutiId = $(xml).find("TutiID").text();
-
-      $(xml).find("item").each(function(i, elem) {
-        var key = $(elem).find("key").text();
-        if (key === "CAMERACODE") {
-          cameraCode = $(elem).find("value").text();
-        }
-      });
     }
 
-    cameraCode = cameraCode.replace(/^\s+|\s+$/g, "");
-
     // 通知IDによって処理を振り分ける
-    if (tutiId != "") {
+    if (SC9L40102.UpdateWashWaitTimeTutiId.indexOf(tutiId) >= 0) {
+      // 洗車待ち時間のみ更新
+      SC9L40102.GetWashWaitTime();
+    } else if (tutiId != "") {
       // 画面操作中かの判定
       if ($('#overlay').is(':visible')) {
         // 操作中ならフラグを立てる

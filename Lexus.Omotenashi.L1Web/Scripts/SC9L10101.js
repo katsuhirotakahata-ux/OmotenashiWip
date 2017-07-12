@@ -308,7 +308,16 @@ SC9L10101.setReservationList = function(data) {
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
     if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2"))
     {
-        okyaku += SC9L10101.getCstNameElement('chip-meiginin-name', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum);
+        if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
+          item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
+          item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
+
+          okyaku += SC9L10101.getCstNameElement('chip-meiginin-name', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum, "", "", false);
+        }
+        else {
+          okyaku += SC9L10101.getCstNameElement('chip-meiginin-name', item.MeigiKjOkyakum, "", item.MeigiKnOkyakuse, item.MeigiKnOkyakume, true);
+        }
+
         var daisyaType = "";
         if (item.CdNyusyukko.substr(0, 1) == "1") {
             daisyaType = "代車あり";
@@ -327,8 +336,18 @@ SC9L10101.setReservationList = function(data) {
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
       okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum);
     } else {
-      okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, "");
+      if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
+        item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
+        item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
+
+        okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum, "", "", false);
+      }
+      else {
+        okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, "", item.MeigiKnOkyakuse, item.MeigiKnOkyakume, true);
+      }
     }
+
+
     okyaku += '</div><div class="chip-okyakusama-numberPlate">';
     // 顧客情報予備区分
     okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
@@ -482,17 +501,13 @@ SC9L10101.setReservationList = function(data) {
     params.minFont = 16;
     params.maxFont = 34;
 
-    if ($(this).text().length > (maxlength * 2)) {
-      params.fontRatio = maxlength;
-      $(this).css('line-height', '15px');
-    }
-    else if ($(this).text().length > maxlength) {
-      params.fontRatio = maxlength;
-      $(this).css('line-height', '22px');
-    }
-    else {
+    if ($(this).text().length <= maxlength) {
       params.fontRatio = $(this).text().length;
       $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
     };
 
     $(this).flowtype(params);
@@ -504,26 +519,62 @@ SC9L10101.setReservationList = function(data) {
 
     params.minimum = 165;
     params.maximum = 165;
-    params.minFont = 11;
+    params.minFont = 16;
     params.maxFont = 34;
-
-    if ($(this).text().length > (maxlength * 2)) {
-      params.fontRatio = maxlength;
-      $(this).css('line-height', '15px');
-    }
-    else if ($(this).text().length > maxlength) {
-      params.fontRatio = maxlength;
-      $(this).css('line-height', '22px');
-    }
-    else {
+    
+    if ($(this).text().length <= maxlength) {
       params.fontRatio = $(this).text().length;
       $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
     };
 
     $(this).flowtype(params);
   });
 
+  $(".chip-meiginin-name-full").find(".chip-kana").each(function () {
+    var params = {};
+    var maxlength = 48;
 
+    params.minimum = 425;
+    params.maximum = 425;
+    params.minFont = 16;
+    params.maxFont = 16;
+
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    };
+
+    $(this).flowtype(params);
+  });
+
+  $(".chip-meiginin-name").find(".chip-kana").each(function () {
+    var params = {};
+    var maxlength = 30;
+
+    params.minimum = 165;
+    params.maximum = 165;
+    params.minFont = 16;
+    params.maxFont = 16;
+
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    };
+
+    $(this).flowtype(params);
+  });
 
 
 
@@ -607,23 +658,49 @@ SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName, isMe
  * @param {string} shiyoName - 使用者名
  * @return {string} 名前のチップ要素
  */
-SC9L10101.getCstNameElement = function (className, maigiName, shiyoName) {
+SC9L10101.getCstNameElement = function (className, maigiName, shiyoName, kanaSei, kanaMei, kbOnaji) {
   var nameElement = '<div class="' + className + '">';
 
   var titleText = "";
 
-  // 名義人名
-  if (maigiName) {
-    nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(名)</span><div class="chip-shimei-name">' + maigiName + '</div><span class="chip-shimei-sama">様</span></div>'
-  } else {
-    nameElement += '<div class="chip-shimei"></div>'
-  }
+  if (kbOnaji) {
+    // 名義人名と使用者名が同じ場合は、名義人のｶﾅと漢字をだす
+    var kana = (kanaSei || '');
+    if (kanaMei) {
+      if (kana) {
+        kana = kana + ' ' + kanaMei;
+      } else {
+        kana = kanaMei;
+      }
+    }
 
-  // 使用者名
-  if (shiyoName) {
-    nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(使)</span><div class="chip-shimei-name">' + shiyoName + '</div><span class="chip-shimei-sama">様</span></div>'
-  } else {
-    nameElement += '<div class="chip-shimei"></div>'
+    if (kana) {
+      nameElement += '<div class="chip-shimei"><div class="chip-kana">' + kana + '</div></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
+
+    if (maigiName) {
+      nameElement += '<div class="chip-shimei"><div class="chip-shimei-name">' + maigiName + '</div><span class="chip-shimei-sama">様</span></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
+  }
+  else {
+    // 名義人名と使用者名が違う場合は両方出す
+    // 名義人名
+    if (maigiName) {
+      nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(名)</span><div class="chip-shimei-name">' + maigiName + '</div><span class="chip-shimei-sama">様</span></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
+
+    // 使用者名
+    if (shiyoName) {
+      nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(使)</span><div class="chip-shimei-name">' + shiyoName + '</div><span class="chip-shimei-sama">様</span></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
   }
 
   nameElement += '</div>'

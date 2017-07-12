@@ -455,6 +455,7 @@
   }
   .chip-meiginin-name .chip-shimei-name {
     max-width: 205px;
+    overflow: hidden;
   }
 .chip-meiginin-name-side {
 	float: left;
@@ -481,14 +482,11 @@
   }
   .chip-meiginin-name-full .chip-shimei-name {
     max-width: 468px;
+    overflow: hidden;
   }
 .chip-kana {
 	height: 24px;
 	font-size: 21px;
-	line-height: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 .chip-shimei {
 	height: 45px;
