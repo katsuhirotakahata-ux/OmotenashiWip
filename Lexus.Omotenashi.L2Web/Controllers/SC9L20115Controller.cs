@@ -597,6 +597,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 来店通知の更新前ロック
+                l0Context.ReceptionService.LockNotifyVisitInfo(cdRtt);
+
                 var isSuccess = false;
 
                 // 顔通知IDリストが存在する場合は顔の紐付け処理を実施する
@@ -698,6 +701,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション終了[ロールバック]
                     this.Context.Abort();
                     message = Message[Msg.MSG20115013];
+                }
+            }
+            catch (ApplicationException aex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                resultCode = "9999";
+
+                if (aex.InnerException.InnerException.Message == "7000")
+                {
+                    // 排他エラー
+                    message = Message[Msg.MSG20115001];
+                }
+                else
+                {
+                    message = Message[Msg.MSG20115014];
                 }
             }
             catch (Exception e)

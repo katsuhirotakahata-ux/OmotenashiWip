@@ -515,7 +515,7 @@ SC9L10101.setReservationList = function(data) {
 
   $(".chip-meiginin-name").find(".chip-shimei-name").each(function () {
     var params = {};
-    var maxlength = 15;
+    var maxlength = 10;
 
     params.minimum = 165;
     params.maximum = 165;
