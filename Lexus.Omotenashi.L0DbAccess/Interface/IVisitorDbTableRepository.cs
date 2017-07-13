@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        List<TVWL310TDTO> Select(string cdKaisya, string cdTenpo, decimal rttCd);
+        TVWL310TDTO Select(string cdKaisya, string cdTenpo, decimal rttCd, decimal chipNo);
     }
     #endregion
 

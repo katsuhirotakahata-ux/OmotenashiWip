@@ -344,7 +344,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         /// <summary>
         /// チップ区分
         /// </summary>
-        public int kbRChip { get; set; }
+        public string kbRChip { get; set; }
 
 
         /// <summary>
@@ -392,6 +392,14 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         /// </summary>
         public TVWL310TModel()
         {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL310TModel(TVWL310TDTO dto)
+        {
+            this.setModel(dto);
         }
 
         /// <summary>

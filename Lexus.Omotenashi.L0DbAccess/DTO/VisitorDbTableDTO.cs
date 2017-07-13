@@ -215,7 +215,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// チップ区分
         /// </summary>
         [Column("KB_RCHIP")]
-        public int KbRChip { get; set; }
+        public string KbRChip { get; set; }
 
         /// <summary>
         /// 店内エリアCD
