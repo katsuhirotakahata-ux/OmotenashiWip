@@ -252,6 +252,52 @@ namespace Lexus.Omotenashi.L3Biz.Service
             DbContext.Insert<DrinkM_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
         }
 
+        /// <summary>
+        /// 入力文字列の確認
+        /// </summary>
+        /// <param name="drinkNamePC">飲み物名称（PC用）</param>
+        /// <param name="drinkNameWatch">飲み物名称（Watch用）</param>
+        public bool CheckinputDrinkName(string drinkNamePC, string drinkNameWatch)
+        {
+            // 
+            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
+            if (sjisEnc.GetByteCount(drinkNamePC)    < 30 || 
+                sjisEnc.GetByteCount(drinkNameWatch) < 11) 
+            {
+                return false;
+            }
+
+            // ドリンク名称（PC用）の不正文字チェック
+            string[] badCharsPCs = new string[drinkNamePC.Length];
+            if (Validator.IsShiftJIS(drinkNamePC, out badCharsPCs) == false)
+            {
+                // 不正文字を文字列に変換する
+                foreach (var data in badCharsPCs)
+                {
+                    byte[] resultBytes = Encoding.UTF8.GetBytes(data);
+                    Log.Error(String.Format("  *** 呈茶ドリンク名(PC) 不正文字列  ***  badCharsPC:{0}", string.Join(",", resultBytes)));
+                }
+
+                throw new Exception("引数エラー");
+            }
+
+            // ドリンク名称（Watch用）の不正文字チェック
+            string[] badCharsWatchs = new string[drinkNameWatch.Length];
+            if (Validator.IsShiftJIS(drinkNameWatch, out badCharsWatchs) == false)
+            {
+                // 不正文字を文字列に変換する
+                foreach (var data in badCharsWatchs)
+                {
+                    byte[] resultBytes = Encoding.UTF8.GetBytes(data);
+                    Log.Error(String.Format(" *** 呈茶ドリンク名(Watch) 不正文字列 *** badCharsWatch:{0}", string.Join(",", badCharsWatchs)));
+                }
+
+                throw new Exception("引数エラー");
+            }
+
+            return true;
+        }
+
         #endregion
     }
 }

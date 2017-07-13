@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private ISC9L30302Service _SC9L30302 = null;                      // (廃止)顧客管理画面
         private ISC9L30303Service _SC9L30303 = null;                      // (廃止)お客様詳細画面
         private ISC9L30305Service _SC9L30305 = null;                      // (廃止)退店画面
-        private ISC9L30313Service _SC9L30313 = null;                      // (廃止)車両検索リスト画面
+        private ISC9L30313Service _SC9L30313 = null;                      // 飲物マスタ画面
         private ISC9L30321Service _SC9L30321 = null;                      // (廃止)スタッフスケジュール登録画面
         private ISC9L30328Service _SC9L30328 = null;                      // (廃止)店内利用状況詳細データの取得画面
         private ISC9L30332Service _SC9L30332 = null;                      // 統合画面
@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// 車両検索結果一覧画面
+        /// 飲物マスタ画面
         /// </summary>
         public ISC9L30313Service SC9L30313
         {
