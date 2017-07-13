@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     {
         // 店舗コードの項目長定義
         const int tenpoItemLength = 3;
-        const int settingValueMaxLength = 27;
+        const int settingValueMaxLength = 20;
 
         #region コンストラクタ
         public GetSettingMasterService(L0ServiceContext serviceContext)
@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("parameter err (settingCd)");
             }
-            if (settingValue.Length >= settingValueMaxLength)
+            if (settingValue.Length > settingValueMaxLength)
             {
                 throw new ArgumentException("parameter err (settingValue Length Err)");
             }
