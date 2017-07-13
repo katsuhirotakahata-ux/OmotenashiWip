@@ -745,7 +745,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 顧客画面へ通知を送信する
                 l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
 
-                // AppleWatchへ作業完了通知を送信する
+                // AppleWatchへ再呈茶完了通知を送信する
                 l3Context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, "3");
 
                 return Json(ret);
