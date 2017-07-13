@@ -8,6 +8,8 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Table;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Interface;
@@ -31,6 +33,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public L3VisitorService(L3ServiceContext context)
             : base(context)
         {
+        }
+
+        class L3VisitorReturnCode 
+        {
+            /// <summary>
+            /// 0:OK
+            /// </summary>
+            public const string OK = "0000";
+
+            /// <summary>
+            /// 0:RECEP_COMP_ERR
+            /// </summary>
+            public const string RECEP_COMP_ERR = "0001";
         }
 
         /// <summary>
@@ -231,5 +246,72 @@ namespace Lexus.Omotenashi.L3Biz.Service
             var dto = DbContext.Visitor.GetOutVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain, onlyToday);
             return dto;
         }
+
+        #region 退店/退店キャンセル
+        /// <summary>
+        /// 退店処理
+        /// </summary>
+        /// <returns></returns>
+        public string SetTaiten(CommonParameter cp, RegistOutside taitenInfo) 
+        { 
+            L0ServiceContext l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+
+            // チップ情報を取得する
+            TVWL310TModel L310TModel = l0context.TVWL310TService.GetTable(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd, taitenInfo.ChipNo);
+            taitenInfo.kbRChip = L310TModel.kbRChip;
+
+            // 退店処理
+            Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Add"));
+            int TaitenRet = this.ServiceContext.visitorTenpoOut.SetTaiten(cp, taitenInfo);
+            if (TaitenRet != 0) return L3VisitorReturnCode.RECEP_COMP_ERR;
+
+            // メインチップ以外はここで終了
+            if (L310TModel.kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // SC応対クリア
+                Log.Trace(cp.TraceProgress("SetScOutaiCancel"));
+                ServiceContext.scStaff.SetScOutaiCancel(cp, taitenInfo.RttCd);
+
+                // 退店処理(予約)
+                Log.Trace(cp.TraceProgress("ReservationsCustomer.Leave"));
+                l0context.ReservationsCustomer.Leave(taitenInfo.RttCd);
+
+                // 退店処理(来店)
+                Log.Trace(cp.TraceProgress("NotifyVisitInfomationService.Leave"));
+                l0context.NotifyVisitInfomationService.Leave(taitenInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
+            }
+
+            return L3VisitorReturnCode.OK;
+
+        }
+
+        /// <summary>
+        /// 退店処理キャンセル
+        /// </summary>
+        /// <returns></returns>
+        public string SetTaitenCancel(CommonParameter cp, RegistOutside taitenInfo)
+        {
+            L0ServiceContext l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+
+            // チップ情報を取得する
+            Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Cancel"));
+            TVWL310TModel L310TModel = l0context.TVWL310TService.GetTable(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd, taitenInfo.ChipNo);
+
+            // 退店処理
+            int TaitenRet = this.ServiceContext.visitorTenpoOut.Set(cp, taitenInfo);
+            if (TaitenRet != 0) return L3VisitorReturnCode.RECEP_COMP_ERR;
+
+            // メインチップ以外はここで終了
+            if (L310TModel.kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // 退店処理(予約)
+                Log.Trace(cp.TraceProgress("ReservationsCustomer.LeaveCancel"));
+                l0context.ReservationsCustomer.LeaveCancel(taitenInfo.RttCd);
+            }
+
+            return L3VisitorReturnCode.OK;
+
+        }
+        #endregion
     }
 }
