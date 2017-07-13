@@ -307,81 +307,81 @@ namespace Lexus.Omotenashi.L0DbAccess
         /* 来店者/同伴者ステータス  */
         public IVehicleWashMasterRepository VehicleWashMaster
         {
-            get { return _VehicleWashMaster ?? (_VehicleWashMaster = DbProxy<IVehicleConditionRepository>.Create(new VehicleWashMasterRepository(this))); }
+            get { return _VehicleWashMaster ?? (_VehicleWashMaster = DbProxy<IVehicleWashMasterRepository>.Create(new VehicleWashMasterRepository(this))); }
         }
 
         #region テーブルアクセス
         /* 来店者/同伴者ステータス  */
         public ITVWL301TRepository TVWL301T
         {
-            get { return _TVWL301T ?? (_TVWL301T = DbProxy<IVehicleConditionRepository>.Create(new TVWL301TRepository(this))); }
+            get { return _TVWL301T ?? (_TVWL301T = DbProxy<ITVWL301TRepository>.Create(new TVWL301TRepository(this))); }
         }
 
         /* 呈茶実績履歴  */
         public ITVWL303TRepository TVWL303T
         {
-            get { return _TVWL303T ?? (_TVWL303T = DbProxy<IVehicleConditionRepository>.Create(new TVWL303TRepository(this))); }
+            get { return _TVWL303T ?? (_TVWL303T = DbProxy<ITVWL303TRepository>.Create(new TVWL303TRepository(this))); }
         }
 
         /* 車両ステータス     */
         public ITVWL306TRepository TVWL306T
         {
-            get { return _TVWL306T ?? (_TVWL306T = DbProxy<IVehicleConditionRepository>.Create(new TVWL306TRepository(this))); }
+            get { return _TVWL306T ?? (_TVWL306T = DbProxy<ITVWL306TRepository>.Create(new TVWL306TRepository(this))); }
         }
 
         /* 作業報告実績  */
         public ITVWL307TRepository TVWL307T
         {
-            get { return _TVWL307T ?? (_TVWL307T = DbProxy<IVehicleConditionRepository>.Create(new TVWL307TRepository(this))); }
+            get { return _TVWL307T ?? (_TVWL307T = DbProxy<ITVWL307TRepository>.Create(new TVWL307TRepository(this))); }
         }
 
         /* 店内情報  */
         public ITVWL310TRepository TVWL310T
         {
-            get { return _TVWL310T ?? (_TVWL310T = DbProxy<IVehicleConditionRepository>.Create(new TVWL310TRepository(this))); }
+            get { return _TVWL310T ?? (_TVWL310T = DbProxy<ITVWL310TRepository>.Create(new TVWL310TRepository(this))); }
         }
 
         /* 作業実績           */
         public ITVWL313TRepository TVWL313T
         {
-            get { return _TVWL313T ?? (_TVWL313T = DbProxy<IVehicleConditionRepository>.Create(new TVWL313TRepository(this))); }
+            get { return _TVWL313T ?? (_TVWL313T = DbProxy<ITVWL313TRepository>.Create(new TVWL313TRepository(this))); }
         }
 
         /* 洗車リスト         */
         public ITVWL315TRepository TVWL315T
         {
-            get { return _TVWL315T ?? (_TVWL315T = DbProxy<IVehicleConditionRepository>.Create(new TVWL315TRepository(this))); }
+            get { return _TVWL315T ?? (_TVWL315T = DbProxy<ITVWL315TRepository>.Create(new TVWL315TRepository(this))); }
         }
 
         /* スタッフスケジュール  */
         public ITVWL317TRepository TVWL317T
         {
-            get { return _TVWL317T ?? (_TVWL317T = DbProxy<IVehicleConditionRepository>.Create(new TVWL317TRepository(this))); }
+            get { return _TVWL317T ?? (_TVWL317T = DbProxy<ITVWL317TRepository>.Create(new TVWL317TRepository(this))); }
         }
 
         /* SC応対リスト  */
         public ITVWL318TRepository TVWL318T
         {
-            get { return _TVWL318T ?? (_TVWL318T = DbProxy<IVehicleConditionRepository>.Create(new TVWL318TRepository(this))); }
+            get { return _TVWL318T ?? (_TVWL318T = DbProxy<ITVWL318TRepository>.Create(new TVWL318TRepository(this))); }
         }
 
         #region マスタ
         /* 洗車時間枠マスタ(TVWL314M)  */
         public ITVWL314MRepository TVWL314M
         {
-            get { return _TVWL314M ?? (_TVWL314M = DbProxy<IVehicleConditionRepository>.Create(new TVWL314MRepository(this))); }
+            get { return _TVWL314M ?? (_TVWL314M = DbProxy<ITVWL314MRepository>.Create(new TVWL314MRepository(this))); }
         }
 
         /* 洗車作業人数マスタ(TVWL320M)  */
         public ITVWL320MRepository TVWL320M
         {
-            get { return _TVWL320M ?? (_TVWL320M = DbProxy<IVehicleConditionRepository>.Create(new TVWL320MRepository(this))); }
+            get { return _TVWL320M ?? (_TVWL320M = DbProxy<ITVWL320MRepository>.Create(new TVWL320MRepository(this))); }
         }
 
         /* 洗車作業時間マスタ(TVWL321M)  */
         public ITVWL321MRepository TVWL321M
         {
-            get { return _TVWL321M ?? (_TVWL321M = DbProxy<IVehicleConditionRepository>.Create(new TVWL321MRepository(this))); }
+            get { return _TVWL321M ?? (_TVWL321M = DbProxy<ITVWL321MRepository>.Create(new TVWL321MRepository(this))); }
         }
         #endregion
         #endregion
