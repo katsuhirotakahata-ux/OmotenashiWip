@@ -262,8 +262,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 退店処理
             Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Add"));
-            int TaitenRet = this.ServiceContext.visitorTenpoOut.SetTaiten(cp, taitenInfo);
-            if (TaitenRet != 0) return L3VisitorReturnCode.RECEP_COMP_ERR;
+            this.ServiceContext.visitorTenpoOut.SetTaiten(cp, taitenInfo);
 
             // メインチップ以外はここで終了
             if (L310TModel.kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
@@ -296,10 +295,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // チップ情報を取得する
             Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Cancel"));
             TVWL310TModel L310TModel = l0context.TVWL310TService.GetTable(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd, taitenInfo.ChipNo);
+            taitenInfo.kbRChip = L310TModel.kbRChip;
 
             // 退店処理
-            int TaitenRet = this.ServiceContext.visitorTenpoOut.Set(cp, taitenInfo);
-            if (TaitenRet != 0) return L3VisitorReturnCode.RECEP_COMP_ERR;
+            this.ServiceContext.visitorTenpoOut.Set(cp, taitenInfo);
 
             // メインチップ以外はここで終了
             if (L310TModel.kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
