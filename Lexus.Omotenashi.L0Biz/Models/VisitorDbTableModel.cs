@@ -17,7 +17,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         public string CdSksiKino { get; set; }
         public string CdKsnKino { get; set; }
 
-        public void setModel<T>(T dto) where T : BasicDTO
+        protected void setModel<T>(T dto) where T : BasicDTO
         {
             DtSakusei = dto.DtSakusei;
             DtKosin = dto.DtKosin;
@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
             CdKsnKino = dto.CdKsnkino;
         }
 
-        public T convDto<T>() where T : BasicDTO, new()
+        protected T convDto<T>() where T : BasicDTO, new()
         {
             var dto = new T();
             dto.DtSakusei = DtSakusei;

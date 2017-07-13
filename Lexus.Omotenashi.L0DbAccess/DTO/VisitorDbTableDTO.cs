@@ -432,8 +432,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         #region カラム名
         public const string CD_KAISYA = "CD_KAISYA";
         public const string CD_TENPO = "CD_TENPO";
-        public const string DD_WASHPLAN = "DD_WASHPLAN ";
-        public const string NO_WASH = "NO_WASH ";
+        public const string DD_WASHPLAN = "DD_WASHPLAN";
+        public const string NO_WASH = "NO_WASH";
         public const string CD_VCL = "CD_VCL";
         public const string CD_YOYAKU = "CD_YOYAKU";
         public const string CD_RTT = "CD_RTT";

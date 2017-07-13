@@ -339,7 +339,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int Update(TVWL315TModel model)
         {
-            return DbContext.TVWL315T.Update(model.convDto<TVWL315TDTO>());
+            return DbContext.TVWL315T.Update(model.cnvDto());
         }
         #endregion
 

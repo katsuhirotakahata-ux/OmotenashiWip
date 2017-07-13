@@ -604,5 +604,36 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 throw;
             }
         }
+
+        /// <summary>
+        /// 洗車予約無効化API
+        /// </summary>
+        [TestMethod]
+        public void SetReservWashDisableTest()
+        {
+            var l0context = new L0ServiceContext("TEST");
+            var dbService = new TVWL315TService(l0context);
+
+            var cdKaisya = "02";
+            var cdTenpo = "108";
+            var ddWashplan = "20170629";
+            var washNo = 6;
+
+            try
+            {
+                l0context.Start();
+                l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, true);
+                var model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
+                Assert.AreNotEqual(null, model.DtDisabled);
+
+                l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, false);
+                model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
+                Assert.AreEqual(null, model.DtDisabled);
+            }
+            finally
+            {
+                l0context.Abort();
+            }
+        }
     }
 }

@@ -14,7 +14,6 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0Biz.Service.Table;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
@@ -893,6 +892,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var dbService = new TVWL315TService(ServiceContext);
             TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, washplan, washNo);
+
+            // エラーチェック
+            if (model.KbLink != L3Constant.DB.KB_LINK.SMB)
+            {
+                throw new ArgumentException("指定された洗車予約はSMB予約のものではありません");
+            }
+
             if (disable)
             {
                 model.DtDisabled = DateTime.Now;

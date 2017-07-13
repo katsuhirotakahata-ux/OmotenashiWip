@@ -949,6 +949,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", DdWashplan);
                 cmd.Add(":NO_WASH", washNo);
 
+                cmd.CommandText = sb.ToString();
                 Fill(dt, cmd);
 
                 var rDto = new TVWL315TDTO();
