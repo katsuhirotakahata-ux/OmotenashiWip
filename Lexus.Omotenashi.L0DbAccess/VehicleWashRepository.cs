@@ -1547,7 +1547,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                    ");
             sb.AppendLine("           -- サービス待ち      ");
             sb.AppendLine("         , SUM(CASE WHEN L315V.KB_LINK        = :KB_LINK_SMB                                    ");
-            sb.AppendLine("                     AND L315V.DT_DISABLED    IS NULL                                           ");
             sb.AppendLine("                     AND (L315V.CD_WASHSTAT   = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
             sb.AppendLine("                     AND ( L240V.NO_UMOKUTEKI <= 1 OR YOYAKU.NO_UMOKUTEKI <= 1 ) THEN 1         ");
             sb.AppendLine("                    ELSE 0 END) AS WAIT_SMB ");
@@ -1557,7 +1556,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                    WHEN  L315V.KB_LINK       = :KB_LINK_SMB                                    ");
             sb.AppendLine("                      AND (L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
             sb.AppendLine("                      AND (L240V.NO_UMOKUTEKI > 1 OR YOYAKU.NO_UMOKUTEKI > 1 ) THEN 1           ");
-            sb.AppendLine("                      AND L315V.DT_DISABLED    IS NULL                                          ");
             sb.AppendLine("                    -- 無料洗車 ");
             sb.AppendLine("                    WHEN  L315V.KB_LINK      = :KB_LINK_OMOTENASHI ");
             sb.AppendLine("                      AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT   ");
@@ -1621,6 +1619,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         OR (     L315V.KB_LINK = :KB_LINK_SMB ");
             sb.AppendLine("             AND (L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT OR L315V.CD_WIPESTAT = :CD_WIPESTAT_COMP OR L315V.CD_WASHSTAT IS NULL))) ");
             sb.AppendLine("        ");
+            sb.AppendLine("       AND L315V.DT_DISABLED IS NOT NULL ");
             sb.AppendLine("     GROUP BY L315V.CD_KAISYA , L315V.CD_TENPO ");
 
             using (DbCommand cmd = Connection.CreateCommand())
