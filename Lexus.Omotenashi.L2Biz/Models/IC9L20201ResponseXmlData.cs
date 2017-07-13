@@ -279,6 +279,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "MOKUTEKICODE":
                             MOKUTEKICODE = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "MIRAIDATE":
+                            MIRAIDATE = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         case "KATUDO":
                             KATUDO = WebServiceUtil.Track(node, "value").Value;
                             break;
@@ -308,6 +311,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                             break;
                         case "DAISYABAN":
                             DAISYABAN = WebServiceUtil.Track(node, "value").Value;
+                            break;
+                        case "TEAFAV":
+                            TEAFAV = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "rttCd":
                             TUTI = WebServiceUtil.Track(node, "value").Value;
@@ -665,6 +671,21 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
+            /// 未来予約日付(MIRAIDATE)タグの定義
+            /// </summary>
+            private String outMIRAIDATE;
+
+            /// <summary>
+            /// 未来予約日付(MIRAIDATE)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MIRAIDATE", IsNullable = false)]
+            public String MIRAIDATE
+            {
+                get { return outMIRAIDATE; }
+                set { outMIRAIDATE = value; }
+            }
+
+            /// <summary>
             /// 活動名称(KATUDO)タグの定義
             /// </summary>
             private String outKATUDO;
@@ -812,6 +833,21 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outDAISYABAN; }
                 set { outDAISYABAN = value; }
+            }
+
+            /// <summary>
+            /// お好み(TEAFAV)タグの定義
+            /// </summary>
+            private String outTEAFAV;
+
+            /// <summary>
+            /// お好み(TEAFAV)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TEAFAV", IsNullable = false)]
+            public String TEAFAV
+            {
+                get { return outTEAFAV; }
+                set { outTEAFAV = value; }
             }
         }
     }
