@@ -196,16 +196,24 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
   */
 OC9L00229.changeSizeDouble = function (kjid, knid) {
 
-    var maxLength = 15;
-    OC9L00229.changeFontSize(kjid, 11, 46, maxLength);
+    var maxStrLength = 30; // 表示最大文字数
+    var maxRowLength = 10; // 1行表示最大文字数
+
+    // 最大文字数以上は切り捨てる
+    var kjLen = $(kjid).text().length;
+    if (kjLen > maxStrLength) {
+        $(kjid).text($(kjid).text().substr(0, maxStrLength));
+        kjLen = maxStrLength;
+    }
+
+    OC9L00229.changeFontSize(kjid, 22, 46, maxRowLength);
 
     // 漢字のみ縦位置を調整
-    var kjLen = $(kjid).text().length;
     var addRow = 0;
-    if (kjLen % maxLength != 0) {
+    if (kjLen % maxRowLength != 0) {
         addRow = 1;
     }
-    $(kjid).css('line-height', 70 / (Math.floor(kjLen / maxLength) + addRow) + 'px');
+    $(kjid).css('line-height', 70 / (Math.floor(kjLen / maxRowLength) + addRow) + 'px');
 
     if (knid != '') {
         OC9L00229.changeFontSize(knid, 23, 30);
