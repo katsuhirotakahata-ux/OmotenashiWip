@@ -2031,6 +2031,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      OR                                                                                 ");
             sb.AppendLine("       (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 10:作業中                          ");
             sb.AppendLine("        AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN))   -- 拭上社員コード                     ");
+            sb.AppendLine("  AND L315V.DT_DISABLED IS NULL ");
             sb.AppendLine("                                                                                         ");
             sb.AppendLine(" UNION                                                                                   ");
             sb.AppendLine("                                                                                         ");
@@ -2161,6 +2162,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN               -- 拭上社員コード			");
             sb.AppendLine("         )																				");
             sb.AppendLine("     )																					");
+            sb.AppendLine("  AND L315V.DT_DISABLED IS NULL ");
             sb.AppendLine(" ORDER BY ");
             sb.AppendLine("     18 ASC NULLS LAST, 35 ASC, 19 ASC");
             sb.AppendLine(" ");
@@ -2719,6 +2721,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    AND CD_TENPO   = :CD_TENPO  ");
                 sb.AppendLine("    AND CD_VCL     = :CD_VCL    ");
                 sb.AppendLine("    AND KB_DELETE  = :KB_DELETE ");
+                sb.AppendLine("    AND DT_DISABLED IS NULL     ");
                 if (cdYoyaku.HasValue)
                 {
                     sb.AppendLine("    AND CD_YOYAKU  = :CD_YOYAKU ");
@@ -2930,6 +2933,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 if (rttId.HasValue)
                     sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
                 sb.AppendLine("    AND KB_DELETE   = :notDel    ");
+                sb.AppendLine("    AND DT_DISABLED IS NULL      ");
 
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
@@ -2952,58 +2956,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         return int.Parse(dt.Rows[0][0].ToString());
                     }
-                }
-
-                return null;
-            }
-        }
-
-        /// <summary>
-        /// 洗車予約情報取得
-        /// </summary>
-        public TVWL315T_DTO GetWashReserv(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId)
-        {
-            using (DbCommand cmd = Connection.CreateCommand())
-            using (var dt = new DataTable())
-            {
-                var sb = new StringBuilder();
-
-                sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
-                sb.AppendLine(" SELECT DD_WASHPLAN ");
-                sb.AppendLine("      , NO_WASH     ");
-                sb.AppendLine("      , CD_VCL      ");
-                sb.AppendLine("      , CD_YOYAKU   ");
-                sb.AppendLine("      , CD_RTT      ");
-                sb.AppendLine("      , KB_RESERV   ");
-                sb.AppendLine("      , KB_LINK     ");
-                sb.AppendLine("      , KB_SCSUPPORT");
-                sb.AppendLine("      , DT_WORKCOMP ");
-                sb.AppendLine("      , KB_DELETE   ");
-                sb.AppendLine("      , DD_SGYOED   ");
-                sb.AppendLine("      , TM_SGYOED   ");
-                sb.AppendLine("   FROM TVWL315T                 ");
-                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
-                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
-                sb.AppendLine("    AND CD_VCL      = :CD_VCL    ");
-                if (rttId.HasValue)
-                {
-                    sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
-                    cmd.Add(":CD_RTT", rttId);
-                }
-                sb.AppendLine("    AND KB_DELETE   = :notDel    ");
-
-                cmd.Add(":CD_KAISYA", cdKaisya);
-                cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":CD_VCL", cdVcl);
-                cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.CommandText = sb.ToString();
-                Fill(dt, cmd);
-
-                if (dt.Rows.Count > 0)
-                {
-                    var dto = new TVWL315T_DTO();
-                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
-                    return dto;
                 }
 
                 return null;
