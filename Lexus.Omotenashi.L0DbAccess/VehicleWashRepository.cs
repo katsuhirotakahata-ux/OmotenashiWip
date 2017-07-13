@@ -1505,6 +1505,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          OR L313T.CD_WIPESTAT IS NULL)               ");
             sb.AppendLine("-- SMBのサブエリア以外か無料洗車                      ");
             sb.AppendLine("     AND ((L315T.KB_LINK = '01' AND (L026M.FL_VEWASH = '0' OR L026M.FL_VEWASH IS NULL)) OR L315T.KB_LINK = '02')");
+            sb.AppendLine("-- 削除指定日時がNULL                               ");
+            sb.AppendLine("     AND L315T.DT_DISABLED IS NULL               ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1721,6 +1723,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       OR ( L315V.CD_WASHSTAT = :CD_WASHSTAT_WORK");
             sb.AppendLine("            AND L315V.CD_WASHSYAIN = :CD_WASHSYAIN ) ) -- 10:作業中");
             sb.AppendLine("  AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店");
+            sb.AppendLine("  AND L315V.DT_DISABLED IS NULL ");
             sb.AppendLine("UNION");
             sb.AppendLine("-- 予約IDから辿ることができる洗車情報");
             sb.AppendLine("SELECT");
@@ -1834,6 +1837,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND L315V.P_CD_RTT          IS NULL");
             sb.AppendLine("  AND (   L315V.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK)");
             sb.AppendLine("       OR L315V.CD_WASHSTAT IS NULL)");
+            sb.AppendLine("  AND L315V.DT_DISABLED IS NULL ");
   
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2359,6 +2363,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT THEN 4 -- 洗車待ち");
             sb.AppendLine("        ELSE 5                                            -- 完了");
             sb.AppendLine("        END ODR_STATUS                                    -- ソート条件");
+            sb.AppendLine(" , L315V.DT_DISABLED ");
             sb.AppendLine(" FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View");
@@ -2443,6 +2448,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("            L315V.CD_WASHSTAT IS NULL                 THEN 4 -- 洗車待ち");
             sb.AppendLine("       ELSE 5                                                -- 完了");
             sb.AppendLine("       END ODR_STATUS                                        -- ソート条件");
+            sb.AppendLine(" , L315V.DT_DISABLED ");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine("-- LEFT JOIN TVWL101T L101T  -- 来店予定リストDB");

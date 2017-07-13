@@ -156,6 +156,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_TAITEN")]
         public DateTime? DtTaiten { get; set; }
 
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        [Column("DT_DISABLE")]
+        public DateTime? DtDisabled { get; set; }
     }
 
 }
