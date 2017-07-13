@@ -310,6 +310,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
         #endregion
 
         #region SELECT
+        public TVWL315TModel Select(string cdKaisya, string cdTenpo, string washPlan, int washNo)
+        {
+            TVWL315TDTO dto = DbContext.TVWL315T.Select(cdKaisya, cdTenpo, washPlan, washNo);
+
+            var model = new TVWL315TModel();
+            model.setModel(dto);
+
+            return model;
+        }
         #endregion
 
         #region INSERT
@@ -322,6 +331,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
         public int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId)
         {
             return this.DbContext.TVWL315T.UpDateRtt(kaisyaCd, cdTenpo, washPlan, noWash, rttId);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        public int Update(TVWL315TModel model)
+        {
+            return DbContext.TVWL315T.Update(model.convDto<TVWL315TDTO>());
         }
         #endregion
 

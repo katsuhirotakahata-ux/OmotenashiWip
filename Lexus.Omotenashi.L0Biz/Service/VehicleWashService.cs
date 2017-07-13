@@ -14,6 +14,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Service.Table;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
@@ -879,6 +880,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return cnt;
         }
 
+        /// <summary>
+        /// 整備洗車枠を無効化する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washplan"></param>
+        /// <param name="washNo"></param>
+        /// <param name="disable">true:無効化, false:有効化</param>
+        /// <returns></returns>
+        public int SetReservWashDisable(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable)
+        {
+            var dbService = new TVWL315TService(ServiceContext);
+            TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, washplan, washNo);
+            if (disable)
+            {
+                model.DtDisabled = DateTime.Now;
+            }
+            else
+            {
+                model.DtDisabled = null;
+            }
+            var ret = dbService.Update(model);
+            return ret;
+        }
         #endregion
 
         #region 洗車情報紐づけ
