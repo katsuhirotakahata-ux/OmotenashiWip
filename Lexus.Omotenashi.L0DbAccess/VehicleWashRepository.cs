@@ -1547,6 +1547,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                    ");
             sb.AppendLine("           -- サービス待ち      ");
             sb.AppendLine("         , SUM(CASE WHEN L315V.KB_LINK        = :KB_LINK_SMB                                    ");
+            sb.AppendLine("                     AND L315V.DT_DISABLED    IS NULL                                           ");
             sb.AppendLine("                     AND (L315V.CD_WASHSTAT   = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
             sb.AppendLine("                     AND ( L240V.NO_UMOKUTEKI <= 1 OR YOYAKU.NO_UMOKUTEKI <= 1 ) THEN 1         ");
             sb.AppendLine("                    ELSE 0 END) AS WAIT_SMB ");
@@ -1556,6 +1557,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                    WHEN  L315V.KB_LINK       = :KB_LINK_SMB                                    ");
             sb.AppendLine("                      AND (L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
             sb.AppendLine("                      AND (L240V.NO_UMOKUTEKI > 1 OR YOYAKU.NO_UMOKUTEKI > 1 ) THEN 1           ");
+            sb.AppendLine("                      AND L315V.DT_DISABLED    IS NULL                                          ");
             sb.AppendLine("                    -- 無料洗車 ");
             sb.AppendLine("                    WHEN  L315V.KB_LINK      = :KB_LINK_OMOTENASHI ");
             sb.AppendLine("                      AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT   ");
@@ -2363,7 +2365,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT THEN 4 -- 洗車待ち");
             sb.AppendLine("        ELSE 5                                            -- 完了");
             sb.AppendLine("        END ODR_STATUS                                    -- ソート条件");
-            sb.AppendLine(" , L315V.DT_DISABLED ");
+            sb.AppendLine(" , L315V.DT_DISABLED                                      -- 削除指定日時");
             sb.AppendLine(" FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View");
@@ -2448,7 +2450,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("            L315V.CD_WASHSTAT IS NULL                 THEN 4 -- 洗車待ち");
             sb.AppendLine("       ELSE 5                                                -- 完了");
             sb.AppendLine("       END ODR_STATUS                                        -- ソート条件");
-            sb.AppendLine(" , L315V.DT_DISABLED ");
+            sb.AppendLine(" , L315V.DT_DISABLED                                         -- 削除指定日時");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine("-- LEFT JOIN TVWL101T L101T  -- 来店予定リストDB");
@@ -2498,57 +2500,57 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var dtoList = new List<WashInfoDTO>();
 
                 // 洗車リストを作成する
-                for (int i = 0; i < dt.Rows.Count; i++)
+                foreach (DataRow row in dt.Rows)
                 {
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
-                    work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
-                    work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CdVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
-                    if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
+                    work.DdWashplan = row["DD_WASHPLAN"].ToString();
+                    work.NoWash = int.Parse(row["NO_WASH"].ToString());
+                    work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
+                    if (row["CD_YOYAKU"] != DBNull.Value)
                     {
-                        work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
+                        work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
                     }
-                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
+                    if (row["CD_RTT"] != DBNull.Value)
                     {
-                        work.CdRtt = (decimal?)dt.Rows[i]["CD_RTT"];
+                        work.CdRtt = (decimal?)row["CD_RTT"];
                     }
-                    work.KbReserv = dt.Rows[i]["KB_RESERV"].ToString();
-                    work.KbLink = dt.Rows[i]["KB_LINK"].ToString();
+                    work.KbReserv = row["KB_RESERV"].ToString();
+                    work.KbLink = row["KB_LINK"].ToString();
 
-                    work.DtWorkComp = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
-                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    work.DtWorkComp = (DateTime)row["DT_WORKCOMP"];
+                    if (row["DT_WASHST"] != DBNull.Value)
                     {
-                        work.DT_WASH_START = (DateTime)dt.Rows[i]["DT_WASHST"];
+                        work.DT_WASH_START = (DateTime)row["DT_WASHST"];
                     }
-                    work.odrStatus = dt.Rows[i]["ODR_STATUS"].ToString();
-                    if (dt.Rows[i]["DT_WASHED"] != DBNull.Value)
+                    work.odrStatus = row["ODR_STATUS"].ToString();
+                    if (row["DT_WASHED"] != DBNull.Value)
                     {
-                        work.washEndTime = (DateTime)dt.Rows[i]["DT_WASHED"];
+                        work.washEndTime = (DateTime)row["DT_WASHED"];
                     }
-                    if (dt.Rows[i]["DT_WIPEST"] != DBNull.Value)
+                    if (row["DT_WIPEST"] != DBNull.Value)
                     {
-                        work.wipeStartTime = (DateTime)dt.Rows[i]["DT_WIPEST"];
+                        work.wipeStartTime = (DateTime)row["DT_WIPEST"];
                     }
-                    if (dt.Rows[i]["DT_WIPEED"] != DBNull.Value)
+                    if (row["DT_WIPEED"] != DBNull.Value)
                     {
-                        work.wipeEndTime = (DateTime)dt.Rows[i]["DT_WIPEED"];
+                        work.wipeEndTime = (DateTime)row["DT_WIPEED"];
                     }
-                    if (dt.Rows[i]["DT_SETEXPR"] != DBNull.Value)
+                    if (row["DT_SETEXPR"] != DBNull.Value)
                     {
-                        work.setExpressTime = (DateTime)dt.Rows[i]["DT_SETEXPR"];
+                        work.setExpressTime = (DateTime)row["DT_SETEXPR"];
                     }
 
                     var wCstmr = new WashCustomerInfo();
-                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
+                    if (row["CD_RTT"] != DBNull.Value)
                     {
-                        wCstmr.CdRtt = (decimal)dt.Rows[i]["CD_RTT"];
+                        wCstmr.CdRtt = (decimal)row["CD_RTT"];
                     }
                     else
                     {
                         wCstmr.CdRtt = null;
                     }
-                    switch (dt.Rows[i]["CD_STATUS"].ToString())
+                    switch (row["CD_STATUS"].ToString())
                     {
                         case L3Constant.DB.CD_WASHSTAT.WAIT + L3Constant.DB.CD_WIPESTAT.WAIT:
                             wCstmr.CdWashStat = "着工待ち";
@@ -2575,63 +2577,63 @@ namespace Lexus.Omotenashi.L0DbAccess
                             wCstmr.CdStatus = "";
                             break;
                     }
-                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
-                    wCstmr.KnSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
-                    wCstmr.knSiyosya = dt.Rows[i]["KJ_OKYAKUM"].ToString();              // お客様名
-                    wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
-                    wCstmr.kjRikusim = dt.Rows[i]["KJ_RIKUSIM"].ToString();              // 登録ＮＯ陸支名称
-                    wCstmr.kbNosyasyu = dt.Rows[i]["KB_NOSYASYU"].ToString();            // 登録ＮＯ車種区分
-                    wCstmr.cdNogyotai = dt.Rows[i]["CD_NOGYOTAI"].ToString();            // 登録ＮＯ業態コード
+                    wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = row["KN_SIYOSEI"].ToString();
+                    wCstmr.KnSiyomei = row["KN_SIYOMEI"].ToString();
+                    wCstmr.knSiyosya = row["KJ_OKYAKUM"].ToString();              // お客様名
+                    wCstmr.MjSyasyu = row["MJ_SYASYU"].ToString();
+                    wCstmr.kjRikusim = row["KJ_RIKUSIM"].ToString();              // 登録ＮＯ陸支名称
+                    wCstmr.kbNosyasyu = row["KB_NOSYASYU"].ToString();            // 登録ＮＯ車種区分
+                    wCstmr.cdNogyotai = row["CD_NOGYOTAI"].ToString();            // 登録ＮＯ業態コード
 
-                    wCstmr.mjSensya = dt.Rows[i]["MJ_SENSYA"].ToString();                // 洗車名称
-                    wCstmr.kbMatigaisyutsu = dt.Rows[i]["KB_UMATIGAISYUTU"].ToString();  // 受付時待ち外出区分
-                    wCstmr.ddUModori = dt.Rows[i]["DD_UMODORI"].ToString();              // 受付時戻り時間日付
-                    wCstmr.tmUModori = dt.Rows[i]["TM_UMODORI"].ToString();              // 受付時戻り時間日付
+                    wCstmr.mjSensya = row["MJ_SENSYA"].ToString();                // 洗車名称
+                    wCstmr.kbMatigaisyutsu = row["KB_UMATIGAISYUTU"].ToString();  // 受付時待ち外出区分
+                    wCstmr.ddUModori = row["DD_UMODORI"].ToString();              // 受付時戻り時間日付
+                    wCstmr.tmUModori = row["TM_UMODORI"].ToString();              // 受付時戻り時間日付
 
-                    wCstmr.mjMatigaisyutsu = dt.Rows[i]["MJ_MATIGAISYUTSU"].ToString();  // 待ち外出区分名称
+                    wCstmr.mjMatigaisyutsu = row["MJ_MATIGAISYUTSU"].ToString();  // 待ち外出区分名称
 
-                    wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString();            // 引き渡し日
-                    wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString();            // 引き渡し時間
+                    wCstmr.ddHikiYotei = row["DD_HKYOTEI"].ToString();            // 引き渡し日
+                    wCstmr.tmHikiYotei = row["TM_HKYOTEI"].ToString();            // 引き渡し時間
 
-                    wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
-                    wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
-                    wCstmr.FgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
-                    wCstmr.MjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
+                    wCstmr.MjColor = row["MJ_COLOR"].ToString();
+                    wCstmr.NoNoseiri = row["NO_NOSEIRI"].ToString();
+                    wCstmr.FgRyuui = row["MJ_RYUUI"].ToString();
+                    wCstmr.MjSntagyme = row["MJ_SNTAGYME"].ToString();
 
-                    wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
-                    wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
-                    wCstmr.FgExpress = dt.Rows[i]["FG_EXPRESS"].ToString();
-                    if (dt.Rows[i]["DT_KENTI"] != DBNull.Value)
+                    wCstmr.FgSeiso = row["FG_SEISO"].ToString();
+                    wCstmr.FgService = row["FG_SERVICE"].ToString();
+                    wCstmr.FgExpress = row["FG_EXPRESS"].ToString();
+                    if (row["DT_KENTI"] != DBNull.Value)
                     {
-                        wCstmr.kentiTime = (DateTime)dt.Rows[i]["DT_KENTI"];
+                        wCstmr.kentiTime = (DateTime)row["DT_KENTI"];
                     }
-                    if (dt.Rows[i]["DT_UKETSIKE"] != DBNull.Value)
+                    if (row["DT_UKETSIKE"] != DBNull.Value)
                     {
-                        wCstmr.uketsukeTime = (DateTime)dt.Rows[i]["DT_UKETSIKE"];
+                        wCstmr.uketsukeTime = (DateTime)row["DT_UKETSIKE"];
                     }
-                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    if (row["DT_WASHST"] != DBNull.Value)
                     {
-                        wCstmr.workActStartTime = (DateTime)dt.Rows[i]["DT_WASHST"];
+                        wCstmr.workActStartTime = (DateTime)row["DT_WASHST"];
                     }
-                    if (dt.Rows[i]["DT_WIPEED"] != DBNull.Value)
+                    if (row["DT_WIPEED"] != DBNull.Value)
                     {
-                        wCstmr.workActEndTime = (DateTime)dt.Rows[i]["DT_WIPEED"];
+                        wCstmr.workActEndTime = (DateTime)row["DT_WIPEED"];
                     }
-                    wCstmr.mjMokuteki = dt.Rows[i]["MJ_UMOKUTEKI"].ToString();
-                    wCstmr.noWorkact = dt.Rows[i]["NO_WORKACT"].ToString();
-                    if (dt.Rows[i]["DT_MAINTST"] != DBNull.Value)
+                    wCstmr.mjMokuteki = row["MJ_UMOKUTEKI"].ToString();
+                    wCstmr.noWorkact = row["NO_WORKACT"].ToString();
+                    if (row["DT_MAINTST"] != DBNull.Value)
                     {
-                        wCstmr.maintStartTime = (DateTime)dt.Rows[i]["DT_MAINTST"];
+                        wCstmr.maintStartTime = (DateTime)row["DT_MAINTST"];
                     }
-                    if (dt.Rows[i]["DT_MAINTED"] != DBNull.Value)
+                    if (row["DT_MAINTED"] != DBNull.Value)
                     {
-                        wCstmr.maintEndTime = (DateTime)dt.Rows[i]["DT_MAINTED"];
+                        wCstmr.maintEndTime = (DateTime)row["DT_MAINTED"];
                     }
-                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    if (row["DT_WASHST"] != DBNull.Value)
                     {
-                        wCstmr.washStartTime = (DateTime)dt.Rows[i]["DT_WASHST"];
+                        wCstmr.washStartTime = (DateTime)row["DT_WASHST"];
                     }
 
                     work.CstmrInfo = wCstmr;
