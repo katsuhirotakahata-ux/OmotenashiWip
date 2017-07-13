@@ -710,7 +710,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 resultCode = "9999";
 
-                if (aex.InnerException.InnerException.Message == "7000")
+                if (aex.Message == "7000")
                 {
                     // 排他エラー
                     message = Message[Msg.MSG20115001];
