@@ -849,7 +849,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, watchKbn);
                 }
 
-
                 return Json(ret);
             }
             catch (Exception ex)
