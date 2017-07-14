@@ -1006,6 +1006,26 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// NULL許可要素のバインド変数をDbCommandに追加するための無名関数を作成し返す
+        /// </summary>
+        /// <param name="cmd">バインド変数を追加する対象のDbCommand</param>
+        /// <returns></returns>
+        private Action<string, object> CreateAddNullable(DbCommand cmd)
+        {
+            return new Action<string, object>((param, value) =>
+            {
+                if (value != null)
+                {
+                    cmd.Add(param, value);
+                }
+                else
+                {
+                    cmd.Add(param, DBNull.Value);
+                }
+            });
+        }
+
+        /// <summary>
         /// 更新
         /// </summary>
         /// <param name="dto">更新内容</param>
@@ -1046,17 +1066,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", dto.DdWashplan);
                 cmd.Add(":NO_WASH", dto.NoWash);
 
-                var addNullable = new Action<string, object>((param, value) =>
-                {
-                    if (value != null)
-                    {
-                        cmd.Add(param, value);
-                    }
-                    else
-                    {
-                        cmd.Add(param, DBNull.Value);
-                    }
-                });
+                var addNullable = CreateAddNullable(cmd);
 
                 cmd.Add(":CD_VCL", dto.CdVcl);
                 addNullable(":CD_YOYAKU", dto.CdYoyaku);
