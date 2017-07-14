@@ -687,7 +687,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         data.fgDelete = "0";
                         if (intJisseki == 0)
                         {
-                            data.fgDelete = (tj.KbDelete == "0" && !(tj.DtTeicya.Date == DateTime.Now.Date) ? "1" : "0");
+                            data.fgDelete = (tj.KbDelete == "0" && (tj.DtTeicya.Date == DateTime.Now.Date) ? "1" : "0");
                         }
                     }
 
