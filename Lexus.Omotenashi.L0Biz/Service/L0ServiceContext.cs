@@ -433,7 +433,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public IVehicleConditionService VehicleConditionService
         {
-            get { return _VehicleConditionService ?? (_VehicleConditionService = BizProxy<IKeyTagLabelService>.Create(new VehicleConditionService(this))); }
+            get { return _VehicleConditionService ?? (_VehicleConditionService = BizProxy<IVehicleConditionService>.Create(new VehicleConditionService(this))); }
         }
 
         /// <summary>
@@ -441,12 +441,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public IVehicleWashMasterService VehicleWashMaster
         {
-            get { return _VehicleWashMaster ?? (_VehicleWashMaster = BizProxy<IKeyTagLabelService>.Create(new VehicleWashMasterService((L0ServiceContext)this))); }
+            get { return _VehicleWashMaster ?? (_VehicleWashMaster = BizProxy<IVehicleWashMasterService>.Create(new VehicleWashMasterService((L0ServiceContext)this))); }
         }
 
         public ISC9L00252Service SC9L00252Service
         {
-            get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<IKeyTagLabelService>.Create(new SC9L00252Service((L0ServiceContext)this))); }
+            get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
         }
         #endregion
     }

@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     GetNullableId(Model.CdRtt),
                     GetNullableId(Model.CdVcl),
                     GetNullableId(Model.CdCstmr),
-                    Model.CdTenpo);
+                    Model.CdTenpo, "1");
 
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
