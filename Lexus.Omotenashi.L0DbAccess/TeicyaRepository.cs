@@ -713,7 +713,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     GROUP BY 
                       CD_CSTMR
                     ORDER BY	
-                      KB_ZOKUGARA  ASC	
+                      KB_ZOKUGARA , CD_CSTMR ASC	
                     ";
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
@@ -738,61 +738,48 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId)
+        public List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, List<decimal> cstmr)
         {
             using (DataTable dt = new DataTable())
-            using (DbCommand command = this.Connection.CreateCommand())
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                DbCommand cmd = this.Connection.CreateCommand();
-                cmd.CommandText = @"--呈茶実績情報取得(AC9L30338)";
-                cmd.CommandText += @"
-                    SELECT 					
-                          L303T.NO_SEQ					
-                        , L303T.CD_CSTMR					
-                        , L303T.CD_DRINK					
-                        , L303M.MJ_DNAMEA
-                        , L303M2.MJ_DNAMEA MJ_DNAMEA2
-                        , L303T.DT_TEICYA
-                        , L241VC.KB_ZOKUGARA  --0:ご本人、1:配偶者、2:お子様、3:ご両親、4:ご友人、9:その他
-                        , L303T.KB_DELETE
-                        FROM TVWL303T L303T					
-                        LEFT JOIN TVWL303M L303M					
-                        ON  L303T.CD_KAISYA = L303M.CD_KAISYA					
-                        AND L303T.CD_TENPO  = L303M.CD_TENPO					
-                        AND L303T.CD_DRINK  = L303M.CD_DRINK					
-                        LEFT JOIN TVWL303M L303M2				
-                        ON  L303T.CD_KAISYA = L303M2.CD_KAISYA					
-                        AND L303T.CD_TENPO  = L303M2.CD_TENPO					
-                        AND L303T.CD_DRINK2 = L303M2.CD_DRINK					
-                        INNER JOIN 
-                        (
-                            SELECT 
-                                 CD_KAISYA
-                                ,CD_TENPO
-                                ,CD_CSTMR
-                                ,CD_RTT
-                                ,MIN(KB_ZOKUGARA) KB_ZOKUGARA
-                            FROM TVWL241V
-                            WHERE CD_KAISYA = :CD_KAISYA
-                                AND CD_TENPO  = :CD_TENPO
-                                AND CD_RTT    = :CD_RTT					
-                            GROUP BY 
-                                 CD_KAISYA
-                                ,CD_TENPO
-                                ,CD_CSTMR
-                                ,CD_RTT
-                        ) L241VC
-                        ON L241VC.CD_RTT      = :CD_RTT					
-                        AND L241VC.CD_CSTMR   = L303T.CD_CSTMR					
-                        WHERE L303T.CD_KAISYA = :CD_KAISYA
-                        AND L303T.CD_TENPO    = :CD_TENPO
-                        AND L303T.CD_RTT      = :CD_RTT					
-                        ORDER BY L303T.DT_TEICYA DESC					
-                    ";
+
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("--呈茶実績情報取得(AC9L30338)");
+                sb.AppendLine(" SELECT                                     ");
+                sb.AppendLine("        L303T.NO_SEQ                        ");
+                sb.AppendLine("      , L303T.CD_CSTMR                      ");
+                sb.AppendLine("      , L303T.CD_DRINK                      ");
+                sb.AppendLine("      , L303M.MJ_DNAMEA                     ");
+                sb.AppendLine("      , L303M2.MJ_DNAMEA MJ_DNAMEA2         ");
+                sb.AppendLine("      , L303T.DT_TEICYA                     ");
+                sb.AppendLine("      , L303T.KB_DELETE                     ");
+                sb.AppendLine("   FROM TVWL303T L303T                      ");
+                sb.AppendLine("   LEFT JOIN TVWL303M L303M                 ");
+                sb.AppendLine("     ON L303T.CD_KAISYA = L303M.CD_KAISYA   ");
+                sb.AppendLine("    AND L303T.CD_TENPO  = L303M.CD_TENPO    ");
+                sb.AppendLine("    AND L303T.CD_DRINK  = L303M.CD_DRINK    ");
+                sb.AppendLine("   LEFT JOIN TVWL303M L303M2                ");
+                sb.AppendLine("     ON L303T.CD_KAISYA = L303M2.CD_KAISYA  ");
+                sb.AppendLine("    AND L303T.CD_TENPO  = L303M2.CD_TENPO   ");
+                sb.AppendLine("    AND L303T.CD_DRINK2 = L303M2.CD_DRINK   ");
+                sb.AppendLine("  WHERE L303T.CD_KAISYA = :CD_KAISYA        ");
+                sb.AppendLine("    AND L303T.CD_TENPO  = :CD_TENPO         ");
+                sb.Append("    AND L303T.CD_CSTMR  IN (");
+                for (int i = 0; i < cstmr.Count; i++) 
+                {
+                    // 先頭以外はカンマをセット
+                    if (i != 0) sb.Append(",");
+                    sb.Append(":CD_CSTMR" + i.ToString());
+                    cmd.Add(":CD_CSTMR" + i.ToString(), cstmr[i]);
+                }
+                sb.AppendLine(")");
+                sb.AppendLine("  ORDER BY L303T.DT_TEICYA DESC");
+
                 // パラメータ設定
+                cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":CD_RTT", rttId);
 
                 // コマンド実行
                 this.Fill(dt, cmd);
