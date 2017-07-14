@@ -1006,80 +1006,29 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 
+        /// 更新
         /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
+        /// <param name="dto">更新内容</param>
+        /// <returns>更新件数</returns>
         public int Update(TVWL315TDTO dto)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" UPDATE TVWL315T                      ");
             sb.AppendLine("    SET CD_VCL       = :CD_VCL        ");
-            if (dto.CdYoyaku != null)
-                sb.AppendLine("      , CD_YOYAKU    = :CD_YOYAKU     ");
-            if (dto.CdRtt != null)
-                sb.AppendLine("      , CD_RTT       = :CD_RTT        ");
+            sb.AppendLine("      , CD_YOYAKU    = :CD_YOYAKU     ");
+            sb.AppendLine("      , CD_RTT       = :CD_RTT        ");
             sb.AppendLine("      , KB_RESERV    = :KB_RESERV     ");
             sb.AppendLine("      , KB_LINK      = :KB_LINK       ");
             sb.AppendLine("      , KB_SCSUPPORT = :KB_SCSUPPORT  ");
             sb.AppendLine("      , DT_WORKCOMP  = :DT_WORKCOMP   ");
             sb.AppendLine("      , KB_DELETE    = :KB_DELETE     ");
-            if (dto.DdSgyoEd != null)
-            {
-                sb.AppendLine("      , DD_SGYOED    = :DD_SGYOED     ");
-            }
-            else
-            {
-                sb.AppendLine("      , DD_SGYOED    = NULL           ");
-            }
-            if (dto.TmSgyoEd != null)
-            {
-                sb.AppendLine("      , TM_SGYOED    = :TM_SGYOED     ");
-            }
-            else
-            {
-                sb.AppendLine("      , TM_SGYOED    = NULL     ");
-            }
-            if (dto.DtSetExpr != null)
-            {
-                sb.AppendLine("      , DT_SETEXPR   = :DT_SETEXPR    ");
-            }
-            else
-            {
-                sb.AppendLine("      , DT_SETEXPR   = NULL           ");
-            }
-            if (dto.DdHkYotei != null)
-            {
-                sb.AppendLine("      , DD_HKYOTEI   = :DD_HKYOTEI    ");
-            }
-            else
-            {
-                sb.AppendLine("      , DD_HKYOTEI   = NULL           ");
-            }
-            if (dto.TmHkYotei != null)
-            {
-                sb.AppendLine("      , TM_HKYOTEI   = :TM_HKYOTEI    ");
-            }
-            else
-            {
-                sb.AppendLine("      , TM_HKYOTEI   = NULL    ");
-            }
-            if (dto.CdJissekiSt != null)
-            {
-                sb.AppendLine("      , CD_JISEKIST  = :CD_JISEKIST   ");
-            }
-            else
-            {
-                sb.AppendLine("      , CD_JISEKIST  = NULL   ");
-            }
-            if (dto.DtDisabled != null)
-            {
-                sb.AppendLine("      , DT_DISABLED  = :DT_DISABLED   ");
-            }
-            else
-            {
-                sb.AppendLine("      , DT_DISABLED  = NULL           ");
-            }
+            sb.AppendLine("      , DD_SGYOED    = :DD_SGYOED     ");
+            sb.AppendLine("      , TM_SGYOED    = :TM_SGYOED     ");
+            sb.AppendLine("      , DT_SETEXPR   = :DT_SETEXPR    ");
+            sb.AppendLine("      , DD_HKYOTEI   = :DD_HKYOTEI    ");
+            sb.AppendLine("      , TM_HKYOTEI   = :TM_HKYOTEI    ");
+            sb.AppendLine("      , CD_JISEKIST  = :CD_JISEKIST   ");
+            sb.AppendLine("      , DT_DISABLED  = :DT_DISABLED   ");
 
             sb.AppendLine("      , DT_KOSIN     = SYSTIMESTAMP   ");
             sb.AppendLine("      , CD_KSNSYA    = :USER_ID       ");
@@ -1097,48 +1046,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", dto.DdWashplan);
                 cmd.Add(":NO_WASH", dto.NoWash);
 
+                var addNullable = new Action<string, object>((param, value) =>
+                {
+                    if (value != null)
+                    {
+                        cmd.Add(param, value);
+                    }
+                    else
+                    {
+                        cmd.Add(param, DBNull.Value);
+                    }
+                });
+
                 cmd.Add(":CD_VCL", dto.CdVcl);
-                if (dto.CdYoyaku != null)
-                {
-                    cmd.Add(":CD_YOYAKU", dto.CdYoyaku);
-                }
-                if (dto.CdRtt != null)
-                {
-                    cmd.Add(":CD_RTT", dto.CdRtt);
-                }
+                addNullable(":CD_YOYAKU", dto.CdYoyaku);
+                addNullable(":CD_RTT", dto.CdRtt);
                 cmd.Add(":KB_RESERV", dto.KbReserv);
                 cmd.Add(":KB_LINK", dto.KbLink);
                 cmd.Add(":KB_SCSUPPORT", dto.KbScSupport);
                 cmd.Add(":DT_WORKCOMP", dto.DtWorkComp);
                 cmd.Add(":KB_DELETE", dto.KbDelete);
-                if (dto.DdSgyoEd != null)
-                {
-                    cmd.Add(":DD_SGYOED", dto.DdSgyoEd);
-                }
-                if (dto.TmSgyoEd != null)
-                {
-                    cmd.Add(":TM_SGYOED", dto.TmSgyoEd);
-                }
-                if (dto.DtSetExpr != null)
-                {
-                    cmd.Add(":DT_SETEXPR", dto.DtSetExpr);
-                }
-                if (dto.DdHkYotei != null)
-                {
-                    cmd.Add(":DD_HKYOTEI", dto.DdHkYotei);
-                }
-                if (dto.TmHkYotei != null)
-                {
-                    cmd.Add(":TM_HKYOTEI", dto.TmHkYotei);
-                }
-                if (dto.CdJissekiSt != null)
-                {
-                    cmd.Add(":CD_JISEKIST", dto.CdJissekiSt);
-                }
-                if (dto.DtDisabled != null)
-                {
-                    cmd.Add(":DT_DISABLED", dto.DtDisabled);
-                }
+                addNullable(":DD_SGYOED", dto.DdSgyoEd);
+                addNullable(":TM_SGYOED", dto.TmSgyoEd);
+                addNullable(":DT_SETEXPR", dto.DtSetExpr);
+                addNullable(":DD_HKYOTEI", dto.DdHkYotei);
+                addNullable(":TM_HKYOTEI", dto.TmHkYotei);
+                addNullable(":CD_JISEKIST", dto.CdJissekiSt);
+                addNullable(":DT_DISABLED", dto.DtDisabled);
                                                                                 
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
