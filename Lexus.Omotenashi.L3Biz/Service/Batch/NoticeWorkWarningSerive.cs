@@ -332,20 +332,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             bool isWorkComped = false;
 
-            if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
-               checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
-               checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+            switch (checkData.CdUMokuteki)
             {
-                // 来店目的が「洗車」かつ作業ステータスが「拭上完了」 
-                isWorkComped = true;
-            }
-            else if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
-                    checkData.CdMntStts   == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
-                    checkData.CdWashStts  == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
-                    checkData.CdWipeStts  == L3Constant.DB.CD_WIPESTAT.COMPLETE)
-            {
-                // 来店目的が「サービス」かつ作業ステータスが「整備完了」
-                isWorkComped = true;
+                case L3Constant.DB_L2.CD_MOKUTEKI.WASH:      // 無料洗車
+
+                    // 「洗車」と「拭上」が完了時
+                    if (checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                        checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                    {
+                        isWorkComped = true;
+                    }
+                    break;
+                case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:   // SMB洗車
+
+                    // 洗車がキャンセルされていない
+                    if (checkData.WashCancel == null)
+                    {
+                        // 「整備」と「洗車」と「拭上」まで完了している
+                        if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
+                            checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                            checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                        {
+                            isWorkComped = true;
+                        }
+                    }
+                    else
+                    {
+                        // 「整備」が完了している
+                        if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE)
+                        {
+                            isWorkComped = true;
+                        }
+                    }
+                    break;
             }
 
             return isWorkComped;
