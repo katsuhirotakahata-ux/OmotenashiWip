@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private IVehicleWorkStatusSerive _vehicleWorkStatus = null;
         public IVehicleWorkStatusSerive VehicleWorkStatus
         {
-            get { return _vehicleWorkStatus ?? (_vehicleWorkStatus = new VehicleWorkStatusSerive(this)); }
+            get { return _vehicleWorkStatus ?? (_vehicleWorkStatus = BizProxy<IVehicleWorkStatusSerive>.Create(new VehicleWorkStatusSerive(this))); }
         }
     }
     #endregion

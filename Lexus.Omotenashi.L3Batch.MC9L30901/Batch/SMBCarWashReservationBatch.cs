@@ -118,6 +118,9 @@ namespace Lexus.Omotenashi.L3Batch
             catch(Exception ex)
             {
                 // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetCancelCarWashReserv 失敗 *** "));
             }
 
             return delList;
@@ -190,6 +193,9 @@ namespace Lexus.Omotenashi.L3Batch
             catch (Exception ex)
             {
                 // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetUpdateCdJisekiStatus 失敗 *** "));
             }
 
             return changeJisekiStList;
@@ -262,6 +268,9 @@ namespace Lexus.Omotenashi.L3Batch
             catch (Exception ex)
             {
                 // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetMakeCarWashReserv 失敗 *** "));
             }
 
             return makeCarWashReservList;
@@ -297,7 +306,7 @@ namespace Lexus.Omotenashi.L3Batch
                 // トランザクション
                 cont.Start();
 
-                // 洗車予約削除処理
+                // 洗車予約作成処理
                 cont.SMBCarWashReservation.MakeCarWashReserv(makeCarWashReservInfo);
 
                 // コミット
