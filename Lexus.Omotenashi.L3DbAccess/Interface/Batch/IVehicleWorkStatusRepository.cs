@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, string fromDate);
+        List<ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, string fromDate);
 
         /// <summary>
         /// 作業実績取得対象取得（おもてなし）
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="CdSrcSys"></param>
         /// <returns></returns>
-        MC9L30501RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys);
+        RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys);
 
         /// <summary>
         /// SMB最新更新日時更新

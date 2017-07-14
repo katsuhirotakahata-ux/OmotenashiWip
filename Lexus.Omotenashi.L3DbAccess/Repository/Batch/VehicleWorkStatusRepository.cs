@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate)
+        public List<ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -103,7 +103,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                List<MC9L30501ChangedWorkEndDateDTO> changedDateList = new List<MC9L30501ChangedWorkEndDateDTO>();
+                List<ChangedWorkEndDateDTO> changedDateList = new List<ChangedWorkEndDateDTO>();
                 CommonUtil.SetDTOListValueFromDataTable(changedDateList, dt);
 
                 return changedDateList;
@@ -334,7 +334,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="tenpoCd"></param>
         /// <param name="CdSrcSys"></param>
         /// <returns></returns>
-        public MC9L30501RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys)
+        public RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -362,7 +362,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                MC9L30501RenkeiDTO renkeiDTO = new MC9L30501RenkeiDTO();
+                RenkeiDTO renkeiDTO = new RenkeiDTO();
                 CommonUtil.SetDTOValueFromDataTable(renkeiDTO, dt);
 
                 return renkeiDTO;

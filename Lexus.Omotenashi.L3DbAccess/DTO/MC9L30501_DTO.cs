@@ -6,7 +6,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 引渡予定日時変更
     /// </summary>
-    public class MC9L30501ChangedHikiwatashiDateDTO
+    public class ChangedHikiwatashiDateDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 作業完了予定日時変更
     /// </summary>
-    public class MC9L30501ChangedWorkEndDateDTO
+    public class ChangedWorkEndDateDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -132,7 +132,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 作業実績
     /// </summary>
-    public class MC9L30501WorkStatusDTO
+    public class WorkStatusDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 他シス連携日時テーブル
     /// </summary>
-    public class MC9L30501RenkeiDTO
+    public class RenkeiDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// SMB最新更新日時
     /// </summary>
-    public class MC9L30501SMBRenkeiDTO
+    public class SMBRenkeiDTO
     {
         /// <summary>
         /// 最新更新日

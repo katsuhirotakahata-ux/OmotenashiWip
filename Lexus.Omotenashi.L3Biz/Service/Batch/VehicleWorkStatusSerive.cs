@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -106,7 +107,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void GetLastUpdateDate(CommonKey ck) 
         {
             // おもてなしシステムで保持している最新更新日時を取得する
-            MC9L30501RenkeiDTO renkeiDTO = DbContext.VehicleWorkStatus.GetLastestUpdate(ck.KaisyaCd, ck.TenpoCd, 1);
+            RenkeiDTO renkeiDTO = DbContext.VehicleWorkStatus.GetLastestUpdate(ck.KaisyaCd, ck.TenpoCd, 1);
             if (renkeiDTO != null && renkeiDTO.DtLastUpdate != null) 
             {
                 // 最新更新日時を設定する
@@ -116,7 +117,51 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // ログを出力する
             Log.Trace(string.Format("GetLastUpdateDate End. m_DtLastUpdateSMB{0}", m_DtLastUpdate));
         }
-        
+
+        /// <summary>
+        /// 作業完了予定日時更新対象取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public List<ChangedWorkEndModel> GetChangedWorkEnd(string kaisyaCd, string tenpoCd) 
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            List<ChangedWorkEndModel> updateChangedWorkEndModel = null;
+
+            // 作業完了予定日時の変更対象を取得する
+            List<ChangedWorkEndDateDTO> changedWorkEndDateDTO = DbContext.VehicleWorkStatus.GetChangedWorkEnd(kaisyaCd, tenpoCd, m_DtLastUpdate, m_FromDate);
+            if (changedWorkEndDateDTO != null)
+            {
+                updateChangedWorkEndModel = new List<ChangedWorkEndModel>();
+
+                // 変換
+                DbUtil.SetDTOListValueFromDTOList<ChangedWorkEndModel, ChangedWorkEndDateDTO>(updateChangedWorkEndModel, changedWorkEndDateDTO);
+            }
+
+            return updateChangedWorkEndModel;
+        }
+
+        /// <summary>
+        /// 作業完了予定日時更新処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public void UpdateChangedWorkEnd(ChangedWorkEndDateDTO info)
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            // 作業完了予定日時の更新
+            context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), null, null, info.DdWorkEnd, info.TmWorkEnd);
+
+            m_UpdateCdRttList.Add(info.CdRtt);
+
+            // 更新対象を出力する
+            Log.Trace(string.Format("** 作業完了日時 変更 **  info.CdRtt:{0}", info.CdRtt.ToString()));
+        }
+
+#if false
         /// <summary>
         /// 作業完了予定日時更新処理
         /// </summary>
@@ -125,13 +170,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             // 作業完了予定日時の変更対象を取得する
-            List<MC9L30501ChangedWorkEndDateDTO> changedWorkEndDateDtoList = DbContext.VehicleWorkStatus.GetChangedWorkEnd(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
+            List<ChangedWorkEndDateDTO> changedWorkEndDateDtoList = DbContext.VehicleWorkStatus.GetChangedWorkEnd(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_FromDate);
 
             // 変更対象件数が0件の場合
             if (changedWorkEndDateDtoList != null)
             {
                 // リクエストの件数だけ結果をセットする
-                foreach (MC9L30501ChangedWorkEndDateDTO info in changedWorkEndDateDtoList)
+                foreach (ChangedWorkEndDateDTO info in changedWorkEndDateDtoList)
                 {
                     // NSKさんAPI使用
                     context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), null, null, info.DdWorkEnd, info.TmWorkEnd);
@@ -151,6 +196,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Log.Trace(string.Format("作業完了日時 更新件数 COUNT=[0]"));
             }
         }
+#endif
 
         /// <summary>
         /// 作業状況更新処理
@@ -185,7 +231,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     var workStatusDTOList = workStatusSMBList.Join(workStatusOmotenashiList, 
                                                                    smb => smb.noYoyakuID,
                                                                    omotenashi => omotenashi.CdSMBYoyaku,
-                                                                   (smb, omotenashi) => new MC9L30501WorkStatusDTO()
+                                                                   (smb, omotenashi) => new WorkStatusDTO()
                     {
                         CdJissekiStatus = smb.CdJissekiStatus,
                         CdWorkStatus    = omotenashi.CdSttsWork,
@@ -198,7 +244,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                     string workStatus = string.Empty;
                     // 変更件数だけ作業実績の変更有無をチェックし、更新対象リストを作成する
-                    foreach (MC9L30501WorkStatusDTO info in workStatusDTOList)
+                    foreach (WorkStatusDTO info in workStatusDTOList)
                     {
                         // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
                         if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
@@ -229,7 +275,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         /// <param name="checkDTO"></param>
         /// <return> true：変更有 false：変更無 </return>
-        private bool CheckChangedWorkStatus(MC9L30501WorkStatusDTO checkDTO, ref string workStatus)
+        private bool CheckChangedWorkStatus(WorkStatusDTO checkDTO, ref string workStatus)
         {
             bool checkResult = false;
 
@@ -312,6 +358,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             DbContext.VehicleWorkStatus.UpdateLastUpdate(ck.KaisyaCd, ck.TenpoCd, 1, m_DtLastUpdateSMB);
         }
 
+
         /// <summary>
         /// 作業状況登録メイン関数
         /// </summary>
@@ -327,7 +374,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             this.GetLastUpdateDate(ck);
 
             // 作業完了予定日時更新処理
-            this.UpdateChangedWorkEnd(ck);
+            //this.UpdateChangedWorkEnd(ck);
 
             // 作業実績更新処理
             this.UpdateWorkStatus(ck);

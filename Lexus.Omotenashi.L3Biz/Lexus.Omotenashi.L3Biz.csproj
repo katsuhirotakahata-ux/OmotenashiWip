@@ -81,6 +81,7 @@
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\Api\ScStaffModel.cs" />
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
+    <Compile Include="Models\MC9L30501Model.cs" />
     <Compile Include="Models\MC9L30901Model.cs" />
     <Compile Include="Models\SC9L30342Model.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
