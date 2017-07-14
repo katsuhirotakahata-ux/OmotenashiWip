@@ -440,9 +440,12 @@
     <Content Include="Image\SC9L00252\featuresListBg.png" />
     <Content Include="Image\SC9L00252\featuresListBg1.png" />
     <Content Include="Image\SC9L00252\featuresListBg2.png" />
+    <Content Include="Image\SC9L00252\featuresListBg3.png" />
     <Content Include="Image\SC9L00252\pop_bg_info.png" />
+    <Content Include="Image\SC9L00252\pop_bg_info2.png" />
     <Content Include="Image\SC9L00252\pop_header1.png" />
     <Content Include="Image\SC9L00252\pop_header2.png" />
+    <Content Include="Image\SC9L00252\pop_header3.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\tab_btn01_off.png" />
     <Content Include="Image\tab_btn01_on.png" />
