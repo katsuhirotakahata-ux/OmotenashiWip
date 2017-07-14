@@ -688,6 +688,10 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public DateTime? wipeEndTime { get; set; }
 
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        public DateTime? disabledTime { get; set; }
     }
 
     /// <summary>

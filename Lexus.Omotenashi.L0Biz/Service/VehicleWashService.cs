@@ -900,11 +900,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (disable)
             {
+                if (model.DtDisabled != null)
+                {
+                    throw new ArgumentException("指定された洗車予約は削除済みのものです");
+                }
                 model.DtDisabled = DateTime.Now;
+                model.KbDelete = L3Constant.DB.KB_DELETE.DELETE;
             }
             else
             {
+                if (model.DtDisabled == null)
+                {
+                    throw new ArgumentException("指定された洗車予約は未削除のものです");
+                }
                 model.DtDisabled = null;
+                model.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
             }
             var ret = dbService.Update(model);
             return ret;
@@ -1343,6 +1353,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.washEndTime = dto.washEndTime;
                 work.wipeStartTime = dto.wipeStartTime;
                 work.wipeEndTime = dto.wipeEndTime;
+                work.disabledTime = dto.DtDisabled;
                 washlist.Add(work);
             }
 

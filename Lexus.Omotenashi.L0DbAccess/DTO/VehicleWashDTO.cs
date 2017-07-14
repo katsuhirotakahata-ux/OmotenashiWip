@@ -405,6 +405,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string TmUmodori { get; set; }
 
         /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtDisabled { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO()

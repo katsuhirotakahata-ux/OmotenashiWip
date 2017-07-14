@@ -904,9 +904,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region SELECT
-        public TVWL315TDTO Select(string cdKaisya, string cdTenpo, string DdWashplan, int washNo)
+        public TVWL315TDTO Select(string cdKaisya, string cdTenpo, string washplan, int washNo)
         {
-            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
                 var sb = new StringBuilder();
@@ -946,7 +946,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":DD_WASHPLAN", DdWashplan);
+                cmd.Add(":DD_WASHPLAN", washplan);
                 cmd.Add(":NO_WASH", washNo);
 
                 cmd.CommandText = sb.ToString();
