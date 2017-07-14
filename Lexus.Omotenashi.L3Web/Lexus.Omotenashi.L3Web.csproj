@@ -564,12 +564,7 @@
     <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
-    <Content Include="Content\SC9L30302.css" />
-    <Content Include="Content\SC9L30303.css" />
-    <Content Include="Content\SC9L30304.css" />
-    <Content Include="Content\SC9L30305.css" />
     <Content Include="Content\SC9L30313.css" />
-    <Content Include="Content\SC9L30321.css" />
     <Content Include="Content\SC9L30332.css" />
     <Content Include="Content\SC9L30333.css" />
     <Content Include="Content\SC9L30334.css" />
@@ -619,7 +614,6 @@
     <Content Include="Content\themes\base\tabs.css" />
     <Content Include="Content\themes\base\theme.css" />
     <Content Include="Content\themes\base\tooltip.css" />
-    <Content Include="Content\SC9L30328.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
@@ -843,14 +837,6 @@
     <Content Include="Views\DummyLogin\Login.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
-    <Content Include="Scripts\Tag\chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\sc-list.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\store-area.tag" />
-    <Content Include="Scripts\Tag\SC9L30305\taiten-list.tag" />
     <Content Include="Views\Shared\_MainLayout.cshtml" />
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
