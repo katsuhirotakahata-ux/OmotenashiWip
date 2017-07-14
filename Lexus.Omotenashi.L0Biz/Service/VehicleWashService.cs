@@ -902,19 +902,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 if (model.DtDisabled != null)
                 {
-                    throw new ArgumentException("指定された洗車予約は削除済みのものです");
+                    throw new ArgumentException("指定された洗車予約は削除済みです");
                 }
                 model.DtDisabled = DateTime.Now;
-                model.KbDelete = L3Constant.DB.KB_DELETE.DELETE;
             }
             else
             {
                 if (model.DtDisabled == null)
                 {
-                    throw new ArgumentException("指定された洗車予約は未削除のものです");
+                    throw new ArgumentException("指定された洗車予約は未削除です");
                 }
                 model.DtDisabled = null;
-                model.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
             }
             var ret = dbService.Update(model);
             return ret;
@@ -1287,7 +1285,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sortlist3 = list.Where(slist => slist.odrStatus == "3").OrderBy(slist => slist.setExpressTime);
             var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
             var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
-            var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5);
+            var sortlist6 = list.Where(slist => slist.odrStatus == "6").OrderBy(slist => slist.DtDisabled);
+            var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5).Concat(sortlist6);
 
             int rowCnt = 1;
             int waitCnt = 1;

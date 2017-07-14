@@ -674,47 +674,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
         }
 
-        ///// <summary>
-        ///// 現在の作業実績番号を取得する
-        ///// </summary>
-        ///// <param name="kaisyaCd"></param>
-        ///// <param name="cdVcl"></param>
-        ///// <returns></returns>
-        //public int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl)
-        //{
-        //    var sb = new StringBuilder();
-        //    sb.AppendLine(" --現在の作業実績番号を取得する(AC9L30914)  ");
-        //    sb.AppendLine(" SELECT NO_WORKACT                          ");
-        //    sb.AppendLine("   FROM TVWL306T                            ");
-        //    sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA              ");
-        //    sb.AppendLine("    AND CD_VCL    = :CD_VCL                 ");
-
-        //    using (DbCommand cmd = Connection.CreateCommand())
-        //    using (var dt = new DataTable())
-        //    {
-        //        cmd.CommandText = sb.ToString();
-        //        cmd.Add(":CD_KAISYA", kaisyaCd);
-        //        cmd.Add(":CD_VCL", cdVcl);
-
-        //        Fill(dt, cmd);
-        //        if (dt.Rows.Count > 0)
-        //        {
-        //            if (dt.Rows[0][0] == DBNull.Value)
-        //            {
-        //                return null;
-        //            }
-        //            else
-        //            {
-        //                return int.Parse(dt.Rows[0][0].ToString());
-        //            }
-        //        }
-        //        else
-        //        {
-        //            return null;
-        //        }
-        //    }
-        //}
-
         /// <summary>
         /// 予約が車両実績と紐づいているか確認し作業実績番号を取得する
         /// </summary>
@@ -2358,7 +2317,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CASE WHEN L315V.DT_SETEXPR IS NULL              ");
             sb.AppendLine("     THEN '' ELSE '1' END FG_EXPRESS,               -- 特急フラグ");
             sb.AppendLine("   L315V.DT_SETEXPR,    -- 特急設定時間");
-            sb.AppendLine("   CASE WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN   THEN 1 -- 洗車中");
+            sb.AppendLine("   CASE WHEN L315V.DT_DISABLE IS NOT NULL THEN 6          -- 削除指定");
+            sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN   THEN 1 -- 洗車中");
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_COMP AND       -- 洗車完～");
             sb.AppendLine("             L315V.CD_WIPESTAT <> :CD_WIPESTAT_COMP   THEN 2 -- 拭上中");
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT AND");
@@ -2442,7 +2402,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  CASE WHEN L315V.DT_SETEXPR IS NULL");
             sb.AppendLine("    THEN '' ELSE '1' END FG_EXPRESS, -- 特急フラグ");
             sb.AppendLine("  L315V.DT_SETEXPR,     -- 特急設定時間");
-            sb.AppendLine("  CASE WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN       THEN 1 -- 洗車中");
+            sb.AppendLine("  CASE WHEN L315V.DT_DISABLED IS NOT NULL             THEN 6 -- 削除指定");
+            sb.AppendLine("       WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN       THEN 1 -- 洗車中");
             sb.AppendLine("       WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_COMP AND        -- 洗車完～");
             sb.AppendLine("            L315V.CD_WIPESTAT <> :CD_WIPESTAT_COMP    THEN 2 -- 拭上中");
             sb.AppendLine("       WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT AND");
@@ -2503,54 +2464,34 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 洗車リストを作成する
                 foreach (DataRow row in dt.Rows)
                 {
+                    var getNullable = new Func<string, object>(name => {
+                        if (row[name] != DBNull.Value)
+                            return row[name];
+                        else
+                            return null;
+                    });
+
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
                     work.DdWashplan = row["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(row["NO_WASH"].ToString());
                     work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
-                    if (row["CD_YOYAKU"] != DBNull.Value)
-                    {
-                        work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
-                    }
-                    if (row["CD_RTT"] != DBNull.Value)
-                    {
-                        work.CdRtt = (decimal?)row["CD_RTT"];
-                    }
+                    work.CdYoyaku = (decimal?)getNullable("CD_YOYAKU");
+                    work.CdRtt = (decimal?)getNullable("CD_RTT");
                     work.KbReserv = row["KB_RESERV"].ToString();
                     work.KbLink = row["KB_LINK"].ToString();
 
                     work.DtWorkComp = (DateTime)row["DT_WORKCOMP"];
-                    if (row["DT_WASHST"] != DBNull.Value)
-                    {
-                        work.DT_WASH_START = (DateTime)row["DT_WASHST"];
-                    }
+                    work.DT_WASH_START = (DateTime?)getNullable("DT_WASHST");
                     work.odrStatus = row["ODR_STATUS"].ToString();
-                    if (row["DT_WASHED"] != DBNull.Value)
-                    {
-                        work.washEndTime = (DateTime)row["DT_WASHED"];
-                    }
-                    if (row["DT_WIPEST"] != DBNull.Value)
-                    {
-                        work.wipeStartTime = (DateTime)row["DT_WIPEST"];
-                    }
-                    if (row["DT_WIPEED"] != DBNull.Value)
-                    {
-                        work.wipeEndTime = (DateTime)row["DT_WIPEED"];
-                    }
-                    if (row["DT_SETEXPR"] != DBNull.Value)
-                    {
-                        work.setExpressTime = (DateTime)row["DT_SETEXPR"];
-                    }
+                    work.washEndTime = (DateTime?)getNullable("DT_WASHED");
+                    work.wipeStartTime = (DateTime?)getNullable("DT_WIPEST");
+                    work.wipeEndTime = (DateTime?)getNullable("DT_WIPEED");
+                    work.setExpressTime = (DateTime?)getNullable("DT_SETEXPR");
+                    work.DtDisabled = (DateTime?)getNullable("DT_DISABLED");
 
                     var wCstmr = new WashCustomerInfo();
-                    if (row["CD_RTT"] != DBNull.Value)
-                    {
-                        wCstmr.CdRtt = (decimal)row["CD_RTT"];
-                    }
-                    else
-                    {
-                        wCstmr.CdRtt = null;
-                    }
+                    wCstmr.CdRtt = (decimal?)getNullable("CD_RTT");
                     switch (row["CD_STATUS"].ToString())
                     {
                         case L3Constant.DB.CD_WASHSTAT.WAIT + L3Constant.DB.CD_WIPESTAT.WAIT:
@@ -2606,37 +2547,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.FgSeiso = row["FG_SEISO"].ToString();
                     wCstmr.FgService = row["FG_SERVICE"].ToString();
                     wCstmr.FgExpress = row["FG_EXPRESS"].ToString();
-                    if (row["DT_KENTI"] != DBNull.Value)
-                    {
-                        wCstmr.kentiTime = (DateTime)row["DT_KENTI"];
-                    }
-                    if (row["DT_UKETSIKE"] != DBNull.Value)
-                    {
-                        wCstmr.uketsukeTime = (DateTime)row["DT_UKETSIKE"];
-                    }
-                    if (row["DT_WASHST"] != DBNull.Value)
-                    {
-                        wCstmr.workActStartTime = (DateTime)row["DT_WASHST"];
-                    }
-                    if (row["DT_WIPEED"] != DBNull.Value)
-                    {
-                        wCstmr.workActEndTime = (DateTime)row["DT_WIPEED"];
-                    }
+                    wCstmr.kentiTime = (DateTime?)getNullable("DT_KENTI");
+                    wCstmr.uketsukeTime = (DateTime?)getNullable("DT_UKETSIKE");
+                    wCstmr.workActStartTime = (DateTime?)getNullable("DT_WASHST");
+                    wCstmr.workActEndTime = (DateTime?)getNullable("DT_WIPEED");
                     wCstmr.mjMokuteki = row["MJ_UMOKUTEKI"].ToString();
                     wCstmr.noWorkact = row["NO_WORKACT"].ToString();
-                    if (row["DT_MAINTST"] != DBNull.Value)
-                    {
-                        wCstmr.maintStartTime = (DateTime)row["DT_MAINTST"];
-                    }
-                    if (row["DT_MAINTED"] != DBNull.Value)
-                    {
-                        wCstmr.maintEndTime = (DateTime)row["DT_MAINTED"];
-                    }
-                    if (row["DT_WASHST"] != DBNull.Value)
-                    {
-                        wCstmr.washStartTime = (DateTime)row["DT_WASHST"];
-                    }
-
+                    wCstmr.maintStartTime = (DateTime?)getNullable("DT_MAINTST");
+                    wCstmr.maintEndTime = (DateTime?)getNullable("DT_MAINTED");
+                    wCstmr.washStartTime = (DateTime?)getNullable("DT_WASHST");
+                    
                     work.CstmrInfo = wCstmr;
                     dtoList.Add(work);
                 }
