@@ -83,10 +83,6 @@ namespace Lexus.Omotenashi.L3Web
 
             bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
 
-            var riotBundle = new Bundle("~/bundles/riot-tags", RiotTagTransform.Instance).Include(
-                "~/Scripts/Tag/*.js");
-            bundles.Add(riotBundle);
-
             // 共通JS
             bundles.Add(new ScriptBundle("~/bundles/L3Common").Include(
                 "~/Scripts/Common.js",
