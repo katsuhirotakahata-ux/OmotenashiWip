@@ -834,10 +834,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     kbn = "1";
                 }
 
+                var l3context = new L3ServiceContext(FUNC_ID);
                 if (ReturnCode.SUCCESS == ret)
                 {
-                    var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
+                }
+
+                string watchKbn = compCheck == "1" && delayCheck == "0" ? "1"
+                                : compCheck == "0" && delayCheck == "1" ? "2"
+                                                                        : "0";
+                if (watchKbn != "-1")
+                {
+                    // AppleWatchへ作業完了通知を送信する
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, watchKbn);
                 }
 
                 return Json(ret);
@@ -876,6 +885,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+
+                    // AppleWatchへ再呈茶完了通知を送信する
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, "3");
                 }
 
                 return Json(ret);
