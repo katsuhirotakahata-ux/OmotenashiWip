@@ -50,6 +50,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(cp.cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
+            // SMBの引渡時間N分前
+            model.SMBHikiBefTime = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
+
+            // 外出の戻り時間N分前
+            model.TenpoRetBefTime = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_OUT);
+
             // 時間枠設定取得
             Log.Trace(cp.TraceProgress("GetNumberofWashWorkList"));
             model.rWorkTime = this.ServiceContext.VehicleWashMaster.GetWashTimeMasterList(cp);

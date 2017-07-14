@@ -370,7 +370,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var washCompTime = back.AddMinutes(-1 * beforeTime);
-            washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
 
             return washCompTime;
         }
