@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 洗車キャンセル
         /// </summary>
         [Column("DT_DISABLED")]
-        public decimal? WashCancel { get; set; }
+        public DateTime? WashCancel { get; set; }
 
         /// <summary>
         /// 整備ステータス
