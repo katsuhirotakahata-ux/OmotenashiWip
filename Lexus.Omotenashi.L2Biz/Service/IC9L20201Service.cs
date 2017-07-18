@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 
@@ -11,6 +12,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
 {
     public class IC9L20201Service
     {
+        #region 非公開定数
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string PROGRAM_ID = "IC9L20201";
+
+        /// <summary>
+        /// タグ名
+        /// </summary>
+        private const string INFO_NAME = "Welcome";
+        #endregion
+
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
@@ -55,15 +68,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (list != null)
             {
                 infoList.Count = list.Count;
-                infoList.WelcomeInfo = new List<IC9L20201ResponseXmlData.WelcomeInfo>();
-                foreach (string tutiXml in list)
-                {
-                    XDocument reqXml = XDocument.Parse(tutiXml);
-                    string transmissionDate = WebServiceUtil.Track(reqXml, "Request", "Destination", "TransmissionDate").Value;
-                    string tutiID = WebServiceUtil.Track(reqXml, "Request", "Destination", "TutiID").Value;
-                    IEnumerable<XElement> nodeList = WebServiceUtil.TrackList(reqXml, "Request", "Parameters", "item");
-                    infoList.WelcomeInfo.Add(new IC9L20201ResponseXmlData.WelcomeInfo(transmissionDate, tutiID, nodeList));
-                }
+                L0ServiceContext l0 = new L0ServiceContext(PROGRAM_ID);
+                infoList.WelcomeInfo = l0.NotificationHistoryService.CreateInfoList(PROGRAM_ID, INFO_NAME, list);
             }
             return infoList;
         }
