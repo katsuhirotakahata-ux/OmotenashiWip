@@ -889,10 +889,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetReservWashDisable(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable)
         {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+            if (String.IsNullOrEmpty(washplan))
+                throw new ArgumentException("Argument Err (washplan)");
+
             var dbService = new TVWL315TService(ServiceContext);
             TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, washplan, washNo);
 
             // エラーチェック
+            if (model.NoWash == 0)
+            {
+                throw new ArgumentException("指定された洗車予約が存在しません");
+            }
+
             if (model.KbLink != L3Constant.DB.KB_LINK.SMB)
             {
                 throw new ArgumentException("指定された洗車予約はSMB予約のものではありません");
