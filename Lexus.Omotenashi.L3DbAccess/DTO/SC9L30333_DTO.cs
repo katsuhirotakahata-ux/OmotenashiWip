@@ -93,6 +93,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_WCOMPSC = "CD_WCOMPSC";
         public const string DT_MAINTED = "DT_MAINTED";
         public const string DT_WIPEED = "DT_WIPEED";
+        public const string DT_WASHCANCEL = "DT_WASHCANCEL";
+
         /// <summary>カラム名：申し送り有無</summary>
         public const string CD_TODOID = "CD_TODOID";
         /// <summary>カラム名：申し送り事項</summary>
@@ -332,6 +334,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(CD_WIPESTAT)]
         public string cdWipeStatus { get; set; }
+
+        /// <summary>
+        /// 洗車キャンセル日
+        /// </summary>
+        [Column(DT_WASHCANCEL)]
+        public DateTime? dtWashCancel { get; set; }
 
         /// <summary>
         /// 検知時間

@@ -695,7 +695,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
 
             ret.WorkComp = ConvUtil.IsWorkComplete(dto.CdUmokuteki, // 各ステータスを判断して完了か確認
-                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus);
+                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus,
+                                                   (dto.dtWashCancel == null ? true : false)); 
 
             // 入店時間
             ret.VisitingTime = dto.DtGmodori == null ? dto.dtKenti : dto.DtGmodori;

@@ -64,6 +64,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L313T.CD_MAINTSTAT AS CD_MAINTSTAT  -- 整備ステータス
                     , L313T.CD_WASHSTAT  AS CD_WASHSTAT   -- 洗車ステータス 
                     , L313T.CD_WIPESTAT  AS CD_WIPESTAT   -- 拭上ステータス 
+                    , L315T.DT_DISABLED  AS DT_WASHCANCEL -- 洗車キャンセル日時
 
                     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')
                              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')  THEN 2             -- 作業完了   
@@ -152,6 +153,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L240V.CD_KAISYA = L313T.CD_KAISYA
                   AND L240V.CD_VCL    = L313T.CD_VCL
                   AND L240V.CD_RTT    = L313T.CD_RTT
+            LEFT JOIN TVWL315T L315T
+                 ON L315T.CD_KAISYA    = L313T.CD_KAISYA   
+                 AND L315T.CD_TENPO    = L313T.CD_TENPO    
+                 AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN 
+                 AND L315T.NO_WASH     = L313T.NO_WASH     
+
+
 ";
 
         #region コンストラクタ

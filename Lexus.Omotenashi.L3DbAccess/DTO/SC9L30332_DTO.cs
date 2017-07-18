@@ -407,6 +407,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public string cdWipeStatus { get; set; }
 
         /// <summary>
+        /// 洗車キャンセル日
+        /// </summary>
+        [Column("DT_WASHCANCEL")]
+        public DateTime? dtWashCancel { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public CSTMR_DTO()

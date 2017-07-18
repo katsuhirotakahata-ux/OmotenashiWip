@@ -269,7 +269,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
 
             ret.WorkComp = ConvUtil.IsWorkComplete(cstmr.cdUMokuteki,          // 各ステータスを判断して完了か確認
-                                                    cstmr.cdMainteStatus, cstmr.cdWashStatus, cstmr.cdWipeStatus); 
+                                                   cstmr.cdMainteStatus, cstmr.cdWashStatus, cstmr.cdWipeStatus,
+                                                   (cstmr.dtWashCancel == null ? true : false) ); 
 
             ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);         // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色

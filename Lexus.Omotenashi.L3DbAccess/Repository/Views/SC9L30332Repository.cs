@@ -234,6 +234,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L313T.CD_MAINTSTAT AS CD_MAINTSTAT  -- 整備ステータス ");
             sql.AppendLine("     , L313T.CD_WASHSTAT  AS CD_WASHSTAT   -- 洗車ステータス ");
             sql.AppendLine("     , L313T.CD_WIPESTAT  AS CD_WIPESTAT   -- 拭上ステータス ");
+            sql.AppendLine("     , L315T.DT_DISABLED  AS DT_WASHCANCEL -- 洗車キャンセル日時 ");
             sql.AppendLine("     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')    ");
             sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  =  '30' AND L313T.CD_WIPESTAT =  '30') THEN 2             -- 作業完了   ");
             sql.AppendLine("            WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT <> '01' AND L313T.CD_WASHSTAT <> '01' AND L313T.CD_WIPESTAT <> '01')    ");
@@ -288,6 +289,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     ON L240V.CD_KAISYA = L313T.CD_KAISYA ");
             sql.AppendLine("     AND L240V.CD_VCL = L313T.CD_VCL");
             sql.AppendLine("     AND L240V.CD_RTT = L313T.CD_RTT");
+            sql.AppendLine("LEFT JOIN TVWL315T L315T");
+            sql.AppendLine("     ON L315T.CD_KAISYA    = L313T.CD_KAISYA   ");
+            sql.AppendLine("     AND L315T.CD_TENPO    = L313T.CD_TENPO    ");
+            sql.AppendLine("     AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN ");
+            sql.AppendLine("     AND L315T.NO_WASH     = L313T.NO_WASH     ");
             sql.AppendLine("LEFT JOIN TVWL241V L241V");
             sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
             sql.AppendLine("     AND L241V.CD_CSTMR = L310T.CD_CSTMR");
@@ -344,11 +350,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("       , DT_KENTI");
             sql.AppendLine("       , L310T.NO_RCHIP");
             sql.AppendLine("");
-            //sql.AppendLine("ORDER BY L301M.CD_TFLOOR");
-            //sql.AppendLine("       , L306T.CD_STTSWORK");
-            //sql.AppendLine("       , NVL(DD_HKYOTEI,'999999')");
-            //sql.AppendLine("       , NVL(TM_HKYOTEI,'9999')");
-            //sql.AppendLine("       , L310T.NO_RCHIP");
             cmd.CommandText = sql.ToString();
 
             cmd.Add(":CD_KAISYA", cdKaisya);
