@@ -2316,7 +2316,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CASE WHEN L315V.DT_SETEXPR IS NULL              ");
             sb.AppendLine("     THEN '' ELSE '1' END FG_EXPRESS,               -- 特急フラグ");
             sb.AppendLine("   L315V.DT_SETEXPR,    -- 特急設定時間");
-            sb.AppendLine("   CASE WHEN L315V.DT_DISABLE IS NOT NULL THEN 6          -- 削除指定");
+            sb.AppendLine("   CASE WHEN L315V.DT_DISABLED IS NOT NULL THEN 6         -- 削除指定");
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN   THEN 1 -- 洗車中");
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_COMP AND       -- 洗車完～");
             sb.AppendLine("             L315V.CD_WIPESTAT <> :CD_WIPESTAT_COMP   THEN 2 -- 拭上中");
