@@ -14,11 +14,16 @@ using Lexus.Omotenashi.Common.Util;
 
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Models;
 
 namespace Lexus.Omotenashi.L3Batch
 {
     class GetWorkStatusBatch
     {
+
+        //サービスコンテキスト生成
+        static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501");
+
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -27,8 +32,6 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("GetWorkStatusBatchStart. "));
 
-            //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
 
             //configから設定値を取得
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
@@ -44,33 +47,31 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
-                // トランザクション
-                cont.Start();
-
                 CommonKey commonKey = new CommonKey() {
                     KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
                 };
 
-                // SMB作業実績登録
-                cont.VehicleWorkStatus.SetWorkStatus(commonKey, fromDate);
-                
-                // コミット
-                cont.Success();
+                // 取得期間 設定
+                L3ServiceContext.VehicleWorkStatus.SetFromDate(fromDate);
 
-                // 更新された通知IDを取得する
-                List<string> rttIdList = cont.VehicleWorkStatus.GetUpdateCdRttList();
+                // 最終更新日時取得
+                GetLastUpdateDate(commonKey);
 
-                // 通知対象有無判定を行う
-                if (0 < rttIdList.Count)
-                {   // 通知対象が有る場合
-                    // 作業状況通知
-                    cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttIdList);
-                }
+                // 作業完了予定日時更新処理
+                UpdateChangedWorkEnd(commonKey);
+
+                // 作業状況更新処理
+                UpdateWorkStatus(commonKey);
+
+                // 最終更新日時更新処理
+                UpdateLastUpdateDate(commonKey);
+
+                // 通知処理
+                SendNotifyWorkStatus(commonKey);
+
             }
             catch(Exception ex)
             {
-                // ロールバック
-                cont.Abort();
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
@@ -81,5 +82,224 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理終了時間をログ出力
             Log.Info(string.Format("GetWorkStatusBatchEnd. "));
         }
+
+
+        /// <summary>
+        /// 最終更新日時取得処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void GetLastUpdateDate(CommonKey ck)
+        {
+            try
+            {
+                // 最終更新日時取得処理
+                L3ServiceContext.VehicleWorkStatus.GetLastUpdateDate(ck);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetLastUpdateDate 失敗 *** "));
+
+                // 最終更新日時設定処理
+                L3ServiceContext.VehicleWorkStatus.SetLastUpdateDate(DateTime.Today.AddDays(-1));
+            }
+        }
+
+        /// <summary>
+        /// 作業完了予定日時更新処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void UpdateChangedWorkEnd(CommonKey ck) 
+        {
+            try
+            {
+                // 引渡予定時刻変更対象取得
+                List<ChangedWorkEndModel> changedWorkEnd = L3ServiceContext.VehicleWorkStatus.GetChangedWorkEnd(ck);
+                if (changedWorkEnd != null)
+                {   // 変更対象が存在する場合
+                    // リクエストの件数だけ結果をセットする
+                    foreach (ChangedWorkEndModel info in changedWorkEnd)
+                    {
+                        UpdateChangedWorkEnd(info);
+
+                        // 更新対象を出力する
+                        Log.Trace(string.Format("** 作業完了日時 変更 **  info.CdRtt:{0}", info.CdRtt.ToString()));
+                    }
+
+                    // 更新件数を出力する
+                    Log.Trace(string.Format("作業完了日時 更新件数=[changedWorkEnd.Count:{0}]", changedWorkEnd.Count().ToString()));
+                }
+                else
+                {
+                    // 更新件数を出力する
+                    Log.Trace(string.Format("作業完了日時 更新件数 COUNT=[0]"));
+                }
+            }
+            catch (Exception ex) 
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetChangedWorkEnd 失敗 *** "));
+            }
+        }
+
+        /// <summary>
+        /// 作業完了予定日時更新処理
+        /// </summary>
+        /// <param name="ChangedWorkEndModel">作業完了更新モデル</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void UpdateChangedWorkEnd(ChangedWorkEndModel info)
+        {
+            try
+            {
+                //サービスコンテキスト生成
+                L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
+                // 作業完了予定日時更新処理
+                cont.VehicleWorkStatus.UpdateChangedWorkEnd(info);
+            }
+            catch(Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}")
+                                        , info.CdRtt, info.DdWorkEnd, info.TmWorkEnd);
+
+            }
+        }
+
+
+        /// <summary>
+        /// 最終更新日時更新処理
+        /// </summary>
+        /// <param name="ChangedWorkEndModel">作業完了更新モデル</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void UpdateLastUpdateDate(CommonKey ck)
+        {
+            try
+            {
+                //サービスコンテキスト生成
+                L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
+                // 最終更新日時更新処理
+                cont.VehicleWorkStatus.UpdateLastUpdateDate(ck);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** UpdateLastUpdateDate 失敗 *** KaisyaCd:{0} TenpoCd:{1}"), ck.KaisyaCd, ck.TenpoCd);
+
+            }
+        }
+
+        /// <summary>
+        /// 作業状況更新処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void UpdateWorkStatus(CommonKey ck)
+        {
+            try
+            {
+                // 作業実績更新対象取得
+                List<WorkStatusModel> changedWorkStatus = L3ServiceContext.VehicleWorkStatus.GetChangedWorkStatus(ck);
+                if (changedWorkStatus != null)
+                {   // 作業実績更新対象が存在する場合
+                    // リクエストの件数だけ結果をセットする
+                    foreach (WorkStatusModel info in changedWorkStatus)
+                    {
+                        UpdateWorkStatus(ck, info);
+
+                        // 更新対象を出力する
+                        Log.Trace(string.Format("** 作業完了日時 変更 **  info.CdRtt:{0}", info.CdRtt.ToString()));
+                    }
+
+                    // 更新件数を出力する
+                    Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", changedWorkStatus.Count()));
+                }
+                else
+                {
+                    // 更新件数を出力する
+                    Log.Trace(string.Format("作業実績登録 更新件数=[0]"));
+                }
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetChangedWorkStatus 失敗 *** "));
+            }
+        }
+
+        /// <summary>
+        /// 作業実績更新処理
+        /// </summary>
+        /// <param name="WorkStatusModel">作業完了更新モデル</param>
+        /// <returns></returns>
+        static void UpdateWorkStatus(CommonKey ck, WorkStatusModel info)
+        {
+            try
+            {
+                //サービスコンテキスト生成
+                L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
+                // 作業完了予定日時更新処理
+                L3ServiceContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck, info);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                //Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}")
+                //                        , info.CdRtt, info.CdJissekiStatus, info.TmWorkEnd);
+
+            }
+        }
+
+
+        /// <summary>
+        /// 作業実績更新通知処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void SendNotifyWorkStatus(CommonKey ck)
+        {
+            try
+            {
+                // 更新された通知IDを取得する
+                List<string> rttIdList = L3ServiceContext.VehicleWorkStatus.GetUpdateCdRttList();
+
+                // 通知対象有無判定を行う
+                if (0 < rttIdList.Count)
+                {   // 通知対象が有る場合
+                    // 作業状況通知
+                    L3ServiceContext.L3PushNotify.SendNotifyVehicleWorkStatus(L3ServiceContext.UserId, ck, rttIdList);
+                }
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** SendNotifyWorkStatus 失敗 *** "));
+            }
+        }
+
     }
 }
