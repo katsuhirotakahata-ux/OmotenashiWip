@@ -1577,7 +1577,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         OR (     L315V.KB_LINK = :KB_LINK_SMB ");
             sb.AppendLine("             AND (L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT OR L315V.CD_WIPESTAT = :CD_WIPESTAT_COMP OR L315V.CD_WASHSTAT IS NULL))) ");
             sb.AppendLine("        ");
-            sb.AppendLine("       AND L315V.DT_DISABLED IS NOT NULL ");
+            sb.AppendLine("       AND L315V.DT_DISABLED IS NULL ");
             sb.AppendLine("     GROUP BY L315V.CD_KAISYA , L315V.CD_TENPO ");
 
             using (DbCommand cmd = Connection.CreateCommand())
