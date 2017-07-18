@@ -616,7 +616,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
 
             var cdKaisya = "02";
             var cdTenpo = "108";
-            var ddWashplan = "20170629";
+            string ddWashplan = "20170629";
             var washNo = 6;
 
             try
@@ -629,6 +629,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, false);
                 model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
                 Assert.AreEqual(null, model.DtDisabled);
+            }
+            catch (Exception ex)
+            {
+                return;
             }
             finally
             {
