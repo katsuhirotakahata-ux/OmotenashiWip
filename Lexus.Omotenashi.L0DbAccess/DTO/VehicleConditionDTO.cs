@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L0DbAccess.DTO
@@ -126,12 +122,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_WASHST")]
         public DateTime? DtWashStart { get; set; }
 
-        ///// <summary>
-        ///// 洗車終了実績日時
-        ///// </summary>
-        //[Column("DT_WASHED")]
-        //public DateTime? DtWashEnd { get; set; }
-
         /// <summary>
         /// 拭上ステータス
         /// </summary>
@@ -159,7 +149,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 削除指定日時
         /// </summary>
-        [Column("DT_DISABLE")]
+        [Column("DT_DISABLED")]
         public DateTime? DtDisabled { get; set; }
     }
 

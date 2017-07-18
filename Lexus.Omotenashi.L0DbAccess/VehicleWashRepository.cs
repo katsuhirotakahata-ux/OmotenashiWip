@@ -1989,7 +1989,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      OR                                                                                 ");
             sb.AppendLine("       (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 10:作業中                          ");
             sb.AppendLine("        AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN))   -- 拭上社員コード                     ");
-            sb.AppendLine("  AND L315V.DT_DISABLED IS NULL ");
+            sb.AppendLine("  AND L315T.DT_DISABLED IS NULL ");
             sb.AppendLine("                                                                                         ");
             sb.AppendLine(" UNION                                                                                   ");
             sb.AppendLine("                                                                                         ");
@@ -2120,7 +2120,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN               -- 拭上社員コード			");
             sb.AppendLine("         )																				");
             sb.AppendLine("     )																					");
-            sb.AppendLine("  AND L315V.DT_DISABLED IS NULL ");
+            sb.AppendLine("  AND L315T.DT_DISABLED IS NULL ");
             sb.AppendLine(" ORDER BY ");
             sb.AppendLine("     18 ASC NULLS LAST, 35 ASC, 19 ASC");
             sb.AppendLine(" ");

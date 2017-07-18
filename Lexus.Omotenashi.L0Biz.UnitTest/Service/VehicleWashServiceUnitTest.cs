@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Lexus.Omotenashi.L0Biz.Models.Table;
 
 namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
     [TestClass]
@@ -614,8 +615,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             var l0context = new L0ServiceContext("TEST");
             var dbService = new TVWL315TService(l0context);
 
-            var cdKaisya = "02";
-            var cdTenpo = "108";
+            string cdKaisya = "02";
+            string cdTenpo = "108";
             string ddWashplan = "20170629";
             var washNo = 6;
 
@@ -623,8 +624,14 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             {
                 l0context.Start();
                 l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, true);
-                var model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
+                TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
                 Assert.AreNotEqual(null, model.DtDisabled);
+
+                var allList = l0context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo);
+
+                var washList = l0context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, "");
+
+                var wipeList = l0context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, "");
 
                 l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, false);
                 model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
