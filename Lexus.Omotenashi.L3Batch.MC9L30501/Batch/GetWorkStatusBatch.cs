@@ -251,8 +251,8 @@ namespace Lexus.Omotenashi.L3Batch
                 // エラーログ出力
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}")
-                                        , info.CdRtt, info.DdWorkEnd, info.TmWorkEnd);
+                Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}"
+                                        , info.CdRtt, info.DdWorkEnd, info.TmWorkEnd));
 
                 // ロールバック
                 cont.Abort();
@@ -317,7 +317,7 @@ namespace Lexus.Omotenashi.L3Batch
                 // トランザクション開始
                 cont.Start();
 
-                // 作業実績とうろく更新処理
+                // 作業実績登録更新処理
                 L3ServiceContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck, info);
 
                 // コミット
@@ -325,18 +325,14 @@ namespace Lexus.Omotenashi.L3Batch
 
                 //0.1秒間（100ミリ秒）停止する
                 System.Threading.Thread.Sleep(100);
-
-                // 更新件数を出力する
-                Log.Trace(string.Format("作業実績更新 車両ID={0}"), info.CdVcl);
-
             }
             catch (Exception ex)
             {
                 // エラーログ出力
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                //Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}")
-                //                        , info.CdRtt, info.CdJissekiStatus, info.TmWorkEnd);
+                Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} CdJisseki:{1} CdVcl:{2} CdWorkStatus:{3} DtChudan:{4} DtKosin:{5}"
+                                        , info.CdRtt, info.CdJissekiStatus, info.CdVcl, info.CdWorkStatus, info.DtChudan, info.DtKosin));
 
                 // ロールバック
                 cont.Abort();

@@ -197,6 +197,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 // 作業完了予定日時取得(SMB)
                 List<ChangedWorkEndDateDTO> workEndDateTime = DbContext.VehicleWorkStatus.GetWorkEndDateTime(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+#if false
+                workEndDateTime = new List<ChangedWorkEndDateDTO>();
+                workEndDateTime.Add(new ChangedWorkEndDateDTO() 
+                {
+                    noYoyakuID = "60969",
+                    DdWorkEnd = "20170629",
+                    TmWorkEnd = "1540"
+                });
+                workEndDateTime.Add(new ChangedWorkEndDateDTO()
+                {
+                    noYoyakuID = "85823",
+                    DdWorkEnd = "20170629",
+                    TmWorkEnd = "1420"
+                });
+#endif
                 if (workEndDateTime != null)
                 {
                     // コレクションを結合する
@@ -279,6 +294,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 // 表SMBから作業実績を取得する
                 List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+                workStatusSMBList = new List<WorkStatusSMBDTO>();
+                workStatusSMBList.Add(new WorkStatusSMBDTO()
+                {
+                    noYoyakuID = "60969",
+                    CdJissekiStatus = "10",
+                    KbKoutei = "0"
+                });
+                workStatusSMBList.Add(new WorkStatusSMBDTO()
+                {
+                    noYoyakuID = "85823",
+                    CdJissekiStatus = "10",
+                    KbKoutei = "0"
+                });
+
                 if (workStatusSMBList != null)
                 {
                     // SMBの更新日時に変更が有無判定
@@ -310,7 +339,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 }
 
                 // 更新件数を出力する
-                Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", m_UpdateCdRttList.Count()));
+                Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", workStatusModelList.Count()));
             }
             else
             {
