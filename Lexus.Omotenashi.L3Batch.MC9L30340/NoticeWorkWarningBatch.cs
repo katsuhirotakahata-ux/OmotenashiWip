@@ -15,14 +15,19 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L3Biz.Common;
 
 
 namespace Lexus.Omotenashi.L3Batch
 {
     class NoticeWorkWarningBatch
     {
+        //サービスコンテキスト生成
+        static L3ServiceContext l3ServiceContext = new L3ServiceContext("MC9L30340");
 
         private const string FUNC_ID = "MC9L30340";
+
 
         static void Main(string[] args)
         {
@@ -31,9 +36,6 @@ namespace Lexus.Omotenashi.L3Batch
 
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("NoticeWorkWarningBatchStart. "));
-
-            //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30340");
 
             //configから設定値を取得
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
@@ -47,9 +49,6 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
-                // トランザクション
-                cont.Start();
-
                 if (string.IsNullOrWhiteSpace(kaisyaCode))
                 {
                     throw new Exception("*** 会社コードは必須です ***");
@@ -65,16 +64,22 @@ namespace Lexus.Omotenashi.L3Batch
                     cdTenpo = tenpoCode
                 };
 
-                // 警告通知処理
-                cont.NoticeWorkWarning.Notice(commonParam);
-                
-                // コミット
-                cont.Success();
+                // 在店顧客情報取得
+                List<MC9L30340Model> instoreCustomer = l3ServiceContext.NoticeWorkWarning.GetInstoreCustomer(commonParam);
+                if (instoreCustomer != null)
+                {
+                    // 作業完了警告通知フラグ更新
+                    NoticeWorkComp(commonParam, instoreCustomer);
+
+                    // 作業遅延警告通知フラグ更新
+                    NoticeWorkTien(commonParam, instoreCustomer);
+
+                    // 再呈茶警告通知フラグ更新
+                    NoticeTeitya(commonParam, instoreCustomer);
+                }
             }
             catch(Exception ex)
             {
-                // ロールバック
-                cont.Abort();
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
@@ -82,11 +87,198 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理終了時間をログ出力
             Log.Info("NoticeWorkWarningBatchEnd. ");
 
-            //一秒間（1000ミリ秒）停止する
-            System.Threading.Thread.Sleep(1000);
-
             //バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30340", DateTime.Now);
         }
+
+        /// <summary>
+        /// 作業完了通知
+        /// </summary>
+        static void NoticeWorkComp(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
+        {
+            // 作業完了対象抽出
+            List<MC9L30340Model> workCompList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
+                                                                                 IsWorkComped(warning) == true &&                                         // 作業完了している
+                                                                                 warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
+
+            foreach (MC9L30340Model data in workCompList)
+            {
+                // 作業完了通知
+                NoticeWorkComp(commonParam, data);
+            }
+        }
+
+        /// <summary>
+        /// 作業完了通知
+        /// </summary>
+        static void NoticeWorkComp(CommonParameter commonParam, MC9L30340Model data)
+        {
+            try
+            {
+                // 呈茶通知フラグ更新
+                l3ServiceContext.NoticeWorkWarning.NoticeWorkComp(commonParam, data);
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+            }
+            catch(Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeWorkComp 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+            }
+        }
+
+
+        /// <summary>
+        /// 作業遅延警告通知
+        /// </summary>
+        static void NoticeWorkTien(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
+        {
+            // 作業遅延対象抽出
+            List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&               // 作業完了日時が現在日付より過去
+                                                                                           warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
+                                                                                           IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
+                                                                                           IsWorkComped(warning) == false &&                                        // 作業完了していない
+                                                                                           warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
+            foreach (MC9L30340Model data in workTienList)
+            {
+                // 作業遅延通知
+                NoticeWorkTien(commonParam, data);
+            }
+
+        }
+
+        /// <summary>
+        /// 作業遅延警告通知
+        /// </summary>
+        static void NoticeWorkTien(CommonParameter commonParam, MC9L30340Model data)
+        {
+            try
+            {
+                // 作業遅延警告
+                l3ServiceContext.NoticeWorkWarning.NoticeWorkTien(commonParam, data);
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeWorkTien 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+            }
+        }
+
+
+        /// <summary>
+        /// 再呈茶警告通知
+        /// </summary>
+        static void NoticeTeitya(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
+        {
+            try
+            {
+                // 再呈茶対象抽出
+                List<MC9L30340Model> teityaList =
+                                instoreCustomer.Where(warning => warning.DtNTeicya < DateTime.Now &&                      // 再呈茶日時が現在日時より過去日時
+                                                      warning.FlgTSiji == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&   // 再呈茶通知が未実施
+                                                      warning.KbTeicyaHuyo == "1" &&                                      // 再呈茶が必要
+                                                      warning.KbTArea == L3Constant.DB.KB_TAREA.TENPO_AREA).ToList();     // 店内エリア区分が店内エリア
+
+                foreach (MC9L30340Model data in teityaList)
+                {
+                    // 再呈茶通知を行う
+                    NoticeTeitya(commonParam, data);
+                }
+            }
+            catch(Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeTeitya 失敗 *** "));
+            }
+        }
+
+        /// <summary>
+        /// 再呈茶警告通知
+        /// </summary>
+        static void NoticeTeitya(CommonParameter commonParam, MC9L30340Model data)
+        {
+            try
+            {
+                // 呈茶通知フラグ更新
+                l3ServiceContext.NoticeWorkWarning.NoticeTeitya(commonParam, data);
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+
+            }
+            catch(Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+            }
+        }
+
+
+        /// <summary>
+        /// 作業報告対象チェック
+        /// </summary>
+        /// <param name="checkData"></param>
+        /// <returns>true:作業完了有  false:作業完了無</returns>
+        static bool IsCheckWorkComped(MC9L30340Model checkData)
+        {
+            bool isCheckWorkComped = false;
+
+            if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            {
+                // 来店目的が「洗車」
+                isCheckWorkComped = true;
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            {
+                // 来店目的が「サービス」
+                isCheckWorkComped = true;
+            }
+
+            return isCheckWorkComped;
+        }
+
+        /// <summary>
+        /// 作業完了取得
+        /// </summary>
+        /// <param name="checkData"></param>
+        /// <returns>true:作業完了  false:作業未完了</returns>
+        static bool IsWorkComped(MC9L30340Model checkData)
+        {
+            bool isWorkComped = false;
+
+            if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
+               checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+               checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+            {
+                // 来店目的が「洗車」かつ作業ステータスが「拭上完了」 
+                isWorkComped = true;
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
+                    checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
+                    checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                    checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+            {
+                // 来店目的が「サービス」かつ作業ステータスが「整備完了」
+                isWorkComped = true;
+            }
+
+            return isWorkComped;
+        }
+
+
+
     }
 }
