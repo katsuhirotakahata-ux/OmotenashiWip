@@ -114,6 +114,8 @@ var L30336 = {
                 // 検索キャンセル
                 if ($.isFunction(L30336Model.SearchClearCallBack)) {
                     L30336Model.SearchClearCallBack();
+                    $('#L30336_SearchText').val("");
+                    $('#L30336_SearchText').focus();
                 }
                 break;
         }
