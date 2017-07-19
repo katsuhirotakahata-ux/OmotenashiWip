@@ -136,6 +136,7 @@ var L30336 = {
         target.data('mode', 1);
         target.attr('data-mode', 1);
         L30336.clearCustomerInfo();
+        L30336._clearSearchText();
     },
 
     /* 検索時ボタン押した時のコールバック */
@@ -161,7 +162,15 @@ var L30336 = {
         }
 
         L30336.setSearchInfo();
+        L30336._clearSearchText();
+    },
 
+    /**
+    * 検索ボックスのクリア&フォーカス
+    */
+    _clearSearchText: function(){
+        $('#L30336_SearchText').val("");
+        $('#L30336_SearchText').focus();
     },
 
     /**
