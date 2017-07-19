@@ -2201,8 +2201,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 "2090",
                 "2120",
                 "2200",
-                "4030",
-                "4120",
             };
 
             // RequestXML
