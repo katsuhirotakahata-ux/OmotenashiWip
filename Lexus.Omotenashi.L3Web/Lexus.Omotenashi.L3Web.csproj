@@ -173,7 +173,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="L3Helper.cs" />
+    <Compile Include="Common\L3Helper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebService\WebServices.asmx.cs">
       <DependentUpon>WebServices.asmx</DependentUpon>
