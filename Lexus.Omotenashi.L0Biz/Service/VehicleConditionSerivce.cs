@@ -383,10 +383,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(mokutekiCd))
                 throw new ArgumentException("Argument Err (mokutekiCd)");
 
-            bool flgService = false;
-            bool flgWash = false;
-
-
             // 作業進捗予実情報
             var ret = new WorkSequence();
             ret.Result = (int)WorkSeqErr.OK;
