@@ -58,37 +58,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public enum WorkNameService
         {
-            ご来店,
-            整備開始,
-            整備完了,
-            洗車開始,
-            拭上開始,
-            作業完了,
-            引き渡し予定
-        }
-
-        /// <summary>
-        /// 洗車作業名
-        /// </summary>
-        public enum WorkNameWash
-        {
-            ご来店,
-            洗車開始,
-            拭上開始,
-            作業完了,
-            引き渡し予定
-        }
-
-        /// <summary>
-        /// 整備作業名(洗車なし)
-        /// </summary>
-        public enum WorkNameServiceWithoutWash
-        {
-            ご来店,
-            整備開始,
-            整備完了,
-            洗車なし,
-            引き渡し予定
+            Raiten = 0,
+            MainteStart,
+            MainteEnd,
+            WashStart,
+            WipeStart,
+            WashNone,
+            WorkComp,
+            Hikiwatasi
         }
 
         ///// <summary>
@@ -345,37 +322,39 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="flgService"></param>
         /// <param name="flgWash"></param>
         /// <returns></returns>
-        private Array GetWorkSequenceNames(WorkSequence_DTO workSequence, out bool flgService, out bool flgWash)
+        private List<WorkNameService> GetWorkSequenceNames(WorkSequence_DTO workSequence)
         {
-            Array seqName;
+            List<WorkNameService> seqName = new List<WorkNameService>();
             if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
                 workSequence.DtDisabled != null)
             {
                 //サービスの作業名
-                seqName = (WorkNameServiceWithoutWash[])Enum.GetValues(typeof(WorkNameServiceWithoutWash));
-                flgService = true;
-                flgWash = false;
+                seqName = new List<WorkNameService>() { WorkNameService.Raiten,
+                                                        WorkNameService.MainteStart,
+                                                        WorkNameService.MainteEnd,
+                                                        WorkNameService.WashNone,
+                                                        WorkNameService.Hikiwatasi};
             }
             else if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
             {
                 //サービスの作業名
-                seqName = (WorkNameService[])Enum.GetValues(typeof(WorkNameService));
-                flgService = true;
-                flgWash = false;
+                seqName = new List<WorkNameService>() { WorkNameService.Raiten,
+                                                        WorkNameService.MainteStart,
+                                                        WorkNameService.MainteEnd,
+                                                        WorkNameService.WashStart,
+                                                        WorkNameService.WipeStart,
+                                                        WorkNameService.WorkComp,
+                                                        WorkNameService.Hikiwatasi};
             }
             else if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
             {
                 //洗車の作業名
-                seqName = (WorkNameWash[])Enum.GetValues(typeof(WorkNameWash));
-                flgService = false;
-                flgWash = true;
-            }
-            else
-            {
-                //目的がサービスか洗車以外の場合、空の配列を作る
-                seqName = (new string[] { }).ToArray();
-                flgService = false;
-                flgWash = false;
+                //サービスの作業名
+                seqName = new List<WorkNameService>() { WorkNameService.Raiten,
+                                                        WorkNameService.WashStart,
+                                                        WorkNameService.WipeStart,
+                                                        WorkNameService.WorkComp,
+                                                        WorkNameService.Hikiwatasi};
             }
             return seqName;
         }
@@ -420,7 +399,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SqlTraceLog(LogDiv.SQL_END, "GetWorkSequence");
 
                 //作業名を取得する
-                Array seqName = GetWorkSequenceNames(workSequence, out flgService, out flgWash);
+                List<WorkNameService> seqName = GetWorkSequenceNames(workSequence);
 
                 //洗車開始・拭上開始時間を取得する
                 WorkTimeInfo workTime = null;
@@ -429,46 +408,44 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     workTime = ServiceContext.VehicleWash.GetWorkTime(kaisyaCd, tenpoCd, workSequence.DdWashPlan, workSequence.DtWorkComp);
                 }
 
-                for (int i = 0; i < seqName.Length; i++)
+                for (int i = 0; i < seqName.Count; i++)
                 {
                     var work = new workSequenceInfo();
-                    work.workSeqName = seqName.GetValue(i).ToString();
-                    //作業順序名に合ったデータをセットする
-                    if (i == (int)WorkNameService.ご来店)
+                    switch (seqName[i])
                     {
-                        work = GetWorkSequenceRaiten(workSequence, work);
+                        case WorkNameService.Raiten:
+                            work.workSeqName = "ご来店";
+                            work = GetWorkSequenceRaiten(workSequence, work);
+                            break;
+                        case WorkNameService.MainteStart:
+                            work.workSeqName = "整備開始";
+                            work = GetWorkSequenceMainteStart(workSequence, work);
+                            break;
+                        case WorkNameService.MainteEnd:
+                            work.workSeqName = "整備完了";
+                            work = GetWorkSequenceMainteEnd(workSequence, work);
+                            break;
+                        case WorkNameService.WashStart:
+                            work.workSeqName = "洗車開始";
+                            work = GetWorkSequenceMainteWash(workSequence, work, workTime);
+                            break;
+                        case WorkNameService.WipeStart:
+                            work.workSeqName = "拭上開始";
+                            work = GetWorkSequenceMainteWipe(workSequence, work, workTime);
+                            break;
+                        case WorkNameService.WorkComp:
+                            work.workSeqName = "作業完了";
+                            work = GetWorkSequenceMainteService(workSequence, work);
+                            break;
+                        case WorkNameService.WashNone:
+                            work.workSeqName = "洗車なし";
+                            break;
+                        case WorkNameService.Hikiwatasi:
+                            work.workSeqName = "引き渡し予定";
+                            work = GetWorkSequenceMainteHikiwatashi(workSequence, work);
+                            break;
                     }
-                    else if (flgService && i == (int)WorkNameService.整備開始)
-                    {
-                        work = GetWorkSequenceMainteStart(workSequence, work);
-                    }
-                    else if (flgService && i == (int)WorkNameService.整備完了)
-                    {
-                        work = GetWorkSequenceMainteEnd(workSequence, work);
-                    }
-                    else if ((flgService && i == (int)WorkNameService.洗車開始) || (flgWash && i == (int)WorkNameWash.洗車開始))
-                    {
-                        work = GetWorkSequenceMainteWash(workSequence, work, workTime);
-                    }
-                    else if ((flgService && i == (int)WorkNameService.拭上開始) || (flgWash && i == (int)WorkNameWash.拭上開始))
-                    {
-                        work = GetWorkSequenceMainteWipe(workSequence, work, workTime);
-                    }
-                    else if ((flgService && i == (int)WorkNameService.作業完了) || (flgWash && i == (int)WorkNameWash.作業完了))
-                    {
-                        work = GetWorkSequenceMainteService(workSequence, work);
-                    }
-                    else if ((flgService && i == (int)WorkNameService.引き渡し予定) || (flgWash && i == (int)WorkNameWash.引き渡し予定))
-                    {
-                        work = GetWorkSequenceMainteHikiwatashi(workSequence, work);
-                    }
-                    else if (i == (int)WorkNameServiceWithoutWash.洗車なし)
-                    {
-                        // 空データ
-                    }
-
                     ret.workSequenceInfoList.Add(work);
-
                 }
             }
 
