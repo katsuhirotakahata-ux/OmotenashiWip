@@ -24,6 +24,7 @@ namespace Lexus.Omotenashi.L3Batch
         //サービスコンテキスト生成
         static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501");
 
+        #region メイン処理
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -85,8 +86,9 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理終了時間をログ出力
             Log.Info(string.Format("GetWorkStatusBatchEnd. "));
         }
+        #endregion
 
-
+        #region 最終更新日時更新
         /// <summary>
         /// 最終更新日時取得処理
         /// </summary>
@@ -114,6 +116,46 @@ namespace Lexus.Omotenashi.L3Batch
 
 
         /// <summary>
+        /// 最終更新日時更新処理
+        /// </summary>
+        /// <param name="ChangedWorkEndModel">作業完了更新モデル</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void UpdateLastUpdateDate(CommonKey ck)
+        {
+            //サービスコンテキスト生成
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
+            try
+            {
+                // トランザクション開始
+                cont.Start();
+
+                // 最終更新日時更新処理
+                L3ServiceContext.VehicleWorkStatus.UpdateLastUpdateDate(ck);
+
+                // コミット
+                cont.Success();
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** UpdateLastUpdateDate 失敗 *** KaisyaCd:{0} TenpoCd:{1}"), ck.KaisyaCd, ck.TenpoCd);
+
+                // ロールバック
+                cont.Abort();
+            }
+        }
+
+        #endregion
+
+        #region 在店車両情報取得
+        /// <summary>
         /// 在店車両情報取得処理
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -134,7 +176,9 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(string.Format(" *** GetInStoreVehicle 失敗 *** "));
             }
         }
+        #endregion
 
+        #region 作業完了予定更新
         /// <summary>
         /// 作業完了予定日時更新処理
         /// </summary>
@@ -214,45 +258,9 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.Abort();
             }
         }
+        #endregion
 
-
-        /// <summary>
-        /// 最終更新日時更新処理
-        /// </summary>
-        /// <param name="ChangedWorkEndModel">作業完了更新モデル</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns></returns>
-        static void UpdateLastUpdateDate(CommonKey ck)
-        {
-            //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
-
-            try
-            {
-                // トランザクション開始
-                cont.Start();
-
-                // 最終更新日時更新処理
-                L3ServiceContext.VehicleWorkStatus.UpdateLastUpdateDate(ck);
-
-                // コミット
-                cont.Success();
-
-                //0.1秒間（100ミリ秒）停止する
-                System.Threading.Thread.Sleep(100);
-            }
-            catch (Exception ex)
-            {
-                // エラーログ出力
-                Log.Error(ex.Message);
-                Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** UpdateLastUpdateDate 失敗 *** KaisyaCd:{0} TenpoCd:{1}"), ck.KaisyaCd, ck.TenpoCd);
-
-                // ロールバック
-                cont.Abort();
-            }
-        }
-
+        #region 作業実績登録
         /// <summary>
         /// 作業状況更新処理
         /// </summary>
@@ -309,7 +317,7 @@ namespace Lexus.Omotenashi.L3Batch
                 // トランザクション開始
                 cont.Start();
 
-                // 作業完了予定日時更新処理
+                // 作業実績とうろく更新処理
                 L3ServiceContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck, info);
 
                 // コミット
@@ -319,7 +327,7 @@ namespace Lexus.Omotenashi.L3Batch
                 System.Threading.Thread.Sleep(100);
 
                 // 更新件数を出力する
-                Log.Trace(string.Format("作業実績更新 車両ID=[0]"), info.CdVcl);
+                Log.Trace(string.Format("作業実績更新 車両ID={0}"), info.CdVcl);
 
             }
             catch (Exception ex)
@@ -334,8 +342,9 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.Abort();
             }
         }
+        #endregion
 
-
+        #region 作業状況変更通知
         /// <summary>
         /// 作業実績更新通知処理
         /// </summary>
@@ -364,6 +373,6 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(string.Format(" *** SendNotifyWorkStatus 失敗 *** "));
             }
         }
-
+        #endregion
     }
 }

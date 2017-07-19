@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 {
     public class VehicleWorkStatusSerive : BaseService<L3ServiceContext, L3DbAccessContext>, IVehicleWorkStatusSerive
     {
-        #region 変数
+        #region メンバ変数
         /// <summary>
         /// 機能ID
         /// </summary>
@@ -82,14 +82,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         // SMB予約ID
         List<string> m_CdSMBYoyakuList;
 
-        // 来店通知IDリスト（更新有）
+        // 来店通知IDリスト
         private List<string> m_UpdateCdRttList;
-
-        public enum LogDiv
-        {
-            SQL_START = 0,
-            SQL_END
-        }
         #endregion
 
         #region コンストラクタ
@@ -106,13 +100,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // SMB予約ID
             m_CdSMBYoyakuList = new List<string>();
 
+            // 更新車両の来店通知ID（通知用）
             m_UpdateCdRttList = new List<string>();
+
+            // 取得期間
             m_FromDate = "";
         }
         #endregion
 
         #region メソッド
 
+        #region 最終更新日時取得・更新
         /// <summary>
         /// 最終更新日時設定処理
         /// </summary>
@@ -124,7 +122,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
-        /// 最終更新日時設定処理
+        /// 取得期間設定
         /// </summary>
         /// <param name="setDateTime">設定値</param>
         /// <returns></returns>
@@ -161,6 +159,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return ;
         }
 
+
+        /// <summary>
+        /// 最新更新日時更新処理
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <returns>終了コード</returns>
+        public void UpdateLastUpdateDate(CommonKey ck)
+        {
+            // SMBの更新日時に変更が有無判定
+            if (m_DtLastUpdate < m_DtLastUpdateSMB)
+            {   // SMBの更新日時に変更が有る場合
+
+                // ログを出力する
+                Log.Trace(string.Format("*** SMB作業更新日時 更新*** m_DtLastUpdateSMB{0}", m_DtLastUpdateSMB));
+
+                // 最新更新日時を更新する
+                DbContext.VehicleWorkStatus.UpdateLastUpdate(ck.KaisyaCd, ck.TenpoCd, 1, m_DtLastUpdateSMB);
+            }
+        }
+
+        #endregion  
+
+        #region 作業完了予定日時取得・更新
         /// <summary>
         /// 作業完了予定日時更新対象取得
         /// </summary>
@@ -217,7 +238,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             m_UpdateCdRttList.Add(info.CdRtt);
 
         }
+        #endregion
 
+        #region 在店車両情報取得
         /// <summary>
         /// 在店車両情報取得
         /// </summary>
@@ -238,7 +261,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 m_CdSMBYoyakuList = m_WorkStatusOmotenashiList.Select(data => data.CdSMBYoyaku).ToList();
             }
         }
+        #endregion
 
+        #region 作業実績 取得・実績
         /// <summary>
         /// 作業実績確認対象取得
         /// </summary>
@@ -403,29 +428,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return checkResult;
         }
+        #endregion
 
+        #region 実績更新通知
         /// <summary>
-        /// 最新更新日時更新処理
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <returns>終了コード</returns>
-        public void UpdateLastUpdateDate(CommonKey ck)
-        {
-            // SMBの更新日時に変更が有無判定
-            if (m_DtLastUpdate < m_DtLastUpdateSMB)
-            {   // SMBの更新日時に変更が有る場合
-
-                // ログを出力する
-                Log.Trace(string.Format("*** SMB作業更新日時 更新*** m_DtLastUpdateSMB{0}", m_DtLastUpdateSMB));
-
-                // 最新更新日時を更新する
-                DbContext.VehicleWorkStatus.UpdateLastUpdate(ck.KaisyaCd, ck.TenpoCd, 1, m_DtLastUpdateSMB);
-            }
-        }
-
-
-        /// <summary>
-        /// 作業状況登録メイン関数
+        /// 作業実績変更対象の来店通知ID取得
         /// </summary>
         /// <param name="ck">共通キークラス</param>
         /// <param name="registOutside">退店登録クラス</param>
@@ -443,26 +450,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
         #endregion
 
-        #region "ログ出力"
-        /// <summary>
-        /// Sqlログ出力
-        /// </summary>
-        /// <param name="logdiv"></param>
-        /// <param name="SqlName"></param>
-        private void SqlTraceLog(LogDiv logdiv, string sqlName)
-        {
-            // 共通メッセージ
-            string msg = "機能ID:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", ユーザID:" + UserId;
-            switch (logdiv)
-            {
-                case LogDiv.SQL_START:
-                    Log.Trace(msg + ",Sql Start [" + sqlName + "]");
-                    break;
-                case LogDiv.SQL_END:
-                    Log.Trace(msg + ",Sql End   [" + sqlName + "]");
-                    break;
-            }
-        }
         #endregion
     }
 }
