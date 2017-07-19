@@ -662,6 +662,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <summary>
+        /// 対象の来店通知データを取得し該当レコードをロックする
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        /// <exception cref="ApplicationException">DBロックに失敗した場合に送出する</exception>
+        public NotifyVisitModel LockNotifyVisitInfo(decimal cdRtt)
+        {
+            var raitenData = new NotifyVisitModel();
+            DataTable dtRaitenTuti = DbContext.ReceptionRepository.LockNotifyVisitInfo(cdRtt);
+            if (dtRaitenTuti.Rows.Count == 0)
+            {
+                return raitenData;
+            }
+
+            CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
+            return raitenData;
+        }
         #endregion
     }
 }
