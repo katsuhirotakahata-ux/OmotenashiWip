@@ -207,11 +207,15 @@ $(function () {
     /* 名前ボタンクリック */
     $("#L30336_SearchHName").on("click", function () {
         L30336._changeSearchBtn($('#L30336_SearchHName').data('search-mode'));
+        L30336_SearchText.value = "";
+        L30336_SearchText.focus();
     }),
 
     /* 車両ボタンクリック */
     $("#L30336_SearchVehicle").on("click", function () {
         L30336._changeSearchBtn($('#L30336_SearchVehicle').data('search-mode'));
+        L30336_SearchText.value = "";
+        L30336_SearchText.focus();
     }),
 
     /* 検索ボタンボタンクリック */
