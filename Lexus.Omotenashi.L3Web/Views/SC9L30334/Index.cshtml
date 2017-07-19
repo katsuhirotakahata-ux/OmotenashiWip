@@ -11,17 +11,21 @@
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
-    @Html.Css("~/Content/SC9L30334.css")
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30334.css")" />
+
+    @Styles.Render("~/Content/SC9L30336")
 }
 
 @section scripts {
-    @Html.Js("~/Scripts/SessionStorage.js")
-    @Html.Js("~/Scripts/SC9L30334.js")
-    @Html.Js("~/Scripts/SC9L00243.js")
-    @Html.Js("~/Scripts/SC9L00243PopUp.js")
+    @Scripts.Render("~/bundles/SessionStorage")
+    <script src="@Url.Content("~/Scripts/SC9L30334.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L00243.js")"></script>
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
-    @Html.Js("~/Scripts/icrop.push.Lexus.js")
-    @Html.Js("~/Scripts/L3PushNotification.js")
+
+    @Scripts.Render("~/bundles/PushNotify")
+    @Scripts.Render("~/bundles/SC9L00243") 
+
+
 
     <script type="text/javascript">
 
