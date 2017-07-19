@@ -294,6 +294,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 // 表SMBから作業実績を取得する
                 List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+#if false
                 workStatusSMBList = new List<WorkStatusSMBDTO>();
                 workStatusSMBList.Add(new WorkStatusSMBDTO()
                 {
@@ -307,6 +308,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     CdJissekiStatus = "10",
                     KbKoutei = "0"
                 });
+#endif
 
                 if (workStatusSMBList != null)
                 {
@@ -373,9 +375,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus, info.DtKosin);
                 m_UpdateCdRttList.Add(info.CdRtt);
             }
-
-            // 更新件数を出力する
-            Log.Trace(string.Format("作業実績更新処理 終了"));
         }
 
 
