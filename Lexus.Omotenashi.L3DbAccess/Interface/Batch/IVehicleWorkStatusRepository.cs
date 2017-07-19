@@ -11,23 +11,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
     public interface IVehicleWorkStatusRepository : IL3BaseRepository
     {
 
-        #region 作業状況登録
+        #region 在店車両取得
         /// <summary>
-        /// 作業完了予定日時変更取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        List<ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, string fromDate);
-
-        /// <summary>
-        /// 作業実績取得対象取得（おもてなし）
+        /// 在店中車両取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="fromDate"></param>
         /// <returns></returns>
-        List<WorkStatusOmotenashiDTO> GetWorkStatusOmotenashiList(string kaisyaCd, string tenpoCd, string fromDate);
+        List<InStoreVehicleDTO> GetInStoreVehicleList(string kaisyaCd, string tenpoCd, string fromDate);
+
+        #endregion 在店車両取得
+
+        #region 作業状況登録
+        /// <summary>
+        /// 作業完了予定日時取得(SMB)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        List<ChangedWorkEndDateDTO> GetWorkEndDateTime(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, List<string> cdSMBYoyakuList);
 
         /// <summary>
         /// 作業実績取得（SMB）

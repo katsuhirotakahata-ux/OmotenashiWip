@@ -30,12 +30,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         void SetFromDate(string setFromDate);
 
         /// <summary>
+        /// 在店車両情報取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        void GetInStoreVehicle(CommonKey ck);
+
+        /// <summary>
         /// 作業完了予定日時更新対象取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        List<ChangedWorkEndModel> GetChangedWorkEnd(CommonKey ck);
+        List<WorkEndDateModel> GetChangedWorkEnd(CommonKey ck);
 
         /// <summary>
         /// 作業完了予定日時更新処理
@@ -43,7 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        void UpdateChangedWorkEnd(ChangedWorkEndModel info);
+        void UpdateChangedWorkEnd(WorkEndDateModel info);
 
 
         /// <summary>

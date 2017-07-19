@@ -64,7 +64,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region メソッド
-
         private DateTime GetWashCompDate(string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
         {
             DateTime washCompDt = new DateTime();
@@ -97,6 +96,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             
             return washCompDt;        
         }
+
+        /// <summary>
+        /// 洗車予約削除対象取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public void SetCommonKey(string kaisyaCd, string tenpoCd)
+        {
+
+        }
+
 
         /// <summary>
         /// 洗車予約削除対象取得

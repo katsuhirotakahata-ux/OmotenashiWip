@@ -30,26 +30,39 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// <summary>
     /// 作業完了予定日時変更
     /// </summary>
-    public class ChangedWorkEndModel
+    public class WorkEndDateModel
     {
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        [Column("CD_RTT")]
         public string CdRtt { get; set; }
 
         /// <summary>
-        /// 変更後作業完了予定日
+        /// SMB予約ID
         /// </summary>
-        [Column("DD_WORK_END")]
+        public string noYoyakuID { get; set; }
+
+        /// <summary>
+        /// 作業完了予定日(おもてなし)
+        /// </summary>
         public string DdWorkEnd { get; set; }
 
         /// <summary>
-        /// 変更後変更後作業完了予定時間
+        /// 作業完了予定時間(おもてなし)
         /// </summary>
-        [Column("TM_WORK_END")]
         public string TmWorkEnd { get; set; }
+
+        /// <summary>
+        /// 作業完了予定日(SMB)
+        /// </summary>
+        public string DdWorkEndSMB { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間(SMB)
+        /// </summary>
+        public string TmWorkEndSMB { get; set; }
     }
+
 
     /// <summary>
     /// 作業実績登録対象（おもてなし）

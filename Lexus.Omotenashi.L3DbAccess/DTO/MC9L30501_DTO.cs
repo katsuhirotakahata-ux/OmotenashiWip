@@ -3,29 +3,6 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
-    /// <summary>
-    /// 引渡予定日時変更
-    /// </summary>
-    public class ChangedHikiwatashiDateDTO
-    {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public string CdRtt { get; set; }
-
-        /// <summary>
-        /// 変更後引渡予定日
-        /// </summary>
-        [Column("DD_HIKIWATASHI")]
-        public string DdHikiwatashi { get; set; }
-
-        /// <summary>
-        /// 変更後引渡予定時間
-        /// </summary>
-        [Column("TM_HIKIWATASHI")]
-        public string TmHikiwatashi { get; set; }
-    }
 
     /// <summary>
     /// 作業完了予定日時変更
@@ -33,10 +10,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     public class ChangedWorkEndDateDTO
     {
         /// <summary>
-        /// 来店通知ID
+        /// SMB予約ID
         /// </summary>
-        [Column("CD_RTT")]
-        public string CdRtt { get; set; }
+        [Column("NO_YOYAKUID")]
+        public string noYoyakuID { get; set; }
 
         /// <summary>
         /// 変更後作業完了予定日
@@ -45,7 +22,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string DdWorkEnd { get; set; }
 
         /// <summary>
-        /// 変更後変更後作業完了予定時間
+        /// 変更後作業完了予定時間
         /// </summary>
         [Column("TM_WORK_END")]
         public string TmWorkEnd { get; set; }
@@ -54,7 +31,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 作業実績登録対象（おもてなし）
     /// </summary>
-    public class WorkStatusOmotenashiDTO
+    public class InStoreVehicleDTO
     {
         /// <summary>
         /// 会社コード
@@ -91,6 +68,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_STTSWORK")]
         public string CdSttsWork { get; set; }
+
+        /// <summary>
+        /// 作業完了予定年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSagyoEnd { get; set; }
+
     }
 
     /// <summary>
@@ -99,7 +89,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     public class WorkStatusSMBDTO
     {
         /// <summary>
-        /// SMB工程区分
+        /// SMB予約ID
         /// </summary>
         [Column("NO_YOYAKUID")]
         public string noYoyakuID { get; set; }

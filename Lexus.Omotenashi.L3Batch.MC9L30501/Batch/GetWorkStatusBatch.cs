@@ -57,6 +57,9 @@ namespace Lexus.Omotenashi.L3Batch
                 // 最終更新日時取得
                 GetLastUpdateDate(commonKey);
 
+                // 在店車両情報取得処理
+                GetInStoreVehicle(commonKey);
+
                 // 作業完了予定日時更新処理
                 UpdateChangedWorkEnd(commonKey);
 
@@ -109,6 +112,29 @@ namespace Lexus.Omotenashi.L3Batch
             }
         }
 
+
+        /// <summary>
+        /// 在店車両情報取得処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void GetInStoreVehicle(CommonKey ck)
+        {
+            try
+            {
+                // 最終更新日時取得処理
+                L3ServiceContext.VehicleWorkStatus.GetInStoreVehicle(ck);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** GetInStoreVehicle 失敗 *** "));
+            }
+        }
+
         /// <summary>
         /// 作業完了予定日時更新処理
         /// </summary>
@@ -120,12 +146,13 @@ namespace Lexus.Omotenashi.L3Batch
             try
             {
                 // 引渡予定時刻変更対象取得
-                List<ChangedWorkEndModel> changedWorkEnd = L3ServiceContext.VehicleWorkStatus.GetChangedWorkEnd(ck);
-                if (changedWorkEnd != null)
+                List<WorkEndDateModel> changedWorkEnd = L3ServiceContext.VehicleWorkStatus.GetChangedWorkEnd(ck);
+                if (changedWorkEnd != null && 0 < changedWorkEnd.Count)
                 {   // 変更対象が存在する場合
-                    // リクエストの件数だけ結果をセットする
-                    foreach (ChangedWorkEndModel info in changedWorkEnd)
+
+                    foreach (WorkEndDateModel info in changedWorkEnd)
                     {
+                        // 作業完了予定時間を更新する
                         UpdateChangedWorkEnd(info);
 
                         // 更新対象を出力する
@@ -156,15 +183,24 @@ namespace Lexus.Omotenashi.L3Batch
         /// <param name="ChangedWorkEndModel">作業完了更新モデル</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        static void UpdateChangedWorkEnd(ChangedWorkEndModel info)
+        static void UpdateChangedWorkEnd(WorkEndDateModel info)
         {
+            //サービスコンテキスト生成
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
             try
             {
-                //サービスコンテキスト生成
-                L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+                // トランザクション開始
+                cont.Start();
 
                 // 作業完了予定日時更新処理
-                cont.VehicleWorkStatus.UpdateChangedWorkEnd(info);
+                L3ServiceContext.VehicleWorkStatus.UpdateChangedWorkEnd(info);
+
+                // コミット
+                cont.Success();
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
             }
             catch(Exception ex)
             {
@@ -174,6 +210,8 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}")
                                         , info.CdRtt, info.DdWorkEnd, info.TmWorkEnd);
 
+                // ロールバック
+                cont.Abort();
             }
         }
 
@@ -186,13 +224,22 @@ namespace Lexus.Omotenashi.L3Batch
         /// <returns></returns>
         static void UpdateLastUpdateDate(CommonKey ck)
         {
+            //サービスコンテキスト生成
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
             try
             {
-                //サービスコンテキスト生成
-                L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+                // トランザクション開始
+                cont.Start();
 
                 // 最終更新日時更新処理
-                cont.VehicleWorkStatus.UpdateLastUpdateDate(ck);
+                L3ServiceContext.VehicleWorkStatus.UpdateLastUpdateDate(ck);
+
+                // コミット
+                cont.Success();
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
             }
             catch (Exception ex)
             {
@@ -201,6 +248,8 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.StackTrace);
                 Log.Error(string.Format(" *** UpdateLastUpdateDate 失敗 *** KaisyaCd:{0} TenpoCd:{1}"), ck.KaisyaCd, ck.TenpoCd);
 
+                // ロールバック
+                cont.Abort();
             }
         }
 
@@ -224,7 +273,7 @@ namespace Lexus.Omotenashi.L3Batch
                         UpdateWorkStatus(ck, info);
 
                         // 更新対象を出力する
-                        Log.Trace(string.Format("** 作業完了日時 変更 **  info.CdRtt:{0}", info.CdRtt.ToString()));
+                        Log.Trace(string.Format("** 作業実績登録 変更 **  info.CdRtt:{0}", info.CdRtt.ToString()));
                     }
 
                     // 更新件数を出力する
@@ -252,13 +301,26 @@ namespace Lexus.Omotenashi.L3Batch
         /// <returns></returns>
         static void UpdateWorkStatus(CommonKey ck, WorkStatusModel info)
         {
+            //サービスコンテキスト生成
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
             try
             {
-                //サービスコンテキスト生成
-                L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+                // トランザクション開始
+                cont.Start();
 
                 // 作業完了予定日時更新処理
                 L3ServiceContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck, info);
+
+                // コミット
+                cont.Success();
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+
+                // 更新件数を出力する
+                Log.Trace(string.Format("作業実績更新 車両ID=[0]"), info.CdVcl);
+
             }
             catch (Exception ex)
             {
@@ -268,6 +330,8 @@ namespace Lexus.Omotenashi.L3Batch
                 //Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} DdWorkEnd:{1} TmWorkEnd:{2}")
                 //                        , info.CdRtt, info.CdJissekiStatus, info.TmWorkEnd);
 
+                // ロールバック
+                cont.Abort();
             }
         }
 
