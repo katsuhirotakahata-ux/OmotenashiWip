@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.L1DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L1DbAccess.Interface
+{
+    /// <summary>
+    /// SC9L10108 来店グラフ画面のリポジトリインタフェースクラス
+    /// </summary>
+    public interface ISC9L10108Repository
+    {
+        /// <summary>
+        /// 来店実績情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtStart">取得開始日時</param>
+        /// <param name="dtEnd">取得終了日時</param>
+        /// <returns>来店実績情報</returns>
+        DataTable GetActualData(string cdKaisya, string cdTenpo, DateTime dtStart, DateTime dtEnd);
+
+
+
+
+    }
+}

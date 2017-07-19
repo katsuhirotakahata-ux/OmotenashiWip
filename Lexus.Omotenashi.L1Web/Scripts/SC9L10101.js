@@ -1026,7 +1026,7 @@ $(function() {
     }
   });
   // グラフ表示
-  $('#graph-open').click(function() {
+  $('#graph-open').click(function () {
     SC9L10101.openGraphDialog();
   });
   // 画面読み込み時に実行
@@ -1269,34 +1269,49 @@ SC9L10101.graphDialogId = 'POPUP_GRAPH';
 /**
  * グラフ画面を開きます。
  */
-SC9L10101.openGraphDialog = function() {
+SC9L10101.openGraphDialog = function () {
+
+  // ロード中は処理しない
   if ($('#divLoadingIcon').is(':visible')) {
     return;
   }
 
-  var hideLoading = function () {
+  $('#divLoadingIcon').show();
 
-    $('#divLoadingIcon').hide();
-  };
+  // グラフ画面をPopUpで表示
+  SC9L10108POPUP.Show(
+    $('#SC9L10101-datepicker').val(),
+    function () {
+      $('#divLoadingIcon').hide();
+    },
+    function () {
+      $('#divLoadingIcon').hide();
+    }
+  );
 
-  var action = function () {
+  //var hideLoading = function () {
 
-    $('#divLoadingIcon').show();
-    var frame = $('<iframe ' +
-      'id="' + SC9L10101.graphDialogId + '" ' +
-      'class="graph-dialog-popup" ' +
-      'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
-      'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
-    $('body').append(frame);
-    frame.load(function () {
-      hideLoading();
-      $(this).show();
-    });
-  };
+  //  $('#divLoadingIcon').hide();
+  //};
 
-  var error = hideLoading;
+  //var action = function () {
 
-  SC9L10101.tryAction.call(this, action, error);
+  //  $('#divLoadingIcon').show();
+  //  var frame = $('<iframe ' +
+  //    'id="' + SC9L10101.graphDialogId + '" ' +
+  //    'class="graph-dialog-popup" ' +
+  //    'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
+  //    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+  //  $('body').append(frame);
+  //  frame.load(function () {
+  //    hideLoading();
+  //    $(this).show();
+  //  });
+  //};
+
+  //var error = hideLoading;
+
+  //SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
@@ -1596,7 +1611,7 @@ SC9L10101.checkLatestUpdateDate = function() {
     return;
   }
   // グラフが表示されていたら更新処理を行わない
-  if ($('#' + SC9L10101.graphDialogId).is(':visible')) {
+  if ($('#POPUP_SC9L10108').is(':visible')) {
     return;
   }
   // 予約確認画面が表示されていたら更新処理を行わない

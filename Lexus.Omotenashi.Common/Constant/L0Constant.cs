@@ -362,6 +362,39 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 業務ブロックコード
                 /// </summary>
                 public static readonly string CdGmBlock = "L01";
+
+                /// <summary>
+                /// グラフ開始時間
+                /// </summary>
+                public static class GraphStartTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0005";
+                }
+
+                /// <summary>
+                /// グラフ終了時間
+                /// </summary>
+                public static class GraphEndTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0006";
+                }
+
+                /// <summary>
+                /// グラフ表示間隔
+                /// </summary>
+                public static class GraphIntervalTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0007";
+                }
             }
 
             /// <summary>
