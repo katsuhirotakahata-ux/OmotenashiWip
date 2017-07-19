@@ -187,16 +187,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                              AND L310T.CD_TENPO  = L301M.CD_TENPO
                              AND L310T.CD_TAREA  = L301M.CD_TAREA
                              AND L301M.KB_TAREA  = :TENPO_OUT
-                        LEFT JOIN TVWL315T L315T
-                             ON  L240V.CD_KAISYA = L315T.CD_KAISYA 
-                             AND L240V.CD_TENPO  = L315T.CD_TENPO
-                             AND L240V.CD_VCL    = L315T.CD_VCL
-                             AND L240V.CD_RTT    = L315T.CD_RTT
                         LEFT JOIN TVWL313T L313T
                              ON  L240V.CD_KAISYA = L313T.CD_KAISYA 
                              AND L240V.CD_TENPO  = L313T.CD_TENPO
                              AND L240V.CD_VCL    = L313T.CD_VCL
                              AND L240V.CD_RTT    = L313T.CD_RTT
+                        LEFT JOIN TVWL315T L315T
+                             ON  L313T.CD_KAISYA = L315T.CD_KAISYA 
+                             AND L313T.CD_TENPO  = L315T.CD_TENPO
+                             AND L313T.CD_VCL    = L315T.CD_VCL
+                             AND L313T.CD_RTT    = L315T.CD_RTT
+                             AND L315T.KB_DELETE = :KB_DELETE
                         LEFT JOIN TVWL306T L306T
                              ON L240V.CD_KAISYA  = L306T.CD_KAISYA 
                              AND L240V.CD_TENPO  = L306T.CD_TENPO
