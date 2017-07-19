@@ -1271,7 +1271,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public List<WashVehicleInfo> GetVehicleWashAllList(string cdKaisya, string cdTenpo, string user = null, string addNumber = null)
         {
-
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, user:{2}, addNumber:{3}", cdKaisya, cdTenpo, user, addNumber));
 
@@ -1366,6 +1365,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.wipeStartTime = dto.wipeStartTime;
                 work.wipeEndTime = dto.wipeEndTime;
                 work.disabledTime = dto.DtDisabled;
+                work.IsCancelable = dto.KbLink == L3Constant.DB.KB_LINK.SMB && dto.DtDisabled == null;  // 洗車なし指定可能なものを指定
+                work.IsCanceled = dto.DtDisabled.HasValue;  // 洗車なし解除可能なものを指定
+
                 washlist.Add(work);
             }
 

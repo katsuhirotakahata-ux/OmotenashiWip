@@ -617,25 +617,27 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
 
             string cdKaisya = "02";
             string cdTenpo = "108";
-            string ddWashplan = "20170629";
-            var washNo = 6;
+            string ddWashplan = DateTime.Today.ToString("yyyyMMdd");
+            var washNo = 4;
 
             try
             {
                 l0context.Start();
-                l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, true);
                 TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
-                Assert.AreNotEqual(null, model.DtDisabled);
+                Assert.AreEqual(null, model.DtDisabled);
 
                 var allList = l0context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo);
 
                 var washList = l0context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, "");
 
                 var wipeList = l0context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, "");
-
-                l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, false);
+                
+                l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, true);
+                
                 model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
-                Assert.AreEqual(null, model.DtDisabled);
+                Assert.AreNotEqual(null, model.DtDisabled);
+
+                var wipeList2 = l0context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, "");
             }
             catch (Exception ex)
             {

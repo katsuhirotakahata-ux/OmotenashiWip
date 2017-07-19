@@ -692,6 +692,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 削除指定日時
         /// </summary>
         public DateTime? disabledTime { get; set; }
+
+        /// <summary>
+        /// 洗車枠削除可能フラグ
+        /// </summary>
+        public bool IsCancelable { get; set; }
+
+        /// <summary>
+        /// 洗車枠削除済みフラグ
+        /// </summary>
+        public bool IsCanceled { get; set; }
     }
 
     /// <summary>
