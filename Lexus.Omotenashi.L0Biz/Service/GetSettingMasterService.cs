@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 設定値の更新
             int returnCode = 0;
             int upcnt = this.DbContext.GetSettingMaster.SetSettingMaster(kaisyaCd, changedTenpoCd, gmblockCd, settingCd, settingValue);
-            if (upcnt == 0)
+            if (upcnt == 0) 
             {
                 returnCode = -1;   // 更新エラー(更新０件)
             }
