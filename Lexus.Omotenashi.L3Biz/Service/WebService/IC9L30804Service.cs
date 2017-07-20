@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3Biz.Models;
 
@@ -11,6 +12,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
 {
     public class IC9L30804Service
     {
+        #region 非公開定数
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string PROGRAM_ID = "IC9L30804";
+
+        /// <summary>
+        /// タグ名
+        /// </summary>
+        private const string INFO_NAME = "SendOff";
+        #endregion
+
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
@@ -55,15 +68,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
             if (list != null)
             {
                 infoList.Count = list.Count;
-                infoList.SendOffInfo = new List<IC9L30804ResponseXmlData.SendOffInfo>();
-                foreach (string tutiXml in list)
-                {
-                    XDocument reqXml = XDocument.Parse(tutiXml);
-                    string transmissionDate = WebServiceUtil.Track(reqXml, "Request", "Destination", "TransmissionDate").Value;
-                    string tutiID = WebServiceUtil.Track(reqXml, "Request", "Destination", "TutiID").Value;
-                    IEnumerable<XElement> nodeList = WebServiceUtil.TrackList(reqXml, "Request", "Parameters", "item");
-                    infoList.SendOffInfo.Add(new IC9L30804ResponseXmlData.SendOffInfo(transmissionDate, tutiID, nodeList));
-                }
+                L0ServiceContext l0 = new L0ServiceContext(PROGRAM_ID);
+                infoList.SendOffInfo = l0.NotificationHistoryService.CreateInfoList(PROGRAM_ID, INFO_NAME, list);
             }
             return infoList;
         }

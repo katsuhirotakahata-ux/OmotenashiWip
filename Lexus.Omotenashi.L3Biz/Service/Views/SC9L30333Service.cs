@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetLayoutId"));
 
-            var layoutId = DbContext.SC9L30302.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
+            var layoutId = DbContext.Visitor.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
             if (layoutId == null)
                 return "0";
             else

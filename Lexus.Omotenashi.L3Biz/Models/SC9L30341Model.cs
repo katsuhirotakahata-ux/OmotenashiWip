@@ -14,8 +14,34 @@ using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT
 using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
 using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
 
-namespace Lexus.Omotenashi.L3Biz.Models
+namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
 {
+    /// <summary>
+    /// 退店チップ情報
+    /// </summary>
+    public class TaitenCustomer
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal NoRchip { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        public string KbRchip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+    }
+
     /// <summary>
     /// お客様行先管理画面(外出客リストタブ)モデル
     /// </summary>
@@ -44,8 +70,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public TaitenCustomers[] taitenCustomers { get; set; }
 
         #endregion
-
-
 
         /// <summary>
         /// 外出チップ情報
