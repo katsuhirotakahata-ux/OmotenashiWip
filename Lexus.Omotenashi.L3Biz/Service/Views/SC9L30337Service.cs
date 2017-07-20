@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 引渡時間
             ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
             ret.dtWorkComp = cstmr.dtWorkComp;
-            ret.WashCancel = cstmr.dtWashCancel == null ? true : false;
+            ret.WashCancel = cstmr.dtWashCancel != null ? true : false;
 
             ret.WorkComp = ConvUtil.IsWorkComplete(cstmr.cdUMokuteki,             // 各ステータスを判断して完了か確認
                                                    cstmr.cdMainteStatus, cstmr.cdWashStatus, cstmr.cdWipeStatus,

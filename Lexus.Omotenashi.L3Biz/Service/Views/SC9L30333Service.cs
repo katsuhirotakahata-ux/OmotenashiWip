@@ -709,6 +709,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.tmRetTime = dto.TmReturn;
 
             // 作業完了時間
+            ret.SagyoEd = Util.ConvDbDate(dto.DdSagyoEd, dto.TmSagyoEd);
             ret.DdSagyoEd = dto.DdSagyoEd;
             ret.TmSagyoEd = dto.TmSagyoEd;
 
@@ -716,7 +717,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
             // 作業完了予定時間
             ret.dtWorkComp = dto.dtWorkComp;
-            ret.WashCancel = dto.dtWashCancel == null ? true : false;
+            ret.WashCancel = dto.dtWashCancel != null ? true : false;
 
             // 呈茶チェックフラグ
             ret.IsCheckTeaTime = dto.KbTeicyaSiji == L3Constant.DB.KB_TSIJI.CHECKED;

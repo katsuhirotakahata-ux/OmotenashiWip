@@ -152,7 +152,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 作業完了時間
         /// </summary>
         [Column("DT_WORKCOMP")]
-        public DateTime dtWorkComp { get; set; }
+        public DateTime? dtWorkComp { get; set; }
 
         /// <summary>
         /// サービス/洗車ありフラグ
