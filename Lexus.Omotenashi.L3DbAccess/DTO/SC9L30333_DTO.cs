@@ -45,14 +45,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string DT_GMODORI = "DT_GMODORI";
         /// <summary>カラム名：外出フラグ</summary>
         public const string FL_RETURN = "FL_RETURN";
+        /// <summary>カラム名：受付時待ち外出区分</summary>
+        public const string KB_UMATIGAISYUTU = "KB_UMATIGAISYUTU";
         /// <summary>カラム名：戻り予定月日</summary>
         public const string DD_RETURN = "DD_UMODORI";
         /// <summary>カラム名：戻り予定時刻</summary>
         public const string TM_RETURN = "TM_UMODORI";
+        /// <summary>カラム名：作業完了予定月日</summary>
+        public const string DD_SGYOED = "DD_SGYOED";
+        /// <summary>カラム名：作業完了時間</summary>
+        public const string TM_SGYOED = "TM_SGYOED";
         /// <summary>カラム名：引渡予定月日</summary>
         public const string DD_HIKIWATSHI = "DD_HKYOTEI";
         /// <summary>カラム名：引渡予定時刻</summary>
         public const string TM_HIKIWATSHI = "TM_HKYOTEI";
+        /// <summary>カラム名：作業完了時間</summary>
+        public const string DT_WORKCOMP = "DT_WORKCOMP";
         /// <summary>カラム名：作業完了フラグ</summary>
         public const string WORK_COMP = "WORK_COMP";
         /// <summary>カラム名：作業完了フラグ</summary>
@@ -153,14 +161,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdUmokuteki { get; set; }
         [Column(MJ_UMOKUTEKI)]
         public string MjUmokuteki { get; set; }
+        [Column(KB_UMATIGAISYUTU)]
+        public string kbMatiGaisyutu { get; set; }
         [Column(DD_RETURN)]
         public string DdReturn { get; set; }
         [Column(TM_RETURN)]
         public string TmReturn { get; set; }
+        [Column(DD_SGYOED)]
+        public string DdSagyoEd { get; set; }
+        [Column(TM_SGYOED)]
+        public string TmSagyoEd { get; set; }
         [Column(DD_HIKIWATSHI)]
         public string DdHikiwatashi { get; set; }
         [Column(TM_HIKIWATSHI)]
         public string TmHikiwatashi { get; set; }
+        [Column(DT_WORKCOMP)]
+        public DateTime? dtWorkComp { get; set; }
         [Column(CD_OUTAISC)]
         public string CdOutaisc { get; set; }
         [Column(KJ_SYAINMEI)]

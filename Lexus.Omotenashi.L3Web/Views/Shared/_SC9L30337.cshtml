@@ -1,13 +1,25 @@
 ﻿@*お客様チップ画面*@
+@using Lexus.Omotenashi.Common.Constant;
+@using Lexus.Omotenashi.L3Biz.Common;
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
 
 @{
     ViewBag.Title = "_SC9L30337";
-    var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT));
+    var isMain = (Model.ChipType.Equals(L3Constant.DB.KB_RCHIP.PARENT));
 
-    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? Url.Content("~/" + Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE) : Model.ImagePath;
-
-    string oTime = GetDispDate(Model.OutTime);
+    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? Url.Content("~/" + PgConst.NO_IMAGE) : Model.ImagePath;
+    
+    // 引渡時間表示データ
+    string oTime = "";
+    if (Model.WashCancel)
+    {
+        oTime = GetDispDate(Model.SagyoEd);
+    }
+    else 
+    {
+        oTime = GetDispDate(Model.dtWorkComp);
+    }
+    
     string rTime = GetDispDate(Model.DdRetTime, Model.tmRetTime);
     string iTime = GetDispDate(Model.VisitingTime);
     
@@ -184,7 +196,7 @@
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
     </div>
     </div>
-    @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
+    @if (Model.HasMemo && Model.ChipType == L3Constant.DB.KB_RCHIP.PARENT)
     {
         <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
             style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>

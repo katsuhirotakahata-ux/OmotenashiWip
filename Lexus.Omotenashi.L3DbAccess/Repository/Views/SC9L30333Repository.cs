@@ -53,12 +53,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.DT_KENTI     AS DT_KENTI                       -- 検知時間
                
                     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
-                    
-                    , L240V.DD_UMODORI AS DD_UMODORI  -- 戻り日      
-                    , L240V.TM_UMODORI AS TM_UMODORI  -- 戻り時間
-                    
-                    , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日
-                    , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
+
+                    , L240V.KB_UMATIGAISYUTU AS KB_UMATIGAISYUTU   -- 受付時待ち外出区分             
+                    , L240V.DD_UMODORI AS DD_UMODORI               -- 戻り日      
+                    , L240V.TM_UMODORI AS TM_UMODORI               -- 戻り時間
+                    , L240V.DD_SGYOED  AS DD_SGYOED                -- 作業完了日                               
+                    , L240V.TM_SGYOED  AS TM_SGYOED                -- 作業完了時間                             
+                    , L240V.DD_HKYOTEI AS DD_HKYOTEI               -- 引き渡し予定日
+                    , L240V.TM_HKYOTEI AS TM_HKYOTEI               -- 引き渡し予定時間
+                    , L315T.DT_WORKCOMP AS DT_WORKCOMP             -- 作業完了予定時間 
 
                     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK  
                     , L313T.CD_MAINTSTAT AS CD_MAINTSTAT  -- 整備ステータス

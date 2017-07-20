@@ -5,9 +5,12 @@ using System.Data.Common;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3Biz.DTO;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess
@@ -17,6 +20,8 @@ namespace Lexus.Omotenashi.L3DbAccess
         #region 変数定義
 
         #region Views
+        private ISC9L30332Repository _SC9L30332 = null;                       // 統合管理画面
+        private ISC9L30337Repository _SC9L30337 = null;                       // お客様チップ
         #endregion
 
         #region Batch
@@ -45,6 +50,21 @@ namespace Lexus.Omotenashi.L3DbAccess
         #region リポジトリ
 
         #region Views
+        /// <summary>
+        /// 統合管理画面
+        /// </summary>
+        public ISC9L30332Repository SC9L30332
+        {
+            get { return _SC9L30332 ?? (_SC9L30332 = DbProxy<ISC9L30332Repository>.Create(new SC9L30332Repository(this))); }
+        }
+
+        /// <summary>
+        /// お客様チップ
+        /// </summary>
+        public ISC9L30337Repository SC9L30337
+        {
+            get { return _SC9L30337 ?? (_SC9L30337 = DbProxy<ISC9L30337Repository>.Create(new SC9L30337Repository(this))); }
+        }
         #endregion
 
         #region Batch

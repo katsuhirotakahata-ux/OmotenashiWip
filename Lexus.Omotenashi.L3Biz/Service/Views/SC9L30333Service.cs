@@ -700,12 +700,24 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 入店時間
             ret.VisitingTime = dto.DtGmodori == null ? dto.dtKenti : dto.DtGmodori;
+
+            // 受付時待ち外出区分
+            ret.kbMatiGaisyutu = dto.kbMatiGaisyutu;
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
             ret.DdRetTime = dto.DdReturn;
             ret.tmRetTime = dto.TmReturn;
+
+            // 作業完了時間
+            ret.DdSagyoEd = dto.DdSagyoEd;
+            ret.TmSagyoEd = dto.TmSagyoEd;
+
             // 引き渡し予定時間
             ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
+            // 作業完了予定時間
+            ret.dtWorkComp = dto.dtWorkComp;
+            ret.WashCancel = dto.dtWashCancel == null ? true : false;
+
             // 呈茶チェックフラグ
             ret.IsCheckTeaTime = dto.KbTeicyaSiji == L3Constant.DB.KB_TSIJI.CHECKED;
             // 次回呈茶時間

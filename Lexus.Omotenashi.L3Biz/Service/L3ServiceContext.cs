@@ -25,7 +25,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private ISC9L30332Service _SC9L30332 = null;                      // 統合画面
         private ISC9L30333Service _SC9L30333 = null;                      // フロア画面
         private ISC9L30334Service _SC9L30334 = null;                      // 退店一覧画面
-        private SC9L30336Service _SC9L30336 = null;                       // お客様チップ
+        private SC9L30336Service _SC9L30336 = null;                       // タブ画面
+        private ISC9L30337Service _SC9L30337 = null;                      // お客様チップ
         private ISC9L30341Service _SC9L30341 = null;                      // 外出一覧画面
         private ISC9L30342Service _SC9L30342 = null;                      // お客様検索結果一覧画面
         #endregion
@@ -137,11 +138,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// お客様チップ
+        /// タブ画面
         /// </summary>
         public SC9L30336Service SC9L30336
         {
             get { return _SC9L30336 ?? (_SC9L30336 = BizProxy<SC9L30336Service>.Create(new SC9L30336Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// お客様チップ
+        /// </summary>
+        public ISC9L30337Service SC9L30337
+        {
+            get { return _SC9L30337 ?? (_SC9L30337 = BizProxy<SC9L30337Service>.Create(new SC9L30337Service((L3ServiceContext)this))); }
         }
 
         /// <summary>
