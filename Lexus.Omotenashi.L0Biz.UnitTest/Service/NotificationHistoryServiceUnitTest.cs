@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Security;
 using System.IO;
 using System.Xml.Serialization;
+using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Lexus.Omotenashi;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -18,13 +19,17 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     [TestClass]
     public class NotificationHistoryServiceUnitTest
     {
-        const string REQUEST_IC9L20201 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>TUTI</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>CAMERACODE</key>\r\n<value>カメラコード</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>来店時間</value>\r\n</item>\r\n<item>\r\n<key>KANAMEI</key>\r\n<value>顧客表示名称(ｶﾅ)</value>\r\n</item>\r\n<item>\r\n<key>KANJIMEI</key>\r\n<value>顧客表示名称(漢字)</value>\r\n</item>\r\n<item>\r\n<key>FGSAMA</key>\r\n<value>様不要フラグ</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n<item>\r\n<key>TOKKI</key>\r\n<value>特記事項</value>\r\n</item>\r\n<item>\r\n<key>MOUSIOKURI</key>\r\n<value>申し送り</value>\r\n</item>\r\n<item>\r\n<key>KONYUTEMPO</key>\r\n<value>購入店舗</value>\r\n</item>\r\n<item>\r\n<key>TANTO</key>\r\n<value>担当</value>\r\n</item>\r\n<item>\r\n<key>TANTOCODE</key>\r\n<value>担当SCコード</value>\r\n</item>\r\n<item>\r\n<key>FGOWN</key>\r\n<value>自店顧客フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGCANCEL</key>\r\n<value>応対キャンセルフラグ</value>\r\n</item>\r\n<item>\r\n<key>FGSAI</key>\r\n<value>再来店フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGMOSI</key>\r\n<value>もしかしてフラグ</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKICODE</key>\r\n<value>来店目的コード</value>\r\n</item>\r\n<item>\r\n<key>KATUDO</key>\r\n<value>活動名称</value>\r\n</item>\r\n<item>\r\n<key>YOTEI</key>\r\n<value>予定時間</value>\r\n</item>\r\n<item>\r\n<key>NYUKO</key>\r\n<value>入庫時間</value>\r\n</item>\r\n<item>\r\n<key>KANRYO</key>\r\n<value>作業完了時間</value>\r\n</item>\r\n<item>\r\n<key>HIKYOTEI</key>\r\n<value>引渡時間</value>\r\n</item>\r\n<item>\r\n<key>GOYOMEI</key>\r\n<value>その他ご用命</value>\r\n</item>\r\n<item>\r\n<key>FGDAIRAITEN</key>\r\n<value>代車来店フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGDAIARI</key>\r\n<value>代車ありフラグ</value>\r\n</item>\r\n<item>\r\n<key>DAISYASYU</key>\r\n<value>(代車)車種</value>\r\n</item>\r\n<item>\r\n<key>DAISYABAN</key>\r\n<value>(代車)車番</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
+        const string REQUEST_IC9L20201 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>TUTI</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>CAMERACODE</key>\r\n<value>カメラコード</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>来店時間</value>\r\n</item>\r\n<item>\r\n<key>KANAMEI</key>\r\n<value>顧客表示名称(ｶﾅ)</value>\r\n</item>\r\n<item>\r\n<key>KANJIMEI</key>\r\n<value>顧客表示名称(漢字)</value>\r\n</item>\r\n<item>\r\n<key>FGSAMA</key>\r\n<value>様不要フラグ</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n<item>\r\n<key>TOKKI</key>\r\n<value>特記事項</value>\r\n</item>\r\n<item>\r\n<key>MOUSIOKURI</key>\r\n<value>申し送り</value>\r\n</item>\r\n<item>\r\n<key>KONYUTEMPO</key>\r\n<value>購入店舗</value>\r\n</item>\r\n<item>\r\n<key>TANTO</key>\r\n<value>担当</value>\r\n</item>\r\n<item>\r\n<key>TANTOCODE</key>\r\n<value>担当SCコード</value>\r\n</item>\r\n<item>\r\n<key>FGOWN</key>\r\n<value>自店顧客フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGCANCEL</key>\r\n<value>応対キャンセルフラグ</value>\r\n</item>\r\n<item>\r\n<key>FGSAI</key>\r\n<value>再来店フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGMOSI</key>\r\n<value>もしかしてフラグ</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKICODE</key>\r\n<value>来店目的コード</value>\r\n</item>\r\n<item>\r\n<key>MIRAIDATE</key>\r\n<value>未来予約日付</value>\r\n</item>\r\n<item>\r\n<key>KATUDO</key>\r\n<value>活動名称</value>\r\n</item>\r\n<item>\r\n<key>YOTEI</key>\r\n<value>予定時間</value>\r\n</item>\r\n<item>\r\n<key>NYUKO</key>\r\n<value>入庫時間</value>\r\n</item>\r\n<item>\r\n<key>KANRYO</key>\r\n<value>作業完了時間</value>\r\n</item>\r\n<item>\r\n<key>HIKYOTEI</key>\r\n<value>引渡時間</value>\r\n</item>\r\n<item>\r\n<key>GOYOMEI</key>\r\n<value>その他ご用命</value>\r\n</item>\r\n<item>\r\n<key>FGDAIRAITEN</key>\r\n<value>代車来店フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGDAIARI</key>\r\n<value>代車ありフラグ</value>\r\n</item>\r\n<item>\r\n<key>DAISYASYU</key>\r\n<value>(代車)車種</value>\r\n</item>\r\n<item>\r\n<key>DAISYABAN</key>\r\n<value>(代車)車番</value>\r\n</item>\r\n<item>\r\n<key>TEAFAV</key>\r\n<value>お好み</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_IC9L30606 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>VCLID</key>\r\n<value>車両ID</value>\r\n</item>\r\n<item>\r\n<key>RTTID</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>回送指示時間</value>\r\n</item>\r\n<item>\r\n<key>RIKUSI</key>\r\n<value>陸支名称</value>\r\n</item>\r\n<item>\r\n<key>SYASYUKBN</key>\r\n<value>車種区分</value>\r\n</item>\r\n<item>\r\n<key>GYOTAICODE</key>\r\n<value>業態コード</value>\r\n</item>\r\n<item>\r\n<key>SEIRI</key>\r\n<value>整理番号</value>\r\n</item>\r\n<item>\r\n<key>SYAMEI</key>\r\n<value>車名</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>MOTO</key>\r\n<value>車両位置名</value>\r\n</item>\r\n<item>\r\n<key>SAKI</key>\r\n<value>回送先名</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_IC9L30804 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>CUSTOMERID</key>\r\n<value>顧客ID</value>\r\n</item>\r\n<item>\r\n<key>IMAGEURL</key>\r\n<value>画像URL</value>\r\n</item>\r\n<item>\r\n<key>KANAMEI</key>\r\n<value>顧客表示名称(ｶﾅ)</value>\r\n</item>\r\n<item>\r\n<key>KANJIMEI</key>\r\n<value>顧客表示名称(漢字)</value>\r\n</item>\r\n<item>\r\n<key>FGSAMA</key>\r\n<value>様不要フラグ</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>来店時刻</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n<item>\r\n<key>TOKKI</key>\r\n<value>特記事項</value>\r\n</item>\r\n<item>\r\n<key>MEMO</key>\r\n<value>申し送り</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_IC9L30807 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>TUTI</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>CUSTOMERID</key>\r\n<value>顧客ID</value>\r\n</item>\r\n<item>\r\n<key>CHIPNO</key>\r\n<value>チップ番号</value>\r\n</item>\r\n<item>\r\n<key>KEIKOKUJIKOKU</key>\r\n<value>作業発生日時</value>\r\n</item>\r\n<item>\r\n<key>OTAIKBN</key>\r\n<value>作業警告区分</value>\r\n</item>\r\n<item>\r\n<key>KANAMEI</key>\r\n<value>顧客表示名称(ｶﾅ)</value>\r\n</item>\r\n<item>\r\n<key>KANJIMEI</key>\r\n<value>顧客表示名称(漢字)</value>\r\n</item>\r\n<item>\r\n<key>FGSAMA</key>\r\n<value>様不要フラグ</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>TANTO</key>\r\n<value>担当</value>\r\n</item>\r\n<item>\r\n<key>TANTOCODE</key>\r\n<value>担当SCコード</value>\r\n</item>\r\n<item>\r\n<key>FGOWN</key>\r\n<value>自店舗客フラグ</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>KANRYO</key>\r\n<value>作業完了時間</value>\r\n</item>\r\n<item>\r\n<key>AREA</key>\r\n<value>店内エリアコード</value>\r\n</item>\r\n<item>\r\n<key>TABLE</key>\r\n<value>テーブルNo</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_XML = "<Request>\r\n  <Head>\r\n    <TransmissionDate>{0}</TransmissionDate>\r\n  </Head>\r\n  <Detail>\r\n    <CdKaisya>{1}</CdKaisya>\r\n    <CdTenpo>{2}</CdTenpo>\r\n    <AcquisitionDate>{3}</AcquisitionDate>\r\n  </Detail>\r\n</Request>";
         const string RESPONSE_XML = "<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<Response xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <Head>\r\n    <ReceivedDate>{1}</ReceivedDate>\r\n    <TransmissionDate>{2}</TransmissionDate>\r\n  </Head>\r\n  <Detail>\r\n    <Common>\r\n      <ResultCode>{3}</ResultCode>\r\n      <Message>{4}</Message>\r\n    </Common>\r\n    <{5}>\r\n      <Count>{6}</Count>\r\n{7}    </{5}>\r\n  </Detail>\r\n</Response>";
         const string RESPONSE_XML_NO_MESSAGE = "<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<Response xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <Head>\r\n    <ReceivedDate>{1}</ReceivedDate>\r\n    <TransmissionDate>{2}</TransmissionDate>\r\n  </Head>\r\n  <Detail>\r\n    <Common>\r\n      <ResultCode>{3}</ResultCode>\r\n      <Message />\r\n    </Common>\r\n    <{5}>\r\n      <Count>{6}</Count>\r\n{7}    </{5}>\r\n  </Detail>\r\n</Response>";
+        const string WELCOME_INFO_XML = "<{1}Info xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <TransmissionDate>{3}</TransmissionDate>\r\n  <TutiID>{2}</TutiID>\r\n  <TUTI>来店通知ID</TUTI>\r\n  <CAMERACODE>カメラコード</CAMERACODE>\r\n  <JIKOKU>来店時間</JIKOKU>\r\n  <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n  <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n  <FGSAMA>様不要フラグ</FGSAMA>\r\n  <SYASYU>車種</SYASYU>\r\n  <IRO>車色</IRO>\r\n  <SYABAN>車番</SYABAN>\r\n  <RYUI>留意事項</RYUI>\r\n  <TOKKI>特記事項</TOKKI>\r\n  <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n  <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n  <TANTO>担当</TANTO>\r\n  <TANTOCODE>担当SCコード</TANTOCODE>\r\n  <FGOWN>自店顧客フラグ</FGOWN>\r\n  <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n  <FGSAI>再来店フラグ</FGSAI>\r\n  <FGMOSI>もしかしてフラグ</FGMOSI>\r\n  <MOKUTEKI>来店目的</MOKUTEKI>\r\n  <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n  <MIRAIDATE>未来予約日付</MIRAIDATE>\r\n  <KATUDO>活動名称</KATUDO>\r\n  <YOTEI>予定時間</YOTEI>\r\n  <NYUKO>入庫時間</NYUKO>\r\n  <KANRYO>作業完了時間</KANRYO>\r\n  <HIKYOTEI>引渡時間</HIKYOTEI>\r\n  <GOYOMEI>その他ご用命</GOYOMEI>\r\n  <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n  <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n  <DAISYASYU>(代車)車種</DAISYASYU>\r\n  <DAISYABAN>(代車)車番</DAISYABAN>\r\n  <TEAFAV>お好み</TEAFAV>\r\n</{1}Info>";
+        const string FORWARDING_INFO_XML = "<{1}Info xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <TransmissionDate>{3}</TransmissionDate>\r\n  <TutiID>{2}</TutiID>\r\n  <VCLID>車両ID</VCLID>\r\n  <RTTID>来店通知ID</RTTID>\r\n  <JIKOKU>回送指示時間</JIKOKU>\r\n  <RIKUSI>陸支名称</RIKUSI>\r\n  <SYASYUKBN>車種区分</SYASYUKBN>\r\n  <GYOTAICODE>業態コード</GYOTAICODE>\r\n  <SEIRI>整理番号</SEIRI>\r\n  <SYAMEI>車名</SYAMEI>\r\n  <IRO>車色</IRO>\r\n  <MOTO>車両位置名</MOTO>\r\n  <SAKI>回送先名</SAKI>\r\n  <RYUI>留意事項</RYUI>\r\n</{1}Info>";
+        const string SENDOFF_INFO_XML = "<{1}Info xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <TransmissionDate>{3}</TransmissionDate>\r\n  <TutiID>{2}</TutiID>\r\n  <CUSTOMERID>顧客ID</CUSTOMERID>\r\n  <IMAGEURL>画像URL</IMAGEURL>\r\n  <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n  <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n  <FGSAMA>様不要フラグ</FGSAMA>\r\n  <JIKOKU>来店時刻</JIKOKU>\r\n  <MOKUTEKI>来店目的</MOKUTEKI>\r\n  <SYASYU>車種</SYASYU>\r\n  <IRO>車色</IRO>\r\n  <SYABAN>車番</SYABAN>\r\n  <RYUI>留意事項</RYUI>\r\n  <TOKKI>特記事項</TOKKI>\r\n  <MEMO>申し送り</MEMO>\r\n</{1}Info>";
+        const string WORK_INFO_XML = "<{1}Info xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <TransmissionDate>{3}</TransmissionDate>\r\n  <TutiID>{2}</TutiID>\r\n  <TUTI>来店通知ID</TUTI>\r\n  <CUSTOMERID>顧客ID</CUSTOMERID>\r\n  <CHIPNO>チップ番号</CHIPNO>\r\n  <KEIKOKUJIKOKU>作業発生日時</KEIKOKUJIKOKU>\r\n  <OTAIKBN>作業警告区分</OTAIKBN>\r\n  <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n  <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n  <FGSAMA>様不要フラグ</FGSAMA>\r\n  <SYASYU>車種</SYASYU>\r\n  <IRO>車色</IRO>\r\n  <SYABAN>車番</SYABAN>\r\n  <TANTO>担当</TANTO>\r\n  <TANTOCODE>担当SCコード</TANTOCODE>\r\n  <FGOWN>自店舗客フラグ</FGOWN>\r\n  <MOKUTEKI>来店目的</MOKUTEKI>\r\n  <KANRYO>作業完了時間</KANRYO>\r\n  <AREA>店内エリアコード</AREA>\r\n  <TABLE>テーブルNo</TABLE>\r\n</{1}Info>";
 
         public NotificationHistoryServiceUnitTest()
         {
@@ -104,6 +109,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             tutiData20201.Add("FGMOSI", "もしかしてフラグ");
             tutiData20201.Add("MOKUTEKI", "来店目的");
             tutiData20201.Add("MOKUTEKICODE", "来店目的コード");
+            tutiData20201.Add("MIRAIDATE", "未来予約日付");
             tutiData20201.Add("KATUDO", "活動名称");
             tutiData20201.Add("YOTEI", "予定時間");
             tutiData20201.Add("NYUKO", "入庫時間");
@@ -114,6 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             tutiData20201.Add("FGDAIARI", "代車ありフラグ");
             tutiData20201.Add("DAISYASYU", "(代車)車種");
             tutiData20201.Add("DAISYABAN", "(代車)車番");
+            tutiData20201.Add("TEAFAV", "お好み");
 
             // 回送通知内容
             Dictionary<string, string> tutiData30606 = new Dictionary<string, string>();
@@ -735,11 +742,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             string Message = null;
             string ListName = "WelcomeInfoList";
             string Count = "5";
-            string List = "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 09:34:56.789</TransmissionDate>\r\n        <TutiID>2040</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n      </WelcomeInfo>\r\n"
-                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 10:34:56.789</TransmissionDate>\r\n        <TutiID>2080</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n      </WelcomeInfo>\r\n"
-                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 11:34:56.789</TransmissionDate>\r\n        <TutiID>2090</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n      </WelcomeInfo>\r\n"
-                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 12:34:56.789</TransmissionDate>\r\n        <TutiID>2120</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n      </WelcomeInfo>\r\n"
-                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 13:34:56.789</TransmissionDate>\r\n        <TutiID>2200</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n      </WelcomeInfo>\r\n";
+            string List = "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 09:34:56.789</TransmissionDate>\r\n        <TutiID>2040</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <MIRAIDATE>未来予約日付</MIRAIDATE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n        <TEAFAV>お好み</TEAFAV>\r\n      </WelcomeInfo>\r\n"
+                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 10:34:56.789</TransmissionDate>\r\n        <TutiID>2080</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <MIRAIDATE>未来予約日付</MIRAIDATE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n        <TEAFAV>お好み</TEAFAV>\r\n      </WelcomeInfo>\r\n"
+                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 11:34:56.789</TransmissionDate>\r\n        <TutiID>2090</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <MIRAIDATE>未来予約日付</MIRAIDATE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n        <TEAFAV>お好み</TEAFAV>\r\n      </WelcomeInfo>\r\n"
+                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 12:34:56.789</TransmissionDate>\r\n        <TutiID>2120</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <MIRAIDATE>未来予約日付</MIRAIDATE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n        <TEAFAV>お好み</TEAFAV>\r\n      </WelcomeInfo>\r\n"
+                        + "      <WelcomeInfo>\r\n        <TransmissionDate>2017/02/23 13:34:56.789</TransmissionDate>\r\n        <TutiID>2200</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CAMERACODE>カメラコード</CAMERACODE>\r\n        <JIKOKU>来店時間</JIKOKU>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <RYUI>留意事項</RYUI>\r\n        <TOKKI>特記事項</TOKKI>\r\n        <MOUSIOKURI>申し送り</MOUSIOKURI>\r\n        <KONYUTEMPO>購入店舗</KONYUTEMPO>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店顧客フラグ</FGOWN>\r\n        <FGCANCEL>応対キャンセルフラグ</FGCANCEL>\r\n        <FGSAI>再来店フラグ</FGSAI>\r\n        <FGMOSI>もしかしてフラグ</FGMOSI>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <MOKUTEKICODE>来店目的コード</MOKUTEKICODE>\r\n        <MIRAIDATE>未来予約日付</MIRAIDATE>\r\n        <KATUDO>活動名称</KATUDO>\r\n        <YOTEI>予定時間</YOTEI>\r\n        <NYUKO>入庫時間</NYUKO>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <HIKYOTEI>引渡時間</HIKYOTEI>\r\n        <GOYOMEI>その他ご用命</GOYOMEI>\r\n        <FGDAIRAITEN>代車来店フラグ</FGDAIRAITEN>\r\n        <FGDAIARI>代車ありフラグ</FGDAIARI>\r\n        <DAISYASYU>(代車)車種</DAISYASYU>\r\n        <DAISYABAN>(代車)車番</DAISYABAN>\r\n        <TEAFAV>お好み</TEAFAV>\r\n      </WelcomeInfo>\r\n";
 
             L2Web.WebService.WebServices WebService = new L2Web.WebService.WebServices();
             var response = WebService.IC9L20201(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
@@ -750,6 +757,165 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 outXml.Serialize(writer, response);
                 Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
             }
+        }
+
+        /// <summary>
+        /// 1件の通知履歴リストを作成(機能IDがnull)
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest038()
+        {
+            string programId = null;
+            string infoName = "Welcome";
+            string TutiID = "2090";
+            string TransmissionDate = "2017/07/18 12:00:00.000";
+            List<string> list = new List<string>() { string.Format(REQUEST_IC9L20201, TutiID, TransmissionDate) };
+            
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(1, xmlList.Count);
+            Assert.AreEqual(string.Format(WELCOME_INFO_XML, programId, infoName, TutiID, TransmissionDate), xmlList[0].ToString());
+        }
+
+        /// <summary>
+        /// 1件の通知履歴リストを作成(機能IDが空文字)
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest039()
+        {
+            string programId = "";
+            string infoName = "Welcome";
+            string TutiID = "2090";
+            string TransmissionDate = "2017/07/18 12:00:00.000";
+            List<string> list = new List<string>() { string.Format(REQUEST_IC9L20201, TutiID, TransmissionDate) };
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(1, xmlList.Count);
+            Assert.AreEqual(string.Format(WELCOME_INFO_XML, programId, infoName, TutiID, TransmissionDate), xmlList[0].ToString());
+        }
+
+        /// <summary>
+        /// 1件の通知履歴リストを作成(タグ名がnull)
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest040()
+        {
+            string programId = "IC9L20201";
+            string infoName = null;
+            string TutiID = "2090";
+            string TransmissionDate = "2017/07/18 12:00:00.000";
+            List<string> list = new List<string>() { string.Format(REQUEST_IC9L20201, TutiID, TransmissionDate) };
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(1, xmlList.Count);
+            Assert.AreEqual(string.Format(WELCOME_INFO_XML, programId, infoName, TutiID, TransmissionDate), xmlList[0].ToString());
+        }
+
+        /// <summary>
+        /// 1件の通知履歴リストを作成(タグ名が空文字)
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest041()
+        {
+            string programId = "IC9L20201";
+            string infoName = "";
+            string TutiID = "2090";
+            string TransmissionDate = "2017/07/18 12:00:00.000";
+            List<string> list = new List<string>() { string.Format(REQUEST_IC9L20201, TutiID, TransmissionDate) };
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(1, xmlList.Count);
+            Assert.AreEqual(string.Format(WELCOME_INFO_XML, programId, infoName, TutiID, TransmissionDate), xmlList[0].ToString());
+        }
+
+        /// <summary>
+        /// 0件の通知履歴リストを作成(通知履歴リストがnull)
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest042()
+        {
+            string programId = "IC9L20201";
+            string infoName = "Welcome";
+            List<string> list = null;
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(0, xmlList.Count);
+        }
+
+        /// <summary>
+        /// 0件の通知履歴リストを作成(通知履歴リストが0件のリスト)
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest043()
+        {
+            string programId = "IC9L20201";
+            string infoName = "Welcome";
+            List<string> list = new List<string>();
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(0, xmlList.Count);
+        }
+
+        /// <summary>
+        /// 1件の通知履歴リストを作成
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest044()
+        {
+            string programId = "IC9L20201";
+            string infoName = "Welcome";
+            string TutiID = "2090";
+            string TransmissionDate = "2017/07/18 12:00:00.000";
+            List<string> list = new List<string>() { string.Format(REQUEST_IC9L20201, TutiID, TransmissionDate) };
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(1, xmlList.Count);
+            Assert.AreEqual(string.Format(WELCOME_INFO_XML, programId, infoName, TutiID, TransmissionDate), xmlList[0].ToString());
+        }
+
+        /// <summary>
+        /// 4件の通知履歴リストを作成
+        /// </summary>
+        [TestMethod]
+        public void CreateInfoListUnitTest045()
+        {
+            string programId = "IC9L20201";
+            string infoName = "Welcome";
+            List<string> TutiID = new List<string>() 
+            {
+                "2090",
+                "3040",
+                "3200",
+                "4310" 
+            };
+            List<string> TransmissionDate = new List<string>() 
+            {
+                "2017/07/18 12:00:00.000",
+                "2017/07/18 13:00:00.000",
+                "2017/07/18 14:00:00.000",
+                "2017/07/18 15:00:00.000"
+            };
+            List<string> list = new List<string>()
+            {
+                string.Format(REQUEST_IC9L20201, TutiID[0], TransmissionDate[0]),
+                string.Format(REQUEST_IC9L30606, TutiID[1], TransmissionDate[1]),
+                string.Format(REQUEST_IC9L30804, TutiID[2], TransmissionDate[2]),
+                string.Format(REQUEST_IC9L30807, TutiID[3], TransmissionDate[3])
+            };
+
+            L0ServiceContext context = new L0ServiceContext("IC9L20201");
+            List<XElement> xmlList = context.NotificationHistoryService.CreateInfoList(programId, infoName, list);
+            Assert.AreEqual(4, xmlList.Count);
+            Assert.AreEqual(string.Format(WELCOME_INFO_XML, programId, infoName, TutiID[0], TransmissionDate[0]), xmlList[0].ToString());
+            Assert.AreEqual(string.Format(FORWARDING_INFO_XML, programId, infoName, TutiID[1], TransmissionDate[1]), xmlList[1].ToString());
+            Assert.AreEqual(string.Format(SENDOFF_INFO_XML, programId, infoName, TutiID[2], TransmissionDate[2]), xmlList[2].ToString());
+            Assert.AreEqual(string.Format(WORK_INFO_XML, programId, infoName, TutiID[3], TransmissionDate[3]), xmlList[3].ToString());
         }
 
         /// <summary>

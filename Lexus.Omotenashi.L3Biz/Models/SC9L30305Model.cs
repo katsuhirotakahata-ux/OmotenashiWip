@@ -5,7 +5,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L3Biz.Models
+namespace Lexus.Omotenashi.L3Biz.Models.SC9L30305
 {
 
     /// <summary>
