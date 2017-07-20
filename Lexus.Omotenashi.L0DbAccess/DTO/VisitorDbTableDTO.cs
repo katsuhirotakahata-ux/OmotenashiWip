@@ -444,12 +444,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public const string KB_DELETE = "KB_DELETE";
         public const string DD_SGYOED = "DD_SGYOED";
         public const string TM_SGYOED = "TM_SGYOED";
-        public const string DT_SAKUSEI = "DT_SAKUSEI";
-        public const string DT_KOSIN = "DT_KOSIN";
-        public const string CD_SKSISYA = "CD_SKSISYA";
-        public const string CD_KSNSYA = "CD_KSNSYA";
-        public const string CD_SKSIKINO = "CD_SKSIKINO";
-        public const string CD_KSNKINO = "CD_KSNKINO";
         public const string DT_SETEXPR = "DT_SETEXPR";
         public const string DD_HKYOTEI = "DD_HKYOTEI";
         public const string TM_HKYOTEI = "TM_HKYOTEI";

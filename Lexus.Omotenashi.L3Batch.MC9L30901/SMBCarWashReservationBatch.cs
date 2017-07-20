@@ -1,17 +1,7 @@
-﻿//using Lexus.Omotenashi.L3Biz.Service;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
-using System.Text;
-using System.Data;
-using System.Data.Common;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L0Biz;
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
-
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
