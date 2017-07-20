@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private INoticeWorkWarningSerive _NoticeWorkWarning = null;
         public INoticeWorkWarningSerive NoticeWorkWarning
         {
-            get { return _NoticeWorkWarning ?? (_NoticeWorkWarning = new NoticeWorkWarningSerive(this)); }
+            get { return _NoticeWorkWarning ?? (_NoticeWorkWarning = BizProxy<IVehicleWorkStatusSerive>.Create(new NoticeWorkWarningSerive(this))); }
         }
     }
     #endregion

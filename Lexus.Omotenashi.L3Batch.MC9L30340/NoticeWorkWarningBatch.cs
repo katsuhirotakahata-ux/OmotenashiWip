@@ -113,10 +113,18 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeWorkComp(CommonParameter commonParam, MC9L30340Model data)
         {
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340");
+
             try
             {
+                // トランザクション
+                cont.Start();
+
                 // 呈茶通知フラグ更新
-                l3ServiceContext.NoticeWorkWarning.NoticeWorkComp(commonParam, data);
+                cont.NoticeWorkWarning.NoticeWorkComp(commonParam, data);
+
+                // コミット
+                cont.Success();
 
                 //0.1秒間（100ミリ秒）停止する
                 System.Threading.Thread.Sleep(100);
@@ -127,6 +135,9 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
                 Log.Error(string.Format(" *** NoticeWorkComp 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+
+                // ロールバック
+                cont.Abort();
             }
         }
 
@@ -155,10 +166,18 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeWorkTien(CommonParameter commonParam, MC9L30340Model data)
         {
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340");
+
             try
             {
+                // トランザクション
+                cont.Start();
+
                 // 作業遅延警告
-                l3ServiceContext.NoticeWorkWarning.NoticeWorkTien(commonParam, data);
+                cont.NoticeWorkWarning.NoticeWorkTien(commonParam, data);
+
+                // コミット
+                cont.Success();
 
                 //0.1秒間（100ミリ秒）停止する
                 System.Threading.Thread.Sleep(100);
@@ -170,6 +189,9 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
                 Log.Error(string.Format(" *** NoticeWorkTien 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+
+                // ロールバック
+                cont.Abort();
             }
         }
 
@@ -208,10 +230,18 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         static void NoticeTeitya(CommonParameter commonParam, MC9L30340Model data)
         {
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340");
+
             try
             {
+                // トランザクション
+                cont.Start();
+
                 // 呈茶通知フラグ更新
-                l3ServiceContext.NoticeWorkWarning.NoticeTeitya(commonParam, data);
+                cont.NoticeWorkWarning.NoticeTeitya(commonParam, data);
+
+                // コミット
+                cont.Success();
 
                 //0.1秒間（100ミリ秒）停止する
                 System.Threading.Thread.Sleep(100);
@@ -223,6 +253,9 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
                 Log.Error(string.Format(" *** NoticeTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+
+                // ロールバック
+                cont.Abort();
             }
         }
 
