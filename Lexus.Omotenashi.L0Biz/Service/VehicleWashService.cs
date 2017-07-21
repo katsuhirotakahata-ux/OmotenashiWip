@@ -2230,6 +2230,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 作業開始時間から作業完了時間を算出する
         /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="StartTime"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        public DateTime GetWorkEndTime(CommonParameter cp, DateTime StartTime, string targetDate)
+        { 
+            List<TimeTable> timeTable = CreateTimeSchedule(cp.cdKaisya, cp.cdTenpo, targetDate);
+            return GetWorkEndTime(timeTable, StartTime);
+        }
+
+        /// <summary>
+        /// 作業開始時間から作業完了時間を算出する
+        /// </summary>
         /// <param name="timeSchedule"></param>
         /// <param name="StartTime"></param>
         /// <returns></returns>

@@ -74,6 +74,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , PRESENT.DT_WIPEED        P_DT_WIPEED           ");
                 sb.AppendLine("   , PRESENT.DT_TAITEN        P_DT_TAITEN           ");
                 sb.AppendLine("   , PRESENT.DT_DISABLED      P_DT_DISABLED         ");
+                sb.AppendLine("   , PRESENT.KB_LINK          P_KB_LINK             ");
+                sb.AppendLine("   , PRESENT.KB_RESERV        P_KB_RESERV           ");
                 sb.AppendLine("   , OTHER.CD_SMBYOYAKU       O_CD_SMBYOYAKU        ");
                 sb.AppendLine("   , OTHER.CD_UMOKUTEKI       O_CD_UMOKUTEKI        ");
                 sb.AppendLine("   , OTHER.DT_YOYAKU          O_DT_YOYAKU           ");
@@ -99,6 +101,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , OTHER.DT_WIPEED          O_DT_WIPEED           ");
                 sb.AppendLine("   , OTHER.DT_TAITEN          O_DT_TAITEN           ");
                 sb.AppendLine("   , OTHER.DT_DISABLED        O_DT_DISABLED         ");
+                sb.AppendLine("   , OTHER.KB_LINK            O_KB_LINK             ");
+                sb.AppendLine("   , OTHER.KB_RESERV          O_KB_RESERV           ");
                 sb.AppendLine(" FROM                                               ");
                 sb.AppendLine(" (SELECT                                            ");
                 sb.AppendLine("     L101T.CD_SMBYOYAKU                             ");
@@ -126,6 +130,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , L313T.DT_WIPEED                                ");
                 sb.AppendLine("   , L240V.DT_TAITEN                                ");
                 sb.AppendLine("   , L315T.DT_DISABLED                              ");
+                sb.AppendLine("   , L315T.KB_LINK                                  ");
+                sb.AppendLine("   , L315T.KB_RESERV                                ");
                 sb.AppendLine("   FROM TVWL240V L240V                              ");
                 sb.AppendLine("    LEFT JOIN TVWL313T L313T                        ");
                 sb.AppendLine("           ON L240V.CD_KAISYA   = L313T.CD_KAISYA   ");
@@ -171,6 +177,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , L313T.DT_WIPEED                                ");
                 sb.AppendLine("   , L240V.DT_TAITEN                                ");
                 sb.AppendLine("   , L315T.DT_DISABLED                              ");
+                sb.AppendLine("   , L315T.KB_LINK                                  ");
+                sb.AppendLine("   , L315T.KB_RESERV                                ");
                 sb.AppendLine("   FROM TVWL240V L240V                              ");
                 sb.AppendLine("    LEFT JOIN TVWL313T L313T                        ");
                 sb.AppendLine("           ON L240V.CD_KAISYA   = L313T.CD_KAISYA   ");
@@ -250,6 +258,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                         if (row["P_DT_DISABLED"] != DBNull.Value)
                         {
                             dto.DtDisabled = (DateTime)row["P_DT_DISABLED"];
+                        }
+                        if (row["P_KB_LINK"] != DBNull.Value)
+                        {
+                            dto.kbLink = row["P_KB_LINK"].ToString();
+                        }
+                        if (row["P_KB_RESERV"] != DBNull.Value)
+                        {
+                            dto.kbReserv = row["P_KB_RESERV"].ToString();
                         }
                         //頭１桁が"9"のSMB予約がある場合、そちらの引き渡し予実の値を使う
                         if (row["O_CD_SMBYOYAKU"] != DBNull.Value && row["O_CD_SMBYOYAKU"].ToString().Substring(0, 1) == "9")
@@ -374,6 +390,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                         if (row["P_DT_DISABLED"] != DBNull.Value)
                         {
                             dto.DtDisabled = (DateTime)row["P_DT_DISABLED"];
+                        }
+
+                        if (row["P_KB_LINK"] != DBNull.Value)
+                        {
+                            dto.kbLink = row["P_KB_LINK"].ToString();
+                        }
+                        if (row["P_KB_RESERV"] != DBNull.Value)
+                        {
+                            dto.kbReserv = row["P_KB_RESERV"].ToString();
                         }
                     }
                 }

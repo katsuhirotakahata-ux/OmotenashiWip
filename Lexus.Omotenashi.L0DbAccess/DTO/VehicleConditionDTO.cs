@@ -151,6 +151,19 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_DISABLED")]
         public DateTime? DtDisabled { get; set; }
+
+        /// <summary>
+        /// 洗車予約区分
+        /// </summary>
+        [Column("KB_RESERV")]
+        public string kbReserv { get; set; }
+
+        /// <summary>
+        /// 洗車連携区分
+        /// </summary>
+        [Column("KB_LINK")]
+        public string kbLink { get; set; }
+
     }
 
 }
