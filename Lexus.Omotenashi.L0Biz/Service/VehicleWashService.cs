@@ -1372,8 +1372,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.userMei = dto.CstmrInfo.KnSiyomei;
                 work.userSei = dto.CstmrInfo.KnSiyosei;
                 work.user = dto.CstmrInfo.knSiyosya;                              // 使用者
-                work.workEndTime = dto.DtWorkComp;                                // 作業終了予定時間
-                work.workStartTime = dto.DtWorkStart;                             // 作業開始予定時間
+                work.workEndTime = dto.DtWorkCompDisp;                            // 作業終了予定時間
+                work.workStartTime = dto.DtWorkStartDisp;                         // 作業開始予定時間
                 work.workActStartTime = dto.CstmrInfo.workActStartTime;           // 作業開始時間
                 work.workActEndTime = dto.CstmrInfo.workActEndTime;               // 作業終了時間
                 work.fgService = dto.CstmrInfo.FgService;                         // サービス判断フラグ
@@ -1493,6 +1493,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         if (o.DT_WASH_START.HasValue)
                         {
                             o.DtWorkStart = o.DT_WASH_START.Value;
+                            o.DtWorkStartDisp = o.DT_WASH_START.Value;
                         }
                         else
                         {
@@ -1667,9 +1668,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
                             if (mode == WashListType.WashAllList &&
-                                (r.DT_WASH_START.HasValue || r.DT_WIPE_START.HasValue))
+                                r.DT_WASH_START.HasValue)
                             {
-                                r.DtWorkComp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
+                                r.DtWorkCompDisp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
                             }
 
                             elm.Data.Add(r);
@@ -1714,11 +1715,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     if (mode == WashListType.WashAllList)
                     {
-                            elm.DtWorkStart = s.Schedule.StartTime;
-                            elm.DtWorkComp = s.Schedule.EndTime;
-                            elm.DtWorkStartDisp = s.Schedule.StartTime;
-                            elm.DtWorkCompDisp = s.Schedule.EndTime;
-                        }
+                        elm.DtWorkStartDisp = s.Schedule.StartTime;
+                        elm.DtWorkCompDisp = s.Schedule.EndTime;
+                    }
 
                     s.Schedule.Data.Add(elm);
                     washList.Data.Add(elm);
@@ -1733,7 +1732,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 最終枠に詰め込む
                 var elm = queue.Dequeue();
                 var s = lastHour.Schedule.Last();
-                //elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
                 s.Data.Add(elm);
                 washList.Data.Add(elm);
             }
