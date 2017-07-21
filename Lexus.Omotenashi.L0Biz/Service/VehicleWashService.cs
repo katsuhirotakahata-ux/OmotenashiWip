@@ -1488,7 +1488,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 free.AddRange(targetList
                     .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE &&
                                 o.CstmrInfo.FgExpress == "0" &&
-                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
+                                !o.DT_WASH_START.HasValue &&
+                                !o.DT_WIPE_START.HasValue)
                     .OrderBy(o => o.NoWash)
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
 
