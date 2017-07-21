@@ -1556,6 +1556,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
     
             // 実施予定
             IEnumerable<WashInfoDTO> reserv = reservAll.Where(r => targetDate < r.DtWorkStart);
+            if (mode == WashListType.WashAllList)
+            {
+                // 作業中の洗車は開始実績時間に対応する枠に固定
+                reserv = work.Where(r => r.CstmrInfo.CdWipeStat != L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                    .Concat(reserv);
+            }
 
             // 遅れ分
             IEnumerable<WashInfoDTO> incomp = reservAll.Where(r => r.DtWorkStart < targetDate);
@@ -1584,12 +1590,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            // 作業中+特急車対応分+遅れ分+無料枠を詰め込む  20170420修正
+            // 作業中+特急車対応分+遅れ分+無料枠を詰め込む
             Queue<WashInfoDTO> queue = null;
             if (mode == WashListType.WashAllList)
             {
                 // 未完了は時間枠に詰める
-                queue = new Queue<WashInfoDTO>(work.Where(r => r.CstmrInfo.CdWipeStat != L3Constant.DB.CD_WIPESTAT.COMPLETE).Concat(express.Concat(incomp.Concat(free))));
+                queue = new Queue<WashInfoDTO>(express.Concat(incomp.Concat(free)));
                 // 完了は結果リストにのみ追加
                 washList.Data.AddRange(work.Where(r => r.CstmrInfo.CdWipeStat == L3Constant.DB.CD_WIPESTAT.COMPLETE));
             }
