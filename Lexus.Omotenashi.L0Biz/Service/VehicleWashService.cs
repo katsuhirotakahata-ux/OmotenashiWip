@@ -241,6 +241,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;                   
         }
 
+        /// <summary>
+        /// 現在枠の洗車計画を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public NowWashPlanInfo GetNowWashPlanInfo(string cdKaisya, string cdTenpo, decimal rttId)
+        { 
+            NowWashPlanInfo nPlan = new NowWashPlanInfo(){
+                dtWashStart = DateTime.Now,
+                dtWipeEnd = DateTime.Now.AddHours(1)
+            };
+
+            return nPlan;
+        }
+
         #endregion
 
 

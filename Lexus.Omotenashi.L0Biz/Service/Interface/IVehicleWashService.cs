@@ -231,5 +231,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="disable"></param>
         /// <returns></returns>
         int SetReservWashDisable(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable);
+
+        /// <summary>
+        /// 現在枠の洗車計画を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        NowWashPlanInfo GetNowWashPlanInfo(string cdKaisya, string cdTenpo, decimal rttId);
     }
 }

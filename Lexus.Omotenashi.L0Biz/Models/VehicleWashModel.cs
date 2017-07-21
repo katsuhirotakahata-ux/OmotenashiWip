@@ -846,6 +846,28 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     }
 
     /// <summary>
+    /// 洗車計画時間情報
+    /// </summary>
+    public class NowWashPlanInfo
+    {
+        /// <summary>
+        /// 取得結果
+        /// </summary>
+        public int Result { get; set; }
+
+        /// <summary>
+        /// 洗車開始予定時間
+        /// </summary>
+        public DateTime dtWashStart { get; set; }
+
+        /// <summary>
+        /// 拭上開始予定時間
+        /// </summary>
+        public DateTime dtWipeEnd { get; set; }
+
+    }
+
+    /// <summary>
     /// 洗車計画情報
     /// </summary>
     public class WashPlanInfo
@@ -912,7 +934,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     }
 
     #region "アンドン"
-
     /// <summary>
     /// 洗車件数
     /// </summary>
