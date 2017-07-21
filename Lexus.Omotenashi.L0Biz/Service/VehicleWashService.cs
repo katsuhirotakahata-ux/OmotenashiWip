@@ -250,10 +250,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public NowWashPlanInfo GetNowWashPlanInfo(CommonParameter cp, decimal rttId)
         { 
-            NowWashPlanInfo nPlan = new NowWashPlanInfo(){
-                dtWashStart = DateTime.Now,
-                dtWipeEnd = DateTime.Now.AddHours(1)
-            };
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cp.cdKaisya, cp.cdTenpo, targetDate);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cp.cdKaisya, cp.cdTenpo, DateTime.Now, WashListType.WashAllList, list);
+
+            var plan = data.Data.FirstOrDefault(r => r.CdRtt == rttId);
+
+            NowWashPlanInfo nPlan = new NowWashPlanInfo();
+            if (plan != null)
+            {
+                nPlan.DtWashStart = plan.DtWorkStart;
+                nPlan.DtWipeEnd = plan.DtWorkComp;
+            }
 
             return nPlan;
         }
@@ -1306,15 +1316,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate);
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate);
 
             // 洗車計画を作成する
-            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAllList, list);
-
-            // 開始時間算出
-            //foreach (int i in Enumerable.Range(0, list.Count))
-            //    list[i] = SetWorkStartTime(data.TimeTable, list[i]);
-            list = data.Data;
+            List<WashInfoDTO> data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAllList, list).Data;
 
             // ソート条件毎に並び替え
             var sortlist1 = list.Where(slist => slist.odrStatus == "1").OrderBy(slist => slist.DT_WASH_START);
@@ -1474,12 +1479,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<WashInfoDTO> free = new List<WashInfoDTO>();
             List<WashInfoDTO> reservAll = new List<WashInfoDTO>();
 
+            // 全体の洗車予約リストから種別毎に振り分ける
             if (mode == WashListType.WashAllList)
             {
                 // 作業中車両取得
                 work.AddRange(targetList
                     .Where(o => o.DT_WASH_START.HasValue || o.DT_WIPE_START.HasValue)
                     .OrderBy(o => o.DT_WASH_START)
+                    .AsParallel().AsOrdered()
                     .Select(o =>
                     {
                         if (o.DT_WIPE_START.HasValue)
@@ -1502,6 +1509,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
                     .OrderBy(o => o.setExpressTime)
+                    .AsParallel().AsOrdered()
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
 
                 // 無料枠取得
@@ -1511,6 +1519,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 !o.DT_WASH_START.HasValue &&
                                 !o.DT_WIPE_START.HasValue)
                     .OrderBy(o => o.NoWash)
+                    .AsParallel().AsOrdered()
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
 
                 // 予約枠取得
@@ -1519,6 +1528,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 o.CstmrInfo.FgExpress == "0" &&
                                 o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
                     .OrderBy(o => o.DtWorkComp)
+                    .AsParallel().AsOrdered()
                     // 開始時間を算出
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
             }
@@ -1576,45 +1586,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (mode == WashListType.WashAllList)
             {
                 // 作業中の洗車は開始実績時間に対応する枠に固定
-                reserv = work.Where(r => r.CstmrInfo.CdWipeStat != L3Constant.DB.CD_WIPESTAT.COMPLETE)
-                    .Concat(reserv);
+                reserv = work.Concat(reserv);
             }
 
-            // 遅れ分
+            // 予約（固定）枠をタイムテーブルに適用
+            washList = ApplyReservWashFrame(mode, targetDate, washList, reserv);
+
+            // 予約遅れ分
             IEnumerable<WashInfoDTO> incomp = reservAll.Where(r => r.DtWorkStart < targetDate);
 
-            // 予約枠から詰め込む
-            foreach (var r in reserv.AsParallel())
-            {
-                // 対象時の枠を走査
-                if (washList.TimeTable.Exists(t => t.Param.TmWashHour == r.DtWorkStart.Hour))
-                {
-                    foreach (var s in washList.TimeTable.Single(t => t.Param.TmWashHour == r.DtWorkStart.Hour).Schedule)
-                    {
-                        // 作業開始時間が枠に入っているかチェックする
-                        if (s.IsInTime(r.DtWorkStart))
-                        {
-                            // 時間枠に登録
-                            if (s.Data.Count > 0)
-                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                            else
-                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
-                            r.Delete = true;
-                            s.Data.Add(r);
-                            washList.Data.Add(r);
-                        }
-                    }
-                }
-            }
-
-            // 作業中+特急車対応分+遅れ分+無料枠を詰め込む
+            // 自由枠に詰め込む対象を抽出する
             Queue<WashInfoDTO> queue = null;
             if (mode == WashListType.WashAllList)
             {
                 // 未完了は時間枠に詰める
                 queue = new Queue<WashInfoDTO>(express.Concat(incomp.Concat(free)));
-                // 完了は結果リストにのみ追加
-                washList.Data.AddRange(work.Where(r => r.CstmrInfo.CdWipeStat == L3Constant.DB.CD_WIPESTAT.COMPLETE));
             }
             else if (mode == WashListType.WashManageList)
             {
@@ -1624,61 +1610,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(free)));
             }
-            else 
+            else
             {
                 queue = new Queue<WashInfoDTO>(incomp.Concat(free));
             }
 
-            var schedules = washList.TimeTable
-                // 現在時間以降
-                .Where(t => t.Param.TmWashHour >= targetDate.Hour)
-                // 枠を抽出
-                .Select(t =>
-                {
-                    return t.Schedule
-                        // 空きのみ
-                        .Where(s => s.Data.Count == 0 && s.StartTime > targetDate)
-                        .Select(s => new { Schedule = s, ReqTime = t.Param.SpecTime });
-                })
-                .SelectMany(t => t);
-            foreach (var s in schedules)
-            {
-                if (queue.Any())
-                {
-                    var elm = queue.Dequeue();
-                    elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                    // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
-                    if (mode == WashListType.WashAllList)
-                    {
-                        if (elm.DT_WASH_START.HasValue || elm.DT_WIPE_START.HasValue)
-                        {
-                            elm.DtWorkComp = elm.DtWorkStart.AddMinutes(s.ReqTime);
-                        }
-                        else 
-                        {
-                            elm.DtWorkStart = s.Schedule.StartTime;
-                            elm.DtWorkComp = s.Schedule.EndTime;
-                            elm.DtWorkStartDisp = s.Schedule.StartTime;
-                            elm.DtWorkCompDisp = s.Schedule.EndTime;
-                        }
-                    }
-                    s.Schedule.Data.Add(elm);
-                    washList.Data.Add(elm);
-                }
-                else
-                    break;
-            }
-            // 詰め込みきれなかった場合(登録時に除かれるはずなので本来ありえない)
-            var lastHour = washList.TimeTable.Last();
-            while (queue.Any())
-            {
-                // 最終枠に詰め込む
-                var elm = queue.Dequeue();
-                var s = lastHour.Schedule.Last();
-                //elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
-                s.Data.Add(elm);
-                washList.Data.Add(elm);
-            }
+            // 無料（自由）枠をタイムテーブルに適用
+            washList = ApplyFreeWashFrame(mode, targetDate, washList, queue);
 
             StringBuilder end = crtEndLog(washList);
             OutputWashPlanEvidencdLog(DbContext.ProgramId,
@@ -1702,6 +1640,107 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return washList;
         }
 
+        /// <summary>
+        /// 固定枠を適用
+        /// </summary>
+        /// <param name="washList">予約適用先リスト</param>
+        /// <returns>予約適用済みリスト</returns>
+        private WashWaitList ApplyReservWashFrame(WashListType mode, DateTime targetDate, WashWaitList washList, IEnumerable<WashInfoDTO> reserv)
+        {
+            // 予約枠から詰め込む
+            foreach (var r in reserv.AsParallel())
+            {
+                // 対象時の枠を走査
+                if (washList.TimeTable.Exists(t => t.Param.TmWashHour == r.DtWorkStart.Hour))
+                {
+                    var s = washList.TimeTable.Single(t => t.Param.TmWashHour == r.DtWorkStart.Hour);
+                    foreach (var elm in s.Schedule)
+                    {
+                        // 作業開始時間が枠に入っているかチェックする
+                        if (elm.IsInTime(r.DtWorkStart))
+                        {
+                            // 時間枠に登録
+                            if (elm.Data.Count > 0)
+                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+                            else
+                                r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
+                            r.Delete = true;
+
+                            // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
+                            if (mode == WashListType.WashAllList &&
+                                (r.DT_WASH_START.HasValue || r.DT_WIPE_START.HasValue))
+                            {
+                                r.DtWorkComp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
+                            }
+
+                            elm.Data.Add(r);
+                            washList.Data.Add(r);
+                        }
+                    }
+                }
+            }
+
+            return washList;
+            }
+
+        /// <summary>
+        /// 自由枠を適用
+        /// </summary>
+        /// <param name="washList">予約適用先リスト</param>
+        /// <param name="queue">時間枠に適用する洗車予約</param>
+        /// <returns>予約適用済みリスト</returns>
+        private WashWaitList ApplyFreeWashFrame(WashListType mode, DateTime targetDate, WashWaitList washList, Queue<WashInfoDTO> queue)
+        {
+            // タイムテーブルから対象時間以降の空き時間枠を抽出する
+            var schedules = washList.TimeTable
+                // 現在時間以降
+                .Where(t => t.Param.TmWashHour >= targetDate.Hour)
+                // 枠を抽出
+                .Select(t =>
+                {
+                    return t.Schedule
+                        // 空きのみ
+                        .Where(s => s.Data.Count == 0 && s.StartTime > targetDate)
+                        .Select(s => new { Schedule = s, ReqTime = t.Param.SpecTime });
+                })
+                .SelectMany(t => t);
+
+            // 空いている時間枠に予約を適用していく
+            foreach (var s in schedules)
+            {
+                if (queue.Any())
+                {
+                    var elm = queue.Dequeue();
+                    elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+
+                    if (mode == WashListType.WashAllList)
+                    {
+                            elm.DtWorkStart = s.Schedule.StartTime;
+                            elm.DtWorkComp = s.Schedule.EndTime;
+                            elm.DtWorkStartDisp = s.Schedule.StartTime;
+                            elm.DtWorkCompDisp = s.Schedule.EndTime;
+                        }
+
+                    s.Schedule.Data.Add(elm);
+                    washList.Data.Add(elm);
+                }
+                else
+                    break;
+            }
+            // 詰め込みきれなかった場合(登録時に除かれるはずなので本来ありえない)
+            var lastHour = washList.TimeTable.Last();
+            while (queue.Any())
+            {
+                // 最終枠に詰め込む
+                var elm = queue.Dequeue();
+                var s = lastHour.Schedule.Last();
+                //elm.DtWorkStart = s.EndTime.AddMinutes(-lastHour.Param.SpecTime);
+                s.Data.Add(elm);
+                washList.Data.Add(elm);
+            }
+
+            return washList;
+        }
 
         /// <summary>
         /// 洗車空き時間＋空の洗車枠を取得

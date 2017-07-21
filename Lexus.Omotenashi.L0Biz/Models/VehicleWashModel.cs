@@ -858,12 +858,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 洗車開始予定時間
         /// </summary>
-        public DateTime dtWashStart { get; set; }
+        public DateTime DtWashStart { get; set; }
 
         /// <summary>
         /// 拭上開始予定時間
         /// </summary>
-        public DateTime dtWipeEnd { get; set; }
+        public DateTime DtWipeEnd { get; set; }
 
     }
 
