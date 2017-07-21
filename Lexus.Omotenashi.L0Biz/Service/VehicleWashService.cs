@@ -1585,7 +1585,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Queue<WashInfoDTO> queue = null;
             if (mode == WashListType.WashAllList)
             {
-                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free))));
+                // 未完了は時間枠に詰める
+                queue = new Queue<WashInfoDTO>(work.Where(r => r.CstmrInfo.CdWipeStat != L3Constant.DB.CD_WIPESTAT.COMPLETE).Concat(express.Concat(incomp.Concat(free))));
+                // 完了は結果リストにのみ追加
+                washList.Data.AddRange(work.Where(r => r.CstmrInfo.CdWipeStat == L3Constant.DB.CD_WIPESTAT.COMPLETE));
             }
             else if (mode == WashListType.WashManageList)
             {
@@ -1619,10 +1622,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     var elm = queue.Dequeue();
                     elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                     // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
-                    if (mode == WashListType.WashAllList && 
-                        (elm.DT_WASH_START.HasValue || elm.DT_WIPE_START.HasValue))
+                    if (mode == WashListType.WashAllList)
                     {
-                        elm.DtWorkComp = elm.DtWorkStart.AddMinutes(s.ReqTime);
+                        if (elm.DT_WASH_START.HasValue || elm.DT_WIPE_START.HasValue)
+                        {
+                            elm.DtWorkComp = elm.DtWorkStart.AddMinutes(s.ReqTime);
+                        }
+                        else 
+                        {
+                            elm.DtWorkStart = s.Schedule.StartTime;
+                            elm.DtWorkComp = s.Schedule.EndTime;
+                            elm.DtWorkStartDisp = s.Schedule.StartTime;
+                            elm.DtWorkCompDisp = s.Schedule.EndTime;
+                        }
                     }
                     s.Schedule.Data.Add(elm);
                     washList.Data.Add(elm);
