@@ -1475,26 +1475,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var washList = new WashWaitList();
             washList.TimeTable = timeTable;
 
-            List<WashInfoDTO> work = new List<WashInfoDTO>();
-            List<WashInfoDTO> express = new List<WashInfoDTO>();
-            List<WashInfoDTO> free = new List<WashInfoDTO>();
-            List<WashInfoDTO> reservAll = new List<WashInfoDTO>();
+            var work = new List<WashInfoDTO>();
+            var express = new List<WashInfoDTO>();
+            var free = new List<WashInfoDTO>();
+            var reservAll = new List<WashInfoDTO>();
 
             // 全体の洗車予約リストから種別毎に振り分ける
             if (mode == WashListType.WashAllList)
             {
-                // 作業中車両取得
+                // 作業開始済み車両取得
                 work.AddRange(targetList
-                    .Where(o => o.DT_WASH_START.HasValue || o.DT_WIPE_START.HasValue)
+                    .Where(o => o.DT_WASH_START.HasValue)
                     .OrderBy(o => o.DT_WASH_START)
                     .AsParallel().AsOrdered()
                     .Select(o =>
                     {
-                        if (o.DT_WIPE_START.HasValue)
-                        {
-                            o.DtWorkStart = o.DT_WIPE_START.Value;
-                        }
-                        else if (o.DT_WASH_START.HasValue)
+                        if (o.DT_WASH_START.HasValue)
                         {
                             o.DtWorkStart = o.DT_WASH_START.Value;
                         }
@@ -1583,7 +1579,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
     
             // 実施予定
-            var reservSplit = reservAll.Split<WashInfoDTO>(r => targetDate < r.DtWorkStart);
+            Tuple<IList<WashInfoDTO>, IList<WashInfoDTO>> reservSplit =
+                reservAll.Split<WashInfoDTO>(r => targetDate < r.DtWorkStart);
             IEnumerable<WashInfoDTO> reserv = reservSplit.Item1;
             if (mode == WashListType.WashAllList)
             {
