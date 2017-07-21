@@ -2314,7 +2314,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L315V.DT_WASHED,    -- 洗車終了実績日時         ");
             sb.AppendLine("   L315V.DT_WIPEST,    -- 拭き上げ開始実績日時     ");
             sb.AppendLine("   CASE WHEN L315V.DT_SETEXPR IS NULL              ");
-            sb.AppendLine("     THEN '' ELSE '1' END FG_EXPRESS,               -- 特急フラグ");
+            sb.AppendLine("     THEN '0' ELSE '1' END FG_EXPRESS,               -- 特急フラグ");
             sb.AppendLine("   L315V.DT_SETEXPR,    -- 特急設定時間");
             sb.AppendLine("   CASE WHEN L315V.DT_DISABLED IS NOT NULL THEN 6         -- 削除指定");
             sb.AppendLine("        WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN   THEN 1 -- 洗車中");
@@ -2399,7 +2399,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.DT_WASHED,      -- 洗車終了実績日時");
             sb.AppendLine("  L315V.DT_WIPEST,      -- 拭き上げ開始実績日時");
             sb.AppendLine("  CASE WHEN L315V.DT_SETEXPR IS NULL");
-            sb.AppendLine("    THEN '' ELSE '1' END FG_EXPRESS, -- 特急フラグ");
+            sb.AppendLine("    THEN '0' ELSE '1' END FG_EXPRESS, -- 特急フラグ");
             sb.AppendLine("  L315V.DT_SETEXPR,     -- 特急設定時間");
             sb.AppendLine("  CASE WHEN L315V.DT_DISABLED IS NOT NULL             THEN 6 -- 削除指定");
             sb.AppendLine("       WHEN L315V.CD_WASHSTAT = :CD_WASHSTAT_IN       THEN 1 -- 洗車中");
@@ -2491,30 +2491,32 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     var wCstmr = new WashCustomerInfo();
                     wCstmr.CdRtt = (decimal?)getNullable("CD_RTT");
+                    wCstmr.CdWashStat = row["CD_STATUS"].ToString().Substring(0, 2);
+                    wCstmr.CdWipeStat = row["CD_STATUS"].ToString().Substring(2, 2);
                     switch (row["CD_STATUS"].ToString())
                     {
                         case L3Constant.DB.CD_WASHSTAT.WAIT + L3Constant.DB.CD_WIPESTAT.WAIT:
-                            wCstmr.CdWashStat = "着工待ち";
+                            wCstmr.MjStatus = "着工待ち";
                             wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH;
                             break;
                         case L3Constant.DB.CD_WASHSTAT.WORKING + L3Constant.DB.CD_WIPESTAT.WAIT:
-                            wCstmr.CdWashStat = "洗車中";
+                            wCstmr.MjStatus = "洗車中";
                             wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WASH_IN;
                             break;
                         case L3Constant.DB.CD_WASHSTAT.COMPLETE + L3Constant.DB.CD_WIPESTAT.WAIT:
-                            wCstmr.CdWashStat = "洗車完了";
+                            wCstmr.MjStatus = "洗車完了";
                             wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WASH_COMP;
                             break;
                         case L3Constant.DB.CD_WASHSTAT.COMPLETE + L3Constant.DB.CD_WIPESTAT.WORKING:
-                            wCstmr.CdWashStat = "拭き上げ中";
+                            wCstmr.MjStatus = "拭き上げ中";
                             wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WIPE_IN;
                             break;
                         case L3Constant.DB.CD_WASHSTAT.COMPLETE + L3Constant.DB.CD_WIPESTAT.COMPLETE:
-                            wCstmr.CdWashStat = "完了";
+                            wCstmr.MjStatus = "完了";
                             wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WIPE_COMP;
                             break;
                         default:
-                            wCstmr.CdWashStat = "";
+                            wCstmr.MjStatus = "";
                             wCstmr.CdStatus = "";
                             break;
                     }

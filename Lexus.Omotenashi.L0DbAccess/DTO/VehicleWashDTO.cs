@@ -450,10 +450,21 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal? CdRtt { get; set; }
 
         /// <summary>
-        /// 作業ステータスコード
+        /// 洗車ステータスコード
         /// </summary>
         [Column("CD_WASHSTAT")]
         public string CdWashStat { get; set; }
+
+        /// <summary>
+        /// 拭上ステータスコード
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string CdWipeStat { get; set; }
+
+        /// <summary>
+        /// 作業ステータス文字列
+        /// </summary>
+        public string MjStatus { get; set; }
 
         /// <summary>
         /// ステータスコード
@@ -502,18 +513,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_WASHST")]
         public DateTime? workActStartTime { get; set; }
 
-
         /// <summary>
         /// 作業完了予定時間
         /// </summary>
         [Column("DT_WORKCOMP")]
         public string DtWorkcomp { get; set; }
-
-        /// <summary>
-        /// 作業完了時間
-        /// </summary>
-        //[Column("DT_WORKCOMP")]
-        //public string dtWorkStat { get; set; }
 
         /// <summary>
         /// 作業完了時間
@@ -556,18 +560,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("NO_NOSEIRI")]
         public string NoNoseiri { get; set; }
-
-        ///// <summary>
-        ///// 洗車No
-        ///// </summary>
-        //[Column("NO_WASH")]
-        //public string noWash { get; set; }
-
-        ///// <summary>
-        ///// 洗車計画日
-        ///// </summary>
-        //[Column("DD_WASHPLAN")]
-        //public string washPlanDate { get; set; }
 
         /// <summary>
         /// 留意事項
@@ -616,11 +608,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_NYUSYUKKO")]
         public string CdNyusyukko { get; set; }
-
-        ///// <summary>
-        ///// 作業ステータス名称
-        ///// </summary>
-        //public string mjMokuteki { get; set; }
 
         /// <summary>
         /// 引き渡し予定日
