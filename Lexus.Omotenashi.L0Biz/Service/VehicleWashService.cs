@@ -1165,26 +1165,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
-                {
-                    // 予約が割り当てられた枠の情報を取得
-                    var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
-                    // 取得した枠の開始・終了時間を渡す
-                    dto.DtWorkStartDisp = frame.StartTime;
-                    dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
-                }
-                else
-                {
-                    dto.DtWorkStartDisp = r.DtWorkStart;
-                    dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
-                }
+                    if (r.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                    {
+                        // 予約が割り当てられた枠の情報を取得
+                        var frame = data.TimeTable.SelectMany(t => t.Schedule).Single(d => d.Data.Any(i => i.NoWash == r.NoWash));
+                        // 取得した枠の開始・終了時間を渡す
+                        dto.DtWorkStartDisp = frame.StartTime;
+                        dto.DtWorkCompDisp = frame.EndTime.AddMilliseconds(-frame.EndTime.Millisecond);
+                    }
+                    else
+                    {
+                        dto.DtWorkStartDisp = r.DtWorkStart;
+                        dto.DtWorkCompDisp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                    }
                 }
                 return dto;
             }).ToList();
+
             // 作業中
             var working = temp.Where(r => r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING).OrderBy(r => r.DT_WASH_START).ToList();
+
             // 待ち
-            var wait = temp.Where(r => r.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING);
+            var wait = temp.Where(r => r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WAIT);
+
             // 表示順に結果リストに追加
             var result = new List<WashInfoDTO>(list.Count);
             result.AddRange(working);
