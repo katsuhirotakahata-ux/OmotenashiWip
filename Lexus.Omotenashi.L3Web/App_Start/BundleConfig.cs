@@ -83,10 +83,6 @@ namespace Lexus.Omotenashi.L3Web
 
             bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
 
-            var riotBundle = new Bundle("~/bundles/riot-tags", RiotTagTransform.Instance).Include(
-                "~/Scripts/Tag/*.js");
-            bundles.Add(riotBundle);
-
             // 共通JS
             bundles.Add(new ScriptBundle("~/bundles/L3Common").Include(
                 "~/Scripts/Common.js",
@@ -109,15 +105,6 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(
                 "~/Scripts/icrop.push.lexus.js",
                 "~/Scripts/L3PushNotification.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/SC9L30302").Include(
-                "~/Scripts/SC9L30302.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/SC9L30303").Include(
-                "~/Scripts/SC9L30303.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/SC9L30305").Include(
-                "~/Scripts/SC9L30305.js"));
 
             // 統合管理画面
             bundles.Add(new StyleBundle("~/Content/SC9L30332").Include(
