@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -1582,7 +1583,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
     
             // 実施予定
-            IEnumerable<WashInfoDTO> reserv = reservAll.Where(r => targetDate < r.DtWorkStart);
+            var reservSplit = reservAll.Split<WashInfoDTO>(r => targetDate < r.DtWorkStart);
+            IEnumerable<WashInfoDTO> reserv = reservSplit.Item1;
             if (mode == WashListType.WashAllList)
             {
                 // 作業中の洗車は開始実績時間に対応する枠に固定
@@ -1593,13 +1595,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             washList = ApplyReservWashFrame(mode, targetDate, washList, reserv);
 
             // 予約遅れ分
-            IEnumerable<WashInfoDTO> incomp = reservAll.Where(r => r.DtWorkStart < targetDate);
+            IEnumerable<WashInfoDTO> incomp = reservSplit.Item2;
 
             // 自由枠に詰め込む対象を抽出する
             Queue<WashInfoDTO> queue = null;
             if (mode == WashListType.WashAllList)
             {
-                // 未完了は時間枠に詰める
+                // 未完了は時間枠に詰める&作業中は時間固定のため除外
                 queue = new Queue<WashInfoDTO>(express.Concat(incomp.Concat(free)));
             }
             else if (mode == WashListType.WashManageList)
