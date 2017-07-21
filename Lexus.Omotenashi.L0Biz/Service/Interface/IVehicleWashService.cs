@@ -239,6 +239,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        NowWashPlanInfo GetNowWashPlanInfo(string cdKaisya, string cdTenpo, decimal rttId);
+        NowWashPlanInfo GetNowWashPlanInfo(CommonParameter cp, decimal rttId);
     }
 }

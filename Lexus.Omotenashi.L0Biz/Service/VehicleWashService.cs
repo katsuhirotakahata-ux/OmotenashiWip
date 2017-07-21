@@ -248,7 +248,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public NowWashPlanInfo GetNowWashPlanInfo(string cdKaisya, string cdTenpo, decimal rttId)
+        public NowWashPlanInfo GetNowWashPlanInfo(CommonParameter cp, decimal rttId)
         { 
             NowWashPlanInfo nPlan = new NowWashPlanInfo(){
                 dtWashStart = DateTime.Now,
