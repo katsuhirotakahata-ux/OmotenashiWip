@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 表示順序
         /// </summary>
-        [Column("NO_DISPODR")]
+        [Column("NU_DSPORDRA")]
         public decimal NoDispodr { get; set; }
 
         /// <summary>
