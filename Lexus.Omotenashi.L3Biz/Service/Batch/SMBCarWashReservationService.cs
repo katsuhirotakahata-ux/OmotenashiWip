@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.Common.Constant;
 using FL_VEWASH = Lexus.Omotenashi.Common.Constant.L0Constant.TVWL026MConst.FL_VEWASH;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -64,7 +65,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region メソッド
-        private DateTime GetWashCompDate(string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
+        private DateTime GetWashCompDate(string cdKaisya, string cdTenpo, string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
         {
             DateTime washCompDt = new DateTime();
 
@@ -77,7 +78,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {   // 預り作業の場合
                 //設定値マスタから「外出時のN分前着工時間」を取得する
                 var context = new L0ServiceContext(FUNC_ID, ServiceContext);
-                SettingMasterModel setting = context.SettingMaster.GetSettingMaster(m_CdKaisya, m_CdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
+                SettingMasterModel setting = context.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
 
                 //取得設定値チェック
                 int beforeTime;
@@ -233,14 +234,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         /// <param name="info">作業実績ステータス情報</param>
         /// <returns></returns>
-        public void MakeCarWashReserv(MC9L30901Model info)
+        public void MakeCarWashReserv(CommonKey ck, MC9L30901Model info)
         {
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             DateTime dtWashComp = new DateTime();
 
             // 洗車完了予定日時取得
-            dtWashComp = this.GetWashCompDate(info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
+            dtWashComp = this.GetWashCompDate(ck.KaisyaCd, ck.TenpoCd, info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
 
             Log.Info(string.Format(@"** SetReservWashSMB ** CdKaisya={0} CdTenpo={1} CdYoyaku={2} CdVcl={3} CdRtt={4}
                                         dtWashComp={5} DdSgyoEd={6} TmSgyoEd={7} DdHyotei={8} TmHkyoi={9} CdJisekiSt={10}",

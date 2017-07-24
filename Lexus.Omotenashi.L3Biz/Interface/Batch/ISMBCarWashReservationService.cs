@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Interface.Api
 {
@@ -52,7 +53,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         /// </summary>
         /// <param name="info">作業実績ステータス情報</param>
         /// <returns></returns>
-        void MakeCarWashReserv(MC9L30901Model info);
+        void MakeCarWashReserv(CommonKey ck, MC9L30901Model info);
 
         /// <summary>
         /// 洗車予約作成処理

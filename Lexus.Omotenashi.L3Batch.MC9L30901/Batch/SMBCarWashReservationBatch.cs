@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L3Batch
                 {   // 実績ステータス更新対象が存在している場合
 
                     // 実績ステータス更新処理
-                    MakeCarWashReserv(makeList);
+                    MakeCarWashReserv(commonKey, makeList);
                 }
 
                 // 更新された通知IDを取得する
@@ -281,13 +281,13 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
-        static void MakeCarWashReserv(List<MC9L30901Model> makeCarWashReservList)
+        static void MakeCarWashReserv(CommonKey ck, List<MC9L30901Model> makeCarWashReservList)
         {
             // 更新件数分洗車予約作成処理を行う
             foreach (MC9L30901Model info in makeCarWashReservList)
             {
                 // 洗車予約のキャンセルを行う
-                MakeCarWashReserv(info);
+                MakeCarWashReserv(ck, info);
             }
         }
 
@@ -296,7 +296,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// </summary>
         /// <param name="">共通キークラス</param>
         /// <returns></returns>
-        static void MakeCarWashReserv(MC9L30901Model makeCarWashReservInfo)
+        static void MakeCarWashReserv(CommonKey ck, MC9L30901Model makeCarWashReservInfo)
         {
             //サービスコンテキスト生成
             L3ServiceContext cont = new L3ServiceContext("MC9L30901");
@@ -307,7 +307,7 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.Start();
 
                 // 洗車予約作成処理
-                cont.SMBCarWashReservation.MakeCarWashReserv(makeCarWashReservInfo);
+                cont.SMBCarWashReservation.MakeCarWashReserv(ck, makeCarWashReservInfo);
 
                 // コミット
                 cont.Success();

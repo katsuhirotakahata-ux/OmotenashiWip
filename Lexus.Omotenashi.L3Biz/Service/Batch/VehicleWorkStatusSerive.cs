@@ -338,10 +338,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     // 変換
                     workStatusModelList = new List<WorkStatusModel>();
                     DbUtil.SetDTOListValueFromDTOList<WorkStatusModel, WorkStatusDTO>(workStatusModelList, workStatusDTOlList);
-                }
 
-                // 更新件数を出力する
-                Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", workStatusModelList.Count()));
+                    // 更新件数を出力する
+                    Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", workStatusModelList.Count()));
+                }
+                else 
+                {
+                    // 更新件数を出力する
+                    Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT=[0]"));
+                }
             }
             else
             {
