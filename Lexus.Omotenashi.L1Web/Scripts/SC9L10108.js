@@ -32,6 +32,9 @@ SC9L10108.CONST = {
   }
 };
 
+/**
+ * ACTION定義
+ */
 SC9L10108.ACTIONS= {
   GET_GRAPH_DATA: "GetGraphData",
   OUTPUT_CSV: "OutputCsv",
@@ -204,7 +207,10 @@ SC9L10108.changeTargetTime = function () {
  */
 SC9L10108.csv = function () {
 
+  // 更新条件取得
+  var param = SC9L10108.getGraphUpdateConditions();
 
+  window.open(SC9L10108.ACTIONS.OUTPUT_CSV + '?displayDate=' + param.displayDate + '&displayTime=' + param.displayTime + '&isGetPlanData=' + param.isGetPlanData + '&isGetActualData=' + param.isGetActualData);
 }
 
 /**
@@ -336,7 +342,6 @@ SC9L10108.updateGraph = function (data) {
     type: 'bar',
     data: barChartData,
     options: {
-      responsive: true,
       // 積み上げ表示
       scales: {
         xAxes: [{
@@ -356,7 +361,8 @@ SC9L10108.updateGraph = function (data) {
           ticks: {
             fontColor: "#FFF",
             fontSize: 20,
-            //min: 0,
+            beginAtZero: true
+            //min: 0
             //max: 20
           },
           gridLines: {
@@ -395,28 +401,28 @@ SC9L10108.createGraphData = function (data) {
 
   if (data.GraphData.Plan != null && data.GraphData.Actual != null) {
     barChartData.datasets = [
-      { label: SC9L10108.CONST.LB_NAME.PLN_SW, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SW, data: data.GraphData.Plan.CarWash },
-      { label: SC9L10108.CONST.LB_NAME.PLN_SC, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SC, data: data.GraphData.Plan.Service },
-      { label: SC9L10108.CONST.LB_NAME.PLN_SH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SH, data: data.GraphData.Plan.Opportunity },
-      { label: SC9L10108.CONST.LB_NAME.PLN_TH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.TH, data: data.GraphData.Plan.Other },
-      { label: SC9L10108.CONST.LB_NAME.ACT_SW, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SW, data: data.GraphData.Actual.CarWash },
-      { label: SC9L10108.CONST.LB_NAME.ACT_SC, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SC, data: data.GraphData.Actual.Service },
-      { label: SC9L10108.CONST.LB_NAME.ACT_SH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SH, data: data.GraphData.Actual.Opportunity },
-      { label: SC9L10108.CONST.LB_NAME.ACT_TH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.TH, data: data.GraphData.Actual.Other }
+      { label: SC9L10108.CONST.LB_NAME.PLN_SW, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, data: data.GraphData.Plan.CarWash },
+      { label: SC9L10108.CONST.LB_NAME.PLN_SC, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SC, data: data.GraphData.Plan.Service },
+      { label: SC9L10108.CONST.LB_NAME.PLN_SH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SH, data: data.GraphData.Plan.Opportunity },
+      { label: SC9L10108.CONST.LB_NAME.PLN_TH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, data: data.GraphData.Plan.Other },
+      { label: SC9L10108.CONST.LB_NAME.ACT_SW, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SW, data: data.GraphData.Actual.CarWash },
+      { label: SC9L10108.CONST.LB_NAME.ACT_SC, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SC, data: data.GraphData.Actual.Service },
+      { label: SC9L10108.CONST.LB_NAME.ACT_SH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SH, data: data.GraphData.Actual.Opportunity },
+      { label: SC9L10108.CONST.LB_NAME.ACT_TH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_TH, data: data.GraphData.Actual.Other }
     ];
   } else if (data.GraphData.Plan == null) {
     barChartData.datasets = [
-      { label: SC9L10108.CONST.LB_NAME.ACT_SW, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SW, data: data.GraphData.Actual.CarWash },
-      { label: SC9L10108.CONST.LB_NAME.ACT_SC, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SC, data: data.GraphData.Actual.Service },
-      { label: SC9L10108.CONST.LB_NAME.ACT_SH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SH, data: data.GraphData.Actual.Opportunity },
-      { label: SC9L10108.CONST.LB_NAME.ACT_TH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.TH, data: data.GraphData.Actual.Other }
+      { label: SC9L10108.CONST.LB_NAME.ACT_SW, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SW, data: data.GraphData.Actual.CarWash },
+      { label: SC9L10108.CONST.LB_NAME.ACT_SC, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SC, data: data.GraphData.Actual.Service },
+      { label: SC9L10108.CONST.LB_NAME.ACT_SH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_SH, data: data.GraphData.Actual.Opportunity },
+      { label: SC9L10108.CONST.LB_NAME.ACT_TH, stack: SC9L10108.CONST.STACK_TYPE.ACT, backgroundColor: SC9L10108.CONST.BG_COLOR.ACT_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.ACT_TH, data: data.GraphData.Actual.Other }
     ];
   } else {
     barChartData.datasets = [
-      { label: SC9L10108.CONST.LB_NAME.PLN_SW, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SW, data: data.GraphData.Plan.CarWash },
-      { label: SC9L10108.CONST.LB_NAME.PLN_SC, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SC, data: data.GraphData.Plan.Service },
-      { label: SC9L10108.CONST.LB_NAME.PLN_SH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.SH, data: data.GraphData.Plan.Opportunity },
-      { label: SC9L10108.CONST.LB_NAME.PLN_TH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.TH, data: data.GraphData.Plan.Other }
+      { label: SC9L10108.CONST.LB_NAME.PLN_SW, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, data: data.GraphData.Plan.CarWash },
+      { label: SC9L10108.CONST.LB_NAME.PLN_SC, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SC, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SC, data: data.GraphData.Plan.Service },
+      { label: SC9L10108.CONST.LB_NAME.PLN_SH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SH, data: data.GraphData.Plan.Opportunity },
+      { label: SC9L10108.CONST.LB_NAME.PLN_TH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, data: data.GraphData.Plan.Other }
     ];
   }
 

@@ -17,6 +17,26 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public string DtDisplay { get; set; }
 
         /// <summary>
+        /// 表示対象時間
+        /// </summary>
+        public List<string> TmDisplay { get; set; }
+        
+        /// <summary>
+        /// 表示対象時間-開始時間
+        /// </summary>
+        public int TmDisplayStartTime { get; set; }
+
+        /// <summary>
+        /// 表示対象時間-終了時間
+        /// </summary>
+        public int TmDisplayEndTime { get; set; }
+
+        /// <summary>
+        /// 表示対象時間-間隔
+        /// </summary>
+        public int TmDisplayIntervalTime { get; set; }
+
+        /// <summary>
         /// アンドン情報
         /// </summary>
         public SC9L10108Andon AndonData { get; set; }

@@ -13,6 +13,13 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
     public interface ISC9L10108Service
     {
         /// <summary>
+        /// 表示対象時間を取得
+        /// </summary>
+        /// <returns></returns>
+        /// <param name="model">モデル</param>
+        void SetTmDisplayData(SC9L10108Model model);
+
+        /// <summary>
         /// グラフのラベル情報を取得
         /// </summary>
         /// <returns></returns>
@@ -20,19 +27,23 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         void SetGraphLabelData(SC9L10108Model model);
 
         /// <summary>
-        /// 来店予定情報を取得
+        /// グラフ用来店予定情報を取得
         /// </summary>
         /// <param name="model">モデル</param>
-        /// <param name="displayDate">取得対象日</param>
-        /// <param name="displayTime">取得対象時間</param>
-        void GetPlanData(SC9L10108Model model, string cdKaisya, string cdTenpo, string displayDate, string displayTime);
-
-        /// <summary>
-        /// 来店実績情報を取得
-        /// </summary>
-        /// <param name="model">モデル</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="stDate">取得対象開始日時</param>
         /// <param name="edDate">取得対象終了日時</param>
-        void GetActualData(SC9L10108Model model, string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
+        void GetPlanDataForGraph(SC9L10108Model model, string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
+
+        /// <summary>
+        /// グラフ用来店実績情報を取得
+        /// </summary>
+        /// <param name="model">モデル</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="stDate">取得対象開始日時</param>
+        /// <param name="edDate">取得対象終了日時</param>
+        void GetActualDataForGraph(SC9L10108Model model, string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
     }
 }

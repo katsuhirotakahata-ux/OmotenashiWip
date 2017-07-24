@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L1Biz.Models
     /// <summary>
     /// SC9L10108 来店グラフ画面の実績アンドンデータを保持するモデルクラス
     /// </summary>
-    public class SC9L10108AndonDataAct
+    public class SC9L10108AndonDataAct : SC9L10108AndonDataBase
     {
         /// <summary>
         /// 来店通知ID
@@ -25,27 +25,12 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public DateTime DtUketsike { get; set; }
 
         /// <summary>
-        /// 来店目的数：サービス
+        /// グラフ振り分け用の基準時間を取得
         /// </summary>
-        [Column("NO_CNTSVC")]
-        public int NoCntSvc { get; set; }
-
-        /// <summary>
-        /// 来店目的数：洗車
-        /// </summary>
-        [Column("NO_CNTCW")]
-        public int NoCntCw { get; set; }
-
-        /// <summary>
-        /// 来店目的数：商談
-        /// </summary>
-        [Column("NO_CNTNEW")]
-        public int NoCntNew { get; set; }
-
-        /// <summary>
-        /// 来店目的数：その他
-        /// </summary>
-        [Column("NO_CNTOTH")]
-        public int NoCntOth { get; set; }
+        /// <returns>グラフ振り分け用の基準時間</returns>
+        public override string GetTargetTime()
+        {
+            return DtUketsike.ToString("%Hmm");
+        }
     }
 }

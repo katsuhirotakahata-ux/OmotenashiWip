@@ -395,6 +395,39 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0007";
                 }
+
+                /// <summary>
+                /// 表示対象時間-開始時間
+                /// </summary>
+                public static class TmDisplayStartTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0008";
+                }
+
+                /// <summary>
+                /// 表示対象時間-終了時間
+                /// </summary>
+                public static class TmDisplayEndTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0009";
+                }
+
+                /// <summary>
+                /// 表示対象時間-表示間隔
+                /// </summary>
+                public static class TmDisplayIntervalTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0010";
+                }
             }
 
             /// <summary>

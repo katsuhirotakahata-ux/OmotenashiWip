@@ -50,6 +50,7 @@
     <Compile Include="Models\SC9L10108AndonData.cs" />
     <Compile Include="Models\SC9L10108AndonDataAct.cs" />
     <Compile Include="Models\SC9L10108AndonDataPln.cs" />
+    <Compile Include="Models\SC9L10108AndonDataBase.cs" />
     <Compile Include="Models\SC9L10108Graph.cs" />
     <Compile Include="Models\SC9L10108GraphData.cs" />
     <Compile Include="Models\SC9L10108Model.cs" />
