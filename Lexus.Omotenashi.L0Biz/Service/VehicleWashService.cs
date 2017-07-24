@@ -262,8 +262,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             NowWashPlanInfo nPlan = new NowWashPlanInfo();
             if (plan != null)
             {
-                nPlan.DtWashStart = plan.DtWorkStart;
-                nPlan.DtWipeEnd = plan.DtWorkComp;
+                nPlan.DtWashStart = plan.DtWorkStartDisp;
+                nPlan.DtWipeEnd = plan.DtWorkCompDisp;
             }
 
             return nPlan;
@@ -1331,12 +1331,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sortlist6 = list.Where(slist => slist.odrStatus == "6").OrderBy(slist => slist.DtDisabled);
             var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5).Concat(sortlist6);
 
-            int rowCnt = 1;
             int waitCnt = 1;
 
             List<WashVehicleInfo> washlist = new List<WashVehicleInfo>();
-            foreach (WashInfoDTO dto in sortlist)
+            foreach (var item in sortlist.Select((r, index) => new { Data = r, Index = index }))
             {
+                WashInfoDTO dto = item.Data;
                 WashVehicleInfo work = new WashVehicleInfo();
                 work.riksim = dto.CstmrInfo.kjRikusim;                            // 陸支コード
                 work.gyotai = dto.CstmrInfo.cdNogyotai;                           // 業態コード
@@ -1379,11 +1379,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.fgService = dto.CstmrInfo.FgService;                         // サービス判断フラグ
                 work.Sntagyme = dto.CstmrInfo.MjSntagyme;                         // その他ご用命
                 work.CdStatus = dto.CstmrInfo.CdStatus;                           // 作業ステータスコード
-                work.mjStatus = dto.DtDisabled.HasValue ? "洗車キャンセル"
-                              : (dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? dto.CstmrInfo.MjStatus + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : dto.CstmrInfo.MjStatus;
+                work.mjStatus = dto.DtDisabled.HasValue                                              ? "洗車キャンセル"
+                              : dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH ? dto.CstmrInfo.MjStatus + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide)
+                              : dto.CstmrInfo.MjStatus;
                 work.IsChangeExpress = dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && dto.CstmrInfo.FgService != "1" ? "1" : "0";
                 work.FgExpress = dto.CstmrInfo.FgExpress;
-                work.rowNum = rowCnt++;
+                work.rowNum = item.Index + 1;
                 work.kentiTime = dto.CstmrInfo.kentiTime;
                 work.uketsukeTime = dto.CstmrInfo.uketsukeTime;
                 work.noWash = dto.NoWash.ToString();

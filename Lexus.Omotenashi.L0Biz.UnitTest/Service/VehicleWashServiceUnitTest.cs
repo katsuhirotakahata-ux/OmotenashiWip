@@ -648,5 +648,31 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 l0context.Abort();
             }
         }
+
+        [TestMethod]
+        public void GetNowWashPlanInfoTest()
+        {
+            var l0context = new L0ServiceContext("TEST");
+
+            string cdKaisya = "02";
+            string cdTenpo = "108";
+            string ddWashplan = DateTime.Today.ToString("yyyyMMdd");
+
+            try
+            {
+                l0context.Start();
+
+                var cp = new CommonParameter("", cdKaisya, cdTenpo);
+                var ret = l0context.VehicleWash.GetNowWashPlanInfo(cp, 3970);
+            }
+            catch (Exception ex)
+            {
+                return;
+            }
+            finally
+            {
+                l0context.Abort();
+            }
+        }
     }
 }

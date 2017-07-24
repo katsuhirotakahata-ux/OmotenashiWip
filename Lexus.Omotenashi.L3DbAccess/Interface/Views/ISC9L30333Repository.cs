@@ -16,56 +16,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         FloorM_DTO GetFloorMaster(string cdKaisya, string cdTenpo, string cdFloor);
 
         /// <summary>
-        /// 来店者情報取得(チップ単位)
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
-        /// <returns></returns>
-        SC9L30333_DTO GetVisitor(string cdKaisya, string cdTenpo, decimal rttId, int chipNo);
-
-        /// <summary>
-        /// 来店者情報(フロア単位)
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="cdFloor"></param>
-        /// <returns></returns>
-        IEnumerable<SC9L30333_DTO> GetVisitorInFloor(string cdKaisya, string cdTenpo, string cdFloor);
-
-        /// <summary>
-        /// 来店者情報(エリア単位)
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="cdArea"></param>
-        /// <returns></returns>
-        IEnumerable<SC9L30333_DTO> GetVisitorInArea(string cdKaisya, string cdTenpo, string cdArea);
-
-        /// <summary>
-        /// 来店者情報取得(グループ単位)
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        IEnumerable<SC9L30333_DTO> GetVisitorGroup(string cdKaisya, string cdTenpo, decimal rttId);
-
-        /// <summary>
-        /// 来店者情報取得(テーブル単位)
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="area"></param>
-        /// <param name="table"></param>
-        /// <returns></returns>
-        IEnumerable<SC9L30333_DTO> GetVisitorInTable(string cdKaisya, string cdTenpo, string area, string table);
-
-        /// <summary>
         /// 同伴者リスト取得
         /// </summary>
         /// <param name="cdKaisya"></param>
