@@ -1348,7 +1348,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.fgService = dto.CstmrInfo.FgService;                         // サービス判断フラグ
                 work.Sntagyme = dto.CstmrInfo.MjSntagyme;                         // その他ご用命
                 work.CdStatus = dto.CstmrInfo.CdStatus;                           // 作業ステータスコード
-                work.mjStatus = (dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? dto.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : dto.CstmrInfo.CdWashStat;
+                work.mjStatus = dto.DtDisabled.HasValue ? "洗車キャンセル"
+                              : (dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? dto.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : dto.CstmrInfo.CdWashStat;
                 work.IsChangeExpress = dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && dto.CstmrInfo.FgService != "1" ? "1" : "0";
                 work.FgExpress = dto.CstmrInfo.FgExpress;
                 work.rowNum = rowCnt++;
