@@ -11,13 +11,25 @@
     
     // 引渡時間表示データ
     string oTime = "";
-    if (Model.WashCancel)
+    
+    // 整備/サービス飛び込み/洗車時
+    if (Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
+        Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
+        Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT)
     {
-        oTime = GetDispDate(Model.OutTime);
+        if (Model.WashCancel)
+        {
+            oTime = GetDispDate(Model.OutTime);
+        }
+        else
+        {
+            oTime = GetDispDate(Model.dtWorkComp);
+        }
     }
-    else 
+    else
     {
-        oTime = GetDispDate(Model.dtWorkComp);
+        // 整備/サービス飛び込み/洗車以外の目的
+        oTime = GetDispDate(Model.OutTime);
     }
     
     string rTime = GetDispDate(Model.DdRetTime, Model.tmRetTime);

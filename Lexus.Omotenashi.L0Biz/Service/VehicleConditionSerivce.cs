@@ -495,7 +495,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private bool IsNullOrEmptyOrWhiteSpace(string val)
         {
-            return (!string.IsNullOrEmpty(val) || !string.IsNullOrWhiteSpace(val));
+            return (string.IsNullOrEmpty(val) || string.IsNullOrWhiteSpace(val));
         }
         #endregion
     }
