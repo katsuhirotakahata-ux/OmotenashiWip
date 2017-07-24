@@ -128,11 +128,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , L313T.CD_WIPESTAT                              ");
                 sb.AppendLine("   , L313T.DT_WIPEST                                ");
                 sb.AppendLine("   , L313T.DT_WIPEED                                ");
-                sb.AppendLine("   , L240V.DT_TAITEN                                ");
+                sb.AppendLine("   , L310T.DD_TAITEN AS DT_TAITEN                   ");
                 sb.AppendLine("   , L315T.DT_DISABLED                              ");
                 sb.AppendLine("   , L315T.KB_LINK                                  ");
                 sb.AppendLine("   , L315T.KB_RESERV                                ");
                 sb.AppendLine("   FROM TVWL240V L240V                              ");
+                sb.AppendLine("    LEFT JOIN TVWL310T L310T                        ");
+                sb.AppendLine("           ON L240V.CD_KAISYA   = L310T.CD_KAISYA   ");
+                sb.AppendLine("          AND L240V.CD_TENPO    = L310T.CD_TENPO    ");
+                sb.AppendLine("          AND L240V.CD_RTT      = L310T.CD_RTT      ");
+                sb.AppendLine("          AND L310T.KB_RCHIP    = :KB_RCHIP_PARENT  ");
                 sb.AppendLine("    LEFT JOIN TVWL313T L313T                        ");
                 sb.AppendLine("           ON L240V.CD_KAISYA   = L313T.CD_KAISYA   ");
                 sb.AppendLine("          AND L240V.CD_VCL     = L313T.CD_VCL       ");
@@ -175,11 +180,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   , L313T.CD_WIPESTAT                              ");
                 sb.AppendLine("   , L313T.DT_WIPEST                                ");
                 sb.AppendLine("   , L313T.DT_WIPEED                                ");
-                sb.AppendLine("   , L240V.DT_TAITEN                                ");
+                sb.AppendLine("   , L310T.DD_TAITEN AS DT_TAITEN                   ");
                 sb.AppendLine("   , L315T.DT_DISABLED                              ");
                 sb.AppendLine("   , L315T.KB_LINK                                  ");
                 sb.AppendLine("   , L315T.KB_RESERV                                ");
                 sb.AppendLine("   FROM TVWL240V L240V                              ");
+                sb.AppendLine("    LEFT JOIN TVWL310T L310T                        ");
+                sb.AppendLine("           ON L240V.CD_KAISYA   = L310T.CD_KAISYA   ");
+                sb.AppendLine("          AND L240V.CD_TENPO    = L310T.CD_TENPO    ");
+                sb.AppendLine("          AND L240V.CD_RTT      = L310T.CD_RTT      ");
+                sb.AppendLine("          AND L310T.KB_RCHIP    = :KB_RCHIP_PARENT  ");
                 sb.AppendLine("    LEFT JOIN TVWL313T L313T                        ");
                 sb.AppendLine("           ON L240V.CD_KAISYA   = L313T.CD_KAISYA   ");
                 sb.AppendLine("          AND L240V.CD_VCL     = L313T.CD_VCL       ");
@@ -206,6 +216,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":CD_UMOKUTEKI", mokutekiCd);
+                cmd.Add(":KB_RCHIP_PARENT", L3Constant.DB.KB_RCHIP.PARENT);
                 Fill(dt, cmd);
 
                 WorkSequence_DTO dto = new WorkSequence_DTO();
