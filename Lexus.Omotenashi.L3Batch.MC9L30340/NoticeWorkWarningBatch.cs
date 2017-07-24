@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L3Batch
         static void NoticeWorkTien(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
         {
             // 作業遅延対象抽出
-            List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&               // 作業完了日時が現在日付より過去
+            List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&         // 作業完了日時が現在日付より過去
                                                                                            warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
                                                                                            IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
                                                                                            IsWorkComped(warning) == false &&                                        // 作業完了していない
