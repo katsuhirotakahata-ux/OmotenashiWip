@@ -1668,8 +1668,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
                             r.Delete = true;
 
-                            r.DtWorkStartDisp = r.DtWorkStart;
-                            r.DtWorkCompDisp = r.DtWorkComp;
+
+                            // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
+                            if (mode == WashListType.WashAllList &&
+                                r.DT_WASH_START.HasValue)
+                            {
+                                r.DtWorkCompDisp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
+                            }
+                            else
+                            {
+                                r.DtWorkStartDisp = r.DtWorkStart;
+                                r.DtWorkCompDisp = r.DtWorkComp;
+                            }
 
                             elm.Data.Add(r);
                             washList.Data.Add(r);
