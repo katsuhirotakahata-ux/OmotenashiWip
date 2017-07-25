@@ -220,8 +220,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // 来店予定データ取得
                 if (isGetPlanData == "1")
                 {
-                    // TODO:とりあえず仮
-                    string csvDataPln = "hoge,moge,piyo";
+                    string csvDataPln = this.Context.SC9L10108Service.GetPlanCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
                     zip.AddEntry(csvFileNamePrefix + "来店予定.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataPln));
                 }
 
@@ -229,7 +228,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 if (isGetActualData == "1")
                 {
                     // TODO:とりあえず仮
-                    string csvDataAct = "foo,bar";
+                    string csvDataAct = this.Context.SC9L10108Service.GetActualCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
                     zip.AddEntry(csvFileNamePrefix + "来店実績.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataAct));
                 }
 
