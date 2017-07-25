@@ -319,7 +319,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
 
                     //顧客予備区分のタイトルと値名称の取得  ai21J
-                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr,ref customerEntity);
+                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
                 }
                 else if (dtIcj != null && dtIcj.Rows.Count != 0)
                 {
@@ -328,7 +328,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
 
                     //顧客予備区分のタイトルと値名称の取得  i-CROP-J
-                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, false, customerEntity.CdDcstmr, ref customerEntity);
+                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, false, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
                 }
 
                 if (dtOmtns != null && dtOmtns.Rows.Count != 0)

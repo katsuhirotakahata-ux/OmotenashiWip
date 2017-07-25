@@ -806,11 +806,27 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S1.NO_FRAME");                                          //車両基本DB.フレームＮＯ
             sb.AppendLine(",S1.DT_KOSIN");                                          //顧客基本DB.更新日時
             sb.AppendLine(",TMHN.KJ_TENTANMS");                                     //共通店舗DB.販売店舗名称
+            sb.AppendLine(",SRMM.KB_SYAYOBI1 ");              //車両メモDB.車両予備区分１ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI2 ");              //車両メモDB.車両予備区分２ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI3 ");              //車両メモDB.車両予備区分３ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI4 ");              //車両メモDB.車両予備区分４ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI5 ");              //車両メモDB.車両予備区分５ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI6 ");              //車両メモDB.車両予備区分６ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI7 ");              //車両メモDB.車両予備区分７ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI8 ");              //車両メモDB.車両予備区分８ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI9 ");              //車両メモDB.車両予備区分９ 
+            sb.AppendLine(",SRMM.KB_SYAYOB10 ");              //車両メモDB.車両予備区分１０ 
 
             sb.AppendLine(" FROM TBAZ017M@ai21j S1");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S1.CD_KAISYA AND RKD.CD_RIKUSI=S1.CD_NORIKUSI");
             sb.AppendLine(" LEFT JOIN TBAZ018M@ai21j S2 ON S2.CD_KAISYA=S1.CD_KAISYA AND S2.CD_NORIKUSI=S1.CD_NORIKUSI AND S2.KB_NOSYASYU=S1.KB_NOSYASYU AND S2.CD_NOGYOTAI=S1.CD_NOGYOTAI AND S2.NO_NOSEIRI=S1.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TMHN ON TMHN.CD_KAISYA=S2.CD_KAISYA AND TMHN.CD_TENPO=S2.CD_HANTENPO");
+            sb.AppendLine(" LEFT JOIN TBAZ020M@ai21j SRMM ON SRMM.CD_KAISYA=S1.CD_KAISYA");
+            sb.AppendLine("                               AND S1.CD_OKYAKU = SRMM.CD_OKYAKU");
+            sb.AppendLine("                               AND S1.CD_NORIKUSI = SRMM.CD_NORIKUSI");
+            sb.AppendLine("                               AND S1.KB_NOSYASYU = SRMM.KB_NOSYASYU");
+            sb.AppendLine("                               AND S1.CD_NOGYOTAI = SRMM.CD_NOGYOTAI");
+            sb.AppendLine("                               AND S1.NO_NOSEIRI = SRMM.NO_NOSEIRI");
 
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   S1.CD_KAISYA = :CD_KAISYA");
@@ -880,10 +896,25 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S1.MJ_FRAMEKAT");                                       //車両基本DB.フレーム型式
             sb.AppendLine(",S1.NO_FRAME");                                          //車両基本DB.フレームＮＯ
             sb.AppendLine(",S1.DT_KOSIN");                                          //顧客基本DB.更新日時
+            sb.AppendLine(",SRMM.KB_SYAYOBI1 ");              //車両メモDB.車両予備区分１ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI2 ");              //車両メモDB.車両予備区分２ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI3 ");              //車両メモDB.車両予備区分３ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI4 ");              //車両メモDB.車両予備区分４ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI5 ");              //車両メモDB.車両予備区分５ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI6 ");              //車両メモDB.車両予備区分６ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI7 ");              //車両メモDB.車両予備区分７ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI8 ");              //車両メモDB.車両予備区分８ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI9 ");              //車両メモDB.車両予備区分９ 
+            sb.AppendLine(",SRMM.KB_SYAYOB10 ");              //車両メモDB.車両予備区分１０ 
 
             sb.AppendLine(" FROM TBTEC05G@ai21j S1");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S1.CD_KAISYA AND RKD.CD_RIKUSI=S1.CD_NORIKUSI");
-
+            sb.AppendLine(" LEFT JOIN TBTEC12G@ai21j SRMM ON SRMM.CD_KAISYA=S1.CD_KAISYA");
+            sb.AppendLine("                               AND S1.CD_OKYAKU = SRMM.CD_OKYAKU");
+            sb.AppendLine("                               AND S1.CD_NORIKUSI = SRMM.CD_NORIKUSI");
+            sb.AppendLine("                               AND S1.KB_NOSYASYU = SRMM.KB_NOSYASYU");
+            sb.AppendLine("                               AND S1.CD_NOGYOTAI = SRMM.CD_NOGYOTAI");
+            sb.AppendLine("                               AND S1.NO_NOSEIRI = SRMM.NO_NOSEIRI");
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   S1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND S1.CD_OKYAKU = :CD_OKYAKU");
@@ -961,6 +992,17 @@ namespace Lexus.Omotenashi.L1DbAccess
                 reservation.NOFRAME = carinfo.NO_FRAME;                     //車両基本DB.フレームＮＯ
                 reservation.KJTENTANMS = carinfo.KJ_TENTANMS;               //共通店舗DB.販売店舗名称
                 reservation.DDNOUSYA= carinfo.DD_NOUSYA;                    //車両付加DB.納車日
+                reservation.KBSYAYOBI1 = carinfo.KB_SYAYOBI1;                     //顧客メモDB.顧客予備区分１
+                reservation.KBSYAYOBI2 = carinfo.KB_SYAYOBI2;                     //顧客メモDB.顧客予備区分２
+                reservation.KBSYAYOBI3 = carinfo.KB_SYAYOBI3;                     //顧客メモDB.顧客予備区分３
+                reservation.KBSYAYOBI4 = carinfo.KB_SYAYOBI4;                     //顧客メモDB.顧客予備区分４
+                reservation.KBSYAYOBI5 = carinfo.KB_SYAYOBI5;                     //顧客メモDB.顧客予備区分５
+                reservation.KBSYAYOBI6 = carinfo.KB_SYAYOBI6;                     //顧客メモDB.顧客予備区分６
+                reservation.KBSYAYOBI7 = carinfo.KB_SYAYOBI7;                     //顧客メモDB.顧客予備区分７
+                reservation.KBSYAYOBI8 = carinfo.KB_SYAYOBI8;                     //顧客メモDB.顧客予備区分８
+                reservation.KBSYAYOBI9 = carinfo.KB_SYAYOBI9;                     //顧客メモDB.顧客予備区分９
+                reservation.KBSYAYOB10 = carinfo.KB_SYAYOB10;                     //顧客メモDB.顧客予備区分１0
+
             }
         }
 
