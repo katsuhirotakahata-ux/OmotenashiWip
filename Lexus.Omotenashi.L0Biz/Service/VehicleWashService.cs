@@ -1272,7 +1272,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 if (r.KbLink == L3Constant.DB.KB_LINK.SMB ||
-                    r.KbLink == L3Constant.DB.KB_RESERV.RESERV)
+                    r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
                 {
                     r.DtWorkStartDisp = GetWashStartTime(timeTable, r.DtWorkComp);
                     r.DtWorkCompDisp = r.DtWorkComp;
