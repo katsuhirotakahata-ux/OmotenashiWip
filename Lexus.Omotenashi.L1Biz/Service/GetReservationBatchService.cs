@@ -1,21 +1,16 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
-using Lexus.Omotenashi.L1DbAccess.Interface;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.Common.Util;
-using System.Globalization;
-using Lexus.Omotenashi.L0Biz.Service;
-using Microsoft.VisualBasic;
-using Lexus.Omotenashi.Common.Constant;
-using System.Data;
-using System.Data.Common;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -265,6 +260,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 設定値マスタから顧客予備区分情報を取得
             var yobiList = GetYobiKubunList(strKaisya, strTenpo);
 
+            // 設定値マスタから取込対象外ストールNoを取得
+            var stallNoList = GetOutStallNoList(strKaisya, strTenpo);
+
             // コード区分DBからコード区分情報を取得
             var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
 
@@ -274,7 +272,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var writeTargetList = Getlist.Where(a => a.CDSRCSYS == 1 || a.CDSRCSYS == 2 || a.CDSRCSYS == 3).ToList();
             foreach (GetReservationBatchDTO dto in writeTargetList)
             {
-                EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain);
+                EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList);
             }
             Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
@@ -302,9 +300,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 // 当日メカ変更による洗替
                 LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-                var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-                var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-                var mergedMekaList = tbsa012gList.Union(tbsa011gList).ToList();
+                var mergedMekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                //var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                //var mergedMekaList = tbsa012gList.Union(tbsa011gList).ToList();
                 if (mergedMekaList.Any())
                 {
                     var mekaDic = mergedMekaList.ToLookup(a => a.CdYoyaku);
@@ -395,8 +393,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="yobiList">顧客予備区分リスト</param>
         /// <param name="codeKubunList">コード区分リスト</param>
         /// <param name="displayServiceShain">サービス担当をセットするかどうか</param>
-        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain)
+        /// <param name="stallNoList">取込対象外ストールNoリスト</param>
+        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain, List<int> stallNoList)
         {
+            // ストールNoチェック
+            if (stallNoList.Contains(dto.NO_STALL))
+            {
+                // ストールNoが取込対象外の場合、処理を行わない
+                return;
+            }
+
             ReservationDTO update = new ReservationDTO();
 
             // 会社、店舗
@@ -1251,6 +1257,33 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     Column = column2.SettingValue,
                     KubunId = kbnId2.SettingValue
                 });
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// 設定値マスタから取込対象外ストールNo取得
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <returns>取込対象外ストールNoリスト</returns>
+        private List<int> GetOutStallNoList(string strKaisya, string strTenpo)
+        {
+            var l0Context = new L0ServiceContext(strProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
+
+            var stallNoModel = settingManager.GetSettingMaster(strKaisya, strTenpo, "L01", "0004");
+
+            List<int> list = new List<int>();
+
+            if (!(stallNoModel == null || string.IsNullOrWhiteSpace(stallNoModel.SettingValue)))
+            {
+                var stallNoArray = stallNoModel.SettingValue.Split(',');
+                foreach (string stallNo in stallNoArray)
+                {
+                    list.Add(Int16.Parse(stallNo));
+                }
             }
 
             return list;

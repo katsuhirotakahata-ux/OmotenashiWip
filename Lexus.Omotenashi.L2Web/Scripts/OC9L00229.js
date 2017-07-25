@@ -5,7 +5,7 @@ OC9L00229 = function () {
 }
 
 $.ajaxSetup({
-  cache: false, // こいつを追加
+    cache: false, // こいつを追加
 });
 
 /**
@@ -35,11 +35,11 @@ OC9L00229.ONE_WEEK_MILLISECONDS = 1000 * 60 * 60 * 24 * 7;
  */
 OC9L00229.updateBirthdayMark = function (date) {
 
-  if (OC9L00229.isBirthdayWithinOneWeek(date)) {
-    $('#birthdayIcon').css('display', '');
-  } else {
-    $('#birthdayIcon').css('display', 'none');
-  }
+    if (OC9L00229.isBirthdayWithinOneWeek(date)) {
+        $('#birthdayIcon').css('display', '');
+    } else {
+        $('#birthdayIcon').css('display', 'none');
+    }
 };
 
 /**
@@ -48,14 +48,14 @@ OC9L00229.updateBirthdayMark = function (date) {
  * @return {boolean} 一週間以内に誕生日がある場合は true
  */
 OC9L00229.isBirthdayWithinOneWeek = function (date) {
-  var re = false;
-  for (var i = 0; i < OC9L00229.birthdayList.length; i++) {
-    if (OC9L00229.isWithinOneWeek(date, OC9L00229.birthdayList[i])) {
-      re = true;
-      break;
+    var re = false;
+    for (var i = 0; i < OC9L00229.birthdayList.length; i++) {
+        if (OC9L00229.isWithinOneWeek(date, OC9L00229.birthdayList[i])) {
+            re = true;
+            break;
+        }
     }
-  }
-  return re;
+    return re;
 };
 
 /**
@@ -65,20 +65,20 @@ OC9L00229.isBirthdayWithinOneWeek = function (date) {
  * @return {boolean} 一週間以内の場合は true
  */
 OC9L00229.isWithinOneWeek = function (date, birthday) {
-  // 判定する日付
-  var nd = new Date(date.substr(0, 4), parseInt(date.substr(4, 2), 10) - 1, date.substr(6, 2));
-  // 誕生日（年は判定する日付の年）
-  var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, birthday.substr(6, 2));
-  if (nd.getMonth() == 0 && bd.getMonth() == 11) {
-    bd.setFullYear(bd.getFullYear() - 1);
-  }
-  if (bd - nd < -OC9L00229.ONE_WEEK_MILLISECONDS) {
-    bd.setFullYear(bd.getFullYear() + 1);
-  }
-  if (bd - nd <= OC9L00229.ONE_WEEK_MILLISECONDS) {
-    return true;
-  }
-  return false;
+    // 判定する日付
+    var nd = new Date(date.substr(0, 4), parseInt(date.substr(4, 2), 10) - 1, date.substr(6, 2));
+    // 誕生日（年は判定する日付の年）
+    var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, birthday.substr(6, 2));
+    if (nd.getMonth() == 0 && bd.getMonth() == 11) {
+        bd.setFullYear(bd.getFullYear() - 1);
+    }
+    if (bd - nd < -OC9L00229.ONE_WEEK_MILLISECONDS) {
+        bd.setFullYear(bd.getFullYear() + 1);
+    }
+    if (bd - nd <= OC9L00229.ONE_WEEK_MILLISECONDS) {
+        return true;
+    }
+    return false;
 };
 /**
  * 値をセットする（Razorの構文エラー回避用）
@@ -86,7 +86,7 @@ OC9L00229.isWithinOneWeek = function (date, birthday) {
  * @return {Object} 値
  */
 OC9L00229.setValue = function (value) {
-  return value;
+    return value;
 }
 
 /**
@@ -95,34 +95,34 @@ OC9L00229.setValue = function (value) {
  */
 OC9L00229.commit = function () {
 
-  var dfd = jQuery.Deferred();
-  var data = {
-    CdCstmr: OC9L00229.cstmrCd,
-    CdVcl: OC9L00229.vclCd,
-    CdRtt: OC9L00229.rttCd,
-    KjOkyakuMeigi: $('#kyakuKjEdit').val(),
-    KnOkyakuMeigi: $('#kyakuKnEdit').val()
-};
+    var dfd = jQuery.Deferred();
+    var data = {
+        CdCstmr: OC9L00229.cstmrCd,
+        CdVcl: OC9L00229.vclCd,
+        CdRtt: OC9L00229.rttCd,
+        KjOkyakuMeigi: $('#kyakuKjEdit').val(),
+        KnOkyakuMeigi: $('#kyakuKnEdit').val()
+    };
 
-  var result = $.ajax({
-    type: 'POST',
-    url: OC9L00229.controllerPath + '/Commit',
-    contentType: 'application/json',
-    data: JSON.stringify(data),
-    success: function (msg) {
-      if (msg.ResultCode == 'OK') {
-        dfd.resolve();
-      } else {
-        console.error(msg);
-        dfd.reject('詳細ヘッダー情報の保存に失敗: ' + msg.Message);
-      }
-    },
-    error: function (XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      dfd.reject('詳細ヘッダー情報の保存に失敗: ' + OC9L00229.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-    }
-  });
-  return dfd.promise();
+    var result = $.ajax({
+        type: 'POST',
+        url: OC9L00229.controllerPath + '/Commit',
+        contentType: 'application/json',
+        data: JSON.stringify(data),
+        success: function (msg) {
+            if (msg.ResultCode == 'OK') {
+                dfd.resolve();
+            } else {
+                console.error(msg);
+                dfd.reject('詳細ヘッダー情報の保存に失敗: ' + msg.Message);
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+            dfd.reject('詳細ヘッダー情報の保存に失敗: ' + OC9L00229.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        }
+    });
+    return dfd.promise();
 }
 
 /**
@@ -133,12 +133,12 @@ OC9L00229.commit = function () {
   * @return {string} エラーメッセージ
   */
 OC9L00229.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
-  if (errorThrown && errorThrown.message) {
-    return errorThrown.message;
-  }
-  if (XMLHttpRequest.statusText) {
-    return XMLHttpRequest.statusText;
-  }
+    if (errorThrown && errorThrown.message) {
+        return errorThrown.message;
+    }
+    if (XMLHttpRequest.statusText) {
+        return XMLHttpRequest.statusText;
+    }
 };
 
 /**
@@ -154,7 +154,7 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
 
     //最大文字数が指定されている かつ 最大文字数より文字数が多い場合
     if (maxLength && $(elementId).text().length >= maxLength) {
-      params.fontRatio = maxLength;
+        params.fontRatio = maxLength;
     } else {
         params.fontRatio = $(elementId).text().length;
     };
@@ -176,11 +176,17 @@ OC9L00229.changeFontSize = function (elementId, minFont, maxFont, maxLength) {
   */
 OC9L00229.changeSizeSingle = function (kjid, knid) {
 
-  var maxLength = 21;
-  OC9L00229.changeFontSize(kjid, 27, 46, maxLength);
+    var maxLength = 21;
+    OC9L00229.changeFontSize(kjid, 27, 46, maxLength);
     OC9L00229.changeFontSize(knid, 17, 30);
 
-    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
+    var kjLen = $(kjid).text().length;
+    var addRow = 0;
+    if (kjLen % maxLength != 0) {
+        addRow = 1;
+    }
+
+    $(kjid).css('line-height', 70 / (Math.floor(kjLen / maxLength) + addRow) + 'px');
 };
 
 /**
@@ -189,90 +195,106 @@ OC9L00229.changeSizeSingle = function (kjid, knid) {
   * @param {Object} knid - 取得したカナ名
   */
 OC9L00229.changeSizeDouble = function (kjid, knid) {
-    
-    var maxLength = 14;
-    OC9L00229.changeFontSize(kjid, 18, 46, maxLength);
-    // 漢字のみ縦位置を調整
-    $(kjid).css('line-height', 70 / (Math.floor($(kjid).text().length / maxLength) + 1) + 'px');
 
-    OC9L00229.changeFontSize(knid, 15, 30);
+    var maxStrLength = 30; // 表示最大文字数
+    var maxRowLength = 10; // 1行表示最大文字数
+
+    // 最大文字数以上は切り捨てる
+    var kjLen = $(kjid).text().length;
+    if (kjLen > maxStrLength) {
+        $(kjid).text($(kjid).text().substr(0, maxStrLength));
+        kjLen = maxStrLength;
+    }
+
+    OC9L00229.changeFontSize(kjid, 22, 46, maxRowLength);
+
+    // 漢字のみ縦位置を調整
+    var addRow = 0;
+    if (kjLen % maxRowLength != 0) {
+        addRow = 1;
+    }
+    $(kjid).css('line-height', 70 / (Math.floor(kjLen / maxRowLength) + addRow) + 'px');
+
+    if (knid != '') {
+        OC9L00229.changeFontSize(knid, 23, 30);
+    }
 };
 
 $(function () {
 
-  // 客名漢字クリック
-  $(document).on("click", "#kyakuKjView", function () {
-    if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
-      OC9L00229.editNow = '1';
-      $('#kyakuKjView').css('display', 'none');
-      $('#kyakuKjEdit').css('display', '');
-      $('#kyakuKjEdit').focus();
-      document.getElementById("kyakuKjEdit").value += '';
-    }
-  });
-
-  // 客名カナクリック
-  $(document).on("click", "#kyakuKnView", function () {
-    if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
-      OC9L00229.editNow = '1';
-      $('#kyakuKnView').css('display', 'none');
-      $('#kyakuKnEdit').css('display', '');
-      $('#kyakuKnEdit').focus();
-      document.getElementById("kyakuKnEdit").value += '';
-    }
-  });
-
-  // 客名漢字入力ロストフォーカス
-  $(document).on("blur", "#kyakuKjEdit", function () {
-    OC9L00229.commit()
-    .done(function () {
-      // 全データの保存が完了
-      if ($('#kyakuKjEdit').val() !== '') {
-        $('#kyakuKjView').text($('#kyakuKjEdit').val());
-        $('.reservation-information-shimei').children('span').css('display', '');
-      } else {
-        if ($('#kyakuKnEdit').val() !== '') {
-          $('#kyakuKjView').text($('#kyakuKjEdit').val());
-        } else {
-          $('#kyakuKjView').text(OC9L00229.defaultName);
+    // 客名漢字クリック
+    $(document).on("click", "#kyakuKjView", function () {
+        if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
+            OC9L00229.editNow = '1';
+            $('#kyakuKjView').css('display', 'none');
+            $('#kyakuKjEdit').css('display', '');
+            $('#kyakuKjEdit').focus();
+            document.getElementById("kyakuKjEdit").value += '';
         }
-        $('.reservation-information-shimei').children('span').css('display', 'none');
-      }
-      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
-      $('#kyakuKjEdit').css('display', 'none');
-      $('#kyakuKjView').css('display', '');
-      OC9L00229.editNow = '0';
-    })
-    .fail(function (msg) {
-      // エラーが発生
-      alert(msg);
-      $('#kyakuKjEdit').focus();
     });
-  });
 
-  // 客名カナ入力ロストフォーカス
-  $(document).on("blur", "#kyakuKnEdit", function () {
-    OC9L00229.commit()
-    .done(function () {
-      // 全データの保存が完了
-      $('#kyakuKnView').text($('#kyakuKnEdit').val());
-      if ($('#kyakuKjEdit').val() === '') {
-        if ($('#kyakuKnEdit').val() !== '') {
-          $('#kyakuKjView').text('');
-        } else {
-          $('#kyakuKjView').text(OC9L00229.defaultName);
+    // 客名カナクリック
+    $(document).on("click", "#kyakuKnView", function () {
+        if (OC9L00229.nameChangeFlg === '1' && OC9L00229.editNow === '0') {
+            OC9L00229.editNow = '1';
+            $('#kyakuKnView').css('display', 'none');
+            $('#kyakuKnEdit').css('display', '');
+            $('#kyakuKnEdit').focus();
+            document.getElementById("kyakuKnEdit").value += '';
         }
-        $('.reservation-information-shimei').children('span').css('display', 'none');
-      }
-      OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
-      $('#kyakuKnEdit').css('display', 'none');
-      $('#kyakuKnView').css('display', '');
-      OC9L00229.editNow = '0';
-    })
-    .fail(function (msg) {
-      // エラーが発生
-      alert(msg);
-      $('#kyakuKnEdit').focus();
     });
-  });
+
+    // 客名漢字入力ロストフォーカス
+    $(document).on("blur", "#kyakuKjEdit", function () {
+        OC9L00229.commit()
+        .done(function () {
+            // 全データの保存が完了
+            if ($('#kyakuKjEdit').val() !== '') {
+                $('#kyakuKjView').text($('#kyakuKjEdit').val());
+                $('.reservation-information-shimei').children('span').css('display', '');
+            } else {
+                if ($('#kyakuKnEdit').val() !== '') {
+                    $('#kyakuKjView').text($('#kyakuKjEdit').val());
+                } else {
+                    $('#kyakuKjView').text(OC9L00229.defaultName);
+                }
+                $('.reservation-information-shimei').children('span').css('display', 'none');
+            }
+            OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
+            $('#kyakuKjEdit').css('display', 'none');
+            $('#kyakuKjView').css('display', '');
+            OC9L00229.editNow = '0';
+        })
+        .fail(function (msg) {
+            // エラーが発生
+            alert(msg);
+            $('#kyakuKjEdit').focus();
+        });
+    });
+
+    // 客名カナ入力ロストフォーカス
+    $(document).on("blur", "#kyakuKnEdit", function () {
+        OC9L00229.commit()
+        .done(function () {
+            // 全データの保存が完了
+            $('#kyakuKnView').text($('#kyakuKnEdit').val());
+            if ($('#kyakuKjEdit').val() === '') {
+                if ($('#kyakuKnEdit').val() !== '') {
+                    $('#kyakuKjView').text('');
+                } else {
+                    $('#kyakuKjView').text(OC9L00229.defaultName);
+                }
+                $('.reservation-information-shimei').children('span').css('display', 'none');
+            }
+            OC9L00229.changeSizeSingle('#kyakuKjView', '#kyakuKnView');
+            $('#kyakuKnEdit').css('display', 'none');
+            $('#kyakuKnView').css('display', '');
+            OC9L00229.editNow = '0';
+        })
+        .fail(function (msg) {
+            // エラーが発生
+            alert(msg);
+            $('#kyakuKnEdit').focus();
+        });
+    });
 });

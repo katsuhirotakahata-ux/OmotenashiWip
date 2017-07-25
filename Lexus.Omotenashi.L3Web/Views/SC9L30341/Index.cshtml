@@ -3,7 +3,7 @@
     ViewBag.Search = true;
 }
 
-@model Lexus.Omotenashi.L3Biz.Models.SC9L30341Model
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30341.SC9L30341Model
 @{
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
 }
@@ -13,24 +13,25 @@
 @section css {
     
     @Styles.Render("~/Content/themes/base/css")
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30341.css")" />
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L00248.css")" />
+    @Html.Css("~/Content/SC9L30341.css")
+    @Html.Css("~/Content/SC9L00248.css")
 
-    @Styles.Render("~/Content/SC9L30336")
-    @Styles.Render("~/Content/SC9L30339")
+    @Html.Css("~/Content/SC9L30336.css")
+    @Html.Css("~/Content/SC9L30339.css")
 }
 
 @section scripts {
-    @Scripts.Render("~/bundles/SessionStorage")
-    <script src="@Url.Content("~/Scripts/SC9L30341.js")"></script>
-    <script src="@Url.Content("~/Scripts/SC9L00243.js")"></script>
-    <script src="@Url.Content("~/Scripts/SC9L00248PopUp.js")"></script>
+    @Html.Js("~/Scripts/SessionStorage.js")
+    @Html.Js("~/Scripts/SC9L00243.js")
+    @Html.Js("~/Scripts/SC9L00243PopUp.js")
+    @Html.Js("~/Scripts/SC9L00248.js")
+    @Html.Js("~/Scripts/SC9L00248PopUp.js")
 
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
-    @Scripts.Render("~/bundles/PushNotify")
-    @Scripts.Render("~/bundles/SC9L00243") 
-    @Scripts.Render("~/bundles/SC9L30339")
-
+    @Html.Js("~/Scripts/icrop.push.Lexus.js")
+    @Html.Js("~/Scripts/L3PushNotification.js")
+    @Html.Js("~/Scripts/SC9L30339.js")
+    @Html.Js("~/Scripts/SC9L30341.js")
 
     <script type="text/javascript">
 

@@ -6,15 +6,15 @@
     <title>@ViewBag.Title</title>
 
     @Styles.Render("~/Content/css")
-    @Styles.Render("~/Content/SC9L00401")
-    @Styles.Render("~/Content/L3Common")
+    @Html.Css("~/Content/SC9L00401.css")
+    @Html.Css("~/Content/L3Common.css")
     @RenderSection("css", required: false)
 
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/jqueryui")
-    @Scripts.Render("~/bundles/SC9L00401")
-    @Scripts.Render("~/bundles/L3Common")
+    @Html.Js("~/Scripts/SC9L00401.js")
+    @Html.Js("~/Scripts/L3Common2.js")
 
     @RenderSection("scripts", required: false)
 
