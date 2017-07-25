@@ -34,5 +34,25 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// <param name="stDate">取得対象開始日時</param>
         /// <param name="edDate">取得対象終了日時</param>
         void GetActualData(SC9L10108Model model, string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
+
+        /// <summary>
+        /// 来店予定CSVデータを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="stDate">取得対象開始日時</param>
+        /// <param name="edDate">取得対象終了日時</param>
+        /// <returns>来店予定CSVデータ（文字列）</returns>
+        string GetPlanCsvData(string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
+
+        /// <summary>
+        /// 来店実績CSVデータを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="stDate">取得対象開始日時</param>
+        /// <param name="edDate">取得対象終了日時</param>
+        /// <returns>来店実績CSVデータ（文字列）</returns>
+        string GetActualCsvData(string cdKaisya, string cdTenpo, DateTime stDate, DateTime edDate);
     }
 }
