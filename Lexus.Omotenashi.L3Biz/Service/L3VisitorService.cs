@@ -313,5 +313,20 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
         }
         #endregion
+        
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(CommonKey ck, string syainCd)
+        {
+            var layoutId = DbContext.Visitor.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
+            if (layoutId == null)
+                return "0";
+            else
+                return layoutId;
+        }
     }
 }

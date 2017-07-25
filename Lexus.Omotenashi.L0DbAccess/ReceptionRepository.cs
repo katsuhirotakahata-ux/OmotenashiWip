@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -661,6 +662,49 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dto;
         }
 
+        
+        /// <summary>
+        /// 対象の来店通知データをロックする
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable LockNotifyVisitInfo(decimal cdRtt)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                DbCommand command = this.Connection.CreateCommand();
+
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T T1 ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine("    FOR UPDATE NOWAIT ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", cdRtt);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            catch (OracleException oex)
+            {
+                // ロックできない場合
+                if (oex.Code == 54)
+                {
+                    throw new ApplicationException("7000", oex);
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+            return dt;
+        }
+        
         #endregion
 
         #region 非公開メソッド

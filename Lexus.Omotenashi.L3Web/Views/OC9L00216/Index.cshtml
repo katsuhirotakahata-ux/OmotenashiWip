@@ -13,14 +13,14 @@
 
     <!-- スタイルシート -->
     @Styles.Render("~/Content/css")
-    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
-    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00216.css")" />
+    @Html.Css(WebUtil.PathPrefix + "/Content/Common.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/OC9L00216.css")
 
     <!-- javascript -->
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/jqueryui")
-    <script src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
-    <script src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00216.js")"></script>
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/Common.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00216.js")
     <script type="text/javascript">
 
         OC9L00216.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00216")');

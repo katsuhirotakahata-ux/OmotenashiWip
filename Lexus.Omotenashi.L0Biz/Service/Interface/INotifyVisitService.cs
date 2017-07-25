@@ -45,7 +45,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CdDcstmr">顧客ID</param>
         /// <param name="customerEntity">顧客Entity</param>
         /// <returns></returns>
-        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity);
+        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, ref TVWL010TDTO customerEntity);
 
         /// <summary>
         /// おもてなしDB更新処理

@@ -130,6 +130,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\Lexus.Omotenashi.L0Web\Common\QueryStringHelper.cs">
+      <Link>Common\QueryStringHelper.cs</Link>
+    </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -148,8 +151,12 @@
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
-    <Compile Include="Controllers\OC9L00214Controller.cs" />
-    <Compile Include="Controllers\OC9L00215Controller.cs" />
+    <Compile Include="Controllers\OC9L00214Controller.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\OC9L00215Controller.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Controllers\OC9L00216Controller.cs" />
     <Compile Include="Controllers\OC9L00229Controller.cs">
       <SubType>
@@ -160,14 +167,7 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
-    <Compile Include="Controllers\SC9L30302Controller.cs" />
-    <Compile Include="Controllers\SC9L30303Controller.cs" />
-    <Compile Include="Controllers\SC9L30305Controller.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Controllers\SC9L30313Controller.cs" />
-    <Compile Include="Controllers\SC9L30321Controller.cs" />
-    <Compile Include="Controllers\SC9L30328Controller.cs" />
     <Compile Include="Controllers\SC9L30332Controller.cs" />
     <Compile Include="Controllers\SC9L30333Controller.cs" />
     <Compile Include="Controllers\SC9L30334Controller.cs" />
@@ -176,7 +176,6 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="L3Helper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebService\WebServices.asmx.cs">
       <DependentUpon>WebServices.asmx</DependentUpon>
@@ -567,12 +566,7 @@
     <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
-    <Content Include="Content\SC9L30302.css" />
-    <Content Include="Content\SC9L30303.css" />
-    <Content Include="Content\SC9L30304.css" />
-    <Content Include="Content\SC9L30305.css" />
     <Content Include="Content\SC9L30313.css" />
-    <Content Include="Content\SC9L30321.css" />
     <Content Include="Content\SC9L30332.css" />
     <Content Include="Content\SC9L30333.css" />
     <Content Include="Content\SC9L30334.css" />
@@ -622,7 +616,6 @@
     <Content Include="Content\themes\base\tabs.css" />
     <Content Include="Content\themes\base\theme.css" />
     <Content Include="Content\themes\base\tooltip.css" />
-    <Content Include="Content\SC9L30328.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
@@ -846,22 +839,9 @@
     <Content Include="Views\DummyLogin\Login.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
-    <Content Include="Scripts\Tag\chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\sc-list.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\store-area.tag" />
-    <Content Include="Scripts\Tag\SC9L30305\taiten-list.tag" />
-    <Content Include="Views\SC9L30302\Index.cshtml" />
-    <Content Include="Views\SC9L30303\Index.cshtml" />
-    <Content Include="Views\SC9L30305\Index.cshtml" />
-    <Content Include="Views\SC9L30321\Index.cshtml" />
     <Content Include="Views\Shared\_MainLayout.cshtml" />
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
-    <Content Include="Views\SC9L30328\Index.cshtml" />
     <Content Include="Views\DebugWebService\Index.cshtml" />
     <Content Include="Web_goguchi_taka.config">
       <SubType>Designer</SubType>
