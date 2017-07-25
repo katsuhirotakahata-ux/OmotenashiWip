@@ -19,10 +19,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// 受付日時
+        /// 検知日時
         /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        [Column("DT_KENTI")]
+        public DateTime DtKenti { get; set; }
 
         /// <summary>
         /// グラフ振り分け用の基準時間を取得
@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// <returns>グラフ振り分け用の基準時間</returns>
         public override string GetTargetTime()
         {
-            return DtUketsike.ToString("%Hmm");
+            return DtKenti.ToString("%Hmm");
         }
     }
 }

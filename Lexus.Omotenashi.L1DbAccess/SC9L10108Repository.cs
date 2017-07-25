@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 StringBuilder sql = new StringBuilder();
 
                 sql.AppendLine("SELECT T1.CD_RTT");
-                sql.AppendLine("     , T1.DT_UKETSIKE");
+                sql.AppendLine("     , T1.DT_KENTI");
                 sql.AppendLine("     , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_1 THEN 1 ELSE 0 END) AS NO_CNTSVC ");
                 sql.AppendLine("     , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_2 THEN 1 ELSE 0 END) AS NO_CNTCW ");
                 sql.AppendLine("     , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_3 THEN 1 ELSE 0 END) AS NO_CNTNEW ");
@@ -175,12 +175,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("   AND T1.KB_RTT = :KB_RTT ");
-                sql.AppendLine("   AND T1.DT_UKETSIKE BETWEEN :DT_UKETSIKE_ST AND :DT_UKETSIKE_ED ");
+                sql.AppendLine("   AND T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
                 sql.AppendLine("   AND T1.DT_UKETSIKE IS NOT NULL ");
                 sql.AppendLine("   AND T1.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) ");
                 sql.AppendLine(" GROUP BY ");
                 sql.AppendLine("       T1.CD_RTT ");
-                sql.AppendLine("     , T1.DT_UKETSIKE");
+                sql.AppendLine("     , T1.DT_KENTI");
 
                 command.CommandText = sql.ToString();
 
@@ -188,8 +188,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
                 command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotificationTarget);
-                command.Add(":DT_UKETSIKE_ST", dtStart);
-                command.Add(":DT_UKETSIKE_ED", dtEnd);
+                command.Add(":DT_KENTI_ST", dtStart);
+                command.Add(":DT_KENTI_ED", dtEnd);
                 command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 command.Add(":CD_UKEST_60", L2Constant.TVWL225TConst.CD_UKEST.Leaving);
                 command.Add(":KB_MOKUTEKI_1", L2Constant.TVWL221MConst.KB_MOKUTEKI.Service);

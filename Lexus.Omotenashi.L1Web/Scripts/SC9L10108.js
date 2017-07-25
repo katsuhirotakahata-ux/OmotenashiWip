@@ -7,14 +7,14 @@ SC9L10108 = function () {
  */
 SC9L10108.CONST = {
   BG_COLOR: {
-    PLN_SC: "rgba(243,152,0,0.7)",
-    PLN_SW: "rgba(0,129,204,0.7)",
-    PLN_SH: "rgba(0,154,83,0.7)",
-    PLN_TH: "rgba(231,51,110,0.7)",
-    ACT_SC: "rgba(243,152,0,1)",
-    ACT_SW: "rgba(0,129,204,1)",
-    ACT_SH: "rgba(0,154,83,1)",
-    ACT_TH: "rgba(231,51,110,1)"
+    PLN_SC: "rgba(91,155,213,0.7)",
+    PLN_SW: "rgba(237,125,49,0.7)",
+    PLN_SH: "rgba(209,121,196,0.7)",
+    PLN_TH: "rgba(255,192,0,0.7)",
+    ACT_SC: "rgba(91,155,213,1)",
+    ACT_SW: "rgba(237,125,49,1)",
+    ACT_SH: "rgba(209,121,196,1)",
+    ACT_TH: "rgba(255,192,0,1)"
   },
   LB_NAME: {
     PLN_SC: "サービス(予定)",

@@ -378,6 +378,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("        AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("        AND T1.KB_RTT = :KB_RTT ");
                 sql.AppendLine("        AND T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("        AND T1.DT_UKETSIKE IS NOT NULL ");
                 sql.AppendLine("        AND T1.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) ");
                 sql.AppendLine("      GROUP BY ");
                 sql.AppendLine("            T1.CD_RTT ");
