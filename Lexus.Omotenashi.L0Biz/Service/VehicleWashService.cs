@@ -1379,7 +1379,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.fgService = dto.CstmrInfo.FgService;                         // サービス判断フラグ
                 work.Sntagyme = dto.CstmrInfo.MjSntagyme;                         // その他ご用命
                 work.CdStatus = dto.CstmrInfo.CdStatus;                           // 作業ステータスコード
-                work.mjStatus = dto.DtDisabled.HasValue                                              ? "洗車キャンセル"
+                work.mjStatus = dto.DtDisabled.HasValue ? "洗車キャンセル"
                               : dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH ? dto.CstmrInfo.MjStatus + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide)
                               : dto.CstmrInfo.MjStatus;
                 work.IsChangeExpress = dto.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && dto.CstmrInfo.FgService != "1" ? "1" : "0";
@@ -1631,11 +1631,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 r.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
                             r.Delete = true;
 
+
                             // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
                             if (mode == WashListType.WashAllList &&
                                 r.DT_WASH_START.HasValue)
                             {
                                 r.DtWorkCompDisp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
+                            }
+                            else
+                            {
+                                r.DtWorkStartDisp = r.DtWorkStart;
+                                r.DtWorkCompDisp = r.DtWorkComp;
                             }
 
                             elm.Data.Add(r);
