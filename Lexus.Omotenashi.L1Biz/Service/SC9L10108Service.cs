@@ -200,75 +200,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
         }
-        
-        #endregion
 
-        #region 非公開関数
-
-        /// <summary>
-        /// グラフ及びアンドン情報を設定します。
-        /// </summary>
-        /// <typeparam name="T">SC9L10108AndonDataBase</typeparam>
-        /// <param name="list">データリスト</param>
-        /// <param name="model">モデル</param>
-        private void SetGraphAndAndonData<T>(List<T> list, SC9L10108Model model, 
-            SC9L10108AndonData andonData, SC9L10108GraphData graphData) where T : SC9L10108AndonDataBase
-        {
-            // グラフ用最少時間、最大時間
-            int minTime = model.GraphData.GraphStartTime * (60 / model.GraphData.GraphIntervalTime);
-            int maxTime = model.GraphData.GraphEndTime * (60 / model.GraphData.GraphIntervalTime);
-
-            // 時間分各グラフ用リストを初期化
-            for (int i = minTime; i <= maxTime + 2; i++)
-            {
-                graphData.CarWash.Add(0);
-                graphData.Service.Add(0);
-                graphData.Opportunity.Add(0);
-                graphData.Other.Add(0);
-            }
-
-            foreach (var item in list)
-            {
-                // アンドン情報生成
-                andonData.VisitCount++;
-                andonData.CarWashCount = andonData.CarWashCount + item.NoCntCw;
-                andonData.ServiceCount = andonData.ServiceCount + item.NoCntSvc;
-                andonData.OpportunityCount = andonData.OpportunityCount + item.NoCntNew;
-                andonData.OtherCount = andonData.OtherCount + item.NoCntOth;
-
-                // グラフデータ生成
-                string tagetTime = item.GetTargetTime();
-
-                int time = 0;
-                int tm;
-                if (int.TryParse(tagetTime, out tm))
-                {
-                    time = (tm / 100) * (60 / model.GraphData.GraphIntervalTime) + (tm % 100) / model.GraphData.GraphIntervalTime;
-                }
-
-                int index = time - minTime;
-
-                if (index < 0)
-                {
-                    index = 0;
-                }
-                else if (index >= (maxTime - minTime) + 2)
-                {
-                    // 前後に対象外の要素があるため2加算
-                    index = (maxTime - minTime) + 2;
-                }
-                else
-                {
-                    // 先頭に対象外の要素があるため1加算
-                    index++;
-                }
-
-                graphData.CarWash[index] = graphData.CarWash[index] + item.NoCntCw;
-                graphData.Service[index] = graphData.Service[index] + item.NoCntSvc;
-                graphData.Opportunity[index] = graphData.Opportunity[index] + item.NoCntNew;
-                graphData.Other[index] = graphData.Other[index] + item.NoCntOth;
-            }
-        }
 
         /// <summary>
         /// 来店予定CSVデータを取得
@@ -618,6 +550,71 @@ namespace Lexus.Omotenashi.L1Biz.Service
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// グラフ及びアンドン情報を設定します。
+        /// </summary>
+        /// <typeparam name="T">SC9L10108AndonDataBase</typeparam>
+        /// <param name="list">データリスト</param>
+        /// <param name="model">モデル</param>
+        private void SetGraphAndAndonData<T>(List<T> list, SC9L10108Model model, 
+            SC9L10108AndonData andonData, SC9L10108GraphData graphData) where T : SC9L10108AndonDataBase
+        {
+            // グラフ用最少時間、最大時間
+            int minTime = model.GraphData.GraphStartTime * (60 / model.GraphData.GraphIntervalTime);
+            int maxTime = model.GraphData.GraphEndTime * (60 / model.GraphData.GraphIntervalTime);
+
+            // 時間分各グラフ用リストを初期化
+            for (int i = minTime; i <= maxTime + 2; i++)
+            {
+                graphData.CarWash.Add(0);
+                graphData.Service.Add(0);
+                graphData.Opportunity.Add(0);
+                graphData.Other.Add(0);
+            }
+
+            foreach (var item in list)
+            {
+                // アンドン情報生成
+                andonData.VisitCount++;
+                andonData.CarWashCount = andonData.CarWashCount + item.NoCntCw;
+                andonData.ServiceCount = andonData.ServiceCount + item.NoCntSvc;
+                andonData.OpportunityCount = andonData.OpportunityCount + item.NoCntNew;
+                andonData.OtherCount = andonData.OtherCount + item.NoCntOth;
+
+                // グラフデータ生成
+                string tagetTime = item.GetTargetTime();
+
+                int time = 0;
+                int tm;
+                if (int.TryParse(tagetTime, out tm))
+                {
+                    time = (tm / 100) * (60 / model.GraphData.GraphIntervalTime) + (tm % 100) / model.GraphData.GraphIntervalTime;
+                }
+
+                int index = time - minTime;
+
+                if (index < 0)
+                {
+                    index = 0;
+                }
+                else if (index >= (maxTime - minTime) + 2)
+                {
+                    // 前後に対象外の要素があるため2加算
+                    index = (maxTime - minTime) + 2;
+                }
+                else
+                {
+                    // 先頭に対象外の要素があるため1加算
+                    index++;
+                }
+
+                graphData.CarWash[index] = graphData.CarWash[index] + item.NoCntCw;
+                graphData.Service[index] = graphData.Service[index] + item.NoCntSvc;
+                graphData.Opportunity[index] = graphData.Opportunity[index] + item.NoCntNew;
+                graphData.Other[index] = graphData.Other[index] + item.NoCntOth;
+            }
+        }
 
         /// <summary>
         /// CSV形式の単体項目の設定を行う
