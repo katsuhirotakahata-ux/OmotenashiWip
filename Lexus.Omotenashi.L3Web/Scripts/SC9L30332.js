@@ -1611,8 +1611,14 @@ var L30332Const;
                         cstmrId: aCstmrId
                     },
                     function (data, textStatus, xhr) {
-                        if (data != "0") {
-                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
+
+                        switch (data) {
+                            case "0001":     // DBエラー
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
+                                break;
+                            case "0002":     // 受付未完了エラー
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[13]);
+                                break;
                         }
                     },
                     function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1921,16 +1927,16 @@ var L30332Const;
                 msg = msg + ":";
             }
             console.error(msg + err);
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.LoadComplete();
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
         },
 
         /* aJaxエラー時の処理 */
         aJaxErrData: function (msg) {
             console.error(msg);
-            Common.errorLog(msg); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg);
             L3Common.LoadComplete();
+            Common.errorLog(msg);       // サーバーにエラーlog送信
         },
 
         /* aJaxエラー時の処理 */
@@ -1940,9 +1946,9 @@ var L30332Const;
                 msg = msg + ":";
             }
             console.error(XMLHttpRequest);
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
             L3Common.LoadComplete();
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
         }
     };
 

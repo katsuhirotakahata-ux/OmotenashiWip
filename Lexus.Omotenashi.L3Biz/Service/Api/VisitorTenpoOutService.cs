@@ -33,12 +33,32 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// チップNo
         /// </summary>
-        public decimal ChipNo { get; set; }   
+        public decimal ChipNo { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        public string kbRChip { get; set; }   
 
         /// <summary>
         /// 顧客ID
         /// </summary>
         public decimal CstmrCd { get; set; }
+
+        /// <summary>
+        /// エラー時のメッセージを取得する
+        /// </summary>
+        /// <returns></returns>
+        public string GetParameterString()
+        {
+            return string.Format("rttId:{0}, noChip:{1}, kbRChip:{2}, kbExist:{3}, cstmrId:{4}"
+                                 , this.RttCd
+                                 , this.ChipNo
+                                 , this.kbRChip
+                                 , this.ExistKbn
+                                 , this.CstmrCd);
+        }
+
     }
     #endregion
 }
@@ -67,6 +87,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             /// 登録
             /// </summary>
             public const string REGISTER = "1";
+        }
+
+        /// <summary>
+        /// 退店区分
+        /// </summary>
+        public static class TAITEN_CODE_API
+        {
+            /// <summary>
+            /// 処理OK
+            /// </summary>
+            public const string OK = "0";
+
+            /// <summary>
+            /// 処理NG (例外等)
+            /// </summary>
+            public const string ERR = "-1";
+
+            /// <summary>
+            /// 受付未完了エラー
+            /// </summary>
+            public const string RECEP_COMP_ERR = "-2";
         }
 
         public enum LogDiv
@@ -307,6 +348,60 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ReturnCode.SUCCESS;
+        }
+        #endregion
+
+        #region 退店登録API
+        /// <summary>
+        ///　退店API
+        /// </summary>
+        /// <returns></returns>
+        public string SetTaiten(CommonParameter cp, RegistOutside ro)
+        {
+            string ret = TAITEN_CODE_API.OK;
+
+            // 入力チェック
+            if (Util.IsNullOrEmpty(cp.cdKaisya))
+                throw new ArgumentException(string.Format("Argment Err ({0} cdKaisya)", FUNC_ID));
+
+            if (Util.IsNullOrEmpty(cp.cdTenpo))
+                throw new ArgumentException(string.Format("Argment Err ({0} cdTenpo)", FUNC_ID));
+
+            if (ro == null)
+                throw new ArgumentException(string.Format("Argment Err ({0} RegistOutside)", FUNC_ID));
+
+            if (Util.IsNullOrEmpty(ro.ExistKbn))
+                throw new ArgumentException(string.Format("Argment Err ({0} ExistKbn)", FUNC_ID));
+
+            if (Util.IsNullOrEmpty(ro.kbRChip) || 
+                ((ro.kbRChip != L3Constant.DB.KB_RCHIP.PARENT) && (ro.kbRChip != L3Constant.DB.KB_RCHIP.CHILD)))
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " kbRChip)");
+
+
+            // 受付完了チェック
+            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+            if (ro.kbRChip == L3Constant.DB.KB_RCHIP.PARENT &&
+                l0context.ReceptionService.IsReceptionAcceptComp(ro.RttCd) != ReceptionService.ResultCode.Success)
+            {
+                return TAITEN_CODE_API.RECEP_COMP_ERR;
+            }
+
+            // 来店者/同伴者ステータスの生成、情報設定
+            var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId) { 
+                CdKaisya = cp.cdKaisya,
+                CdTenpo = cp.cdTenpo,
+                CdRtt = ro.RttCd
+            };
+
+            // 退店登録
+            int count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, ro.kbRChip, ro.ChipNo);
+            if (count == 0)
+            {
+                //更新0件の場合はError
+                throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetTaiten" + cp.GetParameterString() + " " + ro.GetParameterString());
+            }
+
+            return ret;
         }
         #endregion
 

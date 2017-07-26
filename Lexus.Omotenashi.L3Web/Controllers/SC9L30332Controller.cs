@@ -501,59 +501,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            int ret = -ReturnCode.ERR_MODULE;
-
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-
-            var outsideInfo = new RegistOutside();
-            outsideInfo.RttCd = Decimal.Parse(rttid);
-            outsideInfo.ChipNo = Decimal.Parse(chipNo);
-            outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
-            outsideInfo.ExistKbn = "1";
-
-            // SC紐づけ解除フラグ
-            bool ScClear = (chipkb == L3Constant.DB.KB_RCHIP.PARENT);
+            string ret = L3VisitorService.TAITEN_CODE.ERR;
 
             try
             {
+                // 退店登録データ
+                RegistOutside ro = new RegistOutside()
+                {
+                    RttCd = Decimal.Parse(rttid),
+                    ChipNo = Decimal.Parse(chipNo),
+                    CstmrCd = Decimal.Parse(cstmrId),
+                    kbRChip = chipkb,
+                    ExistKbn = "1"
+                };
+
                 this.Context.Start();
 
-                // 退店処理
-                ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
-
-                // メインチップの退店
-                if (chipkb == "1") 
-                {
-                    // SC紐づけ解除
-                    ret = this.Context.scStaff.SetScOutaiCancel(cp, outsideInfo.RttCd);
-
-                    Log.Trace(cp.TraceProgress("Leave"));
-                    l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
-                }
+                // 退店登録
+                ret = Context.L3Visitor.SetTaiten(cp, ro);
 
                 this.Context.Success();
+
+                if (ret == L3VisitorService.TAITEN_CODE.OK)
+                {
+                    // コンテキスト再生成
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3Visitor.NotifyTaiten(FUNC_ID, cp, ro);
+                }
             }
             catch (Exception ex)
             {
-                ret = -1;
-                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-            }
 
-            if (ret == ReturnCode.SUCCESS)
-            {
-                // コンテキスト再生成
-                L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                if (this.Context.DbContext.CurrentTransaction != null)
+                    this.Context.Abort();
 
-                // 退店通知
-                l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, outsideInfo.RttCd, outsideInfo.ChipNo, outsideInfo.CstmrCd, outsideInfo.ExistKbn);
-
-                // SC在店設定変更通知
-                if (ScClear) 
-                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
-
-                // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(this.cp.cdKaisya, this.cp.cdTenpo, outsideInfo.RttCd);
             }
 
             Log.Trace(cp.TraceEnd());

@@ -9,6 +9,16 @@ namespace Lexus.Omotenashi.L3Biz.Common
     public static class Util
     {
         /// <summary>
+        /// オブジェクトをStringに変換する
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <returns></returns>
+        public static string CnvObjectToString(object obj)
+        {
+            return (obj == null ? "null" : obj.ToString());
+        }
+
+        /// <summary>
         /// Null、空文字チェック
         /// </summary>
         /// <param name="str">対象文字列</param>
