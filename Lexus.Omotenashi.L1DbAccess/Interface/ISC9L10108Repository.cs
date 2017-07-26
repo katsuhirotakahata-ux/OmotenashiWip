@@ -24,8 +24,24 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <returns>来店実績情報</returns>
         DataTable GetActualData(string cdKaisya, string cdTenpo, DateTime dtStart, DateTime dtEnd);
 
+        /// <summary>
+        /// 来店実績CSV情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtStart">取得開始日時</param>
+        /// <param name="dtEnd">取得終了日時</param>
+        /// <returns>来店実績CSV情報</returns>
+        DataTable GetActualCsvData(string cdKaisya, string cdTenpo, DateTime dtStart, DateTime dtEnd);
 
-
-
+        /// <summary>
+        /// 特記事項名称取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtStart">取得開始日時</param>
+        /// <param name="dtEnd">取得終了日時</param>
+        /// <returns>来店実績CSV情報</returns>
+        List<string> GetTokkiJikoNameList(string cdKaisya, string cdTenpo);
     }
 }
