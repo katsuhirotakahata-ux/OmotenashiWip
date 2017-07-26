@@ -227,7 +227,6 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // 来店実績データ取得
                 if (isGetActualData == "1")
                 {
-                    // TODO:とりあえず仮
                     string csvDataAct = this.Context.SC9L10108Service.GetActualCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
                     zip.AddEntry(csvFileNamePrefix + "来店実績.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataAct));
                 }
