@@ -6,6 +6,8 @@ using System.Web.Mvc;
 using System.Reflection;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
+using System.IO;
 using Newtonsoft.Json;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
@@ -72,6 +74,17 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     this.Model.DtDisplay = displayDate;
                 }
 
+                // 各種設定値取得
+                this.Model.TmDisplayStartTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.TmDisplayStartTime.CdSetting, "8");
+                this.Model.TmDisplayEndTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.TmDisplayEndTime.CdSetting, "20");
+                this.Model.TmDisplayIntervalTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.TmDisplayIntervalTime.CdSetting, "60");
+
+                // 表示対象時間情報を取得
+                this.Context.SC9L10108Service.SetTmDisplayData(this.Model);
+
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
                 return View(this.Model);
@@ -128,12 +141,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     GraphData = new SC9L10108Graph()
                 };
 
-                data.GraphData.GraphStartTime = int.Parse(GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock,
-                        L0Constant.TVWL003MConst.L1.GraphStartTime.CdSetting, "8"));
-                data.GraphData.GraphEndTime = int.Parse(GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock,
-                        L0Constant.TVWL003MConst.L1.GraphEndTime.CdSetting, "20"));
-                data.GraphData.GraphIntervalTime = int.Parse(GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock,
-                        L0Constant.TVWL003MConst.L1.GraphIntervalTime.CdSetting, "30"));
+                // 各種設定値取得
+                data.GraphData.GraphStartTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.GraphStartTime.CdSetting, "8");
+                data.GraphData.GraphEndTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.GraphEndTime.CdSetting, "20");
+                data.GraphData.GraphIntervalTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                        L0Constant.TVWL003MConst.L1.GraphIntervalTime.CdSetting, "30");
 
                 // ラベル情報を取得
                 this.Context.SC9L10108Service.SetGraphLabelData(data);
@@ -141,13 +155,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // 来店予定データ取得
                 if (isGetPlanData == "1")
                 {
-                    this.Context.SC9L10108Service.GetPlanData(data, UserInfo.CdKaisya, UserInfo.CdSyozoTen, displayDate, displayTime);
+                    this.Context.SC9L10108Service.GetPlanDataForGraph(data, UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
                 }
 
                 // 来店実績データ取得
                 if (isGetActualData == "1")
                 {
-                    this.Context.SC9L10108Service.GetActualData(data, UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
+                    this.Context.SC9L10108Service.GetActualDataForGraph(data, UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
                 }
 
                 ret = Content(JsonConvert.SerializeObject(data), "application/json");
@@ -163,10 +177,106 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             return ret;
         }
-        
+
+        /// <summary>
+        /// CSVファイルの出力処理
+        /// </summary>
+        /// <param name="displayDate">取得対象日</param>
+        /// <param name="displayTime">取得対象時間</param>
+        /// <param name="isGetPlanData">予定取得フラグ</param>
+        /// <param name="isGetActualData">実績取得フラグ</param>
+        /// <returns></returns>
+        public ActionResult OutputCsv(string displayDate, string displayTime, string isGetPlanData, string isGetActualData)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:displayDate=[{0}], displayTime=[{1}], isGetPlanData=[{2}], isGetActualData=[{3}])",
+                displayDate, displayTime, isGetPlanData, isGetActualData);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            try
+            {
+                string csvFileNamePrefix = string.Empty;
+
+                // 取得開始日時
+                DateTime stDate;
+                DateTime.TryParseExact(displayDate, "yyyy/MM/dd", null, DateTimeStyles.None, out stDate);
+
+                // 取得終了日時
+                DateTime edDate;
+                if (string.IsNullOrWhiteSpace(displayTime))
+                {
+                    // 取得対象時間未指定時、取得対象日の23:59:59までとする
+                    edDate = new DateTime(stDate.Year, stDate.Month, stDate.Day, 23, 59, 59);
+                    csvFileNamePrefix = stDate.ToString("yyyyMMdd_HHmm_");
+                }
+                else
+                {
+                    DateTime.TryParseExact(displayDate + displayTime, "yyyy/MM/ddHH:mm", null, DateTimeStyles.None, out edDate);
+                    csvFileNamePrefix = edDate.ToString("yyyyMMdd_HHmm_");
+                }
+
+                var zip = new Ionic.Zip.ZipFile(Encoding.GetEncoding("shift_jis"));
+
+                // 来店予定データ取得
+                if (isGetPlanData == "1")
+                {
+                    string csvDataPln = this.Context.SC9L10108Service.GetPlanCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
+                    zip.AddEntry(csvFileNamePrefix + "来店予定.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataPln));
+                }
+
+                // 来店実績データ取得
+                if (isGetActualData == "1")
+                {
+                    // TODO:とりあえず仮
+                    string csvDataAct = this.Context.SC9L10108Service.GetActualCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
+                    zip.AddEntry(csvFileNamePrefix + "来店実績.csv", Encoding.GetEncoding("Shift_JIS").GetBytes(csvDataAct));
+                }
+
+                var ms = new MemoryStream();
+                zip.Save(ms);
+                ms.Position = 0;
+
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return File(ms, System.Net.Mime.MediaTypeNames.Application.Zip, csvFileNamePrefix + "来店情報.zip");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// 設定値マスタより値を取得しint型で返却します。
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private int GetSetteingMasterValueToInt(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            string settingVal = GetSetteingMasterValue(cdGmBlock, cdSetting, defaultValue);
+
+            int ret = 0;
+
+            if (int.TryParse(settingVal, out ret))
+            {
+                return ret;
+            }
+
+            if (int.TryParse(defaultValue, out ret))
+            {
+                return ret;
+            }
+
+            return 0;
+        }
+
         /// <summary>
         /// 設定値マスタより値を取得
         /// </summary>

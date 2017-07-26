@@ -11,6 +11,9 @@ namespace Lexus.Omotenashi.L1Biz.Models
     /// </summary>
     public class SC9L10108GraphData
     {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public SC9L10108GraphData() 
         { 
             Service = new List<int>();
