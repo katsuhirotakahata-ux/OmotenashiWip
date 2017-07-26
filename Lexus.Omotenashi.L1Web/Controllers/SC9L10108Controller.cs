@@ -215,7 +215,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     csvFileNamePrefix = edDate.ToString("yyyyMMdd_HHmm_");
                 }
 
-                var zip = new Ionic.Zip.ZipFile();
+                var zip = new Ionic.Zip.ZipFile(Encoding.GetEncoding("shift_jis"));
 
                 // 来店予定データ取得
                 if (isGetPlanData == "1")
