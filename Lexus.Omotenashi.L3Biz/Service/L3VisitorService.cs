@@ -268,7 +268,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // チップ情報を取得する
             TVWL310TModel L310TModel = l0context.TVWL310TService.GetTable(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd, taitenInfo.ChipNo);
-            taitenInfo.ExistKbn = L310TModel.kbRChip;
+            taitenInfo.kbRChip = L310TModel.kbRChip;
 
             // 退店処理
             Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Add"));
@@ -293,29 +293,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             return TAITEN_CODE.OK;
-
-        }
-
-        /// <summary>
-        /// 退店通知
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="taitenInfo"></param>
-        /// <returns></returns>
-        public void NotifyTaiten(string funcid, CommonParameter cp, RegistOutside ro) 
-        {
-            // 退店通知
-            ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(funcid, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-
-            // SC在店設定変更通知
-            if (ro.kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
-            {
-                ServiceContext.L3PushNotify.SendNotifyScScheduleSet(funcid, cp);
-            }
-
-            // 顧客情報更新通知
-            var l0context = new L0ServiceContext(funcid, ServiceContext);
-            l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, ro.RttCd);
 
         }
 

@@ -503,17 +503,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             string ret = L3VisitorService.TAITEN_CODE.ERR;
 
+            // 退店登録データ
+            RegistOutside ro = new RegistOutside()
+            {
+                RttCd = Decimal.Parse(rttid),
+                ChipNo = Decimal.Parse(chipNo),
+                CstmrCd = Decimal.Parse(cstmrId),
+                kbRChip = chipkb,
+                ExistKbn = "1"
+            };
+
             try
             {
-                // 退店登録データ
-                RegistOutside ro = new RegistOutside()
-                {
-                    RttCd = Decimal.Parse(rttid),
-                    ChipNo = Decimal.Parse(chipNo),
-                    CstmrCd = Decimal.Parse(cstmrId),
-                    kbRChip = chipkb,
-                    ExistKbn = "1"
-                };
 
                 this.Context.Start();
 
@@ -522,20 +523,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 this.Context.Success();
 
-                if (ret == L3VisitorService.TAITEN_CODE.OK)
-                {
-                    // コンテキスト再生成
-                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3Visitor.NotifyTaiten(FUNC_ID, cp, ro);
-                }
             }
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+            }
 
-                if (this.Context.DbContext.CurrentTransaction != null)
-                    this.Context.Abort();
-
+            if (ret == L3VisitorService.TAITEN_CODE.OK)
+            {
+                // 退店通知送信
+                L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
             }
 
             Log.Trace(cp.TraceEnd());

@@ -103,15 +103,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="taitenInfo"></param>
         /// <returns></returns>
         string SetTaiten(CommonParameter cp, RegistOutside taitenInfo);
-
-        /// <summary>
-        /// 退店通知
-        /// </summary>
-        /// <param name="funcid"></param>
-        /// <param name="cp"></param>
-        /// <param name="ro"></param>
-        /// <param name="l3context"></param>
-        void NotifyTaiten(string funcid, CommonParameter cp, RegistOutside ro);
         #endregion
     }
 }
