@@ -58,11 +58,6 @@
     <Compile Include="Interface\Batch\INoticeWorkWarningSerive.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
     <Compile Include="Interface\IL3VisitorService.cs" />
-    <Compile Include="Interface\Views\ISC9L30302Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30303Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30305Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30321Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30328Service.cs" />
     <Compile Include="Interface\Views\ISC9L30332Service.cs" />
     <Compile Include="Interface\Views\ISC9L30333Service.cs" />
     <Compile Include="Interface\Views\ISC9L30334Service.cs" />
@@ -83,16 +78,12 @@
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
     <Compile Include="Models\MC9L30501Model.cs" />
     <Compile Include="Models\MC9L30901Model.cs" />
-    <Compile Include="Models\SC9L30302Model.cs" />
-    <Compile Include="Models\SC9L30303Model.cs" />
-    <Compile Include="Models\SC9L30304Model.cs" />
     <Compile Include="Models\SC9L30305Model.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Models\SC9L30321Model.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Models\SC9L30328Model.cs" />
     <Compile Include="Models\SC9L30342Model.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\IC9L30505RequestXmlData.cs" />
@@ -137,11 +128,6 @@
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
     <Compile Include="Service\Batch\NoticeWorkWarningSerive.cs" />
     <Compile Include="Service\L3VisitorService.cs" />
-    <Compile Include="Service\Views\SC9L30302Service.cs" />
-    <Compile Include="Service\Views\SC9L30303Service.cs" />
-    <Compile Include="Service\Views\SC9L30305Service.cs" />
-    <Compile Include="Service\Views\SC9L30321Service.cs" />
-    <Compile Include="Service\Views\SC9L30328Service.cs" />
     <Compile Include="Service\Views\SC9L30332Service.cs" />
     <Compile Include="Service\Views\SC9L30333Service.cs" />
     <Compile Include="Service\Views\SC9L30334Service.cs" />
