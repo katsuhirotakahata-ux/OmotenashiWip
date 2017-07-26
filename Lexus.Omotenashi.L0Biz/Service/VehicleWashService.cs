@@ -1472,14 +1472,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     .AsParallel().AsOrdered()
                     .Select(o =>
                     {
+                        SetWorkStartTime(washList.TimeTable, o);
                         if (o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                         {
-                            o.DtWorkStart = o.DT_WASH_START.Value;
                             o.DtWorkStartDisp = o.DT_WASH_START.Value;
                         }
                         else
                         {
-                            SetWorkStartTime(washList.TimeTable, o);
                             o.DtWorkStartDisp = o.DtWorkStart;
                         }
                         return o;
@@ -1615,10 +1614,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 洗車一覧リストの作業中項目の作業完了予定時間には開始実績時間＋時間枠サイズを表示
                             if (mode == WashListType.WashAllList || mode == WashListType.WashManageList)
                             {
-                                r.DtWorkStartDisp = r.DtWorkStart;
+                                r.DtWorkComp = r.DtWorkComp;
                                 if (r.DT_WASH_START.HasValue)
                                 {
-                                    r.DtWorkCompDisp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
+                                    r.DtWorkCompDisp = r.DtWorkStartDisp.AddMinutes(elm.HourPerAmount);
                                 }
                                 else
                                 {
@@ -1685,6 +1684,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 最終枠に詰め込む
                 var elm = queue.Dequeue();
                 var s = lastHour.Schedule.Last();
+                if (mode == WashListType.WashAllList || mode == WashListType.WashManageList)
+                {
+                    elm.DtWorkStartDisp = s.StartTime;
+                    elm.DtWorkCompDisp = s.EndTime;
+                }
                 s.Data.Add(elm);
                 washList.Data.Add(elm);
             }
