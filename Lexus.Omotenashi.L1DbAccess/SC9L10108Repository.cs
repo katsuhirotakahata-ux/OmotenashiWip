@@ -205,6 +205,274 @@ namespace Lexus.Omotenashi.L1DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 来店実績CSV情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtStart">取得開始日時</param>
+        /// <param name="dtEnd">取得終了日時</param>
+        /// <returns>来店実績CSV情報</returns>
+        public DataTable GetActualCsvData(string cdKaisya, string cdTenpo, DateTime dtStart, DateTime dtEnd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT ");
+                sql.AppendLine("	T225.DT_KENTI ");   // 来店時間
+                sql.AppendLine("  , T225.DT_TAITEN ");  // 退店時間
+                sql.AppendLine("  , T225.KJ_OKYAKUM "); // 名義人
+                sql.AppendLine("  , TRIM(T225.KN_OKYAKUSE || ' ' || T225.KN_OKYAKUME) KN_MEIGI ");         // 名義人カナ姓名
+                sql.AppendLine("  , DECODE(T225.KJ_SIYOM, T225.KJ_OKYAKUM, '', T225.KJ_SIYOM) KJ_SIYOM "); // 使用者(名義人と同じならば出さない)
+                sql.AppendLine("  , DECODE(T225.KJ_SIYOM, T225.KJ_OKYAKUM, '', TRIM(T225.KN_SIYOSEI || ' ' || T225.KN_SIYOMEI)) KN_SIYO "); // 使用者カナ姓名(名義人と同じならば出さない)
+                sql.AppendLine("  , NVL(T227.CNT_CSTMR, 0) AS CNT_CSTMR ");  // 来店者数
+                sql.AppendLine("  , CASE WHEN T101.CD_MOKUTEKI_ALL LIKE :CD_MOKUTEKI_LIKE  THEN 1 ELSE 0 END AS CNT_NEGOTIATION ");  // 新車来店組数(来店目的が「商談」の場合に、「１」(固定)を表示)
+                sql.AppendLine("  , NVL2(T101_2.NO_NOSEIRI, 1, 0) AS CNT_FIRST_COMSTORE "); // 新規来店組数
+                sql.AppendLine("  , T225.MJ_SYASYU ");      // 車種
+                sql.AppendLine("  , T225.KJ_RIKUSIM ");     // 陸支
+                sql.AppendLine("  , T225.KB_NOSYASYU ");    // 車種
+                sql.AppendLine("  , T225.CD_NOGYOTAI ");    // 業態
+                sql.AppendLine("  , T225.NO_NOSEIRI ");     // NO
+                sql.AppendLine("  , T225.MJ_KONYUTENPO ");  // 購入店鋪
+                sql.AppendLine("  , M201_2.KJ_TENTANMS ");  // 担当スタッフ店鋪
+                sql.AppendLine("  , M018.CD_IKANMHAN ");    // 移管元販売店コード
+                sql.AppendLine("  , M018.CD_IKANSHAN ");    // 移管先販売店コード
+                sql.AppendLine("  , M018.CD_IKANSTEN ");    // 移管先店鋪コード
+                sql.AppendLine("  , NVL(M017.KB_SINCYU, G05.KB_SINCYU) KB_SINCYU "); // 新中区分
+                sql.AppendLine("  , NVL2(M086.CD_KAISYA, '1', '0') AS KB_CPO ");     // CPO区分(紐づくデータがあれば'1')
+                sql.AppendLine("  , T101.MJ_MOKUP ");       // 来店目的
+                sql.AppendLine("  , T225.KJ_TANSCMEI ");    // 担当ＳＣ
+                sql.AppendLine("  , T101.KJ_MEKA ");        // 担当ＴＳ
+                sql.AppendLine("  , ( "); // ご用命選択
+                sql.AppendLine("		SELECT ',' || LISTAGG( TRIM(T.CD_GOYOMEI), ',') WITHIN GROUP( ORDER BY T.CD_GOYOMEI ) || ',' ");
+                sql.AppendLine("		FROM TVWL021T T ");
+                sql.AppendLine("			 ");
+                sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
+                sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
+                sql.AppendLine("		AND T.CD_RTUKE = T225.CD_RTT ");
+                sql.AppendLine("		AND T.CD_GOYOMEI IS NOT NULL AND T.CD_GOYOMEI <> '0  ' ");
+                sql.AppendLine("	) GOYOMEI_SELECT ");
+                sql.AppendLine("  , ( "); // ご用命フリー
+                sql.AppendLine("		SELECT LISTAGG( REPLACE(T.MJ_VALUE,',','&#44;'), ',') WITHIN GROUP( ORDER BY T.CD_GYMELIST ) ");
+                sql.AppendLine("		FROM TVWL021T T ");
+                sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
+                sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
+                sql.AppendLine("		AND T.CD_RTUKE = T225.CD_RTT ");
+                sql.AppendLine("		AND (T.CD_GOYOMEI IS NULL OR T.CD_GOYOMEI = '0  ') ");
+                sql.AppendLine("	) GOYOMEI_FREE ");
+                sql.AppendLine("  , ( "); // メモ選択
+                sql.AppendLine("		SELECT ',' || LISTAGG( TRIM(T.CD_MOUSI), ',') WITHIN GROUP( ORDER BY T.CD_MOUSI ) || ',' ");
+                sql.AppendLine("		FROM TVWL022T T ");
+                sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
+                sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
+                sql.AppendLine("		AND T.CD_RTUKE = T225.CD_RTT ");
+                sql.AppendLine("		AND T.CD_MOUSI IS NOT NULL ");
+                sql.AppendLine("	) MEMO_SELECT ");
+                sql.AppendLine("  , ( "); // メモフリー
+                sql.AppendLine("		SELECT LISTAGG( REPLACE(T.MJ_VALUE,',','&#44;'), ',') WITHIN GROUP( ORDER BY T.CD_MSOKLIST ) ");
+                sql.AppendLine("		FROM TVWL022T T ");
+                sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
+                sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
+                sql.AppendLine("		AND T.CD_RTUKE = T225.CD_RTT ");
+                sql.AppendLine("		AND T.CD_MOUSI IS NULL ");
+                sql.AppendLine("	) MEMO_FREE ");
+                sql.AppendLine("  , ( "); // 留意選択
+                sql.AppendLine("		SELECT ',' || LISTAGG( TRIM(T.CD_RYUUI), ',') WITHIN GROUP( ORDER BY T.CD_RYUUI ) || ',' ");
+                sql.AppendLine("		FROM TVWL012T T ");
+                sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
+                sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
+                sql.AppendLine("		AND T.CD_RYUUI IS NOT NULL ");
+                sql.AppendLine("	) RYUI_SELECT ");
+                sql.AppendLine("  , ( "); // 留意フリー
+                sql.AppendLine("		SELECT LISTAGG( REPLACE(T.MJ_RYUUI,',','&#44;'), ',') WITHIN GROUP( ORDER BY T.CD_RYUI ) ");
+                sql.AppendLine("		FROM TVWL012T T ");
+                sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
+                sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
+                sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
+                sql.AppendLine("		AND T.CD_RYUUI IS NULL ");
+                sql.AppendLine("	) RYUI_FREE ");
+                sql.AppendLine("-- ☆呈茶(時間)(VIEW予定) ");
+                sql.AppendLine("  , T225.KJ_KYAYOBI1 ");   // 特記事項１
+                sql.AppendLine("  , T225.KJ_KYAYOBI2 ");   // 特記事項２
+                sql.AppendLine("  , T101.MJ_DAISYAME ");   // 代車 ");
+                sql.AppendLine("  , T101.KJ_DRIKUSIM ");   // 代車陸支
+                sql.AppendLine("  , T101.KB_DNOSYASYU ");  // 代車車種
+                sql.AppendLine("  , T101.CD_DNOGYOTAID "); // 代車業態
+                sql.AppendLine("  , T101.NO_DNOSEIRI ");   // 代車NO
+                sql.AppendLine("  , T011.CD_NORIKUSI ");   // 陸支コード
+                sql.AppendLine("  , T010.CD_DCSTMR ");     // お客様コード
+                sql.AppendLine("FROM ");
+                sql.AppendLine("  TVWL225T T225 ");
+                sql.AppendLine("	LEFT OUTER JOIN ( "); // 来店者数
+                sql.AppendLine("		SELECT ");
+                sql.AppendLine("			T.CD_RTT ");
+                sql.AppendLine("			, COUNT(T.CD_CSTMR) AS CNT_CSTMR ");
+                sql.AppendLine("		FROM ");
+                sql.AppendLine("			TVWL227T T ");
+                sql.AppendLine("		GROUP BY ");
+                sql.AppendLine("			T.CD_RTT ");
+                sql.AppendLine("	) T227 ON T225.CD_RTT = T227.CD_RTT ");
+                sql.AppendLine("	LEFT OUTER JOIN ( ");  // 目的名称、目的コード、担当ＴＳ、代車
+                sql.AppendLine("		SELECT ");
+                sql.AppendLine("			  T101.CD_RTT ");
+                sql.AppendLine("			, LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( ORDER BY M.KB_MOKUTEKI , T101.CD_MOKUTEKI,T101.CD_YOYAKU ) MJ_MOKUP ");
+                sql.AppendLine("			, LISTAGG(T101.CD_MOKUTEKI,',') WITHIN GROUP( ORDER BY M.KB_MOKUTEKI, T101.CD_MOKUTEKI ,T101.CD_YOYAKU)	CD_MOKUTEKI_ALL ");
+                sql.AppendLine("			, MIN(T101.KJ_MEKA) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.KJ_MEKA IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) KJ_MEKA ");
+                sql.AppendLine("			, MIN(T101.KJ_DRIKUSIM) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) KJ_DRIKUSIM ");
+                sql.AppendLine("			, MIN(T101.KB_DNOSYASYU) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) KB_DNOSYASYU ");
+                sql.AppendLine("			, MIN(T101.CD_DNOGYOTAID) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) CD_DNOGYOTAID ");
+                sql.AppendLine("			, MIN(T101.NO_DNOSEIRI) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) NO_DNOSEIRI ");
+                sql.AppendLine("			, MIN(T101.MJ_DAISYAME) KEEP (DENSE_RANK FIRST ORDER BY CASE WHEN T101.CD_DNORIKUSI IS NULL THEN 1 ELSE 0 END , T101.CD_YOYAKU) MJ_DAISYAME ");
+                sql.AppendLine("		FROM ");
+                sql.AppendLine("			TVWL101T T101 ");
+                sql.AppendLine("				LEFT JOIN TVWL221M M ");
+                sql.AppendLine("				ON  T101.CD_KAISYA = M.CD_KAISYA AND T101.CD_TENPO = M.CD_TENPO AND T101.CD_MOKUTEKI = M.CD_MOKUTEKI ");
+                sql.AppendLine("		WHERE ");
+                sql.AppendLine("    	    T101.CD_STATUS IN (:CD_STATUS_1, :CD_STATUS_2) "); // 来店済み・退店
+                sql.AppendLine("			AND T101.KB_DELETE <> :KB_DELETE ");   // 非削除
+                sql.AppendLine("		GROUP BY  ");
+                sql.AppendLine("			  T101.CD_RTT ");
+                sql.AppendLine("	) T101 ON T225.CD_RTT = T101.CD_RTT ");
+                sql.AppendLine("	INNER JOIN TVWL010T T010 ");
+                sql.AppendLine("		ON T225.CD_KAISYA = T010.CD_KAISYA AND T225.CD_CSTMR = T010.CD_CSTMR ");
+                sql.AppendLine("	INNER JOIN TVWL011T T011 ");
+                sql.AppendLine("		ON T225.CD_KAISYA = T011.CD_KAISYA AND T225.CD_VCL = T011.CD_VCL AND T225.CD_CSTMR = T011.CD_CSTMR ");
+                sql.AppendLine("	LEFT OUTER JOIN ( "); // 新規来店組数
+                sql.AppendLine("	    SELECT  ");
+                sql.AppendLine("	    	T1.CD_KAISYA ");
+                sql.AppendLine("	      , T3.KJ_RIKUSIM ");
+                sql.AppendLine("    	  , T3.KB_NOSYASYU ");
+                sql.AppendLine("    	  , T3.CD_NOGYOTAID ");
+                sql.AppendLine("    	  , T3.NO_NOSEIRI ");
+                sql.AppendLine("    	FROM  ");
+                sql.AppendLine("	      TVWL225T T1 ");
+                sql.AppendLine("    	    INNER JOIN TVWL101T T2 ");
+                sql.AppendLine("	    		ON T1.CD_KAISYA = T2.CD_KAISYA AND T1.CD_TENPO = T2.CD_TENPO AND T1.CD_RTT = T2.CD_RTT AND T2.CD_MOKUTEKI = :CD_MOKUTEKI ");
+                sql.AppendLine("	    	INNER JOIN TVWL011T T3 ");
+                sql.AppendLine("	    		ON T2.CD_KAISYA = T3.CD_KAISYA AND T2.CD_VCL = T3.CD_VCL AND T2.CD_CSTMR = T3.CD_CSTMR ");
+                sql.AppendLine("	    WHERE ");
+                sql.AppendLine("    		T1.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) ");
+                sql.AppendLine("    	AND T1.DT_KENTI BETWEEN :DT_KENTI_OLD_ST AND :DT_KENTI_OLD_ED ");
+                sql.AppendLine("    	AND T2.CD_STATUS IN (:CD_STATUS_1, :CD_STATUS_2) "); // 来店済み・退店
+                sql.AppendLine("    	AND T2.KB_DELETE <> :KB_DELETE ");
+                sql.AppendLine("    	GROUP BY ");
+                sql.AppendLine("    		T1.CD_KAISYA ");
+                sql.AppendLine("	      , T3.KJ_RIKUSIM ");
+                sql.AppendLine("	      , T3.KB_NOSYASYU ");
+                sql.AppendLine("	      , T3.CD_NOGYOTAID ");
+                sql.AppendLine("	      , T3.NO_NOSEIRI ");
+                sql.AppendLine("	) T101_2 ");
+                sql.AppendLine("		ON T225.CD_KAISYA = T101_2.CD_KAISYA AND T011.KJ_RIKUSIM = T101_2.KJ_RIKUSIM AND T011.KB_NOSYASYU = T101_2.KB_NOSYASYU ");
+                sql.AppendLine("		AND T011.CD_NOGYOTAID = T101_2.CD_NOGYOTAID AND T011.NO_NOSEIRI = T101_2.NO_NOSEIRI ");
+                sql.AppendLine("	LEFT OUTER JOIN TBAZ017M@AI21J M017 "); // 新中区分(i)
+                sql.AppendLine("		ON T225.CD_KAISYA = M017.CD_KAISYA AND T010.CD_DCSTMR = M017.CD_OKYAKU AND T011.CD_NORIKUSI = M017.CD_NORIKUSI ");
+                sql.AppendLine("		AND T011.KB_NOSYASYU = M017.KB_NOSYASYU AND T011.CD_NOGYOTAI = M017.CD_NOGYOTAI AND T011.NO_NOSEIRI = M017.NO_NOSEIRI ");
+                sql.AppendLine("	LEFT OUTER JOIN TBTEC05G@AI21J G05 "); // 新中区分(j)
+                sql.AppendLine("		ON T225.CD_KAISYA = G05.CD_KAISYA AND T010.CD_DCSTMR = G05.CD_OKYAKU AND T011.CD_NORIKUSI = G05.CD_NORIKUSI ");
+                sql.AppendLine("		AND T011.KB_NOSYASYU = G05.KB_NOSYASYU AND T011.CD_NOGYOTAI = G05.CD_NOGYOTAI AND T011.NO_NOSEIRI = G05.NO_NOSEIRI ");
+                sql.AppendLine("	LEFT OUTER JOIN TBV0201M@AI21J M201_2 "); // 担当店舗
+                sql.AppendLine("		ON T225.CD_KAISYA = M201_2.CD_KAISYA AND T010.CD_STAFFTEN = M201_2.CD_TENPO ");
+                sql.AppendLine("	LEFT OUTER JOIN TBAZ018M@AI21J M018 ");  // 移管元販売店コード, 移管先販売店コード. 移管先店鋪コード
+                sql.AppendLine("		ON T225.CD_KAISYA = M018.CD_KAISYA AND T010.CD_DCSTMR = M018.CD_OKYAKU AND T011.CD_NORIKUSI = M018.CD_NORIKUSI ");
+                sql.AppendLine("		AND T011.KB_NOSYASYU = M018.KB_NOSYASYU AND T011.CD_NOGYOTAI = M018.CD_NOGYOTAI AND T011.NO_NOSEIRI = M018.NO_NOSEIRI ");
+                sql.AppendLine("	LEFT OUTER JOIN TBAZ086M@AI21J M086 "); // CPO区分
+                sql.AppendLine("		ON T225.CD_KAISYA = M086.CD_KAISYA AND T010.CD_DCSTMR = M086.CD_OKYAKU AND T011.CD_NORIKUSI = M086.CD_NORIKUSI ");
+                sql.AppendLine("		AND T011.KB_NOSYASYU = M086.KB_NOSYASYU AND M086.CD_NOGYOTAI = M086.CD_NOGYOTAI AND T011.NO_NOSEIRI = M086.NO_NOSEIRI ");
+                sql.AppendLine("WHERE ");
+                sql.AppendLine("	  T225.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("  AND T225.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("  AND T225.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("  AND T225.DT_UKETSIKE IS NOT NULL ");
+                sql.AppendLine("  AND T225.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) "); // 受付完了と退店
+                sql.AppendLine("ORDER BY T225.DT_KENTI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
+                command.Add(":DT_KENTI_OLD_ST", new DateTime(dtStart.Year, dtStart.Month, 1)); // 対象日の月初
+                command.Add(":DT_KENTI_OLD_ED", dtStart);
+                command.Add(":DT_KENTI_ST", dtStart);
+                command.Add(":DT_KENTI_ED", dtEnd);
+                command.Add(":CD_STATUS_1", L1Constant.TVWL101TConst.CD_STATUS.ComingStore);
+                command.Add(":CD_STATUS_2", L1Constant.TVWL101TConst.CD_STATUS.Leaving);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                command.Add(":CD_UKEST_60", L2Constant.TVWL225TConst.CD_UKEST.Leaving);
+                command.Add(":CD_MOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity);
+                command.Add(":CD_MOKUTEKI_LIKE", "%" + L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity + "%");
+                command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 特記事項名リスト取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>特記事項名リスト</returns>
+        public List<string> GetTokkiJikoNameList(string cdKaisya, string cdTenpo)
+        {
+            List<string> list = new List<string>();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT ");
+                sql.AppendLine("	M231.MJ_KUBUNMEI ");
+                sql.AppendLine("FROM ");
+                sql.AppendLine("	TVWL003M M003 ");
+                sql.AppendLine("		INNER JOIN TBV0231M@AI21J M231 ");
+                sql.AppendLine("			ON M003.CD_KAISYA = M231.CD_KAISYA AND M003.CD_SETTING = M231.MJ_KUBUNID AND M231.MJ_BLOCKID = '02' ");
+                sql.AppendLine("WHERE ");
+                sql.AppendLine("	M003.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("	AND M003.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("	AND M003.CD_GMBLOCK = 'L00' ");
+                sql.AppendLine("	AND M003.CD_SETTING IN ('0001', '0003') ");
+                sql.AppendLine("GROUP BY M003.CD_SETTING, M231.MJ_KUBUNMEI ");
+                sql.AppendLine("ORDER BY M003.CD_SETTING ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    list.Add(dr["MJ_KUBUNMEI"].ToString());
+                }
+            }
+
+            return list;
+        }
+
         #endregion
 
         #region 非公開関数

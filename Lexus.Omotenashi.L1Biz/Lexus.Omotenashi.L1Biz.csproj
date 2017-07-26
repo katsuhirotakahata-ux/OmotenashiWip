@@ -54,6 +54,7 @@
     <Compile Include="Models\SC9L10108Graph.cs" />
     <Compile Include="Models\SC9L10108GraphData.cs" />
     <Compile Include="Models\SC9L10108Model.cs" />
+    <Compile Include="Models\SC9L10108CsvDataAct.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\GetReservationBatchService.cs" />
     <Compile Include="Service\Interface\ISC9L10108Service.cs" />

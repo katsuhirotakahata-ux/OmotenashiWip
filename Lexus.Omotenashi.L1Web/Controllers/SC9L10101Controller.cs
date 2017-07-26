@@ -57,6 +57,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
             var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
+            string hoge = this.Context.SC9L10108Service.GetPlanCsvData("02", "", DateTime.Now, DateTime.Now);
+
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
@@ -79,30 +81,33 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
         public ActionResult Csv()
         {
-            DateTime date;
-            if (!DateTime.TryParse(Request["date"], out date))
-            {
-                date = DateTime.Now;
-            }
-            string displayMode = "1";
-            if (!string.IsNullOrEmpty(Request["displayMode"]))
-            {
-                displayMode = Request["displayMode"];
-            }
-            string searchFlag = "1";
-            if (!string.IsNullOrEmpty(Request["searchFlag"]))
-            {
-                searchFlag = Request["searchFlag"];
-            }
-            string searchText = "";
-            if (!string.IsNullOrEmpty(Request["searchText"]))
-            {
-                searchText = Request["searchText"];
-            }
+            //DateTime date;
+            //if (!DateTime.TryParse(Request["date"], out date))
+            //{
+            //    date = DateTime.Now;
+            //}
+            //string displayMode = "1";
+            //if (!string.IsNullOrEmpty(Request["displayMode"]))
+            //{
+            //    displayMode = Request["displayMode"];
+            //}
+            //string searchFlag = "1";
+            //if (!string.IsNullOrEmpty(Request["searchFlag"]))
+            //{
+            //    searchFlag = Request["searchFlag"];
+            //}
+            //string searchText = "";
+            //if (!string.IsNullOrEmpty(Request["searchText"]))
+            //{
+            //    searchText = Request["searchText"];
+            //}
 
-            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"), displayMode, searchFlag, searchText);
+            //            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"), displayMode, searchFlag, searchText);
+            DateTime stDate = new DateTime(2017, 7, 26, 0, 0, 0);
+            DateTime edDate = new DateTime(2017, 7, 26, 23, 59, 59);
+            var csv = this.Context.SC9L10108Service.GetActualCsvData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, stDate, edDate);
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
-            return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
+            return File(data, "text/csv", stDate.ToString("yyyyMMdd") + "_来店実績.csv");
         }
 
         [HttpPost]
