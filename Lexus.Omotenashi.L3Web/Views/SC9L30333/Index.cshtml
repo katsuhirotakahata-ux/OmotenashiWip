@@ -38,25 +38,28 @@
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
-    @Styles.Render("~/Content/SC9L00243")
-    @Styles.Render("~/Content/SC9L00248")
+    @Html.Css("~/Content/SC9L00243.css")
+    @Html.Css("~/Content/SC9L00248.css")
     @Html.Css("~/Content/SC9L30333.css")
-    @Styles.Render("~/Content/SC9L30337")
-    @Styles.Render("~/Content/SC9L30337_Small.css")
-    @Styles.Render("~/Content/SC9L30339")
-    @Styles.Render("~/Content/SC9L30342")
+    @Html.Css("~/Content/SC9L30337.css")
+    @Html.Css("~/Content/SC9L30337_Small.css")
+    @Html.Css("~/Content/SC9L30339.css")
+    @Html.Css("~/Content/SC9L30342.css")
 }
 
 @section scripts {
-    @Scripts.Render("~/bundles/SessionStorage")
+    @Html.Js("~/Scripts/SessionStorage.js")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
-    @Scripts.Render("~/bundles/PushNotify")
-    @Scripts.Render("~/bundles/SC9L00243") 
-    @Scripts.Render("~/bundles/SC9L00248") 
+    @Html.Js("~/Scripts/icrop.push.Lexus.js")
+    @Html.Js("~/Scripts/L3PushNotification.js")
+    @Html.Js("~/Scripts/SC9L00243.js") 
+    @Html.Js("~/Scripts/SC9L00243PopUp.js") 
+    @Html.Js("~/Scripts/SC9L00248.js") 
+    @Html.Js("~/Scripts/SC9L00248PopUp.js") 
     @Html.Js("~/Scripts/SC9L30333.js")
-    @Scripts.Render("~/bundles/SC9L30337")
-    @Scripts.Render("~/bundles/SC9L30339")
-    @Scripts.Render("~/bundles/SC9L30342")
+    @Html.Js("~/Scripts/SC9L30337.js")
+    @Html.Js("~/Scripts/SC9L30339.js")
+    @Html.Js("~/Scripts/SC9L30342.js")
 
     <script>
         /* 詳細ポップアップ */
