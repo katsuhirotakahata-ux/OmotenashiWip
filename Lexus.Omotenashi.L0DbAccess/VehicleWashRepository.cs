@@ -2834,7 +2834,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdYoyaku"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        public TVWL315T_DTO GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2842,7 +2842,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var sb = new StringBuilder();
 
                 sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
-                sb.AppendLine(" SELECT NO_WASH                    ");
+                sb.AppendLine(" SELECT DD_WASHPLAN                ");
+                sb.AppendLine("      , NO_WASH                    ");
+                sb.AppendLine("      , DT_WORKCOMP                ");
                 sb.AppendLine("   FROM TVWL315T                   ");
                 sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA   ");
                 sb.AppendLine("    AND CD_TENPO    = :CD_TENPO    ");
@@ -2873,7 +2875,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
                     else
                     {
-                        return int.Parse(dt.Rows[0][0].ToString());
+                        var dto = new TVWL315T_DTO();
+                        dto.DdWashPlan = dt.Rows[0]["DD_WASHPLAN"].ToString();
+                        dto.NoWash = (int)(decimal)dt.Rows[0]["NO_WASH"];
+                        dto.DtWorkComp = (DateTime)dt.Rows[0]["DT_WORKCOMP"];
+                        return dto;
                     }
                 }
 
