@@ -1616,7 +1616,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             if (mode == WashListType.WashAllList || mode == WashListType.WashManageList)
                             {
                                 r.DtWorkStartDisp = r.DtWorkStart;
-                                r.DtWorkCompDisp = r.DtWorkComp;
+                                if (r.DT_WASH_START.HasValue)
+                                {
+                                    r.DtWorkCompDisp = r.DtWorkStart.AddMinutes(elm.HourPerAmount);
+                                }
+                                else
+                                {
+                                    r.DtWorkCompDisp = r.DtWorkComp;
+                                }
                             }
 
                             elm.Data.Add(r);
