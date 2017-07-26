@@ -1621,6 +1621,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 }
                                 else
                                 {
+                                    r.DtWorkStartDisp = r.DtWorkStart;
                                     r.DtWorkCompDisp = r.DtWorkComp;
                                 }
                             }
@@ -1677,19 +1678,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else
                     break;
             }
-            // 詰め込みきれなかった場合(登録時に除かれるはずなので本来ありえない)
-            var lastHour = washList.TimeTable.Last();
+            // 詰め込みきれなかった場合
+            var lastHour = washList.TimeTable.Last().Schedule.Last();
             while (queue.Any())
             {
                 // 最終枠に詰め込む
                 var elm = queue.Dequeue();
-                var s = lastHour.Schedule.Last();
                 if (mode == WashListType.WashAllList || mode == WashListType.WashManageList)
                 {
-                    elm.DtWorkStartDisp = s.StartTime;
-                    elm.DtWorkCompDisp = s.EndTime;
+                    elm.DtWorkStartDisp = lastHour.StartTime;
+                    elm.DtWorkCompDisp = lastHour.EndTime;
                 }
-                s.Data.Add(elm);
+                lastHour.Data.Add(elm);
                 washList.Data.Add(elm);
             }
 
