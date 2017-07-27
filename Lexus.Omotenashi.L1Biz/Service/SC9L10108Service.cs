@@ -236,6 +236,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var csvDataList = new List<SC9L10108CsvDataAct>();
             CommonUtil.SetDTOListValueFromDataTable(csvDataList, actualCsvData);
 
+            // SMBの単位を取得
+            string smbUnit = this.DbContext.SC9L10108Repository.GetSmbUnit(cdKaisya, cdTenpo);
+            bool isTsView = false;
+            if ("1".Equals(smbUnit))
+            {
+                // エンジニア単位の場合、担当ＴＳを表示
+                isTsView = true;
+            }
+
             // ヘッダー情報
             // ご用命
             var goyomeiList = l0Context.GoyomeiService.GetMasterList(cdKaisya, cdTenpo);
@@ -278,6 +287,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     foreach (string tokki in tokkiList)
                     {
                         SetCsvColumn(csv, tokki);
+                    }
+                }
+                else if ("担当ＴＳ".Equals(column))
+                {
+                    if (isTsView)
+                    {
+                        SetCsvColumn(csv, val);
                     }
                 }
                 else
@@ -365,11 +381,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 車種
                 SetCsvColumn(csv, dto.KbNosyasyu);
                 // 業態
-                string hanKana = Microsoft.VisualBasic.Strings.StrConv(dto.CdNogyotai != null ? dto.CdNogyotai.Trim() : string.Empty,
-                    Microsoft.VisualBasic.VbStrConv.Katakana |
-                    Microsoft.VisualBasic.VbStrConv.Narrow,
-                    0x411);
-                SetCsvColumn(csv, hanKana);
+                SetCsvColumn(csv, ConvertHankakuKana(dto.CdNogyotai));
                 // NO
                 SetCsvColumn(csv, dto.NoNoseiri);
                 // 購入店鋪
@@ -406,7 +418,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 担当ＳＣ
                 SetCsvColumn(csv, dto.KjTanscmei);
                 // 担当ＴＳ
-                SetCsvColumn(csv, dto.KjMeka);
+                if (isTsView)
+                {
+                    SetCsvColumn(csv, dto.KjMeka);
+                }
                 // ご用命選択
                 foreach (var master in goyomeiList)
                 {
@@ -500,7 +515,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 代車車種
                 SetCsvColumn(csv, dto.KbDnosyasyu);
                 // 代車業態
-                SetCsvColumn(csv, dto.CdDnogyotaid);
+                SetCsvColumn(csv, ConvertHankakuKana(dto.CdDnogyotaid));
                 // 代車No
                 SetCsvColumn(csv, dto.NoDnoseiri);
                 // 陸支コード
@@ -512,7 +527,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             // 最終行付与
-            AddLastRowActualCsv(csv, sumCntCstmr, sumCntNegotiation, sumCntFirstNegotiation, sumCntRestore, goyomeiList.Count, memoList.Count, ryuiList.Count, tokkiList.Count);
+            AddLastRowActualCsv(csv, sumCntCstmr, sumCntNegotiation, sumCntFirstNegotiation, sumCntRestore, goyomeiList.Count, memoList.Count, ryuiList.Count, tokkiList.Count, isTsView);
 
             return csv.ToString();
         }
@@ -527,7 +542,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <typeparam name="T">SC9L10108AndonDataBase</typeparam>
         /// <param name="list">データリスト</param>
         /// <param name="model">モデル</param>
-        private void SetGraphAndAndonData<T>(List<T> list, SC9L10108Model model, 
+        private void SetGraphAndAndonData<T>(List<T> list, SC9L10108Model model,
             SC9L10108AndonData andonData, SC9L10108GraphData graphData) where T : SC9L10108AndonDataBase
         {
             // グラフ用最少時間、最大時間
@@ -658,8 +673,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="cntMemo">メモ（申し送り）マスタの件数</param>
         /// <param name="cntRyui">留意事項マスタの件数</param>
         /// <param name="cntTokki">特記事項の件数</param>
+        /// <param name="isTsView">担当TS表示フラグ</param>
         private void AddLastRowActualCsv(StringBuilder csv, int sumCntCstmr, int sumCntNegotiation, int sumCntFirstNegotiation, int sumCntRestore,
-            int cntGoyomei, int cntMemo, int cntRyui, int cntTokki)
+            int cntGoyomei, int cntMemo, int cntRyui, int cntTokki, bool isTsView)
         {
             foreach (string column in ActualCsvHeaderColumns)
             {
@@ -711,6 +727,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         SetCsvColumn(csv, string.Empty);
                     }
                 }
+                else if ("担当ＴＳ".Equals(column))
+                {
+                    if (isTsView)
+                    {
+                        SetCsvColumn(csv, string.Empty);
+                    }
+                }
                 else
                 {
                     SetCsvColumn(csv, string.Empty);
@@ -719,6 +742,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // 行末処理
             SetCsvLine(csv);
+        }
+
+        /// <summary>
+        /// 文字列を半角カナに変換する
+        /// </summary>
+        /// <param name="val">値</param>
+        /// <returns>半角カナに変換された値</returns>
+        private string ConvertHankakuKana(string val)
+        {
+            return Microsoft.VisualBasic.Strings.StrConv(val != null ? val.Trim() : string.Empty,
+                    Microsoft.VisualBasic.VbStrConv.Katakana |
+                    Microsoft.VisualBasic.VbStrConv.Narrow,
+                    0x411);
         }
 
         #endregion

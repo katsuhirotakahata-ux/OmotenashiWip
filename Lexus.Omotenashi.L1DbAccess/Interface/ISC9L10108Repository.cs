@@ -53,5 +53,13 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="dtEnd">取得終了日時</param>
         /// <returns>来店実績CSV情報</returns>
         List<string> GetTokkiJikoNameList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// SMBの単位(ストール表示区分)を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>SMBの単位(0:ストール単位 1:エンジニア単位)</returns>
+        string GetSmbUnit(string cdKaisya, string cdTenpo);
     }
 }

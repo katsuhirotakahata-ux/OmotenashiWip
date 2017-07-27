@@ -231,7 +231,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  , DECODE(T225.KJ_SIYOM, T225.KJ_OKYAKUM, '', TRIM(T225.KN_SIYOSEI || ' ' || T225.KN_SIYOMEI)) KN_SIYO "); // 使用者カナ姓名(名義人と同じならば出さない)
                 sql.AppendLine("  , NVL(T227.CNT_CSTMR, 0) AS CNT_CSTMR ");  // 来店者数
                 sql.AppendLine("  , CASE WHEN T101.CD_MOKUTEKI_ALL LIKE :CD_MOKUTEKI_LIKE  THEN 1 ELSE 0 END AS CNT_NEGOTIATION ");  // 新車来店組数(来店目的が「商談」の場合に、「１」(固定)を表示)
-                sql.AppendLine("  , NVL2(T101_2.NO_NOSEIRI, 1, 0) AS CNT_FIRST_COMSTORE "); // 新規来店組数
+                sql.AppendLine("  , NVL2(T101_2.NO_NOSEIRI, 0, 1) AS CNT_FIRST_COMSTORE "); // 新規来店組数(当月で初めての商談のお客様の場合に「１」(固定))
                 sql.AppendLine("  , T225.MJ_SYASYU ");      // 車種
                 sql.AppendLine("  , T225.KJ_RIKUSIM ");     // 陸支
                 sql.AppendLine("  , T225.KB_NOSYASYU ");    // 車種
@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  , NVL(M017.KB_SINCYU, G05.KB_SINCYU) KB_SINCYU "); // 新中区分
                 sql.AppendLine("  , NVL2(M086.CD_KAISYA, '1', '0') AS KB_CPO ");     // CPO区分(紐づくデータがあれば'1')
                 sql.AppendLine("  , T101.MJ_MOKUP ");       // 来店目的
-                sql.AppendLine("  , T225.KJ_TANSCMEI ");    // 担当ＳＣ
+                sql.AppendLine("  , V224.SYAINSEIYAKU KJ_TANSCMEI ");    // 担当ＳＣ
                 sql.AppendLine("  , T101.KJ_MEKA ");        // 担当ＴＳ
                 sql.AppendLine("  , ( "); // ご用命選択
                 sql.AppendLine("		SELECT ',' || LISTAGG( TRIM(T.CD_GOYOMEI), ',') WITHIN GROUP( ORDER BY T.CD_GOYOMEI ) || ',' ");
@@ -351,6 +351,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("	) T101 ON T225.CD_RTT = T101.CD_RTT ");
                 sql.AppendLine("	INNER JOIN TVWL010T T010 ");
                 sql.AppendLine("		ON T225.CD_KAISYA = T010.CD_KAISYA AND T225.CD_CSTMR = T010.CD_CSTMR ");
+                sql.AppendLine("        LEFT OUTER JOIN TVWL224V V224"); // 担当SC
+                sql.AppendLine("            ON T010.CD_STAFF = V224.CD_SYAIN");
                 sql.AppendLine("	INNER JOIN TVWL011T T011 ");
                 sql.AppendLine("		ON T225.CD_KAISYA = T011.CD_KAISYA AND T225.CD_VCL = T011.CD_VCL AND T225.CD_CSTMR = T011.CD_CSTMR ");
                 sql.AppendLine("	LEFT OUTER JOIN ( "); // 新規来店組数
@@ -474,6 +476,48 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             return list;
+        }
+
+        /// <summary>
+        /// SMBの単位(ストール表示区分)を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>SMBの単位(0:ストール単位 1:エンジニア単位)</returns>
+        public string GetSmbUnit(string cdKaisya, string cdTenpo)
+        {
+            string result = string.Empty;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT ");
+                sql.AppendLine("	M016.NO_STALLHYJ ");
+                sql.AppendLine("FROM ");
+                sql.AppendLine("	TBSA016M@AI21J M016 ");
+                sql.AppendLine("WHERE ");
+                sql.AppendLine("	M016.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("	AND M016.CD_TENPO = :CD_TENPO ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    result = dt.Rows[0]["NO_STALLHYJ"].ToString();
+                }
+            }
+
+            return result;
         }
 
         #endregion
