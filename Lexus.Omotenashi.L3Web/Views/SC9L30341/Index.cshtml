@@ -13,6 +13,7 @@
 @section css {
     
     @Styles.Render("~/Content/themes/base/css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/OC9L00406.css")
     @Html.Css("~/Content/SC9L30341.css")
     @Html.Css("~/Content/SC9L00248.css")
 
@@ -30,6 +31,7 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")
     @Html.Js("~/Scripts/SC9L30339.js")
     @Html.Js("~/Scripts/SC9L30341.js")
 
