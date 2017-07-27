@@ -250,7 +250,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  , ( "); // ご用命選択
                 sql.AppendLine("		SELECT ',' || LISTAGG( TRIM(T.CD_GOYOMEI), ',') WITHIN GROUP( ORDER BY T.CD_GOYOMEI ) || ',' ");
                 sql.AppendLine("		FROM TVWL021T T ");
-                sql.AppendLine("			 ");
                 sql.AppendLine("		WHERE T.CD_KAISYA = T225.CD_KAISYA ");
                 sql.AppendLine("		AND T.CD_TENPO = T225.CD_TENPO ");
                 sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
@@ -276,6 +275,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
                 sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
                 sql.AppendLine("		AND T.CD_RTUKE = T225.CD_RTT ");
+                sql.AppendLine("		AND T.CD_STATUS IN (:CD_STATUS_EFFECTIVENESS, :CD_STATUS_COMPLETE) ");
                 sql.AppendLine("		AND T.CD_MOUSI IS NOT NULL ");
                 sql.AppendLine("	) MEMO_SELECT ");
                 sql.AppendLine("  , ( "); // メモフリー
@@ -286,6 +286,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("		AND T.CD_VCL = T225.CD_VCL ");
                 sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
                 sql.AppendLine("		AND T.CD_RTUKE = T225.CD_RTT ");
+                sql.AppendLine("		AND T.CD_STATUS IN (:CD_STATUS_EFFECTIVENESS, :CD_STATUS_COMPLETE) ");
                 sql.AppendLine("		AND T.CD_MOUSI IS NULL ");
                 sql.AppendLine("	) MEMO_FREE ");
                 sql.AppendLine("  , ( "); // 留意選択
@@ -343,7 +344,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("				LEFT JOIN TVWL221M M ");
                 sql.AppendLine("				ON  T101.CD_KAISYA = M.CD_KAISYA AND T101.CD_TENPO = M.CD_TENPO AND T101.CD_MOKUTEKI = M.CD_MOKUTEKI ");
                 sql.AppendLine("		WHERE ");
-                sql.AppendLine("    	    T101.CD_STATUS IN (:CD_STATUS_1, :CD_STATUS_2) "); // 来店済み・退店
+                sql.AppendLine("    	    T101.CD_STATUS IN (:CD_STATUS_COMINGSTORE, :CD_STATUS_LEAVING) "); // 来店済み・退店
                 sql.AppendLine("			AND T101.KB_DELETE <> :KB_DELETE ");   // 非削除
                 sql.AppendLine("		GROUP BY  ");
                 sql.AppendLine("			  T101.CD_RTT ");
@@ -368,7 +369,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("	    WHERE ");
                 sql.AppendLine("    		T1.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) ");
                 sql.AppendLine("    	AND T1.DT_KENTI BETWEEN :DT_KENTI_OLD_ST AND :DT_KENTI_OLD_ED ");
-                sql.AppendLine("    	AND T2.CD_STATUS IN (:CD_STATUS_1, :CD_STATUS_2) "); // 来店済み・退店
+                sql.AppendLine("    	AND T2.CD_STATUS IN (:CD_STATUS_COMINGSTORE, :CD_STATUS_LEAVING) "); // 来店済み・退店
                 sql.AppendLine("    	AND T2.KB_DELETE <> :KB_DELETE ");
                 sql.AppendLine("    	GROUP BY ");
                 sql.AppendLine("    		T1.CD_KAISYA ");
@@ -410,13 +411,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":DT_KENTI_OLD_ED", dtStart);
                 command.Add(":DT_KENTI_ST", dtStart);
                 command.Add(":DT_KENTI_ED", dtEnd);
-                command.Add(":CD_STATUS_1", L1Constant.TVWL101TConst.CD_STATUS.ComingStore);
-                command.Add(":CD_STATUS_2", L1Constant.TVWL101TConst.CD_STATUS.Leaving);
+                command.Add(":CD_STATUS_COMINGSTORE", L1Constant.TVWL101TConst.CD_STATUS.ComingStore);
+                command.Add(":CD_STATUS_LEAVING", L1Constant.TVWL101TConst.CD_STATUS.Leaving);
                 command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 command.Add(":CD_UKEST_60", L2Constant.TVWL225TConst.CD_UKEST.Leaving);
                 command.Add(":CD_MOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity);
                 command.Add(":CD_MOKUTEKI_LIKE", "%" + L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity + "%");
                 command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+                command.Add(":CD_STATUS_EFFECTIVENESS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+                command.Add(":CD_STATUS_COMPLETE", L0Constant.TVWL022TConst.CD_STATUS.Complete);
 
                 // 実行
                 this.Fill(dt, command);

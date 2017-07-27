@@ -26,6 +26,18 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         #endregion
 
+        #region 非公開定数
+        /// <summary>
+        /// 時刻の最低時間
+        /// </summary>
+        private static readonly string MinTime = "00:00";
+
+        /// <summary>
+        /// 時刻の最高時間
+        /// </summary>
+        private static readonly string MaxTime = "23:59";
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -189,19 +201,23 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
-        /// 来店予定リストを取得_複数目的対応
-        /// </summary>
+        /// 来店予定リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="yoyskuDt">予約年月日</param>
+        /// <param name="yoyakuDtSt">予約年月日開始</param>
+        /// <param name="yoyakuTmSt">予約時間開始</param>
+        /// <param name="yoyakuDtEd">予約年月日終了</param>
+        /// <param name="yoyakuTmEd">予約時間終了</param>
         /// <param name="displayMode">画面表示モード</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
-        /// <param name="searchTextKn">検索内容（カナ）</param>
+        /// <param name="searchTextKn">検索内容カナ</param>
         /// <returns>来店予定リスト</returns>
-        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText, string searchTextKn)
+        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd,
+            string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn)
         {
             DataTable dt = new DataTable();
+            string searchCondtion = string.Empty;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -325,7 +341,36 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL101T.CD_TENPO = :CD_TENPO ");
                 if (displayMode == "1")
                 {
-                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                    if (yoyakuDtSt.Equals(yoyakuDtEd))
+                    {
+                        // 検索対象の開始と終了の日付が同日
+                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
+                        {
+                            // 丸一日の場合、予約年月日のみが検索条件
+                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                            command.Add(":DT_YOYAKU", yoyakuDtSt.Replace("/", ""));
+                        }
+                        else
+                        {
+                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
+                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                            sql.AppendLine(" 		   AND TVWL101T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
+                            command.Add(":DT_YOYAKU", yoyakuDtSt.Replace("/", ""));
+                            command.Add(":TM_YOTEI_ST", yoyakuTmSt.Replace(":", ""));
+                            command.Add(":TM_YOTEI_ED", yoyakuTmEd.Replace(":", ""));
+                        }
+                    }
+                    else
+                    {
+                        // 検索対象の開始と終了の日付が異なる
+                        sql.AppendLine(" 		   AND ((TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST AND TVWL101T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("                OR (TVWL101T.DT_YOYAKU > :DT_YOYAKU_ST AND TVWL101T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
+                        sql.AppendLine("                OR (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED AND TVWL101T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                        command.Add(":DT_YOYAKU_ST", yoyakuDtSt.Replace("/", ""));
+                        command.Add(":DT_YOYAKU_ED", yoyakuDtEd.Replace("/", ""));
+                        command.Add(":TM_YOTEI_ST", yoyakuTmSt.Replace(":", ""));
+                        command.Add(":TM_YOTEI_ED", yoyakuTmEd.Replace(":", ""));
+                    }
                 }
                 else if (displayMode == "2")
                 {
@@ -388,7 +433,28 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL101T.CD_TENPO = :CD_TENPO ");
                 if (displayMode == "1")
                 {
-                    sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                    if (yoyakuDtSt.Equals(yoyakuDtEd))
+                    {
+                        // 検索対象の開始と終了の日付が同日
+                        if (MinTime.Equals(yoyakuTmSt) && MaxTime.Equals(yoyakuTmEd))
+                        {
+                            // 丸一日の場合、予約年月日のみが検索条件
+                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                        }
+                        else
+                        {
+                            // 丸一日でない場合、予約年月日＋開始終了時刻が検索条件
+                            sql.AppendLine(" 		   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                            sql.AppendLine(" 		   AND TVWL101T.TM_YOTEI BETWEEN :TM_YOTEI_ST AND :TM_YOTEI_ED ");
+                        }
+                    }
+                    else
+                    {
+                        // 検索対象の開始と終了の日付が異なる
+                        sql.AppendLine(" 		   AND ((TVWL101T.DT_YOYAKU = :DT_YOYAKU_ST AND TVWL101T.TM_YOTEI >= :TM_YOTEI_ST) ");    // 開始日＋開始時刻 以上
+                        sql.AppendLine("                OR (TVWL101T.DT_YOYAKU > :DT_YOYAKU_ST AND TVWL101T.DT_YOYAKU < :DT_YOYAKU_ED) ");  // 開始日+1～終了日-1
+                        sql.AppendLine("                OR (TVWL101T.DT_YOYAKU = :DT_YOYAKU_ED AND TVWL101T.TM_YOTEI <= :TM_YOTEI_ED)) "); // 終了日＋終了時刻 以下
+                    }
                 }
                 else if (displayMode == "2")
                 {
@@ -466,11 +532,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":CD_TENPO", tenpoCd);
                 if (displayMode == "1")
                 {
-                    command.Add(":DT_YOYAKU", yoyskuDt.Replace("/", ""));
+                    // SQL作成中にパラメータを設定済
                 }
                 else if (displayMode == "2")
                 {
-                    DateTime yoyskuDate = DateTime.Parse(yoyskuDt);
+                    DateTime yoyskuDate = DateTime.Parse(yoyakuDtSt);
                     DateTime startDate = yoyskuDate.AddMonths(-1);
                     DateTime endDate = yoyskuDate.AddMonths(1);
                     command.Add(":DT_YOYAKU1", startDate.ToString("yyyyMMdd"));

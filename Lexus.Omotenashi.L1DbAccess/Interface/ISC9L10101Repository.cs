@@ -15,13 +15,16 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// 来店予定リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="yoyskuDt">予約年月日</param>
+        /// <param name="yoyakuDtSt">予約年月日開始</param>
+        /// <param name="yoyakuTmSt">予約時間開始</param>
+        /// <param name="yoyakuDtEd">予約年月日終了</param>
+        /// <param name="yoyakuTmEd">予約時間終了</param>
         /// <param name="displayMode">画面表示モード</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
         /// <param name="searchTextKn">検索内容カナ</param>
         /// <returns>来店予定リスト</returns>
-        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText, string searchTextKn);
+        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn);
         List<SC9L10101DTO> GetReservationListForGraph(string kaisyaCd, string tenpoCd, string yoyskuDt);
         SC9L10101DTO GetReservationList(string yoyakuCd);
         List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd);
