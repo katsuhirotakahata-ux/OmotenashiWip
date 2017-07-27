@@ -813,8 +813,6 @@
     <Content Include="Scripts\L3Common.js" />
     <Content Include="Scripts\L3PushNotification.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
-    <Content Include="Scripts\riot+compiler.js" />
-    <Content Include="Scripts\riot+compiler.min.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <Content Include="Scripts\SC9L30302.js" />
     <Content Include="Scripts\SC9L30303.js" />
