@@ -117,14 +117,12 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new StyleBundle("~/Content/SC9L30333").Include(
                 "~/Content/SC9L30333.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30333").Include(
-                "~/Scripts/tab.js",
                 "~/Scripts/SC9L30333.js"));
 
             // 退店客リスト画面
             bundles.Add(new StyleBundle("~/Content/SC9L30334").Include(
                 "~/Content/SC9L30334.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30334").Include(
-                "~/Scripts/tab.js",
                 "~/Scripts/SC9L30334.js"));
 
             // お客様タブ画面
