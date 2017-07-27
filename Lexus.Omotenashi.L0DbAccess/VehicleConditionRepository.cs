@@ -141,11 +141,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    LEFT JOIN TVWL313T L313T                        ");
                 sb.AppendLine("           ON L240V.CD_KAISYA   = L313T.CD_KAISYA   ");
                 sb.AppendLine("          AND L240V.CD_VCL     = L313T.CD_VCL       ");
-                sb.AppendLine("          AND L240V.CD_RTT     = L313T.CD_RTT       ");
+                sb.AppendLine("          AND (L240V.CD_RTT     = L313T.CD_RTT      ");
+                sb.AppendLine("            OR L240V.CD_RTT     = L313T.CD_RTTOLD ) ");
                 sb.AppendLine("    LEFT JOIN TVWL315T L315T                        ");
-                sb.AppendLine("           ON L240V.CD_KAISYA   = L315T.CD_KAISYA   ");
-                sb.AppendLine("          AND L240V.CD_VCL     = L315T.CD_VCL       ");
-                sb.AppendLine("          AND L240V.CD_RTT     = L315T.CD_RTT       ");
+                sb.AppendLine("           ON L313T.CD_KAISYA   = L315T.CD_KAISYA   ");
+                sb.AppendLine("          AND L313T.CD_TENPO    = L315T.CD_TENPO    ");
+                sb.AppendLine("          AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
+                sb.AppendLine("          AND L313T.NO_WASH     = L315T.NO_WASH     ");
                 sb.AppendLine("          AND L315T.KB_DELETE   = :KB_DELETE        ");
                 sb.AppendLine("    LEFT JOIN TVWL101T L101T                        ");
                 sb.AppendLine("           ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU   ");
@@ -193,11 +195,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    LEFT JOIN TVWL313T L313T                        ");
                 sb.AppendLine("           ON L240V.CD_KAISYA   = L313T.CD_KAISYA   ");
                 sb.AppendLine("          AND L240V.CD_VCL     = L313T.CD_VCL       ");
-                sb.AppendLine("          AND L240V.CD_RTT     = L313T.CD_RTT       ");
+                sb.AppendLine("          AND L240V.CD_RTT     = L313T.CD_RTTOLD    ");
                 sb.AppendLine("    LEFT JOIN TVWL315T L315T                        ");
-                sb.AppendLine("           ON L240V.CD_KAISYA   = L315T.CD_KAISYA   ");
-                sb.AppendLine("          AND L240V.CD_VCL     = L315T.CD_VCL       ");
-                sb.AppendLine("          AND L240V.CD_RTT     = L315T.CD_RTT       ");
+                sb.AppendLine("           ON L313T.CD_KAISYA   = L315T.CD_KAISYA   ");
+                sb.AppendLine("          AND L313T.CD_TENPO    = L315T.CD_TENPO    ");
+                sb.AppendLine("          AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
+                sb.AppendLine("          AND L313T.NO_WASH     = L315T.NO_WASH     ");
                 sb.AppendLine("          AND L315T.KB_DELETE   = :KB_DELETE        ");
                 sb.AppendLine("    LEFT JOIN TVWL101T L101T                        ");
                 sb.AppendLine("           ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU   ");
@@ -229,10 +232,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         dto.DtYoyaku = row["P_DT_YOYAKU"].ToString();
                         dto.TmYotei = row["P_TM_YOTEI"].ToString();
-                        if (row["P_DT_KENTI"] != DBNull.Value)
-                        {
-                            dto.dtKenti = (DateTime)row["P_DT_KENTI"];
-                        }
+                        dto.dtKenti = (row["P_DT_KENTI"] != DBNull.Value ? (DateTime?)row["P_DT_KENTI"] : null);
                         dto.cdUmokuteki = row["P_CD_UMOKUTEKI"].ToString();
                         dto.DdSgyost = row["P_DD_SGYOST"].ToString();
                         dto.TmSgyost = row["P_TM_SGYOST"].ToString();
@@ -243,41 +243,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                         {
                             dto.DtWorkComp = (DateTime)row["P_DT_WORKCOMP"];
                         }
-                        dto.CdMaintStatus = row["P_CD_MAINTSTAT"].ToString();
-                        if (row["P_DT_MAINTST"] != DBNull.Value)
-                        {
-                            dto.DtMaintStart = (DateTime)row["P_DT_MAINTST"];
-                        }
-                        if (row["P_DT_MAINTED"] != DBNull.Value)
-                        {
-                            dto.DtMaintEnd = (DateTime)row["P_DT_MAINTED"];
-                        }
-                        dto.CdWashStatus = row["P_CD_WASHSTAT"].ToString();
-                        if (row["P_DT_WASHST"] != DBNull.Value)
-                        {
-                            dto.DtWashStart = (DateTime)row["P_DT_WASHST"];
-                        }
-                        dto.CdWipeStatus = row["P_CD_WIPESTAT"].ToString();
-                        if (row["P_DT_WIPEST"] != DBNull.Value)
-                        {
-                            dto.DtWipeStart = (DateTime)row["P_DT_WIPEST"];
-                        }
-                        if (row["P_DT_WIPEED"] != DBNull.Value)
-                        {
-                            dto.DtWipeEnd = (DateTime)row["P_DT_WIPEED"];
-                        }
-                        if (row["P_DT_DISABLED"] != DBNull.Value)
-                        {
-                            dto.DtDisabled = (DateTime)row["P_DT_DISABLED"];
-                        }
-                        if (row["P_KB_LINK"] != DBNull.Value)
-                        {
-                            dto.kbLink = row["P_KB_LINK"].ToString();
-                        }
-                        if (row["P_KB_RESERV"] != DBNull.Value)
-                        {
-                            dto.kbReserv = row["P_KB_RESERV"].ToString();
-                        }
                         //頭１桁が"9"のSMB予約がある場合、そちらの引き渡し予実の値を使う
                         if (row["O_CD_SMBYOYAKU"] != DBNull.Value && row["O_CD_SMBYOYAKU"].ToString().Substring(0, 1) == "9")
                         {
@@ -285,11 +250,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                             dto.tmHikiYotei = row["O_TM_HKYOTEI"].ToString();
                             dto.ddUModori   = row["O_DD_UMODORI"].ToString();
                             dto.tmUModori   = row["O_TM_UMODORI"].ToString();
-
-                            if (row["O_DT_TAITEN"] != DBNull.Value)
-                            {
-                                dto.DtTaiten = (DateTime)row["O_DT_TAITEN"];
-                            }
                         }
                         //それ以外の場合、現在の引き渡し予実の値を使う
                         else
@@ -298,19 +258,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                             dto.tmHikiYotei = row["P_TM_HKYOTEI"].ToString();
                             dto.ddUModori   = row["P_DD_UMODORI"].ToString();
                             dto.tmUModori   = row["P_TM_UMODORI"].ToString();
-
-                            if (row["P_DT_TAITEN"] != DBNull.Value)
-                            {
-                                dto.DtTaiten = (DateTime)row["P_DT_TAITEN"];
-                            }
                         }
                     }
                     //現在のSMB予約があり頭１桁が"9"の場合
                     else if (row["P_CD_SMBYOYAKU"] != DBNull.Value && row["P_CD_SMBYOYAKU"].ToString().Substring(0, 1) == "9")
                     {
-                        dto.cdUmokuteki = row["P_CD_UMOKUTEKI"].ToString();
-                        dto.DtYoyaku = row["P_DT_YOYAKU"].ToString();
-                        dto.TmYotei = row["P_TM_YOTEI"].ToString();
+                        dto.cdUmokuteki = row["O_CD_UMOKUTEKI"].ToString();
+                        dto.DtYoyaku = row["O_DT_YOYAKU"].ToString();
+                        dto.TmYotei = row["O_TM_YOTEI"].ToString();
                         //SMB予約の頭１桁が"0"の作業進捗がある場合そちらの値を使う
                         if (row["O_CD_SMBYOYAKU"] != DBNull.Value && row["O_CD_SMBYOYAKU"].ToString().Substring(0, 1) == "0")
                         {
@@ -322,29 +277,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                             if (row["O_DT_WORKCOMP"] != DBNull.Value)
                             {
                                 dto.DtWorkComp = (DateTime)row["O_DT_WORKCOMP"];
-                            }
-                            dto.CdMaintStatus = row["O_CD_MAINTSTAT"].ToString();
-                            if (row["O_DT_MAINTST"] != DBNull.Value)
-                            {
-                                dto.DtMaintStart = (DateTime)row["O_DT_MAINTST"];
-                            }
-                            if (row["O_DT_MAINTED"] != DBNull.Value)
-                            {
-                                dto.DtMaintEnd = (DateTime)row["O_DT_MAINTED"];
-                            }
-                            dto.CdWashStatus = row["O_CD_WASHSTAT"].ToString();
-                            if (row["O_DT_WASHST"] != DBNull.Value)
-                            {
-                                dto.DtWashStart = (DateTime)row["O_DT_WASHST"];
-                            }
-                            dto.CdWipeStatus = row["O_CD_WIPESTAT"].ToString();
-                            if (row["O_DT_WIPEST"] != DBNull.Value)
-                            {
-                                dto.DtWipeStart = (DateTime)row["O_DT_WIPEST"];
-                            }
-                            if (row["O_DT_WIPEED"] != DBNull.Value)
-                            {
-                                dto.DtWipeEnd = (DateTime)row["O_DT_WIPEED"];
                             }
                         }
                         //SMB予約の頭１桁が"0"の作業進捗がない場合、現在の予約作業進捗の値を使う
@@ -360,58 +292,36 @@ namespace Lexus.Omotenashi.L0DbAccess
                             {
                                 dto.DtWorkComp = (DateTime)row["P_DT_WORKCOMP"];
                             }
-                            dto.CdMaintStatus = row["P_CD_MAINTSTAT"].ToString();
-                            if (row["P_DT_MAINTST"] != DBNull.Value)
-                            {
-                                dto.DtMaintStart = (DateTime)row["P_DT_MAINTST"];
-                            }
-                            if (row["P_DT_MAINTED"] != DBNull.Value)
-                            {
-                                dto.DtMaintEnd = (DateTime)row["P_DT_MAINTED"];
-                            }
-                            dto.CdWashStatus = row["P_CD_WASHSTAT"].ToString();
-                            if (row["P_DT_WASHST"] != DBNull.Value)
-                            {
-                                dto.DtWashStart = (DateTime)row["P_DT_WASHST"];
-                            }
-                            dto.CdWipeStatus = row["P_CD_WIPESTAT"].ToString();
-                            if (row["P_DT_WIPEST"] != DBNull.Value)
-                            {
-                                dto.DtWipeStart = (DateTime)row["P_DT_WIPEST"];
-                            }
-                            if (row["P_DT_WIPEED"] != DBNull.Value)
-                            {
-                                dto.DtWipeEnd = (DateTime)row["P_DT_WIPEED"];
-                            }
                         }
-                        if (row["P_DT_KENTI"] != DBNull.Value)
-                        {
-                            dto.dtKenti = (DateTime)row["P_DT_KENTI"];
-                        }
+                        
+                        dto.dtKenti = (row["O_DT_KENTI"] != DBNull.Value ? (DateTime?)row["O_DT_KENTI"] : null);
+
                         dto.ddHikiYotei = row["P_DD_HKYOTEI"].ToString();
                         dto.tmHikiYotei = row["P_TM_HKYOTEI"].ToString();
                         dto.ddUModori   = row["P_DD_UMODORI"].ToString();
                         dto.tmUModori   = row["P_TM_UMODORI"].ToString();
-
-                        if (row["P_DT_TAITEN"] != DBNull.Value)
-                        {
-                            dto.DtTaiten = (DateTime)row["P_DT_TAITEN"];
-                        }
-
-                        if (row["P_DT_DISABLED"] != DBNull.Value)
-                        {
-                            dto.DtDisabled = (DateTime)row["P_DT_DISABLED"];
-                        }
-
-                        if (row["P_KB_LINK"] != DBNull.Value)
-                        {
-                            dto.kbLink = row["P_KB_LINK"].ToString();
-                        }
-                        if (row["P_KB_RESERV"] != DBNull.Value)
-                        {
-                            dto.kbReserv = row["P_KB_RESERV"].ToString();
-                        }
                     }
+
+                    // 整備情報
+                    dto.CdMaintStatus = row["P_CD_MAINTSTAT"].ToString();
+                    dto.DtMaintStart = (row["P_DT_MAINTST"] != DBNull.Value ? (DateTime?)row["P_DT_MAINTST"] : null);
+                    dto.DtMaintEnd = (row["P_DT_MAINTED"] != DBNull.Value ? (DateTime?)row["P_DT_MAINTED"] : null);
+
+                    // 洗車情報
+                    dto.CdWashStatus = row["P_CD_WASHSTAT"].ToString();
+                    dto.DtWashStart = (row["P_DT_WASHST"] != DBNull.Value ? (DateTime?)row["P_DT_WASHST"] : null);
+
+                    // 拭上情報
+                    dto.CdWipeStatus = row["P_CD_WIPESTAT"].ToString();
+                    dto.DtWipeStart = (row["P_DT_WIPEST"] != DBNull.Value ? (DateTime?)row["P_DT_WIPEST"] : null);
+                    dto.DtWipeEnd = (row["P_DT_WIPEED"] != DBNull.Value ? (DateTime?)row["P_DT_WIPEED"] : null);
+
+                    dto.DtTaiten = (row["P_DT_TAITEN"] != DBNull.Value ? (DateTime?)row["P_DT_TAITEN"] : null);
+                    dto.DtDisabled = (row["P_DT_DISABLED"] != DBNull.Value ? (DateTime?)row["P_DT_DISABLED"] : null);
+                    dto.kbLink = (row["P_KB_LINK"] != DBNull.Value ? row["P_KB_LINK"].ToString() : null);
+                    dto.kbReserv = (row["P_KB_RESERV"] != DBNull.Value ? row["P_KB_RESERV"].ToString() : null);
+
+                    break;
                 }
 
                 return dto;
