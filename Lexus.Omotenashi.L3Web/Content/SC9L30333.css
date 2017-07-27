@@ -221,23 +221,48 @@ body {
  *                  一行結合
  ************************************************/
 
+
 /************ 1カラム *************/
-.right td[rowspan = "1"][colspan = "1"] .area-chips {
+.right td[colspan = "1"] .area-chips {
     justify-content: center;
 }
 /* チップ */
-.right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
+.right td[colspan = "1"] .area-chips .L30337-divChip{
     margin-top: 4px;
 }
 
 /************ 2カラム *************/
-.right td[rowspan = "1"][colspan = "2"] .area-chips {
+.right td[colspan = "2"] .area-chips,
+.right td[colspan = "3"] .area-chips,
+.right td[colspan = "4"] .area-chips,
+.right td[colspan = "5"] .area-chips {
     justify-content: flex-start;
 }
 /* チップ */
-.right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip {
+.right td[colspan = "2"] .area-chips .L30337-divChip {
     margin-top: 4px;
     margin-left: 32px;
+}
+
+/************ 3カラム *************/
+/* チップ */
+.right td[colspan = "3"] .area-chips .L30337-divChip {
+    margin-top: 4px;
+    margin-left: 32px;  /* 要調整 */
+}
+
+/************ 4カラム *************/
+/* チップ */
+.right td[colspan = "4"] .area-chips .L30337-divChip {
+    margin-top: 4px;
+    margin-left: 32px;  /* 要調整 */
+}
+
+/************ 5カラム *************/
+/* チップ */
+.right td[colspan = "5"] .area-chips .L30337-divChip {
+    margin-top: 4px;
+    margin-left: 32px;  /* 要調整 */
 }
 
 .table > .L30337-divChip {
