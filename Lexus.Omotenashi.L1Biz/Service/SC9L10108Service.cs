@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             DateTime stDt = new DateTime(now.Year, now.Month, now.Day, model.GraphData.GraphStartTime, 0, 0);
             DateTime edDt = new DateTime(now.Year, now.Month, now.Day, model.GraphData.GraphEndTime, 0, 0);
 
-            model.GraphData.Labels.Add("対象外");
+            model.GraphData.Labels.Add("時間外");
 
             while (stDt <= edDt)
             {
@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 stDt = stDt.AddMinutes(model.GraphData.GraphIntervalTime);
             }
 
-            model.GraphData.Labels.Add("対象外");
+            model.GraphData.Labels.Add("時間外");
         }
 
         /// <summary>
@@ -561,7 +561,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             foreach (var item in list)
             {
                 // アンドン情報生成
-                andonData.VisitCount++;
                 andonData.CarWashCount = andonData.CarWashCount + item.NoCntCw;
                 andonData.ServiceCount = andonData.ServiceCount + item.NoCntSvc;
                 andonData.OpportunityCount = andonData.OpportunityCount + item.NoCntNew;
@@ -599,6 +598,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 graphData.Opportunity[index] = graphData.Opportunity[index] + item.NoCntNew;
                 graphData.Other[index] = graphData.Other[index] + item.NoCntOth;
             }
+
+            // 来店数
+            andonData.VisitCount = andonData.CarWashCount + andonData.ServiceCount + andonData.OpportunityCount + andonData.OtherCount;
         }
 
         /// <summary>

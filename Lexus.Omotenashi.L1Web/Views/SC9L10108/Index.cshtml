@@ -19,7 +19,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/Chart.js?201707191300")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108.js?201707251300")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108.js?201707281300")"></script>
     
   <script>
       SC9L10108.ACTIONS.GET_GRAPH_DATA = '@Url.Action("GetGraphData")';
@@ -87,7 +87,7 @@
                     <th>その他</th>
                 </tr>
                 <tr>
-                    <td>予定</td>
+                    <td><label class="andon-title">予定</label></td>
                     <td><label id="andon-pln-vis">0</label></td>
                     <td><label id="andon-pln-crw">0</label></td>
                     <td><label id="andon-pln-svc">0</label></td>
@@ -95,7 +95,7 @@
                     <td><label id="andon-pln-oht">0</label></td>
                 </tr>
                 <tr>
-                    <td class="graph-andon-border">実績</td>
+                    <td class="graph-andon-border"><label class="andon-title">実績</label></td>
                     <td class="graph-andon-border"><label id="andon-act-vis">0</label></td>
                     <td class="graph-andon-border"><label id="andon-act-crw">0</label></td>
                     <td class="graph-andon-border"><label id="andon-act-svc">0</label></td>

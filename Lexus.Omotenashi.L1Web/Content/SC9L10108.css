@@ -220,10 +220,20 @@
   }
   .graph-andon-table td {
     width: 150px;
+    max-height: 50px;
     vertical-align: middle;
     text-align: center;
-    font-size: 30px;
+    font-size: 45px;
     font-weight:bold;
+  }
+  .andon-title {
+    font-size: 30px;
+  }
+
+  .graph-andon-table label{
+    max-height: 55px;
+    display: block;
+    line-height: 56px;
   }
 
   .graph-andon-border {

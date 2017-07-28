@@ -361,9 +361,12 @@ SC9L10108.updateGraph = function (data) {
           ticks: {
             fontColor: "#FFF",
             fontSize: 20,
-            beginAtZero: true
-            //min: 0
-            //max: 20
+            beginAtZero: true,
+            userCallback: function (label, index, labels) {
+              if (Math.floor(label) === label) {
+                return label;
+              }
+            }
           },
           gridLines: {
             tickMarkLength: 10,
