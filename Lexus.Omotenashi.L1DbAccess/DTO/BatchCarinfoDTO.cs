@@ -160,5 +160,68 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("CD_SRCSYS")]
         public int CD_SRCSYS { get; set; }
+
+        //車両メモDB TBAZ020M   TBTEC12G
+        ///<summary>
+        /// 車両予備区分１ 	
+        ///</summary>
+        [Column("KB_SYAYOBI1")]
+        public string KB_SYAYOBI1 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分２ 	
+        ///</summary>
+        [Column("KB_SYAYOBI2")]
+        public string KB_SYAYOBI2 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分３ 	
+        ///</summary>
+        [Column("KB_SYAYOBI3")]
+        public string KB_SYAYOBI3 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分４ 	
+        ///</summary>
+        [Column("KB_SYAYOBI4")]
+        public string KB_SYAYOBI4 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分５ 	
+        ///</summary>
+        [Column("KB_SYAYOBI5")]
+        public string KB_SYAYOBI5 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分６ 	
+        ///</summary>
+        [Column("KB_SYAYOBI6")]
+        public string KB_SYAYOBI6 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分７ 	
+        ///</summary>
+        [Column("KB_SYAYOBI7")]
+        public string KB_SYAYOBI7 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分８ 	
+        ///</summary>
+        [Column("KB_SYAYOBI8")]
+        public string KB_SYAYOBI8 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分９ 	
+        ///</summary>
+        [Column("KB_SYAYOBI9")]
+        public string KB_SYAYOBI9 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分１０ 	
+        ///</summary>
+        [Column("KB_SYAYOB10")]
+        public string KB_SYAYOB10 { get; set; }
+
+
     }
 }

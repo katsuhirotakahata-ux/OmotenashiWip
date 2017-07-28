@@ -783,30 +783,81 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdDcstmr">顧客ID</param>
         /// <param name="customerEntity">顧客Entity</param>
         /// <returns></returns>
-        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity)
+        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, ref TVWL010TDTO customerEntity)
         {
             L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
             var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001") ?? new SettingMasterModel();
             var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002") ?? new SettingMasterModel();
             var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003") ?? new SettingMasterModel();
             var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004") ?? new SettingMasterModel();
+            var syakyaKbn1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0017") ?? new SettingMasterModel();
+            var syakyaKbn2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0018") ?? new SettingMasterModel();
+            
             if (column1.SettingValue == null
                 && column2.SettingValue == null)
             {
                 return;
             }
+            if (syakyaKbn1.SettingValue == "1")
+            {
+                //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
+                   kaisyaCd, CdDcstmr, ai21Kbn,
+                    "02", kbnId1.SettingValue, column1.SettingValue,
+                    null, null, null);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
+                customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
+            }
+            else if (syakyaKbn1.SettingValue == "2")
+            {
+                //車両予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCarYobiKbn(
+                   kaisyaCd, CdDcstmr, CdNorikusi, KbNosyasyu, CdNogyotai, NoNoseiri, ai21Kbn,
+                    "02", kbnId1.SettingValue, column1.SettingValue,
+                    null, null, null);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
+                customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
 
-            //顧客予備区分のタイトルと値名称の取得  i-CROP-J
-            var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
-               kaisyaCd, CdDcstmr, ai21Kbn,
-                "02", kbnId1.SettingValue, column1.SettingValue,
-                "02", kbnId2.SettingValue, column2.SettingValue);
-            var yobiDto = new TVWL010TDTO();
-            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
-            customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
-            customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
-            customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
-            customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
+            }
+            else
+            {
+                customerEntity.KjKyayobi1 = string.Empty;
+                customerEntity.KjKyyobit1 = string.Empty;
+            }
+
+            if (syakyaKbn2.SettingValue == "1")
+            {
+                //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
+                   kaisyaCd, CdDcstmr, ai21Kbn,
+                    null, null, null,
+                    "02", kbnId2.SettingValue, column2.SettingValue);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
+                customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
+            }
+            else if (syakyaKbn2.SettingValue == "2")
+            {
+                //車両予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCarYobiKbn(
+                   kaisyaCd, CdDcstmr, CdNorikusi, KbNosyasyu, CdNogyotai, NoNoseiri, ai21Kbn,
+                    null, null, null,
+                    "02", kbnId2.SettingValue, column2.SettingValue);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
+                customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
+            }
+            else
+            {
+                customerEntity.KjKyayobi2 = string.Empty;
+                customerEntity.KjKyyobit2 = string.Empty;
+            }
         }
 
         /// <summary>

@@ -1205,6 +1205,88 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 車両予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="MjBlockid"></param>
+        /// <param name="MjKubunid"></param>
+        /// <returns></returns>
+        public DataTable GetCarYobiKbn(string kaisyaCd, string CdCstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, bool ai21kbn,
+            string MjBlockid1, string MjKubunid1, string column1
+            , string MjBlockid2, string MjKubunid2, string column2)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT T1.CD_KAISYA");
+            if (!string.IsNullOrEmpty(column1))
+            {
+                sb.AppendLine("  , T2.MJ_KUBUNMEI AS KJ_KYYOBIT1");
+                sb.AppendLine("  , T2.MJ_KUBUNNAI AS KJ_KYAYOBI1");
+            }
+            if (!string.IsNullOrEmpty(column2))
+            {
+                sb.AppendLine("  , T3.MJ_KUBUNMEI AS KJ_KYYOBIT2");
+                sb.AppendLine("  , T3.MJ_KUBUNNAI AS KJ_KYAYOBI2");
+            }
+            sb.AppendLine("FROM");
+            if (ai21kbn)
+            {
+                sb.AppendLine("  TBAZ020M@ai21j T1");
+            }
+            else
+            {
+                sb.AppendLine("  TBTEC12G@ai21j T1");
+            }
+            if (!string.IsNullOrEmpty(column1))
+            {
+                sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
+                sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
+                sb.AppendLine("    AND T1." + column1 + " = T2.CD_KUBUN");
+                sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
+                sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1");
+                command.Add(":MJ_BLOCKID1", MjBlockid1);
+                command.Add(":MJ_KUBUNID1", MjKubunid1);
+            }
+            if (!string.IsNullOrEmpty(column2))
+            {
+                sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
+                sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
+                sb.AppendLine("    AND T1." + column2 + " = T3.CD_KUBUN");
+                sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
+                sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
+                command.Add(":MJ_BLOCKID2", MjBlockid2);
+                command.Add(":MJ_KUBUNID2", MjKubunid2);
+            }
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_OKYAKU = :CD_OKYAKU");
+            sb.AppendLine("  AND TRIM(T1.CD_NORIKUSI) = TRIM(:CD_NORIKUSI)");
+            sb.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = TRIM(:KB_NOSYASYU)");
+            sb.AppendLine("  AND TRIM(T1.CD_NOGYOTAI) = TRIM(:CD_NOGYOTAI)");
+            sb.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = TRIM(:NO_NOSEIRI)");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_OKYAKU", CdCstmr);
+            command.Add(":CD_NORIKUSI", CdNorikusi);
+            command.Add(":KB_NOSYASYU", KbNosyasyu);
+            command.Add(":CD_NOGYOTAI", CdNogyotai);
+            command.Add(":NO_NOSEIRI", NoNoseiri);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
         /// 顧客関連性を登録
         /// </summary>
         /// <param name="dto">顧客関連性DTO</param>

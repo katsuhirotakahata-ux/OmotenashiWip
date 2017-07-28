@@ -157,6 +157,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
             , string MjBlockid2, string MjKubunid2, string column2);
 
         /// <summary>
+        /// 車両予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="MjBlockid"></param>
+        /// <param name="MjKubunid"></param>
+        /// <returns></returns>
+        DataTable GetCarYobiKbn(string kaisyaCd, string CdCstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, bool ai21kbn,
+            string MjBlockid1, string MjKubunid1, string column1
+            , string MjBlockid2, string MjKubunid2, string column2);
+
+        /// <summary>
         /// 顧客関連性を登録
         /// </summary>
         /// <param name="dto">顧客関連性DTO</param>
