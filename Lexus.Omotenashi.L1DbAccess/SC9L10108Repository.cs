@@ -307,7 +307,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("		AND T.CD_CSTMR = T225.CD_CSTMR ");
                 sql.AppendLine("		AND T.CD_RYUUI IS NULL ");
                 sql.AppendLine("	) RYUI_FREE ");
-                sql.AppendLine("-- ☆呈茶(時間)(VIEW予定) ");
+                sql.AppendLine("  , V303.MJ_DRINKACT ");   // 呈茶(時間)
                 sql.AppendLine("  , T225.KJ_KYAYOBI1 ");   // 特記事項１
                 sql.AppendLine("  , T225.KJ_KYAYOBI2 ");   // 特記事項２
                 sql.AppendLine("  , T101.MJ_DAISYAME ");   // 代車 ");
@@ -395,7 +395,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("		AND T011.KB_NOSYASYU = M018.KB_NOSYASYU AND T011.CD_NOGYOTAI = M018.CD_NOGYOTAI AND T011.NO_NOSEIRI = M018.NO_NOSEIRI ");
                 sql.AppendLine("	LEFT OUTER JOIN TBAZ086M@AI21J M086 "); // CPO区分
                 sql.AppendLine("		ON T225.CD_KAISYA = M086.CD_KAISYA AND T010.CD_DCSTMR = M086.CD_OKYAKU AND T011.CD_NORIKUSI = M086.CD_NORIKUSI ");
-                sql.AppendLine("		AND T011.KB_NOSYASYU = M086.KB_NOSYASYU AND M086.CD_NOGYOTAI = M086.CD_NOGYOTAI AND T011.NO_NOSEIRI = M086.NO_NOSEIRI ");
+                sql.AppendLine("		AND T011.KB_NOSYASYU = M086.KB_NOSYASYU AND T011.CD_NOGYOTAI = M086.CD_NOGYOTAI AND T011.NO_NOSEIRI = M086.NO_NOSEIRI ");
+                sql.AppendLine("	LEFT OUTER JOIN TVWL227T T227 "); // 呈茶実績
+                sql.AppendLine("		ON T225.CD_RTT = T227.CD_RTT AND T227.KB_ZOKUGARA = :KB_ZOKUGARA ");
+                sql.AppendLine("	    LEFT OUTER JOIN TVWL303V V303 ");
+                sql.AppendLine("		    ON T225.CD_KAISYA = V303.CD_KAISYA AND T225.CD_TENPO = V303.CD_TENPO AND T225.CD_RTT = V303.CD_RTT AND T227.CD_CSTMR = V303.CD_CSTMR ");
                 sql.AppendLine("WHERE ");
                 sql.AppendLine("	  T225.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("  AND T225.CD_TENPO = :CD_TENPO ");
@@ -422,6 +426,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
                 command.Add(":CD_STATUS_EFFECTIVENESS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
                 command.Add(":CD_STATUS_COMPLETE", L0Constant.TVWL022TConst.CD_STATUS.Complete);
+                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
 
                 // 実行
                 this.Fill(dt, command);
