@@ -937,7 +937,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         #endregion
 
         #region 洗車予約キャンセル
-
         /// <summary>
         /// 洗車No取得
         /// </summary>
@@ -951,7 +950,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                var ret = Context.SC9L30332.GetFreeWash(cp, rttId);
+                decimal ret = 0;
+                var l0context = new L0ServiceContext(Context.DbContext.ProgramId, Context);
+                if (l0context.ReceptionService.IsReceptionAcceptComp(rttId) != ReceptionService.ResultCode.Success)
+                {
+                    ret = -2;
+                }
+                else
+                {
+                    ret = Context.SC9L30332.GetFreeWash(cp, rttId);
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)
