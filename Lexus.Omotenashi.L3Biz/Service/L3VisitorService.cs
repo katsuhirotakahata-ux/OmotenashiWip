@@ -289,7 +289,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 // 退店処理(来店)
                 Log.Trace(cp.TraceProgress("NotifyVisitInfomationService.Leave"));
-                l0context.NotifyVisitInfomationService.Leave(taitenInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
+                l0context.NotifyVisitInfomationService.Leave(taitenInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCancel.TAITEN);
             }
 
             return TAITEN_CODE.OK;
