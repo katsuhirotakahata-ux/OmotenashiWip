@@ -661,10 +661,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-
-                // SC紐づけフラグ
-                bool ScClear = (chipType == L3Constant.DB.KB_RCHIP.PARENT);
-
                 Context.Start();
                 var ro = new RegistOutside();
                 ro.RttCd = rttId;
@@ -673,29 +669,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.ExistKbn = "1";
 
                 // 退店処理
-                var ret = Context.SC9L30333.RegistOutside(cp, ro, chipType);
-
-                // SC紐づけ解除
-                if (ScClear)
-                {
-                    ret = this.Context.scStaff.SetScOutaiCancel(cp, rttId);
-                }
+                var ret = Context.L3Visitor.SetTaiten(cp, ro);
 
                 Context.Success();
 
-                if (ret == ReturnCode.SUCCESS)
+                if (ret == L3VisitorService.TAITEN_CODE.OK)
                 {
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-
-                    // SC在店設定変更通知
-                    if (ScClear)
-                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
                 }
-
 
                 return Json(ret);
             }

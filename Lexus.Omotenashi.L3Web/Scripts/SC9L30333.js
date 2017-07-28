@@ -1924,34 +1924,43 @@ $(function () {
     $('#out-btn').droppable({
         accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
-            var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
-            d.done(function (washNo) {
-                if (washNo < 0) {
-                     L30333Biz.registOutside(
-                        L30337Model.draggingData.id,
-                        L30337Model.draggingData.chipNo,
-                        L30337Model.draggingData.customerNo,
-                        L30337Model.draggingData.chipType)
-                }
-                else {
-                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
-                        function () {
-                            var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
-                                {
-                                    rttId: L30337Model.draggingData.id
-                                })
-                            cancel.done(function () {
-                                L30333Biz.registOutside(
-                                    L30337Model.draggingData.id,
-                                    L30337Model.draggingData.chipNo,
-                                    L30337Model.draggingData.customerNo,
-                                    L30337Model.draggingData.chipType)
-                            },
-                            null,
-                            true)
-                    })
-                }
-            })
+            if (L30337Model.draggingData.chipType == '2') {
+                L30333Biz.registOutside(
+                   L30337Model.draggingData.id,
+                   L30337Model.draggingData.chipNo,
+                   L30337Model.draggingData.customerNo,
+                   L30337Model.draggingData.chipType)
+            }
+            else {
+                var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
+                d.done(function (washNo) {
+                    if (washNo < 0) {
+                        L30333Biz.registOutside(
+                           L30337Model.draggingData.id,
+                           L30337Model.draggingData.chipNo,
+                           L30337Model.draggingData.customerNo,
+                           L30337Model.draggingData.chipType)
+                    }
+                    else {
+                        L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                            function () {
+                                var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
+                                    {
+                                        rttId: L30337Model.draggingData.id
+                                    })
+                                cancel.done(function () {
+                                    L30333Biz.registOutside(
+                                        L30337Model.draggingData.id,
+                                        L30337Model.draggingData.chipNo,
+                                        L30337Model.draggingData.customerNo,
+                                        L30337Model.draggingData.chipType)
+                                },
+                                null,
+                                true)
+                            })
+                    }
+                })
+            }
 
             event.stopPropagation()
         }
