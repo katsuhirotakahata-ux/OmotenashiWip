@@ -43,22 +43,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo);
 
         /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>        
-        int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList);
-
-        /// <summary>
-        /// 応対SC解除
-        /// </summary>
-        /// <param name="cp">共通キークラス</param>
-        /// <param name="tList"></param>
-        /// <returns>処理結果</returns>
-        int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList);
-
-        /// <summary>
         /// 外出戻り客　エリア移動
         /// </summary>
         /// <param name="cp">共通キークラス</param>

@@ -1362,11 +1362,19 @@ var app = {
             var q = L30341Biz.registOutside(selectData);
 
             q.done(function (ret) {
-                if (ret != "0") {
+                if (ret == "-1") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
-                    L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
+                    L3Common.ErrDailog(L30341Model.ErrMsg[1]);
+
+                } else if (ret == "-2") {
+
+                    // エラー処理
+                    Common.errorLog('退店処理API失敗');
+                    L3Common.ErrDailog(L30341Model.ErrMsg[6]);
+
                 } else {
+
                     //選択顧客データクリア
                     L30341Biz.ClearSelectData();
                     L30341Biz.CheckSelectedRows();
