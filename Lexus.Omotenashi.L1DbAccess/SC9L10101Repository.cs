@@ -212,9 +212,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
         /// <param name="searchTextKn">検索内容カナ</param>
+        /// <param name="csvFlg">CSVフラグ</param>
         /// <returns>来店予定リスト</returns>
         public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd,
-            string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn)
+            string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn, string csvFlg)
         {
             DataTable dt = new DataTable();
             string searchCondtion = string.Empty;
@@ -393,7 +394,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		    OR TVWL101T.CD_NYUSYUKKO IN ('1','2','10','12','14','23','24')) ");
                 sql.AppendLine(" 		   AND (TVWL101T.KB_DELETE IS NULL ");
                 sql.AppendLine(" 		    OR TVWL101T.KB_DELETE = '0') ");
-                sql.AppendLine(" 		   AND TVWL101T.CD_STATUS  IN ('01', '04') ");
+                if (csvFlg == "1")
+                {
+                    // CSVの場合、削除は対象外
+                    sql.AppendLine(" 		   AND TVWL101T.CD_STATUS  = '01' ");
+                }
+                else
+                {
+                    sql.AppendLine(" 		   AND TVWL101T.CD_STATUS  IN ('01', '04') ");
+                }
                 sql.AppendLine(" 		 GROUP BY TVWL101T.CD_KAISYA ");
                 sql.AppendLine(" 		        , TVWL101T.CD_TENPO ");
                 sql.AppendLine(" 		        , TVWL101T.CD_VCL ");

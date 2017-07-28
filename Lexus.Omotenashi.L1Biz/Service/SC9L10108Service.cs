@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 使用者
                 SetCsvColumn(csv, dto.KjSiyom);
                 // 使用者カナ姓名
-                SetCsvColumn(csv, dto.KjSiyom);
+                SetCsvColumn(csv, dto.KnSiyo);
                 // 来店者数
                 SetCsvColumn(csv, dto.CntCstmr);
                 sumCntCstmr += dto.CntCstmr;

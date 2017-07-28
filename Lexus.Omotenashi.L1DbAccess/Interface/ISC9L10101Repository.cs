@@ -23,8 +23,10 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
         /// <param name="searchTextKn">検索内容カナ</param>
+        /// <param name="csvFlg">CSVフラグ</param>
         /// <returns>来店予定リスト</returns>
-        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn);
+        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd,
+            string yoyakuDtSt, string yoyakuTmSt, string yoyakuDtEd, string yoyakuTmEd, string displayMode, string searchFlag, string searchText, string searchTextKn, string csvFlg);
         List<SC9L10101DTO> GetReservationListForGraph(string kaisyaCd, string tenpoCd, string yoyskuDt);
         SC9L10101DTO GetReservationList(string yoyakuCd);
         List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd);
