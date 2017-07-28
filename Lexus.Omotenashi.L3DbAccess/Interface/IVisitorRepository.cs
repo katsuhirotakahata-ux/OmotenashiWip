@@ -140,5 +140,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="tenpoCd"></param>
         /// <param name="cdFloor"></param>
         IEnumerable<VisitorTenpoInfoT_DTO> GetOutVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain, bool onlyToday);
-}
+
+        /// <summary>
+        /// レイアウトID取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        string GetLayoutId(string cdKaisya, string cdTenpo, string syainCd);
+    }
 }

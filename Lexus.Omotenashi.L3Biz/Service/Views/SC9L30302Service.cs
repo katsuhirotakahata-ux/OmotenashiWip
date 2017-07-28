@@ -911,21 +911,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// レイアウト設定IDを取得
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="syainCd"></param>
-        /// <returns></returns>
-        public string GetLayoutId(CommonKey ck, string syainCd)
-        {
-            var layoutId = DbContext.SC9L30302.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
-            if (layoutId == null)
-                return "0";
-            else
-                return layoutId;
-        }
-
-        /// <summary>
         /// 無料洗車予約の有無を確認する
         /// </summary>
         /// <param name="ck"></param>
