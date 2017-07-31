@@ -456,7 +456,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("	M003.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("	AND M003.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("	AND M003.CD_GMBLOCK = 'L00' ");
-                sql.AppendLine("	AND M003.CD_SETTING IN ('0001', '0003') ");
+                sql.AppendLine("	AND M003.CD_SETTING IN ('0002', '0004') ");
                 sql.AppendLine("GROUP BY M003.CD_SETTING, M231.MJ_KUBUNMEI ");
                 sql.AppendLine("ORDER BY M003.CD_SETTING ");
 
