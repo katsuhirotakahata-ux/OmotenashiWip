@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return cdVcl;
-        
+
         }
 
         /// <summary>
@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , KB_SYUTOKU   = :KB_SYUTOKU   ");
                     sql.AppendLine("      , KB_SYRYSKBT  = :KB_SYRYSKBT   ");
                     sql.AppendLine("  WHERE CD_VCL = :CD_VCL  ");
-                    sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR "); 
+                    sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
 
                     command.CommandText = sql.ToString();
 
@@ -309,10 +309,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_VCL");
 
+                string keyKbNosyasyu = dto.KbNosyasyu ?? string.Empty;
+
                 command.CommandText = sb.ToString();
                 command.Add(":CD_CSTMR", dto.CdCstmr);
                 command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
-                command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
+                command.Add(":KB_NOSYASYU", keyKbNosyasyu.Trim());
                 command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
                 command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
 
@@ -407,7 +409,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
 
-            if (cnt > 0) {
+            if (cnt > 0)
+            {
                 ret = true;
             }
 
