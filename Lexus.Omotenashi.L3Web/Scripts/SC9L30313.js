@@ -77,6 +77,14 @@ var L30313Const;
             INPUT: 2,                      // 入力エラー
             LOGIC: 3,                      // ロジックエラー
             DUPLICATE_NAME: 4,             // ドリンク名称重複エラー
+        },
+
+        DRINK_ERR: {
+            SUCCESS: 0,                     // エラー無し
+            PC_OVER_LENGTH: 11,             // PC用ドリンク名称文字数超過
+            PC_INVALID_CHAR: 12,            // PC用ドリンク名称不正文字
+            WATCH_OVER_LENGTH: 21,          // WATCH用ドリンク名称文字数超過
+            WATCH_INVALID_CHAR: 22,         // WATCH用ドリンク名称不正文字
         }
     },
 
@@ -104,12 +112,48 @@ var L30313Const;
                 return false;
             }
 
-            // テーブルに行を追加する
-            L30313._createRow(drId, dispNo, drName, drNameAW);
+            //入力文字列チェック
+            var q = L3Common.post(L30313Model.Setting.Action.CheckInputDrink,
+                {
+                    pcData: drName,
+                    watchData: drNameAW
+                });
 
-            // 入力値をクリアする
-            $("#L30313_txtNewDrinkName").val("");
-            $("#L30313_txtNewDrinkNameAW").val("");
+            q.done(function (res) {
+                switch (res) {
+
+                    //OK
+                    case L30313Const.DRINK_ERR.SUCCESS:
+                        // テーブルに行を追加する
+                        L30313._createRow(drId, dispNo, drName, drNameAW);
+
+                        // 入力値をクリアする
+                        $("#L30313_txtNewDrinkName").val("");
+                        $("#L30313_txtNewDrinkNameAW").val("");
+                        break;
+
+                    //アラート (PC用ドリンク名文字数NG)
+                    case L30313Const.DRINK_ERR.PC_OVER_LENGTH:
+                        
+                        L3Common.doErrAlert(L3Const.MESSAGE.ERR, "飲物の文字数が超過しています。", L3Const.ERR_CODE.SEQUENCE);
+                        break;
+
+                    //アラート (PC用ドリンク名不正文字列)
+                    case L30313Const.DRINK_ERR.PC_INVALID_CHAR:
+                        L3Common.doErrAlert(L3Const.MESSAGE.ERR, "飲物に不正文字が使用されています。", L3Const.ERR_CODE.SEQUENCE);
+                        break;
+
+                    //アラート (Watch用ドリンク名文字数NG)
+                    case L30313Const.DRINK_ERR.WATCH_OVER_LENGTH:
+                        L3Common.doErrAlert(L3Const.MESSAGE.ERR, "短縮名の文字数が超過しています。", L3Const.ERR_CODE.SEQUENCE);
+                        break;
+
+                    //アラート (Watch用ドリンク名不正文字列)
+                    case L30313Const.DRINK_ERR.WATCH_INVALID_CHAR:
+                        L3Common.doErrAlert(L3Const.MESSAGE.ERR, "短縮名に不正文字が使用されています。", L3Const.ERR_CODE.SEQUENCE);
+                        break;
+                }
+            });
 
             return false;
         },
@@ -271,7 +315,7 @@ var L30313Const;
             addhtml.push('         </div>');
             addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td3">');
-            addhtml.push('         <div id="' + Name + '" style="font-size: 25pt; color: white;">');
+            addhtml.push('         <div id="' + Name + '" style="font-size: 20pt; color: white;">');
             addhtml.push('             ' + DrinkName + '');
             addhtml.push('         </div>');
             addhtml.push('     </div>');
@@ -281,7 +325,7 @@ var L30313Const;
             addhtml.push('         </div>');
             addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td4">');
-            addhtml.push('         <div id="' + NameAW + '" style="font-size: 25pt; color: white;">');
+            addhtml.push('         <div id="' + NameAW + '" style="font-size: 20pt; color: white;">');
             addhtml.push('             ' + DrinkNameAW + '');
             addhtml.push('         </div>');
             addhtml.push('     </div>');
