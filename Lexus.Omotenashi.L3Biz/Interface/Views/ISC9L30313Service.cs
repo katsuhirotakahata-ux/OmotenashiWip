@@ -32,10 +32,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         int RegistDrinkMaster(CommonKey cmnkey, string JsonDrinkList);
 
         /// <summary>
-        /// 入力文字列の確認
+        /// 入力文字列チェック
         /// </summary>
         /// <param name="drinkNamePC">飲み物名称（PC用）</param>
         /// <param name="drinkNameWatch">飲み物名称（Watch用）</param>
-        bool CheckinputDrinkName(string drinkNamePC, string drinkNameWatch);
+        int CheckinputDrinkName(string drinkNamePC, string drinkNameWatch);
     }
 }
