@@ -30,5 +30,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>ドリンクマスタリスト</returns>
         int RegistDrinkMaster(CommonKey cmnkey, string JsonDrinkList);
+
+        /// <summary>
+        /// 入力文字列チェック
+        /// </summary>
+        /// <param name="drinkNamePC">飲み物名称（PC用）</param>
+        /// <param name="drinkNameWatch">飲み物名称（Watch用）</param>
+        int CheckinputDrinkName(string drinkNamePC, string drinkNameWatch);
     }
 }

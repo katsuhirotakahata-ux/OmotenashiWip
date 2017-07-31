@@ -1773,7 +1773,7 @@ $(function () {
                     break
                 case 4360:  // メモ更新通知
                     var chip = L30333.getChipElement(elm.para.rttCd, 1)
-                    if (chip.length != 0) {
+                    if (chip.length > 0) {
                         if (chip.parents('.area').data('disp-capa-mode') != '0') {
                             var areaCd = chip.parents('.area').data('area-id')
                             var table = chip.parents('.table').data('table-id')
