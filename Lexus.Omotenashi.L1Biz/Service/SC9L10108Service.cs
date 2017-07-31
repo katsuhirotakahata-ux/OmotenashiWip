@@ -460,7 +460,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 StringBuilder freeMemoMemo = new StringBuilder();
                 tmpStr = dto.MemoFree ?? string.Empty;
                 string[] freeMemoMemoArray = tmpStr.Split(',');
-                if (freeMemoGoyomeiArray.Length > 1) // 2行以上の場合
+                if (freeMemoMemoArray.Length > 1) // 2行以上の場合
                 {
                     // フリーメモの最後の行は改行を行わない
                     int length = freeMemoMemoArray.Length;
