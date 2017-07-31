@@ -278,7 +278,7 @@ SC9L00248.setData = function (data) {
     }
     // $('#SC9L00248-pop-choice-ul').append('<li class="TransferOfMasterLi"></li>');
     $('#SC9L00248-pop-choice-ul').append('<li></li>');
-    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '') + '<label>'); //.append(SC9L00248.Calendar);
+    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + escapeHTML(model.MjText || '') + '<label>'); //.append(SC9L00248.Calendar);
     if (model.KbTuti == '20') {
       $('.SC9L00248-pop li').filter(':last').find('select').append($('<option>').val('20').text(SC9L00248.DateFormat(model.DdTutied)));
     }
@@ -291,7 +291,7 @@ SC9L00248.setData = function (data) {
       checked = ' checked="checked"';
     }
     $('#SC9L00248-pop-free-ul').append('<li></li>');
-    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || '') + '<label>'); //.append(SC9L00248.Calendar);
+    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + escapeHTML(model.MjValue || '') + '<label>'); //.append(SC9L00248.Calendar);
     if (model.KbTuti == '20') {
       $('.SC9L00248-pop li').filter(':last').find('select').append($('<option>').val('20').text(SC9L00248.DateFormat(model.DdTutied)));
     }
@@ -344,7 +344,7 @@ SC9L00248.createTransferOf = function () {
     model.DtSakusei = SC9L00248.today;
     SC9L00248.editList.push(model);
     $('#SC9L00248-pop-free-ul').append('<li></li>');
-    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text + '<label>').append($('.SC9L00248-pop .edit .period'));
+    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + escapeHTML(text) + '<label>').append($('.SC9L00248-pop .edit .period'));
     // $('.SC9L00248-pop .edit .edit-text').after(SC9L00248.Calendar);
     SC9L00248.setUpCalendar();
   }
@@ -513,4 +513,9 @@ SC9L00248.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
+};
+
+// htmlエスケープ
+function escapeHTML(val) {
+  return $('<div>').text(val).html();
 };
