@@ -371,7 +371,7 @@ SC9L10101.setReservationList = function(data) {
 
       // ご用命情報
     if (item.MjGyme) {
-        var gyme = '<div class="chip-gyme">' + (item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
+      var gyme = '<div class="chip-gyme">' + escapeHTML(item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
         chipMain.append(gyme);
     }
 
@@ -1818,4 +1818,10 @@ SC9L10101.search = function () {
     }
     SC9L10101.searchText = $('#resultSearchText').val();
     SC9L10101.load($('#SC9L10101-datepicker').val());
+};
+
+
+// htmlエスケープ
+function escapeHTML(val) {
+  return $('<div>').text(val).html();
 };
