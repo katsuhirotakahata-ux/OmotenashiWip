@@ -64,6 +64,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 項目サイズ：取得日付
         /// </summary>
         private const int ACQUISITION_DATE_SIZE = 10;
+
+        /// <summary>
+        /// XMLのURL
+        /// </summary>
+        private const string XML_URL = "http://tempuri.org/{0}Response.xsd";
+
+        /// <summary>
+        /// XMLのタグ名
+        /// </summary>
+        private const string XML_TAG = "{0}Info";
         #endregion
 
         /// <summary>
@@ -156,6 +166,52 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new WebServiceException(WebServiceUtil.ErrorType.Type + itemCode, WebServiceUtil.ErrorTypeMessage.Type);
             }
+        }
+
+        /// <summary>
+        /// XML形式の通知履歴リストを作成する
+        /// </summary>
+        /// <param name="programId">機能ID</param>
+        /// <param name="infoName">タグ名</param>
+        /// <param name="list">通知履歴リスト</param>
+        /// <returns>XML形式の通知履歴リスト</returns>
+        public List<XElement> CreateInfoList(string programId, string infoName, List<string> list)
+        {
+            XNamespace xmlns = string.Format(XML_URL, programId);
+            string xmlTag = string.Format(XML_TAG, infoName);
+            List<XElement> infoList = new List<XElement>();
+
+            // 通知履歴リストある時のみ処理を行う
+            if (list != null)
+            {
+                // DBから取得した通知履歴をXML形式の通知履歴に変換する
+                foreach (string tutiXml in list)
+                {
+                    XElement info = new XElement(xmlns + xmlTag);
+                    XDocument reqXml = XDocument.Parse(tutiXml);
+
+                    // TransmissionDateを取得
+                    string transmissionDate = WebServiceUtil.Track(reqXml, "Request", "Destination", "TransmissionDate").Value;
+                    info.Add(new XElement(xmlns + "TransmissionDate", transmissionDate));
+
+                    // TutiIDを取得
+                    string tutiID = WebServiceUtil.Track(reqXml, "Request", "Destination", "TutiID").Value;
+                    info.Add(new XElement(xmlns + "TutiID", tutiID));
+
+                    // 通知情報を取得
+                    IEnumerable<XElement> nodeList = WebServiceUtil.TrackList(reqXml, "Request", "Parameters", "item");
+                    foreach (XElement node in nodeList)
+                    {
+                        // タグ名を取得
+                        string key = WebServiceUtil.Track(node, "key").Value;
+                        // 値を取得
+                        string value = WebServiceUtil.Track(node, "value").Value;
+                        info.Add(new XElement(xmlns + key, value));
+                    }
+                    infoList.Add(info);
+                }
+            }
+            return infoList;
         }
     }
 }

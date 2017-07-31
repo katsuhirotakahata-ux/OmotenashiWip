@@ -455,6 +455,10 @@ var L30333Const
          */
         loadVisitorGroup: function (rttId) {
             var p = new $.Deferred();
+            if (L3Common.isNullOrEmpty(rttId)) {
+                p.resolve();
+                return p;
+            }
 
             // 部分ビュー取得
             L3Common.getPartialView(L30333Model.Setting.Action.GET_VISITOR_GROUP,
@@ -507,6 +511,12 @@ var L30333Const
          * @param {string} tableNo - テーブルNo
          */
         loadVisitorTable: function (areaCd, tableNo) {
+            if (L3Common.isNullOrEmpty(areaCd) || L3Common.isNullOrEmpty(tableNo)) {
+                var p = new $.Deferred()
+                p.resolve()
+                return p
+            }
+
             // 部分ビュー取得
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_TABLE_DATA,
                 {
@@ -1763,13 +1773,15 @@ $(function () {
                     break
                 case 4360:  // メモ更新通知
                     var chip = L30333.getChipElement(elm.para.rttCd, 1)
-                    if (chip.parents('.area').data('disp-capa-mode') != '0') {
-                        var areaCd = chip.parents('.area').data('area-id')
-                        var table = chip.parents('.table').data('table-id')
-                        L30333.loadVisitorTable(areaCd, table)
-                    }
-                    else {
-                        L30333.loadVisitorGroup(elm.para.rttCd)
+                    if (chip.length != 0) {
+                        if (chip.parents('.area').data('disp-capa-mode') != '0') {
+                            var areaCd = chip.parents('.area').data('area-id')
+                            var table = chip.parents('.table').data('table-id')
+                            L30333.loadVisitorTable(areaCd, table)
+                        }
+                        else {
+                            L30333.loadVisitorGroup(elm.para.rttCd)
+                        }
                     }
                     break
                 case 4200:  // 来店通知の削除通知

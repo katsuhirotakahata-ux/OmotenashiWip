@@ -126,12 +126,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  L240V.CD_VCL,");
                 sb.AppendLine("  L240V.DD_SGYOED,");
                 sb.AppendLine("  L240V.TM_SGYOED,");
-                sb.AppendLine("  L315V.KB_RESERV,");
-                sb.AppendLine("  L315V.KB_LINK");
+                sb.AppendLine("  L315T.KB_RESERV,");
+                sb.AppendLine("  L315T.KB_LINK");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL240V L240V");
-                sb.AppendLine("LEFT JOIN TVWL315V L315V");
-                sb.AppendLine("       ON L240V.CD_RTT = L315V.P_CD_RTT");
+                sb.AppendLine("LEFT JOIN TVWL315T L315T");
+                sb.AppendLine("       ON L240V.CD_RTT = L315T.CD_RTT");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("      L240V.CD_RTT    = :CD_RTT");
 
@@ -2905,7 +2905,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdYoyaku"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        public TVWL315T_DTO GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2913,7 +2913,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var sb = new StringBuilder();
 
                 sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
-                sb.AppendLine(" SELECT NO_WASH                    ");
+                sb.AppendLine(" SELECT DD_WASHPLAN                ");
+                sb.AppendLine("      , NO_WASH                    ");
+                sb.AppendLine("      , DT_WORKCOMP                ");
                 sb.AppendLine("   FROM TVWL315T                   ");
                 sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA   ");
                 sb.AppendLine("    AND CD_TENPO    = :CD_TENPO    ");
@@ -2943,7 +2945,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
                     else
                     {
-                        return int.Parse(dt.Rows[0][0].ToString());
+                        var dto = new TVWL315T_DTO();
+                        dto.DdWashPlan = dt.Rows[0]["DD_WASHPLAN"].ToString();
+                        dto.NoWash = (int)(decimal)dt.Rows[0]["NO_WASH"];
+                        dto.DtWorkComp = (DateTime)dt.Rows[0]["DT_WORKCOMP"];
+                        return dto;
                     }
                 }
 
