@@ -455,7 +455,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("FROM ");
                 sql.AppendLine("	TVWL003M M003 ");
                 sql.AppendLine("		INNER JOIN TBV0231M@AI21J M231 ");
-                sql.AppendLine("			ON M003.CD_KAISYA = M231.CD_KAISYA AND M003.CD_SETTING = M231.MJ_KUBUNID AND M231.MJ_BLOCKID = '02' ");
+                sql.AppendLine("			ON M003.CD_KAISYA = M231.CD_KAISYA AND TRIM(M003.MJ_SETVALUE) = M231.MJ_KUBUNID AND M231.MJ_BLOCKID = '02' ");
                 sql.AppendLine("WHERE ");
                 sql.AppendLine("	M003.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("	AND M003.CD_TENPO = :CD_TENPO ");
