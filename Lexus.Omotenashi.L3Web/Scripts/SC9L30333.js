@@ -1559,6 +1559,13 @@ var L30333Const
     }
 })()
 
+/* aJaxエラー時の処理 */
+L30333Biz.ajaxErrDataNoLog = function (msg) {
+    console.error(msg);
+    L3Common.ErrDailog(msg);
+    L3Common.LoadComplete();
+}
+
 // 初期化
 $(function () {
     L30337.Load()
@@ -1946,7 +1953,14 @@ $(function () {
             else {
                 var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
                 d.done(function (washNo) {
-                    if (washNo < 0) {
+                    if (washNo == -2) {
+                        L30333Biz.ajaxErrDataNoLog('受付未完了の為、退店させる事はできません')
+                    }
+                    else if (washNo == -1) {
+                        L30333Biz.ajaxErrDataNoLog('お客様の退店登録に失敗しました')
+                    }
+                    else if (washNo == 0) {
+
                         L30333Biz.registOutside(
                            L30337Model.draggingData.id,
                            L30337Model.draggingData.chipNo,
