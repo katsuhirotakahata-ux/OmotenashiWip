@@ -672,6 +672,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.ChipNo = chipNo;
                 ro.CstmrCd = cstmrId;
                 ro.ExistKbn = "1";
+                ro.kbRChip = chipType;
 
                 // 退店処理
                 var ret = Context.L3Visitor.SetTaiten(cp, ro);
