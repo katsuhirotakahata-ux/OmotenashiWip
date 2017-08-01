@@ -137,6 +137,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(result);
         }
 
+
+        /// <summary>
+        /// ドリンク名称チェック
+        /// </summary>
+        /// <param name="pcData">飲物</param>
+        /// <param name="watchData">短縮名</param>
+        /// <returns></returns>
+        public ActionResult CheckInputDrink(string pcData, string watchData)
+        {
+
+            CommonKey cmnKey = new CommonKey
+            {
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
+            };
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cmnKey.KaisyaCd, cmnKey.TenpoCd, pcData + watchData));
+            int result = ReturnCode.ERR_VALUE;
+
+            try
+            {
+                //ドリンク名称のチェック
+                result = this.Context.SC9L30313.CheckinputDrinkName(pcData, watchData);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cmnKey.KaisyaCd, cmnKey.TenpoCd, pcData + " " + watchData));
+            return Json(result);
+        }
+
+
         #endregion
 
         #region 共通メッセージ取得

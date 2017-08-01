@@ -19,6 +19,7 @@
     <script type="text/javascript">
 
         L30313Model.Setting.Action.RegistMasterTable = '@Url.Action("RegistMasterTable")'
+        L30313Model.Setting.Action.CheckInputDrink = '@Url.Action("CheckInputDrink")'
 
         // エラーメッセージ
         L30313Model.ErrMessage[0] = '@ViewBag.errMsg1';
@@ -40,11 +41,11 @@
                     
                     <div class="L30313-Head">
                         <div style="display:inline-block;padding-top:1.5%;width:5%;">No</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:32%;">飲   物</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:31%;">短 縮 名</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:10%;">有効/無効</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:7%;">表示順</div>
-                        <div style="display:inline-block;padding-top:1.5%;width:7%;">削除</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:42%;">飲   物</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:16%;">短 縮 名</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:13%;">有効/無効</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:6%;">表示順</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:10%;">削除</div>
                     </div>
 
                     <!-- ヘッダー -->
@@ -52,14 +53,14 @@
                         <table style="width: 100%">
                             <tr style="display: inline-block; padding-top: 1%; width: 10%;">
                             </tr>
-                            <tr style="display: inline-block; padding-top: 1%; width: 32%;">
-                                <td>
-                                    <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                            <tr style="display: inline-block; padding-top: 1%; width: 43%;">
+                                <td id="noda">
+                                    <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="32" name="" value="" placeholder="新規追加">
                                 </td>
                             </tr>
-                            <tr style="display: inline-block; padding-top: 1%; width: 30%;">
+                            <tr style="display: inline-block; padding-top: 1%; width: 20%;">
                                 <td>
-                                    <input id="L30313_txtNewDrinkNameAW" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                                    <input id="L30313_txtNewDrinkNameAW" class="L3-txt" type="text" maxlength="12" name="" value="" placeholder="新規追加">
                                 </td>
                                 <td>
                                     <input id="L30313_btnRowAdd" class="L3-btn L30313-btn" type="button" value="＋" />
@@ -83,7 +84,7 @@
                             </div>
                         </div>
                         <div style="display:inline-block;padding-top:1.5%;width:84%;">
-                            <div id="L30313_DR00_DrName" style="font-size:25pt;color:white;">
+                            <div id="L30313_DR00_DrName" style="font-size:22pt;color:white;">
                                 呈茶不要
                             </div>
                         </div>
@@ -115,7 +116,7 @@
                                         </div>
                                     </div>
                                     <div class="L30313-Add-Drink-td3">
-                                        <div id="L30313_trDrName_@rData.cdDrink" style="font-size: 25pt; color: white;">
+                                        <div id="L30313_trDrName_@rData.cdDrink" style="font-size: 22pt; color: white;">
                                             @rData.drinkName
                                         </div>
                                     </div>
@@ -125,7 +126,7 @@
                                         </div>
                                     </div>
                                     <div class="L30313-Add-Drink-td4">
-                                        <div id="L30313_trDrNameAW_@rData.cdDrink" style="font-size: 25pt; color: white;">
+                                        <div id="L30313_trDrNameAW_@rData.cdDrink" style="font-size: 22pt; color: white;">
                                             @rData.drinkNameAW
                                         </div>
                                     </div>
