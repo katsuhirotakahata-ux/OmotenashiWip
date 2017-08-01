@@ -226,8 +226,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Image = customerInfo.KaoImag != null ? System.IO.Path.Combine(strFacePath, customerInfo.KaoImag.Replace(@"\", "/")) : "",
                     Tokki = customerInfo.TokkiJiko != null ? customerInfo.TokkiJiko : "",
                     Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : "",
-                    Mem = customerInfo.MjMemo != null ? customerInfo.MjMemo : "",
-                    Daisya = "",
+                    Goyomei = customerInfo.Goyomei != null ? customerInfo.Goyomei : "",
+                    Memo = customerInfo.MjMemo != null ? customerInfo.MjMemo : "",
                     Mokuteki = (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING)
                              ? ""
                              : Util.CnvNullToString(customerInfo.MokutekiMei),
@@ -235,7 +235,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                        customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
                                     ? "1"
                                     : "0",
-                    Mousiokuri = customerInfo.Mousi != null ? customerInfo.Mousi : "",
+                    Daisya = customerInfo.Daisyame != null ? customerInfo.Daisyame : "",
                 };
 
                 // DrinkInfo値の設定

@@ -183,6 +183,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, string noTable);
 
         /// <summary>
+        /// 退店通知(一式)
+        /// </summary>
+        /// <param name="funcid"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="kbTaiten"></param>
+        /// <param name="kbRChip"></param>
+        void SendNotifyTaiten(string funcid, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten, string kbRChip);
+
+        /// <summary>
         /// 退店通知
         /// </summary>
         /// <param name="funcId"></param>

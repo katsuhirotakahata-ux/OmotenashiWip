@@ -74,10 +74,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Ryui { get; set; }
 
         /// <summary>
-        /// 申し送り事項
+        /// ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string Goyomei { get; set; }
+
+        /// <summary>
+        /// メモ
         /// </summary>
         [Column("MJ_MOUSI")]
-        public string Mousi { get; set; }
+        public string MjMemo { get; set; }
 
         /// <summary>
         /// 来店目的
@@ -86,21 +92,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MokutekiMei { get; set; }
 
         /// <summary>
-        /// メモ
-        /// </summary>
-        [Column("MJ_MEM")]
-        public string MjMemo { get; set; }
-
-        /// <summary>
         /// 名義人
         /// </summary>
         [Column("VCL_CUSTOMR")]
         public decimal vclCustomr { get; set; }
 
         /// <summary>
-        /// 試乗車/代車
+        /// 代車
         /// </summary>
-        public string Shijosha { get; set; }
+        [Column("MJ_DAISYAME")]
+        public string Daisyame { get; set; }
+
 
         /// <summary>
         /// 呈茶日時（最新）

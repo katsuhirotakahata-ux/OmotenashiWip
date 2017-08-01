@@ -260,6 +260,11 @@ var L30333Const
                     return (new Date(aKentiTime)).getTime() -
                            (new Date(bKentiTime)).getTime()
                 }
+
+                // チップ区分を比較
+                var aKbChip = a.getAttribute('data-chip-type')
+                var bKbChip = b.getAttribute('data-chip-type')
+                return aKbChip - bKbChip;
             })
 
             chips.appendTo(root)
@@ -1559,6 +1564,13 @@ var L30333Const
     }
 })()
 
+/* aJaxエラー時の処理 */
+L30333Biz.ajaxErrDataNoLog = function (msg) {
+    console.error(msg);
+    L3Common.ErrDailog(msg);
+    L3Common.LoadComplete();
+}
+
 // 初期化
 $(function () {
     L30337.Load()
@@ -1936,34 +1948,59 @@ $(function () {
     $('#out-btn').droppable({
         accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
-            var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
-            d.done(function (washNo) {
-                if (washNo < 0) {
-                     L30333Biz.registOutside(
-                        L30337Model.draggingData.id,
-                        L30337Model.draggingData.chipNo,
-                        L30337Model.draggingData.customerNo,
-                        L30337Model.draggingData.chipType)
-                }
-                else {
-                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
-                        function () {
-                            var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
-                                {
-                                    rttId: L30337Model.draggingData.id
+            var outProc = function () {
+                var p = L30333Biz.registOutside(
+                    L30337Model.draggingData.id,
+                    L30337Model.draggingData.chipNo,
+                    L30337Model.draggingData.customerNo,
+                    L30337Model.draggingData.chipType);
+
+                p.done(function (data) {
+                    switch (data) {
+                        case "0001":     // DBエラー
+                            L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333004'])
+                            break;
+                        case "0002":     // 受付未完了エラー
+                            L30333Biz.aJaxErrDataNoLog(L30332Model.ErrMsg['MSG30333011']);
+                            break;
+                    }
+                });
+
+                p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                });
+            };
+            if (L30337Model.draggingData.chipType == '2') {
+                outProc();
+            }
+            else {
+                var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
+                d.done(function (washNo) {
+                    if (washNo == -2) {
+                        L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011'])
+                    }
+                    else if (washNo == -1) {
+                        // 洗車無し
+                        outProc();
+                    }
+                    else if (0 <= washNo) {
+                        L3Common.openDialog('洗車キャンセル確認',
+                            '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                            function () {
+                                var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
+                                    {
+                                        rttId: L30337Model.draggingData.id
+                                    });
+
+                                cancel.done(function () {
+                                    outProc();
                                 })
-                            cancel.done(function () {
-                                L30333Biz.registOutside(
-                                    L30337Model.draggingData.id,
-                                    L30337Model.draggingData.chipNo,
-                                    L30337Model.draggingData.customerNo,
-                                    L30337Model.draggingData.chipType)
                             },
-                            null,
-                            true)
-                    })
-                }
-            })
+                            function (data) {
+                            }
+                        )
+                    }
+                })
+            }
 
             event.stopPropagation()
         }

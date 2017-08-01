@@ -64,6 +64,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private ISC9L00252Service _SC9L00252Service = null;
 
+        #region テーブル
+        private ITVWL310TService _TVWL310TService = null;
+        #endregion
+
+
         #endregion
 
         public L0ServiceContext(string programId)
@@ -448,6 +453,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
         }
+
+        #region テーブル
+        public ITVWL310TService TVWL310TService
+        {
+            get { return _TVWL310TService ?? (_TVWL310TService = BizProxy<ITVWL310TService>.Create(new TVWL310TService((L0ServiceContext)this))); }
+        }
+        #endregion
+
         #endregion
     }
 }
