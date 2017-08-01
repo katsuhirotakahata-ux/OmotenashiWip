@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster;
+using Lexus.Omotenashi.L0Biz.Service;
+
+
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
+{
+    /// <summary>
+    /// 洗車マスタメンテ
+    /// </summary>
+    public interface IVehicleWashMasterService
+    {
+        /// <summary>
+        /// 洗車作業時間マスタを検索し、対象時間の作業人数を取得する
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="targetTime">対象時間</param>
+        /// <returns></returns>
+        VehicleWashNumInfo GetVehicleWashWorkerCount(CommonParameter commonParam, DateTime targetTime);
+
+        /// <summary>
+        /// 洗車作業時間マスタを検索し、時間毎の作業人数を取得する。
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="targetTime">対象日</param>
+        /// <returns></returns>
+        List<WashTimeMasterInfo> GetWashTimeMasterList(CommonParameter commonParam);
+
+        /// <summary>
+        /// 洗車作業時間マスタと洗車時間枠マスタの内容を洗い替える。
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo">洗車作業時間情報</param>
+        /// <returns></returns>
+        int SetWashTimeMaster(CommonParameter commonParam, List<WashTimeMasterInfo> washWorkInfo);
+
+        /// 洗車作業時間情報の排他チェック
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo"></param>
+        /// <param name="washWorkerNum"></param>
+        /// <returns></returns>
+        bool IsChangedWashTimeMaster(CommonParameter commonParam, List<WashTimeMasterInfo> washWorkerNum);
+
+        /// <summary>
+        /// 洗車作業人数情報の排他チェック
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo"></param>
+        /// <param name="washWorkerNum"></param>
+        /// <returns></returns>
+        bool IsChangedWashWorkerNumMaster(CommonParameter commonParam, List<WashWorkerNumInfo> washWorkInfo);
+
+        /// <summary>
+        /// 洗車作業人数マスタ取得
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo"></param>
+        /// <param name="washWorkerNum"></param>
+        /// <returns></returns>
+        List<WashWorkerNumInfo> GetWashWorkerNumList(CommonParameter commonParam);
+
+        /// <summary>
+        /// 洗車枠/作業人数登録
+        /// </summary>
+        /// <param name="commonParam"></param>
+        /// <param name="washWorkInfo"></param>
+        /// <param name="washWorkerNum"></param>
+        /// <returns></returns>
+        int SetWashWasterInfo(CommonParameter commonParam, List<WashTimeMasterInfo> washWorkInfo, List<WashWorkerNumInfo> washWorkerNum);
+    }
+}

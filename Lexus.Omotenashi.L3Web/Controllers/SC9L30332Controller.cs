@@ -14,7 +14,6 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -337,10 +336,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 switch (mode)
                 {
-                    case "1":       // 顧客検索
+                    case "0":       // 顧客検索
                         searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
                         break;
-                    case "2":       // 車名検索
+                    case "1":       // 車名検索
                         searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, keyWord);
                         break;
                 }
@@ -689,9 +688,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         kbn = "1";
                     }
 
+                    // 顧客管理画面へ作業応対通知を送信する
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rtt, chipno, kbn);
-                }
 
+                    string watchKbn = comp   == "1" && delay  == "0" ? "1"
+                                    : comp   == "0" && delay  == "1" ? "2"
+                                                                     : "0";
+                    if (watchKbn != "-1") 
+                    {
+                        // AppleWatchへ作業完了通知を送信する
+                        l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rtt, chipno, watchKbn);
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -733,7 +741,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
                 L3ServiceContext l3Context = new L3ServiceContext(FUNC_ID);
+
+                // 顧客画面へ通知を送信する
                 l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+
+                // AppleWatchへ再呈茶完了通知を送信する
+                l3Context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, "3");
 
                 return Json(ret);
             }

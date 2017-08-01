@@ -1,5 +1,7 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 
+@if (Model.Details != null)
+{
 <div class="resultBody">
 
   @foreach (var item in Model.Details)
@@ -62,3 +64,4 @@
     <span>該当する情報が存在しません</span>
   }
 </div>
+}

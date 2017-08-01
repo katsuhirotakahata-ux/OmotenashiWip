@@ -5,12 +5,10 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -132,6 +130,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             return null;
         }
+
+        /// <summary>
+        /// 退店客リストデータ検索取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetAssignClosedCustomerData(string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
+
+            var ret = new SC9L30334Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word, rttId, chipNo);
+                return PartialView("_CustomerList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
 
         /// <summary>
         /// 退店キャンセル

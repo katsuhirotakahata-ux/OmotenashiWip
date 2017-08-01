@@ -6,32 +6,18 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 
 namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private ISC9L30332Service _SC9L30332 = null;
-
-        public ISC9L30332Service SC9L30332
-        {
-            get { return _SC9L30332 ?? (_SC9L30332 = new SC9L30332Service((L3ServiceContext)this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3Biz.Service.Views
 {
     /// <summary>
     /// 統合画面
@@ -270,6 +256,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
 
+            ret.VisitingTime = cstmr.dtGmodori == null ? cstmr.dtKenti : cstmr.dtGmodori; // 入店時間
+
             ret.InTime = cstmr.dtUketuke;                                       // 受付時間
             ret.IsWork = (cstmr.flWork == "1" ? true : false);                  // 作業ステータスフラグ
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);               // 外出フラグ
@@ -280,7 +268,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.tmRetTime = cstmr.tmUModori;
             ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
 
-            ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
+            ret.WorkComp = ConvUtil.IsWorkComplete(cstmr.cdUMokuteki,          // 各ステータスを判断して完了か確認
+                                                    cstmr.cdMainteStatus, cstmr.cdWashStatus, cstmr.cdWipeStatus); 
+
+            ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);         // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
             ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
             ret.IsCheckCompleted = (cstmr.kbWorkComp != "0" ? true : false);    // 作業完了チェックフラグ（1：画面から更新→true、2：ウォッチから更新→true）
@@ -290,9 +281,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckTeaTimeInfo = (cstmr.flTSiji == "1" ? true : false);     // 再呈茶遅延通知フラグ
             ret.IsCheckDelayedInfo = (cstmr.flWDelayPh == "1" ? true : false);  // 作業遅延報告通知フラグ
             ret.IsCheckCompletedInfo = (cstmr.flWCompPh == "1" ? true : false); // 作業完了報告通知フラグ
-            ret.ScCodeTea = cstmr.cdTSijiSc;                                    // 呈茶応対社員コード
-            ret.ScCodeDelayed = cstmr.cdWDelaySc;                               // 作業遅延報告社員コード
-            ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
+            //ret.ScCodeTea = cstmr.cdTSijiSc;                                    // 呈茶応対社員コード
+            //ret.ScCodeDelayed = cstmr.cdWDelaySc;                               // 作業遅延報告社員コード
+            //ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
             ret.MaintEndTime = cstmr.dtMaintEd;                                 // 整備終了実績日時
             ret.WipeEndTime = cstmr.dtWipeEd;                                   // 拭き上げ終了実績日時
 

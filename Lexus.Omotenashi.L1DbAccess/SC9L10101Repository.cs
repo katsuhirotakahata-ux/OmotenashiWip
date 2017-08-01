@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
 
@@ -160,8 +161,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '14'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '23'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '24')");
-                sql.AppendLine("   AND (TVWL101T.KB_DELETE IS NULL");
+                sql.AppendLine("   AND ((TVWL101T.KB_DELETE IS NULL");
                 sql.AppendLine("    OR TVWL101T.KB_DELETE = '0')");
+                sql.AppendLine("    OR (TVWL101T.KB_DELETE = '1'");      // 受付完了後の目的削除に対応
+                sql.AppendLine("   AND TVWL101T.CD_RTT IS NOT NULL))");
+                sql.AppendLine("   AND (TVWL101T.KB_LYOYAKU <> '2' OR TVWL101T.KB_LYOYAKU IS NULL)");
                 sql.AppendLine(" ORDER BY TVWL101T.TM_YOTEI");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUSE");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUME");
@@ -193,8 +197,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="displayMode">画面表示モード</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
+        /// <param name="searchTextKn">検索内容（カナ）</param>
         /// <returns>来店予定リスト</returns>
-        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText)
+        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText, string searchTextKn)
         {
             DataTable dt = new DataTable();
 
@@ -205,8 +210,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" SELECT TVWL101T.CD_YOYAKU ");
                 sql.AppendLine("      , TVWL101TG.DT_YOYAKU ");
                 sql.AppendLine("      , TVWL101TG.TM_YOTEI ");
-                sql.AppendLine("      , TVWL101T.KN_OKYAKUSE AS KN_OKYAKUSE_M ");
-                sql.AppendLine("      , TVWL101T.KN_OKYAKUME AS KN_OKYAKUME_M ");
+                sql.AppendLine("      , MEIGI.KN_OKYAKUSE AS KN_OKYAKUSE_M ");
+                sql.AppendLine("      , MEIGI.KN_OKYAKUME AS KN_OKYAKUME_M ");
                 sql.AppendLine("      , MEIGI.KJ_OKYAKUM AS KJ_OKYAKUM_M ");
                 sql.AppendLine("      , SIYOSYA.KN_OKYAKUSE AS KN_OKYAKUSE_S ");
                 sql.AppendLine("      , SIYOSYA.KN_OKYAKUME AS KN_OKYAKUME_S ");
@@ -329,7 +334,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (searchFlag == "1")
                     {
                         sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
@@ -341,7 +348,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		    OR TVWL101T.CD_NYUSYUKKO IN ('1','2','10','12','14','23','24')) ");
                 sql.AppendLine(" 		   AND (TVWL101T.KB_DELETE IS NULL ");
                 sql.AppendLine(" 		    OR TVWL101T.KB_DELETE = '0') ");
-                sql.AppendLine(" 		   AND TVWL101T.CD_STATUS NOT IN ('02', '03') ");
+                sql.AppendLine(" 		   AND TVWL101T.CD_STATUS  IN ('01', '04') ");
                 sql.AppendLine(" 		 GROUP BY TVWL101T.CD_KAISYA ");
                 sql.AppendLine(" 		        , TVWL101T.CD_TENPO ");
                 sql.AppendLine(" 		        , TVWL101T.CD_VCL ");
@@ -390,7 +397,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (searchFlag == "1")
                     {
                         sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM1 LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                        sql.AppendLine(" 		   OR TVWL101T.KJ_OKYAKUM2 LIKE '%'|| :KJ_OKYAKUM ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
@@ -441,8 +450,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   LEFT JOIN TBV0201M@ai21j BV201 ");
                 sql.AppendLine("     ON BV201.CD_KAISYA = MEIGI.CD_KAISYA ");
                 sql.AppendLine("    AND BV201.CD_TENPO = MEIGI.CD_STAFFTEN ");
-                sql.AppendLine("  ORDER BY TVWL101T.DT_YOYAKU ");
-                sql.AppendLine("         , TVWL101T.TM_YOTEI ");
+                sql.AppendLine("  ORDER BY CASE WHEN TVWL101T.CD_STATUS = '04' THEN 1 ");
+                sql.AppendLine("                ELSE 0 ");
+                sql.AppendLine("           END ");
+                sql.AppendLine("         , TVWL101TG.DT_YOYAKU ");
+                sql.AppendLine("         , TVWL101TG.TM_YOTEI ");
                 sql.AppendLine("         , TVWL101T.KN_OKYAKUSE ");
                 sql.AppendLine("         , TVWL101T.KN_OKYAKUME ");
                 sql.AppendLine("         , TVWL101T.CD_YOYAKU ");
@@ -465,7 +477,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                     command.Add(":DT_YOYAKU2", endDate.ToString("yyyyMMdd"));
                     if (searchFlag == "1")
                     {
-                        command.Add(":KN_OKYAKUSEME", searchText);
+                        command.Add(":KN_OKYAKUSEME", searchTextKn);
+                        command.Add(":KJ_OKYAKUM", searchText);
                     }
                     else if (searchFlag == "2")
                     {
@@ -881,14 +894,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("UPDATE TVWL101T");
-                sql.AppendLine("   SET KB_DELETE = '1'");
-                sql.AppendLine("     , DT_KOSIN = SYSDATE");
-                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA");
-                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO");
-                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
-                sql.AppendLine("   AND CD_STATUS = '01'");
-                sql.AppendLine("   AND KB_LYOYAKU = '1'");
+                sql.AppendLine("UPDATE TVWL101T T1");
+                sql.AppendLine("   SET T1.CD_STATUS = :CD_STATUS");
+                sql.AppendLine("     , T1.DT_KOSIN = SYSDATE");
+                sql.AppendLine("     , T1.CD_KSNSYA = :CD_KSNSYA");
+                sql.AppendLine("     , T1.CD_KSNKINO = :CD_KSNKINO");
+                sql.AppendLine(" WHERE T1.CD_YOYAKU = :CD_YOYAKU");
 
                 command.CommandText = sql.ToString();
 
@@ -896,6 +907,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_YOYAKU", yoyakuCd);
+                command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.Delete);
 
                 // 実行
                 ret = this.ExecuteNonQuery(command);
@@ -985,6 +997,44 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             return string.Empty;
+        }
+        
+        /// <summary>
+        /// 予約の復元
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="befStatusCd">変更前ステータス</param>
+        /// <param name="aftStatusCd">変更後ステータス</param>
+        /// <returns>処理結果</returns>
+        public int UpdateReservStatus(string yoyakuCd, string befStatusCd, string aftStatusCd)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("UPDATE TVWL101T T1");
+                sql.AppendLine("   SET T1.CD_STATUS = :CD_STATUS_AFT");
+                sql.AppendLine("     , T1.DT_KOSIN = SYSDATE");
+                sql.AppendLine("     , T1.CD_KSNSYA = :CD_KSNSYA");
+                sql.AppendLine("     , T1.CD_KSNKINO = :CD_KSNKINO");
+                sql.AppendLine(" WHERE T1.CD_YOYAKU = :CD_YOYAKU");
+                sql.AppendLine("   AND T1.CD_STATUS = :CD_STATUS_BEF");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_YOYAKU", yoyakuCd);
+                command.Add(":CD_STATUS_AFT", aftStatusCd);
+                command.Add(":CD_STATUS_BEF", befStatusCd);
+
+                // 実行
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
         }
 
         #endregion

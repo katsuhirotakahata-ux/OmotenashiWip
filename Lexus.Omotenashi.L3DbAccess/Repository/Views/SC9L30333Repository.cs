@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
@@ -16,7 +17,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30333Repository _SC9L30333 = null;
         public ISC9L30333Repository SC9L30333
         {
-            get { return _SC9L30333 ?? (_SC9L30333 = new SC9L30333Repository(this)); }
+            get { return _SC9L30333 ?? (_SC9L30333 = DbProxy<ISC9L30333Repository>.Create(new SC9L30333Repository(this))); }
         }
     }
 }
@@ -48,6 +49,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的
                     , L240V.MJ_MOKUP AS MJ_UMOKUTEKI                       -- 来店目的
                     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
+                    , L240V.DT_GMODORI                                     -- 外出戻り日時
+                    , L240V.DT_KENTI     AS DT_KENTI                       -- 検知時間
                
                     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
                     
@@ -56,13 +59,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     
                     , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日
                     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
-                    
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK    -- サービスフラグ
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN '1'
-                           WHEN L240V.CD_UMOKUTEKI = '20' AND L313T.CD_STTSWORK = '32' THEN '1'
-                           WHEN L240V.CD_UMOKUTEKI = '21' AND L313T.CD_STTSWORK = '32' THEN '1'
-                      ELSE '0'
-                      END AS WORK_COMP          -- 作業完了フラグ     
+
+                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK  
+                    , L313T.CD_MAINTSTAT AS CD_MAINTSTAT  -- 整備ステータス
+                    , L313T.CD_WASHSTAT  AS CD_WASHSTAT   -- 洗車ステータス 
+                    , L313T.CD_WIPESTAT  AS CD_WIPESTAT   -- 拭上ステータス 
+
+                    , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')
+                             OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')  THEN 2             -- 作業完了   
+                           WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT <> '01' AND L313T.CD_WASHSTAT <> '01' AND L313T.CD_WIPESTAT <> '01')
+                             OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  <> '01' AND L313T.CD_WIPESTAT <> '01') THEN 1             -- 作業中 
+                           ELSE 0                                            -- 待ち       
+                      END AS WORK_STATUS          -- 作業完了フラグ  
 
                     , CASE WHEN L240V.FG_RYUUI = '1' OR 
                                 L240V.FG_TANJYOBI = '1' OR 
@@ -87,11 +95,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ               
                     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
                     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN 2                                     -- サービス時作業完了
-                           WHEN (L240V.CD_UMOKUTEKI = '20' or L240V.CD_UMOKUTEKI = '21') AND L313T.CD_STTSWORK = '32' THEN 2      -- 洗車時作業完了
-                           WHEN L313T.CD_STTSWORK <> '01' AND L313T.CD_STTSWORK <> '10' AND L313T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
-                      ELSE 0                                               -- 待ち
-                      END AS WORK_STATUS                                   -- 作業完了フラグ
+
                     , L310T.FL_TSIJI    AS FL_TSIJI                        -- 再呈茶遅延通知フラグ
                     , L310T.CD_TSIJISC  AS CD_TSIJISC                      -- 再呈茶遅延応対社員コード
                     , L307T.FL_WDELAYPH AS FL_WDELAY                       -- 作業遅延報告通知フラグ
@@ -217,7 +221,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L310T.CD_KAISYA = :kaisya
                         AND L310T.CD_TENPO  = :tenpo
-                        AND L310T.CD_RTT    = :rttID
+                        AND L310T.CD_RTT    = :rttId
                         AND L310T.NO_RCHIP  = :chipNo";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
@@ -251,7 +255,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L240V.CD_KAISYA = :kaisya
                         AND L240V.CD_TENPO  = :tenpo
-                        AND L301M.CD_TFLOOR = :floor";
+                        AND L301M.CD_TFLOOR = :floor
+                      ";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
@@ -319,6 +324,41 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":rttId", rttId);
+                cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
+                cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                Fill(dt, cmd);
+
+                var result = new List<SC9L30333_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// 来店者情報取得(テーブル単位)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="area"></param>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30333_DTO> GetVisitorInTable(string cdKaisya, string cdTenpo, string area, string table)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText = _sqlBase +
+                    @"WHERE
+                            L310T.CD_KAISYA  = :kaisya
+                        AND L310T.CD_TENPO   = :tenpo
+                        AND L310T.CD_TAREA   = :tarea
+                        AND L310T.CD_TABLENO = :tableNo";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":tarea", area);
+                cmd.Add(":tableNo", table);
                 cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
                 cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 Fill(dt, cmd);

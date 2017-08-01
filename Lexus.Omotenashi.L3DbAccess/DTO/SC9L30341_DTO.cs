@@ -80,8 +80,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// <summary>
         /// 担当SC社員名
         /// </summary>
-        [Column("KJ_TANSCMEI")]
-        public string KjTanscmei { get; set; }
+        [Column("MJ_WTANTO")]
+        public string MjWtanto { get; set; }
 
         /// <summary>
         /// 車名
@@ -148,18 +148,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("CD_WIPESTAT")]
         public string CdWipeStts { get; set; }
-
-        /// <summary>
-        /// 戻り時店内エリアコード
-        /// </summary>
-        [Column("CD_TAREA_SHOKI")]
-        public string CdTAreaShoki { get; set; }
-
-        /// <summary>
-        /// 戻り時フロアコード
-        /// </summary>
-        [Column("CD_TFLOOR")]
-        public string CdTFloor { get; set; }
 
         /// <summary>
         /// 鍵区分(00: なし、　01: 預かり)

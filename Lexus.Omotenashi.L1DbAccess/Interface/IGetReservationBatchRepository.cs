@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L1DbAccess.Interface
 {
@@ -21,7 +22,27 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 
         List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
 
+        /// <summary>
+        /// バッチで作成した予約を取得する
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Smbyoyaku">SMB予約ID</param>
+        /// <returns>予約情報</returns>
+        Lexus.Omotenashi.L1DbAccess.DTO.ReservationDTO GetYoyaku(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku);
         string GetYoyakuId(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku);
         string GetWalkInServiceId(string CD_Kaisya, string CD_Tenpo, string CD_Cstmr, string CD_Vcl);
+
+        /// <summary>
+        /// ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        DataTable GetCarAndCostomerInfoForOmotenashi(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
     }
 }

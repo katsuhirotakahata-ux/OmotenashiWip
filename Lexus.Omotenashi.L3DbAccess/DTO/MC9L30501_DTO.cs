@@ -3,40 +3,17 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
-    /// <summary>
-    /// 引渡予定日時変更
-    /// </summary>
-    public class MC9L30501ChangedHikiwatashiDateDTO
-    {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public string CdRtt { get; set; }
-
-        /// <summary>
-        /// 変更後引渡予定日
-        /// </summary>
-        [Column("DD_HIKIWATASHI")]
-        public string DdHikiwatashi { get; set; }
-
-        /// <summary>
-        /// 変更後引渡予定時間
-        /// </summary>
-        [Column("TM_HIKIWATASHI")]
-        public string TmHikiwatashi { get; set; }
-    }
 
     /// <summary>
     /// 作業完了予定日時変更
     /// </summary>
-    public class MC9L30501ChangedWorkEndDateDTO
+    public class ChangedWorkEndDateDTO
     {
         /// <summary>
-        /// 来店通知ID
+        /// SMB予約ID
         /// </summary>
-        [Column("CD_RTT")]
-        public string CdRtt { get; set; }
+        [Column("NO_YOYAKUID")]
+        public string noYoyakuID { get; set; }
 
         /// <summary>
         /// 変更後作業完了予定日
@@ -45,16 +22,107 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string DdWorkEnd { get; set; }
 
         /// <summary>
-        /// 変更後変更後作業完了予定時間
+        /// 変更後作業完了予定時間
         /// </summary>
         [Column("TM_WORK_END")]
         public string TmWorkEnd { get; set; }
     }
 
     /// <summary>
+    /// 作業実績登録対象（おもてなし）
+    /// </summary>
+    public class InStoreVehicleDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSMBYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public string CdRtt { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 作業ステータス
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdSttsWork { get; set; }
+
+        /// <summary>
+        /// 作業完了予定年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSagyoEnd { get; set; }
+
+    }
+
+    /// <summary>
+    /// 作業実績登録対象（SMB）
+    /// </summary>
+    public class WorkStatusSMBDTO
+    {
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("NO_YOYAKUID")]
+        public string noYoyakuID { get; set; }
+
+        /// <summary>
+        /// SMB工程区分
+        /// </summary>
+        [Column("KB_KOUTEI")]
+        public string KbKoutei { get; set; }
+
+        /// <summary>
+        /// SMB作業実績
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdJissekiStatus { get; set; }
+
+        /// <summary>
+        /// 更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
+
+        /// <summary>
+        /// 中断日時
+        /// </summary>
+        [Column("DT_CHUDAN")]
+        public string DtChudan { get; set; }
+    }
+
+    /// <summary>
     /// 作業実績
     /// </summary>
-    public class MC9L30501WorkStatusDTO
+    public class WorkStatusDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -90,7 +158,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 更新日時
         /// </summary>
         [Column("DT_KOSIN")]
-        public string DtKosin { get; set; }
+        public DateTime DtKosin { get; set; }
 
         /// <summary>
         /// 中断日時
@@ -102,7 +170,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 他シス連携日時テーブル
     /// </summary>
-    public class MC9L30501RenkeiDTO
+    public class RenkeiDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -115,7 +183,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// SMB最新更新日時
     /// </summary>
-    public class MC9L30501SMBRenkeiDTO
+    public class SMBRenkeiDTO
     {
         /// <summary>
         /// 最新更新日

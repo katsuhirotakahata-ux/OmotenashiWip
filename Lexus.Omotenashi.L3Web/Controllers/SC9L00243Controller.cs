@@ -56,6 +56,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private const string MODE_VIEW = "1";
 
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        private const string DEL_FLG = "1";
+
         #endregion
 
         #region 公開関数
@@ -93,7 +98,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen);
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen, "1");
                 this.Model.CstmrCd = this.Model.DetailCommonHeader.CdCstmr;
                 this.Model.VclCd = this.Model.DetailCommonHeader.CdVcl;
 
@@ -242,15 +247,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     }
                 }
 
+                // 呈茶実績削除
+                CommonParameter cp = new CommonParameter(FUNC_ID)
+                {
+                    cdKaisya = UserInfo.CdKaisya,
+                    cdTenpo = UserInfo.CdSyozoTen
+                };
+
+                if (DEL_FLG.Equals(data.Teicya.TeicyaDelFlg))
+                {
+                    // 削除処理呼出
+                    l0Context.TeicyaService.DeleteJisseki(cp, data.Json.RttId);
+                }
+
                 // 呈茶実績登録
                 if (customerTeicyaInfoList.Count > 0)
                 {
-                    CommonParameter cp = new CommonParameter(FUNC_ID)
-                    {
-                        cdKaisya = UserInfo.CdKaisya,
-                        cdTenpo = UserInfo.CdSyozoTen
-                    };
-
                     ServingResultInfo servingResultInfo = new ServingResultInfo()
                     {
                         RttCd = data.Json.RttId,
@@ -360,11 +372,42 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
 
                 // 詳細共通ヘッダー作成処理
-                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen);
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen, "1");
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return PartialView("_OC9L00229", this.Model.DetailCommonHeader);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// お好み再描画処理
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns></returns>
+        public ActionResult ReloadOkonomi(decimal cstmrCd)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+
+                // お好み取得
+                string Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return Json(new { Okonomi = Okonomi });
             }
             catch (Exception e)
             {

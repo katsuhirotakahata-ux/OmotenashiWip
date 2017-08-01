@@ -152,10 +152,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string TmYoyaku { get; set; }
 
         /// <summary>
-        /// 車両ステータス
+        /// 整備ステータス
         /// </summary>
-        [Column("CD_STTSWORK")]
-        public string cdSttswork { get; set; }
+        [Column("CD_MAINTSTAT")]
+        public string cdSttsmaint { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string cdSttswash { get; set; }
+
+        /// <summary>
+        /// 拭き上げステータス
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string cdSttswipe { get; set; }
 
         /// <summary>
         /// 受付時来店目的コード
@@ -233,6 +245,48 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoDataDTO> DrinkInfoDataList { get; set; }
+    }
+
+    /// <summary>
+    /// 来店者リスト
+    /// </summary>
+    public class IC9L30329_CustomerDTO
+    {
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// お客様カナ姓
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
+
+        /// <summary>
+        /// お客様カナ名
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakume { get; set; }
+
+        /// <summary>
+        /// お客さま名漢字
+        /// </summary>
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
+
+        /// <summary>
+        /// 顔画像URL
+        /// </summary>
+        [Column("MJ_SSKAOIMG")]
+        public string MjSskaoimg { get; set; }
+
+        /// <summary>
+        /// 続柄区分
+        /// </summary>
+        [Column("KB_ZOKUGARA")]
+        public string KbZokugara { get; set; }
     }
 
     /// <summary>

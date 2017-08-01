@@ -14,10 +14,36 @@ using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT
 using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
 using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
 
-namespace Lexus.Omotenashi.L3Biz.Models
+namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
 {
     /// <summary>
-    /// お客様行先管理画面(退店客リストタブ)モデル
+    /// 退店チップ情報
+    /// </summary>
+    public class TaitenCustomer
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal NoRchip { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        public string KbRchip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+    }
+
+    /// <summary>
+    /// お客様行先管理画面(外出客リストタブ)モデル
     /// </summary>
     public class SC9L30341Model
     {
@@ -45,10 +71,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
         #endregion
 
-
-
         /// <summary>
-        /// 退店チップ情報
+        /// 外出チップ情報
         /// </summary>
         public class TaitenCustomers
         {
@@ -120,7 +144,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 担当SC社員名
             /// </summary>
-            public string KjTanscmei { get; set; }
+            public string MjWtanto { get; set; }
 
             /// <summary>
             /// 車名
@@ -256,7 +280,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KnSiyomei    = visitor.KnOkyakumei;
                     data.KjSiyo       = visitor.KjOkyaku;
                     data.DispName     = visitor.KjOkyaku;
-                    data.KjTanscmei   = visitor.KjTanscmei;
+                    data.MjWtanto = visitor.MjWtanto;
                     data.MJSyamei     = visitor.MjSyasyu;
                     data.MJColor      = visitor.MjColor;
                     data.MJSyasyu     = data.MJSyamei;
@@ -267,8 +291,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoNoseiri    = visitor.NoNoseiri;
                     data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki  = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
-                    data.CdTAreaShoki = visitor.CdTAreaShoki;
-                    data.CdTFloor     = visitor.CdTFloor;
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
 

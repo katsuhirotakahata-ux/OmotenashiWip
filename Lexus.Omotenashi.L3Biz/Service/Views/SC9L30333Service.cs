@@ -5,30 +5,17 @@ using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private ISC9L30333Service _SC9L30333 = null;
-
-        public ISC9L30333Service SC9L30333
-        {
-            get { return _SC9L30333 ?? (_SC9L30333 = new SC9L30333Service((L3ServiceContext)this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3Biz.Service.Views
 {
     /// <summary>
     /// お客様行先管理画面(フロア管理タブ)
@@ -107,7 +94,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(cp.TraceProgress("GetLayoutId"));
 
-            var layoutId = DbContext.SC9L30302.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
+            var layoutId = DbContext.Visitor.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
             if (layoutId == null)
                 return "0";
             else
@@ -224,8 +211,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId)
         {
             Log.Trace(cp.TraceProgress("GetVisitorGroup"));
-        
+
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorGroup(cp.cdKaisya, cp.cdTenpo, rttId).Distinct())
+            {
+                yield return row.ToChipModel(cp);
+            }
+        }
+
+        /// <summary>
+        /// テーブル単位取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInTable(CommonParameter cp, string area, string table)
+        {
+            Log.Trace(cp.TraceProgress("GetVisitorInTable"));
+
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInTable(cp.cdKaisya, cp.cdTenpo, area, table).Distinct())
             {
                 yield return row.ToChipModel(cp);
             }
@@ -248,10 +252,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public decimal GetFreeWash(CommonParameter cp, decimal rttId)
         {
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
-            if (dto == null) {
+            if (dto == null)
+            {
                 return -1;
             }
-            else {
+            else
+            {
                 return dto.NoWash;
             }
         }
@@ -388,7 +394,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             sii.chipNo = chipNo;
             sii.instructKbn = tsiji;
             var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new[] { sii });
-            
+
             return ret;
         }
 
@@ -530,10 +536,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = new SC9L30342Model();
             switch (target)
             {
-                case "1":
+                case "0":
                     ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, word);
                     break;
-                case "2":
+                case "1":
                     ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, word);
                     break;
                 default:
@@ -676,9 +682,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCode = dto.CdOutaisc;                             // SC応対コード
             ret.ScName = dto.KjSyainmei;                            // SC応対社員名称
             ret.Note = dto.Note;                                    // 特記事項
-            ret.MjPurpose = 
+            ret.MjPurpose =
             (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : dto.MjUmokuteki;              // 来店目的名称
             ret.InTime = dto.DtUketsike;                            // 受付時間
+            ret.KentiTime = dto.dtKenti;                            // 検知時間
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
             ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
@@ -686,6 +693,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsNameColorChanged = dto.CstmrColor == "1";         // お客様文字色
             ret.IsCheckCompleted = dto.KbKanryo != "0";             // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
+
+            ret.WorkComp = ConvUtil.IsWorkComplete(dto.CdUmokuteki, // 各ステータスを判断して完了か確認
+                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus);
+
+            // 入店時間
+            ret.VisitingTime = dto.DtGmodori == null ? dto.dtKenti : dto.DtGmodori;
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
             ret.DdRetTime = dto.DdReturn;
@@ -700,9 +713,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckTeaTimeInfo = (dto.flTSiji == "1" ? true : false);   // 再呈茶遅延通知フラグ
             ret.IsCheckDelayedInfo = (dto.flWDelay == "1" ? true : false);  // 作業遅延報告通知フラグ
             ret.IsCheckCompletedInfo = (dto.flWComp == "1" ? true : false); // 作業完了報告通知フラグ
-            ret.ScCodeTea = dto.cdTSijiSc;                                  // 呈茶応対社員コード
-            ret.ScCodeDelayed = dto.cdWDelaySc;                             // 作業遅延報告社員コード
-            ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
+            //ret.ScCodeTea = dto.cdTSijiSc;                                  // 呈茶応対社員コード
+            //ret.ScCodeDelayed = dto.cdWDelaySc;                             // 作業遅延報告社員コード
+            //ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
             ret.MaintEndTime = dto.dtMaintEd;                               // 整備終了実績日時
             ret.WipeEndTime = dto.dtWipeEd;                                 // 拭き上げ終了実績日時
             ret.PurposeCode = dto.CdUmokuteki;
@@ -729,8 +742,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
-                                    dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
-                                 ? true 
+                                    dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
+                                 ? true
                                  : false;
 
             // 呈茶お好み

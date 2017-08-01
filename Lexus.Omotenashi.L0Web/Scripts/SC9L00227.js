@@ -307,13 +307,44 @@ SC9L00227.callBackSC9L00228Regist = function() {
     SC9L00227.yoyakuDt,
     SC9L00227.yoteiTm
     );
+  SC9L00227.reloadHeader(SC9L00227.yoyakuId, SC9L00227.vclCd, SC9L00227.cstmrCd);
+
 };
 
 /**
  * 予約編集画面のキャンセル時のコールバック
  */
-SC9L00227.callBackSC9L00228Cancel = function() {
+SC9L00227.callBackSC9L00228Cancel = function () {
+    SC9L00227.reloadHeader(SC9L00227.yoyakuId, SC9L00227.vclCd, SC9L00227.cstmrCd);
 };
+
+/**
+ * ヘッダー情報リロード
+ * @param {number} cdYoyaku - 予約ID
+ * @param {number} cdVcl - 車両ID
+ * @param {number} cdCstmr - 顧客ID
+ */
+SC9L00227.reloadHeader = function (cdYoyaku, cdVcl, cdCstmr) {
+    // ローディングアイコン
+    // $("#LinkedListLoading").show();
+
+    var postParam = {
+        cdYoyaku: cdYoyaku,
+        cdVcl: cdVcl,
+        cdCstmr: cdCstmr
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: SC9L00227.controllerPath + '/ReloadHeader',
+        data: postParam,
+        success: function (data) {
+            $("#reservation-information").html(data);
+            // $("#LinkedListLoading").hide();
+        }
+    });
+}
 
 /**
  * 予約確認画面を閉じます。
@@ -503,6 +534,9 @@ SC9L00227.setData = function(data) {
   SC9L00227.yoyakuId = data.CdYoyaku;
   SC9L00227.clearData();
   SC9L00227.setPurposeData(data.PurposeList);
+
+    // お好み表示
+  $('#okonomiView').text(data.Okonomi);
 };
 
 /**

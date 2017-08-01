@@ -16,6 +16,7 @@ using System.IO;
 using System.Runtime.Serialization.Json;
 using System.Data;
 using System.Diagnostics;
+using System.Reflection;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -218,10 +219,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 来店通知情報を作成し、各種端末へ来店通知を実施する
         /// </summary>
         /// <param name="info">来店通知情報データクラス</param>
+        /// <param name="isSendMail">メール送信フラグ</param>
         /// <returns>終了コード</returns>
-        public string Notify(NotifyVisitInfo info)
+        public string Notify(NotifyVisitInfo info, bool isSendMail = false)
         {
-            Log.Info(" 来店通知関連処理用のインターフェース 開始");
+            var methodWatch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
             // 1)	入力チェック	
             var InputCheckError = InputCheck(info);
@@ -242,31 +245,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //登録に失敗した場合、終了コードを返却して終了する		
             if (retResultCode != ResultCodeSuccess)
             {
+                Log.Info(string.Format("{0} End. DB Update Error elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, methodWatch.Elapsed));
                 return retResultCode;
             }
-
-            // AC9L30312_来店者情報登録APIの呼び出し
-            //this.ServiceContext.VisitorService.SetInitStatus(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdRtt, notifyEntity.CdCstmr, notifyEntity.CdVcl);
 
             var customerEntity = info.CustomerInfo;
             var vehicleEntity = info.VehicleInfo;
 
-            //3)	各種端末に通知
+            // 各種端末に通知
+            #region AppleWatchへの通知処理
             //※予定リストが存在する場合は、
-            //  予定リストテーブルEntity.入出庫区分が「１１、１３」のみである場合は処理をしない
+            //  予定リストテーブルEntity.入出庫区分が「１１、１３、２１、２２」のみである場合は処理をしない
             if (info.TutiIds == null || info.TutiIds.Contains("2090"))
             {
+                var sendPushAppWatch = Stopwatch.StartNew();
+                Log.Trace(string.Format("{0} AppleWatchへの通知 開始.", MethodBase.GetCurrentMethod().Name));
+
                 List<TVWL101TDTO> planInfoListTarget = new List<TVWL101TDTO>();
 
-                // 入出庫区分「11,13」以外に絞る
+                // 入出庫区分「11,13,21,22」以外に絞る
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                 {
                     planInfoListTarget = info.PlanInfoList.FindAll(t =>
                            t.CdNyusyukko != "11"
                         && t.CdNyusyukko != "13"
+                        && t.CdNyusyukko != "21"
+                        && t.CdNyusyukko != "22"
                     );
                 }
-
 
                 //AF対応で来店リストViewから値を取得したいものを格納する用変数
                 string goyomei = string.Empty;          //ご用命
@@ -279,6 +285,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string zokusei = string.Empty;          //客属性
                 string wTantoTen = string.Empty;         //ウォッチ用担当者/社
                 string staffTen = string.Empty;         //担当店舗コード
+                string okonomi = string.Empty;          //お好み
 
                 //登録した来店通知情報を取得する
                 var registData = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(info.Notification.CdRtt);
@@ -300,6 +307,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     zokusei = registRow["KB_KYAKUZOKUSEI"].ToString();              //客属性
                     wTantoTen = registRow["MJ_WTANTO"].ToString();                  //ウォッチ用担当者/社
                     staffTen = registRow["CD_STAFFTEN"].ToString();                 //担当店舗コード
+                }
+
+                // お好み取得
+                if (notifyEntity.CdCstmr != 0)
+                {
+                    okonomi = this.DbContext.SC9L00243Repository.GetMjRtMemo(notifyEntity.CdCstmr);
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
@@ -428,7 +441,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 来店目的
                             sbMokuteki.Remove(sbMokuteki.Length - 1, 1);
-                        } 
+                        }
+
                         // 文字列の長さが0ではない場合
                         if (sbMokutekiCd.Length != 0)
                         {
@@ -488,6 +502,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["MOUSIOKURI"] = mousi;
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
+                        //お好み
+                        Parameter["TEAFAV"] = okonomi;
 
                         if (loanerReservation == null)
                         {
@@ -520,61 +536,64 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter["DAISYABAN"] = Parameter["DAISYABAN"].PadLeft(4, '0');
                         }
                     }
-                    
+                    //予約情報無しの場合
+                    else
+                    {
+                        // 未来予定有りの場合
+                        if (registRow["DD_MIRAIYOTEI"] != DBNull.Value)
+                        {
+                            // 未来予約日付
+                            Parameter["MIRAIDATE"] = registRow["DD_MIRAIYOTEI"].ToString().Substring(4);
+                            // 来店目的
+                            Parameter["MOKUTEKI"] = registRow["MJ_MIRAIYOTEI"].ToString();
+                        }
+                    }
+
                     //3-1.	iPhone（AS用)へ来店通知する
-                    Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
+                    Log.Trace(" iPhone（AppleWatch用)へ来店通知 開始");
                     SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
-                    Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+                    Log.Trace(" iPhone（AppleWatch用)へ来店通知 終了");
                 }
-
+                Log.Trace(string.Format("{0} AppleWatchへの通知 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, sendPushAppWatch.Elapsed));
+                sendPushAppWatch.Stop();
             }
+            #endregion
 
-            //3-1.	管理モニター（受付PC）へ来店通知する
+            #region ReceptionBoardへの通知処理
+            var sendPushRecepBoard = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} ReceptionBoardへのPush通知 開始.", MethodBase.GetCurrentMethod().Name));
+            //  ReceptionBoardへ来店通知(ゲートカメラ検知)
             if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_RAITEN_SC9L20115))
             {
-                Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
+                Log.Trace("  ReceptionBoardへ来店通知(ゲートカメラ検知) 開始");
                 Dictionary<string, string> parameters = new Dictionary<string, string>();
                 // 来店通知ID
                 parameters["CAMERACODE"] = notifyEntity.CdGcamera.Trim();
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115, parameters);
-                Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
+                Log.Trace("  ReceptionBoardへ来店通知(ゲートカメラ検知) 終了");
             }
 
-            ////3-2.	人管理モニター（受付PC）へ来店通知する	
-            //if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_RAITEN_4200))
-            //{
-            //    Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
-            //    var rtn = this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
-
-            //    if (rtn == 0)
-            //    {
-            //        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-            //        this.ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdRtt, true);
-
-            //    // パラメータ配列
-            //    Dictionary<string, string> SC9L30302_Param = new Dictionary<string, string>();
-            //    SC9L30302_Param.Add("kaisyaCd", notifyEntity.CdKaisya);
-            //    SC9L30302_Param.Add("tenpoCd", notifyEntity.CdTenpo);
-            //    SC9L30302_Param.Add("rttCd", notifyEntity.CdRtt.ToString());
-            //    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200, SC9L30302_Param);
-            //    Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
-            //    }
-            //}
-
-            //管理モニター（受付PC）へ来店通知する（手動追加）
+            //  ReceptionBoardへ来店通知(手動作成)
             if (info.TutiIds != null && info.TutiIds.Contains(TUTI_ID_RAITEN_2110))
             {
-                Log.Trace(" 管理モニター（受付PC）へ来店通知（手動追加） 開始");
+                Log.Trace(" ReceptionBoardへ来店通知(手動作成) 開始");
                 Dictionary<string, string> parameters = new Dictionary<string, string>();
                 // 来店通知ID
                 parameters["CAMERACODE"] = notifyEntity.CdGcamera.Trim();
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_2110, parameters);
-                Log.Trace(" 管理モニター（受付PC）へ来店通知（手動追加） 終了");
+                Log.Trace(" ReceptionBoardへ来店通知(手動作成) 終了");
             }
+            Log.Trace(string.Format("{0} ReceptionBoardへのPush通知 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, sendPushRecepBoard.Elapsed));
+            sendPushRecepBoard.Stop();
+            #endregion
 
+            #region SMB入庫連携処理
             //4-4.SMB入庫連携	
             if (info.PlanInfoList != null && info.PlanInfoList.Exists(t => (!string.IsNullOrEmpty(t.CdNyusyukko) && t.CdNyusyukko.StartsWith("1"))))
             {
+                var linkSmb = Stopwatch.StartNew();
+                Log.Trace(string.Format("{0} SMB入庫連携 開始.", MethodBase.GetCurrentMethod().Name));
+
                 //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
                 var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1") && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
                 //<LOOP>上記該当する予定数分のループ	
@@ -593,84 +612,124 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     smbService.UpdateNyuko(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
                     Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode));
                 }
+
+                Log.Trace(string.Format("{0} SMB入庫連携 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, linkSmb.Elapsed));
+                linkSmb.Stop();
             }
+            #endregion
 
-
+            #region 来店通知eMail送信処理
             //3-3.	来店通知eMailを送信する
-            var CdMail = this.ServiceContext.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
-
-            if (CdMail != null && !string.IsNullOrWhiteSpace(CdMail.SettingValue))
+            if (isSendMail)
             {
-                var CdMailSetting = this.DbContext.NotifyVisitRepository.GetMailSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo);
-                if (CdMailSetting.Rows.Count > 0)
+                try
                 {
-                    var CdMailSettingBM = this.DbContext.NotifyVisitRepository.GetMailSettingBMMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", CdMail.SettingValue);
 
-                    Log.Trace(" 来店通知eMailを送信 開始");
-                    if (CdMailSettingBM.Rows.Count > 0)
+                    var sendMail = Stopwatch.StartNew();
+                    Log.Trace(string.Format("{0} 担当SCへの来店通知eMail送信 開始", MethodBase.GetCurrentMethod().Name));
+
+                    var CdMail = this.ServiceContext.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya,
+                        notifyEntity.CdTenpo, "L02", "0001");
+
+                    if (CdMail != null && !string.IsNullOrWhiteSpace(CdMail.SettingValue))
                     {
-                        // おもてなし_顧客基本.担当SCのメールアドレスを取得する
-                        var recipientMail = this.DbContext.NotifyVisitRepository.GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
-
-                        if (!string.IsNullOrEmpty(recipientMail))
+                        var CdMailSetting = this.DbContext.NotifyVisitRepository.GetMailSettingMaster(
+                            notifyEntity.CdKaisya, notifyEntity.CdTenpo);
+                        if (CdMailSetting.Rows.Count > 0)
                         {
-                            //設定値マスタ取得APIからメール送信設定を取得する
+                            var CdMailSettingBM =
+                                this.DbContext.NotifyVisitRepository.GetMailSettingBMMaster(notifyEntity.CdKaisya,
+                                    notifyEntity.CdTenpo, "L02", CdMail.SettingValue);
 
-                            //Subjectフォーマット
-                            var subjectFormat = CdMailSettingBM.Rows[0]["MJ_SUBJECT"].ToString();
-                            //Bodyフォーマット
-                            var bodyFormat = CdMailSettingBM.Rows[0]["MJ_BODY"].ToString();
-
-                            //件名
-                            var subject = subjectFormat != null ? subjectFormat : string.Empty;
-                            StringFormatKey2Value(ref subject, "KJ_SIYOM", string.IsNullOrWhiteSpace(notifyEntity.KjSiyom) ? notifyEntity.KjOkyakum : notifyEntity.KjSiyom);
-                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki) ? string.Empty : string.Format("({0})", notifyEntity.MjRtmokuteki));
-
-                            string mjKatudo = string.Empty;
-                            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                            if (CdMailSettingBM.Rows.Count > 0)
                             {
-                                info.PlanInfoList.Sort();
-                                mjKatudo = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, info.PlanInfoList[0].CdNyusyukko);
-                            }
+                                // おもてなし_顧客基本.担当SCのメールアドレスを取得する
+                                var recipientMail =
+                                    this.DbContext.NotifyVisitRepository.GetMailAddress(notifyEntity.CdKaisya,
+                                        notifyEntity.CdTenpo, customerEntity.CdStaff);
 
-                            //内容
-                            var body = bodyFormat != null ? bodyFormat : string.Empty;
-                            StringFormatKey2Value(ref body, "DT_KENTI", ((DateTime)notifyEntity.DtKenti).ToString("yyyy年MM月dd日 HH:mm"));
-                            StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
-                            if (!string.IsNullOrEmpty(notifyEntity.KjSiyom) && !string.IsNullOrEmpty(notifyEntity.KjOkyakum) && notifyEntity.KjSiyom != notifyEntity.KjOkyakum)
-                            {
-                                StringFormatKey2Value(ref body, "KJ_SIYOM", "(使用者：" + notifyEntity.KjSiyom + ")");
-                            }
-                            else
-                            {
-                                StringFormatKey2Value(ref body, "KJ_SIYOM", string.Empty);
-                            }
+                                if (!string.IsNullOrEmpty(recipientMail))
+                                {
+                                    //設定値マスタ取得APIからメール送信設定を取得する
 
-                            if (string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki))
-                            {
-                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", "予約無し");
-                            }
-                            else
-                            {
-                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
-                            }
-                            StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
-                            StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
-                            StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
-                            StringFormatKey2Value(ref body, "KJ_RIKUSIM", notifyEntity.KjRikusim);
-                            StringFormatKey2Value(ref body, "KB_NOSYASYU", notifyEntity.KbNosyasyu);
-                            StringFormatKey2Value(ref body, "CD_NOGYOTAI", notifyEntity.CdNogyotai);
-                            StringFormatKey2Value(ref body, "NO_NOSEIRI", notifyEntity.NoNoseiri);
+                                    //Subjectフォーマット
+                                    var subjectFormat = CdMailSettingBM.Rows[0]["MJ_SUBJECT"].ToString();
+                                    //Bodyフォーマット
+                                    var bodyFormat = CdMailSettingBM.Rows[0]["MJ_BODY"].ToString();
 
-                            SendGMail(recipientMail, CdMailSettingBM.Rows[0]["MJ_FROM"].ToString(), CdMailSettingBM.Rows[0]["MJ_REPLYTO"].ToString(), CdMailSetting, subject, body, new Attachment[] { });
+                                    //件名
+                                    var subject = subjectFormat != null ? subjectFormat : string.Empty;
+                                    StringFormatKey2Value(ref subject, "KJ_SIYOM",
+                                        string.IsNullOrWhiteSpace(notifyEntity.KjSiyom)
+                                            ? notifyEntity.KjOkyakum
+                                            : notifyEntity.KjSiyom);
+                                    StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI",
+                                        string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki)
+                                            ? string.Empty
+                                            : string.Format("({0})", notifyEntity.MjRtmokuteki));
+
+                                    string mjKatudo = string.Empty;
+                                    if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                                    {
+                                        info.PlanInfoList.Sort();
+                                        mjKatudo = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(
+                                            notifyEntity.CdKaisya, notifyEntity.CdTenpo, info.PlanInfoList[0].CdNyusyukko);
+                                    }
+
+                                    //内容
+                                    var body = bodyFormat != null ? bodyFormat : string.Empty;
+                                    StringFormatKey2Value(ref body, "DT_KENTI",
+                                        ((DateTime)notifyEntity.DtKenti).ToString("yyyy年MM月dd日 HH:mm"));
+                                    StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
+                                    if (!string.IsNullOrEmpty(notifyEntity.KjSiyom) &&
+                                        !string.IsNullOrEmpty(notifyEntity.KjOkyakum) &&
+                                        notifyEntity.KjSiyom != notifyEntity.KjOkyakum)
+                                    {
+                                        StringFormatKey2Value(ref body, "KJ_SIYOM", "(使用者：" + notifyEntity.KjSiyom + ")");
+                                    }
+                                    else
+                                    {
+                                        StringFormatKey2Value(ref body, "KJ_SIYOM", string.Empty);
+                                    }
+
+                                    if (string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki))
+                                    {
+                                        StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", "予約無し");
+                                    }
+                                    else
+                                    {
+                                        StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                                    }
+                                    StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
+                                    StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
+                                    StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
+                                    StringFormatKey2Value(ref body, "KJ_RIKUSIM", notifyEntity.KjRikusim);
+                                    StringFormatKey2Value(ref body, "KB_NOSYASYU", notifyEntity.KbNosyasyu);
+                                    StringFormatKey2Value(ref body, "CD_NOGYOTAI", notifyEntity.CdNogyotai);
+                                    StringFormatKey2Value(ref body, "NO_NOSEIRI", notifyEntity.NoNoseiri);
+
+                                    SendGMail(recipientMail, CdMailSettingBM.Rows[0]["MJ_FROM"].ToString(),
+                                        CdMailSettingBM.Rows[0]["MJ_REPLYTO"].ToString(), CdMailSetting, subject, body,
+                                        new Attachment[] { });
+                                }
+                            }
                         }
                     }
+                    Log.Trace(string.Format("{0} 担当SCへの来店通知eMail送信 終了 elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, sendMail.Elapsed));
+                    sendMail.Stop();
+                }
+                catch (Exception e)
+                {
+                    // メール送信でエラーが起こった場合、エラーをログに出力して後続処理を行う
+                    Log.Error(e.Message);
+                    Log.Error(e.StackTrace);
                 }
             }
+            #endregion
 
-            Log.Trace(" 来店通知eMailを送信 正常終了");
-
-            Log.Trace(" CustomerInfoBoardに更新Push通知を送信 開始");
+            #region CustomerInfoBoardへの通知処理
+            var sendPushCustBoard = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} CustomerInfoBoardに更新Push通知を送信 開始", MethodBase.GetCurrentMethod().Name));
             SendPushToStoreManagement(notifyEntity.CdKaisya
                                     , notifyEntity.CdTenpo
                                     , NOTIFY_TUTI_ID
@@ -685,8 +744,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.CdTenpo,
                 notifyEntity.CdRtt,
                 false);
-            Log.Trace(" CustomerInfoBoardに更新Push通知を送信 終了");
+            Log.Trace(string.Format("{0} CustomerInfoBoardに更新Push通知を送信 終了 elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, sendPushCustBoard.Elapsed));
+            sendPushCustBoard.Stop();
+            #endregion
 
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, methodWatch.Elapsed));
             return retResultCode;
         }
 
@@ -721,30 +783,81 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdDcstmr">顧客ID</param>
         /// <param name="customerEntity">顧客Entity</param>
         /// <returns></returns>
-        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity)
+        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, ref TVWL010TDTO customerEntity)
         {
             L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
             var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001") ?? new SettingMasterModel();
             var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002") ?? new SettingMasterModel();
             var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003") ?? new SettingMasterModel();
             var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004") ?? new SettingMasterModel();
+            var syakyaKbn1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0017") ?? new SettingMasterModel();
+            var syakyaKbn2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0018") ?? new SettingMasterModel();
+            
             if (column1.SettingValue == null
                 && column2.SettingValue == null)
             {
                 return;
             }
+            if (syakyaKbn1.SettingValue == "1")
+            {
+                //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
+                   kaisyaCd, CdDcstmr, ai21Kbn,
+                    "02", kbnId1.SettingValue, column1.SettingValue,
+                    null, null, null);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
+                customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
+            }
+            else if (syakyaKbn1.SettingValue == "2")
+            {
+                //車両予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCarYobiKbn(
+                   kaisyaCd, CdDcstmr, CdNorikusi, KbNosyasyu, CdNogyotai, NoNoseiri, ai21Kbn,
+                    "02", kbnId1.SettingValue, column1.SettingValue,
+                    null, null, null);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
+                customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
 
-            //顧客予備区分のタイトルと値名称の取得  i-CROP-J
-            var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
-               kaisyaCd, CdDcstmr, ai21Kbn,
-                "02", kbnId1.SettingValue, column1.SettingValue,
-                "02", kbnId2.SettingValue, column2.SettingValue);
-            var yobiDto = new TVWL010TDTO();
-            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
-            customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
-            customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
-            customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
-            customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
+            }
+            else
+            {
+                customerEntity.KjKyayobi1 = string.Empty;
+                customerEntity.KjKyyobit1 = string.Empty;
+            }
+
+            if (syakyaKbn2.SettingValue == "1")
+            {
+                //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
+                   kaisyaCd, CdDcstmr, ai21Kbn,
+                    null, null, null,
+                    "02", kbnId2.SettingValue, column2.SettingValue);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
+                customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
+            }
+            else if (syakyaKbn2.SettingValue == "2")
+            {
+                //車両予備区分のタイトルと値名称の取得  i-CROP-J
+                var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCarYobiKbn(
+                   kaisyaCd, CdDcstmr, CdNorikusi, KbNosyasyu, CdNogyotai, NoNoseiri, ai21Kbn,
+                    null, null, null,
+                    "02", kbnId2.SettingValue, column2.SettingValue);
+                var yobiDto = new TVWL010TDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+                customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
+                customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
+            }
+            else
+            {
+                customerEntity.KjKyayobi2 = string.Empty;
+                customerEntity.KjKyyobit2 = string.Empty;
+            }
         }
 
         /// <summary>
@@ -1226,6 +1339,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     notifyEntity.DdSgyoed = plan.DdSgyoed;
                     notifyEntity.TmSgyoed = plan.TmSgyoed;
 
+                }
+
+                // 未来予定取得月数を取得
+                SettingMasterModel setMst = this.ServiceContext.SettingMaster.GetSettingMaster(
+                    notifyEntity.CdKaisya, notifyEntity.CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, "0016");
+                int addMonthCnt = 1;
+                if (setMst == null || string.IsNullOrWhiteSpace(setMst.SettingValue))
+                {
+                    Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L00, CD_SETTING=0016]", MethodBase.GetCurrentMethod().Name));
+                }
+                else
+                {
+                    addMonthCnt = int.Parse(setMst.SettingValue);
+                }
+
+                var miraiYotei = this.DbContext.NotifyVisitRepository.GetMiraiYotei(
+                    notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdCstmr, notifyEntity.CdVcl, addMonthCnt);
+
+                if (miraiYotei.Rows.Count > 0)
+                {
+                    notifyEntity.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();
+                    notifyEntity.TmMiraiyotei = miraiYotei.Rows[0]["TM_YOTEI"].ToString();
+                    notifyEntity.MjMiraiyotei = miraiYotei.Rows[0]["MJ_MOKUTEKI_YDAY"].ToString();
                 }
 
                 var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity);

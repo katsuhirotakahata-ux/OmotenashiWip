@@ -136,16 +136,20 @@ $(function () {
     })(SC9L00225);
 
     // 検索ボタン押下
-    $('#searchCstVcl').on('click', function (e) {
+    $('#searchCstVclMyStore').on('click', function (e) {
 
         var action = function () {
 
             // ローディングアイコン表示
             ShowLoading();
 
+            var rikusimKj = $("#rikusimKj").val();
+            var noSyasyuKb = $("#noSyasyuKb").val();
+            var noGyotaiCd = $("#noGyotaiCd").val();
             var noSeiriNo = $("#noSeiriNo").val();
             var KnOkyakuse = $("#KnOkyakuse").val();
             var KnOkyakume = $("#KnOkyakume").val();
+            var KjOkyakum = $("#KjOkyakum").val();
             var NoTel = $("#NoTel").val();
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
@@ -155,12 +159,17 @@ $(function () {
                 cache: false,
                 url: "../SC9L00225/Search",
                 data: {
+                    rikusimKj: rikusimKj,
+                    noSyasyuKb: noSyasyuKb,
+                    noGyotaiCd: noGyotaiCd,
                     noSeiriNo: noSeiriNo,
                     KnOkyakuse: KnOkyakuse,
                     KnOkyakume: KnOkyakume,
-                    NoSaysyu: NoSaysyu,
+                    KjOkyakum: KjOkyakum,
                     NoTel: NoTel,
-                    CdTantoSc: CdTantoSc
+                    NoSaysyu: NoSaysyu,
+                    CdTantoSc: CdTantoSc,
+                    AllStoreFlg: '0'
                 },
                 success: function (data) {
                     // ローディングアイコン非表示
@@ -176,6 +185,57 @@ $(function () {
         var error = CloseLoading;
 
         SC9L00225.tryAction.call(this, action, error);
+    });
+
+    $('#searchCstVclAllStore').on('click', function (e) {
+
+      var action = function () {
+
+        // ローディングアイコン表示
+        ShowLoading();
+
+        var rikusimKj = $("#rikusimKj").val();
+        var noSyasyuKb = $("#noSyasyuKb").val();
+        var noGyotaiCd = $("#noGyotaiCd").val();
+        var noSeiriNo = $("#noSeiriNo").val();
+        var KnOkyakuse = $("#KnOkyakuse").val();
+        var KnOkyakume = $("#KnOkyakume").val();
+        var KjOkyakum = $("#KjOkyakum").val();
+        var NoTel = $("#NoTel").val();
+        var NoSaysyu = $("#NoSaysyu").val();
+        var CdTantoSc = $("#CdTantoSc").val();
+
+        SC9L00225.tryAjax({
+          type: "POST",
+          cache: false,
+          url: "../SC9L00225/Search",
+          data: {
+            rikusimKj: rikusimKj,
+            noSyasyuKb: noSyasyuKb,
+            noGyotaiCd: noGyotaiCd,
+            noSeiriNo: noSeiriNo,
+            KnOkyakuse: KnOkyakuse,
+            KnOkyakume: KnOkyakume,
+            KjOkyakum: KjOkyakum,
+            NoTel: NoTel,
+            NoSaysyu: NoSaysyu,
+            CdTantoSc: CdTantoSc,
+            AllStoreFlg: '1'
+          },
+          success: function (data) {
+            // ローディングアイコン非表示
+            CloseLoading();
+
+            $('.searchResultDetail').html(data);
+            $('.resultTblDetail').show();
+            BindRowCliceEvent();
+          }
+        }, CloseLoading);
+      };
+
+      var error = CloseLoading;
+
+      SC9L00225.tryAction.call(this, action, error);
     });
 
     // 徒歩ボタン押下
@@ -260,6 +320,18 @@ $(function () {
         ClosePopUp(null);
     });
 
+    $('#rikusimKj').bind('input change', function () {
+      ChangeButtonActive();
+    });
+
+    $('#noSyasyuKb').bind('input change', function () {
+      ChangeButtonActive();
+    });
+
+    $('#noGyotaiCd').bind('input change', function () {
+      ChangeButtonActive();
+    });
+
     $('#noSeiriNo').bind('input change', function () {
         ChangeButtonActive();
     });
@@ -270,6 +342,10 @@ $(function () {
 
     $('#KnOkyakume').bind('input change', function () {
         ChangeButtonActive();
+    });
+
+    $('#KjOkyakum').bind('input change', function () {
+      ChangeButtonActive();
     });
 
     $('#NoTel').bind('input change', function () {
@@ -288,9 +364,13 @@ $(function () {
 // 検索ボタン及び新規作成ボタンの活性非活性を切り替え
 function ChangeButtonActive() {
 
+    var rikusimKj = $("#rikusimKj").val();
+    var noSyasyuKb = $("#noSyasyuKb").val();
+    var noGyotaiCd = $("#noGyotaiCd").val();
     var seiriNum = $('#noSeiriNo').val();
     var okyakuSei = $('#KnOkyakuse').val();
     var okyakuMei = $('#KnOkyakume').val();
+    var kjOkyakum = $("#KjOkyakum").val();
     var tel = $('#NoTel').val();
     var syasyu = $('#NoSaysyu').val();
     var sc = $("#CdTantoSc").val();
@@ -303,11 +383,13 @@ function ChangeButtonActive() {
     }
 
     // いづれかの項目が入力されている場合は検索ボタンを活性
-    if (seiriNum !== "" || okyakuSei !== "" || okyakuMei !== "" || tel !== "" || syasyu !== "" || sc !== "") {
-        $('#searchCstVcl').removeClass("graybutton");
-    } else {
-        $('#searchCstVcl').addClass("graybutton");
-    }
+    if (rikusimKj !== "" || noSyasyuKb !== "" || noGyotaiCd !== "" || seiriNum !== "" || okyakuSei !== "" || okyakuMei !== "" || kjOkyakum !== "" || tel !== "" || syasyu !== "" || sc !== "") {
+        $('#searchCstVclMyStore').removeClass("graybutton");
+        $('#searchCstVclAllStore').removeClass("graybutton");
+      } else {
+        $('#searchCstVclMyStore').addClass("graybutton");
+        $('#searchCstVclAllStore').addClass("graybutton");
+      }
 }
 
 function BindRowCliceEvent() {

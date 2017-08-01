@@ -47,75 +47,75 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #region サービスコンテキスト取得
         public ISC9L20124Service SC9L20124Service
         {
-            get { return _SC9L20124Service ?? (_SC9L20124Service = new SC9L20124Service((L2ServiceContext)this)); }
+            get { return _SC9L20124Service ?? (_SC9L20124Service = BizProxy<ISC9L20124Service>.Create(new SC9L20124Service((L2ServiceContext)this))); }
         }
         public IIC9L20101Service IC9L20101Service
         {
-            get { return _IC9L20101Service ?? (_IC9L20101Service = new IC9L20101Service((L2ServiceContext)this)); }
+            get { return _IC9L20101Service ?? (_IC9L20101Service = BizProxy<IIC9L20101Service>.Create(new IC9L20101Service((L2ServiceContext)this))); }
         }
         public ISC9L20125Service SC9L20125Service
         {
-            get { return _SC9L20125Service ?? (_SC9L20125Service = new SC9L20125Service((L2ServiceContext)this)); }
+            get { return _SC9L20125Service ?? (_SC9L20125Service = BizProxy<ISC9L20125Service>.Create(new SC9L20125Service((L2ServiceContext)this))); }
         }
         public IIC9L20130Service IC9L20130Service
         {
-            get { return _IC9L20130Service ?? (_IC9L20130Service = new IC9L20130Service((L2ServiceContext)this)); }
+            get { return _IC9L20130Service ?? (_IC9L20130Service = BizProxy<IIC9L20130Service>.Create(new IC9L20130Service((L2ServiceContext)this))); }
         }
         public IIC9L20132Service IC9L20132Service
         {
-            get { return _IC9L20132Service ?? (_IC9L20132Service = new IC9L20132Service((L2ServiceContext)this)); }
+            get { return _IC9L20132Service ?? (_IC9L20132Service = BizProxy<IIC9L20132Service>.Create(new IC9L20132Service((L2ServiceContext)this))); }
         }
         public ISC9L20115Service SC9L20115Service
         {
-            get { return _SC9L20115Service ?? (_SC9L20115Service = new SC9L20115Service((L2ServiceContext)this)); }
+            get { return _SC9L20115Service ?? (_SC9L20115Service = BizProxy<ISC9L20115Service>.Create(new SC9L20115Service((L2ServiceContext)this))); }
         }
         public ISC9L20116Service SC9L20116Service
         {
-            get { return _SC9L20116Service ?? (_SC9L20116Service = new SC9L20116Service((L2ServiceContext)this)); }
+            get { return _SC9L20116Service ?? (_SC9L20116Service = BizProxy<ISC9L20116Service>.Create(new SC9L20116Service((L2ServiceContext)this))); }
         }
         public ISC9L20117Service SC9L20117Service
         {
-            get { return _SC9L20117Service ?? (_SC9L20117Service = new SC9L20117Service((L2ServiceContext)this)); }
+            get { return _SC9L20117Service ?? (_SC9L20117Service = BizProxy<ISC9L20117Service>.Create(new SC9L20117Service((L2ServiceContext)this))); }
         }
         public ISC9L20121Service SC9L20121Service
         {
-            get { return _SC9L20121Service ?? (_SC9L20121Service = new SC9L20121Service((L2ServiceContext)this)); }
+            get { return _SC9L20121Service ?? (_SC9L20121Service = BizProxy<ISC9L20121Service>.Create(new SC9L20121Service((L2ServiceContext)this))); }
         }
         public IIC9L20134Service IC9L20134Service
         {
-            get { return _IC9L20134Service ?? (_IC9L20134Service = new IC9L20134Service((L2ServiceContext)this)); }
+            get { return _IC9L20134Service ?? (_IC9L20134Service = BizProxy<IIC9L20134Service>.Create(new IC9L20134Service((L2ServiceContext)this))); }
         }
         public IIC9L20136Service IC9L20136Service
         {
-            get { return _IC9L20136Service ?? (_IC9L20136Service = new IC9L20136Service((L2ServiceContext)this)); }
+            get { return _IC9L20136Service ?? (_IC9L20136Service = BizProxy<IIC9L20136Service>.Create(new IC9L20136Service((L2ServiceContext)this))); }
         }
         public IIC9L20137Service IC9L20137Service
         {
-            get { return _IC9L20137Service ?? (_IC9L20137Service = new IC9L20137Service((L2ServiceContext)this)); }
+            get { return _IC9L20137Service ?? (_IC9L20137Service = BizProxy<IIC9L20137Service>.Create(new IC9L20137Service((L2ServiceContext)this))); }
         }
         public IIC9L20141Service IC9L20141Service
         {
-            get { return _IC9L20141Service ?? (_IC9L20141Service = new IC9L20141Service((L2ServiceContext)this)); }
+            get { return _IC9L20141Service ?? (_IC9L20141Service = BizProxy<IIC9L20141Service>.Create(new IC9L20141Service((L2ServiceContext)this))); }
         }
         public IIC9L20144Service IC9L20144Service
         {
-            get { return _IC9L20144Service ?? (_IC9L20144Service = new IC9L20144Service((L2ServiceContext)this)); }
+            get { return _IC9L20144Service ?? (_IC9L20144Service = BizProxy<IIC9L20144Service>.Create(new IC9L20144Service((L2ServiceContext)this))); }
         }
         public IIC9L20153Service IC9L20153Service
         {
-            get { return _IC9L20153Service ?? (_IC9L20153Service = new IC9L20153Service((L2ServiceContext)this)); }
+            get { return _IC9L20153Service ?? (_IC9L20153Service = BizProxy<IIC9L20153Service>.Create(new IC9L20153Service((L2ServiceContext)this))); }
         }
         public ISC9L20145Service SC9L20145Service
         {
-            get { return _SC9L20145Service ?? (_SC9L20145Service = new SC9L20145Service((L2ServiceContext)this)); }
+            get { return _SC9L20145Service ?? (_SC9L20145Service = BizProxy<ISC9L20145Service>.Create(new SC9L20145Service((L2ServiceContext)this))); }
         }
         public IBC9L20140Service BC9L20140Service
         {
-            get { return _BC9L20140Service ?? (_BC9L20140Service = new BC9L20140Service((L2ServiceContext)this)); }
+            get { return _BC9L20140Service ?? (_BC9L20140Service = BizProxy<IBC9L20140Service>.Create(new BC9L20140Service((L2ServiceContext)this))); }
         }
         public ISC9L20218Service SC9L20218Service
         {
-            get { return _SC9L20218Service ?? (_SC9L20218Service = new SC9L20218Service((L2ServiceContext)this)); }
+            get { return _SC9L20218Service ?? (_SC9L20218Service = BizProxy<ISC9L20218Service>.Create(new SC9L20218Service((L2ServiceContext)this))); }
         }
         #endregion
     }

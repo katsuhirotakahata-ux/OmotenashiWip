@@ -7,7 +7,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 
 namespace Lexus.Omotenashi.Common.MVCUtil
 {
-    public class BaseService<ServiceT, DbT>
+    public class BaseService<ServiceT, DbT> : MarshalByRefObject
         where ServiceT : BaseServiceContext
         where DbT : BaseDbAccessContext
     {

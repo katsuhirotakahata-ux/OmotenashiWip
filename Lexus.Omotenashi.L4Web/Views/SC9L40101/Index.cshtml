@@ -4,12 +4,16 @@
     Layout = null;
 }
 <!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
 <meta name="viewport" content="width=1536, maximum-scale=1, user-scalable=0">
+<title>@ViewBag.Title</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="home.png">
 <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
-<link rel="stylesheet" href="@Url.Content("~/Content/SC9L40101.css?201705311430")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/SC9L40101.css?201706291030")" />
 @Scripts.Render("~/bundles/modernizr")
 @Scripts.Render("~/bundles/jquery")
 @Scripts.Render("~/bundles/jqueryui")
@@ -22,61 +26,54 @@
 <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js")"></script>
 
 <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L00401.js")"></script>
-<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40101.js?201705291440")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40101.js?201707071700")"></script>
 <script>
     icrop.getUser = function () {
         return '@Model.PushUserId';
     };
     SC9L40101.ControllerPath = '@Url.Content("~/SC9L40101")';
+    SC9L40101.MasterMaintenancePath = '@Url.Content("~/SC9L00251")';
     SC9L40101.cdKaisya = '@Model.CdKaisya';
     SC9L40101.cdTenpo = '@Model.CdTenpo';
     SC9L40101.cdSyain = '@Model.CdSyain';
 </script>
+</head>
+<body>
 <div class="header" id="headerArea">
   <div id="titleArea">
     <div class="log"><img class="header-logo" id="header-logo" alt="LEXUS" src="@Url.Content("~/Image/lexus_e-crb_logo.png")"></div>
     <div class="title">洗車管理ボード</div>
     <span id="header-time">XXXX年XX月XX日　XX:XX</span>
   </div>
-
   <div id="menu">
-    <div class="schedule-number-box">
-        <div class="schedule-total">
-            <div class="schedule-number-name">洗車待ち</div>
-            <div id="wait-num">0</div>
-        </div>
-        <div class="schedule-number">
-            <div class="schedule-number-name">無洗</div>
-            <div id="sensya-num">0</div>
-        </div>
-        <div class="schedule-number">
-            <div class="schedule-number-name">整備</div>
-            <div id="seibi-num">0</div>
-        </div>
-        <div class="schedule-number">
-            <div class="schedule-number-name">その他</div>
-            <div id="sonota-num">0</div>
-        </div>
+    <div class="schedule-time-box">
+      <div class="schedule-time">
+        <div class="schedule-number-name">洗車待ち時間</div>
+        <div id="wait-time">0</div>
+        <div class="schedule-time-unit">分</div>
+      </div>
     </div>
 
     <div class="schedule-number-box">
-        <div class="schedule-total">
-            <div class="schedule-number-name">完了台数</div>
-            <div id="finish-num">0</div>
-        </div>
-        <div class="schedule-number">
-            <div class="schedule-number-name">無洗</div>
-            <div id="sensya-num2">0</div>
-        </div>
-        <div class="schedule-number">
-            <div class="schedule-number-name">整備</div>
-            <div id="seibi-num2">0</div>
-        </div>
-        <div class="schedule-number">
-            <div class="schedule-number-name">その他</div>
-            <div id="sonota-num2">0</div>
-        </div>
-    </div> 
+      <div class="schedule-total">
+        <div class="schedule-number-name">洗車待ち</div>
+        <div id="wait-num">0</div>
+      </div>
+    </div>
+
+    <div class="schedule-number-box">
+      <div class="schedule-total">
+        <div class="schedule-number-name">完了台数</div>
+        <div id="finish-num">0</div>
+      </div>
+    </div>
+
+    <div id="worker-num-box" class="schedule-number-box">
+      <div class="schedule-total">
+        <div class="schedule-number-name">作業人数</div>
+        <div id="worker-num">0</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -105,7 +102,8 @@
     </div>
      <div class="chip-status">
        <div class="chip-status-state"></div>
-       <div class="chip-status-time">引渡：<span></span></div>
+       <div class="chip-status-time" id="popup-noki">納期：<span></span></div>
+       <div class="chip-status-time" id="popup-modori">戻り：<span></span></div>
      </div>
     </div>
     <div class="consideration">
@@ -127,7 +125,9 @@
   </div>
 
   <div id="chip-list-border">
-    <div id="chip-list">
+    <div id="chip-list" class="scrolling-touch">
     </div>
   </div>
 </div>
+</body>
+</html>

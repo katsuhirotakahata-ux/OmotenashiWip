@@ -166,9 +166,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 if (fullname.Count() > 2)
                                 {
-                                    //要素が2を超える場合は、単純分割
-                                    firstname = siyosyaKn.Substring(0, 30);
-                                    secondname = siyosyaKn.Substring(30);
+                                    if (siyosyaKn.Length > 30)
+                                    {
+                                        //要素が2を超える場合は、単純分割
+                                        firstname = siyosyaKn.Substring(0, 30);
+                                        secondname = siyosyaKn.Substring(30);
+                                    }
+                                    else {
+                                        firstname = siyosyaKn;
+                                    }
                                 }
                                 else
                                 {
@@ -550,7 +556,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaotoroku = target.CdKaotoroku,
                 MjSkaoimg = target.MjSkaoimg,
                 MjLkaoimg = target.MjLkaoimg,
-                MjRtmemo = target.MjRtmemo
+                MjRtmemo = target.MjRtmemo,
+                KbItigen = target.KbItigen
             };
         }
 

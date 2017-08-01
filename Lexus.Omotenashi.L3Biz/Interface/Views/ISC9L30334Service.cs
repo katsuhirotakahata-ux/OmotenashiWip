@@ -4,7 +4,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// お客様行先管理画面(退店客リストタブ)
@@ -32,6 +32,20 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="word">検索条件</param>
         /// <returns></returns>
         SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word);
+
+        /// <summary>
+        /// 退店客リスト取得（お客様検索からの遷移）
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="sortTarget">並び替え対象(visit: 来店時間, leave: 退店時間)</param>
+        /// <param name="order">並び順(ASC, DESC)</param>
+        /// <param name="searchTarget">検索対象項目(1: 名前、2: 車番)</param>
+        /// <param name="word">検索条件</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップ番号</param>
+        /// <returns></returns>
+        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 退店登録API呼び出し

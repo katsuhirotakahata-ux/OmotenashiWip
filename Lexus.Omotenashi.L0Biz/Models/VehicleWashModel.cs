@@ -32,6 +32,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public ConvertWashPlan()
         {
         }
+
+        public ConvertWashPlan(string aPlan, int aNo)
+        {
+            plan = aPlan;
+            no = aNo;
+        }
     }
     #endregion
 
@@ -74,6 +80,31 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 洗車完了予定時間
         /// </summary>
         public DateTime WashCompleteTime { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        public string DdSaGyoEnd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        public string TmSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 引渡予定日
+        /// </summary>
+        public string DdHYotei { get; set; }
+
+        /// <summary>
+        /// 引渡予定時間
+        /// </summary>
+        public string TmHYotei { get; set; }
+
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        public string CdJisekiSt { get; set; }
     }
 
     /// <summary>
@@ -178,7 +209,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public DateTime WashEndTime { get; set; }
 
-
         /// <summary>
         /// 整備完了予定日
         /// </summary>
@@ -190,6 +220,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string TmSeibiComp { get; set; }
 
         /// <summary>
+        /// 引渡予定日
+        /// </summary>
+        public string DdHYotei { get; set; }
+
+        /// <summary>
+        /// 引渡予定時間
+        /// </summary>
+        public string TmHYotei { get; set; }
+
+        /// <summary>
         /// SC応援区分
         /// </summary>
         public string KbScSuport { get; set; }
@@ -199,12 +239,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public DateTime? dtSetExpress { get; set; }
 
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        public string CdJisekiSt { get; set; }
     }
 
     /// <summary>
     /// 洗車予約情報
     /// </summary>
-    public class WashWaitList 
+    public class WashWaitList
     {
         /// <summary>
         /// タイムテーブル
@@ -371,6 +415,17 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string CdStatus { get; set; }
 
         /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        public string DdUmodori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        public string TmUmodori { get; set; }
+
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashWaitVehicleInfo()
@@ -412,6 +467,9 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             dispEndTime = dto.DtWorkCompDisp;
             // 入出庫区分名称
             mjMatigaisyutsu = dto.CstmrInfo.mjMatigaisyutsu;
+            // 外出戻り情報
+            DdUmodori = dto.DdUmodori;
+            TmUmodori = dto.TmUmodori;
         }
     }
 
@@ -456,12 +514,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string custmrMei { get; set; }
 
         /// <summary>
-        /// 使用者 - 性
+        /// 名義人 - 性
         /// </summary>
         public string userSei { get; set; }
 
         /// <summary>
-        /// 使用者 - 名 
+        /// 名義人 - 名 
         /// </summary>
         public string userMei { get; set; }
 
@@ -646,11 +704,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 時間割
         /// </summary>
         public List<TimeSchedule> Schedule { get; set; }
-        
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TimeTable() 
+        public TimeTable()
         {
             Schedule = new List<TimeSchedule>();
         }
@@ -677,7 +735,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         {
             int? ret = null;
 
-            for (int i = 0; i < this.Schedule.Count; i++) 
+            for (int i = 0; i < this.Schedule.Count; i++)
             {
                 // 終了時間より後の時
                 if (this.Schedule[i].EndTime > DateTime.Now && this.Schedule[i].Data.Count == 0)
@@ -735,7 +793,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TimeSchedule() 
+        public TimeSchedule()
         {
             this.Data = new List<WashInfoDTO>();
         }
@@ -776,8 +834,8 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     /// <summary>
     /// 洗車計画情報
     /// </summary>
-    public class WashPlanInfo 
-    { 
+    public class WashPlanInfo
+    {
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -822,17 +880,17 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 連携区分 01:SMB、02:おもてなし
         /// </summary>
         public string kbLink { get; set; }
-        
+
         /// <summary>
         /// SC応援区分 0:なし、1:あり、
         /// </summary>
         public string kbScSupport { get; set; }
-        
+
         /// <summary>
         /// 特急設定時間
         /// </summary>
         public DateTime? dtExpress { get; set; }
-        
+
         /// <summary>
         /// 作業完了時間
         /// </summary>
@@ -859,8 +917,8 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public VehicleWashNumberModel() 
-        { 
+        public VehicleWashNumberModel()
+        {
             wait = new VehicleWashWait();
             comp = new VehicleWashComp();
         }

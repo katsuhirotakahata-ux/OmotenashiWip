@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.KN_OKYAKUME,");                   // 顧客表示名称（名ｶﾅ）
                 sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
-                sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
+                sql.AppendLine("    L240V.MJ_WTANTO KJ_TANSCMEI,");         // 担当SC
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
                 sql.AppendLine("    L241V.MJ_SSKAOIMG MJ_SKAOIMG,");        // 顔画像
                 sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
@@ -92,13 +92,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.NO_NOSEIRI,");                    // 整理番号
                 sql.AppendLine("    L101T.DT_YOYAKU,");                     // 予約年月日
                 sql.AppendLine("    L101T.TM_YOTEI,");                      // 予約時間
-                sql.AppendLine("    CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR"); 
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");    
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
-                sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
-                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L313T.CD_MAINTSTAT CD_MAINTSTAT,");     // 整備ステータス
+                sql.AppendLine("    L313T.CD_WASHSTAT CD_WASHSTAT,");       // 洗車ステータス
+                sql.AppendLine("    L313T.CD_WIPESTAT CD_WIPESTAT,");       // 拭上ステータス
+                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 来店目的コード
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
@@ -147,10 +144,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":CD_UMOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
-                command.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
-                command.Add(":CD_UMOKUTEKI_CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
-                command.Add(":CD_UMOKUTEKI_SERVICE_TOBI", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
 
                 // 実行
                 this.Fill(dt, command);
@@ -188,7 +181,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.KN_OKYAKUME,");                   // 顧客表示名称（名ｶﾅ）
                 sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
-                sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
+                sql.AppendLine("    L240V.MJ_WTANTO KJ_TANSCMEI,");         // 担当SC
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
                 sql.AppendLine("    NULL MJ_SKAOIMG,");                     // 顔画像
                 sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
@@ -210,13 +203,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.NO_NOSEIRI,");                    // 整理番号
                 sql.AppendLine("    L101T.DT_YOYAKU,");                     // 予約年月日
                 sql.AppendLine("    L101T.TM_YOTEI,");                      // 予約時間
-                sql.AppendLine("    CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
-                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
-                sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
-                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L313T.CD_MAINTSTAT CD_MAINTSTAT,");     // 整備ステータス
+                sql.AppendLine("    L313T.CD_WASHSTAT CD_WASHSTAT,");       // 洗車ステータス
+                sql.AppendLine("    L313T.CD_WIPESTAT CD_WIPESTAT,");       // 拭上ステータス
+                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 来店目的コード
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
@@ -262,10 +252,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":CD_UMOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
-                command.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
-                command.Add(":CD_UMOKUTEKI_CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
-                command.Add(":CD_UMOKUTEKI_SERVICE_TOBI", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
 
 
                 // 実行
@@ -286,7 +272,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="cdNotifyVisit">来店通知ID</param>
         /// <param name="customerId">顧客ID</param>
         /// <returns>呈茶実績情報</returns>
-        public List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
+        public List<IC9L30329DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, decimal customerId)
         {
             DataTable dt = new DataTable();
 
@@ -312,6 +298,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("   AND L303T.CD_TENPO  = :CD_TENPO  ");
                 sql.AppendLine("   AND L303T.CD_RTT    = :CD_RTT  ");
                 sql.AppendLine("   AND L303T.CD_CSTMR  = :CD_CSTMR ");
+                sql.AppendLine("   AND L303T.KB_DELETE = :KB_DELETE ");
                 sql.AppendLine(" ORDER BY L303T.DT_TEICYA DESC ");
 
                 command.CommandText = sql.ToString();
@@ -321,6 +308,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
+                command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
                 // 実行
                 this.Fill(dt, command);
@@ -335,38 +323,48 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         }
 
         /// <summary>
-        /// 入出庫区分のリストを取得する
+        /// 来店通知IDより来店者リストを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
         /// <returns></returns>
-        public List<IC9L30329NyusyukkoDataDTO> GetNyusyukkoNameInfo(string kaisyaCd, string tenpoCd)
+        public List<IC9L30329_CustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, string rttId)
         {
             DataTable dt = new DataTable();
 
-            using (DbCommand command = this.Connection.CreateCommand())
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
+                var sb = new StringBuilder();
+                sb.AppendLine("--顧客詳細情報取得IF(IC9L30329-5)");
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_CSTMR,");
+                sb.AppendLine("  MJ_SSKAOIMG,");
+                sb.AppendLine("  MIN(KB_ZOKUGARA) KB_ZOKUGARA");
+                sb.AppendLine("FROM TVWL241V");
+                sb.AppendLine("WHERE CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
+                sb.AppendLine("  AND CD_RTT    = :CD_RTT");
+                sb.AppendLine("GROUP BY");
+                sb.AppendLine("  CD_CSTMR, MJ_SSKAOIMG");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  KB_ZOKUGARA , CD_CSTMR  ASC");
 
-                sql.AppendLine("-- 入出庫区分のリスト取得(IC9L30329-4)");
-                sql.AppendLine(" SELECT CD_NYUSYUKKO ");
-                sql.AppendLine("      , MJ_NYUSYUKKO ");
-                sql.AppendLine("   FROM TVWL105M ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
-                command.CommandText = sql.ToString();
+                cmd.CommandText = sb.ToString();
 
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
 
-                this.Fill(dt, command);
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<IC9L30329_CustomerDTO> list = new List<IC9L30329_CustomerDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<IC9L30329_CustomerDTO>(list, dt);
+
+                return list;
             }
-
-            List<IC9L30329NyusyukkoDataDTO> List = new List<IC9L30329NyusyukkoDataDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(List, dt);
-
-            return List;
         }
 
 

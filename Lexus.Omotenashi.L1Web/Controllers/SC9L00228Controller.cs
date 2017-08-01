@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -78,7 +79,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     GetNullableId(Model.CdRtt),
                     GetNullableId(Model.CdVcl),
                     GetNullableId(Model.CdCstmr),
-                    Model.CdTenpo);
+                    Model.CdTenpo, "1");
 
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -171,6 +172,9 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             model.DeliveryCarRoomReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, yoyakuId, model.DtYoyaku, rttCd);
             model.LoungeReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, yoyakuId, model.DtYoyaku, rttCd);
 
+            // お好み取得
+            model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
+
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -192,6 +196,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
                     model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
 
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
+                {
+                    return  Message[Msg.MSG00243001];
+                }
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
@@ -241,6 +249,9 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 model.TransferOfList.CdRtt = model.CdRtt;
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
+
+                // お好み更新
+                l0Context.SC9L00243Service.UpdateOkonomiJoho(model.CdCstmr, model.Okonomi);
 
                 this.Context.Success();
 

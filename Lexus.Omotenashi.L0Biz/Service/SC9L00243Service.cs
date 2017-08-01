@@ -197,22 +197,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 担当TS設定
                         reservation.TantoTs = GetTableRowData(row, "KJ_MEKA");
 
-                        string ddHkyotei = GetTableRowData(row, "DD_HKYOTEI");
-                        string tmHkyotei = GetTableRowData(row, "TM_HKYOTEI");
+                        DateTime? dtSyukoyt = GetTableRowDataDate(row, "DT_SYUKOYT");
 
-                        if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
+                        if (dtSyukoyt != null)
                         {
                             string dtYoyaku = row["DT_YOYAKU"].ToString();
-                            if (dtYoyaku == ddHkyotei)
+                            if (dtYoyaku == dtSyukoyt.Value.ToString("yyyyMMdd"))
                             {
                                 // 予約日（現在日）と引渡予定年月日が同じ場合、時刻のみ表示
-                                detail.DtHkyotei = tmHkyotei.Substring(0, 2) + ":" + tmHkyotei.Substring(2, 2);
+                                detail.DtHkyotei = dtSyukoyt.Value.ToString("HH:mm");
                             }
                             else
                             {
                                 // 予約日（現在日）と引渡予定年月日が異なる場合、日付と時刻を表示
-                                var dtSgyoed = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
-                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
+                                detail.DtHkyotei = dtSyukoyt.Value.ToString("MM/dd HH:mm");
                             }
                         }
 
@@ -325,6 +323,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (row[column] != null)
             {
                 Decimal.TryParse(row[column].ToString(), out result);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// データを取得する
+        /// </summary>
+        /// <param name="row">DataRow</param>
+        /// <param name="column">項目名</param>
+        /// <returns>値（nullの場合はnull）</returns>
+        private DateTime? GetTableRowDataDate(DataRow row, string column)
+        {
+            DateTime? result = null;
+
+            if (row[column] != null)
+            {
+                DateTime outDateTime;
+                var ok = DateTime.TryParse(row[column].ToString(), out outDateTime);
+                if (ok)
+                {
+                    result = outDateTime;
+                }
             }
 
             return result;

@@ -174,14 +174,15 @@ body {
 /*情報*/
 .detailsbox-info {
   width: 930px;
-  height: 810px;
+  height: 675px;
   background-image: url(../Image/pop_bg_info.png);
   background-repeat: no-repeat;
+  margin-bottom:20px;
 }
 
   .detailsbox-info .inner {
     padding: 62px 33px 0 33px;
-    height: 750px;
+    height: 615px;
     overflow-y: auto;
     margin-top: 12px;
   }
@@ -220,6 +221,59 @@ body {
     .detailsbox-info table td.puse-time {
       font-size: 45px;
     }
+
+/*呈茶情報*/
+.detailsbox-tea {
+	position: relative;
+	float: left;
+	width: 930px;
+	height: 115px;
+	background-image: url(../Image/pop_bg011.png);
+	background-repeat: no-repeat;
+    background-size:931px 115px;
+}
+.detailsbox-tea .inner {
+	padding: 16px 24px 0px 23px;
+}
+.detailsbox-tea .textBox {
+	height: 45px;
+}
+.detailsbox-tea .textBox .okonomi {
+	float: left;
+	width: 780px;
+	height: 45px;
+	font-size: 21px;
+	color: #000;
+	text-shadow: none;
+	background-repeat: no-repeat;
+	margin-left: 10px;
+}
+.detailsbox-tea .textBox .okonomi.view {
+	padding-left: 30px;
+    line-height: 45px;
+	background-image: url(../Image/textbox_tea_active.png);
+    background-size:780px 45px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.detailsbox-tea .textBox .okonomi span {
+	color: #b5b5b5;
+}
+.detailsbox-tea .textBox .editBtn {
+	float: left;
+	width: 92px;
+	height: 41px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 41px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/button_gray.png);
+	background-repeat: no-repeat;
+    background-size:100% 100%;
+	margin: 2px 0;
+	cursor: pointer;
+}
     
 .OpportunityCar td {
     font-size: 30px!important;

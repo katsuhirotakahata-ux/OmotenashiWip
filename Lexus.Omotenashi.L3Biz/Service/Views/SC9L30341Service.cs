@@ -5,29 +5,15 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30341;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
 namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private ISC9L30341Service _SC9L30341 = null;
-
-        public ISC9L30341Service SC9L30341
-        {
-            get { return _SC9L30341 ?? (_SC9L30341 = new SC9L30341Service((L3ServiceContext)this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3Biz.Service.Views
 {
     /// <summary>
     /// お客様行先管理画面(退店客リストタブ)
@@ -120,12 +106,70 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
 
+            //検索条件漢字チェック
+            bool isKanji = IsKanji(word);
+
+            if (isKanji == false)
+            {
+                //検索条件がかな・カナだったとき、ｶﾅに変換する
+                word = ConvertKana(word);
+            }
+
             //検索条件
             word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word, isKanji);
+
+            SC9L30341Model ResultData = new SC9L30341Model();
+            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.Result = ReturnCode.SUCCESS;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ResultData;
+        }
+
+        /// <summary>
+        /// 外出客リスト取得(お客様指定)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="target">検索対象</param>
+        /// <param name="word">検索条件</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップ番号</param>
+        /// <returns></returns>
+        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
+            }
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
+            }
+
+            //検索条件漢字チェック
+            bool isKanji = IsKanji(word);
+
+            if (isKanji == false)
+            {
+                //検索条件がかな・カナだったとき、ｶﾅに変換する
+                word = ConvertKana(word);
+            }
+
+            //検索条件
+            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word, rttId, chipNo, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -268,20 +312,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
-        /// 戻り先エリア取得
+        /// 戻り先フロア取得
         /// </summary>
         /// <param name="cp">共通キークラス</param>
-        /// <param name="va">外出戻り客情報</param>
+        /// <param name="tAreaCd">戻り先</param>
         /// <returns>処理結果</returns>
-        public OutTAreaCode GetReturnTAreaCd(CommonParameter cp, string tAreaCd)
+        public OutTAreaCode GetReturnTFloorCd(CommonParameter cp, string tAreaCd)
         {
             OutTAreaCode outTenpoData = new OutTAreaCode();
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReturnTAreaCd"));
-            SC9L30341_TENPO_OUT_DTO outTenpoDTO = this.DbContext.SC9L30341.GetReturnTAreaCd(cp.cdKaisya, cp.cdTenpo, tAreaCd);
+            SC9L30341_TENPO_OUT_DTO outTenpoDTO = this.DbContext.SC9L30341.GetReturnTFloorCd(cp.cdKaisya, cp.cdTenpo, tAreaCd);
 
-            outTenpoData.CdTArea = outTenpoDTO.CdTArea;
+            outTenpoData.CdTArea = tAreaCd;
             outTenpoData.CdTFloor = outTenpoDTO.CdTFloor;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -407,6 +451,37 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
             return DispLocData;
+        }
+
+        /// <summary>
+        /// 検索条件漢字判別
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private bool IsKanji(string keyword)
+        {
+            bool isKanji = false;
+            //漢字が含まれていないか調べる
+            if (System.Text.RegularExpressions.Regex.IsMatch(keyword,
+                @"[\p{IsCJKUnifiedIdeographs}" +
+                @"\p{IsCJKCompatibilityIdeographs}" +
+                @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
+                @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]"))
+            {
+                isKanji = true;
+            }
+
+            return isKanji;
+        }
+
+        /// <summary>
+        /// 検索条件かな・カナ→ｶﾅ変換
+        /// </summary>
+        /// <param name="keyWord"></param>
+        /// <returns></returns>
+        private string ConvertKana(string keyword)
+        {
+            return Microsoft.VisualBasic.Strings.StrConv(keyword, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
         }
         #endregion
 

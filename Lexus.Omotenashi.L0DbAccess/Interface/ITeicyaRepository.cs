@@ -90,6 +90,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="drinkCd"></param>
         /// <returns></returns>
         int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2);
+        int UpdateVisitorStatusDel(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2, DateTime? dtJisseki);
 
         /// <summary>
         /// 呈茶実績履歴を追加する
@@ -103,7 +104,27 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo, string drinkCd2);
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo, string drinkCd2, DateTime? nextTeicya);
+
+        /// <summary>
+        /// 呈茶実績履歴を論理削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="seq"></param>
+        /// <returns></returns>
+        int UpdateTeicyaActualHistoryDel(string kaisyaCd, string tenpoCd, decimal rttId, decimal Seq);
+
+        /// <summary>
+        /// 来店者_店内情報の更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="nextTeicyaTime"></param>
+        /// <returns></returns>
+        int UpdateVisitorTenpoNextTeicya(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? nextTeicyaTime);
 
         /// <summary>
         /// TVWL303Sの次の値を取得
@@ -144,6 +165,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId);
 
+        /// <summary>
+        /// 来店通知IDより次回呈茶予定日時を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<TeicyaJissekiDeleteDTO> GetNextTeicya(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 来店通知IDより呈茶実績を降順で取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<TeicyaJissekiDeleteDTO> GetLatestTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId);
         #endregion
     }
 }

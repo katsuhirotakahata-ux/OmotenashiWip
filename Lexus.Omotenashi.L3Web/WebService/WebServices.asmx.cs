@@ -171,21 +171,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 tCustomerList = l3ServiceContext.IC9L30327Service.GetAreaVisitors(xmlData.Detail.CdKaisya,
                                                                                   xmlData.Detail.CdTenpo,
                                                                                   xmlData.Detail.AreaCode,
-                                                                                  xmlData.Detail.Index,
-                                                                                  xmlData.Detail.Size,
                                                                                   xmlData.Head.TransmissionDate);
-
-                // ResponseXML生成
-                resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime, xmlData);
-
-                using (StringWriter writer = new StringWriter())
-                {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30327ResponseXmlData));
-                    outXml.Serialize(writer, resData);
-                    // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                    //Log.Info(writer.ToString());
-                }
             }
             catch (WebServiceException wex)     // 引数エラー
             {
@@ -204,6 +190,18 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 resultCode = WebServiceUtil.SystemError;
                 message = e.Message;
                 Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime, xmlData);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30327ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Info(writer.ToString());
             }
 
             Log.Trace("エリア内顧客情報一覧取得 終了");
@@ -941,18 +939,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     // パラメータ配列
                     Dictionary<string, string> Parameter = new Dictionary<string, string>();
 
-#if false
-                    tutiID = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS    ? "4320" :    // 応対
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP   ? "4330" :    // 応対完了
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL ? "4340" :    // 応対キャンセル
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS    ? "4320" :    // 応対
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP   ? "4330" :    // 応対完了
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL ? "4340" :    // 応対キャンセル
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS      ? "4320" :    // 応対
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP     ? "4330" :    // 応対完了
-                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL   ? "4340" :    // 応対キャンセル
-                             "-1";
-#endif
                     string tutiID = "";
                     tutiID = xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP  ? "4330" :   // 作業完了
                              xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP  ? "4330" :   // 作業遅延
@@ -979,22 +965,18 @@ namespace Lexus.Omotenashi.L3Web.WebService
                         L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
                         Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
                     }
-#if false
-                    string kbn = "";
-                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? "0" :    // 作業完了
-                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP ? "1" :    // 作業遅延
-                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP   ? "2" :    // 再呈茶
-                          "-1";
-#endif
-                    string kbn = "";
-                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH :    // 作業完了
-                          "-1";
 
-                    if (kbn != "-1")
+                    string reportKbn = "";
+                    reportKbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH    // 作業完了
+                              : xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP ? API_CONST.KB_WORK_OTAI.WORKTIEN          // 作業遅延
+                              : xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP   ? API_CONST.KB_WORK_OTAI.TEITYA            // 再呈茶
+                                                                                                                 : "-1";
+
+                    if (reportKbn != "-1")
                     {
                         // 顧客画面へ作業完了報告通知を送信する
                         Log.Info(" 顧客画面へ作業完了報告通知 開始");
-                        l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
+                        l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), reportKbn);
                         Log.Info(" 顧客画面へ作業完了報告通知 終了");
                     }
 

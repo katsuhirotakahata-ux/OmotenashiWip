@@ -11,16 +11,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IVisitorAreaSetPosiService _visitorAreaSetPosi = null;
-        public IVisitorAreaSetPosiService VisitorAreaSetPosi
-        {
-            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = new VisitorAreaSetPosiService((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
 
     #region 引数クラス
     public class VisitorAreaInfo

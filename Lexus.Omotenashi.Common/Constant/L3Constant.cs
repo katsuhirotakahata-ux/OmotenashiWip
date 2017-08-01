@@ -207,6 +207,28 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string COMP = "30";
             }
+
+            /// <summary>
+            /// 仮想店舗エリアコード
+            /// </summary>
+            public static class CD_VTENPOAREA
+            {
+                /// <summary>
+                /// TA：退店エリア
+                /// </summary>
+                public const string TAITEN = "TA";
+            }
+
+            /// <summary>
+            /// 仮想店舗エリア名
+            /// </summary>
+            public static class MJ_VTENPOAREA
+            {
+                /// <summary>
+                /// 退店：退店エリア名
+                /// </summary>
+                public const string TAITEN = "退店";
+            }
         }
         #endregion
 
@@ -216,115 +238,121 @@ namespace Lexus.Omotenashi.Common.Constant
         /// </summary>
         public static class CD_SETTING
         {
-            /// <summary>
-            /// 洗車待ち時間取得 :一時間以内
-            /// </summary>
-            public const string L30503_WASH_BEFORE = "ST01";
 
             /// <summary>
-            /// 洗車待ち時間取得 :一時間以上
-            /// </summary>
-            public const string L30503_WASH_AFTER = "ST02";
-
-            /// <summary>
-            /// 洗車待ち時間取得 :待ち時間
-            /// </summary>
-            public const string L30503_WASH_WAIT = "ST03";
-
-            /// <summary>
-            /// 次回呈茶予定の間隔
+            /// 0001:次回呈茶予定の間隔
             /// </summary>
             public const string NEXT_TEICYA_TIME = "0001";
 
             /// <summary>
-            /// 時間経過による呈茶必要/不要区分
+            /// 0002:時間経過による呈茶必要/不要区分
             /// </summary>
             public const string IS_TEICYA_TIME = "0002";
 
             /// <summary>
-            /// 作業直前通知基準
+            /// 0003:作業直前通知基準
             /// </summary>
             public const string DELAY_ALERT_TIME = "0003";
 
             /// <summary>
-            /// カメラ使用区分
+            /// 0004:カメラ使用区分
             /// </summary>
             public const string ENABLE_CAMERA = "0004";
 
             /// <summary>
-            /// 画面自動リフレッシュ間隔
+            /// 0005:画面自動リフレッシュ間隔
             /// </summary>
             public const string AUTO_REFRESH_INTERVAL = "0005";
 
             /// <summary>
-            /// 商談時の初期店内エリアコード
+            /// 0006:商談時の初期店内エリアコード
             /// </summary>
             public const string INIT_POS_NEGO = "0006";
 
             /// <summary>
-            /// SCスタッフの役職区分コード
+            /// 0007:SCスタッフの役職区分コード
             /// </summary>
             public const string SC_STAFF_KB = "0007";
 
             /// <summary>
-            /// SCスタッフ在店設定画面戻り時間間隔
+            /// 0013:SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
 
             /// <summary>
-            /// SCスタッフの表示エリアの対象役職コード
+            /// 0014:SCスタッフの表示エリアの対象役職コード
             /// </summary>
             public const string SCAREA_DISP_KB = "0014";
             
             /// <summary>
-            /// 洗車開始時間
+            /// 0014:洗車開始時間
             /// </summary>
             public const string WASH_START = "0014";
 
             /// <summary>
-            /// 洗車終了時間
+            /// 0015:洗車終了時間
             /// </summary>
             public const string WASH_END = "0015";
 
             /// <summary>
-            /// 受付表示アンドン対象人掛数
+            /// 0015:受付表示アンドン対象人掛数
             /// </summary>
             public const string SEAT_NUMBERS = "0015";
 
             /// <summary>
-            /// 再呈茶指示経過時間
+            /// 0016:再呈茶指示経過時間
             /// </summary>
             public const string TEA_WARNING = "0016";
 
             /// <summary>
-            /// 作業遅延経過時間
+            /// 0017:作業遅延経過時間
             /// </summary>
             public const string DELAY_WARNING = "0017";
 
             /// <summary>
-            /// 作業完了経過時間
+            /// 0018:作業完了経過時間
             /// </summary>
             public const string COMPLETE_WARNING = "0018";
 
             /// <summary>
-            /// 退店キャンセル時行先店内エリアコード
+            /// 0019:退店キャンセル時行先店内エリアコード
             /// </summary>
             public const string LEAVE_CANCEL_AREA = "0019";
 
             /// <summary>
-            /// チップ作成店内エリアコード
+            /// 0020:チップ作成店内エリアコード
             /// </summary>
             public const string CHIP_CREATE_AREA = "0020";
 
             /// <summary>
-            /// SC戻り時間日付開始時間
+            /// 0021:SC戻り時間日付開始時間
             /// </summary>
             public const string SC_STAFF_RETURN_TIME_END = "0021";
 
             /// <summary>
-            /// SC戻り時間日付期間
+            /// 0022:SC戻り時間日付期間
             /// </summary>
             public const string SC_STAFF_RETURN_DATE = "0022";
+
+            /// <summary>
+            /// 0023:SMB洗車引渡時のN分前着工時間
+            /// </summary>
+            public const string BEFORE_SAGYO_START_TIME_SMB = "0023";
+
+            /// <summary>
+            /// 0024:外出時のN分前着工時間
+            /// </summary>
+            public const string BEFORE_SAGYO_START_TIME_OUT = "0024";
+
+            /// <summary>
+            /// 0025:洗車業務開始時刻
+            /// </summary>
+            public const string WASH_START_TIME = "0025";
+
+            /// <summary>
+            /// 0026:外出戻り客移動先店内エリアコード
+            /// </summary>
+            public const string RETURN_VISITOR_AREA = "0026";
         }
 
 
@@ -353,6 +381,65 @@ namespace Lexus.Omotenashi.Common.Constant
         #endregion
 
         #region DB定数
+        public static class DB_L1
+        {
+            /// <summary>
+            /// 入出庫区分
+            /// </summary>
+            public static class CD_NYUSYUKKO
+            {
+                /// <summary>
+                /// 入庫 待ち
+                /// </summary>
+                public const string NYUKO_MACHI = "10";
+
+                /// <summary>
+                /// 引取 納車
+                /// </summary>
+                public const string HIKITORI_NOSYA = "11";
+
+                /// <summary>
+                /// 入庫
+                /// </summary>
+                public const string NYUKO = "12";
+
+                /// <summary>
+                /// 引取
+                /// </summary>
+                public const string HIKITORI = "13";
+
+                /// <summary>
+                /// 入庫 預り
+                /// </summary>
+                public const string NYUKO_AZUKARI = "14";
+
+                /// <summary>
+                /// 商品車整備
+                /// </summary>
+                public const string SYOHINSEIBI = "15";
+
+                /// <summary>
+                /// 引取納車
+                /// </summary>
+                public const string HIKITORINOSYA = "21";
+
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public const string NOSYA = "22";
+
+                /// <summary>
+                /// 引渡(引取)
+                /// </summary>
+                public const string HIKIWATASHI_HIKITORI = "23";
+
+                /// <summary>
+                /// 引渡(預り)
+                /// </summary>
+                public const string HIKIWATASHI_AZUKARI = "24";
+            }
+        }
+
         public static class DB_L2
         {
 
@@ -1301,12 +1388,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 無し
                 /// </summary>
-                public const string NONE = "0";
+                public const string NONE = "00";
                 
                 /// <summary>
                 /// 外出中人数(コピー以外)
                 /// </summary>
-                public const string OUT = "1";
+                public const string OUT = "01";
             }
             #endregion
 
@@ -1356,13 +1443,28 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 外出画面
                 /// </summary>
-                public const string OUT_DISP = "02";
+                public const string OUT_DISP = "03";
                 
                 /// <summary>
                 /// 退店画面
                 /// </summary>
-                public const string TAITEN_DISP = "03";
+                public const string TAITEN_DISP = "02";
 
+            }
+            #endregion
+
+            #region 基本設定フラグ
+            public static class FL_WDEFAULT
+            {
+                /// <summary>
+                /// 追加設定
+                /// </summary>
+                public const string ADD_SETTING = "0";
+
+                /// <summary>
+                /// 基本設定
+                /// </summary>
+                public const string DEFAULT_SETTING = "1";
             }
             #endregion
 

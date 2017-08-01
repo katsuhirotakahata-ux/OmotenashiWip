@@ -9,19 +9,11 @@
 
     string oTime = GetDispDate(Model.OutTime);
     string rTime = GetDispDate(Model.DdRetTime, Model.tmRetTime);
-    DateTime? eTime = null;
-    if (Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE) 
-    {
-        eTime = Model.MaintEndTime;
-    }
-    else if (Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || Model.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
-    {
-        eTime = Model.WipeEndTime;
-    }        
+    string iTime = GetDispDate(Model.VisitingTime);
     
     // 警告判定.
     var warningType = 0;
-    if ((!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now))
     {
         warningType = 1;
     }
@@ -37,7 +29,6 @@
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
     var outTime = (Model.OutTime.HasValue) ? Model.OutTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
     var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
-    var endTime = (eTime.HasValue) ? eTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
 }
 @functions{
     string GetDispDate(DateTime? time)
@@ -109,6 +100,7 @@
          @* テーブルNo       *@ data-table-no="@Model.TableNo"
          @*                  *@ data-completed="@Model.IsCompleted" 
          @* 受付時間         *@ data-in-time="@inTime" 
+         @* 検知時間         *@ data-kenti-time="@Model.KentiTime" 
          @* 戻り時間         *@ data-ret-time="@Model.RetTime" data-dtret-time="@Model.DdRetTime" data-tmret-time="@Model.tmRetTime"
          @* 引渡予定時間     *@ data-out-time="@outTime" 
          @* 次回呈茶時間     *@ data-tea-time="@teaTime" 
@@ -118,13 +110,10 @@
          @*                  *@ data-check-tea-time="@Model.IsCheckTeaTime" 
          @* 同伴者人数       *@ data-companion-count="@Model.Companions.Count()"
          @*                  *@ data-isWork="@Model.IsWork" 
+         @* 作業完了(各ｽﾃｰﾀｽ)*@ data-workcomp="@Model.WorkComp"
          @*                  *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
-         @*                  *@ data-sc-code-tea="@Model.ScCodeTea" 
          @*                  *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
-         @*                  *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
          @*                  *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
-         @*                  *@ data-sc-code-completed="@Model.ScCodeCompleted" 
-         @*                  *@ data-end-time="@endTime"
          @*                  *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
          @*                  *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
          @*                  *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
@@ -162,16 +151,23 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="4" class="L30337-tdNote">
+                    <td class="L30337-tdNote">
                         <p>@Model.Note</p>
+                    </td>
+                    @*<td><p>入</p></td>*@
+                    <td colspan="2" class="L30337-tdStartDateTime">
+                        <p>入</p>
+                        <p class="L30337-tdDateTIme">@iTime</p>
                     </td>
                 </tr>
                 <tr>
                     <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
                         <p>@Model.MjPurpose</p>
                     </td>
-                    <td colspan="3" class="L30337-tdEndDateTime">
-                        <p>@oTime</p>
+                    @*<td><p>渡</p></td>*@
+                    <td colspan="2" class="L30337-tdEndDateTime">
+                        <p>渡</p>
+                        <p class="L30337-tdDateTIme">@oTime</p>
                     </td>
                 </tr>
             </table>
@@ -183,8 +179,8 @@
         </div>
     <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
     <div class="L30337-divWarning@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
-        <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
-        <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
+        <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">完了</p>
+        <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">遅延</p>
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
     </div>
     </div>

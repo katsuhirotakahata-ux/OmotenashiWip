@@ -182,10 +182,99 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
     public class TVWL310TDTO : BasicDTO
     {
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public int NoRChip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCustomer { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column("KB_RCHIP")]
+        public int KbRChip { get; set; }
+
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 呈茶指示フラグ
+        /// </summary>
+        [Column("KB_TSIJI")]
+        public string KbTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
+        [Column("FL_TSIJI")]
+        public string FlTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延応対社員コード
+        /// </summary>
+        [Column("CD_TSIJISC")]
+        public string CdTSijiSc { get; set; }
+
+        /// <summary>
+        /// 次回呈茶予定日時
+        /// </summary>
+        [Column("DT_NTEICYA")]
+        public DateTime? DtNextTeicya { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string KbDelete { get; set; }
+
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        [Column("DD_TAITEN")]
+        public DateTime? DdTaiten { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL310TDTO(string user = null, string program = null)
             : base("TVWL310T", user, program)
+        {
+        }
+
+        public TVWL310TDTO()
+            : base("TVWL310T", null, null)
         {
         }
     }
@@ -380,6 +469,194 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         {
         }
     }
+    #endregion
+
+
+    #region マスタテーブル
+
+    #region 洗車時間枠マスタ(TVWL314M)
+    /// <summary>
+    /// 洗車時間枠マスタ
+    /// </summary>
+    public class TVWL314MDTO : BasicDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("DD_WASHPLAN")]
+        public string DdWashplan { get; set; }
+
+        /// <summary>
+        /// 洗車計画時間
+        /// </summary>
+        [Column("TM_WASHHOUR")]
+        public int TmWashHour { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの洗車作業可能台数
+        /// </summary>
+        [Column("NO_HOURSPEC")]
+        public int NoHourSpec { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの作業人数
+        /// </summary>
+        [Column("NO_WPEOPLE")]
+        public int NoWPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL314MDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL314MDTO(string user = null, string program = null)
+            : base("TVWL314M", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region 洗車作業時間マスタ(TVWL320M)
+    /// <summary>
+    /// SC応対リスト
+    /// </summary> 
+    public class TVWL320MDTO : BasicDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの作業人数
+        /// </summary>
+        [Column("NO_WPEOPLE")]
+        public decimal noWashPeople { get; set; }
+
+        /// <summary>
+        /// 1時間あたりの洗車台数
+        /// </summary>
+        [Column("NO_HOURSPEC")]
+        public decimal noHourSpec { get; set; }
+
+        /// <summary>
+        /// 基本設定フラグ
+        /// </summary>
+        [Column("FL_WDEFAULT")]
+        public string flWashDefault { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL320MDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL320MDTO(string user = null, string program = null)
+            : base("TVWL320M", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region 洗車作業時間マスタ(TVWL321M)
+    /// <summary>
+    /// 洗車作業時間マスタ
+    /// </summary> 
+    public class TVWL321MDTO : BasicDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車枠計画日
+        /// </summary>
+        [Column("DD_WASHSPEC")]
+        public string ddWashSpec { get; set; }
+
+        /// <summary>
+        /// 洗車枠設定番号
+        /// </summary>
+        [Column("NO_WSETTING")]
+        public decimal noWashSetting { get; set; }
+
+        /// <summary>
+        /// 基本設定フラグ
+        /// </summary>
+        [Column("FL_WDEFAULT")]
+        public string flWashDefault { get; set; }
+
+        /// <summary>
+        /// 洗車枠開始時時間
+        /// </summary>
+        [Column("TM_WSPECST")]
+        public string tmWashSpecStart { get; set; }
+
+        /// <summary>
+        /// 洗車枠終了時間
+        /// </summary>
+        [Column("TM_WSPECED")]
+        public string tmWashSpecEnd { get; set; }
+
+        /// <summary>
+        /// 1台当たりの人数
+        /// </summary>
+        [Column("NO_WPEOPLE")]
+        public decimal noWashPeople { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL321MDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL321MDTO(string user = null, string program = null)
+            : base("TVWL321M", user, program)
+        {
+        }
+    }
+    #endregion
+
     #endregion
 
     #region 共通項目

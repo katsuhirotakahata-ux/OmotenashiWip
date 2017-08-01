@@ -11,15 +11,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
     public interface IVehicleWorkStatusRepository : IL3BaseRepository
     {
 
+        #region 在店車両取得
+        /// <summary>
+        /// 在店中車両取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="fromDate"></param>
+        /// <returns></returns>
+        List<InStoreVehicleDTO> GetInStoreVehicleList(string kaisyaCd, string tenpoCd, string fromDate);
+
+        #endregion 在店車両取得
+
         #region 作業状況登録
         /// <summary>
-        /// 作業完了予定日時変更取得
+        /// 作業完了予定日時取得(SMB)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, string fromDate);
-
+        List<ChangedWorkEndDateDTO> GetWorkEndDateTime(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, List<string> cdSMBYoyakuList);
 
         /// <summary>
         /// 作業実績取得（SMB）
@@ -27,7 +38,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt, string fromDate);
+        List<WorkStatusSMBDTO> GetWorkStatusSMBList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, List<string> cdSMBYoyakuList);
+
 
         /// <summary>
         /// 作業実績更新（おもてなし）
@@ -37,7 +49,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="vclCd"></param>
         /// <param name="workJiseki"></param>
         /// <returns></returns>
-        void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki);
+        void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki, DateTime dtKosin);
 
         /// <summary>
         /// 他シス連携最新更新日時取得
@@ -46,18 +58,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="CdSrcSys"></param>
         /// <returns></returns>
-        MC9L30501RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys);
+        RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys);
 
         /// <summary>
-        /// SMB最新更新日時取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, string fromDate);
-
-        /// <summary>
-        /// SMB最新更新日時取得
+        /// SMB最新更新日時更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>

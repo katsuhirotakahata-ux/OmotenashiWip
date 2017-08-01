@@ -27,12 +27,14 @@ body {
 }
 
 .page-header {
-  background: transparent;
-  height: 160px;
-  width: 1850px;
-  margin-top: 10px;
-  margin-left: 10px;
+  /*background: transparent;*/
+  background:black;
+  height: 71px;
+  width: 1920px;
+  /*margin-top: 10px;*/
   position: relative;
+  box-shadow: 0px 5px 5px 0px rgba(35,28,26,0.3);
+  cursor: default;
 }
 
 .page-header-title {
@@ -42,12 +44,36 @@ body {
   width: 360px;
 }
 
+.title {
+  font-family: Nobel;
+  color: #fff;
+  font-size: 50px;
+  font-weight: 400;
+  text-align: center;
+  text-shadow: none;
+  padding-top: 0px;
+  margin-top: 10px;
+}
+
 .page-header-title-logo {
   cursor: pointer;
   margin-left: 0;
-  margin-top: 5.5px;
-  width: 312px;
+  margin-top: 15.5px;
   height: 45px;
+  padding-left: 10px;
+  position: absolute;
+}
+
+.CarWashTxt2 {
+    color: rgb(255, 255, 255);
+    font-size: 22px;
+    left: 130px;
+    top: 200px;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .SC9L20218-menu {
@@ -125,22 +151,24 @@ body {
 .schedule-number {
   background-image: url("../image/SC9L20218/scheduleNumber.png");
   background-size: 100% 100%;
-  margin-top: 18px;
-  padding-top: 7px;
+  margin-top: 0px;
+  padding-top: 0px;
   margin-left: 15px;
   float: left;
-  width: 115px;
-  height: 125px;
-  font-size: 20px;
+  width: 150px;
+  height: 150px;
+  font-size: 22px;
   text-align: center;
 }
 
 .schedule-number-name {
   height: 30px;
   text-align: center;
+  margin-top: 12px;
 }
 
 .schedule-number-num {
+  margin-top: 12px;
   font-size: 60px;
   font-weight: bold;
   height: 75px;
@@ -151,16 +179,27 @@ body {
 }
 
 .header-datetime {
-  float: left;
-  display: inline-block;
-  font-size: 40px;
-  margin-left: 20px;
+  border: none;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-size: 30px;
+  top: 18px;
+  right: 10px;
+  padding-top: 18px;
+  /*position:relative;*/
+  padding-right: 10px;
+}
+
+#andon {
+  padding-top: 10px;
 }
 
 /*データ部分*/
 .searchResultHeader {
   width: 1920px;
-  height: 820px;
+  height: 930px;
   margin-bottom: 30px;
   background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
   background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
@@ -300,7 +339,7 @@ body {
 
 /*タイトルバー*/
 .resultTitle {
-  height: 60px;
+  height: 170px;
   background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
   background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
   background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
@@ -315,7 +354,7 @@ body {
   height: 100%;
   position: absolute;
   left: 1500px;
-  padding-top: 10px;
+  padding-top: 100px;
 }
 .resultSearchBtn {
   display: inline-block;
@@ -372,6 +411,21 @@ body {
     height: 16px;
   }
 
+#resultSearchClear {
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url(../Image/SC9L20218/button_black1.png);
+  cursor: pointer;
+  display:none;
+}
+  #resultSearchClear > img {
+    flex: 0 0 auto;
+    height: 16px;
+  }
+
 /*項目タイトル*/
 .resultHead{
   width: 1900px;
@@ -389,9 +443,12 @@ body {
   background-color: #000;
   color: #fff;
 }
-  .resultHead > div.resultMokuteki,
+    .resultHead > div.resultMokuteki {
+      cursor: pointer;
+    }
   .resultHead > div.resultMatigaisyutsu {
     cursor: pointer;
+    line-height: 45px;
   }
   .resultHead > div.resultRyuiGoyomei {
     line-height: 45px;
@@ -738,3 +795,11 @@ body {
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
+
+input[type='text'], textarea, #okonomiEdit {
+    padding-left: 5px!important;
+}
+
+    input[type='text']:focus, textarea:focus, #okonomiEdit:focus {
+        background-color: #00ffff!important;
+    }

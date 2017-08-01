@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
@@ -196,7 +197,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             {
                                 if (ga.Tables.Count() == 0)
                                 {
-                                    var table = new Table();
+                                    var table = new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table();
                                     table.Area = areaGroup.Key;
                                     ga.Tables.Add(table);
                                 }
@@ -231,7 +232,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                return PartialView("Table", new Table());
+                var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
+                var table = new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table();
+                table.Area = areaCd;
+                table.Id = tableId;
+                table.Chips = Context.SC9L30333.GetVisitorInTable(cp, areaCd, tableId).ToList();
+                return PartialView("Table", table);
             }
             catch (Exception ex)
             {
@@ -293,31 +299,38 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult GetAllVisitor(string floorCd)
         {
-            var cp = CommonParam;
-            Log.Trace(cp.TraceStart());
-
-            try
+            if (Request.IsAjaxRequest() && !string.IsNullOrEmpty(floorCd))
             {
-                // 設定値を取得する
-                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+                var cp = CommonParam;
+                Log.Trace(cp.TraceStart());
 
-                // 来店者情報取得
-                var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
+                try
+                {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
 
-                var model = new Chips();
+                    // 来店者情報取得
+                    var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
 
-                model.List = visitors.ToList();
+                    var model = new Chips();
 
-                return PartialView("Chips", model);
+                    model.List = visitors.ToList();
+
+                    return PartialView("Chips", model);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(cp.TraceProgress(ex.ToString()));
+                    return new EmptyResult();
+                }
+                finally
+                {
+                    Log.Trace(cp.TraceEnd());
+                }
             }
-            catch (Exception ex)
+            else
             {
-                Log.Error(cp.TraceProgress(ex.ToString()));
                 return new EmptyResult();
-            }
-            finally
-            {
-                Log.Trace(cp.TraceEnd());
             }
         }
 
@@ -760,22 +773,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                var floor = FloorCd;
+
                 Context.Start();
-                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, FloorCd, areaCd);
-
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-                }
-
+                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, floor, areaCd);
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // お客様行先管理へのPush通知
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, FloorCd, areaCd, null, "1");
+                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, floor, areaCd, null, "1");
+
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
                 return Json(ret);
@@ -823,10 +834,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     kbn = "1";
                 }
 
+                var l3context = new L3ServiceContext(FUNC_ID);
                 if (ReturnCode.SUCCESS == ret)
                 {
-                    var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
+                }
+
+                string watchKbn = compCheck == "1" && delayCheck == "0" ? "1"
+                                : compCheck == "0" && delayCheck == "1" ? "2"
+                                                                        : "0";
+                if (watchKbn != "-1")
+                {
+                    // AppleWatchへ作業完了通知を送信する
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, watchKbn);
                 }
 
                 return Json(ret);
@@ -865,6 +885,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+
+                    // AppleWatchへ再呈茶完了通知を送信する
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReportWatch(FUNC_ID, cp, rttId, chipNo, "3");
                 }
 
                 return Json(ret);

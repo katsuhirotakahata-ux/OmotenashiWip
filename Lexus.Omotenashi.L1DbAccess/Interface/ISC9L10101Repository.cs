@@ -19,8 +19,9 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="displayMode">画面表示モード</param>
         /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
         /// <param name="searchText">検索内容</param>
+        /// <param name="searchTextKn">検索内容カナ</param>
         /// <returns>来店予定リスト</returns>
-        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText);
+        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText, string searchTextKn);
         List<SC9L10101DTO> GetReservationListForGraph(string kaisyaCd, string tenpoCd, string yoyskuDt);
         SC9L10101DTO GetReservationList(string yoyakuCd);
         List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd);
@@ -35,5 +36,14 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         int DeleteTVWL101T(string yoyakuCd);
         string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt);
         string GetServiceKb(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 予約の復元
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="befStatusCd">変更前ステータス</param>
+        /// <param name="aftStatusCd">変更後ステータス</param>
+        /// <returns>処理結果</returns>
+        int UpdateReservStatus(string yoyakuCd, string befStatusCd, string aftStatusCd);
     }
 }

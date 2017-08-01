@@ -141,7 +141,17 @@ var app = {
              * 検索文字列
              * @type {number}
              */
-            word: ''
+            word: '',
+            /**
+             * 来店通知ID
+             * @type {number}
+             */
+            rttId: '',
+            /**
+             * チップ番号
+             * @type {number}
+             */
+            chipNo: ''
         },
 
         /**
@@ -187,8 +197,11 @@ var app = {
             var sStat = L30334Model.SortInfo;   //並び替え情報
 
             //検索状態によって引数を変更
-            var p = (sInfo.status) ? L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
-                                    : L30334Biz.getClosedCustomerData(sStat);
+            var p = (sInfo.status)
+                    ? (sInfo.rttId)
+                    ? L30334Biz.getAssignClosedCustomerData(sStat, sInfo)
+                    : L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
+                    : L30334Biz.getClosedCustomerData(sStat);
 
             //通信完了時
             p.done(function (response) {
@@ -280,6 +293,26 @@ var app = {
                 order: sStat[sStat.currentSort],
                 searchTarget: sInfo.target,
                 word: sInfo.word
+            });
+            return p;
+        },
+
+
+        /**
+         * 退店リスト並び替え結果取得(お客様検索ダイアログからの遷移状態)
+         * 
+         * @param {object} sStat   - 並び替え情報
+         * @param {object} sInfo   - 検索情報
+         */
+        getAssignClosedCustomerData: function (sStat, sInfo) {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetAssignClosedCustomerData, {
+                sortTarget: sStat.currentSort,
+                order: sStat[sStat.currentSort],
+                searchTarget: sInfo.target,
+                word: sInfo.word,
+                rttId: sInfo.rttId,
+                chipNo: sInfo.chipNo
             });
             return p;
         },
@@ -463,7 +496,7 @@ var app = {
 
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,
-                location.href,
+                "",
                 "1", "1", "2", "2", "2", "1",
                 L30334Biz.detailLoadComp,
                 L30334Biz.detailRegist,
@@ -497,7 +530,7 @@ var app = {
                     L30334Biz.GetData()
                 ).done(function () {
                     //検索状態をタブに保存
-                    L30336.setSearch(word),
+                    L30336.setSearch(word);
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete()
                 }).fail(function () {
@@ -534,8 +567,12 @@ var app = {
 
             //検索情報初期化
             L30334Biz.clearSearchInfo();
+
             //並び替え情報初期化
             L30334Biz.clearSortStatus();
+
+            //SessionStorage情報をクリア
+            L3Common.clearSessionStorage();
 
             $.when(
                 //データ全件表示
@@ -639,7 +676,11 @@ var app = {
                 //検索対象
                 target: '',
                 //検索文字列
-                word: ''
+                word: '',
+                //来店通知ID
+                rttId: '',
+                //チップ番号
+                chipNo: ''
             }
         },
 
@@ -712,58 +753,57 @@ var app = {
         },
 
         /**
-         * クエリ文字列を確認
+         * SessionStorageを確認
          */
-        checkQueryCoidition: function () {
-            //クエリ文字列をキャッシュ
-            var queryObj = L30334Biz.getQueryStrings();
+        checkSessionCoidition: function () {
+            //SessionStorage情報をキャッシュ
+            var sessionObj = L30334Biz.getSessionObject();
 
-            Object.keys(queryObj).forEach(function (key, index) {
-                L30334Biz.setQueryToObject(key, queryObj[key]);
-            }, queryObj);
+            Object.keys(sessionObj).forEach(function (key, index) {
+                L30334Biz.setSessionToObject(key, sessionObj[key]);
+            }, sessionObj);
 
             //検索できる状態か確認
             L30334Biz.isSearchStatus();
         },
         
         /**
-         * クエリ文字列取得
-         * @return {object} クエリ文字列オブジェクト key: value
+         * SessionStorage取得
+         * @return {object} SessionStorage情報オブジェクト key: value
          */
-        getQueryStrings: function () {
-            var retAry = {};
-
-            //クエリ文字列取得
-            var url = window.location.search;
-            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
-            var querys = url.slice(1).split("&");
-            //クエリ数
-            var qLength = querys.length;
-
-            for (var i = 0; i < qLength; i++) {
-                //index 0: key, 1: valueの配列
-                var setAry = querys[i].split("=");
-                retAry[setAry[0]] = setAry[1];
+        getSessionObject: function () {
+            return {
+                searchType: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE),
+                searchValue: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE),
+                rttId: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT),
+                chipNo: L3Common.getSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO)
             }
-            return retAry;
         },
 
         /**
-         * クエリ文字列の値を設定情報へ格納
+         * SessionStorageの値を設定情報へ格納
          * 
          * @param {string} key   - 変数名
          * @param {string} value - 値
          */
-        setQueryToObject: function (key, value) {
+        setSessionToObject: function (key, value) {
             switch (key) {
-                case "type":
+                case "searchType":
                     //検索対象
                     L30334Model.SearchInfo.target = value;
                     break;
-                case "value":
+                case "searchValue":
                     //検索条件
-                    //TODO: 必要であればでコード処理を追加
+                    //TODO: 必要であればデコード処理を追加
                     L30334Model.SearchInfo.word = value;
+                    break;
+                case "rttId":
+                    //来店通知ID
+                    L30334Model.SearchInfo.rttId = value;
+                    break;
+                case "chipNo":
+                    //チップNo
+                    L30334Model.SearchInfo.chipNo = value;
                     break;
                 default:
                     break;
@@ -776,7 +816,35 @@ var app = {
         isSearchStatus: function () {
             //検索情報をキャッシュ
             var sInfo = L30334Model.SearchInfo;
-            sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+            sInfo.status = (sInfo.rttId) ? true : false;
+        },
+
+        /**
+         * SessionStorage検索実行時
+         */
+        isSessionSearch: function () {
+            var sInfo = L30334Model.SearchInfo;
+
+            //検索実行状態でない且つ、検索対象もない場合は処理を抜ける
+            if (!sInfo.status && (sInfo.target == null || sInfo.target == undefined)) return;
+
+            //検索条件を入力
+            $("#L30336_SearchText").val(sInfo.word);
+
+            //検索対象ボタンを活性させる
+            L30336._changeSearchBtn(parseInt(sInfo.target));
+
+            //SessionStorageに来店通知IDが無い場合は処理を抜ける
+            if (!sInfo.rttId) return;
+
+            //検索状態画面に変更
+            L30336.setSearch(sInfo.word);
+
+            //SessionStorageから来店通知ID・チップNOを削除
+            L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_RTT);
+            L3Common.delSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_CHIPNO);
+
+
         },
 
         /**
@@ -869,8 +937,11 @@ $(function () {
     L30336.setSearchCallBack(L30334Biz.onclickSearch);
     L30336.setSearchClearCallBack(L30334Biz.onclickSearchClear);
 
-    //クエリ文字列確認
-    L30334Biz.checkQueryCoidition();
+    //SessionStorage用定数をCommonConstに取得
+    L3Common.getSessionConst();
+
+    //SessionStorage確認
+    L30334Biz.checkSessionCoidition();
 
     //---------------------
     //初期データ取得
@@ -880,7 +951,8 @@ $(function () {
     ).done(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();
-        if (L30334Model.SearchInfo.status) L30336.setSearch(L30334Model.SearchInfo.word);
+        //画面状態を変更
+        L30334Biz.isSessionSearch();
     }).fail(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();

@@ -75,7 +75,7 @@
 }
 
 .L30337-divChip td {
-    padding: 0px;
+    /*padding: 0px;*/
 }
 .L30337-divChipSub {
     flex: 0 0 auto;
@@ -100,8 +100,21 @@
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
 }
-.L30337-tdMrMs, .L30337-tdNumber, .L30337-tdEndDateTime {
+.L30337-tdMrMs, .L30337-tdNumber {
     text-align: right;
+}
+.L30337-tdStartDateTime,
+.L30337-tdEndDateTime {
+    display: flex;
+    position: absolute;
+    left: 153px;
+}
+.L30337-tdStartDateTime {
+    bottom: 12px;
+}
+.L30337-tdDateTIme {
+    text-align: center;
+    width: 38px;
 }
 .L30337-tdName {
     font-size: 15px;
@@ -200,6 +213,7 @@
 
 /* 番号 */
 .L30337-tdNumber p {
+    margin-left: 0;
     width: 32px;
 }
 
@@ -218,7 +232,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 117px;
+    width: 87px;
 }
 
 /* 名前 */
@@ -336,6 +350,9 @@
 .L30337-copy .L30337-tdEndTitle {
     visibility: hidden;
 }
+.L30337-copy .L30337-tdStartDateTime {
+    visibility: hidden;
+}
 .L30337-copy .L30337-tdEndDateTime {
     visibility: hidden;
 }
@@ -364,7 +381,7 @@ div.TFloorArea div.L30337-chip-wrap:last-child {
     background-size: 100% 100%;
     color: white;
     flex: 0 0 auto;
-    width: 220px;
+    width: 224px;
     height: 80px;
     margin-top: 10px;
     padding-left: 4px;

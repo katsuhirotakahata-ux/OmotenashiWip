@@ -12,7 +12,6 @@ using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -451,132 +450,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #endregion
 
-        #region 受付洗車予約登録(AC9L30902)
-        [HttpGet]
-        public ActionResult AC9L30902()
-        {
-            var l0Context = new L0ServiceContext("AC9L30902", Context);
-
-            var ret = 100;
-            try
-            {
-                // データ抽出
-                var time = DateTime.Now;
-                ret = l0Context.VehicleWashReservationService.SetTodayReservation("01", "77 ", 13090201, time);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-        #endregion
-
-        #region 前日洗車予約登録(AC9L30903)
-        [HttpGet]
-        public ActionResult AC9L30903()
-        {
-            var l0Context = new L0ServiceContext("AC9L30903", Context);
-
-            var ret = 100;
-            try
-            {
-                // データ抽出
-                var time = DateTime.Now;
-                ret = l0Context.VehicleWashReservationService.SetYesterdayReservation("01", "77 ", 13090301, time);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-        #endregion
-        
-        #region 作業完了予定日時取得[洗車＆待ち](AC9L30905)
-        [HttpGet]
-        public ActionResult AC9L30905()
-        {
-            var l0Context = new L0ServiceContext("AC9L30905", Context);
-
-            var ret = DateTime.Now;
-            try
-            {
-                // データ抽出
-                ret = l0Context.VehicleWashScheduleService.GetCarWashWaitSchedule("01", "77 ", 13090501);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-        #endregion
-
-        #region 作業完了予定日時取得[洗車＆外出](AC9L30906)
-        [HttpGet]
-        public ActionResult AC9L30906()
-        {
-            var l0Context = new L0ServiceContext("AC9L30906", Context);
-
-            var ret = DateTime.Now;
-            try
-            {
-                // データ抽出
-                ret = l0Context.VehicleWashScheduleService.GetCarWashOutSchedule("01", "77 ", 13090601);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-        #endregion
-
         #region 洗車待ちリスト取得テストメソッド
         /// <summary>
         /// 洗車待ちリスト取得テストメソッド
@@ -760,7 +633,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
                 L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
 
-                a.VehicleWash.SetReservWashSMB("02", "108", 10, 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0), "20170214", "0214");
+                //a.VehicleWash.SetReservWashSMB("02", "108", 10, 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0), "20170214", "0214");
                 //a.VehicleWash.SetReservWashSMB("01", "77 ", 11, 11, 11, new DateTime(2017, 2, 13, 20, 0, 0, 0), "20170214", "0214");
                 //a.VehicleWash.SetReservWash("01", "77 ", "2", 10, 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0));
                 //var ss = a.VehicleWash.GetVehicleWashList("01", "77 ", "031214");

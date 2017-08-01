@@ -548,7 +548,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWipeList", cdKaisya, cdTenpo, "234567");
+            var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWipeList", cdKaisya, cdTenpo, "234567","0");
         }
 
         [TestMethod]

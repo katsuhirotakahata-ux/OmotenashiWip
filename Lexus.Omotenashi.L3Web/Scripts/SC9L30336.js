@@ -1,5 +1,16 @@
 ﻿"use strict";
 
+var L30336Const = {
+
+    QUERY_STRINGS: {
+        searchType: "searchType",
+        searchValue: "searchValue",
+        rttId: "rttId",
+        chipNo: "chipNo"
+    }
+
+}
+
 var L30336Model = {
     ActionPath: {
         GetTab: '',
@@ -13,7 +24,12 @@ var L30336Model = {
     SearchCallBack: null,          // 検索コールバック
     SearchClearCallBack: null,     // 検索キャンセルコールバック 
 
-    SearchCustomerInfo: {},
+    SearchCustomerInfo: {
+        rttId   : "",
+        chipNo  : "",
+        floorCd : "",
+        url     : ""
+    },
 }
 
 var L30336 = {
@@ -120,6 +136,7 @@ var L30336 = {
         target.data('mode', 1);
         target.attr('data-mode', 1);
         L30336.clearCustomerInfo();
+        L30336._clearSearchText();
     },
 
     /* 検索時ボタン押した時のコールバック */
@@ -136,13 +153,24 @@ var L30336 = {
         $('#L30336_SearchVehicle').removeClass(tEnableCss);
 
         switch (target) {
-            case 1:
+            case 0:
                 $('#L30336_SearchHName').addClass(tEnableCss);
                 break;
-            case 2:
+            case 1:
                 $('#L30336_SearchVehicle').addClass(tEnableCss);
                 break;
         }
+
+        L30336.setSearchInfo();
+        L30336._clearSearchText();
+    },
+
+    /**
+    * 検索ボックスのクリア&フォーカス
+    */
+    _clearSearchText: function(){
+        $('#L30336_SearchText').val("");
+        $('#L30336_SearchText').focus();
     },
 
     /**
@@ -168,6 +196,17 @@ var L30336 = {
             url: ""
         };
     },
+
+    /**
+     * 検索情報のSessionStorageへの格納
+     */
+    setSearchInfo: function () {
+        //検索情報をSessionStorageに格納
+        L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_TYPE,
+                                   $(".L30336-search-target-btn-enable").data("search-mode"));              //検索対象
+        L3Common.setSessionStorage(L3Const2.SESSION_STRAGE.SEARCH_VALUE, $("#L30336_SearchText").val());    //検索条件
+    }
+
 }
 
 $(function () {
@@ -188,6 +227,22 @@ $(function () {
     $("#L30336_btnSearch").on("click", function () {
         L30336.search();
     }),
+
+    /* 検索条件テキストボックスでエンター押下 */
+    $("#L30336_SearchText").on("keydown", function (e) {
+        if (e.which == 13 || e.which == 123) {
+            //検索情報をSessionStorageに格納
+            L30336.setSearchInfo();
+            //検索ボタン押下処理発火
+            $("#L30336_btnSearch").click();
+        }
+    });
+
+    /* 検索条件テキストボックスからカーソルが外れたとき */
+    $("#L30336_SearchText").blur(function () {
+        //検索情報をSessionStorageに格納
+        L30336.setSearchInfo();
+    });
 
     $('.L30336-memo').draggable({
         cursor: 'move',

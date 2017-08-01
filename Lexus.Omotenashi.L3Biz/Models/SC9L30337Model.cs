@@ -111,6 +111,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime InTime { get; set; }
 
         /// <summary>
+        /// 検知日時
+        /// </summary>
+        public DateTime KentiTime { get; set; }
+
+        /// <summary>
         /// 戻り時間
         /// </summary>
         public DateTime? RetTime { get; set; }
@@ -149,6 +154,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業チェックフラグ
         /// </summary>
         public bool IsWork { get; set; }
+
+        /// <summary>
+        /// 作業完了(各ステータスをチェック)
+        /// </summary>
+        public bool WorkComp { get; set; }
 
         /// <summary>
         /// 作業完了チェックフラグ
@@ -219,6 +229,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業完了経過時間
         /// </summary>
         public DateTime? ElapseTimeComplete { get; set; }
+
+        /// <summary>
+        /// 入店日時
+        /// </summary>
+        public DateTime? VisitingTime { get; set; }
 
         /// <summary>
         /// 外出フラグ

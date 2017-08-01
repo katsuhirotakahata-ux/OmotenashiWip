@@ -66,7 +66,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="SMBCarWashReservationBatch.cs" />
+    <Compile Include="Batch\SMBCarWashReservationBatch.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -107,6 +107,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Biz\Interface\" />
+    <Folder Include="Biz\Model\" />
+    <Folder Include="Biz\Service\" />
+    <Folder Include="DBAccess\DTO\" />
+    <Folder Include="DBAccess\Interface\" />
+    <Folder Include="DBAccess\Repository\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

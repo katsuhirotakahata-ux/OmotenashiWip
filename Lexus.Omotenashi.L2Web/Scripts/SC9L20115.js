@@ -154,6 +154,7 @@ $(function () {
         tutiSetting['2280'] = "0,1,0,0,0,0,1,0";
         tutiSetting['2290'] = "0,1,0,0,0,0,1,0";
         tutiSetting['2320'] = "0,0,1,0,0,0,1,0";
+        tutiSetting['2340'] = "0,0,0,0,0,0,1,0";
         tutiSetting['4030'] = "0,0,0,0,0,0,0,1";
         tutiSetting['4120'] = "0,0,0,0,0,0,0,1";
         tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
@@ -836,6 +837,9 @@ function DragVisitChip(raitenTutiId, cameraCode) {
                 // 来店エリア更新
                 ReloadChipArea("", false, false);
 
+                // 洗車待ち時間更新
+                ReloadCarWaitTime();
+
                 // チップの選択状態解除
                 InitSelectChips();
             }
@@ -1289,6 +1293,11 @@ function ReloadAndonArea() {
 
 // 店内エリア状況非同期更新
 function ReloadInStoreArea() {
+    var isDisp = $("#IsDispLoungeAndon").val();
+    if (isDisp !== "1") {
+        return;
+    }
+
     // アンドン情報取得      
     L2Common.executePost(
         SC9L20115.ACTIONS.RELOAD_INSTORE_AREA,

@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
-namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     public interface ISC9L30302Service
     {
@@ -105,13 +105,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="cstmrId"></param>
         /// <returns></returns>
         IEnumerable<string> GetCompanionImage(CommonKey ck, decimal rttId, decimal cstmrId);
-
-        /// <summary>
-        /// レイアウト設定IDを取得する
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="syainCd"></param>
-        string GetLayoutId(CommonKey ck, string syainCd);
 
         /// <summary>
         /// 無料洗車予約の有無を確認する

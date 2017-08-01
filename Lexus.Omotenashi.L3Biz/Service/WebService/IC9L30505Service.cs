@@ -18,16 +18,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    #region サービスコンテキスト
-    public partial class L3ServiceContext
-    {
-        private IIC9L30505Service _IC9L30505 = null;
-        public IIC9L30505Service IC9L30505Service
-        {
-            get { return _IC9L30505 ?? (_IC9L30505 = new IC9L30505Service((L3ServiceContext)this)); }
-        }
-    }
-    #endregion
 
     class IC9L30505Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30505Service
     {
@@ -154,7 +144,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS:
-                //case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL:
 
                     // 作業完了応対登録
@@ -162,7 +152,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     break;
 
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_ANS:
-                //case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL:
 
                     // 再呈茶応対登録

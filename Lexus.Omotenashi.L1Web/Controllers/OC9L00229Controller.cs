@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -51,18 +52,19 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
         [HttpPost]
-        public ActionResult Load(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd)
+        public ActionResult Load(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string nameChangeFlgScreen)
         {
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}, rttCd{1}, cstmrCd:{2}, vclCd:{3}", yoyakuCd, rttCd, cstmrCd, vclCd));
 
             L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
-            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen);
+            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen, nameChangeFlgScreen);
             var content = Content(JsonConvert.SerializeObject(headerInfo), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -75,16 +77,17 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="nameChangeFlgScreen">名前編集フラグ（画面単位の名前編集可否）</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
-        public OC9L00229Model GetModel(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd)
+        public OC9L00229Model GetModel(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string nameChangeFlgScreen)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}, rttCd{1}, cstmrCd:{2}, vclCd:{3}", yoyakuCd, rttCd, cstmrCd, vclCd));
 
             L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
-            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen);
+            var headerInfo = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen, nameChangeFlgScreen);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -110,9 +113,54 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Log.Trace("Start");
 
                 // お客様名漢字
-                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.KjOkyaku) > 120)
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.KjOkyakuMeigi) > 120)
                 {
                     return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00229001] });
+                }
+
+                string knOkyakuse = string.Empty;
+                string knOkyakume = string.Empty;
+
+                if (!string.IsNullOrEmpty(data.KnOkyakuMeigi))
+                {
+                    int index = data.KnOkyakuMeigi.IndexOf(' ');
+                    if (index == -1)
+                    {
+                        knOkyakuse = data.KnOkyakuMeigi;
+                    }
+                    else
+                    {
+                        knOkyakuse = data.KnOkyakuMeigi.Substring(0, index);
+                        knOkyakume = data.KnOkyakuMeigi.Substring(index + 1);
+                    }
+                }
+
+                // カナ氏名（姓）
+                if (!string.IsNullOrEmpty(knOkyakuse))
+                {
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
+                    if (!regex.IsMatch(knOkyakuse))
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123006] });
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(knOkyakuse) > 30)
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123007] });
+                    }
+                }
+
+                // カナ氏名（名）
+                if (!string.IsNullOrEmpty(knOkyakume))
+                {
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
+                    if (!regex.IsMatch(knOkyakume))
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123008] });
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(knOkyakume) > 30)
+                    {
+                        return Json(new { ResultCode = "9999", Message = Message[Msg.MSG20123009] });
+                    }
                 }
 
                 // サービスコンテキスト
@@ -122,7 +170,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Context.Start();
 
                 // お客様名漢字更新
-                l0Context.DetailCommonHeaderService.UpdateKjOkyakum(data.CdCstmr, data.CdRtt, data.KjOkyaku);
+                l0Context.DetailCommonHeaderService.UpdateKjOkyakum(data.CdCstmr, data.CdRtt, data.KjOkyakuMeigi, knOkyakuse, knOkyakume);
 
                 this.Context.Success();
 
@@ -144,7 +192,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
                 pushParams.Add("rttCd", data.CdRtt.ToString());
                 pushParams.Add("vclId", data.CdVcl.ToString());
-                pushParams.Add("mjKanjimei", data.KjOkyaku);
+                pushParams.Add("mjKanjimei", data.KjOkyakuMeigi);
 
                 SendNotify("4280", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 

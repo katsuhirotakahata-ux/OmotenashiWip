@@ -201,9 +201,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cp"></param>
         /// <param name="rtt"></param>
         /// <param name="noChip"></param>
-        /// <param name="reportKbn"></param>
+        /// <param name="reportKbn"> 0:作業完了、1:作業遅延、2:再呈茶指示、3:作業完了(Watch) </param>
         /// <returns></returns>
         PushResult SendNotifyWorkCompletedReport(string funcId, CommonParameter cp, decimal rtt, decimal noChip, string reportKbn);
+
+        /// <summary>
+        /// 作業報告完了通知送信(AppleWatch用)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="reportKbn"> 1：作業完了、2：作業遅延、3：再呈茶 </param>
+        /// <returns></returns>
+        PushResult SendNotifyWorkCompletedReportWatch(string funcId, CommonParameter cp, decimal rtt, decimal noChip, string reportKbn);
 
         /// <summary>
         /// メモ変更通知

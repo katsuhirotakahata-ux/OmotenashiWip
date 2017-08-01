@@ -36,6 +36,58 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
         #endregion
 
+        #region UpdateWorkEndDateTime関数
 
+        [TestMethod, TestCategory("UpdateWorkEndDateTime"), TestCategory("疎通確認用")]
+        public void UpdateWorkEndDateTime_Test001()
+        {
+            L0ServiceContext context = new L0ServiceContext("AC9L20102");
+            decimal cdRtt = 3630;
+            string result = context.NotifyVisitInfomationService.UpdateWorkEndDateTime(cdRtt, null, null, null, null);
+
+            Assert.AreEqual(result, "0");
+        }
+
+        [TestMethod, TestCategory("UpdateWorkEndDateTime"), TestCategory("疎通確認用")]
+        public void UpdateWorkEndDateTime_Test002()
+        {
+            L0ServiceContext context = new L0ServiceContext("AC9L20102");
+            decimal cdRtt = 3630;
+            string result = context.NotifyVisitInfomationService.UpdateWorkEndDateTime(cdRtt, string.Empty, string.Empty, string.Empty, string.Empty);
+
+            Assert.AreEqual(result, "0");
+        }
+
+        [TestMethod, TestCategory("UpdateWorkEndDateTime"), TestCategory("疎通確認用")]
+        public void UpdateWorkEndDateTime_Test003()
+        {
+            L0ServiceContext context = new L0ServiceContext("AC9L20102");
+            decimal cdRtt = 3630;
+            string result = context.NotifyVisitInfomationService.UpdateWorkEndDateTime(cdRtt, "20170619", "1500", "20170620", "1600");
+
+            Assert.AreEqual(result, "0");
+        }
+
+        [TestMethod, TestCategory("UpdateWorkEndDateTime"), TestCategory("疎通確認用")]
+        public void UpdateWorkEndDateTime_Test004()
+        {
+            L0ServiceContext context = new L0ServiceContext("AC9L20102");
+            decimal cdRtt = 3630;
+            string result = context.NotifyVisitInfomationService.UpdateWorkEndDateTime(cdRtt, "20170628", "2100", string.Empty, string.Empty);
+
+            Assert.AreEqual(result, "0");
+        }
+
+        [TestMethod, TestCategory("UpdateWorkEndDateTime"), TestCategory("疎通確認用")]
+        public void UpdateWorkEndDateTime_Test005()
+        {
+            L0ServiceContext context = new L0ServiceContext("AC9L20102");
+            decimal cdRtt = 3630;
+            string result = context.NotifyVisitInfomationService.UpdateWorkEndDateTime(cdRtt, string.Empty, string.Empty, "20170629", "2200");
+
+            Assert.AreEqual(result, "0");
+        }
+
+        #endregion
     }
 }

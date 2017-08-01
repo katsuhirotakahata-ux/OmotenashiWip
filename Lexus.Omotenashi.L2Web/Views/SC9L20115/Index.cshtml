@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201705100001">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201707120002">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
 
@@ -22,10 +22,11 @@
     <script type="text/javascript" src="~/Scripts/jquery.multisortable.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201705100001"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201707111200")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201705100001")"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201705100001"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201707281300"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201705100001")"></script>
@@ -92,6 +93,7 @@
     @Html.HiddenFor(model => model.MSG20115011)
     @Html.HiddenFor(model => model.MSG20115012)
     @Html.HiddenFor(model => model.MSG20115013)
+    @Html.HiddenFor(model => model.IsDispLoungeAndon)
     
     <input id="hdnCarWashTime" type="hidden" />
 
@@ -115,9 +117,12 @@
             </div>
             <!-- End AndonArea -->
             <!-- InStoreInfoAndonArea -->
-            <div id="InStoreInformationAndonArea">
+            @if (L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.On.Equals(Model.IsDispLoungeAndon))
+            {
+              <div id="InStoreInformationAndonArea">
                 @Html.Partial("_InStoreInfoAndonArea", Model)
-            </div>
+              </div>
+            }
             <!-- End InStoreInfoAndonArea -->
             
             <!-- ContorlerArea -->

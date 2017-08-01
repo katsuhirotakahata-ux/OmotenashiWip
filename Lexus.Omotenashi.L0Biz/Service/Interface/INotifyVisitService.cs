@@ -17,8 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// 来店通知関連処理用のインターフェース
         /// </summary>
         /// <param name="info">来店通知情報データクラス</param>
+        /// <param name="isSendMail">メール送信フラグ</param>
         /// <returns>終了コード</returns>
-        string Notify(NotifyVisitInfo info);
+        string Notify(NotifyVisitInfo info, bool isSendMail = false);
 
         // TODO
         // これ以降の処理はL2のナンバー受信と共通化したほうがいい
@@ -44,7 +45,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CdDcstmr">顧客ID</param>
         /// <param name="customerEntity">顧客Entity</param>
         /// <returns></returns>
-        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity);
+        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, ref TVWL010TDTO customerEntity);
 
         /// <summary>
         /// おもてなしDB更新処理

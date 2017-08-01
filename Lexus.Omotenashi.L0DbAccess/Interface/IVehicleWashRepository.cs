@@ -176,6 +176,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateWorkActual(string kaisyaCd, string tenpoCd, decimal yoyakuId, string beforePlan, int beforeNo, string afterPlan, int afterNo);
 
         /// <summary>
+        /// 作業実績紐付け・洗車実績初期化
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        int UpdateWorkActualWashClear(string cdKaisya, string cdTenpo, string ddwashPlan, int noWash);
+
+        /// <summary>
         /// 車両ステータス更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -253,6 +260,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash);
         
         /// <summary>
+        /// 車両作業実績の洗車計画を削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal cdYoyaku);
+
+        /// <summary>
         /// 拭上待ち車両と対象の拭上作業員が作業中の車両情報取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -293,7 +310,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="user"></param>
         /// <param name="addNumber"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string user = null, string addNumber = null);
+        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate);
 
         /// <summary>
         /// 洗車NO取得
@@ -304,7 +321,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdVcl"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
+        TVWL315T_DTO GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
 
         /// <summary>
         /// 洗車のアンドン情報を取得する

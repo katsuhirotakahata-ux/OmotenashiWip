@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
-using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30341;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// お客様行先管理画面(退店客リストタブ)
@@ -28,6 +29,18 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="word">検索条件</param>
         /// <returns></returns>
         SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word);
+
+        /// <summary>
+        /// 外出客リスト取得(お客様指定)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="target">検索対象</param>
+        /// <param name="word">検索条件</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップ番号</param>
+        /// <returns></returns>
+        SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 退店登録API呼び出し
@@ -84,7 +97,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// 戻り先エリアのエリアコード、フロアコード取得
         /// </summary>
         /// <returns></returns>
-        OutTAreaCode GetReturnTAreaCd(CommonParameter cp, string tAreaCd);
+        OutTAreaCode GetReturnTFloorCd(CommonParameter cp, string tAreaCd);
 
         /// <summary>
         /// 外出エリアのエリアコード、フロアコード取得

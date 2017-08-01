@@ -33,9 +33,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         TVWL101TDTO GetReservationInfo(decimal cdYoyaku);
 
         /// <summary>
-        /// 予約情報を元に来店通知を取得します。
+        /// 予約情報を元に該当の予約の顧客車両に紐づく来店通知を取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         DataTable GetRaitenTuti(decimal yoyakuCd);
+
+        /// <summary>
+        /// 予約情報を元に該当の予約に紐づく来店通知を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        DataTable GetRaitenTutiToReserv(decimal yoyakuCd);
     }
 }

@@ -34,7 +34,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 取得元 1:ai21	2:J	3:NOA	4:おもてなし
         /// </summary>
-        public static class DB_KBN {
+        public static class DB_KBN
+        {
             public static readonly string AI21 = "1";
             public static readonly string ICJ = "2";
             public static readonly string NOA = "3";
@@ -60,6 +61,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CommonUtil.SetDTOListValueFromDataTable(ScList, ScDt);
             model.ScList = ScList;
 
+            // 陸支名称取得
+            List<SC9L00225SelectItems> RikusiList = new List<SC9L00225SelectItems>();
+            DataTable RiDt = this.DbContext.SC9L00225.GetRikusiList(kaisyaCd);
+            CommonUtil.SetDTOListValueFromDataTable(RikusiList, RiDt);
+            model.RikusiList = RikusiList;
+
             return model;
         }
 
@@ -68,19 +75,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tuutiDt">通知日</param>
-        /// <returns></returns>
-        public List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string NoTel, string NoSaysyu, string CdTantoSc)
+        /// <param name="rikusimKj">陸支名称</param>
+        /// <param name="noSyasyuKb">車種区分</param>
+        /// <param name="noGyotaiCd">業態コード</param>
+        /// <param name="noSeiriNo">登録No整理番号</param>
+        /// <param name="KnOkyakuse">お客様カナ姓</param>
+        /// <param name="KnOkyakume">お客様カナ名</param>
+        /// <param name="KjOkyakum">お客さま名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種名</param>
+        /// <param name="CdTantoSc">担当SCコード</param>
+        /// <param name="CdDealer">ディーラーコード</param>
+        /// <param name="AllStoreFlg">全店舗検索フラグ</param>
+        /// <returns>検索結果</returns>
+        public List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg)
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
 
             //ai21を検索する	
-            DataTable ai21Dt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc, null);
+            DataTable ai21Dt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, CdDealer, AllStoreFlg);
             CommonUtil.SetDTOListValueFromDataTable(allInOne, ai21Dt);
 
             List<SC9L00225Detail> icj = new List<SC9L00225Detail>();
             //i-CROP-Jを検索する	
-            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc, null);
+            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
             CommonUtil.SetDTOListValueFromDataTable(icj, icjDt);
             foreach (var item in icj)
             {
@@ -95,7 +114,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var omtns = new List<SC9L00225Detail>();
-            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc);
+            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
             CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
             foreach (var item in omtns)
             {
@@ -104,7 +123,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (
                     (
                             string.IsNullOrWhiteSpace(item.KjRikusim)
-                        ||  string.IsNullOrWhiteSpace(item.CdNogyotai)
+                        || string.IsNullOrWhiteSpace(item.CdNogyotai)
                         || string.IsNullOrWhiteSpace(item.KbNosyasyu)
                     )
                     ||
@@ -127,19 +146,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
+        /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
+        /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="KnOkyakuse">お客様カナ姓</param>
         /// <param name="KnOkyakume">お客様カナ名</param>
         /// <param name="KjOkyakum">お客さま名漢字</param>
         /// <param name="NoTel">電話番号</param>
-        /// <param name="mode"></param>
+        /// <param name="mode">表示モード</param>
         /// <param name="NoSaysyu">車種名</param>
         /// <param name="CdTantoSc">担当SCコード</param>
         /// <param name="OutCdVcl">おもてなし車両の車両ID</param>
         /// <param name="OutCdCstmr">おもてなし顧客の顧客ID</param>
         /// <returns></returns>
-        public string CreateVclAndCustFromNew(string kaisyaCd, string tenpoCd, string userId, string noSeiriNo, string KnOkyakuse
-            , string KnOkyakume, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc
+        public string CreateVclAndCustFromNew(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse
+            , string KnOkyakume, string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc
             , ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
 
@@ -162,22 +184,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         0x411);
 
             // お客様漢字名
-            string KnOkyakuseZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                        Microsoft.VisualBasic.VbStrConv.Wide,
-                        0x411);
-
-            string KnOkyakumeZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                        Microsoft.VisualBasic.VbStrConv.Wide,
-                        0x411);
-
-            string KjOkyakumVal = string.Empty; 
-            if (!string.IsNullOrWhiteSpace(KnOkyakuseZenReg) && !string.IsNullOrWhiteSpace(KnOkyakumeZenReg))
+            string KjOkyakumVal = string.Empty;
+            if (string.IsNullOrWhiteSpace(KjOkyakum))
             {
-                KjOkyakumVal = KnOkyakuseZenReg + " " + KnOkyakumeZenReg;
+                string KnOkyakuseZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+
+                string KnOkyakumeZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+
+                if (!string.IsNullOrWhiteSpace(KnOkyakuseZenReg) && !string.IsNullOrWhiteSpace(KnOkyakumeZenReg))
+                {
+                    KjOkyakumVal = KnOkyakuseZenReg + " " + KnOkyakumeZenReg;
+                }
+                else
+                {
+                    KjOkyakumVal = !string.IsNullOrWhiteSpace(KnOkyakuseZenReg) ? KnOkyakuseZenReg : KnOkyakumeZenReg;
+                }
+
             }
             else
             {
-                KjOkyakumVal = !string.IsNullOrWhiteSpace(KnOkyakuseZenReg) ? KnOkyakuseZenReg : KnOkyakumeZenReg;
+                KjOkyakumVal = KjOkyakum;
             }
 
             var CdCstmr = this.ServiceContext.NotifyVisitService.GetCstmrCd();
@@ -208,6 +238,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 車両ID新規採番
             var CdVcl = this.ServiceContext.NotifyVisitService.GetVclCd();
 
+            // 登録NO業態コード(半角カナ変換)
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                        Microsoft.VisualBasic.VbStrConv.Katakana |
+                        Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+
             // 登録NO整理番号(左0埋め)
             string keyNoSeiriNo;
             if (string.IsNullOrWhiteSpace(noSeiriNo))
@@ -224,6 +260,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdVcl = CdVcl,
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
+                KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
+                CdNogyotai = keyNoGyotaiCd,
+                CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
                 MjSyamei = NoSaysyu,
                 KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
@@ -270,9 +310,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaisya = kaisyaCd,
                 CdTenpo = tenpoCd,
                 DtKenti = DateTime.Now,
-                KjRikusim = string.Empty,
-                KbNosyasyu = string.Empty,
-                CdNogyotai = string.Empty,
+                KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
+                CdNogyotai = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
                 CdGcamera = string.Empty,
                 KbSyasyu = null,
@@ -367,7 +407,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     dbKbn = DB_KBN.AI21;
 
                     //顧客予備区分のタイトルと値名称の取得  ai21J
-                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr, ref customerEntity);
+                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
                 }
                 else if (dtIcj != null && dtIcj.Rows.Count != 0)
                 {
@@ -377,7 +417,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     dbKbn = DB_KBN.ICJ;
 
                     //顧客予備区分のタイトルと値名称の取得  i-CROP-J
-                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, false, customerEntity.CdDcstmr, ref customerEntity);
+                    this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, false, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
                 }
 
                 if (dtOmtns != null && dtOmtns.Rows.Count != 0)
@@ -677,7 +717,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     });
                 }
                 //}
-                
+
             }
 
             var resultCode = "0";

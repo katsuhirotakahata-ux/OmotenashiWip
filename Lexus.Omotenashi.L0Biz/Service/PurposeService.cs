@@ -507,19 +507,46 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
 
-                // 受付完了以降で洗車が伴う目的が追加された場合、洗車実施
-                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest) &&
-                    !IsCarWashReservation(oldPurposeList) && IsCarWashReservation(purposeList))
+                // 受付完了以降で洗車が伴う目的が追加された場合、洗車実施（実績の紐づけ）
+                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
                 {
-                    var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(cdKaisya, cdTenpo, purpose.CdRtt, purpose.CdVcl, true);
-
-                    if (ret == -1)
+                    if (IsCarWashReservation(purposeList))
                     {
-                        // 洗車実施失敗
-                        throw new ApplicationException(MSG_ID_FAILED_WASH_PLAN_LINK);
+                        if (noWash == null || noWash == 0)
+                        {
+                            // 退店キャンセル用特別ルート
+
+                            // 洗車枠が取得されていないかつ洗車を伴う目的が選択されている場合、
+                            // 洗車枠の確保と実施（実績の紐づけ）を行う
+                            this.ServiceContext.PurposeService.UpdateCarWashInfo(cdKaisya, cdTenpo, purpose.CdRtt);
+                        }
+
+                        if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) && !string.IsNullOrEmpty(tmModori))
+                        {
+                            // 洗車枠の取り直しを実施
+                            DateTime mDate;
+                            DateTime mTime;
+                            DateTime.TryParseExact(ddModori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                            DateTime.TryParseExact(tmModori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+                            DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+                            var washWaitInfo = this.ServiceContext.VehicleWash.SetReservWashKeep(cdKaisya, cdTenpo, "2", purpose.CdVcl, null, purpose.CdRtt, WashCompTime);
+
+                            // 取得した値で来店通知テーブルの洗車予約情報を更新
+                            this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
+                                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                        }
+
+                        // 実績の紐づけ
+                        var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(cdKaisya, cdTenpo, purpose.CdRtt, purpose.CdVcl, true);
+
+                        if (ret == -1)
+                        {
+                            // 洗車実施失敗
+                            throw new ApplicationException(MSG_ID_FAILED_WASH_PLAN_LINK);
+                        }
                     }
                 }
-
                 dto.IsPushPurposeChange = true;
             }
 
@@ -678,6 +705,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var list = GetYoyakuId(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
 
             return list.Count > 0 ? true : false;
+        }
+
+        /// <summary>
+        /// 予約を物理削除する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void DeleteReservation(decimal cdYoyaku)
+        {
+            this.DbContext.PurposeRepository.DeleteReservation(cdYoyaku, string.Empty);
         }
 
         #endregion
@@ -1106,7 +1142,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private bool IsCarWashReservation(string mokutekiCd, bool isService)
         {
             if (mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash ||
-                (isService && mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service ) ||
+                (isService && mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) ||
                 mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
             {
                 return true;

@@ -65,6 +65,10 @@
     margin-left:10px;
 }
 
+#noda {
+    width:600px;
+}
+
 .L30313-Add-Drink-tr2 {
     background:linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
     border-radius:8px;
@@ -100,16 +104,16 @@
 }
 .L30313-Add-Drink-td3 {
     padding-top: 1.2%; 
-    width: 28.5%;
+    width: 40.5%;
 }
 .L30313-Add-Drink-td4 {
     padding-top: 1.2%; 
-    width: 31%;
+    width: 17%;
 }
 .L30313-Add-Drink-td5 {
     vertical-align:middle;
     width: 9.7%; 
-    padding-left:32px;
+    padding-left:15px;
 }
 .L30313-Add-Drink-td6 {
     width: 8%; 
@@ -152,14 +156,21 @@
 .L30313_table_div .L30313_tr4 {
     padding: 0 7px;
 }
+
 #L30313_txtNewDrinkName,
-#L30313_txtNewDrinkNameAW,
+#L30313_txtNewDrinkNameAW
+{
+    /* 飲物リストの文字サイズ 追加されるドリンクは背景白の為追記*/
+    background-color:#FFFFFF;
+    font-size: 23px;
+}
+
 .L30313_DR00 .L30313_tr1,
 .L30313_table tbody .L30313_tr1,
 .L30313_table tbody .L30313_tr3 {
     /* 飲物リストの文字サイズ 追加されるドリンクは背景白の為追記*/
     background-color:#FFFFFF;
-    font-size: 38px;
+    font-size: 20px;
 }
 /*呈茶不要色が違うため別途記載*/
 .L30313_DR00 .L30313_tr3{
@@ -177,7 +188,7 @@
 }
 #L30313_txtNewDrinkName,
 #L30313_txtNewDrinkNameAW {
-    text-align: center;
+    text-align: left;
 }
 #headerTable .L30313_tr_list .L30313_tr4 {
     width: 77px;

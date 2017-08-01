@@ -14,24 +14,11 @@ using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
-
-namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext : BaseServiceContext
-    {
-        private IL3VisitorService _l3Visitor = null;
-
-        public IL3VisitorService L3Visitor
-        {
-            get { return _l3Visitor ?? (_l3Visitor = new L3VisitorService(this)); }
-        }
-    }
-}
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -243,6 +230,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             var dto = DbContext.Visitor.GetOutVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain, onlyToday);
             return dto;
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(CommonKey ck, string syainCd)
+        {
+            var layoutId = DbContext.Visitor.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
+            if (layoutId == null)
+                return "0";
+            else
+                return layoutId;
         }
     }
 }

@@ -191,10 +191,11 @@ body {
 /*情報*/
 .detailsbox-info {
   width: 930px;
-  height: 810px;
+  height: 675px;
   background-image: url(../Image/pop_bg010.png);
   background-repeat: no-repeat;
-  background-size:931px 810px
+  background-size:931px 675px;
+  margin-bottom:20px;
 }
 
   .detailsbox-info .inner {
@@ -207,7 +208,7 @@ body {
     width: 100%;
     line-height: 1.1;
     border-collapse: collapse;
-    border-top: 1px solid #6f6f6f;
+    /*border-top: 1px solid #6f6f6f;*/
   }
 
     .detailsbox-info table tr {
@@ -229,7 +230,7 @@ body {
       font-size: 50px;
       font-weight: bold;
       color: #ffffff;
-      padding: 10px 10px 10px 20px;
+      padding: 8px 10px 10px 20px;
     }
 .detailsbox-info .tab {
 	margin: 11px auto 0;
@@ -274,25 +275,92 @@ body {
     background-size:100% 100%;
 }
 
+/*呈茶情報*/
+.detailsbox-tea {
+	position: relative;
+	float: left;
+	width: 930px;
+	height: 115px;
+	background-image: url(../Image/pop_bg011.png);
+	background-repeat: no-repeat;
+    background-size:931px 115px;
+}
+.detailsbox-tea .inner {
+	padding: 16px 24px 0px 23px;
+}
+.detailsbox-tea .textBox {
+	height: 45px;
+}
+.detailsbox-tea .textBox .okonomi {
+	float: left;
+	width: 780px;
+	height: 45px;
+	font-size: 21px;
+	color: #000;
+	text-shadow: none;
+	background-repeat: no-repeat;
+	margin-left: 10px;
+}
+.detailsbox-tea .textBox .okonomi.edit {
+/*	padding-top: 3px; */
+	padding-left: 27px;
+    border-radius: 7px;
+    background-color: white;
+    border: 3px solid rgba(172, 172, 172, 1);
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    ime-mode: active;
+}
+.detailsbox-tea .textBox .okonomi.view {
+	padding-left: 30px;
+    line-height: 45px;
+	background-image: url(../Image/textbox_tea_active.png);
+    background-size:780px 45px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.detailsbox-tea .textBox .okonomi span {
+	color: #b5b5b5;
+}
+.detailsbox-tea .textBox .editBtn {
+	float: left;
+	width: 92px;
+	height: 41px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 41px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton4.png);
+	background-repeat: no-repeat;
+	margin: 2px 0;
+	cursor: pointer;
+}
 
 .purpose-info {
   display: none;
   position: absolute;
-  top: 62px;
+  top: 25px;
   left: 33px;
+  scrollbar-base-color:#000;
+  scrollbar-face-color:#4a4a4a;
+  scrollbar-track-color:#303030;
+  scrollbar-arrow-color:#c2c2c2;
+  scrollbar-highlight-color:#767676;
+  scrollbar-shadow-color:#767676;
+  scrollbar-3dlight-color:#767676;
+  scrollbar-darkshadow-color:#1c1c1c;
 }
 
 .puse-panel {
-  top: 30px;
-}
-
-.other-panel {
-  top: 20px;
+  width: 884px;
+  height: 520px;
+  overflow: hidden;
+  overflow-y: auto;
 }
 
 .purpose-info-title {
   font-size: 32px;
-  margin-bottom: 10px;
+  /*margin-bottom: 10px;*/
 }
 
 .purpose-info-button {
@@ -350,7 +418,7 @@ body {
 
 .smb-panel {
   overflow-x: auto;
-  height: 625px;
+  height: 520px;
   scrollbar-base-color:#000;
   scrollbar-face-color:#4a4a4a;
   scrollbar-track-color:#303030;
@@ -436,27 +504,27 @@ body {
 
 /* 試乗 */
 .testdrive-panel {
-  top: 0px;
+  /*top: 0px;*/
   width: 884px;
-  height: 675px;
+  height: 520px;
   overflow: hidden;
   overflow-y: auto;
 }
 
 /* 納車 */
 .deliverycar-panel {
-  top: 0px;
+  /*top: 0px;*/
   width: 884px;
-  height: 675px;
+  height: 520px;
   overflow: hidden;
   overflow-y: auto;
 }
 
 /* L利用 */
 .luse-panel {
-  top: 0px;
+  /*top: 0px;*/
   width: 884px;
-  height: 675px;
+  height: 520px;
   overflow: hidden;
   overflow-y: auto;
 }
@@ -466,7 +534,22 @@ body {
   display: none;
 }
 
+ /* サービス飛び込み */ 
+.service-panel{
+  width: 884px;
+  height: 520px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
 /* その他 */
+.other-panel{
+  width: 884px;
+  height: 520px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
 .other-buttons {
   width: 832px;
 }
@@ -486,7 +569,7 @@ body {
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
   width: 200px;
   height: 60px;
-  margin: 3px 6px 12px 0px;
+  margin: 3px 6px 3px 0px;
 }
 
 /* ご用命 */
@@ -587,7 +670,7 @@ body {
   }
 .infoCar {
     margin-left:30px;
-    max-height: 240px;
+    max-height: 180px;
     overflow-y: auto;
     overflow-x: hidden;
 	scrollbar-base-color:#000;
@@ -659,7 +742,7 @@ body {
     text-align: center;
     width: 865px;
     height: 280px;
-    margin-top:10px;
+    margin-top:6px;
 }
 
 .infoAreaContent {
@@ -669,7 +752,7 @@ body {
 
 .btnArea {
     /*position: absolute;*/
-    margin-top: 15px;
+    margin-top: 4px;
     width: 100%;
     text-align: center;
 }
@@ -789,4 +872,10 @@ body {
         top:5px
     }
 
-
+/*test*/
+/*.drumroll ul.hour li:nth-child(odd) {
+    background-color: red;
+}
+.drumroll ul.hour li:nth-child(even) {
+    background-color: blue;
+}*/

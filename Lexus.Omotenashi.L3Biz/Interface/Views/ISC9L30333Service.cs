@@ -7,7 +7,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L3Biz.Interface.Views
+namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
     /// お客様行先管理画面(フロア管理タブ)
@@ -149,6 +149,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="rttId"></param>
         /// <returns></returns>
         IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 来店者情報取得(テーブル単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Model> GetVisitorInTable(CommonParameter cp, string area, string table);
 
         /// <summary>
         /// 同伴者情報取得

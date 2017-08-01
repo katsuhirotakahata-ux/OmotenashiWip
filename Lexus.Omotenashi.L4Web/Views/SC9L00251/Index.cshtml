@@ -1,0 +1,60 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00251Model
+@{
+    ViewBag.Title = "作業人数設定";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=1536, maximum-scale=1, user-scalable=0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/themes/base/css")
+    @Html.Css("~/Content/OC9L00406.css")
+    @Html.Css("~/Content/SC9L00253.css")
+    @Html.Css("~/Content/SC9L00253_ipad.css")
+    @Html.Css("~/Content/SC9L00251.css")
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+
+    @Html.Js("~/Scripts/OC9L00406.js")
+    @Html.Js("~/Scripts/SC9L00253.js")
+    @Html.Js("~/Scripts/SC9L00251.js")
+
+    <script>
+        L00251.cdKaisya = '@Model.CdKaisya'
+        L00251.cdTenpo = '@Model.CdTenpo'
+        L00251.backUrl = '@Html.Raw(Model.BackURL)'
+        L00251.Action.GetTimeView = '@Url.Action("GetTimeView")'
+        L00251.Action.Load = '@Url.Action("Load")'
+        L00251.Action.Commit = '@Url.Action("Commit")'
+
+        L00251.Image.del = encodeURIComponent('@Url.Content("~/Image/SC9L00251/close_button2.png")')
+        L00251.Image.box = encodeURIComponent('@Url.Content("~/Image/SC9L00251/blackbox1.png")')
+        L00251.Image.button = encodeURIComponent('@Url.Content("~/Image/SC9L00251/black_button.png")')
+    </script>
+</head>
+<body>
+    <div id="L00251-title" style='background-image: url(@Url.Content("~/Image/SC9L00251/header.png"));'>
+        <div>洗車人数設定</div>
+    </div>
+
+    <div id="L00251-root">
+
+        @Html.Partial("TimeSetting")
+
+        <div id="L00251-bottom">
+            <div id="L00251-cancel-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>キャンセル</div>
+            <div id="L00251-regist-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>登録</div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon" style="display:none">
+        <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+    </div>
+</body>
+</html>

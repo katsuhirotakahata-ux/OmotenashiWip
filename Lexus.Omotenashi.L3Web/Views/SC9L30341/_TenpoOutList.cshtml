@@ -1,4 +1,4 @@
-﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30341Model
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30341.SC9L30341Model
 
 <div class="chip-customer-info-board-list">
 <table border="0" cellpadding="0" cellspacing="0" id="resultTblDetail" class="resultTbl">
@@ -25,14 +25,14 @@
         {
             foreach (var item in @Model.taitenCustomers)
             {
-                <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr" tAreaShokiCd ="@item.CdTAreaShoki" tfloorCd ="@item.CdTFloor" vclCd ="@item.CdVcl">
+                <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr" vclCd ="@item.CdVcl">
                     <!--<td >@item.NoRchip</td>-->
                     <td class="disptimes">
                         <span class="kentitime" data-dt="@item.DtKentiFull">@item.DtKenti</span>
                         <span class="returntime" data-dd="@item.DdUModori" data-tm="@item.TmUModori">@item.DtUModori</span>
                     </td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
-                    <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.KjTanscmei</td>
+                    <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.MjWtanto</td>
                     <td class="model Ellipsis Ellipsis_model">@item.MJSyasyu</td>
                     <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
                     <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
@@ -53,7 +53,7 @@
                     <script>
                         var memo = "@item.MjBiko";
                         var memoElm = $("[rttid='@item.CdRtt'] .noteText");
-                        memoElm.text(memo.replace(/,/g, "、"));
+                        memoElm.html($('<textarea />').html(memo).text().replace(/,/g, '、'));
                         L3Common.clampString($("[rttid='@item.CdRtt'] .noteText"));
                     </script>
 

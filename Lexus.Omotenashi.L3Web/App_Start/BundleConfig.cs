@@ -83,10 +83,6 @@ namespace Lexus.Omotenashi.L3Web
 
             bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
 
-            var riotBundle = new Bundle("~/bundles/riot-tags", RiotTagTransform.Instance).Include(
-                "~/Scripts/Tag/*.js");
-            bundles.Add(riotBundle);
-
             // 共通JS
             bundles.Add(new ScriptBundle("~/bundles/L3Common").Include(
                 "~/Scripts/Common.js",
@@ -110,15 +106,6 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Scripts/icrop.push.lexus.js",
                 "~/Scripts/L3PushNotification.js"));
 
-            bundles.Add(new ScriptBundle("~/bundles/SC9L30302").Include(
-                "~/Scripts/SC9L30302.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/SC9L30303").Include(
-                "~/Scripts/SC9L30303.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/SC9L30305").Include(
-                "~/Scripts/SC9L30305.js"));
-
             // 統合管理画面
             bundles.Add(new StyleBundle("~/Content/SC9L30332").Include(
                 "~/Content/SC9L30332.css"));
@@ -130,14 +117,12 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new StyleBundle("~/Content/SC9L30333").Include(
                 "~/Content/SC9L30333.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30333").Include(
-                "~/Scripts/tab.js",
                 "~/Scripts/SC9L30333.js"));
 
             // 退店客リスト画面
             bundles.Add(new StyleBundle("~/Content/SC9L30334").Include(
                 "~/Content/SC9L30334.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30334").Include(
-                "~/Scripts/tab.js",
                 "~/Scripts/SC9L30334.js"));
 
             // お客様タブ画面
@@ -165,6 +150,10 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Content/SC9L30342.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30342").Include(
                 "~/Scripts/SC9L30342.js"));
+
+            //SessionStorage共通部品
+            bundles.Add(new StyleBundle("~/bundles/SessionStorage").Include(
+                "~/Scripts/SessionStorage.js"));
         }
     }
 }

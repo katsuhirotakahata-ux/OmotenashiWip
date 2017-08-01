@@ -153,6 +153,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.DelayTime = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
                         L0Constant.TVWL003MConst.L2.CarWashWaitTimeReloadTime.CdSetting, "300");
 
+                    // 設定値マスタ取得APIを使用して「ラウンジ残席管理実施有無区分」を取得する
+                    this.Model.IsDispLoungeAndon = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
+                        L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.CdSetting,
+                        L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.Off,
+                        L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.Range);
+
                     // メッセージ情報取得
                     this.Model.MSG20115009 = Message[Msg.MSG20115009];
                     this.Model.MSG20115010 = Message[Msg.MSG20115010];
@@ -171,8 +177,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                     // 店内アンドン
-                    this.Model.AreaAndonData =
-                        l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                    if (L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.On.Equals(this.Model.IsDispLoungeAndon))
+                    {
+                        this.Model.AreaAndonData =
+                            l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                    }
 
                     // 来店目的
                     this.Model.VisitPurposeList =
@@ -588,6 +597,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 来店通知の更新前ロック
+                l0Context.ReceptionService.LockNotifyVisitInfo(cdRtt);
+
                 var isSuccess = false;
 
                 // 顔通知IDリストが存在する場合は顔の紐付け処理を実施する
@@ -689,6 +701,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション終了[ロールバック]
                     this.Context.Abort();
                     message = Message[Msg.MSG20115013];
+                }
+            }
+            catch (ApplicationException aex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                resultCode = "9999";
+
+                if (aex.Message == "7000")
+                {
+                    // 排他エラー
+                    message = Message[Msg.MSG20115001];
+                }
+                else
+                {
+                    message = Message[Msg.MSG20115014];
                 }
             }
             catch (Exception e)

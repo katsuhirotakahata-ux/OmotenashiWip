@@ -33,7 +33,7 @@ SC9L20218.noSeiriNo = '';
 /***
  * 検索用のフラグ 1：名前, 2：車番
  */
-SC9L20218.searchFlag = 1;
+SC9L20218.searchFlag = 2;
 
 /**
  * 選択されている行
@@ -229,12 +229,16 @@ SC9L20218.setSearch = function() {
     $('#resultSearchText').val('');
     $('#resultSearchName').addClass('resultSearchBtn-enable');
     $('#resultSearchNumber').removeClass('resultSearchBtn-enable');
+
+    SessionStorage.setSearchType(0);
   } else if (SC9L20218.searchFlag == 2) {
     // 車番
     SC9L20218.knOkyakuseum = '';
     $('#resultSearchText').val('');
     $('#resultSearchNumber').addClass('resultSearchBtn-enable');
     $('#resultSearchName').removeClass('resultSearchBtn-enable');
+
+    SessionStorage.setSearchType(1);
   }
 };
 
@@ -427,28 +431,124 @@ $(function() {
     SC9L20218.createFilter('.resultMatigaisyutsu');
     SC9L20218.filterEnter();
     SC9L20218.filterCancel();
+
+    // セッションストレージより値を取得
+    // 検索種別の取得
+    var type = SessionStorage.getSearchType();
+    if (type == 0) {
+      SC9L20218.searchFlag = 1;
+      SC9L20218.setSearch();
+    } else {
+      SC9L20218.searchFlag = 2;
+      SC9L20218.setSearch();
+    }
+
+    // 入力値の取得
+    var value = SessionStorage.getSearchValue();
+    if (value != null) {
+      $('#resultSearchText').val(value);
+      if (type == 0) {
+        SC9L20218.knOkyakuseum = value;
+      } else {
+        SC9L20218.noSeiriNo = value;
+      }
+    }
   });
   /**
    * 名前
    */
-  $('#resultSearchName').on('click', function() {
+  $('#resultSearchName').on('click', function () {
+    if ($('#resultSearchClear').is(':visible')) {
+      return;
+    }
     SC9L20218.searchFlag = 1;
     SC9L20218.setSearch();
+
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
+
+    $("#resultSearchText").focus();
   });
   /**
    * 車番
    */
-  $('#resultSearchNumber').on('click', function() {
+  $('#resultSearchNumber').on('click', function () {
+    if ($('#resultSearchClear').is(':visible')) {
+      return;
+    }
     SC9L20218.searchFlag = 2;
     SC9L20218.setSearch();
+
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
+
+    $("#resultSearchText").focus();
   });
   /**
    * 検索
    */
-  $('#resultSearchEnter').on('click', function() {
+  $('#resultSearchEnter').on('click', function () {
+    if ($('#divLoadingIcon').is(':visible')) {
+      return;
+    }
+
+    var val = $('#resultSearchText').val().trim();
+    if (val == "" || val == null) {
+      return;
+    }
+
+    // 検索条件を固定化する
+    $('#resultSearchEnter').css("display", "none");
+    $('#resultSearchClear').css("display", "inline-block");
+    $("#resultSearchText").prop('disabled', true);
+
     SC9L20218.search();
   });
 
+  /* 検索条件テキストボックスでエンター押下 */
+  $("#resultSearchText").on("keydown", function (e) {
+    if (e.which == 13 || e.which == 123) {
+      var val = $('#resultSearchText').val().trim();
+      if (val == "" || val == null) {
+        return;
+      }
+
+      // SessionStorageへテキスト入力値を保存
+      SessionStorage.setSearchValue(val);
+
+      $("#resultSearchEnter").click();
+    } 
+  });
+
+  /* 検索条件テキストボックスのフォーカス外れた処理 */
+  $("#resultSearchText").on("focusout", function (e) {
+
+    // SessionStorageへテキスト入力値を保存
+    SessionStorage.setSearchValue($('#resultSearchText').val());
+  });
+ /**
+ * 検索クリア
+ */
+  $('#resultSearchClear').on('click', function () {
+    if ($('#divLoadingIcon').is(':visible')) {
+      return;
+    }
+    // 検索条件を初期化する
+    $('#resultSearchEnter').css("display", "inline-block");
+    $('#resultSearchClear').css("display", "none");
+    $("#resultSearchText").prop('disabled', false);
+    $('#resultSearchText').val('');
+
+    // SessionStorageの情報をクリアする。
+    // 検索種別の削除 
+    SessionStorage.removeSearchType();
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
+
+    $("#resultSearchText").focus();
+
+    SC9L20218.search();
+  });
   /**
    * 来店目的
    */

@@ -21,6 +21,10 @@ body {
   cursor: default;
 }
 
+.scrolling-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
 .header {
   background: transparent;
   height: 200px;
@@ -73,12 +77,44 @@ body {
   width: 1536px; /* あとで消す */
 }
 
+.schedule-time-box {
+  background-image: url("../image/scheduleBox.png");
+  background-size: 100% 100%;
+  margin-left: 130px;
+  margin-right: 50px;
+  width: 240px;
+  height: 150px;
+  float: left;
+  overflow: hidden;
+}
+.schedule-time {
+  margin-top: 8px;
+  float: left;
+  width: 220px;
+  height: 135px;
+  margin-left: 10px;
+  font-size: 25px;
+  text-align: center;
+}
+#wait-time {
+  margin-top: 17px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+  float: left;
+  width: 150px;
+  margin-left: 35px;
+}
+.schedule-time-unit {
+  margin-top: 60px;
+  float: left;
+}
 
 .schedule-number-box {
   background-image: url("../image/scheduleBox.png");
   background-size: 100% 100%;
-  margin-left: 10px;
-  width: 540px;
+  margin-left: 60px;
+  width: 160px;
   height: 150px;
   float: left;
   overflow: hidden;
@@ -86,7 +122,7 @@ body {
 .schedule-total {
   margin-top: 8px;
   float: left;
-  width: 120px;
+  width: 140px;
   height: 135px;
   margin-left: 10px;
   font-size: 25px;
@@ -111,26 +147,9 @@ body {
   text-align: center;
 }
 #wait-num,
-#finish-num {
+#finish-num,
+#worker-num {
   margin-top: 17px;
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
-}
-#sensya-num,
-#sensya-num2 {
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
-}
-#seibi-num,
-#seibi-num2 {
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
-}
-#sonota-num,
-#sonota-num2 {
   font-size: 60px;
   font-weight: bold;
   height: 75px;
@@ -139,6 +158,10 @@ body {
   position: relative;
   transform:scaleX(0.8);
   left: -5px;
+}
+
+#worker-num-box {
+  cursor: pointer;
 }
 
 #chip-list-border {
@@ -162,9 +185,7 @@ body {
   height: 1748px;
   overflow-x: hidden;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
-
 #chip-list::-webkit-scrollbar {
   background:#303030;
   width:20px;
@@ -390,6 +411,10 @@ body {
   line-height: 100%;
   vertical-align: middle;
 }
+.chip-start-check,
+.chip-finish-check {
+  display: none;
+}
 .chip-over-time {
   background-image: -moz-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
   background-image: -webkit-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
@@ -425,7 +450,7 @@ body {
 
 #popup > div {
   clear: both;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   overflow: hidden;
 }
 
@@ -435,11 +460,13 @@ body {
 }
 #popup .chip-status {
   width: 370px;
+  height: 210px;
   padding: 0 35px;
   border-right: none;
 }
 #popup .chip-status-state {
-  padding-top: 10px;
+  height: 68px;
+  padding-top: 0px;
   font-size: 44px;
   font-weight: bold;
   white-space: nowrap;

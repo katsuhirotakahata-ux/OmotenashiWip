@@ -6,12 +6,17 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3Biz.Interface.Api;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.Common.Constant;
+using FL_VEWASH = Lexus.Omotenashi.Common.Constant.L0Constant.TVWL026MConst.FL_VEWASH;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -21,7 +26,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private ISMBCarWashReservationService _SMBCarWashReservation = null;
         public ISMBCarWashReservationService SMBCarWashReservation
         {
-            get { return _SMBCarWashReservation ?? (_SMBCarWashReservation = new SMBCarWashReservationService(this)); }
+            get { return _SMBCarWashReservation ?? (_SMBCarWashReservation = BizProxy<ISMBCarWashReservationService>.Create(new SMBCarWashReservationService(this))); }
         }
     }
     #endregion
@@ -50,149 +55,209 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private readonly string FUNC_ID = "MC9L30901";
 
+        private string m_CdKaisya;
+        private string m_CdTenpo;
 
         /// <summary>
         /// 更新有り来店通知IDリスト
         /// </summary>
         private List<string> m_UpdateRttList;
-
-#if false
-        /// <summary>
-        /// 項目コード：会社コード
-        /// </summary>
-        private const string KAISYA_CD_CODE = "001";
-
-        /// <summary>
-        /// 項目コード：店舗コード
-        /// </summary>
-        private const string TENPO_CD_CODE = "002";
-
-        /// <summary>
-        /// 項目コード：洗車計画日
-        /// </summary>
-        private const string WASHPLAN_DD_CODE = "003";
-
-        /// <summary>
-        /// 項目コード：洗車No
-        /// </summary>
-        private const string WASH_NO_CODE = "004";
-
-        /// <summary>
-        /// 項目コード：予約ID
-        /// </summary>
-        private const string YOYAKU_CD_CODE = "005";
-
-        /// <summary>
-        /// 項目コード：来店通知ID
-        /// </summary>
-        private const string RTT_CD_CODE = "006";
-
-        /// <summary>
-        /// 項目サイズ：会社コード
-        /// </summary>
-        private const int KAISYA_CD_SIZE = 2;
-
-        /// <summary>
-        /// 項目サイズ：店舗コード
-        /// </summary>
-        private const int TENPO_CD_SIZE = 3;
-
-        /// <summary>
-        /// 項目サイズ：洗車計画日
-        /// </summary>
-        private const int WASHPLAN_DD_SIZE = 8;
-
-        /// <summary>
-        /// 項目サイズ：洗車No
-        /// </summary>
-        private const int WASH_NO_SIZE = 4;
-
-        /// <summary>
-        /// 項目サイズ：予約ID
-        /// </summary>
-        private const int YOYAKU_CD_SIZE = 10;
-
-        /// <summary>
-        /// 項目サイズ：来店通知ID
-        /// </summary>
-        private const int RTT_CD_SIZE = 10;
-
-        /// <summary>
-        /// デフォルトの年月日
-        /// </summary>
-        private const string DEFAULT_DD = "20000101";
-
-        /// <summary>
-        /// デフォルトの数値
-        /// </summary>
-        private const string DEFAULT_NO = "0";
-#endif
         #endregion
 
         #region メソッド
-
-        private DateTime GetWashCompDate(string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
+        private DateTime GetWashCompDate(string cdKaisya, string cdTenpo, string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
         {
-
-#if false
-            dtYoyaku = "20161225";
-            ddSagyoEnd = "20161225";
-            tmSagyoEnd = "1225";
-#endif
             DateTime washCompDt = new DateTime();
 
             // 待ち判定
-            if (CdNyusyuko == "10")
+            if (CdNyusyuko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI)
             {   // 待ちの場合
                 washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":"));
             }
             else 
-            {   // 当日作業の場合
-                // 作業完了予定日時を洗車完了予定日時に設定する
-                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-45);
+            {   // 預り作業の場合
+                //設定値マスタから「外出時のN分前着工時間」を取得する
+                var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                SettingMasterModel setting = context.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.BEFORE_SAGYO_START_TIME_SMB);
+
+                //取得設定値チェック
+                int beforeTime;
+                if (setting == null)
+                {
+                    throw new InvalidOperationException("InvalidOperation Err (MC9L30901  SettingMaster)");
+                }
+                if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue) || !int.TryParse(setting.SettingValue, out beforeTime))
+                {
+                    throw new InvalidOperationException("InvalidOperation Err (MC9L30901  SettingMaster setting.SettingValue)");
+                }
+
+                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-1 * beforeTime);
+
             }
             
             return washCompDt;        
         }
 
         /// <summary>
-        /// SMB洗車予約更新メイン関数
+        /// 洗車予約削除対象取得
         /// </summary>
-        public void SMBCarWashReserv(string kaisyaCd, string tenpoCd) 
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public void SetCommonKey(string kaisyaCd, string tenpoCd)
         {
+
+        }
+
+
+        /// <summary>
+        /// 洗車予約削除対象取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public List<MC9L30901Model> GetCancelCarWashReserv(string kaisyaCd, string tenpoCd)
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            List<MC9L30901Model> delCarWashReservModel = null;
+
             // 来店予定TBLと洗車リストTBLを比較し、予約取消されたデータを削除する
-            List<MC9L30901DTO> delCarWashReserv = DbContext.SMBCarWashReservation.SelectRemoveReserv(kaisyaCd, tenpoCd);
-            if (delCarWashReserv  != null)
+            List<MC9L30901DTO> delCarWashReservDTO = DbContext.SMBCarWashReservation.SelectRemoveReserv(kaisyaCd, tenpoCd);
+            if (delCarWashReservDTO != null)
             {
-                DbContext.SMBCarWashReservation.DeleteRemoveReserv(kaisyaCd, tenpoCd);
+
+                delCarWashReservModel = new List<MC9L30901Model>();
+
+                // 変換
+                DbUtil.SetDTOListValueFromDTOList<MC9L30901Model, MC9L30901DTO>(delCarWashReservModel, delCarWashReservDTO);
             }
+
+            return delCarWashReservModel;
+        }
+
+        /// <summary>
+        /// 洗車予約削除処理
+        /// </summary>
+        /// <param name=""></param>
+        /// <returns></returns>
+        public void CancelCarWashReserv(MC9L30901Model info) 
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            Log.Info(string.Format("** SetReservWashCancelSMB ** CdKaisya={0} CdTenpo={1} CdVcl={2} CdYoyaku={3}",
+                                    info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku));
+
+            // 洗車予約のキャンセルを行う
+            context.VehicleWash.SetReservWashCancelSMB(info.CdKaisya, info.CdTenpo, info.CdVcl, info.CdYoyaku);
+        }
+
+        /// <summary>
+        /// 実績ステータス更新対象取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public List<MC9L30901ModelJiseki> GetUpdateCdJisekiStatus(string kaisyaCd, string tenpoCd)
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            List<MC9L30901ModelJiseki> changeJisekiStModel = null;
+
+            // 来店予定TBLと洗車リストTBLを比較し、実績ステータスが変更されたデータを取得する
+            List<MC9L30901DTOJiseki> changeJisekiStDTO = DbContext.SMBCarWashReservation.SelectChangeJisekiSt(kaisyaCd, tenpoCd);
+            if (changeJisekiStDTO != null)
+            {
+                changeJisekiStModel = new List<MC9L30901ModelJiseki>();
+
+                // 変換
+                DbUtil.SetDTOListValueFromDTOList<MC9L30901ModelJiseki, MC9L30901DTOJiseki>(changeJisekiStModel, changeJisekiStDTO);
+            }
+
+            return changeJisekiStModel;
+        }
+
+        /// <summary>
+        /// 実績ステータス更新処理
+        /// </summary>
+        /// <param name="info">作業実績ステータス情報</param>
+        /// <returns></returns>
+        public void UpdateCdJisekiStatus(MC9L30901ModelJiseki info)
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            // 実績でサブエリアから上位テーブルに移動した車両は洗車実績を初期化する
+            if (info.FlVeWashPrev == FL_VEWASH.OFF && info.FlVeWash == FL_VEWASH.ON)
+            {
+                Log.Info(string.Format("** ClearWorkActualWash ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3}",
+                                        info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash));
+
+                context.VehicleWash.ClearWorkActualWash(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash);
+            }
+
+            // 作業ステータスが変更され、作業完了日時、引渡予定日時が変更されていない時
+            if ((info.DdSgyoEdWash == info.DdSgyoEdYoyaku && info.TmSgyoEdWash == info.TmSgyoEdYoyaku) &&
+                (info.DdHyoteiWash == info.DdHyoteiYoyaku && info.TmHyoteiWash == info.TmHyoteiYoyaku))
+            {
+                Log.Info(string.Format("** UpdateJisekiSt ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3} CdJisekiSt={4}",
+                                        info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt));
+
+                // 実績ステータスを更新する
+                DbContext.SMBCarWashReservation.UpdateJisekiSt(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt);
+            }
+        }
+
+        /// <summary>
+        /// 洗車予約作成対象取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public List<MC9L30901Model> GetMakeCarWashReserv(string kaisyaCd, string tenpoCd)
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            List<MC9L30901Model> makeCarWashReservModel = null;
 
             // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
-            List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
-
-            // 変更対象件数が0件の場合
-            if (carWashReserv != null)
+            List<MC9L30901DTO> makeCarWashReservDTO = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
+            if (makeCarWashReservDTO != null)
             {
-                // SMBの予約テーブルに追加する
-                var context = new L0ServiceContext(FUNC_ID, ServiceContext);
-                DateTime dtWashComp = new DateTime();
+                makeCarWashReservModel = new List<MC9L30901Model>();
 
-                // 更新件数分洗車予約作成処理を行う
-                foreach (MC9L30901DTO info in carWashReserv)
-                {
-                    // 洗車完了予定日時取得
-                    dtWashComp = this.GetWashCompDate(info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
-
-                    // 洗車予約作成を行う
-                    context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, dtWashComp, info.DdSgyoEd, info.TmSgyoEd);
-
-                    // 更新された洗車予約リストに追加する
-                    m_UpdateRttList.Add(info.CdRtt.ToString());
-                }
+                // 変換
+                DbUtil.SetDTOListValueFromDTOList<MC9L30901Model, MC9L30901DTO>(makeCarWashReservModel, makeCarWashReservDTO);
             }
-            
-            return ;
+
+            return makeCarWashReservModel;
         }
+
+        /// <summary>
+        /// 洗車予約作成処理
+        /// </summary>
+        /// <param name="info">作業実績ステータス情報</param>
+        /// <returns></returns>
+        public void MakeCarWashReserv(CommonKey ck, MC9L30901Model info)
+        {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            DateTime dtWashComp = new DateTime();
+
+            // 洗車完了予定日時取得
+            dtWashComp = this.GetWashCompDate(ck.KaisyaCd, ck.TenpoCd, info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
+
+            Log.Info(string.Format(@"** SetReservWashSMB ** CdKaisya={0} CdTenpo={1} CdYoyaku={2} CdVcl={3} CdRtt={4}
+                                        dtWashComp={5} DdSgyoEd={6} TmSgyoEd={7} DdHyotei={8} TmHkyoi={9} CdJisekiSt={10}",
+                                        info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
+                                        dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi, info.CdJisekiSt));
+
+            // 洗車予約作成を行う
+            context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
+                                                    dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
+                                                    info.CdJisekiSt);
+
+            // 更新された洗車予約リストに追加する
+            if (info.CdRtt.HasValue)
+                m_UpdateRttList.Add(info.CdRtt.ToString());
+        }
+
 
         /// <summary>
         /// 更新有り来店通知IDリスト 取得関数
@@ -202,177 +267,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return m_UpdateRttList;
         }
 
-#if false
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="washPlanDd">洗車計画日</param>
-        /// <param name="washNo">洗車No</param>
-        /// <returns>終了コード</returns>
-        public int CancelCarWashReservation(string kaisyaCd, string tenpoCd, string washPlanDd, string washNo)
-        {
-            try
-            {
-                // 入力チェック
-                int errorCheck = ErrorCheck(kaisyaCd, tenpoCd, washPlanDd, washNo, DEFAULT_NO, DEFAULT_NO);
-                if (errorCheck != 0)
-                {
-                    return errorCheck;
-                }
-
-                // 洗車リスト更新処理
-                if (this.DbContext.CancelCarWashReservation.CancelCarWashReservation(kaisyaCd, tenpoCd, washPlanDd, washNo) == 0)
-                {
-                    // 更新失敗
-                    Log.Error(WebServiceUtil.ErrorTypeMessage.Update);
-                    return int.Parse(WebServiceUtil.ErrorType.Update + "00");
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex.Message);
-                Log.Error(ex.StackTrace);
-                return int.Parse(WebServiceUtil.SystemError);
-            }
-            return 0;
-        }
-
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="yoyakuCd">予約ID</param>
-        /// <returns>終了コード</returns>
-        public int CancelCarWashReservationByYoyaku(string kaisyaCd, string tenpoCd, string yoyakuCd)
-        {
-            try
-            {
-                // 入力チェック
-                int errorCheck = ErrorCheck(kaisyaCd, tenpoCd, DEFAULT_DD, DEFAULT_NO, yoyakuCd, DEFAULT_NO);
-                if (errorCheck != 0)
-                {
-                    return errorCheck;
-                }
-
-                // 洗車リスト更新処理
-                if (this.DbContext.CancelCarWashReservation.CancelCarWashReservationByYoyaku(kaisyaCd, tenpoCd, yoyakuCd) == 0)
-                {
-                    // 更新失敗
-                    Log.Error(WebServiceUtil.ErrorTypeMessage.Update);
-                    return int.Parse(WebServiceUtil.ErrorType.Update + "00");
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex.Message);
-                Log.Error(ex.StackTrace);
-                return int.Parse(WebServiceUtil.SystemError);
-            }
-            return 0;
-        }
-
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <returns>終了コード</returns>
-        public int CancelCarWashReservationByRaiten(string kaisyaCd, string tenpoCd, string rttCd)
-        {
-            try
-            {
-                // 入力チェック
-                int errorCheck = ErrorCheck(kaisyaCd, tenpoCd, DEFAULT_DD, DEFAULT_NO, DEFAULT_NO, rttCd);
-                if (errorCheck != 0)
-                {
-                    return errorCheck;
-                }
-
-                // 洗車リスト更新処理
-                if (this.DbContext.CancelCarWashReservation.CancelCarWashReservationByRaiten(kaisyaCd, tenpoCd, rttCd) == 0)
-                {
-                    // 更新失敗
-                    Log.Error(WebServiceUtil.ErrorTypeMessage.Update);
-                    return int.Parse(WebServiceUtil.ErrorType.Update + "00");
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex.Message);
-                Log.Error(ex.StackTrace);
-                return int.Parse(WebServiceUtil.SystemError);
-            }
-            return 0;
-        }
-
-        /// <summary>
-        /// 入力チェック
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="washPlanDd">洗車計画日</param>
-        /// <param name="washNo">洗車No</param>
-        /// <param name="yoyakuCd">予約ID</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <returns>終了コード</returns>
-        private int ErrorCheck(string kaisyaCd, string tenpoCd, string washPlanDd, string washNo, string yoyakuCd, string rttCd)
-        {
-            int returnCode = 0;
-
-            try
-            {
-                // 会社コードのチェック
-                WebServiceUtil.CheckItemValue(kaisyaCd, KAISYA_CD_CODE, WebServiceUtil.ItemType.MANDATORY, KAISYA_CD_SIZE, WebServiceUtil.ValueType.OTHER);
-                if (kaisyaCd.Length != KAISYA_CD_SIZE)
-                {
-                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + KAISYA_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
-                }
-
-                // 店舗コードのチェック
-                WebServiceUtil.CheckItemValue(tenpoCd, TENPO_CD_CODE, WebServiceUtil.ItemType.MANDATORY, TENPO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
-                if (tenpoCd.Length != TENPO_CD_SIZE)
-                {
-                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + TENPO_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
-                }
-
-                // 洗車計画日のチェック
-                WebServiceUtil.CheckItemValue(washPlanDd, WASHPLAN_DD_CODE, WebServiceUtil.ItemType.MANDATORY, WASHPLAN_DD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-                try
-                {
-                    DateTime.Parse(washPlanDd.Substring(0, 4) + "/" + washPlanDd.Substring(4, 2) + "/" + washPlanDd.Substring(6, 2));
-                }
-                catch
-                {
-                    throw new WebServiceException(WebServiceUtil.ErrorType.Type + WASHPLAN_DD_CODE, WebServiceUtil.ErrorTypeMessage.Type);
-                }
-                if (washPlanDd.Length != WASHPLAN_DD_SIZE)
-                {
-                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + WASHPLAN_DD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
-                }
-
-                // 洗車Noのチェック
-                WebServiceUtil.CheckItemValue(washNo, WASH_NO_CODE, WebServiceUtil.ItemType.MANDATORY, WASH_NO_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-
-                // 予約IDのチェック
-                WebServiceUtil.CheckItemValue(yoyakuCd, YOYAKU_CD_CODE, WebServiceUtil.ItemType.MANDATORY, YOYAKU_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-
-                // 来店通知IDのチェック
-                WebServiceUtil.CheckItemValue(rttCd, RTT_CD_CODE, WebServiceUtil.ItemType.MANDATORY, RTT_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-            }
-            catch (WebServiceException wse)
-            {
-                Log.Error(wse.Message);
-                Log.Error(wse.StackTrace);
-                returnCode = int.Parse(wse.ResultCode);
-            }
-
-            return returnCode;
-        }
-#endif
         #endregion メソッド
     }
 

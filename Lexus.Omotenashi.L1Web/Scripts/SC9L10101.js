@@ -41,7 +41,7 @@ SC9L10101.searchText = '';
 /**
  * 検索用のフラグ 1：名前, 2：車番
  */
-SC9L10101.searchFlag = 1;
+SC9L10101.searchFlag = 2;
 
 /**
  * 画面表示モード 2：名前車番検索の場合, 1：以外の場合
@@ -191,6 +191,7 @@ SC9L10101.load = function (date) {
   var action = function () {
 
     $('#divLoadingIcon').show();
+
     SC9L10101.tryAjax({
       type: 'POST',
       url: SC9L10101.controllerPath + '/Load',
@@ -277,6 +278,11 @@ SC9L10101.setReservationList = function(data) {
       rearArray.push(chip);
     }
 
+    // 削除の場合
+    if (item.CdStatus == '04') {
+      chip.addClass('delete-chip');
+    }
+
     var chipMain = new $('<div></div>');
 
     // 時刻情報
@@ -300,8 +306,18 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
-        okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2"))
+    {
+        if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
+          item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
+          item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
+
+          okyaku += SC9L10101.getCstNameElement('chip-meiginin-name', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum, "", "", false);
+        }
+        else {
+          okyaku += SC9L10101.getCstNameElement('chip-meiginin-name', item.MeigiKjOkyakum, "", item.MeigiKnOkyakuse, item.MeigiKnOkyakume, true);
+        }
+
         var daisyaType = "";
         if (item.CdNyusyukko.substr(0, 1) == "1") {
             daisyaType = "代車あり";
@@ -318,11 +334,20 @@ SC9L10101.setReservationList = function(data) {
     }else if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
         item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name-side', item.SiyosyaKnOkyakuse, item.SiyosyaKnOkyakume, item.SiyosyaKjOkyakum);
+      okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum);
     } else {
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name-full', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+      if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
+        item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
+        item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
+
+        okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, item.SiyosyaKjOkyakum, "", "", false);
+      }
+      else {
+        okyaku += SC9L10101.getCstNameElement('chip-meiginin-name-full', item.MeigiKjOkyakum, "", item.MeigiKnOkyakuse, item.MeigiKnOkyakume, true);
+      }
     }
+
+
     okyaku += '</div><div class="chip-okyakusama-numberPlate">';
     // 顧客情報予備区分
     okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
@@ -346,7 +371,7 @@ SC9L10101.setReservationList = function(data) {
 
       // ご用命情報
     if (item.MjGyme) {
-        var gyme = '<div class="chip-gyme">' + (item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
+      var gyme = '<div class="chip-gyme">' + escapeHTML(item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
         chipMain.append(gyme);
     }
 
@@ -375,39 +400,46 @@ SC9L10101.setReservationList = function(data) {
     mokuteki += '</div></div>';
     chipMain.append(mokuteki);
 
-    // アイコン
-    var icons = '<div class="chip-icons"><ul class="chip-icons-list"><li>';
-    if (item.KbRyui != '0') {
-      icons += '<img src="' + SC9L10101.cautionImg + '" alt="留意事項">';
+    if (item.CdStatus == '04') {
+      // 削除の場合、復元ボタン表示
+      var delBtn = '<div class="visDeleteArea"><input type="button" class="deleteCancel" value="復 元"/></div>';
+      chipMain.append(delBtn);
     }
-    icons += '</li><li>';
-    if (item.KbGoyomei != '0') {
-      icons += '<img src="' + SC9L10101.goyomeiImg + '" alt="ご用命">';
-    }
-    icons += '</li><li>';
-    if (item.KbTransfer != '0') {
-      icons += '<img src="' + SC9L10101.transferImg + '" alt="申し送り">';
-    }
-    icons += '</li><li>';
-    if (item.KbExtbirth == 1) {
-      icons += '<img src="' + SC9L10101.cakeImg + '" alt="誕生日">';
-    }
-    icons += '</li><li>';
-    if (item.KbExtecare == 1) {
-      icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
-    }
-    icons += '</li><li>';
-    if (item.NoDnoseiri) {
-      icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
-    }
-    icons += '</li></ul></div>';
-    chipMain.append(icons);
+    else {
+      // 削除以外の場合、アイコンを表示
+      var icons = '<div class="chip-icons"><ul class="chip-icons-list"><li>';
+      if (item.KbRyui != '0') {
+        icons += '<img src="' + SC9L10101.cautionImg + '" alt="留意事項">';
+      }
+      icons += '</li><li>';
+      if (item.KbGoyomei != '0') {
+        icons += '<img src="' + SC9L10101.goyomeiImg + '" alt="ご用命">';
+      }
+      icons += '</li><li>';
+      if (item.KbTransfer != '0') {
+        icons += '<img src="' + SC9L10101.transferImg + '" alt="申し送り">';
+      }
+      icons += '</li><li>';
+      if (item.KbExtbirth == 1) {
+        icons += '<img src="' + SC9L10101.cakeImg + '" alt="誕生日">';
+      }
+      icons += '</li><li>';
+      if (item.KbExtecare == 1) {
+        icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
+      }
+      icons += '</li><li>';
+      if (item.NoDnoseiri) {
+        icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
+      }
+      icons += '</li></ul></div>';
+      chipMain.append(icons);
 
-    chipMain.append($('<div class="reservation-chip-swipe-area"></div>'));
+      chipMain.append($('<div class="reservation-chip-swipe-area"></div>'));
+    }
     chip.append(chipMain);
 
     // 左ボタンエリア
-    if (item.KbLyoyaku == '1' && item.CdStatus == '01') {
+    if (item.CdStatus == '01') {
       var leftBtn = '<div class="chip-reaction-red">';
       leftBtn += '<div class="chip-reaction-red-delete">削除</div>';
       leftBtn += '<div class="chip-reaction-red-button"></div>';
@@ -420,7 +452,7 @@ SC9L10101.setReservationList = function(data) {
         todayStr = today.getFullYear() + ('0' + (today.getMonth() + 1)).substr(-2) + ('0' + today.getDate()).substr(-2);
         todayFlag = item.DtYoyaku == todayStr;
     }
-    if ((!item.CdRtt || item.CdRtt == '0') && todayFlag) {
+    if ((!item.CdRtt || item.CdRtt == '0') && todayFlag && item.CdStatus != '04') {
       var rightBtn = '<div class="chip-reaction-blue">';
       rightBtn += '<div class="chip-reaction-blue-button"></div>';
       rightBtn += '<div class="chip-reaction-blue-raiten"><div class="chip-reaction-blue-raitentext">来店</div></div>';
@@ -446,6 +478,12 @@ SC9L10101.setReservationList = function(data) {
   visitChips.on('ChipTap', function () {
 
     var chip = $(this).parents('.reservation-chip');
+
+    // 削除チップは詳細開かない
+    if (chip.hasClass('delete-chip')) {
+      return;
+    }
+
     chip.removeClass('active');
     SC9L10101.AddShownReservationIdByChip(chip);
 
@@ -453,10 +491,98 @@ SC9L10101.setReservationList = function(data) {
     SC9L10101.openDetailsDialog(para);
   });
 
-  // 来店
-  visitChips.on('RightSwipeComp', function() {
-      SC9L10101.raiten($(this).parent().parent().attr('id'));
+  // お客様名のフォント調整
+  $(".chip-meiginin-name-full").find(".chip-shimei-name").each(function () {
+    var params = {};
+    var maxlength = 24;
+    
+    params.minimum = 425;
+    params.maximum = 425;
+    params.minFont = 16;
+    params.maxFont = 34;
+
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    };
+
+    $(this).flowtype(params);
   });
+
+  $(".chip-meiginin-name").find(".chip-shimei-name").each(function () {
+    var params = {};
+    var maxlength = 10;
+
+    params.minimum = 165;
+    params.maximum = 165;
+    params.minFont = 16;
+    params.maxFont = 34;
+    
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    };
+
+    $(this).flowtype(params);
+  });
+
+  $(".chip-meiginin-name-full").find(".chip-kana").each(function () {
+    var params = {};
+    var maxlength = 48;
+
+    params.minimum = 425;
+    params.maximum = 425;
+    params.minFont = 16;
+    params.maxFont = 16;
+
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    };
+
+    $(this).flowtype(params);
+  });
+
+  $(".chip-meiginin-name").find(".chip-kana").each(function () {
+    var params = {};
+    var maxlength = 30;
+
+    params.minimum = 165;
+    params.maximum = 165;
+    params.minFont = 16;
+    params.maxFont = 16;
+
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length;
+      $(this).css('line-height', '45px');
+    }
+    else {
+      params.fontRatio = maxlength;
+      $(this).css('line-height', '22px');
+    };
+
+    $(this).flowtype(params);
+  });
+
+
+
+
+  // 来店
+  //visitChips.on('RightSwipeComp', function() {
+  //    SC9L10101.raiten($(this).parent().parent().attr('id'));
+  //});
 
   //
   $('.tying-button').click(function () {
@@ -485,6 +611,12 @@ SC9L10101.setReservationList = function(data) {
       $('#del-pop').hide();
     }
   });
+
+  // 復元ボタンボタンを押した時の処理
+  $('.deleteCancel').on('click', function () {
+    SC9L10101.deleteCancelReservation($(this).parent().parent().parent().data('cdyoyakus'));
+    return false;
+  });
 }
 
 /**
@@ -493,27 +625,82 @@ SC9L10101.setReservationList = function(data) {
  * @param {string} kanaSei - カナ姓
  * @param {string} kanaMei - カナ名
  * @param {string} kanjiName - 漢字氏名
+ * @param {bool} isMeiginin - 名義人名か否か
  * @return {string} 名前のチップ要素
  */
-SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName) {
+SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName, isMeiginin) {
   var nameElement = '<div class="' + className + '">';
   
-  // カナ
-  var kana = (kanaSei || '');
-  if (kanaMei) {
-    if (kana) {
-      kana = kana + ' ' + kanaMei;
-    } else {
-      kana = kanaMei;
-    }
+  var titleText = "";
+
+  if (isMeiginin) {
+    titleText = "(名)";
   }
-  nameElement += '<div class="chip-kana">' + kana + '</div>';
+  else {
+    titleText = "(使)";
+  }
 
   // 漢字
   if (kanjiName) {
-    nameElement += '<div class="chip-shimei"><div class="chip-shimei-name">' + kanjiName + '</div><span class="chip-shimei-sama">様</span></div>'
+    nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">' + titleText + '</span><div class="chip-shimei-name">' + kanjiName + '</div><span class="chip-shimei-sama">様</span></div>'
   } else {
     nameElement += '<div class="chip-shimei"></div>'
+  }
+
+  nameElement += '</div>'
+  return nameElement;
+};
+
+/**
+ * お客様名カナのチップ要素を取得します。
+ * @param {string} className - 名義人・利用者を区別するクラス名
+ * @param {string} maigiName - 名義人名
+ * @param {string} shiyoName - 使用者名
+ * @return {string} 名前のチップ要素
+ */
+SC9L10101.getCstNameElement = function (className, maigiName, shiyoName, kanaSei, kanaMei, kbOnaji) {
+  var nameElement = '<div class="' + className + '">';
+
+  var titleText = "";
+
+  if (kbOnaji) {
+    // 名義人名と使用者名が同じ場合は、名義人のｶﾅと漢字をだす
+    var kana = (kanaSei || '');
+    if (kanaMei) {
+      if (kana) {
+        kana = kana + ' ' + kanaMei;
+      } else {
+        kana = kanaMei;
+      }
+    }
+
+    if (kana) {
+      nameElement += '<div class="chip-shimei"><div class="chip-kana">' + kana + '</div></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
+
+    if (maigiName) {
+      nameElement += '<div class="chip-shimei"><div class="chip-shimei-name">' + maigiName + '</div><span class="chip-shimei-sama">様</span></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
+  }
+  else {
+    // 名義人名と使用者名が違う場合は両方出す
+    // 名義人名
+    if (maigiName) {
+      nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(名)</span><div class="chip-shimei-name">' + maigiName + '</div><span class="chip-shimei-sama">様</span></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
+
+    // 使用者名
+    if (shiyoName) {
+      nameElement += '<div class="chip-shimei"><span class="chip-shimei-title">(使)</span><div class="chip-shimei-name">' + shiyoName + '</div><span class="chip-shimei-sama">様</span></div>'
+    } else {
+      nameElement += '<div class="chip-shimei"></div>'
+    }
   }
 
   nameElement += '</div>'
@@ -843,7 +1030,19 @@ $(function() {
     SC9L10101.openGraphDialog();
   });
   // 画面読み込み時に実行
-  $(document).ready(function() {
+  $(document).ready(function () {
+    // セッションストレージより値を取得
+    // 検索種別の取得
+    var type = SessionStorage.getSearchType();
+    if (type == 0) {
+      SC9L10101.searchFlag = 1;
+    } else {
+      SC9L10101.searchFlag = 2;
+    }
+
+    // 入力値の取得
+    var value = SessionStorage.getSearchValue();
+    SC9L10101.setSearch(value);
     SC9L10101.load($('#SC9L10101-datepicker').val());
     setInterval(SC9L10101.checkLatestUpdateDate, 1000);
   });
@@ -897,7 +1096,7 @@ $(function() {
       $(target).removeClass("active");
     }
     else {
-      target.animate({ right: '-790px' }, { queue: false, duration: 500 });
+      target.animate({ right: '0px' }, { queue: false, duration: 500 });
       $(target).addClass("active");
     }
   });
@@ -924,21 +1123,89 @@ $(function() {
    * 名前
    */
   $('#resultSearchName').on('click', function () {
+      if ($('#resultSearchClear').is(':visible')) {
+        return;
+      }
       SC9L10101.searchFlag = 1;
-      SC9L10101.setSearch();
+      SC9L10101.setSearch(null);
+
+      $("#resultSearchText").focus();
   });
     /**
      * 車番
      */
   $('#resultSearchNumber').on('click', function () {
+      if ($('#resultSearchClear').is(':visible')) {
+        return;
+      }
       SC9L10101.searchFlag = 2;
-      SC9L10101.setSearch();
+      SC9L10101.setSearch(null);
+
+      $("#resultSearchText").focus();
   });
     /**
      * 検索
      */
   $('#resultSearchEnter').on('click', function () {
+      if (jQuery.trim($("#resultSearchText").val()) == '') {
+          SC9L10101.setSearch(null);
+          return;
+      }
+
+      if ($('#divLoadingIcon').is(':visible')) {
+          return;
+      }
+
+      // 検索条件を固定化する
+      $('#resultSearchEnter').css("display", "none");
+      $('#resultSearchClear').css("display", "inline-block");
+      $("#resultSearchText").prop('disabled', true);
+
       SC9L10101.search();
+  });
+
+  /* 検索条件テキストボックスでエンター押下 */
+  $("#resultSearchText").on("keydown", function (e) {
+    if (e.which == 13 || e.which == 123) {
+      // SessionStorageへテキスト入力値を保存
+      SessionStorage.setSearchValue($('#resultSearchText').val());
+
+      $("#resultSearchEnter").click();
+    }
+  });
+
+  /* 検索条件テキストボックスのフォーカス外れた処理 */
+  $("#resultSearchText").on("focusout", function (e) {
+
+    // SessionStorageへテキスト入力値を保存
+    SessionStorage.setSearchValue($('#resultSearchText').val());
+  });
+
+  /**
+   * 検索クリア
+   */
+  $('#resultSearchClear').on('click', function () {
+    if ($('#divLoadingIcon').is(':visible')) {
+      return;
+    }
+    // 検索条件を初期化する
+    $('#resultSearchEnter').css("display", "inline-block");
+    $('#resultSearchClear').css("display", "none");
+    $("#resultSearchText").prop('disabled', false);
+    $('#resultSearchText').val('');
+
+    // SessionStorageの情報をクリアする。
+    // 検索種別の削除 
+    SessionStorage.removeSearchType();
+    // 入力値の削除
+    SessionStorage.removeSearchValue();
+
+    $("#resultSearchText").focus();
+
+    SC9L10101.setSearch(null);
+
+    SC9L10101.search();
+
   });
 });
 // ひらがなをカタカナに変換
@@ -1179,14 +1446,50 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
       'yoyakuCd': yoyakuCd,
     },
     success: function (data) {
-      if (data) {
+      if (data.ResultCode == "9999") {
         console.error(data);
         alert('予約の削除に失敗しました');
+      } else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
       } else if (close) {
         // 詳細画面のキャンセル処理を行う
         document.getElementById(SC9L10101.detailsDialogId).contentWindow.SC9L10103.cancel();
         // 詳細画面を閉じる
         SC9L10101.registDetailsDialog();
+      }
+      else {
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      }
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      alert('来店予定リストの削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+}
+
+/**
+ * 来店予定リストを復元します
+ * @param {string} yoyakuCd - 予約ID
+ */
+SC9L10101.deleteCancelReservation = function (yoyakuCd) {
+  $.ajax({
+    type: 'POST',
+    url: SC9L10101.controllerPath + '/DeleteCancelReservation',
+    data: {
+      'yoyakuCd': yoyakuCd,
+    },
+    success: function (data) {
+      if (data.ResultCode == "9999") {
+        console.error(data);
+        alert('予約の復元に失敗しました');
+      } else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
       } else {
         // 画面の再読み込みを行う
         SC9L10101.load($('#SC9L10101-datepicker').val());
@@ -1477,19 +1780,30 @@ SC9L10101.AddShownReservationIdByChip = function (chip) {
 /***
  * 検索表示
  */
-SC9L10101.setSearch = function () {
+SC9L10101.setSearch = function (val) {
+    if (val == null) {
+        val = '';
+    }
     if (SC9L10101.searchFlag == 1) {
         // 名前
-        SC9L10101.noSeiriNo = '';
-        $('#resultSearchText').val('');
+        SC9L10101.noSeiriNo = val;
+        $('#resultSearchText').val(val);
         $('#resultSearchName').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
         $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable");
+
+        SessionStorage.setSearchType(0);
     } else if (SC9L10101.searchFlag == 2) {
         // 車番
-        SC9L10101.knOkyakuseum = '';
-        $('#resultSearchText').val('');
+        SC9L10101.knOkyakuseum = val;
+        $('#resultSearchText').val(val);
         $('#resultSearchName').removeClass("resultSearch-target-btn-enable");
         $('#resultSearchNumber').removeClass("resultSearch-target-btn-enable").addClass("resultSearch-target-btn-enable");
+
+        SessionStorage.setSearchType(1);
+    }
+    if (val == '') {
+      // 入力値の削除
+      SessionStorage.removeSearchValue();
     }
 };
 
@@ -1504,4 +1818,10 @@ SC9L10101.search = function () {
     }
     SC9L10101.searchText = $('#resultSearchText').val();
     SC9L10101.load($('#SC9L10101-datepicker').val());
+};
+
+
+// htmlエスケープ
+function escapeHTML(val) {
+  return $('<div>').text(val).html();
 };

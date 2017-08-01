@@ -1,0 +1,348 @@
+﻿@*来店詳細(SC9L00243)*@
+@using System.Web.Script.Serialization;
+@using System.Web.Mvc;
+@using Lexus.Omotenashi.L0Biz.Models;
+@using Lexus.Omotenashi.L0Biz.Models.VehicleWashMaster;
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00252Model
+@{
+    ViewBag.Title = "Vehicle Wash Master";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>洗車マスタメンテ</title>
+
+    <!-- CSS -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00401.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/OC9L00406.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00252.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00253.css")
+
+    <!-- script -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/Common.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00252.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00253.js")
+    <script>
+
+        /* データの初期データ */
+        L00252Model.IdxWorkTime = @Model.lWashWorkerNum.Count
+        L00252Model.IdxVisitorTime = @Model.rWorkTime.Count 
+
+        /* アクションビュー */
+        L00252Model.Action.GetMasterData = '@Url.Action("GetMasterData")'
+        L00252Model.Action.GetTimeView = '@Url.Action("GetTimeView")'
+        L00252Model.Action.Commit = '@Url.Action("Commit")'
+
+    </script>
+
+    <style>
+    </style>
+</head>
+<body>
+
+    @functions{
+    
+        public string cnvTime(string strTime)
+        {
+            if (strTime.Length != 4)
+                return "";
+            return strTime.Substring(0, 2) + ":" + strTime.Substring(2, 2);
+        }
+    }
+
+    @Html.Partial("SC9L00401")
+
+    @* マスタエリア *@
+    <div class="topArea">
+        <table style="height:100%;width:99.2%;padding-top:10px;">
+            <tr style="height:100%;width:100%;">
+
+                @************************************@
+                @*          作業時間設定            *@
+                @************************************@
+                <td class="partialArea1">
+                    <div class="wwn-Area">
+                        @* タイトル *@
+                        <div class="topArea-title">作業時間設定</div>
+                        @* ヘッダー *@
+                        <div class="wwn-header">
+                            <div id="btnWwnAdd" class="L00252btn">
+                                <p style="position:relative;padding-top:4%;">追加</p>
+                            </div>
+                            <div class="wwn-header1">
+                                <div style="display:inline-block;width:49%;text-align:center;">人数</div>
+                                <div style="display:inline-block;width:49%;text-align:center;">洗車台数/ｈ</div>
+                            </div>
+                        </div>
+                        @* リスト *@
+                        <div class="wwn-body">
+                            @{
+                                List<WashWorkerNumInfo> lbData = Model.lWashWorkerNum.Where(o => o.flWDefault == "1").ToList();
+                                decimal lbVisitor = 0;
+                                decimal lbVehicle = 0;
+                                if (lbData.Count > 0)
+                                {
+                                    lbVisitor = lbData[0].noWPeople;
+                                    lbVehicle = lbData[0].noHourSpec;
+                                }
+                            }
+                                
+                            @*　基本設定　*@
+                            <div id="wwn_row0" style="height:90px;width:100%; padding-bottom:10px;">
+                                <div style="padding-top:10px;" ></div>
+                                <div class="wwn-list-Area1" style="padding-top:23px;">
+                                    <div class="wwn-list-Area1-basic" style="">
+                                       <div style="text-align:center;">基本設定</div>
+                                    </div>
+                                </div>
+                                <div class="leftArea-list-Area2" style="height:80%;">
+                                    <div class="leftArea-list-Area-data">
+                                        @*  人数  *@
+                                        <div id="wwn_vtr_minus0" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>
+                                        <div class ="wwn-vtr">
+                                            <input type="text" id="wwn_vtr0" class="wwn-data" value="@lbVisitor" maxlength="2" /><p class="wwn-lbldata">人</p>
+                                        </div>
+                                        <div id="wwn_vtr_plus0" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>
+
+                                        @*  台数  *@
+                                        <div id="wwn_ve_minus0" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>
+                                        <div class ="wwn-ve">
+                                            <input type="text" id="wwn_ve0" class="wwn-data" value="@lbVehicle" maxlength="2" /><p class="wwn-lbldata">台</p>
+                                        </div>
+                                        <div id="wwn_ve_plus0" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*　追加設定　*@
+                            <div id="wwnList" class="wwn-scroll">
+                                @{
+                                    
+                                    // 追加設定
+                                    List<WashWorkerNumInfo> lData = Model.lWashWorkerNum.Where(o => o.flWDefault == "0").ToList();
+                                    for (int i = 0; i < lData.Count; i++)
+                                    {
+                                        var vcnt = i + 1;
+                                        
+                                <div id="wwn_row@(vcnt)" class="leftArea-list">
+                                    <div class="wwn-list-Area1">
+                                        <img id="wwn_del@(vcnt)" class="wwn-list-Area1-del" draggable="false" src="~/Image/SC9L00252/close_button2.png"/>
+                                    </div>
+                                    <div class="leftArea-list-Area2">
+                                        <div class="leftArea-list-Area-data">
+                                            @*  人数  *@
+                                            <div id="wwn_vtr_minus@(vcnt)" class ="wwn-arrow wwn-vtr-left"><p class="arrow">＜</p></div>
+                                            <div class ="wwn-vtr">
+                                                <input type="text" id="wwn_vtr@(vcnt)" class="wwn-data" value="@lData[i].noWPeople" maxlength="2" /><p class="wwn-lbldata">人</p>
+                                            </div>
+                                            <div id="wwn_vtr_plus@(vcnt)" class ="wwn-arrow wwn-vtr-right"><p class="arrow">＞</p></div>
+
+                                            @*  台数  *@
+                                            <div id="wwn_ve_minus@(vcnt)" class ="wwn-arrow wwn-ve-left"><p class="arrow">＜</p></div>
+                                            <div class ="wwn-ve">
+                                                <input type="text" id="wwn_ve@(vcnt)" class="wwn-data" value="@lData[i].noHourSpec" maxlength="2" /><p class="wwn-lbldata">台</p>
+                                            </div>
+                                            <div id="wwn_ve_plus@(vcnt)" class ="wwn-arrow wwn-ve-right"><p class="arrow">＞</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </td>
+
+                @************************************@
+                @*          作業人数設定            *@
+                @************************************@
+                <td class="partialArea2">
+                    <div class="wt-Area">
+                        @* タイトル *@
+                        <div class="topArea-title">作業人数設定</div>
+                        @* ヘッダー *@
+                        <div class="wt-header">
+                            <div id="btnWtAdd" class="L00252btn">
+                                <p style="position: relative; padding-top: 3%;">追加</p>
+                            </div>
+                            <div class="wt-header1">
+                                <div style="display: inline-block; width: 57%; text-align: center;">時間</div>
+                                <div style="display: inline-block; width: 41%; text-align: center;">人数</div>
+                            </div>
+                        </div>
+                        <div class="wt-list-body">
+                            
+                            @{
+                                List<WashTimeMasterInfo> rbData = Model.rWorkTime.Where(o => o.flWDefault == "1").ToList();
+                                decimal rbVisitor = 0;
+                                string rbSt = ""; string rbStData = "";
+                                string rbEd = ""; string rbEdData = "";
+                                if (rbData.Count > 0)
+                                {
+                                    // 開始時間
+                                    rbSt = rbData[0].tmWSpecSt;
+                                    rbStData = cnvTime(rbData[0].tmWSpecSt);
+                                    // 終了時間
+                                    rbEd = rbData[0].tmWSpecEd;
+                                    rbEdData = cnvTime(rbData[0].tmWSpecEd);
+                                    rbVisitor = rbData[0].noWPeople;
+                                }
+                            }
+                                
+                            @* 基本設定 *@
+                            <div id="wt_row0" class="wt-list-top" style="height: 90px; width: 100%; padding-bottom: 10px;">
+                                <div style="padding-top: 10px;"></div>
+                                <div class="wt-list-Area1">
+                                    <div class="wt-list-Area1-basic">
+                                        <div style="text-align: center;">基本設定</div>
+                                    </div>
+                                </div>
+                                <div class="wt-list-Area2" style="height:81%;">
+                                    <div class="wt-Input-Area-data">
+                                        @*  時間  *@
+                                        <div class="wt-time-btn wt-time-left" >
+                                            <p id="wt_start_data0" class="wt-time-left-data" data-vcnt="0">@rbStData</p>
+                                        </div>
+                                        <div class="wt-time-scope">
+                                            <p>～</p>
+                                        </div>
+                                        <div class="wt-time-btn wt-time-right">
+                                            <p id="wt_end_data0" class="wt-time-right-data" data-vcnt="0">@rbEdData</p>
+                                        </div>
+
+                                        @*  人数  *@
+                                        <div id="wt_vtr_minus0" class="wt-arrow wt-vtime-left">
+                                            <p class="arrow">＜</p>
+                                        </div>
+                                        <div class="wt-vtime">
+                                            <input type="text" id="wt_vtr0" class="wt-vtime-data" value="@rbVisitor" maxlength="2" /><p class="wt-vtime-lbldata">人</p>
+                                        </div>
+                                        <div id="wt_vtr_plus0" class="wt-arrow wt-vtime-right">
+                                            <p class="arrow">＞</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* 追加 *@
+                            <div id="wtList"  class="wt-list-scroll">
+
+                                @{
+                                    List<WashTimeMasterInfo> rData = Model.rWorkTime.Where(o => o.flWDefault == "0").ToList();
+                                    for (int i = 0; i < rData.Count; i++)
+                                    {
+                                        var vcnt = i + 1;
+                                        // 開始時間
+                                        var stTime = cnvTime(rData[i].tmWSpecSt);
+                                        // 終了時間
+                                        var edTime = cnvTime(rData[i].tmWSpecEd);
+                                        
+                                <div id="wt_row@(vcnt)" class="wt-list">
+                                    <div class="wt-list-Area1">
+                                        @*  削除ボタン  *@
+                                        <div class="wt-list-Area1-del">
+                                            <img id="wt-row-del@(vcnt)" class="wt-list-Area1-del-btn" draggable="false" src="~/Image/SC9L00252/close_button2.png"/>
+                                        </div>
+                                    </div>
+                                    <div class="wt-list-Area2">
+                                        <div class="wt-Input-Area-data">
+                                            @*  時間  *@
+                                            <div class="wt-time-btn wt-time-left">
+                                                <p id="wt_start_data@(vcnt)" class="wt-time-left-data" data-vcnt="@(vcnt)">@stTime</p>
+                                            </div>
+                                            <div class="wt-time-scope">
+                                                <p>～</p>
+                                            </div>
+                                            <div class="wt-time-btn wt-time-right">
+                                                <p id="wt_end_data@(vcnt)" class="wt-time-right-data" data-vcnt="@(vcnt)">@edTime</p>
+                                            </div>
+
+                                            @*  人数  *@
+                                            <div id="wt_vtr_minus@(vcnt)" class="wt-arrow wt-vtime-left">
+                                                <p class="arrow">＜</p>
+                                            </div>
+                                            <div class="wt-vtime">
+                                                <input type="text" id="wt_vtr@(vcnt)" class="wt-vtime-data" value="@rData[i].noWPeople" maxlength="2" /><p class="wt-vtime-lbldata">人</p>
+                                            </div>
+                                            <div id="wt_vtr_plus@(vcnt)" class="wt-arrow wt-vtime-right">
+                                                <p class="arrow">＞</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    }
+                                    }
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                @* 洗車完了時間設定 *@
+                <td class="partialArea3">
+                    <div style="height:100%;width:100%;">
+                        @* タイトル *@
+                        <div class="topArea-title">洗車完了時間設定</div>
+                        <div class="veout-header">
+                            <p class="ve-header-text">洗車外出</p>
+                        </div>
+                        <div class="veout-body">
+                            <p class="ve-const-word1">戻り時間の</p>
+                            <div class="ve-intput-out">
+                                <div id="veout-time-minus" class="ve-intput-out-l">
+                                    <p class="ve-arrow arrow">＜</p>
+                                </div>
+                                <div class="ve-time-input-area">
+                                    <input type="text" id="veout-time" class="ve-data" value="@Model.TenpoRetBefTime" maxlength="2" /><p class="ve-lbldata">分前</p>
+                                </div>
+                                <div id="veout-time-plus" class="ve-intput-out-r">
+                                    <p class="ve-arrow arrow">＞</p>
+                                </div>
+                            </div>
+                            <p class="ve-const-word2">に完了</p>
+                        </div>
+                        <div class="vekeep-header">
+                            <p class="ve-header-text">整備預り</p>
+                        </div>
+                        <div class="vekeep-body">
+                            <p class="ve-const-word1">引渡し時間の</p>
+                            <div class="ve-intput-out">
+                                <div id="vekeep-time-minus" class="ve-intput-out-l">
+                                    <p class="ve-arrow arrow">＜</p>
+                                </div>
+                                <div class="ve-time-input-area">
+                                    <input type="text" id="vekeep-time" class="ve-data" value="@Model.SMBHikiBefTime" maxlength="2" /><p class="ve-lbldata">分前</p>
+                                </div>
+                                <div id="vekeep-time-plus" class="ve-intput-out-r">
+                                    <p class="ve-arrow arrow">＞</p>
+                                </div>
+                            </div>
+                            <p class="ve-const-word2">に完了</p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    @* ボタンエリア *@
+    <div class="bottomArea">
+        <div id="detailsbox-btn">
+            <div id="btnCancel" class="L00252btn btn-box-left">キャンセル</div>
+            <div id="btnRegist" class="L00252btn btn-box-right">登　録</div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon" style="display:none">
+        <img id="imgLoadingIcon" src="~/Image/LoadingIcon.png">
+    </div>
+</body>
+</html>

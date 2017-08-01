@@ -38,6 +38,7 @@
     <Reference Include="System" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.XML" />
+    <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <Choose>
     <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
@@ -60,6 +61,7 @@
     <Compile Include="Service\CreateReservationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitInfomationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\OmotenashiKokyakuServiceUnitTest.cs" />
     <Compile Include="Service\TeicyaServiceUnitTest.cs" />
     <Compile Include="Service\TenpoFloorServiceUnitTest.cs" />
     <Compile Include="Service\GeneralNotificationServiceUnitTest.cs" />

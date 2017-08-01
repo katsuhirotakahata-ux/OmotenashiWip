@@ -8,27 +8,11 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30303;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30303;
 
-
 namespace Lexus.Omotenashi.L3Biz.Service
-{
-    public partial class L3ServiceContext
-    {
-        private ISC9L30303Service _SC9L30303 = null;
-
-        public ISC9L30303Service SC9L30303
-        {
-            get { return _SC9L30303 ?? (_SC9L30303 = new SC9L30303Service((L3ServiceContext)this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3Biz.Service.Views
 {
     /// <summary>
     /// お客様詳細画面のサービス

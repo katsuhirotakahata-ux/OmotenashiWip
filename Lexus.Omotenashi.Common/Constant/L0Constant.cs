@@ -448,6 +448,39 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0005";
                 }
+
+                /// <summary>
+                /// ラウンジ残席管理実施有無区分
+                /// </summary>
+                public static class EnableLoungeResidualManagement
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0013";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
             }
         }
 
@@ -530,5 +563,32 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region SMB実績ステータスマスタ(TVWL026M) 定数値
+
+        /// <summary>
+        /// 申し送り入力マスタクラス
+        /// </summary>
+        public static class TVWL026MConst
+        {
+            /// <summary>
+            /// 洗車フラグ
+            /// </summary>
+            public static class FL_VEWASH
+            {
+                /// <summary>
+                /// 洗車有り
+                /// </summary>
+                public static readonly string ON = "0";
+
+                /// <summary>
+                /// 洗車無し
+                /// </summary>
+                public static readonly string OFF = "1";
+            }
+        }
+
+        #endregion
+
     }
 }

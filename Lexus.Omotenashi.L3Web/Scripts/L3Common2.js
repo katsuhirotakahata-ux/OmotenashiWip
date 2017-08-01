@@ -468,6 +468,136 @@ L3Common = {
             }
         }
         console.debug('clampString() end')
+    },
+
+    /**
+     * SessionStorageの指定キー名に値が格納されているか確認
+     * @param {string} key - 指定するキー名
+     */
+    existsSessionStorage: function (key) {
+        //確認対象値
+        var target;
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                target = SessionStorage.getSearchType();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                target = SessionStorage.getSearchValue();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                target = SessionStorage.getSearchRtt();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                target = SessionStorage.getSearchChipNo();
+                break;
+            default:
+                target = null;
+                break;
+        }
+
+        //共通部品呼び出し
+        return (target != null || target != undefined) ? true : false;
+    },
+
+    /**
+     * SessionStorageの指定キーから値を取得
+     * @param {string} key - 指定するキー名
+     */
+    getSessionStorage: function (key) {
+        //戻り値
+        var ret;
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                ret = SessionStorage.getSearchType();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                ret = SessionStorage.getSearchValue();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                ret = SessionStorage.getSearchRtt();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                ret = SessionStorage.getSearchChipNo();
+                break;
+            default:
+                ret = null;
+                break;
+        }
+
+        return (ret) ? ret : undefined;
+    },
+
+    /**
+     * SessionStorageの指定キーに値を格納する
+     * @param {string} key   - 指定するキー名
+     * @param {string} value - 格納する値
+     */
+    setSessionStorage: function (key, value) {
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                SessionStorage.setSearchType(value);
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                SessionStorage.setSearchValue(value);
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                SessionStorage.setSearchRtt(value);
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                SessionStorage.setSearchChipNo(value);
+                break;
+            default:
+                break;
+        }
+    },
+
+    /**
+     * SessionStorageの指定キーから値を削除する
+     * @param {string} key - 指定するキー名
+     */
+    delSessionStorage: function (key) {
+        switch (key) {
+            case L3Const2.SESSION_STRAGE.SEARCH_TYPE:
+                SessionStorage.removeSearchType();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_VALUE:
+                SessionStorage.removeSearchValue();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_RTT:
+                SessionStorage.removeSearchRtt();
+                break;
+            case L3Const2.SESSION_STRAGE.SEARCH_CHIPNO:
+                SessionStorage.removeSearchChipNo();
+                break;
+            default:
+                break;
+        }
+    },
+
+    /**
+     * SessionStorageを初期化する
+     */
+    clearSessionStorage: function () {
+        SessionStorage.clearSession();
+    },
+
+    /**
+     * SessionStorage用定数オブジェクト取得処理
+     */
+    getSessionConst: function () {
+        L3Const2.SESSION_STRAGE = {
+            SEARCH_TYPE: SessionStorage.CONST.SEARCH_TYPE,
+            SEARCH_VALUE: SessionStorage.CONST.SEARCH_VALUE,
+            SEARCH_RTT: SessionStorage.CONST.SEARCH_RTT,
+            SEARCH_CHIPNO: SessionStorage.CONST.SEARCH_CHIPNO
+        };
+    },
+
+    /**
+     * htmlエスケープ
+     */
+    escapeHTML: function (val) {
+        return $('<div>').text(val).html();
     }
 };
 
@@ -547,6 +677,17 @@ L3Const2 = {
 
         SEQUENCE: 9300,             // シーケンスエラー
     },
+
+    /**
+     * SessionStorage用共通定数
+     */
+    SESSION_STRAGE: {
+        SEARCH_TYPE: "",
+        SEARCH_VALUE: "",
+        SEARCH_RTT: "",
+        SEARCH_CHIPNO: ""
+    }
+
 };
 
 /**
