@@ -59,6 +59,7 @@ SC9L10108POPUP.Show = function (displayDate, callBackLoadComplete, callBackCance
  */
 SC9L10108POPUP.Hide = function () {
   SC9L10108POPUP.Frame.hide();
+  $(SC9L10108POPUP.Frame).addClass("remove");
 
   // 削除する前にフォーカスをセットする
   var dummyText = $('<input type="text" style="position:absolute; left:0px; top:0px;"/>');
@@ -69,8 +70,9 @@ SC9L10108POPUP.Hide = function () {
   setTimeout(function () {
     // 非表示になっている場合のみ削除する
     if ($('#POPUP_SC9L10108').is(':hidden')) {
-      SC9L10108POPUP.Frame.remove();
-    }
+      //SC9L10108POPUP.Frame.remove();
+        $("#POPUP_SC9L10108.remove").remove();
+  }
   }, 200);
 }
 
