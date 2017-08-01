@@ -64,14 +64,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable);
 
         /// <summary>
-        /// 退店登録
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="ro"></param>
-        /// <returns></returns>
-        int RegistOutside(CommonParameter cp, RegistOutside ro, string chipType);
-
-        /// <summary>
         /// チップコピー
         /// </summary>
         /// <param name="cp"></param>

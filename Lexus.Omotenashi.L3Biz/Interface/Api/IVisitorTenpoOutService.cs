@@ -21,11 +21,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         int Set(CommonParameter commonParam, RegistOutside registOutside);
 
         /// <summary>
-        /// 退店登録
+        /// 退店登録API
         /// </summary>
         /// <param name="cp"></param>
-        /// <param name="registOutside"></param>
+        /// <param name="ro"></param>
         /// <returns></returns>
-        int SetTaiten(CommonParameter cp, RegistOutside registOutside);
+        string SetTaiten(CommonParameter cp, RegistOutside ro);
     }
 }

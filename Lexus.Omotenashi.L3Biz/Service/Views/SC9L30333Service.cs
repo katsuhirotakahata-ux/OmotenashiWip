@@ -304,23 +304,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="ro"></param>
-        /// <returns></returns>
-        public int RegistOutside(CommonParameter cp, RegistOutside ro, string chipType)
-        {
-            Log.Trace(cp.TraceProgress("RegistOutside"));
-
-            var ret = ServiceContext.visitorTenpoOut.Set(cp.ToCommonKey(), ro);
-            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            l0context.NotifyVisitInfomationService.Leave(ro.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
-
-            return ret;
-        }
-
-        /// <summary>
         /// チップコピー
         /// </summary>
         /// <param name="cp"></param>

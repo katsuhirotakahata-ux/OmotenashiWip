@@ -525,7 +525,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":CD_RTT", rttCd);
+                    cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":NO_RCHIP", chipNo);
 
                 Fill(dt, cmd);
@@ -1021,7 +1021,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 else
                 {
                     cmd.Add(param, DBNull.Value);
-                }
+        }
             });
         }
 

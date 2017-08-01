@@ -24,6 +24,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private const string FUNC_ID = "SC9L30333";
 
+        private CommonParameter _cp = null;
         /// <summary>
         /// 共通パラメータ
         /// </summary>
@@ -31,8 +32,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             get
             {
-                StackFrame stackFrame = new StackFrame(1);
-                return new CommonParameter(stackFrame.GetMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+                if (_cp == null)
+                {
+                    StackFrame stackFrame = new StackFrame(1);
+                    _cp = new CommonParameter(stackFrame.GetMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+                }
+                return _cp;
             }
         }
 
@@ -661,10 +666,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-
-                // SC紐づけフラグ
-                bool ScClear = (chipType == L3Constant.DB.KB_RCHIP.PARENT);
-
                 Context.Start();
                 var ro = new RegistOutside();
                 ro.RttCd = rttId;
@@ -673,29 +674,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.ExistKbn = "1";
 
                 // 退店処理
-                var ret = Context.SC9L30333.RegistOutside(cp, ro, chipType);
-
-                // SC紐づけ解除
-                if (ScClear)
-                {
-                    ret = this.Context.scStaff.SetScOutaiCancel(cp, rttId);
-                }
+                var ret = Context.L3Visitor.SetTaiten(cp, ro);
 
                 Context.Success();
 
-                if (ret == ReturnCode.SUCCESS)
+                if (ret == L3VisitorService.TAITEN_CODE.OK)
                 {
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-
-                    // SC在店設定変更通知
-                    if (ScClear)
-                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
                 }
-
 
                 return Json(ret);
             }
@@ -904,25 +892,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 洗車枠存在確認
+        /// </summary>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns>1以上:確保済みの洗車No,0:洗車枠無し,-1:エラー,-2:受付未完了</returns>
         [HttpPost]
         public ActionResult GetFreeWash(decimal rttId)
         {
-            var cp = CommonParam;
-            Log.Trace(cp.TraceStart());
+            Log.Trace(CommonParam.TraceStart());
 
             try
             {
-                var ret = Context.SC9L30333.GetFreeWash(cp, rttId);
+                decimal ret = 0;
+                var l0context = new L0ServiceContext(Context.DbContext.ProgramId, Context);
+                if (l0context.ReceptionService.IsReceptionAcceptComp(rttId) != ReceptionService.ResultCode.Success)
+                {
+                    ret = -2;
+                }
+                else
+                {
+                    ret = Context.SC9L30332.GetFreeWash(CommonParam, rttId);
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)
             {
-                Log.Error(cp.TraceProgress(ex.ToString()));
+                Log.Error(CommonParam.TraceProgress(ex.ToString()));
                 return Json(-1);
             }
             finally
             {
-                Log.Trace(cp.TraceEnd());
+                Log.Trace(CommonParam.TraceEnd());
             }
         }
 

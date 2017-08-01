@@ -1101,6 +1101,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
+        /// 退店登録時のプッシュ通知
+        /// </summary>
+        public void SendNotifyTaiten(string funcid, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten, string kbRChip)
+        {
+            // 退店通知
+            ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(funcid, cp, rtt, noChip, cstmrId, kbTaiten);
+
+            // SC在店設定変更通知
+            if (kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                ServiceContext.L3PushNotify.SendNotifyScScheduleSet(funcid, cp);
+            }
+
+            // 顧客情報更新通知
+            var l0context = new L0ServiceContext(funcid, ServiceContext);
+            l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rtt);
+
+        }
+
+        /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
         /// <param name="funcId"></param>

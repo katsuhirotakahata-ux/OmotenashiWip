@@ -36,14 +36,28 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public decimal ChipNo { get; set; }   
 
         /// <summary>
+        /// チップ区分
+        /// </summary>
+        public string kbRChip { get; set; }   
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         public decimal CstmrCd { get; set; }
 
         /// <summary>
-        /// チップ区分
+        /// エラー時のメッセージを取得する
         /// </summary>
-        public string kbRChip { get; set; }   
+        /// <returns></returns>
+        public string GetParameterString()
+        {
+            return string.Format("rttId:{0}, noChip:{1}, kbRChip:{2}, kbExist:{3}, cstmrId:{4}"
+                                 , this.RttCd
+                                 , this.ChipNo
+                                 , this.kbRChip
+                                 , this.ExistKbn
+                                 , this.CstmrCd);
+    }
 
     }
     #endregion
@@ -73,6 +87,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             /// 登録
             /// </summary>
             public const string REGISTER = "1";
+        }
+
+        /// <summary>
+        /// 退店区分
+        /// </summary>
+        public static class TAITEN_CODE_API
+        {
+            /// <summary>
+            /// 処理OK
+            /// </summary>
+            public const string OK = "0";
+
+            /// <summary>
+            /// 処理NG (例外等)
+            /// </summary>
+            public const string ERR = "-1";
+
+            /// <summary>
+            /// 受付未完了エラー
+            /// </summary>
+            public const string RECEP_COMP_ERR = "-2";
         }
 
         public enum LogDiv
@@ -238,16 +273,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             int count = 0;
 
             // 対象チップの区分取得
-            SqlTraceLog(LogDiv.SQL_START, "GetChipKbn");
             string strchipKbn = this.DbContext.visitorTenpoOut.GetChipKbn(visitor, registOutside.ChipNo);
-            SqlTraceLog(LogDiv.SQL_END, "GetChipKbn");
+
+            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+            if (strchipKbn == L3Constant.DB.KB_RCHIP.PARENT && 
+                registOutside.ExistKbn == KB_TAITEN.REGISTER &&
+                l0context.ReceptionService.IsReceptionAcceptComp(registOutside.RttCd) != ReceptionService.ResultCode.Success) 
+            {
+                return 1;
+            }
+
 
             // 退店区分が　0　の場合
             if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
             {
                 //===退店取消===
                 // 来店者/店内情報テーブルの更新
-                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0context);
                 var tAreaCd = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.LEAVE_CANCEL_AREA);
                 count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, registOutside.ChipNo, tAreaCd);
@@ -294,11 +335,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 予約ステータス変更API実行
             if (strchipKbn == L3Constant.DB.KB_RCHIP.PARENT)
             {
-                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
                 switch (registOutside.ExistKbn)
                 {
                     case KB_TAITEN.REGISTER:
-                        l0context.ReservationsCustomer.Leave(registOutside.RttCd);
+                        //l0context.ReservationsCustomer.Leave(registOutside.RttCd);
                         break;
                     case KB_TAITEN.CANCEL:
                         l0context.ReservationsCustomer.LeaveCancel(registOutside.RttCd);
@@ -309,111 +349,60 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ReturnCode.SUCCESS;
         }
+        #endregion
 
+        #region 退店登録API
         /// <summary>
-        /// 退店登録
+        ///　退店API
         /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="registOutside">退店登録クラス</param>
-        /// <returns>終了コード</returns>
-        public int SetTaiten(CommonParameter cp, RegistOutside ro)
+        /// <returns></returns>
+        public string SetTaiten(CommonParameter cp, RegistOutside ro)
         {
-
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Set Begin. kaisyaCd:{0}, tenpoCd:{1}, registOutside.ExistKbn:{2}", cp.cdKaisya, cp.cdTenpo, ro.ExistKbn));
+            string ret = TAITEN_CODE_API.OK;
 
             // 入力チェック
-            if (cp == null)
-                throw new ArgumentException("Argment Err (" + FUNC_ID + " CommonParameter)");
             if (Util.IsNullOrEmpty(cp.cdKaisya))
-                throw new ArgumentException("Argment Err (" + FUNC_ID + " KaisyaCd)");
+                throw new ArgumentException(string.Format("Argment Err ({0} cdKaisya)", FUNC_ID));
+
             if (Util.IsNullOrEmpty(cp.cdTenpo))
-                throw new ArgumentException("Argment Err (" + FUNC_ID + " TenpoCd)");
+                throw new ArgumentException(string.Format("Argment Err ({0} cdTenpo)", FUNC_ID));
+
             if (ro == null)
-                throw new ArgumentException("Argment Err (" + FUNC_ID + " registOutside)");
+                throw new ArgumentException(string.Format("Argment Err ({0} RegistOutside)", FUNC_ID));
 
-            if ((ro.kbRChip != L3Constant.DB.KB_RCHIP.PARENT) &&
-                (ro.kbRChip != L3Constant.DB.KB_RCHIP.CHILD))
-                throw new ArgumentException(string.Format("Argment Err (" + FUNC_ID + " kbRChip:{0})", ro.kbRChip));
+            if (Util.IsNullOrEmpty(ro.ExistKbn))
+                throw new ArgumentException(string.Format("Argment Err ({0} ExistKbn)", FUNC_ID));
 
-            int ret = ReturnCode.SUCCESS;
+            if (Util.IsNullOrEmpty(ro.kbRChip) || 
+                ((ro.kbRChip != L3Constant.DB.KB_RCHIP.PARENT) && (ro.kbRChip != L3Constant.DB.KB_RCHIP.CHILD)))
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " kbRChip)");
 
-            // 退店/退店キャンセル登録
-            switch (ro.ExistKbn)
+
+            // 受付完了チェック
+            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+            if (ro.kbRChip == L3Constant.DB.KB_RCHIP.PARENT &&
+                l0context.ReceptionService.IsReceptionAcceptComp(ro.RttCd) != ReceptionService.ResultCode.Success)
             {
-                case KB_TAITEN.REGISTER:
-                    // 退店登録
-                    ret = this.SetTaiten(cp, ro.RttCd, ro.ChipNo, ro.kbRChip);
-                    break;
-                case KB_TAITEN.CANCEL:
-                    // 退店登録
-                    ret = this.SetTaitenCancel(cp, ro.RttCd, ro.ChipNo, ro.kbRChip);
-                    break;
+                return TAITEN_CODE_API.RECEP_COMP_ERR;
             }
 
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="registOutside"></param>
-        /// <returns></returns>
-        private int SetTaiten(CommonParameter cp, decimal rttId, decimal chipNo, string kbRChip)
-        {
+            // 来店者/同伴者ステータスの生成、情報設定
+            var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId) { 
+                CdKaisya = cp.cdKaisya,
+                CdTenpo = cp.cdTenpo,
+                CdRtt = ro.RttCd
+            };
 
             // 退店登録
-            var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId);
-            visitor.CdKaisya = cp.cdKaisya;
-            visitor.CdTenpo = cp.cdTenpo;
-            visitor.CdRtt = rttId;
-            int count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, kbRChip, chipNo);
+            int count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, ro.kbRChip, ro.ChipNo);
             if (count == 0)
             {
                 //更新0件の場合はError
-                throw new ApplicationException("DB Update Err (SC9L30319 visitorTenpoOut.SetTaiten "
-                                                                     + " visitor.CdKaisya:" + visitor.CdKaisya
-                                                                     + " visitor.CdTenpo:" + visitor.CdTenpo
-                                                                     + " visitor.CdRtt:" + visitor.CdRtt.ToString());
+                throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetTaiten" + cp.GetParameterString() + " " + ro.GetParameterString());
             }
 
-            return ReturnCode.SUCCESS;
+            return ret;
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="registOutside"></param>
-        /// <returns></returns>
-        private int SetTaitenCancel(CommonParameter cp, decimal rttId, decimal chipNo, string kbRChip)
-        {
-
-            //===退店取消===
-            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
-            cp.GetSettingMaster(L3Constant.L03, l0context);
-            var tAreaCd = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.LEAVE_CANCEL_AREA);
-
-            // 退店キャンセル
-            var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId);
-            visitor.CdKaisya = cp.cdKaisya;
-            visitor.CdTenpo = cp.cdTenpo;
-            visitor.CdRtt = rttId;
-            int count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, chipNo, tAreaCd);
-            if (count == 0)
-            {
-                throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaitenToRC "
-                                                    + " visitor.CdKaisya:" + visitor.CdKaisya
-                                                    + " visitor.CdTenpo:" + visitor.CdTenpo
-                                                    + " visitor.CdRtt:" + visitor.CdRtt.ToString()
-                                                    + " registOutside.ChipNo:" + chipNo.ToString());
-            }
-
-            return ReturnCode.SUCCESS;
-        }
-
         #endregion
 
         #region "ログ出力"
