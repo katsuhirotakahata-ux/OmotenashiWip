@@ -56,7 +56,8 @@ var L30333Const
                 MOVE_TABLE: '',
                 REGIST_OUTSIDE: '',
                 COPY: '',
-                MERGE: ''
+                MERGE: '',
+                GET_ERROR_MESSAGE: ''
             }
         },
 
@@ -685,14 +686,33 @@ var L30333Const
                     msg = msg + ":";
                 }
                 Common.errorLog(msg + err); // サーバーにエラーlog送信
-                L3Common.ErrDailog(msg + err);
             }
+        },
+
+        /**
+         * エラーダイアログ表示
+         * @param {number} kb - メッセージ区分
+         * @param {string} funcName - 機能名
+         * @param {string} info - 補足情報
+         */
+        errorDialog: function (kb, funcName, info) {
+            L3Common.post(L30333Model.Setting.Action.GET_ERROR_MESSAGE,
+                {
+                    division: kb,
+                    param: funcName,
+                    info: info
+                },
+                function (msg) {
+                    L3Common.ErrDailog(msg);
+                    Common.errorLog(msg); // サーバーにエラーlog送信
+                },
+                L30333.aJaxErr('GetErrorMessage'));
         },
 
         /**
          * 設定した要素のスクロールボタン表示を確認
          */
-        checkAllScrollButton:function () {
+        checkAllScrollButton: function () {
             $.each($('.' + L30333Const.C_CLASS_SCROLLABLE), function (index, elm) {
                 L30333.dispScrollBtn(elm);
             });
@@ -1200,6 +1220,12 @@ var L30333Const
                     outDate: outDate,
                     outTime: outTime
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, '店内顧客位置',
+                        L3Common.formatString('来店通知ID:{0},チップNo:{1},移動元店内エリア:{2},移動先店内フロア:{3}', rttId, chipNo, fromArea, floorCd));
+                }
+            });
             p.fail(L30333.aJaxErr('moveFloor'))
         },
 
@@ -1220,6 +1246,12 @@ var L30333Const
                     fromArea: fromArea,
                     fromTable: fromTable
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, '店内顧客位置',
+                        L3Common.formatString('来店通知ID:{0},チップNo:{1},移動元店内エリア:{2},移動先店内エリア:{3}', rttId, chipNo, fromArea, areaCd));
+                }
+            });
             p.fail(L30333.aJaxErr('moveArea'))
         },
 
@@ -1242,6 +1274,11 @@ var L30333Const
                     fromArea: fromArea,
                     fromTable: fromTable,
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, '店内顧客位置', L3Common.formatString('来店通知ID:{0},チップNo:{1},移動先店内エリア:{2},移動先テーブル:{3}', rttId, chipNo, areaCd, tableNo));
+                }
+            });
             p.fail(L30333.aJaxErr('moveTable'))
         },
 
@@ -1261,6 +1298,11 @@ var L30333Const
                     areaCd: areaCd,
                     tableNo: tableNo
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, 'チップコピー', L3Common.formatString('来店通知ID:{0},チップNo:{1},移動先店内エリア:{2},移動先テーブル:{3}', rttId, chipNo, areaCd, tableNo));
+                }
+            });
             p.fail(L30333.aJaxErr('copyChip'))
             return p
         },
@@ -1280,6 +1322,11 @@ var L30333Const
                     cstmrId: cstmrId,
                     areaCd: areaCd
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, 'チップ統合', L3Common.formatString('来店通知ID:{0},チップNo:{1}', rttId, chipNo));
+                }
+            });
             p.fail(L30333.aJaxErr('mergeChip'))
             return p
         },
@@ -1299,6 +1346,11 @@ var L30333Const
                     delayCheck: delay,
                     compCheck: comp
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(2, '作業完了報告ステータス', L3Common.formatString('来店通知ID:{0},チップNo:{1},遅延報告完了フラグ:{2},完了報告フラグ:{3}', rttId, chipNo, delay, comp));
+                }
+            });
             p.fail(L30333.aJaxErr('setWorkStat'))
             return p
         },
@@ -1340,6 +1392,11 @@ var L30333Const
                 {
                     washNo: washNo
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, '洗車キャンセル', L3Common.formatString('洗車No:{0}', washNo));
+                }
+            });
             p.fail(L30333.aJaxErr('cancelWash'))
             return p
         },
@@ -1359,6 +1416,11 @@ var L30333Const
                     cstmrId: cstmr,
                     chipType: chipType
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(1, '退店', L3Common.formatString('来店通知ID:{0},チップNo:{1},顧客ID:{2}', id, no, cstmr));
+                }
+            });
             p.fail(L30333.aJaxErr('registOutside'))
             return p;
         },
