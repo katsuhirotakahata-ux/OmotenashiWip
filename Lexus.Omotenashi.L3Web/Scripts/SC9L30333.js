@@ -80,6 +80,9 @@ var L30333Const
     L30333 = {
         FUNC_ID: "SC9L30333",
 
+        //スクロール設定値
+        moveY: 120,
+
         /**
          * 自動更新切り替え
          */
@@ -450,7 +453,8 @@ var L30333Const
 
                     // 全チップを配置したら完了とする
                     p.resolve()
-                })
+                },
+                L30333.aJaxErr('loadAllVisitor'))
             return p
         },
 
@@ -506,7 +510,8 @@ var L30333Const
 
                     // 全チップを配置したら完了とする
                     p.resolve()
-                })
+                },
+                L30333.aJaxErr('loadVisitorGroup'))
             return p
         },
 
@@ -539,7 +544,8 @@ var L30333Const
                     })
                     L30333.sortLocalChip(areaCd, tableNo)
                     L30333.checkAllScrollButton()
-                })
+                },
+                L30333.aJaxErr('loadVisitorTable'))
             return p
         },
 
@@ -668,19 +674,20 @@ var L30333Const
 
         /**
          * aJaxエラー時の処理
-         * @param {string} msg
          */
-        aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
-            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-            if (msg != undefined && msg != "") {
-                msg = msg + ":";
-            }
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
-            L3Common.ErrDailog(msg + err);
-        },
+        aJaxErr: function (msg) {
+            return function (XMLHttpRequest, textStatus, errorThrown) {
+                if (XMLHttpRequest.readyState == 0 || XMLHttpRequest.status == 0)
+                    return;
 
-        //スクロール設定値
-        moveY : 120,
+                var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+                if (msg != undefined && msg != "") {
+                    msg = msg + ":";
+                }
+                Common.errorLog(msg + err); // サーバーにエラーlog送信
+                L3Common.ErrDailog(msg + err);
+            }
+        },
 
         /**
          * 設定した要素のスクロールボタン表示を確認
@@ -760,7 +767,8 @@ var L30333Const
                         L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
                     });
                     p.resolve();
-                });
+                },
+                L30333.aJaxErr('getPrivateRoomReserv'));
             return p;
         },
 
@@ -807,7 +815,8 @@ var L30333Const
                         L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
                     });
                     p.resolve();
-                });
+                },
+                L30333.aJaxErr('getChangedPrivateRoomReserv'));
 
             return p;
         },
@@ -1091,7 +1100,8 @@ var L30333Const
                     var chip = parentElm.append(ret).find('.L30337-chip-wrap')
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd, tableNo)
-                })
+                },
+                L30333.aJaxErr('createChip'))
             return p
         },
 
@@ -1119,6 +1129,7 @@ var L30333Const
                     L30333.sortLocalChip(chip.parents('.area').data('area-id'))
                 }
             })
+            p.fail(L30333.aJaxErr('updateChip'));
         },
 
         /**
@@ -1189,7 +1200,7 @@ var L30333Const
                     outDate: outDate,
                     outTime: outTime
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('moveFloor'))
         },
 
         /**
@@ -1209,7 +1220,7 @@ var L30333Const
                     fromArea: fromArea,
                     fromTable: fromTable
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('moveArea'))
         },
 
         /**
@@ -1231,7 +1242,7 @@ var L30333Const
                     fromArea: fromArea,
                     fromTable: fromTable,
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('moveTable'))
         },
 
         /**
@@ -1250,7 +1261,7 @@ var L30333Const
                     areaCd: areaCd,
                     tableNo: tableNo
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('copyChip'))
             return p
         },
 
@@ -1269,7 +1280,7 @@ var L30333Const
                     cstmrId: cstmrId,
                     areaCd: areaCd
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('mergeChip'))
             return p
         },
 
@@ -1288,7 +1299,7 @@ var L30333Const
                     delayCheck: delay,
                     compCheck: comp
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('setWorkStat'))
             return p
         },
 
@@ -1303,7 +1314,7 @@ var L30333Const
                     rttId: rttId,
                     chipNo: chipNo
                 })
-            p.fail(L30333.aJaxErr)
+            p.fail(L30333.aJaxErr('checkTsiji'))
             return p
         },
 
@@ -1316,6 +1327,7 @@ var L30333Const
                 {
                     rttId: id
                 })
+            p.fail(L30333.aJaxErr('getFreeWash'))
             return p
         },
 
@@ -1328,6 +1340,7 @@ var L30333Const
                 {
                     washNo: washNo
                 })
+            p.fail(L30333.aJaxErr('cancelWash'))
             return p
         },
 
@@ -1339,13 +1352,15 @@ var L30333Const
          * @param {string} chipType - チップ種別
          */
         registOutside: function (id, no, cstmr, chipType) {
-            return L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
+            var p = L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
                 {
                     rttId: id,
                     chipNo: no,
                     cstmrId: cstmr,
                     chipType: chipType
                 })
+            p.fail(L30333.aJaxErr('registOutside'))
+            return p;
         },
 
         /**
@@ -1451,7 +1466,7 @@ var L30333Const
                     target: L30333Model.SearchInfo.target,
                     word: L30333Model.SearchInfo.word
                 });
-            p.fail(L30333.aJaxErr);
+            p.fail(L30333.aJaxErr('GetSearchCustomerData'));
             return p;
         },
 
@@ -1607,7 +1622,8 @@ $(function () {
                                 L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
                             }
                             L30333.closePopup(model.AreaCode)
-                        });
+                        },
+                        L30333.aJaxErr('push 2030'));
 
                     L30336.load()
                     break
@@ -1625,7 +1641,8 @@ $(function () {
                             else {
                                 L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
                             }
-                        });
+                        },
+                        L30333.aJaxErr('push 2330'));
 
                     L30336.load()
                     break
@@ -1720,7 +1737,8 @@ $(function () {
                                 function (model) {
                                     L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
                                     L30333.closePopup(model.AreaCode)
-                                })
+                                },
+                                L30333.aJaxErr('push 4120'))
                         }
                     }
                     L30333.displayPrivateRoomReserv();
@@ -1965,9 +1983,6 @@ $(function () {
                             break;
                     }
                 });
-
-                p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
-                });
             };
             if (L30337Model.draggingData.chipType == '2') {
                 outProc();
@@ -1994,6 +2009,7 @@ $(function () {
                                 cancel.done(function () {
                                     outProc();
                                 })
+                                cancel.fail(L30333.aJaxErr('cancelWash'));
                             },
                             function (data) {
                             }
