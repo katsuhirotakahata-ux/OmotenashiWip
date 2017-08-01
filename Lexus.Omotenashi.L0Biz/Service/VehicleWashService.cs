@@ -1780,19 +1780,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var commonProc = new Action(() =>
             {
-                if (div == ReservDiv.RESERV_SMB && dto.CdYoyaku != null &&
-                    DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
-                {   // 整備の洗車予約
+                if (div == ReservDiv.RESERV_SMB)
+                {   
+                    if (dto.CdYoyaku.HasValue &&
+                        DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
+                    {   // 整備の洗車予約
+                        // 予約に紐づく洗車予約をキャンセルする
+                        SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
+                    }
 
-                    // 予約に紐づく洗車予約をキャンセルする
-                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
-                }
-                else if (div == ReservDiv.RESERV_SMB && dto.CdRtt != null &&
-                         DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
-                {   // サービス飛込受付後の整備の洗車予約
+                    if (dto.CdRtt.HasValue &&
+                        DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                    {   // サービス飛込受付後の整備の洗車予約
 
-                    // 来店に紐づく洗車予約をキャンセルする
-                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
+                        // 来店に紐づく洗車予約をキャンセルする
+                        SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
+                    }
                 }
                 else if ((div == ReservDiv.RESERV_RAITEN || div == ReservDiv.RESERV_RECEPT) &&
                          DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
@@ -1815,7 +1818,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 来店通知IDで洗車予約検索
                 chgDto = DbContext.VehicleWash.GetVehicleWashPlanRtt(setData.CdKaisya, setData.CdTenpo, setData.RttId.Value);
             }
-            else if (setData.YoyakuId.HasValue)
+
+            if (setData.YoyakuId.HasValue && chgDto == null)
             {   /* 未来店整備洗車 */
 
                 // 予約IDで洗車予約検索
