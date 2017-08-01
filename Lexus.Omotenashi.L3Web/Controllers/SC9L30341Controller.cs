@@ -461,6 +461,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         ChipNo = data.NoRchip,
                         CstmrCd = data.CdCstmr,
                         ExistKbn = "1",
+                        kbRChip = L3Constant.DB.KB_RCHIP.PARENT,
                     });
                 }
 
