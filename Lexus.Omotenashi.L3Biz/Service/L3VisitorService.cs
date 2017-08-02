@@ -268,7 +268,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // チップ情報を取得する
             TVWL310TModel L310TModel = l0context.TVWL310TService.GetTable(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd, taitenInfo.ChipNo);
-            taitenInfo.kbRChip = L310TModel.kbRChip;
 
             // 退店処理
             Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Add"));
