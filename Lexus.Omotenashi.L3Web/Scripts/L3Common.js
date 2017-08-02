@@ -419,7 +419,14 @@ L3Common = {
                 }
             }
         });
-    }
+    },
+    
+    /**
+     * htmlエスケープ
+     */
+    escapeHTML: function (val) {
+    return $('<div>').text(val).html();
+}
 };
 
 /**

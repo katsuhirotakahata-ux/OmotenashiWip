@@ -135,10 +135,10 @@ OC9L00216.Show = function (customerInfo) {
         for (var j = 0; j < OC9L00216.teityaInfo.length; j++) {
             if ((customerInfo.KyakuList[i].TFuyoFlag === OC9L00216.KB_THUYO_NONE && tFuyoFlag === true) ||
                 (customerInfo.KyakuList[i].DrinkCdList[0] === OC9L00216.teityaInfo[j].cdDrink)) {
-                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" selected="selected" data-retname="' + OC9L00216.teityaInfo[j].drinkNameA + '">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
+                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" selected="selected" data-retname="' + OC9L00216.teityaInfo[j].drinkNameA + '">' + OC9L00216.escapeHTML(OC9L00216.teityaInfo[j].drinkName) + '</option>');
                 tFuyoFlag = false;
             } else {
-                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" data-retname="' + OC9L00216.teityaInfo[j].drinkNameA + '">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
+                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" data-retname="' + OC9L00216.teityaInfo[j].drinkNameA + '">' + OC9L00216.escapeHTML(OC9L00216.teityaInfo[j].drinkName) + '</option>');
             }
         }
         tableList.push('        </select>');
@@ -154,9 +154,9 @@ OC9L00216.Show = function (customerInfo) {
             // 呈茶リスト2の生成（呈茶不要は表示しない）
             if (OC9L00216.teityaInfo[k].cdDrink !== OC9L00216.DRINK_NOT_NEED) {
                 if (customerInfo.KyakuList[i].DrinkCdList[1] === OC9L00216.teityaInfo[k].cdDrink) {
-                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" selected="selected" data-retname="' + OC9L00216.teityaInfo[k].drinkNameA + '">' + OC9L00216.teityaInfo[k].drinkName + '</option>');
+                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" selected="selected" data-retname="' + OC9L00216.teityaInfo[k].drinkNameA + '">' + OC9L00216.escapeHTML(OC9L00216.teityaInfo[k].drinkName) + '</option>');
                 } else {
-                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" data-retname="' + OC9L00216.teityaInfo[k].drinkNameA + '">' + OC9L00216.teityaInfo[k].drinkName + '</option>');
+                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" data-retname="' + OC9L00216.teityaInfo[k].drinkNameA + '">' + OC9L00216.escapeHTML(OC9L00216.teityaInfo[k].drinkName) + '</option>');
                 }
             }
         }
@@ -267,6 +267,14 @@ OC9L00216.CommitTeicyaActual = function () {
     parent.SetCustomerList(OC9L00216.customerInfo);
 
 };
+
+
+/**
+ * htmlエスケープ
+ */
+OC9L00216.escapeHTML = function (val) {
+    return $('<div>').text(val).html();
+}
 
 /**
  * 画面イベント処理.
