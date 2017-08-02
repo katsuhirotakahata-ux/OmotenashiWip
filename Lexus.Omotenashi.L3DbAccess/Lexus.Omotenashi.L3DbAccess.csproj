@@ -63,13 +63,7 @@
     <Compile Include="DTO\MC9L30340_DTO.cs" />
     <Compile Include="DTO\MC9L30501_DTO.cs" />
     <Compile Include="DTO\MC9L30901_DTO.cs" />
-    <Compile Include="DTO\SC9L30302_DTO.cs" />
-    <Compile Include="DTO\SC9L30303_DTO.cs" />
-    <Compile Include="DTO\SC9L30304_DTO.cs" />
-    <Compile Include="DTO\SC9L30305_DTO.cs" />
-    <Compile Include="DTO\SC9L30321_DTO.cs" />
     <Compile Include="DTO\SC9L30313_DTO.cs" />
-    <Compile Include="DTO\SC9L30328_DTO.cs" />
     <Compile Include="DTO\SC9L30332_DTO.cs" />
     <Compile Include="DTO\SC9L30333_DTO.cs" />
     <Compile Include="DTO\SC9L30334_DTO.cs" />
@@ -95,13 +89,7 @@
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
-    <Compile Include="Interface\Views\ISC9L30302Repository.cs" />
-    <Compile Include="Interface\Views\ISC9L30303Repository.cs" />
-    <Compile Include="Interface\Views\ISC9L30304Repository.cs" />
-    <Compile Include="Interface\Views\ISC9L30305Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
-    <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
-    <Compile Include="Interface\Views\ISC9L30328Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30332Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30333Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30334Repository.cs" />
@@ -125,13 +113,7 @@
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Batch\NoticeWorkWarningRepository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
-    <Compile Include="Repository\Views\SC9L30302Repository.cs" />
-    <Compile Include="Repository\Views\SC9L30303Repository.cs" />
-    <Compile Include="Repository\Views\SC9L30304Repository.cs" />
-    <Compile Include="Repository\Views\SC9L30305Repository.cs" />
     <Compile Include="Repository\Views\SC9L30313Repository.cs" />
-    <Compile Include="Repository\Views\SC9L30321Repository.cs" />
-    <Compile Include="Repository\Views\SC9L30328Repository.cs" />
     <Compile Include="Repository\Views\SC9L30332Repository.cs" />
     <Compile Include="Repository\Views\SC9L30333Repository.cs" />
     <Compile Include="Repository\Views\SC9L30334Repository.cs" />
@@ -144,8 +126,12 @@
     <Compile Include="Repository\WebService\IC9L30329Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30330Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30505Repository.cs" />
-    <Compile Include="Repository\WebService\IC9L30907Repository.cs" />
-    <Compile Include="Repository\WebService\IC9L30909Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30907Repository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Repository\WebService\IC9L30909Repository.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
@@ -153,10 +139,7 @@
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Interface\mobile\" />
-    <Folder Include="Repository\mobile\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

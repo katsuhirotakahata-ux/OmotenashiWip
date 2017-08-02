@@ -29,7 +29,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         int SetTaiten(VisitorStatusT_DTO dto, string strchipKbn, decimal chipNo = 0M);
         #endregion
 
-
         #region 退店取消
 
         /// <summary>

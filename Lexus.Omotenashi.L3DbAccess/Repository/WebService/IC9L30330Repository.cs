@@ -2,24 +2,10 @@
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
-using Lexus.Omotenashi.L3DbAccess.Interface.WebService;
+using Lexus.Omotenashi.L3DbAccess.Repository;
+using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.Common.Constant;
 using System.Text;
-
-
-namespace Lexus.Omotenashi.L3DbAccess
-{
-
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IC9L30330Repository _IC9L30330 = null;
-        public IC9L30330Repository IC9L30330
-        {
-            get { return _IC9L30330 ?? (_IC9L30330 = new IC9L30330Repository(this)); }
-        }
-    }
-}
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 {

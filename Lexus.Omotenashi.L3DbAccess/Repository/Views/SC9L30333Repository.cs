@@ -7,22 +7,10 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
-using Lexus.Omotenashi.L3DbAccess.Interface.Views;
-using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private ISC9L30333Repository _SC9L30333 = null;
-        public ISC9L30333Repository SC9L30333
-        {
-            get { return _SC9L30333 ?? (_SC9L30333 = DbProxy<ISC9L30333Repository>.Create(new SC9L30333Repository(this))); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     /// <summary>
     /// お客様行先管理画面(フロア管理タブ)

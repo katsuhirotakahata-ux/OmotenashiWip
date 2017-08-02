@@ -3,26 +3,14 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L3DbAccess.Interface.Views;
-using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.Common.Constant;
 using System.Text;
 using System;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private ISC9L30341Repository _SC9L30341 = null;
-        public ISC9L30341Repository SC9L30341
-        {
-            get { return _SC9L30341 ?? (_SC9L30341 = DbProxy<ISC9L30341Repository>.Create(new SC9L30341Repository(this))); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     /// <summary>
     /// お客様行先管理画面(外出客リストタブ)
