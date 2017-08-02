@@ -25,6 +25,36 @@ var app = {
 };
 
 
+
+
+function GetErrorMessage(division, para1, para2) {
+
+    var retMessage = para1;
+
+    //登録
+    if (division == 1) {
+        retMessage += "の登録が失敗しました。システム管理会社にお問い合せ下さい。";
+    }
+    //更新
+    else if (division == 2) {
+        retMessage += "の更新が失敗しました。システム管理会社にお問い合せ下さい。";
+    }
+    //削除
+    else {
+        retMessage += "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
+    }
+
+    retMessage += " " + para2;
+
+    return retMessage;
+}
+
+
+
+
+
+
+
 (function () {
 
     L30334 = {
@@ -372,7 +402,10 @@ var app = {
                     L30334Biz.tr_default("#resultTblDetail");
                     // エラー処理
                     Common.errorLog('退店キャンセル処理API失敗');
-                    L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+
+                    L3Common.ErrDailog(GetErrorMessage(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + " " +
+                                                                     "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + " " +
+                                                                     "処理結果：" + response));
                 }
             });
             p.fail(function (response) {
@@ -380,7 +413,10 @@ var app = {
                 L30334Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('退店キャンセル処理API失敗');
-                L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+                L3Common.ErrDailog(GetErrorMessage(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + " " +
+                                                                 "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + " " +
+                                                                 "処理結果：" + "退店キャンセル処理の呼出失敗"));
+
             });
             p.always(function (response) {
                 /* 処理中パネル非表示 */
