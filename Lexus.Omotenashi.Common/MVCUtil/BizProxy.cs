@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.Common.MVCUtil
             catch (Exception ex)
             {
                 Log.Error("Exception happend in " + target.GetType().FullName + "/" + ex.InnerException);
-                throw;
+                throw ex.InnerException;
             }
             double elapsed = watch.ElapsedMilliseconds;
             sb = new StringBuilder();
