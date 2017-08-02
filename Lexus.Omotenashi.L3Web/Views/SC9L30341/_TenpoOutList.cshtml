@@ -1,4 +1,6 @@
-﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30341Model
+﻿
+@using Lexus.Omotenashi.L3Biz.Common;
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30341.SC9L30341Model
 
 <div class="chip-customer-info-board-list">
 <table border="0" cellpadding="0" cellspacing="0" id="resultTblDetail" class="resultTbl">
@@ -51,9 +53,18 @@
                     </td>
         
                     <script>
+
+                        @{
+                            if (string.IsNullOrEmpty(item.MjBiko) != true){
+                                item.MjBiko = item.MjBiko.Replace(",", "、");
+                                item.MjBiko = @Util.cnvMemo(item.MjBiko);
+                            }
+                        };
+
                         var memo = "@item.MjBiko";
+
                         var memoElm = $("[rttid='@item.CdRtt'] .noteText");
-                        memoElm.text(memo.replace(/,/g, "、"));
+                        memoElm.html($('<textarea />').html(L3Common.escapeHTML(memo)).text());
                         L3Common.clampString($("[rttid='@item.CdRtt'] .noteText"));
                     </script>
 

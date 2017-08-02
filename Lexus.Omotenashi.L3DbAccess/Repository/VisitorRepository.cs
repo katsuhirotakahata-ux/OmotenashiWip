@@ -14,18 +14,6 @@ using Lexus.Omotenashi.L3DbAccess.Interface.Common;
 using Lexus.Omotenashi.L3DbAccess.Repository.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IVisitorRepository _visitor = null;
-        public IVisitorRepository Visitor
-        {
-            get { return _visitor ?? (_visitor = new VisitorRepository(this)); }
-        }
-    }
-}
-
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {
     public class VisitorRepository : L3BaseRepository, IVisitorRepository
@@ -691,6 +679,45 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 else
                 {
                     return Enumerable.Repeat(new VisitorTenpoInfoT_DTO(), 0);
+                }
+            }
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(string cdKaisya, string cdTenpo, string syainCd)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        NVL(L224V.CD_VLAYOUT, '0')
+                      FROM
+                        TVWL224V L224V
+                      WHERE
+                            L224V.CD_KAISYA = :kaisyaCd
+                        AND L224V.CD_TENPO  = :tenpoCd
+                        AND L224V.CD_SYAIN  = :syainCd";
+
+                cmd.Add(":kaisyaCd", cdKaisya);
+                cmd.Add(":tenpoCd", cdTenpo);
+                cmd.Add(":syainCd", syainCd.PadRight(6, ' '));
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    return dt.Rows[0][0].ToString();
+                }
+                else
+                {
+                    return "0";
                 }
             }
         }

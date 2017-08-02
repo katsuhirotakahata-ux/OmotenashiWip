@@ -401,7 +401,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
             sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
             sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
-            sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
+            sql.AppendLine("  AND T1.KB_NOSYASYU = :KB_NOSYASYU");
             sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
             sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
             sql.AppendLine("ORDER BY T1.DT_SAKUSEI DESC");

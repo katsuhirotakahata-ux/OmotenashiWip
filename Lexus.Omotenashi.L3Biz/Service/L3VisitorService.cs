@@ -8,6 +8,8 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Table;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Interface;
@@ -15,6 +17,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
@@ -31,6 +34,27 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public L3VisitorService(L3ServiceContext context)
             : base(context)
         {
+        }
+
+        /// <summary>
+        /// 退店時のエラーコード
+        /// </summary>
+        public class TAITEN_CODE 
+        {
+            /// <summary>
+            /// 0:OK
+            /// </summary>
+            public const string OK = "0000";
+
+            /// <summary>
+            /// 1:ERR
+            /// </summary>
+            public const string ERR = "0001";
+
+            /// <summary>
+            /// 2:RECEP_COMP_ERR
+            /// </summary>
+            public const string RECEP_COMP_ERR = "0002";
         }
 
         /// <summary>
@@ -230,6 +254,86 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             var dto = DbContext.Visitor.GetOutVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain, onlyToday);
             return dto;
+        }
+
+
+        #region 退店/退店キャンセル
+        /// <summary>
+        /// 退店処理
+        /// </summary>
+        /// <returns></returns>
+        public string SetTaiten(CommonParameter cp, RegistOutside taitenInfo) 
+        { 
+            L0ServiceContext l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+
+            // 退店処理
+            Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Add"));
+            string TaitenRet = this.ServiceContext.visitorTenpoOut.SetTaiten(cp, taitenInfo);
+            if (TaitenRet != VisitorTenpoOutService.TAITEN_CODE_API.OK) 
+                return TAITEN_CODE.RECEP_COMP_ERR;
+
+            // メインチップ処理
+            if (taitenInfo.kbRChip == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // SC応対クリア
+                Log.Trace(cp.TraceProgress("SetScOutaiCancel"));
+                ServiceContext.scStaff.SetScOutaiCancel(cp, taitenInfo.RttCd);
+
+                // 退店処理(予約)
+                Log.Trace(cp.TraceProgress("ReservationsCustomer.Leave"));
+                l0context.ReservationsCustomer.Leave(taitenInfo.RttCd);
+
+                // 退店処理(来店)
+                Log.Trace(cp.TraceProgress("NotifyVisitInfomationService.Leave"));
+                l0context.NotifyVisitInfomationService.Leave(taitenInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCancel.TAITEN);
+            }
+
+            return TAITEN_CODE.OK;
+
+        }
+
+        /// <summary>
+        /// 退店処理キャンセル
+        /// </summary>
+        /// <returns></returns>
+        public string SetTaitenCancel(CommonParameter cp, RegistOutside taitenInfo)
+        {
+            L0ServiceContext l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+
+            // チップ情報を取得する
+            Log.Trace(cp.TraceProgress("visitorTenpoOut.Set.Cancel"));
+            TVWL310TModel L310TModel = l0context.TVWL310TService.GetTable(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd, taitenInfo.ChipNo);
+
+            // 退店処理
+            int TaitenRet = this.ServiceContext.visitorTenpoOut.Set(cp, taitenInfo);
+            if (TaitenRet != 0) return TAITEN_CODE.RECEP_COMP_ERR;
+
+            // メインチップ以外はここで終了
+            if (L310TModel.kbRChip != L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // 退店処理(予約)
+                Log.Trace(cp.TraceProgress("ReservationsCustomer.LeaveCancel"));
+                l0context.ReservationsCustomer.LeaveCancel(taitenInfo.RttCd);
+            }
+
+            return TAITEN_CODE.OK;
+
+        }
+        #endregion
+        
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(CommonKey ck, string syainCd)
+        {
+            var layoutId = DbContext.Visitor.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
+            if (layoutId == null)
+                return "0";
+            else
+                return layoutId;
         }
     }
 }

@@ -1,17 +1,19 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30341;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using System.Collections.Generic;
-using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using TAITEN_CODE = Lexus.Omotenashi.L3Biz.Service.L3VisitorService.TAITEN_CODE;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -245,51 +247,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 退店登録
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult RegistTaiten(string id, string chipNo, string cstmrId)
-        {
-            Log.Trace(CommonParam.TraceStart("RegistInside"));
-
-            var ret = ReturnCode.SUCCESS;
-            try
-            {
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-
-                // トランザクション処理の開始
-                this.Context.Start();
-
-                // コミット
-                this.Context.Success();
-            }
-            catch (ArgumentException ex)
-            {
-                ret = ReturnCode.ERR_ARG;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (ApplicationException ex)
-            {
-                ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (Exception ex)
-            {
-                ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-
-            Log.Trace(CommonParam.TraceEnd());
-            return Json(ret);
-        }
-
-
-        /// <summary>
         /// 外出戻時間更新
         /// </summary>
         /// <param name="rttId"></param>
@@ -491,48 +448,73 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
 
+            int result = 0;
+
             try
             {
-
-                Context.Start();
-
-                // 退店登録処理を行う
-                Context.SC9L30341.RegistOutside(cp, tList);
-
-                // 応対SC解除処理を行う
-                Context.SC9L30341.SetScOutaiCancel(cp, tList);
-
-                Context.Success();
-
-                // コンテキスト再生成
-                var l3context = new L3ServiceContext(FUNC_ID);
-                var l0context = new L0ServiceContext(FUNC_ID, l3context);
-
-                // 応対SC紐づけ変更通知
-                l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
-
-                foreach (var item in tList)
+                List<RegistOutside> workTaitenList = new List<RegistOutside>();
+                foreach (TaitenCustomer data in tList) 
                 {
-                    // 退店通知
-                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.CdRtt, item.NoRchip, item.CdCstmr, "1");
-
-                    // 顧客情報更新通知（削除）
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
+                    workTaitenList.Add(new RegistOutside 
+                    {
+                        RttCd = data.CdRtt,
+                        ChipNo = data.NoRchip,
+                        CstmrCd = data.CdCstmr,
+                        ExistKbn = "1",
+                        kbRChip = L3Constant.DB.KB_RCHIP.PARENT,
+                    });
                 }
 
-                return Json(ReturnCode.SUCCESS);
+                // トランザクション開始
+                Context.Start();
 
+                string ret = L3VisitorService.TAITEN_CODE.RECEP_COMP_ERR;
+                foreach (RegistOutside ro in workTaitenList)
+                {
+                    ret = Context.L3Visitor.SetTaiten(cp, ro);
+                    if (ret != L3VisitorService.TAITEN_CODE.OK)
+                    {
+                        break;
+                    }
+                }
+
+                if(ret == L3VisitorService.TAITEN_CODE.OK)
+                {
+                    // コミット
+                    Context.Success();
+                    result = ReturnCode.SUCCESS;
+                }
+                else
+                {
+                    // ロールバック
+                    Context.Abort();
+                    result = -2;
+                }
+
+                // 通知処理
+                if (ret == L3VisitorService.TAITEN_CODE.OK)
+                {
+                    // 通知送信
+                    foreach (RegistOutside ro in workTaitenList)
+                    {
+                        // 退店通知送信
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+                        l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
+                    }
+                }
             }
             catch (Exception ex)
             {
                 Context.Abort();
                 Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                result = -1;
             }
             finally
             {
                 Log.Trace(cp.TraceEnd());
             }
+
+            return Json(result);
         }
 
         /// <summary>

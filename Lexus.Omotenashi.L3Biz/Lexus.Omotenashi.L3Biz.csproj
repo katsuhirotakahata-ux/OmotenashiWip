@@ -64,12 +64,7 @@
     <Compile Include="Interface\Views\ISC9L30341Service.cs" />
     <Compile Include="Interface\Views\ISC9L30342Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30302Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30303Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30305Service.cs" />
     <Compile Include="Interface\Views\ISC9L30313Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30321Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30328Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30330Service.cs" />
@@ -81,6 +76,11 @@
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\Api\ScStaffModel.cs" />
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
+    <Compile Include="Models\MC9L30501Model.cs" />
+    <Compile Include="Models\MC9L30901Model.cs" />
+    <Compile Include="Models\SC9L30321Model.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Models\SC9L30342Model.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\IC9L30505RequestXmlData.cs" />
@@ -108,13 +108,7 @@
     <Compile Include="Models\IC9L30907RequestXmlData.cs" />
     <Compile Include="Models\IC9L30907ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30907WipeUpInfoData.cs" />
-    <Compile Include="Models\SC9L30302Model.cs" />
-    <Compile Include="Models\SC9L30303Model.cs" />
-    <Compile Include="Models\SC9L30304Model.cs" />
-    <Compile Include="Models\SC9L30305Model.cs" />
     <Compile Include="Models\SC9L30313Model.cs" />
-    <Compile Include="Models\SC9L30321Model.cs" />
-    <Compile Include="Models\SC9L30328Model.cs" />
     <Compile Include="Models\IC9L30909ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30909RequestXmlData.cs" />
     <Compile Include="Models\SC9L30332Model.cs" />
@@ -140,12 +134,7 @@
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />
-    <Compile Include="Service\Views\SC9L30302Service.cs" />
-    <Compile Include="Service\Views\SC9L30303Service.cs" />
-    <Compile Include="Service\Views\SC9L30305Service.cs" />
     <Compile Include="Service\Views\SC9L30313Service.cs" />
-    <Compile Include="Service\Views\SC9L30321Service.cs" />
-    <Compile Include="Service\Views\SC9L30328Service.cs" />
     <Compile Include="Service\WebService\IC9L30327Service.cs" />
     <Compile Include="Service\WebService\IC9L30329Service.cs" />
     <Compile Include="Service\WebService\IC9L30330Service.cs" />
@@ -171,10 +160,7 @@
       <Name>Lexus.Omotenashi.L3DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Interface\mobile\" />
-    <Folder Include="Service\mobile\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

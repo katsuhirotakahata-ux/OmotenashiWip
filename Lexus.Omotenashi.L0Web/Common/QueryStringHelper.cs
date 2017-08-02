@@ -6,9 +6,9 @@ using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
 
-namespace Lexus.Omotenashi.L3Web
+namespace Lexus.Omotenashi.Common.Util
 {
-    public static class L3Helper
+    public static class QueryStringHelper
     {
         private static string GetPath(string path)
         {

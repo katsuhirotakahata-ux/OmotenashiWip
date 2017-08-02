@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
-using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30341;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -40,22 +41,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="chipNo">チップ番号</param>
         /// <returns></returns>
         SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo);
-
-        /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>        
-        int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList);
-
-        /// <summary>
-        /// 応対SC解除
-        /// </summary>
-        /// <param name="cp">共通キークラス</param>
-        /// <param name="tList"></param>
-        /// <returns>処理結果</returns>
-        int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList);
 
         /// <summary>
         /// 外出戻り客　エリア移動

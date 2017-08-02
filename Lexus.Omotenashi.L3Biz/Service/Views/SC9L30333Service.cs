@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetLayoutId"));
 
-            var layoutId = DbContext.SC9L30302.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
+            var layoutId = DbContext.Visitor.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
             if (layoutId == null)
                 return "0";
             else
@@ -299,23 +299,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
             l0Context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, toArea, toTable);
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="ro"></param>
-        /// <returns></returns>
-        public int RegistOutside(CommonParameter cp, RegistOutside ro, string chipType)
-        {
-            Log.Trace(cp.TraceProgress("RegistOutside"));
-
-            var ret = ServiceContext.visitorTenpoOut.Set(cp.ToCommonKey(), ro);
-            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            l0context.NotifyVisitInfomationService.Leave(ro.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
 
             return ret;
         }

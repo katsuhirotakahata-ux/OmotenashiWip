@@ -17,20 +17,20 @@
     <!-- CSS -->
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/css")
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00401.css?var=201707061100")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css?var=201707061100")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00252.css?var=201707061100")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00253.css?var=201707061100")" />
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00401.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/OC9L00406.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00252.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00253.css")
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/jqueryui")
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00252.js?var=201707061100")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00253.js?var=201707061100")"></script>
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/Common.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00252.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00253.js")
     <script>
 
         /* データの初期データ */

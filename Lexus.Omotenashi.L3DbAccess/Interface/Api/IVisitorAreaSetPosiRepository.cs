@@ -1,7 +1,7 @@
 ﻿using System.Data.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L3DbAccess.Api
+namespace Lexus.Omotenashi.L3DbAccess
 {
     public interface IVisitorAreaSetPosiRepository
     {

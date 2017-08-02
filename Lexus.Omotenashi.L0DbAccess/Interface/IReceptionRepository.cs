@@ -128,5 +128,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>処理結果</returns>
         int UpdateRaitenTuti(decimal raitenTutiId, decimal syaryoId, decimal kokyakuId);
  
+        /// <summary>
+        /// 対象の来店通知データをロックする
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        DataTable LockNotifyVisitInfo(decimal cdRtt);
+        
+        /// <create>NTPS</create>
+        /// <summary>
+        /// 来店通知テーブル(TVWL225T)を取得する 
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL225TDTO GetRaitenTutiReal(decimal rttId);
     }
 }

@@ -1611,38 +1611,56 @@ var L30332Const;
                         cstmrId: aCstmrId
                     },
                     function (data, textStatus, xhr) {
-                        if (data != "0") {
-                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
+
+                        switch (data) {
+                            case "0001":     // DBエラー
+                                L30332Biz.aJaxErrDataNoLog(L30332Model.ErrMsg[3]);
+                                break;
+                            case "0002":     // 受付未完了エラー
+                                L30332Biz.aJaxErrDataNoLog(L30332Model.ErrMsg[13]);
+                                break;
                         }
                     },
                     function (XMLHttpRequest, textStatus, errorThrown) {
                         L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
                     });
             }
-            var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
-                {
-                    rttId: aRttid
+
+            // メインチップのみ洗車枠の解放処理をする
+            if (aChipKb == "1") {
+                var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
+                    {
+                        rttId: aRttid
+                    })
+                p.done(function (washNo) {
+
+                    // 受付未完了
+                    if (washNo == -2) {
+                        L30332Biz.aJaxErrDataNoLog(L30332Model.ErrMsg[13]);
+                    }
+                    // 洗車枠なし
+                    else if (washNo < 0) {
+                        postFunc()
+                    }
+                    else {
+                        L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                            function () {
+                                L3Common.post(L30332Model.Setting.Action.SetCancelWash,
+                                    {
+                                        rttId: aRttid
+                                    },
+                                    function () {
+                                        postFunc()
+                                    })
+                            },
+                            function () {
+                            },
+                            true)
+                    }
                 })
-            p.done(function (washNo) {
-                if (washNo < 0) {
-                    postFunc()
-                }
-                else {
-                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
-                        function () {
-                            L3Common.post(L30332Model.Setting.Action.SetCancelWash,
-                                {
-                                    rttId: aRttid
-                                },
-                                function () {
-                                    postFunc()
-                                })
-                        },
-                        function () {
-                        },
-                        true)
-                }
-            })
+            } else {
+                postFunc()
+            }
         },
 
         /* SCをお客様に紐づける */
@@ -1921,14 +1939,21 @@ var L30332Const;
                 msg = msg + ":";
             }
             console.error(msg + err);
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.LoadComplete();
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
         },
 
         /* aJaxエラー時の処理 */
         aJaxErrData: function (msg) {
             console.error(msg);
-            Common.errorLog(msg); // サーバーにエラーlog送信
+            L3Common.ErrDailog(msg);
+            L3Common.LoadComplete();
+            Common.errorLog(msg);       // サーバーにエラーlog送信
+        },
+        
+        /* aJaxエラー時の処理 */
+        aJaxErrDataNoLog: function (msg) {
+            console.error(msg);
             L3Common.ErrDailog(msg);
             L3Common.LoadComplete();
         },
@@ -1940,9 +1965,9 @@ var L30332Const;
                 msg = msg + ":";
             }
             console.error(XMLHttpRequest);
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
             L3Common.LoadComplete();
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
         }
     };
 

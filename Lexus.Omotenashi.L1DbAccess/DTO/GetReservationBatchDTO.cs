@@ -231,11 +231,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KJ_SYAINMEI")]
         public string KJSYAINMEI { get; set; }
 
-        /// <summary>
-        /// ロイヤリティ（車両予備区分）
-        /// </summary>
-        [Column("KB_SYAYOBI1")]
-        public string KBSYAYOBI1 { get; set; }
+        ///// <summary>
+        ///// ロイヤリティ（車両予備区分）
+        ///// </summary>
+        //[Column("KB_SYAYOBI1")]
+        //public string KBSYAYOBI1 { get; set; }
 
         /// <summary>
         /// 顧客分類（新中区分）
@@ -614,6 +614,66 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KB_KYAYOB10")]
         public string KBKYAYOB10 { get; set; }
 
+        ///<summary>
+        /// 車両予備区分１ 	
+        ///</summary>
+        [Column("KB_SYAYOBI1")]
+        public string KBSYAYOBI1 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分２ 	
+        ///</summary>
+        [Column("KB_SYAYOBI2")]
+        public string KBSYAYOBI2 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分３ 	
+        ///</summary>
+        [Column("KB_SYAYOBI3")]
+        public string KBSYAYOBI3 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分４ 	
+        ///</summary>
+        [Column("KB_SYAYOBI4")]
+        public string KBSYAYOBI4 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分５ 	
+        ///</summary>
+        [Column("KB_SYAYOBI5")]
+        public string KBSYAYOBI5 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分６ 	
+        ///</summary>
+        [Column("KB_SYAYOBI6")]
+        public string KBSYAYOBI6 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分７ 	
+        ///</summary>
+        [Column("KB_SYAYOBI7")]
+        public string KBSYAYOBI7 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分８ 	
+        ///</summary>
+        [Column("KB_SYAYOBI8")]
+        public string KBSYAYOBI8 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分９ 	
+        ///</summary>
+        [Column("KB_SYAYOBI9")]
+        public string KBSYAYOBI9 { get; set; }
+
+        ///<summary>
+        /// 車両予備区分１０ 	
+        ///</summary>
+        [Column("KB_SYAYOB10")]
+        public string KBSYAYOB10 { get; set; }
+
         /// <summary>
         /// ソースシステム
         /// </summary>
@@ -699,6 +759,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("N_CD_JISEKIST")]
         public string N_CD_JISEKIST { get; set; }
 
+        /// <summary>
+        /// ストールNo
+        /// </summary>
+        [Column("NO_STALL")]
+        public int NO_STALL { get; set; }
+
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();
@@ -712,6 +778,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
             dic.Add("KB_KYAYOBI8", KBKYAYOBI8);
             dic.Add("KB_KYAYOBI9", KBKYAYOBI9);
             dic.Add("KB_KYAYOB10", KBKYAYOB10);
+            dic.Add("KB_SYAYOBI1", KBSYAYOBI1);
+            dic.Add("KB_SYAYOBI2", KBSYAYOBI2);
+            dic.Add("KB_SYAYOBI3", KBSYAYOBI3);
+            dic.Add("KB_SYAYOBI4", KBSYAYOBI4);
+            dic.Add("KB_SYAYOBI5", KBSYAYOBI5);
+            dic.Add("KB_SYAYOBI6", KBSYAYOBI6);
+            dic.Add("KB_SYAYOBI7", KBSYAYOBI7);
+            dic.Add("KB_SYAYOBI8", KBSYAYOBI8);
+            dic.Add("KB_SYAYOBI9", KBSYAYOBI9);
+            dic.Add("KB_SYAYOB10", KBSYAYOB10);
+
             return dic;
         }
     }

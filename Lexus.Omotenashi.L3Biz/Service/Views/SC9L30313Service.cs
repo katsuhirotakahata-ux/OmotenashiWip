@@ -30,6 +30,45 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "SC9L30313";
+
+
+        #region 呈茶マスタ関連
+        /// <summary>
+        /// PC用ドリンク名最大バイト数
+        /// </summary>
+        private readonly int PC_DRINK_LENGTH = 32;  
+
+        /// <summary>
+        /// WATCH用ドリンク名最大バイト数
+        /// </summary>
+        private readonly int WATCH_DRINK_LENGTH = 12;
+
+        /// <summary>
+        /// エラー無し
+        /// </summary>
+        private readonly int DRINK_SUCCESS = 0;
+
+        /// <summary>
+        /// PC用ドリンク名称文字数超過
+        /// </summary>
+        private readonly int DRINK_PC_OVER_LENGTH = 11;
+
+        /// <summary>
+        /// PC用ドリンク名称不正文字
+        /// </summary>
+        private readonly int DRINK_PC_INVALID_CHAR = 12;
+
+        /// <summary>
+        /// WATCH用ドリンク名称文字数超過
+        /// </summary>
+        private readonly int DRINK_WATCH_OVER_LENGTH = 21;
+
+        /// <summary>
+        /// WATCH用ドリンク名称不正文字
+        /// </summary>
+        private readonly int DRINK_WATCH_INVALID_CHAR = 22;
+        #endregion
+
         #endregion
 
         #region 変数
@@ -250,6 +289,62 @@ namespace Lexus.Omotenashi.L3Biz.Service
             insertData.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
 
             DbContext.Insert<DrinkM_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
+        }
+
+        /// <summary>
+        /// 入力文字列チェック
+        /// </summary>
+        /// <param name="drinkNamePC">PC用ドリンク名</param>
+        /// <param name="drinkNameWatch">Watch用ドリンク名</param>
+        /// <returns>0:OK 11:PC文字数NG 12:PC不正文字 21:Watch文字数NG 22:Watch不正文字 </returns>
+        public int CheckinputDrinkName(string drinkNamePC, string drinkNameWatch)
+        {
+            #region 文字数チェック 
+            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
+
+            //文字数チェック PC
+            if (sjisEnc.GetByteCount(drinkNamePC) > PC_DRINK_LENGTH)
+            {
+                return DRINK_PC_OVER_LENGTH;
+            }
+
+            //文字数チェック Watch
+            if (sjisEnc.GetByteCount(drinkNameWatch) > WATCH_DRINK_LENGTH)
+            {
+                return DRINK_WATCH_OVER_LENGTH;
+            }
+
+            #endregion
+
+            #region 不正文字列チェック
+            // ドリンク名称（PC用）の不正文字チェック
+            string[] badCharsPCs = new string[drinkNamePC.Length];
+            if (Validator.IsShiftJIS(drinkNamePC, out badCharsPCs) == false)
+            {
+                // 不正文字を文字列に変換する
+                foreach (var data in badCharsPCs)
+                {
+                    byte[] resultBytes = Encoding.UTF8.GetBytes(data);
+                    Log.Error(String.Format("  *** 呈茶ドリンク名(PC) 不正文字列  ***  badCharsPC:{0}", string.Join(",", resultBytes)));
+                }
+                return DRINK_PC_INVALID_CHAR;
+            }
+
+            // ドリンク名称（Watch用）の不正文字チェック
+            string[] badCharsWatchs = new string[drinkNameWatch.Length];
+            if (Validator.IsShiftJIS(drinkNameWatch, out badCharsWatchs) == false)
+            {
+                // 不正文字を文字列に変換する
+                foreach (var data in badCharsWatchs)
+                {
+                    byte[] resultBytes = Encoding.UTF8.GetBytes(data);
+                    Log.Error(String.Format(" *** 呈茶ドリンク名(Watch) 不正文字列 *** badCharsWatch:{0}", string.Join(",", badCharsWatchs)));
+                }
+                return DRINK_WATCH_INVALID_CHAR;
+            }
+            #endregion 
+
+            return DRINK_SUCCESS;
         }
 
         #endregion
