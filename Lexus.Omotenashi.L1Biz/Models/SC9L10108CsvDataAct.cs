@@ -194,6 +194,12 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public string RyuiFree { get; set; }
 
         /// <summary>
+        /// 呈茶実績
+        /// </summary>
+        [Column("MJ_DRINKACT")]
+        public string MjDrinkact { get; set; }
+
+        /// <summary>
         /// 特記事項１
         /// </summary>
         [Column("KJ_KYAYOBI1")]

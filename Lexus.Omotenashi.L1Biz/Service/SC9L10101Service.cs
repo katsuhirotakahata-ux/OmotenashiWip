@@ -118,7 +118,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
-            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, SC9L10101Service.MinTime, yoyskuDt, SC9L10101Service.MaxTime, displayMode, searchFlag, searchText, searchTextKn);
+            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, SC9L10101Service.MinTime, yoyskuDt, SC9L10101Service.MaxTime, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
             model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
             model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
@@ -496,7 +496,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
-            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyakuDtSt, yoyakuTmSt, yoyakuDtEd, yoyakuTmEd, displayMode, searchFlag, searchText, searchTextKn);
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyakuDtSt, yoyakuTmSt, yoyakuDtEd, yoyakuTmEd, displayMode, searchFlag, searchText, searchTextKn, "1");
             foreach (var dto in list)
             {
                 csv.AppendLine(string.Join(",", CsvItemList.Select(item => GetCsvValue(item, dto, yoyakuDtSt))));

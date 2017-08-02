@@ -92,6 +92,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 "メモマスタ", "フリーメモ", "留意事項マスタ", "フリーメモ", "呈茶(時間)", "特記事項",
                 "代車", "代車陸支", "代車車種", "代車業態", "代車No", "陸支コード", "お客様コード" };
 
+        /// <summary>
+        /// 呈茶実績フォーマット(SQL取得時)
+        /// </summary>
+        public static readonly string TeicyaSqlFormat = "yyyy/MM/dd HH:mm ";
+
         #endregion
 
         #region 公開関数
@@ -338,7 +343,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 使用者
                 SetCsvColumn(csv, dto.KjSiyom);
                 // 使用者カナ姓名
-                SetCsvColumn(csv, dto.KjSiyom);
+                SetCsvColumn(csv, dto.KnSiyo);
                 // 来店者数
                 SetCsvColumn(csv, dto.CntCstmr);
                 sumCntCstmr += dto.CntCstmr;
@@ -455,7 +460,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 StringBuilder freeMemoMemo = new StringBuilder();
                 tmpStr = dto.MemoFree ?? string.Empty;
                 string[] freeMemoMemoArray = tmpStr.Split(',');
-                if (freeMemoGoyomeiArray.Length > 1) // 2行以上の場合
+                if (freeMemoMemoArray.Length > 1) // 2行以上の場合
                 {
                     // フリーメモの最後の行は改行を行わない
                     int length = freeMemoMemoArray.Length;
@@ -494,8 +499,26 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     freeMemoRyui.Append(freeMemoRyuiArray[0].Replace(CommaReplace, ","));
                 }
                 SetCsvColumn(csv, freeMemoRyui.ToString());
-                // TODO:呈茶
-                SetCsvColumn(csv, string.Empty);
+                // 呈茶
+                StringBuilder teicya = new StringBuilder();
+                tmpStr = dto.MjDrinkact ?? string.Empty;
+                string[] teicyaArray = tmpStr.Split(',');
+                if (teicyaArray.Length > 1) // 2行以上の場合
+                {
+                    // 最後の行は改行を行わない
+                    int length = teicyaArray.Length;
+                    for (int i = 0; i < length - 1; i++)
+                    {
+                        teicya.AppendLine(ConvertTeicyaStr(teicyaArray[i]));
+                    }
+                    teicya.Append(ConvertTeicyaStr(teicyaArray[length - 1]));
+                }
+                else
+                {
+                    teicya.Append(ConvertTeicyaStr(teicyaArray[0]));
+                }
+                SetCsvColumn(csv, teicya.ToString());
+
                 // 特記事項
                 if (tokkiList.Count == 1)
                 {
@@ -757,6 +780,33 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     Microsoft.VisualBasic.VbStrConv.Katakana |
                     Microsoft.VisualBasic.VbStrConv.Narrow,
                     0x411);
+        }
+
+        /// <summary>
+        /// 取得した呈茶実績の個々の項目をCSV出力用に変換する
+        /// </summary>
+        /// <param name="val">値</param>
+        /// <returns>変換した値</returns>
+        private string ConvertTeicyaStr(string val)
+        {
+            if (string.IsNullOrWhiteSpace(val) || val.Length < TeicyaSqlFormat.Length)
+            {
+                return string.Empty;
+            }
+
+            // 時間部分
+            string timeStr = val.Substring(0, TeicyaSqlFormat.Length);
+            // 茶名部分
+            string tea = val.Substring(TeicyaSqlFormat.Length).Replace(CommaReplace, ",").Trim();
+
+            // 日付部分取得
+            DateTime dtTeicya;
+            DateTime.TryParse(timeStr, out dtTeicya);
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append(tea).Append("(").Append(dtTeicya.ToString("HH:mm")).Append(")");
+
+            return sb.ToString();
         }
 
         #endregion
