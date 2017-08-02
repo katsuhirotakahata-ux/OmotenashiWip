@@ -201,5 +201,49 @@ namespace Lexus.Omotenashi.L3Biz.Common
             else
                 return null;
         }
+
+        /// <summary>
+        /// メモ内容のコンバート処理
+        /// </summary>
+        /// <param name="memo"></param>
+        /// <returns></returns>
+        public static string cnvMemo(string memo) 
+        {
+            return Util.ReplaceString(memo, "&#44;");
+        }
+
+        /// <summary>
+        /// 対象の文字を置換する
+        /// </summary>
+        /// <param name="val"></param>
+        /// <param name="target"></param>
+        /// <param name="loopmax"></param>
+        /// <returns></returns>
+        public static string ReplaceString(string val, string target, int loopmax = 100) 
+        {
+            int loop = 0;
+            string workVal = val;
+            while (true)
+            {
+                // 空文字 or null は処理しない
+                if (string.IsNullOrEmpty(val)) break;
+
+                // カンマ文字が無いか探す
+                int idx = workVal.IndexOf(target);
+
+                // カンマが見つからなかったら処理しない
+                if (idx == -1) break;
+
+                // カンマに置換する
+                workVal = workVal.Substring(0, idx) + ','
+                        + workVal.Substring(idx + target.Length, (workVal.Length) - (idx + target.Length));
+
+                loop++;
+                if (loop > loopmax) break;
+            }
+
+            return workVal;
+        }
+
     }
 }
