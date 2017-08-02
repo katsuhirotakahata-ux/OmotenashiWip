@@ -275,6 +275,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 設定値を取得する
                     cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
 
+                    // 削除済みか確認する
+                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    var dbService = new TVWL310TService(l0context);
+                    var dto = dbService.GetTable(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+                    if (dto.kbDelete != "0")
+                        return new EmptyResult();
+
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
                     if (model.Id == 0)
                         throw new ArgumentException(string.Format("来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}", rttId, chipNo));
@@ -672,6 +679,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.ChipNo = chipNo;
                 ro.CstmrCd = cstmrId;
                 ro.ExistKbn = "1";
+                ro.kbRChip = chipType;
 
                 // 退店処理
                 var ret = Context.L3Visitor.SetTaiten(cp, ro);
