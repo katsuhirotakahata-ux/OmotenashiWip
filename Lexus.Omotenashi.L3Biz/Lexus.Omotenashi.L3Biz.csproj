@@ -78,9 +78,6 @@
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
     <Compile Include="Models\MC9L30501Model.cs" />
     <Compile Include="Models\MC9L30901Model.cs" />
-    <Compile Include="Models\SC9L30305Model.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Models\SC9L30321Model.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -163,10 +160,7 @@
       <Name>Lexus.Omotenashi.L3DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Interface\mobile\" />
-    <Folder Include="Service\mobile\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

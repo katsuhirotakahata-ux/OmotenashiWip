@@ -3,26 +3,14 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L3DbAccess.Interface.Views;
-using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342;
 using Lexus.Omotenashi.Common.Constant;
 using System.Text;
 using System;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private ISC9L30342Repository _SC9L30342 = null;
-        public ISC9L30342Repository SC9L30342
-        {
-            get { return _SC9L30342 ?? (_SC9L30342 = DbProxy<ISC9L30342Repository>.Create(new SC9L30342Repository(this))); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     /// <summary>
     /// お客様検索結果リスト

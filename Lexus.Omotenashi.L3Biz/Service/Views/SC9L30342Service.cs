@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342;
-using Lexus.Omotenashi.L3DbAccess.Interface.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
