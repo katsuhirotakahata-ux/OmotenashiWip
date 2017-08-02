@@ -558,7 +558,7 @@ SC9L00243.reloadTeicya = function () {
                     if (drink != "") {
                         drink += "/";
                     }
-                    drink += SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i];
+                    drink += escapeHTML(SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]);
                 }
             }
             if (drink == "") {
@@ -607,9 +607,9 @@ SC9L00243.reloadTeicya = function () {
                         className = 'douhan01 Ellipsis';
                     }
                     if (SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 != "") {
-                        tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "/" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 + "</td>";
+                        tag += "<td class='" + className + "'>" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink) + "/" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2) + "</td>";
                     } else {
-                        tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                        tag += "<td class='" + className + "'>" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink) + "</td>";
                     }
                     output = true;
                 }
@@ -920,4 +920,9 @@ SC9L00243.formatString = function (text) {
         text = text.replace(pattern, arg);
     }
     return text;
+};
+
+// htmlエスケープ
+function escapeHTML(val) {
+    return $('<div>').text(val).html();
 };
