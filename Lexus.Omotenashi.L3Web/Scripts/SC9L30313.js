@@ -178,8 +178,8 @@ var L30313Const;
                 if ($("#L30313_chkRowDel_" + id).prop("checked")) {
                 } else {
                     Obj = L30313Model._createRegistPara(id,
-                                                    $("#L30313_trDrName_" + id)[0].innerText,
-                                                    $("#L30313_trDrNameAW_" + id)[0].innerText,
+                                                    $("#L30313_trDrName_" + id)[0].innerText.trim(),
+                                                    $("#L30313_trDrNameAW_" + id)[0].innerText.trim(),
                                                    setCnt,
                                                     $("#L30313_chkID_" + id + ":checked").val());
 
