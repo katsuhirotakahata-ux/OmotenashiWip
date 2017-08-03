@@ -1020,6 +1020,93 @@ namespace Lexus.Omotenashi.L0DbAccess
 
     #region マスタ
 
+
+    #region ドリンクマスタ(TVWL303M)
+    public class TVWL303MRepository : BaseRepository, ITVWL303MRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303MRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        /// <summary>
+        /// ドリンクマスタを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns>List<TVWL314MDTO></returns>
+        public List<TVWL303MDTO> SelectAll(string cdKaisya, string cdTenpo)
+        {
+            TVWL303MDTO dto = new TVWL303MDTO()
+            {
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
+            };
+            return this.SelectAll(dto);
+        }
+
+        /// <summary>
+        /// ドリンクマスタを取得する
+        /// </summary>
+        /// <param name="aDto"></param>
+        /// <returns>List<TVWL314MDTO></returns>
+        private List<TVWL303MDTO> SelectAll(TVWL303MDTO aDto)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA     ");
+                sb.AppendLine("      , CD_TENPO      ");
+                sb.AppendLine("      , CD_DRINK      ");
+                sb.AppendLine("      , MJ_DNAME      ");
+                sb.AppendLine("      , MJ_DNAMEA     ");
+                sb.AppendLine("      , NU_DISPORDR   ");
+                sb.AppendLine("      , KB_DISP       ");
+                sb.AppendLine("      , KB_DELETE     ");
+                sb.AppendLine("      , DT_SAKUSEI    ");
+                sb.AppendLine("      , DT_KOSIN      ");
+                sb.AppendLine("      , CD_SKSISYA    ");
+                sb.AppendLine("      , CD_KSNSYA     ");
+                sb.AppendLine("      , CD_SKSIKINO   ");
+                sb.AppendLine("      , CD_KSNKINO    ");
+                sb.AppendLine("   FROM TVWL303M      ");
+                sb.AppendLine("   WHERE CD_KAISYA   = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_TENPO    = :CD_TENPO   ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", aDto.CdKaisya);
+                cmd.Add(":CD_TENPO", aDto.CdTenpo);
+                Fill(dt, cmd);
+
+                List<TVWL303MDTO> rDto = new List<TVWL303MDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
+        }
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
     #region 洗車時間枠マスタ(TVWL314M)
     public class TVWL314MRepository : BaseRepository, ITVWL314MRepository
     {
