@@ -173,20 +173,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateTVWL022TStatusCD(decimal NotifyVisitID, string StatusCD);
 
         /// <summary>
-        /// ご用命リストテーブルにステータスを更新する
+        /// ご用命リストテーブルのステータスを更新する（退店処理用）
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
-        /// <param name="StatusCD">ステータス</param>
+        /// <param name="cancel">キャンセル有無</param>
         /// <returns>処理結果コード</returns>
-        int UpdateTVWL021TStatusCD(decimal NotifyVisitID);
+        int UpdateTVWL021TStatusCDLeave(decimal NotifyVisitID, bool cancel);
 
         /// <summary>
-        /// 申し送りリストテーブルにステータスを更新する
+        /// 申し送りリストテーブルのステータスを更新する（退店処理用）
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
-        /// <param name="StatusCD">ステータス</param>
+        /// <param name="cancel">キャンセル有無</param>
         /// <returns>処理結果コード</returns>
-        int UpdateTVWL022TStatusCD(decimal NotifyVisitID);
+        int UpdateTVWL022TStatusCDLeave(decimal NotifyVisitID, bool cancel);
 
         /// <summary>
         /// 申し送りリストテーブルに来店通知IDを更新する
