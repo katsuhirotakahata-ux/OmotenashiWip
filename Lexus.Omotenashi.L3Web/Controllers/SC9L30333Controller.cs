@@ -279,7 +279,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var l0context = new L0ServiceContext(FUNC_ID, Context);
                     var dbService = new TVWL310TService(l0context);
                     var dto = dbService.GetTable(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
-                    if (dto.kbDelete != "0")
+                    if (dto.kbDelete != "0" || dto.ddTaiten.HasValue)
                         return new EmptyResult();
 
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
