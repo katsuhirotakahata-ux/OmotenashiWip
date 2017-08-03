@@ -463,7 +463,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="chipNo"></param>
         /// <returns></returns>
         public int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd,
-            decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo, string drinkCd2, DateTime? nextTeicya)
+            decimal cstmrCd, string drinkCd, string drinkNamePC, string drinkNameAW, string tareaCd, string tableNo, int seq, decimal chipNo
+            , string drinkCd2, string drinkNamePC2, string drinkNameAW2, DateTime? nextTeicya)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録(AC9L30316)(呈茶実績履歴追加) --");
@@ -481,6 +482,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  DT_TEICYA,         ");
             sb.AppendLine("  DT_NTEICYA,        ");
             sb.AppendLine("  KB_DELETE,         ");
+            sb.AppendLine("  MJ_DNAME1,         ");
+            sb.AppendLine("  MJ_DNAMEA1,        ");
+            sb.AppendLine("  MJ_DNAME2,         ");
+            sb.AppendLine("  MJ_DNAMEA2,        ");
             sb.AppendLine("  DT_SAKUSEI,        ");
             sb.AppendLine("  DT_KOSIN,          ");
             sb.AppendLine("  CD_SKSISYA,        ");
@@ -501,6 +506,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  SYSTIMESTAMP,      ");
             sb.AppendLine("  :DT_NTEICYA,       ");
             sb.AppendLine("  :KB_DELETE,        ");
+            sb.AppendLine("  :MJ_DNAME1,         ");
+            sb.AppendLine("  :MJ_DNAMEA1,        ");
+            sb.AppendLine("  :MJ_DNAME2,         ");
+            sb.AppendLine("  :MJ_DNAMEA2,        ");
             sb.AppendLine("  SYSTIMESTAMP,      ");
             sb.AppendLine("  SYSTIMESTAMP,      ");
             sb.AppendLine("  :USER_ID,          ");
@@ -524,6 +533,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_TABLENO", tableNo ?? DBNull.Value.ToString());
                 cmd.Add(":DT_NTEICYA", nextTeicya == null ? DBNull.Value : (object)nextTeicya);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":MJ_DNAME1", drinkNamePC == null ? DBNull.Value : (object)drinkNamePC);
+                cmd.Add(":MJ_DNAMEA1", drinkNameAW == null ? DBNull.Value : (object)drinkNameAW);
+                cmd.Add(":MJ_DNAME2", drinkNamePC2 == null ? DBNull.Value : (object)drinkNamePC2);
+                cmd.Add(":MJ_DNAMEA2", drinkNameAW2 == null ? DBNull.Value : (object)drinkNameAW2);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":APP_ID", ProgramId);
 
