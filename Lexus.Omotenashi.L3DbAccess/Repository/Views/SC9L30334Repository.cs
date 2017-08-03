@@ -6,22 +6,10 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
-using Lexus.Omotenashi.L3DbAccess.Interface.Views;
-using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private ISC9L30334Repository _SC9L30334 = null;
-        public ISC9L30334Repository SC9L30334
-        {
-            get { return _SC9L30334 ?? (_SC9L30334 = DbProxy<ISC9L30334Repository>.Create(new SC9L30334Repository(this))); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     /// <summary>
     /// お客様行先管理画面(退店客リストタブ)

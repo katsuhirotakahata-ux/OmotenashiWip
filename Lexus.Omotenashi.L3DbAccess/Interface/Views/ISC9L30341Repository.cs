@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 
-namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
+namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
     /// <summary>
     /// お客様行先管理画面(外出客リストタブ)

@@ -9,21 +9,9 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.ScStaff;
 using Lexus.Omotenashi.L3DbAccess.Interface;
-using Lexus.Omotenashi.L3DbAccess.Repository.Api;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IScStaffRepository _scStaff = null;
-        public IScStaffRepository scStaff
-        {
-            get { return _scStaff ?? (_scStaff = new ScStaffRepository(this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     /// <summary>
     /// 来店者ステータステーブルリポジトリ

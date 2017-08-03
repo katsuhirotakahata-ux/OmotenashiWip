@@ -14,18 +14,6 @@ using Lexus.Omotenashi.L3DbAccess.Interface.Common;
 using Lexus.Omotenashi.L3DbAccess.Repository.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IVisitorRepository _visitor = null;
-        public IVisitorRepository Visitor
-        {
-            get { return _visitor ?? (_visitor = new VisitorRepository(this)); }
-        }
-    }
-}
-
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {
     public class VisitorRepository : L3BaseRepository, IVisitorRepository

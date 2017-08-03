@@ -3,23 +3,11 @@ using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L3DbAccess.Api;
+using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.Repository.Api;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IVisitorAreaSetPosiRepository _visitorAreaSetPosi = null;
-        public IVisitorAreaSetPosiRepository visitorAreaSetPosi
-        {
-            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = new VisitorAreaSetPosiRepository(this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     class VisitorAreaSetPosiRepository : L3BaseRepository, IVisitorAreaSetPosiRepository
     {

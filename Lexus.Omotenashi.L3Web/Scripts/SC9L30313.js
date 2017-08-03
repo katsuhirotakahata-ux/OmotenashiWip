@@ -178,8 +178,8 @@ var L30313Const;
                 if ($("#L30313_chkRowDel_" + id).prop("checked")) {
                 } else {
                     Obj = L30313Model._createRegistPara(id,
-                                                    $("#L30313_trDrName_" + id)[0].innerText,
-                                                    $("#L30313_trDrNameAW_" + id)[0].innerText,
+                                                    $("#L30313_trDrName_" + id)[0].innerText.trim(),
+                                                    $("#L30313_trDrNameAW_" + id)[0].innerText.trim(),
                                                    setCnt,
                                                     $("#L30313_chkID_" + id + ":checked").val());
 
@@ -316,7 +316,7 @@ var L30313Const;
             addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td3">');
             addhtml.push('         <div id="' + Name + '" style="font-size: 20pt; color: white;">');
-            addhtml.push('             ' + DrinkName + '');
+            addhtml.push('             ' + L3Common.escapeHTML(DrinkName) + '');
             addhtml.push('         </div>');
             addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td2">');
@@ -326,7 +326,7 @@ var L30313Const;
             addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td4">');
             addhtml.push('         <div id="' + NameAW + '" style="font-size: 20pt; color: white;">');
-            addhtml.push('             ' + DrinkNameAW + '');
+            addhtml.push('             ' + L3Common.escapeHTML(DrinkNameAW) + '');
             addhtml.push('         </div>');
             addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td5">');

@@ -71,14 +71,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
 
         /// <summary>
-        /// 退店登録
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="ro"></param>
-        /// <returns></returns>
-        int RegistOutside(CommonParameter cp, RegistOutside ro);
-
-        /// <summary>
         /// コピーチップ作成
         /// </summary>
         /// <param name="cp"></param>
