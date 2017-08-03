@@ -501,59 +501,40 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            int ret = -ReturnCode.ERR_MODULE;
+            string ret = L3VisitorService.TAITEN_CODE.ERR;
 
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-
-            var outsideInfo = new RegistOutside();
-            outsideInfo.RttCd = Decimal.Parse(rttid);
-            outsideInfo.ChipNo = Decimal.Parse(chipNo);
-            outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
-            outsideInfo.ExistKbn = "1";
-
-            // SC紐づけ解除フラグ
-            bool ScClear = (chipkb == L3Constant.DB.KB_RCHIP.PARENT);
+            // 退店登録データ
+            RegistOutside ro = new RegistOutside()
+            {
+                RttCd = Decimal.Parse(rttid),
+                ChipNo = Decimal.Parse(chipNo),
+                CstmrCd = Decimal.Parse(cstmrId),
+                kbRChip = chipkb,
+                ExistKbn = "1"
+            };
 
             try
             {
+
                 this.Context.Start();
 
-                // 退店処理
-                ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
-
-                // メインチップの退店
-                if (chipkb == "1") 
-                {
-                    // SC紐づけ解除
-                    ret = this.Context.scStaff.SetScOutaiCancel(cp, outsideInfo.RttCd);
-
-                    Log.Trace(cp.TraceProgress("Leave"));
-                    l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
-                }
+                // 退店登録
+                ret = Context.L3Visitor.SetTaiten(cp, ro);
 
                 this.Context.Success();
+
             }
             catch (Exception ex)
             {
-                ret = -1;
-                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
             }
 
-            if (ret == ReturnCode.SUCCESS)
+            if (ret == L3VisitorService.TAITEN_CODE.OK)
             {
-                // コンテキスト再生成
+                // 退店通知送信
                 L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
-
-                // 退店通知
-                l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, outsideInfo.RttCd, outsideInfo.ChipNo, outsideInfo.CstmrCd, outsideInfo.ExistKbn);
-
-                // SC在店設定変更通知
-                if (ScClear) 
-                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
-
-                // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(this.cp.cdKaisya, this.cp.cdTenpo, outsideInfo.RttCd);
+                l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
             }
 
             Log.Trace(cp.TraceEnd());
@@ -956,7 +937,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         #endregion
 
         #region 洗車予約キャンセル
-
         /// <summary>
         /// 洗車No取得
         /// </summary>
@@ -970,7 +950,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                var ret = Context.SC9L30332.GetFreeWash(cp, rttId);
+                decimal ret = 0;
+                var l0context = new L0ServiceContext(Context.DbContext.ProgramId, Context);
+                if (l0context.ReceptionService.IsReceptionAcceptComp(rttId) != ReceptionService.ResultCode.Success)
+                {
+                    ret = -2;
+                }
+                else
+                {
+                    ret = Context.SC9L30332.GetFreeWash(cp, rttId);
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)

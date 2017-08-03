@@ -5,10 +5,16 @@ using System.Data.Common;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Interface.Common;
+using Lexus.Omotenashi.L3DbAccess.Repository;
+using Lexus.Omotenashi.L3DbAccess.Repository.Common;
+using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
@@ -17,15 +23,34 @@ namespace Lexus.Omotenashi.L3DbAccess
         #region 変数定義
 
         #region Views
+        private ISC9L30313Repository _SC9L30313 = null;                    // ドリンクマスタ画面
+        private ISC9L30332Repository _SC9L30332 = null;                    // 統合画面
+        private ISC9L30333Repository _SC9L30333 = null;                    // フロア画面
+        private ISC9L30334Repository _SC9L30334 = null;                    // 退店画面
+        private ISC9L30341Repository _SC9L30341 = null;                    // 外出画面
+        private ISC9L30342Repository _SC9L30342 = null;                    // 車両検索画面
         #endregion
 
         #region Batch
         #endregion
 
         #region Aplication
+        private IVisitorRepository _visitor = null;                        // 顧客管理共通API
+        private IL3PushNotifyRepository _L3PushNotify = null;              // プッシュ通知送信API
+
+        private IScStaffRepository _scStaff = null;                        // スタッフ情報取得/登録API
+        private IVisitorAreaSetPosiRepository _visitorAreaSetPosi = null;  // お客様移動登録API
+        private IVisitorTenpoOutRepository _visitorTenpoOut = null;        // 退店登録API
         #endregion
 
         #region WebService
+        private IIC9L30326Repository _IC9L30326 = null;                    // 店内エリア一覧取得I/F
+        private IIC9L30327Repository _IC9L30327 = null;                    // 店内エリア顧客情報取得I/F
+        private IIC9L30329Repository _IC9L30329 = null;                    // 顧客詳細情報取得I/F
+        private IIC9L30330Repository _IC9L30330 = null;                    // 近辺エリア顧客情報取得I/F
+        private IIC9L30505Repository _IC9L30505 = null;                    // 作業応対連携I/F
+        private IIC9L30907Repository _IC9L30907 = null;                    // 洗車実績登録I/F
+        private IIC9L30909Repository _IC9L30909 = null;                    // 洗車情報一覧取得I/F
         #endregion 
 
         #endregion
@@ -45,15 +70,157 @@ namespace Lexus.Omotenashi.L3DbAccess
         #region リポジトリ
 
         #region Views
+        /// <summary>
+        /// ドリンクマスタ画面
+        /// </summary>
+        public ISC9L30313Repository SC9L30313
+        {
+            get { return _SC9L30313 ?? (_SC9L30313 = DbProxy<ISC9L30313Repository>.Create(new SC9L30313Repository(this))); }
+        }
+
+        /// <summary>
+        /// 統合画面
+        /// </summary>
+        public ISC9L30332Repository SC9L30332
+        {
+            get { return _SC9L30332 ?? (_SC9L30332 = DbProxy<ISC9L30332Repository>.Create(new SC9L30332Repository(this))); }
+        }
+
+        /// <summary>
+        /// フロア画面
+        /// </summary>
+        public ISC9L30333Repository SC9L30333
+        {
+            get { return _SC9L30333 ?? (_SC9L30333 = DbProxy<ISC9L30333Repository>.Create(new SC9L30333Repository(this))); }
+        }
+
+        /// <summary>
+        /// 退店画面
+        /// </summary>
+        public ISC9L30334Repository SC9L30334
+        {
+            get { return _SC9L30334 ?? (_SC9L30334 = DbProxy<ISC9L30334Repository>.Create(new SC9L30334Repository(this))); }
+        }
+
+        /// <summary>
+        /// 外出画面
+        /// </summary>
+        public ISC9L30341Repository SC9L30341
+        {
+            get { return _SC9L30341 ?? (_SC9L30341 = DbProxy<ISC9L30341Repository>.Create(new SC9L30341Repository(this))); }
+        }
+
+        /// <summary>
+        /// お客様チップ検索画面
+        /// </summary>
+        public ISC9L30342Repository SC9L30342
+        {
+            get { return _SC9L30342 ?? (_SC9L30342 = DbProxy<ISC9L30342Repository>.Create(new SC9L30342Repository(this))); }
+        }
         #endregion
 
         #region Batch
         #endregion
 
         #region Aplication
+        /// <summary>
+        /// 顧客管理共通API
+        /// </summary>
+        public IVisitorRepository Visitor
+        {
+            get { return _visitor ?? (_visitor = DbProxy<IVisitorRepository>.Create(new VisitorRepository(this))); }
+        }
+
+        /// <summary>
+        /// プッシュ通知送信API
+        /// </summary>
+        public IL3PushNotifyRepository L3PushNotify
+        {
+            get { return _L3PushNotify ?? (_L3PushNotify = DbProxy<IL3PushNotifyRepository>.Create(new L3PushNotifyRepository(this))); }
+        }
+
+        /// <summary>
+        /// スタッフ情報取得/登録
+        /// </summary>
+        public IScStaffRepository scStaff
+        {
+            get { return _scStaff ?? (_scStaff = DbProxy<IScStaffRepository>.Create(new ScStaffRepository(this))); }
+        }
+
+        /// <summary>
+        /// お客様移動登録
+        /// </summary>
+        public IVisitorAreaSetPosiRepository visitorAreaSetPosi
+        {
+            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = DbProxy<IVisitorAreaSetPosiRepository>.Create(new VisitorAreaSetPosiRepository(this))); }
+        }
+
+        /// <summary>
+        /// 退店登録API
+        /// </summary>
+        public IVisitorTenpoOutRepository visitorTenpoOut
+        {
+            get { return _visitorTenpoOut ?? (_visitorTenpoOut = DbProxy<IVisitorTenpoOutRepository>.Create(new VisitorTenpoOutRepository(this))); }
+        }
         #endregion
 
         #region WebService
+        /// <summary>
+        /// 店内エリア一覧取得I/F
+        /// </summary>
+        public IIC9L30326Repository IC9L30326
+        {
+            get { return _IC9L30326 ?? (_IC9L30326 = DbProxy<IIC9L30326Repository>.Create(new IC9L30326Repository(this))); }
+        }
+
+        /// <summary>
+        /// 店内エリア顧客情報取得I/F
+        /// </summary>
+        public IIC9L30327Repository IC9L30327
+        {
+            get { return _IC9L30327 ?? (_IC9L30327 = DbProxy<IIC9L30327Repository>.Create(new IC9L30327Repository(this))); }
+        }
+
+        /// <summary>
+        /// 顧客詳細情報取得I/F
+        /// </summary>
+        public IIC9L30329Repository IC9L30329
+        {
+            get { return _IC9L30329 ?? (_IC9L30329 = DbProxy<IIC9L30329Repository>.Create(new IC9L30329Repository(this))); }
+        }
+
+        /// <summary>
+        /// 近辺エリア顧客情報取得I/F
+        /// </summary>
+        public IIC9L30330Repository IC9L30330
+        {
+            get { return _IC9L30330 ?? (_IC9L30330 = DbProxy<IIC9L30330Repository>.Create(new IC9L30330Repository(this))); }
+        }
+
+        /// <summary>
+        /// 作業応対連携I/F
+        /// </summary>
+        public IIC9L30505Repository IC9L30505
+        {
+            get { return _IC9L30505 ?? (_IC9L30505 = DbProxy<IIC9L30505Repository>.Create(new IC9L30505Repository(this))); }
+        }
+        
+        /// <summary>
+        /// 洗車実績登録API
+        /// </summary>
+        public IIC9L30907Repository IC9L30907
+        {
+            get { return _IC9L30907 ?? (_IC9L30907 = DbProxy<IIC9L30907Repository>.Create(new IC9L30907Repository(this))); }
+        }
+
+        /// <summary>
+        /// 洗車情報一覧を取得する
+        /// </summary>
+        public IIC9L30909Repository IC9L30909
+        {
+            get { return _IC9L30909 ?? (_IC9L30909 = DbProxy<IIC9L30909Repository>.Create(new IC9L30909Repository(this))); }
+        }
+
         #endregion
 
         #endregion

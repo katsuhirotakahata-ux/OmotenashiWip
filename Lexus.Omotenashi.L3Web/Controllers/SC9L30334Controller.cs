@@ -190,7 +190,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 退店キャンセル登録
                 Log.Trace(CommonParam.TraceProgress("Leave"));
-                l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, PgConst.UketsukeTaitenCalcel.TAITEN_CANCEL);
+                l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, PgConst.UketsukeTaitenCancel.TAITEN_CANCEL);
 
                 // コミット
                 this.Context.Success();

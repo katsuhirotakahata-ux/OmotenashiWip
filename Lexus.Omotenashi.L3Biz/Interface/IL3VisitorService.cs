@@ -93,5 +93,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="onlyMain"></param>
         /// <returns></returns>
         IEnumerable<dynamic> GetOutVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain, bool onlyToday);
+
+
+        #region 退店/退店キャンセル
+        /// <summary>
+        /// 退店登録処理
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="taitenInfo"></param>
+        /// <returns></returns>
+        string SetTaiten(CommonParameter cp, RegistOutside taitenInfo);
+        #endregion
     }
 }

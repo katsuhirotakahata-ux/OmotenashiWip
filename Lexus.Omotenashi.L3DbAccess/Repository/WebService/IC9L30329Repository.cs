@@ -12,20 +12,6 @@ using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
 using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329;
 
-
-namespace Lexus.Omotenashi.L3DbAccess
-{
-
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IC9L30329Repository _IC9L30329 = null;
-        public IC9L30329Repository IC9L30329
-        {
-            get { return _IC9L30329 ?? (_IC9L30329 = new IC9L30329Repository(this)); }
-        }
-    }
-}
-
 namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 {
     /// <summary>
@@ -79,8 +65,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    L240V.MJ_RYUUI,");                      // 留意事項
                 sql.AppendLine("    L240V.MJ_MOUSI,");                      // 申し送り事項
+                sql.AppendLine("    L240V.MJ_SNTAGYME,");                   // ご用命
+                sql.AppendLine("    L240V.MJ_MOUSI,");                      // メモ
                 sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
-                sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
+                sql.AppendLine("    L240V.MJ_DAISYAME,");                   // 代車名
                 sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人
                 // ----------------  DrinkInfo ----------------
                 sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");       // 呈茶日時（最新）

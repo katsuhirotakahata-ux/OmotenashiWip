@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Configuration;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.Common.Util
 {
@@ -44,6 +45,38 @@ namespace Lexus.Omotenashi.Common.Util
             {
                 return _pushServer;
             }
+        }
+
+        /// <summary>
+        /// 画面に表示するエラーメッセージを取得する
+        /// </summary>
+        /// <param name="division">メッセージ区分　1:登録、2:更新、3:削除</param>
+        /// <param name="para1">パラメータ１：機能名等</param>
+        /// <param name="para2">パラメータ2：機能ID等原因調査に必要な情報</param>
+        ///
+        public static string GetErrorMessage(int division,string para1, string para2)
+        {
+            string retMessage = para1;
+
+            //登録
+            if(division == 1)
+            {
+                retMessage += L0Constant.DisplayErrorMessageConst.MG_CLS.INSERT;
+            }
+            //更新
+            else if(division == 2)
+            {
+                retMessage += L0Constant.DisplayErrorMessageConst.MG_CLS.UPDATE;
+            }
+            //削除
+            else
+            {
+                retMessage += L0Constant.DisplayErrorMessageConst.MG_CLS.DELETE;
+            }
+
+            retMessage += " " + para2;
+
+            return retMessage;
         }
     }
 }

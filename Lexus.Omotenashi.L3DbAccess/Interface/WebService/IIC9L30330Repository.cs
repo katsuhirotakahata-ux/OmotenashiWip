@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L3DbAccess.Interface.WebService
+namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
     /// <summary>
     /// IC9L30330 近辺エリア顧客情報一覧取得

@@ -198,6 +198,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Lexus.Omotenashi.L3Biz.Service.Interface.CommonKey ck = new CommonKey();
+                CommonParameter commonParam = new CommonParameter("", "L3", "319");
+
                 ck.KaisyaCd = "L3";
                 ck.TenpoCd = "319";
                 Lexus.Omotenashi.L3Biz.Service.RegistOutside reg = new RegistOutside();
@@ -205,7 +207,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 reg.ExistKbn = "0";  //0:取消 1:登録
                 reg.ChipNo = 3;
 
-                var ret = a.visitorTenpoOut.Set(ck, reg);
+                //var ret = a.visitorTenpoOut.Set(ck, reg);
+                var ret = a.visitorTenpoOut.Set(commonParam, reg);
                 if (ret == ReturnCode.SUCCESS)
                 {
                     this.Context.Success();

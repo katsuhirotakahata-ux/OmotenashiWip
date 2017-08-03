@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
-namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
+namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
     /// <summary>
     /// お客様行先管理画面(フロア管理タブ)

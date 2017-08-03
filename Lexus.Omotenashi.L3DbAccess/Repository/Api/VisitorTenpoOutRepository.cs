@@ -5,21 +5,9 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface;
-using Lexus.Omotenashi.L3DbAccess.Repository.Api;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IVisitorTenpoOutRepository _visitorTenpoOut = null;
-        public IVisitorTenpoOutRepository visitorTenpoOut
-        {
-            get { return _visitorTenpoOut ?? (_visitorTenpoOut = new VisitorTenpoOutRepository(this)); }
-        }
-    }
-}
-
-namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
+namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
     /// <summary>
     /// 来店者ステータステーブルリポジトリ
