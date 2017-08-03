@@ -696,17 +696,9 @@ var L30333Const
          * @param {string} info - 補足情報
          */
         errorDialog: function (kb, funcName, info) {
-            L3Common.post(L30333Model.Setting.Action.GET_ERROR_MESSAGE,
-                {
-                    division: kb,
-                    param: funcName,
-                    info: info
-                },
-                function (msg) {
-                    L3Common.ErrDailog(msg);
-                    Common.errorLog(msg); // サーバーにエラーlog送信
-                },
-                L30333.aJaxErr('GetErrorMessage'));
+            var msg = Common.getDispErrorMsg(kb, funcName, info);
+            L3Common.ErrDailog(msg);
+            Common.errorLog(msg); // サーバーにエラーlog送信
         },
 
         /**
