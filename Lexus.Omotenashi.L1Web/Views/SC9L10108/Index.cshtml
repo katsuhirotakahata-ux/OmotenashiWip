@@ -1,0 +1,120 @@
+﻿@model Lexus.Omotenashi.L1Biz.Models.SC9L10108Model
+@{
+    Layout = null;
+    ViewBag.Title = "Index";
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <!-- Css -->
+  @Styles.Render("~/Content/themes/base/css")
+  @Styles.Render("~/Content/css")
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10108.css?201707191300")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
+  <!-- Script -->
+  <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/Chart.js?201707191300")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108.js?201707281300")"></script>
+    
+  <script>
+      SC9L10108.ACTIONS.GET_GRAPH_DATA = '@Url.Action("GetGraphData")';
+      SC9L10108.ACTIONS.OUTPUT_CSV = '@Url.Action("OutputCsv")';
+  </script>
+</head>
+<body class="graph-body">
+  <div id="common-details">
+    <div class="common-details-border">
+
+      <!-- タイトルエリア -->
+      <div class="common-details-title">
+        <div>来店グラフ</div>
+        <div class="common-details-close">
+          <img id="common-details-close-img" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
+        </div>
+      </div>
+
+      <!-- ヘッダエリア -->
+      <div class="common-details-header">
+        <!-- 表示対象日 -->
+        <div class="calendar-control">
+            <input type="hidden" id="SC9L10108-datepicker" name="date" class="day-picker-noyear" value="@Model.DtDisplay" onchange="SC9L10108.dateSubmit()"/>
+        </div>
+
+        <!-- 表示対象時間 -->
+        <div class="time-control">
+            <p id="SC9L10108-timeSelecter-disp">--:--</p>
+            <select id="SC9L10108-timeSelecter">
+                <option value="--:--" selected>--:--</option>
+
+                @if (Model.TmDisplay != null && Model.TmDisplay.Count() > 0)
+                {
+                    foreach (var time in Model.TmDisplay)
+                    {
+                        <option value="@time">@time</option>
+                    }
+                }
+            </select>
+        </div>
+          
+        <!-- グラフ条件 -->
+        <div class="graph-display-type">
+            <input type="checkbox" id="display-type-plan" class="display-type" value="予定" checked="checked"/>
+            <label class="display-type-label" for="display-type-plan">予定</label>
+
+            <input type="checkbox" id="display-type-actual" class="display-type" value="実績" checked="checked"/>
+            <label class="display-type-label" for="display-type-actual">実績</label>
+        </div>
+          
+        <!-- CSV出力ボタン -->
+        <div id="graph-data-button" onclick="SC9L10108.csv()">
+          <div class="button-title">データ<br />出力</div>
+        </div>
+          
+        <!-- アンドンエリア -->
+        <div id="graph-andon">
+            <table class="graph-andon-table">
+                <tr>
+                    <th></th>
+                    <th>来店数</th>
+                    <th>洗車</th>
+                    <th>サービス</th>
+                    <th>商談</th>
+                    <th>その他</th>
+                </tr>
+                <tr>
+                    <td><label class="andon-title">予定</label></td>
+                    <td><label id="andon-pln-vis">0</label></td>
+                    <td><label id="andon-pln-crw">0</label></td>
+                    <td><label id="andon-pln-svc">0</label></td>
+                    <td><label id="andon-pln-opp">0</label></td>
+                    <td><label id="andon-pln-oht">0</label></td>
+                </tr>
+                <tr>
+                    <td class="graph-andon-border"><label class="andon-title">実績</label></td>
+                    <td class="graph-andon-border"><label id="andon-act-vis">0</label></td>
+                    <td class="graph-andon-border"><label id="andon-act-crw">0</label></td>
+                    <td class="graph-andon-border"><label id="andon-act-svc">0</label></td>
+                    <td class="graph-andon-border"><label id="andon-act-opp">0</label></td>
+                    <td class="graph-andon-border"><label id="andon-act-oht">0</label></td>
+                </tr>
+            </table>
+        </div>
+      </div>
+
+      <!-- グラフエリア -->
+      <div class="common-details-body">
+        <div id="graph-area">
+          <div id="chart-area">
+            <canvas id="chart" height="790" width="1840"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

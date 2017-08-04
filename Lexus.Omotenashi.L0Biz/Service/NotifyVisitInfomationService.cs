@@ -524,18 +524,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
                 // ご用命リストテーブルにステータスを更新する
-                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, "90");
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCDLeave(NotifyVisitID, false);
                 // 申し送りリストテーブルにステータスを更新する
-                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID, "90");
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCDLeave(NotifyVisitID, false);
             }
             else if (CancelFlag == "1")
             {
                 // 退店日時を更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, null);
                 // ご用命リストテーブルにステータスを更新する
-                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID);
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCDLeave(NotifyVisitID, true);
                 // 申し送りリストテーブルにステータスを更新する
-                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID);
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCDLeave(NotifyVisitID, true);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));

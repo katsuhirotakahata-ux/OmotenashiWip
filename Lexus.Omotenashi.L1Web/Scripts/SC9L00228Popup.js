@@ -138,6 +138,7 @@ SC9L00228.cancel = function() {
  */
 SC9L00228.hide = function() {
   SC9L00228.frame.hide();
+  $(SC9L00228.frame).addClass("remove");
 
   // 削除する前にフォーカスをセットする
   var dummyText = $('<input type="text" style="position:absolute; left:0px; top:0px;"/>');
@@ -146,6 +147,7 @@ SC9L00228.hide = function() {
   dummyText.remove();
 
   setTimeout(function() {
-    SC9L00228.frame.remove();
+      //SC9L00228.frame.remove();
+      $("#POPUP_SC9L00228.remove").remove();
   }, 500);
 };

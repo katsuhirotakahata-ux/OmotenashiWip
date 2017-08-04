@@ -1026,7 +1026,7 @@ $(function() {
     }
   });
   // グラフ表示
-  $('#graph-open').click(function() {
+  $('#graph-open').click(function () {
     SC9L10101.openGraphDialog();
   });
   // 画面読み込み時に実行
@@ -1269,10 +1269,26 @@ SC9L10101.graphDialogId = 'POPUP_GRAPH';
 /**
  * グラフ画面を開きます。
  */
-SC9L10101.openGraphDialog = function() {
+SC9L10101.openGraphDialog = function () {
+
+  // ロード中は処理しない
   if ($('#divLoadingIcon').is(':visible')) {
     return;
   }
+
+  // TODO:ふた締め
+  //$('#divLoadingIcon').show();
+
+  //// グラフ画面をPopUpで表示
+  //SC9L10108POPUP.Show(
+  //  $('#SC9L10101-datepicker').val(),
+  //  function () {
+  //    $('#divLoadingIcon').hide();
+  //  },
+  //  function () {
+  //    $('#divLoadingIcon').hide();
+  //  }
+  //);
 
   var hideLoading = function () {
 
@@ -1596,7 +1612,7 @@ SC9L10101.checkLatestUpdateDate = function() {
     return;
   }
   // グラフが表示されていたら更新処理を行わない
-  if ($('#' + SC9L10101.graphDialogId).is(':visible')) {
+  if ($('#POPUP_SC9L10108').is(':visible')) {
     return;
   }
   // 予約確認画面が表示されていたら更新処理を行わない
