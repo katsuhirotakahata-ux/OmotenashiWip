@@ -25,29 +25,6 @@ var app = {
 };
 
 
-function GetErrorMessage(division, para1, para2) {
-
-    var retMessage = para1;
-
-    //登録
-    if (division == 1) {
-        retMessage += "の登録が失敗しました。システム管理会社にお問い合せ下さい。";
-    }
-        //更新
-    else if (division == 2) {
-        retMessage += "の更新が失敗しました。システム管理会社にお問い合せ下さい。";
-    }
-        //削除
-    else {
-        retMessage += "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
-    }
-
-    retMessage += " " + para2;
-
-    return retMessage;
-}
-
-
 (function () {
 
     L30341 = {
@@ -959,9 +936,9 @@ function GetErrorMessage(division, para1, para2) {
 
                         // エラー処理
                         Common.errorLog('外出戻時間更新処理失敗');
-                        L3Common.ErrDailog(GetErrorMessage(2, "戻時間", "来店通知：" + $(self).closest("tr").attr("rttid") + " " +
-                                                                       "年月日：" + L30341Model.ReturnDate + " " + 
-                                                                       "時間：" + L30341Model.ReturnTime + " "));
+                        L3Common.ErrDailog(Common.getDispErrorMsg(2, "戻時間", "来店通知：" + $(self).closest("tr").attr("rttid") + "\n" +
+                                                                       "年月日：" + L30341Model.ReturnDate + "\n" + 
+                                                                       "時間：" + L30341Model.ReturnTime + "\n"));
                     });
 
                     // 成功・失敗時に
@@ -1016,7 +993,7 @@ function GetErrorMessage(division, para1, para2) {
                     if (ret != 0) {
                         // エラー処理
                         Common.errorLog('鍵区分変更処理失敗');
-                        L3Common.ErrDailog(GetErrorMessage(2, "鍵区分", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
+                        L3Common.ErrDailog(Common.getDispErrorMsg(2, "鍵区分", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
                                                                        "車両ID：" + $(self).closest("tr").attr("vclCd") + "\n" +
                                                                        "処理結果：" + ret));
 
@@ -1047,7 +1024,7 @@ function GetErrorMessage(division, para1, para2) {
                 
                     // エラー処理
                     Common.errorLog('鍵区分変更処理失敗');
-                    L3Common.ErrDailog(GetErrorMessage(2, "鍵区分", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
+                    L3Common.ErrDailog(Common.getDispErrorMsg(2, "鍵区分", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
                                                                    "車両ID：" + $(self).closest("tr").attr("vclCd") + "\n" +
                                                                    "処理結果：" + "カギ区分更新処理失敗"));
                     // 処理中パネル非表示 
@@ -1092,7 +1069,7 @@ function GetErrorMessage(division, para1, para2) {
                     if (ret != 0) {
                         // エラー処理
                         Common.errorLog('駐車エリア移動処理API失敗');
-                        L3Common.ErrDailog(GetErrorMessage(2, "駐車エリア", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
+                        L3Common.ErrDailog(Common.getDispErrorMsg(2, "駐車エリア", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
                                                                        "車両ID：" + $(self).closest("tr").attr("vclCd") + "\n" +
                                                                        "処理結果：" + ret));
                         // 成功・失敗時に
@@ -1124,7 +1101,7 @@ function GetErrorMessage(division, para1, para2) {
 
                     // エラー処理
                     Common.errorLog('駐車エリア移動処理API失敗');
-                    L3Common.ErrDailog(GetErrorMessage(2, "駐車エリア", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
+                    L3Common.ErrDailog(Common.getDispErrorMsg(2, "駐車エリア", "来店通知ID：" + $(self).closest("tr").attr("rttid") + "\n" +
                                                                       "車両ID：" + $(self).closest("tr").attr("vclCd") + "\n" +
                                                                       "処理結果：" + "駐車エリア更新処理失敗"));
 
@@ -1204,9 +1181,9 @@ function GetErrorMessage(division, para1, para2) {
                 if (ret != "0") {
                     // エラー処理
                     Common.errorLog('外出戻処理API失敗');
-                    L3Common.ErrDailog(GetErrorMessage(2, "店内エリア", "来店通知ID：" + selectVisitor.cdRtt + " " +
-                                                                      "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + " " +
-                                                                      "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + " " +
+                    L3Common.ErrDailog(Common.getDispErrorMsg(2, "店内エリア", "来店通知ID：" + selectVisitor.cdRtt + "\n" +
+                                                                      "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + "\n" +
+                                                                      "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + "\n" +
                                                                       "処理結果：" + ret));
 
                 }
@@ -1221,9 +1198,9 @@ function GetErrorMessage(division, para1, para2) {
 
                 // エラー処理
                 Common.errorLog('外出戻処理API失敗');
-                L3Common.ErrDailog(GetErrorMessage(2, "店内エリア", "来店通知ID：" + selectVisitor.cdRtt + " " +
-                                                                  "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + " " +
-                                                                  "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + " " +
+                L3Common.ErrDailog(Common.getDispErrorMsg(2, "店内エリア", "来店通知ID：" + selectVisitor.cdRtt + "\n" +
+                                                                  "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + "\n" +
+                                                                  "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + "\n" +
                                                                   "処理結果：" + "店内移動処理の呼出失敗"));
 
                 // 処理中パネル非表示 
@@ -1408,7 +1385,7 @@ function GetErrorMessage(division, para1, para2) {
                 if (ret != "0") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
-                    L3Common.ErrDailog(GetErrorMessage(3, "洗車枠", "処理結果：" + ret));
+                    L3Common.ErrDailog(Common.getDispErrorMsg(3, "洗車枠", "処理結果：" + ret));
 
                     // 処理中パネル非表示 
                     L3Common.LoadComplete();
@@ -1429,7 +1406,7 @@ function GetErrorMessage(division, para1, para2) {
                 if (ret == "-1") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
-                    L3Common.ErrDailog(GetErrorMessage(2, "退店登録", "処理結果：" + ret));
+                    L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + ret));
 
                 } else if (ret == "-2") {
 
@@ -1452,7 +1429,7 @@ function GetErrorMessage(division, para1, para2) {
             q.fail(function (ret) {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
-                L3Common.ErrDailog(GetErrorMessage(2, "退店登録", "処理結果：" + "退店登録処理失敗"));
+                L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + "退店登録処理失敗"));
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });

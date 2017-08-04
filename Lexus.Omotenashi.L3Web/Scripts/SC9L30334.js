@@ -25,36 +25,6 @@ var app = {
 };
 
 
-
-
-function GetErrorMessage(division, para1, para2) {
-
-    var retMessage = para1;
-
-    //登録
-    if (division == 1) {
-        retMessage += "の登録が失敗しました。システム管理会社にお問い合せ下さい。";
-    }
-    //更新
-    else if (division == 2) {
-        retMessage += "の更新が失敗しました。システム管理会社にお問い合せ下さい。";
-    }
-    //削除
-    else {
-        retMessage += "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
-    }
-
-    retMessage += " " + para2;
-
-    return retMessage;
-}
-
-
-
-
-
-
-
 (function () {
 
     L30334 = {
@@ -403,8 +373,8 @@ function GetErrorMessage(division, para1, para2) {
                     // エラー処理
                     Common.errorLog('退店キャンセル処理API失敗');
 
-                    L3Common.ErrDailog(GetErrorMessage(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + " " +
-                                                                     "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + " " +
+                    L3Common.ErrDailog(Common.getDispErrorMsg(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + "\n" +
+                                                                     "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + "\n" +
                                                                      "処理結果：" + response));
                 }
             });
@@ -413,8 +383,8 @@ function GetErrorMessage(division, para1, para2) {
                 L30334Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('退店キャンセル処理API失敗');
-                L3Common.ErrDailog(GetErrorMessage(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + " " +
-                                                                 "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + " " +
+                L3Common.ErrDailog(Common.getDispErrorMsg(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + "\n" +
+                                                                 "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + "\n" +
                                                                  "処理結果：" + "退店キャンセル処理の呼出失敗"));
 
             });
