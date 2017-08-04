@@ -1819,7 +1819,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 chgDto = DbContext.VehicleWash.GetVehicleWashPlanRtt(setData.CdKaisya, setData.CdTenpo, setData.RttId.Value);
             }
 
-            if (setData.YoyakuId.HasValue && chgDto == null)
+            if (setData.YoyakuId.HasValue && (chgDto == null || chgDto.RecordCount == 0))
             {   /* 未来店整備洗車 */
 
                 // 予約IDで洗車予約検索
