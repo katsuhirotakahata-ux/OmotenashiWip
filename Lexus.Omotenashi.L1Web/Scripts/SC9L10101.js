@@ -1276,42 +1276,43 @@ SC9L10101.openGraphDialog = function () {
     return;
   }
 
-  $('#divLoadingIcon').show();
+  // TODO:ふた締め
+  //$('#divLoadingIcon').show();
 
-  // グラフ画面をPopUpで表示
-  SC9L10108POPUP.Show(
-    $('#SC9L10101-datepicker').val(),
-    function () {
-      $('#divLoadingIcon').hide();
-    },
-    function () {
-      $('#divLoadingIcon').hide();
-    }
-  );
+  //// グラフ画面をPopUpで表示
+  //SC9L10108POPUP.Show(
+  //  $('#SC9L10101-datepicker').val(),
+  //  function () {
+  //    $('#divLoadingIcon').hide();
+  //  },
+  //  function () {
+  //    $('#divLoadingIcon').hide();
+  //  }
+  //);
 
-  //var hideLoading = function () {
+  var hideLoading = function () {
 
-  //  $('#divLoadingIcon').hide();
-  //};
+    $('#divLoadingIcon').hide();
+  };
 
-  //var action = function () {
+  var action = function () {
 
-  //  $('#divLoadingIcon').show();
-  //  var frame = $('<iframe ' +
-  //    'id="' + SC9L10101.graphDialogId + '" ' +
-  //    'class="graph-dialog-popup" ' +
-  //    'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
-  //    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
-  //  $('body').append(frame);
-  //  frame.load(function () {
-  //    hideLoading();
-  //    $(this).show();
-  //  });
-  //};
+    $('#divLoadingIcon').show();
+    var frame = $('<iframe ' +
+      'id="' + SC9L10101.graphDialogId + '" ' +
+      'class="graph-dialog-popup" ' +
+      'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
+      'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    $('body').append(frame);
+    frame.load(function () {
+      hideLoading();
+      $(this).show();
+    });
+  };
 
-  //var error = hideLoading;
+  var error = hideLoading;
 
-  //SC9L10101.tryAction.call(this, action, error);
+  SC9L10101.tryAction.call(this, action, error);
 };
 
 /**
