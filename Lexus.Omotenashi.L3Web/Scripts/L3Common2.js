@@ -591,8 +591,14 @@ L3Common = {
             SEARCH_RTT: SessionStorage.CONST.SEARCH_RTT,
             SEARCH_CHIPNO: SessionStorage.CONST.SEARCH_CHIPNO
         };
-    }
+    },
 
+    /**
+     * htmlエスケープ
+     */
+    escapeHTML: function (val) {
+        return $('<div>').text(val).html();
+    }
 };
 
 /**

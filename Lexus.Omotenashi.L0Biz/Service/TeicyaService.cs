@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Table;
 using System.Reflection;
 
 
@@ -300,6 +301,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 設定値マスタ取得項目の確認ログ
             Log.Trace(string.Format("Setting Master Data isTeicya:'{0}' nextTeicya:'{1}'", isTeicyaTime, nextTeicyaTime));
 
+            // ドリンクマスタを取得する
+            List<TVWL303MModel> L303MModel = this.ServiceContext.TVWL303MService.GetTableAll(cp.cdKaisya, cp.cdTenpo);
+
             // 来店者_店内情報を更新する
             if (UpdateVisitorTenpoInfo(cp.cdKaisya, cp.cdTenpo, arg, nextTeicyaTime, isTeicyaTime) == 0)
             {
@@ -336,11 +340,40 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 呈茶実績履歴を追加する
                 Log.Trace(string.Format("CstmrCd:'{0}' DrinkId:'{1}' DrinkId2:'{2}' DtNTeicya:'{3}'", arg.CustomerTeicyaInfoArray[i].CstmrCd, arg.CustomerTeicyaInfoArray[i].DrinkId, arg.CustomerTeicyaInfoArray[i].DrinkId2, jisseki.ElementAt(0).DtNTeicya));
-                InsertTeicyaActualHistory(cp.cdKaisya, cp.cdTenpo, arg, arg.CustomerTeicyaInfoArray[i], nextSeq, tAreaCd, tableNoCd, jisseki.ElementAt(0).DtNTeicya);
+                InsertTeicyaActualHistory(cp.cdKaisya, cp.cdTenpo, arg, arg.CustomerTeicyaInfoArray[i], nextSeq, tAreaCd, tableNoCd, jisseki.ElementAt(0).DtNTeicya,
+                    GetDrinkName(arg.CustomerTeicyaInfoArray[i].DrinkId, "PC", L303MModel),
+                    GetDrinkName(arg.CustomerTeicyaInfoArray[i].DrinkId, "AW", L303MModel),
+                    GetDrinkName(arg.CustomerTeicyaInfoArray[i].DrinkId2, "PC", L303MModel),
+                    GetDrinkName(arg.CustomerTeicyaInfoArray[i].DrinkId2, "AW", L303MModel));
             }
 
             Log.Info(cp.TraceEnd());
             return (int)ErrCode.OK;
+        }
+
+        /// <summary>
+        /// ドリンク名を取得する
+        /// </summary>
+        /// <returns></returns>
+        private string GetDrinkName(string cdDrink, string type, List<TVWL303MModel> L303MModel) 
+        {
+            string drinkName = null;
+
+            // ドリンク名を取得する
+            List<TVWL303MModel> target = L303MModel.Where(o => o.cdDrink == cdDrink).ToList();
+            if (target.Count > 0)
+            {
+                if (type == "PC")
+                {
+                    drinkName = target[0].mjDrinkPC;
+                }
+                else if (type == "AW")
+                {
+                    drinkName = target[0].mjDrinkAW;
+                }
+            }
+
+            return drinkName;
         }
 
         /// <summary>
@@ -572,10 +605,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="sr"></param>
         /// <param name="ci"></param>
         private void InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd,
-            ServingResultInfo sr, CustomerTeicyaInfo ci, int nextSeq, string tAreaCd, string tableNoCd, DateTime? nextTeicya)
+            ServingResultInfo sr, CustomerTeicyaInfo ci, int nextSeq, string tAreaCd, string tableNoCd, DateTime? nextTeicya
+            , string drinkNamePC, string drinkNameAW, string drinkNamePC2, string drinkNameAW2)
         {
             int ret = this.DbContext.TeicyaRepository.InsertTeicyaActualHistory(kaisyaCd, tenpoCd,
-                sr.RttCd, ci.CstmrCd, ci.DrinkId, tAreaCd, tableNoCd, nextSeq, sr.RchipNo, ci.DrinkId2, nextTeicya);
+                sr.RttCd, ci.CstmrCd, ci.DrinkId, drinkNamePC, drinkNameAW, tAreaCd, tableNoCd, nextSeq, sr.RchipNo, ci.DrinkId2, drinkNamePC2, drinkNameAW2, nextTeicya);
         }
 
         /// <summary>

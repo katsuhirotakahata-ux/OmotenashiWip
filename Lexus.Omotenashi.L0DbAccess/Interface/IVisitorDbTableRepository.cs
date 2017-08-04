@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        List<TVWL310TDTO> Select(string cdKaisya, string cdTenpo, decimal rttCd);
+        TVWL310TDTO Select(string cdKaisya, string cdTenpo, decimal rttCd, decimal chipNo);
     }
     #endregion
 
@@ -127,6 +127,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
     #region マスタ
 
+    
+    #region ドリンクマスタ(TVWL303M)
+    public interface ITVWL303MRepository
+    {
+        /// <summary>
+        /// ドリンクマスタを店舗分全て取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="noPeople"></param>
+        /// <returns></returns>
+        List<TVWL303MDTO> SelectAll(string cdKaisya, string cdTenpo);
+    }
+    #endregion
+
+    
     #region 洗車時間枠マスタ(TVWL314M)
     public interface ITVWL314MRepository
     {

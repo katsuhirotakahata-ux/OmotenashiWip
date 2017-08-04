@@ -9,18 +9,6 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
 using Lexus.Omotenashi.L3DbAccess.Repository.Common;
 
-namespace Lexus.Omotenashi.L3DbAccess
-{
-    public partial class L3DbAccessContext : BaseDbAccessContext
-    {
-        private IL3PushNotifyRepository _L3PushNotify = null;
-        public IL3PushNotifyRepository L3PushNotify
-        {
-            get { return _L3PushNotify ?? (_L3PushNotify = new L3PushNotifyRepository(this)); }
-        }
-    }
-}
-
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {
     public class L3PushNotifyRepository : L3BaseRepository, IL3PushNotifyRepository

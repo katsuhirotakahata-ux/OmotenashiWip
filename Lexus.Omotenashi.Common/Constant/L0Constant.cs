@@ -590,5 +590,35 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region 画面表示エラーメッセージ 定数値
+
+        /// <summary>
+        /// 画面表示エラーメッセージ
+        /// </summary>
+        public static class DisplayErrorMessageConst
+        {
+            /// <summary>
+            /// メッセージ区分
+            /// </summary>
+            public static class MG_CLS
+            {
+                /// <summary>
+                /// 登録エラー
+                /// </summary>
+                public static readonly string INSERT = "の登録が失敗しました。システム管理会社にお問い合せ下さい。";
+
+                /// <summary>
+                /// 更新エラー
+                /// </summary>
+                public static readonly string UPDATE = "の更新が失敗しました。システム管理会社にお問い合せ下さい。";
+                /// <summary>
+                /// 削除エラー
+                /// </summary>
+                public static readonly string DELETE = "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
+            }
+        }
+
+        #endregion
+
     }
 }

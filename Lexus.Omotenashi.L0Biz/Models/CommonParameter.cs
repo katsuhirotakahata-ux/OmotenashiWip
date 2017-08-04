@@ -78,6 +78,15 @@ using Lexus.Omotenashi.L0Biz.Service;namespace Lexus.Omotenashi.L0Biz.Models
 
         #region メソッド
         /// <summary>
+        /// エラー時のメッセージを取得する
+        /// </summary>
+        /// <returns></returns>
+        public string GetParameterString()
+        {
+            return string.Format("uKey:{0}, cdKaisya:{1}, cdTenpo:{2}", this.uKey, this.cdKaisya, this.cdTenpo);
+        }
+
+        /// <summary>
         /// 指定の設定値マスタの値を保持する
         /// </summary>
         /// <param name="code"></param>

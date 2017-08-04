@@ -8,7 +8,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 
-namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IVisitorDbTableService
     {
@@ -61,6 +61,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
     #region 店内情報(TVWL310T)
     public interface ITVWL310TService
     {
+        /// <summary>
+        /// お客様チップ情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        TVWL310TModel GetTable(string cdKaisya, string cdTenpo, decimal rttCd, decimal chipNo);
     }
     #endregion
 
@@ -110,6 +119,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
     #endregion
 
     #region マスタ
+
+    #region ドリンクマスタ(TVWL303M)
+    public interface ITVWL303MService
+    {
+        /// <summary>
+        /// ドリンクマスタを取得する
+        /// </summary>
+        List<TVWL303MModel> GetTableAll(string cdKaisya, string cdTenpo);
+    }
+    #endregion
 
     #region 洗車時間枠マスタ(TVWL314M)
     public interface ITVWL314MService
