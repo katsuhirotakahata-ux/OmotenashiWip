@@ -2050,7 +2050,7 @@ $(function () {
                             L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333004'])
                             break;
                         case "0002":     // 受付未完了エラー
-                            L30333Biz.aJaxErrDataNoLog(L30332Model.ErrMsg['MSG30333011']);
+                            L30333Biz.aJaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011']);
                             break;
                     }
                 });
