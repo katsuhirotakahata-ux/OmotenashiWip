@@ -120,6 +120,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
     #region マスタ
 
+    #region ドリンクマスタ(TVWL303M)
+    public interface ITVWL303MService
+    {
+        /// <summary>
+        /// ドリンクマスタを取得する
+        /// </summary>
+        List<TVWL303MModel> GetTableAll(string cdKaisya, string cdTenpo);
+    }
+    #endregion
+
     #region 洗車時間枠マスタ(TVWL314M)
     public interface ITVWL314MService
     {

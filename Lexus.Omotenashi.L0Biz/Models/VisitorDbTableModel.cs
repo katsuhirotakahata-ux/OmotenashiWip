@@ -878,6 +878,100 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
     }
     #endregion
 
+    #region ドリンクマスタ(TVWL303M)
+    /// <summary>
+    /// ドリンクマスタ
+    /// </summary> 
+    public class TVWL303MModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// ドリンクコード
+        /// </summary>
+        public string cdDrink { get; set; }
+
+        /// <summary>
+        /// ドリンク名称（PC）
+        /// </summary>
+        public string mjDrinkPC { get; set; }
+
+        /// <summary>
+        /// ドリンク名称（AW）
+        /// </summary>
+        public string mjDrinkAW { get; set; }
+
+        /// <summary>
+        /// 表示順
+        /// </summary>
+        public int nuDisporder { get; set; }
+
+        /// <summary>
+        /// 表示区分
+        /// </summary>
+        public string kbDisp { get; set; }
+
+        /// <summary>
+        /// 削除区分
+        /// </summary>
+        public string kbDelete { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303MModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL303MDTO cnvDto()
+        {
+            TVWL303MDTO dto = new TVWL303MDTO();
+            dto.rCnt = this.rCnt;
+            dto.CdKaisya = this.cdKaisya;
+            dto.CdTenpo = this.cdTenpo;
+            dto.cdDrink = this.cdDrink;
+            dto.mjDrinkPC = this.mjDrinkPC;
+            dto.mjDrinkAW = this.mjDrinkAW;
+            dto.nuDisporder = this.nuDisporder;
+            dto.kbDisp = this.kbDisp;
+            dto.kbDelete = this.kbDelete;
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL303MDTO dto)
+        {
+            this.rCnt = dto.rCnt;
+            this.cdKaisya = dto.CdKaisya;
+            this.cdTenpo = dto.CdTenpo;
+            this.cdDrink = dto.cdDrink;
+            this.mjDrinkPC = dto.mjDrinkPC;
+            this.mjDrinkAW = dto.mjDrinkAW;
+            this.nuDisporder = dto.nuDisporder;
+            this.kbDisp = dto.kbDisp;
+            this.kbDelete = dto.kbDelete;
+        }
+    }
+    #endregion
+
     #region 洗車時間枠マスタ(TVWL314M)
     /// <summary>
     /// 洗車時間枠マスタ

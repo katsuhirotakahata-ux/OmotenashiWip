@@ -401,6 +401,50 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
     #region マスタ
 
+
+    #region 洗車時間枠マスタ(TVWL314M)
+    public class TVWL303MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL303MService
+    {
+        #region コンストラクタ
+        public TVWL303MService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        /// <summary>
+        /// ドリンクマスタを全て取得する
+        /// </summary>
+        /// <returns></returns>
+        public List<TVWL303MModel> GetTableAll(string cdKaisya, string cdTenpo)
+        {
+            List<TVWL303MDTO> dto = this.DbContext.TVWL303M.SelectAll(cdKaisya, cdTenpo);
+            List<TVWL303MModel> model = new List<TVWL303MModel>();
+            for (int i = 0; i < dto.Count(); i++)
+            {
+                var work = new TVWL303MModel();
+                work.setModel(dto[i]);
+                model.Add(work);
+            }
+
+            return model;
+        }
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
+
     #region 洗車時間枠マスタ(TVWL314M)
     public class TVWL314MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL314MService
     {
