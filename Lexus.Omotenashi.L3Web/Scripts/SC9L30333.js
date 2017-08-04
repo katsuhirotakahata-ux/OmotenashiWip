@@ -1214,7 +1214,7 @@ var L30333Const
                 })
             p.done(function (data) {
                 if (data == -1) {
-                    L30333.errorDialog(1, '店内顧客位置',
+                    L30333.errorDialog(2, '店内顧客位置',
                         L3Common.formatString('来店通知ID:{0},チップNo:{1},移動元店内エリア:{2},移動先店内フロア:{3}', rttId, chipNo, fromArea, floorCd));
                 }
             });
@@ -1240,7 +1240,7 @@ var L30333Const
                 })
             p.done(function (data) {
                 if (data == -1) {
-                    L30333.errorDialog(1, '店内顧客位置',
+                    L30333.errorDialog(2, '店内顧客位置',
                         L3Common.formatString('来店通知ID:{0},チップNo:{1},移動元店内エリア:{2},移動先店内エリア:{3}', rttId, chipNo, fromArea, areaCd));
                 }
             });
@@ -1268,7 +1268,7 @@ var L30333Const
                 })
             p.done(function (data) {
                 if (data == -1) {
-                    L30333.errorDialog(1, '店内顧客位置', L3Common.formatString('来店通知ID:{0},チップNo:{1},移動先店内エリア:{2},移動先テーブル:{3}', rttId, chipNo, areaCd, tableNo));
+                    L30333.errorDialog(2, '店内顧客位置', L3Common.formatString('来店通知ID:{0},チップNo:{1},移動先店内エリア:{2},移動先テーブル:{3}', rttId, chipNo, areaCd, tableNo));
                 }
             });
             p.fail(L30333.aJaxErr('moveTable'))
@@ -1358,6 +1358,11 @@ var L30333Const
                     rttId: rttId,
                     chipNo: chipNo
                 })
+            p.done(function (data) {
+                if (data == -1) {
+                    L30333.errorDialog(2, '呈茶ステータス', L3Common.formatString('来店通知ID:{0},チップNo:{1}', rttId, chipNo));
+                }
+            });
             p.fail(L30333.aJaxErr('checkTsiji'))
             return p
         },
