@@ -78,10 +78,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ITVWL315TRepository _TVWL315T;
         private ITVWL317TRepository _TVWL317T;
         private ITVWL318TRepository _TVWL318T;
+        private ITVWL303MRepository _TVWL303M;
         private ITVWL314MRepository _TVWL314M;
         private ITVWL320MRepository _TVWL320M;
         private ITVWL321MRepository _TVWL321M;
         #endregion
+
         #endregion
 
         #region コンストラクタ
@@ -366,6 +368,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         #region マスタ
+        /* ドリンクマスタ(TVWL303M)  */
+        public ITVWL303MRepository TVWL303M
+        {
+            get { return _TVWL303M ?? (_TVWL303M = DbProxy<ITVWL303MRepository>.Create(new TVWL303MRepository(this))); }
+        }
+
         /* 洗車時間枠マスタ(TVWL314M)  */
         public ITVWL314MRepository TVWL314M
         {

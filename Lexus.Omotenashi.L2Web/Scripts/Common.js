@@ -294,3 +294,36 @@ function _writeLog(level, message) {
         }
     });
 }
+
+//登録失敗用エラーメッセージ
+Common.InsertErrorMsg = "の登録が失敗しました。システム管理会社にお問い合せ下さい。";
+//更新失敗用エラーメッセージ
+Common.UpdateErrorMsg = "の更新が失敗しました。システム管理会社にお問い合せ下さい。";
+//削除失敗用エラーメッセージ
+Common.DeleteErrorMsg = "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
+
+//画面に表示するエラーメッセージを取得する
+//メッセージ区分 division　1:登録、2:更新、3:削除
+//パラメータ１：機能名等
+//パラメータ2：機能ID等原因調査に必要な情報
+Common.getDispErrorMsg = function (division, para1, para2) {
+
+    var retMsg = para1;
+
+    //登録
+    if (division == 1) {
+        retMsg += Common.InsertErrorMsg;
+    }
+        //更新
+    else if (division == 2) {
+        retMsg += Common.UpdateErrorMsg;
+    }
+        //削除
+    else {
+        retMsg += Common.DeleteErrorMsg;
+    }
+
+    retMsg += " " + para2;
+
+    return retMsg;
+};
