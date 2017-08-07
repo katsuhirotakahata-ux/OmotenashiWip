@@ -1,0 +1,327 @@
+﻿.graph-body {
+  background: none;
+  cursor: default;
+}
+
+#common-details {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+  background-color: rgba(0,0,0,0.75);
+  height: 100%;
+  z-index: 99;
+  display: block;
+}
+.common-details-border {
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  border: none;
+  border-radius: 0;
+  background-color: #888;
+  height: 100%;
+  width: 100%;
+}
+.common-details-title {
+  background-image: url("../Image/graphHeader.png");
+  background-position-x: 50%;
+  background-position-y: 50%;
+  background-size: 100%;
+  border-radius: 0;
+  font-size: 30px;
+  padding-top: 10px;
+  background-color: #000;
+  height: 60px;
+  text-align: center;
+  width: 100%;
+}
+.common-details-close {
+  position: absolute;
+  right: 45px;
+  top: 30px;
+}
+#common-details-close-img {
+  height: 42px;
+  width: 42px;
+}
+
+/* ヘッダー関連 */
+.common-details-header {
+  position: relative;
+  height: 180px;
+  width: 100%;
+}
+.calendar-control {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  width: 150px;
+  height: 80px;
+}
+
+  .calendar-control input {
+    background: none;
+    background-image: url("../Image/calendar.png");
+    background-size: 100% 100%;
+    border: none;
+    width: 150px;
+    height: 80px;
+    font-size: 25px;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    cursor: pointer;
+  }
+  
+.time-control {
+  position: absolute;
+  top: 20px;
+  left: 200px;
+  width: 150px;
+  height: 80px;
+  background: none;
+  background-image: url("../Image/calendar.png");
+  background-size: 100% 100%;
+}
+  .time-control select {
+    width: 148px;
+    height: 79px;
+    background: rgba(0,0,0,0);
+    border: none;
+    color: white;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    font-size: 25px;
+    font-weight: bold;
+    opacity: 0;
+  }
+  .time-control select > option:not(:checked) {
+    color: black;
+  }
+
+  ::-ms-expand {		/* select要素のデザインを無効にする（IE用） */
+	  display: none;
+  }
+  .time-control p {
+    position: absolute;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    width: 100%;
+    height: 80px;
+    text-align: center;
+    line-height: 80px;
+  }
+
+.graph-display-type {
+  position: absolute;
+  top: 20px;
+  left: 370px;
+  width: 300px;
+  height: 80px;
+}
+
+.display-type:focus:hover {
+  outline: none;
+}
+
+.display-type {
+  display: inline-block;
+  float: left;
+  display: none;
+}
+
+.display-type-label {
+  cursor: pointer;
+  width: 140px;
+  height: 80px;
+  line-height: 80px;
+  text-align: center;
+  display: block;
+  float: left;
+  background: -webkit-linear-gradient(#dedede, #5d5d5d);
+  background: -ms-linear-gradient(#dedede, #5d5d5d);
+  background: linear-gradient(#dedede, #5d5d5d);
+  font-weight: bold;
+  color: black;
+}
+
+.display-type-label {
+  border-top-left-radius: 45px;
+  border-bottom-left-radius: 45px;
+}
+
+.display-type-label:last-child {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  border-top-right-radius: 45px;
+  border-bottom-right-radius: 45px;
+  border-left:solid 1px #FFF
+}
+
+.display-type:checked + .display-type-label {
+  background: -webkit-linear-gradient(#4b4b4b, #131313);
+  background: -ms-linear-gradient(#4b4b4b, #131313);
+  background: linear-gradient(#4b4b4b, #131313);
+  color: #FFF;
+}
+
+#graph-data-button {
+  position: absolute;
+  top: 15px;
+  left: 670px;
+  width: 150px;
+  height: 90px;
+  background-image: url("../Image/data.png");
+  background-size: 100% 100%;
+  padding-top: 12px;
+  padding-left: 15px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+#graph-andon {
+  position: absolute;
+  top: 15px;
+  left: 845px;
+  width: 1000px;
+  height: 150px;
+  background-image: url("../Image/graphAndon.png");
+  background-size: 100% 100%;
+}
+
+.graph-andon-table {
+  width: 996px;
+  height: 100%;
+  border-spacing: 0px;
+  margin-left: 4px;
+}
+
+  .graph-andon-table tbody {
+    border-spacing: 0px;
+  }
+
+  .graph-andon-table tr {
+    border-spacing: 0px;
+  }
+  
+  .graph-andon-table tr:first-child {
+    height: 40px;
+  }
+
+  .graph-andon-table th {
+    width: 150px;
+    vertical-align: middle;
+  }
+  .graph-andon-table td {
+    width: 150px;
+    max-height: 50px;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 45px;
+    font-weight:bold;
+  }
+  .andon-title {
+    font-size: 30px;
+  }
+
+  .graph-andon-table label{
+    max-height: 55px;
+    display: block;
+    line-height: 56px;
+  }
+
+  .graph-andon-border {
+    border-top: solid 1px #FFF;
+  }
+
+
+/* ボディ関連 */
+.common-details-body {
+  height: 800px;
+  width: 100%;
+  position: relative;
+}
+
+#graph-area {
+    width: 1860px;
+    height: 790px;
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    padding-left: 10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #000000;
+    border-radius: 8px;
+    position: absolute;
+    left: 10px;
+}
+
+#chart-area {
+  width: 1840px;
+  height: 760px;
+  float: left;
+}
+
+#legend-area {
+  width: 150px;
+  height: 760px;
+  float: left;
+}
+
+.graph-legend {
+  position: absolute;
+  bottom: 200px;
+  height: 300px;
+  right: 20px;
+  width: 150px;
+}
+.graph-legend-mark {
+  float: left;
+  margin: 5px;
+  height: 25px;
+  width: 20px;
+}
+
+.graph-legend-name {
+  color: #fff;
+  margin: 20px 0;
+}
+
+  .graph-legend-name:after {
+    clear: both;
+  }
+
+.graph-service {
+  /*background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);*/
+  background-color: rgba(243,152,0,1);
+}
+
+.graph-sensya {
+  /*background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);*/
+  background-color: rgba(0,129,204,1);
+}
+
+.graph-syodan {
+  /*background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);*/
+  background-color: rgba(0,154,83,1);
+}
+
+.graph-sonota {
+  /*background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);*/
+  background-color: rgba(231,51,110,1);
+}

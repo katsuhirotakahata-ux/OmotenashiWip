@@ -104,7 +104,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo, string drinkCd2, DateTime? nextTeicya);
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd,
+            decimal cstmrCd, string drinkCd, string drinkNamePC, string drinkNameAW, string tareaCd, string tableNo, int seq, decimal chipNo
+            , string drinkCd2, string drinkNamePC2, string drinkNameAW2, DateTime? nextTeicya);
 
         /// <summary>
         /// 呈茶実績履歴を論理削除する

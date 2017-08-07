@@ -140,5 +140,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return ex.Message;
             }
         }
+
+        /// <summary>
+        /// 留意事項入力マスタを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>留意事項入力マスタリスト</returns>
+        public List<CautionMasterDTO> GetMasterList(string cdKaisya, string cdTenpo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+
+            List<CautionMasterDTO> masterDtoList = this.DbContext.CautionMaster.GetCautionMasterList(cdKaisya, cdTenpo);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return masterDtoList;
+        }
+
     }
 }

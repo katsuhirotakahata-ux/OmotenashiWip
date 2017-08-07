@@ -1620,7 +1620,7 @@ function CommonColsePopUp(iframe) {
 
     // iFrameを非表示
     iframe.hide();
-
+    $(iframe).addClass("iframeRemove");
     // オーバーレイ非表示
     $('#SC9L20115-MainOverlay').hide();
 
@@ -1629,7 +1629,8 @@ function CommonColsePopUp(iframe) {
 
     // iFrameを削除
     setTimeout(function () {
-        iframe.remove();
+        //iframe.remove();
+        $(".iframeRemove").remove();
     }, 1000);
 }
 
