@@ -741,7 +741,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region Product
 
-        #region "共通通知"
+        #region 共通通知
         /// <summary>
         /// 店内お客様位置通知
         /// </summary>
