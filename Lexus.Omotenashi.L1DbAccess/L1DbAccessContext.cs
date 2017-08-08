@@ -20,6 +20,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         private IUpdLastestUpdateRepository _UpdLastestUpdate;
         private IGetRaitenMokutekiConversionRepository _GetRaitenMokutekiConversion;
         private ISC9L10101Repository _SC9L10101Repository;
+        private ISC9L10108Repository _SC9L10108Repository;
         #endregion
 
         #region コンストラクタ
@@ -56,6 +57,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         public ISC9L10101Repository SC9L10101Repository
         {
             get { return _SC9L10101Repository ?? (_SC9L10101Repository = DbProxy<ISC9L10101Repository>.Create(new SC9L10101Repository(this))); }
+        }
+        public ISC9L10108Repository SC9L10108Repository
+        {
+            get { return _SC9L10108Repository ?? (_SC9L10108Repository = DbProxy<ISC9L10108Repository>.Create(new SC9L10108Repository(this))); }
         }
         #endregion
     }

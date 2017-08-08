@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Text;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L1Biz.Service;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -100,7 +101,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 searchText = Request["searchText"];
             }
 
-            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"), displayMode, searchFlag, searchText);
+            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
+                date.ToString("yyyy/MM/dd"), SC9L10101Service.MinTime, date.ToString("yyyy/MM/dd"), SC9L10101Service.MaxTime, displayMode, searchFlag, searchText);
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
             return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
         }

@@ -1,0 +1,72 @@
+﻿<div id="headerArea" class="header">
+  <div class="title">@ViewBag.Title</div>
+  <div class="setting">
+    <ul id="header-setting">
+      <li>
+        <span id="header-time">0000年00月00日 00:00</span>
+        <img id="header-setting-icon" class="header-setting-icon" src="@Url.Content(WebUtil.PathPrefix + "/Image/setting.png")" alt="Setting" />
+        <ul>
+          <li><a id="header-menu-setting-open" onclick="OpenHeaderMenuSetting('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")')">画面遷移メニュー設定</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="log">
+      <ul id="header-menu">
+        <li><img id="header-logo" class="header-logo" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")" alt="LEXUS" />
+          <ul id="header-menu-list">
+            <script type="text/javascript">
+                writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
+            </script>
+          </ul>
+        </li>
+      </ul>
+  </div>
+</div>
+
+<div id="header-menu-setting">
+  <div class="dialog-title">画面遷移メニュー設定</div>
+
+  <div id="header-menu-setting-content">
+    <div>
+      <div>
+        画面名　
+        <span id="header-menu-setting-name-error" class="error-message"></span>
+        <br />
+        <input id="header-menu-setting-name" type="text" class="header-name-setting-input" maxlength="60" />
+      </div>
+      <div>
+        URL　
+        <span id="header-menu-setting-url-error" class="error-message"></span>
+        <br />
+        <input id="header-menu-setting-url" type="text" class="header-name-setting-input" maxlength="256" />
+      </div>
+    </div>
+
+    <div><button id="header-menu-setting-add" class="btn" style="position:absolute; top:120px; left:650px;">追加</button></div>
+
+    <div>
+      <table id="header-menu-setting-list">
+        <tbody id="header-menu-setting-list-body">
+          <tr><td><input type="checkbox" />名前</td><td>URL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="bottom-buttons">
+        <span id="header-menu-setting-error" class="error-message"></span>
+        　
+        <button id="header-menu-setting-up" class="btn">↑</button>
+        <button id="header-menu-setting-down" class="btn">↓</button>
+        　
+        <button id="header-menu-setting-delete" class="btn">削除</button>
+      </div>
+
+      <div class="bottom-buttons">
+        <button id="header-menu-setting-cancel" class="btn" style="width: 49%">キャンセル</button>
+        <button id="header-menu-setting-regist" class="btn" style="width: 49%" onclick="WriteHeaderMenuSetting('@Url.Content(WebUtil.PathPrefix + "/SC9L00401")')">登録</button>
+      </div>
+    </div>
+  </div>
+</div>

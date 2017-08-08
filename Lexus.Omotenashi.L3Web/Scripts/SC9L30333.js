@@ -1634,11 +1634,6 @@ $(function () {
                     if (chip.length > 0)
                         L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
-                case 4010:  // 担当通知
-                    var chip = L30333.getChipElement(elm.para.rttCd, 1)
-                    if (chip.length > 0)
-                        L30333Biz.updateChip(elm.para.rttCd, 1)
-                    break
                 case 4030:  // 人エリア移動
                     var onComp = function () {
                         L30333.closePopup(elm.para.movePrevTenpoArea)
@@ -1778,6 +1773,7 @@ $(function () {
 
                     break
                 case 2040:  // 目的編集通知
+                case 4010:  // 担当通知
                 case 4140:  // 顔/目的紐づけ通知
                 case 4240:  // 受付詳細情報変更通知
                 case 4280:  // 新規お客様名変更操作
@@ -1973,12 +1969,9 @@ $(function () {
                             L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333004'])
                             break;
                         case "0002":     // 受付未完了エラー
-                            L30333Biz.aJaxErrDataNoLog(L30332Model.ErrMsg['MSG30333011']);
+                            L30333Biz.aJaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011']);
                             break;
                     }
-                });
-
-                p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
                 });
             };
             if (L30337Model.draggingData.chipType == '2') {

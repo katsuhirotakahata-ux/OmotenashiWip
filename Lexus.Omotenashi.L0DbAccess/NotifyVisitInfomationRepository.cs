@@ -915,11 +915,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// ご用命リストテーブルにステータスを更新する
+        /// ご用命リストテーブルのステータスを更新する（退店処理用）
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="cancel">キャンセル有無</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateTVWL021TStatusCD(decimal NotifyVisitID)
+        public int UpdateTVWL021TStatusCDLeave(decimal NotifyVisitID, bool cancel)
         {
             int ret = 0;
             try
@@ -941,7 +942,14 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
-                    command.Add(":CD_STATUS", "00");
+                    if (cancel)
+                    {
+                        command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+                    }
+                    else
+                    {
+                        command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Complete);
+                    }
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -1081,11 +1089,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 申し送りリストテーブルにステータスを更新する
+        /// 申し送りリストテーブルのステータスを更新する（退店処理用）
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="cancel">キャンセル有無</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateTVWL022TStatusCD(decimal NotifyVisitID)
+        public int UpdateTVWL022TStatusCDLeave(decimal NotifyVisitID, bool cancel)
         {
             int ret = 0;
             try
@@ -1095,8 +1104,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL022T ");
-                    sql.AppendLine("    SET CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_90 THEN :CD_STATUS_00 ");
-                    sql.AppendLine("                         WHEN CD_STATUS = :CD_STATUS_91 THEN :CD_STATUS_10 ");
+                    sql.AppendLine("    SET CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_1_1 THEN :CD_STATUS_1_2 ");
+                    sql.AppendLine("                         WHEN CD_STATUS = :CD_STATUS_2_1 THEN :CD_STATUS_2_2 ");
                     sql.AppendLine("                         ELSE CD_STATUS ");
                     sql.AppendLine("                    END ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
@@ -1108,10 +1117,24 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
-                    command.Add(":CD_STATUS_00", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
-                    command.Add(":CD_STATUS_10", L0Constant.TVWL022TConst.CD_STATUS.Done);
-                    command.Add(":CD_STATUS_90", L0Constant.TVWL022TConst.CD_STATUS.Complete);
-                    command.Add(":CD_STATUS_91", L0Constant.TVWL022TConst.CD_STATUS.DoneComplete);
+                    if (cancel)
+                    {
+                        // 非用済み
+                        command.Add(":CD_STATUS_1_1", L0Constant.TVWL022TConst.CD_STATUS.Complete);
+                        command.Add(":CD_STATUS_1_2", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+                        // 用済み
+                        command.Add(":CD_STATUS_2_1", L0Constant.TVWL022TConst.CD_STATUS.DoneComplete);
+                        command.Add(":CD_STATUS_2_2", L0Constant.TVWL022TConst.CD_STATUS.Done);
+                    }
+                    else
+                    {
+                        // 非用済み
+                        command.Add(":CD_STATUS_1_1", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+                        command.Add(":CD_STATUS_1_2", L0Constant.TVWL022TConst.CD_STATUS.Complete);
+                        // 用済み
+                        command.Add(":CD_STATUS_2_1", L0Constant.TVWL022TConst.CD_STATUS.Done);
+                        command.Add(":CD_STATUS_2_2", L0Constant.TVWL022TConst.CD_STATUS.DoneComplete);
+                    }
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -1176,6 +1199,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
+
         #endregion
     }
 }

@@ -2634,7 +2634,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   FROM TVWL315T                ");
                 sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
                 sb.AppendLine("    AND CD_TENPO   = :CD_TENPO  ");
-                sb.AppendLine("    AND CD_VCL     = :CD_VCL    ");
                 sb.AppendLine("    AND KB_DELETE  = :KB_DELETE ");
                 sb.AppendLine("    AND DT_DISABLED IS NULL     ");
                 if (cdYoyaku.HasValue)
@@ -2650,7 +2649,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":CD_VCL", cdVcl);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.CommandText = sb.ToString();
                 this.Fill(dt, cmd);

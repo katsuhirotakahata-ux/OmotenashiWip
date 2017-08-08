@@ -252,6 +252,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var customerEntity = info.CustomerInfo;
             var vehicleEntity = info.VehicleInfo;
 
+            // 来店通知時のステータス初期化処理
+            SetInitStatusResult result = ServiceContext.VisitorService.SetInitStatus(info.Notification.CdKaisya, info.Notification.CdTenpo, info.Notification.CdRtt, vehicleEntity.CdCstmr.Value, vehicleEntity.CdVcl.Value); 
+
             // 各種端末に通知
             #region AppleWatchへの通知処理
             //※予定リストが存在する場合は、
@@ -735,7 +738,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                     , NOTIFY_TUTI_ID
                                     , notifyEntity.CdRtt
                                     , notifyEntity.CdCstmr
-                                    , notifyEntity.CdVcl);
+                                    , notifyEntity.CdVcl
+                                    , result.resultInitData.FloorCd);
 
             //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
             // 当API がWatchへの通知：4260を送信
@@ -1401,13 +1405,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vehicleId">車両ID</param>
-        private void SendPushToStoreManagement(string kaisyaCd, string tenpoCd, decimal tutiId, decimal raitenTutiId, decimal cstmrCd, decimal vehicleId)
+        private void SendPushToStoreManagement(string kaisyaCd, string tenpoCd, decimal tutiId, decimal raitenTutiId, decimal cstmrCd, decimal vehicleId, string FloorCd)
         {
             string logParam = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], tutiId=[{2}], raitenTutiId=[{3}]", kaisyaCd, tenpoCd, tutiId, raitenTutiId);
             Log.Info("NotifyVisitService.SendPushToStoreManagement " + logParam);
-
-            // 来店通知時のステータス初期化処理
-            SetInitStatusResult result = ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, raitenTutiId, cstmrCd, vehicleId); 
 
             // パラメータ作成
             Dictionary<string, string> param = new Dictionary<string, string>();
@@ -1422,7 +1423,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param.Add("rttCd", raitenTutiId.ToString());
 
             // 店内フロアコード
-            param.Add("tFloorCd", result.resultInitData.FloorCd);
+            param.Add("tFloorCd", FloorCd);
 
             // Push通知
             SendPush(kaisyaCd, tenpoCd, tutiId.ToString(), param);
