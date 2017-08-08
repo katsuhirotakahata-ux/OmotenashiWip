@@ -529,41 +529,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region prototype
         /// <summary>
-        /// 応対SC紐づけ通知
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="ck"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        public PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, decimal rttId)
-        {
-            Dictionary<string, string> param = GetCommonParameter(ck);
-            param[PushNotify.RTT_CD] = rttId.ToString();
-            return SendNotify(PushNotify.ID.VISITOR_SET_SC_VISITOR, funcId, ck, param);
-        }
-
-        /// <summary>
-        /// SC在店設定変更通知
-        /// </summary>
-        public PushResult SendNotifyScScheduleSet(string funcId, CommonKey cmnKey)
-        {
-            // SC在店設定変更通知
-            return SendNotifyCommon(PushNotify.ID.SC_SCHEDULE_SET_VISITOR, funcId, cmnKey);
-        }
-
-        /// <summary>
-        /// チップコピー通知
-        /// </summary>
-        public PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, decimal rtt, string cdTenpoArea)
-        {
-            // お客様行先管理へ通知送信
-            Dictionary<string, string> param = GetCommonParameter(cmnKey);
-            param[PushNotify.RTT_CD] = rtt.ToString();
-            param[PushNotify.TAREA_CD] = cdTenpoArea.ToString();
-            return SendNotify(PushNotify.ID.VISITOR_CHIP_COPY_VISITOR, funcId, cmnKey, param);
-        }
-
-        /// <summary>
         /// チップコピー通知
         /// </summary>
         public PushResult SendNotifyVisitorChipCopy(string funcId, CommonParameter cmnParam, decimal rtt, int chipNo, string tFloor, string cdTenpoArea, string tableNo, string mode)
@@ -590,178 +555,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.RTT_CD] = rtt.ToString();
             param[PushNotify.CHIP_NO] = chipNo.ToString();
             return SendNotify(PushNotify.ID.TEICYA_VISITOR, funcId, cmnKey, param);
-        }
-
-        /// <summary>
-        /// 満席通知送信
-        /// </summary>
-        public PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, string cdTArea)
-        {
-            // パラメータチェック
-            if (cdTArea == null)
-            {
-                Log.Error(LogUtil.CreateCommonMsg(funcId, UserId, "Parameter Err : cdTArea:" + cdTArea));
-                return new PushResult(PushNotify.PARA_ERR);
-            }
-
-            // お客様行先管理へ通知送信
-            Dictionary<string, string> param = GetCommonParameter(cmnKey);
-            param[PushNotify.TAREA_CD] = cdTArea;
-            return SendNotify(PushNotify.ID.TENPO_AREA_FULL_VISITOR, funcId, cmnKey, param);
-        }
-
-        /// <summary>
-        /// 退店登録時のプッシュ通知送信
-        /// </summary>
-        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
-        {
-            PushNotify.ID pushId;
-            PushResult wPush;
-            PushResult ret = new PushResult();
-
-            // 退店以外は処理しない
-            if (kbTaiten != "1")
-                return ret;
-
-            var param = GetCommonParameter(cmnKey);
-            param[PushNotify.RTT_CD] = rtt.ToString();
-            param[PushNotify.CHIP_NO] = noChip.ToString();
-
-            // お客様行先管理へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
-            wPush = SendNotify(pushId, funcId, cmnKey, param);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // 退店リストへ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
-            wPush = SendNotify(pushId, funcId, cmnKey, param);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            #region お見送り通知
-            wPush = SendNotifyOmiokuri(funcId, cmnKey, rtt, noChip, cstmrId);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-            #endregion お見送り通知
-
-            return ret;
-        }
-
-        /// <summary>
-        /// お見送り通知
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cmnKey"></param>
-        /// <param name="rtt"></param>
-        /// <param name="noChip"></param>
-        /// <param name="cstmrId"></param>
-        /// <returns></returns>
-        public PushResult SendNotifyOmiokuri(string funcId, CommonKey cmnKey, decimal rtt, decimal noChip, decimal cstmrId)
-        {
-            PushResult ret = new PushResult();
-
-            // 全ての人が退店したら、通知を送信する必要がある
-            // メインチップもしくは、最後のコピーチップ
-            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, noChip, cstmrId);
-            var pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
-            var p = GetCommonParameter(cmnKey);
-            p["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            p["KANAMEI"] = dto.oyakuMeiKana;        // 顧客表示名称(ｶﾅ)
-            p["KANJIMEI"] = dto.oyakuMeiKanji;      // 顧客表示名称(漢字)
-            p["FGSAMA"] = dto.newFlag;              // 様不要フラグ
-            p["TOKKI"] = dto.Tokki;                 // 特記事項
-            p["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間
-            p["MOKUTEKI"] = dto.Purpose;            // 来店目的
-            p["SYASYU"] = dto.CarName;              // 車名
-            p["IRO"] = dto.Color;                   // 車色
-            p["SYABAN"] = dto.Number;               // 整理番号
-            // 画像URL
-            if (!string.IsNullOrEmpty(dto.ImageUrl))
-                p["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
-            // 留意事項
-            if (!string.IsNullOrEmpty(dto.Note))
-                p["RYUI"] = dto.Note;
-
-            // メモ(申し送り事項)
-            if (!string.IsNullOrEmpty(dto.Mousiokuri))
-                p["MEMO"] = dto.Mousiokuri;
-            var wPush = SendNotify(pushId, funcId, cmnKey, p);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 退店取消時のプッシュ通知送信
-        /// </summary>
-        public PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten)
-        {
-            PushNotify.ID pushId;
-            PushResult wPush;
-            PushResult ret = new PushResult();
-
-            // お客様行先管理へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
-            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // 退店リストへ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
-            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // お見送り受付(AppleWatch)へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
-            var param = GetCommonParameter(cmnKey);
-            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            wPush = SendNotify(pushId, funcId, cmnKey, param);
-            //wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-
-            var kb = DbContext.L3PushNotify.GetChipType(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
-            if (kb == L3Constant.DB.KB_RCHIP.PARENT)
-            {
-                // 来店受付管理画面へ通知送信
-                pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
-                wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
-                if (wPush.Result == PushNotify.ERR)
-                    ret.SetErrId(pushId);
-            }
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 店内お客様位置通知
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="ck"></param>
-        /// <param name="rttId">来店通知ID</param>
-        /// <param name="chipNo">チップNo</param>
-        /// <param name="cdTareaPrev">移動元店内エリアコード</param>
-        /// <param name="cdTareaNext">移動先店内エリアコード</param>
-        /// <returns></returns>
-        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext)
-        {
-            if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
-                return new PushResult(PushNotify.PARA_ERR);
-
-            var pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
-            var param = new Dictionary<string, string>();
-            param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
-            param[PushNotify.TENPO_CD] = ck.TenpoCd;
-            param[PushNotify.RTT_CD] = rttId.ToString();
-            param[PushNotify.CHIP_NO] = chipNo.ToString();
-            param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
-            param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
-
-            return SendNotify(pushId, funcId, ck, param);
         }
 
         /// <summary>
@@ -793,67 +586,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return SendNotify(pushId, funcId, ck, param);
         }
-
-        /// <summary>
-        /// TODO通知
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="ck"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        public PushResult SendNotifyTodo(string funcId, CommonKey ck, decimal rttId)
-        {
-            var pushId = PushNotify.ID.VISITOR_TODO;
-            var param = new Dictionary<string, string>();
-            param[PushNotify.RTT_CD] = rttId.ToString();
-            return SendNotify(pushId, funcId, ck, param);
-        }
-
-        #region お客様詳細画面(SCL30303)
-        /// <summary>
-        /// お客様詳細画面の更新ボタン押下時
-        /// </summary>
-        public PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea)
-        {
-            PushResult ret = new PushResult();
-
-            // null変換
-            befTArea = (befTArea == null ? "" : befTArea);
-            aftTArea = (aftTArea == null ? "" : aftTArea);
-
-            // 人管理画面へ通知送信
-            PushNotify.ID pushId = PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL;
-            PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // 来店受付管理画面へ通知送信
-            pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
-            wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // 人管理画面(エリア移動)へ通知送信
-            if (befTArea != aftTArea)
-            {
-
-                pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
-
-                // 送信パラメータ追加
-                Dictionary<string, string> para = GetCommonParameter(cmnKey);
-                para[PushNotify.MOVE_PREV_TENPO_AREA] = befTArea;
-                para[PushNotify.MOVE_NEXT_TENPO_AREA] = aftTArea;
-
-                // プッシュ通知送信
-                wPush = SendNotify(pushId, funcId, cmnKey, para);
-                if (wPush.Result == PushNotify.ERR)
-                    ret.SetErrId(pushId);
-            }
-
-            return ret;
-        }
-        #endregion
-
 
         /// <summary>
         /// 洗車拭上通知
@@ -932,49 +664,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
-        /// 作業警告通知
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="commonParam"></param>
-        /// <param name="rtt"></param>
-        /// <returns></returns>
-        public PushResult SendNotifyWorkWarning(string funcId, CommonParameter commonParam, decimal rttId)
-        {
-            PushResult ret = new PushResult();
-
-#if false
-            // 全ての人が退店したら、通知を送信する必要がある
-            // メインチップもしくは、最後のコピーチップ
-            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(commonParam.cdKaisya, commonParam.cdTenpo, rttId, noChip, cstmrId);
-            var pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
-            var p = GetCommonParameter(cmnKey);
-            p["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            p["KANAMEI"] = dto.siyoMeiKana;         // 顧客表示名称(ｶﾅ)
-            p["KANJIMEI"] = dto.siyoMeiKanji;       // 顧客表示名称(漢字)
-            p["FGSAMA"] = dto.newFlag;              // 様不要フラグ
-            p["TOKKI"] = dto.Tokki;                 // 特記事項
-            p["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間
-            p["MOKUTEKI"] = dto.Purpose;            // 来店目的
-            p["SYASYU"] = dto.CarName;              // 車名
-            p["IRO"] = dto.Color;                   // 車色
-            p["SYABAN"] = dto.Number;               // 整理番号
-            // 画像URL
-            if (!string.IsNullOrEmpty(dto.ImageUrl))
-                p["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
-            // 留意事項
-            if (!string.IsNullOrEmpty(dto.Note))
-                p["RYUI"] = dto.Note;
-            // 申し送り事項
-            if (!string.IsNullOrEmpty(dto.Mousiokuri))
-                p["MEMO"] = dto.Mousiokuri;
-            var wPush = SendNotify(pushId, funcId, cmnKey, p);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-#endif
-            return ret;
-        }
-
-        /// <summary>
         /// 共通通知処理
         /// </summary>
         private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null)
@@ -983,19 +672,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Dictionary<string, string> param = GetCommonParameter(cmnKey);
             if (rtt != null)
                 param[PushNotify.RTT_CD] = rtt.ToString();
-
-            // プッシュ通知送信
-            return SendNotify(pushId, funcId, cmnKey, param);
-        }
-
-        /// <summary>
-        /// L2 - 受付通知共通処理
-        /// </summary>
-        private PushResult SendNotifyL2Common(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal rtt)
-        {
-            // 送信パラメータ追加
-            Dictionary<string, string> param = new Dictionary<string, string>();
-            param[PushNotify.GATE_CAMERA_CD] = this.DbContext.L3PushNotify.GetGateCameraCode(rtt);
 
             // プッシュ通知送信
             return SendNotify(pushId, funcId, cmnKey, param);
@@ -1420,7 +1096,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #endregion
 
-        #region 共通処理
+        #region 通知送信の共通処理
         /// <summary>
         /// 共通パラメータ設定取得
         /// </summary>
