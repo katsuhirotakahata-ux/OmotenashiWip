@@ -362,6 +362,72 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 業務ブロックコード
                 /// </summary>
                 public static readonly string CdGmBlock = "L01";
+
+                /// <summary>
+                /// グラフ開始時間
+                /// </summary>
+                public static class GraphStartTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0005";
+                }
+
+                /// <summary>
+                /// グラフ終了時間
+                /// </summary>
+                public static class GraphEndTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0006";
+                }
+
+                /// <summary>
+                /// グラフ表示間隔
+                /// </summary>
+                public static class GraphIntervalTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0007";
+                }
+
+                /// <summary>
+                /// 表示対象時間-開始時間
+                /// </summary>
+                public static class TmDisplayStartTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0008";
+                }
+
+                /// <summary>
+                /// 表示対象時間-終了時間
+                /// </summary>
+                public static class TmDisplayEndTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0009";
+                }
+
+                /// <summary>
+                /// 表示対象時間-表示間隔
+                /// </summary>
+                public static class TmDisplayIntervalTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0010";
+                }
             }
 
             /// <summary>
@@ -585,6 +651,36 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 洗車無し
                 /// </summary>
                 public static readonly string OFF = "1";
+            }
+        }
+
+        #endregion
+
+        #region 画面表示エラーメッセージ 定数値
+
+        /// <summary>
+        /// 画面表示エラーメッセージ
+        /// </summary>
+        public static class DisplayErrorMessageConst
+        {
+            /// <summary>
+            /// メッセージ区分
+            /// </summary>
+            public static class MG_CLS
+            {
+                /// <summary>
+                /// 登録エラー
+                /// </summary>
+                public static readonly string INSERT = "の登録が失敗しました。システム管理会社にお問い合せ下さい。";
+
+                /// <summary>
+                /// 更新エラー
+                /// </summary>
+                public static readonly string UPDATE = "の更新が失敗しました。システム管理会社にお問い合せ下さい。";
+                /// <summary>
+                /// 削除エラー
+                /// </summary>
+                public static readonly string DELETE = "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
             }
         }
 

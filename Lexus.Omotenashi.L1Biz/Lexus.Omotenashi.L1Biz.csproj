@@ -46,14 +46,25 @@
     <Compile Include="Models\ReservationBatchModel.cs" />
     <Compile Include="Models\SC9L10101Model.cs" />
     <Compile Include="Models\SC9L10103Model.cs" />
+    <Compile Include="Models\SC9L10108Andon.cs" />
+    <Compile Include="Models\SC9L10108AndonData.cs" />
+    <Compile Include="Models\SC9L10108AndonDataAct.cs" />
+    <Compile Include="Models\SC9L10108AndonDataPln.cs" />
+    <Compile Include="Models\SC9L10108AndonDataBase.cs" />
+    <Compile Include="Models\SC9L10108Graph.cs" />
+    <Compile Include="Models\SC9L10108GraphData.cs" />
+    <Compile Include="Models\SC9L10108Model.cs" />
+    <Compile Include="Models\SC9L10108CsvDataAct.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\GetReservationBatchService.cs" />
+    <Compile Include="Service\Interface\ISC9L10108Service.cs" />
     <Compile Include="Service\ReservationRefreshBatchService.cs" />
     <Compile Include="Service\Interface\IReservationRefreshBatchService.cs" />
     <Compile Include="Service\Interface\IGetReservationBatchService.cs" />
     <Compile Include="Service\Interface\ISC9L10101Service.cs" />
     <Compile Include="Service\L1ServiceContext.cs" />
     <Compile Include="Service\SC9L10101Service.cs" />
+    <Compile Include="Service\SC9L10108Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

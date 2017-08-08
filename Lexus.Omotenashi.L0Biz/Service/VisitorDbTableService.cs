@@ -8,14 +8,13 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0Biz.Service.Interface.Table;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 using System.Reflection;
 
 
-namespace Lexus.Omotenashi.L0Biz.Service.Table
+namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class VisitorDbTableService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitorDbTableService
     {
@@ -185,21 +184,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
 
         #region SELECT
         /// <summary>
-        /// 来店通知単位のデータを取得する
+        /// ﾁｯﾌﾟ情報を取得する
         /// </summary>
         /// <returns></returns>
-        public List<TVWL310TModel> GetTable(string cdKaisya, string cdTenpo, decimal rttCd)
+        public TVWL310TModel GetTable(string cdKaisya, string cdTenpo, decimal rttCd, decimal chipNo)
         {
-            List<TVWL310TDTO> dto = this.DbContext.TVWL310T.Select(cdKaisya, cdTenpo, rttCd);
-            List<TVWL310TModel> model = new List<TVWL310TModel>();
-            for (int i = 0; i < dto.Count(); i++)
-            {
-                var work = new TVWL310TModel();
-                work.setModel(dto[i]);
-                model.Add(work);
-            }
-
-            return model;
+            TVWL310TDTO dto = this.DbContext.TVWL310T.Select(cdKaisya, cdTenpo, rttCd, chipNo);
+            return new TVWL310TModel(dto);
         }
         #endregion
 
@@ -382,6 +373,50 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
     #endregion
 
     #region マスタ
+
+
+    #region 洗車時間枠マスタ(TVWL314M)
+    public class TVWL303MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL303MService
+    {
+        #region コンストラクタ
+        public TVWL303MService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        /// <summary>
+        /// ドリンクマスタを全て取得する
+        /// </summary>
+        /// <returns></returns>
+        public List<TVWL303MModel> GetTableAll(string cdKaisya, string cdTenpo)
+        {
+            List<TVWL303MDTO> dto = this.DbContext.TVWL303M.SelectAll(cdKaisya, cdTenpo);
+            List<TVWL303MModel> model = new List<TVWL303MModel>();
+            for (int i = 0; i < dto.Count(); i++)
+            {
+                var work = new TVWL303MModel();
+                work.setModel(dto[i]);
+                model.Add(work);
+            }
+
+            return model;
+        }
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
 
     #region 洗車時間枠マスタ(TVWL314M)
     public class TVWL314MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL314MService

@@ -11,7 +11,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
-using Lexus.Omotenashi.L3DbAccess.Interface.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -239,36 +239,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>
-        public int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList)
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            foreach (TaitenCustomer item in tList)
-            {
-                var ro = new RegistOutside();
-                ro.RttCd = item.CdRtt;
-                ro.ChipNo = item.NoRchip;
-                ro.CstmrCd = item.CdCstmr;
-                ro.ExistKbn = "1";
-
-                var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
-                if (ret != ReturnCode.SUCCESS)
-                {
-                    Log.Error(string.Format("退店登録に失敗  RttCd:{0} ChipNo:{1} CstmrCd:{2}", ro.RttCd, ro.ChipNo, ro.CstmrCd));
-                    throw new Exception("退店登録に失敗しました");
-                }
-            }
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ReturnCode.SUCCESS;
-        }
-
-        /// <summary>
         /// 外出戻り客　エリア移動
         /// </summary>
         /// <param name="cp">共通キークラス</param>
@@ -284,31 +254,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
 
             return ret;
-        }
-
-        /// <summary>
-        /// 応対SC解除
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>
-        public int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList)
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            foreach (TaitenCustomer item in tList)
-            {
-                var ret = ServiceContext.scStaff.SetScOutaiCancel(cp, item.CdRtt);
-
-                if (ret != ReturnCode.SUCCESS)
-                {
-                    Log.Error(string.Format("応対SC解除に失敗  RttCd:{0}", item.CdRtt));
-                    throw new Exception("応対SC解除に失敗しました");
-                }
-            }
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ReturnCode.SUCCESS;
         }
 
         /// <summary>

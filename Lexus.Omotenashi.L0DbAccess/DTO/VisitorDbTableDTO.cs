@@ -215,7 +215,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// チップ区分
         /// </summary>
         [Column("KB_RCHIP")]
-        public int KbRChip { get; set; }
+        public string KbRChip { get; set; }
 
         /// <summary>
         /// 店内エリアCD
@@ -473,6 +473,78 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
 
 
     #region マスタテーブル
+
+
+    #region ドリンクマスタ(TVWL303M)
+    /// <summary>
+    /// 洗車時間枠マスタ
+    /// </summary>
+    public class TVWL303MDTO : BasicDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// ドリンクコード
+        /// </summary>
+        [Column("CD_DRINK")]
+        public string cdDrink { get; set; }
+
+        /// <summary>
+        /// ドリンク名称（PC）
+        /// </summary>
+        [Column("MJ_DNAME")]
+        public string mjDrinkPC { get; set; }
+
+        /// <summary>
+        /// ドリンク名称（AW）
+        /// </summary>
+        [Column("MJ_DNAMEA")]
+        public string mjDrinkAW { get; set; }
+
+        /// <summary>
+        /// 表示順
+        /// </summary>
+        [Column("NU_DISPORDR")]
+        public int nuDisporder { get; set; }
+
+        /// <summary>
+        /// 表示区分
+        /// </summary>
+        [Column("KB_DISP")]
+        public string kbDisp { get; set; }
+
+        /// <summary>
+        /// 削除区分
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string kbDelete { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303MDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303MDTO(string user = null, string program = null)
+            : base("TVWL303M", user, program)
+        {
+        }
+    }
+    #endregion
 
     #region 洗車時間枠マスタ(TVWL314M)
     /// <summary>

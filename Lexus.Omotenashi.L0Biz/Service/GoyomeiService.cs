@@ -247,5 +247,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             this.DbContext.Goyomei.UpdateCdRtuke(cdYoyaku, cdRtt);
         }
+
+        /// <summary>
+        /// ご用命マスタを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>ご用命マスタリスト</returns>
+        public List<GoyomeiMasterDTO> GetMasterList(string cdKaisya, string cdTenpo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}", cdKaisya, cdTenpo));
+
+            List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return masterDtoList;
+        }
     }
 }

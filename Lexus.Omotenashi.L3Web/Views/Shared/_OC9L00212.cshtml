@@ -1,0 +1,46 @@
+﻿@using Lexus.Omotenashi.L0Biz.Models;
+@{
+    var vmodel = (OC9L00212Model)ViewData["OC9L00212Model"];
+    if (vmodel == null)
+    {
+        vmodel = new OC9L00212Model();
+    }
+}
+<ul class="inputRow bookinfodetail" >
+    @if (vmodel.matiazukariKb == "1")
+    {
+        <li class="matiazukariKb inputRowBox1 activebtn" data-kbn="1">待ち</li>
+        <li class="matiazukariKb inputRowBox1" data-kbn="2">外出</li>
+    }
+    else if(vmodel.matiazukariKb == "2")
+    {
+        <li class="matiazukariKb inputRowBox1" data-kbn="1">待ち</li>
+        <li class="matiazukariKb inputRowBox1 activebtn" data-kbn="2">外出</li>
+    }
+    else {
+        <li class="matiazukariKb inputRowBox1" data-kbn="1">待ち</li>
+        <li class="matiazukariKb inputRowBox1" data-kbn="2">外出</li>
+    }
+    <li class="inputRowCol1">&nbsp</li>
+    <li><input class="inputRowBox2" type="text" id="modoriDate" value="@vmodel.modoriDd" maxlength="5"/></li>
+    <li><input class="inputRowBox2" type="text" id="modoriTime" value="@vmodel.modoriTm" maxlength="5"/></li>
+</ul>
+<ul class="inputRow justcont"id="InputAssistance">
+
+    @if (vmodel.InputAssistanceList != null)
+    {
+        foreach (var item in vmodel.InputAssistanceList)
+        {
+        <li class="inputRowBox3" data-value="@item.SettingValue" data-code="@item.SettingCode">@item.SettingKey</li>
+        }
+    }
+</ul>
+<ul class="inputRow">
+    <li><textarea class="inputRowText" id="sntagymeMj" maxlength="1024">@vmodel.sntagymeMj</textarea></li>
+</ul>
+@Html.Hidden("mokutekiCd", vmodel.mokutekiCd)
+@Html.Hidden("ModoriTimeInterval", vmodel.ModoriTimeInterval)
+@Html.Hidden("YoyokuFlg", vmodel.fgYotei)
+@Html.Hidden("RaitenTutiId", vmodel.rttCd)
+@Html.Hidden("KokyakuId", vmodel.cstmrCd)
+@Html.Hidden("SyaryoId", vmodel.vclCd)

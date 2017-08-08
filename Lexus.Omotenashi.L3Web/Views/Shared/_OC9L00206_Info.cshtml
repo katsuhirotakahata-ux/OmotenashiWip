@@ -1,0 +1,88 @@
+﻿<table class="OC9L00206-name-list">
+  <tr>
+    <th>お客様名</th>
+    <td>
+      <span id="OC9L00206-holder-kana" class="OC9L00206-person-kana"></span>
+      <input id="OC9L00206-holder-sei-kana-input" class="OC9L00206-person-sei-kana-input OC9L00206-hide" type="text" />
+      <input id="OC9L00206-holder-mei-kana-input" class="OC9L00206-person-mei-kana-input OC9L00206-hide" type="text" />
+    </td>
+    <td class="OC9L00206-person-suffix"></td>
+  </tr>
+  <tr>
+    <th></th>
+    <td>
+      <span id="OC9L00206-holder-name" class="OC9L00206-person-name"></span>
+      <input id="OC9L00206-holder-name-input" class="OC9L00206-person-name-input OC9L00206-hide" type="text" maxlength="60" />
+    </td>
+    <td class="OC9L00206-person-suffix">様</td>
+  </tr>
+  <tr>
+    <th>使用者</th>
+    <td>
+      <span id="OC9L00206-user-kana" class="OC9L00206-person-kana"></span>
+      <input id="OC9L00206-user-sei-kana-input" class="OC9L00206-person-sei-kana-input OC9L00206-hide" type="text" />
+      <input id="OC9L00206-user-mei-kana-input" class="OC9L00206-person-mei-kana-input OC9L00206-hide" type="text" />
+    </td>
+    <td class="OC9L00206-person-suffix"></td>
+  </tr>
+  <tr>
+    <th><button class="btn OC9L00206-user-edit">編集</button></th>
+    <td>
+      <span id="OC9L00206-user-name" class="OC9L00206-person-name"></span>
+      <input id="OC9L00206-user-name-input" class="OC9L00206-person-name-input OC9L00206-hide" type="text" maxlength="60" />
+    </td>
+    <td class="OC9L00206-person-suffix">様</td>
+  </tr>
+</table>
+
+<div>
+  <img id="OC9L00206-kao-img" class="OC9L00206-picture" src="@Url.Content(WebUtil.PathPrefix + "/Image/no_image.png")" />
+  <input id="OC9L00206-no-img" class="OC9L00206-hide" type="text" value="@Url.Content(WebUtil.PathPrefix + "/Image/no_image.png")" />
+  <div style="width:100%; padding-left:180px;">
+    <table class="OC9L00206-tenpo-info">
+      <tr>
+        <th id="OC9L00206-kounyu-tenpo-head">販売店舗</th>
+        <td id="OC9L00206-kounyu-tenpo"></td>
+      </tr>
+      <tr>
+        <th>担当SC</th>
+        <td>
+          <span id="OC9L00206-staff"></span>
+          <select id="OC9L00206-staff-select" class="OC9L00206-hide" size="1">
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <th id="OC9L00206-service-head"></th>
+        <td id="OC9L00206-service-name"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<table class="OC9L00206-tel">
+  <tr>
+    <th>TEL</th>
+    <td>
+      <span id="OC9L00206-tel-no"></span>
+      <input id="OC9L00206-tel-no-input" class="OC9L00206-tel-input OC9L00206-hide" type="text" />
+    </td>
+    <th>携帯</th>
+    <td>
+      <span id="OC9L00206-keitai-no"></span>
+      <input id="OC9L00206-keitai-no-input" class="OC9L00206-tel-input OC9L00206-hide" type="text" />
+    </td>
+  </tr>
+</table>
+
+<table class="OC9L00206-yobi">
+  <tr>
+    <th>
+      <img class="OC9L00206-icon" src="@Url.Content(WebUtil.PathPrefix + "/Image/toku.png")" />
+    </th>
+    <td id="OC9L00206-yobi-title1"></td>
+    <td id="OC9L00206-yobi-value1"></td>
+    <td id="OC9L00206-yobi-title2"></td>
+    <td id="OC9L00206-yobi-value2"></td>
+  </tr>
+</table>
