@@ -252,12 +252,12 @@ namespace Lexus.Omotenashi.Common.Constant
             /// <summary>
             /// 0003:作業直前通知基準
             /// </summary>
-            public const string DELAY_ALERT_TIME = "0003";
+            //public const string DELAY_ALERT_TIME = "0003";
 
             /// <summary>
             /// 0004:カメラ使用区分
             /// </summary>
-            public const string ENABLE_CAMERA = "0004";
+            //public const string ENABLE_CAMERA = "0004";
 
             /// <summary>
             /// 0005:画面自動リフレッシュ間隔
@@ -267,12 +267,12 @@ namespace Lexus.Omotenashi.Common.Constant
             /// <summary>
             /// 0006:商談時の初期店内エリアコード
             /// </summary>
-            public const string INIT_POS_NEGO = "0006";
+            //public const string INIT_POS_NEGO = "0006";
 
             /// <summary>
             /// 0007:SCスタッフの役職区分コード
             /// </summary>
-            public const string SC_STAFF_KB = "0007";
+            //public const string SC_STAFF_KB = "0007";
 
             /// <summary>
             /// 0013:SCスタッフ在店設定画面戻り時間間隔
@@ -287,12 +287,12 @@ namespace Lexus.Omotenashi.Common.Constant
             /// <summary>
             /// 0014:洗車開始時間
             /// </summary>
-            public const string WASH_START = "0014";
+            //public const string WASH_START = "0014";
 
             /// <summary>
             /// 0015:洗車終了時間
             /// </summary>
-            public const string WASH_END = "0015";
+            //public const string WASH_END = "0015";
 
             /// <summary>
             /// 0015:受付表示アンドン対象人掛数
