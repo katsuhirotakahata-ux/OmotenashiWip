@@ -1,0 +1,68 @@
+﻿<div class="common-details-subtitle">
+  <span class="common-details-subtitle-center">予約情報</span>
+  <span class="common-details-subtitle-right"><button onclick="OC9L00209.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');">ＳＭＢ</button></span>
+</div>
+<div class="common-details-sub-content">
+  <div class="common-details-sub-content-scroll">
+    <table class="OC9L00209-reservation">
+      <tr id="OC9L00209-yoyaku-row">
+        <th>予約日時</th>
+        <td>
+          <span id="OC9L00209-yoyaku-date"></span>
+          <input id="OC9L00209-yoyaku-date-input" class="OC9L00209-input OC9L00209-hide day-picker" type="text" readonly="readonly" />
+        </td>
+        <td>
+          <span id="OC9L00209-yoyaku-time"></span>
+          <input id="OC9L00209-yoyaku-time-input" class="OC9L00209-input OC9L00209-hide" type="text" />
+        </td>
+      </tr>
+      <tr id="OC9L00209-mokuteki-row">
+        <th>来店目的</th>
+        <td>
+          <span id="OC9L00209-mokuteki"></span>
+          <select id="OC9L00209-mokuteki-select" class="OC9L00209-input OC9L00209-hide" size="1"></select>
+        </td>
+        <td>
+          <span id="OC9L00209-nyusyukko"></span>
+          <select id="OC9L00209-nyusyukko-select" class="OC9L00209-input OC9L00209-hide" size="1"></select>
+          <input id="OC9L00209-nyusyukko-input" class="OC9L00209-input OC9L00209-hide" type="text" maxlength="10" />
+        </td>
+      </tr>
+      <tr id="OC9L00209-workend-row" class="OC9L00209-hide">
+        <th>作業終了</th>
+        <td>
+          <span id="OC9L00209-workend-date"></span>
+        </td>
+        <td>
+          <span id="OC9L00209-workend-time"></span>
+        </td>
+      </tr>
+      <tr id="OC9L00209-delivery-row" class="OC9L00209-hide">
+        <th>引渡日時</th>
+        <td>
+          <span id="OC9L00209-delivery-date"></span>
+        </td>
+        <td>
+          <span id="OC9L00209-delivery-time"></span>
+        </td>
+      </tr>
+      <tr id="OC9L00209-daisya-row" class="OC9L00209-hide">
+        <th>代車</th>
+        <td colspan="2">
+          <span id="OC9L00209-daisya"></span>
+        </td>
+      </tr>
+      <tr id="OC9L00209-memo-row" class="OC9L00209-hide">
+        <th>メモ</th>
+        <td colspan="2">
+          <textarea id="OC9L00209-memo" rows="2" cols="30"></textarea>
+        </td>
+      </tr>
+    </table>
+    <div class="OC9L00209-buttons OC9L00209-hide">
+      <label class="OC9L00209-checkbox"><input id="OC9L00209-check" type="checkbox" /></label>
+      <button id="OC9L00209-prev" class="OC9L00209-button">◀</button>
+      <button id="OC9L00209-next" class="OC9L00209-button">▶</button>
+    </div>
+  </div>
+</div>
