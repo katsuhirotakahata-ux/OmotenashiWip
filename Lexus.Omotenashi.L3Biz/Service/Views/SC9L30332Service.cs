@@ -264,47 +264,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
         #endregion
 
-
-        #region SC情報
-        /// <summary>
-        /// スタッフスケジュール取得
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        public List<STAFF> GetStaffData(CommonParameter cp, string scCode = null)
-        {
-
-            List<STAFF> list = new List<STAFF>();
-
-            // 設定値追加
-            string ScStaff = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SCAREA_DISP_KB);
-
-            // スタッフリスト取得
-            cp.TraceProgress("GetStaffData");
-            var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff, scCode);
-
-            foreach (var s in staffs)
-            {
-                var endDate = s.DtScheEnd ?? DateTime.MinValue;
-                var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
-
-                STAFF wStaff = new STAFF();
-
-                wStaff.id = s.CdSyain ?? string.Empty;
-                wStaff.name = s.KjSyainMei ?? string.Empty;
-                wStaff.category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim();
-                wStaff.groupId = s.SyainGroupId;               // 社員のグループＩＤ
-                wStaff.backGroundColor = s.kbColor;
-                wStaff.categoryName = s.MjAction;
-                wStaff.detail = s.MjSchedule ?? string.Empty;
-                wStaff.end = endStr;
-                list.Add(wStaff);
-            }
-
-            return list;
-        }
-        #endregion
-
         #endregion
     }
 }

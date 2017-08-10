@@ -40,34 +40,53 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         List<TAREA_DTO> GetTAreaInfo(string cdKaisya, string cdTenpo);
         #endregion
 
-        #region SC情報取得
-
+        #region お客様情報
         /// <summary>
-        /// SC情報を取得
+        /// お客様情報取得(フロア全て)
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="scCode"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
-        IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scPstCode, string scCode = null);
-
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo);
+        
         /// <summary>
-        /// SCの応対人数を取得
+        /// お客様情報取得(フロア毎)
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="syainCd"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdTFloor"></param>
         /// <returns></returns>
-        int CntOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd);
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, string cdTFloor);
 
         /// <summary>
-        /// 紐づけられたSCの社員コード
+        /// お客様情報取得(来店通知毎)
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId);
-    	#endregion
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId);
+
+        /// <summary>
+        /// お客様情報取得(チップ単位) 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
+
+        /// <summary>
+        /// 同伴者リスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        List<COMPANION_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId);
+        #endregion
+
     }
 }
