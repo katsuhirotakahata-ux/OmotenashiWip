@@ -1059,5 +1059,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        /// <summary>
+        /// エラーメッセージ取得
+        /// </summary>
+        /// <param name="division">メッセージ区分</param>
+        /// <param name="param">機能名</param>
+        /// <param name="info">補足情報</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetErrorMessage(int division, string param, string info)
+        {
+            var msg = WebUtil.GetErrorMessage(division, param, info);
+            return Json(msg);
+        }
     }
 }

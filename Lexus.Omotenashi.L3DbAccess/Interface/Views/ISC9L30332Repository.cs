@@ -88,34 +88,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         List<COMPANION_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId);
         #endregion
 
-        #region SC情報取得
-
-        /// <summary>
-        /// SC情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="scCode"></param>
-        /// <returns></returns>
-        IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scPstCode, string scCode = null);
-
-        /// <summary>
-        /// SCの応対人数を取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="syainCd"></param>
-        /// <returns></returns>
-        int CntOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd);
-
-        /// <summary>
-        /// 紐づけられたSCの社員コード
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId);
-    	#endregion
     }
 }
