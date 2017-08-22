@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// チップNo
         /// </summary>
-        public decimal ChipNo { get; set; }
+        public decimal ChipNo { get; set; }   
 
         /// <summary>
         /// チップ区分
@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                  , this.kbRChip
                                  , this.ExistKbn
                                  , this.CstmrCd);
-        }
+    }
 
     }
     #endregion

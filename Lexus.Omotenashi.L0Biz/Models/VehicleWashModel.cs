@@ -688,6 +688,20 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public DateTime? wipeEndTime { get; set; }
 
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        public DateTime? disabledTime { get; set; }
+
+        /// <summary>
+        /// 洗車枠削除可能フラグ
+        /// </summary>
+        public bool IsCancelable { get; set; }
+
+        /// <summary>
+        /// 洗車枠削除済みフラグ
+        /// </summary>
+        public bool IsCanceled { get; set; }
     }
 
     /// <summary>
@@ -832,6 +846,28 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     }
 
     /// <summary>
+    /// 洗車計画時間情報
+    /// </summary>
+    public class NowWashPlanInfo
+    {
+        /// <summary>
+        /// 取得結果
+        /// </summary>
+        public int Result { get; set; }
+
+        /// <summary>
+        /// 洗車開始予定時間
+        /// </summary>
+        public DateTime DtWashStart { get; set; }
+
+        /// <summary>
+        /// 拭上開始予定時間
+        /// </summary>
+        public DateTime DtWipeEnd { get; set; }
+
+    }
+
+    /// <summary>
     /// 洗車計画情報
     /// </summary>
     public class WashPlanInfo
@@ -898,7 +934,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     }
 
     #region "アンドン"
-
     /// <summary>
     /// 洗車件数
     /// </summary>

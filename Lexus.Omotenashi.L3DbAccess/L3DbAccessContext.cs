@@ -9,6 +9,8 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3Biz.DTO;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository;
 using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
@@ -27,6 +29,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30332Repository _SC9L30332 = null;                    // 統合画面
         private ISC9L30333Repository _SC9L30333 = null;                    // フロア画面
         private ISC9L30334Repository _SC9L30334 = null;                    // 退店画面
+        private ISC9L30337Repository _SC9L30337 = null;                    // お客様チップ
         private ISC9L30341Repository _SC9L30341 = null;                    // 外出画面
         private ISC9L30342Repository _SC9L30342 = null;                    // 車両検索画面
         #endregion
@@ -100,6 +103,14 @@ namespace Lexus.Omotenashi.L3DbAccess
         public ISC9L30334Repository SC9L30334
         {
             get { return _SC9L30334 ?? (_SC9L30334 = DbProxy<ISC9L30334Repository>.Create(new SC9L30334Repository(this))); }
+        }
+
+        /// <summary>
+        /// お客様チップ
+        /// </summary>
+        public ISC9L30337Repository SC9L30337
+        {
+            get { return _SC9L30337 ?? (_SC9L30337 = DbProxy<ISC9L30337Repository>.Create(new SC9L30337Repository(this))); }
         }
 
         /// <summary>

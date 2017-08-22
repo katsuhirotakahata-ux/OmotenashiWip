@@ -178,6 +178,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("CD_VCL")]
         public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 削除指定日
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtDisabled { get; set; }
     }
 
 

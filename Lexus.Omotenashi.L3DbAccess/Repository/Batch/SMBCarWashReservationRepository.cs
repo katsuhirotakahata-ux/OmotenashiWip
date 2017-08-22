@@ -47,35 +47,30 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             {
                 cmd.CommandText =
                     @"-- SMB予約削除処理
-                        select
-                            t315.cd_kaisya,
-                            t315.cd_tenpo,
-                            t315.DD_WASHPLAN,
-                            t315.NO_WASH,
-                            t315.cd_VCL,
-                            t315.cd_yoyaku,
-                            t315.cd_RTT,
-                            t315.DT_WORKCOMP
-                        From 
-                            tvwl315T t315
-                        left join 
-                            tvwl101T t101 
-                        on 
-                            t101.CD_YOYAKU = t315.CD_YOYAKU
-                        and t101.CD_kaisya = :CD_KAISYA
-                        and t101.cd_tenpo = :CD_TENPO
-                        and length(trim(t101.CD_SMBYOYAKU)) > 0
-                        and (t101.KB_LYOYAKU = '0' OR t101.KB_LYOYAKU IS NULL)
-                        and (t101.KB_DELETE = '0' OR t101.KB_DELETE IS NULL)
-                        and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
-                        where t315.CD_kaisya = :CD_KAISYA
-                        and t315.cd_tenpo = :CD_TENPO
-                        and t315.kb_delete = '0'
-                        and t315.kb_link = '01'
-                        and t315.kb_reserv = '02'
-                        and t315.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
-                        AND t101.CD_YOYAKU IS NULL
-                    ";
+                         SELECT T315.CD_KAISYA
+                              , T315.CD_TENPO
+                              , T315.DD_WASHPLAN
+                              , T315.NO_WASH
+                              , T315.CD_VCL
+                              , T315.CD_YOYAKU
+                              , T315.CD_RTT
+                              , T315.DT_WORKCOMP
+                           FROM TVWL315T T315
+                      LEFT JOIN TVWL101T T101 
+                             ON T101.CD_YOYAKU = T315.CD_YOYAKU
+                            AND T101.CD_KAISYA = :CD_KAISYA
+                            AND T101.CD_TENPO = :CD_TENPO
+                            AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
+                            AND (T101.KB_LYOYAKU = '0' OR T101.KB_LYOYAKU IS NULL)
+                            AND (T101.KB_DELETE = '0' OR T101.KB_DELETE IS NULL)
+                            AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
+                          WHERE T315.CD_KAISYA = :CD_KAISYA
+                            AND T315.CD_TENPO = :CD_TENPO
+                            AND T315.KB_DELETE = '0'
+                            AND T315.KB_LINK = '01'
+                            AND T315.KB_RESERV = '02'
+                            AND T315.DD_WASHPLAN >= TO_CHAR(SYSDATE, 'YYYYMMDD')
+                            AND T101.CD_YOYAKU IS NULL";
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);

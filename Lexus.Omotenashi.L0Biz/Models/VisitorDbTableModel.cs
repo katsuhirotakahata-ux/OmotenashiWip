@@ -8,6 +8,37 @@ using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 
 namespace Lexus.Omotenashi.L0Biz.Models.Table
 {
+    public abstract class BasicModel
+    {
+        public DateTime? DtSakusei { get; set; }
+        public DateTime? DtKosin { get; set; }
+        public string CdSksiSya { get; set; }
+        public string CdKsnSya { get; set; }
+        public string CdSksiKino { get; set; }
+        public string CdKsnKino { get; set; }
+
+        protected void setModel<T>(T dto) where T : BasicDTO
+        {
+            DtSakusei = dto.DtSakusei;
+            DtKosin = dto.DtKosin;
+            CdSksiSya = dto.CdSksisya;
+            CdKsnSya = dto.CdKsnsya;
+            CdSksiKino = dto.CdSksikino;
+            CdKsnKino = dto.CdKsnkino;
+        }
+
+        protected T convDto<T>() where T : BasicDTO, new()
+        {
+            var dto = new T();
+            dto.DtSakusei = DtSakusei;
+            dto.DtKosin = DtKosin;
+            dto.CdSksisya = CdSksiSya;
+            dto.CdKsnsya = CdKsnSya;
+            dto.CdSksikino = CdSksiKino;
+            dto.CdKsnkino = CdKsnKino;
+            return dto;
+        }
+    }
 
     #region 来店者/同伴者ステータス(TVWL301T)
     /// <summary>
@@ -609,12 +640,107 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
     /// <summary>
     /// 洗車リスト
     /// </summary> 
-    public class TVWL315TModel
+    public class TVWL315TModel : BasicModel
     {
         /// <summary>
         /// 取得件数
         /// </summary>
         public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string DdWashplan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        public int NoWash { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal? CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal? CdRtt { get; set; }
+
+        /// <summary>
+        /// 予約区分
+        /// </summary>
+        public string KbReserv { get; set; }
+
+        /// <summary>
+        /// 連携区分
+        /// </summary>
+        public string KbLink { get; set; }
+
+        /// <summary>
+        /// SC応援区分
+        /// </summary>
+        public string KbScSupport { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        public DateTime DtWorkComp { get; set; }
+
+        /// <summary>
+        /// 削除区分
+        /// </summary>
+        public string KbDelete { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        public string DdSgyoEd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        public string TmSgyoEd { get; set; }
+
+        /// <summary>
+        /// 特急設定時間
+        /// </summary>
+        public DateTime? DtSetExpr { get; set; }
+
+        /// <summary>
+        /// SMB引渡年月日
+        /// </summary>
+        public string DdHkYotei { get; set; }
+
+        /// <summary>
+        /// SMB引渡時間
+        /// </summary>
+        public string TmHkYotei { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        public string CdJissekiSt { get; set; }
+
+        /// <summary>
+        /// 削除設定時間
+        /// </summary>
+        public DateTime? DtDisabled { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -628,7 +754,26 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         /// </summary>
         public TVWL315TDTO cnvDto()
         {
-            TVWL315TDTO dto = new TVWL315TDTO();
+            TVWL315TDTO dto = base.convDto<TVWL315TDTO>();
+            dto.CdKaisya = CdKaisya;
+            dto.CdTenpo = CdTenpo;
+            dto.DdWashplan = DdWashplan;
+            dto.NoWash = NoWash;
+            dto.CdVcl = CdVcl;
+            dto.CdYoyaku = CdYoyaku;
+            dto.CdRtt = CdRtt;
+            dto.KbReserv = KbReserv;
+            dto.KbLink = KbLink;
+            dto.KbScSupport = KbScSupport;
+            dto.DtWorkComp = DtWorkComp;
+            dto.KbDelete = KbDelete;
+            dto.DdSgyoEd = DdSgyoEd;
+            dto.TmSgyoEd = TmSgyoEd;
+            dto.DtSetExpr = DtSetExpr;
+            dto.DdHkYotei = DdHkYotei;
+            dto.TmHkYotei = TmHkYotei;
+            dto.CdJissekiSt = CdJissekiSt;
+            dto.DtDisabled = DtDisabled;
             return dto;
         }
 
@@ -637,6 +782,26 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         /// </summary>
         public void setModel(TVWL315TDTO dto)
         {
+            CdKaisya = dto.CdKaisya;
+            CdTenpo = dto.CdTenpo;
+            DdWashplan = dto.DdWashplan;
+            NoWash = dto.NoWash;
+            CdVcl = dto.CdVcl;
+            CdYoyaku = dto.CdYoyaku;
+            CdRtt = dto.CdRtt;
+            KbReserv = dto.KbReserv;
+            KbLink = dto.KbLink;
+            KbScSupport = dto.KbScSupport;
+            DtWorkComp = dto.DtWorkComp;
+            KbDelete = dto.KbDelete;
+            DdSgyoEd = dto.DdSgyoEd;
+            TmSgyoEd = dto.TmSgyoEd;
+            DtSetExpr = dto.DtSetExpr;
+            DdHkYotei = dto.DdHkYotei;
+            TmHkYotei = dto.TmHkYotei;
+            CdJissekiSt = dto.CdJissekiSt;
+            DtDisabled = dto.DtDisabled;
+            base.setModel<TVWL315TDTO>(dto);
         }
     }
     #endregion

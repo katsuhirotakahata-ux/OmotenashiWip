@@ -429,6 +429,28 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
     /// </summary> 
     public class TVWL315TDTO : BasicDTO
     {
+        #region カラム名
+        public const string CD_KAISYA = "CD_KAISYA";
+        public const string CD_TENPO = "CD_TENPO";
+        public const string DD_WASHPLAN = "DD_WASHPLAN";
+        public const string NO_WASH = "NO_WASH";
+        public const string CD_VCL = "CD_VCL";
+        public const string CD_YOYAKU = "CD_YOYAKU";
+        public const string CD_RTT = "CD_RTT";
+        public const string KB_RESERV = "KB_RESERV";
+        public const string KB_LINK = "KB_LINK";
+        public const string KB_SCSUPPORT = "KB_SCSUPPORT";
+        public const string DT_WORKCOMP = "DT_WORKCOMP";
+        public const string KB_DELETE = "KB_DELETE";
+        public const string DD_SGYOED = "DD_SGYOED";
+        public const string TM_SGYOED = "TM_SGYOED";
+        public const string DT_SETEXPR = "DT_SETEXPR";
+        public const string DD_HKYOTEI = "DD_HKYOTEI";
+        public const string TM_HKYOTEI = "TM_HKYOTEI";
+        public const string CD_JISEKIST = "CD_JISEKIST";
+        public const string DT_DISABLED = "DT_DISABLED";
+        #endregion
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -436,6 +458,127 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
             : base("TVWL315T", user, program)
         {
         }
+
+        public TVWL315TDTO()
+            : base("TVWL315T", null, null)
+        {
+        }
+
+        #region カラム
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column(DD_WASHPLAN)]
+        public string DdWashplan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column(NO_WASH)]
+        public int NoWash { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column(CD_VCL)]
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column(CD_YOYAKU)]
+        public decimal? CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column(CD_RTT)]
+        public decimal? CdRtt { get; set; }
+
+        /// <summary>
+        /// 予約区分
+        /// </summary>
+        [Column(KB_RESERV)]
+        public string KbReserv { get; set; }
+
+        /// <summary>
+        /// 連携区分
+        /// </summary>
+        [Column(KB_LINK)]
+        public string KbLink { get; set; }
+
+        /// <summary>
+        /// SC応援区分
+        /// </summary>
+        [Column(KB_SCSUPPORT)]
+        public string KbScSupport { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間
+        /// </summary>
+        [Column(DT_WORKCOMP)]
+        public DateTime DtWorkComp { get; set; }
+
+        /// <summary>
+        /// 削除区分
+        /// </summary>
+        [Column(KB_DELETE)]
+        public string KbDelete { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column(DD_SGYOED)]
+        public string DdSgyoEd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column(TM_SGYOED)]
+        public string TmSgyoEd { get; set; }
+
+        /// <summary>
+        /// 特急設定時間
+        /// </summary>
+        [Column(DT_SETEXPR)]
+        public DateTime? DtSetExpr { get; set; }
+
+        /// <summary>
+        /// SMB引渡年月日
+        /// </summary>
+        [Column(DD_HKYOTEI)]
+        public string DdHkYotei { get; set; }
+
+        /// <summary>
+        /// SMB引渡時間
+        /// </summary>
+        [Column(TM_HKYOTEI)]
+        public string TmHkYotei { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        [Column(CD_JISEKIST)]
+        public string CdJissekiSt { get; set; }
+
+        /// <summary>
+        /// 削除設定時間
+        /// </summary>
+        [Column(DT_DISABLED)]
+        public DateTime? DtDisabled { get; set; }
+        #endregion
     }
     #endregion
 

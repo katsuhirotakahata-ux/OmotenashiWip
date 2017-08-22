@@ -261,20 +261,33 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// 作業完了チェック処理
         /// </summary>
         /// <returns></returns>
-        public static bool IsWorkComplete(string cdMokuteki, string cdMaintStatus, string cdWashStatus, string cdWipeStatus)
+        public static bool IsWorkComplete(string cdMokuteki, string cdMaintStatus, string cdWashStatus, string cdWipeStatus, bool IsWashCancel)
         {
             bool IsWorkComp = false;
 
             switch (cdMokuteki)
             {
                 case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
-                    // サービス      (整備/洗車/拭上　全ての完了をチェック)
-                    if (cdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE &&
-                        cdWashStatus == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
-                        cdWipeStatus == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                    // サービス
+                    if (IsWashCancel)
                     {
-                        IsWorkComp = true;
+                        // 洗車あり　整備/洗車/拭上の完了をチェック
+                        if (cdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE &&
+                            cdWashStatus == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                            cdWipeStatus == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                        {
+                            IsWorkComp = true;
+                        }
                     }
+                    else 
+                    {
+                        // 洗車なし　整備の完了チェック
+                        if (cdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
+                        {
+                            IsWorkComp = true;
+                        }
+                    }
+
                     break;
                 case L3Constant.DB_L2.CD_MOKUTEKI.WASH:
                     // 洗車          (洗車/拭上　全ての完了をチェック)

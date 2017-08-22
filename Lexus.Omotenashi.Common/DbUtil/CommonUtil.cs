@@ -1,18 +1,40 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Reflection;
 using System.Configuration;
 using System.Data;
 using System.Data.Common;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.Common.DbUtil
 {
     public static class CommonUtil
     {
+        /// <summary>
+        /// リストに対してフィルタ関数を適用し、条件に当てはまる要素のリストと当てはまらない要素のリストに振り分けて返す
+        /// </summary>
+        /// <typeparam name="T">リスト要素のクラス</typeparam>
+        /// <param name="source">分割対象リスト</param>
+        /// <param name="filter">判定フィルタ関数</param>
+        /// <returns>Item1: フィルタ該当要素リスト, Item2: フィルタ対象外リスト</returns>
+        public static Tuple<IList<T>, IList<T>> Split<T>(this IEnumerable<T> source, Func<T, bool> filter)
+        {
+            var result = source.Aggregate(Tuple.Create<IList<T>, IList<T>>(
+                new List<T>(source.Count()), new List<T>(source.Count())),
+                (total, next) =>
+                {
+                    if (filter(next))
+                        total.Item1.Add(next);
+                    else
+                        total.Item2.Add(next);
+                    return total;
+                });
+            return result;
+        }
+
         #region ユーティリティメッソド
 
         /// <summary>
