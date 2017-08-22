@@ -107,9 +107,24 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface ITVWL315TRepository
     {
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="DdWashplan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        TVWL315TDTO Select(string cdKaisya, string cdTenpo, string DdWashplan, int washNo);
+        /// <summary>
         /// 来店通知IDを変更
         /// </summary>
         int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        int Update(TVWL315TDTO dto);
     }
     #endregion
     

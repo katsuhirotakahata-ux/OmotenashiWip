@@ -116,6 +116,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime KentiTime { get; set; }
 
         /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        public string kbMatiGaisyutu { get; set; }
+
+        /// <summary>
         /// 戻り時間
         /// </summary>
         public DateTime? RetTime { get; set; }
@@ -131,9 +136,29 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string tmRetTime { get; set; }
 
         /// <summary>
+        /// 作業完了日時
+        /// </summary>
+        public DateTime? SagyoEd { get; set; }
+
+        /// <summary>
+        /// 作業完了日付
+        /// </summary>
+        public string DdSagyoEd { get; set; }
+
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        public string TmSagyoEd { get; set; }
+
+        /// <summary>
         /// 引渡予定
         /// </summary>
         public DateTime? OutTime { get; set; }
+
+        /// <summary>
+        /// 作業完了日時
+        /// </summary>
+        public DateTime? dtWorkComp { get; set; }
 
         /// <summary>
         /// 作業完了フラグ
@@ -264,6 +289,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 呈茶お好み
         /// </summary>
         public bool Hasfavorite { get; set; }
+
+        /// <summary>
+        /// 洗車キャンセル時間
+        /// </summary>
+        public bool WashCancel { get; set; }
 
         /// <summary>
         /// 同伴者画像リスト

@@ -63,6 +63,7 @@
     <Compile Include="Interface\Views\ISC9L30334Service.cs" />
     <Compile Include="Interface\Views\ISC9L30341Service.cs" />
     <Compile Include="Interface\Views\ISC9L30342Service.cs" />
+    <Compile Include="Interface\Views\ISC9L30337Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
     <Compile Include="Interface\Views\ISC9L30313Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Service.cs" />
@@ -131,6 +132,7 @@
     <Compile Include="Service\Views\SC9L30336Service.cs" />
     <Compile Include="Service\Views\SC9L30341Service.cs" />
     <Compile Include="Service\Views\SC9L30342Service.cs" />
+    <Compile Include="Service\Views\SC9L30337Service.cs" />
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />

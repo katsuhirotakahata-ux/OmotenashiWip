@@ -685,11 +685,6 @@
     <Content Include="Image\Info2.png" />
     <Content Include="Image\List1.jpg" />
     <Content Include="Image\Memo2.png" />
-    <Content Include="Image\SC9L30302\RedCircle1.png" />
-    <Content Include="Image\SC9L30302\Taiten.png" />
-    <Content Include="Image\SC9L30302\Teicya1.png" />
-    <Content Include="Image\SC9L30305\back2.png" />
-    <Content Include="Image\SC9L30305\walk1.png" />
     <Content Include="Image\SC9L30332\AreaHeader1.png" />
     <Content Include="Image\SC9L30332\button_blue1.png" />
     <Content Include="Image\SC9L30332\button_green1.png" />
@@ -787,12 +782,7 @@
     <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
     <Content Include="Image\LoadingIcon.png" />
-    <Content Include="Image\SC9L30302\Drink1.png" />
-    <Content Include="Image\SC9L30302\Info1.png" />
     <Content Include="Image\Memo1.png" />
-    <Content Include="Image\SC9L30302\Warning1.png" />
-    <Content Include="Image\SC9L30304\woman.png" />
-    <Content Include="Image\SC9L30305\back.png" />
     <Content Include="Image\UpArrow1.png" />
     <Content Include="Image\update1.png" />
     <Content Include="Image\verticalline1.png" />
@@ -814,13 +804,8 @@
     <Content Include="Scripts\L3PushNotification.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
     <Content Include="Scripts\SC9L00401.js" />
-    <Content Include="Scripts\SC9L30302.js" />
-    <Content Include="Scripts\SC9L30303.js" />
-    <Content Include="Scripts\SC9L30305.js" />
     <Content Include="Scripts\SC9L30313.js" />
-    <Content Include="Scripts\SC9L30321.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Scripts\SC9L30328.js" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
