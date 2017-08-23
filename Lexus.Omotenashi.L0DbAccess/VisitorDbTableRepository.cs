@@ -1500,6 +1500,68 @@ namespace Lexus.Omotenashi.L0DbAccess
     }
     #endregion
 
+    #region 顧客タブマスタ(TVWL315M)
+    /// <summary>
+    /// 
+    /// </summary>
+    public class TVWL315MRepository : BaseRepository, ITVWL315MRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315MRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        /// <summary>
+        /// 全取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<TVWL315MDTO> Select(string cdKaisya, string cdTenpo)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA                ");
+                sb.AppendLine("      , CD_TENPO                 ");
+                sb.AppendLine("      , CD_VTAB                  ");
+                sb.AppendLine("      , MJ_VTAB                  ");
+                sb.AppendLine("      , NO_DISPORDR              ");
+                sb.AppendLine("      , MJ_VTABURL               ");
+                sb.AppendLine("      , MJ_VMTITLE               ");
+                sb.AppendLine("      , DT_SAKUSEI               ");
+                sb.AppendLine("      , DT_KOSIN                 ");
+                sb.AppendLine("      , CD_SKSISYA               ");
+                sb.AppendLine("      , CD_KSNSYA                ");
+                sb.AppendLine("      , CD_SKSIKINO              ");
+                sb.AppendLine("      , CD_KSNKINO               ");
+                sb.AppendLine("      , KB_BADGE                 ");
+                sb.AppendLine("      , KB_VTAB                  ");
+                sb.AppendLine("   FROM TVWL315M                 ");
+                sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA   ");
+                sb.AppendLine("    AND CD_TENPO  = :CD_TENPO    ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+
+                Fill(dt, cmd);
+
+                List<TVWL315MDTO> list = new List<TVWL315MDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+                return list;
+            }
+        }
+    }
+    #endregion
+
     #region 洗車作業人数マスタ(TVWL320M)
     public class TVWL320MRepository : BaseRepository, ITVWL320MRepository
     {

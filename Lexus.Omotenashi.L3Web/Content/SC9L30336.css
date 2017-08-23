@@ -11,13 +11,14 @@
     flex-direction: row;
     height: 71px;
     padding-top: 4px;
+    width: 100%;
 }
 
 /* タブ共通 */
 .L30336-tab-item {
     display: flex;
     flex-direction: column;
-    flex: 0 0 265px;
+    flex: 0 1 250px;
     align-content: center;
     padding-left: 5px;
     text-align: center;
@@ -101,6 +102,7 @@
 .L30336-tab-holder {
     flex: 0 0 auto;
     height: 71px;
+    width: 70%;
 }
 
 .L30336-tab-header {

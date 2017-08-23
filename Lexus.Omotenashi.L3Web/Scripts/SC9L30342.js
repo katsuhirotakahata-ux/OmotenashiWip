@@ -122,7 +122,7 @@ var L30342Const
             var cfg = L30342Const.DIALOG_CONFIG;
 
             //ダイアログ表示
-            var dlg = $("#"+ L30342Const.LIST_ID).dialog({
+            var dlg = $("#" + L30342Const.LIST_ID).dialog({
                 title: aTitle,                              //タイトル
                 height: cfg.HEIGHT,                         //高さ
                 width: cfg.WIDTH,                           //横幅
@@ -156,7 +156,7 @@ var L30342Const
             //×ボタン押下時関数
             callBackFnc();
             L30342Biz.closeSearchDlg();
-            
+
         },
 
         /**
@@ -169,12 +169,13 @@ var L30342Const
             var $elm = $(elm).closest("tr");
 
             //要素をオブジェクトとして返す
-            return  {
-                        rttid   : $elm.data("rttid"),
-                        chipNo  : $elm.data("chipno"),
-                        floorCd : $elm.data("floorcd"),
-                        url     : $elm.data("url"),
-                    }
+            return {
+                rttid: $elm.data("rttid"),
+                chipNo: $elm.data("chipno"),
+                floorCd: $elm.data("floorcd"),
+                url: $elm.data("url"),
+                layout: $elm.data('layout')
+            }
         },
 
         /**

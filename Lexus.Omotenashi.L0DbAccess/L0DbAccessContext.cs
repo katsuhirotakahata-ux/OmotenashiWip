@@ -80,6 +80,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ITVWL318TRepository _TVWL318T;
         private ITVWL303MRepository _TVWL303M;
         private ITVWL314MRepository _TVWL314M;
+        private ITVWL315MRepository _TVWL315M;
         private ITVWL320MRepository _TVWL320M;
         private ITVWL321MRepository _TVWL321M;
         #endregion
@@ -378,6 +379,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ITVWL314MRepository TVWL314M
         {
             get { return _TVWL314M ?? (_TVWL314M = DbProxy<ITVWL314MRepository>.Create(new TVWL314MRepository(this))); }
+        }
+
+        public ITVWL315MRepository TVWL315M
+        {
+            get { return _TVWL315M ?? (_TVWL315M = DbProxy<ITVWL315MRepository>.Create(new TVWL315MRepository(this))); }
         }
 
         /* 洗車作業人数マスタ(TVWL320M)  */

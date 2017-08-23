@@ -972,6 +972,93 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
     }
     #endregion
 
+    #region 顧客タブマスタ(TVWL315M)
+    public class TVWL315MModel
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+        /// <summary>
+        /// タブID
+        /// </summary>
+        public string CdVtab { get; set; }
+        /// <summary>
+        /// タブ名称
+        /// </summary>
+        public string MjVtab { get; set; }
+        /// <summary>
+        /// タブ順序
+        /// </summary>
+        public string NoDispOrdr { get; set; }
+        /// <summary>
+        /// タブURL
+        /// </summary>
+        public string MjVtabUrl { get; set; }
+        /// <summary>
+        /// タイトル詳細
+        /// </summary>
+        public string MjVmTitle { get; set; }
+        /// <summary>
+        /// バッジ表示区分
+        /// </summary>
+        public string KbBadge { get; set; }
+        /// <summary>
+        /// タブ区分
+        /// </summary>
+        public string KbVtab { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315MModel()
+        {
+        }
+
+        /// <summary>
+        /// DTOへ変換
+        /// </summary>
+        /// <returns></returns>
+        public TVWL315MDTO ToDTO()
+        {
+            var dto = new TVWL315MDTO();
+            dto.CdKaisya = CdKaisya;
+            dto.CdTenpo = CdTenpo;
+            dto.CdVtab = CdVtab;
+            dto.MjVmTitle = MjVtab;
+            dto.NoDispOrdr = NoDispOrdr;
+            dto.MjVtabUrl = MjVtabUrl;
+            dto.MjVmTitle = MjVmTitle;
+            dto.KbBadge = KbBadge;
+            dto.KbVtab = KbVtab;
+            return dto;
+        }
+
+        /// <summary>
+        /// DTOの内容をセット
+        /// </summary>
+        /// <param name="dto"></param>
+        public TVWL315MModel FromDTO(TVWL315MDTO dto)
+        {
+            CdKaisya = dto.CdKaisya;
+            CdTenpo = dto.CdTenpo;
+            CdVtab = dto.CdVtab;
+            MjVmTitle = dto.MjVtab;
+            NoDispOrdr = dto.NoDispOrdr;
+            MjVtabUrl = dto.MjVtabUrl;
+            MjVmTitle = dto.MjVmTitle;
+            KbBadge = dto.KbBadge;
+            KbVtab = dto.KbVtab;
+
+            return this;
+        }
+    }
+    #endregion
+
     #region 洗車時間枠マスタ(TVWL314M)
     /// <summary>
     /// 洗車時間枠マスタ
