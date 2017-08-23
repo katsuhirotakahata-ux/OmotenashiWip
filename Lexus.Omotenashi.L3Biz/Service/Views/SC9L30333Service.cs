@@ -520,10 +520,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             switch (target)
             {
                 case "0":
-                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, word);
+                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.CstmrName, word);
                     break;
                 case "1":
-                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, word);
+                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.NoSeiri, word);
                     break;
                 default:
                     break;

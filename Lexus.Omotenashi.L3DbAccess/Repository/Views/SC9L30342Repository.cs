@@ -129,10 +129,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("           , TVWL312M.CD_TAREA                      ");
             sb.AppendLine("           , TVWL312M.CD_VLAYOUT                    ");
             sb.AppendLine("        FROM TVWL312M                               ");
-            sb.AppendLine("    GROUP BY TVWL312M.CD_TAREA                      ");
-            sb.AppendLine("           , TVWL312M.CD_VLAYOUT                    ");
-            sb.AppendLine("           , TVWL312M.CD_KAISYA                     ");
+            sb.AppendLine("    GROUP BY TVWL312M.CD_KAISYA                     ");
             sb.AppendLine("           , TVWL312M.CD_TENPO                      ");
+            sb.AppendLine("           , TVWL312M.CD_TAREA                      ");
+            sb.AppendLine("           , TVWL312M.CD_VLAYOUT                    ");
             sb.AppendLine("  ) L312M                                           ");
             sb.AppendLine("     ON L312M.CD_KAISYA = L310T.CD_KAISYA ");
             sb.AppendLine("    AND L312M.CD_TENPO  = L310T.CD_TENPO  ");

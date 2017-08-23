@@ -45,18 +45,31 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private const string TAB_ID = "tabId";
 
         /// <summary>
+        /// 半角カナ
+        /// </summary>
+        private const VbStrConv NARROW_KANA = VbStrConv.Katakana | VbStrConv.Narrow;
+
+        /// <summary>
+        /// 日本語ロケールID
+        /// </summary>
+        /// <remarks>
+        /// AzureのWebサーバが英語OSの為明示的に日本語指定
+        /// </remarks>
+        private const int JAPANESE = 0x411;
+
+        /// <summary>
         /// 検索モード
         /// </summary>
-        public enum SearchMode 
-        { 
+        public enum SearchMode
+        {
             /// <summary>
             /// お客様名称
             /// </summary>
-            cstmrName,
+            CstmrName,
             /// <summary>
             /// 登録番号
             /// </summary>
-            noSeiri,
+            NoSeiri,
         }
         #endregion
 
@@ -70,19 +83,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 @"\p{IsCJKCompatibilityIdeographs}" +
                 @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
                 @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]");
-
-        /// <summary>
-        /// 半角カナ
-        /// </summary>
-        private const VbStrConv NARROW_KANA = VbStrConv.Katakana | VbStrConv.Narrow;
-
-        /// <summary>
-        /// 日本語ロケールID
-        /// </summary>
-        /// <remarks>
-        /// AzureのWebサーバが英語OSの為明示的に日本語指定
-        /// </remarks>
-        private const int JAPANESE = 0x411;
 
         #endregion
 
@@ -98,22 +98,22 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // 会社コード
             if (string.IsNullOrEmpty(cp.cdKaisya))
-                throw new ArgumentException("Argment Err (SC9L30342:GetSearchCstmrInfo  cdKaisya)");
+                throw new ArgumentException("Argument Err (SC9L30342:GetSearchCstmrInfo  cdKaisya)");
 
             // 店舗コード
             if (string.IsNullOrEmpty(cp.cdTenpo))
-                throw new ArgumentException("Argment Err (SC9L30342:GetSearchCstmrInfo  cdTenpo)");
+                throw new ArgumentException("Argument Err (SC9L30342:GetSearchCstmrInfo  cdTenpo)");
 
             // 検索ワード
             if (string.IsNullOrEmpty(keyWord))
-                throw new ArgumentException("Argment Err (SC9L30342:GetSearchCstmrInfo  keyWord)");
+                throw new ArgumentException("Argument Err (SC9L30342:GetSearchCstmrInfo  keyWord)");
 
             // 検索開始
             cp.TraceProgress(string.Format("GetSearchCstmrInfo mode:{0}, keyword:{1}", mode.ToString(), keyWord));
             List<SC9L30342_DTO> ldto = null;
-            switch (mode) 
-            { 
-                case SearchMode.cstmrName:
+            switch (mode)
+            {
+                case SearchMode.CstmrName:
                     bool isKanji = IsKanji(keyWord);
                     if (isKanji == false)
                     {
@@ -122,7 +122,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     }
                     ldto = DbContext.SC9L30342.GetSearchCstmrInfoCstmrName(cp.cdKaisya, cp.cdTenpo, keyWord, isKanji);
                     break;
-                case SearchMode.noSeiri:
+                case SearchMode.NoSeiri:
                     ldto = DbContext.SC9L30342.GetSearchCstmrInfoNoSeiri(cp.cdKaisya, cp.cdTenpo, keyWord);
                     break;
             }
@@ -132,7 +132,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             var tabIdRegex = new Regex(string.Format("{0}=(?<{1}>[^&]+)(&|$)", PgConst.QueryParams.Tab, TAB_ID));
             // モデルにセット
             var model = new SC9L30342Model();
-            foreach (SC9L30342_DTO data in ldto) 
+            foreach (SC9L30342_DTO data in ldto)
             {
                 var obj = new SearchCustomerInfo();
                 obj.CdRtt = data.cdRtt;
@@ -151,10 +151,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     collection[PgConst.QueryParams.Layout] = data.LayoutId;
                     // タブID取得
                     var row = l315m.FirstOrDefault(m =>
+                        m.MjVtabUrl.Contains(string.Format("{0}={1}", PgConst.QueryParams.Floor, data.cdTFloor)) &&
                         m.MjVtabUrl.Contains(string.Format("{0}={1}", PgConst.QueryParams.Layout, data.LayoutId)));
-                    var match = tabIdRegex.Match(row.MjVtabUrl);
-                    collection[PgConst.QueryParams.Tab] = match.Groups[TAB_ID].Value;
-                    obj.Url = baseUrl + "?" + collection.ToString();
+                    if (row != null)
+                    {
+                        var match = tabIdRegex.Match(row.MjVtabUrl);
+                        collection[PgConst.QueryParams.Tab] = match.Groups[TAB_ID].Value;
+                        obj.Url = baseUrl + "?" + collection.ToString();
+                    }
+                    else
+                    {
+                        obj.Url = data.linkUrl;
+                    }
                 }
                 else
                 {
@@ -184,9 +192,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         private string ConvertKana(string keyword)
         {
-            return Microsoft.VisualBasic.Strings.StrConv(keyword,
-                NARROW_KANA,
-                JAPANESE);
+            return Strings.StrConv(keyword, NARROW_KANA, JAPANESE);
         }
 
         #endregion
