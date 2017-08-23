@@ -133,7 +133,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine(" WITH ");
                 sql.AppendLine("     RAITEN AS ( ");
                 sql.AppendLine("         SELECT * ");
-                sql.AppendLine("           FROM TVWL240V T1 ");
+                sql.AppendLine("           FROM TVWL225V T1 ");
                 sql.AppendLine("          WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("            AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("            AND T1.KB_RTT = '0' ");
