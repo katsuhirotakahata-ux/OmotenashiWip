@@ -5,13 +5,13 @@ using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
@@ -516,7 +516,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public SC9L30342Model GetSearchCstmrInfo(CommonParameter cp, string target, string word)
         {
             Log.Trace(cp.TraceStart());
-            var ret = new SC9L30342Model();
+            SC9L30342Model ret = null;
             switch (target)
             {
                 case "0":

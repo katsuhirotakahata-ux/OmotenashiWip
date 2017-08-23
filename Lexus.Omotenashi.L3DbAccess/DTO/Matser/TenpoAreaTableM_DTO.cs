@@ -32,6 +32,9 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         /// <summary>カラム名：テーブル人数</summary>
         public const string NO_PEOPLE = "NO_PEOPLE";
+
+        /// <summary>カラム名：表示順</summary>
+        public const string NO_LDISPORDR = "NO_LDISPORDR";
         #endregion
 
         public TenpoAreaTableM_DTO()
@@ -88,6 +91,12 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [Column(NO_PEOPLE)]
         public decimal? NoPeople { get; set; }
+
+        /// <summary>
+        /// 表示順
+        /// </summary>
+        [Column(NO_LDISPORDR)]
+        public decimal DispOrder { get; set; }
         #endregion
     }
 }

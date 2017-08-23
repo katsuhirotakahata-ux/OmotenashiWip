@@ -11,7 +11,7 @@
 @section css {
     @Html.Css("~/Content/SC9L30336.css")
     @RenderSection("css", false)
-<style>
+    <style>
     .L30336-memo {
         background-image: url("@Url.Content("~/Image/SC9L30336/btn_yellow.png")");
     }
@@ -26,33 +26,35 @@
 <div class="L30336-tab-base">
     <div class="L30336-tab-header">
         <div class="L30336-tab-holder"></div>
-        @if (ViewBag.isEnableMemo != null && ViewBag.isEnableMemo) {
-        <div class="L30336-memo" data-memo-disp="@ViewBag.isEnableMemo" style="display:none;">
-            <img src="@Url.Content("~/Image/SC9L30336/memo1.png")" />
-        </div>
+        @if (ViewBag.isEnableMemo != null && ViewBag.isEnableMemo)
+        {
+            <div class="L30336-memo" data-memo-disp="@ViewBag.isEnableMemo" style="display:none;">
+                <img src="@Url.Content("~/Image/SC9L30336/memo1.png")" />
+            </div>
         }
-        
-@if (ViewBag.Search != null && ViewBag.Search)
-{
-    <div class="L30336-search">
-        <div class="L30336-search-tag">
-            <div id="L30336_SearchHName" data-search-mode="0" class="L30336-search-target-btn">
-                <img draggable="false" src="@Url.Content("~/Image/SC9L30336/human1.png")" style="display:inline-block;"/>
-                <p>名前</p>
+
+        @* 検索ボックス *@
+        @if (ViewBag.Search != null && ViewBag.Search)
+        {
+            <div class="L30336-search">
+                <div class="L30336-search-tag">
+                    <div id="L30336_SearchHName" data-search-mode="0" class="L30336-search-target-btn">
+                        <img draggable="false" src="@Url.Content("~/Image/SC9L30336/human1.png")" style="display:inline-block;"/>
+                        <p>名前</p>
+                    </div>
+                    <div id="L30336_SearchVehicle" data-search-mode="1" class="L30336-search-target-btn L30336-search-target-btn-enable">
+                        <img draggable="false" src="@Url.Content("~/Image/SC9L30336/vehicle1.png")" style="display:inline-block;"/>
+                        <p>車番</p>
+                    </div>
+                    <div class="L30336-search-text">
+                        <input id="L30336_SearchText" type="text" value="" />
+                    </div>
+                    <div id="L30336_btnSearch" class="L30336-search-btn">
+                        <img id="L30336_Search" draggable="false" data-mode="1" src="@Url.Content("~/Image/SC9L30336/Search1.png")" />
+                    </div>
+                </div>
             </div>
-            <div id="L30336_SearchVehicle" data-search-mode="1" class="L30336-search-target-btn L30336-search-target-btn-enable">
-                <img draggable="false" src="@Url.Content("~/Image/SC9L30336/vehicle1.png")" style="display:inline-block;"/>
-                <p>車番</p>
-            </div>
-            <div class="L30336-search-text">
-                <input id="L30336_SearchText" type="text" value=""/>
-            </div>
-            <div id="L30336_btnSearch" class="L30336-search-btn">
-                <img id="L30336_Search" draggable="false" data-mode="1" src="@Url.Content("~/Image/SC9L30336/Search1.png")" />
-            </div>
-        </div>
-    </div>
-}
+        }
 
     </div>
     <div class="L30336-content">
