@@ -190,6 +190,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     }
     #endregion
 
+    #region 顧客タブマスタ(TVWL315M)
+    public interface ITVWL315MRepository
+    {
+        /// <summary>
+        /// 全取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        List<TVWL315MDTO> Select(string cdKaisya, string cdTenpo);
+    }
+    #endregion
+
     #region 洗車作業人数マスタ(TVWL320M)
     public interface ITVWL320MRepository
     {

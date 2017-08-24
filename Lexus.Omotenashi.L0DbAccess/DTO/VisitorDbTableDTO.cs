@@ -689,6 +689,80 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
     }
     #endregion
 
+    #region 顧客タブ(TVWL315M)
+    public class TVWL315MDTO : BasicDTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// タブID
+        /// </summary>
+        [Column("CD_VTAB")]
+        public string CdVtab { get; set; }
+
+        /// <summary>
+        /// タブ名称
+        /// </summary>
+        [Column("MJ_VTAB")]
+        public string MjVtab { get; set; }
+
+        /// <summary>
+        /// タブ順序
+        /// </summary>
+        [Column("NO_DISPORDR")]
+        public string NoDispOrdr { get; set; }
+
+        /// <summary>
+        /// タブURL
+        /// </summary>
+        [Column("MJ_VTABURL")]
+        public string MjVtabUrl { get; set; }
+
+        /// <summary>
+        /// タイトル詳細
+        /// </summary>
+        [Column("MJ_VMTITLE")]
+        public string MjVmTitle { get; set; }
+
+        /// <summary>
+        /// バッジ表示区分
+        /// </summary>
+        [Column("KB_BADGE")]
+        public string KbBadge { get; set; }
+
+        /// <summary>
+        /// タブ区分
+        /// </summary>
+        [Column("KB_VTAB")]
+        public string KbVtab { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315MDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315MDTO(string user = null, string program = null)
+            : base("TVWL315M", user, program)
+        {
+        }
+    }
+    #endregion
+
     #region 洗車時間枠マスタ(TVWL314M)
     /// <summary>
     /// 洗車時間枠マスタ
