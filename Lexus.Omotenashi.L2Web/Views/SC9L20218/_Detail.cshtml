@@ -45,7 +45,15 @@
         <div class="resultEnd resultWashJiseki @item.WashEndClass">@item.GetTimeText(item.workActEndTime)</div>
       </div>
       <div class="resultExpress">
-        @if (item.FgExpress == "1")
+        @if (item.IsCancelable)
+        {
+        <input class="cancelBtn" type="button" value="洗車なし" />
+        }
+        else if (item.IsCanceled)
+        {
+        <input class="resetBtn" type="button" value="復元" />
+        }
+        else if (item.FgExpress == "1")
         {
         <input class="expressYellow" type="button" value="特急" />
         }
@@ -56,6 +64,8 @@
       </div>
       <div class="resultCdVcl">@item.cdVcl</div>
       <div class="resultRttId">@item.rttId</div>
+        @Html.Hidden("resultNoWash", item.noWash)
+        @Html.Hidden("resultWashPlanDate",item.washPlanDate)
     </div>
   }
 

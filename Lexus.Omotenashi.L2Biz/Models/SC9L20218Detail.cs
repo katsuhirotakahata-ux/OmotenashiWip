@@ -62,6 +62,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
             mainteFlg = info.mainteFlg;
             FgExpress = info.FgExpress;
             IsChangeExpress = info.IsChangeExpress;
+            disabledTime = info.disabledTime;
+            IsCancelable = info.IsCancelable;
+            IsCanceled = info.IsCanceled;
         }
 
         /// <summary>
