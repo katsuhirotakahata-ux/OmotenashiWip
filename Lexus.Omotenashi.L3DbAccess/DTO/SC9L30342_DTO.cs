@@ -70,5 +70,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342
         /// </summary>
         [Column("LINK_URL")]
         public string linkUrl { get; set; }
+
+        /// <summary>
+        /// レイアウトID
+        /// </summary>
+        [Column("CD_VLAYOUT")]
+        public string LayoutId { get; set; }
     }
 }

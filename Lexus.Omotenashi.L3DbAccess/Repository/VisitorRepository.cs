@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -10,9 +9,8 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
-using Lexus.Omotenashi.L3DbAccess.Interface.Common;
-using Lexus.Omotenashi.L3DbAccess.Repository.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
+using Lexus.Omotenashi.L3DbAccess.Interface.Common;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {

@@ -31,19 +31,33 @@
                     @Html.Partial("_SC9L30337", chip)
                 }
                 <div class="scrollArrow scrollArrowUp">
-                    <img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")"></div>
+                    <img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")">
+                </div>
                 <div class="scrollArrow scrollArrowDown">
-                    <img class="ImgArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")"></div>
+                    <img class="ImgArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")">
+                </div>
             </div>
         }
         else
         {
             <div class="area-table">
-                @foreach (var table in Model.Tables)
+                @foreach (var idx in Enumerable.Range(1, Model.DispArea.Width * Model.DispArea.Height))
                 {
+                    // 表示順に対応するデータを抽出
+                    var table = Model.Tables.DefaultIfEmpty(null).FirstOrDefault(t => t.DispOrder == idx);
+                    if (table != null)
+                    {
                     <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
                         @Html.Partial("Table", table)
                     </div>
+                    }
+                    else
+                    {
+                        // 対象データが存在しない場合はダミー要素を表示する
+                    <div style="flex: 1 1 auto; height: @(cellHeight)%;">
+                        <div style="border-width: 1px; border-style: solid; border-color: gray; height: 100%;"></div>
+                    </div>
+                    }
                 }
             </div>
         }

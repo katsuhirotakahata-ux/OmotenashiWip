@@ -15,9 +15,9 @@ using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
@@ -172,7 +172,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 {
                     Id = row.NoTable,
                     Name = row.TableDispName,
-                    Area = row.CdTarea
+                    Area = row.CdTarea,
+                    DispOrder = row.DispOrder
                 };
             }
         }
