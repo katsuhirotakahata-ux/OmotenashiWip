@@ -211,12 +211,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine("SELECT");
-            sql.AppendLine("  T1.CD_TAREA");
-            sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL240V T1");
-            sql.AppendLine("WHERE");
-            sql.AppendLine("  T1.CD_RTT = :CD_RTT");
+            sql.AppendLine("SELECT NVL(T25.CD_TAREA,M23.CD_TAREA) CD_TAREA ");
+            sql.AppendLine("  FROM TVWL225T T25 ");
+            sql.AppendLine("         LEFT JOIN TVWL010T T10 ");
+            sql.AppendLine("           ON T25.CD_CSTMR = T10.CD_CSTMR ");
+            sql.AppendLine("           LEFT JOIN TVWL023M M23 ");
+            sql.AppendLine("             ON  M23.CD_KAISYA = T25.CD_KAISYA ");
+            sql.AppendLine("             AND M23.CD_TENPO = T25.CD_TENPO ");
+            sql.AppendLine("             AND T10.KB_KYAKUZOKUSEI = M23.KB_KYAKUZOKUSEI ");
+            sql.AppendLine(" WHERE T25.CD_RTT = :CD_RTT ");
 
             // パラメータ構築
             command.Add(":CD_RTT", cdRtt);
