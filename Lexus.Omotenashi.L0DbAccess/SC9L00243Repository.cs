@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  DD_SGYOED,");
                 sb.AppendLine("  TM_SGYOED ");
                 sb.AppendLine("FROM");
-                sb.AppendLine("  TVWL240V");
+                sb.AppendLine("  TVWL225V");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_RTT = :CD_RTT");
 

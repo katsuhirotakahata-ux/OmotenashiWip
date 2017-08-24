@@ -231,7 +231,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT * "
-              + "FROM TVWL240V "
+              + "FROM TVWL225V "
               + "WHERE CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();
