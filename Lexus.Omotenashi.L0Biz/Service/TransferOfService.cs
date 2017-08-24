@@ -54,7 +54,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (TransferOfMasterDTO dto in masterDtoList)
             {
-                modelList.TransferOfMasterList.Add(new TransferOfMasterModel(dto));
+                var model = new TransferOfMasterModel(dto);
+                // 振り分け
+                if (L0Constant.TVWL025MConst.CD_MOUSI.FuncControlItmeRange.Contains(model.CdMousi))
+                {
+                    // 機能制御設定項目に該当する場合
+                    model.FgFuncSetting = 1;
+                }
+                else
+                {
+                    // 機能制御設定項目に該当しない場合
+                    model.FgFuncSetting = 0;
+                }
+                modelList.TransferOfMasterList.Add(model);
             }
 
             DateTime dtTaiten = this.DbContext.TransferOf.GetLeaveDate(cdRtuke);

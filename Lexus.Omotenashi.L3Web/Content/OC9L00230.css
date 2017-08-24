@@ -250,6 +250,25 @@
   height: 20px;
   width: 20px;
 }
+.settingChkBox2 {
+  opacity: 0;
+}
+
+.image{ 
+	position: absolute;
+	left: 0;
+	top: 4px;
+	display: block;
+	background: url(../Image/checkboxoff.png) no-repeat 0 0;
+	width: 20px;
+	height: 20px;
+  background-size: 20px 20px;
+}
+
+.settingChkBox2:checked + .image {
+  background: url(../Image/checkboxon.png) no-repeat 0 0;
+}
+
 /*カレンダーボタン*/
 .ui-datepicker-trigger {
   height: 40px;
