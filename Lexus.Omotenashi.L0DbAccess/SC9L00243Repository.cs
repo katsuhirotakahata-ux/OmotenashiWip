@@ -47,27 +47,25 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sb = new StringBuilder();
 
                 sb.AppendLine("SELECT");
-                sb.AppendLine("  T1.CD_KAISYA,");
-                sb.AppendLine("  T1.CD_TENPO,");
-                sb.AppendLine("  T1.CD_VCL,");
-                sb.AppendLine("  T1.CD_CSTMR,");
-                sb.AppendLine("  TO_CHAR(T1.DT_KENTI, 'HH24:MI') DT_KENTI,");
-                sb.AppendLine("  T1.CD_YOYAKU,");
-                sb.AppendLine("  T1.CD_UKEST,");
-                sb.AppendLine("  T1.KB_UMATIGAISYUTU,");
-                sb.AppendLine("  T1.DD_UMODORI,");
-                sb.AppendLine("  T1.TM_UMODORI,");
-                sb.AppendLine("  T1.MJ_UMOKUTEKI,");
-                sb.AppendLine("  NVL(T2.DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU,");
-                sb.AppendLine("  NVL(T2.TM_YOTEI, TO_CHAR(T1.DT_KENTI, 'HH24MI')) TM_YOTEI,");
-                sb.AppendLine("  T1.DD_SGYOED,");
-                sb.AppendLine("  T1.TM_SGYOED ");
+                sb.AppendLine("  CD_KAISYA,");
+                sb.AppendLine("  CD_TENPO,");
+                sb.AppendLine("  CD_VCL,");
+                sb.AppendLine("  CD_CSTMR,");
+                sb.AppendLine("  TO_CHAR(DT_KENTI, 'HH24:MI') DT_KENTI,");
+                sb.AppendLine("  CD_YOYAKU,");
+                sb.AppendLine("  CD_UKEST,");
+                sb.AppendLine("  KB_UMATIGAISYUTU,");
+                sb.AppendLine("  DD_UMODORI,");
+                sb.AppendLine("  TM_UMODORI,");
+                sb.AppendLine("  MJ_UMOKUTEKI,");
+                sb.AppendLine("  NVL(DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU,");
+                sb.AppendLine("  NVL(TM_YOTEI, TO_CHAR(DT_KENTI, 'HH24MI')) TM_YOTEI,");
+                sb.AppendLine("  DD_SGYOED,");
+                sb.AppendLine("  TM_SGYOED ");
                 sb.AppendLine("FROM");
-                sb.AppendLine("  TVWL225T T1 ");
-                sb.AppendLine("    LEFT OUTER JOIN TVWL101T T2");
-                sb.AppendLine("      ON T1.CD_YOYAKU = T2.CD_YOYAKU AND T1.CD_KAISYA = T2.CD_KAISYA AND T1.CD_TENPO = T2.CD_TENPO");
+                sb.AppendLine("  TVWL225V");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  T1.CD_RTT = :CD_RTT");
+                sb.AppendLine("  CD_RTT = :CD_RTT");
 
                 // パラメータ構築
                 command.Add(":CD_RTT", rttCd);
