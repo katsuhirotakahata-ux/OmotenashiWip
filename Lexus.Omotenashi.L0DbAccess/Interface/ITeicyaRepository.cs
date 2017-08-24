@@ -165,7 +165,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId);
+        List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, List<decimal> cstmr);
 
         /// <summary>
         /// 来店通知IDより次回呈茶予定日時を取得
