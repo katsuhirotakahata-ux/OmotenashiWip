@@ -93,13 +93,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         int SetMergeChip(CommonParameter cp, decimal rttId, int chipNo, string tFloor, string areaCd);
 
         /// <summary>
-        /// スタッフ情報取得
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        List<STAFF> GetStaffData(CommonParameter cp, string scCode = null);
-
-        /// <summary>
         /// 洗車No取得
         /// </summary>
         /// <param name="kaisyaCd"></param>

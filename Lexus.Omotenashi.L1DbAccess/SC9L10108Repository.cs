@@ -376,7 +376,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("	INNER JOIN TVWL010T T010 ");
                 sql.AppendLine("		ON T225.CD_KAISYA = T010.CD_KAISYA AND T225.CD_CSTMR = T010.CD_CSTMR ");
                 sql.AppendLine("		LEFT OUTER JOIN TVWL224V V224"); // 担当SC
-                sql.AppendLine("			ON T010.CD_STAFF = V224.CD_SYAIN");
+                sql.AppendLine("			ON T225.CD_KAISYA = V224.CD_KAISYA AND T225.CD_TENPO = V224.CD_TENPO AND T010.CD_STAFF = V224.CD_SYAIN");
                 sql.AppendLine("	INNER JOIN TVWL011T T011 ");
                 sql.AppendLine("		ON T225.CD_KAISYA = T011.CD_KAISYA AND T225.CD_VCL = T011.CD_VCL AND T225.CD_CSTMR = T011.CD_CSTMR ");
                 sql.AppendLine("	LEFT OUTER JOIN TBAZ017M@AI21J M017 "); // 新中区分(i)

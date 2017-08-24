@@ -1271,48 +1271,47 @@ SC9L10101.graphDialogId = 'POPUP_GRAPH';
  */
 SC9L10101.openGraphDialog = function () {
 
-  // ロード中は処理しない
-  if ($('#divLoadingIcon').is(':visible')) {
-    return;
-  }
-
-  // TODO:ふた締め
-  //$('#divLoadingIcon').show();
-
-  //// グラフ画面をPopUpで表示
-  //SC9L10108POPUP.Show(
-  //  $('#SC9L10101-datepicker').val(),
-  //  function () {
-  //    $('#divLoadingIcon').hide();
-  //  },
-  //  function () {
-  //    $('#divLoadingIcon').hide();
-  //  }
-  //);
-
-  var hideLoading = function () {
-
-    $('#divLoadingIcon').hide();
-  };
-
-  var action = function () {
+    // ロード中は処理しない
+    if ($('#divLoadingIcon').is(':visible')) {
+        return;
+    }
 
     $('#divLoadingIcon').show();
-    var frame = $('<iframe ' +
-      'id="' + SC9L10101.graphDialogId + '" ' +
-      'class="graph-dialog-popup" ' +
-      'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
-      'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
-    $('body').append(frame);
-    frame.load(function () {
-      hideLoading();
-      $(this).show();
-    });
-  };
 
-  var error = hideLoading;
+    // グラフ画面をPopUpで表示
+    SC9L10108POPUP.Show(
+      $('#SC9L10101-datepicker').val(),
+      function () {
+          $('#divLoadingIcon').hide();
+      },
+      function () {
+          $('#divLoadingIcon').hide();
+      }
+    );
 
-  SC9L10101.tryAction.call(this, action, error);
+    //var hideLoading = function () {
+
+    //  $('#divLoadingIcon').hide();
+    //};
+
+    //var action = function () {
+
+    //  $('#divLoadingIcon').show();
+    //  var frame = $('<iframe ' +
+    //    'id="' + SC9L10101.graphDialogId + '" ' +
+    //    'class="graph-dialog-popup" ' +
+    //    'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
+    //    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    //  $('body').append(frame);
+    //  frame.load(function () {
+    //    hideLoading();
+    //    $(this).show();
+    //  });
+    //};
+
+    //var error = hideLoading;
+
+    //SC9L10101.tryAction.call(this, action, error);
 };
 
 /**

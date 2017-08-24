@@ -372,7 +372,10 @@ var app = {
                     L30334Biz.tr_default("#resultTblDetail");
                     // エラー処理
                     Common.errorLog('退店キャンセル処理API失敗');
-                    L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+
+                    L3Common.ErrDailog(Common.getDispErrorMsg(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + "\n" +
+                                                                     "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + "\n" +
+                                                                     "処理結果：" + response));
                 }
             });
             p.fail(function (response) {
@@ -380,7 +383,10 @@ var app = {
                 L30334Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('退店キャンセル処理API失敗');
-                L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+                L3Common.ErrDailog(Common.getDispErrorMsg(1, "退店取消", "来店通知ID：" + L30334Model.SelectVisitor.cdRtt + "\n" +
+                                                                 "顧客ID：" + L30334Model.SelectVisitor.cstmerCd + "\n" +
+                                                                 "処理結果：" + "退店キャンセル処理の呼出失敗"));
+
             });
             p.always(function (response) {
                 /* 処理中パネル非表示 */

@@ -47,6 +47,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public static readonly string CsvDoubleQuote = "\"";
 
         /// <summary>
+        /// ダブルクォート(出力用)
+        /// </summary>
+        public static readonly string CsvDoubleQuoteDisp = "\"\"";
+
+        /// <summary>
         /// ご用命・メモ・留意事項選択
         /// </summary>
         public static readonly string SelectedMark = "○";
@@ -634,7 +639,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private string SetCsvColumn(string val)
         {
             StringBuilder sb = new StringBuilder();
-            return sb.Append(CsvDoubleQuote).Append(val).Append(CsvDoubleQuote).Append(",").ToString();
+            return sb.Append(CsvDoubleQuote).Append(ConvertDispValue(val)).Append(CsvDoubleQuote).Append(",").ToString();
         }
 
         /// <summary>
@@ -684,6 +689,21 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private void SetCsvLine(StringBuilder sb)
         {
             sb.Remove(sb.Length - 1, 1).AppendLine();
+        }
+
+        /// <summary>
+        /// 値をCSVに出力する値に変換する
+        /// </summary>
+        /// <param name="val">変換される値</param>
+        /// <returns>CSVに出力する値</returns>
+        private string ConvertDispValue(string val)
+        {
+            if (string.IsNullOrEmpty(val))
+            {
+                return string.Empty;
+            }
+
+            return val.Replace(CsvDoubleQuote, CsvDoubleQuoteDisp);
         }
 
         /// <summary>
