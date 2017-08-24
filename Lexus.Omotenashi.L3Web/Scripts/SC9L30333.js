@@ -1537,7 +1537,7 @@ var L30333Const
                 rttId: rttId, 
                 chipNo: chipNo, 
                 floorCd: floorCd, 
-                url: url
+                url: url,
             };
         },
 

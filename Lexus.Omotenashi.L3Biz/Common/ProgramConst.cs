@@ -169,5 +169,24 @@ namespace Lexus.Omotenashi.L3Biz.Common
 
         #endregion
 
+        #region クエリパラメータ
+        /// <summary>
+        /// メイン画面のパラメータ名
+        /// </summary>
+        public static class QueryParams {
+            /// <summary>
+            /// フロアID
+            /// </summary>
+            public const string Floor = "Floor";
+            /// <summary>
+            /// レイアウトID
+            /// </summary>
+            public const string Layout = "Layout";
+            /// <summary>
+            /// タブID
+            /// </summary>
+            public const string Tab = "Tab";
+        }
+        #endregion
     }
 }
