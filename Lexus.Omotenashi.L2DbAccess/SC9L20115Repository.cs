@@ -565,7 +565,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             // 取得除外カメラコード
             if (cameraCdList != null && cameraCdList.Count() != 0)
             {
-                con.Append("   AND " + tablePreFix + ".CD_GCAMERA NOT IN (");
+                con.Append("   AND (" + tablePreFix + ".CD_GCAMERA NOT IN (");
                 for (int i = 0; i < cameraCdList.Length; i++)
                 {
                     if (string.IsNullOrEmpty(cameraCdList[i]))
@@ -582,7 +582,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                         con.Append(", '" + cameraCdList[i] + "'");
                     }
                 }
-                con.AppendLine(")");
+
+                con.Append(")");
+
+                // ゲートカメラ未指定時の取得条件追加　
+                con.AppendLine(" OR T1.CD_GCAMERA IS NULL)");
             }
 
             return con.ToString();

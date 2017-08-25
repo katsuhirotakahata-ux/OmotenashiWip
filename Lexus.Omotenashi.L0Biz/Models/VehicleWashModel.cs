@@ -702,6 +702,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 洗車枠削除済みフラグ
         /// </summary>
         public bool IsCanceled { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        public bool IsRestore { get; set; }
     }
 
     /// <summary>

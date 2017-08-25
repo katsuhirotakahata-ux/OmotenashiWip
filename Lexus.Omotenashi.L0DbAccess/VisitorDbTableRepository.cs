@@ -932,6 +932,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("      , TM_HKYOTEI   ");
                 sb.AppendLine("      , CD_JISEKIST  ");
                 sb.AppendLine("      , DT_DISABLED  ");
+                sb.AppendLine("      , FL_RESTORE   ");
                 sb.AppendLine("      , DT_SAKUSEI   ");
                 sb.AppendLine("      , DT_KOSIN     ");
                 sb.AppendLine("      , CD_SKSISYA   ");
@@ -1049,6 +1050,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , TM_HKYOTEI   = :TM_HKYOTEI    ");
             sb.AppendLine("      , CD_JISEKIST  = :CD_JISEKIST   ");
             sb.AppendLine("      , DT_DISABLED  = :DT_DISABLED   ");
+            sb.AppendLine("      , FL_RESTORE   = :FL_RESTORE    ");
 
             sb.AppendLine("      , DT_KOSIN     = SYSTIMESTAMP   ");
             sb.AppendLine("      , CD_KSNSYA    = :USER_ID       ");
@@ -1083,6 +1085,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 addNullable(":TM_HKYOTEI", dto.TmHkYotei);
                 addNullable(":CD_JISEKIST", dto.CdJissekiSt);
                 addNullable(":DT_DISABLED", dto.DtDisabled);
+                cmd.Add(":FL_RESTORE", dto.FlRestore);
                                                                                 
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
