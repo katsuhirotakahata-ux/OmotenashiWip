@@ -428,7 +428,7 @@ var L30333Const
                         else {
                             L30333.getTableElement(attr.areaCode, attr.tableNo).append(element)
                         }
-                        var tag = $(element).find('.L30337-tag > p')
+                        var tag = $(element).find('.L30337-tag-body, .L30337-tag-small-body')
                         if (tag.length > 0) {
                             L3Common.clampString(tag[0])
                         }
@@ -484,7 +484,7 @@ var L30333Const
                         if (chip.length > 0) {
                             chip[0].outerHTML = element.outerHTML
                         }
-                        var tag = L30333.getChipElement(attr.id, attr.chipNo).find('.L30337-tag > p')
+                        var tag = L30333.getChipElement(attr.id, attr.chipNo).find('.L30337-tag-body, .L30337-tag-small-body')
                         if (tag.length > 0) {
                             L3Common.clampString(tag[0])
                         }
@@ -540,7 +540,7 @@ var L30333Const
                     table.find('.L30337-chip-wrap').remove()
                     $.each(chips, function (index, elm) {
                         $(elm).appendTo(table)
-                        L3Common.clampString($(elm).find('.L30337-tag > p'))
+                        L3Common.clampString($(elm).find('.L30337-tag-body, .L30337-tag-small-body'))
                         L30333.resetChipEvent($(elm))
                     })
                     L30333.sortLocalChip(areaCd, tableNo)
@@ -1175,7 +1175,7 @@ var L30333Const
 
             chip.detach().appendTo(newParent)
             L30333.sortLocalChip(areaCd, tableNo)
-            L3Common.clampString(chip.find('.L30337-tag > p'))
+            L3Common.clampString(chip.find('.L30337-tag-body, .L30337-tag-small-body'))
             
             chip.find('.L30337-divChip').data('area-code', areaCd)
             chip.find('.L30337-divChip').data('table-no', tableNo)

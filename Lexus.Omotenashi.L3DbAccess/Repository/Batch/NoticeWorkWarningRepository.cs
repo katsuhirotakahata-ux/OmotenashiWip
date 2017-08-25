@@ -49,6 +49,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
+                //2017-08-21 kura NSKにて通知禁止フラグのカラム追加された時に以下のSQLに通知禁止フラグのカラムを追加する事。
                 cmd.CommandText =
                     @"-- 作業警告通知取得
                      SELECT L240V.CD_KAISYA,
@@ -68,6 +69,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.CD_STAFFTEN,
                             L240V.CD_UMOKUTEKI,
                             L240V.MJ_UMOKUTEKI,
+                            L240V.CD_UMOKUTEKI_ALL,
                             L240V.DD_SGYOED,
                             L240V.TM_SGYOED,
                             L310T.CD_TAREA,

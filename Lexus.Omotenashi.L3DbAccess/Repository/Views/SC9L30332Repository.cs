@@ -195,6 +195,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             StringBuilder sql = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();
 
+            //2017-08-21 以下のSQLに通知禁止フラグのカラムを参照するように追加する。(NSK側 240V対応後) kura
+
             sql.AppendLine("SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID               ");
             sql.AppendLine("     , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人) ");
             sql.AppendLine("     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像           ");

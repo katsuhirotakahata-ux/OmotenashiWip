@@ -256,6 +256,23 @@ namespace Lexus.Omotenashi.L3Biz.Models
         ///// </summary>
         [Column("MJ_RTMEMO")]
         public string MjRtMemo { get; set; }
+
+
+        /// <summary>
+        /// 受付時来店目的コード全部
+        /// </summary>
+        [Column("CD_UMOKUTEKI_ALL")]
+        public string CdMokutekiAll { get; set; }
+
+
+        /// <summary>
+        /// 通知禁止フラグ  [kura:要修正 NSK側：240Vの通知禁止カラム　追加待ち フィールド名はその後変更する事]
+        /// </summary>
+        [Column("IS_NOTICE")]
+        public bool IS_NOTICE { get; set; }
+
+
+
         #endregion
 
         #region メソッド

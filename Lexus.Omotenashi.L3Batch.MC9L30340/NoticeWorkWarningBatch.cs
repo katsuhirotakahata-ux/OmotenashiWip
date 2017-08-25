@@ -99,6 +99,7 @@ namespace Lexus.Omotenashi.L3Batch
             // 作業完了対象抽出
             List<MC9L30340Model> workCompList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
                                                                                  IsWorkComped(warning) == true &&                                         // 作業完了している
+                                                                                 warning.IS_NOTICE == false &&                                            // 通知禁止がFalseである kura 2017-08-21 edit NSK:240V通知禁止カラムの追加待ち
                                                                                  warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
 
             foreach (MC9L30340Model data in workCompList)
@@ -152,6 +153,7 @@ namespace Lexus.Omotenashi.L3Batch
                                                                                            warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
                                                                                            IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
                                                                                            IsWorkComped(warning) == false &&                                        // 作業完了していない
+                                                                                           warning.IS_NOTICE == false &&                                            // 通知禁止がFalseである kura 2017-08-21 edit NSK:240V通知禁止カラムの追加待ち
                                                                                            warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
             foreach (MC9L30340Model data in workTienList)
             {

@@ -719,9 +719,30 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 ret.ElapseTimeComplete = (ret.WipeEndTime.HasValue ? ret.WipeEndTime.Value.AddMinutes(dcomp) : ret.WipeEndTime);
             }
 
+            //通知禁止フラグ //2017-08-22 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
+            //ret.IsNotice = dto.IsNotice;
+            ret.IsNotice = true;    //テスト用
+
             // 申し送り
             ret.HasMemo = dto.CdTodoId == "1";  // 申し送り有無
-            ret.Memo = dto.MjMousi;             // 申し送り事項
+            //ret.Memo = dto.MjMousi;             // 申し送り事項
+            
+            //2017-08-22 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
+            if (ret.IsNotice)
+            {
+                if (!string.IsNullOrEmpty(ret.Memo))
+                {
+                    ret.Memo = dto.MjMousi.Replace("通知禁止", "");
+                    ret.Memo = System.Text.RegularExpressions.Regex.Replace(ret.Memo, @",+", ",");
+                    if (ret.Memo.Length > 1)
+                    {
+                        ret.Memo = ret.Memo.Substring(0, ret.Memo.Length - 1) + ret.Memo.Substring(ret.Memo.Length - 1).Replace(",", "");
+                    }
+                    else
+                        ret.Memo = ret.Memo.Replace(",", "");
+                }
+            }
+            else ret.Memo = dto.MjMousi;                        // 申し送り事項
 
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
@@ -745,6 +766,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 list.Add(new SC9L30337Companion());
             }
+
+
             ret.Companions = list;
 
             return ret;

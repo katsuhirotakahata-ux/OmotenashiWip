@@ -376,6 +376,43 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
 div.TFloorArea div.L30337-chip-wrap:last-child {
     padding-bottom: 10px;
 }
+
+.L30337-tag-notice {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: yellow;
+    font-size: 17px;
+    flex: 0 0 auto;
+    width: 205px;
+    height: 20px;
+    margin-top: 2px;
+    padding-left: 2px;
+    padding-right: 4px;
+    cursor: pointer;
+    text-align: left;
+}
+.L30337-tag-body {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    font-size: 17px;
+    color: white;
+    flex: 0 0 auto;
+    width: 205px;
+    /*height: 55px;*/
+    margin-top: 0px;
+    padding-left: 4px;
+    padding-right: 4px;
+    cursor: pointer;
+}
+
+.L30337-tag-body-normalheight {
+    height: 85px;
+}
+
+.L30337-tag-body-noticeheight {
+    height: 55px;
+}
+
 .L30337-tag {
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -393,9 +430,9 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     margin-left: 2px;
     width: 210px;
 }
-.L30337-tag p {
+/*.L30337-tag p {
     overflow: auto;
     font-size: 17px;
     height: 100%;
     width: 100%;
-}
+}*/

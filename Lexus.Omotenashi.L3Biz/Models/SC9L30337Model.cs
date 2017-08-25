@@ -271,6 +271,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public IEnumerable<SC9L30337Companion> Companions { get; set; }
 
         /// <summary>
+        /// 通知禁止フラグ　//2017-08-22 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
+        /// </summary>
+        public bool IsNotice { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30337Model()

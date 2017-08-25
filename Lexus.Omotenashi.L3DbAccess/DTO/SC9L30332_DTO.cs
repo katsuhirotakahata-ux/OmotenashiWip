@@ -407,6 +407,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public string cdWipeStatus { get; set; }
 
         /// <summary>
+        /// 通知禁止フラグ　//2017-08-21 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
+        /// </summary>
+        [Column("IS_NOTICE")]
+        public bool IsNotice { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public CSTMR_DTO()

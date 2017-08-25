@@ -105,6 +105,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_WASHSTAT = "CD_WASHSTAT";
         public const string CD_WIPESTAT = "CD_WIPESTAT";
 
+        /// <summary>カラム名：通知禁止フラグ</summary>
+        public const string IS_NOTICE = "XX_XXXX";  //2017-08-21 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
         #endregion カラム名
 
         /// <summary>
@@ -338,6 +340,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(DT_KENTI)]
         public DateTime dtKenti { get; set; }
+
+        /// <summary>
+        /// 通知禁止 //2017-08-21 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
+        /// </summary>
+        [Column(IS_NOTICE)]
+        public bool IsNotice { get; set; }
 
         #endregion 列定義
     }

@@ -370,7 +370,7 @@ var L30332Const;
             L30332.AdjustChip(tFloor);
 
             // 付箋の三点リーダー表示
-            var memo = L30332.GetTFloor(tFloor).find('.L30337-tag > p')
+            var memo = L30332.GetTFloor(tFloor).find('.L30337-tag-body')
             if (memo.length > 0) {
                 memo.each(function(index, item) {
                     L3Common.clampString(item)

@@ -17,6 +17,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
     /// </summary>
     public class SC9L30333Repository : L3BaseRepository, ISC9L30333Repository
     {
+
+        //2017-08-21 以下のSQLに通知禁止フラグのカラムを参照するように追加する。(NSK側 240V対応後) kura
+
         private readonly string _sqlBase =
              @"-- 来店者情報取得(SC9L30333)
                SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID

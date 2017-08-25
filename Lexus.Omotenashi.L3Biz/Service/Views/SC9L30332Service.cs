@@ -317,11 +317,29 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
+            //2017-08-23 kura UT-716対応 NSK：DB更新後に要修正
+            ret.IsNotice = cstmr.IsNotice;
+
             // 申し送り
             ret.HasMemo = cstmr.CdTodoId == 1;
             if (!string.IsNullOrEmpty(cstmr.MjMousi))
             {
-                ret.Memo = cstmr.MjMousi;
+                //ret.Memo = cstmr.MjMousi;
+                if (ret.IsNotice)
+                {
+                    if (!string.IsNullOrEmpty(ret.Memo))
+                    {
+                        ret.Memo = cstmr.MjMousi.Replace("通知禁止", "");
+                        ret.Memo = System.Text.RegularExpressions.Regex.Replace(ret.Memo, @",+", ",");
+                        if (ret.Memo.Length > 1)
+                        {
+                            ret.Memo = ret.Memo.Substring(0, ret.Memo.Length - 1) + ret.Memo.Substring(ret.Memo.Length - 1).Replace(",", "");
+                        } 
+                        else
+                            ret.Memo = ret.Memo.Replace(",", "");
+                    }
+                }
+                else ret.Memo = cstmr.MjMousi;
             }
 
             // 呈茶お好み
@@ -333,6 +351,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 ret.Hasfavorite = false;
             }
+
 
             return ret;
         }
