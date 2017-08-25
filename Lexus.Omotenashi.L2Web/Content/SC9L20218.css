@@ -474,7 +474,17 @@ body {
 
 .resultStatus {
   width: 200px;
+  position:relative;
 }
+.fukugen {
+    font-size: 18px;
+    position: absolute;
+    top: 25px;
+    margin: auto;
+    left: 0px;
+    right: 0px;
+}
+
 .resultOkyaku {
   width: 300px;
 }
