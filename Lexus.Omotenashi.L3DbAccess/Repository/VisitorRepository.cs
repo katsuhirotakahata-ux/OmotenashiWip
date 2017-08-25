@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {
     public class VisitorRepository : L3BaseRepository, IVisitorRepository
     {
-         /// <summary>
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         /// <param name="con"></param>
@@ -399,54 +399,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// <returns></returns>
         public WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId)
         {
-            using (DbCommand cmd = Connection.CreateCommand())
-            using (var dt = new DataTable())
+            var list = GetFreeWash(kaisyaCd, tenpoCd, new decimal[] { rttId }.ToList());
+            if (list.Count > 0)
             {
-                cmd.CommandText =
-                    @"-- 洗車予約有無確認
-                      SELECT
-                        L315T.CD_VCL,
-                        L315T.DD_WASHPLAN,
-                        L315T.NO_WASH
-                      FROM
-                        TVWL240V L240V
-                      LEFT JOIN
-                        TVWL315T L315T
-                      ON
-                            L315T.CD_KAISYA   = L240V.CD_KAISYA
-                        AND L315T.CD_TENPO    = L240V.CD_TENPO
-                        AND L315T.CD_RTT      = L240V.CD_RTT
-                      LEFT JOIN
-                        TVWL313T L313T
-                      ON
-                            L313T.CD_KAISYA  = L240V.CD_KAISYA
-                        AND L313T.CD_TENPO   = L240V.CD_TENPO
-                        AND L313T.CD_RTT     = L240V.CD_RTT
-                      WHERE
-                            L240V.CD_KAISYA    = :kaisya
-                        AND L240V.CD_TENPO     = :tenpo
-                        AND L240V.CD_RTT       = :rtt
-                        AND L315T.DD_WASHPLAN  = :today
-                        AND L315T.KB_LINK      = :omotenashi
-                        AND L315T.KB_DELETE    = :noDel
-                        AND L313T.CD_WASHSTAT  = :wait";
-                cmd.Add(":kaisya", kaisyaCd);
-                cmd.Add(":tenpo", tenpoCd);
-                cmd.Add(":rtt", rttId);
-                cmd.Add(":omotenashi", L3Constant.DB.KB_LINK.OMOTENASHI);
-                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
-                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
-
-                Fill(dt, cmd);
-                if (dt.Rows.Count > 0)
-                {
-                    var dto = new WashReserv_DTO();
-                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
-                    return dto;
-                }
-                else
-                    return null;
+                var dto = list.First();
+                var ret = new WashReserv_DTO();
+                ret.NoWash = dto.NoWash;
+                ret.DdWashPlan = dto.DdWashPlan;
+                ret.CdVcl = dto.CdVcl;
+                return ret;
+            }
+            else
+            {
+                return null;
             }
         }
 
@@ -489,7 +454,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                             L240V.CD_KAISYA    = :kaisya
                         AND L240V.CD_TENPO     = :tenpo
                         AND L240V.CD_RTT     IN (" + rttId + @")
-                        AND L315T.DD_WASHPLAN  = :today
                         AND L315T.KB_LINK      = :omotenashi
                         AND L315T.KB_DELETE    = :noDel
                         AND L313T.CD_WASHSTAT  = :wait";
@@ -498,7 +462,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.Add(":omotenashi", L3Constant.DB.KB_LINK.OMOTENASHI);
                 cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
-                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
 
                 Fill(dt, cmd);
                 if (dt.Rows.Count > 0)
@@ -543,7 +506,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 var result = new List<TenpoAreaM_DTO>();
 
                 CommonUtil.SetDTOListValueFromDataTable(result, dt);
-                
+
 
                 if (0 == dt.Rows.Count)
                     return null;

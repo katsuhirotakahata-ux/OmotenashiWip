@@ -1468,6 +1468,20 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 復元フラグ
+            public static class FL_RESTORE
+            {
+                /// <summary>
+                /// 通常
+                /// </summary>
+                public const string NONE = "0";
+                
+                /// <summary>
+                /// 復元
+                /// </summary>
+                public const string RESTORE = "1";
+            }
+            #endregion
         }
 
         public static class DB_SMB
