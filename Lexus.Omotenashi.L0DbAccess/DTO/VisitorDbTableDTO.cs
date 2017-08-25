@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
@@ -449,6 +450,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public const string TM_HKYOTEI = "TM_HKYOTEI";
         public const string CD_JISEKIST = "CD_JISEKIST";
         public const string DT_DISABLED = "DT_DISABLED";
+        public const string FL_RESTORE = "FL_RESTORE";
         #endregion
 
         /// <summary>
@@ -457,11 +459,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public TVWL315TDTO(string user = null, string program = null)
             : base("TVWL315T", user, program)
         {
+            FlRestore = L3Constant.DB.FL_RESTORE.NONE;
         }
 
         public TVWL315TDTO()
             : base("TVWL315T", null, null)
         {
+            FlRestore = L3Constant.DB.FL_RESTORE.NONE;
         }
 
         #region カラム
@@ -578,6 +582,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// </summary>
         [Column(DT_DISABLED)]
         public DateTime? DtDisabled { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        [Column(FL_RESTORE)]
+        public String FlRestore { get; set; }
         #endregion
     }
     #endregion

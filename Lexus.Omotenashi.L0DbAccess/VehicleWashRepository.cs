@@ -2320,6 +2320,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        ELSE 5                                            -- 完了");
             sb.AppendLine("        END ODR_STATUS                                    -- ソート条件");
             sb.AppendLine(" , L315V.DT_DISABLED                                      -- 削除指定日時");
+            sb.AppendLine(" , L315V.FL_RESTORE                                       -- 復元フラグ");
             sb.AppendLine(" FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View");
@@ -2406,6 +2407,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       ELSE 5                                                -- 完了");
             sb.AppendLine("       END ODR_STATUS                                        -- ソート条件");
             sb.AppendLine(" , L315V.DT_DISABLED                                         -- 削除指定日時");
+            sb.AppendLine(" , L315V.FL_RESTORE                                          -- 復元フラグ");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine("-- LEFT JOIN TVWL101T L101T  -- 来店予定リストDB");
@@ -2482,6 +2484,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     work.wipeEndTime = (DateTime?)getNullable("DT_WIPEED");
                     work.setExpressTime = (DateTime?)getNullable("DT_SETEXPR");
                     work.DtDisabled = (DateTime?)getNullable("DT_DISABLED");
+                    work.FlRestore = row["FL_RESTORE"].ToString();
 
                     var wCstmr = new WashCustomerInfo();
                     wCstmr.CdRtt = (decimal?)getNullable("CD_RTT");
