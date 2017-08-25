@@ -7,7 +7,12 @@
   @foreach (var item in Model.Details)
   {
     <div class="resultDetail @item.StatusClass">
-      <div class="resultStatus">@item.mjStatus</div>
+      <div class="resultStatus">@item.mjStatus
+          @if (item.IsRestore && !item.IsCanceled)
+	{
+		 <div class="fukugen">(復元)</div>
+	}
+      </div>
       <div class="resultOkyaku">@item.user</div>
       <div class="resultSyasyu">@item.model</div>
       <div class="resultSyaban">

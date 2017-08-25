@@ -65,6 +65,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             disabledTime = info.disabledTime;
             IsCancelable = info.IsCancelable;
             IsCanceled = info.IsCanceled;
+            IsRestore = info.IsRestore;
         }
 
         /// <summary>
