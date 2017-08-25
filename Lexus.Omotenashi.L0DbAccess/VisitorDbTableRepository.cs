@@ -932,6 +932,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("      , TM_HKYOTEI   ");
                 sb.AppendLine("      , CD_JISEKIST  ");
                 sb.AppendLine("      , DT_DISABLED  ");
+                sb.AppendLine("      , FL_RESTORE   ");
                 sb.AppendLine("      , DT_SAKUSEI   ");
                 sb.AppendLine("      , DT_KOSIN     ");
                 sb.AppendLine("      , CD_SKSISYA   ");

@@ -781,6 +781,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
             dto.TmHkYotei = TmHkYotei;
             dto.CdJissekiSt = CdJissekiSt;
             dto.DtDisabled = DtDisabled;
+            dto.FlRestore = FlRestore;
             return dto;
         }
 
@@ -808,6 +809,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
             TmHkYotei = dto.TmHkYotei;
             CdJissekiSt = dto.CdJissekiSt;
             DtDisabled = dto.DtDisabled;
+            FlRestore = dto.FlRestore;
             base.setModel<TVWL315TDTO>(dto);
         }
     }
