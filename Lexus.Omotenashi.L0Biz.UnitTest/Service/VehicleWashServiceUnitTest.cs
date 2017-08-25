@@ -674,5 +674,27 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 l0context.Abort();
             }
         }
+
+        [TestMethod]
+        public void SetVehicleWashDisableTest()
+        {
+            string cdKaisya = "02";
+            string cdTenpo = "108";
+            int noWash = 5;
+            string ddWashplan = "20170825";
+           
+            var l0context = new L0ServiceContext("TEST");
+            var dbservice = new TVWL315TService(l0context);
+
+            l0context.Start();
+
+            l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, noWash, true);
+            l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, noWash, false);
+
+            var dto = dbservice.Select(cdKaisya, cdTenpo, ddWashplan, noWash);
+            Assert.AreEqual(L3Constant.DB.FL_RESTORE.RESTORE, dto.FlRestore);
+
+            l0context.Abort();
+        }
     }
 }
