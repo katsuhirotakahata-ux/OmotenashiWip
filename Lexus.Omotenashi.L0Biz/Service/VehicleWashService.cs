@@ -958,6 +958,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new ArgumentException("指定された洗車予約は未削除です");
                 }
                 model.DtDisabled = null;
+                model.FlRestore = L3Constant.DB.FL_RESTORE.RESTORE;
             }
             var ret = dbService.Update(model);
             return ret;
@@ -1379,6 +1380,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.disabledTime = dto.DtDisabled;
                 work.IsCancelable = dto.KbLink == L3Constant.DB.KB_LINK.SMB && dto.DtDisabled == null;  // 洗車なし指定可能なものを指定
                 work.IsCanceled = dto.DtDisabled.HasValue;  // 洗車なし解除可能なものを指定
+                work.IsRestore = dto.FlRestore == L3Constant.DB.FL_RESTORE.RESTORE;
 
                 washlist.Add(work);
             }

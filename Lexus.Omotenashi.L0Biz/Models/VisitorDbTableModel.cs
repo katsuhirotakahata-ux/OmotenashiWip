@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 
@@ -743,10 +744,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
         public DateTime? DtDisabled { get; set; }
 
         /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        public string FlRestore { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL315TModel()
         {
+            FlRestore = L3Constant.DB.FL_RESTORE.NONE;
         }
 
         /// <summary>

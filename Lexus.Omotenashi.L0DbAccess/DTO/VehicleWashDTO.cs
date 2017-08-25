@@ -411,6 +411,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime? DtDisabled { get; set; }
 
         /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        [Column("FL_RESTORE")]
+        public string FlRestore { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO()
