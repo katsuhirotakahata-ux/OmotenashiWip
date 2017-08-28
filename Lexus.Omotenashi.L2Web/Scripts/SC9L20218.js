@@ -675,10 +675,7 @@ $(function() {
   });
     // 復元
   $('#Detail').on('click', '.resetBtn', function () {
-      // 完了している場合は処理を行わない
-      if ($(this).parent().parent().hasClass('status-complete')) {
-          return;
-      }
+
       SC9L20218.ResetBtnClick($(this).parents('.resultDetail'));
       return false;
   });
