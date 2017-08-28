@@ -44,10 +44,18 @@
       <div class="resultRyui">@item.ryui</div>
       <div class="resultGoyomei">@item.Sntagyme</div>
       <div class="resultWash">
+          @if (item.IsCanceled)
+          {
+        <div class="resultStart resultWashYotei resultWashComp"></div>
+        <div class="resultEnd resultWashYotei resultWashComp"></div>
+        <div class="resultStart resultWashJiseki resultWashComp"></div>
+        <div class="resultEnd resultWashJiseki resultWashComp"></div>
+          }else{
         <div class="resultStart resultWashYotei @item.WashStartClass">@item.GetTimeText(item.workStartTime)</div>
         <div class="resultEnd resultWashYotei @item.WashEndClass">@item.GetTimeText(item.workEndTime)</div>
         <div class="resultStart resultWashJiseki @item.WashStartClass">@item.GetTimeText(item.workActStartTime)</div>
         <div class="resultEnd resultWashJiseki @item.WashEndClass">@item.GetTimeText(item.workActEndTime)</div>
+          }
       </div>
       <div class="resultExpress">
           @if (item.IsCancelable && item.CdStatus == "01")
