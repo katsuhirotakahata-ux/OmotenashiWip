@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -49,24 +51,35 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             {
                 string cdYoyakuId = String.Join(",", cdSMBYoyakuList);
 
-                cmd.CommandText =
-                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
-                        SELECT TBSA001G.NO_YOYAKUID,
-                               NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD'), NULL) DD_WORK_END,
-                               NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI')  , NULL) TM_WORK_END
-                          FROM TBSA001G@ai21j TBSA001G
-                         INNER JOIN TBSA005G@ai21j TBSA005G
-                            ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID
-                           AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
-                           AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
-                           AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
-                           AND TBSA005G.KB_KOUTEI = :LAST_SAGYO
-                           AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                         WHERE TBSA001G.NO_YOYAKUID IN (" + cdYoyakuId + @")
-                           AND TBSA001G.CD_KAISYA  = :CD_KAISYA
-                           AND TBSA001G.CD_TENPO   = :CD_TENPO
-                           AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
-                    ";
+                var sb = new StringBuilder();
+                sb.AppendLine("-- 車両ステータス（車両：店内/来店目的：サービス）");
+                sb.AppendLine("    SELECT TBSA001G.NO_YOYAKUID,");
+                sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD'), NULL) DD_WORK_END,");
+                sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI')  , NULL) TM_WORK_END");
+                sb.AppendLine("      FROM TBSA001G@ai21j TBSA001G");
+                sb.AppendLine("     INNER JOIN TBSA005G@ai21j TBSA005G");
+                sb.AppendLine("        ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+                sb.AppendLine("       AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
+                sb.AppendLine("       AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
+                sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
+                sb.AppendLine("       AND TBSA005G.KB_KOUTEI = :LAST_SAGYO");
+                sb.AppendLine("       AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)");
+                sb.AppendLine("     WHERE (");
+                var list = new List<string>(cdSMBYoyakuList);
+                var lines = new List<string>();
+                while (list.Any())
+                {
+                    var chunk = list.Take(500);
+                    string cdYoyakuID = String.Join(",", chunk);
+                    lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
+                    list = list.Skip(500).ToList();
+                }
+                sb.AppendLine(String.Join(" OR ", lines));
+                sb.AppendLine("           )");
+                sb.AppendLine("       AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine("       AND TBSA001G.CD_TENPO   = :CD_TENPO");
+                sb.AppendLine("       AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+                cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
@@ -103,7 +116,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="tenpoCd"></param>
         /// <param name="fromDate"></param>
         /// <returns></returns>
-        public List<InStoreVehicleDTO> GetInStoreVehicleList(string kaisyaCd, string tenpoCd, string fromDate) 
+        public List<InStoreVehicleDTO> GetInStoreVehicleList(string kaisyaCd, string tenpoCd, string fromDate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -134,6 +147,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                        WHERE L306T.CD_KAISYA    = :CD_KAISYA
                          AND L306T.CD_TENPO     = :CD_TENPO
                          AND L306T.DT_DELIVERY IS NULL
+                         AND L225T.CD_UKEST <> :CD_UKEST_TAITEN
                     ";
 
                 // パラメータ設定
@@ -142,6 +156,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":FROM_DATE", fromDate);
+                cmd.Add(":CD_UKEST_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -174,34 +189,45 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 string cdYoyakuId = String.Join(",", cdSMBYoyakuList);
-                cmd.CommandText =
-                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
-                      SELECT TBSA001G.NO_YOYAKUID,
-                             TBSA005G.KB_KOUTEI,
-                             TBSA005G.CD_JISEKIST,
-                             TBSA005G.DT_KOSIN,
-                             TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
-                        FROM TBSA001G@ai21j TBSA001G
-                       INNER JOIN TBSA006G@ai21j TBSA005G
-                          ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID
-                         AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
-                         AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
-                         AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
-                         AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)
-                         AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                        LEFT JOIN TBSA010G@ai21j TBSA010G
-                          ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA
-                         AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO
-                         AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID
-                         AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
-                         AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
-                       WHERE TBSA001G.NO_YOYAKUID IN ("+ cdYoyakuId +@")
-                         AND TBSA001G.CD_KAISYA  = :CD_KAISYA
-                         AND TBSA001G.CD_TENPO   = :CD_TENPO
-                         AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
-                       GROUP BY TBSA001G.NO_YOYAKUID, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
-                       ORDER BY TBSA005G.DT_KOSIN
-                    ";  
+                var sb = new StringBuilder();
+                sb.AppendLine("-- 車両ステータス（車両：店内/来店目的：サービス）");
+                sb.AppendLine("  SELECT TBSA001G.NO_YOYAKUID,");
+                sb.AppendLine("         TBSA005G.KB_KOUTEI,");
+                sb.AppendLine("         TBSA005G.CD_JISEKIST,");
+                sb.AppendLine("         TBSA005G.DT_KOSIN,");
+                sb.AppendLine("         TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN");
+                sb.AppendLine("    FROM TBSA001G@ai21j TBSA001G");
+                sb.AppendLine("   INNER JOIN TBSA006G@ai21j TBSA005G");
+                sb.AppendLine("      ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+                sb.AppendLine("     AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
+                sb.AppendLine("     AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
+                sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
+                sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
+                sb.AppendLine("     AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)");
+                sb.AppendLine("    LEFT JOIN TBSA010G@ai21j TBSA010G");
+                sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA");
+                sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO");
+                sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID");
+                sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI");
+                sb.AppendLine("     AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE");
+                sb.AppendLine("   WHERE (");
+                var list = new List<string>(cdSMBYoyakuList);
+                var lines = new List<string>();
+                while (list.Any())
+                {
+                    var chunk = list.Take(500);
+                    string cdYoyakuID = String.Join(",", chunk);
+                    lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
+                    list = list.Skip(500).ToList();
+                }
+                sb.AppendLine(String.Join(" OR ", lines));
+                sb.AppendLine("         )");
+                sb.AppendLine("     AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine("     AND TBSA001G.CD_TENPO   = :CD_TENPO");
+                sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+                sb.AppendLine("   GROUP BY TBSA001G.NO_YOYAKUID, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN");
+                sb.AppendLine("   ORDER BY TBSA005G.DT_KOSIN");
+                cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
@@ -341,7 +367,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_SRCSYS", CdSrcSys);
-                
+
                 // コマンド実行
                 var dt = new DataTable();
                 this.Fill(dt, cmd);
