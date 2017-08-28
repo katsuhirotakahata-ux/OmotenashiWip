@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
@@ -49,15 +48,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             get
             {
                 // フロア
-                var floor = Request.Params["Floor"];
+                var floor = Request.Params[PgConst.QueryParams.Floor];
                 if (floor != null)
                 {
-                    Session["Floor"] = floor;
+                    Session[PgConst.QueryParams.Floor] = floor;
                     return floor;
                 }
-                else if (Session["Floor"] != null)
+                else if (Session[PgConst.QueryParams.Floor] != null)
                 {
-                    return (string)Session["Floor"];
+                    return (string)Session[PgConst.QueryParams.Floor];
                 }
                 else
                 {
@@ -117,7 +116,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 // レイアウト取得
-                var layoutId = Context.SC9L30333.GetLayoutId(cp, UserInfo.CdSyain);
+                var layoutId = Request.Params[PgConst.QueryParams.Layout] ?? "0";
                 model.Layout = Context.SC9L30333.GetLayout(cp, floorCd, layoutId);
                 foreach (var l in model.Layout.DispAreas)
                 {

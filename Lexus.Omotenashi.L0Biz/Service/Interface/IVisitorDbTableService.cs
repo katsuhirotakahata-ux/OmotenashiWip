@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -147,6 +147,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// 洗車時間枠マスタから削除
         /// </summary>
         int DeleteTable(string cdKaisya, string cdTenpo, string ddWashPlan);
+    }
+    #endregion
+
+    #region 顧客タブマスタ(TVWL315M)
+    public interface ITVWL315MService
+    {
+        /// <summary>
+        /// 全タブ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        List<TVWL315MModel> GetAll(string cdKaisya, string cdTenpo);
     }
     #endregion
 

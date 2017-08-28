@@ -81,11 +81,31 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public class Table
         {
+            /// <summary>
+            /// テーブルID
+            /// </summary>
             public string Id { get; set; }
+            /// <summary>
+            /// テーブル名称
+            /// </summary>
             public string Name { get; set; }
+            /// <summary>
+            /// 親エリアID
+            /// </summary>
             public string Area { get; set; }
+            /// <summary>
+            /// 表示順
+            /// </summary>
+            public decimal DispOrder { get; set; }
+
+            /// <summary>
+            /// 所属チップリスト
+            /// </summary>
             public IList<SC9L30337Model> Chips { get; set; }
 
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
             public Table()
             {
                 Chips = new List<SC9L30337Model>();

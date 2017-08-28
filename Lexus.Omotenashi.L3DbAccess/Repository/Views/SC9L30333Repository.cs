@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface;
-using Lexus.Omotenashi.L3DbAccess.Repository;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
