@@ -29,6 +29,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
     /// </summary>
     public class VehicleWorkStatusRepository : L3BaseRepository, IVehicleWorkStatusRepository
     {
+        private const int CHUNK = 1000;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -69,10 +71,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 var lines = new List<string>();
                 while (list.Any())
                 {
-                    var chunk = list.Take(500);
+                    var chunk = list.Take(CHUNK);
                     string cdYoyakuID = String.Join(",", chunk);
                     lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
-                    list = list.Skip(500).ToList();
+                    list = list.Skip(CHUNK).ToList();
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
                 sb.AppendLine("           )");
@@ -215,10 +217,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 var lines = new List<string>();
                 while (list.Any())
                 {
-                    var chunk = list.Take(500);
+                    var chunk = list.Take(CHUNK);
                     string cdYoyakuID = String.Join(",", chunk);
                     lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
-                    list = list.Skip(500).ToList();
+                    list = list.Skip(CHUNK).ToList();
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
                 sb.AppendLine("         )");
