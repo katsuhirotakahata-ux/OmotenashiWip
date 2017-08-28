@@ -50,7 +50,7 @@
         <div class="resultEnd resultWashJiseki @item.WashEndClass">@item.GetTimeText(item.workActEndTime)</div>
       </div>
       <div class="resultExpress">
-        @if (item.IsCancelable)
+          @if (item.IsCancelable && item.CdStatus == "01")
         {
         <input class="cancelBtn" type="button" value="洗車なし" />
         }
