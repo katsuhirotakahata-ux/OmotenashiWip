@@ -51,8 +51,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                string cdYoyakuId = String.Join(",", cdSMBYoyakuList);
-
                 var sb = new StringBuilder();
                 sb.AppendLine("-- 車両ステータス（車両：店内/来店目的：サービス）");
                 sb.AppendLine("    SELECT TBSA001G.NO_YOYAKUID,");
@@ -72,7 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 while (list.Any())
                 {
                     var chunk = list.Take(CHUNK);
-                    string cdYoyakuID = String.Join(",", chunk);
+                    string cdYoyakuId = String.Join(",", chunk);
                     lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
                     list = list.Skip(CHUNK).ToList();
                 }
@@ -190,7 +188,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                string cdYoyakuId = String.Join(",", cdSMBYoyakuList);
                 var sb = new StringBuilder();
                 sb.AppendLine("-- 車両ステータス（車両：店内/来店目的：サービス）");
                 sb.AppendLine("  SELECT TBSA001G.NO_YOYAKUID,");
@@ -218,7 +215,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 while (list.Any())
                 {
                     var chunk = list.Take(CHUNK);
-                    string cdYoyakuID = String.Join(",", chunk);
+                    string cdYoyakuId = String.Join(",", chunk);
                     lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
                     list = list.Skip(CHUNK).ToList();
                 }
