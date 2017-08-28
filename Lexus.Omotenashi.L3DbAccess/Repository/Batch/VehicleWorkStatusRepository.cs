@@ -66,18 +66,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("       AND TBSA005G.KB_KOUTEI = :LAST_SAGYO");
                 sb.AppendLine("       AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)");
-                sb.AppendLine("     WHERE (");
-                var list = new List<string>(cdSMBYoyakuList);
-                var lines = new List<string>();
-                while (list.Any())
-                {
-                    var chunk = list.Take(CHUNK);
-                    string cdYoyakuID = String.Join(",", chunk);
-                    lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
-                    list = list.Skip(CHUNK).ToList();
-                }
-                sb.AppendLine(String.Join(" OR ", lines));
-                sb.AppendLine("           )");
+                sb.AppendLine("     WHERE TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine("       AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
@@ -212,18 +201,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID");
                 sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI");
                 sb.AppendLine("     AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE");
-                sb.AppendLine("   WHERE (");
-                var list = new List<string>(cdSMBYoyakuList);
-                var lines = new List<string>();
-                while (list.Any())
-                {
-                    var chunk = list.Take(CHUNK);
-                    string cdYoyakuID = String.Join(",", chunk);
-                    lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
-                    list = list.Skip(CHUNK).ToList();
-                }
-                sb.AppendLine(String.Join(" OR ", lines));
-                sb.AppendLine("         )");
+                sb.AppendLine("   WHERE TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
