@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 {
                     var chunk = list.Take(500);
                     string cdYoyakuID = String.Join(",", chunk);
-                    lines.Add(" TBSA001G.NO_YOYAKUID IN (" + cdYoyakuId + ") ");
+                    lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
                     list = list.Skip(500).ToList();
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
@@ -79,7 +79,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine("       AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
-                sb.AppendLine("; ");
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
@@ -218,7 +217,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 {
                     var chunk = list.Take(500);
                     string cdYoyakuID = String.Join(",", chunk);
-                    lines.Add(" TBSA001G.NO_YOYAKUID IN (" + cdYoyakuId + ") ");
+                    lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
                     list = list.Skip(500).ToList();
                 }
                 sb.AppendLine(String.Join(" OR ", lines));
@@ -228,7 +227,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("   GROUP BY TBSA001G.NO_YOYAKUID, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN");
                 sb.AppendLine("   ORDER BY TBSA005G.DT_KOSIN");
-                sb.AppendLine(";  ");
                 cmd.CommandText = sb.ToString();
 
                 // パラメータ設定
