@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                        WHERE L306T.CD_KAISYA    = :CD_KAISYA
                          AND L306T.CD_TENPO     = :CD_TENPO
                          AND L306T.DT_DELIVERY IS NULL
+                         AND L225T.CD_UKEST <> :CD_UKEST_TAITEN
                     ";
 
                 // パラメータ設定
@@ -156,6 +157,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":FROM_DATE", fromDate);
+                cmd.Add(":CD_UKEST_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
 
                 // コマンド実行
                 var dt = new DataTable();
