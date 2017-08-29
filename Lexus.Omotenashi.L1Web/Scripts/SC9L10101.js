@@ -452,7 +452,7 @@ SC9L10101.setReservationList = function(data) {
         todayStr = today.getFullYear() + ('0' + (today.getMonth() + 1)).substr(-2) + ('0' + today.getDate()).substr(-2);
         todayFlag = item.DtYoyaku == todayStr;
     }
-    if ((!item.CdRtt || item.CdRtt == '0') && todayFlag && item.CdStatus != '04') {
+    if ((!item.CdRtt || item.CdRtt == '0') && todayFlag && item.CdStatus != '04' && item.NoYusen == '1') {
       var rightBtn = '<div class="chip-reaction-blue">';
       rightBtn += '<div class="chip-reaction-blue-button"></div>';
       rightBtn += '<div class="chip-reaction-blue-raiten"><div class="chip-reaction-blue-raitentext">来店</div></div>';
