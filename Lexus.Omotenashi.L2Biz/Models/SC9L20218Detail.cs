@@ -77,6 +77,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 if (CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH)
                 {
+                    if (IsCanceled)
+                    {
+                        return "status-complete";
+                    }
                     return "status-wait";
                 }
                 if (CdStatus == L3Constant.API_CONST.CD_WASHLIST.WASH_IN ||

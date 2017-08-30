@@ -400,7 +400,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         public WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId)
         {
             var list = GetFreeWash(kaisyaCd, tenpoCd, new decimal[] { rttId }.ToList());
-            if (list.Count > 0)
+            if (list != null && list.Count > 0)
             {
                 var dto = list.First();
                 var ret = new WashReserv_DTO();
