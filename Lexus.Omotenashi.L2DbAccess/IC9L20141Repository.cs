@@ -168,7 +168,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("SELECT");
             sql.AppendLine("  *");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL240V");
+            sql.AppendLine("  TVWL225V");
             sql.AppendLine("WHERE");
             sql.AppendLine("  CD_RTT = :CD_RTT");
             command.CommandText = sql.ToString();
