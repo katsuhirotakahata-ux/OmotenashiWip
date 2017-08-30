@@ -1311,7 +1311,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT CD_RTT");
-            sb.AppendLine("  FROM TVWL240V");
+            sb.AppendLine("  FROM TVWL225V");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND (DT_UKETSIKE >= :DT_TODAY");

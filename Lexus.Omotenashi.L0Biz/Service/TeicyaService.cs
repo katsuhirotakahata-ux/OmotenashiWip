@@ -1,16 +1,16 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Collections.Generic;
+using System.Reflection;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Models.Table;
-using System.Reflection;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -656,104 +656,142 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             Log.Trace(string.Format("Set GetTeicyaActual Begin. kaisyaCd:'{0}', tenpoCd:'{1}', rttId:'{2}', chipNo:'{3}', getCnt:'{4}'"
                         , kaisyaCd, tenpoCd, rttId, chipNo, getCnt));
+
             // 入力チェック
             IsParameter(kaisyaCd, tenpoCd);
 
+            // 戻り値のクラス
+            List<TeicyaActual> TeicyaList = new List<TeicyaActual>();
 
-            //来店通知IDより来店者リストを取得する
-            List<TeicyaServiceCustomerDTO> retCustomer = this.DbContext.TeicyaRepository.GetTeicyaCustomer(kaisyaCd, tenpoCd, rttId);
+            // 来店通知IDより来店者リストを取得する
+            List<TeicyaServiceCustomerDTO> retCstmr = this.DbContext.TeicyaRepository.GetTeicyaCustomer(kaisyaCd, tenpoCd, rttId);
 
-            //来店通知IDより呈茶実績情報を取得する。
-            List<TeicyaServiceJissekiDTO> retJisseki = this.DbContext.TeicyaRepository.GetTeicyaJisseki(kaisyaCd, tenpoCd, rttId);
-
-
-            Dictionary<decimal, string> dicCustomer = new Dictionary<decimal, string>();
-            int icnt = 0;
-            foreach (TeicyaServiceCustomerDTO tc in retCustomer)
+            // 顧客名称の生成
+            List<decimal> cstmr = new List<decimal>();                                      // 顧客IDリスト
+            Dictionary<decimal, string> dicCustomer = new Dictionary<decimal, string>();    // 顧客情報リスト
+            for (int i = 0; i < retCstmr.Count; i++)
             {
-                dicCustomer.Add(tc.CdCstmr, (icnt == 0 ? "本人" : "お連れ様" + icnt.ToString()));
-                icnt += 1;
+                dicCustomer.Add(retCstmr[i].CdCstmr, (i == 0 ? "本人" : "お連れ様" + i.ToString()));
+                cstmr.Add(retCstmr[i].CdCstmr);
             }
 
-            List<TeicyaActual> TeicyaList = new List<TeicyaActual>();
-            TeicyaActual data = new TeicyaActual();
+            // 来店者が0件の時は空データを渡す
+            if (retCstmr.Count <= 0)
+            {
+                Log.Trace(string.Format("GetTeicyaActual End. elapsed:{0} Number of TeicyaList: '{1}'", watch.Elapsed.ToString("s'.'ffff"), TeicyaList.Count));
+                return CreateEmptyTeitya(dicCustomer);
+            }
 
+            //来店通知IDより呈茶実績情報を取得する。
+            List<TeicyaServiceJissekiDTO> retJisseki = this.DbContext.TeicyaRepository.GetTeicyaJisseki(kaisyaCd, tenpoCd, cstmr);
+
+            TeicyaActual data = new TeicyaActual();
             List<TeicyaInfo> TeicyaInfoList = new List<TeicyaInfo>();
 
-            decimal intseq = -1;
-            int intJisseki = 0;
-            foreach (TeicyaServiceJissekiDTO tj in retJisseki)
+            // 呈茶実績が0件の時は空データを渡す
+            if (retJisseki.Count > 0)
             {
-                //Seq変更時にTeicyaActualを生成
-                if (intseq != tj.CdSeq)
+                decimal intseq = -1;
+                int intJisseki = 0;
+                foreach (TeicyaServiceJissekiDTO tj in retJisseki)
                 {
-                    if (TeicyaInfoList.Count != 0)
+                    //Seq変更時にTeicyaActualを生成
+                    if (intseq != tj.CdSeq)
+                    {
+                        if (TeicyaInfoList.Count != 0)
+                        {
+                            CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
+                        }
+
+                        intseq = tj.CdSeq;
+                        TeicyaInfoList = new List<TeicyaInfo>();
+                        data = new TeicyaActual();
+                        if (tj.DtTeicya.Date == DateTime.Now.Date)
+                        {
+                            // 当日の呈茶履歴は時間
+                            data.dtTeicyaActual = tj.DtTeicya.ToString("HH:mm");
+                        }
+                        else
+                        {
+                            // 過去or未来の呈茶履歴は日付
+                            data.dtTeicyaActual = tj.DtTeicya.ToString("MM/dd");
+                        }
+
+                        // 削除可能フラグを立てる
+                        data.fgDelete = "0";
+                        if (intJisseki == 0)
+                        {
+                            data.fgDelete = (tj.KbDelete == "0" && (tj.DtTeicya.Date == DateTime.Now.Date) ? "1" : "0");
+                        }
+                    }
+
+                    if (tj.KbDelete == "0")
+                    {
+                        TeicyaInfo ti = new TeicyaInfo();
+                        ti.cstmrId = tj.CdCstmr;
+                        ti.mjDrink = tj.MjDnameA;
+                        ti.mjDrink2 = tj.MjDnameA2 ?? "";
+                        ti.mjZokugara = dicCustomer[tj.CdCstmr];
+                        TeicyaInfoList.Add(ti);
+                    }
+
+                    intJisseki += 1;
+                    if (intJisseki == retJisseki.Count && TeicyaInfoList.Count != 0)
                     {
                         CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
                     }
 
-                    intseq = tj.CdSeq;
-                    TeicyaInfoList = new List<TeicyaInfo>();
-                    data = new TeicyaActual();
-                    data.dtTeicyaActual = tj.DtTeicya.ToString("HH:mm");
-                    if (intJisseki == 0)
+                    // 件数チェック
+                    if (getCnt <= TeicyaList.Count())
                     {
-                        data.fgDelete = (tj.KbDelete == "0" ? "1" : "0");
+                        break;
                     }
-                    else
-                    {
-                        data.fgDelete = "0";
-                    }
-                }
-                if (tj.KbDelete == "0")
-                {
-                    TeicyaInfo ti = new TeicyaInfo();
-                    ti.cstmrId = tj.CdCstmr;
-                    ti.mjDrink = tj.MjDnameA;
-                    ti.mjDrink2 = tj.MjDnameA2 ?? "";
-                    ti.mjZokugara = dicCustomer[tj.CdCstmr];
-                    TeicyaInfoList.Add(ti);
-                }
-
-                intJisseki += 1;
-                if (intJisseki == retJisseki.Count && TeicyaInfoList.Count != 0)
-                {
-                    CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
-                }
-
-                // 件数チェック
-                if (getCnt <= TeicyaList.Count())
-                {
-                    break;
                 }
             }
-
-            //1件も呈茶がない場合
-            if (TeicyaList.Count == 0)
+            else
             {
-                TeicyaInfoList = new List<TeicyaInfo>();
-                data = new TeicyaActual();
-                data.dtTeicyaActual = string.Empty;
-                data.fgDelete = "0";
-
-                //本人+同伴者分の情報を格納する
-                foreach (decimal key in dicCustomer.Keys)
-                {
-                    TeicyaInfo tiNone = new TeicyaInfo();
-                    tiNone.cstmrId = key;
-                    tiNone.mjDrink = "-";
-                    tiNone.mjDrink2 = "";
-                    tiNone.mjZokugara = dicCustomer[key];
-                    TeicyaInfoList.Add(tiNone);
-                }
-                data.teicyaInfo = TeicyaInfoList;
-                TeicyaList.Add(data);
+                // 空データを返す
+                TeicyaList = CreateEmptyTeitya(dicCustomer);
             }
-            Log.Trace(string.Format("Number of TeicyaList: '{0}'", TeicyaList.Count));
-            Log.Trace(string.Format("GetTeicyaActual End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            Log.Trace(string.Format("GetTeicyaActual End. elapsed:{0} Number of TeicyaList: '{1}'", watch.Elapsed.ToString("s'.'ffff"), TeicyaList.Count));
 
             return TeicyaList;
         }
+
+        /// <summary>
+        /// お客様0件か呈茶実績0件の時の初期化
+        /// </summary>
+        /// <returns></returns>
+        private List<TeicyaActual> CreateEmptyTeitya(Dictionary<decimal, string> dicCustomer)
+        {
+ 
+            List<TeicyaActual> TeicyaList = new List<TeicyaActual>();
+
+            // 空の呈茶リストを作成
+            List<TeicyaInfo> TeicyaInfoList = new List<TeicyaInfo>();
+
+            TeicyaActual data = new TeicyaActual();
+            data.dtTeicyaActual = string.Empty;
+            data.fgDelete = "0";
+
+            //本人+同伴者分の情報を格納する
+            foreach (decimal key in dicCustomer.Keys)
+            {
+                TeicyaInfo tiNone = new TeicyaInfo();
+                tiNone.cstmrId = key;
+                tiNone.mjDrink = "-";
+                tiNone.mjDrink2 = "";
+                tiNone.mjZokugara = dicCustomer[key];
+                TeicyaInfoList.Add(tiNone);
+            }
+            data.teicyaInfo = TeicyaInfoList;
+
+            TeicyaList.Add(data);
+
+            return TeicyaList;
+        }
+
 
         /// <summary>
         /// 呈茶実績に要素を追加
