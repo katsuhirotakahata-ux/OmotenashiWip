@@ -431,6 +431,7 @@ SC9L20218.popupCandelOk = function () {
     SC9L20218.showLoading();
     var washNo = SC9L20218.selectedRow.find('#resultNoWash').val();
     var washplan = SC9L20218.selectedRow.find('#resultWashPlanDate').val();
+    var rttId = SC9L20218.selectedRow.find('.resultRttId').text();
     $.ajax({
         type: 'POST',
         url: SC9L20218.controllerPath + '/Cancel',
@@ -438,7 +439,8 @@ SC9L20218.popupCandelOk = function () {
             'kaisyaCd': SC9L20218.kaisyaCd,
             'tenpoCd': SC9L20218.tenpoCd,
             'washNo': washNo,
-            'washplan': washplan
+            'washplan': washplan,
+            'rttId': rttId
         },
         success: function (msg) {
             if (msg == 'OK') {
@@ -467,6 +469,7 @@ SC9L20218.ResetBtnClick = function (row) {
     SC9L20218.showLoading();
     var washNo = row.find('#resultNoWash').val();
     var washplan = row.find('#resultWashPlanDate').val();
+    var rttId = row.find('.resultRttId').text();
     $.ajax({
         type: 'POST',
         url: SC9L20218.controllerPath + '/Reset',
@@ -474,7 +477,8 @@ SC9L20218.ResetBtnClick = function (row) {
             'kaisyaCd': SC9L20218.kaisyaCd,
             'tenpoCd': SC9L20218.tenpoCd,
             'washNo': washNo,
-            'washplan': washplan
+            'washplan': washplan,
+            'rttId': rttId
         },
         success: function (msg) {
             if (msg == 'OK') {

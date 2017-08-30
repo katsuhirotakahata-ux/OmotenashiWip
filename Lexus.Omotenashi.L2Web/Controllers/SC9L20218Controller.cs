@@ -182,7 +182,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return message;
         }
 
-        public string Cancel(string kaisyaCd, string tenpoCd, string washplan, string washNo)
+        public string Cancel(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
         {
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
                 kaisyaCd, tenpoCd, washplan, washNo));
@@ -207,7 +207,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
-                       l0Context.Success();
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["kaisyaCd"] = kaisyaCd;
+                    parameters["tenpoCd"] = tenpoCd;
+                    parameters["rttCd"] = rttId.ToString();
+                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
+                    l0Context.Success();
                 }
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }
@@ -221,7 +226,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return message;
         }
 
-        public string Reset(string kaisyaCd, string tenpoCd, string washplan, string washNo)
+        public string Reset(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
         {
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
                 kaisyaCd, tenpoCd, washplan, washNo));
@@ -246,6 +251,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["kaisyaCd"] = kaisyaCd;
+                    parameters["tenpoCd"] = tenpoCd;
+                    parameters["rttCd"] = rttId.ToString();
+                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
                     l0Context.Success();
                 }
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
