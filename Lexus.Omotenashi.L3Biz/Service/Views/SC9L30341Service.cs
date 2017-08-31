@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -208,7 +209,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             return ret;
-            
+
         }
 
         /// <summary>
@@ -246,9 +247,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>処理結果</returns>
         public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
         {
-            CommonKey ck = new CommonKey();
-            ck.KaisyaCd = cp.cdKaisya;
-            ck.TenpoCd = cp.cdTenpo;
+            CommonKey ck = cp.ToCommonKey();
 
             cp.TraceProgress("MoveVisitorSet");
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
@@ -288,7 +287,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Dictionary<string, string> ret = new Dictionary<string, string>();
 
             //　退店通知
-            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); 
+            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN");
 
             // 来店受付
             ret.Add(PushNotify.ID.VISITOR_RECEPTION.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
@@ -328,7 +327,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // メモ変更通知
             ret.Add(PushNotify.ID.MEMO_UPDATE.ToInt32().ToString(), PushNotify.ID.MEMO_UPDATE.ToString());
-            
+
             // 戻時間変更通知
             ret.Add(PushNotify.ID.RETURN_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.RETURN_TIME_UPDATE.ToString());
 
@@ -349,7 +348,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 外出エリアのエリアコード、フロアコード取得
         /// </summary>
         /// <returns></returns>
-        public OutTAreaCode GetOutTenpo(CommonParameter cp) 
+        public OutTAreaCode GetOutTenpo(CommonParameter cp)
         {
             OutTAreaCode outTenpoData = new OutTAreaCode();
 
@@ -399,24 +398,34 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
+        /// 漢字判定正規表現
+        /// </summary>
+        private Regex _isKanjiRegex = new Regex(
+            @"[\p{IsCJKUnifiedIdeographs}" +
+            @"\p{IsCJKCompatibilityIdeographs}" +
+            @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
+            @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]");
+
+        /// <summary>
         /// 検索条件漢字判別
         /// </summary>
         /// <param name="keyWord"></param>
         /// <returns></returns>
         private bool IsKanji(string keyword)
         {
-            bool isKanji = false;
             //漢字が含まれていないか調べる
-            if (System.Text.RegularExpressions.Regex.IsMatch(keyword,
-                @"[\p{IsCJKUnifiedIdeographs}" +
-                @"\p{IsCJKCompatibilityIdeographs}" +
-                @"\p{IsCJKUnifiedIdeographsExtensionA}]|" +
-                @"[\uD840-\uD869][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF]"))
+            if (string.IsNullOrEmpty(keyword))
             {
-                isKanji = true;
+                return false;
             }
-
-            return isKanji;
+            else if (_isKanjiRegex.IsMatch(keyword))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         /// <summary>
