@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region 公開関数
 
         /// <summary>
-        /// 来店通知テーブルを取得
+        /// 来店通知テーブルを取得(TVWL225V)
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>来店通知情報</returns>
@@ -43,6 +43,32 @@ namespace Lexus.Omotenashi.L0DbAccess
                 //sql.AppendLine("   FROM TVWL225T ");
                 sql.AppendLine("   FROM TVWL225V ");    //AF対応 View化
                 sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                command.CommandText = sql.ToString();
+                command.Add(":CD_RTT", NotifyVisitID);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルを取得(TVWL225T)
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetNotifyVisitInfoOrg(decimal NotifyVisitID)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
                 command.CommandText = sql.ToString();
                 command.Add(":CD_RTT", NotifyVisitID);

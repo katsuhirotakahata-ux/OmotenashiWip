@@ -124,11 +124,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int CarWashReservComplete(string cdKaisya, string cdTenpo, decimal raitenTutiId);
 
         /// <summary>
-        /// 同一顧客車両の来店通知情報を取得する
+        /// 来店通知IDから来店通知情報を取得する(TVWL225V)
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>来店通知情報</returns>
         NotifyVisitModel GetRaitenTuti(decimal cdRtt);
+
+        /// <summary>
+        /// 来店通知IDから来店通知情報を取得する(TVWL225T)
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        NotifyVisitModel GetRaitenTutiOrg(decimal cdRtt);
 
         /// <summary>
         /// 同一顧客車両の来店通知情報を取得する
