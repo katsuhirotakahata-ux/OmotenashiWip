@@ -535,7 +535,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 来店通知情報を取得する
+        /// 来店通知情報を取得する(TVWL225V)
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>来店通知情報</returns>
@@ -551,6 +551,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
             return raitenData;
         }
+
+        /// <summary>
+        /// 来店通知情報を取得する(TVWL225T)
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public NotifyVisitModel GetRaitenTutiOrg(decimal cdRtt)
+        {
+            var raitenData = new NotifyVisitModel();
+            var dtRaitenTuti = DbContext.ReceptionRepository.GetRaitenTutiDataOrg(cdRtt);
+            if (dtRaitenTuti.Rows.Count == 0)
+            {
+                return raitenData;
+            }
+
+            CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
+            return raitenData;
+        }
+
 
         /// <summary>
         /// 同一顧客車両の来店通知情報を取得する
