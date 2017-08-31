@@ -164,6 +164,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                            , L306T.KB_VEKEY    KB_VEKEY                           -- 鍵ステータス
                            , L240V.MJ_MOUSI    AS MJ_BIKO                         -- メモ
                            , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
+                           , L315T.DT_DISABLED AS DT_DISABLED                     -- 削除指定日
                         FROM TVWL310T L310T
                        INNER JOIN TVWL240V L240V
                              ON  L310T.CD_RTT   =  L240V.CD_RTT
@@ -179,6 +180,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                              AND L240V.CD_TENPO  = L313T.CD_TENPO
                              AND L240V.CD_VCL    = L313T.CD_VCL
                              AND L240V.CD_RTT    = L313T.CD_RTT
+                        LEFT JOIN TVWL315T L315T
+                             ON  L313T.CD_KAISYA   = L315T.CD_KAISYA 
+                             AND L313T.CD_TENPO    = L315T.CD_TENPO
+                             AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN
+                             AND L313T.NO_WASH     = L315T.NO_WASH
+                             AND L315T.KB_DELETE   = :KB_DELETE
                         LEFT JOIN TVWL306T L306T
                              ON L240V.CD_KAISYA  = L306T.CD_KAISYA 
                              AND L240V.CD_TENPO  = L306T.CD_TENPO

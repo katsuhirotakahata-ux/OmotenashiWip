@@ -192,6 +192,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(CommonParam.TraceProgress("Leave"));
                 l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, PgConst.UketsukeTaitenCancel.TAITEN_CANCEL);
 
+                // 待ち外出区分を元に戻す
+                l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(decimal.Parse(id), "1", "", "");
+
                 // コミット
                 this.Context.Success();
 

@@ -331,16 +331,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            SC9L30342Model searchModel = new SC9L30342Model();
+            SC9L30342Model searchModel = null;
             try
             {
                 switch (mode)
                 {
                     case "0":       // 顧客検索
-                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.CstmrName, keyWord);
                         break;
                     case "1":       // 車名検索
-                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, keyWord);
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.NoSeiri, keyWord);
                         break;
                 }
             }

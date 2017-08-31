@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Threading.Tasks;
-using System.Web;
 using System.Web.Mvc;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -44,17 +40,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        /// <summary>
+        /// タブバーView取得
+        /// </summary>
+        /// <param name="selectTab">選択中タブID</param>
+        /// <returns></returns>
         [HttpPost]
         public Task<PartialViewResult> GetTab(string selectTab)
         {
             return Task.Run(() =>
             {
                 var model = Context.SC9L30336.GetTabMaster(CommonParam);
+                // 選択中タブ設定
                 foreach (var t in model.Tabs)
                 {
+                    //if (Request.UrlReferrer.ToString().Contains(t.Address))
                     if (t.Id == selectTab)
                     {
                         t.IsActive = true;
+                        break;
                     }
                 }
 
@@ -76,7 +80,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Log.Trace(CommonParam.TraceStart());
 
-                // TODO: メモ削除API呼び出し
+                // メモ削除API呼び出し
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 l0context.MemoService.Remove(CommonParam.cdKaisya, CommonParam.cdTenpo, vclId, cstmrId);
 
