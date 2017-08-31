@@ -47,11 +47,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId);
         
         /// <summary>
-        /// 来店通知情報を取得
+        /// 来店通知情報を取得(TVWL225V)
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
         DataTable GetRaitenTutiData(decimal raitenTutiId);
+
+        /// <summary>
+        /// 来店通知情報を取得(TVWL225T)
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        DataTable GetRaitenTutiDataOrg(decimal raitenTutiId);
 
         /// <summary>
         /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
