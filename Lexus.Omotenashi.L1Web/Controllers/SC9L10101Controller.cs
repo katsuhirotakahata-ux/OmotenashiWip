@@ -37,7 +37,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
         public ActionResult Index()
         {
-            return View();
+            // モデル作成
+            if (this.Model != null)
+            {
+                // プッシュID
+                this.Model.PushUserId = "SC9L10101@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+            }
+
+            return View(this.Model);
         }
 
         [HttpPost]

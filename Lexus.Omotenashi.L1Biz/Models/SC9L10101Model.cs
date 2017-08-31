@@ -96,5 +96,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 来店予定(NoShow)までの間隔
         /// </summary>
         public int noShowInterval { get; set; }
+
+        /// <summary>
+        /// プッシュ通知ユーザID（[機能ID]@[会社コード][店舗コード]）
+        /// </summary>
+        public string PushUserId { get; set; }
     }
 }

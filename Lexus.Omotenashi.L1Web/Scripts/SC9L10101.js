@@ -48,6 +48,10 @@ SC9L10101.searchFlag = 2;
  */
 SC9L10101.displayMode = 1;
 
+/**
+ * 画面更新を実施する通知IDのリスト
+ */
+SC9L10101.UpdateTutiId = ['1000', '1100', '1200'];
 
 /**
  * エラートラップ用の関数を定義する
@@ -1840,3 +1844,63 @@ SC9L10101.search = function () {
 function escapeHTML(val) {
   return $('<div>').text(val).html();
 };
+
+/////////////////////////////////////////////////////////////////////////
+// 通知関連
+/////////////////////////////////////////////////////////////////////////
+// Push受信
+function ReceiveXML(aXmlDocument) {
+  var xml = null;
+  try {
+    // jQueryオブジェクトに変換
+    xml = $.parseXML(aXmlDocument);
+
+    var tutiId = "";
+    if ($(xml) != null && $(xml).length > 0) {
+      tutiId = $(xml).find("TutiID").text();
+    }
+
+    // 画面更新対象の通知か判断
+    if (SC9L10101.UpdateWashWaitTimeTutiId.indexOf(tutiId) >= 0) {
+      // 画面操作中でない場合
+      if (SC9L10101.isInOperation() == false) {
+        // 画面をリロードする
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      }
+    }
+  }
+  catch (e) {
+    // パースできない場合は終了
+    return;
+  }
+}
+
+// 画面操作中か判断
+SC9L10101.isInOperation = function () {
+  // ローディングが表示されている場合
+  if ($('#divLoadingIcon').is(':visible')) {
+    return true;
+  }
+
+  // 予約確認画面表示中
+  if ($('#POPUP_SC9L00227').is(':visible')) {
+    return true;
+  }
+
+  // 予約編集画面表示中
+  if ($('#POPUP_SC9L00228').is(':visible')) {
+    return true;
+  }
+
+  // 顧客車両検索画面表示中
+  if ($('#POPUP_SC9L00225').is(':visible')) {
+    return true;
+  }
+
+  // 削除確認画面表示中
+  if ($('#del-pop').is(':visible')) {
+    return true;
+  }
+
+  return false;
+}
