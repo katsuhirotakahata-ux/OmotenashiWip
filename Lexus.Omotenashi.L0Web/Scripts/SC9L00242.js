@@ -658,7 +658,7 @@ function SetZokugaraKubun() {
     }
 }
 // 特徴表示エリアの顔をD&Dした顔に差し替える
-function ChangeFeaturesFaceChip(event, ui, thisobj) {
+function ChangeFeaturesFaceChip(event, ui, thisobj, NoImageFlg) {
     var chip = $(thisobj).closest("li");
     var KaoTutiId = $("#KaoTutiId", chip).val();
     var groupCd = $("#GroupCd", chip).val();
@@ -667,7 +667,7 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
     // 元々、特徴表示エリアに表示されていた顔を顔紐付けエリアに戻す
     // (NoImage、アバターアイコンは戻さない)
     if (KaoTutiId >= SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
-        var errorImg = "@Url.Content(\"~/Image/Common/FaceNoImage.jpg\")";
+        var errorImg = "../Image/Common/FaceNoImage.jpg";
         var html = $("<li class=\"UnLinkFaceChip\">" +
                         "<input type=\"hidden\" id=\"KaoTutiId\"/>" +
                         "<input type=\"hidden\" id=\"KaoTourokuId\" />" +
@@ -739,13 +739,15 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
     });
 
     // ドラッグ&ドロップしたチップを顔紐付けエリアから削除
-    draggableChip.remove();
+    if ($(draggableChip).hasClass("AvaIconChip") == false) {
+        draggableChip.remove();
+    }
 }
 
 function SetChangeFeaturesFaceChipEvent() {
     //顔画像差し替え
     $('.FeatureFaceChip .photo').droppable({
-        accept: ".UnLinkFaceChip",
+        accept: ".UnLinkFaceChip,.AvaIconChip",
         tolerance: 'intersect',
         //hoverClass: 'dropTargetFace',
         greedy: true,
@@ -753,7 +755,10 @@ function SetChangeFeaturesFaceChipEvent() {
             var chip = $(this).closest("li");
             var KaoTutiId = $("#KaoTutiId", chip).val();
             // NoImage、アバターアイコンであれば差し替え可能にする
-            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
+            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
+                $(this).addClass('dropTargetFace');
+            }
+            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1) {
                 $(this).addClass('dropTargetFace');
             }
         },
@@ -766,8 +771,11 @@ function SetChangeFeaturesFaceChipEvent() {
             var chip = $(this).closest("li");
             var KaoTutiId = $("#KaoTutiId", chip).val();
             // NoImage、アバターアイコンであれば差し替え可能にする
-            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
-                ChangeFeaturesFaceChip(event, ui, this);
+            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
+                ChangeFeaturesFaceChip(event, ui, this, false);
+            }
+            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1) {
+                ChangeFeaturesFaceChip(event, ui, this, true);
             }
         }
     });
