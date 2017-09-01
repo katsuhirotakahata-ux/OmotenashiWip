@@ -340,7 +340,14 @@ body {
 .layout-table > tbody > tr > td[rowspan = "5"] .area-chips {
     height: 721.5px;
 }
-
+.layout-table > tbody > tr > td[rowspan = "6"] > div.area {
+    max-height: 910px;
+    min-height: 910px;
+}
+.layout-table > tbody > tr > td[rowspan = "6"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "6"] .area-chips {
+    height: 872px;
+}
 /*******************************
 /*    テーブルレイアウト End
 /******************************/
