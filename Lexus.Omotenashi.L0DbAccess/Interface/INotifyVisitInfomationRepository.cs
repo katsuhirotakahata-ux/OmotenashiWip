@@ -14,11 +14,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface INotifyVisitInfomationRepository
     {
         /// <summary>
-        /// 来店通知テーブルを取得
+        /// 来店通知テーブルを取得(TVWL225V)
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>来店通知情報</returns>
         DataTable GetNotifyVisitInfo(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 来店通知テーブルを取得(TVWL225T)
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        DataTable GetNotifyVisitInfoOrg(decimal NotifyVisitID);
 
         /// <summary>
         /// 来店通知テーブルの応対SC社員コードを更新
