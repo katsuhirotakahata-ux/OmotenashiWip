@@ -758,7 +758,7 @@ function SetChangeFeaturesFaceChipEvent() {
             if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
                 $(this).addClass('dropTargetFace');
             }
-            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1) {
+            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1 && $("img", ui.draggable).attr("src").indexOf("NoImage") == -1) {
                 $(this).addClass('dropTargetFace');
             }
         },
@@ -774,7 +774,7 @@ function SetChangeFeaturesFaceChipEvent() {
             if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
                 ChangeFeaturesFaceChip(event, ui, this, false);
             }
-            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1) {
+            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1 && $("img", ui.draggable).attr("src").indexOf("NoImage") == -1) {
                 ChangeFeaturesFaceChip(event, ui, this, true);
             }
         }

@@ -758,7 +758,7 @@ function SetChangeFeaturesFaceChipEvent() {
             if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
                 $(this).addClass('dropTargetFace');
             }
-            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1) {
+            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1 && $("img", ui.draggable).attr("src").indexOf("NoImage") == -1) {
                 $(this).addClass('dropTargetFace');
             }
         },
@@ -771,10 +771,10 @@ function SetChangeFeaturesFaceChipEvent() {
             var chip = $(this).closest("li");
             var KaoTutiId = $("#KaoTutiId", chip).val();
             // NoImage、アバターアイコンであれば差し替え可能にする
-            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
+            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false && $(".faceimg", ui.draggable).attr("src").indexOf("NoImage") == -1) {
                 ChangeFeaturesFaceChip(event, ui, this, false);
             }
-            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1) {
+            if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1 && $("img", ui.draggable).attr("src").indexOf("NoImage") == -1) {
                 ChangeFeaturesFaceChip(event, ui, this, true);
             }
         }
