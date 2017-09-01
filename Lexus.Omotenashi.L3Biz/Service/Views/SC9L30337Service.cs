@@ -311,11 +311,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
+            //通知禁止
+            ret.IsNotice = cstmr.IsNotice;
+
             // 申し送り
             ret.HasMemo = cstmr.CdTodoId == 1;
             if (!string.IsNullOrEmpty(cstmr.MjMousi))
             {
-                //ret.Memo = cstmr.MjMousi;
+                ret.Memo = cstmr.MjMousi;
                 if (ret.IsNotice == L3Constant.DB_L2.FG_TUTIKINSI.NG)
                 {
                     if (!string.IsNullOrEmpty(ret.Memo))
@@ -330,9 +333,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                             ret.Memo = ret.Memo.Replace(",", "");
                     }
                 }
-                else ret.Memo = cstmr.MjMousi;
-
             }
+
 
             // 呈茶お好み
             if (!string.IsNullOrEmpty(cstmr.MjRtMemo))
