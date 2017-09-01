@@ -102,7 +102,7 @@
                 <div class="resultStart">開始</div>
                 <div class="resultEnd">完了</div>
               </div>
-              <div class="resultExpress">特急対応</div>
+              <div class="resultExpress">付加対応</div>
             </div>
             <div id="Detail">
             @Html.Partial("_Detail", Model) 
@@ -150,6 +150,15 @@
       <button class="pop-express-button pop-express-ok">OK</button>
     </div>
   </div>
-
+  <!-- 洗車キャンセル確認画面 -->
+  <div id="pop-cancel">
+    <div class="pop-express-close pop-express-cancel"></div>
+    <div class="pop-express-title">洗車キャンセル確認</div>
+    <div class="pop-express-message">未完了の洗車予約が存在します。<br>予約をキャンセルしますか？</div>
+    <div class="pop-express-button-frame">
+      <button class="pop-express-button pop-express-cancel">キャンセル</button>
+      <button class="pop-express-button pop-cancel-ok">OK</button>
+    </div>
+  </div>
 </body>
 </html>

@@ -512,7 +512,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 退店日時を更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, LeaveTime);
                 // 来店通知の取得
-                var model = GetRaitenTuti(NotifyVisitID);
+                var model = GetRaitenTutiOrg(NotifyVisitID);
                 // 洗車枠の確認
                 if(model.NoWash != null && model.NoWash.Value != 0) {
                     var washList = this.ServiceContext.VehicleWash.GetWashPlanInfo(model.CdKaisya, model.CdTenpo, model.CdVcl, null, NotifyVisitID);
@@ -601,7 +601,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region 非公開メソッド
 
         /// <summary>
-        /// 来店通知情報を取得する
+        /// 来店通知情報を取得する(TVWL225V)
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>来店通知情報</returns>
@@ -611,6 +611,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
         
             // 該当データがない場合は例外創出
             if(dt.Rows.Count == 0)
+            {
+                throw new ApplicationException("TVWL225T does not exist");
+            }
+
+            NotifyVisitModel model = new NotifyVisitModel();
+            CommonUtil.SetDTOValueFromDataTable(model, dt);
+
+            return model;
+        }
+
+
+        /// <summary>
+        /// 来店通知情報を取得する(TVWL225T)
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        private NotifyVisitModel GetRaitenTutiOrg(decimal NotifyVisitID)
+        {
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfoOrg(NotifyVisitID);
+
+            // 該当データがない場合は例外創出
+            if (dt.Rows.Count == 0)
             {
                 throw new ApplicationException("TVWL225T does not exist");
             }

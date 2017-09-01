@@ -13,8 +13,9 @@
 
     // 入店エリア
     Area entry = null;
-    try {
-        entry = Model.Areas.SingleOrDefault(a => a.Category != null && 
+    try
+    {
+        entry = Model.Areas.SingleOrDefault(a => a.Category != null &&
             (a.Category == L3Constant.DB.KB_TAREA.RAITEN || a.Category == L3Constant.DB.KB_TAREA.ENTRANCE)) as Area;
         if (entry == null)
         {
@@ -22,7 +23,7 @@
             Log.Error("入店・来店エリアが設定されていません。");
         }
     }
-    catch(InvalidOperationException)
+    catch (InvalidOperationException)
     {
         entry = new Area();
         Log.Error("入店・来店エリアが複数設定されています。");
@@ -53,9 +54,9 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
-    @Html.Js("~/Scripts/SC9L00243.js") 
-    @Html.Js("~/Scripts/SC9L00243PopUp.js") 
-    @Html.Js("~/Scripts/SC9L00248.js") 
+    @Html.Js("~/Scripts/SC9L00243.js")
+    @Html.Js("~/Scripts/SC9L00243PopUp.js")
+    @Html.Js("~/Scripts/SC9L00248.js")
     @Html.Js("~/Scripts/SC9L00248PopUp.js")
     @Html.Js("~/Scripts/SC9L30333.js")
     @Html.Js("~/Scripts/SC9L30337.js")
@@ -127,43 +128,88 @@
         }
     </div>
     <div class="right">
-        <table class="layout-table" border="1" >
+        <table class="layout-table" border="1">
             <tbody>
-            @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
-            {
-                <tr>
-                    @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
-                    {
-                        var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
-                        if (l != null)
+                @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
+                {
+                    // 設定済みセルの座標リストを生成
+                    var usedCells = Model.Layout.DispAreas.Select(d =>
                         {
-                            var rowSpan = l.Height;
-                            var colSpan = l.Width;
-                            var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
-                            if (area != null)
+                            var points = new List<Tuple<int, int>>();
+                            foreach (var i in Enumerable.Range(0, d.Width))
                             {
-                        <td colspan="@colSpan" rowspan="@rowSpan">
-                            @Html.Partial("Area", area)
-                        </td>
+                                foreach (var j in Enumerable.Range(0, d.Height))
+                                {
+                                    points.Add(
+                                        Tuple.Create((d.DispAreaNo % Model.Layout.Width) + i,
+                                                     (d.DispAreaNo / Model.Layout.Width) + j));
+                                }
+                            }
+                            return points;
+                        }).Aggregate(new List<Tuple<int, int>>(), (total, next) =>
+                        {
+                            total.AddRange(next);
+                            return total;
+                        });
+                    <tr>
+                        @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
+                        {
+                            var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
+                            if (rows == Model.Layout.Height - 1 &&
+                                    cols == Model.Layout.Width - 1 &&
+                                    Model.ShowOutButton)
+                            {
+                                // 退店ボタン表示フラグが有効なら最終位置に退店ボタンを表示
+                            <td rowspan="1" colspan="1">
+                                <div id="out-btn-wrap">
+                                    <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
+                                        <div>
+                                            <img src="~/Image/SC9L30333/taiten1.png" draggable="false" />
+                                        </div>
+                                        <div>退店</div>
+                                    </div>
+                                </div>
+                            </td>
+                            }
+                            else if (l != null)
+                            {
+                                var rowSpan = l.Height;
+                                var colSpan = l.Width;
+                                var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
+                                if (area != null)
+                                {
+                            <td colspan="@colSpan" rowspan="@rowSpan">
+                                @Html.Partial("Area", area)
+                            </td>
+                                }
+
+                                if (rows == Model.Layout.Height - 1 &&
+                                    cols == Model.Layout.Width - 1 &&
+                                    Model.ShowOutButton)
+                                {
+                            <td rowspan="1" colspan="1">
+                                <div id="out-btn-wrap">
+                                    <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
+                                        <div>
+                                            <img src="~/Image/SC9L30333/taiten1.png" draggable="false" />
+                                        </div>
+                                        <div>退店</div>
+                                    </div>
+                                </div>
+                            </td>
+                                }
+                            }
+                            else if (!usedCells.Contains(Tuple.Create(cols, rows)))
+                            {
+                                // 未使用セルに空要素を設定
+                            <td rowspan="1" colspan="1">
+                                <div></div>
+                            </td>
                             }
 
-                            if (rows == Model.Layout.Height - 1 &&
-                                cols == Model.Layout.Width - 1 &&
-                                Model.ShowOutButton)
-                            {
-                                <td rowspan="1" colspan="1">
-                                    <div id="out-btn-wrap">
-                                        <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
-                                            <div><img src="~/Image/SC9L30333/taiten1.png" draggable="false" /></div>
-                                            <div>退店</div>
-                                        </div>
-                                    </div>
-                                </td>
-                            }
                         }
-                    }
-                </tr>
-            }
+                    </tr>
+                }
             </tbody>
         </table>
     </div>

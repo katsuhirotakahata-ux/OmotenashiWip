@@ -182,6 +182,94 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return message;
         }
 
+        public string Cancel(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
+        {
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
+                kaisyaCd, tenpoCd, washplan, washNo));
+            var watch = Stopwatch.StartNew();
+
+            string message = "OK";
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+
+            try
+            {
+                l0Context.Start();
+                if (string.IsNullOrEmpty(washplan))
+                {
+                    washplan = DateTime.Now.ToString("yyyyMMdd");
+                }
+                var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), true);
+                if (re != 1)
+                {
+                    message = string.Format("SetReservWashDisable Result: {0}", re);
+                    Log.Error(message);
+                    l0Context.Abort();
+                }
+                else
+                {
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["kaisyaCd"] = kaisyaCd;
+                    parameters["tenpoCd"] = tenpoCd;
+                    parameters["rttCd"] = rttId.ToString();
+                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
+                    l0Context.Success();
+                }
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                message = ex.Message;
+                l0Context.Abort();
+            }
+
+            return message;
+        }
+
+        public string Reset(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
+        {
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
+                kaisyaCd, tenpoCd, washplan, washNo));
+            var watch = Stopwatch.StartNew();
+
+            string message = "OK";
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+
+            try
+            {
+                l0Context.Start();
+                if (string.IsNullOrEmpty(washplan))
+                {
+                    washplan = DateTime.Now.ToString("yyyyMMdd");
+                }
+                var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), false);
+                if (re != 1)
+                {
+                    message = string.Format("SetReservWashDisable Result: {0}", re);
+                    Log.Error(message);
+                    l0Context.Abort();
+                }
+                else
+                {
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["kaisyaCd"] = kaisyaCd;
+                    parameters["tenpoCd"] = tenpoCd;
+                    parameters["rttCd"] = rttId.ToString();
+                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
+                    l0Context.Success();
+                }
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                message = ex.Message;
+                l0Context.Abort();
+            }
+
+            return message;
+        }
+
         /// <summary>
         /// 洗車待ち時間取得
         /// </summary>
