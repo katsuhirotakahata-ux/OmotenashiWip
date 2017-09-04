@@ -771,7 +771,7 @@ function SetChangeFeaturesFaceChipEvent() {
             var chip = $(this).closest("li");
             var KaoTutiId = $("#KaoTutiId", chip).val();
             // NoImage、アバターアイコンであれば差し替え可能にする
-            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false && $(".faceimg", ui.draggable).attr("src").indexOf("NoImage") == -1) {
+            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID && $(ui.draggable).hasClass("AvaIconChip") == false) {
                 ChangeFeaturesFaceChip(event, ui, this, false);
             }
             if ($(".faceimg", chip).attr("src").indexOf("NoImage") != -1 && $("img", ui.draggable).attr("src").indexOf("NoImage") == -1) {

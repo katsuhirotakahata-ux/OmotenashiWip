@@ -186,15 +186,19 @@ SC9L10101.UpdateTutiId = ['1000', '1100', '1200'];
 })(SC9L10101);
 
 
-SC9L10101.load = function (date) {
+SC9L10101.load = function (date, isPushReload) {
 
   var hideLoading = function () {
+    SC9L10101.isPushReload = false;
+
     $('#divLoadingIcon').hide();
   };
 
   var action = function () {
 
-    $('#divLoadingIcon').show();
+    if (!isPushReload) {
+      $('#divLoadingIcon').show();
+    }
 
     SC9L10101.tryAjax({
       type: 'POST',
@@ -864,7 +868,7 @@ SC9L10101.openSmbWindow = function(smbUrl) {
 SC9L10101.smbCheck = function () {
   // SMB画面が閉じたら来店予定リストを読み込む
   if (SC9L10101.smbWindow.closed) {
-    SC9L10101.load($('#SC9L10101-datepicker').val());
+    SC9L10101.load($('#SC9L10101-datepicker').val(), false);
     clearInterval(SC9L10101.interval);
   }
 }
@@ -880,7 +884,7 @@ function dateSubmit() {
     $('#syodan-num').text('0');
     $('#sonota-num').text('0');
     $('#chip-list').find('div').remove();
-    SC9L10101.load($('#SC9L10101-datepicker').val());
+    SC9L10101.load($('#SC9L10101-datepicker').val(), false);
 }
 //
 function csv() {
@@ -1047,8 +1051,10 @@ $(function() {
     // 入力値の取得
     var value = SessionStorage.getSearchValue();
     SC9L10101.setSearch(value);
-    SC9L10101.load($('#SC9L10101-datepicker').val());
-    setInterval(SC9L10101.checkLatestUpdateDate, 1000);
+    SC9L10101.load($('#SC9L10101-datepicker').val(), false);
+
+    // Push通知での画面更新へ変更するため、定期更新チェックはやめる
+    //setInterval(SC9L10101.checkLatestUpdateDate, 1000);
   });
   // 顧客車両検索画面を開きます。
   $(document).on('click', '#newButton', function() {
@@ -1364,7 +1370,7 @@ SC9L10101.openDetailsDialog = function(parameter) {
       },
       function () {
         // 画面更新
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), false);
       });
   };
 
@@ -1403,7 +1409,7 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
       },
       function () {
         // 画面更新
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), false);
       },
       function () {
       });
@@ -1471,7 +1477,7 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
       } else if (data.ResultCode == "7000") {
         alert(data.Message);
         // 画面の再読み込みを行う
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), false);
       } else if (close) {
         // 詳細画面のキャンセル処理を行う
         document.getElementById(SC9L10101.detailsDialogId).contentWindow.SC9L10103.cancel();
@@ -1480,7 +1486,7 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
       }
       else {
         // 画面の再読み込みを行う
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), false);
       }
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1508,10 +1514,10 @@ SC9L10101.deleteCancelReservation = function (yoyakuCd) {
       } else if (data.ResultCode == "7000") {
         alert(data.Message);
         // 画面の再読み込みを行う
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), false);
       } else {
         // 画面の再読み込みを行う
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), false);
       }
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1544,11 +1550,11 @@ SC9L10101.raiten = function (yoyakuCd) {
       success: function (data) {
         if (data.ResultCode == "0") {
           // 画面の再読み込みを行う
-          SC9L10101.load($('#SC9L10101-datepicker').val());
+          SC9L10101.load($('#SC9L10101-datepicker').val(), false);
         }
         else if (data.ResultCode == "7000") {
           alert(data.Message);
-          SC9L10101.load($('#SC9L10101-datepicker').val());
+          SC9L10101.load($('#SC9L10101-datepicker').val(), false);
         }
         else {
           console.error(data.Message);
@@ -1628,7 +1634,7 @@ SC9L10101.checkLatestUpdateDate = function() {
   }
   SC9L10101.getLatestUpdateDate($('#SC9L10101-datepicker').val());
   if (SC9L10101.LatestUpdateDate > SC9L10101.kosinDt) {
-    SC9L10101.load($('#SC9L10101-datepicker').val());
+    SC9L10101.load($('#SC9L10101-datepicker').val(), false);
   }
 
   // 予約日時の超過チェック
@@ -1836,7 +1842,7 @@ SC9L10101.search = function () {
         SC9L10101.displayMode = "2";
     }
     SC9L10101.searchText = $('#resultSearchText').val();
-    SC9L10101.load($('#SC9L10101-datepicker').val());
+    SC9L10101.load($('#SC9L10101-datepicker').val(), false);
 };
 
 
@@ -1861,11 +1867,14 @@ function ReceiveXML(aXmlDocument) {
     }
 
     // 画面更新対象の通知か判断
-    if (SC9L10101.UpdateWashWaitTimeTutiId.indexOf(tutiId) >= 0) {
+    if (SC9L10101.UpdateTutiId.indexOf(tutiId) >= 0) {
       // 画面操作中でない場合
       if (SC9L10101.isInOperation() == false) {
+
+        SC9L10101.isPushReload = true;
+
         // 画面をリロードする
-        SC9L10101.load($('#SC9L10101-datepicker').val());
+        SC9L10101.load($('#SC9L10101-datepicker').val(), true);
       }
     }
   }
@@ -1875,8 +1884,16 @@ function ReceiveXML(aXmlDocument) {
   }
 }
 
+SC9L10101.isPushReload = false;
+
 // 画面操作中か判断
 SC9L10101.isInOperation = function () {
+
+  // Push通知によるリロード処理中
+  if (SC9L10101.isPushReload == true) {
+    return true;
+  }
+
   // ローディングが表示されている場合
   if ($('#divLoadingIcon').is(':visible')) {
     return true;
