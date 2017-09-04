@@ -20,6 +20,9 @@ using Lexus.Omotenashi.L1Biz.Service;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
 {
+    /// <summary>
+    /// 来店予定リストコントローラ
+    /// </summary>
     public class SC9L10101Controller : BaseController<SC9L10101Model>
     {
         #region コンストラクタ
@@ -35,11 +38,23 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
         #endregion
 
+        /// <summary>
+        ///  初期表示
+        /// </summary>
+        /// <returns>View</returns>
         public ActionResult Index()
         {
             return View();
         }
 
+        /// <summary>
+        /// 読込処理
+        /// </summary>
+        /// <param name="date">予約年月日</param>
+        /// <param name="displayMode">画面表示モード 2：名前車番検索の場合, 1：以外の場合</param>
+        /// <param name="searchFlag">検索用のフラグ 1：名前, 2：車番</param>
+        /// <param name="searchText">検索内容</param>
+        /// <returns>結果オブジェクト</returns>
         [HttpPost]
         public ActionResult Load(string date, string displayMode, string searchFlag, string searchText)
         {
@@ -63,6 +78,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             return content;
         }
 
+        /// <summary>
+        /// グラフ表示処理
+        /// </summary>
+        /// <returns>View</returns>
         public ActionResult Graph()
         {
             DateTime date;
@@ -78,6 +97,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// CSV出力処理
+        /// </summary>
+        /// <returns>CSVファイル</returns>
         public ActionResult Csv()
         {
             DateTime date;
@@ -107,6 +130,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
         }
 
+        /// <summary>
+        /// 車両情報と顧客関連性情報と顧客情報を削除
+        /// </summary>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
         [HttpPost]
         public void DeleteVclAndCstmr(decimal vclCd, decimal cstmrCd)
         {
@@ -128,6 +156,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 予約削除処理
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>処理結果</returns>
         [HttpPost]
         public ActionResult DeleteReservation(string yoyakuCd)
         {
@@ -176,13 +209,19 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(ex);
+                Log.Error(string.Format("予約削除処理失敗 yoyakuCd:{0}", yoyakuCd));
                 result = "9999";
-                message = ex.Message;
+                message = WebUtil.GetErrorMessage(3, "予約情報", string.Empty);
             }
 
             return Json(new { ResultCode = result, Message = message });
         }
 
+        /// <summary>
+        /// 来店処理
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>処理結果</returns>
         [HttpPost]
         public ActionResult Raiten(string yoyakuCd)
         {
@@ -220,12 +259,19 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(ex);
-                message = ex.Message;
+                Log.Error(string.Format("来店処理失敗 yoyakuCd:{0}", yoyakuCd));
+                result = "9999";
+                message = WebUtil.GetErrorMessage(1, "来店情報", string.Empty);
             }
 
             return Json(new { ResultCode = result, Message = message });
         }
 
+        /// <summary>
+        /// 最新更新日時取得
+        /// </summary>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <returns>最新更新日時</returns>
         [HttpPost]
         public string GetLatestUpdateDate(string yoyakuDt)
         {
@@ -268,8 +314,9 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(ex);
+                Log.Error(string.Format("復元処理失敗 yoyakuCd:{0}", yoyakuCd));
                 result = "9999";
-                message = ex.Message;
+                message = WebUtil.GetErrorMessage(2, "予約情報", string.Empty);
             }
 
             return Json(new { ResultCode = result, Message = message });
