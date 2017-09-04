@@ -266,7 +266,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
 
         /// <summary>
-        /// 通知禁止フラグ  [kura:要修正 NSK側：240Vの通知禁止カラム　追加待ち フィールド名はその後変更する事]
+        /// 通知禁止フラグ
         /// </summary>
         [Column("FG_TUTIKINSI")]
         public int IS_NOTICE { get; set; }

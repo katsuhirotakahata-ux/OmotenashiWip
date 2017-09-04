@@ -89,7 +89,7 @@
     </div>
     @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
-        if (!Model.IsNotice)
+        if (Model.IsNotice == 0)
         {
         <div class="L30337-tag L30337-tag-small" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
             style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>

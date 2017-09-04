@@ -366,7 +366,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public DateTime dtKenti { get; set; }
 
         /// <summary>
-        /// 通知禁止 //2017-08-21 kura NSK：240Vに通知禁止フラグが追加されたら対応を行う。 
+        /// 通知禁止 
         /// </summary>
         [Column(IS_NOTICE)]
         public int IsNotice { get; set; }
