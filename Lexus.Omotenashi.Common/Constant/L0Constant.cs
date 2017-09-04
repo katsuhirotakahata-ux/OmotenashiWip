@@ -626,6 +626,28 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Use = "1";
             }
+
+            /// <summary>
+            /// 申し送り事項コード
+            /// </summary>
+            public static class CD_MOUSI
+            {
+                /// <summary>
+                /// 通知禁止
+                /// </summary>
+                public static readonly string NoticeProhibited = "90";
+
+                /// <summary>
+                /// 申し送り事項コードの内機能制御項目の取りうる値の範囲
+                /// </summary>
+                public static string[] FuncControlItmeRange
+                {
+                    get
+                    {
+                        return new string[] { NoticeProhibited };
+                    }
+                }
+            }
         }
 
         #endregion

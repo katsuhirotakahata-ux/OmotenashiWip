@@ -311,6 +311,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL101TG.CD_DNOGYOTAID --代車_業態コード ");
                 sql.AppendLine("      , TVWL101TG.NO_DNOSEIRI --代車_整理番号 ");
                 sql.AppendLine("      , TVWL242V.MJ_VALUE AS MJ_GYME  --ご用命情報 ");
+
+                //  今日の未来店の予約の中で時間順にランク付け
+                sql.AppendLine("       , RANK() OVER(PARTITION BY TVWL101T.CD_VCL ");
+                sql.AppendLine("                                , TVWL101T.CD_CSTMR  ");
+                sql.AppendLine("                         ORDER BY CASE WHEN TVWL101T.DT_YOYAKU = TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 0 ELSE 1 END ASC ");
+                sql.AppendLine("                                , CASE WHEN TVWL101T.CD_STATUS = '01' THEN 0 ELSE 1 END ASC ");
+                sql.AppendLine("                                , TVWL101T.TM_YOTEI ASC ");
+                sql.AppendLine("         ) AS NO_YUSEN ");
+
                 sql.AppendLine("   FROM TVWL101T ");
                 sql.AppendLine("   INNER JOIN ( ");
 

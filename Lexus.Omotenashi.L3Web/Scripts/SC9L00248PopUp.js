@@ -121,6 +121,6 @@ SC9L00248.Hide = function () {
   dummyText.remove();
 
   setTimeout(function () {
-      frame.remove();
+    frame.remove();
   }, 500);
 }

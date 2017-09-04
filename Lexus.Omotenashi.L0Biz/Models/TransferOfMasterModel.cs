@@ -72,6 +72,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public int KbSelect { get; set; }
 
+        /// <summary>
+        /// 機能設定項目フラグ
+        /// </summary>
+        public int FgFuncSetting { get; set; }
 
     }
 }

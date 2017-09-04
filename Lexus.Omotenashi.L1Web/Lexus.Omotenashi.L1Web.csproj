@@ -259,6 +259,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\caution.png">
       <Link>Image\caution.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\checkboxoff.png">
+      <Link>Image\checkboxoff.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\checkboxon.png">
+      <Link>Image\checkboxon.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\close.png">
       <Link>Image\close.png</Link>
     </Content>
