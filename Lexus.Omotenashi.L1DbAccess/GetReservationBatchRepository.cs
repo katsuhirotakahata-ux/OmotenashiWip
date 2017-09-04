@@ -297,13 +297,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             foreach (DataRow field in dt.Rows)
             {
                 string birthday = field[0].ToString();
-                if (birthday != "00000000") 
+                if (birthday != "00000000")
                 {
                     lstFamilyBirthday.Add(birthday);
                 }
             }
             return lstFamilyBirthday;
-            
+
         }
 
         /// <summary>
@@ -652,7 +652,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 return lstPrim.First();
             }
             //他店舗、担当区分順リスト
-            var lstSecd = list.Where(a => a.CD_STAFFTEN != CD_TENPO).OrderBy(b => b.KB_TANTOBUN).OrderBy(b=>b.CD_STAFFTEN);
+            var lstSecd = list.Where(a => a.CD_STAFFTEN != CD_TENPO).OrderBy(b => b.KB_TANTOBUN).OrderBy(b => b.CD_STAFFTEN);
             if (lstSecd.Any())
             {
                 return lstSecd.First();
@@ -991,7 +991,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 reservation.MJFRAMEKAT = carinfo.MJ_FRAMEKAT;               //車両基本DB.フレーム型式
                 reservation.NOFRAME = carinfo.NO_FRAME;                     //車両基本DB.フレームＮＯ
                 reservation.KJTENTANMS = carinfo.KJ_TENTANMS;               //共通店舗DB.販売店舗名称
-                reservation.DDNOUSYA= carinfo.DD_NOUSYA;                    //車両付加DB.納車日
+                reservation.DDNOUSYA = carinfo.DD_NOUSYA;                    //車両付加DB.納車日
                 reservation.KBSYAYOBI1 = carinfo.KB_SYAYOBI1;                     //顧客メモDB.顧客予備区分１
                 reservation.KBSYAYOBI2 = carinfo.KB_SYAYOBI2;                     //顧客メモDB.顧客予備区分２
                 reservation.KBSYAYOBI3 = carinfo.KB_SYAYOBI3;                     //顧客メモDB.顧客予備区分３
@@ -1038,7 +1038,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_LastupdateFrom">最新更新日自</param>
         /// <param name="DD_LastupdateTo">最新更新日至</param>
         /// <returns></returns>
-        public List<ReservationCheckTantoDTO> GetReservationModifiedTBAZ006M(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate,  string DD_LastupdateFrom, string DD_LastupdateTo)
+        public List<ReservationCheckTantoDTO> GetReservationModifiedTBAZ006M(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -1212,7 +1212,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.DT_KOSIN");
 
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
-             
+
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo ");
             sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND S.MJ_SAKUJYO='1' ");
@@ -1227,7 +1227,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
             var list = new List<ReservationDeleteCheckDTO>();
-            CommonUtil.SetDTOListValueFromDataTable<ReservationDeleteCheckDTO> (list, dt);
+            CommonUtil.SetDTOListValueFromDataTable<ReservationDeleteCheckDTO>(list, dt);
 
             return list;
         }
@@ -1418,6 +1418,48 @@ namespace Lexus.Omotenashi.L1DbAccess
             this.Fill(dt, command);
 
             return dt;
+        }
+
+        /// <summary>
+        /// SMBの単位(ストール表示区分)を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>SMBの単位(0:ストール単位 1:エンジニア単位)</returns>
+        public string GetSmbUnit(string cdKaisya, string cdTenpo)
+        {
+            string result = string.Empty;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT ");
+                sql.AppendLine("	M016.NO_STALLHYJ ");
+                sql.AppendLine("FROM ");
+                sql.AppendLine("	TBSA016M@AI21J M016 ");
+                sql.AppendLine("WHERE ");
+                sql.AppendLine("	M016.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("	AND M016.CD_TENPO = :CD_TENPO ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    result = dt.Rows[0]["NO_STALLHYJ"].ToString();
+                }
+            }
+
+            return result;
         }
     }
 }

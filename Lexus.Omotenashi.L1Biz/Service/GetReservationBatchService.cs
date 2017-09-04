@@ -178,6 +178,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// このコードの場合、陸支名称はコードと同じにする
         /// </summary>
         const string SPECIAL_NORIKUSI = "9999";
+
+        /// <summary>
+        /// ストール表示区分:ストール単位
+        /// </summary>
+        const string STALL_UNIT = "0";
+
+        /// <summary>
+        /// ストール表示区分:エンジニア単位
+        /// </summary>
+        const string ENGINEER_UNIT = "1";
         #endregion
 
         /// <summary>
@@ -299,13 +309,26 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (displayServiceShain)
             {
                 // 当日メカ変更による洗替
+                // SMBのストール表示区分を取得
+                string smbUnit = DbContext.GetReservationBatch.GetSmbUnit(strKaisya, strTenpo);
+
                 LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-                var mergedMekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-                //var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-                //var mergedMekaList = tbsa012gList.Union(tbsa011gList).ToList();
-                if (mergedMekaList.Any())
+
+                List<ReservationCheckMekaDTO> mekaList = new List<ReservationCheckMekaDTO>();
+                if (ENGINEER_UNIT.Equals(smbUnit))
                 {
-                    var mekaDic = mergedMekaList.ToLookup(a => a.CdYoyaku);
+                    // エンジニア単位
+                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                }
+                else if(STALL_UNIT.Equals(smbUnit))
+                {
+                    // ストール単位
+                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                }
+
+                if (mekaList.Any())
+                {
+                    var mekaDic = mekaList.ToLookup(a => a.CdYoyaku);
                     foreach (var rec in mekaDic)
                     {
                         var list = mekaDic[rec.Key];
@@ -315,7 +338,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
                     Log.Info(string.Format("  meka modified. count:{0} ", mekaDic.Count()));
-                    string maxDate = mergedMekaList.Max(a => a.DT_KOSIN_SMB);
+                    string maxDate = mekaList.Max(a => a.DT_KOSIN_SMB);
                     UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5).First(), maxDate, "meka");
                 }
             }
