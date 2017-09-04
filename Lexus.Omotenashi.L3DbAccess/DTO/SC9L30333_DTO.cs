@@ -115,6 +115,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_WASHSTAT = "CD_WASHSTAT";
         public const string CD_WIPESTAT = "CD_WIPESTAT";
 
+        /// <summary>カラム名：通知禁止フラグ 0:通知許可 1:通知禁止</summary>
+        public const string IS_NOTICE = "FG_TUTIKINSI";  
         #endregion カラム名
 
         /// <summary>
@@ -362,6 +364,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(DT_KENTI)]
         public DateTime dtKenti { get; set; }
+
+        /// <summary>
+        /// 通知禁止 
+        /// </summary>
+        [Column(IS_NOTICE)]
+        public int IsNotice { get; set; }
 
         #endregion 列定義
     }

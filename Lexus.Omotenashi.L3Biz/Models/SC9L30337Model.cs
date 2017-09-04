@@ -301,6 +301,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public IEnumerable<SC9L30337Companion> Companions { get; set; }
 
         /// <summary>
+        /// 通知禁止フラグ
+        /// </summary>
+        public int IsNotice { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30337Model()

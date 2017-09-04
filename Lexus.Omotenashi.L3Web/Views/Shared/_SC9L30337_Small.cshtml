@@ -89,9 +89,24 @@
     </div>
     @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
+        if (Model.IsNotice == 0)
+        {
         <div class="L30337-tag L30337-tag-small" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
             style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>
-            <p data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
+            <p class="L30337-tag-small-body L30337-tag-small-body-normalheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
+@*            <div class="L30337-tag-small-notice">通知禁止</div>
+            <p class="L30337-tag-small-body L30337-tag-small-body-noticeheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>*@
         </div>
+        }
+        else
+        {
+        <div class="L30337-tag L30337-tag-small" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
+            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag2.png")");'>
+            <div class="L30337-tag-small-notice">通知禁止</div>
+            <p class="L30337-tag-small-body L30337-tag-small-body-noticeheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
+        </div>
+            
+        }
+    
     }
 </div>
