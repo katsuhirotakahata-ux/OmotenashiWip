@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L3Batch
             // 作業完了対象抽出
             List<MC9L30340Model> workCompList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
                                                                                  IsWorkComped(warning) == true &&                                         // 作業完了している
-                                                                                 warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.NG &&                 // 通知禁止である
+                                                                                 warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                 // 通知OKである
                                                                                  warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
 
             foreach (MC9L30340Model data in workCompList)
@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L3Batch
                                                                                            warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
                                                                                            IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
                                                                                            IsWorkComped(warning) == false &&                                        // 作業完了していない
-                                                                                           warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.NG &&                 // 通知禁止がFalseである
+                                                                                           warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                 // 通知OKである
                                                                                            warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
             foreach (MC9L30340Model data in workTienList)
             {
