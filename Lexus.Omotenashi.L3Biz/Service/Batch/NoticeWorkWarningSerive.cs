@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //来店目的
             Parameter["MOKUTEKI"] = data.MjUMokuteki;
             //来店目的コード
-            Parameter["MOKUTEKICODE"] = data.CdMokutekiAll;
+            Parameter["MOKUTEKICODE"] = data.CdMokutekiAll.Replace(',', '/');
             //作業完了時間
             Parameter["KANRYO"] = data.DdSagyoEnd + data.TmSagyoEnd;
             //店内エリアコード
