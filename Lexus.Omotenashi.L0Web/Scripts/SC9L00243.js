@@ -754,12 +754,12 @@ SC9L00243.commit = function () {
                     dfd.resolve();
                 } else {
                     console.error(msg);
-                    dfd.reject('来店詳細情報の保存に失敗: ' + msg.Message);
+                    dfd.reject(msg.Message);
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
                 console.error(XMLHttpRequest);
-                dfd.reject('来店詳細情報の保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                dfd.reject(SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
             }
         }, SC9L00243.hideLoading);
 
