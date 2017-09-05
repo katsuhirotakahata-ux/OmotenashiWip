@@ -311,12 +311,30 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
+            //通知禁止
+            ret.IsNotice = cstmr.IsNotice;
+
             // 申し送り
             ret.HasMemo = cstmr.CdTodoId == 1;
             if (!string.IsNullOrEmpty(cstmr.MjMousi))
             {
                 ret.Memo = cstmr.MjMousi;
+                if (ret.IsNotice == L3Constant.DB_L2.FG_TUTIKINSI.NG)
+                {
+                    if (!string.IsNullOrEmpty(ret.Memo))
+                    {
+                        ret.Memo = cstmr.MjMousi.Replace("通知禁止", "");
+                        ret.Memo = System.Text.RegularExpressions.Regex.Replace(ret.Memo, @",+", ",");
+                        if (ret.Memo.Length > 1)
+                        {
+                            ret.Memo = ret.Memo.Substring(0, ret.Memo.Length - 1) + ret.Memo.Substring(ret.Memo.Length - 1).Replace(",", "");
+                        }
+                        else
+                            ret.Memo = ret.Memo.Replace(",", "");
+                    }
+                }
             }
+
 
             // 呈茶お好み
             if (!string.IsNullOrEmpty(cstmr.MjRtMemo))

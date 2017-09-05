@@ -340,6 +340,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("DT_WASHCANCEL")]
         public DateTime? dtWashCancel { get; set; }
 
+
+        /// <summary>
+        /// 通知禁止 
+        /// </summary>
+        [Column("FG_TUTIKINSI")]
+        public int IsNotice { get; set; }
+
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
