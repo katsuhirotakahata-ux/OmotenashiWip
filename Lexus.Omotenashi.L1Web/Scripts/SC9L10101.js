@@ -1481,7 +1481,7 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      alert('来店予定リストの削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      alert(Common.getDispErrorMsg(3, '来店予定リスト', ''));
     }
   });
 }
@@ -1512,7 +1512,7 @@ SC9L10101.deleteCancelReservation = function (yoyakuCd) {
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      alert('来店予定リストの削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      alert(Common.getDispErrorMsg(2, '来店予定リスト', ''));
     }
   });
 }
@@ -1553,7 +1553,7 @@ SC9L10101.raiten = function (yoyakuCd) {
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         console.error(XMLHttpRequest);
-        alert('来店処理に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        alert('来店処理に失敗しました');
       }
     }, null, hideLoading);
   };
