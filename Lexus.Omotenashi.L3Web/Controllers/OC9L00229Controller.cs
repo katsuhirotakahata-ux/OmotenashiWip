@@ -104,11 +104,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             string resultCode = "9999";
             string message = string.Empty;
 
+            string jsonStr = string.Empty;
+
             try
             {
                 var watch = Stopwatch.StartNew();
-                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
-                var data = JsonConvert.DeserializeObject<OC9L00229Model>(str);
+                jsonStr = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var data = JsonConvert.DeserializeObject<OC9L00229Model>(jsonStr);
 
                 Log.Trace("Start");
 
@@ -209,8 +211,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
 
                 Log.Error(ex);
+                Log.Error("お客様氏名更新失敗データ:" + jsonStr);
                 resultCode = "9999";
-                message = ex.Message;
+                message = WebUtil.GetErrorMessage(2, "お客様氏名", string.Empty);
             }
 
             return Json(new { ResultCode = resultCode, Message = message });
