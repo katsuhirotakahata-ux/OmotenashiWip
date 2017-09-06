@@ -224,7 +224,7 @@ SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yotei
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        SC9L00227.confirmDialog('読込に失敗', SC9L00227.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        SC9L00227.confirmDialog('読込に失敗', '読込に失敗しました。');
       }
     }, SC9L00227.hideLoading);
   };
@@ -277,7 +277,7 @@ SC9L00227.edit = function () {
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        SC9L00227.confirmDialog('読込に失敗', SC9L00227.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        SC9L00227.confirmDialog('読込に失敗', '予約編集画面を開くことができません。');
         SC9L00227.hideLoading();
       }
     });

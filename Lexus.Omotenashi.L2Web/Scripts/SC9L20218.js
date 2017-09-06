@@ -416,7 +416,7 @@ SC9L20218.popupExpressOk = function() {
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      alert(SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      alert(Common.getDispErrorMsg(2, '洗車情報', ''));
       SC9L20218.hideLoading();
     }
   });
@@ -454,7 +454,7 @@ SC9L20218.popupCandelOk = function () {
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            alert(SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
             SC9L20218.hideLoading();
         }
     });
@@ -492,7 +492,7 @@ SC9L20218.ResetBtnClick = function (row) {
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            alert(SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
             SC9L20218.hideLoading();
         }
     });

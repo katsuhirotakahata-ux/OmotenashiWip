@@ -209,7 +209,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        alert('読込に失敗' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        alert('読込に失敗しました。');
       }
     }, SC9L00248.hideLoading);
   };
@@ -475,7 +475,7 @@ SC9L00248.commit = function () {
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         console.error(XMLHttpRequest);
-        dfd.reject(SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        dfd.reject(Common.getDispErrorMsg(2, 'メモ', ''));
       }
     });
     return dfd.promise();

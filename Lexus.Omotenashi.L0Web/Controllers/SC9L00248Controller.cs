@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(ex);
                 Log.Error("メモ情報更新失敗データ:" + jsonStr);
                 resultCode = "9999";
-                message = WebUtil.GetErrorMessage(2, "メモ情報", string.Empty);
+                message = WebUtil.GetErrorMessage(2, "メモ", string.Empty);
             }
 
             return Json(new { ResultCode = resultCode, Message = message });
