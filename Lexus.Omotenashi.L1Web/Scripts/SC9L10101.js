@@ -190,6 +190,7 @@ SC9L10101.load = function (date, isPushReload) {
 
   var hideLoading = function () {
     SC9L10101.isPushReload = false;
+    SC9L10101.isOperation = false;
 
     $('#divLoadingIcon').hide();
   };
@@ -1464,6 +1465,9 @@ SC9L10101.dispDeleteReservation = function(yoyakuCd, close) {
  * @param {Boolean} close - 詳細画面を閉じる処理
  */
 SC9L10101.deleteReservation = function (yoyakuCd, close) {
+
+  SC9L10101.isOperation = true;
+
   $.ajax({
     type: 'POST',
     url: SC9L10101.controllerPath + '/DeleteReservation',
@@ -1501,6 +1505,9 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
  * @param {string} yoyakuCd - 予約ID
  */
 SC9L10101.deleteCancelReservation = function (yoyakuCd) {
+
+  SC9L10101.isOperation = true;
+
   $.ajax({
     type: 'POST',
     url: SC9L10101.controllerPath + '/DeleteCancelReservation',
@@ -1536,9 +1543,13 @@ SC9L10101.raiten = function (yoyakuCd) {
   var hideLoading = function () {
 
     $('#divLoadingIcon').hide();
+
+    SC9L10101.isOperation = false;
   };
 
   var action = function () {
+
+    SC9L10101.isOperation = true;
 
     $('#divLoadingIcon').show();
     SC9L10101.tryAjax({
@@ -1866,10 +1877,14 @@ function ReceiveXML(aXmlDocument) {
       tutiId = $(xml).find("TutiID").text();
     }
 
+    Common.infoLog("SC9L10101 ClientLog Method[ReceiveXML] Param[TUTIID:" + tutiId + "]");
+
     // 画面更新対象の通知か判断
     if (SC9L10101.UpdateTutiId.indexOf(tutiId) >= 0) {
       // 画面操作中でない場合
       if (SC9L10101.isInOperation() == false) {
+
+        Common.infoLog("SC9L10101 ClientLog Method[ReceiveXML] PushReload");
 
         SC9L10101.isPushReload = true;
 
@@ -1884,13 +1899,22 @@ function ReceiveXML(aXmlDocument) {
   }
 }
 
+// Push通知による画面リロード中か保持
 SC9L10101.isPushReload = false;
+
+// 画面操作中か否かを保持
+SC9L10101.isOperation = false;
 
 // 画面操作中か判断
 SC9L10101.isInOperation = function () {
 
   // Push通知によるリロード処理中
   if (SC9L10101.isPushReload == true) {
+    return true;
+  }
+
+  // Push通知によるリロード処理中
+  if (SC9L10101.isOperation == true) {
     return true;
   }
 
@@ -1911,6 +1935,11 @@ SC9L10101.isInOperation = function () {
 
   // 顧客車両検索画面表示中
   if ($('#POPUP_SC9L00225').is(':visible')) {
+    return true;
+  }
+
+  // グラフ画面表示中
+  if ($('#POPUP_SC9L10108').is(':visible')) {
     return true;
   }
 
