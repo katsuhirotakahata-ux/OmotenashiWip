@@ -159,6 +159,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdTableNo { get; set; }
 
         /// <summary>
+        /// 洗車キャンセル
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? WashCancel { get; set; }
+
+        /// <summary>
         /// 整備ステータス
         /// </summary>
         [Column("CD_MAINTSTAT")]

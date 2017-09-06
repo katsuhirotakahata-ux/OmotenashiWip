@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Lexus.Omotenashi.L0Biz.Models.Table;
 
 namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
     [TestClass]
@@ -603,6 +604,97 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 Log.Error(e.Message);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// 洗車予約無効化API
+        /// </summary>
+        [TestMethod]
+        public void SetReservWashDisableTest()
+        {
+            var l0context = new L0ServiceContext("TEST");
+            var dbService = new TVWL315TService(l0context);
+
+            string cdKaisya = "02";
+            string cdTenpo = "108";
+            string ddWashplan = DateTime.Today.ToString("yyyyMMdd");
+            var washNo = 4;
+
+            try
+            {
+                l0context.Start();
+                TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
+                Assert.AreEqual(null, model.DtDisabled);
+
+                var allList = l0context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo);
+
+                var washList = l0context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, "");
+
+                var wipeList = l0context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, "");
+                
+                l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, washNo, true);
+                
+                model = dbService.Select(cdKaisya, cdTenpo, ddWashplan, washNo);
+                Assert.AreNotEqual(null, model.DtDisabled);
+
+                var wipeList2 = l0context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, "");
+            }
+            catch (Exception ex)
+            {
+                return;
+            }
+            finally
+            {
+                l0context.Abort();
+            }
+        }
+
+        [TestMethod]
+        public void GetNowWashPlanInfoTest()
+        {
+            var l0context = new L0ServiceContext("TEST");
+
+            string cdKaisya = "02";
+            string cdTenpo = "108";
+            string ddWashplan = DateTime.Today.ToString("yyyyMMdd");
+
+            try
+            {
+                l0context.Start();
+
+                var cp = new CommonParameter("", cdKaisya, cdTenpo);
+                var ret = l0context.VehicleWash.GetNowWashPlanInfo(cp, 3970);
+            }
+            catch (Exception ex)
+            {
+                return;
+            }
+            finally
+            {
+                l0context.Abort();
+            }
+        }
+
+        [TestMethod]
+        public void SetVehicleWashDisableTest()
+        {
+            string cdKaisya = "02";
+            string cdTenpo = "108";
+            int noWash = 5;
+            string ddWashplan = "20170825";
+           
+            var l0context = new L0ServiceContext("TEST");
+            var dbservice = new TVWL315TService(l0context);
+
+            l0context.Start();
+
+            l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, noWash, true);
+            l0context.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, ddWashplan, noWash, false);
+
+            var dto = dbservice.Select(cdKaisya, cdTenpo, ddWashplan, noWash);
+            Assert.AreEqual(L3Constant.DB.FL_RESTORE.RESTORE, dto.FlRestore);
+
+            l0context.Abort();
         }
     }
 }

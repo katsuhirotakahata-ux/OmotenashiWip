@@ -718,7 +718,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  ) AS FG_RAITEN");
             sb.AppendLine("  , MAX(CASE WHEN T1.CD_UKEST IN ('40','60') THEN T1.DT_KENTI ELSE NULL END) AS DT_ZRITEN"); //直近の削除または退店データの検知時刻
             sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL240V T1");
+            sb.AppendLine("  TVWL225V T1");
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");

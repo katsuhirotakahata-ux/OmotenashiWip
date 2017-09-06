@@ -525,7 +525,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":CD_RTT", rttCd);
+                    cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":NO_RCHIP", chipNo);
 
                 Fill(dt, cmd);
@@ -903,7 +903,62 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region 定数
         #endregion
 
-        #region SELET
+        #region SELECT
+        public TVWL315TDTO Select(string cdKaisya, string cdTenpo, string washplan, int washNo)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA    ");
+                sb.AppendLine("      , CD_TENPO     ");
+                sb.AppendLine("      , DD_WASHPLAN  ");
+                sb.AppendLine("      , CD_KAISYA    ");
+                sb.AppendLine("      , CD_TENPO     ");
+                sb.AppendLine("      , DD_WASHPLAN  ");
+                sb.AppendLine("      , NO_WASH      ");
+                sb.AppendLine("      , CD_VCL       ");
+                sb.AppendLine("      , CD_YOYAKU    ");
+                sb.AppendLine("      , CD_RTT       ");
+                sb.AppendLine("      , KB_RESERV    ");
+                sb.AppendLine("      , KB_LINK      ");
+                sb.AppendLine("      , KB_SCSUPPORT ");
+                sb.AppendLine("      , DT_WORKCOMP  ");
+                sb.AppendLine("      , KB_DELETE    ");
+                sb.AppendLine("      , DD_SGYOED    ");
+                sb.AppendLine("      , TM_SGYOED    ");
+                sb.AppendLine("      , DT_SETEXPR   ");
+                sb.AppendLine("      , DD_HKYOTEI   ");
+                sb.AppendLine("      , TM_HKYOTEI   ");
+                sb.AppendLine("      , CD_JISEKIST  ");
+                sb.AppendLine("      , DT_DISABLED  ");
+                sb.AppendLine("      , FL_RESTORE   ");
+                sb.AppendLine("      , DT_SAKUSEI   ");
+                sb.AppendLine("      , DT_KOSIN     ");
+                sb.AppendLine("      , CD_SKSISYA   ");
+                sb.AppendLine("      , CD_KSNSYA    ");
+                sb.AppendLine("      , CD_SKSIKINO  ");
+                sb.AppendLine("      , CD_KSNKINO   ");
+                sb.AppendLine("   FROM TVWL315T     ");
+                sb.AppendLine("   WHERE CD_KAISYA   = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_TENPO    = :CD_TENPO   ");
+                sb.AppendLine("     AND TRIM(DD_WASHPLAN) = :DD_WASHPLAN ");
+                sb.AppendLine("     AND NO_WASH = :NO_WASH ");
+
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":DD_WASHPLAN", washplan);
+                cmd.Add(":NO_WASH", washNo);
+
+                cmd.CommandText = sb.ToString();
+                Fill(dt, cmd);
+
+                var rDto = new TVWL315TDTO();
+                CommonUtil.SetDTOValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
+        }
         #endregion
 
         #region INSERT
@@ -951,6 +1006,93 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        /// <summary>
+        /// NULL許可要素のバインド変数をDbCommandに追加するための無名関数を作成し返す
+        /// </summary>
+        /// <param name="cmd">バインド変数を追加する対象のDbCommand</param>
+        /// <returns></returns>
+        private Action<string, object> CreateAddNullable(DbCommand cmd)
+        {
+            return new Action<string, object>((param, value) =>
+            {
+                if (value != null)
+                {
+                    cmd.Add(param, value);
+                }
+                else
+                {
+                    cmd.Add(param, DBNull.Value);
+        }
+            });
+        }
+
+        /// <summary>
+        /// 更新
+        /// </summary>
+        /// <param name="dto">更新内容</param>
+        /// <returns>更新件数</returns>
+        public int Update(TVWL315TDTO dto)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" UPDATE TVWL315T                      ");
+            sb.AppendLine("    SET CD_VCL       = :CD_VCL        ");
+            sb.AppendLine("      , CD_YOYAKU    = :CD_YOYAKU     ");
+            sb.AppendLine("      , CD_RTT       = :CD_RTT        ");
+            sb.AppendLine("      , KB_RESERV    = :KB_RESERV     ");
+            sb.AppendLine("      , KB_LINK      = :KB_LINK       ");
+            sb.AppendLine("      , KB_SCSUPPORT = :KB_SCSUPPORT  ");
+            sb.AppendLine("      , DT_WORKCOMP  = :DT_WORKCOMP   ");
+            sb.AppendLine("      , KB_DELETE    = :KB_DELETE     ");
+            sb.AppendLine("      , DD_SGYOED    = :DD_SGYOED     ");
+            sb.AppendLine("      , TM_SGYOED    = :TM_SGYOED     ");
+            sb.AppendLine("      , DT_SETEXPR   = :DT_SETEXPR    ");
+            sb.AppendLine("      , DD_HKYOTEI   = :DD_HKYOTEI    ");
+            sb.AppendLine("      , TM_HKYOTEI   = :TM_HKYOTEI    ");
+            sb.AppendLine("      , CD_JISEKIST  = :CD_JISEKIST   ");
+            sb.AppendLine("      , DT_DISABLED  = :DT_DISABLED   ");
+            sb.AppendLine("      , FL_RESTORE   = :FL_RESTORE    ");
+
+            sb.AppendLine("      , DT_KOSIN     = SYSTIMESTAMP   ");
+            sb.AppendLine("      , CD_KSNSYA    = :USER_ID       ");
+            sb.AppendLine("      , CD_KSNKINO   = :PROGRAM_ID    ");
+            sb.AppendLine("  WHERE CD_KAISYA    = :CD_KAISYA     ");
+            sb.AppendLine("    AND CD_TENPO     = :CD_TENPO      ");
+            sb.AppendLine("    AND DD_WASHPLAN  = :DD_WASHPLAN   ");
+            sb.AppendLine("    AND NO_WASH      = :NO_WASH       ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", dto.CdKaisya);
+                cmd.Add(":CD_TENPO", dto.CdTenpo);
+                cmd.Add(":DD_WASHPLAN", dto.DdWashplan);
+                cmd.Add(":NO_WASH", dto.NoWash);
+
+                var addNullable = CreateAddNullable(cmd);
+
+                cmd.Add(":CD_VCL", dto.CdVcl);
+                addNullable(":CD_YOYAKU", dto.CdYoyaku);
+                addNullable(":CD_RTT", dto.CdRtt);
+                cmd.Add(":KB_RESERV", dto.KbReserv);
+                cmd.Add(":KB_LINK", dto.KbLink);
+                cmd.Add(":KB_SCSUPPORT", dto.KbScSupport);
+                cmd.Add(":DT_WORKCOMP", dto.DtWorkComp);
+                cmd.Add(":KB_DELETE", dto.KbDelete);
+                addNullable(":DD_SGYOED", dto.DdSgyoEd);
+                addNullable(":TM_SGYOED", dto.TmSgyoEd);
+                addNullable(":DT_SETEXPR", dto.DtSetExpr);
+                addNullable(":DD_HKYOTEI", dto.DdHkYotei);
+                addNullable(":TM_HKYOTEI", dto.TmHkYotei);
+                addNullable(":CD_JISEKIST", dto.CdJissekiSt);
+                addNullable(":DT_DISABLED", dto.DtDisabled);
+                cmd.Add(":FL_RESTORE", dto.FlRestore);
+                                                                                
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
         #endregion
 
         #region DELETE
@@ -1358,6 +1500,68 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
         #endregion
+    }
+    #endregion
+
+    #region 顧客タブマスタ(TVWL315M)
+    /// <summary>
+    /// 
+    /// </summary>
+    public class TVWL315MRepository : BaseRepository, ITVWL315MRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315MRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        /// <summary>
+        /// 全取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<TVWL315MDTO> Select(string cdKaisya, string cdTenpo)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA                ");
+                sb.AppendLine("      , CD_TENPO                 ");
+                sb.AppendLine("      , CD_VTAB                  ");
+                sb.AppendLine("      , MJ_VTAB                  ");
+                sb.AppendLine("      , NO_DISPORDR              ");
+                sb.AppendLine("      , MJ_VTABURL               ");
+                sb.AppendLine("      , MJ_VMTITLE               ");
+                sb.AppendLine("      , DT_SAKUSEI               ");
+                sb.AppendLine("      , DT_KOSIN                 ");
+                sb.AppendLine("      , CD_SKSISYA               ");
+                sb.AppendLine("      , CD_KSNSYA                ");
+                sb.AppendLine("      , CD_SKSIKINO              ");
+                sb.AppendLine("      , CD_KSNKINO               ");
+                sb.AppendLine("      , KB_BADGE                 ");
+                sb.AppendLine("      , KB_VTAB                  ");
+                sb.AppendLine("   FROM TVWL315M                 ");
+                sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA   ");
+                sb.AppendLine("    AND CD_TENPO  = :CD_TENPO    ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+
+                Fill(dt, cmd);
+
+                List<TVWL315MDTO> list = new List<TVWL315MDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+                return list;
+            }
+        }
     }
     #endregion
 

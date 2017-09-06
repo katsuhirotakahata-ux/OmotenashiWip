@@ -1,17 +1,10 @@
-﻿using System;
-using System.Diagnostics;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Collections.Generic;
 using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
-using System.Reflection;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -301,6 +294,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region SELECT
+        /// <summary>
+        /// 主キー指定による単一レコード取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        public TVWL315TModel Select(string cdKaisya, string cdTenpo, string washPlan, int washNo)
+        {
+            TVWL315TDTO dto = DbContext.TVWL315T.Select(cdKaisya, cdTenpo, washPlan, washNo);
+
+            var model = new TVWL315TModel();
+            model.setModel(dto);
+
+            return model;
+        }
         #endregion
 
         #region INSERT
@@ -313,6 +323,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId)
         {
             return this.DbContext.TVWL315T.UpDateRtt(kaisyaCd, cdTenpo, washPlan, noWash, rttId);
+        }
+
+        /// <summary>
+        /// モデル内の主キーによる更新
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        public int Update(TVWL315TModel model)
+        {
+            return DbContext.TVWL315T.Update(model.cnvDto());
         }
         #endregion
 
@@ -375,7 +395,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     #region マスタ
 
 
-    #region 洗車時間枠マスタ(TVWL314M)
+    #region ドリンクマスタ(TVWL303M)
     public class TVWL303MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL303MService
     {
         #region コンストラクタ
@@ -416,7 +436,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
     }
     #endregion
-
 
     #region 洗車時間枠マスタ(TVWL314M)
     public class TVWL314MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL314MService
@@ -473,6 +492,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
+    }
+    #endregion
+
+    #region 顧客タブマスタ(TVWL315M)
+    public class TVWL315MService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL315MService
+    {
+        #region コンストラクタ
+        public TVWL315MService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        /// <summary>
+        /// 全タブ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<TVWL315MModel> GetAll(string cdKaisya, string cdTenpo)
+        {
+            var dto = DbContext.TVWL315M.Select(cdKaisya, cdTenpo);
+            return dto.Select(t => {
+                var model = new TVWL315MModel();
+                model.FromDTO(t);
+                return model;
+            }).ToList();
+        }
     }
     #endregion
 

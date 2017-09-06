@@ -288,6 +288,21 @@ body {
   z-index:600;
   display:none;
 }
+#pop-cancel {
+    background-image: url(../Image/SC9L20218/pop.png);
+    background-size:601px 362px;
+    background-repeat:no-repeat;
+  width:601px;
+  height:362px;
+  top:0;
+  left:0;
+  bottom:0;
+  right:0;
+  margin:auto;
+  position:absolute;
+  z-index:600;
+  display:none;
+}
 .pop-express-header {
   height: 34px;
   width: 100%;
@@ -299,8 +314,8 @@ body {
   background-size: 100% 100%;
   width: 34px;
   height: 34px;
-  margin-top: 7.5px;
-  margin-left: 459.5px;
+  top: 7.5px;
+  right: 7.5px;
   cursor: pointer;
 }
 
@@ -459,7 +474,17 @@ body {
 
 .resultStatus {
   width: 200px;
+  position:relative;
 }
+.fukugen {
+    font-size: 18px;
+    position: absolute;
+    top: 25px;
+    margin: auto;
+    left: 0px;
+    right: 0px;
+}
+
 .resultOkyaku {
   width: 300px;
 }
@@ -542,6 +567,32 @@ body {
   background-image: url("../image/button_gray.png");
   background-size: 100% 100%;
   color: #999;
+  margin-top: 6px;
+  font-size: 35px;
+  font-weight: bold;
+}
+.cancelBtn {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/SC9L20218/button_pink.png");
+  background-size: 100% 100%;
+  cursor: pointer;
+  color: #fff;
+  margin-top: 6px;
+  font-size: 35px;
+  font-weight: bold;
+}
+.resetBtn {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/SC9L20218/greenButton.png");
+  background-size: 100% 100%;
+  cursor: pointer;
+  color: #fff;
   margin-top: 6px;
   font-size: 35px;
   font-weight: bold;

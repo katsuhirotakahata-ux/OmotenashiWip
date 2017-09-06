@@ -92,7 +92,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L301T.CD_DRINK2,
                             L303M2.MJ_DNAMEA MJ_DNAMEA2,
                             L241V.MJ_SSKAOIMG AS MJ_SKAOIMG,
-                            L240V.MJ_RTMEMO   AS MJ_RTMEMO
+                            L240V.MJ_RTMEMO   AS MJ_RTMEMO,
+                            L315V.DT_DISABLED
                        FROM TVWL310T L310T
                  INNER JOIN TVWL240V L240V   -- 来店通知View
                          ON L240V.CD_RTT     = L310T.CD_RTT
@@ -131,6 +132,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON L240V.CD_KAISYA  = L307T.CD_KAISYA
                         AND L240V.CD_TENPO   = L307T.CD_TENPO
                         AND L240V.CD_RTT     = L307T.CD_RTT
+                  LEFT JOIN TVWL315V L315V   -- 洗車計画
+                         ON L315V.CD_KAISYA   = L313T.CD_KAISYA
+                        AND L315V.CD_TENPO    = L313T.CD_TENPO
+                        AND L315V.DD_WASHPLAN = L313T.DD_WASHPLAN
+                        AND L315V.NO_WASH     = L313T.NO_WASH
                   LEFT JOIN ( SELECT L241V.CD_RTT
                                    , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 --呈茶必要者の総数
                                                ELSE 0 END) AS HISSU_SUM 

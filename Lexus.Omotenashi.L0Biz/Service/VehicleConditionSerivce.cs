@@ -58,25 +58,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public enum WorkNameService
         {
-            ご来店,
-            整備開始,
-            整備完了,
-            洗車開始,
-            拭上開始,
-            作業完了,
-            引き渡し予定
-        }
-
-        /// <summary>
-        /// 洗車作業名
-        /// </summary>
-        public enum WorkNameWash
-        {
-            ご来店,
-            洗車開始,
-            拭上開始,
-            作業完了,
-            引き渡し予定
+            Raiten = 0,
+            MainteStart,
+            MainteEnd,
+            WashStart,
+            WipeStart,
+            WashNone,
+            WorkComp,
+            Hikiwatasi
         }
 
         ///// <summary>
@@ -103,6 +92,315 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
+        /// <summary>
+        /// 来店
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceRaiten(WorkSequence_DTO workSequence, workSequenceInfo work)
+        {
+            if ((!string.IsNullOrEmpty(workSequence.DtYoyaku) || !string.IsNullOrWhiteSpace(workSequence.DtYoyaku)) && (!string.IsNullOrEmpty(workSequence.TmYotei) || !string.IsNullOrWhiteSpace(workSequence.TmYotei)))
+            {
+                work.planTime = DateTime.ParseExact(workSequence.DtYoyaku + workSequence.TmYotei, "yyyyMMddHHmm", null);
+            }
+            else
+            {
+                work.planTime = null;
+            }
+            work.resultTime = workSequence.dtKenti;
+
+            if (workSequence.dtKenti == null)
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+            }
+            else if ((workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE && workSequence.DtMaintStart != null) || (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH && workSequence.DtWashStart != null))
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+            }
+            else
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+
+            }
+            work.fromFlg = false;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 整備開始
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceMainteStart(WorkSequence_DTO workSequence, workSequenceInfo work)
+        {
+            if ((!string.IsNullOrEmpty(workSequence.DdSgyost) || !string.IsNullOrWhiteSpace(workSequence.DdSgyost)) && (!string.IsNullOrEmpty(workSequence.TmSgyost) || !string.IsNullOrWhiteSpace(workSequence.TmSgyost)))
+            {
+                work.planTime = DateTime.ParseExact(workSequence.DdSgyost + workSequence.TmSgyost, "yyyyMMddHHmm", null);
+            }
+            else
+            {
+                work.planTime = null;
+            }
+            work.resultTime = workSequence.DtMaintStart;
+            work.status = (string.IsNullOrEmpty(workSequence.CdMaintStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdMaintStatus);
+            work.fromFlg = false;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 整備完了
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceMainteEnd(WorkSequence_DTO workSequence, workSequenceInfo work)
+        {
+            if ((!string.IsNullOrEmpty(workSequence.DdSgyoed) || !string.IsNullOrWhiteSpace(workSequence.DdSgyoed)) && (!string.IsNullOrEmpty(workSequence.TmSgyoed) || !string.IsNullOrWhiteSpace(workSequence.TmSgyoed)))
+            {
+                work.planTime = DateTime.ParseExact(workSequence.DdSgyoed + workSequence.TmSgyoed, "yyyyMMddHHmm", null);
+            }
+            else
+            {
+                work.planTime = null;
+            }
+            work.resultTime = workSequence.DtMaintEnd;
+
+            if (workSequence.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
+            {
+                if (workSequence.DtWashStart != null)
+                {
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                }
+                else
+                {
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                }
+            }
+            else
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+            }
+            work.fromFlg = false;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 洗車
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceMainteWash(VehicleConditionInfo plan)
+        {
+            var work = new workSequenceInfo();
+            work.workSeqName = "洗車開始";
+            work.planTime = plan.WashStart.PlanTime;
+            work.resultTime = plan.WashStart.ResultTime;
+            work.status = (string.IsNullOrEmpty(plan.CdWashStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : plan.CdWashStatus);
+            work.fromFlg = false;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 拭き上げ
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <param name="workTime"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceMainteWipe(VehicleConditionInfo plan)
+        {
+
+            var work = new workSequenceInfo();
+            work.workSeqName = "拭上開始";
+            work.planTime = plan.WipeStart.PlanTime;
+            work.resultTime = plan.WipeStart.ResultTime;
+            work.status = (string.IsNullOrEmpty(plan.CdWipeStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : plan.CdWipeStatus);
+            work.fromFlg = true;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 作業
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceMainteService(VehicleConditionInfo plan)
+        {
+            var work = new workSequenceInfo();
+            work.workSeqName = "作業完了";
+            work.planTime = plan.WorkComp.PlanTime;
+            work.resultTime = plan.WorkComp.ResultTime;
+            if (plan.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
+            {
+                if (plan.DbData.DtTaiten != null)
+                {
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                }
+                else
+                {
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                }
+            }
+            else
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+            }
+            work.fromFlg = false;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 引渡
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="work"></param>
+        /// <returns></returns>
+        private workSequenceInfo GetWorkSequenceMainteHikiwatashi(WorkSequence_DTO workSequence, workSequenceInfo work)
+        {
+            if ((!string.IsNullOrEmpty(workSequence.ddHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.ddHikiYotei)) &&
+                (!string.IsNullOrEmpty(workSequence.tmHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.tmHikiYotei)))
+            {
+                if ((!string.IsNullOrEmpty(workSequence.ddUModori) || !string.IsNullOrWhiteSpace(workSequence.ddUModori)) &&
+                    (!string.IsNullOrEmpty(workSequence.tmUModori) || !string.IsNullOrWhiteSpace(workSequence.tmUModori)))
+                {
+                    DateTime dtHikiyotei = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
+                    DateTime dtUModori = DateTime.ParseExact(workSequence.ddUModori + workSequence.tmUModori, "yyyyMMddHHmm", null);
+
+                    work.planTime = dtHikiyotei < dtUModori ? dtUModori : dtHikiyotei;
+                }
+                else
+                {
+                    work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
+                }
+            }
+            else
+            {
+                work.planTime = null;
+            }
+            work.resultTime = workSequence.DtTaiten;
+            if (workSequence.DtTaiten != null)
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+            }
+            else
+            {
+                work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+            }
+            work.fromFlg = false;
+
+            return work;
+        }
+
+        /// <summary>
+        /// 項目名取得
+        /// </summary>
+        /// <param name="workSequence"></param>
+        /// <param name="flgService"></param>
+        /// <param name="flgWash"></param>
+        /// <returns></returns>
+        private List<WorkNameService> GetWorkSequenceNames(WorkSequence_DTO workSequence)
+        {
+            List<WorkNameService> seqName = new List<WorkNameService>();
+            if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
+                workSequence.DtDisabled != null)
+            {
+                //サービスの作業名
+                seqName = new List<WorkNameService>() { WorkNameService.Raiten,
+                                                        WorkNameService.MainteStart,
+                                                        WorkNameService.MainteEnd,
+                                                        WorkNameService.WashNone,
+                                                        WorkNameService.Hikiwatasi};
+            }
+            else if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            {
+                //サービスの作業名
+                seqName = new List<WorkNameService>() { WorkNameService.Raiten,
+                                                        WorkNameService.MainteStart,
+                                                        WorkNameService.MainteEnd,
+                                                        WorkNameService.WashStart,
+                                                        WorkNameService.WipeStart,
+                                                        WorkNameService.WorkComp,
+                                                        WorkNameService.Hikiwatasi};
+            }
+            else if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            {
+                //洗車の作業名
+                //サービスの作業名
+                seqName = new List<WorkNameService>() { WorkNameService.Raiten,
+                                                        WorkNameService.WashStart,
+                                                        WorkNameService.WipeStart,
+                                                        WorkNameService.WorkComp,
+                                                        WorkNameService.Hikiwatasi};
+            }
+            return seqName;
+        }
+
+        /// <summary>
+        /// 洗車の計画情報をセットする
+        /// </summary>
+        /// <param name="plan"></param>
+        /// <returns></returns>
+        private VehicleConditionInfo SetWashPlanInfo(CommonParameter cp, VehicleConditionInfo plan) 
+        {
+            VehicleConditionInfo work = plan;
+
+            // 作業完了時間が不正の時は何も処理しない
+            if (plan.DbData.DtWorkComp == System.DateTime.MinValue)
+                return work;
+
+            // 作業完了時間を設定
+            plan.WorkComp.PlanTime = plan.DbData.DtWorkComp;
+
+            // 無料洗車の待ちの時
+            if (plan.cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
+                plan.DbData.kbReserv == L3Constant.DB.KB_RESERV.FREE)
+            {
+                switch(plan.CdWashStatus)
+                {
+                    case L3Constant.DB.CD_WASHSTAT.WAIT:
+                        // 未着手：現在枠の時間を基準にする
+                        NowWashPlanInfo nowWashPlan = ServiceContext.VehicleWash.GetNowWashPlanInfo(cp, plan.rttId);
+                        work.WashStart.PlanTime = nowWashPlan.DtWashStart;
+                        work.WorkComp.PlanTime = nowWashPlan.DtWipeEnd;
+                        break;
+                    case L3Constant.DB.CD_WASHSTAT.WORKING:
+                    case L3Constant.DB.CD_WASHSTAT.COMPLETE:
+
+                        // 作業中 or 完了：洗車開始実績を基準にする
+                        work.WashStart.PlanTime = plan.WashStart.ResultTime;
+                        work.WorkComp.PlanTime = ServiceContext.VehicleWash.GetWorkEndTime(cp, (DateTime)plan.WashStart.PlanTime, plan.DbData.DdWashPlan);
+                        break;
+                }
+
+                // 拭上開始時間を算出
+                WorkTimeInfo w1 = ServiceContext.VehicleWash.GetWorkTime(cp.cdKaisya, cp.cdTenpo, plan.DbData.DdWashPlan, (DateTime)work.WorkComp.PlanTime);
+                work.WipeStart.PlanTime = w1.wipeStartTime;
+
+            }
+            else 
+            {
+                // SMBと無洗の外出
+                if (!IsNullOrEmptyOrWhiteSpace(plan.DbData.DdWashPlan))
+                {
+                    WorkTimeInfo workTime = ServiceContext.VehicleWash.GetWorkTime(cp.cdKaisya, cp.cdTenpo, plan.DbData.DdWashPlan, plan.DbData.DtWorkComp);
+                    work.WashStart.PlanTime = workTime.washStartTime;
+                    work.WipeStart.PlanTime = workTime.wipeStartTime;
+                }
+            }
+            
+            return work;
+        }
+
 
         /// <summary>
         /// 来店単位に作業進捗の予定・実績を取得する
@@ -114,271 +412,91 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public WorkSequence GetWorkSequence(string kaisyaCd, string tenpoCd, decimal rttId, string mokutekiCd)
         {
+            CommonParameter cp = new CommonParameter("GetWorkSequence", kaisyaCd, tenpoCd);
 
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rttId:{2}, mokutekiCd:{3}", kaisyaCd, tenpoCd, rttId, mokutekiCd));
+            Log.Trace(cp.TraceStart(string.Format("rttId:{0}, mokutekiCd:{1}", rttId, mokutekiCd)));
 
             // 必須項目チェック
-            if (String.IsNullOrEmpty(kaisyaCd))
+            if (String.IsNullOrEmpty(cp.cdKaisya))
                 throw new ArgumentException("Argument Err (cdKaisya)");
 
-            if (String.IsNullOrEmpty(tenpoCd))
+            if (String.IsNullOrEmpty(cp.cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
             if (String.IsNullOrEmpty(mokutekiCd))
                 throw new ArgumentException("Argument Err (mokutekiCd)");
 
-            bool flgService = false;
-            bool flgWash = false;
-
-
             // 作業進捗予実情報
-            WorkSequence ret = new WorkSequence();
+            var ret = new WorkSequence();
             ret.Result = (int)WorkSeqErr.OK;
 
             if (mokutekiCd == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE || mokutekiCd == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
             {
                 // 作業進捗予実情報作成
-                SqlTraceLog(LogDiv.SQL_START, "GetWorkSequence");
-                WorkSequence_DTO workSequence = this.DbContext.VehicleConditionRepository.GetWorkSequence(kaisyaCd, tenpoCd, rttId, mokutekiCd);
-                SqlTraceLog(LogDiv.SQL_END, "GetWorkSequence");
+                Log.Trace(cp.TraceProgress("VehicleConditionRepository.GetWorkSequence"));
+                WorkSequence_DTO workSequence = DbContext.VehicleConditionRepository.GetWorkSequence(cp.cdKaisya, cp.cdTenpo, rttId, mokutekiCd);
 
                 //作業名を取得する
-                System.Array seqName;
-                if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
-                {
-                    //サービスの作業名
-                    seqName = (WorkNameService[])Enum.GetValues(typeof(WorkNameService));
-                    flgService = true;
-                }
-                else if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
-                {
-                    //洗車の作業名
-                    seqName = (WorkNameWash[])Enum.GetValues(typeof(WorkNameWash));
-                    flgWash = true;
-                }
-                else
-                {
-                    //目的がサービスか洗車以外の場合、空の配列を作る
-                    seqName = (new string[] { }).ToArray();
-                }
+                List<WorkNameService> seqName = GetWorkSequenceNames(workSequence);
 
-                //洗車開始・拭上開始時間を取得する
-                WorkTimeInfo workTime = null;
-                if (!string.IsNullOrEmpty(workSequence.DdWashPlan) || !string.IsNullOrWhiteSpace(workSequence.DdWashPlan))
-                {
-                    workTime = ServiceContext.VehicleWash.GetWorkTime(kaisyaCd, tenpoCd, workSequence.DdWashPlan, workSequence.DtWorkComp);
-                }
+                // 計画情報格納エリア
+                VehicleConditionInfo plan = new VehicleConditionInfo(rttId, mokutekiCd, workSequence);
 
-                for (int i = 0; i < seqName.Length; i++)
+                // 洗車の計画情報を設定する
+                plan = SetWashPlanInfo(cp, plan);
+
+                for (int i = 0; i < seqName.Count; i++)
                 {
                     var work = new workSequenceInfo();
-                    work.workSeqName = seqName.GetValue(i).ToString();
-                    //作業順序名に合ったデータをセットする
-                    if (i == (int)WorkNameService.ご来店)
+                    switch (seqName[i])
                     {
-                        if ((!string.IsNullOrEmpty(workSequence.DtYoyaku) || !string.IsNullOrWhiteSpace(workSequence.DtYoyaku)) && (!string.IsNullOrEmpty(workSequence.TmYotei) || !string.IsNullOrWhiteSpace(workSequence.TmYotei)))
-                        {
-                            work.planTime = DateTime.ParseExact(workSequence.DtYoyaku + workSequence.TmYotei, "yyyyMMddHHmm", null);
-                        }
-                        else
-                        {
-                            work.planTime = null;
-                        }
-                        work.resultTime = workSequence.dtKenti;
-                        
-                        if (workSequence.dtKenti == null)
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
-                        }
-                        else if ((workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE && workSequence.DtMaintStart != null) || (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH && workSequence.DtWashStart != null))
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
-                        }
-                        else 
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
-
-                        }
-                        work.fromFlg = false;
+                        case WorkNameService.Raiten:
+                            work.workSeqName = "ご来店";
+                            work = GetWorkSequenceRaiten(plan.DbData, work);
+                            break;
+                        case WorkNameService.MainteStart:
+                            work.workSeqName = "整備開始";
+                            work = GetWorkSequenceMainteStart(plan.DbData, work);
+                            break;
+                        case WorkNameService.MainteEnd:
+                            work.workSeqName = "整備完了";
+                            work = GetWorkSequenceMainteEnd(plan.DbData, work);
+                            break;
+                        case WorkNameService.WashStart:
+                            work = GetWorkSequenceMainteWash(plan);
+                            break;
+                        case WorkNameService.WipeStart:
+                            work = GetWorkSequenceMainteWipe(plan);
+                            break;
+                        case WorkNameService.WorkComp:
+                            work = GetWorkSequenceMainteService(plan);
+                            break;
+                        case WorkNameService.WashNone:
+                            work.workSeqName = "洗車なし";
+                            break;
+                        case WorkNameService.Hikiwatasi:
+                            work.workSeqName = "引き渡し予定";
+                            work = GetWorkSequenceMainteHikiwatashi(plan.DbData, work);
+                            break;
                     }
-                    else if (flgService && i == (int)WorkNameService.整備開始)
-                    {
-                        if ((!string.IsNullOrEmpty(workSequence.DdSgyost) || !string.IsNullOrWhiteSpace(workSequence.DdSgyost)) && (!string.IsNullOrEmpty(workSequence.TmSgyost) || !string.IsNullOrWhiteSpace(workSequence.TmSgyost)))
-                        {
-                            work.planTime = DateTime.ParseExact(workSequence.DdSgyost + workSequence.TmSgyost, "yyyyMMddHHmm", null);
-                        }
-                        else
-                        {
-                            work.planTime = null;
-                        }
-                        work.resultTime = workSequence.DtMaintStart;
-                        work.status = (string.IsNullOrEmpty(workSequence.CdMaintStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdMaintStatus);
-                        work.fromFlg = false;
-                    }
-                    else if (flgService && i == (int)WorkNameService.整備完了)
-                    {
-                        if ((!string.IsNullOrEmpty(workSequence.DdSgyoed) || !string.IsNullOrWhiteSpace(workSequence.DdSgyoed)) && (!string.IsNullOrEmpty(workSequence.TmSgyoed) || !string.IsNullOrWhiteSpace(workSequence.TmSgyoed)))
-                        {
-                            work.planTime = DateTime.ParseExact(workSequence.DdSgyoed + workSequence.TmSgyoed, "yyyyMMddHHmm", null);
-                        }
-                        else
-                        {
-                            work.planTime = null;
-                        }
-                        work.resultTime = workSequence.DtMaintEnd;
-                        
-                        if (workSequence.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
-                        {
-                            if (workSequence.DtWashStart != null)
-                            {
-                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
-                            }
-                            else
-                            {
-                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
-                            }
-                        }
-                        else 
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
-                        }
-                        work.fromFlg = false;
-                    }
-                    else if ((flgService && i == (int)WorkNameService.洗車開始) || (flgWash && i == (int)WorkNameWash.洗車開始))
-                    {
-                        if (workTime == null)
-                        {
-                            work.planTime = null;
-                        }
-                        else
-                        {
-                            work.planTime = workTime.washStartTime;
-                        }
-                        work.resultTime = workSequence.DtWashStart;
-                        work.status = (string.IsNullOrEmpty(workSequence.CdWashStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWashStatus);
-                        work.fromFlg = false;
-                    }
-                    else if ((flgService && i == (int)WorkNameService.拭上開始) || (flgWash && i == (int)WorkNameWash.拭上開始))
-                    {
-                        if (workTime == null)
-                        {
-                            work.planTime = null;
-                        }
-                        else
-                        {
-                            work.planTime = workTime.wipeStartTime;
-                        }
-                        work.resultTime = workSequence.DtWipeStart;
-                        work.status = (string.IsNullOrEmpty(workSequence.CdWipeStatus) == true ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWipeStatus);
-                        work.fromFlg = true;
-                    }
-                    else if ((flgService && i == (int)WorkNameService.作業完了) || (flgWash && i == (int)WorkNameWash.作業完了))
-                    {
-                        if (workSequence.DtWorkComp != System.DateTime.MinValue)
-                        {
-                            work.planTime = workSequence.DtWorkComp;
-                        }
-                        else
-                        {
-                            work.planTime = null;
-                        }
-                        work.resultTime = workSequence.DtWipeEnd;
-                        if (workSequence.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE) 
-                        {
-                            if (workSequence.DtTaiten != null)
-                            {
-                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
-                            }
-                            else
-                            {
-                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
-                            }
-                        }
-                        else
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
-                        }
-                        work.fromFlg = false;
-                    }
-                    else if ((flgService && i == (int)WorkNameService.引き渡し予定) || (flgWash && i == (int)WorkNameWash.引き渡し予定))
-                    {
-                        if ((!string.IsNullOrEmpty(workSequence.ddHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.ddHikiYotei)) &&
-                            (!string.IsNullOrEmpty(workSequence.tmHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.tmHikiYotei)))
-                        {
-                            if ((!string.IsNullOrEmpty(workSequence.ddUModori) || !string.IsNullOrWhiteSpace(workSequence.ddUModori)) &&
-                                (!string.IsNullOrEmpty(workSequence.tmUModori) || !string.IsNullOrWhiteSpace(workSequence.tmUModori)))
-                            {
-                                DateTime dtHikiyotei = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
-                                DateTime dtUModori = DateTime.ParseExact(workSequence.ddUModori + workSequence.tmUModori, "yyyyMMddHHmm", null);
-
-                                work.planTime = dtHikiyotei < dtUModori ? dtUModori : dtHikiyotei;
-                            }
-                            else
-                            {
-                                work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
-                            }
-                        }
-                        else
-                        {
-                            work.planTime = null;
-                        }
-                        work.resultTime = workSequence.DtTaiten;
-                        if (workSequence.DtTaiten != null)
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
-                        }
-                        else
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
-                        }
-                        work.fromFlg = false;
-                    }
-
                     ret.workSequenceInfoList.Add(work);
-
                 }
             }
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(cp.TraceEnd());
 
             return ret;
         }
-        #endregion
-
-
-
-        #region "ログ出力"
-        /// <summary>
-        /// Sqlログ出力
-        /// </summary>
-        /// <param name="logdiv"></param>
-        /// <param name="SqlName"></param>
-        private void SqlTraceLog(LogDiv logdiv, string sqlName)
-        {
-            // 共通メッセージ
-            string msg = "機能ID:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", ユーザID:" + UserId;
-            switch (logdiv)
-            {
-                case LogDiv.SQL_START:
-                    Log.Trace(msg + ",Sql Start [" + sqlName + "]");
-                    break;
-                case LogDiv.SQL_END:
-                    Log.Trace(msg + ",Sql End   [" + sqlName + "]");
-                    break;
-            }
-        }
 
         /// <summary>
-        /// log出力用にデータを変換する
+        /// null or 空文字 or 空白か判断
         /// </summary>
         /// <param name="val"></param>
         /// <returns></returns>
-        private string GetLogString(object val)
+        private bool IsNullOrEmptyOrWhiteSpace(string val)
         {
-            return val != null ? val.ToString() : "null";
+            return (string.IsNullOrEmpty(val) || string.IsNullOrWhiteSpace(val));
         }
-
         #endregion
     }
 }

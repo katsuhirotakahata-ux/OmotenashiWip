@@ -35,6 +35,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -63,6 +64,7 @@
     <Compile Include="Interface\Views\ISC9L30334Service.cs" />
     <Compile Include="Interface\Views\ISC9L30341Service.cs" />
     <Compile Include="Interface\Views\ISC9L30342Service.cs" />
+    <Compile Include="Interface\Views\ISC9L30337Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
     <Compile Include="Interface\Views\ISC9L30313Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Service.cs" />
@@ -131,6 +133,7 @@
     <Compile Include="Service\Views\SC9L30336Service.cs" />
     <Compile Include="Service\Views\SC9L30341Service.cs" />
     <Compile Include="Service\Views\SC9L30342Service.cs" />
+    <Compile Include="Service\Views\SC9L30337Service.cs" />
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />

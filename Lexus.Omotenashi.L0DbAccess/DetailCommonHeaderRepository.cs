@@ -125,20 +125,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  V240.CD_RTT,");            // 来店通知ID
-            sb.AppendLine("  V240.CD_YOYAKU,");         // 予約ID　※名前未入力時の予約有無確認用
-            sb.AppendLine("  V240.CD_KAISYA,");         // 会社コード
-            sb.AppendLine("  V240.CD_TENPO,");          // 店舗コード
-            sb.AppendLine("  V240.DT_KENTI,");          // 今回来店日時　※前回来店日時取得用
-            sb.AppendLine("  V240.CD_CSTMR,");          // 顧客ID　※前回来店日時取得用
-            sb.AppendLine("  V240.CD_VCL,");            // 車両ID　※前回来店日時取得用
-            sb.AppendLine("  V240.CD_TODOID,");         // ToDoリストID（申し送りフラグ）
-            sb.AppendLine("  V240.FG_TANJYOBI,");       // 誕生日フラグ
-            sb.AppendLine("  V240.FG_EKEA,");           // eケア有無フラグ
-            sb.AppendLine("  V240.MJ_SNTAGYME,");       // 受付時その他ご用命
-            sb.AppendLine("  V240.MJ_KYAKUZOKUSEI,");   // 属性名
-            sb.AppendLine("  V240.NO_DNOSEIRI MJ_DAISYAME,"); // 代車名(代車整理番号)
-            sb.AppendLine("  V240.CD_SKSIKINO,");       // データ作成アプリID
+            sb.AppendLine("  V225.CD_RTT,");            // 来店通知ID
+            sb.AppendLine("  V225.CD_YOYAKU,");         // 予約ID　※名前未入力時の予約有無確認用
+            sb.AppendLine("  V225.CD_KAISYA,");         // 会社コード
+            sb.AppendLine("  V225.CD_TENPO,");          // 店舗コード
+            sb.AppendLine("  V225.DT_KENTI,");          // 今回来店日時　※前回来店日時取得用
+            sb.AppendLine("  V225.CD_CSTMR,");          // 顧客ID　※前回来店日時取得用
+            sb.AppendLine("  V225.CD_VCL,");            // 車両ID　※前回来店日時取得用
+            sb.AppendLine("  V225.CD_TODOID,");         // ToDoリストID（申し送りフラグ）
+            sb.AppendLine("  V225.FG_TANJYOBI,");       // 誕生日フラグ
+            sb.AppendLine("  V225.FG_EKEA,");           // eケア有無フラグ
+            sb.AppendLine("  V225.MJ_SNTAGYME,");       // 受付時その他ご用命
+            sb.AppendLine("  V225.MJ_KYAKUZOKUSEI,");   // 属性名
+            sb.AppendLine("  V225.NO_DNOSEIRI MJ_DAISYAME,"); // 代車名(代車整理番号)
+            sb.AppendLine("  V225.CD_SKSIKINO,");       // データ作成アプリID
             sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
             sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUSE) AS KN_OKYAKUSE_SIYO,");      // お客様カナ姓（使用者）
             sb.AppendLine("  DECODE(T13.CD_CSTMR, T13.CD_KANRENCSTMR, NULL, T10_2.KN_OKYAKUME) AS KN_OKYAKUME_SIYO,");      // お客様カナ名（使用者）
@@ -157,9 +157,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");          // 車名
             sb.AppendLine("  T11.MJ_COLOR");            // カラー名称
             sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL240V V240 /* 来店リストView */");
+            sb.AppendLine("  TVWL225V V225 /* 来店リストView */");
             sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
-            sb.AppendLine("      ON V240.CD_VCL = T13.CD_VCL AND V240.CD_CSTMR = T13.CD_CSTMR");
+            sb.AppendLine("      ON V225.CD_VCL = T13.CD_VCL AND V225.CD_CSTMR = T13.CD_CSTMR");
             sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
             sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
             sb.AppendLine("      LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
@@ -169,9 +169,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
             sb.AppendLine("    INNER JOIN TVWL011T T11 /* おもてなし_車両基本 */");
-            sb.AppendLine("      ON V240.CD_VCL = T11.CD_VCL AND V240.CD_CSTMR = T11.CD_CSTMR");
+            sb.AppendLine("      ON V225.CD_VCL = T11.CD_VCL AND V225.CD_CSTMR = T11.CD_CSTMR");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      V240.CD_RTT = :CD_RTT");
+            sb.AppendLine("      V225.CD_RTT = :CD_RTT");
             sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
 
             command.CommandText = sb.ToString();
@@ -315,8 +315,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  TO_CHAR(V240.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
-            sb.AppendLine("  V240.MJ_UMOKUTEKI");
+            sb.AppendLine("  TO_CHAR(T225.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
+            sb.AppendLine("  NVL((");
+            sb.AppendLine("    SELECT");
+            sb.AppendLine("      LISTAGG(T101.MJ_MOKUP,'/') WITHIN GROUP( order by M221.KB_MOKUTEKI, T101.CD_MOKUTEKI, T101.CD_YOYAKU)");
+            sb.AppendLine("    FROM");
+            sb.AppendLine("      TVWL101T T101");
+            sb.AppendLine("        LEFT JOIN TVWL221M M221 /* 来店目的マスタ */");
+            sb.AppendLine("          ON T101.CD_KAISYA = M221.CD_KAISYA AND T101.CD_TENPO = M221.CD_TENPO AND T101.CD_MOKUTEKI = M221.CD_MOKUTEKI");
+            sb.AppendLine("    WHERE");
+            sb.AppendLine("      T101.CD_RTT = T225.CD_RTT AND T101.CD_STATUS = :CD_STATUS AND T101.KB_DELETE <> :KB_DELETE");
+            sb.AppendLine("  ) , T225.MJ_UMOKUTEKI) MJ_UMOKUTEKI");
             sb.AppendLine("FROM");
             sb.AppendLine("  (");
             sb.AppendLine("    SELECT");
@@ -329,14 +338,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND CD_VCL = :CD_VCL");
             sb.AppendLine("      AND CD_UKEST = :CD_UKEST");
             sb.AppendLine("  ) A");
-            sb.AppendLine("    INNER JOIN TVWL240V V240 /* 来店通知 */");
-            sb.AppendLine("      ON V240.CD_RTT = A.CD_RTT");
+            sb.AppendLine("    INNER JOIN TVWL225T T225 /* 来店通知 */");
+            sb.AppendLine("      ON A.CD_RTT = T225.CD_RTT");
 
             command.CommandText = sb.ToString();
             command.Add(":DT_UKETSIKE", dto.DtKenti);
             command.Add(":CD_CSTMR", dto.CdCstmr);
             command.Add(":CD_VCL", dto.CdVcl);
             command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.Leaving); // 退店
+            command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.Leaving); // 退店済
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete); // 削除済
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);

@@ -1,14 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L3DbAccess.Interface;
-using Lexus.Omotenashi.L3DbAccess.Repository;
-using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342;
-using Lexus.Omotenashi.Common.Constant;
 using System.Text;
-using System;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342;
+using Lexus.Omotenashi.L3DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
@@ -29,10 +27,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         #endregion
 
         #region 定数
-        private enum sMode 
-        { 
-            cstmrName = 0,
-            noSeiri = 1,
+        /// <summary>
+        /// 検索モード
+        /// </summary>
+        private enum SearchMode
+        {
+            /// <summary>
+            /// お客様名
+            /// </summary>
+            CstmrName,
+            /// <summary>
+            /// 車番
+            /// </summary>
+            NoSeiri,
         }
         #endregion
 
@@ -40,30 +47,38 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <summary>
         /// お客様名称で検索
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cstmrName">お客様名称</param>
+        /// <param name="isKanji">漢字有りフラグ</param>
         /// <returns></returns>
-        public List<SC9L30342_DTO> GetSearchCstmrInfoCstmrName(string cdKaisya, string cdTenpo, string cstmrName, bool isKanji) 
+        public List<SC9L30342_DTO> GetSearchCstmrInfoCstmrName(string cdKaisya, string cdTenpo, string cstmrName, bool isKanji)
         {
-            return this.GetSearchCstmrInfo(cdKaisya, cdTenpo, sMode.cstmrName, cstmrName, null, isKanji);
+            return GetSearchCstmrInfo(cdKaisya, cdTenpo, SearchMode.CstmrName, cstmrName, isKanji);
         }
 
         /// <summary>
         /// 登録番号で検索
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="noSeiri">登録番号</param>
         /// <returns></returns>
         public List<SC9L30342_DTO> GetSearchCstmrInfoNoSeiri(string cdKaisya, string cdTenpo, string noSeiri)
         {
-            return this.GetSearchCstmrInfo(cdKaisya, cdTenpo, sMode.noSeiri, null, noSeiri, null);
+            return GetSearchCstmrInfo(cdKaisya, cdTenpo, SearchMode.NoSeiri, noSeiri);
         }
 
         /// <summary>
         /// お客様検索結果リスト
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="vclCd">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="mode">検索モード</param>
+        /// <param name="searchKey">検索キー文字列</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        private List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, sMode mode, string cstmrName, string noSeiri, bool? isKanji)
+        private List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, SearchMode mode, string searchKey, bool isKanji = false)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- お客様検索結果リスト(SC9L30342) --");
@@ -82,6 +97,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("      , TRIM (TRIM (L240V.KJ_RIKUSIM) || ' ' || L240V.KB_NOSYASYU || ' ' || L240V.CD_NOGYOTAI || ' ' || L240V.NO_NOSEIRI) AS VE_NUMBER ");
             sb.AppendLine("      , CASE WHEN  L310T.DD_TAITEN IS NOT NULL THEN L315M_T.MJ_VTABURL        ");
             sb.AppendLine("            ELSE L315M.MJ_VTABURL END LINK_URL ");
+            sb.AppendLine("      , L312M.CD_VLAYOUT ");
             sb.AppendLine("   FROM TVWL310T L310T                ");
             sb.AppendLine("  INNER JOIN TVWL240V L240V           ");
             sb.AppendLine("     ON L310T.CD_RTT = L240V.CD_RTT   ");
@@ -102,10 +118,28 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("     ON L316M.CD_KAISYA = L315M.CD_KAISYA           ");
             sb.AppendLine("    AND L316M.CD_TENPO  = L315M.CD_TENPO            ");
             sb.AppendLine("    AND L316M.CD_VTAB = L315M.CD_VTAB               ");
-            sb.AppendLine("  LEFT JOIN TVWL315M L315M_T   -- タブ              ");
+            sb.AppendLine("  LEFT JOIN TVWL315M L315M_T   -- タブ(退店)         ");
             sb.AppendLine("     ON L316M.CD_KAISYA = L315M_T.CD_KAISYA         ");
             sb.AppendLine("    AND L316M.CD_TENPO  = L315M_T.CD_TENPO          ");
             sb.AppendLine("    AND L315M_T.KB_VTAB = :KB_VTAB_TAITEN           ");
+            sb.AppendLine("  LEFT JOIN                                         ");
+            sb.AppendLine("  (                                                 ");
+            sb.AppendLine("      SELECT TVWL312M.CD_KAISYA                     ");
+            sb.AppendLine("           , TVWL312M.CD_TENPO                      ");
+            sb.AppendLine("           , TVWL312M.CD_TFLOOR                     ");
+            sb.AppendLine("           , TVWL312M.CD_TAREA                      ");
+            sb.AppendLine("           , TVWL312M.CD_VLAYOUT                    ");
+            sb.AppendLine("        FROM TVWL312M                               ");
+            sb.AppendLine("    GROUP BY TVWL312M.CD_KAISYA                     ");
+            sb.AppendLine("           , TVWL312M.CD_TENPO                      ");
+            sb.AppendLine("           , TVWL312M.CD_TFLOOR                     ");
+            sb.AppendLine("           , TVWL312M.CD_TAREA                      ");
+            sb.AppendLine("           , TVWL312M.CD_VLAYOUT                    ");
+            sb.AppendLine("  ) L312M                                           ");
+            sb.AppendLine("     ON L312M.CD_KAISYA = L310T.CD_KAISYA ");
+            sb.AppendLine("    AND L312M.CD_TENPO  = L310T.CD_TENPO  ");
+            sb.AppendLine("    AND L312M.CD_TFLOOR = L301M.CD_TFLOOR ");
+            sb.AppendLine("    AND L312M.CD_TAREA  = L310T.CD_TAREA  ");
             sb.AppendLine("  WHERE L310T.CD_KAISYA = :CD_KAISYA      ");
             sb.AppendLine("    AND L310T.CD_TENPO  = :CD_TENPO       ");
             sb.AppendLine("    AND L310T.KB_RCHIP  = :KB_RCHIP       ");
@@ -114,11 +148,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sb.AppendLine("         OR ( L310T.DD_TAITEN IS NULL AND L301M.KB_TAREA = :KB_TAREA_OUT)           ");
             sb.AppendLine("         OR ( L310T.DD_TAITEN IS NOT NULL AND L310T.DD_TAITEN >= :DT_SAKUSEI_DAY))           ");
 
-            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = Connection.CreateCommand())
             {
-                switch (mode) 
+                switch (mode)
                 {
-                    case sMode.cstmrName:
+                    case SearchMode.CstmrName:
                         if (isKanji == true)
                         {
                             sb.AppendLine("   AND L240V.KJ_OKYAKUM   LIKE :KJ_OKYAKUM   ");
@@ -128,14 +162,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                             sb.AppendLine("   AND (L240V.KN_OKYAKUSE   LIKE :KJ_OKYAKUM ");
                             sb.AppendLine("   OR L240V.KN_OKYAKUME   LIKE :KJ_OKYAKUM ) ");
                         }
-                        cmd.Add(":KJ_OKYAKUM", "%" + cstmrName + "%");
-                        break;  
+                        cmd.Add(":KJ_OKYAKUM", "%" + searchKey + "%");
+                        break;
 
-                    case sMode.noSeiri:
+                    case SearchMode.NoSeiri:
                         sb.AppendLine("   AND L240V.NO_NOSEIRI LIKE :NO_NOSEIRI ");
-                        cmd.Add(":NO_NOSEIRI", "%" + noSeiri + "%");
+                        cmd.Add(":NO_NOSEIRI", "%" + searchKey + "%");
                         break;
                 }
+                sb.AppendLine("ORDER BY L240V.DT_KENTI DESC");
 
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
@@ -147,10 +182,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 cmd.Add(":KB_VTAB_TAITEN", L3Constant.DB.KB_VTAB.TAITEN_DISP);
                 cmd.Add(":DT_SAKUSEI_DAY", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd")));
 
-                List<SC9L30342_DTO> list = new List<SC9L30342_DTO>();
-                DataTable dt = new DataTable();
-                this.Fill(dt, cmd);
-                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                var list = new List<SC9L30342_DTO>();
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                }
 
                 return list;
             }

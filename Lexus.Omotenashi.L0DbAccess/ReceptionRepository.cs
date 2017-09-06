@@ -199,7 +199,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店通知情報を取得
+        /// 来店通知情報を取得(TVWL225V)
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
@@ -211,7 +211,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL240V ");
+                sql.AppendLine("   FROM TVWL225V ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知情報を取得(TVWL225T)
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public DataTable GetRaitenTutiDataOrg(decimal raitenTutiId)
+        {
+            DataTable dt = new DataTable();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
                 sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
                 command.CommandText = sql.ToString();
@@ -406,7 +432,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 var sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL240V ");
+                sql.AppendLine("   FROM TVWL225V ");
                 sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
