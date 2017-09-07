@@ -754,12 +754,12 @@ SC9L00243.commit = function () {
                     dfd.resolve();
                 } else {
                     console.error(msg);
-                    dfd.reject(msg.Message);
+                    dfd.reject(msg.Message, msg.ResultCode);
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
                 console.error(XMLHttpRequest);
-                dfd.reject(Common.getDispErrorMsg(2, '来店情報', ''));
+                dfd.reject(Common.getDispErrorMsg(2, '来店情報', ''), '');
             }
         }, SC9L00243.hideLoading);
 
@@ -823,10 +823,13 @@ $(function () {
                 // 全データの保存が完了
                 window.parent.SC9L00243.Regist();
             })
-            .fail(function (msg) {
+            .fail(function (msg, code) {
                 // エラーが発生
                 alert(msg);
                 SC9L00243.hideLoading();
+                if (code == 'HAITA') {
+                    window.parent.SC9L00243.Cancel();
+                }
             });
         };
 
