@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 obj.CdTFloor = data.cdTFloor;
                 obj.MjAName = data.cstmrPosition;
                 obj.MjNoToroku = data.veNumber;
-                if (data.LayoutId != null)
+                if (data.LayoutId != null && data.cstmrPosition != "退店")
                 {
                     // レイアウトIDが取得できた場合はパラメータ内の値を上書きする
                     var pivot = data.linkUrl.IndexOf('?');

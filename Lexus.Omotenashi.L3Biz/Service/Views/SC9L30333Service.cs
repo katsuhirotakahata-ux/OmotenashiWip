@@ -2,12 +2,10 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
@@ -164,8 +162,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitor"));
 
-            CSTMR_DTO row = DbContext.SC9L30337.GetCustmrInfoRttChip(cp.cdKaisya, cp.cdTenpo, rttId, chipNo).FirstOrDefault();
-            return row.ToChipModel(cp);
+            SC9L30337Model row = ServiceContext.SC9L30337.GetChipCstmrInfo(cp, rttId, chipNo);
+            return row;
         }
 
         /// <summary>
@@ -179,9 +177,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorInFloor"));
 
-            foreach (CSTMR_DTO row in DbContext.SC9L30337.GetCustmrInfoTFloor(cp.cdKaisya, cp.cdTenpo, floor).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTFloorCstmrInfo(cp, floor).Distinct())
             {
-                yield return row.ToChipModel(cp);
+                yield return row;
             }
         }
 
@@ -196,9 +194,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorInArea"));
 
-            foreach (CSTMR_DTO row in DbContext.SC9L30337.GetCustmrInfoTArea(cp.cdKaisya, cp.cdTenpo, area).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTAreaCstmrInfo(cp, area).Distinct())
             {
-                yield return row.ToChipModel(cp);
+                yield return row;
             }
         }
 
@@ -212,9 +210,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorGroup"));
 
-            foreach (CSTMR_DTO row in DbContext.SC9L30337.GetCustmrInfoRtt(cp.cdKaisya, cp.cdTenpo, rttId).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetRttCstmrInfo(cp, rttId).Distinct())
             {
-                yield return row.ToChipModel(cp);
+                yield return row;
             }
         }
 
@@ -229,9 +227,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorInTable"));
 
-            foreach (CSTMR_DTO row in DbContext.SC9L30337.GetCustmrInfoTAreaTable(cp.cdKaisya, cp.cdTenpo, area, table).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTAreaTableCstmrInfo(cp, area, table).Distinct())
             {
-                yield return row.ToChipModel(cp);
+                yield return row;
             }
         }
 
@@ -628,164 +626,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
     public static class SC9L30333Ex
     {
-        public static SC9L30337Model ToChipModel(this CSTMR_DTO dto, CommonParameter cp)
-        {
-            var ret = new SC9L30337Model();
-            ret.Id = dto.rttId;                                 // 来店通知ID
-            ret.ChipType = dto.kbChip;                    // チップ区分
-            ret.ChipNo = dto.noChip;                      // チップNo
-            ret.MCustomerNo = dto.cdMCstmr;                     // 名義人顧客ID
-            ret.VehicleId = dto.cdVcl;                          // 車両ID
-
-            ret.CustomerNo = dto.cdCCstmr;                        // チップの顧客ID
-
-            ret.FloorCode = dto.cdTFloor;                         // フロアコード
-            ret.AreaCode = dto.cdTArea;                       // エリアコード
-            ret.TableNo = dto.cdTableNo;                            // テーブルNo
-            if (dto.mjKaoImage == null)
-            {
-                ret.ImagePath = PgConst.NO_IMAGE;                 // 顔イメージ
-            }
-            else
-            {
-                try
-                {
-                    ret.ImagePath =
-                        ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.mjKaoImage;
-                }
-                catch (Exception)
-                {
-                    ret.ImagePath = "~/" + dto.mjKaoImage;
-                }
-            }
-
-            ret.Name = dto.mjOkyaku;                                 // お客様名称
-            ret.Vehicle = dto.mjSyasyu;                             // 車種
-            ret.Number = dto.noSeiri;                             // 登録番号
-            ret.ScCode = dto.cdOutaiSc;                             // SC応対コード
-            ret.ScName = dto.mjOutaiSc;                            // SC応対社員名称
-            ret.Note = dto.mjNote;                                    // 特記事項
-            ret.MjPurpose =
-            (dto.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : dto.mjUMokuteki;              // 来店目的名称
-            ret.InTime = dto.dtUketuke;                            // 受付時間
-            ret.KentiTime = dto.dtKenti;                            // 検知時間
-            ret.IsNew = dto.flNew == "1";                           // 新規お客様フラグ
-            ret.IsOuted = (dto.flReturn == "1" ? true : false);     // 外出フラグ
-            ret.IsWork = (dto.flWork == "1" ? true : false);        // サービス/洗車フラグ
-            ret.IsCompleted = dto.kbWorkComp != "0";                  // 作業完了フラグ
-            ret.IsNameColorChanged = dto.cstmrColor == "1";         // お客様文字色
-            ret.IsCheckCompleted = dto.kbWorkDealy != "0";             // 作業完了チェックフラグ
-            ret.IsCheckDelayed = dto.kbWorkComp == "1";                // 作業遅延チェックフラグ
-
-            ret.WorkComp = ConvUtil.IsWorkComplete(dto.cdUMokuteki, // 各ステータスを判断して完了か確認
-                                                   dto.cdMainteStatus, dto.cdWashStatus, dto.cdWipeStatus,
-                                                   (dto.dtWashCancel == null ? true : false));
-
-            // 入店時間
-            ret.VisitingTime = dto.dtGmodori == null ? dto.dtKenti : dto.dtGmodori;
-
-            // 受付時待ち外出区分
-            ret.kbMatiGaisyutu = dto.kbMatiGaisyutu;
-            // 戻り時間
-            ret.RetTime = Util.ConvDbDate(dto.ddUModori, dto.tmUModori);
-            ret.DdRetTime = dto.ddUModori;
-            ret.tmRetTime = dto.tmUModori;
-
-            // 作業完了時間
-            ret.SagyoEd = Util.ConvDbDate(dto.DdSagyoEd, dto.TmSagyoEd);
-            ret.DdSagyoEd = dto.DdSagyoEd;
-            ret.TmSagyoEd = dto.TmSagyoEd;
-
-            // 引き渡し予定時間
-            ret.OutTime = Util.ConvDbDate(dto.ddHkyotei, dto.tmHkyotei);
-            // 作業完了予定時間
-            ret.dtWorkComp = dto.dtWorkComp;
-            ret.WashCancel = dto.dtWashCancel != null ? true : false;
-
-            // 呈茶チェックフラグ
-            ret.IsCheckTeaTime = dto.kbTSiji == L3Constant.DB.KB_TSIJI.CHECKED;
-            // 次回呈茶時間
-            ret.NextTeaTime = dto.fuyoTeicya == "0" ? null : dto.dtNextTeicya;
-
-            ret.IsCheckTeaTimeInfo = (dto.flTSiji == "1" ? true : false);   // 再呈茶遅延通知フラグ
-            ret.IsCheckDelayedInfo = (dto.flWDelayPh == "1" ? true : false);  // 作業遅延報告通知フラグ
-            ret.IsCheckCompletedInfo = (dto.flWCompPh == "1" ? true : false); // 作業完了報告通知フラグ
-            //ret.ScCodeTea = dto.cdTSijiSc;                                  // 呈茶応対社員コード
-            //ret.ScCodeDelayed = dto.cdWDelaySc;                             // 作業遅延報告社員コード
-            //ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
-            ret.MaintEndTime = dto.dtMaintEd;                               // 整備終了実績日時
-            ret.WipeEndTime = dto.dtWipeEd;                                 // 拭き上げ終了実績日時
-            ret.PurposeCode = dto.cdUMokuteki;
-
-            // パラメータ取得
-            double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
-            double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
-            double dcomp = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.COMPLETE_WARNING));
-
-            ret.ElapseTimeTea = (ret.NextTeaTime.HasValue ? ret.NextTeaTime.Value.AddMinutes(dtea) : ret.ElapseTimeTea);
-            ret.ElapseTimeDelay = (ret.OutTime.HasValue ? ret.OutTime.Value.AddMinutes(ddelay) : ret.OutTime);
-            if (ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
-            {
-                ret.ElapseTimeComplete = (ret.MaintEndTime.HasValue ? ret.MaintEndTime.Value.AddMinutes(dcomp) : ret.MaintEndTime);
-            }
-            else if (ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
-            {
-                ret.ElapseTimeComplete = (ret.WipeEndTime.HasValue ? ret.WipeEndTime.Value.AddMinutes(dcomp) : ret.WipeEndTime);
-            }
-
-            // 通知禁止
-            ret.IsNotice = dto.IsNotice;
-
-            // 申し送り
-            ret.HasMemo = dto.CdTodoId == 1;  // 申し送り有無
-            //ret.Memo = dto.MjMousi;             // 申し送り事項
-            if (!string.IsNullOrEmpty(dto.MjMousi))
-            {
-                ret.Memo = dto.MjMousi;
-                if (ret.IsNotice == L3Constant.DB_L2.FG_TUTIKINSI.NG)
-                {
-                    if (!string.IsNullOrEmpty(ret.Memo))
-                    {
-                        ret.Memo = dto.MjMousi.Replace("通知禁止", "");
-                        ret.Memo = System.Text.RegularExpressions.Regex.Replace(ret.Memo, @",+", ",");
-                        if (ret.Memo.Length > 1)
-                        {
-                            ret.Memo = ret.Memo.Substring(0, ret.Memo.Length - 1) + ret.Memo.Substring(ret.Memo.Length - 1).Replace(",", "");
-                        }
-                        else
-                            ret.Memo = ret.Memo.Replace(",", "");
-                    }
-                }
-            }
-
-
-            // 来店目的無フラグ
-            ret.IsWarningPurpose = (dto.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
-                                    dto.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
-                                 ? true
-                                 : false;
-
-            // 呈茶お好み
-            if (!string.IsNullOrEmpty(dto.MjRtMemo))
-            {
-                ret.Hasfavorite = true;
-            }
-            else
-            {
-                ret.Hasfavorite = false;
-            }
-
-            // 同伴者リストを作成
-            var list = new List<SC9L30337Companion>();
-            foreach (var i in Enumerable.Range(0, decimal.ToInt32(Math.Min(2, dto.companion))))
-            {
-                list.Add(new SC9L30337Companion());
-            }
-            ret.Companions = list;
-
-            return ret;
-        }
-
         public static SC9L30337Companion ToModel(this SC9L30333Companion_DTO dto)
         {
             var oneCmpn = new SC9L30337Companion();

@@ -265,6 +265,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         ///// </summary>
         [Column("MJ_RTMEMO")]
         public string MjRtMemo { get; set; }
+
+
+        /// <summary>
+        /// 通知禁止フラグ
+        /// </summary>
+        [Column("FG_TUTIKINSI")]
+        public int IS_NOTICE { get; set; }
+
     }
 
 }
