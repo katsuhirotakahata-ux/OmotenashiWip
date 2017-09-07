@@ -116,7 +116,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(cdTArea:{0}, programId:{1})", cdTArea, DbContext.ProgramId));
-            List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoTArea(cp.cdKaisya, cp.cdTenpo, cdTArea, order);
+            List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoTAreaTable(cp.cdKaisya, cp.cdTenpo, cdTArea, NoTable, order);
 
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
