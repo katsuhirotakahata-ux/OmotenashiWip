@@ -43,6 +43,16 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         private const string FuncId = "SC9L40102";
 
         /// <summary>
+        /// 機能名
+        /// </summary>
+        private const string FuncName = "拭上管理ボード";
+
+        /// <summary>
+        /// 機能区分（2:更新）
+        /// </summary>
+        private const int FuncDivision = 2;
+
+        /// <summary>
         /// 通知ID：拭上待ち
         /// </summary>
         private const string CARWASH_WAIT = "3450";
@@ -71,6 +81,11 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// 来店通知ID
         /// </summary>
         private const string RTT_CD = "rttCd";
+
+        /// <summary>
+        /// 成功時のメッセージ
+        /// </summary>
+        private const string SUCCESS_MESSAGE = "OK";
         #endregion
 
         /// <summary>
@@ -130,18 +145,30 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdVcl">車両ID</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="cdSyain">社員コード</param>
-        /// <returns>終了コード</returns>
+        /// <returns>終了メッセージ</returns>
         [HttpPost]
-        public int Commit(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
+        public string Commit(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
         {
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, rttId:{3}, cdStatus:{4}, cdSyain:{5}", cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain));
             var watch = Stopwatch.StartNew();
 
+            string msg = SUCCESS_MESSAGE;
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
-            int code = l0Context.VehicleWash.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+            try
+            {
+                l0Context.Start();
+                int code = l0Context.VehicleWash.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+                l0Context.Success();
+            }
+            catch (Exception ex)
+            {
+                l0Context.Abort();
+                Log.Error(ex);
+                msg = WebUtil.GetErrorMessage(FuncDivision, FuncName, FuncId);
+            }
 
             // 通知送信
-            if (code > 0)
+            if (msg == SUCCESS_MESSAGE)
             {
                 // 通知IDの判定
                 string tutiCd = "0";
@@ -171,12 +198,14 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
                 Log.Trace("通知送信 開始");
                 // 通知送信
+                // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
+                l0Context = new L0ServiceContext(FuncId);
                 l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, tutiCd, parameters);
                 Log.Trace("通知送信 終了");
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return code;
+            return msg;
         }
 
         /// <summary>
