@@ -94,7 +94,7 @@ SC9L20218.reloadAndon = function() {
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject('読み込みに失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      dfd.reject(Common.getDispErrorMsg(2, 'アンドン', ''));
     }
   });
   return dfd.promise();
@@ -130,7 +130,7 @@ SC9L20218.reloadList = function() {
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject('読み込みに失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      dfd.reject(Common.getDispErrorMsg(2, '一覧', ''));
     }
   });
   return dfd.promise();
