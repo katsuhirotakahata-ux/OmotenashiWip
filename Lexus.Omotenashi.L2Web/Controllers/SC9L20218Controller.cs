@@ -196,8 +196,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var re = l0Context.VehicleWash.SetExpressVehicleWash(kaisyaCd, tenpoCd, rttId, cdVcl);
                 if (re != 0)
                 {
-                    message = string.Format("SetExpressVehicleWash Result: {0}", re);
-                    Log.Error(message);
+                    Log.Error(string.Format("洗車一覧特急失敗: kaisyaCd:{0}, tenpoCd:{1}, cdVcl:{2}, rttId:{3} ", kaisyaCd, tenpoCd, cdVcl, rttId));
+                    Log.Error(string.Format("SetExpressVehicleWash Result: {0}", re));
+                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                     l0Context.Abort();
                 }
                 else
@@ -251,8 +252,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), true);
                 if (re != 1)
                 {
-                    message = string.Format("SetReservWashDisable Result: {0}", re);
-                    Log.Error(message);
+                    Log.Error(string.Format("SetReservWashDisable Result: {0}", re));
+                    Log.Error(string.Format("洗車一覧洗車なし失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
+                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                     l0Context.Abort();
                 }
                 else
@@ -305,8 +307,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), false);
                 if (re != 1)
                 {
-                    message = string.Format("SetReservWashDisable Result: {0}", re);
-                    Log.Error(message);
+                    Log.Error(string.Format("SetReservWashDisable Result: {0}", re));
+                    Log.Error(string.Format("洗車一覧復元失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
+                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                     l0Context.Abort();
                 }
                 else
