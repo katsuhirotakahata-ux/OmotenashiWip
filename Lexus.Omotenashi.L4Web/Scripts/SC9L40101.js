@@ -115,8 +115,9 @@ SC9L40101.Commit = function(cdVcl, rttId, cdStatus) {
     },
     success: function(data) {
       // 更新していない場合
-      if (data == 0) {
-        // 何もしない
+      if (data != 'OK') {
+        // エラーメッセージを表示
+        alert(data);
       }
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
