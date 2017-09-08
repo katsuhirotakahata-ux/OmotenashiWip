@@ -55,6 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly string Update = "1000";
             public static readonly string Visit = "1100";
             public static readonly string Leave = "1200";
+            public static readonly string LeaveCancel = "1300";
         }
 
         #endregion
@@ -143,6 +144,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // Push通知
             SendPush(cdKaisya, cdTenpo, TutiId.Leave);
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 退店キャンセル時Push通知
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>終了コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        public string LeaveCancel(string cdKaisya, string cdTenpo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
+
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(cdKaisya))
+            {
+                throw new ArgumentException("Invalid value of argument [cdKaisya]");
+            }
+            if (string.IsNullOrWhiteSpace(cdTenpo))
+            {
+                throw new ArgumentException("Invalid value of argument [cdTenpo]");
+            }
+
+            // Push通知
+            SendPush(cdKaisya, cdTenpo, TutiId.LeaveCancel);
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
