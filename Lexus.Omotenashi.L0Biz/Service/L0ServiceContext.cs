@@ -61,6 +61,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IKeyTagLabelService _KeyTagLabelService;
         private IVehicleConditionService _VehicleConditionService;
         private IVehicleWashMasterService _VehicleWashMaster;
+        private ISendNotifyUpdateReservationInfoService _SendNotifyUpdateReservationInfo;
 
         private ISC9L00252Service _SC9L00252Service = null;
 
@@ -448,6 +449,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IVehicleWashMasterService VehicleWashMaster
         {
             get { return _VehicleWashMaster ?? (_VehicleWashMaster = BizProxy<IVehicleWashMasterService>.Create(new VehicleWashMasterService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 予約更新Push共通
+        /// </summary>
+        public ISendNotifyUpdateReservationInfoService SendNotifyUpdateReservationInfo
+        {
+            get { return _SendNotifyUpdateReservationInfo ?? (_SendNotifyUpdateReservationInfo = BizProxy<ISendNotifyUpdateReservationInfoService>.Create(new SendNotifyUpdateReservationInfoService((L0ServiceContext)this))); }
         }
 
         public ISC9L00252Service SC9L00252Service

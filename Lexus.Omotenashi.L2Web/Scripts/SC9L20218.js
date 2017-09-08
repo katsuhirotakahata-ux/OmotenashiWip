@@ -410,13 +410,13 @@ SC9L20218.popupExpressOk = function() {
         SC9L20218.reload();
       } else {
         console.error(msg);
-        alert('特急対応に失敗: ' + msg);
+        alert(msg);
         SC9L20218.hideLoading();
       }
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      alert('特急対応に失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      alert(Common.getDispErrorMsg(2, '洗車情報', ''));
       SC9L20218.hideLoading();
     }
   });
@@ -448,13 +448,13 @@ SC9L20218.popupCandelOk = function () {
                 SC9L20218.reload();
             } else {
                 console.error(msg);
-                alert('洗車なし対応に失敗: ' + msg);
+                alert(msg);
                 SC9L20218.hideLoading();
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            alert('洗車なし対応に失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
             SC9L20218.hideLoading();
         }
     });
@@ -486,13 +486,13 @@ SC9L20218.ResetBtnClick = function (row) {
                 SC9L20218.reload();
             } else {
                 console.error(msg);
-                alert('復元対応に失敗: ' + msg);
+                alert(msg);
                 SC9L20218.hideLoading();
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            alert('復元対応に失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
             SC9L20218.hideLoading();
         }
     });

@@ -872,6 +872,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, id, CameraCode.TrimEnd(), TutiId.RitenChipDelete);
                     }
+
+                    // ReservationBoardへのPush
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+                    l0ServiceContext.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
                 }
                 else
                 {

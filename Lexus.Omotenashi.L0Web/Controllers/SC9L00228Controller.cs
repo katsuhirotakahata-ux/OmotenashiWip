@@ -40,6 +40,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 同一時刻予約登録エラーメッセージID
         /// </summary>
         private const string ErrMsgId_SameTime = "MSG00228002";
+
+        /// <summary>
+        /// 共通メッセージパラメータ
+        /// </summary>
+        private const string CarWashPara = "洗車予約";
         #endregion
 
         #region 公開関数
@@ -188,13 +193,26 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns>正常終了時は"OK"</returns>
         public object CommitAll()
         {
+            string jsonStr = string.Empty;
+            string msgKino = string.Empty;
+
             try
             {
                 var watch = Stopwatch.StartNew();
-                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
-                var model = JsonConvert.DeserializeObject<SC9L00228Model>(str);
+                jsonStr = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var model = JsonConvert.DeserializeObject<SC9L00228Model>(jsonStr);
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
                     model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
+
+                // エラーメッセージに表示する機能名を判定
+                if (model.CdRtt == 0)
+                {
+                    msgKino = "予約情報";
+                }
+                else
+                {
+                    msgKino = "来店目的";
+                }
 
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
                 {
@@ -319,6 +337,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     //}
                 }
 
+                // ReservationBoardへのPush
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "OK";
@@ -326,7 +348,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (ApplicationException aex)
             {
                 Log.Error(aex);
-                string msg = aex.Message;
+                Log.Error("登録失敗データ:" + jsonStr);
+                string msg = WebUtil.GetErrorMessage(1, msgKino, string.Empty);
                 if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
                     msg = Message[Msg.MSG00228001];
@@ -342,7 +365,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(ex);
-                return ex.Message;
+                Log.Error("登録失敗データ:" + jsonStr);
+
+                return WebUtil.GetErrorMessage(1, msgKino, string.Empty);
             }
         }
 
@@ -370,26 +395,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";
             }
-            catch (ApplicationException aex)
-            {
-                Log.Error(aex);
-                string msg = aex.Message;
-                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
-                {
-                    msg = Message[Msg.MSG00228001];
-                }
-                else if (ErrMsgId_SameTime.Equals(msg))
-                {
-                    msg = Message[Msg.MSG00228002];
-                }
-                this.Context.Abort();
-                return msg;
-            }
             catch (Exception ex)
             {
                 this.Context.Abort();
                 Log.Error(ex);
-                return ex.Message;
+                Log.Error(string.Format("洗車予約取得エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                return WebUtil.GetErrorMessage(1, CarWashPara, string.Empty);
             }
         }
 
@@ -418,6 +429,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (ApplicationException aex)
             {
                 Log.Error(aex);
+                Log.Error(string.Format("洗車予約キャンセルエラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
                 string msg = aex.Message;
                 if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
@@ -427,6 +439,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     msg = Message[Msg.MSG00228002];
                 }
+                else
+                {
+                    msg = WebUtil.GetErrorMessage(2, CarWashPara, string.Empty);
+                }
                 this.Context.Abort();
                 return msg;
             }
@@ -434,7 +450,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(ex);
-                return ex.Message;
+                Log.Error(string.Format("洗車予約キャンセルエラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                return WebUtil.GetErrorMessage(2, CarWashPara, string.Empty);
             }
         }
 

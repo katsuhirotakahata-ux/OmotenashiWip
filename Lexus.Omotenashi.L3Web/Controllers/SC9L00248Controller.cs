@@ -111,13 +111,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             string resultCode = "9999";
             string message = string.Empty;
 
+            string jsonStr = string.Empty;
+
             try
             {
                 var watch = Stopwatch.StartNew();
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
-                var data = JsonConvert.DeserializeObject<SC9L00248Model>(str);
+                jsonStr = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var data = JsonConvert.DeserializeObject<SC9L00248Model>(jsonStr);
 
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
@@ -152,6 +154,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt);
 
+                // ReservationBoardへのPush
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 resultCode = "OK";
@@ -162,8 +168,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
 
                 Log.Error(ex);
+                Log.Error("メモ情報更新失敗データ:" + jsonStr);
                 resultCode = "9999";
-                message = ex.Message;
+                message = WebUtil.GetErrorMessage(2, "メモ", string.Empty);
             }
 
             return Json(new { ResultCode = resultCode, Message = message });

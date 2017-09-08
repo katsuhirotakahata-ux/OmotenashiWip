@@ -12,11 +12,12 @@ using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
     /// <summary>
-    /// 顧客車両情報検索コントロール
+    /// 特徴、行先登録 ポップアップコントロール
     /// </summary>
     public class SC9L00242Controller : BaseController<SC9L00242Model>
     {
@@ -386,6 +387,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(appEx);
                 Log.Error(appEx.StackTrace);
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
                 return "({" + "\"ResultCode\":" + "\"7000\"" + ",\"Message\":\"" + Message[Msg.MSG20115001] + "\"" + "})";
             }
             catch (Exception e)

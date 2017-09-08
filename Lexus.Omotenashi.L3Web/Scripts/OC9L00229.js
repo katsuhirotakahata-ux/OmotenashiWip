@@ -114,12 +114,12 @@ OC9L00229.commit = function () {
                 dfd.resolve();
             } else {
                 console.error(msg);
-                dfd.reject('詳細ヘッダー情報の保存に失敗: ' + msg.Message);
+                dfd.reject(msg.Message);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            dfd.reject('詳細ヘッダー情報の保存に失敗: ' + OC9L00229.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            dfd.reject(Common.getDispErrorMsg(2, "お客様氏名", ''));
         }
     });
     return dfd.promise();
