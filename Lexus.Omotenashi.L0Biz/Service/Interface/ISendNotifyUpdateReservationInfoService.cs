@@ -37,5 +37,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>終了コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         string Leave(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 退店キャンセル時Push通知
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>終了コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        string LeaveCancel(string cdKaisya, string cdTenpo);
     }
 }
