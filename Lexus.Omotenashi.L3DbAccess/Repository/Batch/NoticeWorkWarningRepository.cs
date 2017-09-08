@@ -93,6 +93,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L303M2.MJ_DNAMEA MJ_DNAMEA2,
                             L241V.MJ_SSKAOIMG AS MJ_SKAOIMG,
                             L240V.MJ_RTMEMO   AS MJ_RTMEMO,
+                            L240V.CD_UMOKUTEKI_ALL AS CD_UMOKUTEKI_ALL,
+                            L240V.FG_TUTIKINSI AS FG_TUTIKINSI,
                             L315V.DT_DISABLED
                        FROM TVWL310T L310T
                  INNER JOIN TVWL240V L240V   -- 来店通知View

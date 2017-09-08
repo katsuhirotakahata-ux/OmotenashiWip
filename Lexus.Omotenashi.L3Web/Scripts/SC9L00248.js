@@ -276,13 +276,23 @@ SC9L00248.setData = function (data) {
     if (model.KbSelect == '1') {
       checked = ' checked="checked"';
     }
-    // $('#SC9L00248-pop-choice-ul').append('<li class="TransferOfMasterLi"></li>');
-    $('#SC9L00248-pop-choice-ul').append('<li></li>');
-    $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + escapeHTML(model.MjText || '') + '<label>'); //.append(SC9L00248.Calendar);
-    if (model.KbTuti == '20') {
-      $('.SC9L00248-pop li').filter(':last').find('select').append($('<option>').val('20').text(SC9L00248.DateFormat(model.DdTutied)));
+
+    if (model.FgFuncSetting == '1') {
+      $('#SC9L00248-func-setting-ul').append('<li style="padding-left:31px;"></li>');
+      $('.SC9L00248-pop li').filter(':last').append('<label style="position: relative;"><input class="settingChkBox2" type="checkbox" value="' + index + '"' + checked + '/><span class="image"></span>' + escapeHTML(model.MjText || '') + '</label>');
+      if (model.KbTuti == '20') {
+        $('.SC9L00248-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
+      }
+      $('.SC9L00248-pop li').filter(':last').find('select').val(model.KbTuti);
     }
-    $('.SC9L00248-pop li').filter(':last').find('select').val(model.KbTuti);
+    else {
+      $('#SC9L00248-pop-choice-ul').append('<li></li>');
+      $('.SC9L00248-pop li').filter(':last').append('<label><input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + escapeHTML(model.MjText || '') + '</label>'); //.append(OC9L00230.Calendar);
+      if (model.KbTuti == '20') {
+        $('.SC9L00248-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
+      }
+      $('.SC9L00248-pop li').filter(':last').find('select').val(model.KbTuti);
+    }
   });
   // リストの内容を表示
   $.each(SC9L00248.editList, function (index, model) {

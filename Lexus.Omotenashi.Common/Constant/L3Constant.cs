@@ -533,6 +533,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string CUSTOMER_INFO_BOARD = "3";
             }
+
+            /// <summary>
+            /// 通知禁止フラグ
+            /// </summary>
+            public static class FG_TUTIKINSI
+            {
+                /// <summary>
+                /// 通知許可
+                /// </summary>
+                public static readonly int OK = 0;
+
+                /// <summary>
+                /// 通知禁止
+                /// </summary>
+                public static readonly int NG = 1;
+            }
         }
 
         public static class DB {

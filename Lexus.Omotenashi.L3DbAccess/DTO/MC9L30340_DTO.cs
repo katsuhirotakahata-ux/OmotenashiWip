@@ -103,7 +103,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_UMOKUTEKI")]
         public string CdUMokuteki { get; set; }
-        
+
+        /// <summary>
+        /// 来店目的コード全て
+        /// </summary>
+        [Column("CD_UMOKUTEKI_ALL")]
+        public string CdMokutekiAll { get; set; }
+
         /// <summary>
         /// 来店目的名称
         /// </summary>
@@ -259,6 +265,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         ///// </summary>
         [Column("MJ_RTMEMO")]
         public string MjRtMemo { get; set; }
+
+
+        /// <summary>
+        /// 通知禁止フラグ
+        /// </summary>
+        [Column("FG_TUTIKINSI")]
+        public int IS_NOTICE { get; set; }
+
     }
 
 }

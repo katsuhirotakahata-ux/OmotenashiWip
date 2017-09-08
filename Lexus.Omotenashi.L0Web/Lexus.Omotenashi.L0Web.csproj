@@ -323,6 +323,8 @@
     <Content Include="Image\calendarNextButton.png" />
     <Content Include="Image\calendarNextButton2.png" />
     <Content Include="Image\caution.png" />
+    <Content Include="Image\checkboxoff.png" />
+    <Content Include="Image\checkboxon.png" />
     <Content Include="Image\close.png" />
     <Content Include="Image\Common\arrow_left.png" />
     <Content Include="Image\Common\arrow_right.png" />
