@@ -293,7 +293,7 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
             error: function (XMLHttpRequest, textStatus, errorThrown) {
                 // エラーが発生
                 console.error(XMLHttpRequest);
-                alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                alert('読込に失敗しました。');
             }
         }, SC9L00243.hideLoading);
     };
@@ -493,7 +493,7 @@ SC9L00243.reloadRightInfo = function () {
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             // エラーが発生
             console.error(XMLHttpRequest);
-            alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert('読込に失敗しました。');
             SC9L00243.hideLoadingRightInfo();
             SC9L00243.hideLoading();
         }
@@ -754,12 +754,12 @@ SC9L00243.commit = function () {
                     dfd.resolve();
                 } else {
                     console.error(msg);
-                    dfd.reject('来店詳細情報の保存に失敗: ' + msg.Message);
+                    dfd.reject(msg.Message);
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
                 console.error(XMLHttpRequest);
-                dfd.reject('来店詳細情報の保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                dfd.reject(Common.getDispErrorMsg(2, '来店情報', ''));
             }
         }, SC9L00243.hideLoading);
 

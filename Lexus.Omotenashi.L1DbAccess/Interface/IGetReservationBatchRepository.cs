@@ -44,5 +44,13 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
         DataTable GetCarAndCostomerInfoForOmotenashi(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// SMBの単位(ストール表示区分)を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>SMBの単位(0:ストール単位 1:エンジニア単位)</returns>
+        string GetSmbUnit(string cdKaisya, string cdTenpo);
     }
 }

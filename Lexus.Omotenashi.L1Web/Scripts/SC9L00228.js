@@ -277,7 +277,7 @@ SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        SC9L00228.confirmDialog('読込に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        SC9L00228.confirmDialog('読込に失敗', 'データの読み込みに失敗しました。');
       }
     }, SC9L00228.hideLoading);
   };
@@ -314,7 +314,14 @@ SC9L00228.commitAll = function () {
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        SC9L00228.confirmDialog('登録に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        var msgKino = '';
+        if (SC9L00228.rttCd == 0) {
+            msgKino = "予約情報";
+        }
+        else {
+            msgKino = "来店目的";
+        }
+        SC9L00228.confirmDialog('登録に失敗', Common.getDispErrorMsg(1, msgKino, ''));
       }
     }, SC9L00228.hideLoading);
   };
@@ -1991,7 +1998,7 @@ SC9L00228.checkPurposeDataTestdrive = function(date, index, facilityId, kaisiDd,
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       // エラーが発生
       console.error(XMLHttpRequest);
-      SC9L00228.confirmDialog('確認に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00228.confirmDialog('確認に失敗', '試乗車予約の重複確認に失敗しました。');
     }
   });
 };
@@ -2135,7 +2142,7 @@ SC9L00228.checkPurposeDataDeliverycar = function(date, index, facilityId, kaisiD
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       // エラーが発生
       console.error(XMLHttpRequest);
-      SC9L00228.confirmDialog('確認に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00228.confirmDialog('確認に失敗', '納車予約の重複確認に失敗しました。');
     }
   });
 };
@@ -2272,7 +2279,7 @@ SC9L00228.getCarWashReservation = function() {
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        SC9L00228.confirmDialog('洗車予約に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        SC9L00228.confirmDialog('洗車予約に失敗', Common.getDispErrorMsg(1, '洗車予約', ''));
       }
     }, SC9L00228.hideLoading);
   };
@@ -2316,7 +2323,7 @@ SC9L00228.cancelCarWashReservation = function () {
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         // エラーが発生
         console.error(XMLHttpRequest);
-        SC9L00228.confirmDialog('洗車予約キャンセルに失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        SC9L00228.confirmDialog('洗車予約キャンセルに失敗', Common.getDispErrorMsg(2, '洗車予約', ''));
       }
     }, SC9L00228.hideLoading);
   };
@@ -2461,7 +2468,7 @@ SC9L00228.checkPurposeDataLuse = function(date, index, facilityId, kaisiDd, kais
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       // エラーが発生
       console.error(XMLHttpRequest);
-      SC9L00228.confirmDialog('確認に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00228.confirmDialog('確認に失敗', 'ラウンジ予約の重複確認に失敗しました。');
     }
   });
 };

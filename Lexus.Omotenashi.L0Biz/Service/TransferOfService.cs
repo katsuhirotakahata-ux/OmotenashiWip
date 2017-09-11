@@ -106,87 +106,79 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>正常終了時は"OK"</returns>
         public string CommitTransferOfList(TransferOfListModel modelList)
         {
-            try
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, EditMode:{4}, TransferOfList:{5}, CdRtt:{6}", modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, modelList.EditMode, modelList.TransferOfList.Count, modelList.CdRtt));
+
+            // 編集可能モードの場合に保存処理を行う
+            if (modelList.EditMode == 1)
             {
-                var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, EditMode:{4}, TransferOfList:{5}, CdRtt:{6}", modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, modelList.EditMode, modelList.TransferOfList.Count, modelList.CdRtt));
-
-                // 編集可能モードの場合に保存処理を行う
-                if (modelList.EditMode == 1)
+                decimal cdRtt = 0;
+                string cdStatus = L0Constant.TVWL022TConst.CD_STATUS.Effectiveness;
+                if (modelList.CdRtt != 0)
                 {
-                    decimal cdRtt = 0;
-                    string cdStatus = L0Constant.TVWL022TConst.CD_STATUS.Effectiveness;
-                    if (modelList.CdRtt != 0)
+                    DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtt);
+                    if (dt.Rows.Count > 0)
                     {
-                        DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtt);
-                        if (dt.Rows.Count > 0)
+                        string cdUkest = dt.Rows[0].Field<string>("CD_UKEST");
+                        if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
                         {
-                            string cdUkest = dt.Rows[0].Field<string>("CD_UKEST");
-                            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
-                            {
-                                cdRtt = modelList.CdRtt;
-                            }
-                            else if (L2Constant.TVWL225TConst.CD_UKEST.Leaving.Equals(cdUkest))
-                            {
-                                cdRtt = modelList.CdRtt;
-                                cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Complete;
-                            }
+                            cdRtt = modelList.CdRtt;
                         }
-                    }
-
-                    foreach (TransferOfMasterModel model in modelList.TransferOfMasterList)
-                    {
-                        if (model.CdMsoklist == 0 && model.KbSelect == 1)
+                        else if (L2Constant.TVWL225TConst.CD_UKEST.Leaving.Equals(cdUkest))
                         {
-
-                            // 申し送りリストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, model.CdMousi, cdRtt, cdStatus);
-                        }
-                        else if (model.CdMsoklist != 0 && model.KbSelect == 0)
-                        {
-                            // 選択フラグが0の場合は削除
-                            this.DbContext.TransferOf.DeleteTransferOfList(model.CdMsoklist);
-                        }
-                        else if (model.CdMsoklist != 0 && model.KbEdit == 1)
-                        {
-                            // 編集フラグが1の場合は更新
-                            this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, cdRtt, model.CdMsoklist);
-                        }
-                    }
-                    foreach (TransferOfModel model in modelList.TransferOfList)
-                    {
-                        if (string.IsNullOrEmpty(model.MjValue))
-                        {
-                            // 申し送りの内容がない場合は次の処理に移る
-                            continue;
-                        }
-                        else if (model.CdMsoklist == 0 && model.KbDelete == 0)
-                        {
-                            // 申し送りリストIDが0、削除フラグが0の場合は作成
-                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus);
-                        }
-                        else if (model.CdMsoklist != 0 && model.KbDelete == 1)
-                        {
-                            // 削除フラグが1の場合は削除
-                            this.DbContext.TransferOf.DeleteTransferOfList(model.CdMsoklist);
-                        }
-                        else if (model.CdMsoklist != 0 && model.KbEdit == 1)
-                        {
-                            // 編集フラグが0の場合は更新
-                            this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, cdRtt, model.CdMsoklist);
+                            cdRtt = modelList.CdRtt;
+                            cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Complete;
                         }
                     }
                 }
 
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                foreach (TransferOfMasterModel model in modelList.TransferOfMasterList)
+                {
+                    if (model.CdMsoklist == 0 && model.KbSelect == 1)
+                    {
 
-                return "OK";
+                        // 申し送りリストIDが0、選択フラグが1の場合は作成
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, model.CdMousi, cdRtt, cdStatus);
+                    }
+                    else if (model.CdMsoklist != 0 && model.KbSelect == 0)
+                    {
+                        // 選択フラグが0の場合は削除
+                        this.DbContext.TransferOf.DeleteTransferOfList(model.CdMsoklist);
+                    }
+                    else if (model.CdMsoklist != 0 && model.KbEdit == 1)
+                    {
+                        // 編集フラグが1の場合は更新
+                        this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, cdRtt, model.CdMsoklist);
+                    }
+                }
+                foreach (TransferOfModel model in modelList.TransferOfList)
+                {
+                    if (string.IsNullOrEmpty(model.MjValue))
+                    {
+                        // 申し送りの内容がない場合は次の処理に移る
+                        continue;
+                    }
+                    else if (model.CdMsoklist == 0 && model.KbDelete == 0)
+                    {
+                        // 申し送りリストIDが0、削除フラグが0の場合は作成
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus);
+                    }
+                    else if (model.CdMsoklist != 0 && model.KbDelete == 1)
+                    {
+                        // 削除フラグが1の場合は削除
+                        this.DbContext.TransferOf.DeleteTransferOfList(model.CdMsoklist);
+                    }
+                    else if (model.CdMsoklist != 0 && model.KbEdit == 1)
+                    {
+                        // 編集フラグが0の場合は更新
+                        this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, cdRtt, model.CdMsoklist);
+                    }
+                }
             }
-            catch (Exception ex)
-            {
-                Log.Error(ex);
-                return ex.Message;
-            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return "OK";
         }
 
         /// <summary>

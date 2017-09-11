@@ -14,6 +14,9 @@ using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
+    /// <summary>
+    /// 洗車一覧ボードコントローラ
+    /// </summary>
     public class SC9L20218Controller : BaseController<SC9L20218Model>
     {
         /// <summary>
@@ -29,6 +32,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         private const string FuncId = "SC9L20218";
 
+        /// <summary>
+        /// 初期表示
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="knOkyakuseum">お客様名</param>
+        /// <param name="noSeiriNo">車番</param>
+        /// <returns>View</returns>
         public ActionResult Index(string kaisyaCd, string tenpoCd, string knOkyakuseum, string noSeiriNo)
         {
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -60,7 +71,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return View(Model);
         }
 
-
+        /// <summary>
+        /// CSV出力
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="knOkyakuseum">お客様名</param>
+        /// <param name="noSeiriNo">車番</param>
+        /// <returns>CSVファイル</returns>
         public ActionResult Csv(string kaisyaCd, string tenpoCd, string knOkyakuseum, string noSeiriNo)
         {
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -85,6 +103,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return File(data, "text/csv", fileName);
         }
 
+        /// <summary>
+        /// あんどんリロード
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>あんどんView</returns>
         public PartialViewResult ReloadAndon(string kaisyaCd, string tenpoCd)
         {
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -113,6 +137,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return PartialView("_Andon", Model);
         }
 
+        /// <summary>
+        /// 洗車一覧リロード
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="knOkyakuseum">お客様名</param>
+        /// <param name="noSeiriNo">車番</param>
+        /// <returns>洗車一覧View</returns>
         public PartialViewResult ReloadList(string kaisyaCd, string tenpoCd, string knOkyakuseum, string noSeiriNo)
         {
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -141,6 +173,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return PartialView("_Detail", Model);
         }
 
+        /// <summary>
+        /// 特急ボタン押下
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdVcl">車両コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns>処理結果</returns>
         public string Express(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal rttId)
         {
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cdVcl:{2}, rttId:{3}",
@@ -156,8 +196,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var re = l0Context.VehicleWash.SetExpressVehicleWash(kaisyaCd, tenpoCd, rttId, cdVcl);
                 if (re != 0)
                 {
-                    message = string.Format("SetExpressVehicleWash Result: {0}", re);
-                    Log.Error(message);
+                    Log.Error(string.Format("洗車一覧特急失敗: kaisyaCd:{0}, tenpoCd:{1}, cdVcl:{2}, rttId:{3} ", kaisyaCd, tenpoCd, cdVcl, rttId));
+                    Log.Error(string.Format("SetExpressVehicleWash Result: {0}", re));
+                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                     l0Context.Abort();
                 }
                 else
@@ -175,13 +216,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                message = ex.Message;
+                Log.Error(string.Format("洗車一覧特急失敗: kaisyaCd:{0}, tenpoCd:{1}, cdVcl:{2}, rttId:{3} ", kaisyaCd, tenpoCd, cdVcl, rttId));
+                message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                 l0Context.Abort();
             }
 
             return message;
         }
 
+        /// <summary>
+        /// 洗車なしボタン押下
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="washplan">洗車計画</param>
+        /// <param name="washNo">洗車No</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns>処理結果</returns>
         public string Cancel(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
         {
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
@@ -201,8 +252,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), true);
                 if (re != 1)
                 {
-                    message = string.Format("SetReservWashDisable Result: {0}", re);
-                    Log.Error(message);
+                    Log.Error(string.Format("SetReservWashDisable Result: {0}", re));
+                    Log.Error(string.Format("洗車一覧洗車なし失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
+                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                     l0Context.Abort();
                 }
                 else
@@ -219,13 +271,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                message = ex.Message;
+                Log.Error(string.Format("洗車一覧洗車なし失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
+                message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                 l0Context.Abort();
             }
 
             return message;
         }
 
+        /// <summary>
+        /// 復元ボタン押下
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washplan"></param>
+        /// <param name="washNo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
         public string Reset(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
         {
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
@@ -245,8 +307,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), false);
                 if (re != 1)
                 {
-                    message = string.Format("SetReservWashDisable Result: {0}", re);
-                    Log.Error(message);
+                    Log.Error(string.Format("SetReservWashDisable Result: {0}", re));
+                    Log.Error(string.Format("洗車一覧復元失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
+                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                     l0Context.Abort();
                 }
                 else
@@ -263,7 +326,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                message = ex.Message;
+                Log.Error(string.Format("洗車一覧復元失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
+                message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                 l0Context.Abort();
             }
 

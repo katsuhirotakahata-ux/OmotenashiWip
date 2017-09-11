@@ -12,21 +12,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="home.png">
-<link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
-<link rel="stylesheet" href="@Url.Content("~/Content/SC9L40102.css?201706291030")" />
+@Html.Css(WebUtil.PathPrefix + "/Content/Common.css")
+@Html.Css("~/Content/SC9L40102.css")
 @Scripts.Render("~/bundles/modernizr")
 @Scripts.Render("~/bundles/jquery")
 @Scripts.Render("~/bundles/jqueryui")
-<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-2.2.4.min.js")"></script>
-<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-ui-1.12.1.min.js")"></script>
-<script type="text/javascript" src="@Url.Content("~/Scripts/jquery.multisortable.js")"></script>
+@Html.Js("~/Scripts/jquery-2.2.4.min.js")
+@Html.Js("~/Scripts/jquery-ui-1.12.1.min.js")
+@Html.Js("~/Scripts/jquery.multisortable.js")
 <script>
     var PUSH_SERVER_IP = "@WebUtil.PushServer";
 </script>
-<script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js")"></script>
-
-<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L00401.js")"></script>
-<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40102.js?201707071700")"></script>
+@Html.Js("~/Scripts/icrop.push.Lexus.js")
+@Html.Js("~/Scripts/SC9L00401.js")
+@Html.Js("~/Scripts/SC9L40102.js")
 <script>
     icrop.getUser = function () {
         return '@Model.PushUserId';
