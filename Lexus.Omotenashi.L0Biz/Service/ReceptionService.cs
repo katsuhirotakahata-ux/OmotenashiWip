@@ -728,6 +728,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return ResultCode.ReceptionCompError;
         }
 
+        /// <summary>
+        /// お出迎え中排他制御チェック
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True:OK/False:NG</returns>
+        public bool CheckWelcomeExclusiveControl(decimal cdRtt)
+        {
+            NotifyVisitModel model = GetRaitenTuti(cdRtt);
+
+            return CheckWelcomeExclusiveControl(model);
+        }
+
+        /// <summary>
+        /// お出迎え中排他制御チェック
+        /// </summary>
+        /// <param name="model">来店通知Model</param>
+        /// <returns>True:OK/False:NG</returns>
+        public bool CheckWelcomeExclusiveControl(NotifyVisitModel model)
+        {
+            bool result = true;
+
+            // 出迎え中の場合、NG
+            if (L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(model.CdUkest))
+            {
+                result = false;
+            }
+
+            return result;
+        }
         #endregion
     }
 }

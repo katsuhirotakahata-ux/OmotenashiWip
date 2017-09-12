@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
@@ -122,7 +123,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
             model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
             model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
-            model.tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
+
+            // SCの役職コード取得
+            string scCode = GetSetteingMasterValue(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.ScYakusyokuCode.CdSetting, "04");
+            model.tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd, scCode);
             model.serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
             model.KbService = this.DbContext.SC9L10101Repository.GetServiceKb(kaisyaCd, tenpoCd);
             model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
@@ -643,6 +647,31 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             return 0;
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string kaisyaCd, string tenpoCd, string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext("SC9L10101");
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
         }
     }
 }

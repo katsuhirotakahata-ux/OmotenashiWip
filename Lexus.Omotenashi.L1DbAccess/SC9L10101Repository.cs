@@ -740,8 +740,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="scCode">SC役職コード</param>
         /// <returns>担当SCフィルター情報</returns>
-        public List<FilterDTO> GetTantoFilter(string kaisyaCd, string tenpoCd)
+        public List<FilterDTO> GetTantoFilter(string kaisyaCd, string tenpoCd, string scCode)
         {
             DataTable dt = new DataTable();
 
@@ -749,25 +750,25 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_TNTSC");
-                sql.AppendLine("     , KJ_TANTO");
-                sql.AppendLine("  FROM TVWL101T");
-                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
-                sql.AppendLine("   AND KJ_TANTO IS NOT NULL");
-                sql.AppendLine(" GROUP BY CD_TNTSC");
-                sql.AppendLine("     , KJ_TANTO");
-                sql.AppendLine(" ORDER BY KJ_TANTO");
+                sql.AppendLine(" SELECT T1.CD_SYAIN AS CD_TNTSC ");
+                sql.AppendLine("      , T1.SYAINSEIYAKU AS KJ_TANTO ");
+                sql.AppendLine("   FROM TVWL224V T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_YAKUSYOKU = :CD_YAKUSYOKU ");
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.CD_SYAIN ");
+                sql.AppendLine("      , T1.SYAINSEIYAKU ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_YAKUSYOKU", scCode);
 
                 // 実行
                 this.Fill(dt, command);
-
             }
 
             var list = new List<FilterDTO>();
