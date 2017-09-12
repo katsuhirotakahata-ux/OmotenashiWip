@@ -501,6 +501,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
                         l3context.L3PushNotify.SendNotifyTaiten(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn, ro.kbRChip);
                     }
+                    // ReservationBoard_Push
+                    var l0context = new L0ServiceContext(FUNC_ID);
+                    l0context.SendNotifyUpdateReservationInfo.Leave(cp.cdKaisya, cp.cdTenpo);
                 }
             }
             catch (Exception ex)
