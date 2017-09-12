@@ -302,13 +302,16 @@ SC9L00228.commitAll = function () {
       contentType: 'application/json',
       data: JSON.stringify(data),
       success: function (msg) {
-        if (msg == 'OK') {
+        if (msg.ResultCode == 'OK') {
           // 登録が完了
           SC9L00228.closeRegist();
+        } else if (msg.ResultCode == 'HAITA') {
+          // 排他エラー発生
+          SC9L00228.confirmDialog('登録に失敗', msg.Message, SC9L00228.closeCancel, null);
         } else {
           // エラーが発生
           console.error(msg);
-          SC9L00228.confirmDialog('登録に失敗', msg);
+          SC9L00228.confirmDialog('登録に失敗', msg.Message);
         }
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2269,8 +2272,11 @@ SC9L00228.getCarWashReservation = function() {
         'rttCd': SC9L00228.rttCd,
       },
       success: function (msg) {
-        if (msg == 'OK') {
+        if (msg.ResultCode == 'OK') {
           // 正常終了
+        } else if (msg.ResultCode == 'HAITA') {
+          // 排他エラー発生
+          SC9L00228.confirmDialog('洗車予約に失敗', msg.Message, SC9L00228.closeCancel, null);
         } else {
           // エラー
           SC9L00228.confirmDialog('洗車予約に失敗', msg);
@@ -2312,12 +2318,15 @@ SC9L00228.cancelCarWashReservation = function () {
         'rttCd': SC9L00228.rttCd,
       },
       success: function (msg) {
-        if (msg == 'OK') {
+        if (msg.ResultCode == 'OK') {
           // 正常終了
           SC9L00228.closeCancel();
+        } else if (msg.ResultCode == 'HAITA') {
+          // 排他エラー発生
+          SC9L00228.confirmDialog('洗車予約キャンセルに失敗', msg.Message, SC9L00228.closeCancel, null);
         } else {
           // エラー
-          SC9L00228.confirmDialog('洗車予約キャンセルに失敗', msg);
+          SC9L00228.confirmDialog('洗車予約キャンセルに失敗', msg.Message);
         }
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -3055,7 +3064,7 @@ SC9L00228.confirmDialog = function(title, message, okResponse, cancelResponse) {
   var dlg = $('<div>' + message + '</div>');
   var buttons;
 
-  if (okResponse || cancelResponse) {
+  if (okResponse && cancelResponse) {
     buttons = [
       {
         text: 'キャンセル',
@@ -3085,6 +3094,9 @@ SC9L00228.confirmDialog = function(title, message, okResponse, cancelResponse) {
         class: 'confirm-ok-button',
         click: function() {
           $(this).dialog('close');
+          if (okResponse) {
+              okResponse();
+          }
         }
       }
     ];

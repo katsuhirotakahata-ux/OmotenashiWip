@@ -591,7 +591,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
-        public void CancelCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt)
+        /// <returns>処理結果</returns>
+        public string CancelCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt)
         {
             // 来店目的情報を取得
             List<PurposeModel> purposeList = GetPurposeList(0, cdRtt);
@@ -599,7 +600,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (purposeList.Count == 0 || IsCarWashReservation(purposeList, true))
             {
                 // 変更前の目的が洗車を含む場合、処理終了
-                return;
+                return "OK";
             }
 
             // 来店通知テーブルを取得
@@ -608,6 +609,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車を含まない目的で洗車枠が確保されていたらキャンセルする
             if (notifyVisitModel.NoWash != null && notifyVisitModel.NoWash != 0)
             {
+                // 排他チェック
+                if (!this.ServiceContext.ReceptionService.CheckWelcomeExclusiveControl(notifyVisitModel))
+                {
+                    Log.Trace(string.Format("洗車予約情報キャンセル排他エラー cdRtt:{0}", cdRtt));
+                    return "HAITA";
+                }
+
                 // 洗車予約のキャンセル
                 ServiceContext.ReceptionService.CarWashReservationCancel(
                     notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt,
@@ -623,7 +631,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (ret == -1)
                     {
                         // キャンセル失敗
-                        throw new ApplicationException(MSG_ID_FAILED_WASH_PLAN_LINK);
+                        return MSG_ID_FAILED_WASH_PLAN_LINK;
                     }
                     else
                     {
@@ -632,6 +640,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
+            return "OK";
         }
 
         /// <summary>
@@ -715,7 +724,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             this.DbContext.PurposeRepository.DeleteReservation(cdYoyaku, string.Empty);
         }
-
         #endregion
 
         #region 非公開関数
