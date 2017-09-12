@@ -1154,35 +1154,48 @@ namespace Lexus.Omotenashi.L1DbAccess
         public List<ReservationCheckMekaDTO> GetReservationModifiedTBSA011G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("SELECT");
-            sb.AppendLine(" S.CD_YOYAKU");
-            sb.AppendLine(",S.CD_KAISYA");
-            sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.DT_YOYAKU");
-            sb.AppendLine(",S.CD_SMBYOYAKU");
-            sb.AppendLine(",S.DT_KOSIN");
+            sb.AppendLine("SELECT ");
+            sb.AppendLine("     S.CD_YOYAKU ");
+            sb.AppendLine("    ,S.CD_KAISYA ");
+            sb.AppendLine("    ,S.CD_TENPO ");
+            sb.AppendLine("    ,S.DT_YOYAKU ");
+            sb.AppendLine("    ,S.CD_SMBYOYAKU ");
+            sb.AppendLine("    ,S.DT_KOSIN ");
+            sb.AppendLine("    ,S.STALL_SYAIN_NEW ");                        //.ストール社員コード
+            sb.AppendLine("    ,S.DT_KOSIN_SMB ");
+            sb.AppendLine("    ,SYNS.KJ_SYAINMEI STALL_SYAINM_NEW ");        //社員DB.ストール社員名
 
-            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM_NEW");                                //社員DB.ストール社員名
-            sb.AppendLine(",SSW.CD_SYAIN STALL_SYAIN_NEW");                                     //.ストール社員コード
-            sb.AppendLine(",SSW.DT_KOSIN DT_KOSIN_SMB");                                        //
+            sb.AppendLine("FROM ( ");
+            sb.AppendLine("    SELECT ");
+            sb.AppendLine("         S.CD_YOYAKU ");
+            sb.AppendLine("        ,S.CD_KAISYA ");
+            sb.AppendLine("        ,S.CD_TENPO ");
+            sb.AppendLine("        ,S.DT_YOYAKU ");
+            sb.AppendLine("        ,S.CD_SMBYOYAKU ");
+            sb.AppendLine("        ,S.DT_KOSIN ");
 
-            sb.AppendLine(" FROM TVWL101T S ");
-            sb.AppendLine(" JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.CD_SMBYOYAKU AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
-            sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
-            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
+            sb.AppendLine("        ,MIN(SSW.CD_SYAIN) KEEP ( DENSE_RANK LAST ORDER BY SSW.DT_KOSIN) STALL_SYAIN_NEW ");
+            sb.AppendLine("        ,MAX(SSW.DT_KOSIN) DT_KOSIN_SMB ");
 
-            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
-            sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
-            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
-            sb.AppendLine(" AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine("     FROM TVWL101T S  ");
+            sb.AppendLine("     JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=TO_NUMBER(SUBSTR(S.CD_SMBYOYAKU, 2)) AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN=1  ");
+            sb.AppendLine("     LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYYMMDD') = TO_CHAR(SR.DT_SIYOST ,'YYYYMMDD') ");
+
+            sb.AppendLine("     WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo ");
+            sb.AppendLine("     AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL) ");
+            sb.AppendLine("     AND S.DT_YOYAKU >= :DD_NowDate1 ");
+
+            sb.AppendLine("    GROUP BY S.CD_YOYAKU, S.CD_KAISYA, S.CD_TENPO, S.DT_YOYAKU, S.CD_SMBYOYAKU, S.DT_KOSIN ");
+            sb.AppendLine(") S ");
+
+            sb.AppendLine("LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=S.CD_KAISYA AND SYNS.CD_SYAIN=S.STALL_SYAIN_NEW ");
+
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_NowDate1", DD_CurrentDate);
-            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
-            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
