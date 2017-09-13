@@ -135,7 +135,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     string cdStatus = L0Constant.TVWL021TConst.CD_STATUS.Effectiveness;
                     if (modelList.CdRtuke != 0)
                     {
-                        DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(modelList.CdRtuke);
+                        DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfoOrg(modelList.CdRtuke);
                         if (dt.Rows.Count > 0)
                         {
                             string cdUkest = dt.Rows[0].Field<string>("CD_UKEST");
