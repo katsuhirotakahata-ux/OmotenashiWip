@@ -672,7 +672,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         // ai21Jのデータからおもてなしデータを作成する
                                         CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
-                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                        // UT-758、761暫定対応
+                                        try
+                                        {
+                                            l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                        }
+                                        catch (Exception e)
+                                        {
+                                            Log.Error("SC9L20101 IsError LogicRoot:[001]");
+                                            Log.Error(e.Message);
+                                            Log.Error(e.StackTrace);
+                                        }
                                         dbKbn = DB_KBN.AI21;
                                     }
                                     else if (dtIcj != null)
@@ -680,7 +690,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         // i-CROP-Jのデータからおもてなしデータを作成する
                                         CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
-                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                        // UT-758、761暫定対応
+                                        try
+                                        {
+                                            l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                        }
+                                        catch (Exception e)
+                                        {
+                                            Log.Error("SC9L20101 IsError LogicRoot:[002]");
+                                            Log.Error(e.Message);
+                                            Log.Error(e.StackTrace);
+                                        }
                                         dbKbn = DB_KBN.ICJ;
                                     }
 
@@ -915,7 +935,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 // ai21Jのデータからおもてなしデータを作成する
                                                 CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                                 CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
-                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                // UT-758、761暫定対応
+                                                try
+                                                {
+                                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                }
+                                                catch (Exception e)
+                                                {
+                                                    Log.Error("SC9L20101 IsError LogicRoot:[003]");
+                                                    Log.Error(e.Message);
+                                                    Log.Error(e.StackTrace);
+                                                }
                                                 dbKbn = DB_KBN.AI21;
                                             }
                                             else if (dtIcj != null)
@@ -923,7 +953,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 // i-CROP-Jのデータからおもてなしデータを作成する
                                                 CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                                 CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
-                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                // UT-758、761暫定対応
+                                                try
+                                                {
+                                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                }
+                                                catch (Exception e)
+                                                {
+                                                    Log.Error("SC9L20101 IsError LogicRoot:[004]");
+                                                    Log.Error(e.Message);
+                                                    Log.Error(e.StackTrace);
+                                                }
                                                 dbKbn = DB_KBN.ICJ;
                                             }
 
@@ -995,7 +1035,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             // ai21Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
-                                            l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                            // UT-758、761暫定対応
+                                            try
+                                            {
+                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                            }
+                                            catch (Exception e)
+                                            {
+                                                Log.Error("SC9L20101 IsError LogicRoot:[005]");
+                                                Log.Error(e.Message);
+                                                Log.Error(e.StackTrace);
+                                            }
                                             dbKbn = DB_KBN.AI21;
                                         }
                                         else if (dtIcj != null)
@@ -1003,7 +1053,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             // i-CROP-Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
-                                            l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                            try
+                                            {
+                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                            }
+                                            catch (Exception e)
+                                            {
+                                                // UT-758、761暫定対応
+                                                Log.Error("SC9L20101 IsError LogicRoot:[006]");
+                                                Log.Error(e.Message);
+                                                Log.Error(e.StackTrace);
+                                            }
                                             dbKbn = DB_KBN.ICJ;
                                         }
 
