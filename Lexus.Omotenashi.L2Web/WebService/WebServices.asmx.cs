@@ -938,7 +938,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 // UT-758、761暫定対応
                                                 try
                                                 {
-                                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntityAi21j.CdNorikusi, carEntityAi21j.KbNosyasyu, carEntityAi21j.CdNogyotai, carEntityAi21j.NoNoseiri, ref customerEntity);
                                                 }
                                                 catch (Exception e)
                                                 {
@@ -956,7 +956,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 // UT-758、761暫定対応
                                                 try
                                                 {
-                                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntityAi21j.CdNorikusi, carEntityAi21j.KbNosyasyu, carEntityAi21j.CdNogyotai, carEntityAi21j.NoNoseiri, ref customerEntity);
                                                 }
                                                 catch (Exception e)
                                                 {
@@ -1038,7 +1038,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             // UT-758、761暫定対応
                                             try
                                             {
-                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, carEntityAi21j.CdNorikusi, carEntityAi21j.KbNosyasyu, carEntityAi21j.CdNogyotai, carEntityAi21j.NoNoseiri, ref customerEntity);
                                             }
                                             catch (Exception e)
                                             {
@@ -1055,7 +1055,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
                                             try
                                             {
-                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
+                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, carEntityAi21j.CdNorikusi, carEntityAi21j.KbNosyasyu, carEntityAi21j.CdNogyotai, carEntityAi21j.NoNoseiri, ref customerEntity);
                                             }
                                             catch (Exception e)
                                             {
