@@ -24,6 +24,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         List<SC9L30313_DTO> GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll);
 
         /// <summary>
+        /// 呈茶マスタ削除
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        int DeleteTeicyaMaster(string cdKaisya, string cdTenpo);
+
+        /// <summary>
         /// 呈茶マスタのドリンクIDの最大値を取得
         /// </summary>
         int GetMaxTeicyaMasterSeqNo(string funcId, string kaisyaCd, string tenpoCd);

@@ -71,7 +71,7 @@ var L30313Const;
     L30313Const = {
 
         /* 入力エラーコード */
-        INPUT_ERR : {
+        INPUT_ERR: {
             SUCCESS: 0,                    // エラー無し
             ADD_MAX: 1,                    // 100件を超えては登録できない
             INPUT: 2,                      // 入力エラー
@@ -95,7 +95,7 @@ var L30313Const;
 
         NewRecodeCnt: 0,               // 新規追加レコード番号
 
-        
+
         /* 追加ボタン */
         onbtnRowAdd: function (obj) {
             var a = L30313Model.ErrMessage;
@@ -121,9 +121,7 @@ var L30313Const;
 
             q.done(function (res) {
                 switch (res) {
-
-                    //OK
-                    case L30313Const.DRINK_ERR.SUCCESS:
+                    case L30313Const.DRINK_ERR.SUCCESS: //OK
                         // テーブルに行を追加する
                         L30313._createRow(drId, dispNo, drName, drNameAW);
 
@@ -132,24 +130,19 @@ var L30313Const;
                         $("#L30313_txtNewDrinkNameAW").val("");
                         break;
 
-                    //アラート (PC用ドリンク名文字数NG)
-                    case L30313Const.DRINK_ERR.PC_OVER_LENGTH:
-                        
+                    case L30313Const.DRINK_ERR.PC_OVER_LENGTH:  //アラート (PC用ドリンク名文字数NG)
                         L3Common.doErrAlert(L3Const.MESSAGE.ERR, "飲物の文字数が超過しています。", L3Const.ERR_CODE.SEQUENCE);
                         break;
 
-                    //アラート (PC用ドリンク名不正文字列)
-                    case L30313Const.DRINK_ERR.PC_INVALID_CHAR:
+                    case L30313Const.DRINK_ERR.PC_INVALID_CHAR: //アラート (PC用ドリンク名不正文字列)
                         L3Common.doErrAlert(L3Const.MESSAGE.ERR, "飲物に不正文字が使用されています。", L3Const.ERR_CODE.SEQUENCE);
                         break;
 
-                    //アラート (Watch用ドリンク名文字数NG)
-                    case L30313Const.DRINK_ERR.WATCH_OVER_LENGTH:
+                    case L30313Const.DRINK_ERR.WATCH_OVER_LENGTH:   //アラート (Watch用ドリンク名文字数NG)
                         L3Common.doErrAlert(L3Const.MESSAGE.ERR, "短縮名の文字数が超過しています。", L3Const.ERR_CODE.SEQUENCE);
                         break;
 
-                    //アラート (Watch用ドリンク名不正文字列)
-                    case L30313Const.DRINK_ERR.WATCH_INVALID_CHAR:
+                    case L30313Const.DRINK_ERR.WATCH_INVALID_CHAR:  //アラート (Watch用ドリンク名不正文字列)
                         L3Common.doErrAlert(L3Const.MESSAGE.ERR, "短縮名に不正文字が使用されています。", L3Const.ERR_CODE.SEQUENCE);
                         break;
                 }
@@ -203,7 +196,7 @@ var L30313Const;
             // 親画面にクローズの依頼
             $(location).attr("href", document.URL);
         },
-        
+
         /* 上へボタン */
         onbtnSortUp: function (obj) {
 
@@ -218,7 +211,7 @@ var L30313Const;
 
             return false;
         },
-        
+
         /* 下へボタン */
         onbtnSortDown: function (obj) {
 
@@ -233,13 +226,13 @@ var L30313Const;
 
             return false;
         },
-        
+
         /* 表示順番を取得する */
         _getMaxDispNo: function () {
             var obj = $("[id*=L30313_trdispNo_]");
-            
+
             var dispMaxNo = 0;
-            $(obj).each(function (){
+            $(obj).each(function () {
                 var dispNo = parseInt(this.innerText);
                 if (dispMaxNo < dispNo) {
                     dispMaxNo = dispNo;
@@ -247,12 +240,12 @@ var L30313Const;
             })
             return (dispMaxNo + 1);
         },
-        
+
         /* 表示順番を振り直す */
         _setDispNo: function () {
             var dispNo = 1;
             var obj = $("[id*=L30313_trdispNo_]");
-            $(obj).each(function (){
+            $(obj).each(function () {
                 this.innerText = dispNo;
                 dispNo++;
             })
@@ -288,9 +281,9 @@ var L30313Const;
 
             return err;
         },
-        
+
         /* テーブルに行を追加する */
-        _createRow: function ( DRid , DispOrder, DrinkName, DrinkNameAW) {
+        _createRow: function (DRid, DispOrder, DrinkName, DrinkNameAW) {
             var addhtml = [];
 
             // id設定
@@ -302,7 +295,7 @@ var L30313Const;
             var upID = "L30313_btnSortUp_" + DRid;
             var downID = "L30313_btnSortDown_" + DRid;
             var delID = "L30313_chkRowDel_" + DRid;
-                        
+
             addhtml.push(' <div id="' + trID + '" class="L30313-Add-Drink-tr2">');
             addhtml.push('     <div class="L30313-Add-Drink-td1">');
             addhtml.push('         <div class="L30313-Add-Drink-td1-btn" id="' + dispID + '">');
@@ -350,7 +343,7 @@ var L30313Const;
             $("#" + downID).on("click", L30313_eventSortDown);
             $("#" + delID).prop("checked", false);
         },
-        
+
         /* エラーメッセージを表示 */
         _errorAlert: function (errCode) {
             var ErrMsg = "";
@@ -383,7 +376,7 @@ var L30313Const;
      * ビジネスロジック.
      */
     L30313Biz = {
-        
+
 
         /* チェックボックスのOn/Off */
         _IsChecked: function (checked) {
@@ -397,7 +390,7 @@ var L30313Const;
         /* 新規のドリンクIdを割り振る */
         _createDRId: function () {
             L30313.NewRecodeCnt++;
-            var str = "NR" + L3Common.formatNumber(L30313.NewRecodeCnt , 2);
+            var str = "NR" + L3Common.formatNumber(L30313.NewRecodeCnt, 2);
             return str;
         },
 
