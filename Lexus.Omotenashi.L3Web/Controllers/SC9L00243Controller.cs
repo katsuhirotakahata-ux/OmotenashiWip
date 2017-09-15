@@ -191,7 +191,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 jsonStr = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
                 var data = JsonConvert.DeserializeObject<SC9L00243Model>(jsonStr);
 
-
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.Teicya.Okonomi) > 250)
                 {
                     return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00243001] });
@@ -199,6 +198,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                if (!l0Context.ReceptionService.CheckWelcomeExclusiveControl(data.Json.RttId))
+                {
+                    Log.Trace(string.Format("登録排他エラー cdRtt:{0}", data.Json.RttId));
+                    return Json(new { ResultCode = "HAITA", Message = Message[Msg.MSG00228003] });
+                }
 
                 // トランザクション開始
                 this.Context.Start();
@@ -306,6 +311,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
                 l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
+
+                // ReservationBoardへのPush
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

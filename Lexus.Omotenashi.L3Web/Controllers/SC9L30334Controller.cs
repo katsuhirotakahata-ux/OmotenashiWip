@@ -204,6 +204,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(id), true);
+
+                // ReservationBoard_Push
+                l0context.SendNotifyUpdateReservationInfo.LeaveCancel(CommonParam.cdKaisya, CommonParam.cdTenpo);
+
             }
             catch (ArgumentException ex)
             {

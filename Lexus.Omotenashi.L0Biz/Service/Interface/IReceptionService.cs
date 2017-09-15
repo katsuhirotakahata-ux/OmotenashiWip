@@ -189,5 +189,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
         string IsReceptionAcceptComp(decimal rttId);
+
+        /// <summary>
+        /// お出迎え中排他制御チェック
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True:OK/False:NG</returns>
+        bool CheckWelcomeExclusiveControl(decimal cdRtt);
+
+        /// <summary>
+        /// お出迎え中排他制御チェック
+        /// </summary>
+        /// <param name="model">来店通知Model</param>
+        /// <returns>True:OK/False:NG</returns>
+        bool CheckWelcomeExclusiveControl(NotifyVisitModel model);
     }
 }

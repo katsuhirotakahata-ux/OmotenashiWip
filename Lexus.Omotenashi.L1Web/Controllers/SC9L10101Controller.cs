@@ -44,7 +44,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <returns>View</returns>
         public ActionResult Index()
         {
-            return View();
+            // モデル作成
+            if (this.Model != null)
+            {
+                // プッシュID
+                this.Model.PushUserId = "SC9L10101@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+            }
+
+            return View(this.Model);
         }
 
         /// <summary>
@@ -196,6 +203,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 {
                     // コミット
                     this.Context.Success();
+
+                    // ReservationBoardへのPush
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
+                    l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
                 }
                 else
                 {
@@ -307,6 +318,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 // コミット
                 this.Context.Success();
+
+                // ReservationBoardへのPush
+                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }

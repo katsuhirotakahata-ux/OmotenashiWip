@@ -351,6 +351,17 @@ namespace Lexus.Omotenashi.Common.Constant
                         }
                     }
                 }
+
+                /// <summary>
+                /// SC役職コード
+                /// </summary>
+                public static class ScYakusyokuCode
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0007";
+                }
             }
 
             /// <summary>

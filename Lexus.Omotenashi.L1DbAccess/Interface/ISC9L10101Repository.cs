@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd);
         List<FilterDTO> GetMokutekiFilter(string kaisyaCd, string tenpoCd);
         List<FilterDTO> GetKatudoFilter(string kaisyaCd, string tenpoCd);
-        List<FilterDTO> GetTantoFilter(string kaisyaCd, string tenpoCd);
+        List<FilterDTO> GetTantoFilter(string kaisyaCd, string tenpoCd, string scCode);
         List<FilterDTO> GetServiceFilter(string kaisyaCd, string tenpoCd);
         int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd);
         int DeleteTVWL013T(decimal vclCd, decimal cstmrCd);

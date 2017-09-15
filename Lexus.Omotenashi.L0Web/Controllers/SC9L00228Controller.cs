@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
                 {
-                    return  Message[Msg.MSG00243001];
+                    return Json(new { ResultCode = "NG", Message = Message[Msg.MSG00243001] });
                 }
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
@@ -242,6 +242,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     if (alive)
                     {
                         throw new ApplicationException(ErrMsgId_SameTime);
+                    }
+                }
+
+                // 排他チェック
+                if (model.CdRtt != 0)
+                {
+                    if (!l0Context.ReceptionService.CheckWelcomeExclusiveControl(model.CdRtt))
+                    {
+                        Log.Trace(string.Format("登録排他エラー cdRtt:{0}", model.CdRtt));
+                        return Json(new { ResultCode = "HAITA", Message = Message[Msg.MSG00228003] });
                     }
                 }
 
@@ -337,9 +347,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     //}
                 }
 
+                // ReservationBoardへのPush
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return Json(new { ResultCode = "OK", Message = string.Empty });
             }
             catch (ApplicationException aex)
             {
@@ -355,7 +369,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     msg = Message[Msg.MSG00228002];
                 }
                 this.Context.Abort();
-                return msg;
+                return Json(new { ResultCode = "NG", Message = msg });
             }
             catch (Exception ex)
             {
@@ -363,7 +377,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(ex);
                 Log.Error("登録失敗データ:" + jsonStr);
 
-                return WebUtil.GetErrorMessage(1, msgKino, string.Empty);
+                return Json(new { ResultCode = "NG", Message = WebUtil.GetErrorMessage(1, msgKino, string.Empty) });
             }
         }
 
@@ -385,18 +399,24 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 l0Context.Start();
+                // 排他チェック
+                if (!l0Context.ReceptionService.CheckWelcomeExclusiveControl(rttCd))
+                {
+                    Log.Trace(string.Format("洗車予約取得排他エラー cdRtt:{0}", rttCd));
+                    return Json(new { ResultCode = "HAITA", Message = Message[Msg.MSG00228003] });
+                }
                 l0Context.PurposeService.UpdateCarWashInfo(kaisyaCd, tenpoCd, rttCd);
                 l0Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-                return "OK";
+                return Json(new { ResultCode = "OK", Message = string.Empty });
             }
             catch (Exception ex)
             {
                 this.Context.Abort();
                 Log.Error(ex);
                 Log.Error(string.Format("洗車予約取得エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
-                return WebUtil.GetErrorMessage(1, CarWashPara, string.Empty);
+                return Json(new { ResultCode = "NG", Message = WebUtil.GetErrorMessage(1, CarWashPara, string.Empty) });
             }
         }
 
@@ -416,11 +436,39 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
                 l0Context.Start();
-                l0Context.PurposeService.CancelCarWashInfo(kaisyaCd, tenpoCd, rttCd);
-                l0Context.Success();
+                var ret = l0Context.PurposeService.CancelCarWashInfo(kaisyaCd, tenpoCd, rttCd);
+
+                string resultCode = string.Empty;
+                string msg = string.Empty;
+
+                if ("OK".Equals(ret))
+                {
+                    resultCode = "OK";
+                    l0Context.Success();
+                }
+                else
+                {
+                    resultCode = "NG";
+                    if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(ret))
+                    {
+                        Log.Error(string.Format("洗車予約キャンセルエラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        msg = Message[Msg.MSG00228001];
+                    }
+                    else if ("HAITA".Equals(ret))
+                    {
+                        resultCode = "HAITA";
+                        Log.Error(string.Format("洗車予約キャンセル排他エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        msg = Message[Msg.MSG00228003];
+                    }
+                    else
+                    {
+                        msg = WebUtil.GetErrorMessage(2, CarWashPara, string.Empty);
+                    }
+                    l0Context.Abort();
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-                return "OK";
+                return Json(new { ResultCode = resultCode, Message = msg });
             }
             catch (ApplicationException aex)
             {
@@ -431,23 +479,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     msg = Message[Msg.MSG00228001];
                 }
-                else if (ErrMsgId_SameTime.Equals(msg))
-                {
-                    msg = Message[Msg.MSG00228002];
-                }
                 else
                 {
                     msg = WebUtil.GetErrorMessage(2, CarWashPara, string.Empty);
                 }
                 this.Context.Abort();
-                return msg;
+                return Json(new { ResultCode = "NG", Message = msg });
             }
             catch (Exception ex)
             {
                 this.Context.Abort();
                 Log.Error(ex);
                 Log.Error(string.Format("洗車予約キャンセルエラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
-                return WebUtil.GetErrorMessage(2, CarWashPara, string.Empty);
+                return Json(new { ResultCode = "NG", Message = WebUtil.GetErrorMessage(2, CarWashPara, string.Empty) });
             }
         }
 

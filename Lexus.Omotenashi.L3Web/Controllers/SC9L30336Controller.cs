@@ -86,6 +86,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 Context.L3PushNotify.SendNotifyMemoModified(FUNC_ID, CommonParam, rttId);
 
+                // ReservationBoard_Push
+                l0context.SendNotifyUpdateReservationInfo.Update(CommonParam.cdKaisya, CommonParam.cdTenpo);
+
                 return Json(0);
             }
             else

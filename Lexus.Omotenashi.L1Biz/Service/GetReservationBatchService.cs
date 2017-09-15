@@ -386,6 +386,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 通知
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(strProgramId);
                 l0ServiceContext.GeneralPurposeNotification.Notify(strKaisya, strTenpo, TUTI_ID);
+
+                // ReservationBoardへのPush
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(strKaisya, strTenpo);
             }
         }
 
