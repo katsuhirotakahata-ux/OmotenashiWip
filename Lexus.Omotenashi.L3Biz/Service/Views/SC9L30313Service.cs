@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.IO;
+using System.Linq;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
@@ -178,44 +179,25 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 必須項目の確認
             IsParameter(cmnkey);
 
-            // 既存の呈茶マスタの取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "GetTeicyaMasterAll"));
-            List<SC9L30313_DTO> List = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, true);
-
             DateTime now = DateTime.Now;
 
-            // 呈茶マスタの削除フラグを立てる
-            UpdateTeicyaMasterKbnDelete(cmnkey, now);
+            // 呈茶マスタの削除
+            DbContext.SC9L30313.DeleteTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd);
 
-            // DB側の呈茶マスタとの比較
-            int i, j = 0;
-            for (i = 0; i < infoc.Length; i++)
+            // 使用済みドリンクID
+            var ids = infoc.Where(f => f.drinkCode.Length == 2).Select(e => e.drinkCode).ToList();
+
+            // ドリンク情報の登録
+            foreach (var i in infoc)
             {
-                var listData = infoc[i].drinkName.Trim();
-                for (j = 0; j < List.Count; j++)
+                if (i.drinkCode.StartsWith("NR"))
                 {
-                    // ドリンク名が一致した場合
-                    if(listData.Equals(List[j].drinkName))
-                    {
-                        // ドリンク情報の更新
-                        UpdateTeicyaMaster(cmnkey, infoc[i], List[j].cdDrink, now);
-                        break;
-                    }
+                    // 追加行にドリンクIDを割り振り
+                    var diff = Enumerable.Except(Enumerable.Range(0, 100).Select(d => d.ToString("00")), ids);
+                    i.drinkCode = diff.Min();
+                    ids.Add(i.drinkCode);   // 新たに割り振ったIDをリストに追加
                 }
-                // ドリンク名が一致せず繰り返し処理を終えた場合
-                if (j == List.Count)
-                {
-                    // ドリンクIDの最大値を取得
-                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "GetMaxTeicyaMasterSeqNo"));
-                    int seq = this.DbContext.SC9L30313.GetMaxTeicyaMasterSeqNo(FUNC_ID, cmnkey.KaisyaCd, cmnkey.TenpoCd);
-                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "GetMaxTeicyaMasterSeqNo"));
-
-                    if (listData != "呈茶不要")
-                        seq ++;
-                    
-                    // ドリンク情報の登録
-                    InsertTeicyaMaster(cmnkey, infoc[i], String.Format("{0:D2}", seq), now);
-                }
+                InsertTeicyaMaster(cmnkey, i, i.drinkCode, now);
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
