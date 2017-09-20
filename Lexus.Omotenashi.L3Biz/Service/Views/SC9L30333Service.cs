@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitor"));
 
-            SC9L30337Model row = ServiceContext.SC9L30337.GetChipCstmrInfo(cp, rttId, chipNo);
+            SC9L30337Model row = ServiceContext.SC9L30337.GetChipCstmrInfo(cp, rttId, chipNo, "1");
             return row;
         }
 
@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorInFloor"));
 
-            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTFloorCstmrInfo(cp, floor).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTFloorCstmrInfo(cp, floor, "1").Distinct())
             {
                 yield return row;
             }
@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorInArea"));
 
-            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTAreaCstmrInfo(cp, area).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTAreaCstmrInfo(cp, area, "1").Distinct())
             {
                 yield return row;
             }
@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorGroup"));
 
-            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetRttCstmrInfo(cp, rttId).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetRttCstmrInfo(cp, rttId, "1").Distinct())
             {
                 yield return row;
             }
@@ -227,7 +227,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(cp.TraceProgress("GetVisitorInTable"));
 
-            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTAreaTableCstmrInfo(cp, area, table).Distinct())
+            foreach (SC9L30337Model row in ServiceContext.SC9L30337.GetTAreaTableCstmrInfo(cp, area, table, "1").Distinct())
             {
                 yield return row;
             }
