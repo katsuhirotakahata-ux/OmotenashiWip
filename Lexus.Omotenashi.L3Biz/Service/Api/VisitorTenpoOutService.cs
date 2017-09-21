@@ -273,9 +273,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
 
             // 受付完了チェック
+            var kentiDate = DbContext.visitorTenpoOut.GetKentiDate(cp.cdKaisya, cp.cdTenpo, ro.RttCd);
             var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
             if (ro.kbRChip == L3Constant.DB.KB_RCHIP.PARENT &&
-                l0context.ReceptionService.IsReceptionAcceptComp(ro.RttCd) != ReceptionService.ResultCode.Success)
+                l0context.ReceptionService.IsReceptionAcceptComp(ro.RttCd) != ReceptionService.ResultCode.Success &&
+                kentiDate.HasValue && kentiDate.Value.Date == DateTime.Now.Date /* 本日来店のみ受付完了判定を行う */)
             {
                 return TAITEN_CODE_API.RECEP_COMP_ERR;
             }

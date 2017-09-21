@@ -64,6 +64,47 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             }
         }
 
+        /// <summary>
+        /// ゲートカメラ検知日時取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public DateTime? GetKentiDate(string cdKaisya, string cdTenpo, decimal rttId)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (DataTable dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"--来店日時取得(退店登録API AC9L30703)
+                      SELECT DT_KENTI
+                        FROM TVWL240V
+                       WHERE CD_KAISYA = :CD_KAISYA
+                         AND CD_TENPO  = :CD_TENPO
+                         AND CD_RTT    = :CD_RTT";
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_RTT", rttId);
+
+                this.Fill(dt, cmd);
+
+                if (dt.Rows.Count == 0)
+                    return null;
+                else
+                {
+                    var row = dt.Rows[0];
+                    if (row["DT_KENTI"] == DBNull.Value)
+                    {
+                        return null;
+                    }
+                    else {
+                        return (DateTime)row["DT_KENTI"];
+                    }
+                }
+            }
+        }
 
         /// <summary>
         /// チップ退店
