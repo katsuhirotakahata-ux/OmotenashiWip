@@ -34,9 +34,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="cdTenpo">店舗コード</param>
         public List<SC9L30313_DTO> GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll)
         {
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText =
-                @"--呈茶マスタ設定(SC9L30313-GetTeicyaMaster) 
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"--呈茶マスタ設定(SC9L30313-GetTeicyaMaster) 
                 SELECT
                   CD_DRINK,
                   MJ_DNAME,
@@ -51,28 +52,56 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                       CD_KAISYA = :CD_KAISYA
                   AND CD_TENPO  = :CD_TENPO";
 
-            // 削除済みを絞り込むか
-            if (!scopeAll)
-            {
-                cmd.CommandText = cmd.CommandText +
-                    @" AND KB_DELETE  = :NONE_DELETE ";
-                cmd.Add(":NONE_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-            }
+                // 削除済みを絞り込むか
+                if (!scopeAll)
+                {
+                    cmd.CommandText = cmd.CommandText +
+                        @" AND KB_DELETE  = :NONE_DELETE ";
+                    cmd.Add(":NONE_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                }
 
-            cmd.CommandText = cmd.CommandText + @"
+                cmd.CommandText = cmd.CommandText + @"
                 ORDER BY 
                   NU_DISPORDR ASC";
 
-            // パラメータ設定
-            cmd.Add(":CD_KAISYA", cdKaisya);
-            cmd.Add(":CD_TENPO", cdTenpo);
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
 
-            List<SC9L30313_DTO> list = new List<SC9L30313_DTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            return list;
+                List<SC9L30313_DTO> list = new List<SC9L30313_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                return list;
+            }
+        }
+
+        /// <summary>
+        /// 呈茶マスタ削除
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public int DeleteTeicyaMaster(string cdKaisya, string cdTenpo)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"--呈茶マスタ設定(SC9L30313-GetTeicyaMaster) 
+                DELETE
+                FROM
+                  TVWL303M
+                WHERE
+                      CD_KAISYA = :CD_KAISYA
+                  AND CD_TENPO  = :CD_TENPO";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+
+                return ExecuteNonQuery(cmd);
+            }
         }
 
         /// <summary>
@@ -80,9 +109,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// </summary>
         public int GetMaxTeicyaMasterSeqNo(string funcId, string cdKaisya, string cdTenpo)
         {
-            var cmd = this.Connection.CreateCommand();
-            cmd.CommandText =
-                "-- 呈茶マスタのドリンクIDの最大値を取得(" + funcId + @")
+            using (var cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    "-- 呈茶マスタのドリンクIDの最大値を取得(" + funcId + @")
                 SELECT
                   NVL(MAX(CD_DRINK), '00')
                 FROM
@@ -91,20 +121,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                       L303M.CD_KAISYA = :CD_KAISYA
                   AND L303M.CD_TENPO  = :CD_TENPO
                 ";
-            // パラメータ設定
-            cmd.Add(":CD_KAISYA", cdKaisya);
-            cmd.Add(":CD_TENPO", cdTenpo);
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
 
-            // ドリンクIDの最大値を返す
-            int maxNo = 0;
-            if (dt != null && dt.Rows.Count > 0) {
-                int.TryParse(dt.Rows[0][0].ToString(), out maxNo);
+                // ドリンクIDの最大値を返す
+                int maxNo = 0;
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    int.TryParse(dt.Rows[0][0].ToString(), out maxNo);
+                }
+
+                return maxNo;
             }
-
-            return maxNo;
         }
     }
 }
