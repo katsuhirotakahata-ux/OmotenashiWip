@@ -20,6 +20,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         string GetChipKbn(VisitorStatusT_DTO dto, decimal chipNo);
 
         /// <summary>
+        /// ゲートカメラ検知日時取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        DateTime? GetKentiDate(string cdKaisya, string cdTenpo, decimal rttId);
+
+        /// <summary>
         /// チップ退店
         /// </summary>
         /// <param name="dto">アップデートデータ</param>
