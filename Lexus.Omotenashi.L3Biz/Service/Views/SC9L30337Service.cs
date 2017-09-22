@@ -239,6 +239,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             ret.VisitingTime = cstmr.dtGmodori == null ? cstmr.dtKenti : cstmr.dtGmodori; // 入店時間
 
+            ret.KentiTime = cstmr.dtKenti;                                        // 検知日時
             ret.InTime = cstmr.dtUketuke;                                         // 受付時間
             ret.IsWork = (cstmr.flWork == "1" ? true : false);                    // 作業ステータスフラグ
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);                 // 外出フラグ
