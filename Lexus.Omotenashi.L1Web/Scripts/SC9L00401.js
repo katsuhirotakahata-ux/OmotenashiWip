@@ -47,6 +47,11 @@ $(function() {
     if ($('#header-menu-overlay')[0]) {
       return;
     }
+
+    if ($(this).find('.basic-menu').length == 0) {
+      return;
+    }
+
     var overlay = $('<div id="header-menu-overlay"></div>');
     overlay.click(function() {
       $('#header-menu li').children('ul').hide();

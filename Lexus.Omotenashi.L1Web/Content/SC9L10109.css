@@ -1,0 +1,1162 @@
+﻿/* 共通ヘッダー デザイン調整 */
+
+.header {
+  width: 100%;
+}
+
+.title {
+    font-size: 45px;
+}
+
+#header-setting li {
+    font-size: 27px;
+}
+
+.main {
+    height: 1850px;
+    position: absolute;
+    top: 71px;
+    width: 1080px;
+    cursor: default;
+}
+
+/* ReservationBoard 関連 */
+#menu {
+  width: 1070px;
+  height: 147px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-radius: 8px 8px;
+}
+
+.calendar-control {
+  width: 150px;
+  height: 150px;
+  float: left;
+}
+  .calendar-control input {
+    background: none;
+    background-image: url("../Image/calendar.png");
+    background-size: 100% 100%;
+    border: none;
+    width: 150px;
+    height: 150px;
+    font-size: 27.5px;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    cursor: pointer;
+  }
+
+.schedule-number-box {
+  background-image: url("../Image/scheduleBox.png");
+  background-size: 100% 100%;
+  margin-left: 10px;
+  width: 600px;
+  height: 150px;
+  float: left;
+}
+.schedule-total {
+  margin-top: 8px;
+  float: left;
+  width: 141px;
+  height: 135px;
+  font-size: 25px;
+  text-align: center;
+}
+.schedule-number {
+  background-image: url("../Image/scheduleNumber.png");
+  background-size: 100% 100%;
+  margin-top: 18px;
+  padding-top: 7px;
+  margin-left: 2px;
+  float: left;
+  width: 110px;
+  height: 125px;
+  font-size: 20px;
+  text-align: center;
+}
+.schedule-number-name {
+  height: 30px;
+  text-align: center;
+}
+#yotei-num {
+  margin-top: 17px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#sensya-num {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#sabis-num {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#syodan-num {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#sonota-num {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+.schedule-threeDigit-numbar {
+  position: relative;
+  transform:scaleX(0.8);
+  left: -5px;
+}
+
+.filter-box {
+  padding-top: 22px;
+  width: 300px;
+  margin-left: 10px;
+  float: left;
+}
+
+.filter,
+.sabFilter {
+  float: left;
+  background: none;
+  background-image: url("../Image/pullDown.png");
+  background-size: 100% 100%;
+  border: none;
+  width: 290px;
+  height: 44px;
+  margin-bottom: 10px;
+  padding: 2px 77px 2px 2px;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+}
+  .filter::-ms-expand,
+  .sabFilter::-ms-expand {
+    display: none;
+  }
+.sabFilter {
+  float: left;
+  margin-left: 1px;
+}
+#okyaku {
+  float: left;
+  margin-left: 1px;
+  background: none;
+  background-image: url("../Image/input.png");
+  border: none;
+  background-size: 100% 100%;
+  width: 202px;
+  height: 44px;
+  padding-left: 10px!important;
+  background-color:transparent!important;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 22px;
+}
+#kensaku {
+  margin-top: 2.5px;
+  margin-left: 2px;
+  float: left;
+  padding: 0px;
+  background: none;
+  background-image: url("../Image/kensaku.png");
+  border: none;
+  background-size: 100% 100%;
+  width: 85px;
+  height: 40.5px;
+  cursor: pointer;
+}
+
+.button-box {
+  margin-left: 10px;
+  width: 630px;
+  height: 150px;
+  float: left;
+  text-align: center;
+}
+.button-title {
+  font-size: 27px;
+  text-align: center;
+  width: 105px;
+}
+#smb-button {
+  float: left;
+  background-image: url("../Image/smb.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  padding-top: 25px;
+  cursor: pointer;
+}
+#newButton {
+  float: left;
+  background-image: url("../Image/new.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 10px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+#data-button {
+  float: left;
+  background-image: url("../Image/data.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 10px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+#graph-open {
+  float: left;
+  background-image: url("../Image/graph.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 10px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+#chip-list-border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(255, 255, 255);
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  margin-top: 10px;
+  margin-left: 10px;
+  width: 1060px;
+  height: 1680px;
+}
+#chip-list {
+  background-color: rgb(30, 30, 30);
+  position: absolute;
+  margin-left: 10px;
+  margin-top: 10px;
+  width: 1035px;
+  height: 1655px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.reservation-chip {
+  border-style: solid;
+  border-width: 3px;
+  border-radius: 3px;
+  margin-left: 5px;
+  width: 1025px;
+  height: 110px;
+  padding-top: 5px;
+  /*cursor: pointer;*/
+  position: relative;
+  overflow: hidden;
+}
+
+.reservation-chip-swipe-area {
+  position: absolute;
+  top: 0px;
+  left: 19px;
+  width: 1808px;
+  height: 160px;
+  -ms-touch-action: none;
+  touch-action: none;
+}
+.schedule-chip {
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+.already-chip {
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+.untreated-chip {
+  border-color: rgb(153, 51, 51);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+
+/*検索*/
+.resultSearch {
+  float: right;
+  position: relative;
+}
+/*#resultSearchName,
+#resultSearchNumber {
+  width: 80px;
+  height: 40px;
+  float: left;
+  margin-top: 10px;
+  margin-right: 10px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  font-size: 25px;
+  color: #fff;
+  cursor: pointer;
+}
+  #resultSearchName:disabled,
+  #resultSearchNumber:disabled {
+    background-image: url("../image/button_blue.png");
+  }*/
+
+#resultSearchText {
+    height: 40px;
+    width: 239px;
+    padding: 0;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #000;
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.4);
+    font-size: 18px;
+    vertical-align: middle;
+    float: left;
+    cursor: auto;
+    margin-top: 10px;
+}
+
+#resultSearchEnter {
+    width: 42px;
+    height: 42px;
+    float: left;
+    margin: 10px;
+    background: none;
+    background-image: url("../Image/Common/button_black1.png");
+    cursor: pointer;
+}
+
+#resultSearchEnter_Search {
+    flex: 0 0 auto;
+    height: 16px;
+    margin-left: 12px;
+    margin-top: 14px;
+}
+
+.resultSearch-target-btn {
+    width: 80px;
+    height: 40px;
+    float: left;
+    margin-top: 10px;
+    margin-right: 10px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 25px;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+}
+
+.resultSearch-target-btn-enable {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+}
+
+.resultSearch-target-btn > img {
+    position: absolute;
+    top: 13px;
+    left: 5px;
+}
+
+.resultSearch-target-btn > p {
+    font-size: 11pt;
+    padding-left: 30px;
+    text-align: center;
+    padding-top: 10px;
+}
+
+#resultSearchClear {
+    width: 42px;
+    height: 42px;
+    float: left;
+    margin: 10px;
+    background: none;
+    background-image: url("../Image/Common/button_black1.png");
+    cursor: pointer;
+    display:none;
+}
+
+#resultSearchClear > img {
+    flex: 0 0 auto;
+    height: 16px;
+    margin-left: 12px;
+    margin-top: 14px;
+}
+
+
+/*リスト*/
+#chip-list-border{
+	font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-weight: 500;
+}
+.schedule-chip.active {
+	background-image: url(../Image/chipList_active.jpg);
+	background-repeat: no-repeat;
+	background-color: #665326;
+}
+#chip-list-border .fCYellow {
+	color: #fed100;
+}
+
+/*時刻*/
+.chip-date {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.3);
+    float: left;
+    width: 107px;
+    height: 95px;
+    text-align: center;
+    border-right-width: 1px;
+    text-shadow: 0px 1px 1px rgba(74,74,74,0.75);
+    line-height: 95px;
+}
+.chip-time {
+    font-size: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.chip-yoyaku-date {
+	font-size: 30px;
+	padding-top: 18px;
+}
+.chip-yoyaku-time {
+	font-size: 38px;
+	padding-top: 15px;
+	letter-spacing: 5px;
+}
+
+/*お客様情報*/
+.chip-okyakusama {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.3);
+    float: left;
+    width: 412px;
+    height: 95px;
+    padding: 0 10px;
+    border-right-width: 1px;
+    text-shadow: 0px 1px 1px rgba(74,74,74,0.75);
+}
+
+.chip-okyakusama-name {
+  height: 60px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+.chip-okyakusama-numberPlate {
+  height: 35px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+.chip-meiginin-name {
+	float: left;
+	width: 200px;
+}
+  .chip-meiginin-name .chip-kana {
+    width: 284px;
+  }
+  .chip-meiginin-name .chip-shimei {
+    width: 284px;
+  }
+  .chip-meiginin-name .chip-shimei-name {
+    max-width: 132px;
+    overflow: hidden;
+  }
+.chip-meiginin-name-side {
+	float: left;
+	width: 191px;
+}
+  .chip-meiginin-name-side .chip-kana {
+    width: 251px;
+  }
+  .chip-meiginin-name-side .chip-shimei {
+    width: 251px;
+  }
+  .chip-meiginin-name-side .chip-shimei-name {
+    max-width: 220px;
+  }
+.chip-meiginin-name-full {
+	float: left;
+	width: 395px;
+}
+  .chip-meiginin-name-full .chip-kana {
+    width: 395px;
+  }
+  .chip-meiginin-name-full .chip-shimei {
+    width: 395px;
+  }
+  .chip-meiginin-name-full .chip-shimei-name {
+    max-width: 330px;
+    overflow: hidden;
+  }
+.chip-kana {
+	height: 24px;
+	font-size: 21px;
+}
+.chip-shimei {
+	height: 30px;
+	line-height: 30px;
+}
+.chip-shimei-name {
+  font-size: 28px;
+  height: 30px;
+  line-height: 30px;
+  letter-spacing: 2px;
+  float: left;
+}
+.chip-shimei .chip-shimei-sama {
+	font-size: 20px;
+	padding-left: 5px;
+    float: left;
+}
+.chip-shimei .chip-shimei-title {
+	font-size: 16px;
+	padding-right: 5px;
+    float: left;
+}
+
+.chip-car-position {
+	float: left;
+	width: 200px;
+	height: 35px;
+	font-size: 28px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-car-number {
+    float: left;
+    height: 35px;
+    font-size: 22px;
+    padding-top: 9px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.chip-car-number1 {
+    float: left;
+    width: 125px;
+    height: 43px;
+    font-size: 22px;
+    padding-top: 12px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-left:9px;
+}
+.chip-daisya {
+	height: 40px;
+	line-height: 40px;
+}
+.chip-daisya-type {
+  float: right;
+  width: 140px;
+  height: 35px;
+  font-size: 28px;
+  color: #daba24;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chip-daisya-info {
+	height: 20px;
+	/*font-size: 21px;
+	line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;*/
+}
+.chip-daisya-model {
+    float: left;
+    width: 45px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 18px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.chip-daisya-number01 {
+    float: left;
+    width: 100px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 12px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.chip-daisya-number02 {
+    float: left;
+    width: 46px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 18px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/*ご用命情報*/
+.chip-gyme {
+    position: absolute;
+    left: 530px;
+    top: 47px;
+    width: 390px;
+    font-size: 20px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+
+/*車情報*/
+.chip-carinfo {
+    float: left;
+    width: 250px;
+    height: 95px;
+    padding: 0 10px 0 10px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.chip-carinfo-model-box{
+	height: 40px;
+}
+.chip-carinfo-model {
+  float: left;
+  width: 160px;
+  height: 40px;
+  font-size: 30px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-carinfo-color {
+    float: left;
+    width: 70px;
+    height: 40px;
+    font-size: 25px;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 40px;
+}
+
+.chip-carinfo-number-box {
+    float: left;
+    width: 250px;
+    height: 45px;
+    font-size: 19px;
+}
+
+.chip-carinfo-number01 {
+    float: left;
+    width: 150px;
+    height: 60px;
+    padding-top: 30px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+.chip-carinfo-number02 {
+    float: left;
+    width: 100px;
+    height: 60px;
+    font-size: 28px;
+    letter-spacing: 5px;
+    text-align: right;
+    padding-top: 21px;
+}
+
+/*車状況*/
+.chip-content {
+    width: 250px;
+    height: 95px;
+    float: left;
+    padding: 0 10px 0 10px;
+    overflow: hidden;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    /*border-right-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.3);*/
+}
+
+.chip-work {
+	height: 40px;
+}
+.chip-work-state {
+    float: left;
+    width: 179px;
+    height: 40px;
+    font-size: 30px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.chip-work-state-side {
+    float: left;
+    width: 50px;
+    height: 40px;
+    font-size: 22px;
+    padding-top: 14px;
+}
+
+.chip-loaner {
+    float: left;
+    width: 235px;
+    height: 54px;
+    font-size: 16px;
+    padding-top: 25px;
+}
+
+.chip-loaner span {
+	font-size: 22px;
+}
+
+/*アイコン*/
+.chip-icons {
+	float: left;
+	width: 284px;
+	height: 134px;
+	margin-left: 0;
+	padding: 0 36px 0 40px;
+}
+.chip-icons .chip-icons-list {}
+.chip-icons .chip-icons-list li {
+	float: left;
+	width: 65px;
+	height: 65px;
+	margin: 0 4px 4px 0;
+}
+.chip-icons .chip-icons-list li img {
+	border-radius: 4px;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	box-shadow: 0px 1px 2px 1px #555;
+	-moz-box-shadow: 0px 1px 2px 1px #555;
+	-webkit-box-shadow: 0px 1px 2px 1px #555;
+}
+
+.chip-button {
+  margin-left: 10px;
+  float: left;
+  width: 130px;
+  height: 134px;
+}
+.tying-button {
+  background: none;
+  /*background-image: url("../Image/button_blue.png");*/
+  background-image: url("../Image/button_gray.png");
+  background-size: 100% 100%;
+  border: none;
+  width: 130px;
+  height: 70px;
+  margin-top: 32px;
+  font-size: 22px;
+  text-align: center;
+  /*color: #fff;*/
+  /*cursor: pointer;*/
+
+  color: #aaa;
+  padding-top: 20px;
+  cursor: default;
+}
+.del-button {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  float:left;
+  width:31px;
+  height:31px;
+  margin-left:10px;
+}
+
+.chip-parameter {
+  display: none;
+}
+
+/* グラフ固有スタイル */
+.graph-dialog-popup {
+  display: none;
+  height: 1080px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 1920px;
+}
+.common-details-border {
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  border: none;
+  border-radius: 0;
+}
+.common-details-title {
+  background-image: url("../Image/graphHeader.png");
+  background-position-x: 50%;
+  background-position-y: 50%;
+  background-size: 100%;
+  border-radius: 0;
+  font-size: 30px;
+  padding-top: 10px;
+}
+.graph-day {
+  font-size: 21px;
+  left: 70px;
+  position: absolute;
+  text-align: left;
+  top: 35px;
+}
+
+.graph-body {
+  background: none;
+  cursor: default;
+}
+
+.graph-body-out {
+  height: 100%;
+  padding: 20px 100px 100px 100px;
+  position: relative;
+  width :100%;
+}
+
+.graph-body-in {
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  height: 100%;
+  padding: 10px;
+  width: 100%;
+  border-style:  solid;
+  border-width:  1px;
+  border-color:  #000000;
+  border-radius: 8px;
+}
+
+.graph-count-area {
+  float: left;
+  font-size: 27px;
+  height: 85%;
+  text-align: right;
+  width: 5%;
+}
+
+.graph-count-offset {
+  height: 7%;
+}
+
+.graph-count-num {
+  color: #fff;
+  height: 10%;
+  margin-right: 20%;
+}
+
+.graph-main-area {
+  float: left;
+  height: 100%;
+  width: 75%;
+}
+
+.graph-chart-area {
+  height: 85%;
+  width: 100%;
+  border-left: rgba(255, 255, 255, 0.1) solid 1px;
+}
+
+.graph-chart-table {
+  border-collapse: collapse;
+  height: 100%;
+  width: 100%;
+}
+
+.graph-left-space {
+  width: 4px;
+}
+
+.graph-y-axis {
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 2px;
+}
+
+.graph-cell {
+  color: rgba(255, 255, 255, 0);
+  margin: 3px;
+  width: 9px;
+}
+
+.graph-extension-line {
+  background-color: rgba(255, 255, 255, 0.1);
+  height: 2px;
+}
+
+
+.graph-service {
+  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+}
+
+
+.graph-sensya {
+  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+}
+
+.graph-syodan {
+  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+}
+
+.graph-sonota {
+  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+}
+
+.graph-time-area {
+  height: 15%;
+  width: 100%;
+}
+
+.graph-time-table {
+  color: white;
+  font-size: 25px;
+  height: 100%;
+  margin-top: 50px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.graph-time-min {
+  transform: rotate(-90deg)translateX(0.625em);
+}
+
+.graph-time {
+  transform:rotate(-90deg);
+}
+
+.graph-time-other {
+  transform: translateY(-2.8em);
+  font-size: 18.75px;
+}
+
+.graph-legend {
+  position: absolute;
+  bottom: 200px;
+  height: 300px;
+  right: 20px;
+  width: 300px;
+}
+
+.graph-legend-mark {
+  float: left;
+  margin: 5px;
+  height: 25px;
+  width: 20px;
+}
+
+.graph-legend-name {
+  color: #fff;
+  margin: 20px 0;
+}
+
+  .graph-legend-name:after {
+    clear: both;
+  }
+
+#graph-data-button {
+  float: left;
+  background-image: url("../Image/data.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 125px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+/* 予約詳細画面固有スタイル */
+.details-dialog-popup {
+  display: none;
+  height: 1080px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 1920px;
+}
+
+/* 削除画面スタイル */
+#del-pop {
+  background-image: url(../Image/pop.png);
+  width:501px;
+  height:362px;
+  top:350px;
+  left:710px;
+  position:absolute;
+  z-index:600;
+  display:none;
+}
+#del-close {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  width: 34px;
+  height: 34px;
+  margin-top: 7.5px;
+  margin-left: 459.5px;
+  cursor: pointer;
+}
+.pop-message {
+  text-align: center;
+  width: 100%;
+  height: 223px;
+  padding-top: 101px;
+  font-size: 35px;
+}
+.pop-button-frame {
+  text-align: center;
+  width: 100%;
+  padding: 10px 32px 10px 32px;
+}
+.pop-button {
+  background: none;
+  border: none;
+  background-image: url(../Image/pop_button.png);
+  width: 203px;
+  height: 46px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+}
+#del-ok {
+  float: right;
+}
+#del-cancel {
+  float: left;
+}
+
+.chip-reaction-red {
+	position: absolute;
+	top: 0px;
+	left: -111px;
+	width: 130px;
+}
+  .chip-reaction-red .chip-reaction-red-delete {
+    float: left;
+    width: 111px;
+    height: 160px;
+    font-size: 29px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    padding-top: 66px;
+    background-image: url(../Image/reaction_button_red_bg02.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+  }
+  .chip-reaction-red .chip-reaction-red-button {
+    float: left;
+    width: 19px;
+    height: 160px;
+    background-image: url("../Image/reaction_button_red.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+.chip-reaction-blue {
+  position: absolute;
+  top: 0px;
+  right: -110px;
+}
+  .chip-reaction-blue .chip-reaction-blue-button {
+    float: left;
+    width: 19px;
+    height: 160px;
+    background-image: url("../Image/reaction_button_blue.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+  .chip-reaction-blue .chip-reaction-blue-raiten {
+    float: left;
+    width: 110px;
+    height: 160px;
+    font-size: 29px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    background-image: url(../Image/reaction_button_blue_bg01.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
+    cursor: pointer;
+  }
+  .chip-reaction-blue .chip-reaction-blue-raitentext {
+    width: 110px;
+    height: 160px;
+    line-height: 160px;
+  }
+
+/* 復元ボタン */
+.visDeleteArea {
+    width: 200px;
+    height: 138px;
+    margin-left: 45px;
+    line-height: 138px;
+    float: left;
+}
+
+.visDeleteArea input[type='button'] {
+    font-size: 22px;
+    width: 100%;
+    height: 65px;
+    text-align: center;
+    color: #ffffff;
+    border-radius: 10px;
+    border: 0;
+    background-image: url(../Image/greenButton.png);
+    background-repeat: no-repeat;
+    background-size:102% 102%;
+    word-break:break-all;
+    white-space: pre-line;
+    background-color: transparent;
+}

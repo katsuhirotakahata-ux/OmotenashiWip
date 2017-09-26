@@ -157,6 +157,7 @@
     <Compile Include="Controllers\SC9L10101Controller.cs" />
     <Compile Include="Controllers\SC9L10103Controller.cs" />
     <Compile Include="Controllers\SC9L10108Controller.cs" />
+    <Compile Include="Controllers\SC9L10109Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -515,6 +516,7 @@
     <Content Include="Content\L1Common.css" />
     <Content Include="Content\SC9L10103.css" />
     <Content Include="Content\SC9L10108.css" />
+    <Content Include="Content\SC9L10109.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -677,6 +679,7 @@
     <Content Include="Scripts\SC9L10101Swipe.js" />
     <Content Include="Scripts\SC9L10108.js" />
     <Content Include="Scripts\SC9L10108PopUp.js" />
+    <Content Include="Scripts\SC9L10109.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -697,6 +700,7 @@
     <Content Include="Views\SC9L10101\Index.cshtml" />
     <Content Include="Views\SC9L10103\Index.cshtml" />
     <Content Include="Views\SC9L10108\Index.cshtml" />
+    <Content Include="Views\SC9L10109\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
