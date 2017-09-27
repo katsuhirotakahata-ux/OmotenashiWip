@@ -287,7 +287,6 @@
     bottom: 0px;
     left: 0px;
     width: 75px;
-    background-color: rgba(255, 0, 0, 0.3);
     border-radius: 5px;
 }
 .L30337-divWarning > p {
@@ -430,9 +429,9 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     margin-left: 2px;
     width: 210px;
 }
-/*.L30337-tag p {
+.L30337-tag p {
     overflow: auto;
     font-size: 17px;
     height: 100%;
     width: 100%;
-}*/
+}

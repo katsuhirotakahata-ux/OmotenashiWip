@@ -201,12 +201,18 @@
                 <span>同伴者</span>
             </div>
         </div>
-    <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-    <div class="L30337-divWarning@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
-        <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">完了</p>
-        <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">遅延</p>
-        <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
-    </div>
+        <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
+        <div class="L30337-divWarning@(warningType == 3 ? "" : " L30337-hidden")">
+            <div style="display: flex; height: 100%; flex-direction: column; justify-content: flex-start;">
+                <div style="flex: 0 0 66%;">
+                </div>
+                <div style="flex: 0 0 34%; background-color: rgba(255, 0, 0, 0.3); text-align: center; vertical-align: middle; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <p class="L30337-spnCompleted L30337-hidden">完了</p>
+                    <p class="L30337-spnDelayed L30337-hidden">遅延</p>
+                    <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
+                </div>
+            </div>
+        </div>
     </div>
     @if (Model.HasMemo && Model.ChipType == L3Constant.DB.KB_RCHIP.PARENT)
     {
