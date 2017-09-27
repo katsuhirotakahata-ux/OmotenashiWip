@@ -461,11 +461,11 @@
 }
 
 .chip-okyakusama-name {
-  height: 60px;
+  height: 70px;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-okyakusama-numberPlate {
-  height: 35px;
+  height: 25px;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-meiginin-name {
@@ -473,13 +473,13 @@
 	width: 200px;
 }
   .chip-meiginin-name .chip-kana {
-    width: 284px;
+    width: 200px;
   }
   .chip-meiginin-name .chip-shimei {
-    width: 284px;
+    width: 200px;
   }
   .chip-meiginin-name .chip-shimei-name {
-    max-width: 132px;
+    max-width: 135px;
     overflow: hidden;
   }
 .chip-meiginin-name-side {
@@ -510,17 +510,17 @@
     overflow: hidden;
   }
 .chip-kana {
-	height: 24px;
+	height: 35px;
 	font-size: 21px;
 }
 .chip-shimei {
-	height: 30px;
-	line-height: 30px;
+	height: 35px;
+	line-height: 35px;
 }
 .chip-shimei-name {
   font-size: 28px;
-  height: 30px;
-  line-height: 30px;
+  height: 35px;
+  line-height: 35px;
   letter-spacing: 2px;
   float: left;
 }
@@ -536,41 +536,40 @@
 }
 
 .chip-car-position {
-	float: left;
-	width: 200px;
-	height: 35px;
-	font-size: 28px;
-	color: #daba24;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.chip-car-number {
     float: left;
-    height: 35px;
-    font-size: 22px;
-    padding-top: 9px;
-    text-align: right;
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    width: 200px;
+    height: 25px;
+    font-size: 20px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 
-.chip-car-number1 {
+.chip-car-number {
     float: left;
-    width: 125px;
-    height: 43px;
-    font-size: 22px;
-    padding-top: 12px;
+    height: 25px;
+    font-size: 20px;
     text-align: right;
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    padding-left:9px;
 }
+.chip-car-number1 {
+    float: left;
+    width: 95px;
+    height: 25px;
+    font-size: 20px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-left: 9px;
+}
+
 .chip-daisya {
 	height: 40px;
 	line-height: 40px;

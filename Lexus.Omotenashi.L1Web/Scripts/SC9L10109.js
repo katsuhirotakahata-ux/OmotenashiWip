@@ -322,7 +322,7 @@ SC9L10109.setReservationList = function (data) {
     okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
     // 担当SC, TS
     if (data.KbService == '1' && item.KjMeka) {
-      okyaku += '<div class="chip-car-number" style="width:125px;">';
+      okyaku += '<div class="chip-car-number" style="width:95px;">';
       if (item.KjTantoOrTenpo) {
         okyaku += item.KjTantoOrTenpo;
       }
@@ -378,18 +378,25 @@ SC9L10109.setReservationList = function (data) {
     var params = {};
     var maxlength = 24;
 
-    params.minimum = 330;
-    params.maximum = 330;
-    params.minFont = 14;
-    params.maxFont = 28;
+    if ($(this).parents(".chip-shimei").find(".chip-shimei-title").length == 0) {
+      params.minimum = 370;
+      params.maximum = 370;
+      $(this).css("max-width", "370px");
+    }
+    else {
+      params.minimum = 330;
+      params.maximum = 330;
+    }
+    params.minFont = 16;
+    params.maxFont = 35;
 
     if ($(this).text().length <= maxlength) {
-      params.fontRatio = $(this).text().length;
-      $(this).css('line-height', '30px');
+      params.fontRatio = $(this).text().length + 1;
+      $(this).css('line-height', '35px');
     }
     else {
       params.fontRatio = maxlength;
-      $(this).css('line-height', '15px');
+      $(this).css('line-height', '17px');
     };
 
     $(this).flowtype(params);
@@ -397,20 +404,28 @@ SC9L10109.setReservationList = function (data) {
 
   $(".chip-meiginin-name").find(".chip-shimei-name").each(function () {
     var params = {};
-    var maxlength = 10;
+    var maxlength = 8;
 
-    params.minimum = 120;
-    params.maximum = 120;
-    params.minFont = 12;
-    params.maxFont = 28;
+    if ($(this).parents(".chip-shimei").find(".chip-shimei-title").length == 0) {
+      params.minimum = 160;
+      params.maximum = 160;
+      $(this).css("max-width", "160px");
+    }
+    else {
+      params.minimum = 135;
+      params.maximum = 135;
+    }
 
-    if ($(this).text().length <= maxlength) {
-      params.fontRatio = $(this).text().length;
-      $(this).css('line-height', '30px');
+    params.minFont = 16;
+    params.maxFont = 27;
+
+    if ($(this).text().length < maxlength) {
+      params.fontRatio = $(this).text().length + 1;
+      $(this).css('line-height', '35px');
     }
     else {
       params.fontRatio = maxlength;
-      $(this).css('line-height', '15px');
+      $(this).css('line-height', '17px');
     };
 
     $(this).flowtype(params);
@@ -418,20 +433,27 @@ SC9L10109.setReservationList = function (data) {
 
   $(".chip-meiginin-name-full").find(".chip-kana").each(function () {
     var params = {};
-    var maxlength = 48;
+    var maxlength = 35;
 
     params.minimum = 330;
     params.maximum = 330;
-    params.minFont = 16;
-    params.maxFont = 16;
+
+    if ($(this).text().length <= maxlength) {
+      params.minFont = 22;
+      params.maxFont = 25;
+    }
+    else {
+      params.minFont = 22;
+      params.maxFont = 22;
+    }
 
     if ($(this).text().length <= maxlength) {
       params.fontRatio = $(this).text().length;
-      $(this).css('line-height', '30px');
+      $(this).css('line-height', '35px');
     }
     else {
       params.fontRatio = maxlength;
-      $(this).css('line-height', '22px');
+      $(this).css('line-height', '17px');
     };
 
     $(this).flowtype(params);
@@ -439,20 +461,27 @@ SC9L10109.setReservationList = function (data) {
 
   $(".chip-meiginin-name").find(".chip-kana").each(function () {
     var params = {};
-    var maxlength = 30;
+    var maxlength = 20;
 
-    params.minimum = 120;
-    params.maximum = 120;
-    params.minFont = 16;
-    params.maxFont = 16;
+    params.minimum = 200;
+    params.maximum = 200;
 
     if ($(this).text().length <= maxlength) {
-      params.fontRatio = $(this).text().length;
-      $(this).css('line-height', '30px');
+      params.minFont = 20;
+      params.maxFont = 25;
+    }
+    else {
+      params.minFont = 20;
+      params.maxFont = 20;
+    }
+
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length + 1;
+      $(this).css('line-height', '35px');
     }
     else {
       params.fontRatio = maxlength;
-      $(this).css('line-height', '22px');
+      $(this).css('line-height', '17px');
     };
 
     $(this).flowtype(params);
