@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using System.Configuration;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
@@ -243,6 +244,24 @@ namespace Lexus.Omotenashi.L3Biz.Common
             }
 
             return workVal;
+        }
+
+
+
+        /// <summary>
+        /// 画像のURL取得
+        /// </summary>
+        /// <param name="aImg"></param>
+        /// <returns></returns>
+        public static string GetImagePath(string aImg)
+        {
+            string rImg = PgConst.NO_IMAGE;
+            if (aImg != null &&
+                ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] != null)
+            {
+                rImg = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + aImg;
+            }
+            return rImg;
         }
 
     }

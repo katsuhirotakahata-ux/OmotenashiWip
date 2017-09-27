@@ -8,6 +8,7 @@
         <tr class="labelRow">
             <!--<th style="width:100px;">チップNo</th>-->
             <th class="disptimes">戻り時間</th>
+            <th class="picture">画像</th>
             <th class="name">お名前</th>
             <th class="responsibleperson">担当SC</th>
             <th class="model">車種</th>
@@ -33,10 +34,17 @@
                         <span class="kentitime" data-dt="@item.DtKentiFull">@item.DtKenti</span>
                         <span class="returntime" data-dd="@item.DdUModori" data-tm="@item.TmUModori">@item.DtUModori</span>
                     </td>
+                    <td class="customerPicture">
+                        <img src='@Url.Content((@item.MjSkaoImg != null) ? @item.MjSkaoImg : "~/Image/Common/FaceNoImage.jpg")' style="margin-top:10px; width: 90px; height: 105px;"  unselectable="on"/>
+                    </td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
                     <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.MjWtanto</td>
                     <td class="model Ellipsis Ellipsis_model">@item.MJSyasyu</td>
-                    <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
+                    @*<td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>*@
+                    <td class="number Ellipsis Ellipsis_number">
+                        <span class="NoToroku1">@item.MjNoToroku1</span>
+                        <span class="NoToroku2">@item.MjNoToroku2</span>
+                    </td>
                     <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
                     <td class="workingcondition @(item.flgTien == "1" ? " DispTien" : "")">@item.MjSttsWork</td>
 

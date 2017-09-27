@@ -144,6 +144,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                            , L240V.TM_UMODORI  AS TM_UMODORI                      -- 戻り時間
                            , L240V.DD_HKYOTEI  AS DD_HKYOTEI                      -- 引渡予定年月日
                            , L240V.TM_HKYOTEI  AS TM_HKYOTEI                      -- 引渡予定時間
+                           , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- ご本人顔画像（S）
                            , L240V.KN_OKYAKUSE AS KN_OKYAKUSE                     -- お名前（お客様カナ姓)        
                            , L240V.KN_OKYAKUME AS KN_OKYAKUME                     -- お名前（お客様カナ名)        
                            , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)      
@@ -194,6 +195,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                              ON L306T.CD_KAISYA  = L319M.CD_KAISYA 
                              AND L306T.CD_TENPO  = L319M.CD_TENPO
                              AND L306T.CD_PAREA  = L319M.CD_PAREA
+                        LEFT JOIN TVWL241V L241V
+                             ON L240V.CD_RTT = L241V.CD_RTT
+                             AND L240V.CD_CSTMR = L241V.CD_CSTMR
                        WHERE L310T.CD_KAISYA    = :CD_KAISYA
                              AND L310T.CD_TENPO   = :CD_TENPO
                              AND L310T.KB_RCHIP   = :KB_PARENT_CHIP

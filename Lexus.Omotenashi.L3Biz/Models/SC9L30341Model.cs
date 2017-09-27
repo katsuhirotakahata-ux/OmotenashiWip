@@ -187,6 +187,16 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
             public string MjNoToroku { get; set; }
 
             /// <summary>
+            /// 登録番号 (陸支 + 車種区分)
+            /// </summary>
+            public string MjNoToroku1 { get; set; }
+
+            /// <summary>
+            /// 登録番号 (業態 + 整理番号)
+            /// </summary>
+            public string MjNoToroku2 { get; set; }
+
+            /// <summary>
             /// 来店目的
             /// </summary>
             public string MjUmokuteki { get; set; }
@@ -235,6 +245,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
             /// 車両ID
             /// </summary>
             public string CdVcl { get; set; }
+
+            /// <summary>
+            /// 顔画像(S)パス
+            /// </summary>
+            public string MjSkaoImg { get; set; }
         }
 
         /// <summary>
@@ -289,7 +304,10 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
                     data.KbnNouSyasyu = visitor.KbnNouSyasyu;
                     data.CdNoGyotai   = visitor.CdNoGyotai;
                     data.NoNoseiri    = visitor.NoNoseiri;
-                    data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
+                    //data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
+                    data.MjNoToroku1 = visitor.KjRikusim + " " + visitor.KbnNouSyasyu;
+                    data.MjNoToroku2 = visitor.CdNoGyotai + " " + visitor.NoNoseiri;
+                    data.MjSkaoImg   = Util.GetImagePath(visitor.MjSkaoImg);
                     data.MjUmokuteki  = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);

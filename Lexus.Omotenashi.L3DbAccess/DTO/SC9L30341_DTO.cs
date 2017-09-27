@@ -184,6 +184,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("DT_DISABLED")]
         public DateTime? DtDisabled { get; set; }
+
+        /// <summary>
+        /// ご本人顔画像（S）
+        /// </summary>
+        [Column("MJ_SKAOIMG")]
+        public string MjSkaoImg { get; set; }
     }
 
 
