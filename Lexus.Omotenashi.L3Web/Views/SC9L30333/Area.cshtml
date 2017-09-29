@@ -10,6 +10,10 @@
         cellWidth = 100.0 / Model.DispArea.Width;
         cellHeight = 100.0 / Model.DispArea.Height;
     }
+    
+    // 来店入店エリアと高さが2マス分以上のエリアはスクロールボタンを大きくする
+    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN || Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE ||
+                    Model.DispArea.Height > 1;
 }
 
 <div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode">
@@ -30,12 +34,12 @@
                 {
                     @Html.Partial("_SC9L30337", chip)
                 }
-                @*<div class="scrollArrow scrollArrowUp">*@
-                <div class="scrollEnterShopArrow scrollEnterShopArrowUp">
+
+                <div class='@(isLargeScroll ? "scrollEnterShopArrow" : "scrollArrow") scrollArrowUp'>
                     <img class="ImgEnterShopArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")">
                 </div>
-                @*<div class="scrollArrow scrollArrowDown">*@
-                <div class="scrollEnterShopArrow scrollEnterShopArrowDown">
+
+                <div class='@(isLargeScroll ? "scrollEnterShopArrow" : "scrollArrow") scrollArrowDown'>
                     <img class="ImgEnterShopArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")">
                 </div>
             </div>

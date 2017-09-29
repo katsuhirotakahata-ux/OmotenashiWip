@@ -725,18 +725,6 @@ var L30333Const
             //var selfHgt = L30333.getChipsHgt(elm)
             var selfHgt = elm.scrollHeight
 
-            if ($elm.parents("div").find(".scrollEnterShopArrow")) {
-                if (isY != 0)
-                    $elm.find(".scrollEnterShopArrowUp").show()
-                else
-                    $elm.find(".scrollEnterShopArrowUp").hide()
-
-                if ((isY + limitHgt) < selfHgt)
-                    $elm.find(".scrollEnterShopArrowDown").show()
-                else
-                    $elm.find(".scrollEnterShopArrowDown").hide()
-            }
-
             //条件を満たしたボタンを表示
             if (isY != 0)
                 $elm.find(".scrollArrowUp").show()
@@ -2175,7 +2163,19 @@ $(function () {
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
-        var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
+        if ($self.hasClass('scrollEnterShopArrow')) {
+            var area = $self.parents('td').length > 0;
+            if (area) {
+                var scale = $self.parents('.chip-scrollable ').height() / 2;
+                var doneY = ((isY - scale) > 0) ? isY - scale : 0;
+            }
+            else {
+                var doneY = ((isY - L30333.moveY * 4) > 0) ? isY - L30333.moveY * 4 : 0;
+            }
+        }
+        else {
+            var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
+        }
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
             //スクロールボタン表示確認
@@ -2194,7 +2194,18 @@ $(function () {
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
-        var doneY = isY + L30333.moveY;
+        if ($self.hasClass('scrollEnterShopArrow')) {
+            var area = $self.parents('td').length > 0;
+            if (area) {
+                var doneY = isY + $self.parents('.chip-scrollable ').height() / 2;
+            }
+            else {
+                var doneY = isY + L30333.moveY * 4;
+            }
+        }
+        else {
+            var doneY = isY + L30333.moveY;
+        }
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function() {
             //スクロールボタン表示確認
@@ -2205,46 +2216,6 @@ $(function () {
 
         e.stopPropagation()
     });
-
-
-    //入店用スクロール上ボタン　押下時処理
-    $(".scrollEnterShopArrowUp").on("click", function (e) {
-        //クリック要素をキャッシュ
-        var $self = $(e.target);
-        //現在のスクロール量を取得
-        var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
-        //スクロール計算
-        var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY * 4 : 0;
-        //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
-            //スクロールボタン表示確認
-            L30333.checkAllScrollButton()
-
-            L30333.closePopup($self.parents('.area').data('area-id'))
-        });
-
-        e.stopPropagation()
-    });
-
-    //入店用スクロール下ボタン　押下時処理
-    $(".scrollEnterShopArrowDown").on("click", function (e) {
-        //クリック要素をキャッシュ
-        var $self = $(e.target);
-        //現在のスクロール量を取得
-        var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
-        //スクロール計算
-        var doneY = isY + L30333.moveY * 4;
-        //スクロール処理
-        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
-            //スクロールボタン表示確認
-            L30333.checkAllScrollButton()
-
-            L30333.closePopup($self.parents('.area').data('area-id'))
-        })
-
-        e.stopPropagation()
-    });
-
 
     // 検索コールバック関数登録
     L30336.setSearchCallBack(L30333.onclickSearch);
