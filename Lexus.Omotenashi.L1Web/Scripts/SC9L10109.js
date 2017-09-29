@@ -404,12 +404,12 @@ SC9L10109.setReservationList = function (data) {
 
   $(".chip-meiginin-name").find(".chip-shimei-name").each(function () {
     var params = {};
-    var maxlength = 8;
+    var maxlength = 6;
 
     if ($(this).parents(".chip-shimei").find(".chip-shimei-title").length == 0) {
-      params.minimum = 160;
-      params.maximum = 160;
-      $(this).css("max-width", "160px");
+      $(this).css("max-width", "165px");
+      params.minimum = 165;
+      params.maximum = 165;
     }
     else {
       params.minimum = 135;
@@ -419,8 +419,8 @@ SC9L10109.setReservationList = function (data) {
     params.minFont = 16;
     params.maxFont = 27;
 
-    if ($(this).text().length < maxlength) {
-      params.fontRatio = $(this).text().length + 1;
+    if ($(this).text().length <= maxlength) {
+      params.fontRatio = $(this).text().length +1;
       $(this).css('line-height', '35px');
     }
     else {
