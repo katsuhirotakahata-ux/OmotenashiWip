@@ -389,6 +389,7 @@ div.TFloorArea div.L30337-chip-wrap:last-child {
     padding-right: 4px;
     cursor: pointer;
     text-align: left;
+    flex: 0 0 auto;
 }
 .L30337-tag-body {
     background-repeat: no-repeat;
@@ -402,6 +403,8 @@ div.TFloorArea div.L30337-chip-wrap:last-child {
     padding-left: 4px;
     padding-right: 4px;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 
 .L30337-tag-body-normalheight {
@@ -434,4 +437,5 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     font-size: 17px;
     height: 100%;
     width: 100%;
+    flex: 0 1 auto;
 }
