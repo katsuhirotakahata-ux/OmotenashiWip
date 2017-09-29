@@ -391,15 +391,17 @@ body {
     height:80px;
 }
 
-.ImgEnterShopArrowUp {
-    position: absolute;
-    top: 40px;
-    left: 48.5%;
+.ImgParent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
+
+.ImgEnterShopArrowUp,
 .ImgEnterShopArrowDown {
-    position: absolute;
-    top: 40px;
-    left: 48.5%;
+    flex: 0 0 auto;
 }
 
 /*******************************
