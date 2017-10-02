@@ -12,8 +12,8 @@
     }
     
     // 来店入店エリアと高さが2マス分以上のエリアはスクロールボタンを大きくする
-    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN || Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE ||
-                    Model.DispArea.Height > 1;
+    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN; //|| Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE;
+                    
 }
 
 <div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode">
