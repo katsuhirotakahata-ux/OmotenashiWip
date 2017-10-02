@@ -35,7 +35,7 @@
                         <span class="returntime" data-dd="@item.DdUModori" data-tm="@item.TmUModori">@item.DtUModori</span>
                     </td>
                     <td class="customerPicture">
-                        <img src='@Url.Content((@item.MjSkaoImg != null) ? @item.MjSkaoImg : "~/Image/Common/FaceNoImage.jpg")' style="margin-top:10px; width: 90px; height: 105px;"  unselectable="on"/>
+                        <img class="customerPictureDetail" onerror="this.src='~/Image/Common/FaceNoImage.jpg'" src='@Url.Content((@item.MjSkaoImg != null) ? @item.MjSkaoImg + "?<?=date(“YmdHis”)?>" : "~/Image/Common/FaceNoImage.jpg")' style="margin-top:10px; width: 90px; height: 105px;"  unselectable="on" />
                     </td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
                     <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.MjWtanto</td>
