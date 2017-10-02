@@ -2163,7 +2163,7 @@ $(function () {
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
-        if ($self.parent().hasClass('scrollEnterShopArrow')) {
+        if ($self.hasClass('scrollEnterShopArrow')) {
             var area = $self.parents('td').length > 0;
             if (area) {
                 var scale = $self.parents('.chip-scrollable ').height() / 2;
@@ -2194,7 +2194,7 @@ $(function () {
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
-        if ($self.parent().hasClass('scrollEnterShopArrow')) {
+        if ($self.hasClass('scrollEnterShopArrow')) {
             var area = $self.parents('td').length > 0;
             if (area) {
                 var doneY = isY + $self.parents('.chip-scrollable ').height() / 2;
