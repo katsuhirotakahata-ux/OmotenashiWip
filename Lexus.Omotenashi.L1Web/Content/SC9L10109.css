@@ -1,7 +1,11 @@
 ﻿/* 共通ヘッダー デザイン調整 */
 
+body {
+  background-repeat: repeat-y;
+}
+
 .header {
-  width: 100%;
+  width: 1080px;
 }
 
 .title {
