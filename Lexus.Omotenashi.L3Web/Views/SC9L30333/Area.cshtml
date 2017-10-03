@@ -35,15 +35,15 @@
                     @Html.Partial("_SC9L30337", chip)
                 }
 
-                <div class='@(isLargeScroll ? "scrollEnterShopArrow" : "scrollArrow") scrollArrowUp'>
+                <div class='@(isLargeScroll ? "scrollEnterShopArrow" : "scrollArrow showRoom") scrollArrowUp'>
                     <div class="ImgParent">
-                        <img class="ImgEnterShopArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")">
+                        <img class="@(isLargeScroll ? "ImgEnterShopArrowUp" : "ImgArrowUp")" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")">
                     </div>
                 </div>
 
-                <div class='@(isLargeScroll ? "scrollEnterShopArrow" : "scrollArrow") scrollArrowDown'>
+                <div class='@(isLargeScroll ? "scrollEnterShopArrow" : "scrollArrow showRoom") scrollArrowDown'>
                     <div class="ImgParent">
-                        <img class="ImgEnterShopArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")">
+                        <img class="@(isLargeScroll ? "ImgEnterShopArrowDown" : "ImgArrowDown")" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")">
                     </div>
                 </div>
             </div>
