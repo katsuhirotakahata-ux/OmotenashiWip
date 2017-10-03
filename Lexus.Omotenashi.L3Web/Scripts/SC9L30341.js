@@ -1795,6 +1795,14 @@ $(function () {
     //SessionStorage確認
     L30341Biz.checkSessionCoidition();
 
+    /*画像なしの場合*/
+    $('.customerPictureDetail').error(function () {
+        $(this).attr({
+            src: 'Image/Common/FaceNoImage.jpg',
+            alt: 'no image'
+        });
+    });
+
     $.when(
         //---------------------
         //ロケーション取得
@@ -1815,6 +1823,13 @@ $(function () {
     }).always(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();
+        /*画像なしの場合*/
+        $('.customerPictureDetail').error(function () {
+            $(this).attr({
+                src: 'Image/Common/FaceNoImage.jpg',
+                alt: 'no image'
+            });
+        });
     });
 
     //---------------------

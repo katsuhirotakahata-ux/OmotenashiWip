@@ -2123,11 +2123,11 @@ $(function () {
 
     /* スクロールバー移動 */
     $(".scrollArrowUp").on("click", function () {
-        L30332.onbtnScroll($(this).data("tfloor"), -L30332Const.CHIP_SIZE);
+        L30332.onbtnScroll($(this).data("tfloor"), -L30332Const.CHIP_SIZE * 4);
     });
 
     $(".scrollArrowDown").on("click", function () {
-        L30332.onbtnScroll($(this).data("tfloor"), L30332Const.CHIP_SIZE);
+        L30332.onbtnScroll($(this).data("tfloor"), L30332Const.CHIP_SIZE * 4);
     });
 
     /*エリアスクロール*/
@@ -2141,11 +2141,11 @@ $(function () {
         L30332.dispScroll(this, '.ScScrollUp', '.ScScrollDown');
     });
     $(".ScScrollUp").on("click", function () {
-        $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() - 59) }, "fast");
+        $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() - 59 * 10) }, "fast");
     });
 
     $(".ScScrollDown").on("click", function () {
-        $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() + 59) }, "fast");
+        $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() + 59 * 10) }, "fast");
     });
 
     /* SCステータス更新 */

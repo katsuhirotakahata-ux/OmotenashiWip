@@ -192,7 +192,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // 同伴者リスト
                 SC9L30337Companion oneCmpn = new SC9L30337Companion();
                 oneCmpn.CustomerNo = cmpn[i].cdCstmr;
-                oneCmpn.ImagePath = GetImagePath(cmpn[i].MjSkaoImg);
+                oneCmpn.ImagePath = Util.GetImagePath(cmpn[i].MjSkaoImg);
                 cmpnList.Add(oneCmpn);
             }
 
@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.FloorCode = cstmr.cdTFloor;                                       // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                         // エリアコード
             ret.TableNo = cstmr.cdTableNo;                                        // テーブルNo
-            ret.ImagePath = GetImagePath(cstmr.mjKaoImage);                       // 顔イメージ
+            ret.ImagePath = Util.GetImagePath(cstmr.mjKaoImage);                  // 顔イメージ
             ret.Name = cstmr.mjOkyaku;                                            // お客様名称
             ret.Vehicle = cstmr.mjSyasyu;                                         // 車種
             ret.Number = cstmr.noSeiri;                                           // 登録番号
@@ -350,21 +350,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             return ret;
         }
 
-        /// <summary>
-        /// 画像のURL取得
-        /// </summary>
-        /// <param name="aImg"></param>
-        /// <returns></returns>
-        public string GetImagePath(string aImg) 
-        {
-            string rImg = PgConst.NO_IMAGE;
-            if (aImg != null && 
-                ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] != null)
-            {
-                rImg = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + aImg;
-            }
-            return rImg;
-        }
 
         #endregion
     }

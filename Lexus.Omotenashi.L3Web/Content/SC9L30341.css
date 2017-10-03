@@ -133,7 +133,7 @@ tbody.scrollBody {
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
     width: 1828px;
-    height: 80px;
+    height: 125px;
     display: block;
 }
 
@@ -147,34 +147,35 @@ tbody.scrollBody {
 	font-weight: normal;
 	background: #333333;
 	text-align: left;
-	padding: 15px 0 6px 30px;
+	padding: 15px 0 6px 20px;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table td {
 	font-size: 24px;
 	font-weight: normal;
 	color: #000;
 	background: #f5f5f5;
-	padding: 0 0 0 30px;
+	padding: 0 0 0 20px;
     vertical-align: middle;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .disptimes { width: 150px; max-width: 150px; min-height: 80px; max-height: 80px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .disptimes { width: 150px; max-width: 150px; min-height: 60px; max-height: 60px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .picture{ width: 110px; max-width: 110px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 255px; max-width: 255px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 130px; max-width: 130px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 160px; max-width: 160px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 264px; max-width: 264px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 164px; max-width: 164px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 190px; max-width: 190px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .workingcondition{ width: 160px; max-width: 160px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .keypass{ width: 85px; max-width: 85px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .locationinfo{ width: 130px; max-width: 130px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .note{ width: 285px; max-width: 285px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .note{ width: 285px; max-width: 275px;}
 
 #chip-customer-info-board-listbox .chip-customer-info-board-list table td.DispTien {
     color : #f8b500;
     text-shadow: 1px 1px 1px #888;
 }
 
-.disptimes .kentitime, .disptimes .returntime {
+.disptimes .kentitime, .disptimes .returntime, .number .NoToroku1, .number .NoToroku2{
     width: 120px;
     font-size: 0.9em;
     text-align: center;
@@ -201,7 +202,7 @@ tbody.scrollBody {
 
 .note .noteText {
     height: 60px;
-    width: 250px;
+    width: 240px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -225,6 +226,10 @@ tbody.scrollBody {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.customerPicture {
+    width: 110px;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn {

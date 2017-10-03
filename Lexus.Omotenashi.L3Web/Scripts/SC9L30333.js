@@ -2163,7 +2163,19 @@ $(function () {
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
-        var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
+        if ($self.hasClass('scrollEnterShopArrow')) {
+            var area = $self.parents('td').length > 0;
+            if (area) {
+                var scale = $self.parents('.chip-scrollable ').height() / 2;
+                var doneY = ((isY - scale) > 0) ? isY - scale : 0;
+            }
+            else {
+                var doneY = ((isY - L30333.moveY * 4) > 0) ? isY - L30333.moveY * 4 : 0;
+            }
+        }
+        else {
+            var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
+        }
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function () {
             //スクロールボタン表示確認
@@ -2182,7 +2194,18 @@ $(function () {
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
-        var doneY = isY + L30333.moveY;
+        if ($self.hasClass('scrollEnterShopArrow')) {
+            var area = $self.parents('td').length > 0;
+            if (area) {
+                var doneY = isY + $self.parents('.chip-scrollable ').height() / 2;
+            }
+            else {
+                var doneY = isY + L30333.moveY * 4;
+            }
+        }
+        else {
+            var doneY = isY + L30333.moveY;
+        }
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).animate({ scrollTop: doneY }, 250, function() {
             //スクロールボタン表示確認
