@@ -478,6 +478,7 @@ body {
 }
   .chip-meiginin-name .chip-kana {
     width: 200px;
+    overflow: hidden;
   }
   .chip-meiginin-name .chip-shimei {
     width: 200px;
@@ -640,7 +641,7 @@ body {
 .chip-gyme {
     position: absolute;
     left: 530px;
-    top: 47px;
+    top: 44px;
     width: 390px;
     font-size: 20px;
     color: #daba24;

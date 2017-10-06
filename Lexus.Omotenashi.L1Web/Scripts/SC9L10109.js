@@ -416,15 +416,17 @@ SC9L10109.setReservationList = function (data) {
       params.maximum = 135;
     }
 
-    params.minFont = 16;
-    params.maxFont = 27;
 
     if ($(this).text().length <= maxlength) {
-      params.fontRatio = $(this).text().length +1;
+      params.fontRatio = $(this).text().length + 1;
+      params.minFont = 14;
+      params.maxFont = 27;
       $(this).css('line-height', '35px');
     }
     else {
       params.fontRatio = maxlength;
+      params.minFont = 14;
+      params.maxFont = 14;
       $(this).css('line-height', '17px');
     };
 
@@ -439,12 +441,12 @@ SC9L10109.setReservationList = function (data) {
     params.maximum = 330;
 
     if ($(this).text().length <= maxlength) {
-      params.minFont = 22;
+      params.minFont = 19;
       params.maxFont = 25;
     }
     else {
-      params.minFont = 22;
-      params.maxFont = 22;
+      params.minFont = 19;
+      params.maxFont = 19;
     }
 
     if ($(this).text().length <= maxlength) {
@@ -467,12 +469,12 @@ SC9L10109.setReservationList = function (data) {
     params.maximum = 200;
 
     if ($(this).text().length <= maxlength) {
-      params.minFont = 20;
+      params.minFont = 19;
       params.maxFont = 25;
     }
     else {
-      params.minFont = 20;
-      params.maxFont = 20;
+      params.minFont = 19;
+      params.maxFont = 19;
     }
 
     if ($(this).text().length <= maxlength) {
