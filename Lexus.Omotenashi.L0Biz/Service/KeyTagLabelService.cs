@@ -86,13 +86,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
-            if ((IsGateCameraMode(kaisyaCd, tenpoCd)) &&
-                (string.IsNullOrEmpty(dto.CdGCamera)))
-            {
-                Log.Error("ゲートカメラコードが未入力");
-                return;
-            }
-
             if (IsPrintableCar(dto) == false)
             {
                 // 印刷しない
@@ -227,11 +220,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (IsGateCameraMode(kaisyaCd, tenpoCd))
             {
-                // ゲートカメラ打ち分けモードの場合
-                name = DbContext.KeyTagLabel.GetPrinterName(kaisyaCd, tenpoCd, dto.CdGCamera);
-                if (name == null)
+                if (!string.IsNullOrEmpty(dto.CdGCamera))
                 {
-                    Log.Error(string.Format("ゲートカメラコード[{0}]のプリンターが設定されていません", dto.CdGCamera.Trim()));
+                    // ゲートカメラ打ち分けモードの場合
+                    name = DbContext.KeyTagLabel.GetPrinterName(kaisyaCd, tenpoCd, dto.CdGCamera);
+                    if (name == null)
+                    {
+                        Log.Error(string.Format("ゲートカメラコード[{0}]のプリンターが設定されていません", dto.CdGCamera.Trim()));
+                    }
+                }
+                else
+                {
+                    Log.Error("ゲートカメラコードが未入力");
                 }
             }
             else
