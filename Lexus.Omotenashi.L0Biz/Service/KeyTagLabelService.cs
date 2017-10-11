@@ -226,7 +226,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     name = DbContext.KeyTagLabel.GetPrinterName(kaisyaCd, tenpoCd, dto.CdGCamera);
                     if (string.IsNullOrEmpty(name))
                     {
-                        Log.Error(string.Format("ゲートカメラコード[{0}]のプリンターが設定されていません", dto.CdGCamera.Trim()));
+                        Log.Error(string.Format("ゲートコード[{0}]のプリンターが設定されていません", dto.CdGCamera.Trim()));
                     }
                 }
                 else

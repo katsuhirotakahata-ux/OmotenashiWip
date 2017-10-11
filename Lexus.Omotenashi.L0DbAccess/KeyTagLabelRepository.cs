@@ -61,11 +61,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         public string GetPrinterName(string kaisyaCd, string tempoCd, string gateCameraCd)
         {
             string sql =
-                "SELECT TVWL030M.MJ_PRINTER "
+                "SELECT MJ_PRINTER "
               + "FROM TVWL030M "
-              + "JOIN TVWL201M "
-              + "  ON TVWL201M.CD_KAISYA = TVWL030M.CD_KAISYA AND TVWL201M.CD_TENPO = TVWL030M.CD_TENPO AND TVWL201M.CD_GETO = TVWL030M.CD_GETO "
-              + "WHERE TVWL201M.CD_KAISYA = :CD_KAISYA AND TVWL201M.CD_TENPO = :CD_TENPO AND TVWL201M.CD_GCAMERA = :CD_GCAMERA ";
+              + "WHERE CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND CD_GETO = :CD_GCAMERA ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
