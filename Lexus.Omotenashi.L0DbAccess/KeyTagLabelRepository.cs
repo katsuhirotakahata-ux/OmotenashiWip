@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT CD_RTT, FG_NEW, KB_RTT, CD_UKEST, CD_UMOKUTEKI, "
-              + "KJ_OKYAKUM, KJ_SIYOM, MJ_SYASYU, NO_NOSEIRI, MJ_RTMOKUTEKI, KB_UMATIGAISYUTU, DT_KENTI, DD_UMODORI, TM_UMODORI, MJ_RYUUI, MJ_SNTAGYME "
+              + "KJ_OKYAKUM, KJ_SIYOM, MJ_SYASYU, NO_NOSEIRI, MJ_RTMOKUTEKI, KB_UMATIGAISYUTU, DT_KENTI, DD_UMODORI, TM_UMODORI, MJ_RYUUI, MJ_SNTAGYME, CD_GCAMERA "
               + "FROM TVWL240V "
               + "WHERE CD_RTT = :CD_RTT ";
 
@@ -49,6 +49,45 @@ namespace Lexus.Omotenashi.L0DbAccess
             var dto = new KeyTagDTO();
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
             return dto;
+        }
+
+        /// <summary>
+        /// プリンター名を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tempoCd"></param>
+        /// <param name="gateCameraCd"></param>
+        /// <returns></returns>
+        public string GetPrinterName(string kaisyaCd, string tempoCd, string gateCameraCd)
+        {
+            string sql =
+                "SELECT TVWL030M.MJ_PRINTER "
+              + "FROM TVWL030M "
+              + "JOIN TVWL201M "
+              + "  ON TVWL201M.CD_KAISYA = TVWL030M.CD_KAISYA AND TVWL201M.CD_TENPO = TVWL030M.CD_TENPO AND TVWL201M.CD_GETO = TVWL030M.CD_GETO "
+              + "WHERE TVWL201M.CD_KAISYA = :CD_KAISYA AND TVWL201M.CD_TENPO = :CD_TENPO AND TVWL201M.CD_GCAMERA = :CD_GCAMERA ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tempoCd);
+            command.Add(":CD_GCAMERA", gateCameraCd.PadRight(128));
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            if (!dt.Rows[0].IsNull(0))
+            {
+                return dt.Rows[0].Field<string>(0).Trim();
+            }
+            else
+            {
+                return null;
+            }
         }
     }
 }
