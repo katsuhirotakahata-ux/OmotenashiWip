@@ -237,7 +237,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
 
-            ret.VisitingTime = cstmr.dtGmodori == null ? cstmr.dtKenti : cstmr.dtGmodori; // 入店時間
+            ret.VisitingTime = cstmr.dtKenti;                                     // 入店時間
 
             ret.KentiTime = cstmr.dtKenti;                                        // 検知日時
             ret.InTime = cstmr.dtUketuke;                                         // 受付時間
