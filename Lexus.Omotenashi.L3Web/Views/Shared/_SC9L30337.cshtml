@@ -45,9 +45,14 @@
     {
         warningType = 2;
     }
-    else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if (Model.IsCheckTeaTime.Equals("1"))
     {
         warningType = 3;
+    }
+    //else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if ((Model.IsCheckTeaTime.Equals("2")) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    {
+        warningType = 4;
     }
 
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
@@ -120,7 +125,9 @@
          @* チップNo         *@ data-chip-no="@Model.ChipNo" 
          @* チップ区分       *@ data-chip-type="@Model.ChipType"
          @* フロアコード     *@ data-floor-code="@Model.FloorCode" 
+         @* フロア区分       *@ data-floor-kb="@Model.FloorCode" 
          @* エリアコード     *@ data-area-code="@Model.AreaCode" 
+         @* エリア区分       *@ data-area-kb="@Model.AreaKb" 
          @* テーブルNo       *@ data-table-no="@Model.TableNo"
          @*                  *@ data-completed="@Model.IsCompleted" 
          @* 受付時間         *@ data-in-time="@inTime" 
@@ -202,14 +209,15 @@
             </div>
         </div>
         <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-        <div class="L30337-divWarning@(warningType == 3 ? "" : " L30337-hidden")">
+        <div class="L30337-divWarning@(warningType == 4 ? "" : " L30337-hidden")">
             <div style="display: flex; height: 100%; flex-direction: column; justify-content: flex-start;">
                 <div style="flex: 0 0 66%;">
                 </div>
                 <div style="flex: 0 0 34%; background-color: rgba(255, 0, 0, 0.3); text-align: center; vertical-align: middle; display: flex; flex-direction: column; justify-content: center; align-items: center;">
                     <p class="L30337-spnCompleted L30337-hidden">完了</p>
                     <p class="L30337-spnDelayed L30337-hidden">遅延</p>
-                    <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
+                    <p class="L30337-spnTeaTimeFirst@((warningType == 3) ? "" : " L30337-hidden")">呈茶</p>
+                    <p class="L30337-spnTeaTime@((warningType == 4) ? "" : " L30337-hidden")">再呈茶</p>
                 </div>
             </div>
         </div>

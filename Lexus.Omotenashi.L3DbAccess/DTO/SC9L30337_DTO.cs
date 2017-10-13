@@ -221,6 +221,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string cdTArea { get; set; }
 
         /// <summary>
+        /// エリア区分
+        /// </summary>
+        [Column("KB_TAREA")]
+        public string kbTArea { get; set; }
+
+        /// <summary>
         /// テーブルNo
         /// </summary>
         [Column("CD_TABLENO")]

@@ -51,9 +51,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string FloorCode { get; set; }
 
         /// <summary>
+        /// フロア区分
+        /// </summary>
+        public string FloorKb { get; set; }
+
+        /// <summary>
         /// 店内エリアコード
         /// </summary>
         public string AreaCode { get; set; }
+
+        /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string AreaKb { get; set; }
 
         /// <summary>
         /// テーブルNo
@@ -198,7 +208,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 呈茶チェックフラグ
         /// </summary>
-        public bool IsCheckTeaTime { get; set; }
+        public string IsCheckTeaTime { get; set; }
 
         /// <summary>
         /// 再呈茶遅延通知フラグ

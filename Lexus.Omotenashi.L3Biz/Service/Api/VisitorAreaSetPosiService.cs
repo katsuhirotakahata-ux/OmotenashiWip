@@ -34,6 +34,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 呈茶指示実行フラグ
         /// </summary>
         public bool TSijiFlag { get; set; }
+
+        /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string TAreaKb { get; set; }
+
+        /// <summary>
+        /// 移動前店内エリアCD
+        /// </summary>
+        public string PrevTAreaCd { get; set; }
+
+        /// <summary>
+        /// 移動前店内エリア区分
+        /// </summary>
+        public string PrevTAreaKb { get; set; }
     }
     #endregion
 
@@ -94,6 +109,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             
+            //移動前(入店or来店)⇒移動先(店内エリア)の場合「呈茶アラート」を表示する。
+            if ((arg.PrevTAreaKb == L3Constant.DB.KB_TAREA.RAITEN || arg.PrevTAreaKb == L3Constant.DB.KB_TAREA.ENTRANCE) 
+                && arg.TAreaKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
+                arg.TSijiFlag = true;
+
+
             if (arg.TSijiFlag)
             {
                 // 呈茶指示登録API実行

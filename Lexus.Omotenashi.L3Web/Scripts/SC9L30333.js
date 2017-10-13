@@ -190,6 +190,17 @@ var L30333Const
         },
 
         /**
+         * 店内エリア区分取得
+         * @param {jQuery} area - エリア要素
+         */
+        getAreaKb: function (area) {
+            if (L3Common.isNullOrEmpty(area))
+                return ''
+            return area.data('area-category')
+        },
+
+
+        /**
          * テーブルNo取得
          * @param {jQuery} tbl - エリアテーブル要素
          */
@@ -358,9 +369,10 @@ var L30333Const
          * @param {number} id - 来店通知ID
          * @param {number} no - チップNo
          * @param {number} ar - 店内エリアコード
+         * @param {number} ak - 店内エリア区分
          * @param {number} tb - テーブルNo
          */
-        getCompanionView: function (id, no, ar, tb) {
+        getCompanionView: function (id, no, ar, ak, tb) {
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
                 {
                     rttId: id,
@@ -391,6 +403,7 @@ var L30333Const
                                     L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
                                     var dd = $(event.target)
                                     L30337Model.draggingData.areaCode = ar
+                                    L30337Model.draggingData.areaKb = ak
                                     L30337Model.draggingData.tableNo = tb
                                     gPushQueue.StopMonitor()
                                 },
@@ -611,14 +624,16 @@ var L30333Const
                         var id = L30337Model.draggingData.id
                         var no = L30337Model.draggingData.chipNo
                         var fromArea = L30337Model.draggingData.areaCode
+                        var fromAreaKb = L30337Model.draggingData.areaKb
                         var fromTable = L30337Model.draggingData.tableNo
                         var toArea = L30333.getAreaCd(target.parents('.area'))
+                        var toAreaKb = L30333.getAreaKb(target.parents('.area'))
 
                         // お客様位置登録API実行
                         var tbl = chip.parents('.table')
                         if (tbl.length > 0) {
                             var toTable = L30333.getTableNo(tbl)
-                            L30333Biz.moveTable(id, no, toArea, toTable, fromArea, fromTable)
+                            L30333Biz.moveTable(id, no, toArea, toAreaKb, toTable, fromArea, fromAreaKb, fromTable)
                         }
                         else {
                             L30333Biz.moveArea(id, no, toArea, fromArea)
@@ -1226,16 +1241,20 @@ var L30333Const
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          * @param {string} areaCd - エリアコード
-         * @param {string} fromArea - 移動元エリアコード
-         * @param {string} fromTable - テーブルNo
+         * @param {string} areaKb - エリア区分
+         * @param {string} fromArea   - 移動前エリアコード
+         * @param {string} fromAreaKb - 移動前エリア区分
+         * @param {string} fromTable - 移動前テーブルNo
          */
-        moveArea: function (rttId, chipNo, areaCd, fromArea, fromTable) {
+        moveArea: function (rttId, chipNo, areaCd, areaKb, fromArea, fromAreaKb, fromTable) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_AREA,
                 {
                     rttId: rttId,
                     chipNo: chipNo,
                     toArea: areaCd,
+                    toAreaKb: areaKb,
                     fromArea: fromArea,
+                    fromAreaKb: fromAreaKb,
                     fromTable: fromTable
                 })
             p.done(function (data) {
@@ -1252,19 +1271,23 @@ var L30333Const
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          * @param {string} areaCd - エリアコード
+         * @param {string} areaKb - エリア区分
          * @param {string} tableNo - テーブルNo
          * @param {string} fromArea - 移動前エリアコード
+         * @param {string} fromAreaKb - 移動前エリア区分
          * @param {string} fromTable - 移動前テーブルNo
          */
-        moveTable: function (rttId, chipNo, areaCd, tableNo, fromArea, fromTable) {
+        moveTable: function (rttId, chipNo, areaCd, areaKb, tableNo, fromArea, fromAreaKb, fromTable) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_TABLE,
                 {
                     rttId: rttId,
                     chipNo: chipNo,
                     toArea: areaCd,
+                    toAreaKb: areaKb,
                     toTable: tableNo,
                     fromArea: fromArea,
-                    fromTable: fromTable,
+                    fromAreaKb: fromAreaKb,
+                    fromTable: fromTable
                 })
             p.done(function (data) {
                 if (data == -1) {
@@ -1994,7 +2017,7 @@ $(function () {
     // 同伴者リスト表示イベントハンドラ設定
     L30337.CompanionView = function (attr) {
         var d = new $.Deferred()
-        var p = L30333.getCompanionView(attr.id, attr.chipNo, attr.areaCode, attr.tableNo)
+        var p = L30333.getCompanionView(attr.id, attr.chipNo, attr.areaCode, attr.areaKb, attr.tableNo)
         p.done(function () { d.resolve() })
         p.fail(function () { d.reject() })
         return d
@@ -2098,6 +2121,7 @@ $(function () {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
             var areaCd = L30333.getAreaCd(target.parents('.area'))
+            var areaKb = L30333.getAreaKb(target.parents('.area'))
             var tableNo = L30333.getTableNo(target)
 
             if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
@@ -2106,7 +2130,7 @@ $(function () {
 
                     if (areaCd != L30337Model.draggingData.areaCode ||
                         areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
-                        L30333Biz.moveTable(id, no, areaCd, tableNo, L30337Model.draggingData.areaCode, L30337Model.draggingData.tableNo)
+                        L30333Biz.moveTable(id, no, areaCd, areaKb, tableNo, L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo)
                 }
             }
             else {
@@ -2130,7 +2154,10 @@ $(function () {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
             var areaCd = L30333.getAreaCd(target.parents('.area'))
+            var areaKb = L30333.getAreaKb(target.parent('.area'))
             var tableNo = L30337Model.draggingData.tableNo
+            
+
 
             if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
                 // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
@@ -2138,7 +2165,7 @@ $(function () {
 
                     // チップなら移動
                     if (areaCd != L30337Model.draggingData.areaCode)
-                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode, tableNo)
+                        L30333Biz.moveArea(id, no, areaCd, areaKb, L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo)
                 }
             }
             else {
