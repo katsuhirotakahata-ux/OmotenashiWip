@@ -883,14 +883,15 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
-
+        
         /// <summary>
         /// ご用命リストテーブルにステータスを更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="StatusCD">ステータス</param>
+        /// <param name="GoyoumeiId">来店通知ID</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD)
+        public int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD, string GoyoumeiId)
         {
             int ret = 0;
             try
@@ -899,26 +900,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
-                    sql.AppendLine("MERGE INTO TVWL021T T1 ");
-                    sql.AppendLine("  USING TVWL225T T2 ");
-                    sql.AppendLine("  ON ( ");
-                    sql.AppendLine("    (T1.CD_YOYAKU = T2.CD_YOYAKU ");        //予約コードに紐づく
-                    sql.AppendLine("    OR (T1.CD_KAISYA = T2.CD_KAISYA ");     //または、予約に紐づいていない未完了
-                    sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
-                    sql.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
-                    sql.AppendLine("    AND T1.CD_VCL = T2.CD_VCL ");
-                    sql.AppendLine("    AND T1.CD_STATUS = '00' ");
-                    sql.AppendLine("    AND (T1.CD_YOYAKU IS NULL OR T1.CD_YOYAKU = 0) "); 
-                    sql.AppendLine("    ) )");
-                    sql.AppendLine("    AND T2.CD_RTT = :CD_RTT ");
-                    sql.AppendLine("  ) ");
-                    sql.AppendLine("  WHEN MATCHED THEN UPDATE ");
-                    sql.AppendLine("SET");
-                    sql.AppendLine("    T1.CD_RTUKE = :CD_RTT");
-                    sql.AppendLine("  , T1.CD_STATUS = :CD_STATUS");
-                    sql.AppendLine("  , T1.DT_KOSIN = SYSDATE");
-                    sql.AppendLine("  , T1.CD_KSNSYA = :CD_KSNSYA");
-                    sql.AppendLine("  , T1.CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine(" UPDATE TVWL021T T1 ");
+                    sql.AppendLine("    SET T1.CD_RTUKE = :CD_RTT ");
+                    sql.AppendLine("      , T1.CD_STATUS = :CD_STATUS ");
+                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_GYMELIST = :CD_GYMELIST ");
 
                     command.CommandText = sql.ToString();
 
@@ -927,6 +915,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_STATUS", StatusCD);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_GYMELIST", GoyoumeiId);
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -1224,6 +1213,75 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return ret;
+        }
+        
+        /// <summary>
+        /// 受付完了時に更新対象となるご用命情報を取得する。
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>受付完了時に更新対象となるご用命情報を</returns>
+        public DataTable GetUpdateTargetGoyomeiIdReceptionCompletion(decimal NotifyVisitID)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM ( ");
+                sql.AppendLine(" SELECT T21Y.CD_VCL, T21Y.CD_CSTMR, T21Y.CD_GYMELIST ");
+                sql.AppendLine("   FROM TVWL225T T25 ");
+                sql.AppendLine("   LEFT JOIN ");
+                sql.AppendLine("        TVWL101T T01 --予約リスト ");
+                sql.AppendLine("     ON T25.CD_YOYAKU = T01.CD_YOYAKU ");
+                sql.AppendLine("    AND T25.CD_KAISYA = T01.CD_KAISYA ");
+                sql.AppendLine("    AND T25.CD_TENPO = T01.CD_TENPO    ");
+                sql.AppendLine("   LEFT JOIN ");
+                sql.AppendLine("      ( SELECT ");
+                sql.AppendLine("               T.CD_KAISYA, T.CD_TENPO, T.CD_VCL, T.CD_CSTMR, T.DT_YOYAKU, T.TM_YOTEI, T.CD_GYMELIST ");
+                sql.AppendLine("          FROM TVWL021T T  ");
+                sql.AppendLine("         WHERE T.CD_YOYAKU IS NOT NULL ");
+                sql.AppendLine("           AND T.CD_RTUKE  IS NULL  -- 受付完了していないもの ");
+                sql.AppendLine("           AND T.CD_STATUS = '00'  ");
+                sql.AppendLine("           AND T.CD_YOYAKU > 0 ");
+                sql.AppendLine("      ) T21Y ");
+                sql.AppendLine("     ON  T21Y.CD_KAISYA  = T01.CD_KAISYA ");
+                sql.AppendLine("     AND T21Y.CD_TENPO   = T01.CD_TENPO ");
+                sql.AppendLine("     AND T21Y.CD_VCL     = T01.CD_VCL ");
+                sql.AppendLine("     AND T21Y.CD_CSTMR   = T01.CD_CSTMR ");
+                sql.AppendLine("     AND T21Y.DT_YOYAKU  = T01.DT_YOYAKU ");
+                sql.AppendLine("     AND T21Y.TM_YOTEI   = T01.TM_YOTEI ");
+                sql.AppendLine("  WHERE T25.CD_RTT = :CD_RTT ");
+                sql.AppendLine("   ");
+                sql.AppendLine(" UNION ALL ");
+                sql.AppendLine("  ");
+                sql.AppendLine(" SELECT T21R.CD_VCL, T21R.CD_CSTMR, T21R.CD_GYMELIST ");
+                sql.AppendLine("   FROM TVWL225T T25 ");
+                sql.AppendLine("     --来店?受付完了前のご用命の集計 ");
+                sql.AppendLine("   LEFT JOIN ");
+                sql.AppendLine("     (SELECT T.CD_KAISYA , T.CD_TENPO , T.CD_VCL,  T.CD_CSTMR, TRUNC(T.DT_SAKUSEI) DD_SAKUSEI, T.CD_GYMELIST ");
+                sql.AppendLine("        FROM TVWL021T T  ");
+                sql.AppendLine("       WHERE T.CD_STATUS  = '00'  ");
+                sql.AppendLine("         AND T.DT_SAKUSEI >= TRUNC(SYSDATE-90) ");
+                sql.AppendLine("         AND (T.CD_YOYAKU  IS NULL  OR T.CD_YOYAKU = 0) ");
+                sql.AppendLine("         AND T.CD_RTUKE   IS NULL  -- 受付完了していないもの ");
+                sql.AppendLine("     ) T21R ");
+                sql.AppendLine("    ON  T21R.CD_KAISYA  = T25.CD_KAISYA ");
+                sql.AppendLine("    AND T21R.CD_TENPO   = T25.CD_TENPO ");
+                sql.AppendLine("    AND T21R.CD_CSTMR   = T25.CD_CSTMR ");
+                sql.AppendLine("    AND T21R.CD_VCL     = T25.CD_VCL  ");
+                sql.AppendLine("    AND T25.DT_KENTI BETWEEN T21R.DD_SAKUSEI AND T21R.DD_SAKUSEI + 1 ");
+                sql.AppendLine("  WHERE T25.CD_RTT = :CD_RTT ");
+                sql.AppendLine(" ) ");
+
+                command.CommandText = sql.ToString();
+                command.Add(":CD_RTT", NotifyVisitID);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
         }
 
         #endregion

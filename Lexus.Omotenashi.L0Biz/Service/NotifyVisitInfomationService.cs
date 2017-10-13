@@ -558,7 +558,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // ご用命リストテーブルに来店通知IDを更新する
-            this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetUpdateTargetGoyomeiIdReceptionCompletion(NotifyVisitID);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    string id = row["CD_GYMELIST"].ToString();
+
+                    if (!string.IsNullOrWhiteSpace(id))
+                    {
+                        this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, L0Constant.TVWL021TConst.CD_STATUS.Effectiveness, id);
+                    }
+                }
+            }
+            
             // 申し送りリストテーブルに来店通知IDを更新する
             this.DbContext.NotifyVisitInfomation.UpdateTVWL022TCdRtuke(NotifyVisitID);
 

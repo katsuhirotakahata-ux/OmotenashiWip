@@ -168,8 +168,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="StatusCD">ステータス</param>
+        /// <param name="GoyoumeiId">来店通知ID</param>
         /// <returns>処理結果コード</returns>
-        int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD);
+        int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD, string GoyoumeiId);
 
         /// <summary>
         /// 申し送りリストテーブルにステータスを更新する
@@ -209,5 +210,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="DtGmodori">外出戻り日時</param>
         /// <returns>処理結果コード</returns>
         int UpdateGaisyutuModoriDt(decimal NotifyVisitID, DateTime? DtGmodori);
+        
+        /// <summary>
+        /// 受付完了時に更新対象となるご用命情報を取得する。
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>受付完了時に更新対象となるご用命情報を</returns>
+        DataTable GetUpdateTargetGoyomeiIdReceptionCompletion(decimal NotifyVisitID);
     }
 }
