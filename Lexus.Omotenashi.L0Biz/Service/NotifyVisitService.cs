@@ -289,6 +289,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string wTantoTen = string.Empty;         //ウォッチ用担当者/社
                 string staffTen = string.Empty;         //担当店舗コード
                 string okonomi = string.Empty;          //お好み
+                string tantoTs = string.Empty;          //担当TS
 
                 //登録した来店通知情報を取得する
                 var registData = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(info.Notification.CdRtt);
@@ -310,6 +311,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     zokusei = registRow["KB_KYAKUZOKUSEI"].ToString();              //客属性
                     wTantoTen = registRow["MJ_WTANTO"].ToString();                  //ウォッチ用担当者/社
                     staffTen = registRow["CD_STAFFTEN"].ToString();                 //担当店舗コード
+
+                    // 担当TS
+                    if (IsDispTantoTs(notifyEntity.CdKaisya, notifyEntity.CdTenpo))
+                    {
+                        tantoTs = registRow["KJ_MEKA"].ToString(); 
+                    }
                 }
 
                 // お好み取得
@@ -361,6 +368,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["TANTO"] = wTantoTen;
                     //担当SCコード
                     Parameter["TANTOCODE"] = customerEntity.CdStaff;
+
+                    //担当TS
+                    Parameter["TANTOTS"] = tantoTs;
+
                     //自店舗客フラグ
                     Parameter["FGOWN"] = (customerEntity.CdStafften == notifyEntity.CdTenpo ? "1" : "0");
 
@@ -1630,6 +1641,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sr.Close();
         }
         #endregion
+
+        /// <summary>
+        /// 担当TSの表示有無を判断
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>ture:表示 false:表示しない</returns>
+        private bool IsDispTantoTs(string cdKaisya, string cdTenpo)
+        {
+            SettingMasterModel settingData =
+                this.ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L0Constant.TVWL003MConst.L1.CdGmBlock, L0Constant.TVWL003MConst.L1.KbDispService.CdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L1.CdGmBlock, L0Constant.TVWL003MConst.L1.KbDispService.CdSetting));
+
+                return false;
+            }
+            return L0Constant.TVWL003MConst.L1.KbDispService.On.Equals(settingData.SettingValue.Trim());
+        }
 
         #endregion
     }

@@ -375,6 +375,38 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string CdGmBlock = "L01";
 
                 /// <summary>
+                /// サービス表示区分
+                /// </summary>
+                public static class KbDispService
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0001";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
                 /// グラフ開始時間
                 /// </summary>
                 public static class GraphStartTime
