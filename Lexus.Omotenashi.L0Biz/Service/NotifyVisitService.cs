@@ -315,16 +315,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 担当TS
                     if (IsDispTantoTs(notifyEntity.CdKaisya, notifyEntity.CdTenpo))
                     {
-                        string tsname = registRow["KJ_MEKA"].ToString().Trim();
-
-                        if (string.IsNullOrWhiteSpace(tsname))
-                        {
-                            tantoTs = string.Empty; 
-                        }
-                        else
-                        {
-                            tantoTs = tsname + "TS"; 
-                        }
+                        tantoTs = registRow["KJ_MEKA"].ToString().Trim();
                     }
                 }
 

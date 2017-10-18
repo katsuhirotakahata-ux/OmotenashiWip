@@ -188,7 +188,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 return string.Empty;
             }
 
-            return GetStaffNameOfSei(item.KjMeka) + "TS";
+            return GetStaffNameOfSei(item.KjMeka);
         }
 
         /// <summary>
