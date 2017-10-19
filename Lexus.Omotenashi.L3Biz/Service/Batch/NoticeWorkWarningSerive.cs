@@ -215,6 +215,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Parameter["TANTO"] = data.MjWTanto;
             //担当SCコード
             Parameter["TANTOCODE"] = data.CdStaff;
+            //サービス表示区分が非表示でない場合、担当TS名を格納
+            Parameter["TANTOTS"] = data.KbServiceDisp != "0" ? data.KjTStanto : "";
             //自店舗客フラグ
             Parameter["FGOWN"] = (data.CdStaffTen == data.CdTenpo ? "1" : "0");
             //来店目的

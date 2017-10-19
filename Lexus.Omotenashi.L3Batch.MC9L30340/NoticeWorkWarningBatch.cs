@@ -64,18 +64,25 @@ namespace Lexus.Omotenashi.L3Batch
                     cdTenpo = tenpoCode
                 };
 
+                //L0コンテキスト取得
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                //設定値マスタからサービス入庫区分取得
+                SettingMasterModel setting = l0ServiceContext.SettingMaster.GetSettingMaster(commonParam.cdKaisya, commonParam.cdTenpo, 
+                                                                                             L3Constant.DB.CD_GMBLOCK.L01, 
+                                                                                             L3Constant.CD_SETTING.KB_SERVICE_DISP);
+
                 // 在店顧客情報取得
                 List<MC9L30340Model> instoreCustomer = l3ServiceContext.NoticeWorkWarning.GetInstoreCustomer(commonParam);
                 if (instoreCustomer != null)
                 {
                     // 作業完了警告通知フラグ更新
-                    NoticeWorkComp(commonParam, instoreCustomer);
+                    NoticeWorkComp(commonParam, instoreCustomer, setting.SettingValue);
 
                     // 作業遅延警告通知フラグ更新
-                    NoticeWorkTien(commonParam, instoreCustomer);
+                    NoticeWorkTien(commonParam, instoreCustomer, setting.SettingValue);
 
                     // 再呈茶警告通知フラグ更新
-                    NoticeTeitya(commonParam, instoreCustomer);
+                    NoticeTeitya(commonParam, instoreCustomer, setting.SettingValue);
                 }
             }
             catch(Exception ex)
@@ -94,7 +101,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// <summary>
         /// 作業完了通知
         /// </summary>
-        static void NoticeWorkComp(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
+        static void NoticeWorkComp(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer, string kbServiceDisp)
         {
             // 作業完了対象抽出
             List<MC9L30340Model> workCompList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
@@ -104,6 +111,8 @@ namespace Lexus.Omotenashi.L3Batch
 
             foreach (MC9L30340Model data in workCompList)
             {
+                // サービス表示区分を格納
+                data.KbServiceDisp = kbServiceDisp;
                 // 作業完了通知
                 NoticeWorkComp(commonParam, data);
             }
@@ -146,17 +155,19 @@ namespace Lexus.Omotenashi.L3Batch
         /// <summary>
         /// 作業遅延警告通知
         /// </summary>
-        static void NoticeWorkTien(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
+        static void NoticeWorkTien(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer, string kbServiceDisp)
         {
             // 作業遅延対象抽出
             List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&         // 作業完了日時が現在日付より過去
-                                                                                           warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
-                                                                                           IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
-                                                                                           IsWorkComped(warning) == false &&                                        // 作業完了していない
-                                                                                           warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                 // 通知OKである
-                                                                                           warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
+                                                                                                   warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
+                                                                                                   IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
+                                                                                                   IsWorkComped(warning) == false &&                                        // 作業完了していない
+                                                                                                   warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                 // 通知OKである
+                                                                                                   warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
             foreach (MC9L30340Model data in workTienList)
             {
+                // サービス表示区分を格納
+                data.KbServiceDisp = kbServiceDisp;
                 // 作業遅延通知
                 NoticeWorkTien(commonParam, data);
             }
@@ -201,7 +212,7 @@ namespace Lexus.Omotenashi.L3Batch
         /// <summary>
         /// 再呈茶警告通知
         /// </summary>
-        static void NoticeTeitya(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer)
+        static void NoticeTeitya(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer, string kbServiceDisp)
         {
             try
             {
@@ -214,6 +225,8 @@ namespace Lexus.Omotenashi.L3Batch
 
                 foreach (MC9L30340Model data in teityaList)
                 {
+                    // サービス表示区分を格納
+                    data.KbServiceDisp = kbServiceDisp;
                     // 再呈茶通知を行う
                     NoticeTeitya(commonParam, data);
                 }

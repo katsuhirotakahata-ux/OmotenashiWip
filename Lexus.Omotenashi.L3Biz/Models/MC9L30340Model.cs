@@ -102,6 +102,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjWTanto { get; set; }
 
         /// <summary>
+        /// 担当TS名
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string KjTStanto { get; set; }
+
+        /// <summary>
         /// 来店目的コード
         /// </summary>
         [Column("CD_UMOKUTEKI")]
@@ -263,7 +269,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("CD_UMOKUTEKI_ALL")]
         public string CdMokutekiAll { get; set; }
-
+        
 
         /// <summary>
         /// 通知禁止フラグ
@@ -271,7 +277,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("FG_TUTIKINSI")]
         public int IS_NOTICE { get; set; }
 
-
+        /// <summary>
+        /// サービス表示区分
+        /// </summary>
+        public string KbServiceDisp { get; set; }
 
         #endregion
 

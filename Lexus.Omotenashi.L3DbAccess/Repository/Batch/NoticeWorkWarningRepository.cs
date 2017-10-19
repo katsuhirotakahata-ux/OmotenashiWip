@@ -64,6 +64,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.MJ_COLOR,
                             L240V.NO_NOSEIRI,
                             L240V.MJ_WTANTO,
+                            L240V.KJ_MEKA,
                             L240V.CD_STAFF,
                             L240V.CD_STAFFTEN,
                             L240V.CD_UMOKUTEKI,

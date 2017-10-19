@@ -57,6 +57,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
                 sql.AppendLine("    L240V.MJ_WTANTO KJ_TANSCMEI,");         // 担当SC
+                sql.AppendLine("    L240V.KJ_MEKA   KJ_MEKA,");             // 担当TS名
+                sql.AppendLine("    L240V.CD_STAFF CD_STAFF,");             // 担当SCコード
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
                 sql.AppendLine("    L241V.MJ_SSKAOIMG MJ_SKAOIMG,");        // 顔画像
                 sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
@@ -170,6 +172,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.KJ_OKYAKUM,");                    // 顧客表示名称（漢字）
                 sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
                 sql.AppendLine("    L240V.MJ_WTANTO KJ_TANSCMEI,");         // 担当SC
+                sql.AppendLine("    L240V.KJ_MEKA   KJ_MEKA,");             // 担当TS名
+                sql.AppendLine("    L240V.CD_STAFF CD_STAFF,");             // 担当SCコード
                 sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
                 sql.AppendLine("    NULL MJ_SKAOIMG,");                     // 顔画像
                 sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");

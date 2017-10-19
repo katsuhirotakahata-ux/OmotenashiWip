@@ -43,12 +43,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("FG_NEW")]
         public string NewFlg { get; set; }
-        
+
         /// <summary>
         /// 担当SC名
         /// </summary>
         [Column("KJ_TANSCMEI")]
         public string TantoSCMei { get; set; }
+
+        /// <summary>
+        /// 担当SCコード
+        /// </summary>
+        [Column("CD_STAFF")]
+        public string TantoSCCd { get; set; }
+
+        /// <summary>
+        /// 担当TS名追加
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string TantoTSMei { get; set; }
 
         /// <summary>
         /// 担当SCペア名

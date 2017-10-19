@@ -97,6 +97,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
                 ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
+                ret.KbServiceDisp = this.GetKbServiceDispVal(CommonParam.cdKaisya, CommonParam.cdTenpo);
                 return PartialView("_TenpoOutList", ret);
             }
             catch (Exception ex)
@@ -124,6 +125,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
                 ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word);
+                ret.KbServiceDisp = this.GetKbServiceDispVal(CommonParam.cdKaisya, CommonParam.cdTenpo);
                 return PartialView("_TenpoOutList", ret);
             }
             catch (Exception ex)
@@ -677,6 +679,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
         
+        #endregion
+
+
+        #region サービス表示区分取得処理
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        private string GetKbServiceDispVal(string CdKaisya, string CdTenpo)
+        {
+            var l0context = new L0ServiceContext(FUNC_ID);
+            SettingMasterModel KbServiceDisp = l0context.SettingMaster.GetSettingMaster(CdKaisya, CdTenpo, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
+
+            return KbServiceDisp.SettingValue;
+        }
+
         #endregion
     }
 }

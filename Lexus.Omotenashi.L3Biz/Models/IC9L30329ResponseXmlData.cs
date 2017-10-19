@@ -284,6 +284,43 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// TantoCodeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outTantoCode;
+
+            /// <summary>
+            /// TantoCodeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "TantoCode", IsNullable = false)]
+            public string TantoCode
+            {
+                get { return outTantoCode; }
+                set { outTantoCode = value; }
+            }
+            /// <summary>
+            /// TantoTSタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outTantoTS;
+
+            /// <summary>
+            /// TantoTSタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "TantoTS", IsNullable = false)]
+            public string TantoTS
+            {
+                get { return outTantoTS; }
+                set { outTantoTS = value; }
+            }
+
+            /// <summary>
             /// Pairタグの定義
             /// </summary>
             /// <remarks></remarks>

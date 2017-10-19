@@ -65,6 +65,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
         public string CdTenpo { get; set; }
 
         /// <summary>
+        /// サービス表示区分
+        /// </summary>
+        public string KbServiceDisp { get; set; }
+
+        /// <summary>
         /// 退店チップ情報
         /// </summary>
         public TaitenCustomers[] taitenCustomers { get; set; }
@@ -145,6 +150,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
             /// 担当SC社員名
             /// </summary>
             public string MjWtanto { get; set; }
+
+            /// <summary>
+            /// 担当TS社員名
+            /// </summary>
+            public string MjTStanto { get; set; }
 
             /// <summary>
             /// 車名
@@ -295,7 +305,8 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
                     data.KnSiyomei    = visitor.KnOkyakumei;
                     data.KjSiyo       = visitor.KjOkyaku;
                     data.DispName     = visitor.KjOkyaku;
-                    data.MjWtanto = visitor.MjWtanto;
+                    data.MjWtanto     = visitor.MjWtanto;
+                    data.MjTStanto    = visitor.MjTStanto;
                     data.MJSyamei     = visitor.MjSyasyu;
                     data.MJColor      = visitor.MjColor;
                     data.MJSyasyu     = data.MJSyamei;
