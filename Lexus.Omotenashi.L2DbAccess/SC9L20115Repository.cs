@@ -246,6 +246,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.TM_MIRAIYOTEI ");
                 sql.AppendLine("      , T1.MJ_MIRAIYOTEI ");
                 sql.AppendLine("      , T1.DT_SYUKOYT ");
+                sql.AppendLine("      , T1.CD_NYUSYUKKO ");
                 sql.AppendLine("   FROM RAITEN T1 ");
                 sql.AppendLine("   LEFT JOIN (  ");
                 sql.AppendLine("        SELECT T4.CD_GETO ");

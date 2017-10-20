@@ -315,7 +315,7 @@
                   default:
 
                   resvContents = item.MjUmokuteki;
-                  resvState = item.MjKatudo;
+                  resvState = item.CdNyusyukko;
 
                   string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
                   if (cdMokutekiList != null && cdMokutekiList.Length > 0)
@@ -368,7 +368,36 @@
               {
                 <div class="resvContents Ellipsis @resvContentsCss">@resvContents</div>
               }
-              <div class="resvState">@resvState</div>
+
+              @{
+                string nyukoClass = "";
+                string syukkoClass = "";
+
+                if (!string.IsNullOrWhiteSpace(resvState))
+                {
+                  if (resvState.Substring(0,1) == "1")
+                  {
+                    nyukoClass = "active";
+                  }
+                  else if (resvState.Substring(0,1) == "2")
+                  {
+                    syukkoClass = "active";
+                  }
+                }
+                
+                string matiClass = resvMatiGaishutu == "外出" ? "" : "active";
+                string gaisyutuClass = resvMatiGaishutu == "外出" ? "active" : "";
+              }
+              <div class="resvStates">
+                <div class="row">
+                    <div class="col @nyukoClass">入庫</div>
+                    <div class="col @syukkoClass">引渡</div>
+                </div>
+                <div class="row">
+                    <div class="col @matiClass">待ち</div>
+                    <div class="col @gaisyutuClass">預り</div>
+                </div>
+              </div>
             </li>
             <li>
               <div class="orderInfo Ellipsis">@Model.GetGoyoumei(@item.MjSntaGyme)</div>
@@ -385,10 +414,12 @@
               <div class="resvDeliveryTitle Ellipsis">@pickUpTimeTitle</div>
               <div class="resvDelivery Ellipsis">@pickUpTime</div>
 
+@*
               @if (!string.IsNullOrWhiteSpace(resvMatiGaishutu))
               {
                 <div class="resvMatiGaisyutu Ellipsis">@resvMatiGaishutu</div>
               }
+*@
             </li>
           }
         </ul>
