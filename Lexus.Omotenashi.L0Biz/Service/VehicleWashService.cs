@@ -2452,35 +2452,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int cnt = 0;
             cnt = this.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
 
+            //設定値マスタから洗車工程区分を取得
+            SettingMasterDTO workProcess = this.DbContext.GetSettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.WORK_PROCESS);
+
             // 通知IDの判定
-            string tutiCd = "0";
+            var tutiCdAry = new List<string>(); 
+            // 機能IDの判定
+            string funcId = "0";
+
+            // 通知IDの追加と機能IDの判定
             switch (cdStatus)
             {
                 case "20":
-                    tutiCd = CARWASH_WAIT;
+                    funcId = WASH_FUNC_ID;
+                    tutiCdAry.Add(CARWASH_WAIT);
                     break;
                 case "21":
-                    tutiCd = CARWASH_START;
+                    funcId = WASH_FUNC_ID;
+                    tutiCdAry.Add(CARWASH_START);
                     break;
                 case "22":
-                    //設定値マスタから洗車工程区分を取得
-                    SettingMasterDTO workProcess = this.DbContext.GetSettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.WORK_PROCESS);
-                    tutiCd = CARWASH_COMPLETE;
+                    funcId = WASH_FUNC_ID;
+                    tutiCdAry.Add(CARWASH_COMPLETE);
                     if (workProcess.SettingValue == L3Constant.DB.KB_WPROCESS.SINGLE)
                     {
-                        tutiCd = CARWIPE_COMPLETE;
+                        tutiCdAry.Add(CARWIPE_COMPLETE);
                     }
                     break;
                 case "30":
-                    tutiCd = CARWIPE_WAIT;
+                    funcId = WIPE_FUNC_ID;
+                    tutiCdAry.Add(CARWIPE_WAIT);
                     break;
                 case "31":
-                    tutiCd = CARWIPE_START;
+                    funcId = WIPE_FUNC_ID;
+                    tutiCdAry.Add(CARWIPE_START);
                     break;
                 case "32":
-                    tutiCd = CARWIPE_COMPLETE;
+                    funcId = WIPE_FUNC_ID;
+                    tutiCdAry.Add(CARWIPE_COMPLETE);
                     break;
                 default:
+                    tutiCdAry.Add("0");
                     break;
             }
 
@@ -2492,12 +2504,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 parameters[RTT_CD] = rttId.Value.ToString();
             }
-
+            
             Log.Trace("通知送信 開始");
-            // 通知送信
-            // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
-            L0ServiceContext l0Context = new L0ServiceContext(WASH_FUNC_ID);
-            l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, tutiCd, parameters);
+            foreach (var item in tutiCdAry)
+            {
+                // 通知送信
+                // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
+                L0ServiceContext l0Context = new L0ServiceContext(funcId);
+                l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, item, parameters);
+            }
             Log.Trace("通知送信 終了");
 
             return cnt;
