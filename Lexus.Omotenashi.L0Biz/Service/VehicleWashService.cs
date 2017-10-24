@@ -2474,10 +2474,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 case "22":
                     funcId = WASH_FUNC_ID;
                     tutiCdAry.Add(CARWASH_COMPLETE);
-                    if (workProcess.SettingValue == L3Constant.DB.KB_WPROCESS.SINGLE)
-                    {
-                        tutiCdAry.Add(CARWIPE_COMPLETE);
-                    }
+                    // 洗車工程区分により分岐
+                    switch (workProcess.SettingValue)
+	                {
+                        case L3Constant.DB.KB_WPROCESS.SINGLE:
+                            // 1工程管理の場合
+                            tutiCdAry.Add(CARWIPE_COMPLETE);
+                            break;
+		                default:
+                            // 通常（2工程管理）の場合
+                            break;
+	                }
                     break;
                 case "30":
                     funcId = WIPE_FUNC_ID;
