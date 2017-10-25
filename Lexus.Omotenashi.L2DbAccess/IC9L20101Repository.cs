@@ -286,6 +286,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("          , T05.MJ_FRAMEKAT ");
             sql.AppendLine("          , T05.NO_FRAME ");
             sql.AppendLine("          , T05.DD_SYOTORO  ");
+            sql.AppendLine("          , T05.DT_KOSIN  ");
             sql.AppendLine("       FROM TBTEC05G@ai21j T05  /*車両管理ＤＢ*/ ");
             sql.AppendLine("      INNER JOIN TBV0213M@ai21j P044 /*陸支コードDB*/ ");
             sql.AppendLine("         ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
@@ -349,7 +350,15 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     AND VHC.NO_NOSEIRI = M018.NO_NOSEIRI ");
             sql.AppendLine("    LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("      ON M018.CD_KAISYA = M201.CD_KAISYA ");
-            sql.AppendLine("     AND M018.CD_HANTENPO = M201.CD_TENPO "); 
+            sql.AppendLine("     AND M018.CD_HANTENPO = M201.CD_TENPO ");
+
+            // i-CROP-Jの自店舗の情報を優先
+            // i-CROP-Jに自店舗の情報がなければ、一番新しい情報を表示
+            sql.AppendLine("   ORDER BY ");
+            sql.AppendLine("         CASE WHEN P008.CD_STAFFTEN = :CD_STAFFTEN  THEN 0 ");
+            sql.AppendLine("              ELSE 1 ");
+            sql.AppendLine("         END ");
+            sql.AppendLine("       , VHC.DT_KOSIN DESC ");
 
             command.CommandText = sql.ToString();
 
