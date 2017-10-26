@@ -34,7 +34,7 @@
       <div class="resultRyuiGoyomei">
         @foreach (var rg in item.RyuiGoyomeiFirst3)
         {
-          <div class="resultRyuiGoyomeiItem">@rg</div>
+          <div class="resultRyuiGoyomeiItem">@System.Web.HttpUtility.HtmlDecode(rg)</div>
         }
         @if (item.RyuiGoyomeiList.Count > 3)
         {

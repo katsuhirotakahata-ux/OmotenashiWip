@@ -290,6 +290,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string staffTen = string.Empty;         //担当店舗コード
                 string okonomi = string.Empty;          //お好み
                 string tantoTs = string.Empty;          //担当TS
+                string ryui = string.Empty;             //留意事項
 
                 //登録した来店通知情報を取得する
                 var registData = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(info.Notification.CdRtt);
@@ -297,10 +298,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (registData.Rows.Count > 0)
                 {
-
                     //情報更新
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
                     mousi = registRow["MJ_MOUSI"].ToString();
+                    ryui = registRow["MJ_RYUUI"].ToString();
                     
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
@@ -352,10 +353,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["SYASYU"] = vehicleEntity.MjSyamei;
                         // 車色
                         Parameter["IRO"] = vehicleEntity.MjColor;
-                        // 留意事項 ※お出迎え時のみ取得
-                        Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
-                            notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr, new string[] { "1", "5" });
+                        // 留意事項
+                        Parameter["RYUI"] = ryui;
                     }
                     // 登録番号
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
