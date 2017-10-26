@@ -125,7 +125,7 @@
          @* チップNo         *@ data-chip-no="@Model.ChipNo" 
          @* チップ区分       *@ data-chip-type="@Model.ChipType"
          @* フロアコード     *@ data-floor-code="@Model.FloorCode" 
-         @* フロア区分       *@ data-floor-kb="@Model.FloorCode" 
+         @* フロア区分       *@ data-floor-kb="@Model.FloorKb" 
          @* エリアコード     *@ data-area-code="@Model.AreaCode" 
          @* エリア区分       *@ data-area-kb="@Model.AreaKb" 
          @* テーブルNo       *@ data-table-no="@Model.TableNo"
@@ -216,7 +216,7 @@
                 <div style="flex: 0 0 34%; background-color: rgba(255, 0, 0, 0.3); text-align: center; vertical-align: middle; display: flex; flex-direction: column; justify-content: center; align-items: center;">
                     <p class="L30337-spnCompleted L30337-hidden">完了</p>
                     <p class="L30337-spnDelayed L30337-hidden">遅延</p>
-                    <p class="L30337-spnTeaTimeFirst@((warningType == 3) ? "" : " L30337-hidden")">呈茶</p>
+                    <p class="L30337-spnTeaTimeFirst@((warningType == 3 & Model.ChipType == "1") ? "" : " L30337-hidden")">呈茶</p>
                     <p class="L30337-spnTeaTime@((warningType == 4) ? "" : " L30337-hidden")">再呈茶</p>
                 </div>
             </div>

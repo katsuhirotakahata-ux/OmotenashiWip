@@ -489,6 +489,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
                 va.TAreaKb = toAreaKb;
+                va.PrevTAreaCd = fromArea;
+                va.PrevTAreaKb = fromAreaKb;
 
                 var ret = Context.SC9L30333.MoveArea(cp, va, fromArea, fromAreaKb);
 

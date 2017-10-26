@@ -35,6 +35,7 @@ var L30337Const;
             chipkb: 1,
             cstmrId: 1,
             floorCd: '01',
+            floorKb: '',
             areaCd: '03',
             areaKb: '',
             tableNo: '01'
@@ -74,12 +75,17 @@ var L30337Const;
             /**
              * 再呈茶.
              */
-            C_TEA_TIME: 3,
+            C_TEA_TIME_FIRST: 3,
+
+            /**
+             * 再呈茶.
+             */
+            C_TEA_TIME: 4,
 
             /**
              * 作業完了(WATCH).
              */
-            C_COMPLETED_WATCH: 4
+            C_COMPLETED_WATCH: 5
 
     },
     },
@@ -180,6 +186,7 @@ var L30337Const;
             var spnCompleted = warning.find('.L30337-spnCompleted');
             var spnDelayed = warning.find('.L30337-spnDelayed');
             var spnTeaTime = warning.find('.L30337-spnTeaTime');
+            var spnTeaTimeFirst = warning.find('.L30337-spnTeaTimeFirst');
 
             // カスタム属性取得.
             var chip = warning.parents('.L30337-divChip');
@@ -198,6 +205,10 @@ var L30337Const;
                 // 作業遅延.
                 //chip.data('check-delayed', 'True');
                 type = L30337Const.WARNING_TYPE.C_DELAYED;
+
+            } else if (!spnTeaTimeFirst.hasClass('L30337-hidden')) {
+                //呈茶
+                type = L30337Const.WARNING_TYPE.C_TEA_TIME_FIRST;
 
             } else {
 

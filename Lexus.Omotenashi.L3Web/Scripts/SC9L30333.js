@@ -196,7 +196,7 @@ var L30333Const
         getAreaKb: function (area) {
             if (L3Common.isNullOrEmpty(area))
                 return ''
-            return area.data('area-category')
+            return area.attr('data-area-category')
         },
 
 
@@ -636,7 +636,7 @@ var L30333Const
                             L30333Biz.moveTable(id, no, toArea, toAreaKb, toTable, fromArea, fromAreaKb, fromTable)
                         }
                         else {
-                            L30333Biz.moveArea(id, no, toArea, fromArea)
+                            L30333Biz.moveArea(id, no, toArea, toAreaKb, fromArea, fromAreaKb, fromTable)
                         }
                     },
                     true)
@@ -2008,6 +2008,9 @@ $(function () {
             case L30337Const.WARNING_TYPE.C_DELAYED:
                 L30333Biz.setWorkStat(id, chipNo, '1', '0')
                 break;
+            case L30337Const.WARNING_TYPE.C_TEA_TIME_FIRST:
+                //呈茶は何もしない
+                break;
             case L30337Const.WARNING_TYPE.C_TEA_TIME:
                 L30333Biz.checkTsiji(id, chipNo)
                 break;
@@ -2154,7 +2157,7 @@ $(function () {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
             var areaCd = L30333.getAreaCd(target.parents('.area'))
-            var areaKb = L30333.getAreaKb(target.parent('.area'))
+            var areaKb = L30333.getAreaKb(target.parents('.area'))
             var tableNo = L30337Model.draggingData.tableNo
             
 
