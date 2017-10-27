@@ -1378,6 +1378,25 @@ namespace Lexus.Omotenashi.L0DbAccess
                                         break;
                                 }
                                 break;
+                            case VEHICLE_WIPE:     /* 拭上の実績登録 */
+                                // オペレーション上、通らない想定
+                                sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
+                                switch (cdStatusDB)
+                                {
+                                    case L3Constant.DB.CD_WIPESTAT.WAIT:        /* 待ち */
+                                        sb.AppendLine(" DT_WIPEST    = NULL,      ");
+                                        sb.AppendLine(" CD_WIPESYAIN = NULL,      ");
+                                        break;
+                                    case L3Constant.DB.CD_WIPESTAT.WORKING:     /* 開始 */
+                                        sb.AppendLine(" DT_WIPEST    =  SYSDATE,  ");
+                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
+                                        break;
+                                    case L3Constant.DB.CD_WIPESTAT.COMPLETE:    /* 完了 */
+                                        sb.AppendLine(" DT_WIPEED    =  SYSDATE,  ");
+                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
+                                        break;
+                                }
+                                break;
                         }
                         break;
                 }
@@ -1697,7 +1716,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.MJ_RYUUI,               -- 25.留意事項");
             sb.AppendLine("  L240V.MJ_SNTAGYME,            -- 26.受付時その他ご用命");
             sb.AppendLine("  CASE WHEN L240V.NO_UMOKUTEKI > 1 THEN 'その他'");
-            sb.AppendLine("       WHEN L315V.KB_LINK = '02'   THEN '洗車'");
+            sb.AppendLine("       WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH   THEN '洗車'");
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,    -- 27.洗車ステータス");
             sb.AppendLine("   L240V.DD_HKYOTEI,            -- 28.引渡予定日");
             sb.AppendLine("   L240V.TM_HKYOTEI,            -- 29.引渡予定時間");
