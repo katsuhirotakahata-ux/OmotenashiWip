@@ -400,13 +400,24 @@ var L30337Const;
                     }
                 //}
             }
-            // 呈茶
-            if (attr.checkTeaTime == "1") {
+            // 呈茶(親チップ)
+            if (attr.checkTeaTime == "1" && attr.chipType == "1") {
                 // 呈茶を表示.
                 L30337.removeClass(warning, 'L30337-hidden');
                 L30337.addClass(spnCompleted, 'L30337-hidden');
                 L30337.addClass(spnDelayed, 'L30337-hidden');
                 L30337.removeClass(spnTeaTimeFirst, 'L30337-hidden');
+                L30337.addClass(spnTeaTime, 'L30337-hidden');
+                return;
+            }
+
+            // 呈茶(コピーチップ)
+            if (attr.checkTeaTime == "1" && attr.chipType != "1") {
+                // 呈茶を表示.
+                L30337.addClass(warning, 'L30337-hidden');
+                L30337.addClass(spnCompleted, 'L30337-hidden');
+                L30337.addClass(spnDelayed, 'L30337-hidden');
+                L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
                 L30337.addClass(spnTeaTime, 'L30337-hidden');
                 return;
             }

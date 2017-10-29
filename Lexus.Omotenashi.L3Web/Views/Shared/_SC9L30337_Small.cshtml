@@ -85,7 +85,7 @@
                 <div class="L30337-divWarning L30337-divWarning-small@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3)  || (warningType == 4)? "" : " L30337-hidden")">
                     <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">完了</p>
                     <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">遅延</p>
-                    <p class="L30337-spnTeaTimeFirst@((warningType == 3) ? "" : " L30337-hidden")">呈茶</p>
+                    <p class="L30337-spnTeaTimeFirst@((warningType == 3 && Model.ChipType == "1") ? "" : " L30337-hidden")">呈茶</p>
                     <p class="L30337-spnTeaTime@((warningType == 4) ? "" : " L30337-hidden")">再呈茶</p>
                 </div>
                 <img class="L30337-imgCheck L30337-imgCheck-small@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
