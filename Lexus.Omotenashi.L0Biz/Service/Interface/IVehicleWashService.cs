@@ -201,6 +201,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
         
         /// <summary>
+        /// 洗車拭上実績登録呼び出し・通知送信
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdStatus"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        int SendResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
+
+        /// <summary>
         /// 洗車開始時間と拭上開始時間を算出する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
