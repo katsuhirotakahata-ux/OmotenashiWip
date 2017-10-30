@@ -521,14 +521,11 @@ var L30332Const;
                         var orgTFloor = elm.para.movePrevTenpoFloor;
                         var dstTFloor = elm.para.moveNextTenpoFloor;
 
-                        if (orgTFloor != dstTFloor) {
+                        // 呈茶アラート表示対応の為、同一フロアでも更新する
+                        L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
+                        // 移動先フロアを更新
+                        L30332Biz.GetTFloorCstmrInfo(dstTFloor);
 
-                            //L30332Biz.GetTFloorCstmrInfo(orgTFloor);
-                            L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
-
-                            // 移動先フロアを更新
-                            L30332Biz.GetTFloorCstmrInfo(dstTFloor);
-                        }
                         L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', orgTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
                         L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', dstTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
 
@@ -678,7 +675,7 @@ var L30332Const;
                                 });
                                 break;
                             case 2:  // 再呈茶指示
-                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 1);
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 2);
                                 break;
                         }
                         break;

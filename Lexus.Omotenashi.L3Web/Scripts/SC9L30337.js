@@ -73,7 +73,7 @@ var L30337Const;
             C_DELAYED: 2,
 
             /**
-             * 再呈茶.
+             * 呈茶.
              */
             C_TEA_TIME_FIRST: 3,
 

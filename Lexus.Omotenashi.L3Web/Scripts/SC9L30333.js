@@ -292,7 +292,16 @@ var L30333Const
          * @param {number} state - 警告状態
          */
         setWarning: function (id, no, state) {
-            L30337.setCheckWarning(id, no, parseInt(state) + 1)
+            //L30337.setCheckWarning(id, no, parseInt(state) + 1)
+            switch (parseInt(state)) {
+                case 2:
+                    L30337.setCheckWarning(id, no, parseInt(state) + 2)
+                    break;
+
+                default:
+                    L30337.setCheckWarning(id, no, parseInt(state) + 1)
+                    break;
+            }
         },
 
         /**
