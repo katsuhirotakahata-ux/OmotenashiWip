@@ -2455,7 +2455,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  '' KB_UMATIGAISYUTU,               -- 受付時待ち外出区分   ");
             sb.AppendLine("  '' DD_UMODORI,                     -- 受付時戻り時間(日)   ");
             sb.AppendLine("  '' TM_UMODORI,                     -- 受付時戻り時間(時分) ");
-            sb.AppendLine("  CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH");
+            sb.AppendLine("  CASE WHEN L315V.KB_LINK = :LINK_OMOTENASHI");
             sb.AppendLine("    THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("  L315V.Y_DD_HKYOTEI DD_HKYOTEI,         -- 引渡予定日");
             sb.AppendLine("  L315V.Y_TM_HKYOTEI TM_HKYOTEI,         -- 引渡予定時間");
@@ -2513,7 +2513,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 cmd.Add(":CD_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
