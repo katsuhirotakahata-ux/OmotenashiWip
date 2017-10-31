@@ -1779,6 +1779,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_MJ_SNTAGYME,                       -- 26.受付時その他ご用命");
             sb.AppendLine("  CASE WHEN YOYAKU.NO_UMOKUTEKI > 1");
             sb.AppendLine("       THEN 'その他'");
+            sb.AppendLine("       WHEN YOYAKU.CD_MOKUTEKI = :CD_UMOKUTEKI_WASH THEN '洗車'");
             sb.AppendLine("       ELSE '整備' END AS MJ_SENSYA,         -- 27.洗車ステータス");
             sb.AppendLine("   L315V.Y_DD_HKYOTEI,                       -- 28.引渡予定日");
             sb.AppendLine("   L315V.Y_TM_HKYOTEI,                       -- 29.引渡予定時間");
@@ -1805,6 +1806,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("LEFT JOIN");
             sb.AppendLine("    (SELECT");
             sb.AppendLine("      CD_YOYAKU,");
+            sb.AppendLine("      CD_MOKUTEKI,");
             sb.AppendLine("      YOYAKU_WORK.CNT NO_UMOKUTEKI");
             sb.AppendLine("    FROM");
             sb.AppendLine("      TVWL101T L101T");
@@ -1860,6 +1862,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
                 cmd.Add(":KB_LINK", L3Constant.DB.KB_LINK.SMB);
                 cmd.Add(":KB_ZOKUGARA", "0");
+                cmd.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
@@ -1993,7 +1996,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.MJ_RYUUI,     -- 留意事項                                                        ");
             sb.AppendLine("  L240V.MJ_SNTAGYME,  -- 受付時その他ご用命                                              ");
             sb.AppendLine("  CASE WHEN L240V.NO_UMOKUTEKI > 1 THEN 'その他'                                         ");
-            sb.AppendLine("       WHEN L315T.KB_LINK = '02'   THEN '洗車'                                           ");
+            sb.AppendLine("       WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH THEN '洗車'                          ");
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,                                                             ");
             sb.AppendLine("  L240V.DD_HKYOTEI,   -- 引渡予定日         (追加)                                       ");
             sb.AppendLine("  L240V.TM_HKYOTEI,   -- 引渡予定時間       (追加)                                       ");
@@ -2081,6 +2084,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ) MJ_RYUUI,	    				-- 25.留意事項										");
             sb.AppendLine("     L242V.MJ_VALUE AS MJ_SNTAGYME, 	-- 26.受付時その他ご用命							");
             sb.AppendLine("     CASE WHEN YOYAKU.NO_UMOKUTEKI > 1 THEN 'その他'										");
+            sb.AppendLine("          WHEN YOYAKU.CD_MOKUTEKI = :CD_UMOKUTEKI_WASH   THEN '洗車'                     ");
             sb.AppendLine("          ELSE '整備'																	");
             sb.AppendLine("     END MJ_SENSYA,				-- 来店目的												");
             sb.AppendLine("     L101T.DD_HKYOTEI, 			-- 引渡予定日  											");
@@ -2116,7 +2120,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ON  L010T.CD_CSTMR = L013T.CD_CSTMR												    ");
             sb.AppendLine("     LEFT JOIN	--予約テーブルより来店目的数を算出										");
             sb.AppendLine("         (   SELECT																		");
-            sb.AppendLine("                 CD_YOYAKU, YOYAKU_WORK.CNT NO_UMOKUTEKI									");
+            sb.AppendLine("                 CD_YOYAKU, CD_MOKUTEKI, YOYAKU_WORK.CNT NO_UMOKUTEKI	                ");
             sb.AppendLine("             FROM																		");
             sb.AppendLine("                 TVWL101T L101T															");
             sb.AppendLine("                 INNER JOIN																");
@@ -2198,6 +2202,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
                 cmd.Add(":KB_LINK", L3Constant.DB.KB_LINK.SMB);
                 cmd.Add(":KB_ZOKUGARA", "0");
+                cmd.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
@@ -2337,7 +2342,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L240V.DD_UMODORI,       -- 戻り時間(日)       ");
             sb.AppendLine("   L240V.TM_UMODORI,       -- 戻り時間(時分)     ");
             sb.AppendLine("   L240V.MJ_SNTAGYME,  -- 受付時その他ご用命");
-            sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_OMOTENASHI");
+            sb.AppendLine("   CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH");
             sb.AppendLine("     THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("   L240V.DD_HKYOTEI,   -- 引渡予定日");
             sb.AppendLine("   L240V.TM_HKYOTEI,   -- 引渡予定時間");
@@ -2431,7 +2436,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  '' KB_UMATIGAISYUTU,               -- 受付時待ち外出区分   ");
             sb.AppendLine("  '' DD_UMODORI,                     -- 受付時戻り時間(日)   ");
             sb.AppendLine("  '' TM_UMODORI,                     -- 受付時戻り時間(時分) ");
-            sb.AppendLine("  CASE WHEN L315V.KB_LINK = :LINK_OMOTENASHI");
+            sb.AppendLine("  CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH");
             sb.AppendLine("    THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("  L315V.Y_DD_HKYOTEI DD_HKYOTEI,         -- 引渡予定日");
             sb.AppendLine("  L315V.Y_TM_HKYOTEI TM_HKYOTEI,         -- 引渡予定時間");
@@ -2498,6 +2503,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
                 cmd.Add(":LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
+                cmd.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
