@@ -363,6 +363,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0026:外出戻り客移動先店内エリアコード
             /// </summary>
             public const string RETURN_VISITOR_AREA = "0026";
+
+            /// <summary>
+            /// 0027:洗車工程区分
+            /// </summary>
+            public const string WORK_PROCESS = "0027";
         }
 
 
@@ -1508,6 +1513,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string RESTORE = "1";
             }
             #endregion
+
+            #region 洗車区分
+            public static class KB_WPROCESS
+            {
+
+                /// <summary>
+                /// 規定値（2工程管理）
+                /// </summary>
+                public const string DEFAULT = "0";
+
+                /// <summary>
+                /// 1工程管理
+                /// </summary>
+                public const string SINGLE = "1";
+            }
+            #endregion
+
         }
 
         public static class DB_SMB

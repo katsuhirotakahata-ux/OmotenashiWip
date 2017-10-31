@@ -79,6 +79,39 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string CLEAR = "2";   // 初期化
 
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        private const string KAISYA_CD = "kaisyaCd";
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        private const string TENPO_CD = "tenpoCd";
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        private const string RTT_CD = "rttCd";
+
+
+        /// <summary>
+        /// 洗車iPad機能ID
+        /// </summary>
+        private const string WASH_FUNC_ID = "SC9L40101";
+
+        /// <summary>
+        /// 拭上iPad機能ID
+        /// </summary>
+        private const string WIPE_FUNC_ID = "SC9L40102";
+
+        private const string CARWASH_WAIT = "3350";         /// 通知ID：洗車待ち
+        private const string CARWASH_START = "3340";        /// 通知ID：洗車中
+        private const string CARWASH_COMPLETE = "3360";     /// 通知ID：洗車完了
+        private const string CARWIPE_WAIT = "3450";         /// 通知ID：拭上待ち
+        private const string CARWIPE_START = "3440";        /// 通知ID：拭上中
+        private const string CARWIPE_COMPLETE = "3460";     /// 通知ID：拭上完了
+
+        /// <summary>
         /// エラー時に返す予約情報
         /// </summary>
         private readonly WashWaitInfo ERROR = new WashWaitInfo()
@@ -2286,6 +2319,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (rttId == null)
                 return 0;
 
+            //設定値マスタから洗車工程区分を取得
+            SettingMasterDTO workProcess = this.DbContext.GetSettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.WORK_PROCESS);
+
             // 来店通知IDをコンバートする
             decimal rtt = decimal.Parse(rttId.ToString());
             TVWL315T_DTO dto315 = null;
@@ -2310,7 +2346,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 洗車実績を更新
                             cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo,
-                                cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                                cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
                             if (cnt == 0) Log.Error(errStr);
                         }
                         else
@@ -2384,7 +2420,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 洗車実績番号取得
                             noActual = (int)dto313.noActual;
                             // 洗車実績を更新
-                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
                             if (cnt == 0) Log.Error(errStr);
                         }
                     }
@@ -2396,13 +2432,95 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rtt);
 
                     // 洗車実績を登録
-                    cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                    cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
                     if (cnt == 0) Log.Error(errStr);
                     break;
                 default:
                     Log.Error(errStr);
                     return 0;
             }
+
+            return cnt;
+        }
+
+        /// <summary>
+        /// 洗車実績登録
+        /// </summary>
+        /// <returns>msg</returns>
+        public int SendResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
+        {
+            int cnt = 0;
+            cnt = this.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+
+            //設定値マスタから洗車工程区分を取得
+            SettingMasterDTO workProcess = this.DbContext.GetSettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.L03, L3Constant.CD_SETTING.WORK_PROCESS);
+
+            // 通知IDの判定
+            var tutiCdAry = new List<string>(); 
+            // 機能IDの判定
+            string funcId = "0";
+
+            // 通知IDの追加と機能IDの判定
+            switch (cdStatus)
+            {
+                case "20":
+                    funcId = WASH_FUNC_ID;
+                    tutiCdAry.Add(CARWASH_WAIT);
+                    break;
+                case "21":
+                    funcId = WASH_FUNC_ID;
+                    tutiCdAry.Add(CARWASH_START);
+                    break;
+                case "22":
+                    funcId = WASH_FUNC_ID;
+                    tutiCdAry.Add(CARWASH_COMPLETE);
+                    // 洗車工程区分により分岐
+                    switch (workProcess.SettingValue)
+	                {
+                        case L3Constant.DB.KB_WPROCESS.SINGLE:
+                            // 1工程管理の場合
+                            tutiCdAry.Add(CARWIPE_COMPLETE);
+                            break;
+		                default:
+                            // 通常（2工程管理）の場合
+                            break;
+	                }
+                    break;
+                case "30":
+                    funcId = WIPE_FUNC_ID;
+                    tutiCdAry.Add(CARWIPE_WAIT);
+                    break;
+                case "31":
+                    funcId = WIPE_FUNC_ID;
+                    tutiCdAry.Add(CARWIPE_START);
+                    break;
+                case "32":
+                    funcId = WIPE_FUNC_ID;
+                    tutiCdAry.Add(CARWIPE_COMPLETE);
+                    break;
+                default:
+                    tutiCdAry.Add("0");
+                    break;
+            }
+
+            // 通知の内容を作成
+            Dictionary<string, string> parameters = new Dictionary<string, string>();
+            parameters[KAISYA_CD] = cdKaisya;
+            parameters[TENPO_CD] = cdTenpo;
+            if (rttId.HasValue)
+            {
+                parameters[RTT_CD] = rttId.Value.ToString();
+            }
+            
+            Log.Trace("通知送信 開始");
+            foreach (var item in tutiCdAry)
+            {
+                // 通知送信
+                // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
+                L0ServiceContext l0Context = new L0ServiceContext(funcId);
+                l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, item, parameters);
+            }
+            Log.Trace("通知送信 終了");
 
             return cnt;
         }
