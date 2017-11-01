@@ -15,9 +15,14 @@
     {
         warningType = 2;
     }
-    else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if (Model.IsCheckTeaTime.Equals("1"))
     {
         warningType = 3;
+    }
+    else if ((Model.IsCheckTeaTime.Equals("2")) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    //else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    {
+        warningType = 4;
     }
 
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
@@ -34,7 +39,9 @@
          @* チップNo             *@ data-chip-no="@Model.ChipNo" 
          @* チップ区分           *@ data-chip-type="@Model.ChipType"
          @* フロアコード         *@ data-floor-code="@Model.FloorCode" 
+         @* フロア区分           *@ data-floor-kb="@Model.FloorKb" 
          @* エリアコード         *@ data-area-code="@Model.AreaCode" 
+         @* エリア区分           *@ data-area-kb="@Model.AreaKb" 
          @* テーブルNo           *@ data-table-no="@Model.TableNo"
          @* 作業完了フラグ       *@ data-completed="@Model.IsCompleted" 
          @* 受付時間             *@ data-in-time="@inTime" 
@@ -75,10 +82,11 @@
                     <span>同伴者</span>
                 </div>
                 @*警告*@
-                <div class="L30337-divWarning L30337-divWarning-small@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
+                <div class="L30337-divWarning L30337-divWarning-small@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3)  || (warningType == 4)? "" : " L30337-hidden")">
                     <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">完了</p>
                     <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">遅延</p>
-                    <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
+                    <p class="L30337-spnTeaTimeFirst@((warningType == 3 && Model.ChipType == "1") ? "" : " L30337-hidden")">呈茶</p>
+                    <p class="L30337-spnTeaTime@((warningType == 4) ? "" : " L30337-hidden")">再呈茶</p>
                 </div>
                 <img class="L30337-imgCheck L30337-imgCheck-small@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
             </div>

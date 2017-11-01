@@ -870,7 +870,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // Push通知(受付チップ削除)
                     foreach (var id in delRttId)
                     {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, id, CameraCode.TrimEnd(), TutiId.RitenChipDelete);
+                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, id, CameraCode.TrimEnd(), TutiId.RitenChipDelete, string.Empty, "1");
                     }
 
                     // ReservationBoardへのPush

@@ -250,6 +250,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("     , L310T.DT_NTEICYA  AS DT_NTEICYA                      -- 次回呈茶時間             ");
                 sql.AppendLine("     , L301M.CD_TFLOOR   AS CD_TFLOOR                       -- フロアコード             ");
                 sql.AppendLine("     , L310T.CD_TAREA    AS CD_TAREA                        -- エリアコード             ");
+                sql.AppendLine("     , L301M.KB_TAREA    AS KB_TAREA                        -- エリア区分               ");
                 sql.AppendLine("     , L310T.CD_TABLENO  AS CD_TABLENO                      -- テーブルNo               ");
                 sql.AppendLine("     , CASE WHEN COMPANION.CNT IS NULL THEN 0                                           ");
                 sql.AppendLine("            ELSE COMPANION.CNT END COMPANION_CNT            -- 同伴者人数               ");
