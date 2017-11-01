@@ -46,8 +46,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <param name="prevTAreaCd"></param>
+        /// <param name="prevTAreaKb"></param>
         /// <returns></returns>
-        int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
+        int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd, string prevTAreaKb);
 
         /// <summary>
         /// テーブル移動
@@ -57,11 +58,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="chipNo"></param>
         /// <param name="floor"></param>
         /// <param name="fromArea"></param>
+        /// <param name="fromAreaKb"></param>
         /// <param name="fromTable"></param>
         /// <param name="toArea"></param>
+        /// <param name="toAreaKb"></param>
         /// <param name="toTable"></param>
         /// <returns></returns>
-        int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable);
+        int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromAreaKb, string fromTable, string toArea, string toAreaKb, string toTable);
 
         /// <summary>
         /// チップコピー
