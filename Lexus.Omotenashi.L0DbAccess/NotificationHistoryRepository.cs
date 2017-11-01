@@ -36,6 +36,53 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region メソッド
 
         /// <summary>
+        /// 通知を保存します。一意制約違反の場合、リトライします。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知ID</param>
+        /// <param name="transDate">送信日時</param>
+        /// <param name="tutiData">通知内容</param>
+        /// <param name="retryMax">リトライ回数</param>
+        public void CreateNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData, int retryMax)
+        {
+            Log.Trace("programId.." + this.ProgramId);
+
+            Boolean retryFlg = true;
+            int retryCount = 0;
+
+            while (retryFlg)
+            {
+                retryFlg = false;
+
+                try
+                {
+                    ExecuteNotificationHistory(kaisyaCd, tenpoCd, tutiCd, transDate, tutiData);
+                }
+                catch (System.Data.OracleClient.OracleException ex)
+                {
+                    // 一意制約違反ならば、再度SQLを実行する。 
+                    if (ex.Message.IndexOf("ORA-00001") >= 0)
+                    {
+                        if (retryCount < retryMax)
+                        {
+                            retryFlg = true;
+                            retryCount = retryCount + 1;
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         /// 通知を保存します。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -43,9 +90,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tutiCd">通知ID</param>
         /// <param name="transDate">送信日時</param>
         /// <param name="tutiData">通知内容</param>
-        public void CreateNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData)
+        private void ExecuteNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData)
         {
-            Log.Trace("programId.." + this.ProgramId);
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
