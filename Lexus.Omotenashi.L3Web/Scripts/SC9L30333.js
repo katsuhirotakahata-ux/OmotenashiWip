@@ -1136,7 +1136,14 @@ var L30333Const
                     var chip = parentElm.append(ret).find('.L30337-chip-wrap')
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd, tableNo)
-                    L3Common.clampString(chip.find('.L30337-tag-body, .L30337-tag-small-body'))
+                    // 各チップの付箋をチェック
+                    $.each(chip, function (index, element) {
+                        var tag = $(element).find('.L30337-tag-body, .L30337-tag-small-body')
+                        //付箋を持つ場合は長さを確認
+                        if (tag.length > 0) {
+                            L3Common.clampString(tag[0])
+                        }
+                    })
                 },
                 L30333.aJaxErr('createChip'))
             return p
@@ -1164,7 +1171,14 @@ var L30333Const
                     var chip = L30333.getChipElement(rttId, chipNo);    // HTMLが書き変えられたので要素を取り直す
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(chip.parents('.area').data('area-id'))
-                    L3Common.clampString(chip.find('.L30337-tag-body, .L30337-tag-small-body'))
+                    // 各チップの付箋をチェック
+                    $.each(chip, function (index, element) {
+                        var tag = $(element).find('.L30337-tag-body, .L30337-tag-small-body')
+                        //付箋を持つ場合は長さを確認
+                        if (tag.length > 0) {
+                            L3Common.clampString(tag[0])
+                        }
+                    })
                 }
             })
             p.fail(L30333.aJaxErr('updateChip'));
