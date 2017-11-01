@@ -1136,6 +1136,7 @@ var L30333Const
                     var chip = parentElm.append(ret).find('.L30337-chip-wrap')
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd, tableNo)
+                    L3Common.clampString(chip.find('.L30337-tag-body, .L30337-tag-small-body'))
                 },
                 L30333.aJaxErr('createChip'))
             return p
@@ -1163,6 +1164,7 @@ var L30333Const
                     var chip = L30333.getChipElement(rttId, chipNo);    // HTMLが書き変えられたので要素を取り直す
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                    L3Common.clampString(chip.find('.L30337-tag-body, .L30337-tag-small-body'))
                 }
             })
             p.fail(L30333.aJaxErr('updateChip'));
