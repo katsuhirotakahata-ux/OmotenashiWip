@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="word">検索条件</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, bool isKanji)
+        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, bool? isKanji)
         {
             return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, null, null, isKanji);
         }
@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="chipNo">チップ番号</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, bool isKanji)
+        public List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, bool? isKanji)
         {
             return ExcuteClosedCustomer(kaisyaCd, tenpoCd, sortTarget, order, searchTarget, word, rttId, chipNo ,isKanji);
         }
@@ -118,27 +118,30 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 
                 //検索設定
                 string condition = "";
-                switch (searchTarget)
+                if (!string.IsNullOrEmpty(word))
                 {
-                    case (int)sMode.cstmrName:
-                        //名前検索の場合
-                        if (isKanji == true)
-                        {
-                            //漢字の場合
-                            condition += "   AND L240V.KJ_OKYAKUM   LIKE :WORD   ";
-                        }
-                        else
-                        {
-                            condition += "   AND (L240V.KN_OKYAKUSE   LIKE :WORD ";
-                            condition += "   OR L240V.KN_OKYAKUME   LIKE :WORD ) ";
-                        }
-                        break;
-                    case (int)sMode.noSeiri:
-                        //車番検索の場合
-                        condition += "   AND L240V.NO_NOSEIRI    LIKE :WORD                         ";
-                        break;
-                    default:
-                        break;
+                    switch (searchTarget)
+                    {
+                        case (int)sMode.cstmrName:
+                            //名前検索の場合
+                            if (isKanji == true)
+                            {
+                                //漢字の場合
+                                condition += "   AND L240V.KJ_OKYAKUM   LIKE :WORD   ";
+                            }
+                            else
+                            {
+                                condition += "   AND (L240V.KN_OKYAKUSE   LIKE :WORD ";
+                                condition += "   OR L240V.KN_OKYAKUME   LIKE :WORD ) ";
+                            }
+                            break;
+                        case (int)sMode.noSeiri:
+                            //車番検索の場合
+                            condition += "   AND L240V.NO_NOSEIRI    LIKE :WORD                         ";
+                            break;
+                        default:
+                            break;
+                    }
                 }
 
                 if (rttId != null)

@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="word">検索条件</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, bool isKanji);
+        List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, bool? isKanji);
 
         /// <summary>
         /// 検索退店客リストの取得(お客様検索からの遷移)
@@ -48,6 +48,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="chipNo">チップ番号</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, bool isKanji);
+        List<SC9L30334_Visitor_DTO> GetSearchClosedCustomer(string kaisyaCd, string tenpoCd, string sortTarget, string order, int searchTarget, string word, decimal rttId, decimal chipNo, bool? isKanji);
     }
 }
