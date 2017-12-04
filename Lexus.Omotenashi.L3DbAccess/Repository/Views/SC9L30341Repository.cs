@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 
                 //検索設定
                 string condition = "";
-                if (!string.IsNullOrEmpty(word))
+                if (!string.IsNullOrEmpty(word) && isKanji != null)
                 {
                     switch (target)
                     {
@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 cmd.Add(":KB_PARENT_CHIP", L3Constant.DB.KB_RCHIP.PARENT);
                 cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
 
-                if (!string.IsNullOrEmpty(word))
+                if (!string.IsNullOrEmpty(word) && isKanji != null)
                 {
                     //検索条件を持っている場合
                     cmd.Add(":WORD", word);
