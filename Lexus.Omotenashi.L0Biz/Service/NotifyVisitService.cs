@@ -608,7 +608,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Trace(string.Format("{0} SMB入庫連携 開始.", MethodBase.GetCurrentMethod().Name));
 
                 //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
-                var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1") && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
+                var list = info.PlanInfoList.Where(t => (!string.IsNullOrEmpty(t.CdNyusyukko) && t.CdNyusyukko.StartsWith("1")) && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
                 //<LOOP>上記該当する予定数分のループ	
                 //会社コードDBの販売店コードを取得する
                 string hanbaitenCode = null;
