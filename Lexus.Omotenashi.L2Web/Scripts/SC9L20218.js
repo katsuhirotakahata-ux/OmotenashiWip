@@ -48,12 +48,21 @@ SC9L20218.filterCheck = new Array();
 /**
  * CSVファイルを出力します。
  */
-SC9L20218.csv = function() {
+SC9L20218.csv = function () {
+
+  var okyakumei = "";
+  var seiriNo = "";
+
+  if ($('#resultSearchClear').is(':visible')) {
+    okyakumei = SC9L20218.knOkyakuseum
+    seiriNo = SC9L20218.noSeiriNo;
+  }
+
   window.open(SC9L20218.controllerPath + '/Csv' +
     '?kaisyaCd=' + SC9L20218.kaisyaCd +
     '&tenpoCd=' + SC9L20218.tenpoCd +
-    '&knOkyakuseum=' + SC9L20218.knOkyakuseum +
-    '&noSeiriNo=' + SC9L20218.noSeiriNo);
+    '&knOkyakuseum=' + okyakumei +
+    '&noSeiriNo=' + seiriNo);
 };
 
 /***
