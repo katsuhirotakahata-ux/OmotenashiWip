@@ -16,8 +16,32 @@
   <script>
     // URL設定
     SC9L09804.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+
+    // メッセージ設定
+    SC9L09804.MESSAGE.MSG09804001 = '@ViewBag.errMsg1';
+    SC9L09804.MESSAGE.MSG09804002 = '@ViewBag.errMsg2';
+    SC9L09804.MESSAGE.MSG09804003 = '@ViewBag.errMsg3';
+    SC9L09804.MESSAGE.MSG09804004 = '@ViewBag.errMsg4';
+    SC9L09804.MESSAGE.MSG09804005 = '@ViewBag.errMsg5';
+    SC9L09804.MESSAGE.MSG09804006 = '@ViewBag.errMsg6';
+
+    // アクション設定
+    SC9L09804.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09804.ACTIONS.SEARCH = '@Url.Action("Search")';
+    SC9L09804.ACTIONS.REGISTRATION = '@Url.Action("Registration")';
+    SC9L09804.ACTIONS.INPUT_CHECK = '@Url.Action("InputCheck")';
   </script>
 }
+
+<!-- Loading -->
+<div id="SC9L09804-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- Overlay -->
+<div id="SC9L09804-Overlay" class="common-overlay"></div>
+<!-- End Overlay -->
 
 <!-- body部 -->
 <div class="SC9L09804-main">
@@ -37,26 +61,22 @@
         <div class="SC9L09804-list-search-area">
           <div class="SC9L09804-list-no SC9L09804-list-search-text"></div>
           <div class="SC9L09804-list-syainno SC9L09804-list-search-text">
-            <input class="SC9L09804-list-search-syainno" placeholder="社員番号" type="text" />
+            <input class="SC9L09804-list-search-syainno" placeholder="社員番号" type="text" maxlength="6" pattern="^[0-9A-Za-z]+$"/>
           </div>
           <div class="SC9L09804-list-syainname SC9L09804-list-search-text">
-            <input class="SC9L09804-list-search-syainname" placeholder="社員名" type="text" />
+            <input class="SC9L09804-list-search-syainname" placeholder="社員名" type="text" maxlength="30"/>
           </div>
           <div class="SC9L09804-list-position SC9L09804-list-search-text">
             <input class="SC9L09804-list-search-position" type="text" />
             <select class="SC9L09804-list-search-position" >
-              <option value="01">部長</option>
-              <option value="02">MG</option>
-              <option value="03">SC</option>
-              <option value="04">AS</option>
             </select>
           </div>
           <div class="SC9L09804-list-mail SC9L09804-list-search-text">
-            <input class="SC9L09804-list-search-mail" placeholder="メールアドレス" type="text" />
+            <input class="SC9L09804-list-search-mail" placeholder="メールアドレス" type="text" maxlength="200" pattern="^[0-9A-Za-z]+$"/>
           </div>
           <div class="SC9L09804-list-group SC9L09804-list-search-text">
             <input class="SC9L09804-list-search-btn" type="button" value="検索">
-            <input class="SC9L09804-list-search-group" placeholder="グループ" type="text" />
+            <input class="SC9L09804-list-search-group" placeholder="グループ" type="text" maxlength="4" value="1"/>
           </div>
           <div class="SC9L09804-list-order SC9L09804-list-search-text">
             <input class="SC9L09804-list-add-btn" type="button" value="追加">
@@ -67,111 +87,7 @@
         </div>
       </div>
       <div class="SC9L09804-list-body">
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">0</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800001</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">三浦　大輔</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">部長</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">d.miura@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">1</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">1</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800002</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">鈴木 太郎</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">GM</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">t.suzuki@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">1</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">2</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800003</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">木村　卓志</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">MG</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">t.kimura@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">2</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">3</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800004</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">金田　勇気</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">SC</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">y.kanada@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">2</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">4</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800005</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">齋藤 隆</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">SC</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">t.saito@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">2</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">5</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800006</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">伊藤　昇</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">SC</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">n.ito@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">2</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09804-list-chip">
-          <div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text">6</div>
-          <div class="SC9L09804-list-syainno SC9L09804-list-chip-text">800007</div>
-          <div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left">前川　琢己</div>
-          <div class="SC9L09804-list-position SC9L09804-list-chip-text">SC</div>
-          <div class="SC9L09804-list-mail SC9L09804-list-chip-text-left">t.maekawa@mail</div>
-          <div class="SC9L09804-list-group SC9L09804-list-chip-text">3</div>
-          <div class="SC9L09804-list-order SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-order-btn" type="button" value="↑">
-            <input class="SC9L09804-list-order-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09804-list-delete SC9L09804-list-chip-text">
-            <input class="SC9L09804-list-delete-btn" type="button" value="☓">
-          </div>
-        </div>
+        
       </div>
     </div>
   </div>

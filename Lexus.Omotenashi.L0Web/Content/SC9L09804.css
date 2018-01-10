@@ -93,25 +93,37 @@ SC9L09804 スタッフ登録
 
 .SC9L09804-list-search-syainno {
   width: 190px;
+  ime-mode: disabled;
 }
 .SC9L09804-list-search-syainname {
   width: 450px;
+  display: none;
+  ime-mode: active;
 }
 .SC9L09804-list-search-position {
   width: 140px;
+  display: none;
 }
 .SC9L09804-list-search-mail {
   width: 440px;
+  display: none;
+  ime-mode: disabled;
 }
 .SC9L09804-list-search-btn, .SC9L09804-list-search-group {
   width: 190px;
   text-align: center;
 }
+.SC9L09804-list-search-group {
+  display: none;
+  ime-mode: disabled;
+}
 .SC9L09804-list-add-btn {
   width: 110px;
+  display: none;
 }
 .SC9L09804-list-clear-btn {
   width: 110px;
+  display: none;
 }
 
 /*  リストエリア-ボディ
@@ -143,6 +155,10 @@ SC9L09804 スタッフ登録
   background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
   background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
   box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+}
+
+.SC9L09804-list-chip-delete {
+  display:none;
 }
 
 .SC9L09804-list-chip-text {
@@ -190,12 +206,14 @@ SC9L09804 スタッフ登録
 }
 .SC9L09804-list-order {
   width: 120px;
+  position:relative;
 }
 .SC9L09804-list-delete {
   width: 120px;
 }
 
-.SC9L09804-list-order-btn {
+.SC9L09804-list-order-up-btn,
+.SC9L09804-list-order-down-btn {
   background-color: #5a75ef;
   border-style: none;
   color: #ffffff;
@@ -209,6 +227,16 @@ SC9L09804 スタッフ登録
   width: 50px;
   height: 50px;
   font-size: 25px;
+  position: absolute;
+  top: 13px;
+}
+
+.SC9L09804-list-order-up-btn{
+  left: 3px;
+}
+
+.SC9L09804-list-order-down-btn {
+  right: 3px;
 }
 
 .SC9L09804-list-delete-btn {
