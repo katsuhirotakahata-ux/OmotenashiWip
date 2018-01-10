@@ -1,0 +1,42 @@
+/* 
+================================
+SC9L09801 マスタメンテメニュー
+================================ 
+*/
+
+.SC9L09801-main {
+  width: 1920px;
+  height: 1009px;
+  background: url('../Image/background1.png') no-repeat;
+}
+
+/*  メニューリスト
+------------------------*/
+.SC9L09801-menu-list {
+  width: 1920px;
+  height: 1009px;
+  padding: 20px;
+}
+
+.SC9L09801-menu-item {
+  width: 930px;
+  height: 135px;
+  line-height: 135px;
+  float: left;
+  margin-bottom: 40px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 30px;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #e9e9e9), color-stop(1.00, #ababab));
+  background: -webkit-linear-gradient(#e9e9e9, #ababab);
+  background: -moz-linear-gradient(#e9e9e9, #ababab);
+  background: -o-linear-gradient(#e9e9e9, #ababab);
+  background: -ms-linear-gradient(#e9e9e9, #ababab);
+  background: linear-gradient(#e9e9e9, #ababab);
+  color: black;
+  font-size: 40px;
+}
+
+  .SC9L09801-menu-item:nth-child(2n+1) {
+    margin-right: 20px;
+  }

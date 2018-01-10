@@ -1,0 +1,85 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09802Model
+@{
+  ViewBag.Title = "表示時間設定";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09802.css?201801101100">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09802.js?201801101100"></script>
+  <script>
+    // URL設定
+    SC9L09802.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+  </script>
+}
+
+<!-- body部 -->
+<div class="SC9L09802-main">
+  <div class="SC9L09802-contents-area">
+    <div class="SC9L09802-setting-item">
+      <div class="SC9L09802-setting-item-bullet">●</div>
+      <div class="SC9L09802-setting-item-name">呈茶通知</div>
+      <div class="SC9L09802-setting-item-desc-1">着席から</div>
+      <div class="SC9L09802-setting-item-value">
+        <input type="text" class="SC9L09802-setting-item-value-input" value="5" />
+      </div>
+      <div class="SC9L09802-setting-item-desc-2">分後</div>
+    </div>
+    <div class="SC9L09802-setting-item">
+      <div class="SC9L09802-setting-item-bullet">●</div>
+      <div class="SC9L09802-setting-item-name">再呈茶通知</div>
+      <div class="SC9L09802-setting-item-desc-1">直近の呈茶時刻から</div>
+      <div class="SC9L09802-setting-item-value">
+        <input type="text" class="SC9L09802-setting-item-value-input" value="30" />
+      </div>
+      <div class="SC9L09802-setting-item-desc-2">分後</div>
+    </div>
+    <div class="SC9L09802-setting-item">
+      <div class="SC9L09802-setting-item-bullet">●</div>
+      <div class="SC9L09802-setting-item-name">遅延通知</div>
+      <div class="SC9L09802-setting-item-desc-1">作業完了予定時刻から</div>
+      <div class="SC9L09802-setting-item-value">
+        <input type="text" class="SC9L09802-setting-item-value-input" value="0" />
+      </div>
+      <div class="SC9L09802-setting-item-desc-2">分後</div>
+    </div>
+    <div class="SC9L09802-setting-item">
+      <div class="SC9L09802-setting-item-bullet">●</div>
+      <div class="SC9L09802-setting-item-name">完了通知</div>
+      <div class="SC9L09802-setting-item-desc-1">作業完了から</div>
+      <div class="SC9L09802-setting-item-value">
+        <input type="text" class="SC9L09802-setting-item-value-input" value="0" />
+      </div>
+      <div class="SC9L09802-setting-item-desc-2">分後</div>
+    </div>
+    <div class="SC9L09802-setting-item">
+      <div class="SC9L09802-setting-item-bullet">●</div>
+      <div class="SC9L09802-setting-item-name">Hurry Up!! 表示</div>
+      <div class="SC9L09802-setting-item-desc-1">来店から</div>
+      <div class="SC9L09802-setting-item-value">
+        <input type="text" class="SC9L09802-setting-item-value-input" value="0" />
+      </div>
+      <div class="SC9L09802-setting-item-desc-2">秒後</div>
+    </div>
+    <div class="SC9L09802-setting-item">
+      <div class="SC9L09802-setting-item-bullet">●</div>
+      <div class="SC9L09802-setting-item-name">顔カメラ写真保存時間</div>
+      <div class="SC9L09802-setting-item-desc-1">撮られてから</div>
+      <div class="SC9L09802-setting-item-value">
+        <input type="text" class="SC9L09802-setting-item-value-input" value="15" />
+      </div>
+      <div class="SC9L09802-setting-item-desc-2">分迄</div>
+    </div>
+  </div>
+  <div class="SC9L09802-button-area">
+    <div id="SC9L09802-cancel-button" class="SC9L09802-button">キャンセル</div>
+    <div id="SC9L09802-regist-button" class="SC9L09802-button">登録</div>
+  </div>
+</div>
+<!-- body部 -->

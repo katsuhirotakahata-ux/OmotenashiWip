@@ -1,0 +1,132 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09807Model
+@{
+  ViewBag.Title = "留意事項設定";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09807.css?201801101100">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09807.js?201801101100"></script>
+  <script>
+    // URL設定
+    SC9L09807.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+  </script>
+}
+
+<!-- body部 -->
+<div class="SC9L09807-main">
+  <div class="SC9L09807-contents-area">
+    <div class="SC9L09807-list-area">
+      <div class="SC9L09807-list-header">
+        <div class="SC9L09807-list-header-inner">
+          <div class="SC9L09807-list-header-input-area">
+            <input class="SC9L09807-list-header-add-text" placeholder="新規追加" type="text" />
+            <input class="SC9L09807-list-header-add-btn" type="button" value="＋">
+          </div>
+          <div class="SC9L09807-list-header-description">※16個まで登録可能</div>
+        </div>
+      </div>
+      <div class="SC9L09807-list-body">
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">1</div>
+          <div class="SC9L09807-list-chip-text">名前禁止</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">2</div>
+          <div class="SC9L09807-list-chip-text">ﾄﾞｱ触れない</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">3</div>
+          <div class="SC9L09807-list-chip-text">法人名禁止</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">4</div>
+          <div class="SC9L09807-list-chip-text">土足禁止</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">5</div>
+          <div class="SC9L09807-list-chip-text">家族ﾈﾀNG</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">6</div>
+          <div class="SC9L09807-list-chip-text">洗車NG</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">7</div>
+          <div class="SC9L09807-list-chip-text">喫煙ﾙｰﾑ案内</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+        <div class="SC9L09807-list-chip">
+          <div class="SC9L09807-list-chip-no">8</div>
+          <div class="SC9L09807-list-chip-text">室内清掃NG</div>
+          <div class="SC9L09807-list-chip-order">
+            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
+            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
+          </div>
+          <div class="SC9L09807-list-chip-delete">
+            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="SC9L09807-button-area">
+    <div id="SC9L09807-cancel-button" class="SC9L09807-button">キャンセル</div>
+    <div id="SC9L09807-regist-button" class="SC9L09807-button">登録</div>
+  </div>
+</div>
+<!-- body部 -->

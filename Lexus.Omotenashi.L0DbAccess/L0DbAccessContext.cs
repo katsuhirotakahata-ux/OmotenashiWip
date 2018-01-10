@@ -68,6 +68,13 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         private IVehicleWashMasterRepository _VehicleWashMaster;
 
+        private ISC9L09801Repository _ISC9L09801;
+        private ISC9L09802Repository _ISC9L09802;
+        private ISC9L09804Repository _ISC9L09804;
+        private ISC9L09805Repository _ISC9L09805;
+        private ISC9L09806Repository _ISC9L09806;
+        private ISC9L09807Repository _ISC9L09807;
+
         #region テーブル
         private ITVWL301TRepository _TVWL301T;
         private ITVWL303TRepository _TVWL303T;
@@ -311,6 +318,31 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IVehicleWashMasterRepository VehicleWashMaster
         {
             get { return _VehicleWashMaster ?? (_VehicleWashMaster = DbProxy<IVehicleWashMasterRepository>.Create(new VehicleWashMasterRepository(this))); }
+        }
+
+        public ISC9L09801Repository SC9L09801
+        {
+            get { return _ISC9L09801 ?? (_ISC9L09801 = DbProxy<ISC9L09801Repository>.Create(new SC9L09801Repository(this))); }
+        }
+        public ISC9L09802Repository SC9L09802
+        {
+            get { return _ISC9L09802 ?? (_ISC9L09802 = DbProxy<ISC9L09802Repository>.Create(new SC9L09802Repository(this))); }
+        }
+        public ISC9L09804Repository SC9L09804
+        {
+            get { return _ISC9L09804 ?? (_ISC9L09804 = DbProxy<ISC9L09804Repository>.Create(new SC9L09804Repository(this))); }
+        }
+        public ISC9L09805Repository SC9L09805
+        {
+            get { return _ISC9L09805 ?? (_ISC9L09805 = DbProxy<ISC9L09805Repository>.Create(new SC9L09805Repository(this))); }
+        }
+        public ISC9L09806Repository SC9L09806
+        {
+            get { return _ISC9L09806 ?? (_ISC9L09806 = DbProxy<ISC9L09806Repository>.Create(new SC9L09806Repository(this))); }
+        }
+        public ISC9L09807Repository SC9L09807
+        {
+            get { return _ISC9L09807 ?? (_ISC9L09807 = DbProxy<ISC9L09807Repository>.Create(new SC9L09807Repository(this))); }
         }
 
         #region テーブルアクセス
