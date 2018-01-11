@@ -139,6 +139,31 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         }
 
         /// <summary>
+        /// 完了車両リスト取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>車両リスト</returns>
+        [HttpPost]
+        public ActionResult GetFinishList(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            var watch = Stopwatch.StartNew();
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            var model = new SC9L40101Model();
+
+            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+
+        /// <summary>
         /// 実績登録
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
