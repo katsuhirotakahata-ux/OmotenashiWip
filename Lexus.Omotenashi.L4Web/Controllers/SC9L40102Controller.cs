@@ -123,36 +123,12 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
             var model = new SC9L40102Model();
 
-            //model.VehicleWipeNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
-            model.VehicleWipeNumber = new VehicleWashNumberModel();
-            model.VehicleWipeNumber.wait.TotalNumber = 20;
-            model.VehicleWipeNumber.comp.TotalNumber = 10;
-            //model.WipeWaitVehicleList = l0Context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);  // 拭上に変える
-            model.WipeWaitVehicleList = new List<WashWaitVehicleInfo>();
-
-            var data1 = new WashWaitVehicleInfo();
-            model.WipeWaitVehicleList.Add(data1);
-            data1.mainteFlg = "1";
-            data1.fgService = "1";
-            data1.ryui = string.Empty;
-            data1.Sntagyme = string.Empty;
-            data1.user = "整備";
-            data1.CdStatus = "01";
-
-            var data2 = new WashWaitVehicleInfo();
-            model.WipeWaitVehicleList.Add(data2);
-            data2.fgService = "0";
-            data2.ryui = string.Empty;
-            data2.Sntagyme = string.Empty;
-            data2.user = "洗車";
-            data2.CdStatus = "10";
-
-            //model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
-            model.WashWaitTime = 30;
-            //CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
-            //var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
-            //model.WorkerNumber = washNum.noWPeople;
-            model.WorkerNumber = 1;
+            model.VehicleWipeNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
+            model.WipeWaitVehicleList = l0Context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);  // 拭上に変える
+            model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
+            CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
+            var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
+            model.WorkerNumber = washNum.noWPeople;
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -177,22 +153,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
             var model = new SC9L40102Model();
 
-            //model.WipeWaitVehicleList = l0Context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);  // 拭上に変える
-            model.WipeWaitVehicleList = new List<WashWaitVehicleInfo>();
-
-            var data1 = new WashWaitVehicleInfo();
-            model.WipeWaitVehicleList.Add(data1);
-            data1.fgService = "1";
-            data1.ryui = string.Empty;
-            data1.Sntagyme = string.Empty;
-            data1.user = "完了１";
-
-            var data2 = new WashWaitVehicleInfo();
-            model.WipeWaitVehicleList.Add(data2);
-            data2.fgService = "0";
-            data2.ryui = string.Empty;
-            data2.Sntagyme = string.Empty;
-            data2.user = "完了２";
+            model.WipeWaitVehicleList = l0Context.VehicleWash.GetVehicleWipeList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);  // 拭上に変える
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
