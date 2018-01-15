@@ -642,7 +642,7 @@ SC9L09804.setActive = function (mode) {
       // 基幹/おもてなし共にデータ有
       $(".SC9L09804-list-search-syainno").prop('disabled', true);
       $(".SC9L09804-list-search-syainname").prop('disabled', true);
-      $(".SC9L09804-list-search-position").prop('disabled', true);
+      $(".SC9L09804-list-search-position").prop('disabled', false);
       $(".SC9L09804-list-search-mail").prop('disabled', false);
       $(".SC9L09804-list-search-group").prop('disabled', false);
       break;
