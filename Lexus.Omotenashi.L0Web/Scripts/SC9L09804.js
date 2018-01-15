@@ -29,7 +29,7 @@ SC9L09804.CONST = {
   },
 
   // 社員情報チップの状態
-  STAFF_CHIP_KIND: {
+  CHIP_KIND: {
     // 初期
     INIT: "0",
 
@@ -387,7 +387,7 @@ SC9L09804.addNewStaffChip = function (postParam) {
     }
   });
   if (isOverlap) {
-    alert(SC9L09804.MESSAGE.MSG09804005);
+    alert(SC9L09804.MESSAGE.MSG09804006);
     SC9L09804.hideLoading();
     return;
   }
@@ -465,21 +465,29 @@ SC9L09804.createJson = function () {
   var data = [];
 
   $(".SC9L09804-list-chip").each(function (index, element) {
-    var addData = {
-      CdSyain: $(element).children(".SC9L09804-list-syainno").text(),
-      KjSyainmei: $(element).children(".SC9L09804-list-syainname").text(),
-      CdYakusyoku: $(element).children(".SC9L09804-list-position").data("code"),
-      MjYakusyoku: $(element).children(".SC9L09804-list-position").text(),
-      MjMail: $(element).children(".SC9L09804-list-mail").text(),
-      NoGroup: $(element).children(".SC9L09804-list-group").text(),
-      NoDispodr: $(element).children(".SC9L09804-list-no").text(),
-      KbDataType: $(element).data("type")
-    };
-
-    data.push(addData);
+    data.push(SC9L09804.createChipJson(element));
   });
 
   return data;
+}
+
+/**
+ * チップのJsonオブジェクトを作成処理
+ */
+SC9L09804.createChipJson = function (chip) {
+
+  var chipJson = {
+    CdSyain: $(chip).children(".SC9L09804-list-syainno").text(),
+    KjSyainmei: $(chip).children(".SC9L09804-list-syainname").text(),
+    CdYakusyoku: $(chip).children(".SC9L09804-list-position").data("code"),
+    MjYakusyoku: $(chip).children(".SC9L09804-list-position").text(),
+    MjMail: $(chip).children(".SC9L09804-list-mail").text(),
+    NoGroup: $(chip).children(".SC9L09804-list-group").text(),
+    NoDispodr: $(chip).children(".SC9L09804-list-no").text(),
+    KbDataType: $(chip).data("type")
+  };
+
+  return chipJson;
 }
 
 /**
@@ -535,17 +543,9 @@ SC9L09804.chipDelete = function (obj) {
 
   var chip = $(obj).parents(".SC9L09804-list-chip");
 
-  var addData = {
-    CdSyain: chip.children(".SC9L09804-list-syainno").text(),
-    KjSyainmei: chip.children(".SC9L09804-list-syainname").text(),
-    CdYakusyoku: chip.children(".SC9L09804-list-position").text(),
-    MjYakusyoku: chip.children(".SC9L09804-list-position").data("code"),
-    MjMail: chip.children(".SC9L09804-list-mail").text(),
-    NoGroup: chip.children(".SC9L09804-list-group").text(),
-    KbDataType: SC9L09804.CONST.STAFF_CHIP_KIND.DELETE
-  };
+  chip.data("type", SC9L09804.CONST.CHIP_KIND.DELETE);
 
-  SC9L09804.deleteChipList.push(addData);
+  SC9L09804.deleteChipList.push(SC9L09804.createChipJson(chip));
 
   chip.remove();
 }
@@ -679,7 +679,7 @@ $(function () {
       MjYakusyoku: $(".SC9L09804-list-search-position option:selected").text(),
       MjMail: $(".SC9L09804-list-search-mail").val(),
       NoGroup: $(".SC9L09804-list-search-group").val(),
-      KbDataType: SC9L09804.CONST.STAFF_CHIP_KIND.ADD
+      KbDataType: SC9L09804.CONST.CHIP_KIND.ADD
     };
 
     SC9L09804.addNewStaffChip(addData);

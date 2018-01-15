@@ -159,6 +159,7 @@ SC9L09805 ご用命設定
 
 .SC9L09805-list-chip-order {
   width: 120px;
+  position:relative;
 }
 
 .SC9L09805-list-chip-order-up-btn,
@@ -176,6 +177,16 @@ SC9L09805 ご用命設定
   width: 50px;
   height: 50px;
   font-size: 25px;
+  position: absolute;
+  top: 13px;
+}
+
+.SC9L09805-list-chip-order-up-btn{
+  left: 3px;
+}
+
+.SC9L09805-list-chip-order-down-btn {
+  right: 3px;
 }
 
 .SC9L09805-list-chip-delete {

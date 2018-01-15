@@ -27,6 +27,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         MSG09804005,
         MSG09804006,
 
+        MSG09805001,
+        MSG09805002,
+        MSG09805003,
+        MSG09805004,
+
         // L1関連メッセージ
         MSG10101001, // 既に来店されているため、作成できません。
         MSG10101002, // 既に来店されているため、削除できません。

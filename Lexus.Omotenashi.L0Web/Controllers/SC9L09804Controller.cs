@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             public static readonly string InputError = "1001";
 
             /// <summary>
-            /// 排他エラー
+            /// システムエラー
             /// </summary>
             public static readonly string SystemError = "9999";
         }
@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
-        /// 検索処理
+        /// 追加時の入力値チェック
         /// </summary>
         /// <param name="addData">追加対象スタッフデータ</param>
         /// <returns></returns>
@@ -227,6 +227,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             string resCode = ResultCode.Success;
             string message = string.Empty;
+            string param = string.Empty;
 
             try
             {
@@ -236,7 +237,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string logMsg1 = CreateLogMassage(staffInfoList);
                 string logMsg2 = CreateLogMassage(staffInfoDelList);
 
-                string param = string.Format("(param:staffInfoList=[{0}], staffInfoDelList=[{1}])", logMsg1, logMsg2);
+                param = string.Format("(param:staffInfoList=[{0}], staffInfoDelList=[{1}])", logMsg1, logMsg2);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // スタッフ情報の削除
@@ -255,6 +256,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Log.Error(e);
                 Log.Error(e.StackTrace);
+                Log.Error(string.Format("{0} SystemError. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 resCode = ResultCode.SystemError;
                 message = WebUtil.GetErrorMessage(2, "スタッフ情報", string.Empty); ;

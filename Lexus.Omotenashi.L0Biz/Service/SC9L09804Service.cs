@@ -114,21 +114,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="staffInfoList">削除対象のスタッフ情報リスト</param>
         public void DeleteStaffInfo(string cdKaisya, string cdTenpo, List<SC9L09804StaffInformation> staffInfoList)
         {
-            if (staffInfoList == null)
+            if (staffInfoList == null || !staffInfoList.Any())
             {
                 return;
             }
 
-            foreach (var item in staffInfoList)
+            var cdSyainListTm = from cd in staffInfoList select cd.CdSyain;
+            var cdSyainList = cdSyainListTm.Distinct();
+
+            foreach (var cdSyain in cdSyainList)
             {
                 // ダミーログインマスタの削除
-                DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, item.CdSyain);
+                DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, cdSyain);
 
                 // スタッフマスタの削除
-                DbContext.SC9L09804.DeleteStaffMaster(cdKaisya, cdTenpo, item.CdSyain);
+                DbContext.SC9L09804.DeleteStaffMaster(cdKaisya, cdTenpo, cdSyain);
 
                 // スタッフ付加の削除
-                DbContext.SC9L09804.DeleteStaffAdditionalMaster(cdKaisya, cdTenpo, item.CdSyain);
+                DbContext.SC9L09804.DeleteStaffAdditionalMaster(cdKaisya, cdTenpo, cdSyain);
 
                 // スタッフ紐付解除
                 // TODO:浅野 NTPSさんのAPIを呼ぶ予定
