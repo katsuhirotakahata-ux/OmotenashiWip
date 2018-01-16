@@ -74,6 +74,7 @@ SC9L09805 ご用命設定
   border-radius: 4px;
   box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.4);
   font-size: 25px;
+  ime-mode: active;
 }
 
 .SC9L09805-list-header-add-btn {

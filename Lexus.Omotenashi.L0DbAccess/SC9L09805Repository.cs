@@ -220,7 +220,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.Fill(dt, command);
             }
 
-            return dt.Rows[0]["CD_GOYOMEI"].ToString();
+            string cdGoyomei = dt.Rows[0]["CD_GOYOMEI"].ToString();
+            return cdGoyomei.PadLeft(3, '0');
         }
 
         /// <summary>
