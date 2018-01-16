@@ -2,6 +2,33 @@ SC9L09801 = function () {
 };
 
 /**
+ * CONST定義
+ */
+SC9L09801.CONST = {
+
+    // 処理結果コード
+    RESULT_CODE: {
+        SUCCESS: "0",
+        INPUT_ERROR: "1001",
+        SYSYEM_ERROR: "9999"
+    }
+};
+
+/**
+ * URL定義
+ */
+SC9L09801.URL = {
+    MASTER_MAINT_MENU: "/SC9L09801"
+};
+
+/**
+ * ACTION定義
+ */
+SC9L09801.ACTIONS = {
+    LOAD: "Load"
+};
+
+/**
  * エラートラップ用の関数を定義する
  * @param {object} ns - 名前空間(namespace)
  */
@@ -133,8 +160,83 @@ SC9L09801 = function () {
   };
 })(SC9L09801);
 
+/**
+ * 初期表示時
+ */
+SC9L09801.init = function () {
+
+    SC9L09801.showLoading();
+
+    var action = function () {
+        SC9L09801.tryAjax({
+            type: 'POST',
+            url: SC9L09801.ACTIONS.LOAD,
+            data: null,
+            success: function (data) {
+
+                if (data.ResultCode == SC9L09801.CONST.RESULT_CODE.SUCCESS) {
+                    // 役職リスト設定
+                    SC9L09801.setMasterList(data);
+                    // スクロールバー表示判定
+                    SC9L09801.getScrollbar(data);
+                }
+            }
+        },
+        SC9L09801.hideLoading);
+    };
+
+    var error = SC9L09801.hideLoading;
+
+    SC9L09801.tryAction.call(this, action, error);
+}
+
+/**
+ * マスタメンテメニューリスト設定
+ */
+SC9L09801.setMasterList = function (data) {
+    // リスト内容を一括で削除
+    $('div.SC9L09801-menu-list').empty();
+
+    if (data.MasterMaintMenu != null) {
+        for (var i = 0; i < data.MasterMaintMenu.length; i++) {
+            $('div.SC9L09801-menu-list').append(($('<div class="SC9L09801-menu-item">')
+              .attr('data-url', data.MasterMaintMenu[i].MjUrl + '/Index.html'))
+              .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem)));
+        }
+    }
+}
+
+/**
+ * htmlエスケープ
+ */
+SC9L09801.escapeHTML = function (val) {
+
+    if (val == null) {
+        return "";
+    }
+
+    return $('<div>').text(val).html();
+};
+
+/**
+ * Loading表示
+ */
+SC9L09801.showLoading = function () {
+    $("#SC9L09801-Loading").show();
+};
+
+/**
+ * Loading非表示
+ */
+SC9L09801.hideLoading = function () {
+    $("#SC9L09801-Loading").hide();
+};
+
 $(function () {
-    $(".SC9L09801-menu-item").on("click", function(){
+
+    SC9L09801.init();
+
+    $(".SC9L09801-menu-list").on("click", ".SC9L09801-menu-item", function () {
        var url = $(this).data("url");
        if(url == ""){ 
            return; 
