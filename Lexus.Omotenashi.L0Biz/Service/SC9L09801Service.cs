@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -27,11 +28,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public SC9L09801Service(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
+
         }
 
         #endregion
 
         #region 公開関数
+
+        /// <summary>
+        /// マスタメンテメニューを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>マスタメンテメニュー</returns>
+        public List<SC9L09801MasterMaintMenu> GetMasterMaintMenu(string cdKaisya, string cdTenpo)
+        {
+            // マスタメンテメニュー取得
+            DataTable postInfo = this.DbContext.SC9L09801.GetMasterMaintMenu(cdKaisya, cdTenpo);
+
+            List<SC9L09801MasterMaintMenu> list = new List<SC9L09801MasterMaintMenu>();
+
+            if (postInfo.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, postInfo);
+            }
+
+            return list;
+        }
 
         #endregion
 

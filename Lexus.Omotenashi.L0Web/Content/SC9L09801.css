@@ -16,10 +16,19 @@ SC9L09801 マスタメンテメニュー
   width: 1920px;
   height: 1009px;
   padding: 20px;
+  scrollbar-base-color: #000;
+  scrollbar-face-color: #4a4a4a;
+  scrollbar-track-color: #303030;
+  scrollbar-arrow-color: #c2c2c2;
+  scrollbar-highlight-color: #767676;
+  scrollbar-shadow-color: #767676;
+  scrollbar-3dlight-color: #767676;
+  scrollbar-darkshadow-color: #1c1c1c;
+  overflow: auto;
 }
 
 .SC9L09801-menu-item {
-  width: 930px;
+  width: 920px;
   height: 135px;
   line-height: 135px;
   float: left;
@@ -35,6 +44,12 @@ SC9L09801 マスタメンテメニュー
   background: linear-gradient(#e9e9e9, #ababab);
   color: black;
   font-size: 40px;
+}
+
+.SC9L09801-menu-item a {
+    text-decoration: none;
+    color: black;
+    display:block;
 }
 
   .SC9L09801-menu-item:nth-child(2n+1) {

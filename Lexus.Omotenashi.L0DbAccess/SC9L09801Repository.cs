@@ -31,7 +31,52 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region 公開関数
-        
+
+        /// <summary>
+        /// マスタメンテメニューを取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public DataTable GetMasterMaintMenu(string cdKaisya, string cdTenpo)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT CD_KAISYA ");
+                sql.AppendLine("      , CD_TENPO ");
+                sql.AppendLine("      , CD_MNITEM ");
+                sql.AppendLine("      , KJ_MNITEM ");
+                sql.AppendLine("      , MJ_URL ");
+                sql.AppendLine("      , NO_DISPODR ");
+                sql.AppendLine("      , DT_SAKUSEI ");
+                sql.AppendLine("      , DT_KOSIN ");
+                sql.AppendLine("      , CD_SKSISYA ");
+                sql.AppendLine("      , CD_KSNSYA ");
+                sql.AppendLine("      , CD_SKSIKINO ");
+                sql.AppendLine("      , CD_KSNKINO ");
+                sql.AppendLine(" FROM TVWL031M ");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine(" ORDER BY NO_DISPODR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
         #endregion
 
         #region 非公開関数

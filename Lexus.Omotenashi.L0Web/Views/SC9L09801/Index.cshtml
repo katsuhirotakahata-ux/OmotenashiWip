@@ -12,20 +12,26 @@
 
 @section scripts{
   <!-- script -->
-  <script type="text/javascript" src="~/Scripts/SC9L09801.js?201801101100"></script>
+  <script type="text/javascript" src="~/Scripts/SC9L09801.js?201801161457"></script>
+  <script>
+    // アクション設定
+    SC9L09801.ACTIONS.LOAD = '@Url.Action("Load")';
+  </script>
 }
+
+<!-- Loading -->
+<div id="SC9L09801-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- Overlay -->
+<div id="SC9L09801-Overlay" class="common-overlay"></div>
+<!-- End Overlay -->
 
 <!-- main部 -->
 <div class="SC9L09801-main">
   <div class="SC9L09801-menu-list">
-    <div class="SC9L09801-menu-item" data-url="../SC9L09802/Index.html">表示時間設定</div>
-    <div class="SC9L09801-menu-item" data-url="../SC9L09805/Index.html">ご用命設定</div>
-    <div class="SC9L09801-menu-item" data-url="../SC9L09806/Index.html">メモ設定</div>
-    <div class="SC9L09801-menu-item" data-url="../SC9L09807/Index.html">留意事項設定</div>
-    <div class="SC9L09801-menu-item" data-url="">呈茶設定</div>
-    <div class="SC9L09801-menu-item" data-url="../SC9L09804/Index.html">スタッフ登録</div>
-    <div class="SC9L09801-menu-item" data-url="">スタッフ行動登録</div>
-    <div class="SC9L09801-menu-item" data-url="">洗車設定</div>
   </div>
 </div>
 <!-- main部 -->
