@@ -16,8 +16,28 @@
   <script>
     // URL設定
     SC9L09807.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+    
+    // メッセージ設定
+    SC9L09807.MESSAGE.MSG09807001 = '@ViewBag.errMsg1';
+    SC9L09807.MESSAGE.MSG09807002 = '@ViewBag.errMsg2';
+    SC9L09807.MESSAGE.MSG09807003 = '@ViewBag.errMsg3';
+    SC9L09807.MESSAGE.MSG09807004 = '@ViewBag.errMsg4';
+
+    // アクション設定
+    SC9L09807.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09807.ACTIONS.INPUT_CHECK = '@Url.Action("InputCheck")';
+    SC9L09807.ACTIONS.REGISTRATION = '@Url.Action("Registration")';
+
+    // 定数
+    SC9L09807.CONST.MAX_NUMBER = @Model.MaximumNumber;
   </script>
 }
+
+<!-- Loading -->
+<div id="SC9L09807-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
 
 <!-- body部 -->
 <div class="SC9L09807-main">
@@ -26,101 +46,14 @@
       <div class="SC9L09807-list-header">
         <div class="SC9L09807-list-header-inner">
           <div class="SC9L09807-list-header-input-area">
-            <input class="SC9L09807-list-header-add-text" placeholder="新規追加" type="text" />
+            <input class="SC9L09807-list-header-add-text" placeholder="新規追加" type="text" maxlength="20"/>
             <input class="SC9L09807-list-header-add-btn" type="button" value="＋">
           </div>
-          <div class="SC9L09807-list-header-description">※16個まで登録可能</div>
+          <div class="SC9L09807-list-header-description">※ @Model.MaximumNumber 個まで登録可能</div>
         </div>
       </div>
       <div class="SC9L09807-list-body">
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">1</div>
-          <div class="SC9L09807-list-chip-text">名前禁止</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">2</div>
-          <div class="SC9L09807-list-chip-text">ﾄﾞｱ触れない</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">3</div>
-          <div class="SC9L09807-list-chip-text">法人名禁止</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">4</div>
-          <div class="SC9L09807-list-chip-text">土足禁止</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">5</div>
-          <div class="SC9L09807-list-chip-text">家族ﾈﾀNG</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">6</div>
-          <div class="SC9L09807-list-chip-text">洗車NG</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">7</div>
-          <div class="SC9L09807-list-chip-text">喫煙ﾙｰﾑ案内</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
-        <div class="SC9L09807-list-chip">
-          <div class="SC9L09807-list-chip-no">8</div>
-          <div class="SC9L09807-list-chip-text">室内清掃NG</div>
-          <div class="SC9L09807-list-chip-order">
-            <input class="SC9L09807-list-chip-order-up-btn" type="button" value="↑">
-            <input class="SC9L09807-list-chip-order-down-btn" type="button" value="↓">
-          </div>
-          <div class="SC9L09807-list-chip-delete">
-            <input class="SC9L09807-list-chip-delete-btn" type="button" value="☓">
-          </div>
-        </div>
+
       </div>
     </div>
   </div>

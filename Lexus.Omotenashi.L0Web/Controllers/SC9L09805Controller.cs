@@ -87,7 +87,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 // システム設定より値を取得
-                // カメラ設定画面表示フラグを取得する
                 this.Model.MaximumNumber = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                     L0Constant.TVWL003MConst.L0.MaximumNumberOfGoyoumei.CdSetting,
                     MaxDefaultValue);
@@ -318,7 +317,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             sb.AppendFormat("MjValue:{0},", data.MjValue);
             sb.AppendFormat("CdSort:{0},", data.CdSort);
             sb.AppendFormat("KbDataType:{0}", data.KbDataType);
-            sb.AppendLine("]");
+            sb.Append("]");
 
             return sb.ToString();
         }

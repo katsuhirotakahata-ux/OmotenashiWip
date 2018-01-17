@@ -16,7 +16,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
-    /// SC9L00225_新規登録・お客様検索サービス
+    /// SC9L09805_ご用命設定画面サービス
     /// </summary>
     public class SC9L09805Service : BaseService<L0ServiceContext, L0DbAccessContext>, ISC9L09805Service
     {

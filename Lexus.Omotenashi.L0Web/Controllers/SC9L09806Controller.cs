@@ -318,7 +318,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             sb.AppendFormat("MjValue:{0},", data.MjValue);
             sb.AppendFormat("CdSort:{0},", data.CdSort);
             sb.AppendFormat("KbDataType:{0}", data.KbDataType);
-            sb.AppendLine("]");
+            sb.Append("]");
 
             return sb.ToString();
         }
