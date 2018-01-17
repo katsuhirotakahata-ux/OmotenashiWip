@@ -15,7 +15,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
-    /// SC9L00225_新規登録・お客様検索サービス
+    /// SC9L09801_マスタメンテメニューサービス
     /// </summary>
     public class SC9L09801Service : BaseService<L0ServiceContext, L0DbAccessContext>, ISC9L09801Service
     {
@@ -44,13 +44,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<SC9L09801MasterMaintMenu> GetMasterMaintMenu(string cdKaisya, string cdTenpo)
         {
             // マスタメンテメニュー取得
-            DataTable postInfo = this.DbContext.SC9L09801.GetMasterMaintMenu(cdKaisya, cdTenpo);
+            DataTable masterMaintMenu = this.DbContext.SC9L09801.GetMasterMaintMenu(cdKaisya, cdTenpo);
 
             List<SC9L09801MasterMaintMenu> list = new List<SC9L09801MasterMaintMenu>();
 
-            if (postInfo.Rows.Count > 0)
+            if (masterMaintMenu.Rows.Count > 0)
             {
-                CommonUtil.SetDTOListValueFromDataTable(list, postInfo);
+                CommonUtil.SetDTOListValueFromDataTable(list, masterMaintMenu);
             }
 
             return list;

@@ -64,21 +64,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            var watch = Stopwatch.StartNew();
-
-            try
-            {
-                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
-            }
-            catch (Exception e)
-            {
-                Log.Error(e);
-                Log.Error(e.StackTrace);
-                throw;
-            }
-
-            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-
             return View(this.Model);
         }
 
