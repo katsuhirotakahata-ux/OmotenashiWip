@@ -15,13 +15,6 @@ SC9L09801.CONST = {
 };
 
 /**
- * URL定義
- */
-SC9L09801.URL = {
-    MASTER_MAINT_MENU: "/SC9L09801"
-};
-
-/**
  * ACTION定義
  */
 SC9L09801.ACTIONS = {
@@ -175,10 +168,8 @@ SC9L09801.init = function () {
             success: function (data) {
 
                 if (data.ResultCode == SC9L09801.CONST.RESULT_CODE.SUCCESS) {
-                    // 役職リスト設定
+                    // マスタメンテメニュー設定
                     SC9L09801.setMasterList(data);
-                    // スクロールバー表示判定
-                    SC9L09801.getScrollbar(data);
                 }
             }
         },
@@ -234,14 +225,5 @@ SC9L09801.hideLoading = function () {
 };
 
 $(function () {
-
     SC9L09801.init();
-
-    $(".SC9L09801-menu-list").on("click", ".SC9L09801-menu-item", function () {
-       var url = $(this).data("url");
-       if(url == ""){ 
-           return; 
-       }
-       window.location.href = url;
-    });
 });

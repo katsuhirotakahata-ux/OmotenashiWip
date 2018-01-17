@@ -47,18 +47,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine(" SELECT CD_KAISYA ");
-                sql.AppendLine("      , CD_TENPO ");
-                sql.AppendLine("      , CD_MNITEM ");
-                sql.AppendLine("      , KJ_MNITEM ");
+                sql.AppendLine(" SELECT KJ_MNITEM ");
                 sql.AppendLine("      , MJ_URL ");
-                sql.AppendLine("      , NO_DISPODR ");
-                sql.AppendLine("      , DT_SAKUSEI ");
-                sql.AppendLine("      , DT_KOSIN ");
-                sql.AppendLine("      , CD_SKSISYA ");
-                sql.AppendLine("      , CD_KSNSYA ");
-                sql.AppendLine("      , CD_SKSIKINO ");
-                sql.AppendLine("      , CD_KSNKINO ");
                 sql.AppendLine(" FROM TVWL031M ");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
