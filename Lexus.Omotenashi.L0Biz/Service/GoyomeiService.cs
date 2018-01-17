@@ -158,8 +158,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
                             }
+
+                            // ご用命入力補助マスタを取得
+                            string code = null;
+                            GoyomeiMasterDTO mstData = 
+                                this.DbContext.GoyomeiMaster.GetGoyomeiMaster(modelList.CdKaisya, modelList.CdTenpo, model.CdGoyomei);
+                            if (mstData != null)
+                            {
+                                // マスタに存在する場合は、該当のご用命コードにて作成
+                                code = model.CdGoyomei;
+                            }
+
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei, cdStatus);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, cdRtt, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, code, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei, cdStatus);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 1 && fgCallResave == "1")
                         {

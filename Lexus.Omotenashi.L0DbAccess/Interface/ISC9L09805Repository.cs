@@ -41,15 +41,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int ChangeFreeItemGoyoumeiList(string cdKaisya, string cdTenpo, string cdGoyomei);
 
         /// <summary>
-        /// ご用命入力補助マスタよりご用命情報を取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdGoyomei">ご用命コード</param>
-        /// <returns>ご用命情報</returns>
-        DataTable GetGoyoumeiInfo(string cdKaisya, string cdTenpo, string cdGoyomei);
-
-        /// <summary>
         /// ご用命コードを採番する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

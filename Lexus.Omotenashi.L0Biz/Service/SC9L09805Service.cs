@@ -118,9 +118,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else
                 {
                     // ご用命マスタの存在チェック
-                    DataTable dt = DbContext.SC9L09805.GetGoyoumeiInfo(cdKaisya, cdTenpo, item.CdGoyomei);
+                    GoyomeiMasterDTO mstData =
+                        this.DbContext.GoyomeiMaster.GetGoyomeiMaster(cdKaisya, cdTenpo, item.CdGoyomei);
 
-                    if (dt == null && dt.Rows.Count == 0)
+                    if (mstData == null)
                     {
                         isCreate = true;
                     }
