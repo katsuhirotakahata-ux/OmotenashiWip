@@ -251,8 +251,11 @@ SC9L40101.SetData = function(data) {
  * アンドン画面に件数をセットします
  */
 SC9L40101.SetWashNumber = function (data, waitTime, workerNumber) {
-  // 予定
-  $('#wash-wait-num').text(data.wait.TotalNumber);
+  // 洗車待ち数
+  var washNumber = data.wait.FreeNumber + data.wait.OtherNumber;
+  $('#wash-wait-num').text(washNumber);
+  // 整備待ち数
+  $('#service-wait-num').text(data.wait.MaintNumber);
   // 完了
   $('#finish-num').text(data.comp.TotalNumber);
 }
@@ -406,13 +409,13 @@ SC9L40101.SetChipList = function(data) {
  * 表示するデータを判定する
  */
 SC9L40101.isTargetItem = function (item) {
-  if ((SC9L40101.NyukoFlg) && (item.mainteFlg != '1')) {
+  if ((SC9L40101.NyukoFlg) && (item.fgNyuko != '1')) {
     return false;
   }
-  if ((SC9L40101.WashFlg) && (item.fgService == '1')) {
+  if ((SC9L40101.WashFlg) && (item.fgSeibi != '0')) {
     return false;
   }
-  if ((SC9L40101.ServiceFlg) && (item.fgService != '1')) {
+  if ((SC9L40101.ServiceFlg) && (item.fgSeibi != '1')) {
     return false;
   }
 
@@ -672,6 +675,9 @@ SC9L40101.changeNyukoFlag = function (flag) {
     $('#nyuko-num-box').removeClass('button-on');
   }
   SC9L40101.NyukoFlg = flag;
+
+  // ローカルストレージに入庫フラグを保存
+  localStorage.setItem(SC9L40101.NyukoFlgKey, (SC9L40101.NyukoFlg ? '1' : ''));
 }
 
 /**
@@ -685,6 +691,9 @@ SC9L40101.changeWashFlag = function (flag) {
     $('#wash-num-box').removeClass('button-on');
   }
   SC9L40101.WashFlg = flag;
+
+  // ローカルストレージに洗車待ちフラグを保存
+  localStorage.setItem(SC9L40101.WashFlgKey, (SC9L40101.WashFlg ? '1' : ''));
 }
 
 /**
@@ -698,6 +707,9 @@ SC9L40101.changeServiceFlag = function (flag) {
     $('#service-num-box').removeClass('button-on');
   }
   SC9L40101.ServiceFlg = flag;
+
+  // ローカルストレージに整備待ちフラグを保存
+  localStorage.setItem(SC9L40101.ServiceFlgKey, (SC9L40101.ServiceFlg ? '1' : ''));
 }
 
 /**
@@ -711,6 +723,9 @@ SC9L40101.changeFinishFlag = function (flag) {
     $('#finish-num-box').removeClass('button-on');
   }
   SC9L40101.FinishFlg = flag;
+
+  // ローカルストレージに完了車両フラグを保存
+  localStorage.setItem(SC9L40101.FinishFlgKey, (SC9L40101.FinishFlg ? '1' : ''));
 }
 
 // jQuery
@@ -814,12 +829,6 @@ $(function() {
   });
   // ロゴ
   $('#titleArea').click(function () {
-    // フラグを保存する
-    localStorage.setItem(SC9L40101.NyukoFlgKey, (SC9L40101.NyukoFlg ? '1' : ''));
-    localStorage.setItem(SC9L40101.WashFlgKey, (SC9L40101.WashFlg ? '1' : ''));
-    localStorage.setItem(SC9L40101.ServiceFlgKey, (SC9L40101.ServiceFlg ? '1' : ''));
-    localStorage.setItem(SC9L40101.FinishFlgKey, (SC9L40101.FinishFlg ? '1' : ''));
-
     // 再読み込み
     location.reload();
   });
