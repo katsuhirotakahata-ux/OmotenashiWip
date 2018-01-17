@@ -29,12 +29,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SC9L09801MasterMaintMenu
     {
         /// <summary>
-        /// メニュー項目コード
-        /// </summary>
-        [Column("CD_MNITEM")]
-        public string CdMnitem { get; set; }
-
-        /// <summary>
         /// メニュー項目名称
         /// </summary>
         [Column("KJ_MNITEM")]

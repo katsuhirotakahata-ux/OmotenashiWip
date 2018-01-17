@@ -199,9 +199,10 @@ SC9L09801.setMasterList = function (data) {
 
     if (data.MasterMaintMenu != null) {
         for (var i = 0; i < data.MasterMaintMenu.length; i++) {
-            $('div.SC9L09801-menu-list').append(($('<div class="SC9L09801-menu-item">')
-              .attr('data-url', data.MasterMaintMenu[i].MjUrl + '/Index.html'))
-              .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem)));
+            $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
+              .html($('<a>')
+              .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem))
+              .attr('href', data.MasterMaintMenu[i].MjUrl)));
         }
     }
 }
