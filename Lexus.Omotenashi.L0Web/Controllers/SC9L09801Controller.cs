@@ -44,11 +44,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             public static readonly string Success = "0";
 
             /// <summary>
-            /// 必須入力エラー
-            /// </summary>
-            public static readonly string InputError = "1001";
-
-            /// <summary>
             /// システムエラー
             /// </summary>
             public static readonly string SystemError = "9999";

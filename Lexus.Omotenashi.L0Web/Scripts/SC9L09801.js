@@ -9,7 +9,6 @@ SC9L09801.CONST = {
     // ˆ—Œ‹‰ÊƒR[ƒh
     RESULT_CODE: {
         SUCCESS: "0",
-        INPUT_ERROR: "1001",
         SYSYEM_ERROR: "9999"
     }
 };
