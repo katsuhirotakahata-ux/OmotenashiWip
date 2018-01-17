@@ -41,15 +41,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int ChangeFreeItemOmotenashiRyuui(string cdKaisya, string cdTenpo, string cdRyuui);
 
         /// <summary>
-        /// 留意事項入力マスタより留意事項情報を取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdRyuui">留意事項コード</param>
-        /// <returns>留意事項情報</returns>
-        DataTable GetRyuuiInfo(string cdKaisya, string cdTenpo, string cdRyuui);
-
-        /// <summary>
         /// 留意事項コードを採番する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

@@ -41,15 +41,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int ChangeFreeItemMemoList(string cdKaisya, string cdTenpo, string cdMousi);
 
         /// <summary>
-        /// 申し送り入力マスタよりメモ情報を取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdMousi">申し送り事項コード</param>
-        /// <returns>ご用命情報</returns>
-        DataTable GetMemoInfo(string cdKaisya, string cdTenpo, string cdMousi);
-
-        /// <summary>
         /// 申し送りコードを採番する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

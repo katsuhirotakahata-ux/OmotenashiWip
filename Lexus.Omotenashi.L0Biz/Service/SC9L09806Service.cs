@@ -116,10 +116,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    // ご用命マスタの存在チェック
-                    DataTable dt = DbContext.SC9L09806.GetMemoInfo(cdKaisya, cdTenpo, item.CdMousi);
+                    // メモマスタの存在チェック
+                    TransferOfMasterDTO mstData =
+                        this.DbContext.TransferOfMaster.GetTransferOfMaster(cdKaisya, cdTenpo, item.CdMousi);
 
-                    if (dt == null && dt.Rows.Count == 0)
+                    if (mstData == null)
                     {
                         isCreate = true;
                     }

@@ -101,8 +101,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         if (model.CdRyui == 0 && model.KbSelect == 1)
                         {
+                            // 留意事項入力マスタを取得
+                            string code = null;
+                            CautionMasterDTO mstData =
+                                this.DbContext.CautionMaster.GetCautionMaster(modelList.CdKaisya, modelList.CdTenpo, model.CdRyuui);
+                            if (mstData != null)
+                            {
+                                // マスタに存在する場合は、該当の留意事項コードにて作成
+                                code = model.CdRyuui;
+                            }
+
                             // 選択フラグが1の場合は作成
-                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, model.CdRyuui);
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, code);
                         }
                         else if (model.CdRyui != 0 && model.KbSelect == 0)
                         {
