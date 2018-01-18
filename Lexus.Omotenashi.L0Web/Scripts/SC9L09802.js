@@ -1,20 +1,45 @@
-SC9L09802 = function () {
-};
-
-SC9L09802.URL = {
-  MASTER_MAINT_MENU: "/SC9L09801"
+ï»¿SC9L09802 = function () {
 };
 
 /**
- * ƒGƒ‰[ƒgƒ‰ƒbƒv—p‚ÌŠÖ”‚ğ’è‹`‚·‚é
- * @param {object} ns - –¼‘O‹óŠÔ(namespace)
+ * CONSTå®šç¾©
+ */
+SC9L09802.CONST = {
+
+    // å‡¦ç†çµæœã‚³ãƒ¼ãƒ‰
+    RESULT_CODE: {
+        SUCCESS: "0",
+        SYSYEM_ERROR: "9999"
+    },
+
+    // ç®‡æ¡æ›¸ããƒãƒ¼ã‚¯
+    BULLET: "â—"
+};
+
+/**
+ * URLå®šç¾©
+ */
+SC9L09802.URL = {
+    MASTER_MAINT_MENU: "/SC9L09801"
+};
+
+/**
+ * ACTIONå®šç¾©
+ */
+SC9L09802.ACTIONS = {
+    LOAD: "Load"
+};
+
+/**
+ * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ç”¨ã®é–¢æ•°ã‚’å®šç¾©ã™ã‚‹
+ * @param {object} ns - åå‰ç©ºé–“(namespace)
  */
 (function (ns) {
   /**
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚µ‚Ü‚·
-   * @param {function} action - Às‚µ‚½‚¢ƒAƒNƒVƒ‡ƒ“
-   * @param {function} error - —áŠO”­¶‚És‚¤ˆ—
-   * @param {function} complete - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã—ã¾ã™
+   * @param {function} action - å®Ÿè¡Œã—ãŸã„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+   * @param {function} error - ä¾‹å¤–ç™ºç”Ÿæ™‚ã«è¡Œã†å‡¦ç†
+   * @param {function} complete - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
    */
   ns.tryAction = ns.tryAction || function (action, error, complete) {
 
@@ -44,10 +69,10 @@ SC9L09802.URL = {
   };
 
   /**
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚·‚éŠÖ”‚ğì¬‚µ‚Ü‚·
-   * @param {function} action - Às‚µ‚½‚¢ƒAƒNƒVƒ‡ƒ“
-   * @param {function} error - —áŠO”­¶‚És‚¤ˆ—
-   * @param {function} complete - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã™ã‚‹é–¢æ•°ã‚’ä½œæˆã—ã¾ã™
+   * @param {function} action - å®Ÿè¡Œã—ãŸã„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+   * @param {function} error - ä¾‹å¤–ç™ºç”Ÿæ™‚ã«è¡Œã†å‡¦ç†
+   * @param {function} complete - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
    */
   ns.createTryAction = ns.createTryAction || function (action, error, complete) {
 
@@ -60,9 +85,9 @@ SC9L09802.URL = {
   };
 
   /**
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒpƒ‰ƒ[ƒ^‚ÅAjaxƒAƒNƒZƒX‚ğÀs‚µ‚Ü‚·
-   * @param {object} params - Ajax‚Ìƒpƒ‰ƒ[ƒ^
-   * @param {function} finallyAction - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã§Ajaxã‚¢ã‚¯ã‚»ã‚¹ã‚’å®Ÿè¡Œã—ã¾ã™
+   * @param {object} params - Ajaxã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
+   * @param {function} finallyAction - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
    */
   ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
 
@@ -108,12 +133,12 @@ SC9L09802.URL = {
   };
 
   /** 
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒpƒ‰ƒ[ƒ^‚ÅAjax‚É‚æ‚éPOSTƒAƒNƒZƒX‚ğÀs‚µ‚Ü‚· 
-   * @param {string} url - POSTæURL 
-   * @param {object} data - ‘—Mƒf[ƒ^ 
-   * @param {function} resultAction - ƒT[ƒo[‚©‚ç‚Ì‰“š‚É‘Î‚·‚éˆ—ŠÖ” 
-   * @param {string} dataType - ƒT[ƒo[‰“š‚Ìƒf[ƒ^í•Ê 
-   * @param {function} finallyAction - POSTƒAƒNƒZƒXŒã‚Ìˆ—Š®—¹Œã‚És‚¤Œãˆ——pŠÖ” 
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã§Ajaxã«ã‚ˆã‚‹POSTã‚¢ã‚¯ã‚»ã‚¹ã‚’å®Ÿè¡Œã—ã¾ã™ 
+   * @param {string} url - POSTå…ˆURL 
+   * @param {object} data - é€ä¿¡ãƒ‡ãƒ¼ã‚¿ 
+   * @param {function} resultAction - ã‚µãƒ¼ãƒãƒ¼ã‹ã‚‰ã®å¿œç­”ã«å¯¾ã™ã‚‹å‡¦ç†é–¢æ•° 
+   * @param {string} dataType - ã‚µãƒ¼ãƒãƒ¼å¿œç­”ã®ãƒ‡ãƒ¼ã‚¿ç¨®åˆ¥ 
+   * @param {function} finallyAction - POSTã‚¢ã‚¯ã‚»ã‚¹å¾Œã®å‡¦ç†å®Œäº†å¾Œã«è¡Œã†å¾Œå‡¦ç†ç”¨é–¢æ•° 
    */
   ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
 
@@ -137,12 +162,97 @@ SC9L09802.URL = {
   };
 })(SC9L09802);
 
+/**
+ * åˆæœŸè¡¨ç¤ºæ™‚
+ */
+SC9L09802.init = function () {
+
+    SC9L09802.showLoading();
+
+    var action = function () {
+        SC9L09802.tryAjax({
+            type: 'POST',
+            url: SC9L09802.ACTIONS.LOAD,
+            data: null,
+            success: function (data) {
+
+                if (data.ResultCode == SC9L09802.CONST.RESULT_CODE.SUCCESS) {
+                    // è¨­å®šå€¤ä¸€è¦§ã‚’è¨­å®š
+                    SC9L09802.setSettingList(data);
+                }
+            }
+        },
+        SC9L09802.hideLoading);
+    };
+
+    var error = SC9L09802.hideLoading;
+
+    SC9L09802.tryAction.call(this, action, error);
+}
+
+/**
+ * è¨­å®šå€¤ä¸€è¦§ã‚’è¨­å®š
+ */
+SC9L09802.setSettingList = function (data) {
+    // ãƒªã‚¹ãƒˆå†…å®¹ã‚’ä¸€æ‹¬ã§å‰Šé™¤
+    $('div.SC9L09802-contents-area').empty();
+
+    if (data.SettingListInfo != null) {
+        for (var i = 0; i < data.SettingListInfo.length; i++) {
+            SC9L09802.addSettingListItem(data.SettingListInfo[i])
+        }
+    }
+}
+
+/**
+ * è¨­å®šå€¤ãƒªã‚¹ãƒˆã‚¢ã‚¤ãƒ†ãƒ ã‚’ä½œæˆ
+ */
+SC9L09802.addSettingListItem = function (data) {
+
+    var html = '';
+    html += '<div class="SC9L09802-setting-item">';
+    html += '<div class="SC9L09802-setting-item-bullet">' + SC9L09802.CONST.BULLET + '</div>';
+    html += '<div class="SC9L09802-setting-item-name">' + SC9L09802.escapeHTML(data.KjTitle) + '</div>';
+    html += '<div class="SC9L09802-setting-item-desc-1">' + SC9L09802.escapeHTML(data.KjDescst) + '</div>';
+    html += '<div class="SC9L09802-setting-item-value">';
+    html += '  <input type="text" class="SC9L09802-setting-item-value-input" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
+    html += '</div>';
+    html += '<div class="SC9L09802-setting-item-desc-2">' + data.KbUnit + SC9L09802.escapeHTML(data.KjDesced) + '</div>';
+    html += '</div>';
+
+    $('div.SC9L09802-contents-area').append(html);
+}
+
+/**
+ * htmlã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
+ */
+SC9L09802.escapeHTML = function (val) {
+
+    if (val == null) {
+        return "";
+    }
+
+    return $('<div>').text(val).html();
+};
+
+/**
+ * Loadingè¡¨ç¤º
+ */
+SC9L09802.showLoading = function () {
+    $("#SC9L09802-Loading").show();
+};
+
+/**
+ * Loadingéè¡¨ç¤º
+ */
+SC9L09802.hideLoading = function () {
+    $("#SC9L09802-Loading").hide();
+};
+
 SC9L09802.cancel = function(){
   window.location.href = SC9L09802.URL.MASTER_MAINT_MENU;
 }
 
 $(function () {
-    $("#SC9L09802-cancel-button").on("click", function(){
-       SC9L09802.cancel();
-    });
+    SC9L09802.init();
 });

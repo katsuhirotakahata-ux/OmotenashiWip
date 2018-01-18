@@ -16,8 +16,17 @@
   <script>
     // URL設定
     SC9L09802.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+
+    // アクション設定
+    SC9L09802.ACTIONS.LOAD = '@Url.Action("Load")';
   </script>
 }
+
+<!-- Loading -->
+<div id="SC9L09802-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
 
 <!-- body部 -->
 <div class="SC9L09802-main">
