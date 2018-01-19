@@ -32,6 +32,52 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 設定単位区分
+        /// </summary>
+        public static class UnitClass
+        {
+            /// <summary>
+            /// 1:秒
+            /// </summary>
+            public const string seconds = "1";
+
+            /// <summary>
+            /// 2:分
+            /// </summary>
+            public const string Minute = "2";
+
+            /// <summary>
+            /// 3:時間
+            /// </summary>
+            public const string hour = "3";
+        }
+
+        /// <summary>
+        /// 設定単位区分名称
+        /// </summary>
+        public static class UnitClassName
+        {
+            /// <summary>
+            /// 秒
+            /// </summary>
+            public const string seconds = "秒";
+
+            /// <summary>
+            /// 分
+            /// </summary>
+            public const string Minute = "分";
+
+            /// <summary>
+            /// 時間
+            /// </summary>
+            public const string hour = "時間";
+        }
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -50,6 +96,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (settingListInfo.Rows.Count > 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(list, settingListInfo);
+            }
+
+            
+            foreach (var item in list)
+            {
+                // 設定値が空の場合は0を設定
+                if (string.IsNullOrWhiteSpace(item.MjSetvalue))
+                {
+                    item.MjSetvalue = "0";
+                }
+
+                // 設定単位区分を名称に変換
+                item.kbUnitName = ConvertUnitName(item.KbUnit);
             }
 
             return list;
@@ -78,6 +137,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// 設定単位区分を名称に変換
+        /// </summary>
+        /// <param name="kbUnit">設定単位区分</param>
+        /// <returns></returns>
+        private string ConvertUnitName(string kbUnit)
+        {
+            switch (kbUnit)
+            {
+                case UnitClass.seconds:
+                    return UnitClassName.seconds;
+
+                case UnitClass.Minute:
+                    return UnitClassName.Minute;
+
+                case UnitClass.hour:
+
+                    return UnitClassName.hour;
+                default:
+                    return string.Empty;
+            }
+        }
 
         #endregion
     }

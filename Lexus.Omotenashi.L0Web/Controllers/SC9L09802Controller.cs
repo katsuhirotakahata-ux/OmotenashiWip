@@ -5,11 +5,13 @@ using System.Web;
 using System.Web.Mvc;
 using System.Reflection;
 using System.Diagnostics;
+using System.Text;
 using Newtonsoft.Json;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -44,6 +46,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             public static readonly string Success = "0";
 
             /// <summary>
+            /// 必須入力エラー
+            /// </summary>
+            public static readonly string InputError = "1001";
+
+            /// <summary>
             /// システムエラー
             /// </summary>
             public static readonly string SystemError = "9999";
@@ -59,6 +66,24 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
+            var watch = Stopwatch.StartNew();
+
+            try
+            {
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+                // エラーメッセージを取得
+                SetErrMsg();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
             return View(this.Model);
         }
 
@@ -96,9 +121,128 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             return ret;
         }
 
+        /// <summary>
+        /// 更新時の入力値チェック
+        /// </summary>
+        /// <param name="updateData">更新対象の設定値マスタ情報</param>
+        /// <returns></returns>
+        public ActionResult InputCheck(SC9L09802SettingMaster updateData)
+        {
+            var watch = Stopwatch.StartNew();
+
+            string resCode = ResultCode.Success;
+            string message = string.Empty;
+
+            try
+            {
+                // TODO:ログ出力
+                //string param = string.Format("(param:addData=[{0}])", CreateLogMassage(updateData));
+                //Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                // 設定値のチェックを行う
+                if (string.IsNullOrWhiteSpace(updateData.MjSetvalue))
+                {
+                    resCode = ResultCode.InputError;
+                    message = Message[Msg.MSG09804001];
+                }
+                // TODO:入力チェック
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                resCode = ResultCode.SystemError;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return Json(new { ResultCode = resCode, Message = message });
+        }
+
+        /// <summary>
+        /// 登録処理処理
+        /// </summary>
+        /// <param name="settingMasterList">登録設定値マスタリスト</param>
+        /// <returns></returns>
+        public ActionResult Registration(List<SC9L09802SettingMaster> settingMasterList)
+        {
+            var watch = Stopwatch.StartNew();
+            string resCode = ResultCode.Success;
+            string message = string.Empty;
+            string param = string.Empty;
+
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
+
+                string logMsg1 = CreateLogMassage(settingMasterList);
+
+                param = string.Format("(param:settingMasterList=[{0}])", logMsg1);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                // 設定値マスタの更新
+                this.Context.SC9L09802.UpdateSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, settingMasterList);
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                Log.Error(string.Format("{0} SystemError. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                resCode = ResultCode.SystemError;
+                message = WebUtil.GetErrorMessage(2, "表示時間設定", string.Empty); ;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return Json(new { ResultCode = resCode, Message = message });
+        }
+
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// 指定のメッセージを複数取得
+        /// </summary>
+        private void SetErrMsg()
+        {
+            ViewBag.errMsg1 = Message[Msg.MSG09804001];    // 入力エラー：入力値が未入力
+            ViewBag.errMsg2 = Message[Msg.MSG09804002];    // 入力エラー：入力値がしきい値外
+        }
+
+        /// <summary>
+        /// ログ出力用文字列を作成
+        /// </summary>
+        /// <param name="list">設定値マスタリスト</param>
+        /// <returns>ログ出力用文字列</returns>
+        private string CreateLogMassage(List<SC9L09802SettingMaster> list)
+        {
+            if (list == null)
+            {
+                return string.Empty;
+            }
+
+            StringBuilder sb = new StringBuilder();
+            foreach (var item in list)
+            {
+                sb.Append("[");
+                sb.AppendFormat("CdGmblock:{0},", item.CdGmblock);
+                sb.AppendFormat("CdSetting:{0},", item.CdSetting);
+                sb.AppendFormat("MjSetvalue:{0},", item.MjSetvalue);
+                sb.AppendLine("],");
+            }
+
+            return sb.ToString();
+        }
+
         #endregion
     }
 }

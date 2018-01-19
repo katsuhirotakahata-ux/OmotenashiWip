@@ -29,18 +29,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SC9L09802SettingListInfo
     {
         /// <summary>
-        /// 会社コード
-        /// </summary>
-        [Column("CD_KAISYA")]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        [Column("CD_TENPO")]
-        public string CdTenpo { get; set; }
-
-        /// <summary>
         /// 業務ブロックコード
         /// </summary>
         [Column("CD_GMBLOCK")]
@@ -63,6 +51,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("KB_UNIT")]
         public string KbUnit { get; set; }
+
+        /// <summary>
+        /// 設定単位区分名称
+        /// </summary>
+        [Column("KB_UNIT_NAME")]
+        public string kbUnitName { get; set; }
 
         /// <summary>
         /// 設定値説明前
@@ -89,48 +83,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string NuMax { get; set; }
 
         /// <summary>
-        /// 表示順
-        /// </summary>
-        [Column("NO_DISPODR")]
-        public string NoDispodr { get; set; }
-
-        /// <summary>
-        /// データ作成日時
-        /// </summary>
-        [Column("DT_SAKUSEI")]
-        public string DtSakusei { get; set; }
-
-        /// <summary>
-        /// テータ更新日時
-        /// </summary>
-        [Column("DT_KOSIN")]
-        public string DtKosin { get; set; }
-
-        /// <summary>
-        /// データ作成ユーザーID
-        /// </summary>
-        [Column("CD_SKSISYA")]
-        public string CdSksisya { get; set; }
-
-        /// <summary>
-        /// データ更新ユーザーID
-        /// </summary>
-        [Column("CD_KSNSYA")]
-        public string CdKsnsya { get; set; }
-
-        /// <summary>
-        /// データ作成アプリＩＤ
-        /// </summary>
-        [Column("CD_SKSIKINO")]
-        public string CdSksikino { get; set; }
-
-        /// <summary>
-        /// データ更新アプリＩＤ
-        /// </summary>
-        [Column("CD_KSNKINO")]
-        public string CdKsnkino { get; set; }
-
-        /// <summary>
         /// 設定値名称
         /// </summary>
         [Column("MJ_SETTING")]
@@ -149,18 +101,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SC9L09802SettingMaster
     {
         /// <summary>
-        /// 会社コード
-        /// </summary>
-        [Column("CD_KAISYA")]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        [Column("CD_TENPO")]
-        public string CdTenpo { get; set; }
-
-        /// <summary>
         /// 業務ブロックコード
         /// </summary>
         [Column("CD_GMBLOCK")]
@@ -173,51 +113,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdSetting { get; set; }
 
         /// <summary>
-        /// 設定値名称
-        /// </summary>
-        [Column("MJ_SETTING")]
-        public string MjSetting { get; set; }
-
-        /// <summary>
         /// 設定値
         /// </summary>
         [Column("MJ_SETVALUE")]
         public string MjSetvalue { get; set; }
-
-        /// <summary>
-        /// データ作成日時
-        /// </summary>
-        [Column("DT_SAKUSEI")]
-        public string DtSakusei { get; set; }
-
-        /// <summary>
-        /// データ更新日時
-        /// </summary>
-        [Column("DT_KOSIN")]
-        public string DtKosin { get; set; }
-
-        /// <summary>
-        /// 作成ユーザＩＤ
-        /// </summary>
-        [Column("CD_SKSISYA")]
-        public string CdSksisya { get; set; }
-
-        /// <summary>
-        /// 更新ユーザＩＤ
-        /// </summary>
-        [Column("CD_KSNSYA")]
-        public string CdKsnsya { get; set; }
-
-        /// <summary>
-        /// 作成アプリＩＤ
-        /// </summary>
-        [Column("CD_SKSIKINO")]
-        public string CdSksikino { get; set; }
-
-        /// <summary>
-        /// 更新アプリＩＤ
-        /// </summary>
-        [Column("CD_KSNKINO")]
-        public string CdKsnkino { get; set; }
     }
 }

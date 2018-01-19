@@ -9,11 +9,18 @@ SC9L09802.CONST = {
     // 処理結果コード
     RESULT_CODE: {
         SUCCESS: "0",
+        INPUT_ERROR: "1001",
         SYSYEM_ERROR: "9999"
     },
 
     // 箇条書きマーク
     BULLET: "●"
+};
+
+/**
+ * MESSAGE定義
+ */
+SC9L09802.MESSAGE = {
 };
 
 /**
@@ -27,7 +34,8 @@ SC9L09802.URL = {
  * ACTION定義
  */
 SC9L09802.ACTIONS = {
-    LOAD: "Load"
+    LOAD: "Load",
+    REGISTRATION: "Registration"
 };
 
 /**
@@ -195,7 +203,7 @@ SC9L09802.init = function () {
  */
 SC9L09802.setSettingList = function (data) {
     // リスト内容を一括で削除
-    $('div.SC9L09802-contents-area').empty();
+    //$('div.SC9L09802-contents-area').empty();
 
     if (data.SettingListInfo != null) {
         for (var i = 0; i < data.SettingListInfo.length; i++) {
@@ -211,16 +219,93 @@ SC9L09802.addSettingListItem = function (data) {
 
     var html = '';
     html += '<div class="SC9L09802-setting-item">';
-    html += '<div class="SC9L09802-setting-item-bullet">' + SC9L09802.CONST.BULLET + '</div>';
-    html += '<div class="SC9L09802-setting-item-name">' + SC9L09802.escapeHTML(data.KjTitle) + '</div>';
-    html += '<div class="SC9L09802-setting-item-desc-1">' + SC9L09802.escapeHTML(data.KjDescst) + '</div>';
+    html += '<div class="SC9L09802-setting-item-bullet Ellipsis">' + SC9L09802.CONST.BULLET + '</div>';
+    html += '<div class="SC9L09802-setting-item-name Ellipsis">' + SC9L09802.escapeHTML(data.KjTitle) + '</div>';
+    html += '<div class="SC9L09802-setting-item-desc-1 Ellipsis">' + SC9L09802.escapeHTML(data.KjDescst) + '</div>';
     html += '<div class="SC9L09802-setting-item-value">';
     html += '  <input type="text" class="SC9L09802-setting-item-value-input" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
     html += '</div>';
-    html += '<div class="SC9L09802-setting-item-desc-2">' + data.KbUnit + SC9L09802.escapeHTML(data.KjDesced) + '</div>';
+    html += '<div class="SC9L09802-setting-item-desc-2 Ellipsis">' + SC9L09802.escapeHTML(data.kbUnitName) + SC9L09802.escapeHTML(data.KjDesced) + '</div>';
+    html += '<input type="hidden" id="CdGmblock" value="' + data.CdGmblock + '" />';
+    html += '<input type="hidden" id="CdSetting" value="' + data.CdSetting + '" />';
+    html += '<input type="hidden" id="NuMin" value="' + data.NuMin + '" />';
+    html += '<input type="hidden" id="NuMax" value="' + data.NuMax + '" />';
     html += '</div>';
 
     $('div.SC9L09802-contents-area').append(html);
+}
+
+/**
+ * 登録処理
+ */
+SC9L09802.registration = function () {
+
+    SC9L09802.showLoading();
+
+    var postParam = {
+        settingMasterList: SC9L09802.createJson()
+    };
+
+    var action = function () {
+        SC9L09802.tryAjax({
+            type: 'POST',
+            url: SC9L09802.ACTIONS.REGISTRATION,
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data.ResultCode == SC9L09802.CONST.RESULT_CODE.SUCCESS) {
+                    SC9L09802.init();
+                }
+                else {
+                    alert(data.Message);
+                    SC9L09802.hideLoading
+                }
+            }
+        },
+        null);
+    };
+
+    var error = SC9L09802.hideLoading;
+
+    SC9L09802.tryAction.call(this, action, error);
+}
+
+/**
+ * 登録処理用のJsonを作成
+ */
+SC9L09802.createJson = function () {
+
+    var data = [];
+
+    $(".SC9L09802-setting-item").each(function (index, element) {
+        data.push(SC9L09802.createItemJson(element));
+    });
+
+    return data;
+}
+
+/**
+ * 設定値リストアイテムのJsonオブジェクトを作成処理
+ */
+SC9L09802.createItemJson = function (item) {
+
+    var itemJson = {
+        CdGmblock: $(item).children("#CdGmblock").val(),
+        CdSetting: $(item).children("#CdSetting").val(),
+        MjSetvalue: $(item).find(".SC9L09802-setting-item-value-input").val(),
+    };
+
+    return itemJson;
+}
+
+/**
+ * キャンセルボタン押下時
+ */
+SC9L09802.cancel = function () {
+
+    SC9L09802.showLoading();
+
+    window.location.href = SC9L09802.URL.MASTER_MAINT_MENU;
 }
 
 /**
@@ -254,5 +339,16 @@ SC9L09802.cancel = function(){
 }
 
 $(function () {
+
     SC9L09802.init();
+
+    // キャンセルボタン押下時
+    $("#SC9L09802-cancel-button").on("click", function () {
+        SC9L09802.cancel();
+    });
+
+    // 登録ボタン押下時
+    $("#SC9L09802-regist-button").on("click", function () {
+        SC9L09802.registration();
+    });
 });
