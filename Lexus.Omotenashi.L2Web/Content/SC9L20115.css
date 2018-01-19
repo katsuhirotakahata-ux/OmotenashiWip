@@ -701,6 +701,10 @@ visitNotifyList */
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
+#hurryUp {
+  display: none;
+}
+
 #answering{
     padding-left: 10px;
     padding-right: 32px;

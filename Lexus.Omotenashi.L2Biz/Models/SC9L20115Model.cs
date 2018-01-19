@@ -119,6 +119,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string DelayTime { get; set; }
 
         /// <summary>
+        ///  HurryUp!表示までの時間
+        /// </summary>
+        public int HurryUpDisplayTime { get; set; }
+
+        /// <summary>
         /// 来店目的未選択時のエラーメッセージ
         /// </summary>
         public string MSG20115009 { get; set; }

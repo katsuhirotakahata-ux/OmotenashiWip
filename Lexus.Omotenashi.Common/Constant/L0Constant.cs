@@ -623,6 +623,16 @@ namespace Lexus.Omotenashi.Common.Constant
                     }
                 }
 
+                /// <summary>
+                /// HurryUp!表示までの時間(単位:秒)
+                /// </summary>
+                public static class HurryUpDisplayTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0014";
+                }
             }
         }
 

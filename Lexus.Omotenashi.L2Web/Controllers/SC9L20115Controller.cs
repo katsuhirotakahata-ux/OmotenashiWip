@@ -118,6 +118,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             };
         }
 
+        /// <summary>
+        /// HurryUp表示時間初期値
+        /// </summary>
+        private const string HurryUpDisplayTimeDefault = "10";
         #endregion
 
         #region 公開関数
@@ -149,21 +153,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         L0Constant.TVWL003MConst.L2.EnableFaceCameraSettingFlg.CdSetting,
                         L0Constant.TVWL003MConst.L2.EnableFaceCameraSettingFlg.Off);
 
-                    // 設定値マスタ取得APIを使用して「洗車待ち時間取得間隔」を取得する
-                    this.Model.DelayTime = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
-                        L0Constant.TVWL003MConst.L2.CarWashWaitTimeReloadTime.CdSetting, "300");
-
                     // 設定値マスタ取得APIを使用して「ラウンジ残席管理実施有無区分」を取得する
                     this.Model.IsDispLoungeAndon = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
                         L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.CdSetting,
                         L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.Off,
                         L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.Range);
 
+                    // HurryUp!表示までの時間
+                    string timeVal = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
+                        L0Constant.TVWL003MConst.L2.HurryUpDisplayTime.CdSetting,
+                        HurryUpDisplayTimeDefault);
+                    int dispTime;
+
+                    if (!int.TryParse(timeVal, out dispTime))
+                    {
+                        timeVal = HurryUpDisplayTimeDefault;
+                    }
+                    this.Model.HurryUpDisplayTime = int.Parse(timeVal);
+
                     // メッセージ情報取得
-                    this.Model.MSG20115009 = Message[Msg.MSG20115009];
-                    this.Model.MSG20115010 = Message[Msg.MSG20115010];
                     this.Model.MSG20115011 = Message[Msg.MSG20115011];
-                    this.Model.MSG20115012 = Message[Msg.MSG20115012];
                     this.Model.MSG20115013 = Message[Msg.MSG20115013];
 
                     var l0SvcCon = new L0ServiceContext(FuncId);
@@ -808,12 +817,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 来店通知情報の取得
                     var raitenTuti = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
-
-                    // AC9L10105_予定客ステータス更新APIの呼び出し
-                    //if (raitenTuti.CdYoyaku != 0)
-                    //{
-                    //    l0SvcCon.ReservationsCustomer.Visit(raitenTuti.CdYoyaku, RaitenTutiId);
-                    //}
 
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
                     var mainCstId = l0SvcCon.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);

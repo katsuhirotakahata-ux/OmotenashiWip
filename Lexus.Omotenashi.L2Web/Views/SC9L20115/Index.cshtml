@@ -84,14 +84,13 @@
       SC9L20115.SC9L20118ControllerPath = '@Url.Content("~/SC9L20118")';
       SC9L20115.PushSoundFilePath = '@Url.Content("~/Sound/003.mp3?201705100001")';
       SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
+
+      // HurryUp!表示までの時間
+      SC9L20115.CONST.HURRY_UP_DISPLAY_TIME = @Model.HurryUpDisplayTime;
     </script>
 }
-    @Html.HiddenFor(model => model.MSG20115009)
-    @Html.HiddenFor(model => model.MSG20115010)
-    @Html.HiddenFor(model => model.DelayTime)
     @Html.HiddenFor(model => model.ModoriTimeInterval)
     @Html.HiddenFor(model => model.MSG20115011)
-    @Html.HiddenFor(model => model.MSG20115012)
     @Html.HiddenFor(model => model.MSG20115013)
     @Html.HiddenFor(model => model.IsDispLoungeAndon)
     
