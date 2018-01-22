@@ -37,7 +37,10 @@ SC9L09804.CONST = {
     ADD: "1",
 
     // 削除
-    DELETE: "2"
+    DELETE: "2",
+
+    // 変更
+    UPDATE: "3"
   }
 };
 
@@ -366,7 +369,12 @@ SC9L09804.setSearchResult = function (data) {
 
   $(".SC9L09804-list-search-position").val(data.Data.CdYakusyoku);
   $(".SC9L09804-list-search-mail").val(data.Data.MjMail);
-  $(".SC9L09804-list-search-group").val(data.Data.NoGroup);
+  if (data.Data.NoGroup == null) {
+    $(".SC9L09804-list-search-group").val("1");
+  }
+  else {
+    $(".SC9L09804-list-search-group").val(data.Data.NoGroup);
+  }
 
   SC9L09804.setActive(SC9L09804.CONST.SEARCH_AREA_DISP_MODE.DATA_EXISTS);
 }
@@ -522,6 +530,8 @@ SC9L09804.initSearchArea = function () {
 SC9L09804.sortUp = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.previousElementSibling != null) {
+    $(tr.previousElementSibling).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
     $(tr).insertBefore(tr.previousElementSibling);
   }
 }
@@ -532,6 +542,8 @@ SC9L09804.sortUp = function (obj) {
 SC9L09804.sortDown = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.nextElementSibling != null) {
+    $(tr.nextElementSibling).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
     $(tr).insertAfter(tr.nextElementSibling);
   }
 }
