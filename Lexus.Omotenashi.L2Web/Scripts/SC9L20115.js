@@ -134,6 +134,9 @@ $(function () {
 
       // 洗車待ち時間更新
       ReloadCarWaitTime();
+      
+      // HurryUp表示判定
+      HuryyUpDisplayJudgment();
 
       // 通知ID毎の各エリアのリロード有無を設定
       tutiSetting['2100'] = "0,0,1,0,0,0,1,0";
