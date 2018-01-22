@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <param name="updateData">更新対象の設定値マスタ情報</param>
         /// <returns></returns>
-        public ActionResult InputCheck(SC9L09802SettingMaster updateData)
+        public ActionResult InputCheck(List<SC9L09802SettingMaster> settingMasterList)
         {
             var watch = Stopwatch.StartNew();
 
@@ -135,17 +135,31 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             try
             {
-                // TODO:ログ出力
-                //string param = string.Format("(param:addData=[{0}])", CreateLogMassage(updateData));
-                //Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+                string param = string.Format("(param:settingMasterList=[{0}])", CreateLogMassage(settingMasterList));
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 設定値のチェックを行う
-                if (string.IsNullOrWhiteSpace(updateData.MjSetvalue))
+                foreach (var item in settingMasterList)
                 {
-                    resCode = ResultCode.InputError;
-                    message = Message[Msg.MSG09804001];
+                    // 設定値が未設定
+                    if (string.IsNullOrWhiteSpace(item.MjSetvalue))
+                    {
+                        resCode = ResultCode.InputError;
+                        message = string.Format(Message[Msg.MSG09802001], item.KjTitle);
+                    }
+
+                    // 設定値を数値変換
+                    int setValue = int.Parse(item.MjSetvalue);
+                    int minValue = int.Parse(item.NuMin);
+                    int maxValue = int.Parse(item.NuMax);
+
+                    // 設定値がしきい値外
+                    if (setValue < minValue || setValue > maxValue)
+                    {
+                        resCode = ResultCode.InputError;
+                        message = string.Format(Message[Msg.MSG09802002], item.KjTitle, item.NuMin, item.NuMax);
+                    }
                 }
-                // TODO:入力チェック
             }
             catch (Exception e)
             {
@@ -234,9 +248,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             foreach (var item in list)
             {
                 sb.Append("[");
+                sb.AppendFormat("KjTitle:{0},", item.KjTitle);
                 sb.AppendFormat("CdGmblock:{0},", item.CdGmblock);
                 sb.AppendFormat("CdSetting:{0},", item.CdSetting);
-                sb.AppendFormat("MjSetvalue:{0},", item.MjSetvalue);
+                sb.AppendFormat("NuMin:{0},", item.NuMin);
+                sb.AppendFormat("NuMax:{0},", item.NuMax);
+                sb.AppendFormat("MjSetvalue:{0}", item.MjSetvalue);
                 sb.AppendLine("],");
             }
 

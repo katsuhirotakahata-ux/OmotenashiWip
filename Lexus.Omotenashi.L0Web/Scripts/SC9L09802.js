@@ -18,12 +18,6 @@ SC9L09802.CONST = {
 };
 
 /**
- * MESSAGE定義
- */
-SC9L09802.MESSAGE = {
-};
-
-/**
  * URL定義
  */
 SC9L09802.URL = {
@@ -35,7 +29,8 @@ SC9L09802.URL = {
  */
 SC9L09802.ACTIONS = {
     LOAD: "Load",
-    REGISTRATION: "Registration"
+    REGISTRATION: "Registration",
+    INPUT_CHECK: "InputCheck"
 };
 
 /**
@@ -203,7 +198,7 @@ SC9L09802.init = function () {
  */
 SC9L09802.setSettingList = function (data) {
     // リスト内容を一括で削除
-    //$('div.SC9L09802-contents-area').empty();
+    $('div.SC9L09802-contents-area').empty();
 
     if (data.SettingListInfo != null) {
         for (var i = 0; i < data.SettingListInfo.length; i++) {
@@ -233,6 +228,42 @@ SC9L09802.addSettingListItem = function (data) {
     html += '</div>';
 
     $('div.SC9L09802-contents-area').append(html);
+}
+
+/**
+ * 設定値リスト入力チェック
+ */
+SC9L09802.checkSettingList = function () {
+
+    SC9L09802.showLoading();
+
+    var postParam = {
+        settingMasterList: SC9L09802.createJson()
+    };
+
+    var action = function () {
+        SC9L09802.tryAjax({
+            type: 'POST',
+            url: SC9L09802.ACTIONS.INPUT_CHECK,
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data.ResultCode == SC9L09802.CONST.RESULT_CODE.SUCCESS) {
+                    // 登録処理  
+                    SC9L09802.registration();
+                }
+                else {
+                    alert(data.Message);
+                    SC9L09802.hideLoading
+                }
+            }
+        },
+        SC9L09802.hideLoading);
+    };
+
+    var error = SC9L09802.hideLoading;
+
+    SC9L09802.tryAction.call(this, action, error);
 }
 
 /**
@@ -290,9 +321,12 @@ SC9L09802.createJson = function () {
 SC9L09802.createItemJson = function (item) {
 
     var itemJson = {
+        KjTitle: $(item).children(".SC9L09802-setting-item-name").text(),
         CdGmblock: $(item).children("#CdGmblock").val(),
         CdSetting: $(item).children("#CdSetting").val(),
-        MjSetvalue: $(item).find(".SC9L09802-setting-item-value-input").val(),
+        NuMin: $(item).children("#NuMin").val(),
+        NuMax: $(item).children("#NuMax").val(),
+        MjSetvalue: $(item).find(".SC9L09802-setting-item-value-input").val()
     };
 
     return itemJson;
@@ -349,6 +383,19 @@ $(function () {
 
     // 登録ボタン押下時
     $("#SC9L09802-regist-button").on("click", function () {
-        SC9L09802.registration();
+        SC9L09802.checkSettingList();
+    });
+
+    // テキストボックス 数値チェック
+    $(document).on("blur", ".SC9L09802-setting-item-value-input", function () {
+        // 半角変換
+        var halfVal = $(this).val().replace(/[！-～]/g,
+            function (tmpStr) {
+                // 文字コードをシフト
+                return String.fromCharCode(tmpStr.charCodeAt(0) - 0xFEE0);
+            }
+        );
+        // 数字以外の不要な文字を削除
+        $(this).val(halfVal.replace(/[^0-9]/g, ''));
     });
 });

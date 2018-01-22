@@ -101,6 +101,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SC9L09802SettingMaster
     {
         /// <summary>
+        /// 設定値タイトル
+        /// </summary>
+        [Column("KJ_TITLE")]
+        public string KjTitle { get; set; }
+
+        /// <summary>
         /// 業務ブロックコード
         /// </summary>
         [Column("CD_GMBLOCK")]
@@ -111,6 +117,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("CD_SETTING")]
         public string CdSetting { get; set; }
+
+        /// <summary>
+        /// 最少値
+        /// </summary>
+        [Column("NU_MIN")]
+        public string NuMin { get; set; }
+
+        /// <summary>
+        /// 最大値
+        /// </summary>
+        [Column("NU_MAX")]
+        public string NuMax { get; set; }
 
         /// <summary>
         /// 設定値
