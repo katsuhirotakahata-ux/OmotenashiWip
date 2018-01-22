@@ -37,7 +37,10 @@ SC9L09804.CONST = {
     ADD: "1",
 
     // 削除
-    DELETE: "2"
+    DELETE: "2",
+
+    // 変更
+    UPDATE: "3"
   }
 };
 
@@ -522,6 +525,8 @@ SC9L09804.initSearchArea = function () {
 SC9L09804.sortUp = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.previousElementSibling != null) {
+    $(tr.previousElementSibling).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
     $(tr).insertBefore(tr.previousElementSibling);
   }
 }
@@ -532,6 +537,8 @@ SC9L09804.sortUp = function (obj) {
 SC9L09804.sortDown = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.nextElementSibling != null) {
+    $(tr.nextElementSibling).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
     $(tr).insertAfter(tr.nextElementSibling);
   }
 }
