@@ -38,6 +38,11 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         private const string KB_TANMATSH = "1";
 
         /// <summary>
+        /// 取得リスト区分：洗車拭き上げ完了リスト用
+        /// </summary>
+        private const string KB_KANRYO = "1";
+
+        /// <summary>
         /// 機能ID
         /// </summary>
         private const string FuncId = "SC9L40101";
@@ -154,7 +159,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
             var model = new SC9L40101Model();
 
-            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
+            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH, KB_KANRYO);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
