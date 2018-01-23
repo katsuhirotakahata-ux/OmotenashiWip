@@ -876,15 +876,19 @@ $(function() {
   $('#header-time').change(function() {
     // 開始時間が現在の時間以降になったら赤くする
     $('.chip-start-check').each(function (index, element) {
-      if ($(this).text() <= SC9L40102.GetTime(new Date()) &&
-          $(this).parent().parent().parent().hasClass('schedule-chip')) {
-        $(this).parent().addClass('chip-over-time');
+      if (!SC9L40102.FinishFlg) {
+        if ($(this).text() <= SC9L40102.GetTime(new Date()) &&
+            $(this).parent().parent().parent().hasClass('schedule-chip')) {
+          $(this).parent().addClass('chip-over-time');
+        }
       }
     });
     // 完了時間が現在の時間以降になったら赤くする
     $('.chip-finish-check').each(function (index, element) {
-      if ($(this).text() <= SC9L40102.GetTime(new Date())) {
-        $(this).parent().addClass('chip-over-time');
+      if (!SC9L40102.FinishFlg) {
+        if ($(this).text() <= SC9L40102.GetTime(new Date())) {
+          $(this).parent().addClass('chip-over-time');
+        }
       }
     });
   });
