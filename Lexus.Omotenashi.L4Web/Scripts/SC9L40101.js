@@ -153,7 +153,7 @@ SC9L40101.GetFinishList = function () {
     },
     success: function (data) {
       // 完了車両データの読み込みが完了
-      SC9L40101.SetChipList(data.WashWaitVehicleList);
+      SC9L40101.SetChipList(data.WashWaitVehicleList, true);
       SC9L40101.HideLoading();
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -242,7 +242,7 @@ SC9L40101.SetData = function(data) {
   SC9L40101.SetWaitTime(data.WashWaitTime);
   SC9L40101.SetWorkerNumber(data.WorkerNumber);
   SC9L40101.WashWaitVehicleList = data.WashWaitVehicleList;
-  SC9L40101.SetChipList(data.WashWaitVehicleList);
+  SC9L40101.SetChipList(data.WashWaitVehicleList, false);
   SC9L40101.WashNumberPerHour = data.WashNumberPerHour;
   SC9L40101.SetUpdateWashFrameTimer();
   SC9L40101.HideLoading();
@@ -331,14 +331,13 @@ SC9L40101.SetUpdateWashFrameTimer = function () {
 /**
  * リストにチップをセットします
  */
-SC9L40101.SetChipList = function(data) {
+SC9L40101.SetChipList = function(data, kanryo) {
   SC9L40101.waitCount = 0;
   $('#chip-list').find('div').remove();
   var a = new Array();
   var a = new Array();
   var a = new Array();
   var a = new Array();
-  var index = 1;
 
   for (var i = 0; i < data.length; i++) {
     var item = data[i];
@@ -347,7 +346,13 @@ SC9L40101.SetChipList = function(data) {
     }
     var chip = '';
     chip += '<div class="reservation-chip active" id="' + i + '" style="display: block;">';
-    chip += '<div class="chip-num">' + index + '</div>';
+    if (kanryo) {
+      SC9L40101.waitCount += 1;
+      chip += '<div class="chip-num">' + SC9L40101.waitCount + '</div>';
+    }
+    else {
+      chip += '<div class="chip-num">' + SC9L40101.GetStatusName(item) + '</div>';
+    }
     chip += '<div class="chip-carinfo">';
     chip += '<div class="chip-carinfo-model-box">';
     chip += '<div class="chip-carinfo-model">' + (item.model || '') + '</div>';
@@ -373,34 +378,52 @@ SC9L40101.SetChipList = function(data) {
     chip += '</div>';
     chip += '</div>';
     chip += '</div>';
-    chip += '<div class="chip-schedule">';
-    chip += '<div class="chip-start ' + SC9L40101.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
-    chip += '<span>' + SC9L40101.GetTime(item.dispStartTime) + '</span>';
-    chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
-    chip += '</div>';
-    chip += '<div class="chip-finish ' + SC9L40101.CheckOverTime(item.workEndTime) + '">完了：';
-    chip += '<span>' + SC9L40101.GetTime(item.dispEndTime) + '</span>';
-    chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
-    chip += '</div>';
-    chip += '</div>';
+    if (kanryo) {
+      chip += '<div class="chip-schedule">';
+      chip += '<div class="chip-start">着工：';
+      chip += '<span>' + SC9L40101.GetTime(item.workActStartTime) + '</span>';
+      chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
+      chip += '</div>';
+      chip += '<div class="chip-finish">完了：';
+      chip += '<span>' + SC9L40101.GetTime(item.workActEndTime) + '</span>';
+      chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
+      chip += '</div>';
+      chip += '</div>';
+    }
+    else {
+      chip += '<div class="chip-schedule">';
+      chip += '<div class="chip-start ' + SC9L40101.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
+      chip += '<span>' + SC9L40101.GetTime(item.dispStartTime) + '</span>';
+      chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
+      chip += '</div>';
+      chip += '<div class="chip-finish ' + SC9L40101.CheckOverTime(item.workEndTime) + '">完了：';
+      chip += '<span>' + SC9L40101.GetTime(item.dispEndTime) + '</span>';
+      chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
+      chip += '</div>';
+      chip += '</div>';
+    }
     chip += '</div>';
     chip = $(chip);
     // ステータス確認
-    if (item.CdStatus == '01') {
+    if (kanryo) {
       chip.addClass('schedule-chip');
-    } else if (item.CdStatus == '10') {
-      chip.addClass('working-chip');
     }
-    // 特急確認
-    if (item.FgExpress == '1') {
-      chip.addClass('urgent-chip');
+    else {
+      if (item.CdStatus == '01') {
+        chip.addClass('schedule-chip');
+      } else if (item.CdStatus == '10') {
+        chip.addClass('working-chip');
+      }
+      // 特急確認
+      if (item.FgExpress == '1') {
+        chip.addClass('urgent-chip');
+      }
     }
     chip.click(function() {
       SC9L40101.SetPop(this.id);
       SC9L40101.ShowPop();
     });
     $('#chip-list').append(chip);
-    index = index + 1;
   }
   $('#chip-list').scrollTop(1);
 }
@@ -838,7 +861,7 @@ $(function() {
     if (SC9L40101.NyukoFlg) {
       SC9L40101.changeFinishFlag(false);
     }
-    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList);
+    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
   });
   // 洗車待ち
   $('#wash-num-box').click(function () {
@@ -847,7 +870,7 @@ $(function() {
       SC9L40101.changeServiceFlag(false);
       SC9L40101.changeFinishFlag(false);
     }
-    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList);
+    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
   });
   // 整備待ち
   $('#service-num-box').click(function () {
@@ -856,7 +879,7 @@ $(function() {
       SC9L40101.changeWashFlag(false);
       SC9L40101.changeFinishFlag(false);
     }
-    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList);
+    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
   });
   // 完了台数
   $('#finish-num-box').click(function () {
@@ -869,7 +892,7 @@ $(function() {
       SC9L40101.GetFinishList();
     }
     else {
-      SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList);
+      SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
     }
   });
 
@@ -897,16 +920,20 @@ $(function() {
   // 予定時間以降になったら赤くする処理
   $('#header-time').change(function() {
     // 開始時間が現在の時間以降になったら赤くする
-    $('.chip-start-check').each(function(index, element) {
-      if ($(this).text() <= SC9L40101.GetTime(new Date()) &&
-        $(this).parent().parent().parent().hasClass('schedule-chip')) {
-        $(this).parent().addClass('chip-over-time');
+    $('.chip-start-check').each(function (index, element) {
+      if (!SC9L40101.FinishFlg) {
+        if ($(this).text() <= SC9L40101.GetTime(new Date()) &&
+          $(this).parent().parent().parent().hasClass('schedule-chip')) {
+          $(this).parent().addClass('chip-over-time');
+        }
       }
     });
     // 完了時間が現在の時間以降になったら赤くする
     $('.chip-finish-check').each(function(index, element) {
-      if ($(this).text() <= SC9L40101.GetTime(new Date())) {
-        $(this).parent().addClass('chip-over-time');
+      if (!SC9L40101.FinishFlg) {
+        if ($(this).text() <= SC9L40101.GetTime(new Date())) {
+          $(this).parent().addClass('chip-over-time');
+        }
       }
     });
   });
