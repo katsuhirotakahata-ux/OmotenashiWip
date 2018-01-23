@@ -90,6 +90,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string NoGroup { get; set; }
 
         /// <summary>
+        /// 並び順(変更前)
+        /// </summary>
+        public string NoDispodrBef { get; set; }
+
+        /// <summary>
         /// 並び順
         /// </summary>
         [Column("NO_DISPODR")]

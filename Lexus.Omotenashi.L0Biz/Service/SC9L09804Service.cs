@@ -155,6 +155,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in staffInfoList)
             {
+                if (item.KbDataType == "0" && item.NoDispodr == item.NoDispodrBef)
+                {
+                    continue;
+                }
+
                 // ダミーログインマスタの作成/更新
                 DbContext.SC9L09804.CreateAndUpdateDummyLoginMaster(cdKaisya, cdTenpo, cdHanbaiten, "omotenashi", item.CdSyain, item.KjSyainmei);
 
