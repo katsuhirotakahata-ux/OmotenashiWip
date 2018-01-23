@@ -218,7 +218,7 @@ SC9L09802.addSettingListItem = function (data) {
     html += '<div class="SC9L09802-setting-item-name Ellipsis">' + SC9L09802.escapeHTML(data.KjTitle) + '</div>';
     html += '<div class="SC9L09802-setting-item-desc-1 Ellipsis">' + SC9L09802.escapeHTML(data.KjDescst) + '</div>';
     html += '<div class="SC9L09802-setting-item-value">';
-    html += '  <input type="text" class="SC9L09802-setting-item-value-input" maxlength="10" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
+    html += '  <input type="text" class="SC9L09802-setting-item-value-input" maxlength="10" pattern="^[0-9]+$" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
     html += '</div>';
     html += '<div class="SC9L09802-setting-item-desc-2 Ellipsis">' + SC9L09802.escapeHTML(data.kbUnitName) + SC9L09802.escapeHTML(data.KjDesced) + '</div>';
     html += '<input type="hidden" id="CdGmblock" value="' + data.CdGmblock + '" />';
@@ -381,24 +381,34 @@ $(function () {
     });
 
     // テキストボックス 入力チェック
-    $(document).on("keyup", ".SC9L09802-setting-item-value-input", function () {
+    $(document).on("keyup", ".SC9L09802-setting-item-value-input", function (e) {
+        //左キー、右キーの場合は入力チェックしない
+        if (e.keyCode == 37 || e.keyCode == 39) {
+            return;
+        }
+
         // 設定値
         var setVal = $(this).val();
 
         // 数字以外の不要な文字を削除
-        setVal.replace(/[^0-9]/g, '');
+        setVal = setVal.replace(/[^0-9]/g, '');
 
         // 数値に変換
-        setVal = parseInt($(this).val(), 10);
+        setVal = parseInt(setVal, 10);
 
         // 数値変換に失敗した場合
         if (isNaN(setVal)) {
-            $(this).val("");
+            setVal = "";
         }
-        else
-        {
-            $(this).val(setVal);
+
+        // カーソル位置修正
+        var index = 0;
+        if ($(this).val() != setVal) {
+            index = 1;
         }
+        var cp = $(this).get(0).selectionStart - index;
+        $(this).val(setVal).change();
+        $(this).get(0).setSelectionRange(cp, cp);
     });
 
     // テキストボックス 入力チェック
