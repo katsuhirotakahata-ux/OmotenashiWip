@@ -98,14 +98,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CommonUtil.SetDTOListValueFromDataTable(list, settingListInfo);
             }
 
+            // 変換後設定値
+            int setValue = 0;
             
             foreach (var item in list)
-            {
-                // 設定値が空の場合は0を設定
-                if (string.IsNullOrWhiteSpace(item.MjSetvalue))
-                {
-                    item.MjSetvalue = "0";
-                }
+            {                
+                // 設定値を数値に変換(変換できない場合は0を設定)
+                int.TryParse(item.MjSetvalue, out setValue);
+                item.MjSetvalue = setValue.ToString();
 
                 // 設定単位区分を名称に変換
                 item.kbUnitName = ConvertUnitName(item.KbUnit);
@@ -127,8 +127,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
+            // 変換後設定値
+            int setValue = 0;
+
             foreach (var item in targetList)
             {
+                // 設定値を数値に変換(変換できない場合は0を設定)
+                int.TryParse(item.MjSetvalue, out setValue);
+                item.MjSetvalue = setValue.ToString();
+
                 // 更新
                 DbContext.SC9L09802.UpdateSettingMaster(cdKaisya, cdTenpo, item.CdGmblock, item.CdSetting, item.MjSetvalue);
             }

@@ -218,7 +218,7 @@ SC9L09802.addSettingListItem = function (data) {
     html += '<div class="SC9L09802-setting-item-name Ellipsis">' + SC9L09802.escapeHTML(data.KjTitle) + '</div>';
     html += '<div class="SC9L09802-setting-item-desc-1 Ellipsis">' + SC9L09802.escapeHTML(data.KjDescst) + '</div>';
     html += '<div class="SC9L09802-setting-item-value">';
-    html += '  <input type="text" class="SC9L09802-setting-item-value-input" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
+    html += '  <input type="text" class="SC9L09802-setting-item-value-input" maxlength="10" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
     html += '</div>';
     html += '<div class="SC9L09802-setting-item-desc-2 Ellipsis">' + SC9L09802.escapeHTML(data.kbUnitName) + SC9L09802.escapeHTML(data.KjDesced) + '</div>';
     html += '<input type="hidden" id="CdGmblock" value="' + data.CdGmblock + '" />';
@@ -254,11 +254,11 @@ SC9L09802.checkSettingList = function () {
                 }
                 else {
                     alert(data.Message);
-                    SC9L09802.hideLoading
+                    SC9L09802.hideLoading();
                 }
             }
         },
-        SC9L09802.hideLoading);
+        null);
     };
 
     var error = SC9L09802.hideLoading;
@@ -270,8 +270,6 @@ SC9L09802.checkSettingList = function () {
  * 登録処理
  */
 SC9L09802.registration = function () {
-
-    SC9L09802.showLoading();
 
     var postParam = {
         settingMasterList: SC9L09802.createJson()
@@ -368,10 +366,6 @@ SC9L09802.hideLoading = function () {
     $("#SC9L09802-Loading").hide();
 };
 
-SC9L09802.cancel = function(){
-  window.location.href = SC9L09802.URL.MASTER_MAINT_MENU;
-}
-
 $(function () {
 
     SC9L09802.init();
@@ -386,16 +380,32 @@ $(function () {
         SC9L09802.checkSettingList();
     });
 
-    // テキストボックス 数値チェック
-    $(document).on("blur", ".SC9L09802-setting-item-value-input", function () {
-        // 半角変換
-        var halfVal = $(this).val().replace(/[！-～]/g,
-            function (tmpStr) {
-                // 文字コードをシフト
-                return String.fromCharCode(tmpStr.charCodeAt(0) - 0xFEE0);
-            }
-        );
+    // テキストボックス 入力チェック
+    $(document).on("keyup", ".SC9L09802-setting-item-value-input", function () {
+        // 設定値
+        var setVal = $(this).val();
+
         // 数字以外の不要な文字を削除
-        $(this).val(halfVal.replace(/[^0-9]/g, ''));
+        setVal.replace(/[^0-9]/g, '');
+
+        // 数値に変換
+        setVal = parseInt($(this).val(), 10);
+
+        // 数値変換に失敗した場合
+        if (isNaN(setVal)) {
+            $(this).val("");
+        }
+        else
+        {
+            $(this).val(setVal);
+        }
+    });
+
+    // テキストボックス 入力チェック
+    $(document).on("blur", ".SC9L09802-setting-item-value-input", function () {
+        if ($(this).val() == "")
+        {
+            $(this).val("0");
+        }
     });
 });

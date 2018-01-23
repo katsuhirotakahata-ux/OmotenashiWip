@@ -132,10 +132,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             string resCode = ResultCode.Success;
             string message = string.Empty;
+            string param = string.Empty;
 
             try
             {
-                string param = string.Format("(param:settingMasterList=[{0}])", CreateLogMassage(settingMasterList));
+                param = string.Format("(param:settingMasterList=[{0}])", CreateLogMassage(settingMasterList));
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 設定値のチェックを行う
@@ -165,6 +166,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 Log.Error(e);
                 Log.Error(e.StackTrace);
+                Log.Error(string.Format("{0} SystemError. {1}", MethodBase.GetCurrentMethod().Name, param));
+
                 resCode = ResultCode.SystemError;
             }
 
