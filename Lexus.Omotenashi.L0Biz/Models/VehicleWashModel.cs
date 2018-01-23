@@ -325,6 +325,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime workEndTime { get; set; }
 
         /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        public DateTime? workActEndTime { get; set; }
+
+        /// <summary>
         /// 表示用着工予定時間
         /// </summary>
         public DateTime dispStartTime { get; set; }
@@ -424,6 +429,15 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public string TmUmodori { get; set; }
 
+        /// <summary>
+        /// 入庫状態フラグ 0:未入庫 1:入庫済
+        /// </summary>
+        public string FgNyuko { get; set; }
+
+        /// <summary>
+        /// 整備洗車フラグ 0:洗車 1:整備洗車
+        /// </summary>
+        public string FgSeibi { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -459,6 +473,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             workEndTime = dto.DtWorkComp;
             workStartTime = dto.DtWorkStart;
             workActStartTime = dto.DT_WASH_START;   // 洗車開始時間
+            workActEndTime = dto.wipeEndTime;       // 拭上完了時間(実績)
             fgService = dto.CstmrInfo.FgService;
             Sntagyme = dto.CstmrInfo.MjSntagyme;
             CdStatus = dto.CstmrInfo.CdWashStat;
@@ -470,6 +485,9 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             // 外出戻り情報
             DdUmodori = dto.DdUmodori;
             TmUmodori = dto.TmUmodori;
+            FgNyuko = dto.CstmrInfo.fgNyuko;    //入庫状態フラグ
+            FgSeibi = dto.CstmrInfo.fgSeibi;    //整備洗車フラグ
+            
         }
     }
 
