@@ -70,6 +70,10 @@ SC9L40101.VehicleWashNumber = new Object();
  */
 SC9L40101.WashWaitVehicleList = new Array();
 /**
+ * 洗車拭上完了リスト  
+ */
+SC9L40101.FinishList = new Array();
+/**
  * 一時間当たりの洗車台数
  */
 SC9L40101.WashNumberPerHour = 0;
@@ -153,6 +157,7 @@ SC9L40101.GetFinishList = function () {
     },
     success: function (data) {
       // 完了車両データの読み込みが完了
+      SC9L40101.FinishList = data.WashWaitVehicleList;
       SC9L40101.SetChipList(data.WashWaitVehicleList, true);
       SC9L40101.HideLoading();
     },
@@ -448,8 +453,14 @@ SC9L40101.isTargetItem = function (item) {
 /**
  * ポップアップにデータをセットします
  */
-SC9L40101.SetPop = function(index) {
-  var item = SC9L40101.WashWaitVehicleList[index];
+SC9L40101.SetPop = function (index) {
+  var item;
+  if (!SC9L40101.FinishFlg) {
+    item = SC9L40101.WashWaitVehicleList[index];
+  }
+  else {
+    item = SC9L40101.FinishList[index];
+  }
   $('#popup .chip-carinfo-model').text(item.model || '');
   $('#popup .chip-carinfo-color').text(SC9L40101.FormatColor(item.color));
   $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));

@@ -70,6 +70,10 @@ SC9L40102.VehicleWipeNumber = new Object();
  */
 SC9L40102.WipeWaitVehicleList = new Array();
 /**
+ * 洗車拭上完了リスト  
+ */
+SC9L40102.FinishList = new Array();
+/**
  * 入庫フラグ
  */
 SC9L40102.NyukoFlg = false;
@@ -149,6 +153,7 @@ SC9L40102.GetFinishList = function () {
     },
     success: function (data) {
       // 完了車両データの読み込みが完了
+      SC9L40102.FinishList = data.WipeWaitVehicleList;
       SC9L40102.SetChipList(data.WipeWaitVehicleList, true);
       SC9L40102.HideLoading();
     },
@@ -302,7 +307,7 @@ SC9L40102.SetChipList = function(data, kanryo) {
     var chip = '';
     chip += '<div class="reservation-chip active" id="' + i + '" style="display: block;">';
     if (kanryo) {
-      SC9L40101.waitCount += 1;
+      SC9L40102.waitCount += 1;
       chip += '<div class="chip-num">' + SC9L40102.waitCount + '</div>';
     }
     else {
@@ -403,8 +408,14 @@ SC9L40102.isTargetItem = function (item) {
 /**
  * ポップアップにデータをセットします
  */
-SC9L40102.SetPop = function(index) {
-  var item = SC9L40102.WipeWaitVehicleList[index];
+SC9L40102.SetPop = function (index) {
+  var item;
+  if (!SC9L40102.FinishFlg) {
+    item = SC9L40102.WipeWaitVehicleList[index];
+  }
+  else {
+    item = SC9L40102.FinishList[index];
+  }
   $('#popup .chip-carinfo-model').text(item.model || '');
   $('#popup .chip-carinfo-color').text(SC9L40102.FormatColor(item.color));
   $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
