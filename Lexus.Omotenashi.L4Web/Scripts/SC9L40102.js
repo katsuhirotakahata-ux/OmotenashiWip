@@ -387,13 +387,13 @@ SC9L40102.SetChipList = function(data, kanryo) {
  * 表示するデータを判定する
  */
 SC9L40102.isTargetItem = function (item) {
-  if ((SC9L40102.NyukoFlg) && (item.fgNyuko != '1')) {
+  if ((SC9L40102.NyukoFlg) && (item.FgNyuko != '1')) {
     return false;
   }
-  if ((SC9L40102.WashFlg) && (item.fgSeibi != '0')) {
+  if ((SC9L40102.WashFlg) && (item.FgSeibi != '0')) {
     return false;
   }
-  if ((SC9L40102.ServiceFlg) && (item.fgSeibi != '1')) {
+  if ((SC9L40102.ServiceFlg) && (item.FgSeibi != '1')) {
     return false;
   }
 
