@@ -1340,9 +1340,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }).ToList();
 
 
+            list = list.OrderByDescending(r => r.wipeEndTime).ToList();
+
             List<WashWaitVehicleInfo> retList = null;
             retList = list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
-
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return retList;
         }
@@ -1494,6 +1495,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     var info = new WashWaitVehicleInfo(row);
                     return info;
                 }).ToList();
+
+            retList = retList.OrderByDescending(r => r.workActEndTime).ToList();
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
