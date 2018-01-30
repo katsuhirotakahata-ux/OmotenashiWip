@@ -54,9 +54,14 @@
     <Compile Include="Constant\L3Constant.cs" />
     <Compile Include="Constant\L1Constant.cs" />
     <Compile Include="DbUtil\Attribute\ColumnAttribute.cs" />
+    <Compile Include="DbUtil\Attribute\CommonPrimaryKeyAttribute.cs" />
+    <Compile Include="DbUtil\Attribute\CommonSequenceAttribute.cs" />
     <Compile Include="DbUtil\BaseDbAccessContext.cs" />
     <Compile Include="DbUtil\BaseRepository.cs" />
+    <Compile Include="DbUtil\CommonDTO.cs" />
+    <Compile Include="DbUtil\CommonRepository.cs" />
     <Compile Include="DbUtil\CommonUtil.cs" />
+    <Compile Include="DbUtil\Interface\ICommonRepository.cs" />
     <Compile Include="DbUtil\TransactionHolder.cs" />
     <Compile Include="MVCUtil\BaseService.cs" />
     <Compile Include="MVCUtil\BaseServiceContext.cs" />
