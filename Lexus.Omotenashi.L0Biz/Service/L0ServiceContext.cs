@@ -62,6 +62,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVehicleConditionService _VehicleConditionService;
         private IVehicleWashMasterService _VehicleWashMaster;
         private ISendNotifyUpdateReservationInfoService _SendNotifyUpdateReservationInfo;
+        private IScStaffControlService _ScStaffControlService;
 
         private ISC9L00252Service _SC9L00252Service = null;
 
@@ -462,6 +463,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L00252Service SC9L00252Service
         {
             get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// SCスタッフメンテ
+        /// </summary>
+        public IScStaffControlService ScStaffControlService
+        {
+            get { return _ScStaffControlService ?? (_ScStaffControlService = BizProxy<IScStaffControlService>.Create(new ScStaffControlService((L0ServiceContext)this))); }
         }
 
         #region テーブル

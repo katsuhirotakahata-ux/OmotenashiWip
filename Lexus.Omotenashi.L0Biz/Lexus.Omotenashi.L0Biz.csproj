@@ -193,6 +193,7 @@
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />
+    <Compile Include="Service\Interface\IScStaffControlService.cs" />
     <Compile Include="Service\Interface\ISendNotifyUpdateReservationInfoService.cs" />
     <Compile Include="Service\Interface\ITenpoFloorService.cs" />
     <Compile Include="Service\Interface\ISC9L00149Service.cs" />
@@ -223,6 +224,7 @@
     <Compile Include="Service\ReservationService.cs" />
     <Compile Include="Service\SC9L00243Service.cs" />
     <Compile Include="Service\SC9L00242Service.cs" />
+    <Compile Include="Service\ScStaffControlService.cs" />
     <Compile Include="Service\SendNotifyUpdateReservationInfoService.cs" />
     <Compile Include="Service\TenpoFloorService.cs" />
     <Compile Include="Service\TransferOfService.cs" />

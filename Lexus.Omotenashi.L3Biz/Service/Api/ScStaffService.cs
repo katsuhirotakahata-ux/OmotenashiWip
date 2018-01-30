@@ -7,6 +7,8 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Models.ScStaff;
@@ -214,8 +216,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (sc == null || sc.Count == 0)
                 return ret;
 
+            // L0コンテキスト取得
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+
             // SC紐づけを解除する
-            int cancel = SetScOutaiCancel(cp, rttId);
+            int cancel = context.ScStaffControlService.SetScOutaiCancel(cp, rttId);
             if (cancel != (int)result.OK)
                 throw new ArgumentException(string.Format("SC Outai Cancel Err (AC9L30339 rtt:{0})", rttId));
 
@@ -244,46 +249,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 this.DbContext.Insert<ScOutaiT_DTO>(outai, false, DbContext.TransactionHolder.Transaction);
 
                 // スケジュール更新
-                StaffSchedule2T_DTO Schedule = new StaffSchedule2T_DTO(FUNC_ID, this.ServiceContext.UserId);
+                STAFF_SCHEDULE2T_DTO Schedule = new STAFF_SCHEDULE2T_DTO(FUNC_ID, this.ServiceContext.UserId);
                 Schedule.cdKaisya = cp.cdKaisya;
                 Schedule.cdTenpo = cp.cdTenpo;
                 Schedule.cdSyain = dbStaff[0].CdSyain;
                 Schedule.kbAction = L3Constant.DB.KB_ACTION.SERVING;   // 応対中
                 Schedule.kbScModori = null;
                 Schedule.dtScModori = null;
-                SetStaffSchedule(cp, Schedule);
+
+                context.ScStaffControlService.SetStaffSchedule(cp, Schedule);
 
                 // シーケンスをインクリメント
                 NoSeq += 1;
-            }
-
-            return ret;
-        }
-
-        /// <summary>
-        /// SC応対解除
-        /// </summary>
-        /// <returns></returns>
-        public int SetScOutaiCancel(CommonParameter cp, decimal rttId)
-        {
-            int ret = (int)result.OK;
-            // パラメータチェック
-            if (Util.IsNullOrEmpty(cp.cdKaisya, true))
-                throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
-            if (Util.IsNullOrEmpty(cp.cdTenpo, true))
-                throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
-
-            // 現在の応対スタッフを取得
-            List<OUTAI_STAFF_DTO> befStaff = this.DbContext.scStaff.GetOutaiStaffRtt(cp.cdKaisya, cp.cdTenpo, rttId);
-
-            // SC紐づけ解除
-            cp.TraceProgress(string.Format("SetOutaiStaffCancel rttId:{0}", rttId));
-            int cnt = this.DbContext.scStaff.SetOutaiStaffCancel(cp.cdKaisya, cp.cdTenpo, rttId);
-
-            foreach (OUTAI_STAFF_DTO bStaff in befStaff)
-            {
-                // 応対中だったスタッフを一旦出勤に戻す
-                SetOutaiStaffSchedule(cp, bStaff.CdSyain);
             }
 
             return ret;
@@ -311,7 +288,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 throw new ArgumentException("Argment Err (AC9L30339 SyainCd)");
 
             // スケジュール更新
-            StaffSchedule2T_DTO Schedule = new StaffSchedule2T_DTO(FUNC_ID, this.ServiceContext.UserId);
+            STAFF_SCHEDULE2T_DTO Schedule = new STAFF_SCHEDULE2T_DTO(FUNC_ID, this.ServiceContext.UserId);
             Schedule.cdKaisya = cp.cdKaisya;
             Schedule.cdTenpo = cp.cdTenpo;
             Schedule.cdSyain = SyainCd;
@@ -325,76 +302,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 Schedule.dtScModori = null;
             }
-            SetStaffSchedule(cp, Schedule);
+
+            // L0コンテキスト取得
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+
+            context.ScStaffControlService.SetStaffSchedule(cp, Schedule);
 
             Log.Trace(cp.TraceEnd());
             return (int)result.OK;
         }
 
-        /// <summary>
-        /// スタッフ応対解除
-        /// </summary>
-        /// <returns></returns>
-        private int SetOutaiStaffSchedule(CommonParameter cp, string scCode)
-        {
-            int ret = (int)result.OK;
-            // パラメータチェック
-            if (Util.IsNullOrEmpty(cp.cdKaisya, true))
-                throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
-            if (Util.IsNullOrEmpty(cp.cdTenpo, true))
-                throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
-
-            // スタッフの応対状況を取得
-            List<OUTAI_STAFF_DTO> outaiCstmr = this.DbContext.scStaff.GetOutaiStaff(cp.cdKaisya, cp.cdTenpo, scCode);
-            
-            // スタッフのスケジュールを取得
-            STAFF_SCHEDULE_DTO scSchedule = this.DbContext.scStaff.GetStaffSchedule(cp.cdKaisya, cp.cdTenpo, scCode);
-
-            // SCが応対中で応対数が0の時は出勤中に切替
-            if (outaiCstmr.Count == 0 && scSchedule.KbAction == L3Constant.DB.KB_ACTION.SERVING)
-            {
-                StaffSchedule2T_DTO Schedule = new StaffSchedule2T_DTO(FUNC_ID, this.ServiceContext.UserId);
-                Schedule.cdKaisya = cp.cdKaisya;
-                Schedule.cdTenpo = cp.cdTenpo;
-                Schedule.cdSyain = scCode;
-                Schedule.kbAction = L3Constant.DB.KB_ACTION.OFFICE_IN;   // 出勤中
-                Schedule.kbScModori = null;
-                Schedule.dtScModori = null;
-                
-                // スケジュール更新
-                SetStaffSchedule(cp, Schedule);
-            }
-
-            return ret;
-        }
-
-        /// <summary>
-        /// スタッフスケジュールを更新
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="scCode"></param>
-        /// <param name="dto"></param>
-        /// <returns></returns>
-        private int SetStaffSchedule(CommonParameter cp, StaffSchedule2T_DTO dto) 
-        {
-            int ret = (int)result.OK;
-            int cnt = 0;
-
-            // スタッフのスケジュールを取得
-            STAFF_SCHEDULE_DTO scSchedule = this.DbContext.scStaff.GetStaffSchedule(cp.cdKaisya, cp.cdTenpo, dto.cdSyain);
-            if (scSchedule.count > 0)
-            {
-                dto.setUpdateDate();
-                cnt = this.DbContext.scStaff.SetStaffSchedule(cp.cdKaisya, cp.cdTenpo, dto);
-            }
-            else
-            {
-                dto.setInsertDate();
-                cnt = this.DbContext.Insert<StaffSchedule2T_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
-            }
-
-            return ret;
-        }
         #endregion
 
     }
