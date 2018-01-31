@@ -99,12 +99,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 変換後設定値
-            int setValue = 0;
+            long setValue = 0L;
             
             foreach (var item in list)
             {                
                 // 設定値を数値に変換(変換できない場合は0を設定)
-                int.TryParse(item.MjSetvalue, out setValue);
+                long.TryParse(item.MjSetvalue, out setValue);
                 item.MjSetvalue = setValue.ToString();
 
                 // 設定単位区分を名称に変換
