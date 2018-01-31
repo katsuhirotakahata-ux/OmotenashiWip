@@ -287,7 +287,7 @@ SC9L09802.registration = function () {
                 }
                 else {
                     alert(data.Message);
-                    SC9L09802.hideLoading
+                    SC9L09802.hideLoading();
                 }
             }
         },

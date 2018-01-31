@@ -147,18 +147,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     {
                         resCode = ResultCode.InputError;
                         message = string.Format(Message[Msg.MSG09802001], item.KjTitle);
+                        break;
+                    }
+                    else if (!System.Text.RegularExpressions.Regex.IsMatch(item.MjSetvalue, @"^[0-9]+$"))
+                    {
+                        // 数字以外が入っているか
+                        resCode = ResultCode.InputError;
+                        message = string.Format(Message[Msg.MSG09802003], item.KjTitle);
+                        break;
                     }
 
                     // 設定値を数値変換
-                    int setValue = int.Parse(item.MjSetvalue);
-                    int minValue = int.Parse(item.NuMin);
-                    int maxValue = int.Parse(item.NuMax);
+                    long setValue = long.Parse(item.MjSetvalue);
+                    long minValue = long.Parse(item.NuMin);
+                    long maxValue = long.Parse(item.NuMax);
 
                     // 設定値がしきい値外
                     if (setValue < minValue || setValue > maxValue)
                     {
                         resCode = ResultCode.InputError;
                         message = string.Format(Message[Msg.MSG09802002], item.KjTitle, item.NuMin, item.NuMax);
+                        break;
                     }
                 }
             }
@@ -169,6 +178,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(string.Format("{0} SystemError. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 resCode = ResultCode.SystemError;
+                message = WebUtil.GetErrorMessage(2, "表示時間設定", string.Empty);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -214,7 +224,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(string.Format("{0} SystemError. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 resCode = ResultCode.SystemError;
-                message = WebUtil.GetErrorMessage(2, "表示時間設定", string.Empty); ;
+                message = WebUtil.GetErrorMessage(2, "表示時間設定", string.Empty);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -231,8 +241,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         private void SetErrMsg()
         {
-            ViewBag.errMsg1 = Message[Msg.MSG09804001];    // 入力エラー：入力値が未入力
-            ViewBag.errMsg2 = Message[Msg.MSG09804002];    // 入力エラー：入力値がしきい値外
+            ViewBag.errMsg1 = Message[Msg.MSG09802001];    // 入力エラー：入力値が未入力
+            ViewBag.errMsg2 = Message[Msg.MSG09802002];    // 入力エラー：入力値がしきい値外
+            ViewBag.errMsg3 = Message[Msg.MSG09802003];    // 入力エラー：数字以外が入力
         }
 
         /// <summary>
