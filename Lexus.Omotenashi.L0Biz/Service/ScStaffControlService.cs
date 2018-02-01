@@ -72,6 +72,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (AC9L09808 KaisyaCd)");
             if (IsNullOrEmpty(cp.cdTenpo, true))
                 throw new ArgumentException("Argment Err (AC9L09808 TenpoCd)");
+            if (IsNullOrEmpty(scCode, true))
+                throw new ArgumentException("Argment Err (AC9L09808 scCode)");
 
             // スタッフの応対状況を取得(当日分のみ)
             List<OUTAI_STAFF_DTO> outaiCstmr = this.DbContext.ScStaffControlRepository.GetOutaiStaff(cp.cdKaisya, cp.cdTenpo, scCode, true);
