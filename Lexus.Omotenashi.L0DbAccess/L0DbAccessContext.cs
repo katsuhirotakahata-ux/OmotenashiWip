@@ -69,6 +69,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IKeyTagLabelRepository _KeyTagLabel;
         private IVehicleConditionRepository _VehicleCondition;
         private IScStaffControlRepository _ScStaffControlRepository;
+        private ISC9L09803Repository _SC9L09803Repository;
 
         private IVehicleWashMasterRepository _VehicleWashMaster;
 
@@ -313,6 +314,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _ScStaffControlRepository ?? (_ScStaffControlRepository = DbProxy<IScStaffControlRepository>.Create(new ScStaffControlRepository(this))); }
         }
+        public ISC9L09803Repository SC9L09803Repository
+        {
+            get { return _SC9L09803Repository ?? (_SC9L09803Repository = DbProxy<ISC9L09803Repository>.Create(new SC9L09803Repository(this))); }
+        }
+
+        
 
 
         /* 来店者/同伴者ステータス  */
