@@ -298,7 +298,7 @@ SC9L09806.addNewMemoChip = function (postParam) {
           var chips = $(".SC9L09806-list-chip");
           chips.each(function (index, element) {
             var text = $(element).children(".SC9L09806-list-chip-text").text();
-            if (text == postParam.MjText) {
+            if (text == decodeURIComponent(postParam.MjText)) {
               isOverlap = true;
             }
           });

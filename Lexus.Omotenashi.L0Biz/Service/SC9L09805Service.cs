@@ -56,6 +56,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var item in list)
             {
                 item.KbDataType = "0";
+                if (string.IsNullOrEmpty(item.MjValue))
+                {
+                    item.MjValue = string.Empty;
+                }
             }
 
             return list;

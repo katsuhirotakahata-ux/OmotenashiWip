@@ -298,7 +298,7 @@ SC9L09807.addNewRyuuiChip = function (postParam) {
           var isOverlap = false;
           chips.each(function (index, element) {
             var text = $(element).children(".SC9L09807-list-chip-text").text();
-            if (text == postParam.MjText) {
+            if (text == decodeURIComponent(postParam.MjText)) {
               isOverlap = true;
             }
           });

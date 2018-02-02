@@ -169,15 +169,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 param = string.Format("(param:addData=[{0}])", CreateLogMassage(addData));
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                string text = Uri.UnescapeDataString(addData.MjValue);
-
                 // 各種入力値のチェックを行う
-                if (string.IsNullOrWhiteSpace(text))
+                if (string.IsNullOrWhiteSpace(addData.MjValue))
                 {
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09806001];
                 }
-                else if (Encoding.GetEncoding("Shift_JIS").GetByteCount(text) > 20)
+                else if (Encoding.GetEncoding("Shift_JIS").GetByteCount(Uri.UnescapeDataString(addData.MjValue)) > 20)
                 {
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09806002];

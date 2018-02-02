@@ -299,7 +299,7 @@ SC9L09805.addNewGoyoumeiChip = function (postParam) {
           var isOverlap = false;
           chips.each(function (index, element) {
             var text = $(element).children(".SC9L09805-list-chip-text").text();
-            if (text == postParam.MjText) {
+            if (text == decodeURIComponent(postParam.MjText)) {
               isOverlap = true;
             }
           });
