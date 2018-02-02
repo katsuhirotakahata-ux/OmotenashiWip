@@ -138,6 +138,10 @@
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -78,6 +78,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string SET = "1";   // 設定
         private const string CLEAR = "2";   // 初期化
 
+        private const string WASH_PROCLIST = "0";   //洗車リスト or 拭上リスト
+        private const string WASH_COMPLIST = "1";   //洗車拭上完了リスト
+
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -1171,6 +1174,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="kbTanmatsh"></param>
+        /// <param name="kbKanryo"></param>
+        /// <returns></returns>
+        public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0")
+        //public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbKanryo, string kbTanmatsh)
+        {
+            List<WashWaitVehicleInfo> retList = null;
+
+            switch (kbKanryo)
+            {   
+                // 洗車リスト
+                case WASH_PROCLIST:
+                    retList = GetVehicleWashListProc(cdKaisya, cdTenpo, cdSyain, kbTanmatsh, kbKanryo);
+                    break;
+
+                case WASH_COMPLIST:
+                    retList = GetVehicleWashListComp(cdKaisya, cdTenpo, cdSyain, kbTanmatsh, kbKanryo);
+                    break;
+
+                default:
+                    break;
+            }
+
+            return retList;
+        }
 
         /// <summary>
         /// 洗車待ちリスト取得
@@ -1179,13 +1213,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
         /// <param name="kbTanmatsh"></param>
-        public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        /// <param name="kbKanryo"></param>
+        //public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        public List<WashWaitVehicleInfo> GetVehicleWashListProc(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh, string kbKanryo)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
 
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh, kbKanryo);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashManageList, list);
@@ -1259,16 +1295,104 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return retList;
         }
 
+
         /// <summary>
-        /// 拭き上げ待ちリスト取得
+        /// 洗車拭上完了リスト取得
         /// </summary>
-        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="kbTanmatsh"></param>
+        /// <returns></returns>
+        public List<WashWaitVehicleInfo> GetVehicleWashListComp(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh, string kbKanryo)
+        {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+
+            //洗車拭上完了リスト取得
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh, kbKanryo);
+            list = list.Select(r =>
+            {
+                var dto = new WashInfoDTO();
+                dto.DdWashplan = r.DdWashplan;
+                dto.NoWash = r.NoWash;
+                dto.CdVcl = r.CdVcl;
+                dto.CdRtt = r.CdRtt;
+                dto.CdYoyaku = r.CdYoyaku;
+                dto.CstmrInfo = r.CstmrInfo;
+                dto.KbLink = r.KbLink;
+                dto.KbReserv = r.KbReserv;
+                dto.KbScSupport = r.KbScSupport;
+                dto.setExpressTime = r.setExpressTime;
+                dto.washEndTime = r.washEndTime;
+                dto.wipeStartTime = r.wipeStartTime;
+                dto.wipeEndTime = r.wipeEndTime;
+                dto.DT_WASH_START = r.DT_WASH_START;
+                dto.DtWorkStart = r.DtWorkStart.AddMilliseconds(-r.DtWorkStart.Millisecond);
+                dto.DtWorkComp = r.DtWorkComp.AddMilliseconds(-r.DtWorkComp.Millisecond);
+                dto.DdUmodori = r.DdUmodori;
+                dto.TmUmodori = r.TmUmodori;
+                dto.DtWorkStartDisp = r.DtWorkStartDisp;
+                dto.DtWorkCompDisp = r.DtWorkCompDisp;
+                return dto;
+            }).ToList();
+
+
+            list = list.OrderByDescending(r => r.wipeEndTime).ToList();
+
+            List<WashWaitVehicleInfo> retList = null;
+            retList = list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo(row)).ToList();
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return retList;
+        }
+
+
+
+        /// <summary>
+        /// 拭上待ちリスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="kbTanmatsh"></param>
+        /// <param name="kbKanryo"></param>
+        /// <returns></returns>
+        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0")
+        {
+            List<WashWaitVehicleInfo> ret = new List<WashWaitVehicleInfo>();
+
+            switch (kbKanryo)
+            { 
+                case WASH_PROCLIST:
+                    // 0:拭上リスト
+                    ret = GetVehicleWipeListProc(cdKaisya, cdTenpo, cdSyain, kbTanmatsh, kbKanryo);
+                    break;
+
+                case WASH_COMPLIST:
+                    ret = GetVehicleWipeListComp(cdKaisya, cdTenpo, cdSyain, kbTanmatsh, kbKanryo);
+                    break;
+
+                default:
+                    break;
+            }
+
+
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 拭上待ちリスト取得(拭上リスト)
+        /// </summary>
+        public List<WashWaitVehicleInfo> GetVehicleWipeListProc(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh, string kbKanryo)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
 
             string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh, kbKanryo);
 
             // タイムスケジュールを作成
             List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
@@ -1313,6 +1437,74 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return retList;
 
         }
+
+
+        /// <summary>
+        /// 洗車拭上完了リスト取得(完了リスト)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="kbTanmatsh"></param>
+        /// <param name="kbKanryo"></param>
+        /// <returns></returns>
+        public List<WashWaitVehicleInfo> GetVehicleWipeListComp(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh, string kbKanryo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh, kbKanryo);
+
+            // タイムスケジュールを作成
+            //List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
+
+            // 洗車計画を時間順に走査して予約を取得する
+            var result = list.AsParallel().AsOrdered().Select(r =>
+            {
+                // 未来店レコードの来店通知IDを設定
+                if (!r.CdRtt.HasValue)
+                {
+                    var plan = new ConvertWashPlan(r.DdWashplan, r.NoWash);
+                    r.CdRtt = ecodeWashPlan(plan);
+                }
+                r.DtWorkStartDisp = r.DT_WASH_START.Value;
+                r.DtWorkCompDisp = r.DtWorkComp;
+
+                //if (r.KbLink == L3Constant.DB.KB_LINK.SMB ||
+                //    r.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
+                //{
+                //    r.DtWorkStartDisp = GetWashStartTime(timeTable, r.DtWorkComp);
+                //    r.DtWorkCompDisp = r.DtWorkComp;
+                //}
+                //else
+                //{
+                //    r.DtWorkStartDisp = r.DT_WASH_START.Value;
+                //    r.DtWorkCompDisp = GetWorkEndTime(timeTable, r.DT_WASH_START.Value);
+                //}
+
+                //r.DtWorkStart = GetWashStartTime(timeTable, r.DtWorkComp);
+
+                return r;
+            });
+
+            // 出力
+            List<WashWaitVehicleInfo> retList =
+                result.AsParallel().AsOrdered().Select(row =>
+                {
+                    var info = new WashWaitVehicleInfo(row);
+                    return info;
+                }).ToList();
+
+            retList = retList.OrderByDescending(r => r.workActEndTime).ToList();
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return retList;
+
+        }
+
+
 
         /// <summary>
         /// 洗車一覧リスト取得

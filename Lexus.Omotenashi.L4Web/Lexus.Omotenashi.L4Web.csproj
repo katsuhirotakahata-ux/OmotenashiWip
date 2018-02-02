@@ -374,6 +374,7 @@
     <Content Include="Image\pop_button_blue.png" />
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />
+    <Content Include="Image\selectScheduleBox.png" />
     <Content Include="Image\ttl_pop.png" />
     <Content Include="Image\ttl_pop_red.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />

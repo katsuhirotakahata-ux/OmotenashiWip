@@ -248,6 +248,7 @@
     <Content Include="Content\SC9L09805.css" />
     <Content Include="Content\SC9L09806.css" />
     <Content Include="Content\SC9L09807.css" />
+    <Content Include="Content\SC9L09803.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
@@ -533,6 +534,7 @@
     <Content Include="Scripts\SC9L09805.js" />
     <Content Include="Scripts\SC9L09806.js" />
     <Content Include="Scripts\SC9L09807.js" />
+    <Content Include="Scripts\SC9L09803.js" />
     <Content Include="Scripts\SessionStorage.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
@@ -549,7 +551,9 @@
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -618,6 +622,7 @@
     <Content Include="Views\SC9L09805\Index.cshtml" />
     <Content Include="Views\SC9L09806\Index.cshtml" />
     <Content Include="Views\SC9L09807\Index.cshtml" />
+    <Content Include="Views\SC9L09803\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

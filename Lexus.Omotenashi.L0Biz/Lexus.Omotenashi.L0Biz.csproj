@@ -199,6 +199,8 @@
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />
+    <Compile Include="Service\Interface\ISC9L09803Service.cs" />
+    <Compile Include="Service\Interface\IScStaffControlService.cs" />
     <Compile Include="Service\Interface\ISC9L09801Service.cs" />
     <Compile Include="Service\Interface\ISC9L09802Service.cs" />
     <Compile Include="Service\Interface\ISC9L09804Service.cs" />
@@ -235,6 +237,8 @@
     <Compile Include="Service\ReservationService.cs" />
     <Compile Include="Service\SC9L00243Service.cs" />
     <Compile Include="Service\SC9L00242Service.cs" />
+    <Compile Include="Service\SC9L09803Service.cs" />
+    <Compile Include="Service\ScStaffControlService.cs" />
     <Compile Include="Service\SC9L09801Service.cs" />
     <Compile Include="Service\SC9L09802Service.cs" />
     <Compile Include="Service\SC9L09804Service.cs" />

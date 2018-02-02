@@ -159,14 +159,20 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo);
 
+        
         /// <summary>
         /// 洗車待ち車両リスト
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
+        /// <param name="kbTanmatsh"></param>
+        /// <param name="kbKanryo"></param>
         /// <returns></returns>
-        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
+        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0");
+        //List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
+
+
 
         /// <summary>
         /// 拭き上げ待ち車両リスト
@@ -175,7 +181,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
         /// <returns></returns>
-        List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
+        List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0");
+        //List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
 
         /// <summary>
         /// 洗車待ち車両リスト

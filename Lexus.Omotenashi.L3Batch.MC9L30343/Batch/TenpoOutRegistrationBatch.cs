@@ -102,7 +102,7 @@ namespace Lexus.Omotenashi.L3Batch
                     CommonParameter cp = new CommonParameter(FUNC_ID, kaisyaCode, tenpoCode);
 
                     // SCの紐づけ解除
-                    l3context.scStaff.SetScOutaiCancel(cp, target.cdRtt);
+                    l0context.ScStaffControlService.SetScOutaiCancel(cp, target.cdRtt);
 
                     // NSKのAPI呼出
                     l0context.ReservationsCustomer.Leave(target.cdRtt);

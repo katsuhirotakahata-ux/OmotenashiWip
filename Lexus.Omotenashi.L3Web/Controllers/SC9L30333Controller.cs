@@ -623,7 +623,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     if (ScClear)
                     {
                         // SC紐づけ解除
-                        ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
+                        ret = l0context_wash.ScStaffControlService.SetScOutaiCancel(cp, rttId);
 
                         // 外出時洗車枠取り直し
                         if (isValidDate)

@@ -278,7 +278,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 // SC応対クリア
                 Log.Trace(cp.TraceProgress("SetScOutaiCancel"));
-                ServiceContext.scStaff.SetScOutaiCancel(cp, taitenInfo.RttCd);
+                l0context.ScStaffControlService.SetScOutaiCancel(cp, taitenInfo.RttCd);
 
                 // 退店処理(予約)
                 Log.Trace(cp.TraceProgress("ReservationsCustomer.Leave"));
