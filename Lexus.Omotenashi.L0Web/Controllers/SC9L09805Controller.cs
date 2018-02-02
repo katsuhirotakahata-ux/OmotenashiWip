@@ -87,9 +87,21 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 // システム設定より値を取得
-                this.Model.MaximumNumber = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                string settingVal = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                     L0Constant.TVWL003MConst.L0.MaximumNumberOfGoyoumei.CdSetting,
                     MaxDefaultValue);
+
+                decimal result = 0;
+                if (decimal.TryParse(settingVal, out result))
+                {
+                    // 数値変換可能な場合
+                    this.Model.MaximumNumber = settingVal;
+                }
+                else
+                {
+                    // 数値変化不可能
+                    this.Model.MaximumNumber = MaxDefaultValue;
+                }
 
                 // エラーメッセージを取得
                 SetErrMsg(this.Model.MaximumNumber);
@@ -157,13 +169,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 param = string.Format("(param:addData=[{0}])", CreateLogMassage(addData));
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                string text = Uri.UnescapeDataString(addData.MjValue);
+
                 // 各種入力値のチェックを行う
-                if (string.IsNullOrWhiteSpace(addData.MjValue))
+                if (string.IsNullOrWhiteSpace(text))
                 {
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09805001];
                 }
-                else if (Encoding.GetEncoding("Shift_JIS").GetByteCount(addData.MjValue) > 20)
+                else if (Encoding.GetEncoding("Shift_JIS").GetByteCount(text) > 20)
                 {
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09805002];
