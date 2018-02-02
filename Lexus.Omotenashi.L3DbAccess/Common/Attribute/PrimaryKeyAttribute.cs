@@ -4,11 +4,12 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.Common.Attribute
 {
     [AttributeUsage(AttributeTargets.Property, Inherited = true)]
-    public class PrimaryKeyAttribute : System.Attribute
+    public class PrimaryKeyAttribute : CommonPrimaryKeyAttribute
     {
     }
 
@@ -21,7 +22,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Common.Attribute
         /// <returns></returns>
         public static bool IsPrimaryKey(this PropertyInfo prop)
         {
-            if (prop.GetCustomAttribute(typeof(PrimaryKeyAttribute), true) == null)
+            if (prop.GetCustomAttribute(typeof(CommonPrimaryKeyAttribute), true) == null)
                 return false;
             else
                 return true;
