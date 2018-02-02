@@ -22,7 +22,10 @@ SC9L09806.CONST = {
     ADD: "1",
 
     // 削除
-    DELETE: "2"
+    DELETE: "2",
+
+    // 変更
+    UPDATE: "3"
   },
 
   // 最大登録件数
@@ -247,7 +250,7 @@ SC9L09806.addMemoListChip = function (data) {
 
   html += '<div class="SC9L09806-list-chip" data-type="' + data.KbDataType + '">';
   html += '  <div class="SC9L09806-list-chip-no"></div>';
-  html += '  <div class="SC9L09806-list-chip-text" data-code="' + SC9L09806.escapeHTML(data.CdMousi) + '">' + SC9L09806.escapeHTML(data.MjValue) + '</div>';
+  html += '  <div class="SC9L09806-list-chip-text" data-code="' + SC9L09806.escapeHTML(data.CdMousi) + '">' + SC9L09806.escapeHTML(decodeURIComponent(data.MjValue)) + '</div>';
   html += '  <div class="SC9L09806-list-chip-order">';
   html += '    <input class="SC9L09806-list-chip-order-up-btn" type="button" value="↑">';
   html += '    <input class="SC9L09806-list-chip-order-down-btn" type="button" value="↓">';
@@ -282,28 +285,6 @@ SC9L09806.addNewMemoChip = function (postParam) {
 
   SC9L09806.showLoading();
 
-  // 最大数チェック
-  var chips = $(".SC9L09806-list-chip");
-  if (chips != undefined && chips != null && chips.length >= SC9L09806.CONST.MAX_NUMBER) {
-    alert(SC9L09806.MESSAGE.MSG09806004);
-    SC9L09806.hideLoading();
-    return;
-  }
-
-  // 重複チェック
-  var isOverlap = false;
-  chips.each(function (index, element) {
-    var text = $(element).children(".SC9L09806-list-chip-text").text();
-    if (text == postParam.MjText) {
-      isOverlap = true;
-    }
-  });
-  if (isOverlap) {
-    alert(SC9L09806.MESSAGE.MSG09806003);
-    SC9L09806.hideLoading();
-    return;
-  }
-
   var action = function () {
     SC9L09806.tryAjax({
       type: 'POST',
@@ -311,6 +292,29 @@ SC9L09806.addNewMemoChip = function (postParam) {
       data: postParam,
       success: function (data) {
         if (data.ResultCode == SC9L09806.CONST.RESULT_CODE.SUCCESS) {
+
+          // 重複チェック
+          var isOverlap = false;
+          var chips = $(".SC9L09806-list-chip");
+          chips.each(function (index, element) {
+            var text = $(element).children(".SC9L09806-list-chip-text").text();
+            if (text == postParam.MjText) {
+              isOverlap = true;
+            }
+          });
+          if (isOverlap) {
+            alert(SC9L09806.MESSAGE.MSG09806003);
+            SC9L09806.hideLoading();
+            return;
+          }
+
+          // 最大数チェック
+          if (chips != undefined && chips != null && chips.length >= SC9L09806.CONST.MAX_NUMBER) {
+            alert(SC9L09806.MESSAGE.MSG09806004);
+            SC9L09806.hideLoading();
+            return;
+          }
+
           // リストへ追加  
           SC9L09806.addMemoListChip(postParam);
 
@@ -425,6 +429,8 @@ SC9L09806.createChipJson = function (chip) {
 SC9L09806.sortUp = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.previousElementSibling != null) {
+    $(tr.previousElementSibling).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
     $(tr).insertBefore(tr.previousElementSibling);
   }
 }
@@ -435,6 +441,8 @@ SC9L09806.sortUp = function (obj) {
 SC9L09806.sortDown = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.nextElementSibling != null) {
+    $(tr.nextElementSibling).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
     $(tr).insertAfter(tr.nextElementSibling);
   }
 }
@@ -472,10 +480,11 @@ $(function () {
 
   // 新規追加ボタン押下時
   $(".SC9L09806-list-header-add-btn").on("click", function () {
+    var text = encodeURIComponent($(".SC9L09806-list-header-add-text").val());
     var addData = {
       CdMousi: "",
-      MjText: $(".SC9L09806-list-header-add-text").val(),
-      MjValue: $(".SC9L09806-list-header-add-text").val(),
+      MjText: text,
+      MjValue: text,
       KbDataType: SC9L09806.CONST.CHIP_KIND.ADD
     };
 

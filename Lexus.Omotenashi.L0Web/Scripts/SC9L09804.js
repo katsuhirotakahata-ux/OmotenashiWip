@@ -37,7 +37,10 @@ SC9L09804.CONST = {
     ADD: "1",
 
     // 削除
-    DELETE: "2"
+    DELETE: "2",
+
+    // 変更
+    UPDATE: "3"
   }
 };
 
@@ -230,6 +233,9 @@ SC9L09804.init = function () {
 
           // スタッフリスト設定
           SC9L09804.setStaffList(data);
+
+          // 検索エリア初期化
+          SC9L09804.initSearchArea();
         }
       }
     },
@@ -287,7 +293,7 @@ SC9L09804.addStaffListChip = function (data) {
   html += '<div class="SC9L09804-list-position SC9L09804-list-chip-text Ellipsis" data-code="' + SC9L09804.escapeHTML(data.CdYakusyoku) + '">' + SC9L09804.escapeHTML(data.MjYakusyoku) + '</div>';
   html += '<div class="SC9L09804-list-mail SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(data.MjMail) + '</div>';
   html += '<div class="SC9L09804-list-group SC9L09804-list-chip-text Ellipsis">' + SC9L09804.escapeHTML(data.NoGroup) + '</div>';
-  html += '<div class="SC9L09804-list-order SC9L09804-list-chip-text"><input class="SC9L09804-list-order-up-btn" type="button" value="↑"><input class="SC9L09804-list-order-down-btn" style="margin-left: 8px;" type="button" value="↓"></div>';
+  html += '<div class="SC9L09804-list-order SC9L09804-list-chip-text" data-befval="' + data.NoDispodr + '"><input class="SC9L09804-list-order-up-btn" type="button" value="↑"><input class="SC9L09804-list-order-down-btn" style="margin-left: 8px;" type="button" value="↓"></div>';
   html += '<div class="SC9L09804-list-delete SC9L09804-list-chip-text"><input class="SC9L09804-list-delete-btn" type="button" value="☓"></div>';
   html += '</div>';
 
@@ -366,7 +372,12 @@ SC9L09804.setSearchResult = function (data) {
 
   $(".SC9L09804-list-search-position").val(data.Data.CdYakusyoku);
   $(".SC9L09804-list-search-mail").val(data.Data.MjMail);
-  $(".SC9L09804-list-search-group").val(data.Data.NoGroup);
+  if (data.Data.NoGroup == null) {
+    $(".SC9L09804-list-search-group").val("1");
+  }
+  else {
+    $(".SC9L09804-list-search-group").val(data.Data.NoGroup);
+  }
 
   SC9L09804.setActive(SC9L09804.CONST.SEARCH_AREA_DISP_MODE.DATA_EXISTS);
 }
@@ -445,7 +456,7 @@ SC9L09804.registration = function () {
         }
         else {
           alert(data.Message);
-          SC9L09804.hideLoading
+          SC9L09804.hideLoading();
         }
       }
     },
@@ -483,6 +494,7 @@ SC9L09804.createChipJson = function (chip) {
     MjYakusyoku: $(chip).children(".SC9L09804-list-position").text(),
     MjMail: $(chip).children(".SC9L09804-list-mail").text(),
     NoGroup: $(chip).children(".SC9L09804-list-group").text(),
+    NoDispodrBef: $(chip).children(".SC9L09804-list-order").data("befval"),
     NoDispodr: $(chip).children(".SC9L09804-list-no").text(),
     KbDataType: $(chip).data("type")
   };
@@ -522,6 +534,8 @@ SC9L09804.initSearchArea = function () {
 SC9L09804.sortUp = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.previousElementSibling != null) {
+    $(tr.previousElementSibling).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
     $(tr).insertBefore(tr.previousElementSibling);
   }
 }
@@ -532,6 +546,8 @@ SC9L09804.sortUp = function (obj) {
 SC9L09804.sortDown = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.nextElementSibling != null) {
+    $(tr.nextElementSibling).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
+    $(tr).attr('data-type', SC9L09804.CONST.CHIP_KIND.UPDATE);
     $(tr).insertAfter(tr.nextElementSibling);
   }
 }
@@ -679,6 +695,7 @@ $(function () {
       MjYakusyoku: $(".SC9L09804-list-search-position option:selected").text(),
       MjMail: $(".SC9L09804-list-search-mail").val(),
       NoGroup: $(".SC9L09804-list-search-group").val(),
+      NoDispodr: "999",
       KbDataType: SC9L09804.CONST.CHIP_KIND.ADD
     };
 
@@ -722,4 +739,40 @@ $(function () {
     SC9L09804.setOrderNumber();
   });
 
+  // グループID 入力チェック
+  $(document).on("keyup", ".SC9L09804-list-search-group", function (e) {
+    if (e.keyCode == 37 || e.keyCode == 39) {
+      return;
+    }
+
+    // 設定値
+    var setVal = $(this).val();
+
+    // 数字以外の不要な文字を削除
+    setVal = setVal.replace(/[^0-9]/g, '');
+
+    // 数値に変換
+    setVal = parseInt(setVal, 10);
+
+    // 数値変換に失敗した場合
+    if (isNaN(setVal)) {
+      setVal = "";
+    }
+
+    // カーソル位置修正
+    var index = 0;
+    if ($(this).val() != setVal) {
+      index = 1;
+    }
+    var cp = $(this).get(0).selectionStart - index;
+    $(this).val(setVal).change();
+    $(this).get(0).setSelectionRange(cp, cp);
+  });
+
+  // グループID  入力チェック
+  $(document).on("blur", ".SC9L09804-list-search-group", function () {
+    if ($(this).val() == "") {
+      $(this).val("0");
+    }
+  });
 });

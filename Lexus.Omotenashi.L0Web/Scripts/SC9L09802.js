@@ -1,20 +1,48 @@
-SC9L09802 = function () {
-};
-
-SC9L09802.URL = {
-  MASTER_MAINT_MENU: "/SC9L09801"
+ï»¿SC9L09802 = function () {
 };
 
 /**
- * ƒGƒ‰[ƒgƒ‰ƒbƒv—p‚ÌŠÖ”‚ğ’è‹`‚·‚é
- * @param {object} ns - –¼‘O‹óŠÔ(namespace)
+ * CONSTå®šç¾©
+ */
+SC9L09802.CONST = {
+
+    // å‡¦ç†çµæœã‚³ãƒ¼ãƒ‰
+    RESULT_CODE: {
+        SUCCESS: "0",
+        INPUT_ERROR: "1001",
+        SYSYEM_ERROR: "9999"
+    },
+
+    // ç®‡æ¡æ›¸ããƒãƒ¼ã‚¯
+    BULLET: "â—"
+};
+
+/**
+ * URLå®šç¾©
+ */
+SC9L09802.URL = {
+    MASTER_MAINT_MENU: "/SC9L09801"
+};
+
+/**
+ * ACTIONå®šç¾©
+ */
+SC9L09802.ACTIONS = {
+    LOAD: "Load",
+    REGISTRATION: "Registration",
+    INPUT_CHECK: "InputCheck"
+};
+
+/**
+ * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ç”¨ã®é–¢æ•°ã‚’å®šç¾©ã™ã‚‹
+ * @param {object} ns - åå‰ç©ºé–“(namespace)
  */
 (function (ns) {
   /**
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚µ‚Ü‚·
-   * @param {function} action - Às‚µ‚½‚¢ƒAƒNƒVƒ‡ƒ“
-   * @param {function} error - —áŠO”­¶‚És‚¤ˆ—
-   * @param {function} complete - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã—ã¾ã™
+   * @param {function} action - å®Ÿè¡Œã—ãŸã„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+   * @param {function} error - ä¾‹å¤–ç™ºç”Ÿæ™‚ã«è¡Œã†å‡¦ç†
+   * @param {function} complete - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
    */
   ns.tryAction = ns.tryAction || function (action, error, complete) {
 
@@ -44,10 +72,10 @@ SC9L09802.URL = {
   };
 
   /**
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚·‚éŠÖ”‚ğì¬‚µ‚Ü‚·
-   * @param {function} action - Às‚µ‚½‚¢ƒAƒNƒVƒ‡ƒ“
-   * @param {function} error - —áŠO”­¶‚És‚¤ˆ—
-   * @param {function} complete - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã™ã‚‹é–¢æ•°ã‚’ä½œæˆã—ã¾ã™
+   * @param {function} action - å®Ÿè¡Œã—ãŸã„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+   * @param {function} error - ä¾‹å¤–ç™ºç”Ÿæ™‚ã«è¡Œã†å‡¦ç†
+   * @param {function} complete - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
    */
   ns.createTryAction = ns.createTryAction || function (action, error, complete) {
 
@@ -60,9 +88,9 @@ SC9L09802.URL = {
   };
 
   /**
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒpƒ‰ƒ[ƒ^‚ÅAjaxƒAƒNƒZƒX‚ğÀs‚µ‚Ü‚·
-   * @param {object} params - Ajax‚Ìƒpƒ‰ƒ[ƒ^
-   * @param {function} finallyAction - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã§Ajaxã‚¢ã‚¯ã‚»ã‚¹ã‚’å®Ÿè¡Œã—ã¾ã™
+   * @param {object} params - Ajaxã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
+   * @param {function} finallyAction - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
    */
   ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
 
@@ -108,12 +136,12 @@ SC9L09802.URL = {
   };
 
   /** 
-   * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒpƒ‰ƒ[ƒ^‚ÅAjax‚É‚æ‚éPOSTƒAƒNƒZƒX‚ğÀs‚µ‚Ü‚· 
-   * @param {string} url - POSTæURL 
-   * @param {object} data - ‘—Mƒf[ƒ^ 
-   * @param {function} resultAction - ƒT[ƒo[‚©‚ç‚Ì‰“š‚É‘Î‚·‚éˆ—ŠÖ” 
-   * @param {string} dataType - ƒT[ƒo[‰“š‚Ìƒf[ƒ^í•Ê 
-   * @param {function} finallyAction - POSTƒAƒNƒZƒXŒã‚Ìˆ—Š®—¹Œã‚És‚¤Œãˆ——pŠÖ” 
+   * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã§Ajaxã«ã‚ˆã‚‹POSTã‚¢ã‚¯ã‚»ã‚¹ã‚’å®Ÿè¡Œã—ã¾ã™ 
+   * @param {string} url - POSTå…ˆURL 
+   * @param {object} data - é€ä¿¡ãƒ‡ãƒ¼ã‚¿ 
+   * @param {function} resultAction - ã‚µãƒ¼ãƒãƒ¼ã‹ã‚‰ã®å¿œç­”ã«å¯¾ã™ã‚‹å‡¦ç†é–¢æ•° 
+   * @param {string} dataType - ã‚µãƒ¼ãƒãƒ¼å¿œç­”ã®ãƒ‡ãƒ¼ã‚¿ç¨®åˆ¥ 
+   * @param {function} finallyAction - POSTã‚¢ã‚¯ã‚»ã‚¹å¾Œã®å‡¦ç†å®Œäº†å¾Œã«è¡Œã†å¾Œå‡¦ç†ç”¨é–¢æ•° 
    */
   ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
 
@@ -137,12 +165,257 @@ SC9L09802.URL = {
   };
 })(SC9L09802);
 
-SC9L09802.cancel = function(){
-  window.location.href = SC9L09802.URL.MASTER_MAINT_MENU;
+/**
+ * åˆæœŸè¡¨ç¤ºæ™‚
+ */
+SC9L09802.init = function () {
+
+    SC9L09802.showLoading();
+
+    var action = function () {
+        SC9L09802.tryAjax({
+            type: 'POST',
+            url: SC9L09802.ACTIONS.LOAD,
+            data: null,
+            success: function (data) {
+
+                if (data.ResultCode == SC9L09802.CONST.RESULT_CODE.SUCCESS) {
+                    // è¨­å®šå€¤ä¸€è¦§ã‚’è¨­å®š
+                    SC9L09802.setSettingList(data);
+                }
+            }
+        },
+        SC9L09802.hideLoading);
+    };
+
+    var error = SC9L09802.hideLoading;
+
+    SC9L09802.tryAction.call(this, action, error);
 }
 
+/**
+ * è¨­å®šå€¤ä¸€è¦§ã‚’è¨­å®š
+ */
+SC9L09802.setSettingList = function (data) {
+    // ãƒªã‚¹ãƒˆå†…å®¹ã‚’ä¸€æ‹¬ã§å‰Šé™¤
+    $('div.SC9L09802-contents-area').empty();
+
+    if (data.SettingListInfo != null) {
+        for (var i = 0; i < data.SettingListInfo.length; i++) {
+            SC9L09802.addSettingListItem(data.SettingListInfo[i])
+        }
+    }
+}
+
+/**
+ * è¨­å®šå€¤ãƒªã‚¹ãƒˆã‚¢ã‚¤ãƒ†ãƒ ã‚’ä½œæˆ
+ */
+SC9L09802.addSettingListItem = function (data) {
+
+    var html = '';
+    html += '<div class="SC9L09802-setting-item">';
+    html += '<div class="SC9L09802-setting-item-bullet Ellipsis">' + SC9L09802.CONST.BULLET + '</div>';
+    html += '<div class="SC9L09802-setting-item-name Ellipsis">' + SC9L09802.escapeHTML(data.KjTitle) + '</div>';
+    html += '<div class="SC9L09802-setting-item-desc-1 Ellipsis">' + SC9L09802.escapeHTML(data.KjDescst) + '</div>';
+    html += '<div class="SC9L09802-setting-item-value">';
+    html += '  <input type="text" class="SC9L09802-setting-item-value-input" maxlength="10" pattern="^[0-9]+$" value="' + SC9L09802.escapeHTML(data.MjSetvalue) + '" />';
+    html += '</div>';
+    html += '<div class="SC9L09802-setting-item-desc-2 Ellipsis">' + SC9L09802.escapeHTML(data.kbUnitName) + SC9L09802.escapeHTML(data.KjDesced) + '</div>';
+    html += '<input type="hidden" id="CdGmblock" value="' + data.CdGmblock + '" />';
+    html += '<input type="hidden" id="CdSetting" value="' + data.CdSetting + '" />';
+    html += '<input type="hidden" id="NuMin" value="' + data.NuMin + '" />';
+    html += '<input type="hidden" id="NuMax" value="' + data.NuMax + '" />';
+    html += '</div>';
+
+    $('div.SC9L09802-contents-area').append(html);
+}
+
+/**
+ * è¨­å®šå€¤ãƒªã‚¹ãƒˆå…¥åŠ›ãƒã‚§ãƒƒã‚¯
+ */
+SC9L09802.checkSettingList = function () {
+
+    SC9L09802.showLoading();
+
+    var postParam = {
+        settingMasterList: SC9L09802.createJson()
+    };
+
+    var action = function () {
+        SC9L09802.tryAjax({
+            type: 'POST',
+            url: SC9L09802.ACTIONS.INPUT_CHECK,
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data.ResultCode == SC9L09802.CONST.RESULT_CODE.SUCCESS) {
+                    // ç™»éŒ²å‡¦ç†  
+                    SC9L09802.registration();
+                }
+                else {
+                    alert(data.Message);
+                    SC9L09802.hideLoading();
+                }
+            }
+        },
+        null);
+    };
+
+    var error = SC9L09802.hideLoading;
+
+    SC9L09802.tryAction.call(this, action, error);
+}
+
+/**
+ * ç™»éŒ²å‡¦ç†
+ */
+SC9L09802.registration = function () {
+
+    var postParam = {
+        settingMasterList: SC9L09802.createJson()
+    };
+
+    var action = function () {
+        SC9L09802.tryAjax({
+            type: 'POST',
+            url: SC9L09802.ACTIONS.REGISTRATION,
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data.ResultCode == SC9L09802.CONST.RESULT_CODE.SUCCESS) {
+                    SC9L09802.init();
+                }
+                else {
+                    alert(data.Message);
+                    SC9L09802.hideLoading();
+                }
+            }
+        },
+        null);
+    };
+
+    var error = SC9L09802.hideLoading;
+
+    SC9L09802.tryAction.call(this, action, error);
+}
+
+/**
+ * ç™»éŒ²å‡¦ç†ç”¨ã®Jsonã‚’ä½œæˆ
+ */
+SC9L09802.createJson = function () {
+
+    var data = [];
+
+    $(".SC9L09802-setting-item").each(function (index, element) {
+        data.push(SC9L09802.createItemJson(element));
+    });
+
+    return data;
+}
+
+/**
+ * è¨­å®šå€¤ãƒªã‚¹ãƒˆã‚¢ã‚¤ãƒ†ãƒ ã®Jsonã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆå‡¦ç†
+ */
+SC9L09802.createItemJson = function (item) {
+
+    var itemJson = {
+        KjTitle: $(item).children(".SC9L09802-setting-item-name").text(),
+        CdGmblock: $(item).children("#CdGmblock").val(),
+        CdSetting: $(item).children("#CdSetting").val(),
+        NuMin: $(item).children("#NuMin").val(),
+        NuMax: $(item).children("#NuMax").val(),
+        MjSetvalue: $(item).find(".SC9L09802-setting-item-value-input").val()
+    };
+
+    return itemJson;
+}
+
+/**
+ * ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
+ */
+SC9L09802.cancel = function () {
+
+    SC9L09802.showLoading();
+
+    window.location.href = SC9L09802.URL.MASTER_MAINT_MENU;
+}
+
+/**
+ * htmlã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
+ */
+SC9L09802.escapeHTML = function (val) {
+
+    if (val == null) {
+        return "";
+    }
+
+    return $('<div>').text(val).html();
+};
+
+/**
+ * Loadingè¡¨ç¤º
+ */
+SC9L09802.showLoading = function () {
+    $("#SC9L09802-Loading").show();
+};
+
+/**
+ * Loadingéè¡¨ç¤º
+ */
+SC9L09802.hideLoading = function () {
+    $("#SC9L09802-Loading").hide();
+};
+
 $(function () {
-    $("#SC9L09802-cancel-button").on("click", function(){
-       SC9L09802.cancel();
+
+    SC9L09802.init();
+
+    // ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
+    $("#SC9L09802-cancel-button").on("click", function () {
+        SC9L09802.cancel();
+    });
+
+    // ç™»éŒ²ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
+    $("#SC9L09802-regist-button").on("click", function () {
+        SC9L09802.checkSettingList();
+    });
+
+    // ãƒ†ã‚­ã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ å…¥åŠ›ãƒã‚§ãƒƒã‚¯
+    $(document).on("keyup", ".SC9L09802-setting-item-value-input", function (e) {
+        //å·¦ã‚­ãƒ¼ã€å³ã‚­ãƒ¼ã®å ´åˆã¯å…¥åŠ›ãƒã‚§ãƒƒã‚¯ã—ãªã„
+        if (e.keyCode == 37 || e.keyCode == 39) {
+            return;
+        }
+
+        // è¨­å®šå€¤
+        var setVal = $(this).val();
+
+        // æ•°å­—ä»¥å¤–ã®ä¸è¦ãªæ–‡å­—ã‚’å‰Šé™¤
+        setVal = setVal.replace(/[^0-9]/g, '');
+
+        // æ•°å€¤ã«å¤‰æ›
+        setVal = parseInt(setVal, 10);
+
+        // æ•°å€¤å¤‰æ›ã«å¤±æ•—ã—ãŸå ´åˆ
+        if (isNaN(setVal)) {
+            setVal = "";
+        }
+
+        // ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ä¿®æ­£
+        var index = 0;
+        if ($(this).val() != setVal) {
+            index = 1;
+        }
+        var cp = $(this).get(0).selectionStart - index;
+        $(this).val(setVal).change();
+        $(this).get(0).setSelectionRange(cp, cp);
+    });
+
+    // ãƒ†ã‚­ã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ å…¥åŠ›ãƒã‚§ãƒƒã‚¯
+    $(document).on("blur", ".SC9L09802-setting-item-value-input", function () {
+        if ($(this).val() == "")
+        {
+            $(this).val("0");
+        }
     });
 });

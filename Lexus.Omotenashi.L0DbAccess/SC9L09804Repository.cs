@@ -87,7 +87,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_YAKUSYOKU IS NOT NULL ");
                 sql.AppendLine("  ORDER BY ");
-                sql.AppendLine("        T1.NO_DISPODR ");
+                sql.AppendLine("        T1.NO_GROUP ");
+                sql.AppendLine("      , T1.NO_DISPODR ");
 
                 command.CommandText = sql.ToString();
 
