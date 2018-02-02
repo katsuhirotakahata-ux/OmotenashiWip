@@ -134,8 +134,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DbContext.SC9L09804.DeleteStaffAdditionalMaster(cdKaisya, cdTenpo, cdSyain);
 
                 // スタッフ紐付解除
-                // TODO:浅野 NTPSさんのAPIを呼ぶ予定
-
+                CommonParameter cp = new CommonParameter("SC9L09804", cdKaisya, cdTenpo);
+                ServiceContext.ScStaffControlService.SetScOutaiStaffCancel(cp, cdSyain);
             }
         }
 
