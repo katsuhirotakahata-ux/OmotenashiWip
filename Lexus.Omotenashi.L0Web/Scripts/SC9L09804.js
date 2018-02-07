@@ -288,10 +288,10 @@ SC9L09804.addStaffListChip = function (data) {
   var html = '';
   html += '<div class="SC9L09804-list-chip" data-type="' + data.KbDataType + '">';
   html += '<div class="SC9L09804-list-no SC9L09804-list-line SC9L09804-list-chip-text Ellipsis"></div>';
-  html += '<div class="SC9L09804-list-syainno SC9L09804-list-chip-text Ellipsis">' + SC9L09804.escapeHTML(data.CdSyain) + '</div>';
-  html += '<div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(data.KjSyainmei) + '</div>';
+  html += '<div class="SC9L09804-list-syainno SC9L09804-list-chip-text Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(data.CdSyain)) + '</div>';
+  html += '<div class="SC9L09804-list-syainname SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(data.KjSyainmei)) + '</div>';
   html += '<div class="SC9L09804-list-position SC9L09804-list-chip-text Ellipsis" data-code="' + SC9L09804.escapeHTML(data.CdYakusyoku) + '">' + SC9L09804.escapeHTML(data.MjYakusyoku) + '</div>';
-  html += '<div class="SC9L09804-list-mail SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(data.MjMail) + '</div>';
+  html += '<div class="SC9L09804-list-mail SC9L09804-list-chip-text-left Ellipsis">' + SC9L09804.escapeHTML(decodeURIComponent(data.MjMail)) + '</div>';
   html += '<div class="SC9L09804-list-group SC9L09804-list-chip-text Ellipsis">' + SC9L09804.escapeHTML(data.NoGroup) + '</div>';
   html += '<div class="SC9L09804-list-order SC9L09804-list-chip-text" data-befval="' + data.NoDispodr + '"><input class="SC9L09804-list-order-up-btn" type="button" value="↑"><input class="SC9L09804-list-order-down-btn" style="margin-left: 8px;" type="button" value="↓"></div>';
   html += '<div class="SC9L09804-list-delete SC9L09804-list-chip-text"><input class="SC9L09804-list-delete-btn" type="button" value="☓"></div>';
@@ -393,7 +393,7 @@ SC9L09804.addNewStaffChip = function (postParam) {
   var isOverlap = false;
   $(".SC9L09804-list-chip").each(function (index, element) {
     var syainno = $(element).children(".SC9L09804-list-syainno").text();
-    if (syainno == postParam.CdSyain) {
+    if (syainno.replace(/\s+$/, "") == decodeURIComponent(postParam.CdSyain)) {
       isOverlap = true;
     }
   });
@@ -688,12 +688,16 @@ $(function () {
 
   // 追加ボタン押下時
   $(".SC9L09804-list-add-btn").on("click", function () {
+    var syain = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
+    var syainmei = encodeURIComponent($(".SC9L09804-list-search-syainname").val());
+    var mail = encodeURIComponent($(".SC9L09804-list-search-mail").val());
+
     var addData = {
-      CdSyain: $(".SC9L09804-list-search-syainno").val(),
-      KjSyainmei: $(".SC9L09804-list-search-syainname").val(),
+      CdSyain: syain,
+      KjSyainmei: syainmei,
       CdYakusyoku: $(".SC9L09804-list-search-position option:selected").val(),
       MjYakusyoku: $(".SC9L09804-list-search-position option:selected").text(),
-      MjMail: $(".SC9L09804-list-search-mail").val(),
+      MjMail: mail,
       NoGroup: $(".SC9L09804-list-search-group").val(),
       NoDispodr: "999",
       KbDataType: SC9L09804.CONST.CHIP_KIND.ADD

@@ -77,6 +77,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var item in list)
             {
                 item.KbDataType = "0";
+
+                if (string.IsNullOrEmpty(item.KjSyainmei))
+                {
+                    item.KjSyainmei = string.Empty;
+                }
+                if (string.IsNullOrEmpty(item.MjMail))
+                {
+                    item.MjMail = string.Empty;
+                }
             }
 
             return list;

@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
-                command.Add(":CD_SYAIN", cdSyain);
+                command.Add(":CD_SYAIN", PadRight(cdSyain, 6));
 
                 // 実行
                 this.Fill(dt, command);
@@ -519,6 +519,20 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// PadRight(全角対応)
+        /// </summary>
+        /// <param name="str">対象文字列</param>
+        /// <param name="count">右詰め後文字数</param>
+        /// <returns></returns>
+        private static string PadRight(string str, int count)
+        {
+            int c1 = Encoding.Default.GetByteCount(str);
+            int c2 = str.Length;
+            count += c2 - c1;
+            return str.PadRight(count);
+        }
 
         #endregion
 
