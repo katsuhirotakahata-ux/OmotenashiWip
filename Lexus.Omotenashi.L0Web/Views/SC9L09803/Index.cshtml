@@ -1,17 +1,137 @@
-﻿@{
-    Layout = null;
+﻿@*スタッフ行動設定設定(SC9L09803)*@
+
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09803Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "スタッフ行動設定";
 }
 
-<!DOCTYPE html>
+@using Lexus.Omotenashi.L0Biz.Models;
 
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title></title>
-</head>
-<body>
-    <div>
-    
+    @*<link rel="stylesheet" type="text/css" href="~/Content/Common.css" />*@
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L09803.css" />
+
+    <script src="~/Scripts/Common.js"></script>
+    <script src="~/Scripts/SC9L09803.js"></script>
+    <script type="text/javascript">
+
+        L09803Model.Setting.Action.RegistMasterTable = '@Url.Action("RegistMasterTable")'
+        L09803Model.Setting.Action.CheckInputAction = '@Url.Action("CheckInputAction")'
+
+        // エラーメッセージ
+        L09803Model.ErrMessage[0] = '@ViewBag.errMsg1';
+        L09803Model.ErrMessage[1] = '@ViewBag.errMsg2';
+        L09803Model.ErrMessage[2] = '@ViewBag.errMsg3';
+        L09803Model.ErrMessage[3] = '@ViewBag.errMsg4';
+    </script>
+
+<div class="L09803">
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
     </div>
-</body>
-</html>
+    <div class="L09803-Area1">
+
+        <div class="L09803-Head">
+            <div class="L09803-Head-No">No</div>
+            <div class="L09803-Head-ActName">スタッフ行動名</div>
+            <div class="L09803-Head-Color">色選択</div>
+            <div class="L09803-Head-Kikan">期間表示 有/無</div>
+            <div class="L09803-Head-Order">表示順</div>
+            <div class="L09803-Head-Delete">削除</div>
+        </div>
+
+        <!-- ヘッダー -->
+        <div class="L09803-Add-Action-tr">
+                <div class="L09803-Add-Action-Name">
+                        <input id="L09803_txtNewActionName" class="L0-txt" type="text" maxlength="20" name="" value="" placeholder="新規追加">
+                </div>
+                <span id="L09803_newActionColor" class="L09803-Add-Action-Color L09803-Action-Color-yellow" data-kbcolor="2"></span>
+                <div class="L09803-Add-Action-Btn">
+                    <input id="L09803_btnRowAdd" class="L0-btn L09803-btn" type="button" value="＋" />
+                </div>
+        </div>
+
+        <div class="L09803-scrollbar" id="L09803_masterTable">
+
+            @*<table id="L09803_masterTable" class="L09803_table">*@
+                @if ((Model.ActionData != null) && (Model.ActionData.ActionList != null))
+                {
+                    for (int i = 0; i < Model.ActionData.ActionList.Length; i++)
+                    {
+                        L09803_Action rData = Model.ActionData.ActionList[i];
+                                    
+                    <div id="L09803_tr_@rData.kbAction" class="L09803-Add-Action-tr2">
+                        <div class="L09803-Add-Action-td1">
+                            <div class="L09803-Add-Action-td1-btn" id="L09803_trdispNo_@rData.kbAction">
+                                @rData.noOrder
+                            </div>
+                        </div>
+                        <div class="L09803-Add-Action-td2">
+                            <div>
+                                <input class="L09803-Add-Action-td2-bar" type="image" src="Image/verticalline1.png" />
+                            </div>
+                        </div>
+                        <div class="L09803-Add-Action-td3">
+                            <div id="L09803_trActName_@rData.kbAction" style="font-size: 22pt; color: white;">
+                                @rData.mjAction
+                            </div>
+                        </div>
+                        <div class="L09803-Add-Action-td4">
+                            @switch (rData.kbColor)
+                            {
+                                case "0 ":
+                                    <span id="L09803_Color_@rData.kbAction" class="L09803-list-color L09803-Action-Color-gray" data-kbcolor="0"></span>
+                                    break;
+                                case "1 ":
+                                    <span id="L09803_Color_@rData.kbAction" class="L09803-list-color L09803-Action-Color-blue" data-kbcolor="1"></span>
+                                    break;
+                                case "2 ":
+                                    <span id="L09803_Color_@rData.kbAction" class="L09803-list-color L09803-Action-Color-yellow" data-kbcolor="2"></span>
+                                    break;
+                                case "3 ":
+                                    <span id="L09803_Color_@rData.kbAction" class="L09803-list-color L09803-Action-Color-green" data-kbcolor="3"></span>
+                                    break;
+                                case "4 ":
+                                    <span id="L09803_Color_@rData.kbAction" class="L09803-list-color L09803-Action-Color-purple" data-kbcolor="4"></span>
+                                    break;
+                            }
+                        </div>
+                        <div class="L09803-Add-Action-td5">
+                            @if (rData.kbDetail2 == "1")
+                            {
+                            <input id="L09803_chkID_@rData.kbAction" class="L0-chk L0-chk-light" type="checkbox" checked="checked" />
+                            }
+                            else
+                            {
+                            <input id="L09803_chkID_@rData.kbAction" class="L0-chk L0-chk-light" type="checkbox" />
+                            }
+                            <label class="L0-chk-btn" for="L09803_chkID_@rData.kbAction"></label>
+                        </div>
+                        <div class="L09803-Add-Action-td6">
+                            <input id="L09803_btnSortUp_@rData.kbAction" class="L0-btn L09803-btn" type="button" value="↑" />
+                            <input id="L09803_btnSortDown_@rData.kbAction" class="L0-btn L09803-btn" type="button" value="↓" />
+                        </div>
+                        <div class="L09803-Add-Action-td7">
+                            @switch (rData.kbAction)
+                            {
+                                case "01":
+                                case "05":
+                                    @* 出勤と対応中は削除ボタンを表示しない *@
+                                    break;
+                                default:
+                                    <input id="L09803_RowDel_@rData.kbAction" class="L09803-btn-delete" type="button" value="×" />
+                                    break;
+                            }
+                        </div>
+
+                    </div>
+                    }
+                }
+        </div>
+        <div id="L09803-footer-wrap">
+            <input id="L09803_btnClose" class="L09803_footer_btn" type="button" value="キャンセル" />
+            <input id="L09803_btnRegist" class="L09803_footer_btn"  type="button" value="登録" />
+        </div>
+    </div>
+</div>
