@@ -188,7 +188,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09804002];
                 }
-                else if (Encoding.GetEncoding("Shift_JIS").GetByteCount(addData.KjSyainmei) > 30)
+                else if (Encoding.GetEncoding("Shift_JIS").GetByteCount(Uri.UnescapeDataString(addData.KjSyainmei)) > 30)
                 {
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09804003];
@@ -282,6 +282,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             ViewBag.errMsg4 = Message[Msg.MSG09804004];    // 入力エラー：役職
             ViewBag.errMsg5 = Message[Msg.MSG09804005];    // 入力エラー：グループ
             ViewBag.errMsg6 = Message[Msg.MSG09804006];    // 登録エラー
+            ViewBag.errMsg7 = Message[Msg.MSG09804007];    // 入力エラー：数字以外が入力
         }
 
         /// <summary>

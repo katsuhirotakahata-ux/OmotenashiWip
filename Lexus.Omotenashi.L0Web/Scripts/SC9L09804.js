@@ -53,7 +53,8 @@ SC9L09804.MESSAGE = {
   MSG09804003: "社員名称の入力値が最大文字数を超えています。半角30文字又は全角15文字未満で入力して下さい。",
   MSG09804004: "役職が未選択です。値を選択して下さい。",
   MSG09804005: "グループが未入力です。値を入力して下さい。",
-  MSG09804006: "既に登録されている為追加できません。"
+  MSG09804006: "既に登録されている為追加できません。",
+  MSG09804007: "数字以外が入力されています。"
 };
 
 /**
@@ -388,12 +389,20 @@ SC9L09804.setSearchResult = function (data) {
 SC9L09804.addNewStaffChip = function (postParam) {
 
   SC9L09804.showLoading();
+  
+  // グループ番号：数字のみかチェック
+  if (!postParam.NoGroup.match(/^[0-9]+$/))
+  {
+    alert(SC9L09804.MESSAGE.MSG09804007);
+    SC9L09804.hideLoading();
+    return;
+  }
 
   // 重複チェック
   var isOverlap = false;
   $(".SC9L09804-list-chip").each(function (index, element) {
     var syainno = $(element).children(".SC9L09804-list-syainno").text();
-    if (syainno.replace(/\s+$/, "") == decodeURIComponent(postParam.CdSyain)) {
+    if (syainno == decodeURIComponent(postParam.CdSyain)) {
       isOverlap = true;
     }
   });
@@ -741,6 +750,50 @@ $(function () {
 
     // 行番号を採番する
     SC9L09804.setOrderNumber();
+  });
+
+  // 社員番号 入力チェック
+  $(document).on("paste", ".SC9L09804-list-search-syainno", function (e) {
+
+    setTimeout(function (e) {
+      var syain = $(".SC9L09804-list-search-syainno");
+      // 設定値
+      var setVal = syain.val();
+
+      // 数字以外の不要な文字を削除
+      setVal = setVal.replace(/[^A-Za-z0-9!-/:-@[-`{-~]/g, '');
+
+      // カーソル位置修正
+      var index = 0;
+      if (syain.val() != setVal) {
+        index = 1;
+      }
+      var cp = syain.get(0).selectionStart - index;
+      syain.val(setVal).change();
+      syain.get(0).setSelectionRange(cp, cp);
+    }, 10);
+  });
+
+  // メールアドレス 入力チェック
+  $(document).on("paste", ".SC9L09804-list-search-mail", function (e) {
+
+    setTimeout(function (e) {
+      var syain = $(".SC9L09804-list-search-mail");
+      // 設定値
+      var setVal = syain.val();
+
+      // 数字以外の不要な文字を削除
+      setVal = setVal.replace(/[^A-Za-z0-9!-/:-@[-`{-~]/g, '');
+
+      // カーソル位置修正
+      var index = 0;
+      if (syain.val() != setVal) {
+        index = 1;
+      }
+      var cp = syain.get(0).selectionStart - index;
+      syain.val(setVal).change();
+      syain.get(0).setSelectionRange(cp, cp);
+    }, 10);
   });
 
   // グループID 入力チェック
