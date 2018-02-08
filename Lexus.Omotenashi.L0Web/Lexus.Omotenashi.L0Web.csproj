@@ -195,6 +195,7 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00252Controller.cs" />
+    <Compile Include="Controllers\SC9L09803Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -461,6 +462,7 @@
     <Content Include="Image\timeline.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Image\verticalline1.png" />
     <Content Include="Image\visitdate_select.png" />
     <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Image\OC9L00231_pop_tit.png" />
