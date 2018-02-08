@@ -137,12 +137,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             string message = string.Empty;
             SC9L09804StaffInformation staffInfo = null;
 
+            string cdSyainDecode = Uri.UnescapeDataString(cdSyain);
+
             try
             {
-                string param = string.Format("(param:cdSyain=[{0}])", cdSyain);
+                string param = string.Format("(param:cdSyain=[{0}])", cdSyainDecode);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                if (string.IsNullOrWhiteSpace(cdSyain))
+                if (string.IsNullOrWhiteSpace(cdSyainDecode))
                 {
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09804001];
@@ -150,7 +152,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 else
                 {
                     // 社員情報取得
-                    staffInfo = this.Context.SC9L09804.GetStaffInformation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdSyain);
+                    staffInfo = this.Context.SC9L09804.GetStaffInformation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdSyainDecode);
                 }
             }
             catch (Exception e)

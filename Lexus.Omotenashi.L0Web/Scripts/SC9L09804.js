@@ -50,7 +50,7 @@ SC9L09804.CONST = {
 SC9L09804.MESSAGE = {
   MSG09804001: "社員番号が未入力です。値を入力して下さい。",
   MSG09804002: "社員名称が未入力です。値を入力して下さい。",
-  MSG09804003: "社員名称の入力値が最大文字数を超えています。半角30文字又は全角15文字未満で入力して下さい。",
+  MSG09804003: "社員名称の入力値が最大文字数を超えています。半角30文字又は全角15文字以下で入力して下さい。",
   MSG09804004: "役職が未選択です。値を選択して下さい。",
   MSG09804005: "グループが未入力です。値を入力して下さい。",
   MSG09804006: "既に登録されている為追加できません。",
@@ -322,9 +322,10 @@ SC9L09804.setOrderNumber = function () {
 SC9L09804.search = function () {
 
   SC9L09804.showLoading();
+  var syainno = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
 
   var postParam = {
-    cdSyain: $(".SC9L09804-list-search-syainno").val()
+    cdSyain: syainno
   };
 
   var action = function () {
@@ -697,12 +698,12 @@ $(function () {
 
   // 追加ボタン押下時
   $(".SC9L09804-list-add-btn").on("click", function () {
-    var syain = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
+    var syainno = encodeURIComponent($(".SC9L09804-list-search-syainno").val());
     var syainmei = encodeURIComponent($(".SC9L09804-list-search-syainname").val());
     var mail = encodeURIComponent($(".SC9L09804-list-search-mail").val());
 
     var addData = {
-      CdSyain: syain,
+      CdSyain: syainno,
       KjSyainmei: syainmei,
       CdYakusyoku: $(".SC9L09804-list-search-position option:selected").val(),
       MjYakusyoku: $(".SC9L09804-list-search-position option:selected").text(),
