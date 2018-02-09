@@ -1571,10 +1571,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    SELECT -- 無料待ち          ");
             sb.AppendLine("       SUM(CASE WHEN (L315V.KB_LINK          = :KB_LINK_OMOTENASHI ");
             sb.AppendLine("                      AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT ");
-            sb.AppendLine("                      AND L240V.NO_UMOKUTEKI <= 1 )");
+            //sb.AppendLine("                      AND L240V.NO_UMOKUTEKI <= 1 )");
             sb.AppendLine("                OR   (L315V.KB_LINK          = :KB_LINK_SMB ");
-            sb.AppendLine("                      AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT ");
-            sb.AppendLine("                      AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH )");
+            sb.AppendLine("                      AND (L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
+            sb.AppendLine("                      AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH ))");
             sb.AppendLine("                THEN 1          ");
             sb.AppendLine("                ELSE 0 END) AS WAIT_OMOTENASHI                ");
             sb.AppendLine("                ");
@@ -1582,59 +1582,70 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     , SUM(CASE WHEN L315V.KB_LINK        = :KB_LINK_SMB ");
             sb.AppendLine("                 AND (L315V.CD_WASHSTAT   = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
             sb.AppendLine("                 AND (L240V.NO_UMOKUTEKI <= 1 OR YOYAKU.NO_UMOKUTEKI <= 1 ) ");
-            sb.AppendLine("                 AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_SERVICE ");
+            //sb.AppendLine("                 AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_SERVICE ");
+            sb.AppendLine("                 AND L315V.Y_CD_MOKUTEKI <> :Y_CD_MOKUTEKI_WASH ");
             sb.AppendLine("                THEN 1          ");
             sb.AppendLine("                ELSE 0 END) AS WAIT_SMB ");
             sb.AppendLine("                ");
             sb.AppendLine("       -- 複数目的待ち      ");
-            sb.AppendLine("     , SUM(CASE -- サービス洗車 ");
-            sb.AppendLine("                WHEN  L315V.KB_LINK       = :KB_LINK_SMB ");
-            sb.AppendLine("                  AND (L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
-            sb.AppendLine("                  AND (L240V.NO_UMOKUTEKI > 1 OR YOYAKU.NO_UMOKUTEKI > 1 ) ");
-            sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI IN (:Y_CD_MOKUTEKI_NEGOTIATION, :Y_CD_MOKUTEKI_OTHER ) ");
-            sb.AppendLine("                THEN 1 ");
+            sb.AppendLine("     , SUM(CASE  ");
+          //  sb.AppendLine("     , SUM(CASE -- サービス洗車 ");
+          //  sb.AppendLine("                WHEN  L315V.KB_LINK       = :KB_LINK_SMB ");
+          //  sb.AppendLine("                  AND (L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
+          //  sb.AppendLine("                  AND (L240V.NO_UMOKUTEKI > 1 OR YOYAKU.NO_UMOKUTEKI > 1 ) ");
+          ////sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI IN (:Y_CD_MOKUTEKI_NEGOTIATION, :Y_CD_MOKUTEKI_OTHER ) ");
+          //  sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI NOT IN (:Y_CD_MOKUTEKI_SERVICE, :Y_CD_MOKUTEKI_WASH ) ");
+          //  sb.AppendLine("                THEN 1 "); 
             sb.AppendLine("                -- 無料洗車 ");
-            sb.AppendLine("                WHEN (L315V.KB_LINK      = :KB_LINK_OMOTENASHI ");
-            sb.AppendLine("                  AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT ");
-            sb.AppendLine("                  AND L240V.NO_UMOKUTEKI > 1 ) ");
-            sb.AppendLine("                OR   (L315V.KB_LINK      = :KB_LINK_SMB ");
-            sb.AppendLine("                  AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT ");
-            sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI= :Y_CD_MOKUTEKI_WASH )");
+            sb.AppendLine("                WHEN   L315V.KB_LINK      = :KB_LINK_OMOTENASHI ");
+            sb.AppendLine("                  AND (L315V.CD_WASHSTAT = :CD_WASHSTAT_WAIT OR L315V.CD_WASHSTAT IS NULL) ");
+            sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI <> :Y_CD_MOKUTEKI_WASH ");
+            //sb.AppendLine("                  AND  L240V.NO_UMOKUTEKI > 1  ");
+            //sb.AppendLine("                OR   (L315V.KB_LINK      = :KB_LINK_SMB ");
+            //sb.AppendLine("                  AND L315V.CD_WASHSTAT  = :CD_WASHSTAT_WAIT ");
+            //sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI= :Y_CD_MOKUTEKI_WASH )");
             sb.AppendLine("                  THEN 1 ");
             sb.AppendLine("                ELSE 0 END) AS WAIT_MULTI ");
             sb.AppendLine("                  ");
             sb.AppendLine("        -- 無料完了        ");
-            sb.AppendLine("     , SUM(CASE WHEN (L315V.KB_LINK       = :KB_LINK_OMOTENASHI ");
+            sb.AppendLine("     , SUM(CASE WHEN  L315V.KB_LINK IN (:KB_LINK_SMB, :KB_LINK_OMOTENASHI) ");
             sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
-            sb.AppendLine("                  AND L240V.NO_UMOKUTEKI <= 1 )");
-            sb.AppendLine("                OR   (L315V.KB_LINK       = :KB_LINK_SMB ");
-            sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
-            sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH )");
+            sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH ");
+            //sb.AppendLine("     , SUM(CASE WHEN (L315V.KB_LINK       = :KB_LINK_OMOTENASHI ");
+            //sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
+            //sb.AppendLine("                  AND L240V.NO_UMOKUTEKI <= 1 )");
+            //sb.AppendLine("                OR   (L315V.KB_LINK       = :KB_LINK_SMB ");
+            //sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
+            //sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH )");
             sb.AppendLine("                THEN 1 ");
             sb.AppendLine("                ELSE 0 END) AS COMP_OMOTENASHI ");
             sb.AppendLine("                  ");
             sb.AppendLine("        -- サービス完了   ");
             sb.AppendLine("     , SUM(CASE WHEN   L315V.KB_LINK       = :KB_LINK_SMB ");
             sb.AppendLine("                  AND  L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
-            sb.AppendLine("                  AND (L240V.NO_UMOKUTEKI <= 1 OR YOYAKU.NO_UMOKUTEKI <= 1 ) ");
-            sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_SERVICE ");
+          //sb.AppendLine("                  AND (L240V.NO_UMOKUTEKI <= 1 OR YOYAKU.NO_UMOKUTEKI <= 1 ) ");
+          //sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_SERVICE ");
+            sb.AppendLine("                  AND  L315V.Y_CD_MOKUTEKI <> :Y_CD_MOKUTEKI_WASH ");
             sb.AppendLine("                THEN 1 ");
             sb.AppendLine("                ELSE 0 END) AS COMP_SMB ");
             sb.AppendLine("                  ");
             sb.AppendLine("        -- 複数目的完了 ");
-            sb.AppendLine("     , SUM(CASE -- サービス洗車 ");
-            sb.AppendLine("                WHEN L315V.KB_LINK        = :KB_LINK_SMB ");
-            sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
-            sb.AppendLine("                  AND (L240V.NO_UMOKUTEKI > 1 OR YOYAKU.NO_UMOKUTEKI > 1 ) ");
-            sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI IN (:Y_CD_MOKUTEKI_NEGOTIATION, :Y_CD_MOKUTEKI_OTHER)");
-            sb.AppendLine("                THEN 1 ");
+            sb.AppendLine("     , SUM(CASE  ");
+          //  sb.AppendLine("     , SUM(CASE -- サービス洗車 ");
+          //  sb.AppendLine("                WHEN L315V.KB_LINK        = :KB_LINK_SMB ");
+          //  sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
+          //  sb.AppendLine("                  AND (L240V.NO_UMOKUTEKI > 1 OR YOYAKU.NO_UMOKUTEKI > 1 ) ");
+          ////sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI IN (:Y_CD_MOKUTEKI_NEGOTIATION, :Y_CD_MOKUTEKI_OTHER)");
+          //  sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI NOT IN (:Y_CD_MOKUTEKI_SERVICE, :Y_CD_MOKUTEKI_WASH)");
+          //  sb.AppendLine("                THEN 1 ");
             sb.AppendLine("                -- 無料洗車     ");
-            sb.AppendLine("                WHEN (L315V.KB_LINK       = :KB_LINK_OMOTENASHI ");
+            sb.AppendLine("                WHEN  L315V.KB_LINK       = :KB_LINK_OMOTENASHI ");
             sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
-            sb.AppendLine("                  AND L240V.NO_UMOKUTEKI  > 1 ) ");
-            sb.AppendLine("                OR   (L315V.KB_LINK       = :KB_LINK_SMB ");
-            sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
-            sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH ) ");
+            sb.AppendLine("                  AND (L315V.Y_CD_MOKUTEKI <> :Y_CD_MOKUTEKI_WASH OR L315V.Y_CD_MOKUTEKI IS NULL) ");
+            //sb.AppendLine("                  AND L240V.NO_UMOKUTEKI  > 1 ) ");
+            //sb.AppendLine("                OR   (L315V.KB_LINK       = :KB_LINK_SMB ");
+            //sb.AppendLine("                  AND L315V.CD_WIPESTAT   = :CD_WIPESTAT_COMP ");
+            //sb.AppendLine("                  AND L315V.Y_CD_MOKUTEKI = :Y_CD_MOKUTEKI_WASH ) ");
             sb.AppendLine("                THEN 1 ");
             sb.AppendLine("                ELSE 0 END) AS COMP_MULTI ");
 
@@ -1734,10 +1745,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
                 cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WIPESTAT_COMP", L3Constant.DB.CD_WIPESTAT.COMPLETE);
-                cmd.Add(":Y_CD_MOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);        //来店目的CD 10:サービス
+                //cmd.Add(":Y_CD_MOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);        //来店目的CD 10:サービス
                 cmd.Add(":Y_CD_MOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);              //来店目的CD 20:洗車
-                cmd.Add(":Y_CD_MOKUTEKI_NEGOTIATION", L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION);//来店目的CD 30:商談
-                cmd.Add(":Y_CD_MOKUTEKI_OTHER", L3Constant.DB_L2.CD_MOKUTEKI.OTHER);            //来店目的CD 99:その他
+                //cmd.Add(":Y_CD_MOKUTEKI_NEGOTIATION", L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION);//来店目的CD 30:商談
+                //cmd.Add(":Y_CD_MOKUTEKI_OTHER", L3Constant.DB_L2.CD_MOKUTEKI.OTHER);            //来店目的CD 99:その他
 
                 Fill(dt, cmd);
                 var dto = new WASH_ANDON_DTO();
@@ -1815,7 +1826,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CASE WHEN L315V.P_CD_RTT IS NULL AND L315V.A_CD_RTT IS NULL AND L315V.CD_MAINTSTAT IS NULL ");
             sb.AppendLine("        THEN '0' ");
             sb.AppendLine("        ELSE '1' END FG_NYUKO, -- 39.入庫状態フラグ");
-            sb.AppendLine("   CASE WHEN L315V.Y_CD_MOKUTEKI = '10' ");
+            //sb.AppendLine("   CASE WHEN L315V.Y_CD_MOKUTEKI = '10' ");
+            //sb.AppendLine("		   THEN '1' ");
+            //sb.AppendLine("        ELSE '0' END FG_SEIBI, -- 40.整備洗車フラグ");
+            sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_SMB AND L315V.Y_CD_MOKUTEKI <> :CD_UMOKUTEKI_WASH ");   //KB_LINK = '01' Y_CD_MOKUTEKI <> '20'
             sb.AppendLine("		   THEN '1' ");
             sb.AppendLine("        ELSE '0' END FG_SEIBI, -- 40.整備洗車フラグ");
             sb.AppendLine("   L315V.DT_WIPEED             -- 41.作業完了実績時間(拭上終了実績日時)");
@@ -1908,7 +1922,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CASE WHEN L315V.P_CD_RTT IS NULL AND L315V.A_CD_RTT IS NULL AND L315V.CD_MAINTSTAT IS NULL ");
             sb.AppendLine("        THEN '0' ");
             sb.AppendLine("        ELSE '1' END FG_NYUKO,               -- 39.入庫状態フラグ");
-            sb.AppendLine("   CASE WHEN YOYAKU.CD_MOKUTEKI = '10' ");
+            //sb.AppendLine("   CASE WHEN YOYAKU.CD_MOKUTEKI = '10' ");
+            //sb.AppendLine("        THEN '1' ");
+            //sb.AppendLine("        ELSE '0' END FG_SEIBI,               -- 40.整備洗車フラグ");
+            sb.AppendLine("   CASE WHEN YOYAKU.CD_MOKUTEKI <> :CD_UMOKUTEKI_WASH ");        //YOYAKU.CD_MOKUTEKI <> '20'
             sb.AppendLine("        THEN '1' ");
             sb.AppendLine("        ELSE '0' END FG_SEIBI,               -- 40.整備洗車フラグ");
             sb.AppendLine("   L315V.DT_WIPEED                           -- 41.作業完了実績時間(拭上終了実績日時)");
