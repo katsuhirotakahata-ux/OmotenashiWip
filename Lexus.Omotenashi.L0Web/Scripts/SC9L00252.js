@@ -52,6 +52,9 @@ var L00252Const;
         /* 取得時データ */
         befData: null,
 
+        /* キャンセル時、登録完了時に遷移するURL */
+        BackUrl: '../SC9L09801',
+
         /* Action URL  */
         Action: {
 
@@ -440,6 +443,10 @@ var L00252Const;
                         alert("他端末で更新されましたので登録できません");
                     } else if (data == "2") {
                         alert("マスタの登録に失敗しました");
+                    } else {
+                        // データの登録成功
+                        // マスタメンテメニューへ戻る
+                        window.location = L00252Model.BackUrl;
                     }
 
                     // 処理中パネル表示
@@ -609,8 +616,8 @@ var L00252Const;
             // 処理中パネル表示
             L00252.onLoadingPanel();
 
-            // 親画面にクローズの依頼
-            $(location).attr("href", document.URL);
+            // マスタメンテメニューへ戻る
+            window.location = L00252Model.BackUrl;
         },
 
         /**************************/
