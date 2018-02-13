@@ -49,6 +49,11 @@ var L30313Const;
 
         },
 
+        /**
+         * キャンセル時、登録完了時に遷移するURL
+         */
+        BackUrl: '/L0/SC9L09801',
+
         /* エラーメッセージ */
         ErrMessage: [],
 
@@ -193,8 +198,8 @@ var L30313Const;
             /* 処理中パネル表示 */
             $("#divLoadingIcon").show();
 
-            // 親画面にクローズの依頼
-            $(location).attr("href", document.URL);
+            // マスタメンテメニューへ戻る
+            window.location = L30313Model.BackUrl;
         },
 
         /* 上へボタン */
