@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         public JsonResult RegistMasterTable(string aData)
         {
 
-            CommonParameter cmnKey = new CommonParameter(FUNC_ID, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+            CommonParameter cp = new CommonParameter(FUNC_ID, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
@@ -152,7 +152,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Context.Start();
 
                 // ドリンクマスタを登録
-                result = this.Context.SC9L09803Service.RegistActionMaster(cmnKey, aData);
+                result = this.Context.SC9L09803Service.RegistActionMaster(cp, aData);
+
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                // 統合管理画面 - 再描画指示通知
+                l0Context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "4180");
 
                 // コミット
                 this.Context.Success();
@@ -188,8 +194,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 活動名称チェック
         /// </summary>
-        /// <param name="pcData">飲物</param>
-        /// <param name="watchData">短縮名</param>
+        /// <param name="data">飲物</param>
         /// <returns></returns>
         public ActionResult CheckInputAction(string data)
         {

@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region マスタ登録
 
         /// <summary>
-        /// 飲み物マスタへ登録する
+        /// スタッフ行動マスタへ登録する
         /// </summary>
         /// <param name="JsonDrinkList">マスタに登録するドリンクリスト</param>
         /// <returns>表示飲み物マスタリスト</returns>
@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 使用済みドリンクID
             var ids = infoc.Where(f => f.actionCode.Length == 2).Select(e => e.actionCode).ToList();
-            // TODO: 出勤と対応中の区分値が変わらないことを確認
+
             // ドリンク情報の登録
             foreach (var i in infoc)
             {
