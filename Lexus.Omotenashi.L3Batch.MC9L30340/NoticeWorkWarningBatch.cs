@@ -225,6 +225,7 @@ namespace Lexus.Omotenashi.L3Batch
                                                       warning.FlgTSiji == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&   // 再呈茶通知が未実施
                                                       warning.KbTeicyaHuyo == "1" &&                                      // 再呈茶が必要
                                                       warning.FlFTeicha == L3Constant.DB.FL_FTEICHA.COMP &&               // 初回呈茶通知フラグ
+                                                      warning.FlNTeicha == L3Constant.DB.FL_NTEICHA.DISP &&               // 呈茶/再呈茶アラート表示フラグ
                                                       warning.KbTArea == L3Constant.DB.KB_TAREA.TENPO_AREA).ToList();     // 店内エリア区分が店内エリア
 
                 foreach (MC9L30340Model data in teityaList)
