@@ -96,7 +96,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.MJ_RTMEMO   AS MJ_RTMEMO,
                             L240V.CD_UMOKUTEKI_ALL AS CD_UMOKUTEKI_ALL,
                             L240V.FG_TUTIKINSI AS FG_TUTIKINSI,
-                            L315V.DT_DISABLED
+                            L315V.DT_DISABLED,
+                            L310T.FL_NTEICYA,
+                            L310T.FL_FTEICYA
                        FROM TVWL310T L310T
                  INNER JOIN TVWL240V L240V   -- 来店通知View
                          ON L240V.CD_RTT     = L310T.CD_RTT
@@ -208,6 +210,46 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 // パラメータ設定
                 cmd.Add(":COMP_NOTICE", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_KAISYA", updateData.CdKaisya);
+                cmd.Add(":CD_TENPO", updateData.CdTenpo);
+                cmd.Add(":CD_RTT", updateData.CdRtt);
+                cmd.Add(":NO_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
+        /// <summary>
+        /// 初回呈茶通知フラグ更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public int UpdateNoticedFirstTeicyaFlg(MC9L30340DTO updateData, DateTime now)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 
+                        UPDATE TVWL310T
+                           SET FL_TSIJI   = :COMP_NOTICE,
+                               FL_FTEICHA = :COMP_FIRST,
+                               DT_KOSIN   = :DT_KOSIN, 
+                               CD_KSNSYA  = :CD_KSNSYA,
+                               CD_KSNKINO = :CD_KSNKINO
+                         WHERE CD_KAISYA  = :CD_KAISYA 
+                           AND CD_TENPO   = :CD_TENPO  
+                           AND CD_RTT     = :CD_RTT    
+                           AND NO_RCHIP   = :NO_RCHIP  
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":COMP_NOTICE", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
+                cmd.Add(":COMP_FIRST", L3Constant.DB.FL_FTEICHA.COMP);
                 cmd.Add(":DT_KOSIN", now);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
