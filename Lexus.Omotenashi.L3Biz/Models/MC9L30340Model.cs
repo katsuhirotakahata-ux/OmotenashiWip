@@ -282,6 +282,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string KbServiceDisp { get; set; }
 
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ
+        /// </summary>
+        [Column("FL_NTEICYA")]
+        public string FlNTeicha { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        [Column("FL_FTEICYA")]
+        public string FlFTeicha { get; set; }
         #endregion
 
         #region メソッド
