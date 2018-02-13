@@ -165,6 +165,15 @@ body {
   font-weight: bold;
   height: 75px;
 }
+
+#wash-wait-num.hundred-display,
+#service-wait-num.hundred-display,
+#finish-num.hundred-display,
+#worker-num.hundred-display {
+  font-size: 48px;
+  margin-top: 8px;
+}
+
 .schedule-threeDigit-numbar {
   position: relative;
   transform:scaleX(0.8);

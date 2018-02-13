@@ -252,10 +252,28 @@ SC9L40102.SetData = function(data) {
 SC9L40102.SetWashNumber = function(data) {
   // 洗車待ち数
   var washNumber = data.wait.FreeNumber + data.wait.OtherNumber;
+  if (washNumber >= 100) {
+    $('#wash-wait-num').addClass('hundred-display');
+  }
+  else {
+    $('#wash-wait-num').removeClass('hundred-display');
+  }
   $('#wash-wait-num').text(washNumber);
   // 整備待ち数
+  if (data.wait.MaintNumber >= 100) {
+    $('#service-wait-num').addClass('hundred-display');
+  }
+  else {
+    $('#service-wait-num').removeClass('hundred-display');
+  }
   $('#service-wait-num').text(data.wait.MaintNumber);
   // 完了
+  if (data.comp.TotalNumber >= 100) {
+    $('#finish-num').addClass('hundred-display');
+  }
+  else {
+    $('#finish-num').removeClass('hundred-display');
+  }
   $('#finish-num').text(data.comp.TotalNumber);
 }
 /**
