@@ -384,6 +384,7 @@
     <Content Include="Image\Common\featuresListPhoto005.jpg" />
     <Content Include="Image\Common\greenButton.png" />
     <Content Include="Image\Common\LoadingIcon.png" />
+    <Content Include="Image\Common\ms_header_tit.png" />
     <Content Include="Image\Common\pop_button.png" />
     <Content Include="Image\Common\pop_m2.png" />
     <Content Include="Image\Common\pop_m3.png" />
