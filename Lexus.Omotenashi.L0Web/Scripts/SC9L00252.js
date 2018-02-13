@@ -53,7 +53,7 @@ var L00252Const;
         befData: null,
 
         /* キャンセル時、登録完了時に遷移するURL */
-        BackUrl: '../SC9L09801',
+        BackUrl: '/L0/SC9L09801',
 
         /* Action URL  */
         Action: {
