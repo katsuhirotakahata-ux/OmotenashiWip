@@ -237,7 +237,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                     @"-- 
                         UPDATE TVWL310T
                            SET FL_TSIJI   = :COMP_NOTICE,
-                               FL_FTEICHA = :COMP_FIRST,
+                               KB_TSIJI   = :KB_TSIJI,
                                DT_KOSIN   = :DT_KOSIN, 
                                CD_KSNSYA  = :CD_KSNSYA,
                                CD_KSNKINO = :CD_KSNKINO
@@ -249,7 +249,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 // パラメータ設定
                 cmd.Add(":COMP_NOTICE", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
-                cmd.Add(":COMP_FIRST", L3Constant.DB.FL_FTEICHA.COMP);
+                cmd.Add(":KB_TSIJI", L3Constant.DB.KB_TSIJI.DOING);
                 cmd.Add(":DT_KOSIN", now);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
