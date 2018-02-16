@@ -298,7 +298,8 @@ namespace Lexus.Omotenashi.L3Batch
                 // エラーログ出力
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** GetChangedWorkStatus 失敗 *** "));
+                Log.Error(string.Format(" *** GetChangedWorkStatus 失敗 *** ck.uKey: {0}, ck.KaisyaCd: {1}, ck.TenpoCd: {2}"
+                                        , ck.uKey.ToString(), ck.KaisyaCd, ck.TenpoCd, ck.TanmatuID));
             }
         }
 
