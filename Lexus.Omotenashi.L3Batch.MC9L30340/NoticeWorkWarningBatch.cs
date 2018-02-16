@@ -272,7 +272,8 @@ namespace Lexus.Omotenashi.L3Batch
                 // エラーログ出力
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** NoticeTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+                Log.Error(string.Format(" *** NoticeTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3} commonParam.cdKaisya={4} commonParam.cdTenpo={5}"
+                                            , data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki, commonParam.cdKaisya, commonParam.cdTenpo));
 
                 // ロールバック
                 cont.Abort();
