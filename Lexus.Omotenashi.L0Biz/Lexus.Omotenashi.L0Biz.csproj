@@ -155,6 +155,7 @@
     <Compile Include="Models\SC9L09805Model.cs" />
     <Compile Include="Models\SC9L09806Model.cs" />
     <Compile Include="Models\SC9L09807Model.cs" />
+    <Compile Include="Models\SC9L09803Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
     <Compile Include="Models\TenpoFloorModel.cs" />

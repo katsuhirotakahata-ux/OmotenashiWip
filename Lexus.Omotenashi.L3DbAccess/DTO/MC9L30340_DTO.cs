@@ -279,6 +279,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("FG_TUTIKINSI")]
         public int IS_NOTICE { get; set; }
 
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ
+        /// </summary>
+        [Column("FL_NTEICYA")]
+        public string FlNTeicha { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        [Column("FL_FTEICYA")]
+        public string FlFTeicha { get; set; }
+
     }
 
 }
