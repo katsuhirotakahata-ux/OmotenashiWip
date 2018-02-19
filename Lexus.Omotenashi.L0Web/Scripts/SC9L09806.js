@@ -430,7 +430,11 @@ SC9L09806.sortUp = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.previousElementSibling != null) {
     $(tr.previousElementSibling).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
-    $(tr).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
+
+    var dataType = $(tr).data('type');
+    if (dataType != "1") {
+      $(tr).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
+    }
     $(tr).insertBefore(tr.previousElementSibling);
   }
 }
@@ -442,7 +446,10 @@ SC9L09806.sortDown = function (obj) {
   var tr = obj.parentNode.parentNode;
   if (tr.nextElementSibling != null) {
     $(tr.nextElementSibling).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
-    $(tr).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
+    var dataType = $(tr).data('type');
+    if (dataType != "1") {
+      $(tr).attr('data-type', SC9L09806.CONST.CHIP_KIND.UPDATE);
+    }
     $(tr).insertAfter(tr.nextElementSibling);
   }
 }
