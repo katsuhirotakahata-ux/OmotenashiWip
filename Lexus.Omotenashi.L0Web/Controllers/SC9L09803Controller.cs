@@ -151,7 +151,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                // ドリンクマスタを登録
+                // スタッフ行動マスタを登録
                 result = this.Context.SC9L09803Service.RegistActionMaster(cp, aData);
 
                 // サービスコンテキスト
@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 活動名称チェック
         /// </summary>
-        /// <param name="data">飲物</param>
+        /// <param name="data">スタッフ行動</param>
         /// <returns></returns>
         public ActionResult CheckInputAction(string data)
         {
