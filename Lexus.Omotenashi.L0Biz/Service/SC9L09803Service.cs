@@ -156,12 +156,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// スタッフ行動マスタへ登録する
         /// </summary>
-        /// <param name="JsonDrinkList">マスタに登録するドリンクリスト</param>
-        /// <returns>表示飲み物マスタリスト</returns>
+        /// <param name="JsonDrinkList">マスタに登録するスタッフ行動リスト</param>
+        /// <returns>表示スタッフ行動マスタリスト</returns>
         public int RegistActionMaster(CommonParameter cp, string JsonActionList)
         {
 
-            // 登録する飲み物マスタをJsonからキャストする
+            // 登録するスタッフ行動マスタをJsonからキャストする
             DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(L09803_REGIST_ACTION[]));
             byte[] bytes = Encoding.UTF8.GetBytes(JsonActionList);
             MemoryStream ms = new MemoryStream(bytes);
@@ -175,16 +175,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // スタッフ行動マスタの削除
             DbContext.SC9L09803Repository.DeleteActionMaster(cp.cdKaisya, cp.cdTenpo);
 
-            // 使用済みドリンクID
+            // 使用済みスタッフ行動区分
             var ids = infoc.Where(f => f.actionCode.Length == 2).Select(e => e.actionCode).ToList();
 
-            // ドリンク情報の登録
+            // スタッフ行動情報の登録
             foreach (var i in infoc)
             {
                 if (i.actionCode.StartsWith("ADDED"))
                 {
-                    // 追加行にドリンクIDを割り振り
-                    var diff = Enumerable.Except(Enumerable.Range(1, 100).Select(d => d.ToString("00")), ids);
+                    // 追加行にスタッフ行動区分を割り振り
+                    var diff = Enumerable.Except(Enumerable.Range(1, 99).Select(d => d.ToString("00")), ids);
                     i.actionCode = diff.Min();
                     ids.Add(i.actionCode);   // 新たに割り振ったIDをリストに追加
                 }
@@ -195,11 +195,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 新しい飲み物の追加
+        /// 新しいスタッフ行動区分の追加
         /// </summary>
         /// <param name="cmnkey">共通キークラス</param>
-        /// <param name="infoc">飲み物情報</param>
-        /// <param name="drinkCd">飲み物ID</param>
+        /// <param name="infoc">スタッフ行動情報</param>
+        /// <param name="drinkCd">スタッフ行動区分</param>
         /// <param name="now">現在時刻</param>
         /// <param name="txn">トランザクション</param>
         private void InsertActionMaster(CommonParameter cp, L09803_REGIST_ACTION infoc, string kbAction, DateTime now)
