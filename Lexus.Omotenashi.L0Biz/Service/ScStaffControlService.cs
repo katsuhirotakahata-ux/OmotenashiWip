@@ -174,6 +174,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int ret = (int)result.OK;
             int cnt = 0;
 
+            this.DbContext.Connection.Open();
+
             // スタッフのスケジュールを取得
             STAFF_SCHEDULE_DTO scSchedule = this.DbContext.ScStaffControlRepository.GetStaffSchedule(cp.cdKaisya, cp.cdTenpo, dto.cdSyain);
             if (scSchedule.count > 0)
@@ -186,6 +188,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.setInsertDate();
                 cnt = this.DbContext.Insert<STAFF_SCHEDULE2T_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
+
+            this.DbContext.Connection.Close();
 
             return ret;
         }
