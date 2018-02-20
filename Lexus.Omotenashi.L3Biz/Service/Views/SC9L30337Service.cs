@@ -274,7 +274,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);       // 作業遅延チェックフラグ
             //ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);           // 呈茶チェックフラグ
             ret.IsCheckTeaTime = cstmr.kbTSiji;                                   // 呈茶チェックフラグ
-
+            ret.TeicyaAlertKb = cstmr.kbTeicyaAlert;                              // 呈茶アラート表示区分
+            ret.TeicyaAreaKb = cstmr.kbTeicyaArea;                                // 呈茶同一エリア区分
+            ret.FTeicyaFlg = cstmr.flFTeicya;                                     // 初回呈茶指示フラグ
+            ret.NTeicyaFlg = cstmr.flNTeicya;                                     // 呈茶/再呈茶アラート表示フラグ
             ret.IsCheckTeaTimeInfo = (cstmr.flTSiji == "1" ? true : false);       // 再呈茶遅延通知フラグ
             ret.IsCheckDelayedInfo = (cstmr.flWDelayPh == "1" ? true : false);    // 作業遅延報告通知フラグ
             ret.IsCheckCompletedInfo = (cstmr.flWCompPh == "1" ? true : false);   // 作業完了報告通知フラグ

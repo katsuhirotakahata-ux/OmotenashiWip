@@ -121,6 +121,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string Name { get; set; }
             public string Category { get; set; }
 
+            //呈茶アラート表示区分  0:アラート無し　1：アラート有り
+            public string KbTeicyaAlert { get; set; }
+
+            //呈茶同一エリア区分  
+            public string KbTeicyaArea { get; set; }
+
             /// <summary>
             /// 表示区画情報
             /// </summary>

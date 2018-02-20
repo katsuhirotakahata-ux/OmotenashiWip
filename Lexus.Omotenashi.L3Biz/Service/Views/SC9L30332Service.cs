@@ -176,12 +176,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
         {
 
-            CommonKey ck = new CommonKey();
-            ck.KaisyaCd = cp.cdKaisya;
-            ck.TenpoCd = cp.cdTenpo;
+            //2018-02-19 del
+            //CommonKey ck = new CommonKey();
+            //ck.KaisyaCd = cp.cdKaisya;
+            //ck.TenpoCd = cp.cdTenpo;
 
             cp.TraceProgress("MoveVisitorSet");
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
             return ret;
         }

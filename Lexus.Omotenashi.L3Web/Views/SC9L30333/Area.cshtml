@@ -16,7 +16,7 @@
                     
 }
 
-<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode" data-area-category ="@Model.Category">
+<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode" data-area-category ="@Model.Category" data-area-teaaleart ="@Model.KbTeicyaAlert" data-area-teicyaarea ="@Model.KbTeicyaArea">
     @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN || Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE)
     {
         <div class="area-title-in ellipsis">@Model.Name</div>

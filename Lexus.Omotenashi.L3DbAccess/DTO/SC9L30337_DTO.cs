@@ -233,6 +233,30 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string cdTableNo { get; set; }
 
         /// <summary>
+        /// 呈茶アラート表示区分
+        /// </summary>
+        [Column("KB_TEICYAALERT")]
+        public string kbTeicyaAlert { get; set; }
+
+        /// <summary>
+        /// 呈茶同一エリア区分
+        /// </summary>
+        [Column("KB_TEICYAAREA")]
+        public string kbTeicyaArea { get; set; }
+
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ 
+        /// </summary>
+        [Column("FL_NTEICYA")]
+        public string flNTeicya { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        [Column("FL_FTEICYA")]
+        public string flFTeicya { get; set; }
+
+        /// <summary>
         /// 同伴者
         /// </summary>
         [Column("COMPANION_CNT")]

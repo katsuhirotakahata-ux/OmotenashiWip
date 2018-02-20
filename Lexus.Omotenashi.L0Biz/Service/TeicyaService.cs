@@ -897,6 +897,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
         
         #endregion
 
+
+        #region 呈茶アラート設定
+        public bool SetTeicyaAlert(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? dtNTeicya, string tsijiKb, string flFTeicya, string flNTeicya)
+        {
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Set SetTeicyaAlert Begin. kaisyaCd:{0}, tenpoCd:{1}"
+                        , kaisyaCd, tenpoCd));
+
+            // 必須項目チェック
+            //IsParameter(kaisyaCd, tenpoCd, sevInfo);
+
+            // 現時刻取得
+            DateTime now = DateTime.Now;
+
+
+            int ret = this.DbContext.TeicyaRepository.UpdateSetTeicyaAlert(kaisyaCd, tenpoCd, rttCd, dtNTeicya, tsijiKb, flFTeicya, flNTeicya, now);
+
+            Log.Trace(string.Format("Set SetTeicyaAlert End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret > 0;
+        }
+        #endregion
+
         /// <summary>
         /// 必須項目のチェック
         /// </summary>

@@ -316,6 +316,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public int IsNotice { get; set; }
 
         /// <summary>
+        /// 呈茶アラート表示区分
+        /// </summary>
+        public string TeicyaAlertKb { get; set; }
+
+        /// <summary>
+        /// 呈茶同一エリア区分
+        /// </summary>
+        public string TeicyaAreaKb { get; set; }
+
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ
+        /// </summary>
+        public string NTeicyaFlg { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        public string FTeicyaFlg { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30337Model()

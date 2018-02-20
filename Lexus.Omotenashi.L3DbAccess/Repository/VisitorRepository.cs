@@ -331,7 +331,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         L301M.KB_DISPCAPA,
                         L301M.KB_MANSEKI,
                         L301M.NU_DISPORDR,
-                        L301M.NU_BEACOMA
+                        L301M.NU_BEACOMA,
+                        L301M.KB_TEICYAALERT,
+                        L301M.KB_TEICYAAREA
                       FROM
                         TVWL301M L301M
                       WHERE
