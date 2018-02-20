@@ -372,6 +372,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             Log.Trace(cp.TraceStart());
 
             int ret = -ReturnCode.ERR_MODULE;

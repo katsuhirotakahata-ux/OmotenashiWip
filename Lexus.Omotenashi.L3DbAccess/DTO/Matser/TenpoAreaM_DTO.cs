@@ -38,6 +38,13 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         /// <summary>カラム名：満席フラグ</summary>
         public const string KB_MANSEKI = "KB_MANSEKI";
+
+        /// <summary>カラム名：呈茶アラート表示区分</summary>
+        public const string KB_TEICYAALERT = "KB_TEICYAALERT";
+
+        /// <summary>カラム名：呈茶同一エリア区分</summary>
+        public const string KB_TEICYAAREA = "KB_TEICYAAREA";
+
         #endregion
 
         /// <summary>
@@ -107,6 +114,21 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [Column(KB_MANSEKI)]
         public string KbManseki { get; set; }
+
+        /// <summary>
+        /// 呈茶アラート表示区分
+        /// </summary>
+        [Column(KB_TEICYAALERT)]
+        public string KbTeicyaAlert { get; set; }
+
+
+        /// <summary>
+        /// 呈茶同一エリア区分
+        /// </summary>
+        [Column(KB_TEICYAAREA)]
+        public string KbTeicyaArea { get; set; }
+
+
         #endregion
     }
 }

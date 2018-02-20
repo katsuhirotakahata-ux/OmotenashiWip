@@ -368,6 +368,12 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0027:洗車工程区分
             /// </summary>
             public const string WORK_PROCESS = "0027";
+
+            /// <summary>
+            /// 0028:初回呈茶経過時間(経過後に呈茶アラート表示)
+            /// </summary>
+            public const string FIRST_TEA_WARNING = "0028";
+
         }
 
 

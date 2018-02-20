@@ -275,7 +275,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd, string prevTAreaKb)
         {
             Log.Trace(cp.TraceStart("MoveArea"));
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
 
             return ret;
@@ -284,22 +284,46 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 店内お客様位置登録API呼び出し
         /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="va"></param>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="warningtype"></param>
+        /// <param name="fteicyaflg"></param>
+        /// <param name="floor"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromAreaKb"></param>
+        /// <param name="fromTable"></param>
+        /// <param name="fromTeicyaAlertKb"></param>
+        /// <param name="fromTeicyaAreaKb"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toAreaKb"></param>
+        /// <param name="toTable"></param>
+        /// <param name="toTeicyaAlertKb"></param>
+        /// <param name="toTeicyaAreaKb"></param>
         /// <returns></returns>
-        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromAreaKb, string fromTable, string toArea, string toAreaKb, string toTable)
+        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg, string floor, 
+                             string fromArea, string fromAreaKb, string fromTable, string fromTeicyaAlertKb, string fromTeicyaAreaKb,
+                             string toArea, string toAreaKb, string toTable, string toTeicyaAlertKb, string toTeicyaAreaKb)
         {
             Log.Trace(cp.TraceProgress("MoveTable"));
             var va = new VisitorAreaInfo();
             va.RttCd = rttId;
             va.ChipNo = chipNo;
+            va.KbTsiji = tsijiKb;
+            va.WarningType = warningtype;
+            va.FTeicyaFlg = fteicyaflg;
             va.TAreaCd = toArea;
             va.TAreaKb = toAreaKb;
             va.PrevTAreaCd = fromArea;
             va.PrevTAreaKb = fromAreaKb;
+            va.TeicyaAlertKb = toTeicyaAlertKb;
+            va.TeicyaAreaKb = toTeicyaAreaKb;
+            va.PrevTeicyaAlertKb = fromTeicyaAlertKb;
+            va.PrevTeicyaAreaKb = fromTeicyaAreaKb;
 
             va.TSijiFlag = false;
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
             l0Context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, toArea, toTable);

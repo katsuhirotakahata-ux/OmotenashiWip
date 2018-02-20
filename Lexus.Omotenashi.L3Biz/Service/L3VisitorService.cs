@@ -153,6 +153,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 area.Name = row.MjTaname;
                 area.Category = row.KbTarea;
                 area.DispCapaMode = row.KbDispCapacity;
+                area.KbTeicyaAlert = row.KbTeicyaAlert;
+                area.KbTeicyaArea = row.KbTeicyaArea;
                 yield return area;
             }
         }

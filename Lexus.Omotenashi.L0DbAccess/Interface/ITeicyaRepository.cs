@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now);
+        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now); 
 
 
         /// <summary>
@@ -184,6 +184,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         List<TeicyaJissekiDeleteDTO> GetLatestTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId);
+        #endregion
+
+        #region 呈茶・再呈茶アラート設定
+        /// <summary>
+        /// 呈茶・再呈茶アラート設定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="dtNTeicya"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="flFTeicya"></param>
+        /// <param name="flNTeicya"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        int UpdateSetTeicyaAlert(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? dtNTeicya, string tsijiKb, string flFTeicya, string flNTeicya, DateTime now);
+
         #endregion
     }
 }
