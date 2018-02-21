@@ -109,6 +109,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             bool isCreate = false;
             foreach (var item in targetList)
             {
+                isCreate = false;
                 if (string.IsNullOrWhiteSpace(item.CdGoyomei) && item.KbDataType != "1")
                 {
                     // 新規追加以外でご用命コードが未指定の場合は処理しない。
