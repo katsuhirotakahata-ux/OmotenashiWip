@@ -380,7 +380,7 @@ SC9L09805.registration = function () {
       contentType: 'application/json',
       success: function (data) {
         if (data.ResultCode == SC9L09805.CONST.RESULT_CODE.SUCCESS) {
-          SC9L09805.init();
+          window.location.href = SC9L09805.URL.MASTER_MAINT_MENU;
         }
         else {
           alert(data.Message);

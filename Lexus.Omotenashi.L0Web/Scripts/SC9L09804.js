@@ -462,7 +462,7 @@ SC9L09804.registration = function () {
       contentType: 'application/json',
       success: function (data) {
         if (data.ResultCode == SC9L09804.CONST.RESULT_CODE.SUCCESS) {
-          SC9L09804.init();
+          window.location.href = SC9L09804.URL.MASTER_MAINT_MENU;
         }
         else {
           alert(data.Message);
