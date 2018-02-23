@@ -18,6 +18,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<SC9L09803DTO> GetActionMaster(string cdKaisya, string cdTenpo);
 
         /// <summary>
+        /// 特定の行動をしているスタッフの情報を変更
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        int CancelScStaffAction(string cdKaisya, string cdTenpo, List<string> infoc);
+
+        /// <summary>
         /// スタッフ設定マスタ削除
         /// </summary>
         /// <param name="cdKaisya"></param>
