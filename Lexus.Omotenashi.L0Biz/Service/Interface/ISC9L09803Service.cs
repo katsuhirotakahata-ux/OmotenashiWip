@@ -17,12 +17,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>表示スタッフ行動マスタリスト</returns>
         L09803_ActionData GetActionMaserDisp(CommonParameter cp);
+
+        /// <summary>
+        /// 削除対象の行動を行っているスタッフに対して「出勤」を設定する
+        /// </summary>
+        /// <param name="JsonDelActionList">マスタに登録するスタッフ行動リスト</param>
+        /// <returns>表示スタッフ行動マスタリスト</returns>
+        int CancelScStaffAction(CommonParameter cp, string JsonDelActionList);
         
         /// <summary>
-        /// 飲み物マスタへ登録する
+        /// スタッフ行動マスタへ登録する
         /// </summary>
-        /// <param name="JsonDrinkList">マスタに登録するドリンクリスト</param>
-        /// <returns>表示飲み物マスタリスト</returns>
+        /// <param name="JsonDrinkList">マスタに登録するスタッフ行動リスト</param>
+        /// <returns>表示スタッフ行動マスタリスト</returns>
         int RegistActionMaster(CommonParameter cp, string JsonActionList);
     
         /// <summary>

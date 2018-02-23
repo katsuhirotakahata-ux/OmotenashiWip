@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <param name="aData">登録データ</param>
         /// <returns>View</returns>
-        public JsonResult RegistMasterTable(string aData)
+        public JsonResult RegistMasterTable(string aData, string aDelData)
         {
 
             CommonParameter cp = new CommonParameter(FUNC_ID, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
@@ -150,6 +150,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 // トランザクション開始
                 this.Context.Start();
+
+                // 削除された行動を行っているスタッフの行動を全て「出勤」に変更
+                result = this.Context.SC9L09803Service.CancelScStaffAction(cp, aDelData);
 
                 // スタッフ行動マスタを登録
                 result = this.Context.SC9L09803Service.RegistActionMaster(cp, aData);

@@ -63,6 +63,66 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 特定の行動を行っているSCスタッフの行動を「01: 出勤」に変更する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public int CancelScStaffAction(string cdKaisya, string cdTenpo, List<string> infoc)
+        {
+            DbCommand cmd = this.Connection.CreateCommand();
+
+            
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("--スタッフ設定設定(SC9L09803-CancelScStaffAction)");
+            sql.AppendLine("UPDATE");
+            sql.AppendLine("    TVWL317T");
+            sql.AppendLine("SET");
+            sql.AppendLine("    KB_ACTION = :DEFAULT_KB_ACTION,");
+            sql.AppendLine("    KB_SCMODORI = :KB_SCMODORI,");
+            sql.AppendLine("    DT_SCMODORI = :DT_SCMODORI,");
+            sql.AppendLine("    DT_KOSIN = :DT_KOSIN,");
+            sql.AppendLine("    CD_KSNSYA = :CD_KSNSYA,");
+            sql.AppendLine("    CD_KSNKINO = :CD_KSNKINO");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("      CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND CD_TENPO  = :CD_TENPO");
+            sql.AppendLine("  AND KB_ACTION IN");
+            sql.AppendLine("      (");
+            for (int i = 0; i < infoc.Count; i++)
+            {
+                if (i == 0)
+                {
+                    sql.AppendLine(":KB_ACTION_" + infoc[i]);
+                }
+                else
+                {
+                    sql.AppendLine(", :KB_ACTION_" + infoc[i]);
+                }
+
+                cmd.Add(":KB_ACTION_" + infoc[i], infoc[i]);
+            }
+            sql.AppendLine("      )");
+
+            cmd.CommandText = sql.ToString();
+
+            // パラメータ設定
+            cmd.Add(":CD_KAISYA", cdKaisya);
+            cmd.Add(":CD_TENPO", cdTenpo);
+            cmd.Add(":DEFAULT_KB_ACTION", L3Constant.DB.KB_ACTION.OFFICE_IN);
+            cmd.Add(":KB_SCMODORI", String.Empty);
+            cmd.Add(":DT_SCMODORI", String.Empty);
+            cmd.Add(":DT_KOSIN", DateTime.Now);
+            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KSNKINO", ProgramId);
+
+            return ExecuteNonQuery(cmd);
+            
+        }
+
+        /// <summary>
         /// スタッフ設定マスタ削除
         /// </summary>
         /// <param name="cdKaisya"></param>
