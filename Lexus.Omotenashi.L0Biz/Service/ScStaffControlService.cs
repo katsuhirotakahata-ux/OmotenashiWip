@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Data;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Lexus.Omotenashi.Common.Constant;
@@ -173,8 +174,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             int ret = (int)result.OK;
             int cnt = 0;
+            bool flSelfOpen = false;
 
-            this.DbContext.Connection.Open();
+            // コネクション判定
+            if (this.DbContext.Connection.State != ConnectionState.Open)
+            {
+                // コネクションを開く
+                this.DbContext.Connection.Open();
+                flSelfOpen = true;
+            }
 
             // スタッフのスケジュールを取得
             STAFF_SCHEDULE_DTO scSchedule = this.DbContext.ScStaffControlRepository.GetStaffSchedule(cp.cdKaisya, cp.cdTenpo, dto.cdSyain);
@@ -189,7 +197,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 cnt = this.DbContext.Insert<STAFF_SCHEDULE2T_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
 
-            this.DbContext.Connection.Close();
+            // コネクションを開いた場合、コネクションを閉じる
+            if (flSelfOpen)
+            {
+                this.DbContext.Connection.Close();
+            }
 
             return ret;
         }
