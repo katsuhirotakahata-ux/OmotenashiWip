@@ -223,7 +223,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Parameter["IRO"] = data.MjColor;
             // 登録番号
             Parameter["SYABAN"] = data.NoNoSeiri;
-            Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+            if (!string.IsNullOrEmpty(Parameter["SYABAN"]))
+            {
+                Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+            }
             //担当SCまたは店舗
             Parameter["TANTO"] = data.MjWTanto;
             //担当SCコード
@@ -235,7 +238,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //来店目的
             Parameter["MOKUTEKI"] = data.MjUMokuteki;
             //来店目的コード
-            Parameter["MOKUTEKICODE"] = data.CdMokutekiAll.Replace(',', '/');
+            if (!string.IsNullOrEmpty(data.CdMokutekiAll))
+            {
+                Parameter["MOKUTEKICODE"] = data.CdMokutekiAll.Replace(',', '/');
+            }
             //作業完了時間
             Parameter["KANRYO"] = data.DdSagyoEnd + data.TmSagyoEnd;
             //店内エリアコード
