@@ -73,6 +73,7 @@
     <Compile Include="DTO\SC9L00252DTO.cs" />
     <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
+    <Compile Include="IC9L00306Repository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="Interface\IFacilityReservationRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
+    <Compile Include="Interface\IIC9L00306Repository.cs" />
     <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />

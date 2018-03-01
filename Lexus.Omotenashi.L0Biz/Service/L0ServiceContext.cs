@@ -42,6 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
         private IIC9L00304Service _IC9L00304Service;
+        private IIC9L00306Service _IC9L00306Service;
         private IVehicleWashService _VehicleWash = null;
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
@@ -306,6 +307,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IIC9L00304Service IC9L00304Service
         {
             get { return _IC9L00304Service ?? (_IC9L00304Service = BizProxy<IIC9L00304Service>.Create(new IC9L00304Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 工程情報取得サービスを取得する
+        /// </summary>
+        public IIC9L00306Service IC9L00306Service
+        {
+            get { return _IC9L00306Service ?? (_IC9L00306Service = BizProxy<IIC9L00306Service>.Create(new IC9L00306Service((L0ServiceContext)this))); }
         }
 
         /// <summary>
