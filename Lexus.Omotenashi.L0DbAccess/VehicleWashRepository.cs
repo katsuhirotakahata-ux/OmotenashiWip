@@ -1919,7 +1919,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L315V.Y_CD_NYUSYUKKO CD_NYUSYUKKO,        -- 35.入出庫区分");
             sb.AppendLine("   NULL DD_UMODORI,                          -- 37.受付時戻り予定日");
             sb.AppendLine("   NULL TM_UMODORI,                          -- 38.受付時戻り予定時間");
-            sb.AppendLine("   CASE WHEN L315V.P_CD_RTT IS NULL AND L315V.A_CD_RTT IS NULL AND (L315V.CD_MAINTSTAT IS NULL OR L315V.CD_MAINTSTAT <> :CD_MAINSTAT_WAIT) ");
+            sb.AppendLine("   CASE WHEN L315V.P_CD_RTT IS NULL AND L315V.A_CD_RTT IS NULL AND (L315V.CD_MAINTSTAT IS NULL OR L315V.CD_MAINTSTAT = :CD_MAINSTAT_WAIT) ");
             sb.AppendLine("        THEN '0' ");
             sb.AppendLine("        ELSE '1' END FG_NYUKO,               -- 39.入庫状態フラグ");
             //sb.AppendLine("   CASE WHEN YOYAKU.CD_MOKUTEKI = '10' ");
