@@ -777,7 +777,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (dto.CDSRCSYS == 1)
             {
                 // SMB目的名称
-                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN);
+                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN, dto.CDTEITENSB, dto.KBDUO);
                 if (GetRaitenmokuteki != null)
                 {
                     update.MjMokua = GetRaitenmokuteki.MjMokua ?? string.Empty;

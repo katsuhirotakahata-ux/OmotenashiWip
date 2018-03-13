@@ -27,8 +27,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="NO_SYOHIN">SMB商品番号</param>
+        /// <param name="CD_Teitensb">定点整備コード</param>
+        /// <param name="KB_Duo">DUO区分</param>
         /// <returns>通知用来店目的名称</returns>
-        public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string NO_SYOHIN)
+        public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string NO_SYOHIN, string CD_Teitensb, string KB_Duo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -41,11 +43,17 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
             sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND NO_SYOHIN=:NO_SYOHIN");
+            sb.AppendLine(" AND (NO_SYOHIN<>0");
+            sb.AppendLine("   OR (NO_SYOHIN=0");
+            sb.AppendLine("   AND CD_TEITENSB=:CD_TEITENSB");
+            sb.AppendLine("   AND KB_DUO=:KB_DUO))");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             command.Add(":NO_SYOHIN", NO_SYOHIN);
+            command.Add(":CD_TEITENSB", CD_Teitensb ?? string.Empty);
+            command.Add(":KB_DUO", KB_Duo ?? string.Empty);
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
