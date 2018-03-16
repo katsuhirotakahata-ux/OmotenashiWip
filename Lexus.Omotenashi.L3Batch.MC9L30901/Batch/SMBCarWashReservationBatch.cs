@@ -9,6 +9,7 @@ using System.Data.Common;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 
@@ -23,6 +24,8 @@ namespace Lexus.Omotenashi.L3Batch
         //サービスコンテキスト生成
         static L3ServiceContext L3ServiceContext;
 
+        private const string FUNC_ID = "MC9L30901";
+
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -31,13 +34,38 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("SMBCarWashReservationBatchStart. "));
 
-            //サービスコンテキスト生成
-            L3ServiceContext = new L3ServiceContext("MC9L30901");
+            try
+            {
+                //L0コンテキスト取得
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-            //configから設定値を取得
-            string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-            string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
 
+                //サービスコンテキスト生成
+                L3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                // 対象店舗分処理を繰り返す
+                for (int i = 0; i < tList.Count; i++)
+                {
+                    GetCarWashReservProcess(tList[i].CdKaisya, tList[i].CdTenpo);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+
+            //バッチ処理終了メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30901", DateTime.Now);
+
+            //バッチ処理終了時間をログ出力
+            Log.Info(string.Format("SMBCarWashReservationBatchEnd. "));
+        }
+
+        static void GetCarWashReservProcess(string kaisyaCode, string tenpoCode)
+        {
             //設定値をログ出力
             Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode));
 
@@ -46,8 +74,10 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
-                CommonKey commonKey = new CommonKey() {
-                    KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
+                CommonKey commonKey = new CommonKey()
+                {
+                    KaisyaCd = kaisyaCode,
+                    TenpoCd = tenpoCode
                 };
 
                 // 洗車予約削除対象取得
@@ -87,17 +117,11 @@ namespace Lexus.Omotenashi.L3Batch
                     L3ServiceContext.L3PushNotify.SendNotifySMBCarWashReservation(L3ServiceContext.UserId, commonKey);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
-
-            //バッチ処理終了メッセージ、コンソール出力
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30901", DateTime.Now);
-
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("SMBCarWashReservationBatchEnd. "));
         }
 
         #region 洗車予約削除

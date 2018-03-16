@@ -37,10 +37,39 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("NoticeWorkWarningBatchStart. "));
 
-            //configから設定値を取得
-            string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-            string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
+            try
+            {
+                //L0コンテキスト取得
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
+
+                // 対象店舗分処理を繰り返す
+                for (int i = 0; i < tList.Count; i++)
+                {
+                    NoticeProcess(l0ServiceContext, tList[i].CdKaisya, tList[i].CdTenpo);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+
+            //バッチ処理終了時間をログ出力
+            Log.Info("NoticeWorkWarningBatchEnd. ");
+
+            //バッチ処理終了メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30340", DateTime.Now);
+
+        }
+
+        /// <summary>
+        /// 店舗毎処理
+        /// </summary>
+        static void NoticeProcess(L0ServiceContext l0ServiceContext, string kaisyaCode, string tenpoCode)
+        {
             //設定値をログ出力
             Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode));
 
@@ -64,11 +93,9 @@ namespace Lexus.Omotenashi.L3Batch
                     cdTenpo = tenpoCode
                 };
 
-                //L0コンテキスト取得
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
                 //設定値マスタからサービス入庫区分取得
-                SettingMasterModel setting = l0ServiceContext.SettingMaster.GetSettingMaster(commonParam.cdKaisya, commonParam.cdTenpo, 
-                                                                                             L3Constant.DB.CD_GMBLOCK.L01, 
+                SettingMasterModel setting = l0ServiceContext.SettingMaster.GetSettingMaster(commonParam.cdKaisya, commonParam.cdTenpo,
+                                                                                             L3Constant.DB.CD_GMBLOCK.L01,
                                                                                              L3Constant.CD_SETTING.KB_SERVICE_DISP);
 
                 // 在店顧客情報取得
@@ -88,17 +115,13 @@ namespace Lexus.Omotenashi.L3Batch
                     NoticeFirstTeitya(commonParam, instoreCustomer, setting.SettingValue);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
 
-            //バッチ処理終了時間をログ出力
-            Log.Info("NoticeWorkWarningBatchEnd. ");
-
-            //バッチ処理終了メッセージ、コンソール出力
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30340", DateTime.Now);
+            return;
         }
 
         /// <summary>
