@@ -65,6 +65,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L00252Service _SC9L00252Service = null;
         private IScStaffControlService _ScStaffControlService;
         private ISC9L09803Service _SC9L09803Service;
+        private IGetBatchTargetTenpoService _GetBatchTargetTenpoService;
 
         private ISC9L09801Service _SC9L09801;
         private ISC9L09802Service _SC9L09802;
@@ -516,6 +517,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L09803Service SC9L09803Service
         {
             get { return _SC9L09803Service ?? (_SC9L09803Service = BizProxy<ISC9L09803Service>.Create(new SC9L09803Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタ取得
+        /// </summary>
+        public IGetBatchTargetTenpoService GetBatchTargetTenpoService
+        {
+            get { return _GetBatchTargetTenpoService ?? (_GetBatchTargetTenpoService = BizProxy<IGetBatchTargetTenpoService>.Create(new GetBatchTargetTenpoService((L0ServiceContext)this))); }
         }
 
         #region テーブル
