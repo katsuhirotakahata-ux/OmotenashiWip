@@ -764,6 +764,32 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region バッチ処理対象店舗マスタ(TVWL034M) 定数値
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタクラス
+        /// </summary>
+        public static class TVWL034MConst
+        {
+            /// <summary>
+            /// 有効フラグ
+            /// </summary>
+            public static class FL_ENABLE
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static readonly string DISABLE = "0";
+
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static readonly string ENABLE = "1";
+            }
+        }
+
+        #endregion
+
         #region 画面表示エラーメッセージ 定数値
 
         /// <summary>
