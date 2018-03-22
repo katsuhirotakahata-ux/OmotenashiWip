@@ -374,6 +374,16 @@ namespace Lexus.Omotenashi.Common.Constant
             /// </summary>
             public const string FIRST_TEA_WARNING = "0028";
 
+            /// <summary>
+            /// 0029:作業完了通知有無区分
+            /// </summary>
+            public const string WORK_COMP_NOICE = "0029";
+
+            /// <summary>
+            /// 0030:作業遅延通知有無区分
+            /// </summary>
+            public const string WORK_DELAY_NOTICE = "0030";
+
         }
 
 
@@ -1569,6 +1579,36 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 1工程管理
                 /// </summary>
                 public const string SINGLE = "1";
+            }
+            #endregion
+
+            #region 作業完了通知区分
+            public static class KB_WORK_COMP_NOTICE
+            {
+                /// <summary>
+                /// 通知有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region 作業遅延通知区分
+            public static class KB_WORK_DELAY_NOTICE
+            {
+                /// <summary>
+                /// 通知有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
             }
             #endregion
 

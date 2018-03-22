@@ -395,6 +395,25 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0023";
                 }
+
+                /// <summary>
+                /// 洗車管理有無区分
+                /// </summary>
+                public static class WashManageKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0024";
+                    /// <summary>
+                    /// 洗車管理有
+                    /// </summary>
+                    public static readonly string ON = "1";
+                    /// <summary>
+                    /// 洗車管理無
+                    /// </summary>
+                    public static readonly string OFF = "0";
+                }
             }
 
             /// <summary>
