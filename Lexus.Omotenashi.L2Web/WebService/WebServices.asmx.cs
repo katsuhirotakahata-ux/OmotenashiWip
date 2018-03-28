@@ -1865,7 +1865,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty, true);
 
                         // 同一顧客車両の来店通知情報を全て削除する
-                        var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl);
+                        var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl, dto.CdKaisya, dto.CdTenpo);
                         List<decimal> delRttId = new List<decimal>();
                         foreach (var item in raitenTutiList.Where(p => L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(p.CdUkest) ||
                             L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(p.CdUkest) || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(p.CdUkest)))

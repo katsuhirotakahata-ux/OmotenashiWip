@@ -94,8 +94,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl);
+        DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl, string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 受付ｽﾃｰﾀｽを更新する

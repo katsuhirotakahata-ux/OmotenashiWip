@@ -316,7 +316,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, cdKaisya, cdTenpo);
 
             foreach (var item in douituRttList.Where(p => p.CdRtt != raitenTutiDto.CdRtt))
             {
@@ -391,7 +391,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, cdKaisya, cdTenpo);
 
             // 洗車予約の強制キャンセル 又は 削除対象の来店通知情報以外に同一顧客車両の来店通知情報が存在しない場合
             if (isForced || douituRttList.Count() == 1)
@@ -576,12 +576,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>来店通知情報</returns>
-        public List<NotifyVisitModel> GetRaitenTutiInfoToSameCustVcl(decimal cdCstmr, decimal cdVcl)
+        public List<NotifyVisitModel> GetRaitenTutiInfoToSameCustVcl(decimal cdCstmr, decimal cdVcl, string cdKaisya, string cdTenpo)
         {
             var raitenDataList = new List<NotifyVisitModel>();
             // 来店通知情報の取得
-            var dtRaitenTuti = DbContext.ReceptionRepository.GetRaitenTutiData(cdCstmr, cdVcl);
+            var dtRaitenTuti = DbContext.ReceptionRepository.GetRaitenTutiData(cdCstmr, cdVcl, cdKaisya, cdTenpo);
             if (dtRaitenTuti.Rows.Count == 0)
             {
                 return raitenDataList;
@@ -613,7 +615,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var raitenTutiDto = this.GetRaitenTuti(cdRtt);
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
 
             // 復活対象の来店通知情報以外で同一顧客車両の来店通知情報が存在する場合
             if (douituRttList.Count(p => p.CdRtt != raitenTutiDto.CdRtt) < 1)

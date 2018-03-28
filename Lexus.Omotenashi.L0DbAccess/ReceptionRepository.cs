@@ -131,11 +131,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                     sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
                     sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                    sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
+                    sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                     command.Add(":CD_CSTMR", dto.MeiKokyakuId);
                     command.Add(":CD_VCL", dto.SyaryoId);
                     command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
                     command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                     command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                    command.Add(":CD_KAISYA", dto.KaisyaCd ?? string.Empty);
+                    command.Add(":CD_TENPO", dto.TenpoCd ?? string.Empty);
                 }
                 else
                 {
@@ -423,8 +427,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl)
+        public DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl, string cdKaisya, string cdTenpo)
         {
             var dt = new DataTable();
             using (var command = this.Connection.CreateCommand())
@@ -437,6 +443,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
                 sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                 
                 command.CommandText = sql.ToString();
 
@@ -446,6 +454,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
                 command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                 command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_KAISYA", cdKaisya ?? string.Empty);
+                command.Add(":CD_TENPO", cdTenpo ?? string.Empty);
 
                 this.Fill(dt, command);
             }
