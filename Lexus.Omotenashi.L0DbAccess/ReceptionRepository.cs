@@ -264,8 +264,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <param name="kbWashMoto">洗車予約取得元区分</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto)
+        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto, string cdKaisya, string cdTenpo)
         {
             int ret = 0;
 
@@ -287,12 +289,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
                     sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
                     sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
-                    sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') "); 
+                    sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                    sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
+                    sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_VCL", cdVcl);
                     command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
                     command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                     command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                    command.Add(":CD_KAISYA", cdKaisya ?? string.Empty);
+                    command.Add(":CD_TENPO", cdTenpo ?? string.Empty);
                 }
                 else
                 {
