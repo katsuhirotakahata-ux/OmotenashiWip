@@ -502,7 +502,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else
                         {
                             // 対象の来店通知テーブルの洗車予約情報をクリアする
-                            ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty);
+                            ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
                         }
                     }
                 }
@@ -534,8 +534,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             // 取得した値で来店通知テーブルの洗車予約情報を更新
                             this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
-                                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard,
-                                string.Empty, string.Empty);
+                                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                         }
 
                         // 実績の紐づけ
@@ -637,7 +636,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else
                     {
                         // 対象の来店通知テーブルの洗車予約情報をクリアする
-                        ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(notifyVisitModel.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty);
+                        ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(notifyVisitModel.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
                     }
                 }
             }
@@ -1366,8 +1365,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 取得した値で来店通知テーブルの洗車予約情報を更新
             this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(model.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
-                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard,
-                string.Empty, string.Empty);
+                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
         }
 
         /// <summary>

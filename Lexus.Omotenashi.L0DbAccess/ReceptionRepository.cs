@@ -264,10 +264,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <param name="kbWashMoto">洗車予約取得元区分</param>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdKaisya">会社コード（規定値null）</param>
+        /// <param name="cdTenpo">店舗コード（規定値null）</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto, string cdKaisya, string cdTenpo)
+        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto, string cdKaisya = null, string cdTenpo = null)
         {
             int ret = 0;
 
