@@ -133,6 +133,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cp.GetSettingMaster(PgConst.L03, new L0ServiceContext(FUNC_ID, Context));
                 model.AutoRefreshInterval = cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL) ?? 10;
 
+                //洗車管理機能有無の情報取得
+                cp.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
+                model.WashManage = cp.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+
                 return View(model);
             }
             catch (Exception ex)

@@ -328,6 +328,8 @@ var app = {
          */
         ProcessingFlg: '',
 
+        //洗車管理機能有無フラグ
+        WashManage: '',
 
     },
 
@@ -1331,7 +1333,7 @@ var app = {
                     // 処理中パネル非表示
                     L3Common.LoadComplete();
 
-                } else if (ret.length == 0) {   
+                } else if (ret.length == 0 || L30341Model.WashManage == '0') {
                     /* 退店登録処理 */
                     L30341Biz.RegistCustomerOutside(selectData);
 

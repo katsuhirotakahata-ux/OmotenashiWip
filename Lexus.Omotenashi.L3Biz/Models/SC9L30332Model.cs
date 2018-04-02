@@ -60,6 +60,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public Dictionary<string, string> tAreaSelect { get; set; }
 
         /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string WashManage { get; set; }
+
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30332Model() 

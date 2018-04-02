@@ -37,11 +37,11 @@
     
     // 警告判定.
     var warningType = 0;
-    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now) && (Model.NoticeCompletedKb.Equals("1")))
     {
         warningType = 1;
     }
-    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now) && (Model.NoticeDelayKb.Equals("1")))
     {
         warningType = 2;
     }
@@ -152,6 +152,9 @@
          @*                  *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
          @*                  *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
          @* アラート状態     *@ data-warningtype="@warningType"
+         @* 洗車管理有無区分 *@ data-washmanagementkb="@Model.WashManagementKb"
+         @* 作業完了通知区分 *@ data-noticecompletedkb="@Model.NoticeCompletedKb"
+         @* 作業遅延通知区分 *@ data-noticedelaykb="@Model.NoticeDelayKb"
          >
         <div class="L30337-divChipSub">
             <table class="L30337-tblChip">

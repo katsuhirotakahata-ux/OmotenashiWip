@@ -336,6 +336,22 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string FTeicyaFlg { get; set; }
 
         /// <summary>
+        /// 洗車管理有無区分  0:洗車なし 1:洗車あり
+        /// </summary>
+        public string WashManagementKb { get; set; }
+
+        /// <summary>
+        /// 完了通知区分(対象:PC&Watch) 0:通知しない 1:通知する
+        /// </summary>
+        public string NoticeCompletedKb { get; set; }
+
+        /// <summary>
+        /// 遅延通知区分(対象:PC&Watch) 0:通知しない 1:通知する
+        /// </summary>
+        public string NoticeDelayKb { get; set; }
+
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30337Model()

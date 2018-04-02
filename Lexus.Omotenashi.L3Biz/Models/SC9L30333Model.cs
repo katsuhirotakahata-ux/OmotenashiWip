@@ -19,6 +19,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public int TeaWarning { get; set; }
         public int DelayWarning { get; set; }
         public int CompleteWarning { get; set; }
+        
+        /// <summary>
+        /// 洗車管理機能有無区分
+        /// </summary>
+        public string WashManage { get; set; }
 
         /// <summary>
         /// 選択タブ用モデル

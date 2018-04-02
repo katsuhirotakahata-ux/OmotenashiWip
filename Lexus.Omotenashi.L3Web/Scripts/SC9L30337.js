@@ -369,40 +369,39 @@ var L30337Const;
             // 作業状況をチェックする
             if (attr.IsWork) {
                 // 作業完了.
-                //if (attr.completed) {
-                //if (attr.isCheckCompletedInfo) {
 
-                    if ((attr.workComp == true) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1") {
+                if ((attr.workComp == true) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1"
+                  && attr.NoticeCompletedKb == "1")
+                {
 
-                        // 作業完了を表示.
-                        L30337.removeClass(warning, 'L30337-hidden');
-                        L30337.removeClass(spnCompleted, 'L30337-hidden');
-                        L30337.addClass(spnDelayed, 'L30337-hidden');
-                        L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
-                        L30337.addClass(spnTeaTime, 'L30337-hidden');
-                        aChip.attr('data-warningtype', 1);
-                        return;
-                    }
-                    if (attr.completed) {
+                    // 作業完了を表示.
+                    L30337.removeClass(warning, 'L30337-hidden');
+                    L30337.removeClass(spnCompleted, 'L30337-hidden');
+                    L30337.addClass(spnDelayed, 'L30337-hidden');
+                    L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
+                    L30337.addClass(spnTeaTime, 'L30337-hidden');
+                    aChip.attr('data-warningtype', 1);
+                    return;
+                }
+                if (attr.completed) {
 
-                        // 作業完了アイコン表示.
-                        L30337.removeClass(warning.siblings('.L30337-imgCheck'), 'L30337-hidden');
-                    }
-                //} else {
+                    // 作業完了アイコン表示.
+                    L30337.removeClass(warning.siblings('.L30337-imgCheck'), 'L30337-hidden');
+                }
 
-                    // 作業遅延.
-                    if ((attr.outTime != null) && (!attr.checkCompleted) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1") {
-
-                        // 作業遅延を表示.
-                        L30337.removeClass(warning, 'L30337-hidden');
-                        L30337.addClass(spnCompleted, 'L30337-hidden');
-                        L30337.removeClass(spnDelayed, 'L30337-hidden');
-                        L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
-                        L30337.addClass(spnTeaTime, 'L30337-hidden');
-                        aChip.attr('data-warningtype', 2);
-                        return;
-                    }
-                //}
+                // 作業遅延.
+                if ((attr.outTime != null) && (!attr.checkCompleted) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1"
+                  && attr.NoticeDelayKb == "1")
+                {
+                    // 作業遅延を表示.
+                    L30337.removeClass(warning, 'L30337-hidden');
+                    L30337.addClass(spnCompleted, 'L30337-hidden');
+                    L30337.removeClass(spnDelayed, 'L30337-hidden');
+                    L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
+                    L30337.addClass(spnTeaTime, 'L30337-hidden');
+                    aChip.attr('data-warningtype', 2);
+                    return;
+                }
             }
             // 呈茶(親チップ)
             if (attr.chipType == "1" && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())
@@ -677,6 +676,9 @@ var L30337Const;
             var elapsedTimeTea = aChip.data('elapsed-time-tea');
             var elapsedTimeDelayed = aChip.data('elapsed-time-delayed');
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed');
+            var WashManageKb = aChip.data('washmanagekb');
+            var NoticeCompletedKb = aChip.data('noticecompletedkb');
+            var NoticeDelayKb = aChip.data('noticedelaykb');
 
             return {
                 chipNo: chipNo,
@@ -717,6 +719,9 @@ var L30337Const;
                 /* 呈茶/再呈茶アラート表示フラグ*/  nteicyaFlg: nteicyaFlg,
                 /* 初回呈茶指示フラグ*/  fteicyaFlg: fteicyaFlg,
                 /* アラート状態      */  warningtype: warningtype,
+                /* 洗車管理有無区分  */  WashManagementKb : WashManageKb,
+                /* 作業完了通知有無区分*/ NoticeCompletedKb : NoticeCompletedKb,
+                /* 作業遅延通知有無区分*/ NoticeDelayKb : NoticeDelayKb,
             };
         },
 

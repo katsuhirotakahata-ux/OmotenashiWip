@@ -186,6 +186,9 @@ var L30332Const;
         /* 外出エリア有フラグ */
         IsOutArea: "",
 
+        /* 洗車管理機能有無区分 */
+        washManage: '',
+
     },
 
     /**
@@ -1222,6 +1225,7 @@ var L30332Const;
             L30337Model.draggingData.mCustomerNo = L30332.GetChipParameter(target, 'data-mcustomer-no');
             L30337Model.draggingData.vehicleId = L30332.GetChipParameter(target, 'data-vehicle-id');
 
+
             // コピーチップ表示を消す
             L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
 
@@ -1636,7 +1640,7 @@ var L30332Const;
             }
 
             // メインチップのみ洗車枠の解放処理をする
-            if (aChipKb == "1") {
+            if (aChipKb == "1" && L30332Model.washManage == "1") {
                 var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
                     {
                         rttId: aRttid

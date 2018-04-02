@@ -48,7 +48,7 @@ var L30333Const
             CdTenpo: '',
             Floor: '01',
             AutoRefreshInterval: 10,
-
+            WashManage: '',
             // アクションパス保持用
             Action: {
                 GET_CHIP_DATA: '',
@@ -2176,7 +2176,7 @@ $(function () {
                     if (washNo == -2) {
                         L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011'])
                     }
-                    else if (washNo == -1) {
+                    else if (washNo == -1 || L30333Model.Setting.WashManage == "0") {
                         // 洗車無し
                         outProc();
                     }

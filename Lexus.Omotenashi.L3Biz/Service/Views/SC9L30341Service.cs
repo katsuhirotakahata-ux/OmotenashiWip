@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -57,27 +58,31 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo)
+        //public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo)
+        public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
+            if (string.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
             }
             // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
+            if (string.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+
+            //ResultData.setParameter(cp.cdKaisya, cp.cdTenpo, customerList);
+            ResultData.setParameter(customerList, washManage);
+            ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -92,17 +97,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="target">検索対象</param>
         /// <param name="word">検索条件</param>
         /// <returns></returns>
-        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word)
+        //public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word)
+        public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
+            if (string.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
             }
             // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
+            if (string.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
@@ -126,10 +132,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word, isKanji);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            //ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.setParameter(customerList, washManage);
+            ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -146,17 +154,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
         /// <returns></returns>
-        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo)
+        //public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo)
+        public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word, decimal rttId, decimal chipNo)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
+            if (string.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
             }
             // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
+            if (string.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
@@ -180,10 +189,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word, rttId, chipNo, isKanji);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, rttId, chipNo, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            //ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.setParameter(customerList, washManage);
+            ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
