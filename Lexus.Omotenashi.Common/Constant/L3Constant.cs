@@ -384,6 +384,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// </summary>
             public const string WORK_DELAY_NOTICE = "0030";
 
+            /// <summary>
+            /// 0031:SCスタッフ表示区分
+            /// </summary>
+            public const string SC_STAFF_SHOW = "0031";
+
         }
 
 
@@ -1607,6 +1612,21 @@ namespace Lexus.Omotenashi.Common.Constant
 
                 /// <summary>
                 /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region SCスタッフ表示有無区分
+            public static class KB_SC_STAFF_SHOW
+            {
+                /// <summary>
+                /// 表示有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 表示無し
                 /// </summary>
                 public const string OFF = "0";
             }

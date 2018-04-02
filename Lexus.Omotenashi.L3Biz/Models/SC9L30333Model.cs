@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -24,6 +25,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 洗車管理機能有無区分
         /// </summary>
         public string WashManage { get; set; }
+
+        /// <summary>
+        /// SCスタッフ表示区分
+        /// </summary>
+        public string KbShowSC { get; set; }
 
         /// <summary>
         /// 選択タブ用モデル
@@ -309,5 +315,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
         }
         #endregion
+
+
     }
 }

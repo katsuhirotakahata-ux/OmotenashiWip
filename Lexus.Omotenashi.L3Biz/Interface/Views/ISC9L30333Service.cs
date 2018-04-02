@@ -211,6 +211,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         decimal GetFreeWash(CommonParameter cp, decimal rttId);
 
         /// <summary>
+        /// SCスタッフ表示区分取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>0: 表示無し, 1: 表示あり</returns>
+        string GetKbShowSc(CommonParameter cp);
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="kaisyaCd"></param>

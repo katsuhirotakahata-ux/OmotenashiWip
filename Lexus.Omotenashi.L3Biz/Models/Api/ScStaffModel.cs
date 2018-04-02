@@ -146,4 +146,34 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
         public List<OutTimeModel> OutTimeModelDate { get; set; }
     }
 
+    /// <summary>
+    /// スタッフリスト
+    /// </summary>
+    public class StaffList
+    {
+        /// <summary>
+        /// スタッフ情報
+        /// </summary>
+        public List<ScStaffModel> staff { get; set; }
+
+        /// <summary>
+        /// スタッフステータス一覧
+        /// </summary>
+        public List<StaffActionModel> actionList { get; set; }
+
+        /// <summary>
+        /// 外出時戻り時間一覧
+        /// </summary>
+        public OutTimeScheduleModel outTimeList { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public StaffList()
+        {
+            staff = new List<ScStaffModel>();
+            actionList = new List<StaffActionModel>();
+            outTimeList = new OutTimeScheduleModel();
+        }
+    }
 }

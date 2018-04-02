@@ -79,6 +79,8 @@
 .L30336-content {
     background: #1E1E1E;
     height: 919px;
+    position: relative;
+    overflow: hidden;
 }
 
 /* バッジ */

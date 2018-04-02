@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -136,6 +137,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 //洗車管理機能有無の情報取得
                 cp.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
                 model.WashManage = cp.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+                
+                //SCスタッフ表示区分取得
+                model.KbShowSC = Context.SC9L30333.GetKbShowSc(cp);
 
                 return View(model);
             }
@@ -1130,6 +1134,201 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region スタッフ情報
+        /// <summary>
+        /// SC情報取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetScInfo()
+        {
+            // 共通パラメータ
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            List<ScStaffModel> staffList = new List<ScStaffModel>();
+            List<StaffActionModel> actionList = new List<StaffActionModel>();
+            OutTimeScheduleModel outTimeList = new OutTimeScheduleModel();
+
+            try
+            {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
+                // スタッフ情報取得
+                staffList = Context.scStaff.GetStaffData(cp);
+
+                // スタッフステータス一覧取得
+                actionList = Context.scStaff.GetStaffAction(cp);
+
+                // 外出時戻り時間リスト取得
+                outTimeList = Context.scStaff.GetOutTimeList(cp);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList, outTimeList = outTimeList });
+
+        }
+
+        /// <summary>
+        /// スタッフ紐づけ
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="scId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetStaffBind(string rttId, List<string> scId)
+        {
+            // 共通パラメータ
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            int ret = 0;
+
+            // SC紐づけ
+            List<SetScInfo> scOutai = new List<SetScInfo>();
+
+            // SCリスト作成
+            for (int i = 0; i < scId.Count; i++)
+            {
+                // SC情報追加
+                scOutai.Add(new SetScInfo(scId[i]));
+            }
+
+            // SC紐づけ処理
+            decimal dRttId = 0;
+            if (Util.IsNullOrEmpty(rttId) == false && decimal.TryParse(rttId, out dRttId))
+            {
+                try
+                {
+                    this.Context.Start();
+
+                    ret = this.Context.scStaff.SetScOutai(cp, dRttId, scOutai);
+
+                    this.Context.Success();
+
+                    // 通知送信
+                    if (ret == ReturnCode.SUCCESS)
+                    {
+                        // コンテキスト再生成
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                        // SC紐づけ通知
+                        l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, dRttId, true);
+
+                        // SC在店設定変更通知
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    this.Context.Abort();
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                }
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// スタッフ紐づけ解除
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="scId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetStaffUnbind(string rttId)
+        {
+            // 共通パラメータ
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            // SC紐づけ解除
+            int ret = 0;
+            decimal aRttId = 0;
+            if (Util.IsNullOrEmpty(rttId) == false && decimal.TryParse(rttId, out aRttId))
+            {
+                try
+                {
+                    this.Context.Start();
+
+                    // L0のコンテキスト生成
+                    L0ServiceContext l0context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                    // SC紐づけ解除
+                    ret = l0context.ScStaffControlService.SetScOutaiCancel(cp, aRttId);
+
+                    this.Context.Success();
+
+                    // 通知送信
+                    if (ret == ReturnCode.SUCCESS)
+                    {
+                        // コンテキスト再生成
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                        // SC紐づけ通知
+                        l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, aRttId, false);
+
+                        // SC在店設定変更通知
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    }
+
+
+                }
+                catch (Exception ex)
+                {
+                    this.Context.Abort();
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                }
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// スタッフステータス更新
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetScStatus(string SyainCd, string ActionKb, string ScModoriKb = null, string RetTIme = null)
+        {
+            // 共通パラメータ
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            int ret = 0;
+            try
+            {
+                this.Context.Start();
+
+                ret = this.Context.scStaff.SetScStatus(cp, SyainCd, ActionKb, ScModoriKb, RetTIme);
+
+                this.Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // コンテキスト再生成
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                    // SC在店設定変更通知
+                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            return Json(ret);
+        }
+
+        #endregion
         /// <summary>
         /// エラーメッセージ取得
         /// </summary>
