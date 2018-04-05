@@ -735,6 +735,7 @@ var L30333Const
             $(chip).droppable({
                 accept: L3Common.formatString('.{0}, .L30336-memo, .ScStaffChip, .ScDrags, .divScName', L30333Const.C_CLASS_CHIP),
                 greeedy: false,
+                tolerance: 'pointer',
                 drop: L30333.onChipDrop,
                 over: function (event, ui) {
                     if (L30337Model.draggingData.id == $(event.target).data('id') &&
@@ -1294,12 +1295,12 @@ var L30333Const
                     gPushQueue.StopMonitor();
 
                     // SCの社員コードを取得保持
-                    //L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
+                    //L30333Model.DragScData.ScCode = L30333.GetChipParameter(event.target, 'data-sc-code');
                 },
                 stop: function (event, ui) {
 
                     // SCの選択状態を解除
-                    // L30332.scSelectClear();
+                    // L30333.scSelectClear();
 
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
@@ -2020,11 +2021,11 @@ var L30333Const
                           },
                           function (data, textStatus, xhr) {
                               if (data != "0") {
-                                  L30332Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333013']);
+                                  L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333013']);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30333Model.ErrMsg['MSG30333013'], XMLHttpRequest, textStatus, errorThrown);
+                              L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333013'], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
 
@@ -2665,6 +2666,7 @@ $(function () {
         $("#ScAreaList").droppable({
             accept: ".L30337-divChip",
             greedy: true,
+            tolerance: 'pointer',
             drop: function (event, ui) {
 
                 var id = L30337Model.draggingData.id;
