@@ -6,9 +6,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Diagnostics;
@@ -435,7 +433,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 Message = string.Empty
             };
 
-            string washFunc = string.Empty;
+			IC9L00306Model watchSettings = new IC9L00306Model();
 
             //　エビデンス出力
             WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
@@ -455,8 +453,9 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 // 入力チェック
                 l0ServiceContext.IC9L00306Service.CheckXmlData(xmlData);
 
-                // 設定値情報取得
-                washFunc = l0ServiceContext.IC9L00306Service.GetWashFunc(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+				//ウォッチ設定値情報取得
+				watchSettings = l0ServiceContext.IC9L00306Service.GetWatchSettings(xmlData);
+
             }
             catch (WebServiceException wex)
             {
@@ -480,7 +479,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             finally
             {
                 // ResponseXML生成
-                resData = l0ServiceContext.IC9L00306Service.CreateResponseXml(Common, washFunc, rcvTime);
+				resData = l0ServiceContext.IC9L00306Service.CreateResponseXml(Common, watchSettings, rcvTime);
 
                 using (StringWriter writer = new StringWriter())
                 {
