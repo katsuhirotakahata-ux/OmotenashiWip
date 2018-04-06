@@ -2290,8 +2290,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // サービスコンテキスト
             var l0ServiceContext = new L0ServiceContext(FUNC_ID_GET_WELCOME_LIST);
 
-            // トランザクション開始
-            l0ServiceContext.Start();
 
             try
             {
@@ -2308,28 +2306,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // お出迎え指示リスト取得
                 list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
-                // トランザクション終了[コミット]
-                l0ServiceContext.Success();
             }
             catch (WebServiceException wex)
             {
-                // トランザクション終了[ロールバック]
-                l0ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
             }
             catch (InvalidOperationException xmlEx)
             {
-                // トランザクション終了[ロールバック]
-                l0ServiceContext.Abort();
                 Common.ResultCode = WebServiceUtil.XmlError;
                 Common.Message = xmlEx.Message;
                 Log.Error(xmlEx.Message);
             }
             catch (Exception ex)
             {
-                // トランザクション終了[ロールバック]
-                l0ServiceContext.Abort();
                 Common.ResultCode = WebServiceUtil.SystemError;
                 Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
                 Log.Error(ex.Message);
