@@ -92,9 +92,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                        + "  FROM TVWL111T "
                        + "  LEFT JOIN TVWL110M "
                        + "    ON TVWL110M.CD_SISETU = TVWL111T.CD_SISETU "
-                       + " WHERE TVWL111T.CD_YOYAKU = :CD_YOYAKU "
                        + "   AND TVWL110M.CD_KAISYA = :CD_KAISYA "
                        + "   AND TVWL110M.CD_TENPO = :CD_TENPO "
+                       + " WHERE TVWL111T.CD_YOYAKU = :CD_YOYAKU "
                        + " ORDER BY TVWL110M.NU_DISPORDR "
                        + "        , TVWL111T.DD_KAISI "
                        + "        , TVWL111T.DT_KAISI ";
