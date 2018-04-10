@@ -1308,7 +1308,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 予約無しの場合
                     // 同一顧客車両の来店通知情報を取得する
-                    var douituRttList = this.ServiceContext.ReceptionService.GetRaitenTutiInfoToSameCustVcl(notifyEntity.CdCstmr, notifyEntity.CdVcl);
+                    var douituRttList = this.ServiceContext.ReceptionService.GetRaitenTutiInfoToSameCustVcl(notifyEntity.CdCstmr, notifyEntity.CdVcl, notifyEntity.CdKaisya, notifyEntity.CdTenpo);
 
                     if (douituRttList.Any())
                     {

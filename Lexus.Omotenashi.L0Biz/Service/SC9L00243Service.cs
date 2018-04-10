@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
                     {
                         detail.FacilityReservationList = this.ServiceContext.FacilityReservationService
-                            .GetFacilityReservationList(detail.CdUmokuteki, GetTableRowDataDecimal(row, "CD_YOYAKU"), rttCd);
+                            .GetFacilityReservationList(detail.CdUmokuteki, GetTableRowDataDecimal(row, "CD_YOYAKU"), kaisyaCd, tenpoCd, rttCd);
 
                     }
                     detailList.Add(detail);

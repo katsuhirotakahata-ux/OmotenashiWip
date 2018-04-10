@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(item.CdMokuteki) ||
                     L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki))
                 {
-                    item.FacilityReservationList = this.ServiceContext.FacilityReservationService.GetFacilityReservationList(item.CdMokuteki, item.CdYoyaku, item.CdRtt);
+                    item.FacilityReservationList = this.ServiceContext.FacilityReservationService.GetFacilityReservationList(item.CdMokuteki, item.CdYoyaku, item.CdKaisya, item.CdTenpo, item.CdRtt);
                 }
             }
 
@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery ||
                         item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
                     {
-                        item.FacilityReservationList = this.ServiceContext.FacilityReservationService.GetFacilityReservationList(item.CdMokuteki, item.CdYoyaku, item.CdRtt);
+                        item.FacilityReservationList = this.ServiceContext.FacilityReservationService.GetFacilityReservationList(item.CdMokuteki, item.CdYoyaku, item.CdKaisya, item.CdTenpo, item.CdRtt);
                     }
                 }
             }
