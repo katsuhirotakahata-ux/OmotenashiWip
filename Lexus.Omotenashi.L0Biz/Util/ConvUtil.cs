@@ -261,15 +261,17 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// 作業完了チェック処理
         /// </summary>
         /// <returns></returns>
-        public static bool IsWorkComplete(string cdMokuteki, string cdMaintStatus, string cdWashStatus, string cdWipeStatus, bool IsWashCancel)
+        public static bool IsWorkComplete(string cdMokuteki, string cdMaintStatus, string cdWashStatus, string cdWipeStatus, bool IsWashCancel, string WashManageKb)
         {
             bool IsWorkComp = false;
 
             switch (cdMokuteki)
             {
+
+                // サービス
                 case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
-                    // サービス
-                    if (IsWashCancel)
+                    // サービス+洗車ありモード
+                    if (IsWashCancel && WashManageKb.Equals(L0Constant.TVWL003MConst.L0.WashManageKbn.ON))
                     {
                         // 洗車あり　整備/洗車/拭上の完了をチェック
                         if (cdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE &&

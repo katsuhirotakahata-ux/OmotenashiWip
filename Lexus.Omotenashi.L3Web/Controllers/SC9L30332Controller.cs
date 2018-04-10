@@ -62,8 +62,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            //洗車管理機能有無の情報取得
+            this.cp.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
+            string washManage = this.cp.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
             // 初期パラメータ取得
-            this.Model = this.Context.SC9L30332.GetInitParameter(this.cp);
+            this.Model = this.Context.SC9L30332.GetInitParameter(this.cp, washManage);
 
             // 設定値を取得する
             cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));

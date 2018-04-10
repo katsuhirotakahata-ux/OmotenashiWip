@@ -7,21 +7,18 @@
 
     // 警告判定
     var warningType = 0;
-    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now) && (Model.NoticeCompletedKb.Equals("1")))
     {
         warningType = 1;
     }
-    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now) && (Model.NoticeDelayKb.Equals("1")))
     {
         warningType = 2;
     }
-    //else if (Model.IsCheckTeaTime.Equals("1"))
     else if (Model.NTeicyaFlg.Equals("1") && Model.FTeicyaFlg.Equals("0") && Model.ChipType.Equals("1") && Model.ElapseTimeTea.HasValue && Model.ElapseTimeTea < DateTime.Now)
     {
         warningType = 3;
     }
-    //else if ((Model.IsCheckTeaTime.Equals("2")) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
-    //else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
     else if (Model.NTeicyaFlg.Equals("1") && Model.FTeicyaFlg.Equals("1") && (Model.NextTeaTime.HasValue) && Model.ElapseTimeTea < DateTime.Now)
     {
         warningType = 4;
@@ -69,6 +66,10 @@
          @* 作業遅延経過時間     *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
          @* 作業完了経過時間     *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
          @* アラート状態     　　*@ data-warningtype="@warningType"
+         @* 洗車管理有無区分     *@ data-washmanagementkb="@Model.WashManagementKb"
+         @* 作業完了通知区分     *@ data-noticecompletedkb="@Model.NoticeCompletedKb"
+         @* 作業遅延通知区分     *@ data-noticedelaykb="@Model.NoticeDelayKb"
+
          style="width:117px;">
         <div class="L30337-divChipSub-small">
             <div class="L30337-tdName-small">
@@ -109,8 +110,6 @@
         <div class="L30337-tag L30337-tag-small" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
             style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>
             <p class="L30337-tag-small-body L30337-tag-small-body-normalheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
-@*            <div class="L30337-tag-small-notice">通知禁止</div>
-            <p class="L30337-tag-small-body L30337-tag-small-body-noticeheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>*@
         </div>
         }
         else

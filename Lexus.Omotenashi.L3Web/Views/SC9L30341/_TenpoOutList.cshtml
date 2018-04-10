@@ -26,6 +26,9 @@
     {
         if (@Model.taitenCustomers != null)
         {
+            <script>
+                L30341Model.WashManage = "@Model.WashManage";
+            </script>
             foreach (var item in @Model.taitenCustomers)
             {
                 <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr" vclCd ="@item.CdVcl">

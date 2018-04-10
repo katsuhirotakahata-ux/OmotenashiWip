@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
 using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT;
 using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
@@ -73,6 +74,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
         /// 退店チップ情報
         /// </summary>
         public TaitenCustomers[] taitenCustomers { get; set; }
+
+        /// <summary>
+        /// 洗車管理有無区分 (0:洗車なし 1:洗車あり)
+        /// </summary>
+        public string WashManage { get; set; }
 
         #endregion
 
@@ -272,11 +278,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
         /// <summary>
         /// パラメータを設定
         /// </summary>
-        public void setParameter(string kaisyaCd, string tenpoCd, List<SC9L30341_Visitor_DTO> visitorDTO)
+        //public void setParameter(string kaisyaCd, string tenpoCd, List<SC9L30341_Visitor_DTO> visitorDTO)
+        public void setParameter(List<SC9L30341_Visitor_DTO> visitorDTO, string washManage)
         {
-            CdKaisya = kaisyaCd;
-            CdTenpo = tenpoCd;
-
+            //CdKaisya = kaisyaCd;
+            //CdTenpo = tenpoCd;
 
             List<TaitenCustomers> tList = new List<TaitenCustomers>();
             if (visitorDTO != null && visitorDTO.Count > 0)
@@ -323,7 +329,7 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
 
-                    data.MjSttsWork    = ConvUtil.IsWorkComplete(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts, !visitor.DtDisabled.HasValue) ? "完了"
+                    data.MjSttsWork    = ConvUtil.IsWorkComplete(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts, !visitor.DtDisabled.HasValue, washManage) ? "完了"
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "作業遅延"
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "作業遅延"
                                        : ConvUtil.GetJissekiWorkStatusText(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts);

@@ -88,6 +88,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\BaseModel.cs" />
+    <Compile Include="Models\BatchTargetTenpoModel.cs" />
     <Compile Include="Models\CautionListModel.cs" />
     <Compile Include="Models\CautionModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
@@ -196,11 +197,13 @@
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
     <Compile Include="Service\FacilityReservationService.cs" />
+    <Compile Include="Service\GetBatchTargetTenpoService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\IC9L00306Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
     <Compile Include="Service\Interface\IFacilityReservationService.cs" />
+    <Compile Include="Service\Interface\IGetBatchTargetTenpoService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />

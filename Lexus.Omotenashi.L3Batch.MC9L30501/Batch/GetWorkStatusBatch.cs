@@ -9,6 +9,7 @@ using System.Data.Common;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 
@@ -24,6 +25,8 @@ namespace Lexus.Omotenashi.L3Batch
         //サービスコンテキスト生成
         static L3ServiceContext L3ServiceContext = new L3ServiceContext("MC9L30501");
 
+        private const string FUNC_ID = "MC9L30501";
+
         #region メイン処理
         static void Main(string[] args)
         {
@@ -33,10 +36,37 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("GetWorkStatusBatchStart. "));
 
+            try
+            {
+                //L0コンテキスト取得
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-            //configから設定値を取得
-            string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-            string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
+
+                // 対象店舗分処理を繰り返す
+                for (int i = 0; i < tList.Count; i++)
+                {
+                    GetWorkStatusProcess(tList[i].CdKaisya, tList[i].CdTenpo);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+
+
+
+            //バッチ処理終了メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30501", DateTime.Now);
+
+            //バッチ処理終了時間をログ出力
+            Log.Info(string.Format("GetWorkStatusBatchEnd. "));
+        }
+
+        static void GetWorkStatusProcess(string kaisyaCode, string tenpoCode)
+        {
             int yoyakuTerm = int.Parse(ConfigurationManager.AppSettings["YoyakuTerm"]);
             string fromDate = DateTime.Now.AddDays(-yoyakuTerm).ToString("yyyyMMdd");
 
@@ -48,8 +78,10 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
-                CommonKey commonKey = new CommonKey() {
-                    KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
+                CommonKey commonKey = new CommonKey()
+                {
+                    KaisyaCd = kaisyaCode,
+                    TenpoCd = tenpoCode
                 };
 
                 // 取得期間 設定
@@ -74,17 +106,12 @@ namespace Lexus.Omotenashi.L3Batch
                 SendNotifyWorkStatus(commonKey);
 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
 
-            //バッチ処理終了メッセージ、コンソール出力
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30501", DateTime.Now);
-
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("GetWorkStatusBatchEnd. "));
         }
         #endregion
 

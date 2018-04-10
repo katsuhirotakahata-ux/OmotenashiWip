@@ -44,6 +44,13 @@ body {
     height: 100%;
 }
 
+.main_sc_disped {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    width: 97.8%;
+}
+
 .left {
     box-sizing: border-box;
     display: flex;
@@ -436,7 +443,6 @@ body {
 .L30337-divChip {
     flex: 0 0 auto;
     position: relative;
-    z-index: 1;
     cursor: pointer;
     margin: 2px;
 }
@@ -573,16 +579,158 @@ body {
 td div.table div.L30337-chip-wrap {
     margin-top: 4%;
     margin-bottom: -4%;
-    margin-left: 6.5%;
-    margin-right: 6.5%;
+    margin-left: 6%;
+    margin-right: 6%;
 }
 
 td div.table div.L30337-chip-small {
-    margin-left: 4.75%;
-    margin-right: 4.75%;
+    margin-left: 4.5%;
+    margin-right: 4.5%;
 }
 
 td[rowspan="1"] .table .L30337-chip-wrap {
     margin-top: 2px;
     margin-bottom: 2px;
+}
+
+
+/**************/
+/* SCエリア   */
+/**************/
+
+.SCArea {
+    display: inline-block;
+    height: 915px;
+    width: 282px;
+    margin-top: 5px;
+    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    border-radius: 5px 0 0 5px;
+    border-width: 2px;
+    border-right-width: 0;
+    border-style: solid;
+    border-color: #606060;
+    position: absolute;
+    top: 0;
+    z-index: 99;
+}
+
+.SCAreaButton {
+    display: block;
+    height: 915px;
+    width: 15%;
+    float: left;
+    margin-top: 5px;
+    /*スクロール対応*/
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.L30333-menu-icon {
+    height: 40px;
+    width: 30px;
+    position:absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    display: inline-block;
+}
+
+.L30333-menu-line {
+    height: 100%;
+    width: 0;
+    border-left: 1.3px solid #999;
+    display:inline-block;
+    margin-left: -3px;
+    box-shadow: #333 -1px 1px;
+}
+
+    .L30333-menu-line:first-child {
+        margin-left: 5px;
+    }
+
+    .L30333-menu-line:nth-child(2) {
+        height: 70%;
+        margin-bottom: 6px;
+    }
+
+
+
+.SCAreaBody {
+    display: table;
+    min-height: 915px;
+    width: 85%;
+    float: left;
+    margin-top: 5px;
+    /*スクロール対応*/
+    overflow: hidden;
+    position: relative;
+}
+
+.SCChipArea {
+    height: 915px;
+    border-radius: 4px;
+    border-width: 2px;
+    border-left-width: 0;
+    border-style: solid;
+    border-color: #606060;
+    /*スクロール対応*/
+    overflow-y: auto;
+    width: calc(100% + 25px);
+}
+
+/* 応対SC */
+.divScWrap {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    bottom: 0px;
+    right: 0px;
+    background-color: rgba(39, 76, 126, 0.85);
+}
+
+.ScScrollUp {
+    float: left;
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 80px;
+    background-color: #000;
+    opacity: 0.6;
+    text-align: center;
+    z-index: 5;
+    top: 0px;
+    cursor: pointer;
+}
+
+.ScImgArrowUp {
+    position: absolute;
+    top: 40px;
+    left: 48.5%;
+}
+
+.ScScrollDown {
+    float: left;
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 80px;
+    background-color: #000;
+    opacity: 0.6;
+    text-align: center;
+    z-index: 5;
+    bottom: 0;
+    /*border-bottom-left-radius:4px;
+    border-bottom-right-radius:4px;*/
+    cursor: pointer;
+}
+
+.ScImgArrowDown {
+    position: absolute;
+    top: 40px;
+    left: 48.5%;
 }

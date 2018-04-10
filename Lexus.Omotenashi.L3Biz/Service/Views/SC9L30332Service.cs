@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="param"></param>
         /// <returns></returns>
-        public SC9L30332Model GetInitParameter(CommonParameter param)
+        public SC9L30332Model GetInitParameter(CommonParameter param, string washManage)
         {
             SC9L30332Model model = new SC9L30332Model();
 
@@ -103,6 +103,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<TAREA> tOutArea = model.tArea.Where(o => o.kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT).ToList();
             if (tOutArea.Count > 0)
                 model.OutArea = tOutArea[0];
+
+            //洗車管理機能有無情報をセット
+            model.WashManage = washManage;
 
             return model;
         }

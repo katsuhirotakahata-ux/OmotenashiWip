@@ -44,6 +44,9 @@
         return a.Category == L3Constant.DB.KB_TAREA.TENPO_AREA ||
                a.Category == L3Constant.DB.KB_TAREA.NEGOTIATION;
     });
+    
+    // SCスタッフ表示有無 - クラス名振り分け
+    string mainClass = (Model.KbShowSC == L3Constant.DB.KB_SC_STAFF_SHOW.ON) ? "main_sc_disped" : "main";
 }
 
 @section css {
@@ -54,6 +57,7 @@
     @Html.Css("~/Content/SC9L30337.css")
     @Html.Css("~/Content/SC9L30337_Small.css")
     @Html.Css(WebUtil.PathPrefix + "/Content/OC9L00406.css")
+    @Html.Css("~/Content/ScStaffChip.css")
     @Html.Css("~/Content/SC9L30339.css")
     @Html.Css("~/Content/SC9L30342.css")
 }
@@ -83,6 +87,7 @@
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
         L30333Model.Setting.Floor = L3Common.getUrlVars()['Floor'];
         L30333Model.Setting.AutoRefreshInterval = @Model.AutoRefreshInterval
+        L30333Model.Setting.WashManage = "@Model.WashManage";
 
         L30333Model.Setting.Action.GET_ALL_VISITOR = '@Url.Action("GetAllVisitor")';
         L30333Model.Setting.Action.GET_CHIP_DATA = '@Url.Action("GetChipData")';
@@ -104,6 +109,10 @@
         L30333Model.Setting.Action.GET_PRIVATE_ROOM_RESERV = '@Url.Action("GetPrivateRoomReserv")';
         L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA = '@Url.Action("GetSearchCstmrInfo")';
         L30333Model.Setting.Action.GET_ERROR_MESSAGE = '@Url.Action("GetErrorMessage")';
+        L30333Model.Setting.Action.GET_SC = '@Url.Action("GetScInfo")',
+        L30333Model.Setting.Action.SET_SC_STATUS = '@Url.Action("SetScStatus")';
+        L30333Model.Setting.Action.SET_SC_STAFF_BIND = '@Url.Action("SetStaffBind")',
+        L30333Model.Setting.Action.SET_SC_STAFF_UNBIND = '@Url.Action("SetStaffUnbind")'
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
@@ -124,10 +133,40 @@
         L30333Model.ErrMsg['MSG30333009'] = "検索結果の取得に失敗しました";
         L30333Model.ErrMsg['MSG30333010'] = "該当する情報が存在しません";
         L30333Model.ErrMsg['MSG30333011'] = "受付未完了の為、退店させる事はできません";
+        L30333Model.ErrMsg['MSG30333012'] = "ＳＣのステータスの更新に失敗しました";
+        L30333Model.ErrMsg['MSG30333013'] = "ＳＣ紐づけに失敗しました";
+        L30333Model.ErrMsg['MSG30333014'] = "ＳＣ紐づけ解除に失敗しました";
+
+        /* SCエリア表示区分 */
+        L30333Model.Setting.KbShowSC = '@Model.KbShowSC';
     </script>
 }
 
-<div class="main">
+  
+    @if (Model.KbShowSC == L3Constant.DB.KB_SC_STAFF_SHOW.ON)
+    {
+        <div class="SCArea" style="right: -240px">
+            <div class="SCAreaButton">
+                <div class="L30333-menu-icon">
+                    <div class="L30333-menu-line"></div>
+                    <div class="L30333-menu-line"></div>
+                    <div class="L30333-menu-line"></div>
+                </div>
+            </div>
+            <div class="SCAreaBody">
+                <div id="ScAreaList" class="SCChipArea"></div>
+                <div class="ScScrollUp" style="display: none;">
+                    <img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
+                </div>
+                <div class="ScScrollDown" style="display: none;">
+                    <img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="@mainClass">
+
     <div class="left">
         @Html.Partial("Area", entry)
 
@@ -222,5 +261,5 @@
             </tbody>
         </table>
     </div>
-</div>
-
+    
+    </div>
