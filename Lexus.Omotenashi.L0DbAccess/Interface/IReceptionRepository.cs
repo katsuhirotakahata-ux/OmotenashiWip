@@ -70,8 +70,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <param name="kbWashMoto">洗車予約取得元区分</param>
+        /// <param name="cdKaisya">会社コード（規定値null）</param>
+        /// <param name="cdTenpo">店舗コード（規定値null）</param>
         /// <returns>処理結果コード</returns>
-        int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto);
+        int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto, string cdKaisya = null, string cdTenpo = null);
 
         /// <summary>
         /// 来店目的コードに紐付く来店目的分類を取得する
@@ -94,8 +96,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl);
+        DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl, string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 受付ｽﾃｰﾀｽを更新する

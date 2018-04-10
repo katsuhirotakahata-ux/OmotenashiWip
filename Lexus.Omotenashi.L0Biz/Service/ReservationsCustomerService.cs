@@ -27,8 +27,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        public void Visit(decimal vclCd, decimal cstmrCd, decimal rttCd)
+        public void Visit(decimal vclCd, decimal cstmrCd, decimal rttCd, string kaisyaCd, string tenpoCd)
         {
             // 現在の日付を取得
             string yoyakuDt = DateTime.Now.ToString("yyyyMMdd");
@@ -38,7 +40,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (cnt == 0)
             {
                 // ステータスを更新
-                this.DbContext.ReservationsCustomer.UpdateVisit(yoyakuDt, vclCd, cstmrCd, rttCd);
+                this.DbContext.ReservationsCustomer.UpdateVisit(yoyakuDt, vclCd, cstmrCd, rttCd, kaisyaCd, tenpoCd);
             }
         }
 
