@@ -7,23 +7,23 @@ using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L1Batch
 {
-    /// <summary>
-    /// 来店予定DBの洗い替え
-    /// </summary>
-    class ReservationRefresh
-    {
+	/// <summary>
+	/// 来店予定DBの洗い替え
+	/// </summary>
+	class ReservationRefresh
+	{
 		private const string FUNC_ID = "BC9L10106";
 
-        /// <summary>
-        /// 来店予定DBの洗い替え、バッチスタート
-        /// </summary>
-        /// <param name="args"></param>
-        static void Main(string[] args)
-        {
-            //バッチ処理開始時間をログ出力
-            Log.Info(string.Format("ReservationRefreshStart. "));
+		/// <summary>
+		/// 来店予定DBの洗い替え、バッチスタート
+		/// </summary>
+		/// <param name="args"></param>
+		static void Main(string[] args)
+		{
+			//バッチ処理開始時間をログ出力
+			Log.Info("ReservationRefreshStart. ");
 
-            //サービスコンテキスト生成
+			//サービスコンテキスト生成
 			//L0コンテキスト取得
 			L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
@@ -33,26 +33,35 @@ namespace Lexus.Omotenashi.L1Batch
 			List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
 
 
-            //configから前回処理日を取得
-            string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
+			//configから前回処理日を取得
+			string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
 
+			//バッチパラメタをログ出力
+			Log.Info("parameter setttings");
+			Log.Info("CurrentDate=[{0}]",strCurrentDate);
+			Log.Info("Batch Targets Count=[{0}]", batchTargetList.Count);
+			//処理対象の会社コード、店鋪コード一覧をログ出力
+			foreach (var batchTarget in batchTargetList)
+			{
+				Log.Info("CdKaisya=[{0}],CdTenpo=[{1}]", batchTarget.CdKaisya, batchTarget.CdTenpo);
+			}
 
 			foreach (var batchTarget in batchTargetList)
-            {
+			{
 				//開始ログ出力
-				Log.Info(string.Format("Update Resrvation Start<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
-					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate));
+				Log.Info("Update Resrvation Start<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
+					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate);
 
-                //来店予定フラグ更新
+				//来店予定フラグ更新
 				cont.ReservationRefreshBatch.ReservationRefresh(batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate);
 
 				//終了ログ出力
-				Log.Info(string.Format("Update Resrvation End<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
-	, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate));
-            }
+				Log.Info("Update Resrvation End<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
+					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate);
+			}
 
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("ReservationRefreshEnd. "));
-        }
-    }
+			//バッチ処理終了時間をログ出力
+			Log.Info("ReservationRefreshEnd. ");
+		}
+	}
 }
