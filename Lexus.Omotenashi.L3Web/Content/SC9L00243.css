@@ -201,6 +201,21 @@ html, body {
 	background: url(../Image/bar_progress_status.png) center 70px no-repeat;
 	overflow: hidden;
 }
+.detailsbox-reservation .reservation-progress-status .step3 {
+	float: left;
+	width: 60.0%;
+	text-align: center;
+}
+.detailsbox-reservation .reservation-progress-status .step3:first-of-type {
+	width: 20.0%;
+}
+.detailsbox-reservation .reservation-progress-status .step3:last-of-type {
+	width: 20.0%;
+}
+.detailsbox-reservation .reservation-progress-status .step3 span {
+	font-size: 25px;
+	color: #fff;
+}
 .detailsbox-reservation .reservation-progress-status .step5 {
 	float: left;
 	width: 20.0%;

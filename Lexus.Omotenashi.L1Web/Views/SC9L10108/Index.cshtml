@@ -77,11 +77,23 @@
           
         <!-- アンドンエリア -->
         <div id="graph-andon">
+          @{
+            string crwTitle = "洗車";
+            string crwPlnValue = "0";
+            string crwActValue = "0";
+
+            if (Model.KbWashManage == "0")
+            {
+              crwTitle = "";
+              crwPlnValue = "";
+              crwActValue = "";
+            }
+          }
             <table class="graph-andon-table">
                 <tr>
                     <th></th>
                     <th>来店数</th>
-                    <th>洗車</th>
+                    <th id="andon-title-crw">@crwTitle</th>
                     <th>サービス</th>
                     <th>商談</th>
                     <th>その他</th>
@@ -89,7 +101,7 @@
                 <tr>
                     <td><label class="andon-title">予定</label></td>
                     <td><label id="andon-pln-vis">0</label></td>
-                    <td><label id="andon-pln-crw">0</label></td>
+                    <td><label id="andon-pln-crw">@crwPlnValue</label></td>
                     <td><label id="andon-pln-svc">0</label></td>
                     <td><label id="andon-pln-opp">0</label></td>
                     <td><label id="andon-pln-oht">0</label></td>
@@ -97,7 +109,7 @@
                 <tr>
                     <td class="graph-andon-border"><label class="andon-title">実績</label></td>
                     <td class="graph-andon-border"><label id="andon-act-vis">0</label></td>
-                    <td class="graph-andon-border"><label id="andon-act-crw">0</label></td>
+                    <td class="graph-andon-border"><label id="andon-act-crw">@crwActValue</label></td>
                     <td class="graph-andon-border"><label id="andon-act-svc">0</label></td>
                     <td class="graph-andon-border"><label id="andon-act-opp">0</label></td>
                     <td class="graph-andon-border"><label id="andon-act-oht">0</label></td>

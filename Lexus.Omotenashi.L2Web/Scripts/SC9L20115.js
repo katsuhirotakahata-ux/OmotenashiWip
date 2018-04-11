@@ -37,8 +37,6 @@ SC9L20115 = {
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3",
 
-        FG_RUIJIYOYAKU_Have: "",
-
         // SessionStorageのキー名称(来店目的追加リスト)
         KEY_ADD_VISIT_PURPOSE_CHIPS: "ADD_VISIT_PURPOSE_CHIPS",
 
@@ -166,6 +164,10 @@ $(function () {
       tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
 
       var getCarWashWaitTime = function () {
+        var isDisp = $("#KbWashManage").val();
+        if (isDisp !== "1") {
+          return;
+        }
         ReloadCarWaitTime();
       }
 
@@ -268,6 +270,11 @@ $(function () {
 
         if (isOperation) {
             return;
+        }
+
+        var isDisp = $("#KbWashManage").val();
+        if (isDisp !== "1") {
+          return;
         }
 
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);

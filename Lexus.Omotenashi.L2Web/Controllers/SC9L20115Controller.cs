@@ -171,6 +171,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                     this.Model.HurryUpDisplayTime = int.Parse(timeVal);
 
+                    // 設定値マスタから洗車管理区分取得
+                    this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                        L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                        L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+
                     // メッセージ情報取得
                     this.Model.MSG20115011 = Message[Msg.MSG20115011];
                     this.Model.MSG20115013 = Message[Msg.MSG20115013];
@@ -215,7 +220,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
                                                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
-                                               L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
+                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Range);
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -349,6 +354,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
+                // 設定値マスタから洗車管理区分取得
+                this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+
                 this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             }
             catch (Exception e)
@@ -1316,8 +1326,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
             string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
-                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off, 
-                L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, 
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Range);
 
             switch (areaCode)
             {

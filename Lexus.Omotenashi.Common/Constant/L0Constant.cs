@@ -414,6 +414,36 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string OFF = "0";
                 }
+
+                /// <summary>
+                /// 作業進捗管理有無区分
+                /// </summary>
+                public static class WorkProgressManageKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0025";
+                    /// <summary>
+                    /// 作業進捗管理有
+                    /// </summary>
+                    public static readonly string On = "1";
+                    /// <summary>
+                    /// 作業進捗管理無
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 作業進捗管理有無区分の取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
             }
 
             /// <summary>

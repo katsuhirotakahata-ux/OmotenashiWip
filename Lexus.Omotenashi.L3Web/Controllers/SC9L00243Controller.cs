@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -104,6 +105,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt);
+
+                // 設定値マスタから洗車管理区分取得
+                this.Model.Reservation.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+
+                // 設定値マスタから作業進捗管理区分取得
+                this.Model.Reservation.KbWorkProgressManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.Off);
+
+                DeleteCarWashFromWorkSequence();
+
                 this.Model.Reservation.ModeM = this.Model.ModeM;
 
                 // 来店者情報取得
@@ -353,6 +367,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
 
+                // 設定値マスタから洗車管理区分取得
+                this.Model.Reservation.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+
+                // 設定値マスタから作業進捗管理区分取得
+                this.Model.Reservation.KbWorkProgressManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.Off);
+
+                DeleteCarWashFromWorkSequence();
+
                 // 目的動作モード:編集モード
                 this.Model.Reservation.ModeM = MODE_EDIT;
 
@@ -540,6 +566,55 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 return l0Context.OmotenashiKokyakuService.GetCdCstmr();
             }
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(FUNC_ID);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
+        }
+
+        /// <summary>
+        /// 作業進捗状況から洗車関連情報を削除する
+        /// </summary>
+        private void DeleteCarWashFromWorkSequence()
+        {
+            if (this.Model.Reservation == null || this.Model.Reservation.WorkSequence == null)
+            {
+                return;
+            }
+
+            if (L0Constant.TVWL003MConst.L0.WashManageKbn.ON.Equals(this.Model.Reservation.KbWashManage))
+            {
+                return;
+            }
+
+            foreach (var item in this.Model.Reservation.WorkSequence.workSequenceInfoList.ToArray())
+            {
+                if (item.workSeqName.IndexOf("洗車") >= 0 || item.workSeqName.IndexOf("拭上") >= 0)
+                {
+                    this.Model.Reservation.WorkSequence.workSequenceInfoList.Remove(item);
+                }
+            }
+
+            return;
         }
 
         #endregion

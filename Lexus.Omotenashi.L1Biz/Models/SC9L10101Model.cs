@@ -101,5 +101,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// プッシュ通知ユーザID（[機能ID]@[会社コード][店舗コード]）
         /// </summary>
         public string PushUserId { get; set; }
+
+        /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string KbWashManage { get; set; }
     }
 }
