@@ -311,6 +311,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("              FROM TVWL241V L241V                                                       ");
                 sql.AppendLine("         LEFT JOIN TVWL301T L301T                                                       ");
                 sql.AppendLine("                ON L241V.CD_CSTMR = L301T.CD_CSTMR                                      ");
+                sql.AppendLine("                AND L241V.CD_TENPO = L301T.CD_TENPO                                     ");
+                sql.AppendLine("                AND L241V.CD_KAISYA = L301T.CD_KAISYA                                   ");
                 sql.AppendLine("               AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN                   ");
                 sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN                       ");
                 sql.AppendLine("          GROUP BY L241V.CD_RTT  ) COMPANION                                            ");
