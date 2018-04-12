@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3Batch
                 //L0コンテキスト取得
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
                 // 対象店舗分処理を繰り返す
                 for (int i = 0; i < tList.Count; i++)

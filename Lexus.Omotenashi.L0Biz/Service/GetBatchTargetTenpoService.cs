@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdProgram">プログラムID</param>
         /// <param name="kbEnable">有効フラグ</param>
-        public List<BatchTargetTenpoModel> GetBatchTargetTnpo(string cdProgram)
+        public List<BatchTargetTenpoModel> GetBatchTargetTenpo(string cdProgram)
         {
             // ログに出力
             Log.Trace(string.Format("GetBatchTargetTnpo Start. cdProgram:{0}", cdProgram));
