@@ -30,34 +30,35 @@ namespace Lexus.Omotenashi.L1Batch
 			L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
 
 			//処理対象の会社コード、店鋪コードのリストを取得
-			List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
+			List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
 
-			//configから前回処理日を取得
+			//configから処理日付を取得
+			//処理日付が指定されていない場合は、当日を処理日付として処理を行う(ビジネスロジック内で判定)
 			string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
 
 			//バッチパラメタをログ出力
 			Log.Info("parameter setttings");
-			Log.Info("CurrentDate=[{0}]",strCurrentDate);
-			Log.Info("Batch Targets Count=[{0}]", batchTargetList.Count);
+			Log.Info(string.Format("CurrentDate=[{0}]",strCurrentDate));
+			Log.Info(string.Format("Batch Targets Count=[{0}]", batchTargetList.Count));
 			//処理対象の会社コード、店鋪コード一覧をログ出力
 			foreach (var batchTarget in batchTargetList)
 			{
-				Log.Info("CdKaisya=[{0}],CdTenpo=[{1}]", batchTarget.CdKaisya, batchTarget.CdTenpo);
+				Log.Info(string.Format("CdKaisya=[{0}],CdTenpo=[{1}]", batchTarget.CdKaisya, batchTarget.CdTenpo));
 			}
 
 			foreach (var batchTarget in batchTargetList)
 			{
 				//開始ログ出力
-				Log.Info("Update Resrvation Start<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
-					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate);
+				Log.Info(string.Format("Update Resrvation Start<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
+					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate));
 
 				//来店予定フラグ更新
 				cont.ReservationRefreshBatch.ReservationRefresh(batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate);
 
 				//終了ログ出力
-				Log.Info("Update Resrvation End<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
-					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate);
+				Log.Info(string.Format("Update Resrvation End<KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>"
+					, batchTarget.CdKaisya, batchTarget.CdTenpo, strCurrentDate));
 			}
 
 			//バッチ処理終了時間をログ出力
