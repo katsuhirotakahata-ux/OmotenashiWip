@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<BatchTargetTenpoModel> GetBatchTargetTenpo(string cdProgram)
         {
             // ログに出力
-            Log.Trace(string.Format("GetBatchTargetTnpo Start. cdProgram:{0}", cdProgram));
+            Log.Trace(string.Format("GetBatchTargetTenpo Start. cdProgram:{0}", cdProgram));
 
             if (string.IsNullOrEmpty(cdProgram))
             {
@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             list = CastDtoToModel(dto);
 
             // ログに出力
-            Log.Trace("GetBatchTargetTnpo End.");
+            Log.Trace("GetBatchTargetTenpo End.");
 
             return list;
         }

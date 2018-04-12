@@ -167,7 +167,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // 設定値を取得する
-                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+                L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+
 
                 // フロア
                 var floorCd = FloorCd;
@@ -244,6 +247,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+
                 var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
                 var table = new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table();
                 table.Area = areaCd;
@@ -280,10 +288,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 try
                 {
                     // 設定値を取得する
-                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    cp.GetSettingMaster(L3Constant.L03, l0context);
+                    cp.GetSettingMaster(L3Constant.L03, l0context);
 
                     // 削除済みか確認する
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
                     var dbService = new TVWL310TService(l0context);
                     var dto = dbService.GetTable(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
                     if (dto.kbDelete != "0" || dto.ddTaiten.HasValue)
@@ -326,7 +335,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 try
                 {
                     // 設定値を取得する
-                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+                    L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                    cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                    cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                     // 来店者情報取得
                     var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
@@ -367,7 +378,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // 設定値を取得する
-                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+                L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                 // 来店者情報取得
                 var visitors = Context.SC9L30333.GetVisitorGroup(cp, rttId);
