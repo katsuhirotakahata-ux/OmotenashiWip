@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L3Batch
                 //L0コンテキスト取得
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTnpo(FUNC_ID);
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
                 //サービスコンテキスト生成
                 L3ServiceContext = new L3ServiceContext(FUNC_ID);
