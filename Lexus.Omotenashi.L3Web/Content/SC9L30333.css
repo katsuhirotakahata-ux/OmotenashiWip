@@ -613,7 +613,7 @@ td[rowspan="1"] .table .L30337-chip-wrap {
     border-color: #606060;
     position: absolute;
     top: 0;
-    z-index: 99;
+    z-index: 20;
 }
 
 .SCAreaButton {
