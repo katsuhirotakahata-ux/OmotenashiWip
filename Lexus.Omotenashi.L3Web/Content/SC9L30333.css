@@ -443,6 +443,7 @@ body {
 .L30337-divChip {
     flex: 0 0 auto;
     position: relative;
+    z-index: 1;
     cursor: pointer;
     margin: 2px;
 }
