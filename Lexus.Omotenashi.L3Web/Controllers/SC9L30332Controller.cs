@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // 設定値を取得する
             L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-            cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+            cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
             cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
             //洗車管理機能有無の情報取得
@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 設定値を取得する
                 L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
@@ -236,7 +236,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 設定値を取得する
                 L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
@@ -292,7 +292,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 設定値を取得する
                 L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                 ret = Context.SC9L30332.GetChipCstmrInfo(cp, rttId, noChip);
