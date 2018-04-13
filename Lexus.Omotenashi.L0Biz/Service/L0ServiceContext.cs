@@ -75,6 +75,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09806Service _SC9L09806;
         private ISC9L09807Service _SC9L09807;
 
+        private ISC9L00401Service _SC9L00401;
+
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
         private ITVWL303MService _TVWL303MService = null;
@@ -534,6 +536,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IGetBatchTargetTenpoService GetBatchTargetTenpoService
         {
             get { return _GetBatchTargetTenpoService ?? (_GetBatchTargetTenpoService = BizProxy<IGetBatchTargetTenpoService>.Create(new GetBatchTargetTenpoService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 画面遷移メニュー
+        /// </summary>
+        public ISC9L00401Service SC9L00401
+        {
+            get { return _SC9L00401 ?? (_SC9L00401 = BizProxy<ISC9L00401Service>.Create(new SC9L00401Service((L0ServiceContext)this))); }
         }
 
         #region テーブル

@@ -150,6 +150,7 @@
     <Compile Include="Models\SC9L00242Model.cs" />
     <Compile Include="Models\SC9L00242SelectItems.cs" />
     <Compile Include="Models\SC9L00251Model.cs" />
+    <Compile Include="Models\SC9L00401Model.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SC9L09801Model.cs" />
@@ -208,6 +209,7 @@
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />
+    <Compile Include="Service\Interface\ISC9L00401Service.cs" />
     <Compile Include="Service\Interface\ISC9L09803Service.cs" />
     <Compile Include="Service\Interface\IScStaffControlService.cs" />
     <Compile Include="Service\Interface\ISC9L09801Service.cs" />
@@ -246,6 +248,7 @@
     <Compile Include="Service\ReservationService.cs" />
     <Compile Include="Service\SC9L00243Service.cs" />
     <Compile Include="Service\SC9L00242Service.cs" />
+    <Compile Include="Service\SC9L00401Service.cs" />
     <Compile Include="Service\SC9L09803Service.cs" />
     <Compile Include="Service\ScStaffControlService.cs" />
     <Compile Include="Service\SC9L09801Service.cs" />
