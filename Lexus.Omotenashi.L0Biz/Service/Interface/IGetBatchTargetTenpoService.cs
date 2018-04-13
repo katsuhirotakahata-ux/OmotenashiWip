@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdProgram">プログラムID</param>
         /// <param name="kbEnable">有効フラグ</param>
-        List<BatchTargetTenpoModel> GetBatchTargetTnpo(string cdProgram);
+        List<BatchTargetTenpoModel> GetBatchTargetTenpo(string cdProgram);
 
     }
 }
