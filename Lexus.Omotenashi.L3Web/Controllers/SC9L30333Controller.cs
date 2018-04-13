@@ -168,7 +168,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 設定値を取得する
                 L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
 
@@ -249,7 +249,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 設定値を取得する
                 L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                 var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
@@ -289,7 +289,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     // 設定値を取得する
                     var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    cp.GetSettingMaster(L3Constant.L03, l0context);
+                    cp.GetSettingMaster(L3Constant.L00, l0context);
                     cp.GetSettingMaster(L3Constant.L03, l0context);
 
                     // 削除済みか確認する
@@ -336,7 +336,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     // 設定値を取得する
                     L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                    cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                    cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                     cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                     // 来店者情報取得
@@ -379,7 +379,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 設定値を取得する
                 L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
-                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
                 cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
                 // 来店者情報取得
