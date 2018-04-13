@@ -21,7 +21,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709271000")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709271000")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709271000")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10109.js?201709271000")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10109.js?201804111500")"></script>
   
   <script>
     // プッシュID登録
@@ -60,8 +60,15 @@
                 <div id="yotei-num">0</div>
             </div>
             <div class="schedule-number">
-                <div class="schedule-number-name">洗車</div>
+              @if (Model.KbWashManage == "1")
+              {
+                <div id="sensya-num-name" class="schedule-number-name">洗車</div>
                 <div id="sensya-num">0</div>
+              } else
+              {
+                <div id="sensya-num-name" class="schedule-number-name" style="display:none">洗車</div>
+                <div id="sensya-num" style="display:none">0</div>
+              }
             </div>
             <div class="schedule-number">
                 <div class="schedule-number-name">ｻｰﾋﾞｽ</div>

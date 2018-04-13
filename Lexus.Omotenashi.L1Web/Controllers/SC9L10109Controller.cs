@@ -11,6 +11,9 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
+using System.Reflection;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
 {
@@ -54,6 +57,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 // プッシュID
                 this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+
+                // 設定値マスタから洗車管理区分取得
+                this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                                                                 L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                                                                 L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
             }
 
             return View(this.Model);
@@ -84,11 +92,44 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             // リストデータ取得部はSC9L10101と共通
             var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
+
+            // 設定値マスタから洗車管理区分取得
+            todoList.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                                                           L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                                                           L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+            
             var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
+        }
+
+        #endregion
+
+        #region 非公開関数
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(FUNC_ID);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
         }
 
         #endregion

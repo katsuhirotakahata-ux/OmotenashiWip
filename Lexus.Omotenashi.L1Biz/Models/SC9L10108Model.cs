@@ -45,5 +45,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// グラフ情報
         /// </summary>
         public SC9L10108Graph GraphData { get; set; }
+
+        /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string KbWashManage { get; set; }
     }
 }
