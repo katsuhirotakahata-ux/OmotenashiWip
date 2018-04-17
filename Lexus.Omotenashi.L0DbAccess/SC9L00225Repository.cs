@@ -1150,7 +1150,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
-                sql.AppendLine("          AND TRIM(T2.KB_NOSYASYU) = :KB_NOSYASYU ");
+                sql.AppendLine("          AND T2.KB_NOSYASYU = :KB_NOSYASYU ");
                 // 登録NO車種区分(右半角スペース埋め)
                 string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
                 command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
