@@ -1172,6 +1172,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
+            sql.AppendLine("ORDER BY T2.DT_SAKUSEI DESC");
 
             command.CommandText = sql.ToString();
 
