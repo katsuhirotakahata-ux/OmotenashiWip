@@ -686,6 +686,17 @@ var L30333Const
             }
 
 
+            // コピーチップ以外のチップにドロップした時
+            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP) && L30333Model.DragMode != 'Merge') {
+                // テーブル管理しているエリアへのドロップ処理
+                if (chip.closest('.table').length > 0) {
+                    L30333.onTableDrop(event, ui, chip.closest('.table'));
+                }
+                // テーブル管理していないエリアへのドロップ処理
+                if (chip.closest('.area-chips').length > 0) {
+                    L30333.onAreaChipsDrop(event, ui, chip.closest('.area-chips'));
+                }
+            }
 
             if (L30333Model.DragMode == 'Merge') {
                 L3Common.openDialog('Confirm',
@@ -759,6 +770,83 @@ var L30333Const
                 var attr = L30337.getChipCustomAttributes($(element))
                 $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"]', attr.id)).hide()
             });
+        },
+
+        /**
+         * テーブルへのドロップイベント
+         */
+        onTableDrop: function (event, ui, trgtElm) {
+            var target = trgtElm || $(event.target)
+            var id = L30337Model.draggingData.id
+            var no = L30337Model.draggingData.chipNo
+            var areaCd = L30333.getAreaCd(target.parents('.area'))
+            var areaKb = L30333.getAreaKb(target.parents('.area'))
+            var tableNo = L30333.getTableNo(target)
+            var teicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
+            var teicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
+            var tsijiKb = L30337Model.draggingData.checkTeaTime
+            var warningtype = L30337Model.draggingData.warningtype
+            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
+
+            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
+                // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
+                if (L30333Model.DragMode == 'Move') {
+
+                    if (areaCd != L30337Model.draggingData.areaCode ||
+                        areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
+                        L30333Biz.moveTable(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, tableNo, teicyaAlertKb, teicyaAreaKb,
+                              L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo, L30337Model.draggingData.teicyaAlertKb, L30337Model.draggingData.teicyaAreaKb)
+                }
+            }
+            else {
+                // 写真ならコピー
+                var cstmrId = L30337Model.draggingData.customerNo
+                if (areaCd != L30337Model.draggingData.areaCode || tableNo != L30337Model.draggingData.tableNo) {
+                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+                }
+            }
+
+            event.stopPropagation()
+        },
+
+        /**
+         * テーブル管理していないエリアへのドロップイベント設定
+         */
+        onAreaChipsDrop: function (event, ui, trgtElm) {
+            var target = trgtElm || $(event.target)
+            var id = L30337Model.draggingData.id
+            var no = L30337Model.draggingData.chipNo
+            var fromTeicyaAlertKb = L30337Model.draggingData.teicyaAlertKb
+            var fromTeicyaAreaKb = L30337Model.draggingData.teicyaAreaKb
+            var areaCd = L30333.getAreaCd(target.parents('.area'))
+            var areaKb = L30333.getAreaKb(target.parents('.area'))
+            var tableNo = L30337Model.draggingData.tableNo
+            var teicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
+            var teicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
+            var tsijiKb = L30337Model.draggingData.checkTeaTime
+            var warningtype = L30337Model.draggingData.warningtype
+            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
+
+
+            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
+                // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
+                if (L30333Model.DragMode == 'Move') {
+
+                    // チップなら移動
+                    if (areaCd != L30337Model.draggingData.areaCode)
+                        L30333Biz.moveArea(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, teicyaAlertKb, teicyaAreaKb,
+                                                                        L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo, fromTeicyaAlertKb, fromTeicyaAreaKb)
+                }
+            }
+            else {
+                // 写真ならコピー
+                var cstmrId = L30337Model.draggingData.customerNo
+                if (areaCd != L30337Model.draggingData.areaCode) {
+                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
+                }
+            }
+
+            event.stopPropagation()
         },
 
         /**
@@ -1452,7 +1540,7 @@ var L30333Const
          */
         dropExtend: function () {
 
-            $.extend($.ui.ddmanager, {
+            $.extend($.ui.ddManager, {
 
                 // ドロップ処理
                 drop: function (draggable, event) {
@@ -2807,37 +2895,7 @@ $(function () {
         accept: L3Common.formatString('.{0}, img.L30337-imgCompanionIcon', L30333Const.C_CLASS_CHIP),
         tolerance: "pointer",
         drop: function (event, ui) {
-            var target = $(event.target)
-            var id = L30337Model.draggingData.id
-            var no = L30337Model.draggingData.chipNo
-            var areaCd = L30333.getAreaCd(target.parents('.area'))
-            var areaKb = L30333.getAreaKb(target.parents('.area'))
-            var tableNo = L30333.getTableNo(target)
-            var teicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
-            var teicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
-            var tsijiKb = L30337Model.draggingData.checkTeaTime
-            var warningtype = L30337Model.draggingData.warningtype
-            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
-
-            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
-                // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
-                if (L30333Model.DragMode == 'Move') {
-
-                    if (areaCd != L30337Model.draggingData.areaCode ||
-                        areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
-                        L30333Biz.moveTable(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, tableNo, teicyaAlertKb, teicyaAreaKb,
-                              L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo, L30337Model.draggingData.teicyaAlertKb, L30337Model.draggingData.teicyaAreaKb)
-                }
-            }
-            else {
-                // 写真ならコピー
-                var cstmrId = L30337Model.draggingData.customerNo
-                if (areaCd != L30337Model.draggingData.areaCode || tableNo != L30337Model.draggingData.tableNo) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
-                }
-            }
-
-            event.stopPropagation()
+            L30333.onTableDrop(event, ui, null);
         }
     })
 
@@ -2846,40 +2904,7 @@ $(function () {
         accept: L3Common.formatString('.{0}, img.L30337-imgCompanionIcon', L30333Const.C_CLASS_CHIP),
         tolerance: "pointer",
         drop: function (event, ui) {
-            var target = $(event.target)
-            var id = L30337Model.draggingData.id
-            var no = L30337Model.draggingData.chipNo
-            var fromTeicyaAlertKb = L30337Model.draggingData.teicyaAlertKb
-            var fromTeicyaAreaKb = L30337Model.draggingData.teicyaAreaKb
-            var areaCd = L30333.getAreaCd(target.parents('.area'))
-            var areaKb = L30333.getAreaKb(target.parents('.area'))
-            var tableNo = L30337Model.draggingData.tableNo
-            var teicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
-            var teicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
-            var tsijiKb = L30337Model.draggingData.checkTeaTime
-            var warningtype = L30337Model.draggingData.warningtype
-            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
-
-
-            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
-                // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
-                if (L30333Model.DragMode == 'Move') {
-
-                    // チップなら移動
-                    if (areaCd != L30337Model.draggingData.areaCode)
-                        L30333Biz.moveArea(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, teicyaAlertKb, teicyaAreaKb,
-                                                                        L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo, fromTeicyaAlertKb, fromTeicyaAreaKb)
-                }
-            }
-            else {
-                // 写真ならコピー
-                var cstmrId = L30337Model.draggingData.customerNo
-                if (areaCd != L30337Model.draggingData.areaCode) {
-                    L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
-                }
-            }
-
-            event.stopPropagation()
+            L30333.onAreaChipsDrop(event, ui, null);
         }
     })
 
