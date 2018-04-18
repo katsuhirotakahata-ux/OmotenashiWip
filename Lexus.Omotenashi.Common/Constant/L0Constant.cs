@@ -869,5 +869,30 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region メニューマスタ(TVWL035M) 定数値
+
+        /// <summary>
+        /// メニューマスタクラス
+        /// </summary>
+        public static class TVWL035MConst
+        {
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYO
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
     }
 }

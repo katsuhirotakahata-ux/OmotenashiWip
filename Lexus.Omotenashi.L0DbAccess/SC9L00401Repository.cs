@@ -1,0 +1,76 @@
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    /// <summary>
+    /// SC9L00401_画面遷移メニューデータアクセス
+    /// </summary>
+    class SC9L00401Repository : BaseRepository, ISC9L00401Repository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="programId">プログラムID</param>
+        /// <param name="connection">DbConnection</param>
+        public SC9L00401Repository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// メニューマスタよりメニュー情報リストを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>メニュー情報リスト</returns>
+        public DataTable GetMenuInfoList(string cdKaisya, string cdTenpo)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.CD_KAISYA ");
+                sql.AppendLine("      , T1.CD_TENPO ");
+                sql.AppendLine("      , T1.CD_MNITEM ");
+                sql.AppendLine("      , T1.KJ_MNITEM ");
+                sql.AppendLine("      , T1.MJ_URL ");
+                sql.AppendLine("   FROM TVWL035M T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.MJ_SIYO = :MJ_SIYO ");
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.NO_DISPODR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":MJ_SIYO", L0Constant.TVWL035MConst.MJ_SIYO.Use);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        #endregion
+
+    }
+}
