@@ -1540,7 +1540,7 @@ var L30333Const
          */
         dropExtend: function () {
 
-            $.extend($.ui.ddManager, {
+            $.extend($.ui.ddmanager, {
 
                 // ドロップ処理
                 drop: function (draggable, event) {
