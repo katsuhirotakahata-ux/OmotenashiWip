@@ -62,14 +62,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+
+            // 設定値を取得する
+            L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+            cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
+            cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+
             //洗車管理機能有無の情報取得
-            this.cp.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
             string washManage = this.cp.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
             // 初期パラメータ取得
             this.Model = this.Context.SC9L30332.GetInitParameter(this.cp, washManage);
-
-            // 設定値を取得する
-            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
 
             Model.cdKaisya = cp.cdKaisya;        // 会社コード
             Model.cdTenpo = cp.cdTenpo;          // 店舗コード
@@ -94,7 +96,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(cp.TraceStart());
 
             // 設定値を取得する
-            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+            L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+            cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
+            cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
             // フロア毎のデータを渡す
             List<PartialFloor> ret = new List<PartialFloor>();
@@ -152,7 +156,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+            // 設定値マスタを取得
+            L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+            cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
+            cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
 
             List<PartialFloor> ret = new List<PartialFloor>();
 
@@ -193,6 +200,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
                 for (int i = 0; i < cstmr.Count; i++)
                 {
@@ -222,6 +234,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
 
                 // フロアのリストを取得する
@@ -273,6 +290,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                L0ServiceContext l0SerivceContext = new L0ServiceContext(FUNC_ID, Context);
+                cp.GetSettingMaster(L3Constant.L00, l0SerivceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0SerivceContext);
+
                 ret = Context.SC9L30332.GetChipCstmrInfo(cp, rttId, noChip);
             }
             catch (Exception ex)
