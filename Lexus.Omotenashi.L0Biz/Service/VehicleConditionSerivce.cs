@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="workSequence"></param>
         /// <param name="work"></param>
         /// <returns></returns>
-        private workSequenceInfo GetWorkSequenceMainteEnd(WorkSequence_DTO workSequence, workSequenceInfo work)
+        private workSequenceInfo GetWorkSequenceMainteEnd(WorkSequence_DTO workSequence, workSequenceInfo work, string kbWashMng)
         {
             if ((!string.IsNullOrEmpty(workSequence.DdSgyoed) || !string.IsNullOrWhiteSpace(workSequence.DdSgyoed)) && (!string.IsNullOrEmpty(workSequence.TmSgyoed) || !string.IsNullOrWhiteSpace(workSequence.TmSgyoed)))
             {
@@ -171,13 +171,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (workSequence.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
             {
-                if (workSequence.DtWashStart != null)
+                if (workSequence.DtWashStart == null && kbWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON)
                 {
-                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
                 }
                 else
                 {
-                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
                 }
             }
             else
@@ -357,7 +357,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             VehicleConditionInfo work = plan;
 
-            // じ時間が不正の時は何も処理しない
+            // 作業完了時間が不正の時は何も処理しない
             if (plan.DbData.DtWorkComp == System.DateTime.MinValue)
                 return work;
 
@@ -468,7 +468,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             break;
                         case WorkNameService.MainteEnd:
                             work.workSeqName = "整備完了";
-                            work = GetWorkSequenceMainteEnd(plan.DbData, work);
+                            work = GetWorkSequenceMainteEnd(plan.DbData, work, kbWashMng);
                             break;
                         case WorkNameService.WashStart:
                             work = GetWorkSequenceMainteWash(plan);
