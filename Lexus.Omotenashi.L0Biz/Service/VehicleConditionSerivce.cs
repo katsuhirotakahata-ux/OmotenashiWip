@@ -251,7 +251,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else if (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON &&
                          plan.DbData.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
-                         plan.DbData.DtMaintEnd != null)
+                         plan.DbData.DtMaintEnd == null)
                 {
                 // 目的: サービスの時、整備未完了状態で拭上が完了した時
                     work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
