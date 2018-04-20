@@ -143,18 +143,23 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleCondition
             {
                 if (cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
                 {
+                // 来店目的：　サービスの時
                     if ((dto.DtWipeEnd != null && dto.DtMaintEnd != null))
                     {
+                        // 整備・拭上ともに完了している場合、整備・拭上完了時間どちらか大きい値を完了時間とする
                         this.WorkComp.ResultTime = (dto.DtWipeEnd > dto.DtMaintEnd) ? dto.DtWipeEnd : dto.DtMaintEnd;   // 作業完了時間
                     }
                     else
                     {
-                        this.WorkComp.ResultTime = null;     // 作業完了時間
+                        // 整備・拭上どちらかが未完了の場合は作業完了時間をnullとする
+                        this.WorkComp.ResultTime = null;        // 作業完了時間
                     }
                 }
                 else if (cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
                 {
-                    this.WorkComp.ResultTime = dto.DtWipeEnd;
+                // 来店目的： 洗車の時
+                    // 拭上完了時間を格納する（拭上未完了の場合、Nullとなる）
+                    this.WorkComp.ResultTime = dto.DtWipeEnd;   // 作業完了時間
                 }
             }
             else
