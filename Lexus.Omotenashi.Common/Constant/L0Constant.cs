@@ -413,6 +413,10 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// 洗車管理無
                     /// </summary>
                     public static readonly string OFF = "0";
+                    /// <summary>
+                    /// セルフ洗車
+                    /// </summary>
+                    public static readonly string SELF = "2";
                 }
 
                 /// <summary>
