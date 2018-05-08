@@ -1,0 +1,39 @@
+﻿
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30918Model
+
+@{
+    ViewBag.Title = "_SC9L30918";
+}
+
+<div id="L30342-dialog-content" class="L30342-hidden">
+    <div class="L30342-tableWrapper">
+        <table border="0" cellpadding="0" cellspacing="0" id="resultTblDetail" class="resultTbl">
+            <thead class="scrollHead">
+                <tr class="labelRow">
+                    <th class="name">お名前</th>
+                    <th class="number">車番</th>
+                    <th class="purpose">来店目的</th>
+                    <th class="listArea">エリア</th>
+                </tr>
+            </thead>
+            <tbody class="scrollBody">
+                @if (Model != null && Model.searchCustomers != null)
+                {
+                    foreach (var item in Model.searchCustomers)
+                    {
+                    <tr class="L30342-listRow"
+                             data-rttid="@item.CdRtt"
+                             data-chipno="@item.NoRchip"
+                             data-floorcd="@item.CdTFloor"
+                             data-url="@item.Url">
+                        <td class="name Ellipsis Ellipsis_name">@item.KjOkyakum</td>
+                        <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
+                        <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
+                        <td class="listArea Ellipsis Ellipsis_listArea">@item.MjAName</td>
+                    </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
