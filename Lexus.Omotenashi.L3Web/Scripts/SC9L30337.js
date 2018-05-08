@@ -371,7 +371,7 @@ var L30337Const;
                 // 作業完了.
 
                 if ((attr.workComp == true) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1"
-                  && attr.NoticeCompletedKb == "1")
+                  && attr.NoticeCompletedKb == "1" && !(attr.WashManagementKb == "2" && attr.PurposeCode == attr.const_PurposeCode_Wash))
                 {
 
                     // 作業完了を表示.
@@ -391,7 +391,7 @@ var L30337Const;
 
                 // 作業遅延.
                 if ((attr.outTime != null) && (!attr.checkCompleted) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1"
-                  && attr.NoticeDelayKb == "1")
+                  && attr.NoticeDelayKb == "1" && !(attr.WashManagementKb == "2" && attr.PurposeCode == attr.const_PurposeCode_Wash))
                 {
                     // 作業遅延を表示.
                     L30337.removeClass(warning, 'L30337-hidden');
@@ -642,6 +642,8 @@ var L30337Const;
          *                  elapsedTimeTea       再呈茶遅延経過時間
          *                  elapsedTimeDelayed   再呈茶遅延経過時間
          *                  elapsedTimeCompleted 再呈茶遅延経過時間
+         *                  PurposeCode 来店目的コード
+         *                  const_PurposeCode_Wash 来店目的コード（洗車）
          */
         getChipCustomAttributes: function (aChip) {
 
@@ -676,9 +678,11 @@ var L30337Const;
             var elapsedTimeTea = aChip.data('elapsed-time-tea');
             var elapsedTimeDelayed = aChip.data('elapsed-time-delayed');
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed');
-            var WashManageKb = aChip.data('washmanagekb');
+            var WashManageKb = aChip.data('washmanagementkb');
             var NoticeCompletedKb = aChip.data('noticecompletedkb');
             var NoticeDelayKb = aChip.data('noticedelaykb');
+            var PurposeCode = aChip.data('purposecode');
+            var const_PurposeCode_Wash = aChip.data('const-purposecode-wash');
 
             return {
                 chipNo: chipNo,
@@ -721,7 +725,9 @@ var L30337Const;
                 /* アラート状態      */  warningtype: warningtype,
                 /* 洗車管理有無区分  */  WashManagementKb : WashManageKb,
                 /* 作業完了通知有無区分*/ NoticeCompletedKb : NoticeCompletedKb,
-                /* 作業遅延通知有無区分*/ NoticeDelayKb : NoticeDelayKb,
+                /* 作業遅延通知有無区分*/ NoticeDelayKb: NoticeDelayKb,
+                /* 来店目的コード */ PurposeCode: PurposeCode,
+                /* 来店目的コード(固定値) */ const_PurposeCode_Wash: const_PurposeCode_Wash,
             };
         },
 

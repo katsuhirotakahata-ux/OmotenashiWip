@@ -1,4 +1,5 @@
 ﻿@* お客様チップ画面(相席用縮小チップ) *@
+@using Lexus.Omotenashi.Common.Constant;
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
 
 @{
@@ -69,6 +70,8 @@
          @* 洗車管理有無区分     *@ data-washmanagementkb="@Model.WashManagementKb"
          @* 作業完了通知区分     *@ data-noticecompletedkb="@Model.NoticeCompletedKb"
          @* 作業遅延通知区分     *@ data-noticedelaykb="@Model.NoticeDelayKb"
+         @* 来店目的コード *@ data-purposecode="@Model.PurposeCode"
+         @* 来店目的コード(洗車) *@ data-const-purposecode-wash="@L3Constant.DB_L2.CD_MOKUTEKI.WASH"
 
          style="width:117px;">
         <div class="L30337-divChipSub-small">
