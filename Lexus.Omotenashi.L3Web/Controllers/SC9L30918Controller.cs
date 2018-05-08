@@ -9,8 +9,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 {
     public class SC9L30918Controller : BaseController<SC9L30918Model>
     {
-        //
-        // GET: /SC9L30918/
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30918Controller()
+            : base(new SC9L30918Model())
+        {
+        }
+        #endregion
+
 
         public ActionResult Index()
         {

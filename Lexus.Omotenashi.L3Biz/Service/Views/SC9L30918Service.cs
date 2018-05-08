@@ -13,9 +13,19 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 
-namespace Lexus.Omotenashi.L3Biz.Service.Views
+namespace Lexus.Omotenashi.L3Biz.Service
 {
     public class SC9L30918Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30918Service
     {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public SC9L30918Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+        #endregion
     }
 }

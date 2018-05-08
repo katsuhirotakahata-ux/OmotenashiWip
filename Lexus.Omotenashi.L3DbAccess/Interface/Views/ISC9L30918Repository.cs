@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
+namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
-    interface ISC9L30918Repository
+    public interface ISC9L30918Repository
     {
     }
 }

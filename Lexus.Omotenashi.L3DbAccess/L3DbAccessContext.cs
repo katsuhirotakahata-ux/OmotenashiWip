@@ -29,6 +29,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30337Repository _SC9L30337 = null;                    // お客様チップ
         private ISC9L30341Repository _SC9L30341 = null;                    // 外出画面
         private ISC9L30342Repository _SC9L30342 = null;                    // 車両検索画面
+        private ISC9L30918Repository _SC9L30918 = null;                    // 
         #endregion
 
         #region Batch
@@ -124,6 +125,14 @@ namespace Lexus.Omotenashi.L3DbAccess
         public ISC9L30342Repository SC9L30342
         {
             get { return _SC9L30342 ?? (_SC9L30342 = DbProxy<ISC9L30342Repository>.Create(new SC9L30342Repository(this))); }
+        }
+
+        /// <summary>
+        /// RFIDタグ紐づけ
+        /// </summary>
+        public ISC9L30918Repository SC9L30918
+        {
+            get { return _SC9L30918 ?? (_SC9L30918 = DbProxy<ISC9L30918Repository>.Create(new SC9L30918Repository(this))); }
         }
         #endregion
 
