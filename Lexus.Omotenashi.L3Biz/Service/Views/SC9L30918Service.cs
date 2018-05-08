@@ -27,5 +27,39 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
         }
         #endregion
+
+        /// <summary>
+        /// RFIDが更新可能かチェック(※DB内の重複チェック)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="mjTagInfo">RFIDタグ情報</param>
+        /// <returns>true:更新可能(重複なし) false:更新不可(重複あり)</returns>
+        public bool IsUpdateRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
+        {
+            int result;
+            //現状DBのカラムが追加されていないため動作不可
+            result = 0;//DbContext.SC9L30918.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
+
+            return result>0 ? false:true;
+        }
+
+        /// <summary>
+        /// RFID登録情報更新
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="mjTagInfo">RFIDタグ情報</param>
+        /// <returns></returns>
+        public int UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
+        {
+            int result;
+            //現状DBのカラムが追加されていないため動作不可
+            result = 1;//DbContext.SC9L30918.UpdateRFID(cdKaisya, cdTenpo, cdRtt, mjTagInfo);
+
+            return result;
+        }
+
     }
 }

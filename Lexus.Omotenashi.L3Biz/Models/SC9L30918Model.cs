@@ -13,7 +13,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class SC9L30918Model
     {
 
-
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30918Model()
+        {
+           
+        }
     }
     #endregion
 }

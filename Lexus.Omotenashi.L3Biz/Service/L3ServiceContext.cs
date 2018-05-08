@@ -29,6 +29,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private ISC9L30337Service _SC9L30337 = null;                      // お客様チップ
         private ISC9L30341Service _SC9L30341 = null;                      // 外出一覧画面
         private ISC9L30342Service _SC9L30342 = null;                      // お客様検索結果一覧画面
+        private ISC9L30918Service _SC9L30918 = null;                      // 
         #endregion
 
         #region Batch
@@ -169,7 +170,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             get { return _SC9L30342 ?? (_SC9L30342 = BizProxy<ISC9L30342Service>.Create(new SC9L30342Service((L3ServiceContext)this))); }
         }
+
+        /// <summary>
+        /// RFIDタグ紐づけ
+        /// </summary>
+        public ISC9L30918Service SC9L30918
+        {
+            get { return _SC9L30918 ?? (_SC9L30918 = BizProxy<ISC9L30918Service>.Create(new SC9L30918Service((L3ServiceContext)this))); }
+        }
         #endregion
+
 
         #region Batch
         #endregion
