@@ -8,6 +8,7 @@
 @{
     ViewBag.Title = "Customer Info Board";
     ViewBag.isEnableMemo = true;
+    ViewBag.isEnableRfid = (Model.WashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF);
     ViewBag.Search = true;
     // タブ用部分レイアウト適用
     Layout = "~/Views/Shared/_SC9L30336.cshtml";

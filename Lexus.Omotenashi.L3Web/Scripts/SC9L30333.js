@@ -675,6 +675,24 @@ var L30333Const
                 }
             }
 
+            // RFID紐づけ処理
+            if (ui.helper.hasClass('L30336-rfid')) {
+                // メモ入力画面表示
+                var attrs = L30337.getChipCustomAttributes($(event.target))
+
+                if (attrs.chipType == '1') {
+                    var id = attrs.id
+                    var cstmr = attrs.mCustomerNo
+                    var vcl = attrs.vehicleId
+
+                    L30333.showMemoPopup(id, cstmr, vcl)
+                    return
+                }
+                else {
+                    return
+                }
+            }
+
             if (ui.helper.hasClass('ScStaffChip') ||
                 ui.helper.hasClass('ScDrags') ||
                 ui.helper.hasClass('divScName')) {
@@ -744,7 +762,7 @@ var L30333Const
          */
         setDroppable: function(chip) {
             $(chip).droppable({
-                accept: L3Common.formatString('.{0}, .L30336-memo, .ScStaffChip, .ScDrags, .divScName', L30333Const.C_CLASS_CHIP),
+                accept: L3Common.formatString('.{0}, .L30336-memo, .L30336-rfid, .ScStaffChip, .ScDrags, .divScName', L30333Const.C_CLASS_CHIP),
                 greeedy: false,
                 tolerance: 'pointer',
                 drop: L30333.onChipDrop,

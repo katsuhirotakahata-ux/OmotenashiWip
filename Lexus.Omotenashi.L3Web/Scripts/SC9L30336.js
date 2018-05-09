@@ -55,12 +55,19 @@ var L30336 = {
         p.done(function (data) {
             $('.L30336-tab-holder').html(data)
             L30336.loadMemo($('.L30336-memo').data('memo-disp'));
+            L30336.loadRfid($('.L30336-rfid').data('rfid-disp'));
         })
     },
-    
+
     loadMemo: function (disp) {
         if (disp != null && disp == 'True') {
-            $('.L30336-memo').css('display','');
+            $('.L30336-memo').css('display', '');
+        }
+    },
+    
+    loadRfid: function (disp) {
+        if (disp != null && disp == 'True') {
+            $('.L30336-rfid').css('display', '');
         }
     },
 
@@ -268,6 +275,18 @@ $(function () {
                 L30336.deleteMemo(id, cstmr, vcl);
                 return;
             }
+        }
+    })
+
+    $('.L30336-rfid').draggable({
+        cursor: 'move',
+        helper: 'clone',
+        scroll: false,
+        zIndex: 20,
+        distance: 30,  // ドラッグ開始と判定するまでの移動量
+        start: function (event, ui) {
+        },
+        stop: function (event, ui) {
         }
     })
 })

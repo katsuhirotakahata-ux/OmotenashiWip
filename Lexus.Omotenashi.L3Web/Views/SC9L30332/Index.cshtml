@@ -1,9 +1,11 @@
-﻿
+﻿@using Lexus.Omotenashi.Common.Constant
+
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
 
 @{
     ViewBag.Title = "Customer Info Board";
     ViewBag.isEnableMemo = true;
+    ViewBag.isEnableRfid = (Model.WashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF);
     ViewBag.Search = true;
     Layout = "~/Views/Shared/_SC9L30336.cshtml";   // タブ
 }
