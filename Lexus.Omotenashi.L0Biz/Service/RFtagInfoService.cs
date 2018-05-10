@@ -172,7 +172,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             catch (Exception ex)
             {
-                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", PUSHID_RFID_UPDATE, this.UserId, ex.Message, ex.StackTrace));
             }
         }
 
