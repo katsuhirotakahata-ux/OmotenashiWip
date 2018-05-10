@@ -58,8 +58,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
 			/// <summary>
 			/// SettingInfoタグ
 			/// </summary>
-			[System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusInfo", IsNullable = false)]
-			public List<StatusInfo> StatusInfo { get; set; }
+			[System.Xml.Serialization.XmlElementAttribute( IsNullable = false)]
+			public StatusInfo[] StatusInfo { get; set; }
 		}
 
 		/// <summary>
