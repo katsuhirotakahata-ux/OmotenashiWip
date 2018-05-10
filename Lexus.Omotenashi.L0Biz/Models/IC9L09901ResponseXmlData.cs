@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
 	/// T-Connect開通ステイタス取得IFの応答用XMLのIFクラス
 	/// </summary>
 	/// <remarks>応答用のXML情報を格納するクラス</remarks>
-	[System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L09901Response.xsd")]
+	[System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9S10003Response.xsd")]
 	public class IC9L09901ResponseXmlData
 	{
 		/// <summary>

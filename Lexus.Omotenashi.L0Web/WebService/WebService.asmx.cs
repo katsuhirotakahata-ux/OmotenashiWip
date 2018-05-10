@@ -528,8 +528,6 @@ namespace Lexus.Omotenashi.L0Web.WebService
 				Message = string.Empty
 			};
 
-			IC9L00306Model watchSettings = new IC9L00306Model();
-
 			//　エビデンス出力
 			WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
 
