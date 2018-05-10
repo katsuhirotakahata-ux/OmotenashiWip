@@ -61,6 +61,7 @@
     @Html.Css("~/Content/ScStaffChip.css")
     @Html.Css("~/Content/SC9L30339.css")
     @Html.Css("~/Content/SC9L30342.css")
+    @Html.Css("~/Content/SC9L30918.css")
 }
 
 @section scripts {
@@ -68,6 +69,7 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
+    @Html.Js("~/Scripts/SC9L30918.js")
     @Html.Js("~/Scripts/SC9L00243.js")
     @Html.Js("~/Scripts/SC9L00243PopUp.js")
     @Html.Js("~/Scripts/SC9L00248.js")
@@ -77,6 +79,8 @@
     @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")
     @Html.Js("~/Scripts/SC9L30339.js")
     @Html.Js("~/Scripts/SC9L30342.js")
+    
+    
 
     <script>
         /* 詳細ポップアップ */
@@ -113,7 +117,9 @@
         L30333Model.Setting.Action.GET_SC = '@Url.Action("GetScInfo")',
         L30333Model.Setting.Action.SET_SC_STATUS = '@Url.Action("SetScStatus")';
         L30333Model.Setting.Action.SET_SC_STAFF_BIND = '@Url.Action("SetStaffBind")',
-        L30333Model.Setting.Action.SET_SC_STAFF_UNBIND = '@Url.Action("SetStaffUnbind")'
+        L30333Model.Setting.Action.SET_SC_STAFF_UNBIND = '@Url.Action("SetStaffUnbind")',
+        L30333Model.Setting.Action.SHOW_RFID = '@Url.Action("ShowRFID")';
+        L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA = '@Url.Action("UpdateRFID")';
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'

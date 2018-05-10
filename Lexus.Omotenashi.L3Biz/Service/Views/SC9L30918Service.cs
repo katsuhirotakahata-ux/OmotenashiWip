@@ -38,8 +38,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public bool IsUpdateRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
         {
             int result;
-            //現状DBのカラムが追加されていないため動作不可
-            result = 0;//DbContext.SC9L30918.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
+            result = DbContext.SC9L30918.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
 
             return result>0 ? false:true;
         }
@@ -51,12 +50,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="mjTagInfo">RFIDタグ情報</param>
-        /// <returns></returns>
+        /// <returns>SQL実行結果(更新行数)</returns>
         public int UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
         {
             int result;
-            //現状DBのカラムが追加されていないため動作不可
-            result = 1;//DbContext.SC9L30918.UpdateRFID(cdKaisya, cdTenpo, cdRtt, mjTagInfo);
+            result = DbContext.SC9L30918.UpdateRFID(cdKaisya, cdTenpo, cdRtt, mjTagInfo);
 
             return result;
         }

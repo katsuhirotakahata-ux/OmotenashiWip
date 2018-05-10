@@ -84,6 +84,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         private ISC9L00401Repository _ISC9L00401;
 
+        private IRFtagInfoRepository _RFtagInfo;
+
         #region テーブル
         private ITVWL301TRepository _TVWL301T;
         private ITVWL303TRepository _TVWL303T;
@@ -376,7 +378,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _ISC9L00401 ?? (_ISC9L00401 = DbProxy<ISC9L00401Repository>.Create(new SC9L00401Repository(this))); }
         }
-        
+
+        public IRFtagInfoRepository RFtagInfo
+        {
+            get { return _RFtagInfo ?? (_RFtagInfo = DbProxy<IRFtagInfoRepository>.Create(new RFtagInfoRepository(this))); }
+        }
 
         #region テーブルアクセス
         /* 来店者/同伴者ステータス  */

@@ -67,6 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IScStaffControlService _ScStaffControlService;
         private ISC9L09803Service _SC9L09803Service;
         private IGetBatchTargetTenpoService _GetBatchTargetTenpoService;
+        private IRFtagInfoService _RFtagInfoService;
 
         private ISC9L09801Service _SC9L09801;
         private ISC9L09802Service _SC9L09802;
@@ -477,6 +478,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISendNotifyUpdateReservationInfoService SendNotifyUpdateReservationInfo
         {
             get { return _SendNotifyUpdateReservationInfo ?? (_SendNotifyUpdateReservationInfo = BizProxy<ISendNotifyUpdateReservationInfoService>.Create(new SendNotifyUpdateReservationInfoService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// RFID更新サービス取得
+        /// </summary>
+        public IRFtagInfoService RFtagInfo
+        {
+            get { return _RFtagInfoService ?? (_RFtagInfoService = BizProxy<IRFtagInfoService>.Create(new RFtagInfoService((L0ServiceContext)this))); }
         }
 
         public ISC9L00252Service SC9L00252Service

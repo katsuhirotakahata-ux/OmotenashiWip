@@ -78,6 +78,7 @@ var L30333Const
                 COPY: '',
                 MERGE: '',
                 GET_ERROR_MESSAGE: ''
+                
             }
         },
 
@@ -675,23 +676,47 @@ var L30333Const
                 }
             }
 
-            // RFID紐づけ処理
+
             if (ui.helper.hasClass('L30336-rfid')) {
-                // メモ入力画面表示
-                var attrs = L30337.getChipCustomAttributes($(event.target))
+                
+                /* 処理中パネル表示 */
+                //L3Common.Loading();
 
-                if (attrs.chipType == '1') {
-                    var id = attrs.id
-                    var cstmr = attrs.mCustomerNo
-                    var vcl = attrs.vehicleId
+                $.when(
+                    // 
+                    L30333Biz.ShowRFID()
+                
+                ).done(function (data) {
 
-                    L30333.showMemoPopup(id, cstmr, vcl)
-                    return
-                }
-                else {
-                    return
-                }
+                    $("body").append(data);
+
+                    L30918.openRFIDDialog(
+                        "RFタグ割り付け",
+                        function (mjTagInfo) {
+                            //RFID登録処理
+                            var ret = L3Common.post(L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA,
+                            {
+                                cdRtt: attr.id,
+                                mjTagInfo: mjTagInfo
+                            });
+                            ret.done(function (data) {
+                                if (data == -1) {
+                                    //エラー
+                                }
+                            })
+                        },
+                        function () {
+                            L30918Biz.closeRFIDDlg();
+                        }
+                    );
+                })
+
+                /* 処理中パネル非表示 */
+                //L3Common.LoadComplete();
+
+                return
             }
+
 
             if (ui.helper.hasClass('ScStaffChip') ||
                 ui.helper.hasClass('ScDrags') ||
@@ -2383,6 +2408,18 @@ var L30333Const
             L3Common.ErrDailog(msg + err);
             L3Common.LoadComplete();
             Common.errorLog(msg + err); // サーバーにエラーlog送信
+        },
+
+        /**
+         * RFID画面取得
+         * @param {object} sInfo - 検索情報
+         */
+        ShowRFID: function () {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.SHOW_RFID,
+                {
+                });
+            p.fail(L30333.aJaxErr('ShowRFID'));
+            return p;
         },
     }
 })()

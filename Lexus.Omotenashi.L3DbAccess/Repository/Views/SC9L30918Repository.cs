@@ -35,29 +35,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         {
 
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine(" -- RFID重複チェック(SC9L30918) --   ");
-            sql.AppendLine("SELECT                               ");
-            sql.AppendLine("  COUNT(1) AS DATACNT                ");
-            sql.AppendLine("FROM                                 ");
-            sql.AppendLine("  TVWL315T L315T                     ");
-            sql.AppendLine("LEFT JOIN                            ");
-            sql.AppendLine("  TVWL313T L313T                     ");
-            sql.AppendLine("ON                                   ");
-            sql.AppendLine("  L313T.cd_kaisya = L315T.cd_kaisya  ");
-            sql.AppendLine("  AND L313T.cd_vcl = L315T.cd_vcl    ");
-            sql.AppendLine("WHERE                                ");
-            sql.AppendLine("  L315T.cd_kaisya = :CD_KAISYA       ");
-            sql.AppendLine("  AND L315T.cd_tenpo = :CD_TENPO     ");
-            sql.AppendLine("  AND L315T.MJ_TAGINFO = :MJ_TAGINFO ");
-            sql.AppendLine("  AND (L313T.cd_washstat = '01'      ");
-            sql.AppendLine("       OR L313T.cd_washstat = '10')  ");
+            sql.AppendLine(" -- RFID重複チェック(SC9L30918) --          ");
+            sql.AppendLine("SELECT                                      ");
+            sql.AppendLine("  COUNT(*) AS COUNT                         ");
+            sql.AppendLine("FROM                                        ");
+            sql.AppendLine("  TVWL315T L315T                            ");
+            sql.AppendLine("LEFT JOIN                                   ");
+            sql.AppendLine("  TVWL313T L313T                            ");
+            sql.AppendLine("ON                                          ");
+            sql.AppendLine("  L313T.CD_KAISYA = L315T.CD_KAISYA         ");
+            sql.AppendLine("  AND L313T.CD_TENPO = L315T.CD_TENPO       ");
+            sql.AppendLine("  AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
+            sql.AppendLine("  AND L313T.NO_WASH = L315T.NO_WASH         ");
+            sql.AppendLine("WHERE                                       ");
+            sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA              ");
+            sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO            ");
+            sql.AppendLine("  AND L315T.MJ_TAGINFO = :MJ_TAGINFO        ");
+            sql.AppendLine("  AND (L313T.CD_WASHSTAT = '01'             ");
+            sql.AppendLine("       OR L313T.CD_WASHSTAT = '10')         ");
             
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sql.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
-                cmd.Add(":MJ_TAGINFO", mjTagInfo);
+                cmd.Add(":MJ_TAGINFO", mjTagInfo.PadRight(12, ' '));
 
                 DataTable dt = new DataTable();
                 this.Fill(dt, cmd);
@@ -82,13 +84,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             StringBuilder sql = new StringBuilder();
             sql.AppendLine(" -- RFID登録情報更新(SC9L30918) --   ");
             sql.AppendLine("UPDATE                               ");
-            sql.AppendLine("  tvwl315T L315T                     ");
+            sql.AppendLine("  TVWL315T L315T                     ");
             sql.AppendLine("SET L315T.DT_RFIDLINK = :DT_RFIDLINK ");
             sql.AppendLine("    ,L315T.MJ_TAGINFO = :MJ_TAGINFO  ");
             sql.AppendLine("WHERE                                ");
-            sql.AppendLine("  L315T.cd_kaisya = :CD_KAISYA       ");
-            sql.AppendLine("  AND L315T.cd_tenpo = :CD_TENPO     ");
-            sql.AppendLine("  AND L315T.cd_rtt = :CD_RTT         ");
+            sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA       ");
+            sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO     ");
+            sql.AppendLine("  AND L315T.CD_RTT = :CD_RTT         ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
@@ -100,8 +102,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 if (string.IsNullOrEmpty(mjTagInfo))
                 {
                     //RFIDタグがNULLの場合は削除
-                    cmd.Add(":DT_RFIDLINK", "NULL");
-                    cmd.Add(":MJ_TAGINFO", "NULL");
+                    cmd.Add(":DT_RFIDLINK", DBNull.Value);
+                    cmd.Add(":MJ_TAGINFO", DBNull.Value);
                 }
                 else 
                 {
@@ -109,16 +111,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 
                     //セルフ洗車紐付け日時は現在日時で更新する
                     cmd.Add(":DT_RFIDLINK", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
-                    cmd.Add(":MJ_TAGINFO", mjTagInfo);
+                    cmd.Add(":MJ_TAGINFO", mjTagInfo.PadRight(12, ' '));
                 }
                 
                 return ExecuteNonQuery(cmd);
             }
-
         }
-
     }
-
-
-    
 }

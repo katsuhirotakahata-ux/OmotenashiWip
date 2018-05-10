@@ -289,4 +289,19 @@ $(function () {
         stop: function (event, ui) {
         }
     })
+
+    //$('.L30336-RFID').droppable({
+    //    accept: '.L30337-tag',
+    //    tolerance: 'pointer',
+    //    drop: function (event, ui) {
+    //        if (ui.helper.hasClass('L30337-tag')) {
+    //            var elm = $(ui.helper)
+    //            var id = elm.data('id')
+    //            var cstmr = elm.data('cstmr')
+    //            var vcl = elm.data('vcl')
+    //            //L30336.deleteMemo(id, cstmr, vcl);
+    //            return;
+    //        }
+    //    }
+    //})
 })

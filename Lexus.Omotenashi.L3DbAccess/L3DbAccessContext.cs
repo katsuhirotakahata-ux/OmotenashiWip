@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30337Repository _SC9L30337 = null;                    // お客様チップ
         private ISC9L30341Repository _SC9L30341 = null;                    // 外出画面
         private ISC9L30342Repository _SC9L30342 = null;                    // 車両検索画面
-        private ISC9L30918Repository _SC9L30918 = null;                    // 
+        private ISC9L30918Repository _SC9L30918 = null;                    // RFIDタグ紐づけ
         #endregion
 
         #region Batch
