@@ -2837,7 +2837,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="washPlan"></param>
         /// <param name="washNo"></param>
         /// <returns></returns>
-        private decimal ecodeWashPlan(ConvertWashPlan data)
+        public decimal ecodeWashPlan(ConvertWashPlan data)
         {
             decimal ret = 0;
 

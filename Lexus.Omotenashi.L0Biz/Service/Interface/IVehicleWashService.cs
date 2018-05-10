@@ -268,5 +268,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         NowWashPlanInfo GetNowWashPlanInfo(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 洗車計画をdecimalにコンバート
+        /// </summary>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        decimal ecodeWashPlan(ConvertWashPlan data);
     }
 }
