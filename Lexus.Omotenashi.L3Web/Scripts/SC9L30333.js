@@ -696,7 +696,7 @@ var L30333Const
                             //RFID登録処理
                             var ret = L3Common.post(L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA,
                             {
-                                cdRtt: attr.id,
+                                cdRtt: 481,//attr.id,
                                 mjTagInfo: mjTagInfo
                             });
                             ret.done(function (data) {

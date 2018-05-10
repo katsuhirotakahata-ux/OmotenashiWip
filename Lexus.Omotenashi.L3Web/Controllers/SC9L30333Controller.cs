@@ -1124,14 +1124,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult GetSearchCstmrInfo(string target, string word)
         {
-            //dummy処理(コミット禁止)
-            //SC9L30918Controller L30918 = new SC9L30918Controller();
-            //L30918.UpdateRFID(481, "123456789012");
-            //L30918.DeleteRFID(481);
-            //L30918.UpdateRFID(481, "123456789000");
-            //L30918.DeleteRFID(111);
-            //return Json(-1);
-
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
 
@@ -1361,19 +1353,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult ShowRFID()
         {
-            //dummy処理(コミット禁止)
-            //SC9L30918Controller L30918 = new SC9L30918Controller();
-            //L30918.UpdateRFID(481, "123456789012");
-            //L30918.DeleteRFID(481);
-            //L30918.UpdateRFID(481, "123456789000");
-            //L30918.DeleteRFID(111);
-            //return Json(-1);
-
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
 
             try
             {
+                //TODO : マスタからRFIDタグを取得する
+                //条件：WASHPLANが今日の日付、削除フラグが立っていない、実績で拭き上げステータスが30以外？
+
                 //var ret = Context.SC9L30333.GetSearchCstmrInfo(cp, target, word);
 
                 //return PartialView("_SC9L30342", ret);
@@ -1399,49 +1386,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult UpdateRFID(decimal cdRtt, string mjTagInfo)
         {
-
-            try
+            bool result;
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            result = context.RFtagInfo.UpdateRFID(UserInfo.CdKaisya,
+                                                      UserInfo.CdSyozoTen.PadRight(3, ' '),
+                                                      cdRtt,
+                                                      mjTagInfo);
+            if (!result)
             {
-                if (IsUpdateRFID(mjTagInfo))
-                {
-                    //更新を実行
-                    int result;
-                    var watch = Stopwatch.StartNew();
-
-                    Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, CdRtt:{2}, mjTagInfo:{3}",
-                                             UserInfo.CdKaisya,
-                                             UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                             cdRtt,
-                                             mjTagInfo));
-
-                    this.Context.Start();
-
-                    result = this.Context.SC9L30918.UpdateRFID(UserInfo.CdKaisya,
-                                                               UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                                               cdRtt,
-                                                               mjTagInfo);
-
-
-                    this.Context.Success();
-
-                    //通知ID：4390(RFID変更通知)を送信
-                    Context.L3PushNotify.SendNotifyRFIDUpdate(FUNC_ID, CommonParam, cdRtt);
-
-                    Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-                }
-                else
-                {
-                    return Json(-1);
-                }
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(ex);
                 return Json(-1);
             }
 
             return Json(0);
+
         }
 
         /// <summary>
@@ -1453,70 +1410,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult DeleteRFID(decimal cdRtt)
         {
 
-            try
+            bool result;
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            result = context.RFtagInfo.DeleteRFID(UserInfo.CdKaisya,
+                                                  UserInfo.CdSyozoTen.PadRight(3, ' '),
+                                                  cdRtt);
+            if (!result)
             {
-                int result;
-                var watch = Stopwatch.StartNew();
-
-                Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, CdRtt:{2}",
-                                         UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                         UserInfo.CdDealer,
-                                         cdRtt));
-
-
-                this.Context.Start();
-
-                result = this.Context.SC9L30918.UpdateRFID(UserInfo.CdKaisya,
-                                                           UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                                           cdRtt,
-                                                           null);
-
-                this.Context.Success();
-
-                //通知ID：4390(RFID変更通知)を送信
-                Context.L3PushNotify.SendNotifyRFIDUpdate(FUNC_ID, CommonParam, cdRtt);
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(ex);
                 return Json(-1);
             }
 
             return Json(0);
+
         }
 
-        /// <summary>
-        /// RFIDの更新可否チェック
-        /// </summary>
-        /// <param name="mjTagInfo">RFIDタグ情報</param>
-        /// <returns></returns>
-        private bool IsUpdateRFID(string mjTagInfo)
-        {
-            bool result = false;
-
-            try
-            {
-                var watch = Stopwatch.StartNew();
-
-                Log.Trace(string.Format("Begin. mjTagInfo:{0}",
-                                             mjTagInfo));
-
-                result = this.Context.SC9L30918.IsUpdateRFID(UserInfo.CdKaisya,
-                                                             UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                                             mjTagInfo);
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex);
-            }
-
-            return result;
-        }
         #endregion
 
         /// <summary>

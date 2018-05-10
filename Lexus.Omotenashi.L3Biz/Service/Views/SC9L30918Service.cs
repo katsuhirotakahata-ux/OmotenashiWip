@@ -28,36 +28,38 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
         #endregion
 
-        /// <summary>
-        /// RFIDが更新可能かチェック(※DB内の重複チェック)
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="mjTagInfo">RFIDタグ情報</param>
-        /// <returns>true:更新可能(重複なし) false:更新不可(重複あり)</returns>
-        public bool IsUpdateRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
-        {
-            int result;
-            result = DbContext.SC9L30918.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
+        ///// <summary>
+        ///// RFIDが更新可能かチェック(※DB内の重複チェック)
+        ///// </summary>
+        ///// <param name="cdKaisya">会社コード</param>
+        ///// <param name="cdTenpo">店舗コード</param>
+        ///// <param name="mjTagInfo">RFIDタグ情報</param>
+        ///// <returns>true:更新可能(重複なし) false:更新不可(重複あり)</returns>
+        //public bool IsUpdateRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
+        //{
+        //    int result;
+        //    result = DbContext.SC9L30918.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
 
-            return result>0 ? false:true;
-        }
+        //    return result>0 ? false:true;
+        //}
 
-        /// <summary>
-        /// RFID登録情報更新
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdRtt">来店通知ID</param>
-        /// <param name="mjTagInfo">RFIDタグ情報</param>
-        /// <returns>SQL実行結果(更新行数)</returns>
-        public int UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
-        {
-            int result;
-            result = DbContext.SC9L30918.UpdateRFID(cdKaisya, cdTenpo, cdRtt, mjTagInfo);
+        ///// <summary>
+        ///// RFID登録情報更新
+        ///// </summary>
+        ///// <param name="cdKaisya">会社コード</param>
+        ///// <param name="cdTenpo">店舗コード</param>
+        ///// <param name="cdRtt">来店通知ID</param>
+        ///// <param name="mjTagInfo">RFIDタグ情報</param>
+        ///// <returns>SQL実行結果(更新行数)</returns>
+        //public int UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
+        //{
+        //    L0ServiceContext
 
-            return result;
-        }
+        //    int result;
+        //    result = DbContext.SC9L30918.UpdateRFID(cdKaisya, cdTenpo, cdRtt, mjTagInfo);
+
+        //    return result;
+        //}
 
     }
 }
