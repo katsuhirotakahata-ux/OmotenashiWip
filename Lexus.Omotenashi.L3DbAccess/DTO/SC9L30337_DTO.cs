@@ -377,6 +377,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("FG_TUTIKINSI")]
         public int IsNotice { get; set; }
 
+        /// <summary>
+        /// 洗車RFIDタグ情報
+        /// </summary>
+        [Column("MJ_TAGINFO")]
+        public string MjTagInfo { get; set; }
+
+        /// <summary>
+        /// セルフ洗車紐づけ日時
+        /// </summary>
+        [Column("DT_RFIDLINK")]
+        public string DtRfidLink { get; set; }
+
 
         /// <summary>
         /// コンストラクタ

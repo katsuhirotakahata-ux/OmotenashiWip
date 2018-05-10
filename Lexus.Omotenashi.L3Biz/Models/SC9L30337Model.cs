@@ -350,6 +350,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string NoticeDelayKb { get; set; }
 
+        /// <summary>
+        /// 洗車RFIDタグ情報
+        /// </summary>
+        public string MjTagInfo { get; set; }
+
+        /// <summary>
+        /// セルフ洗車紐づけ日時
+        /// </summary>
+        public string DtRfidLink { get; set; }
+
 
         /// <summary>
         /// コンストラクタ
