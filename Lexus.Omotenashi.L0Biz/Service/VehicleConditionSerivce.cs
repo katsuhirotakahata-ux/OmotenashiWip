@@ -442,7 +442,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var ret = new WorkSequence();
             ret.Result = (int)WorkSeqErr.OK;
 
-            if (mokutekiCd == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE || mokutekiCd == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            //設定値マスタから洗車管理区分を取得
+            cp.GetSettingMaster(L0Constant.TVWL003MConst.L0.CdGmBlock, new L0ServiceContext(FUNC_ID, this.ServiceContext));
+            string kbWashMng = cp.GetDbSettingVal(L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+
+            // 来店通知ビュー．受付時来店目的コードが10：サービス、20：洗車以外の場合、
+            // もしくは、洗車管理有無区分が「2: セルフ洗車」且つ、受付時来店目的コードが20：洗車であるとき、List<workSequenceInfo>は初期化状態のまま
+            if (mokutekiCd == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE || (mokutekiCd == L3Constant.DB_L2.CD_MOKUTEKI.WASH && kbWashMng != L0Constant.TVWL003MConst.L0.WashManageKbn.SELF))
             {
                 // 作業進捗予実情報作成
                 Log.Trace(cp.TraceProgress("VehicleConditionRepository.GetWorkSequence"));
@@ -450,10 +456,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 //作業名を取得する
                 List<WorkNameService> seqName = GetWorkSequenceNames(workSequence);
-
-                //設定値マスタから洗車管理区分を取得
-                cp.GetSettingMaster(L0Constant.TVWL003MConst.L0.CdGmBlock, new L0ServiceContext(FUNC_ID, this.ServiceContext));
-                string kbWashMng = cp.GetDbSettingVal(L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
 
                 // 計画情報格納エリア
                 VehicleConditionInfo plan = new VehicleConditionInfo(rttId, mokutekiCd, workSequence, kbWashMng);
