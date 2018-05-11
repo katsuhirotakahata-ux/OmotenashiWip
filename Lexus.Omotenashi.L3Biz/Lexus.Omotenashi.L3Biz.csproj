@@ -78,6 +78,7 @@
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30917Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30919Service.cs" />
     <Compile Include="Models\Api\ScStaffModel.cs" />
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
     <Compile Include="Models\IC9L30319RequestXmlData.cs" />
@@ -156,6 +157,7 @@
     <Compile Include="Service\WebService\IC9L30909Service.cs" />
     <Compile Include="Service\WebService\IC9L30807Service.cs" />
     <Compile Include="Service\WebService\IC9L30917Service.cs" />
+    <Compile Include="Service\WebService\IC9L30919Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
