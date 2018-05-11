@@ -80,6 +80,8 @@
     <Compile Include="Interface\WebService\IIC9L30917Service.cs" />
     <Compile Include="Models\Api\ScStaffModel.cs" />
     <Compile Include="Interface\WebService\IIC9L30807Service.cs" />
+    <Compile Include="Models\IC9L30319RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30319ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30917Model.cs" />
     <Compile Include="Models\MC9L30501Model.cs" />
     <Compile Include="Models\MC9L30901Model.cs" />
