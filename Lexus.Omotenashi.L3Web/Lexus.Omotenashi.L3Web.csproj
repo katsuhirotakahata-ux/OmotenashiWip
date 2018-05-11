@@ -708,6 +708,7 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30333\UketsukeCounter1.png" />
     <Content Include="Image\SC9L30334\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30336\btn_blue.png" />
     <Content Include="Image\SC9L30336\btn_yellow.png" />
     <Content Include="Image\SC9L30336\button_black1.png" />
     <Content Include="Image\SC9L30336\close1.png" />
@@ -715,6 +716,7 @@
     <Content Include="Image\SC9L30336\human1.png" />
     <Content Include="Image\SC9L30336\memo1.png" />
     <Content Include="Image\SC9L30336\Search1.png" />
+    <Content Include="Image\SC9L30336\sensya1.png" />
     <Content Include="Image\SC9L30336\vehicle1.png" />
     <Content Include="Image\SC9L30337\drink_btn.png" />
     <Content Include="Image\SC9L30337\tag1.png" />
