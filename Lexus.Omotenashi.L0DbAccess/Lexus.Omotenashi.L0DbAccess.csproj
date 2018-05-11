@@ -77,6 +77,7 @@
     <Compile Include="GetBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="IC9L00306Repository.cs" />
+    <Compile Include="IC9L09902Repository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
@@ -86,6 +87,7 @@
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\IIC9L00306Repository.cs" />
+    <Compile Include="Interface\IIC9L09902Repository.cs" />
     <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />
@@ -102,6 +104,7 @@
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
+    <Compile Include="Interface\IVehicleWashReservationRepository.cs" />
     <Compile Include="Interface\IVisitPurposeInfoRepository.cs" />
     <Compile Include="Interface\SC9L00243Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />

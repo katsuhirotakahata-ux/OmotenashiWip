@@ -67,7 +67,6 @@ namespace Lexus.Omotenashi.L0Web.WebService
 
         #endregion
 
-
         #region メソッド
 
         [WebMethod]
@@ -588,6 +587,98 @@ namespace Lexus.Omotenashi.L0Web.WebService
 			Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 			return resData;
 		}
+
+        /// <summary>
+        /// eケアウォーニング通知IF
+        /// </summary>
+        /// <param name="paraXml">RequestXML</param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L09902ResponseXmlData IC9L09902(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            string methodName = MethodBase.GetCurrentMethod().Name;
+            Log.Info(string.Format("{0} WebService Begin. RequestXML={1}", methodName, paraXml));
+
+            const string FunctionId = "IC9L09902";
+
+            // RequestXml
+            IC9L09902RequestXmlData xmlData = null;
+
+            // ResponseXml
+            IC9L09902ResponseXmlData resData = null;
+
+            // 受信時間
+            System.DateTime rcvTime = System.DateTime.Now;
+
+            //　エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FunctionId);
+
+            // リクエストデータの項目チェック結果を保持
+            List<IC9L09902ResponseXmlData.RootResultInformation> resultList = new List<IC9L09902ResponseXmlData.RootResultInformation>();
+
+            IC9L09902ResponseXmlData.RootResultInformation commonResult = new IC9L09902ResponseXmlData.RootResultInformation();
+
+            try
+            {
+                // XML解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L09902RequestXmlData));
+                    xmlData = (IC9L09902RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // 入力チェック及び通知処理
+                resultList = l0ServiceContext.IC9L09902.CheckAndSendAppleWatch(xmlData);
+            }
+            catch (WebServiceException wex)
+            {
+                commonResult.ResultCode = wex.ResultCode;
+                commonResult.Message = wex.Message;
+                resultList.Add(commonResult);
+                Log.Error(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                commonResult.ResultCode = WebServiceUtil.XmlError;
+                commonResult.Message = xmlEx.Message;
+                resultList.Add(commonResult);
+                Log.Error(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                commonResult.ResultCode = WebServiceUtil.SystemError;
+                commonResult.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                resultList.Add(commonResult);
+                Log.Error(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l0ServiceContext.IC9L09902.CreateResponseXml(resultList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L09902ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", methodName, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
         #endregion
     }
 }
