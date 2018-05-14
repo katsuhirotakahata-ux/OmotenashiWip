@@ -1149,6 +1149,9 @@ var L30332Const;
                                 //割り当て可能タグなし
                                 L30332Biz.aJaxErrData(L30332Model.ErrMsg[16]);
                                 return;
+                            } else if (data == -1) {
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[17]);
+                                return;
                             }
 
                             $("body").append(data);

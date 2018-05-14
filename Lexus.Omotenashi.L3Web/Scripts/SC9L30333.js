@@ -706,6 +706,9 @@ var L30333Const
                         //割り当て可能タグなし
                         L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333017']);
                         return;
+                    } else if (data == -1) {
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333018']);
+                        return;
                     }
 
 

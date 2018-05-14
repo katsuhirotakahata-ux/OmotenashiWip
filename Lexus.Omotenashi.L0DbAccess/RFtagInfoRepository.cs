@@ -8,6 +8,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -35,24 +36,24 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
 
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine(" -- RFID重複チェック(SC9L30918) --          ");
-            sql.AppendLine("SELECT                                      ");
-            sql.AppendLine("  COUNT(*) AS COUNT                         ");
-            sql.AppendLine("FROM                                        ");
-            sql.AppendLine("  TVWL315T L315T                            ");
-            sql.AppendLine("LEFT JOIN                                   ");
-            sql.AppendLine("  TVWL313T L313T                            ");
-            sql.AppendLine("ON                                          ");
-            sql.AppendLine("  L313T.CD_KAISYA = L315T.CD_KAISYA         ");
-            sql.AppendLine("  AND L313T.CD_TENPO = L315T.CD_TENPO       ");
-            sql.AppendLine("  AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
-            sql.AppendLine("  AND L313T.NO_WASH = L315T.NO_WASH         ");
-            sql.AppendLine("WHERE                                       ");
-            sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA              ");
-            sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO            ");
-            sql.AppendLine("  AND L315T.MJ_TAGINFO = :MJ_TAGINFO        ");
-            sql.AppendLine("  AND (L313T.CD_WASHSTAT = '01'             ");
-            sql.AppendLine("       OR L313T.CD_WASHSTAT = '10')         ");
+            sql.AppendLine(" -- RFID重複チェック(SC9L30918) --                    ");
+            sql.AppendLine("SELECT                                                ");
+            sql.AppendLine("  COUNT(*) AS COUNT                                   ");
+            sql.AppendLine("FROM                                                  ");
+            sql.AppendLine("  TVWL315T L315T                                      ");
+            sql.AppendLine("LEFT JOIN                                             ");
+            sql.AppendLine("  TVWL313T L313T                                      ");
+            sql.AppendLine("ON                                                    ");
+            sql.AppendLine("  L313T.CD_KAISYA = L315T.CD_KAISYA                   ");
+            sql.AppendLine("  AND L313T.CD_TENPO = L315T.CD_TENPO                 ");
+            sql.AppendLine("  AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN           ");
+            sql.AppendLine("  AND L313T.NO_WASH = L315T.NO_WASH                   ");
+            sql.AppendLine("WHERE                                                 ");
+            sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA                        ");
+            sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO                      ");
+            sql.AppendLine("  AND L315T.MJ_TAGINFO = :MJ_TAGINFO                  ");
+            sql.AppendLine("  AND (L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT          ");
+            sql.AppendLine("       OR L313T.CD_WASHSTAT = :CD_WASHSTAT_WORKING )  ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
@@ -60,6 +61,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":MJ_TAGINFO", mjTagInfo.PadRight(12, ' '));
+                cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":CD_WASHSTAT_WORKING", L3Constant.DB.CD_WASHSTAT.WORKING);
 
                 DataTable dt = new DataTable();
                 this.Fill(dt, cmd);

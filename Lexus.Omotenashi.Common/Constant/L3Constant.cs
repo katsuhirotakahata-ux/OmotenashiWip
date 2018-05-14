@@ -1632,6 +1632,22 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region "RFID有効フラグ"
+            public static class KB_RFID_ENABLE
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static string ENABLE = "1";
+
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static string DISABLE = "0";
+
+            }
+            #endregion
+
         }
 
         public static class DB_SMB
