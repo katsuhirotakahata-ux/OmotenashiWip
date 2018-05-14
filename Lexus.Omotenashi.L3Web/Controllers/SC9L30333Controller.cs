@@ -1358,13 +1358,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                //TODO : マスタからRFIDタグを取得する
-                //条件：WASHPLANが今日の日付、削除フラグが立っていない、実績で拭き上げステータスが30以外？
+                //マスタからRFIDタグ情報を取得する(使用中のIDは除く)
+                SC9L30918Model ret = Context.SC9L30918.GetRFIDList(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
-                //var ret = Context.SC9L30333.GetSearchCstmrInfo(cp, target, word);
+                if (ret.RFIDTagInfo.Count == 0)
+                {
+                    return Json(1);
+                }
 
-                //return PartialView("_SC9L30342", ret);
-                return PartialView("_SC9L30918");
+                return PartialView("_SC9L30918",ret);
             }
             catch (Exception ex)
             {
@@ -1389,9 +1391,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             bool result;
             L0ServiceContext context = new L0ServiceContext(FUNC_ID);
             result = context.RFtagInfo.UpdateRFID(UserInfo.CdKaisya,
-                                                      UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                                      cdRtt,
-                                                      mjTagInfo);
+                                                  UserInfo.CdSyozoTen.PadRight(3, ' '),
+                                                  cdRtt,
+                                                  mjTagInfo,
+                                                  FUNC_ID);
             if (!result)
             {
                 return Json(-1);
@@ -1414,7 +1417,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             L0ServiceContext context = new L0ServiceContext(FUNC_ID);
             result = context.RFtagInfo.DeleteRFID(UserInfo.CdKaisya,
                                                   UserInfo.CdSyozoTen.PadRight(3, ' '),
-                                                  cdRtt);
+                                                  cdRtt,
+                                                  FUNC_ID);
             if (!result)
             {
                 return Json(-1);

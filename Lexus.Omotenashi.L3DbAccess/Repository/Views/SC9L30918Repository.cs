@@ -6,6 +6,7 @@ using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
@@ -24,98 +25,73 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         }
         #endregion
 
-        ///// <summary>
-        ///// RFID重複チェック
-        ///// </summary>
-        ///// <param name="cdKaisya">会社コード</param>
-        ///// <param name="cdTenpo">店舗コード</param>
-        ///// <param name="njTagInfo"></param>
-        ///// <returns>重複レコード数※0:重複なし 0以外:重複あり</returns>
-        //public int CheckDuplicationRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
-        //{
+        /// <summary>
+        /// 未使用RFIDタグリストを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<SC9L30918_DTO> GetRFIDList(string cdKaisya, string cdTenpo)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("--未使用RFIDリスト取得                          ");
+            sql.AppendLine("SELECT                                          ");
+            sql.AppendLine("  M323M.MJ_TAGINFO                              ");
+            sql.AppendLine("FROM                                            ");
+            sql.AppendLine("  TVWL323M M323M                                ");
+            sql.AppendLine("LEFT JOIN                                       ");
+            sql.AppendLine("  (                                             ");
+            sql.AppendLine("    --除外する(使用中)RFIDリストを取得          ");
+            sql.AppendLine("    SELECT                                      ");
+            sql.AppendLine("      L315T.CD_KAISYA AS CD_KAISYA              ");
+            sql.AppendLine("     ,L315T.CD_TENPO AS CD_TENPO                ");
+            sql.AppendLine("     ,L315T.MJ_TAGINFO AS MJ_TAGINFO            ");
+            sql.AppendLine("    FROM                                        ");
+            sql.AppendLine("      TVWL315T L315T                            ");
+            sql.AppendLine("    LEFT JOIN                                   "); 
+            sql.AppendLine("      TVWL313T L313T                            ");
+            sql.AppendLine("    ON                                          ");
+            sql.AppendLine("      L313T.CD_KAISYA = L315T.CD_KAISYA         ");
+            sql.AppendLine("      AND L313T.CD_TENPO = L315T.CD_TENPO       ");
+            sql.AppendLine("      AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
+            sql.AppendLine("      AND L313T.NO_WASH = L315T.NO_WASH         ");
+            sql.AppendLine("    WHERE                                       ");
+            sql.AppendLine("      L315T.CD_KAISYA = :CD_KAISYA              ");
+            sql.AppendLine("      AND L315T.CD_TENPO = :CD_TENPO            ");
+            sql.AppendLine("      AND L315T.DD_WASHPLAN = :DT_TODAY         ");
+            sql.AppendLine("      AND L315T.KB_DELETE = 0                   ");
+            sql.AppendLine("      AND L313T.CD_WIPESTAT <> '30'             ");
+            sql.AppendLine("      AND L315T.MJ_TAGINFO IS NOT NULL          ");
+            sql.AppendLine("  ) T1                                          ");
+            sql.AppendLine("ON                                              ");
+            sql.AppendLine("  T1.CD_KAISYA = M323M.CD_KAISYA                ");
+            sql.AppendLine("  AND T1.CD_TENPO = M323M.CD_TENPO              ");
+            sql.AppendLine("  AND T1.MJ_TAGINFO = M323M.MJ_TAGINFO          ");
+            sql.AppendLine("WHERE M323M.CD_KAISYA = :CD_KAISYA              ");
+            sql.AppendLine("  AND M323M.CD_TENPO = :CD_TENPO                ");
+            sql.AppendLine("  AND M323M.KB_ENABLE = '1'                     ");
+            sql.AppendLine("  AND T1.MJ_TAGINFO IS NULL                     ");
+            sql.AppendLine("ORDER BY M323M.MJ_TAGINFO                       ");
 
-        //    StringBuilder sql = new StringBuilder();
-        //    sql.AppendLine(" -- RFID重複チェック(SC9L30918) --          ");
-        //    sql.AppendLine("SELECT                                      ");
-        //    sql.AppendLine("  COUNT(*) AS COUNT                         ");
-        //    sql.AppendLine("FROM                                        ");
-        //    sql.AppendLine("  TVWL315T L315T                            ");
-        //    sql.AppendLine("LEFT JOIN                                   ");
-        //    sql.AppendLine("  TVWL313T L313T                            ");
-        //    sql.AppendLine("ON                                          ");
-        //    sql.AppendLine("  L313T.CD_KAISYA = L315T.CD_KAISYA         ");
-        //    sql.AppendLine("  AND L313T.CD_TENPO = L315T.CD_TENPO       ");
-        //    sql.AppendLine("  AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
-        //    sql.AppendLine("  AND L313T.NO_WASH = L315T.NO_WASH         ");
-        //    sql.AppendLine("WHERE                                       ");
-        //    sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA              ");
-        //    sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO            ");
-        //    sql.AppendLine("  AND L315T.MJ_TAGINFO = :MJ_TAGINFO        ");
-        //    sql.AppendLine("  AND (L313T.CD_WASHSTAT = '01'             ");
-        //    sql.AppendLine("       OR L313T.CD_WASHSTAT = '10')         ");
-            
-        //    using (DbCommand cmd = Connection.CreateCommand())
-        //    {
-        //        cmd.CommandText = sql.ToString();
-        //        cmd.Add(":CD_KAISYA", cdKaisya);
-        //        cmd.Add(":CD_TENPO", cdTenpo);
-        //        cmd.Add(":MJ_TAGINFO", mjTagInfo.PadRight(12, ' '));
 
-        //        DataTable dt = new DataTable();
-        //        this.Fill(dt, cmd);
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":DT_TODAY", DateTime.Now.ToString("yyyyMMdd"));
 
-        //        int RecordCount = int.Parse(dt.Rows[0][0].ToString());
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
 
-        //        return RecordCount;
-        //    }
+                List<SC9L30918_DTO> result = new List<SC9L30918_DTO>();
 
-        //}
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
 
-        ///// <summary>
-        ///// RFID登録情報更新
-        ///// </summary>
-        ///// <param name="cdKaisya">会社コード</param>
-        ///// <param name="cdTenpo">店舗コード</param>
-        ///// <param name="cdRtt">来店通知ID</param>
-        ///// <param name="mjTagInfo">RFIDタグ情報</param>
-        ///// <returns></returns>
-        //public int UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
-        //{
-        //    StringBuilder sql = new StringBuilder();
-        //    sql.AppendLine(" -- RFID登録情報更新(SC9L30918) --   ");
-        //    sql.AppendLine("UPDATE                               ");
-        //    sql.AppendLine("  TVWL315T L315T                     ");
-        //    sql.AppendLine("SET L315T.DT_RFIDLINK = :DT_RFIDLINK ");
-        //    sql.AppendLine("    ,L315T.MJ_TAGINFO = :MJ_TAGINFO  ");
-        //    sql.AppendLine("WHERE                                ");
-        //    sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA       ");
-        //    sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO     ");
-        //    sql.AppendLine("  AND L315T.CD_RTT = :CD_RTT         ");
+                return result;
+            }
 
-        //    using (DbCommand cmd = Connection.CreateCommand())
-        //    {
-        //        cmd.CommandText = sql.ToString();
-        //        cmd.Add(":CD_KAISYA", cdKaisya);
-        //        cmd.Add(":CD_TENPO", cdTenpo);
-        //        cmd.Add(":CD_RTT", cdRtt);
+        }
 
-        //        if (string.IsNullOrEmpty(mjTagInfo))
-        //        {
-        //            //RFIDタグがNULLの場合は削除
-        //            cmd.Add(":DT_RFIDLINK", DBNull.Value);
-        //            cmd.Add(":MJ_TAGINFO", DBNull.Value);
-        //        }
-        //        else 
-        //        {
-        //            //上記以外の場合は更新
-
-        //            //セルフ洗車紐付け日時は現在日時で更新する
-        //            cmd.Add(":DT_RFIDLINK", DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
-        //            cmd.Add(":MJ_TAGINFO", mjTagInfo.PadRight(12, ' '));
-        //        }
-                
-        //        return ExecuteNonQuery(cmd);
-        //    }
-        //}
     }
 }

@@ -77,7 +77,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030, 2040, 2330,
                   3460,
-                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4280, 4360],
+                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4280, 4360, 4390],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -620,6 +620,7 @@ var L30332Const;
                     case 4240:  // 受付詳細情報変更通知
                     case 4280:  // 新規お客様名変更操作
                     case 4360:  // メモ更新通知
+                    case 4390:  // RFID更新通知
 
                         var rtt = elm.para.rttCd;
                         var targetTFloor = [];
@@ -770,11 +771,19 @@ var L30332Const;
 
                     // ドラッグ開始時にデータを記憶する
                     L30332.memChipDragStart(event.target);
+
+                    //RFIDを持っている場合はアイコンをゴミ箱にする
+                    if (L30337.getChipCustomAttributes($(event.target)).RFID) {
+                        L30336.toDustBoxRFID()
+                    }
                 },
                 stop: function (event, ui) {
 
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
+
+                    //RFIDアイコンをもとに戻す
+                    L30336.toLabelRFID()
                 },
             });
 
@@ -1088,7 +1097,7 @@ var L30332Const;
          */
         setChipDroppable: function (selector) {
             selector.droppable({
-                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-memo, .divScName',
+                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-rfid, .L30336-memo, .divScName',
                 greeedy: false,
                 tolerance: 'pointer',
                 drop: function (event, ui) {
@@ -1117,6 +1126,58 @@ var L30332Const;
                         else {
                             return
                         }
+                    }
+
+                    //RFIDタグ割り付けポップアップ
+                    if (ui.helper.hasClass('L30336-rfid')) {
+
+                        var attr = L30337.getChipCustomAttributes($(event.target))
+
+                        //対象のお客様チップがRFID割り当て済みであれば何もしない
+                        //洗車目的ではない場合は何もしない
+                        if (attr.RFID || (attr.const_PurposeCode_Wash != attr.PurposeCode)) {
+                            return;
+                        }
+
+                        $.when(
+                            // 
+                            L30332Biz.ShowRFID()
+
+                        ).done(function (data) {
+
+                            if (data == 1) {
+                                //割り当て可能タグなし
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[16]);
+                                return;
+                            }
+
+                            $("body").append(data);
+
+                            L30918.openRFIDDialog(
+                                "RFタグ割り付け",
+                                function (mjTagInfo) {
+                                    //RFID登録処理
+                                    var ret = L3Common.post(L30332Model.Setting.Action.UPDATE_RFID,
+                                    {
+                                        cdRtt: attr.id,
+                                        mjTagInfo: mjTagInfo
+                                    });
+                                    ret.done(function (data) {
+                                        if (data == -1) {
+                                            //エラー
+                                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[14]);
+                                        }
+                                    })
+
+                                },
+                                function () {
+                                    L30918Biz.closeRFIDDlg();
+
+                                }
+                            );
+                        })
+
+                        return;
                     }
 
                     // お客様チップにドロップされた時の処理
@@ -1458,8 +1519,47 @@ var L30332Const;
                                 : ((aS + aH) > (position + cH)) ? aS : position;
             //スクロール実行
             $chipArea.scrollTop(scrollParam);
-        }
+        },
+        /**
+         * RFIDへのドロップ処理
+         */
+        onRFIDDrop: function (event) {
 
+            //idがnull
+
+            //チップにRFIDが付与されていない場合は処理を行わない
+            var attr = L30337.getCustomAttributes(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo)
+
+
+            if (!attr.RFID) {
+                return;
+            }
+
+
+            L3Common.openDialog(
+                'RFID紐づけ解除確認',
+                'RFIDの紐づけを解除します。<br>よろしいですか？',
+                function () {
+                    var ret = L3Common.post(L30332Model.Setting.Action.DELETE_RFID,
+                        {
+                            cdRtt: L30337Model.draggingData.rttId
+                        });
+
+                    ret.done(function (data) {
+
+                        if (data == -1) {
+                            //エラー
+                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[15]);
+                        }
+
+                    });
+                    
+                },
+                function (data) {
+                }
+            )
+
+        }
     };
 
     /**
@@ -1938,6 +2038,14 @@ var L30332Const;
         },
 
         /**
+         * RFID画面取得
+         */
+        ShowRFID: function () {
+            var p = L3Common.getPartialView(L30332Model.Setting.Action.SHOW_RFID);
+            return p;
+        },
+
+        /**
          * 検索遷移失敗処理
          */
         FailSearchTrans: function () {
@@ -2138,6 +2246,15 @@ $(function () {
             event.stopPropagation();
         }
     });
+
+    // RFIDチップへのドロップ
+    $('.L30336-rfid').droppable({
+        accept: L3Common.formatString('.L30337-divChip, img.L30337-imgCompanionIcon'),
+        tolerance: "pointer",
+        drop: function (event, ui) {
+            L30332.onRFIDDrop(event);
+        }
+    })
 
     /* スクロールバー移動 */
     $(".scrollArrowUp").on("click", function () {

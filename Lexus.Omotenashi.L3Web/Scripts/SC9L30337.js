@@ -728,6 +728,8 @@ var L30337Const;
                 /* 作業遅延通知有無区分*/ NoticeDelayKb: NoticeDelayKb,
                 /* 来店目的コード */ PurposeCode: PurposeCode,
                 /* 来店目的コード(固定値) */ const_PurposeCode_Wash: const_PurposeCode_Wash,
+                /* RFIDタグ情報      */  RFID: aChip.data('rfid-id'),
+                /* RFIDタグ紐づけ日時*/  RFIDLink: aChip.data('rfid-liked-datetime'),
             };
         },
 

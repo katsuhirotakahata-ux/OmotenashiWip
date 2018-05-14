@@ -15,10 +15,13 @@
                 RFタグNo
             </div>
             <select class="L30918-select">
-                <option value="123489012">123489012</option>
-                <option value="1234">1234</option>
-                <option value="12349012">12349012</option>
-                <option value="56789012">56789012</option>
+                @if (Model != null && Model.RFIDTagInfo != null)
+                {
+                    foreach (var item in Model.RFIDTagInfo)
+                    {
+                        <option value="@item.tagInfo">@item.tagInfo</option>
+                    }    
+                }
             </select>
         </div>
         <div class="L30918-btn-Area">

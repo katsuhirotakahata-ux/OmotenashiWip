@@ -21,6 +21,7 @@
     @Html.Css("~/Content/ScStaffChip.css")
     @Html.Css("~/Content/SC9L30339.css")
     @Html.Css("~/Content/SC9L30337_2.css")
+    @Html.Css("~/Content/SC9L30918.css")
 }
 
 @section scripts {
@@ -32,6 +33,7 @@
     @Html.Js("~/Scripts/SC9L00248.js")
     @Html.Js("~/Scripts/SC9L00248PopUp.js")
     @Html.Js("~/Scripts/SC9L30342.js")
+    @Html.Js("~/Scripts/SC9L30918.js")
 
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
@@ -80,6 +82,9 @@
         L30332Model.Setting.Action.SetCancelWash = '@Url.Action("SetCancelWash")';
         L30332Model.Setting.Action.SetDeleteMemo = '@Url.Action("SetDeleteMemo")';
         L30332Model.Setting.Action.SetScStatus = '@Url.Action("SetScStatus")';
+        L30332Model.Setting.Action.SHOW_RFID = '@Url.Action("ShowRFID")';
+        L30332Model.Setting.Action.UPDATE_RFID = '@Url.Action("UpdateRFID")';
+        L30332Model.Setting.Action.DELETE_RFID = '@Url.Action("DeleteRFID")';
 
         /* エラーメッセージ */
         L30332Model.ErrMsg[0] = "お客様情報の取得に失敗しました";
@@ -96,12 +101,16 @@
         L30332Model.ErrMsg[11] = "検索結果の取得に失敗しました";
         L30332Model.ErrMsg[12] = "該当する情報が存在しません";
         L30332Model.ErrMsg[13] = "受付未完了の為、退店させる事はできません";
+        L30332Model.ErrMsg[14] = "ＲＦＩＤ紐づけに失敗しました";
+        L30332Model.ErrMsg[15] = "ＲＦＩＤ紐づけ解除に失敗しました";
+        L30332Model.ErrMsg[16] = "紐づけ可能なＲＦＩＤがありません";
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
         L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'        
         L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
         L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
+        L30336Model.IconPath.RFID = '@Url.Content("~/Image/SC9L30336/sensya1.png")'
     </script>
 }
 

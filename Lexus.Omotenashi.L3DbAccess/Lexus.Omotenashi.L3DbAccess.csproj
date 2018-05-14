@@ -69,6 +69,7 @@
     <Compile Include="DTO\SC9L30333_DTO.cs" />
     <Compile Include="DTO\SC9L30334_DTO.cs" />
     <Compile Include="DTO\SC9L30341_DTO.cs" />
+    <Compile Include="DTO\SC9L30918_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />
     <Compile Include="DTO\Transaction\StaffScheduleT_DTO.cs" />
     <Compile Include="DTO\Transaction\TeicyaActualHistoryT_DTO.cs" />

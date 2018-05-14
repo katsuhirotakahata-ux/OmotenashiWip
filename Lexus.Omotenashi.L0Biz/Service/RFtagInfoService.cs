@@ -16,6 +16,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     public class RFtagInfoService : BaseService<L0ServiceContext, L0DbAccessContext>, IRFtagInfoService
     {
         #region "定数"
+
         /// <summary>
         /// 通知ID:4390  RFID変更通知
         /// </summary>
@@ -66,7 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="mjTagInfo">RFIDタグ情報</param>
         /// <returns>True:成功 False:失敗</returns>
-        public bool UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
+        public bool UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo, string func_id)
         {
             try
             {
@@ -91,7 +92,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                     //通知ID：4390(RFID変更通知)を送信
-                    SendNotify(cdKaisya, cdTenpo, cdRtt);
+                    if (result > 0)
+                    {
+                        SendNotify(cdKaisya, cdTenpo, cdRtt, func_id);
+                    }
+                    
                 
                 }
                 else
@@ -116,7 +121,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>True:成功 False:失敗</returns>
-        public bool DeleteRFID(string cdKaisya, string cdTenpo, decimal cdRtt)
+        public bool DeleteRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string func_id)
         {
             try 
             {
@@ -140,7 +145,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 //通知ID：4390(RFID変更通知)を送信
-                SendNotify(cdKaisya, cdTenpo, cdRtt);
+                if (result > 0)
+                {
+                    SendNotify(cdKaisya, cdTenpo, cdRtt, func_id);
+                }
                 
 
             }
@@ -155,9 +163,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// RFID削除処理(通知・トランザクションを発生させない)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True:成功 False:失敗</returns>
+        public bool DeleteRFIDNotSendNotify(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+            try
+            {
+                DbContext.RFtagInfo.UpdateRFID(cdKaisya, cdTenpo, cdRtt, null);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                return false;
+            }
+            
+            return true;
+        }
+
+        /// <summary>
         /// プッシュ通知送信処理
         /// </summary>
-        private void SendNotify(string cdKaisya, string cdTenpo, decimal cdRtt)
+        private void SendNotify(string cdKaisya, string cdTenpo, decimal cdRtt,string func_id)
         {
             var param = new Dictionary<string, string>();
             param[KAISYA_CD] = cdKaisya;
@@ -167,7 +197,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             try
             {
                 // 通知送信
-                this.ServiceContext.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, PUSHID_RFID_UPDATE, param);
+                var context = new L0ServiceContext(func_id);
+
+                context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, PUSHID_RFID_UPDATE, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + PUSHID_RFID_UPDATE + ")"));
             }
             catch (Exception ex)

@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -28,38 +29,40 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
         #endregion
 
-        ///// <summary>
-        ///// RFIDが更新可能かチェック(※DB内の重複チェック)
-        ///// </summary>
-        ///// <param name="cdKaisya">会社コード</param>
-        ///// <param name="cdTenpo">店舗コード</param>
-        ///// <param name="mjTagInfo">RFIDタグ情報</param>
-        ///// <returns>true:更新可能(重複なし) false:更新不可(重複あり)</returns>
-        //public bool IsUpdateRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
-        //{
-        //    int result;
-        //    result = DbContext.SC9L30918.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
+        /// <summary>
+        /// 未使用RFIDタグ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public SC9L30918Model GetRFIDList(string cdKaisya, string cdTenpo)
+        {
 
-        //    return result>0 ? false:true;
-        //}
+            SC9L30918Model model = new SC9L30918Model();
 
-        ///// <summary>
-        ///// RFID登録情報更新
-        ///// </summary>
-        ///// <param name="cdKaisya">会社コード</param>
-        ///// <param name="cdTenpo">店舗コード</param>
-        ///// <param name="cdRtt">来店通知ID</param>
-        ///// <param name="mjTagInfo">RFIDタグ情報</param>
-        ///// <returns>SQL実行結果(更新行数)</returns>
-        //public int UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo)
-        //{
-        //    L0ServiceContext
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argment Err (SC9L30332:GetInitParameter  kaisyaCd)");
 
-        //    int result;
-        //    result = DbContext.SC9L30918.UpdateRFID(cdKaisya, cdTenpo, cdRtt, mjTagInfo);
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argment Err (SC9L30332:GetInitParameter  CdTenpo)");
 
-        //    return result;
-        //}
+
+            List<SC9L30918_DTO> SC9L30918_DTO = this.DbContext.SC9L30918.GetRFIDList(cdKaisya, cdTenpo);
+
+            for (int i = 0; i < SC9L30918_DTO.Count; i++)
+            {
+
+                RFIDInfo t_RFIDInfo=new RFIDInfo();
+                t_RFIDInfo.tagInfo = SC9L30918_DTO[i].mj_TagInfo;
+
+                model.RFIDTagInfo.Add(t_RFIDInfo);
+            }
+
+
+            return model;
+        }
 
     }
 }

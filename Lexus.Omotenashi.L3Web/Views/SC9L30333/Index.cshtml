@@ -119,13 +119,15 @@
         L30333Model.Setting.Action.SET_SC_STAFF_BIND = '@Url.Action("SetStaffBind")',
         L30333Model.Setting.Action.SET_SC_STAFF_UNBIND = '@Url.Action("SetStaffUnbind")',
         L30333Model.Setting.Action.SHOW_RFID = '@Url.Action("ShowRFID")';
-        L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA = '@Url.Action("UpdateRFID")';
+        L30333Model.Setting.Action.UPDATE_RFID = '@Url.Action("UpdateRFID")';
+        L30333Model.Setting.Action.DELETE_RFID = '@Url.Action("DeleteRFID")';
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
         L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'
         L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
         L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
+        L30336Model.IconPath.RFID = '@Url.Content("~/Image/SC9L30336/sensya1.png")'
 
         /* エラーメッセージ */
         L30333Model.ErrMsg = {};
@@ -143,6 +145,9 @@
         L30333Model.ErrMsg['MSG30333012'] = "ＳＣのステータスの更新に失敗しました";
         L30333Model.ErrMsg['MSG30333013'] = "ＳＣ紐づけに失敗しました";
         L30333Model.ErrMsg['MSG30333014'] = "ＳＣ紐づけ解除に失敗しました";
+        L30333Model.ErrMsg['MSG30333015'] = "ＲＦＩＤ紐づけに失敗しました";
+        L30333Model.ErrMsg['MSG30333016'] = "ＲＦＩＤ紐づけ解除に失敗しました";
+        L30333Model.ErrMsg['MSG30333017'] = "紐づけ可能なＲＦＩＤがありません";
 
         /* SCエリア表示区分 */
         L30333Model.Setting.KbShowSC = '@Model.KbShowSC';

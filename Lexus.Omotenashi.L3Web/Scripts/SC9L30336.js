@@ -18,7 +18,8 @@ var L30336Model = {
     },
     IconPath: {
         Memo: '',
-        DustBox: ''
+        DustBox: '',
+        RFID:''
     },
 
     SearchCallBack: null,          // 検索コールバック
@@ -91,6 +92,15 @@ var L30336 = {
 
     toLabel: function () {
         $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.Memo))
+    },
+
+    //RFIDゴミ箱・アイコン切替処理
+    toDustBoxRFID: function () {
+        $('.L30336-rfid').html($('<img>').attr('src', L30336Model.IconPath.DustBox))
+    },
+
+    toLabelRFID: function () {
+        $('.L30336-rfid').html($('<img>').attr('src', L30336Model.IconPath.RFID))
     },
 
     /* 検索時ボタン押した時のコールバック */
@@ -290,18 +300,4 @@ $(function () {
         }
     })
 
-    //$('.L30336-RFID').droppable({
-    //    accept: '.L30337-tag',
-    //    tolerance: 'pointer',
-    //    drop: function (event, ui) {
-    //        if (ui.helper.hasClass('L30337-tag')) {
-    //            var elm = $(ui.helper)
-    //            var id = elm.data('id')
-    //            var cstmr = elm.data('cstmr')
-    //            var vcl = elm.data('vcl')
-    //            //L30336.deleteMemo(id, cstmr, vcl);
-    //            return;
-    //        }
-    //    }
-    //})
 })

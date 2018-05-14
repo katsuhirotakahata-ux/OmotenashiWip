@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="mjTagInfo">RFIDタグ情報</param>
         /// <returns></returns>
-        bool UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo);
+        bool UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo, string func_id);
 
         /// <summary>
         /// RFID登録情報削除
@@ -34,6 +34,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns></returns>
-        bool DeleteRFID(string cdKaisya, string cdTenpo, decimal cdRtt);
+        bool DeleteRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string func_id);
+
+        /// <summary>
+        /// RFID削除処理(通知・トランザクションを発生させない)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True:成功 False:失敗</returns>
+        bool DeleteRFIDNotSendNotify(string cdKaisya, string cdTenpo, decimal cdRtt);
     }
 }
