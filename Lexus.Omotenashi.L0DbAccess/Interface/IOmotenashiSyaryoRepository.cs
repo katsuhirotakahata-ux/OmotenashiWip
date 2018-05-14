@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
@@ -45,5 +46,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
         bool GetRecallSC(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// リコールを取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        bool GetRecall(decimal CdVcl, decimal CdCstmr);
     }
 }

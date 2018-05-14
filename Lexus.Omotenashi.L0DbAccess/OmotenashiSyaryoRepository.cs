@@ -417,6 +417,70 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
 
         }
+
+        /// <summary>
+        /// リコールを取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public bool GetRecall(decimal CdVcl, decimal CdCstmr)
+        {
+            bool ret = false;
+            decimal cnt = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT COUNT(T3.NO_SEIRI) RSCCNT ");
+                sql.AppendLine("   FROM TVWL011T T1 ");
+                sql.AppendLine("  INNER JOIN ");
+                sql.AppendLine("        TBFJ001G@AI21J T2 ");
+                sql.AppendLine("     ON T2.MJ_FRAMEKAT = SUBSTR(T1.MJ_FRAMEKAT, 1, 6) ");
+                sql.AppendLine("    AND T2.NO_FRAME = SUBSTR(T1.NO_FRAME, 3) ");
+                sql.AppendLine("    AND T2.KB_MASSYO = '0' --登録 ");
+                sql.AppendLine("    AND T2.KB_JISSI = '0'  --未実施 ");
+                sql.AppendLine("  INNER JOIN ");
+                sql.AppendLine("        TBFY205M@AI21J T3 ");
+                sql.AppendLine("     ON T3.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("    AND T3.NO_SEIRI = T2.NO_SEIRI ");
+                sql.AppendLine("    AND T3.MJ_FRAMEKAT = T2.MJ_FRAMEKAT ");
+                sql.AppendLine("    AND T3.DD_WARNINGS <= SYSDATE ");
+                sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.KB_SYUTOKU = '1' ");
+
+                command.CommandText = sql.ToString();
+
+                // 実行
+                DataTable dt = new DataTable();
+                command.Add(":CD_VCL", CdVcl);
+                command.Add(":CD_CSTMR", CdCstmr);
+
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cnt = (decimal)dt.Rows[0]["RSCCNT"];
+                    }
+                    catch (Exception e)
+                    {
+                        cnt = 0;
+                    }
+                }
+            }
+
+            if (cnt > 0)
+            {
+                ret = true;
+            }
+
+            return ret;
+
+        }
         #endregion
     }
 }

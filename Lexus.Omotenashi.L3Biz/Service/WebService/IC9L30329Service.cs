@@ -31,7 +31,27 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 機能ID
         /// </summary>
-        private readonly string FUNC_ID = "IC9L30329";
+        private static readonly string FUNC_ID = "IC9L30329";
+
+        /// <summary>
+        /// カルテレスサーバーURL
+        /// </summary>
+        private static readonly string KARTELESS_URL = "KartelessUrl";
+
+        /// <summary>
+        /// ロケ情報取得APIのパス
+        /// </summary>
+        private const string API_PATH_GET_LOCATION_INFO = "/A0/08/IC9A09908.asmx/GetLocationInfo";
+
+        /// <summary>
+        /// AppleWatch用洗車フラグ：オン
+        /// </summary>
+        public static readonly string SELF_CAR_WASH_ON = "1";
+
+        /// <summary>
+        /// AppleWatch用洗車フラグ：オフ
+        /// </summary>
+        public static readonly string SELF_CAR_WASH_OFF = "";
         #endregion
 
         #region コンストラクタ
@@ -172,6 +192,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
             SettingMasterModel setting = L0Service.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
             customer.KbServiceDisp = setting.SettingValue;
 
+            // 客リストにデータが存在する場合
+            if (customerDTO.CustomerID != null)
+            {
+                //ロケ情報取得
+                customer.CarLocation = GetCarLocation(kaisyaCd, tenpoCd, customerId, customer);
+
+                //洗車フラグ設定
+                customer.SelfCarWashFlg = GetSelfCarWashFlg(kaisyaCd, tenpoCd, customer);
+            }
+
             return customer;
         }
 
@@ -306,6 +336,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                  : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
                                  : " "
                                  ,
+                    CarLocation = customerInfo.CarLocation != null ? customerInfo.CarLocation : "",
+                    SelfCarWashFlg = customerInfo.SelfCarWashFlg != null ? customerInfo.SelfCarWashFlg : "",
                 };
 
                 // BussinessInfo値の設定
@@ -355,6 +387,142 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客ID
             WebServiceUtil.CheckItemValue(xmlData.Detail.CustomerId, ItemID.CustomerId, WebServiceUtil.ItemType.MANDATORY, ItemSize.CustomerId, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
         }
+
+        /// <summary>
+        /// AppleWatch用に洗車フラグを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="custmerId">顧客ID</param>
+        /// <param name="customer">顧客情報</param>
+        /// <returns>洗車フラグ</returns>
+        private string GetCarLocation(string cdKaisya, string cdTenpo, string custmerId, IC9L30329CustomerInfoData customer)
+        {
+            // L0サービス作成
+            L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
+
+            // 顧客IDを数値に変換
+            decimal cdCstmr;
+            if (!Decimal.TryParse(custmerId, out cdCstmr))
+            {
+                return null;
+            }
+
+            // 予約IDを取得
+            var yoyakuId = L0Service.PurposeService.GetYoyakuId(cdKaisya, cdTenpo, cdCstmr, customer.cdVcl, customer.DtYoyaku, customer.TmYoyaku).FirstOrDefault();
+            if (yoyakuId == null)
+            {
+                return null;
+            }
+
+            // SMB予約IDを取得
+            var noSmbYoyakuId = GetCdSmbYoyaku(yoyakuId);
+            if (noSmbYoyakuId == null)
+            {
+                return null;
+            }
+
+            // ロケ取得APIを呼び出す
+            var location = CallGetLocationInfoWebService(cdKaisya, cdTenpo, noSmbYoyakuId);
+            return location;
+        }
+
+        /// <summary>
+        /// カルテレスのWebServiceを呼び出してロケ情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="noSmbYoyakuId">SMB予約ID</param>
+        /// <returns>ロケ情報</returns>
+        private static string CallGetLocationInfoWebService(string cdKaisya, string cdTenpo, decimal? noSmbYoyakuId)
+        {
+            var request = new IC9A09908RequestXmlData()
+            {
+                Head = new IC9A09908RequestXmlData.RootHead()
+                {
+                    TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"),
+                },
+                Detail = new IC9A09908RequestXmlData.RootDetail()
+                {
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    NoYoyakuId = noSmbYoyakuId.ToString(),
+                },
+            };
+
+            try
+            {
+                var uriBuilder = new UriBuilder(ConfigurationManager.AppSettings[KARTELESS_URL]);
+                uriBuilder.Path = API_PATH_GET_LOCATION_INFO;
+
+                var caller = new Lexus.Common.WebServiceCaller<IC9A09908RequestXmlData, IC9A09908ResponseXmlData>();
+                var response = caller.Send(FUNC_ID, uriBuilder.Uri, request);
+
+                IC9A09908ResponseXmlData.IC9A09908ResultId resultId;
+                if (response != null
+                    && Enum.TryParse(response.Detail.Common.ResultId, out resultId))
+                {
+                    switch (resultId)
+                    {
+                        case IC9A09908ResponseXmlData.IC9A09908ResultId.SUCCESS:
+                            return response.Detail.LocationInfo.Location;
+                        case IC9A09908ResponseXmlData.IC9A09908ResultId.ERR_NOT_FOUND:
+                            return IC9A09908ResponseXmlData.LOCATION_NOT_FOND;
+                        default:
+                            break;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(string.Format("appId:{0}", FUNC_ID), e);
+            }
+            return IC9A09908ResponseXmlData.LOCATION_ERROR;
+        }
+
+        /// <summary>
+        /// 予約IDに紐付くSMB予約IDを取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>SMB予約ID</returns>
+        private decimal? GetCdSmbYoyaku(decimal cdYoyaku)
+        {
+            // L0サービス作成
+            L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
+
+            // L0サービスからDBコンテキストを取得
+            var L0DbContext = (L0DbAccess.L0DbAccessContext)L0Service.DbContext;
+
+            // 予約IDに紐付くTVWL101Tを取得
+            var reservation = L0DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
+            if (reservation == null || string.IsNullOrEmpty(reservation.CdSmbyoyaku))
+            {
+                return null;
+            }
+
+            // SMB予約IDを数値に変換する
+            decimal noSmbYoyakuId;
+            if (!Decimal.TryParse(reservation.CdSmbyoyaku, out noSmbYoyakuId))
+            {
+                return null;
+            }
+            return noSmbYoyakuId;
+        }
+
+        /// <summary>
+        /// AppleWatch用に洗車フラグを取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="customer">顧客情報</param>
+        /// <returns>洗車フラグ</returns>
+        private string GetSelfCarWashFlg(string kaisyaCd, string tenpoCd, IC9L30329CustomerInfoData customer)
+        {
+            // 洗車管理有無区分がセルフ洗車の場合に、セルフ洗車の顧客を識別するフラグを設定
+            var selfCarWashFlg = false;
+            return selfCarWashFlg ? SELF_CAR_WASH_ON : SELF_CAR_WASH_OFF;
+        }
+
         #endregion
 
     }
