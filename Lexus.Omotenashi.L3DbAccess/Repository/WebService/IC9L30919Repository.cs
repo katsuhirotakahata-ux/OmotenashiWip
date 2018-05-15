@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
-        public List<IC9L30919WaitWashListDTO> GetWaitWashList(string kaisyaCd,string tenpoCd)
+        public List<IC9L30919WaitWashListDTO> GetWaitWashList(string kaisyaCd, string tenpoCd, int washMinute)
         {
             var cmd = Connection.CreateCommand();
 
@@ -54,10 +54,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine(",L315T.DT_RFIDLINK  --セルフ洗車紐付け日時                                                      ");
             sb.AppendLine(",L315T.MJ_TAGINFO   --洗車RFタグ情報                                                              ");
             sb.AppendLine(",L105M.MJ_NYUSYUKKO --入出庫区分名称                                                           ");
-            sb.AppendLine(",CASE WHEN L315T.KB_RESERV = :KB_RESERV_FREE THEN CONCAT('洗車', L315T.MJ_TAGINFO) ");
+            sb.AppendLine(",CASE WHEN L315T.KB_LINK = :KB_LINK_OMOTENASHI THEN CONCAT('洗車', L315T.MJ_TAGINFO) ");
             sb.AppendLine("      ELSE L105M.MJ_NYUSYUKKO                                                                    ");
             sb.AppendLine(" END AS TAGNAME     --チップタイトル                                                            ");
-            sb.AppendLine(",CASE WHEN L315T.KB_RESERV = :KB_RESERV_FREE THEN L315T.DT_WORKCOMP + 4/1440      ");
+            sb.AppendLine(",CASE WHEN L315T.KB_LINK = :KB_LINK_OMOTENASHI THEN L315T.DT_WORKCOMP + :WASHMINUTE /1440      ");
             sb.AppendLine("      ELSE L315T.DT_WORKCOMP                                                                     ");
             sb.AppendLine(" END AS DT_CALC_WORKCOMP      --作業完了時間(計算値)                                 ");
             sb.AppendLine("FROM TVWL315T L315T                                                                                    ");
@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE,   'YYYYMMDD')                                                              ");
             sb.AppendLine("AND L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT                                                                     ");
             sb.AppendLine("AND L315T.KB_DELETE = :KB_DELETE                                                                               ");
-            sb.AppendLine("AND ((L315T.KB_RESERV = :KB_RESERV_FREE AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE,   'YYYYMMDD')) OR L315T.KB_RESERV = KB_RESERV_YOYAKU);");
+            sb.AppendLine("AND ((L315T.KB_LINK = :KB_LINK_OMOTENASHI AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE,   'YYYYMMDD')) OR L315T.KB_LINK = :KB_LINK_SMB)");
 
             cmd.CommandText = sb.ToString();
 
@@ -90,6 +90,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":KB_RESERV_FREE", L3Constant.DB.KB_RESERV.FREE);
             cmd.Add(":KB_RESERV_YOYAKU", L3Constant.DB.KB_RESERV.RESERV);
+            cmd.Add(":KB_LINK_OMOTENASHI",L3Constant.DB.KB_LINK.OMOTENASHI);
+            cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
+            cmd.Add(":WASHMINUTE",washMinute);
 
             var dt = new DataTable();
             Fill(dt, cmd);
@@ -127,7 +130,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE,   'YYYYMMDD')                                                 ");
             sb.AppendLine("AND L313T.CD_WASHSTAT = :CD_WASHSTAT  --10:作業中                                                                             ");
             sb.AppendLine("AND L315T.KB_DELETE = :KB_DELETE                                                                                                        ");
-            sb.AppendLine("AND ((L315T.KB_RESERV = :KB_RESERV_FREE AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE,   'YYYYMMDD')) OR L315T.KB_RESERV = :KB_RESERV_YOYAKU)");
+            sb.AppendLine("AND ((L315T.KB_LINK = :KB_LINK_OMOTENASHI AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE,   'YYYYMMDD')) OR L315T.KB_LINK = :KB_LINK_SMB)");
             sb.AppendLine("ORDER BY L313T.DT_WASHST DESC                                                                                             ");
             sb.AppendLine(")                                                                                                                                            ");
             sb.AppendLine("WHERE ROWNUM = 1                                                                                                                  ");
@@ -141,6 +144,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":KB_RESERV_FREE", L3Constant.DB.KB_RESERV.FREE);
             cmd.Add(":KB_RESERV_YOYAKU", L3Constant.DB.KB_RESERV.RESERV);
+            cmd.Add(":KB_LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
+            cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
 
             var dt = new DataTable();
             Fill(dt, cmd);
@@ -155,9 +160,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// </summary>
         /// /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="washminute">洗車時間帯</param>
+        /// <param name="washMinute">洗車時間帯</param>
         /// <returns>IC9L30919_1時間あたりの洗車可能台数取得モデルDTO</returns>
-        public IC9L30919GetHourSpecDTO GetHourSpec(string kaisyaCd, string tenpoCd, int washminute)
+        public IC9L30919GetHourSpecDTO GetHourSpec(string kaisyaCd, string tenpoCd, int washMinute)
         {
             var cmd = Connection.CreateCommand();
 
@@ -175,7 +180,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":TM_WASHHOUR", washminute);
+            cmd.Add(":TM_WASHHOUR", washMinute);
 
             var dt = new DataTable();
             Fill(dt, cmd);
