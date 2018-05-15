@@ -40,6 +40,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
             m_UpdateRttList = new List<string>();
+            m_L0ServiceContext = new L0ServiceContext(FUNC_ID, ServiceContext);
         }
         #endregion
 
@@ -52,6 +53,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         private string m_CdKaisya;
         private string m_CdTenpo;
+
+        private L0ServiceContext m_L0ServiceContext;
+        private string m_WashManageKbn;
 
         /// <summary>
         /// 更新有り来店通知IDリスト
@@ -94,14 +98,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
-        /// 洗車予約削除対象取得
+        /// クラス内共通データの作成
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        public void SetCommonKey(string kaisyaCd, string tenpoCd)
+        public void SetCommonKeyData(string CdKaisya, string CdTenpo)
         {
+            // 会社コード
+            m_CdKaisya = CdKaisya;
 
+            // 店舗コード
+            m_CdTenpo = CdTenpo;
+
+            SettingMasterModel SettingData;
+
+            // 洗車管理有無区分
+            m_WashManageKbn = ""; // 初期値は空白
+            SettingData = m_L0ServiceContext.SettingMaster.GetSettingMaster(m_CdKaisya, m_CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+            if (null != SettingData)
+            {
+                m_WashManageKbn = SettingData.SettingValue;
+            }
         }
 
 
@@ -178,6 +196,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public void UpdateCdJisekiStatus(MC9L30901ModelJiseki info)
         {
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            bool disabledTimeflag = false;
 
             // 実績でサブエリアから上位テーブルに移動した車両は洗車実績を初期化する
             if (info.FlVeWashPrev == FL_VEWASH.OFF && info.FlVeWash == FL_VEWASH.ON)
@@ -195,8 +214,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Log.Info(string.Format("** UpdateJisekiSt ** CdKaisya={0} CdTenpo={1} ddWashPlan={2} noWash={3} CdJisekiSt={4}",
                                         info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt));
 
+                // 入出庫区分が入庫預り かつ 洗車管理有無区分がセルフ洗車の場合、削除指定日時を洗車計画日+0時0分0秒で更新するフラグを立てる
+                if ((L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI == info.CdNyushukko) && 
+                    (L0Constant.TVWL003MConst.L0.WashManageKbn.SELF == m_WashManageKbn) )
+                {
+                    disabledTimeflag = true;
+                }
+
                 // 実績ステータスを更新する
-                DbContext.SMBCarWashReservation.UpdateJisekiSt(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt);
+                DbContext.SMBCarWashReservation.UpdateJisekiSt(info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt, disabledTimeflag);
             }
         }
 

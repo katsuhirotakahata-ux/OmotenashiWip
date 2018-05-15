@@ -61,5 +61,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         /// <param name="info">作業実績ステータス情報</param>
         /// <returns></returns>
         List<string> GetUpdateCdRttList();
+
+        /// <summary>
+        /// クラス内共通データの作成
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        void SetCommonKeyData(string CdKaisya, string CdTenpo);
     }
 }

@@ -226,7 +226,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.TM_HKYOTEI Y_TM_HKYOTEI,
                         NVL(M026_1.FL_VEWASH,'0') FL_VEWASH,
                         T101.CD_JISEKIST_PREV,
-                        NVL(M026_2.FL_VEWASH,'0') FL_VEWASH_PREV
+                        NVL(M026_2.FL_VEWASH,'0') FL_VEWASH_PREV,
+                        NVL(T101.CD_NYUSYUKKO,'') CD_NYUSYUKKO
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU       = T315.CD_YOYAKU
@@ -288,7 +289,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        public int UpdateJisekiSt(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash, string cdJisekiSt) 
+        public int UpdateJisekiSt(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash, string cdJisekiSt, bool disabledTimeflag) 
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- 実績ステータスを更新する(AC9L30914)   ");
@@ -297,6 +298,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             sb.AppendLine("      , DT_KOSIN    = SYSTIMESTAMP  ");
             sb.AppendLine("      , CD_KSNSYA   = :CD_KSNSYA    ");
             sb.AppendLine("      , CD_KSNKINO  = :CD_KSNKINO   ");
+
+            //削除指定日時フラグがTRUEの場合、洗車計画日+0時0分0秒で更新する
+            if (disabledTimeflag)
+            {
+                sb.AppendLine("      , DT_DISABLED  = TO_TIMESTAMP(DD_WASHPLAN, 'YYYY-MM-DD' "); // DD_WASHPLANはYYYYMMDDのため、時分秒は 00:00:00.000000 になる
+            }
 
             using (DbCommand cmd = this.Connection.CreateCommand())
             {

@@ -216,6 +216,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("FL_VEWASH_PREV")]
         public string FlVeWashPrev { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyushukko { get; set; }
     }
 
 }
