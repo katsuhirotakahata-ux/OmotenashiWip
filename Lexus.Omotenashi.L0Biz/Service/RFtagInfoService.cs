@@ -53,6 +53,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>true:更新可能(重複なし) false:更新不可(重複あり)</returns>
         public bool IsUpdateRFID(string cdKaisya, string cdTenpo, string mjTagInfo)
         {
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  kaisyaCd)");
+
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  CdTenpo)");
+
+            // RFIDタグ情報
+            if (string.IsNullOrEmpty(mjTagInfo))
+                throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  mjTagInfo)");
+
             int result;
             result = DbContext.RFtagInfo.CheckDuplicationRFID(cdKaisya, cdTenpo, mjTagInfo);
 
@@ -66,11 +78,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="mjTagInfo">RFIDタグ情報</param>
+        /// <param name="func_id">プログラムID</param>
         /// <returns>True:成功 False:失敗</returns>
         public bool UpdateRFID(string cdKaisya, string cdTenpo, decimal cdRtt, string mjTagInfo, string func_id)
         {
             try
             {
+                // 会社コード
+                if (string.IsNullOrEmpty(cdKaisya))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  kaisyaCd)");
+
+                // 店舗コード
+                if (string.IsNullOrEmpty(cdTenpo))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  CdTenpo)");
+
+                // 来店通知コード
+                if (cdRtt==null)
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  cdRtt)");
+
+                // RFIDタグ情報
+                if (string.IsNullOrEmpty(mjTagInfo))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  mjTagInfo)");
+
+                // プログラムID
+                if (func_id==null)
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  func_id)");
+
+
                 if (IsUpdateRFID(cdKaisya, cdTenpo, mjTagInfo))
                 {
                     var watch = Stopwatch.StartNew();
@@ -125,8 +159,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             try 
             {
-                
-                
+                // 会社コード
+                if (string.IsNullOrEmpty(cdKaisya))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  kaisyaCd)");
+
+                // 店舗コード
+                if (string.IsNullOrEmpty(cdTenpo))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  CdTenpo)");
+
+                // 来店通知コード
+                if (cdRtt == null)
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  cdRtt)");
+
+                // プログラムID
+                if (func_id == null)
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  func_id)");
+
+
                 var watch = Stopwatch.StartNew();
 
 
@@ -173,6 +222,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             try
             {
+                // 会社コード
+                if (string.IsNullOrEmpty(cdKaisya))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  kaisyaCd)");
+
+                // 店舗コード
+                if (string.IsNullOrEmpty(cdTenpo))
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  CdTenpo)");
+
+                // 来店通知コード
+                if (cdRtt == null)
+                    throw new ArgumentException("Argment Err (RFtagInfo:GetInitParameter  cdRtt)");
+
                 DbContext.RFtagInfo.UpdateRFID(cdKaisya, cdTenpo, cdRtt, null);
             }
             catch (Exception ex)
