@@ -82,12 +82,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("TAGNAME")]
         public string TagName { get; set; }
-
-        /// <summary>
-        /// 作業完了時間（計測値）
-        /// </summary>
-        [Column("DT_CALC_WORKCOMP")]
-        public DateTime DtCalcWorkComp { get; set; }
     }
 
     public class IC9L30919StartedWashInfoDTO
