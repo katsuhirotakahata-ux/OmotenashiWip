@@ -82,6 +82,7 @@
     <Compile Include="DTO\Transaction\StaffSchedule2T_DTO.cs" />
     <Compile Include="DTO\SC9L30342_DTO.cs" />
     <Compile Include="DTO\SC9L30337_DTO.cs" />
+    <Compile Include="DTO\IC9L30917_DTO.cs" />
     <Compile Include="Interface\Api\IScStaffServiceRepository.cs" />
     <Compile Include="Interface\Batch\ISMBCarWashReservationRepository.cs" />
     <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />
@@ -107,6 +108,7 @@
     <Compile Include="Interface\WebService\IIC9L30907Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30919Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30917Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -138,6 +140,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Repository\WebService\IC9L30919Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30917Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

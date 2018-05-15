@@ -234,6 +234,43 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string TAITEN = "退店";
             }
+
+            /// <summary>
+            /// 洗車作業区分
+            /// </summary>
+            public static class KB_WASH
+            {
+                /// <summary>
+                /// 1:サービス洗車
+                /// </summary>
+                public const string SERVICE_WASH = "1";
+
+                /// <summary>
+                /// 2:セルフ洗車
+                /// </summary>
+                public const string SELF_WASH = "2";
+            }
+
+            /// <summary>
+            /// 洗車実績区分
+            /// </summary>
+            public static class KB_WASH_WORK
+            {
+                /// <summary>
+                /// 10:洗車開始
+                /// </summary>
+                public const string WASH_START = "10";
+
+                /// <summary>
+                /// 20:洗車終了
+                /// </summary>
+                public const string WASH_END = "20";
+
+                /// <summary>
+                /// 30:洗車無し
+                /// </summary>
+                public const string WASH_NONE = "30";
+            }
         }
         #endregion
 
@@ -1334,7 +1371,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WAIT = "01";
 
                 /// <summary>
-                /// 02:作業中
+                /// 10:作業中
                 /// </summary>
                 public const string WORKING = "10";
 

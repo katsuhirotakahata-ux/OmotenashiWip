@@ -1135,7 +1135,88 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #endregion
 
+        #region 洗車実績登録
+        /// <summary>
+        /// 洗車実績登録
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30917ResponseXmlData IC9L30917(string paraXml)
+        {
+            Log.Trace("洗車実績登録 開始");
+            const string FUNC_ID = "IC9L30917";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30917RequestXmlData xmlData = null;         // RequestXML
+            IC9L30917ResponseXmlData resData = null;        // ResponseXML
 
+            int cnt = 0;                                    // 登録件数
+            const string DATA_GET_ERROR = "5001";           // データ取得エラー
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            // サービスコンテキスト生成
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+                // xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30917RequestXmlData));
+                    xmlData = (IC9L30917RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30917Service.CheckXmlData(xmlData);
+
+                // 洗車実績登録
+                cnt = l3ServiceContext.IC9L30917Service.WashWorkRegist(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.KbnWash,
+                                                                       xmlData.Detail.KbnWashWork, xmlData.Detail.CdRikush, xmlData.Detail.KbnSyasyu,
+                                                                       xmlData.Detail.CdGyotai, xmlData.Detail.NoSeiri, xmlData.Detail.MjRFIDTag);
+                if (cnt != 1)
+                {
+                    resultCode = DATA_GET_ERROR;
+                    message = "";
+                }
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30917Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30917ResponseXmlData));
+                outXml.Serialize(writer, resData);
+
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+            }
+            Log.Trace("洗車実績登録 終了");
+            return resData;
+        }
+        #endregion
 
         #region Private Method
 
