@@ -30,12 +30,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
         #region メソッド
         /// <summary>
-        /// AppleWatch向け店内顧客情報取得
+        /// PIM/Watch用洗車待ち時間取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
-        public List<IC9L30919WaitWashListDTO> GetWaitWashListInfo(string kaisyaCd,string tenpoCd)
+        public List<IC9L30919WaitWashListDTO> GetWaitWashList(string kaisyaCd,string tenpoCd)
         {
             var cmd = Connection.CreateCommand();
 
@@ -100,10 +100,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             return listDTO;
         }
 
+        /// <summary>
+        /// PIM/Watch用洗車待ち時間取得(洗車中)
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
-        public List<IC9L30919StartedWashListDTO> GetWashListInfo(string kaisyaCd, string tenpoCd)
+        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得(洗車中)モデルDTOリスト</returns>
+        public List<IC9L30919StartedWashListDTO> GetStartedWashList(string kaisyaCd, string tenpoCd)
         {
             var cmd = Connection.CreateCommand();
 
