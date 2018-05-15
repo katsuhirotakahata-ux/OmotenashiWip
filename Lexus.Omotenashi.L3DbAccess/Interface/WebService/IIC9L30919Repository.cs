@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
-        List<IC9L30919WaitWashListDTO> GetWaitWashList(string kaisyaCd, string tenpoCd, int washMinute);
+        List<IC9L30919WaitWashListDTO> GetWaitWashList(string kaisyaCd, string tenpoCd);
 
         /// <summary>
         /// PIM/Watch用洗車待ち時間取得(洗車中)DTO
