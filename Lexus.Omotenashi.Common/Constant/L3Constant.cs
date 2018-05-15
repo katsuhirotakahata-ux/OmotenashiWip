@@ -1685,6 +1685,21 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region RFID利用時（洗車モード　1：サービス洗車、2：セルフ洗車）の洗車チップの区分
+            public static class KB_RFID_CHIP_WASH_MODE
+            {
+                /// <summary>
+                /// サービス洗車
+                /// </summary>
+                public static string SERVICE_WASH = "1";
+
+                /// <summary>
+                /// セルフ洗車
+                /// </summary>
+                public static string SELF_WASH = "2";
+
+            }
+            #endregion
         }
 
         public static class DB_SMB
