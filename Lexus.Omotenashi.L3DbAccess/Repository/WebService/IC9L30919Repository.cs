@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             var sb = new StringBuilder();
 
             sb.AppendLine("--PIM/Watch用洗車待ち時間取得2                                                                                                ");
-            sb.AppendLine("SELECT L313T.DT_WASHST FROM (                                                                                                                        ");
+            sb.AppendLine("SELECT CURRENTWASH.DT_WASHST FROM (                                                                                                                        ");
             sb.AppendLine("SELECT                                                                                                                                     ");
             sb.AppendLine("L313T.DT_WASHST    --洗車開始実績日時                                                                                    ");
             sb.AppendLine("FROM TVWL315T L315T                                                                                                              ");
@@ -132,7 +132,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("AND L315T.KB_DELETE = :KB_DELETE                                                                                                        ");
             sb.AppendLine("AND ((L315T.KB_LINK = :KB_LINK_OMOTENASHI AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE,   'YYYYMMDD')) OR L315T.KB_LINK = :KB_LINK_SMB)");
             sb.AppendLine("ORDER BY L313T.DT_WASHST DESC                                                                                             ");
-            sb.AppendLine(")                                                                                                                                            ");
+            sb.AppendLine(")CURRENTWASH                                                                                                                                           ");
             sb.AppendLine("WHERE ROWNUM = 1                                                                                                                  ");
 
 
