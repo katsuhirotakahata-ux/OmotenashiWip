@@ -138,6 +138,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return false;
                 }
             }
+            catch (ArgumentException ex)
+            {
+                Log.Error(ex);
+                return false;
+            }    
             catch (Exception ex)
             {
                 this.ServiceContext.Abort();
@@ -201,6 +206,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 
 
             }
+            catch (ArgumentException ex)
+            {
+                Log.Error(ex);
+                return false;
+            }  
             catch (Exception ex)
             {
                 this.ServiceContext.Abort();
@@ -236,6 +246,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 DbContext.RFtagInfo.UpdateRFID(cdKaisya, cdTenpo, cdRtt, null);
             }
+            catch (ArgumentException ex)
+            {
+                Log.Error(ex);
+                return false;
+            }  
             catch (Exception ex)
             {
                 Log.Error(ex);
