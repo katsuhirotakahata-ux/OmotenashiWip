@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
     public interface IIC9L30919Repository
     {
         /// <summary>
-        /// PIM/Watch用洗車待ち時間取得
+        /// PIM/Watch用洗車待ち時間取得DTO
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -17,11 +17,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         List<IC9L30919WaitWashListDTO> GetWaitWashList(string kaisyaCd, string tenpoCd);
 
         /// <summary>
-        /// PIM/Watch用洗車待ち時間取得(洗車中)
+        /// PIM/Watch用洗車待ち時間取得(洗車中)DTO
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得(洗車中)モデルDTOリスト</returns>
-        IC9L30919StartedWashListDTO GetStartedWashList(string kaisyaCd, string tenpoCd);
+        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得(洗車中)モデルDTO</returns>
+        IC9L30919StartedWashInfoDTO GetStartedWashInfo(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 1時間あたりの洗車可能台数取得DTO
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="washminute">洗車時間帯</param>
+        /// <returns>IC9L30919_1時間あたりの洗車可能台数取得モデルDTO</returns>
+        IC9L30919GetHourSpecDTO GetHourSpec(string kaisyaCd, string tenpoCd, int washminute);
     }
 }

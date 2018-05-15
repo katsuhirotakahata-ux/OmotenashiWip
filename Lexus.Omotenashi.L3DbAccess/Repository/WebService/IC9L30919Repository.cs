@@ -104,8 +104,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得(洗車中)モデルDTOリスト</returns>
-        public IC9L30919StartedWashListDTO GetStartedWashList(string kaisyaCd, string tenpoCd)
+        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得(洗車中)モデルDTO</returns>
+        public IC9L30919StartedWashInfoDTO GetStartedWashInfo(string kaisyaCd, string tenpoCd)
         {
             var cmd = Connection.CreateCommand();
 
@@ -145,7 +145,42 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             var dt = new DataTable();
             Fill(dt, cmd);
 
-            var DTO = new IC9L30919StartedWashListDTO();
+            var DTO = new IC9L30919StartedWashInfoDTO();
+            CommonUtil.SetDTOValueFromDataTable(DTO, dt);
+            return DTO;
+        }
+
+        /// <summary>
+        /// 1時間あたりの洗車可能台数取得
+        /// </summary>
+        /// /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="washminute">洗車時間帯</param>
+        /// <returns>IC9L30919_1時間あたりの洗車可能台数取得モデルDTO</returns>
+        public IC9L30919GetHourSpecDTO GetHourSpec(string kaisyaCd, string tenpoCd, int washminute)
+        {
+            var cmd = Connection.CreateCommand();
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine("-- 車両作業実績テーブルから1時間あたりの洗車可能台数取得");
+            sb.AppendLine(" SELECT");
+            sb.AppendLine("          L314M.NO_HOURSPEC");
+            sb.AppendLine(" FROM     TVWL314M L314M");
+            sb.AppendLine(" WHERE    L314M.CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine(" AND      L314M.CD_TENPO   = :CD_TENPO");
+            sb.AppendLine(" AND      '*' = TRIM(L314M.DD_WASHPLAN)");
+            sb.AppendLine(" AND      L314M.TM_WASHHOUR = :TM_WASHHOUR");
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":TM_WASHHOUR", washminute);
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            var DTO = new IC9L30919GetHourSpecDTO();
             CommonUtil.SetDTOValueFromDataTable(DTO, dt);
             return DTO;
         }

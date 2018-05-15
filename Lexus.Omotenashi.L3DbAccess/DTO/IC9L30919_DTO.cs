@@ -90,13 +90,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public DateTime DtCalcWorkComp { get; set; }
     }
 
-    public class IC9L30919StartedWashListDTO
+    public class IC9L30919StartedWashInfoDTO
     {
         /// <summary>
         /// 洗車開始実績日時
         /// </summary>
         [Column("DT_WASHST")]
         public DateTime DtWashSt { get; set; }
+    }
+
+    public class IC9L30919GetHourSpecDTO
+    {
+        /// <summary>
+        /// 1時間当たりの洗車作業可能台数
+        /// </summary>
+        [Column("NO_HOURSPEC")]
+        public int noHourSpec { get; set; }
     }
 
 }
