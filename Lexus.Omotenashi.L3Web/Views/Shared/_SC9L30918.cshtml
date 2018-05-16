@@ -19,7 +19,8 @@
                 {
                     foreach (var item in Model.RFIDTagInfo)
                     {
-                        <option value="@item.tagInfo">@item.tagInfo</option>
+                        @*表示は末尾2桁のみ**@
+                        <option value="@item.tagInfo">@item.tagInfo.Substring(@item.tagInfo.Length - 2, 2)</option>
                     }    
                 }
             </select>
