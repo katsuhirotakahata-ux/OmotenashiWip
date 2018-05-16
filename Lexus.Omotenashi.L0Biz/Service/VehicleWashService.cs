@@ -173,6 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             OK = 0,
             FreeReservErr = 1,
             ExpressReservErr = 2,
+            SelfWashWontBeManaged = 10000, //セルフ洗車対応
         }
 
         /// <summary>
@@ -541,6 +542,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL315T_DTO dto = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
             if (dto == null)
                 return ERROR;
+
+            // 洗車管理有無区分を取得
+            var washManage = ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting).SettingValue;
+
+            // セルフ洗車の場合
+            if (L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage))
+            {
+                if (!cdYoyaku.HasValue) { cdYoyaku = 0; }
+                if (!rttId.HasValue) { rttId = 0; }
+
+                //来店目的に「洗車」を含む場合
+                var purposeList = ServiceContext.PurposeService.GetPurposeList((decimal)cdYoyaku, (decimal)rttId);
+                if (purposeList.Exists(purpose => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(purpose.CdMokuteki)))
+                {
+                    return new WashWaitInfo()
+                    {
+                        Result = (int)ReservErr.SelfWashWontBeManaged,
+                        WashDate = dto.DdWashPlan,
+                        WashEndTime = dto.DtWorkComp,
+                        WashNo = dto.NoWash,
+                        WashStartTime = dto.DtWorkComp
+                    };
+                }
+            }
 
             // 洗車リストを取得する
             List<WashInfoDTO> carWashList = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
