@@ -1528,8 +1528,7 @@ var L30332Const;
          */
         onRFIDDrop: function (event) {
 
-            //idがnull
-
+           
             //チップにRFIDが付与されていない場合は処理を行わない
             var attr = L30337.getCustomAttributes(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo)
 
@@ -2049,6 +2048,27 @@ var L30332Const;
         },
 
         /**
+         * RFID削除
+         */
+        DeleteRFID: function (cd_rtt) {
+
+            var ret = L3Common.post(L30332Model.Setting.Action.DELETE_RFID,
+                {
+                    cdRtt: cd_rtt
+                });
+
+            ret.done(function (data) {
+
+                if (data == -1) {
+                    //エラー
+                    L30332Biz.aJaxErrData(L30332Model.ErrMsg['MSG30333016']);
+                }
+
+            });
+
+        },
+
+        /**
          * 検索遷移失敗処理
          */
         FailSearchTrans: function () {
@@ -2221,6 +2241,12 @@ $(function () {
                                          L30332Model.outTime.dt,
                                          L30332Model.outTime.tm,
                                          L30332Model.drgData.chipType);
+
+                //RFID紐づけ解除処理
+                if (L30337.getCustomAttributes(L30332Model.drgData.id, L30332Model.drgData.chipNo).RFID) {
+                    L30332Biz.DeleteRFID(L30332Model.drgData.id);
+                }
+
                 // 初期化
                 L30332Model.drgData = [];
 

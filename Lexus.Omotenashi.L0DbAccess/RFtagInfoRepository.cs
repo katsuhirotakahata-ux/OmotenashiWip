@@ -97,6 +97,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA       ");
             sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO     ");
             sql.AppendLine("  AND L315T.CD_RTT = :CD_RTT         ");
+            sql.AppendLine("  AND L315T.KB_DELETE = :KB_DELETE   ");
+
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
@@ -107,6 +109,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
+
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
                 if (string.IsNullOrEmpty(mjTagInfo))
                 {

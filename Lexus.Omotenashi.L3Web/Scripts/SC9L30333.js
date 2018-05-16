@@ -2479,6 +2479,27 @@ var L30333Const
             var p = L3Common.getPartialView(L30333Model.Setting.Action.SHOW_RFID);
             return p;
         },
+
+        /**
+         * RFID削除
+         */
+        DeleteRFID: function (cd_rtt) {
+            
+            var ret = L3Common.post(L30333Model.Setting.Action.DELETE_RFID,
+                {
+                    cdRtt: cd_rtt
+                });
+
+            ret.done(function (data) {
+
+                if (data == -1) {
+                    //エラー
+                    L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333016']);
+                }
+
+            });
+            
+        },
     }
 })()
 
@@ -2929,6 +2950,7 @@ $(function () {
             var tsijiKb = L30337Model.draggingData.tsijiKb
             var warningtype = L30337Model.draggingData.warningtype
             var fteicyaflg = L30337Model.draggingData.fteicyaFlg
+            //var RFID = target.data('RFID')
 
             if (btnKb == '1 ') {
                 var date = L30337Model.draggingData.dtretTime
@@ -2936,6 +2958,12 @@ $(function () {
                 var p = L30333.openReturnTimeInputDlg(date, time)
                 p.done(function () {
                     L30333Biz.moveFloor(id, no, tsijiKb, warningtype, fteicyaflg, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.date, L30333.time)
+
+                    //RFID紐づけ解除処理
+                    if (L30337.getCustomAttributes(id, no).RFID) {
+                        L30333Biz.DeleteRFID(id);
+                    }
+                    
                 })
             }
             else {
