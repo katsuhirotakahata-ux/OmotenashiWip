@@ -62,10 +62,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("     AND (                                                                        ");
             sb.AppendLine("             (                                                                    ");
             sb.AppendLine("                 L315T.KB_LINK = :KB_LINK_OMOTENASHI                              ");
-            sb.AppendLine("                 AND (");
-            sb.AppendLine("                    L315T.DT_RFIDLINK >= TO_TIMESTAMP(TO_CHAR(SYSDATE,   'YYYY-MM-DD'))");
-            sb.AppendLine("                    AND L315T.DT_RFIDLINK < TO_TIMESTAMP(TO_CHAR(SYSDATE + 1,   'YYYY-MM-DD'))");
-            sb.AppendLine("                    )           ");
+            sb.AppendLine("                 AND L315T.DT_RFIDLINK >= TO_TIMESTAMP(TO_CHAR(SYSDATE,   'YYYY-MM-DD'))");
+            sb.AppendLine("                 AND L315T.DT_RFIDLINK < TO_TIMESTAMP(TO_CHAR(SYSDATE + 1,   'YYYY-MM-DD'))");
             sb.AppendLine("             ) OR L315T.KB_LINK = :KB_LINK_SMB                                    ");
             sb.AppendLine("         )                                                                        ");
             sb.AppendLine("     ORDER BY L313T.DT_WASHST DESC                                                ");
