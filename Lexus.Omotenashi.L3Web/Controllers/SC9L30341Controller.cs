@@ -72,6 +72,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // エラーメッセージ
                 ViewBag.ErrMsg = Message[Msg.MSG30303341];
+
+                //洗車管理有無区分の取得
+                CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
+                string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+
+                //洗車管理有無区分
+                ViewBag.washManage = washManage;
+
+                //セルフ洗車モード
+                ViewBag.selfWash = L0Constant.TVWL003MConst.L0.WashManageKbn.SELF;
             }
             catch (Exception ex)
             {
