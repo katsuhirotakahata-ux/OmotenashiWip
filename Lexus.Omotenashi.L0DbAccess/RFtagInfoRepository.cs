@@ -90,6 +90,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  TVWL315T L315T                     ");
             sql.AppendLine("SET L315T.DT_RFIDLINK = :DT_RFIDLINK ");
             sql.AppendLine("    ,L315T.MJ_TAGINFO = :MJ_TAGINFO  ");
+            sql.AppendLine("      , DT_KOSIN     =  SYSTIMESTAMP ");
+            sql.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA    ");
+            sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO   ");
             sql.AppendLine("WHERE                                ");
             sql.AppendLine("  L315T.CD_KAISYA = :CD_KAISYA       ");
             sql.AppendLine("  AND L315T.CD_TENPO = :CD_TENPO     ");
@@ -101,6 +104,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_RTT", cdRtt);
+
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
                 if (string.IsNullOrEmpty(mjTagInfo))
                 {
