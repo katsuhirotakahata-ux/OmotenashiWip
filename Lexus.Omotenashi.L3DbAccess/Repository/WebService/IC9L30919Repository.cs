@@ -57,18 +57,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("     L315T.CD_KAISYA = :CD_KAISYA                                                 ");
             sb.AppendLine("     AND L315T.CD_TENPO = :CD_TENPO                                               ");
             sb.AppendLine("     AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE,   'YYYYMMDD')                       ");
-            sb.AppendLine("     AND L313T.CD_WASHSTAT = :CD_WASHSTAT  --10:作業中                            ");
+            sb.AppendLine("     AND L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT  --10:作業中                            ");
             sb.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE                                             ");
             sb.AppendLine("     AND (                                                                        ");
             sb.AppendLine("             (                                                                    ");
             sb.AppendLine("                 L315T.KB_LINK = :KB_LINK_OMOTENASHI                              ");
-            sb.AppendLine("                 AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE,   'YYYYMMDD')           ");
+            sb.AppendLine("                 AND (");
+            sb.AppendLine("                    L315T.DT_RFIDLINK >= TO_TIMESTAMP(TO_CHAR(SYSDATE,   'YYYY-MM-DD'))");
+            sb.AppendLine("                    AND L315T.DT_RFIDLINK < TO_TIMESTAMP(TO_CHAR(SYSDATE + 1,   'YYYY-MM-DD'))");
+            sb.AppendLine("                    )           ");
             sb.AppendLine("             ) OR L315T.KB_LINK = :KB_LINK_SMB                                    ");
             sb.AppendLine("         )                                                                        ");
             sb.AppendLine("     ORDER BY L313T.DT_WASHST DESC                                                ");
             sb.AppendLine(") CURRENTWASH                                                                     ");
             sb.AppendLine("WHERE                                                                             ");
-            sb.AppendLine("     ROWNUM = 1                                                                   ");
+            sb.AppendLine("     ROWNUM = 1                                                                  ");
 
 
             cmd.CommandText = sb.ToString();

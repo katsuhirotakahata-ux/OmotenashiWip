@@ -1547,18 +1547,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND (                                                                                                ");
             sb.AppendLine("             (                                                                                            ");
             sb.AppendLine("                 L315T.KB_LINK = :KB_LINK_OMOTENASHI                                                      ");
-            sb.AppendLine("                 AND L315T.DT_RFIDLINK = TO_CHAR(SYSDATE, 'YYYYMMDD')                                     ");
+            sb.AppendLine("                 AND (");
+            sb.AppendLine("                     L315T.DT_RFIDLINK >= TO_TIMESTAMP(TO_CHAR(SYSDATE, 'YYYY-MM-DD')) ");
+            sb.AppendLine("                     AND L315T.DT_RFIDLINK < TO_TIMESTAMP(TO_CHAR(SYSDATE + 1, 'YYYY-MM-DD'))");
+            sb.AppendLine("                    )                                    ");
             sb.AppendLine("             )                                                                                            ");
             sb.AppendLine("             OR (                                                                                         ");
             sb.AppendLine("                      L315T.KB_LINK = :KB_LINK_SMB                                                ");
             sb.AppendLine("                      AND (                                                                                       ");
             sb.AppendLine("                                  L026M.FL_VEWASH = :FL_VEWASH_OFF                          ");
             sb.AppendLine("                                  OR         L026M.FL_VEWASH IS NULL                                         ");
-            sb.AppendLine("                              )                                                                                           ");
-            sb.AppendLine("                  )                                                                                                           "); 
-            sb.AppendLine("         )                                                                                                ");
-            sb.AppendLine("     -- 削除指定日時がNULL                                                                        ");
-            sb.AppendLine("     AND L315T.DT_DISABLED IS NULL                                                          ");
+            sb.AppendLine("                              )                                                        ");
+            sb.AppendLine("                  )                                                              ");
+            sb.AppendLine("        )                                                                     ");
+            sb.AppendLine("     AND L315T.DT_DISABLED IS NULL;      -- 削除指定日時がNULL ");
 
             cmd.CommandText = sb.ToString();
 
