@@ -417,6 +417,24 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string FlRestore { get; set; }
 
         /// <summary>
+        /// セルフ洗車紐づけ日時
+        /// </summary>
+        [Column("DT_RFIDLINK")]
+        public string DtRfidLink { get; set; }
+
+        /// <summary>
+        /// 洗車RFタグ情報
+        /// </summary>
+        [Column("MJ_TAGINFO")]
+        public string MjTagInfo { get; set; }
+
+        /// <summary>
+        /// 入出庫区分名称
+        /// </summary>
+        [Column("MJ_NYUSYUKKO")]
+        public string mjNyusyukko { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO()
