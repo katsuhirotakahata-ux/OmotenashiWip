@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L3Batch
                     TenpoCd = tenpoCode
                 };
 
-                // 共通データ作成
+                // SMBCarWashReservation内で使用する会社コード、店舗コード単位のデータ作成
                 SetSMBCarWashReservationCommonData(commonKey);
 
                 // 洗車予約削除対象取得
@@ -277,11 +277,14 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
+                //洗車管理区分の取得
+                string washmanagekbn = L3ServiceContext.SMBCarWashReservation.GetWashManageKbn();
+
                 // トランザクション
                 cont.Start();
 
                 // 洗車予約削除処理
-                cont.SMBCarWashReservation.UpdateCdJisekiStatus(changeJisekiStInfo);
+                cont.SMBCarWashReservation.UpdateCdJisekiStatus(changeJisekiStInfo, washmanagekbn);
 
                 // コミット
                 cont.Success();

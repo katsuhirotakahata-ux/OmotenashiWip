@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         /// </summary>
         /// <param name="info">作業実績ステータス情報</param>
         /// <returns></returns>
-        void UpdateCdJisekiStatus(MC9L30901ModelJiseki info);
+        void UpdateCdJisekiStatus(MC9L30901ModelJiseki info, string washmanagekbn);
 
         /// <summary>
         /// 洗車予約作成対象取得
@@ -69,5 +69,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
         void SetCommonKeyData(string CdKaisya, string CdTenpo);
+
+        string GetWashManageKbn();
     }
 }

@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private string m_CdTenpo;
 
         private L0ServiceContext m_L0ServiceContext;
-        private string m_WashManageKbn;
+        private string m_WashManageKbn = "";
 
         /// <summary>
         /// 更新有り来店通知IDリスト
@@ -114,12 +114,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             SettingMasterModel SettingData;
 
             // 洗車管理有無区分
-            m_WashManageKbn = ""; // 初期値は空白
             SettingData = m_L0ServiceContext.SettingMaster.GetSettingMaster(m_CdKaisya, m_CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
             if (null != SettingData)
             {
                 m_WashManageKbn = SettingData.SettingValue;
             }
+        }
+
+        /// <summary>
+        /// 洗車管理区分
+        /// </summary>
+        /// <returns></returns>
+        public string GetWashManageKbn() 
+        {
+            return m_WashManageKbn;
         }
 
 
@@ -193,7 +201,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         /// <param name="info">作業実績ステータス情報</param>
         /// <returns></returns>
-        public void UpdateCdJisekiStatus(MC9L30901ModelJiseki info)
+        public void UpdateCdJisekiStatus(MC9L30901ModelJiseki info, string washmanagekbn)
         {
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
             bool disabledTimeflag = false;
@@ -215,8 +223,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                         info.CdKaisya, info.CdTenpo, info.ddWashPlan, info.noWash, info.CdJisekiSt));
 
                 // 入出庫区分が入庫預り かつ 洗車管理有無区分がセルフ洗車の場合、削除指定日時を洗車計画日+0時0分0秒で更新するフラグを立てる
-                if ((L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI == info.CdNyushukko) && 
-                    (L0Constant.TVWL003MConst.L0.WashManageKbn.SELF == m_WashManageKbn) )
+                if ((L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI == info.CdNyushukko) &&
+                    (L0Constant.TVWL003MConst.L0.WashManageKbn.SELF == washmanagekbn))
                 {
                     disabledTimeflag = true;
                 }

@@ -302,7 +302,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             //削除指定日時フラグがTRUEの場合、洗車計画日+0時0分0秒で更新する
             if (disabledTimeflag)
             {
-                sb.AppendLine("      , DT_DISABLED  = TO_TIMESTAMP(DD_WASHPLAN, 'YYYY-MM-DD' "); // DD_WASHPLANはYYYYMMDDのため、時分秒は 00:00:00.000000 になる
+                sb.AppendLine("      , DT_DISABLED  = TO_TIMESTAMP(DD_WASHPLAN, 'YYYY-MM-DD') "); // DD_WASHPLANはYYYYMMDDのため、時分秒は 00:00:00.000000 になる
             }
 
             using (DbCommand cmd = this.Connection.CreateCommand())
