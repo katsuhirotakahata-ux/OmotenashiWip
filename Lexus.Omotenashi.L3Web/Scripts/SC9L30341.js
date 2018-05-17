@@ -330,10 +330,7 @@ var app = {
         /** 更新処理中フラグ
          * @type {string, string}
          */
-        ProcessingFlg: '',
-
-        //洗車管理機能有無フラグ
-        WashManage: '',
+        ProcessingFlg: ''
 
     },
 
@@ -1323,16 +1320,6 @@ var app = {
          * @param {array} selectData - 選択顧客情報配列
          */
         CheckFreeWash: function (selectData) {
-
-            //セルフ洗車の場合
-            if (L30341Model.WashManage == L30341Model.Setting.selfWash) {
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
-                // 退店登録処理
-                L30341Biz.RegistCustomerOutside(selectData);
-                //洗車枠の開放有無確認ダイアログを表示しない。
-                return;
-            }
 
             var d = L30341Biz.getFreeWash(selectData);
 
