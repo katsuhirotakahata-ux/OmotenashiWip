@@ -1744,9 +1744,8 @@ var L30332Const;
             }
 
             // メインチップのみ洗車枠の解放処理をする
-            if (aChipKb == "1" && L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "20" && L30332Model.RFIDlink != "") ||
-               (aChipKb == "1" && L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "10" && L30337Model.draggingData.workcomp == false)
-            {// 洗車有無区分２　（目的コードが２０　RFIDひもづいているとき）　か　（目的コードが１０　）
+            if (aChipKb == "1" )
+            {
                 var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
                     {
                         rttId: aRttid
@@ -1758,7 +1757,11 @@ var L30332Const;
                         L30332Biz.aJaxErrDataNoLog(L30332Model.ErrMsg[13]);
                     }
                     // 洗車枠なし
-                    else if (washNo < 0) {
+                    else if (washNo < 0 || L30332Model.washManage == "0"
+                            || (L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "20" && L30337Model.draggingData.RFIDlink == "")) {
+                        // 洗車無し
+                        // 洗車管理有無区分が0: なしの時
+                        // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車且つ、RFIDの紐づけがないの時
                         postFunc()
                     }
                     else {

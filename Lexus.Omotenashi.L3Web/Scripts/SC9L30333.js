@@ -2479,6 +2479,27 @@ var L30333Const
             var p = L3Common.getPartialView(L30333Model.Setting.Action.SHOW_RFID);
             return p;
         },
+
+        /**
+         * RFID削除
+         */
+        DeleteRFID: function (cd_rtt) {
+            
+            var ret = L3Common.post(L30333Model.Setting.Action.DELETE_RFID,
+                {
+                    cdRtt: cd_rtt
+                });
+
+            ret.done(function (data) {
+
+                if (data == -1) {
+                    //エラー
+                    L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333016']);
+                }
+
+            });
+            
+        },
     }
 })()
 
@@ -2929,6 +2950,7 @@ $(function () {
             var tsijiKb = L30337Model.draggingData.tsijiKb
             var warningtype = L30337Model.draggingData.warningtype
             var fteicyaflg = L30337Model.draggingData.fteicyaFlg
+            //var RFID = target.data('RFID')
 
             if (btnKb == '1 ') {
                 var date = L30337Model.draggingData.dtretTime
@@ -2936,6 +2958,12 @@ $(function () {
                 var p = L30333.openReturnTimeInputDlg(date, time)
                 p.done(function () {
                     L30333Biz.moveFloor(id, no, tsijiKb, warningtype, fteicyaflg, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.date, L30333.time)
+
+                    //RFID紐づけ解除処理
+                    if (L30337.getCustomAttributes(id, no).RFID) {
+                        L30333Biz.DeleteRFID(id);
+                    }
+                    
                 })
             }
             else {
@@ -2977,9 +3005,11 @@ $(function () {
                     if (washNo == -2) {
                         L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011'])
                     }
-                    else if (washNo == -1 || L30333Model.Setting.WashManage == "0" || (L30333Model.Setting.WashManage == "2" && L30337Model.draggingData.RFIDlink == "" &&
-                        L30337Model.draggingData.PurposeCode == "20")) {  // 洗車有無区分２　目的コードが２０　RFIDひもづいていないとき
+                    else if (washNo == -1 || L30333Model.Setting.WashManage == "0"
+                            || (L30333Model.Setting.WashManage == "2" && L30337Model.draggingData.PurposeCode == "20" && L30337Model.draggingData.RFIDLink == "")) {
                         // 洗車無し
+                        // 洗車管理有無区分が0: なしの時
+                        // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車且つ、RFIDの紐づけがないの時
                         outProc();
                     }
                     else if (0 <= washNo) {
