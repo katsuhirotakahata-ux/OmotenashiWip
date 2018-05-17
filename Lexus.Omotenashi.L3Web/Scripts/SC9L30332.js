@@ -1288,7 +1288,9 @@ var L30332Const;
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
             L30337Model.draggingData.mCustomerNo = L30332.GetChipParameter(target, 'data-mcustomer-no');
             L30337Model.draggingData.vehicleId = L30332.GetChipParameter(target, 'data-vehicle-id');
-
+            L30337Model.draggingData.RFIDlink = L30332.GetChipParameter(target,  'data-rfid-liked-datetime');
+            L30337Model.draggingData.PurposeCode = L30332.GetChipParameter(target,  'data-purposecode');
+            L30337Model.draggingData.workcomp = L30332.GetChipParameter(target,  'data-workcomp');
 
             // コピーチップ表示を消す
             L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
@@ -1742,7 +1744,9 @@ var L30332Const;
             }
 
             // メインチップのみ洗車枠の解放処理をする
-            if (aChipKb == "1" && L30332Model.washManage == "1") {
+            if (aChipKb == "1" && L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "20" && L30332Model.RFIDlink != "") ||
+               (aChipKb == "1" && L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "10" && L30337Model.draggingData.workcomp == false)
+            {// 洗車有無区分２　（目的コードが２０　RFIDひもづいているとき）　か　（目的コードが１０　）
                 var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
                     {
                         rttId: aRttid
