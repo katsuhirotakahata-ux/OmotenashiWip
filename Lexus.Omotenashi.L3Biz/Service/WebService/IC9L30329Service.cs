@@ -415,6 +415,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 return null;
             }
 
+            // 予約日がない場合、予約IDは取得できない
+            if (string.IsNullOrEmpty(customer.DtYoyaku) || string.IsNullOrEmpty(customer.TmYoyaku))
+            {
+                return null;
+            }
+
             // 予約IDを取得
             var yoyakuId = L0Service.PurposeService.GetYoyakuId(cdKaisya, cdTenpo, cdCstmr, customer.cdVcl, customer.DtYoyaku, customer.TmYoyaku).FirstOrDefault();
             if (yoyakuId == null)
