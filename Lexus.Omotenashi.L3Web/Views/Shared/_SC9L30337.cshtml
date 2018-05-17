@@ -204,7 +204,15 @@
                 </tr>
                 <tr>
                     <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                        <p>@Model.MjPurpose</p>
+                        @if (string.IsNullOrEmpty(@Model.MjTagInfo))
+                        {
+                            <p>@Model.MjPurpose</p>
+                        }
+                        else 
+                        {
+                            <p>@Model.MjPurpose@Model.MjTagInfo.Substring(@Model.MjTagInfo.Length - 2, 2)</p> 
+                        }
+                        
                     </td>
                     @*<td><p>渡</p></td>*@
                     <td colspan="2" class="L30337-tdEndDateTime">
