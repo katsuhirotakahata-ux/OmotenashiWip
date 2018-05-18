@@ -1182,6 +1182,12 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 {
                     resultCode = DATA_GET_ERROR;
                     message = "";
+                    Log.Error(
+                        string.Format("IC9L30917 WashWorkRegist Error : CdKaisya:{0}, CdTenpo:{1}, KbnWash:{2}, KbnWashWork:{3}, CdRikush:{4}, KbnSyasyu:{5}, CdGyotai:{6}, NoSeiri:{7}, MjRFIDTag:{8}", 
+                        xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.KbnWash,
+                        xmlData.Detail.KbnWashWork, xmlData.Detail.CdRikush, xmlData.Detail.KbnSyasyu, 
+                        xmlData.Detail.CdGyotai, xmlData.Detail.NoSeiri, xmlData.Detail.MjRFIDTag)
+                    );
                 }
             }
             catch (WebServiceException wex)     // 引数エラー
