@@ -204,7 +204,7 @@
                 </tr>
                 <tr>
                     <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                        @if (string.IsNullOrEmpty(@Model.MjTagInfo))
+                        @if (string.IsNullOrEmpty(@Model.MjTagInfo) || (@Model.PurposeCode != L3Constant.DB_L2.CD_MOKUTEKI.WASH))
                         {
                             <p>@Model.MjPurpose</p>
                         }
