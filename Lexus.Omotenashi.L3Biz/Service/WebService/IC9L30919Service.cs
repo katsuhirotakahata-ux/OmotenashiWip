@@ -176,13 +176,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 }
                 else if (dtoData.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                 {
-                    washInfoData.Sgyoed = "";
-                    washInfoData.SMBStatus = "";
+                    washInfoData.Sgyoed = null;
+                    washInfoData.SMBStatus = null;
                     washInfoData.mjWashChip = "洗車";
                     washInfoData.kbWashChip = L3Constant.DB.KB_RFID_CHIP_WASH_MODE.SELF_WASH;
                 }
 
-                washInfoData.RFTagNo = string.IsNullOrEmpty(dtoData.MjTagInfo) ? "" : dtoData.MjTagInfo.Substring(dtoData.MjTagInfo.Length - 2);
+                washInfoData.RFTagNo = string.IsNullOrEmpty(dtoData.MjTagInfo) ? null : dtoData.MjTagInfo.Substring(dtoData.MjTagInfo.Length - 2);
                 washInfoData.noWaitTime = (int)Math.Ceiling((dtoData.DtWorkStart - firstWashTime).TotalMinutes) + waitTime;
                 resList.Add(washInfoData);
             }
@@ -200,7 +200,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             if (string.IsNullOrEmpty(DdDate) || string.IsNullOrEmpty(TmTime))
             {
-                return string.Empty;
+                return null;
             }
 
             return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":");
