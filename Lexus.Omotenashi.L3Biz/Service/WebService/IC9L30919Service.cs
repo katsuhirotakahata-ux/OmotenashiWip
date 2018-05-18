@@ -182,7 +182,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     washInfoData.kbWashChip = L3Constant.DB.KB_RFID_CHIP_WASH_MODE.SELF_WASH;
                 }
 
-                washInfoData.RFTagNo = dtoData.MjTagInfo.Substring(-2);
+                washInfoData.RFTagNo = string.IsNullOrEmpty(dtoData.MjTagInfo) ? "" : dtoData.MjTagInfo.Substring(dtoData.MjTagInfo.Length - 2);
                 washInfoData.noWaitTime = (int)Math.Ceiling((dtoData.DtWorkStart - firstWashTime).TotalMinutes) + waitTime;
                 resList.Add(washInfoData);
             }
@@ -198,6 +198,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         private string GetDtDateFormat(string DdDate, string TmTime)
         {
+            if (string.IsNullOrEmpty(DdDate) || string.IsNullOrEmpty(TmTime))
+            {
+                return string.Empty;
+            }
+
             return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":");
         }
 
@@ -208,6 +213,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         private string GetSMBKanKyouStatus(string CdSmbJiseKiST)
         {
+            if (string.IsNullOrEmpty(CdSmbJiseKiST))
+            {
+                return "0";
+            }
+
             return (Array.IndexOf(SMB_KANRYOUSTAUTS, CdSmbJiseKiST) < 0 ? "0" : "1");
         }
 

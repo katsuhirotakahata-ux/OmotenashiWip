@@ -1521,6 +1521,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         ELSE L105M.MJ_NYUSYUKKO                                                                     ");
             sb.AppendLine("      END AS TAGNAME     --チップタイトル                                                             ");
             sb.AppendLine("     ,SUBSTR(L101T.CD_SMBYOYAKU,2)  --SMB予約ID                                                      ");
+            sb.AppendLine("     ,L101T.DD_HKYOTEI  --引渡年月日                                                      ");
+            sb.AppendLine("     ,L101T.TM_HKYOTEI  --引渡時間                                                      ");
             sb.AppendLine("FROM TVWL315T L315T                                                                                  ");
             sb.AppendLine("LEFT JOIN TVWL313T L313T                                                                             ");
             sb.AppendLine("     ON L315T.CD_KAISYA = L313T.CD_KAISYA                                                            ");
@@ -1554,7 +1556,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("             OR (                                                                                         ");
             sb.AppendLine("                      L315T.KB_LINK = :KB_LINK_SMB                                                ");
             sb.AppendLine("                      AND (                                                                                       ");
-            sb.AppendLine("                                  L026M.FL_VEWASH = :FL_VEWASH_OFF                          ");
+            sb.AppendLine("                                  L026M.FL_VEWASH = :FL_VEWASH_ON                          ");
             sb.AppendLine("                                  OR         L026M.FL_VEWASH IS NULL                                         ");
             sb.AppendLine("                           )                                                        ");
             sb.AppendLine("                )                                                              ");
@@ -1569,7 +1571,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":KB_LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
             cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
-            cmd.Add(":FL_VEWASH_OFF", L0Constant.TVWL026MConst.FL_VEWASH.OFF);
+            cmd.Add(":FL_VEWASH_ON", L0Constant.TVWL026MConst.FL_VEWASH.ON);
             cmd.Add(":DT_TODAY", DateTime.Today);
             cmd.Add(":DT_NEXTDAY", DateTime.Today.AddDays(1));
 
@@ -1598,7 +1600,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL用の条件用文字列作成
             foreach (WashInfoDTO dtoData in washInfoList)
             {
-                if (dtoData.KbLink == L3Constant.DB.KB_LINK.SMB)
+                if (dtoData.KbLink == L3Constant.DB.KB_LINK.SMB && !string.IsNullOrEmpty(dtoData.CdSmbYoYaKu))
                 {
                     cdSmbYoYaKu += "," + int.Parse(dtoData.CdSmbYoYaKu).ToString();
                 }
