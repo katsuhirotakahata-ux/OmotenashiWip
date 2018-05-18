@@ -1521,8 +1521,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         ELSE L105M.MJ_NYUSYUKKO                                                                     ");
             sb.AppendLine("      END AS TAGNAME     --チップタイトル                                                             ");
             sb.AppendLine("     ,SUBSTR(L101T.CD_SMBYOYAKU,2)  --SMB予約ID                                                      ");
-            sb.AppendLine("     ,L101T.DD_HKYOTEI  --引渡年月日                                                      ");
-            sb.AppendLine("     ,L101T.TM_HKYOTEI  --引渡時間                                                      ");
+            sb.AppendLine("     ,L315T.DD_HKYOTEI  --引渡年月日                                                      ");
+            sb.AppendLine("     ,L315T.TM_HKYOTEI  --引渡時間                                                      ");
             sb.AppendLine("FROM TVWL315T L315T                                                                                  ");
             sb.AppendLine("LEFT JOIN TVWL313T L313T                                                                             ");
             sb.AppendLine("     ON L315T.CD_KAISYA = L313T.CD_KAISYA                                                            ");
