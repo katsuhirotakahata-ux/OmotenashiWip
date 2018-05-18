@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private IIC9L30909Repository _IC9L30909 = null;                    // 洗車情報一覧取得I/F
         private IIC9L30919Repository _IC9L30919 = null;                    // セルフ洗車／サービス洗車一覧取得
         private IIC9L30917Repository _IC9L30917 = null;                    // 洗車実績登録I/F
+        private IIC9L30920Repository _IC9L30920 = null;                    // 洗車有無切り替えI/F
         #endregion 
 
         #endregion
@@ -254,6 +255,14 @@ namespace Lexus.Omotenashi.L3DbAccess
         public IIC9L30917Repository IC9L30917
         {
             get { return _IC9L30917 ?? (_IC9L30917 = DbProxy<IIC9L30917Repository>.Create(new IC9L30917Repository(this))); }
+        }
+
+        /// <summary>
+        /// 洗車有無切り替えWebService
+        /// </summary>
+        public IIC9L30920Repository IC9L30920
+        {
+            get { return _IC9L30920 ?? (_IC9L30920 = DbProxy<IIC9L30920Repository>.Create(new IC9L30920Repository(this))); }
         }
 
         #endregion
