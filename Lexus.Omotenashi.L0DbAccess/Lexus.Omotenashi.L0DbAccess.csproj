@@ -50,6 +50,7 @@
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\ScStaffControlDTO.cs" />
     <Compile Include="DTO\StaffActionMasterDTO.cs" />
+    <Compile Include="DTO\TBV0201MDTO.cs" />
     <Compile Include="DTO\VisitorDbTableDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TecyaServiceDTO.cs" />
