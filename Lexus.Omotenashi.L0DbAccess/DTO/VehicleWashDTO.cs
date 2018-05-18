@@ -435,6 +435,30 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string mjNyusyukko { get; set; }
 
         /// <summary>
+        /// SMB引渡年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHkyoTei { get; set; }
+
+        /// <summary>
+        /// SMB引渡時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHkyoTei { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdSmbJiseKiST { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbYoYaKu { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO()
@@ -707,6 +731,35 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
 
     }
 
+    /// <summary>
+    /// SMB情報DTO
+    /// </summary>
+    public class SMBINFODTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaiSha { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenPo { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("NO_YOYAKUID")]
+        public string CdSmbYoYaKu { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdSmbJiseKiST { get; set; }
+    }
 
     /// <summary>
     /// アンドン情報

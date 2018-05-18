@@ -1520,6 +1520,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ,CASE WHEN L315T.KB_LINK = :KB_LINK_OMOTENASHI THEN CONCAT('洗車', L315T.MJ_TAGINFO)            ");
             sb.AppendLine("         ELSE L105M.MJ_NYUSYUKKO                                                                     ");
             sb.AppendLine("      END AS TAGNAME     --チップタイトル                                                             ");
+            sb.AppendLine("     ,SUBSTR(L101T.CD_SMBYOYAKU,2)  --SMB予約ID                                                      ");
             sb.AppendLine("FROM TVWL315T L315T                                                                                  ");
             sb.AppendLine("LEFT JOIN TVWL313T L313T                                                                             ");
             sb.AppendLine("     ON L315T.CD_KAISYA = L313T.CD_KAISYA                                                            ");
@@ -1579,6 +1580,65 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOListValueFromDataTable<WashInfoDTO>(listDTO, dt);
             return listDTO;
         }
+
+
+        /// <summary>
+        /// SMB実績ステータス一覧取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washInfoList"></param>
+        /// <returns></returns>
+        public List<SMBINFODTO> GetVehicleSMBStatusList(string kaisyaCd, string tenpoCd, List<WashInfoDTO> washInfoList)
+        {
+            var cmd = Connection.CreateCommand();
+            var sb = new StringBuilder();
+            string cdSmbYoYaKu = string.Empty;
+
+            // SQL用の条件用文字列作成
+            foreach (WashInfoDTO dtoData in washInfoList)
+            {
+                if (dtoData.KbLink == L3Constant.DB.KB_LINK.SMB)
+                {
+                    cdSmbYoYaKu += "," + int.Parse(dtoData.CdSmbYoYaKu).ToString();
+                }
+            }
+
+            if (string.IsNullOrEmpty(cdSmbYoYaKu)) return null;
+
+            sb.AppendLine("--SMBの実績ステータス取得");
+            sb.AppendLine("  SELECT ");
+            sb.AppendLine("             TBSA001G.CD_KAISYA");
+            sb.AppendLine("  ,          TBSA001G.CD_TENPO");
+            sb.AppendLine("  ,          LPAD(TBSA001G.NO_YOYAKUID, 9, '0') AS NO_YOYAKUID");
+            sb.AppendLine("  ,          TBSA005G.CD_JISEKIST");
+            sb.AppendLine("  FROM       TBSA001G@ai21j TBSA001G");
+            sb.AppendLine("  INNER JOIN TBSA005G@ai21j TBSA005G");
+            sb.AppendLine("  ON         TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+            sb.AppendLine("  AND        TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
+            sb.AppendLine("  AND        TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
+            sb.AppendLine("  AND        TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
+            sb.AppendLine("  AND        TBSA005G.NO_SAGYJUN = '1'");
+            sb.AppendLine("  WHERE      TBSA001G.NO_YOYAKUID IN (:CD_YOYAKUID)");
+            sb.AppendLine("  AND        TBSA001G.CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("  AND        TBSA001G.CD_TENPO   = :CD_TENPO");
+            sb.AppendLine("  AND        TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+            sb.AppendLine("  ORDER BY   TBSA005G.NO_YOYAKUID");
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+            cmd.Add(":CD_YOYAKUID", cdSmbYoYaKu.Substring(1));
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            var listDTO = new List<SMBINFODTO>();
+            CommonUtil.SetDTOListValueFromDataTable<SMBINFODTO>(listDTO, dt);
+            return listDTO;
+        }
+
 
         #endregion
 

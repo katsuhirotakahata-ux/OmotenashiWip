@@ -359,5 +359,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
         List<WashInfoDTO> GetWaitWashList(string kaisyaCd, string tenpoCd);
 
+        /// <summary>
+        /// SMB実績ステータス一覧取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washInfoList"></param>
+        /// <returns></returns>
+        List<SMBINFODTO> GetVehicleSMBStatusList(string kaisyaCd, string tenpoCd, List<WashInfoDTO> washInfoList);
     }
 }

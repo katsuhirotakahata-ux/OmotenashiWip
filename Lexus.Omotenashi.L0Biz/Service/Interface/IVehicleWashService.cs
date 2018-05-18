@@ -276,5 +276,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="washNo"></param>
         /// <returns></returns>
         decimal ecodeWashPlan(ConvertWashPlan data);
+
+        /// <summary>
+        /// セルフ洗車/サービス洗車一覧取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washTime"></param>
+        /// <returns></returns>
+        WashWaitList GetSelfAndServiceVechileWashInfoList(string cdKaisya, string cdTenpo, int washTime);
     }
 }

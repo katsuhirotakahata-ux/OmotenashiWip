@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
     /// IC9L30919_PIM/Watch用洗車待ち時間取得モデル
         /// </summary>
-    class IC9L30919WaitWashListModel
+    public class IC9L30919WaitWashListModel
     {
         /// <summary>
         /// 洗車計画日
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// <summary>
     /// IC9L30919_PIM/Watch用洗車待ち時間取得モデル（洗車を開始している車両）
     /// </summary>
-    class IC9L30919StartedWashListModel
+    public class IC9L30919StartedWashListModel
     {
         /// <summary>
         /// 洗車開始実績日時
