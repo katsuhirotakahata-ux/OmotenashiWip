@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND L011T.CD_KAISYA    = :CD_KAISYA ");
                 sql.AppendLine("    AND L011T.CD_NORIKUSI  = :CD_NORIKUSI ");
                 sql.AppendLine("    AND L011T.KB_NOSYASYU  = :KB_NOSYASYU ");
-                sql.AppendLine("    AND L011T.CD_NOGYOTAI  = :CD_NOGYOTAI ");
+                sql.AppendLine("    AND L011T.CD_NOGYOTAID  = :CD_NOGYOTAID || ' ' ");
                 sql.AppendLine("    AND L011T.NO_NOSEIRI   = :NO_NOSEIRI ");
                 sql.AppendLine("ORDER BY ");
                 sql.AppendLine("    L101T.TM_SGYOED ");
@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_NORIKUSI", rikushCd);
                 command.Add(":KB_NOSYASYU", syasyuKbn);
-                command.Add(":CD_NOGYOTAI", gyotaiCd);
+                command.Add(":CD_NOGYOTAID", gyotaiCd);
                 command.Add(":NO_NOSEIRI", seiriNo);
 
                 // 実行
