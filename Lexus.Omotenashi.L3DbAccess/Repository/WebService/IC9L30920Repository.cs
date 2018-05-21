@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -22,6 +24,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         public IC9L30920Repository(BaseDbAccessContext context)
             : base(context)
         {
+        }
+        #endregion
+
+        #region メソッド
+        /// <summary>
+        /// SMB予約IDに紐づくおもてなしの予約IDを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSmbYoyaku">SMB予約ID</param>
+        /// <returns>予約ID</returns>
+        public decimal? GetYoyakuIdBySmbYoyakuId(string cdKaisya, string cdTenpo, string cdSmbYoyaku)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT CD_YOYAKU");
+            sb.AppendLine("  FROM TVWL101T");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_SMBYOYAKU", cdSmbYoyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            return dt.Rows[0].Field<decimal?>(0);
         }
         #endregion
     }
