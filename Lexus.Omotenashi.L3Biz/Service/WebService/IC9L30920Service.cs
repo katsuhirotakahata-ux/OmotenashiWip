@@ -37,6 +37,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public static readonly string DISABLED_ON = "1";
 
         /// <summary>
+        /// 無効化区分：オン(洗車予約を有効にする)
+        /// </summary>
+        public static readonly string DISABLED_OFF = "0";
+
+        /// <summary>
         /// エラーコード：SMB予約IDに紐づく来店予定の取得結果が0件で、洗車予約の切替を実行しなかった
         /// </summary>
         public static readonly string SmbNotLinked = "5001";
@@ -147,7 +152,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             WebServiceUtil.CheckItemValue(xmlData.Detail.NoYoyakuId, ItemID.SmbYoyakuId, WebServiceUtil.ItemType.MANDATORY, ItemSize.SmbYoyakuId, WebServiceUtil.ValueType.OTHER);
 
             // 無効化区分
-            WebServiceUtil.CheckItemValue(xmlData.Detail.IsDisabled, ItemID.IsDisabled, WebServiceUtil.ItemType.MANDATORY, ItemSize.IsDisabled, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.IsDisabled, ItemID.IsDisabled, WebServiceUtil.ItemType.MANDATORY, ItemSize.IsDisabled, WebServiceUtil.ValueType.RANGE, new string[] { DISABLED_OFF, DISABLED_ON });
         }
 
 
@@ -210,7 +215,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 var ret = L0Service.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, washPlan, washNo, disable);
 
                 // アプリ仕様より以下の条件が成立するケースは考慮不要
-                Debug.Assert(1 != ret);
+                Debug.Assert(1 == ret);
             }
             catch (ArgumentException e)
             {
