@@ -1342,6 +1342,94 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         #endregion
+
+        #region RFIDポップアップ表示
+        /// <summary>
+        /// RFIDポップアップ表示
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="word"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult ShowRFID()
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                //マスタからRFIDタグ情報を取得する(使用中のIDは除く)
+                SC9L30918Model ret = Context.SC9L30918.GetRFIDList(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+
+                if (ret.RFIDTagInfo.Count == 0)
+                {
+                    return Json(1);
+                }
+
+                return PartialView("_SC9L30918",ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+
+        }
+        /// <summary>
+        /// RFID更新
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="mjTagInfo">RFIDタグ情報</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult UpdateRFID(decimal cdRtt, string mjTagInfo)
+        {
+            bool result;
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            result = context.RFtagInfo.UpdateRFID(UserInfo.CdKaisya,
+                                                  UserInfo.CdSyozoTen.PadRight(3, ' '),
+                                                  cdRtt,
+                                                  mjTagInfo,
+                                                  FUNC_ID);
+            if (!result)
+            {
+                return Json(-1);
+            }
+
+            return Json(0);
+
+        }
+
+        /// <summary>
+        /// RFID削除
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult DeleteRFID(decimal cdRtt)
+        {
+
+            bool result;
+            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+            result = context.RFtagInfo.DeleteRFID(UserInfo.CdKaisya,
+                                                  UserInfo.CdSyozoTen.PadRight(3, ' '),
+                                                  cdRtt,
+                                                  FUNC_ID);
+            if (!result)
+            {
+                return Json(-1);
+            }
+
+            return Json(0);
+
+        }
+
+        #endregion
+
         /// <summary>
         /// エラーメッセージ取得
         /// </summary>

@@ -754,6 +754,44 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outParkingArea; }
                 set { outParkingArea = value; }
             }
+
+            /// <summary>
+            /// CarLocationタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outCarLocation;
+
+            /// <summary>
+            /// CarLocationタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "CarLocation", IsNullable = false)]
+            public string CarLocation
+            {
+                get { return outCarLocation; }
+                set { outCarLocation = value; }
+            }
+
+            /// <summary>
+            /// SelfCarWashFlgタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outSelfCarWashFlg;
+
+            /// <summary>
+            /// SelfCarWashFlgタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "SelfCarWashFlg", IsNullable = false)]
+            public string SelfCarWashFlg
+            {
+                get { return outSelfCarWashFlg; }
+                set { outSelfCarWashFlg = value; }
+            }
         }
 
         /// <summary>

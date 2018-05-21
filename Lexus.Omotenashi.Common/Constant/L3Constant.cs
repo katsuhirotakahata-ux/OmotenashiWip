@@ -234,6 +234,43 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string TAITEN = "退店";
             }
+
+            /// <summary>
+            /// 洗車作業区分
+            /// </summary>
+            public static class KB_WASH
+            {
+                /// <summary>
+                /// 1:サービス洗車
+                /// </summary>
+                public const string SERVICE_WASH = "1";
+
+                /// <summary>
+                /// 2:セルフ洗車
+                /// </summary>
+                public const string SELF_WASH = "2";
+            }
+
+            /// <summary>
+            /// 洗車実績区分
+            /// </summary>
+            public static class KB_WASH_WORK
+            {
+                /// <summary>
+                /// 10:洗車開始
+                /// </summary>
+                public const string WASH_START = "10";
+
+                /// <summary>
+                /// 20:洗車終了
+                /// </summary>
+                public const string WASH_END = "20";
+
+                /// <summary>
+                /// 30:洗車無し
+                /// </summary>
+                public const string WASH_NONE = "30";
+            }
         }
         #endregion
 
@@ -1334,7 +1371,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WAIT = "01";
 
                 /// <summary>
-                /// 02:作業中
+                /// 10:作業中
                 /// </summary>
                 public const string WORKING = "10";
 
@@ -1632,6 +1669,37 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region "RFID有効フラグ"
+            public static class KB_RFID_ENABLE
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static string ENABLE = "1";
+
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static string DISABLE = "0";
+
+            }
+            #endregion
+
+            #region RFID利用時（洗車モード　1：サービス洗車、2：セルフ洗車）の洗車チップの区分
+            public static class KB_RFID_CHIP_WASH_MODE
+            {
+                /// <summary>
+                /// サービス洗車
+                /// </summary>
+                public static string SERVICE_WASH = "1";
+
+                /// <summary>
+                /// セルフ洗車
+                /// </summary>
+                public static string SELF_WASH = "2";
+
+            }
+            #endregion
         }
 
         public static class DB_SMB

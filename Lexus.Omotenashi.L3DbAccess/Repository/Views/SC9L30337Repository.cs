@@ -230,6 +230,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("     , L313T.CD_WASHSTAT  AS CD_WASHSTAT   -- 洗車ステータス                                    ");
                 sql.AppendLine("     , L313T.CD_WIPESTAT  AS CD_WIPESTAT   -- 拭上ステータス                                    ");
                 sql.AppendLine("     , L315T.DT_DISABLED  AS DT_WASHCANCEL -- 洗車キャンセル日時                                ");
+                sql.AppendLine("     , L315T.MJ_TAGINFO  AS MJ_TAGINFO -- 洗車RFIDタグ情報                                ");
+                sql.AppendLine("     , L315T.DT_RFIDLINK  AS DT_RFIDLINK -- セルフ洗車紐付け日時                                ");
                 // 不要 2018-03-22 
                 //sql.AppendLine("     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')    ");
                 //sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  =  '30' AND L313T.CD_WIPESTAT =  '30') THEN 2             -- 作業完了   ");

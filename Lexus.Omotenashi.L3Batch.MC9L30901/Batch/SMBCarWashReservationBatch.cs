@@ -80,6 +80,9 @@ namespace Lexus.Omotenashi.L3Batch
                     TenpoCd = tenpoCode
                 };
 
+                // SMBCarWashReservation内で使用する会社コード、店舗コード単位のデータ作成
+                SetSMBCarWashReservationCommonData(commonKey);
+
                 // 洗車予約削除対象取得
                 List<MC9L30901Model> delList = GetCancelCarWashReserv(commonKey);
                 if (delList != null)
@@ -123,6 +126,28 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.StackTrace);
             }
         }
+
+        #region 共通データの作成
+        /// <summary>
+        /// 共通データの作成
+        /// </summary>
+        /// <param name="commonKey">共通キークラス</param>
+        /// <returns></returns>
+        static void SetSMBCarWashReservationCommonData(CommonKey commonKey)
+        {
+            try
+            {
+                L3ServiceContext.SMBCarWashReservation.SetCommonKeyData(commonKey.KaisyaCd, commonKey.TenpoCd);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** SetSMBCarWashReservationService 失敗 *** "));
+            }
+        }
+        #endregion
 
         #region 洗車予約削除
         /// <summary>
@@ -252,11 +277,14 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
+                //洗車管理区分の取得
+                string washmanagekbn = L3ServiceContext.SMBCarWashReservation.GetWashManageKbn();
+
                 // トランザクション
                 cont.Start();
 
                 // 洗車予約削除処理
-                cont.SMBCarWashReservation.UpdateCdJisekiStatus(changeJisekiStInfo);
+                cont.SMBCarWashReservation.UpdateCdJisekiStatus(changeJisekiStInfo, washmanagekbn);
 
                 // コミット
                 cont.Success();

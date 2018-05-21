@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -210,13 +212,43 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>洗車Noリスト</returns>
         public List<decimal> GetFreeWash(CommonParameter cp, List<TaitenCustomer> tList)
         {
-            List<decimal> rttList = new List<decimal>();
+            // L0サービス取得
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
-            foreach (TaitenCustomer item in tList)
+            //洗車管理有無区分の取得
+            var washManageSetting = l0context.SettingMaster.GetSettingMaster(cp.cdKaisya, cp.cdTenpo, L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+            var washManage = washManageSetting.SettingValue;
+
+            //セルフ洗車モードの場合
+            if (L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage))
             {
-                rttList.Add(item.CdRtt);
+                // 来店目的「洗車」を除く、洗車を実施する来店目的のリスト
+                var carWashPurposeExceptSelfCarWash = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Except(
+                    new string[] { L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash, L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit }
+                    );
+
+                // 来店通知IDに紐づく来店目的をチェックする
+                var isServiceCarWash = tList.Exists(item =>
+                {
+                    // 来店通知ID
+                    var rttId = item.CdRtt;
+
+                    // 来店目的取得
+                    var notifyVisit = l0context.ReceptionService.GetRaitenTuti(rttId);
+                    var purposeList = l0context.PurposeService.GetPurposeList(notifyVisit.CdYoyaku, (decimal)rttId);
+
+                    // 来店目的にセルフ洗車以外の「洗車を伴う目的」がある場合
+                    return purposeList.Exists(purpose => carWashPurposeExceptSelfCarWash.Contains(purpose.CdMokuteki));
+                });
+
+                // 来店目的に「洗車」以外の洗車が1件も含まれない場合
+                if (!isServiceCarWash)
+                {
+                    return new List<decimal>();
+                }
             }
 
+            var rttList = new List<decimal>(tList.Select(item => item.CdRtt));
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttList);
 
             List<decimal> ret = new List<decimal>();

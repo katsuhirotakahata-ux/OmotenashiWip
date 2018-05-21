@@ -78,6 +78,7 @@ var L30333Const
                 COPY: '',
                 MERGE: '',
                 GET_ERROR_MESSAGE: ''
+                
             }
         },
 
@@ -642,9 +643,18 @@ var L30333Const
                     var model = L30337.getChipCustomAttributes($(event.target))
                     L30337Model.draggingData = model
                     gPushQueue.StopMonitor()
+
+                    //RFIDを持っている場合はアイコンをゴミ箱にする
+                    if (model.RFID)
+                    {
+                        L30336.toDustBoxRFID()
+                    }
                 },
                 stop: function (event, ui) {
                     gPushQueue.StartMonitor()
+
+                    //RFIDアイコンをもとに戻す
+                    L30336.toLabelRFID()
                 }
             })
         },
@@ -673,6 +683,62 @@ var L30333Const
                 else {
                     return
                 }
+            }
+
+            //RFIDタグ割り付けポップアップ
+            if (ui.helper.hasClass('L30336-rfid')) {
+               
+                //対象のお客様チップがRFID割り当て済みであれば何もしない
+                //洗車目的ではない場合は何もしない
+                if (attr.RFID || (attr.const_PurposeCode_Wash != attr.PurposeCode))
+                {
+                    return;
+                }
+                
+                $.when(
+                    // 
+                    L30333Biz.ShowRFID()
+                
+                ).done(function (data) {
+
+                    if (data == 1)
+                    {
+                        //割り当て可能タグなし
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333017']);
+                        return;
+                    } else if (data == -1) {
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333018']);
+                        return;
+                    }
+
+
+                    $("body").append(data);
+
+                    L30918.openRFIDDialog(
+                        "RFタグ割り付け",
+                        function (mjTagInfo) {
+                            //RFID登録処理
+                            var ret = L3Common.post(L30333Model.Setting.Action.UPDATE_RFID,
+                            {
+                                cdRtt: attr.id,
+                                mjTagInfo: mjTagInfo
+                            });
+                            ret.done(function (data) {
+                                if (data == -1) {
+                                    //エラー
+                                    L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333015']);
+                                }
+                            })
+                            
+                        },
+                        function () {
+                            L30918Biz.closeRFIDDlg();
+                            
+                        }
+                    );
+                })
+
+                return;
             }
 
             if (ui.helper.hasClass('ScStaffChip') ||
@@ -744,7 +810,7 @@ var L30333Const
          */
         setDroppable: function(chip) {
             $(chip).droppable({
-                accept: L3Common.formatString('.{0}, .L30336-memo, .ScStaffChip, .ScDrags, .divScName', L30333Const.C_CLASS_CHIP),
+                accept: L3Common.formatString('.{0}, .L30336-memo, .L30336-rfid, .ScStaffChip, .ScDrags, .divScName', L30333Const.C_CLASS_CHIP),
                 greeedy: false,
                 tolerance: 'pointer',
                 drop: L30333.onChipDrop,
@@ -847,6 +913,45 @@ var L30333Const
             }
 
             event.stopPropagation()
+        },
+
+
+        /**
+         * RFIDへのドロップ処理
+         */
+        onRFIDDrop: function () {
+
+            //チップにRFIDが付与されていない場合は処理を行わない
+            var attr = L30337.getCustomAttributes(L30337Model.draggingData.id,L30337Model.draggingData.chipNo)
+
+            if (!attr.RFID)
+            {
+                return;
+            }
+            
+
+            L3Common.openDialog(
+                'RFID紐づけ解除確認',
+                'RFIDの紐づけを解除します。<br>よろしいですか？',
+                function () {
+                    var ret = L3Common.post(L30333Model.Setting.Action.DELETE_RFID,
+                        {
+                            cdRtt: L30337Model.draggingData.id
+                        });
+
+                    ret.done(function (data) {
+
+                        if (data == -1) {
+                            //エラー
+                            L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333016']);
+                        }
+
+                    });
+                },
+                function (data) {
+                }
+            )
+
         },
 
         /**
@@ -2366,6 +2471,35 @@ var L30333Const
             L3Common.LoadComplete();
             Common.errorLog(msg + err); // サーバーにエラーlog送信
         },
+
+        /**
+         * RFID画面取得
+         */
+        ShowRFID: function () {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.SHOW_RFID);
+            return p;
+        },
+
+        /**
+         * RFID削除
+         */
+        DeleteRFID: function (cd_rtt) {
+            
+            var ret = L3Common.post(L30333Model.Setting.Action.DELETE_RFID,
+                {
+                    cdRtt: cd_rtt
+                });
+
+            ret.done(function (data) {
+
+                if (data == -1) {
+                    //エラー
+                    L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333016']);
+                }
+
+            });
+            
+        },
     }
 })()
 
@@ -2607,6 +2741,8 @@ $(function () {
                     });
                     break
                 case 4360:  // メモ更新通知
+                case 4390:  // RFID更新通知
+
                     var chip = L30333.getChipElement(elm.para.rttCd, 1)
                     if (chip.length > 0) {
                         if (chip.parents('.area').data('disp-capa-mode') != '0') {
@@ -2663,6 +2799,7 @@ $(function () {
         2040,   // 来店目的登録通知
         2330,   // 来店通知
         4360,   // メモ更新通知
+        4390,   // RFID更新通知
         4290    // 個室予約情報変更通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
@@ -2813,6 +2950,7 @@ $(function () {
             var tsijiKb = L30337Model.draggingData.tsijiKb
             var warningtype = L30337Model.draggingData.warningtype
             var fteicyaflg = L30337Model.draggingData.fteicyaFlg
+            //var RFID = target.data('RFID')
 
             if (btnKb == '1 ') {
                 var date = L30337Model.draggingData.dtretTime
@@ -2820,6 +2958,12 @@ $(function () {
                 var p = L30333.openReturnTimeInputDlg(date, time)
                 p.done(function () {
                     L30333Biz.moveFloor(id, no, tsijiKb, warningtype, fteicyaflg, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.date, L30333.time)
+
+                    //RFID紐づけ解除処理
+                    if (L30337.getCustomAttributes(id, no).RFID) {
+                        L30333Biz.DeleteRFID(id);
+                    }
+                    
                 })
             }
             else {
@@ -2861,8 +3005,11 @@ $(function () {
                     if (washNo == -2) {
                         L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011'])
                     }
-                    else if (washNo == -1 || L30333Model.Setting.WashManage == "0") {
+                    else if (washNo == -1 || L30333Model.Setting.WashManage == "0"
+                            || (L30333Model.Setting.WashManage == "2" && L30337Model.draggingData.PurposeCode == "20" && L30337Model.draggingData.RFIDLink == "")) {
                         // 洗車無し
+                        // 洗車管理有無区分が0: なしの時
+                        // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車且つ、RFIDの紐づけがないの時
                         outProc();
                     }
                     else if (0 <= washNo) {
@@ -2905,6 +3052,15 @@ $(function () {
         tolerance: "pointer",
         drop: function (event, ui) {
             L30333.onAreaChipsDrop(event, ui, null);
+        }
+    })
+
+    // RFIDチップへのドロップ
+    $('.L30336-rfid').droppable({
+        accept: L3Common.formatString('.{0}, img.L30337-imgCompanionIcon', L30333Const.C_CLASS_CHIP),
+        tolerance: "pointer",
+        drop: function (event, ui) {
+            L30333.onRFIDDrop();
         }
     })
 

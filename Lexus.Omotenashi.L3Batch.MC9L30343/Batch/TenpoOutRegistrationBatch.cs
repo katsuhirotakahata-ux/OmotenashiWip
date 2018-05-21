@@ -126,6 +126,9 @@ namespace Lexus.Omotenashi.L3Batch
                     // SCの紐づけ解除
                     l0context.ScStaffControlService.SetScOutaiCancel(cp, target.cdRtt);
 
+                    // RFIDタグ紐づけ解除
+                    l0context.RFtagInfo.DeleteRFIDNotSendNotify(cp.cdKaisya, cp.cdTenpo, target.cdRtt);
+
                     // NSKのAPI呼出
                     l0context.ReservationsCustomer.Leave(target.cdRtt);
                     l0context.NotifyVisitInfomationService.Leave(target.cdRtt, DateTime.Today.AddSeconds(-1), PgConst.UketsukeTaitenCancel.TAITEN);

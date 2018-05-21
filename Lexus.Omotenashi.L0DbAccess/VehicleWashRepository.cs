@@ -1492,6 +1492,156 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        /// <summary>
+        /// PIM/Watch用洗車待ち時間取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
+        public List<WashInfoDTO> GetWaitWashList(string kaisyaCd, string tenpoCd)
+        {
+            var cmd = Connection.CreateCommand();
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine("--PIM/Watch用洗車待ち時間取得-1                                                                       ");
+            sb.AppendLine("SELECT                                                                                                ");
+            sb.AppendLine("      L315T.DD_WASHPLAN  --洗車計画日                                                                 ");
+            sb.AppendLine("     ,L315T.NO_WASH      --洗車No                                                                     ");
+            sb.AppendLine("     ,L315T.CD_VCL       --車両ID                                                                     ");
+            sb.AppendLine("     ,L315T.CD_YOYAKU    --予約ID                                                                      ");
+            sb.AppendLine("     ,L315T.CD_RTT       --来店通知ID                                                                  ");
+            sb.AppendLine("     ,L315T.KB_RESERV    --予約区分                                                                    ");
+            sb.AppendLine("     ,L315T.KB_LINK      --連携区分                                                                    ");
+            sb.AppendLine("     ,L315T.DT_WORKCOMP  --作業完了予定日                                                              ");
+            sb.AppendLine("     ,L315T.DT_RFIDLINK  --セルフ洗車紐付け日時                                                        ");
+            sb.AppendLine("     ,L315T.MJ_TAGINFO   --洗車RFタグ情報                                                             ");
+            sb.AppendLine("     ,L105M.MJ_NYUSYUKKO --入出庫区分名称                                                             ");
+            sb.AppendLine("     ,CASE WHEN L315T.KB_LINK = :KB_LINK_OMOTENASHI THEN CONCAT('洗車', L315T.MJ_TAGINFO)            ");
+            sb.AppendLine("         ELSE L105M.MJ_NYUSYUKKO                                                                     ");
+            sb.AppendLine("      END AS TAGNAME     --チップタイトル                                                             ");
+            sb.AppendLine("     ,SUBSTR(L101T.CD_SMBYOYAKU,2)  --SMB予約ID                                                      ");
+            sb.AppendLine("     ,L315T.DD_HKYOTEI  --引渡年月日                                                      ");
+            sb.AppendLine("     ,L315T.TM_HKYOTEI  --引渡時間                                                      ");
+            sb.AppendLine("FROM TVWL315T L315T                                                                                  ");
+            sb.AppendLine("LEFT JOIN TVWL313T L313T                                                                             ");
+            sb.AppendLine("     ON L315T.CD_KAISYA = L313T.CD_KAISYA                                                            ");
+            sb.AppendLine("     AND L315T.CD_TENPO = L313T.CD_TENPO                                                             ");
+            sb.AppendLine("     AND L315T.NO_WASH = L313T.NO_WASH                                                               ");
+            sb.AppendLine("     AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN                                                       ");
+            sb.AppendLine("LEFT JOIN TVWL101T L101T                                                                             ");
+            sb.AppendLine("     ON L315T.CD_KAISYA = L101T.CD_KAISYA                                                            ");
+            sb.AppendLine("     AND L315T.CD_TENPO = L101T.CD_TENPO                                                             ");
+            sb.AppendLine("     AND L315T.CD_YOYAKU = L101T.CD_YOYAKU                                                           ");
+            sb.AppendLine("LEFT JOIN TVWL105M L105M                                                                             ");
+            sb.AppendLine("     ON L101T.CD_KAISYA = L105M.CD_KAISYA                                                            ");
+            sb.AppendLine("     AND L101T.CD_TENPO = L105M.CD_TENPO                                                             ");
+            sb.AppendLine("     AND L101T.CD_NYUSYUKKO = L105M.CD_NYUSYUKKO                                                     ");
+            sb.AppendLine("LEFT JOIN TVWL026M L026M                                                                                     ");
+            sb.AppendLine("     ON L101T.CD_KAISYA = L026M.CD_KAISYA                                                                     ");
+            sb.AppendLine("     AND L101T.CD_TENPO = L026M.CD_TENPO                                                                          ");
+            sb.AppendLine("     AND L101T.CD_JISEKIST = L026M.CD_JISEKIST                                                                            ");
+            sb.AppendLine("WHERE                                                                                                ");
+            sb.AppendLine("     L315T.CD_KAISYA = :CD_KAISYA                                                                    ");
+            sb.AppendLine("     AND L315T.CD_TENPO = :CD_TENPO                                                                  ");
+            sb.AppendLine("     AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE,   'YYYYMMDD')                                          ");
+            sb.AppendLine("     AND L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT                                                       ");
+            sb.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE                                                                ");
+            sb.AppendLine("     AND (                                                                                                ");
+            sb.AppendLine("             (                                                                                            ");
+            sb.AppendLine("                 L315T.KB_LINK = :KB_LINK_OMOTENASHI                                                      ");
+            sb.AppendLine("                 AND L315T.DT_RFIDLINK >= :DT_TODAY                                              ");
+            sb.AppendLine("                 AND L315T.DT_RFIDLINK < :DT_NEXTDAY                                         ");
+            sb.AppendLine("             )                                                                                            ");
+            sb.AppendLine("             OR (                                                                                         ");
+            sb.AppendLine("                      L315T.KB_LINK = :KB_LINK_SMB                                                ");
+            sb.AppendLine("                      AND (                                                                                       ");
+            sb.AppendLine("                                  L026M.FL_VEWASH = :FL_VEWASH_ON                          ");
+            sb.AppendLine("                                  OR         L026M.FL_VEWASH IS NULL                                         ");
+            sb.AppendLine("                           )                                                        ");
+            sb.AppendLine("                )                                                              ");
+            sb.AppendLine("        )                                                                     ");
+            sb.AppendLine("     AND L315T.DT_DISABLED IS NULL      -- 削除指定日時がNULL ");
+
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
+            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+            cmd.Add(":KB_LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
+            cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
+            cmd.Add(":FL_VEWASH_ON", L0Constant.TVWL026MConst.FL_VEWASH.ON);
+            cmd.Add(":DT_TODAY", DateTime.Today);
+            cmd.Add(":DT_NEXTDAY", DateTime.Today.AddDays(1));
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            var listDTO = new List<WashInfoDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<WashInfoDTO>(listDTO, dt);
+            return listDTO;
+        }
+
+
+        /// <summary>
+        /// SMB実績ステータス一覧取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washInfoList"></param>
+        /// <returns></returns>
+        public List<SMBINFODTO> GetVehicleSMBStatusList(string kaisyaCd, string tenpoCd, List<WashInfoDTO> washInfoList)
+        {
+            var cmd = Connection.CreateCommand();
+            var sb = new StringBuilder();
+            string cdSmbYoYaKu = string.Empty;
+
+            // SQL用の条件用文字列作成
+            foreach (WashInfoDTO dtoData in washInfoList)
+            {
+                if (dtoData.KbLink == L3Constant.DB.KB_LINK.SMB && !string.IsNullOrEmpty(dtoData.CdSmbYoYaKu))
+                {
+                    cdSmbYoYaKu += "," + int.Parse(dtoData.CdSmbYoYaKu).ToString();
+                }
+            }
+
+            if (string.IsNullOrEmpty(cdSmbYoYaKu)) return null;
+
+            sb.AppendLine("--SMBの実績ステータス取得");
+            sb.AppendLine("  SELECT ");
+            sb.AppendLine("             TBSA001G.CD_KAISYA");
+            sb.AppendLine("  ,          TBSA001G.CD_TENPO");
+            sb.AppendLine("  ,          LPAD(TBSA001G.NO_YOYAKUID, 9, '0') AS NO_YOYAKUID");
+            sb.AppendLine("  ,          TBSA005G.CD_JISEKIST");
+            sb.AppendLine("  FROM       TBSA001G@ai21j TBSA001G");
+            sb.AppendLine("  INNER JOIN TBSA005G@ai21j TBSA005G");
+            sb.AppendLine("  ON         TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
+            sb.AppendLine("  AND        TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
+            sb.AppendLine("  AND        TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
+            sb.AppendLine("  AND        TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
+            sb.AppendLine("  AND        TBSA005G.NO_SAGYJUN = '1'");
+            sb.AppendLine("  WHERE      TBSA001G.NO_YOYAKUID IN (:CD_YOYAKUID)");
+            sb.AppendLine("  AND        TBSA001G.CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("  AND        TBSA001G.CD_TENPO   = :CD_TENPO");
+            sb.AppendLine("  AND        TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+            sb.AppendLine("  ORDER BY   TBSA005G.NO_YOYAKUID");
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+            cmd.Add(":CD_YOYAKUID", cdSmbYoYaKu.Substring(1));
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            var listDTO = new List<SMBINFODTO>();
+            CommonUtil.SetDTOListValueFromDataTable<SMBINFODTO>(listDTO, dt);
+            return listDTO;
+        }
+
+
         #endregion
 
         #region 洗車/拭上リスト取得 アンドン取得

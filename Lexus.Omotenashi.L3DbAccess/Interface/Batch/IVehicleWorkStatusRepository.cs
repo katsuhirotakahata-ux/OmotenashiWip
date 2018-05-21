@@ -68,6 +68,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <returns></returns>
         void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime? DtLastUpdate);
 
+        /// <summary>
+        /// 洗車中車両情報リスト取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        List<WashingCarInfoDTO> GetWashingCarInfoList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 1台当たりにかかる時間（分）の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washminute">洗車時間（分）</param>
+        /// <returns></returns>
+        int GetOneCarWashMinute(string kaisyaCd, string tenpoCd, int washminute);
+
+
         #endregion
     }
 }

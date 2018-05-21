@@ -1,0 +1,37 @@
+﻿
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30918Model
+
+@{
+    ViewBag.Title = "_SC9L30918";
+}
+<script>
+    L30918Model.Setting.Action.UPDATE_RFID = '@Url.Action("ShowRFID")';
+</script>
+
+<div id="L30918-dialog-content" class="L30918-hidden">
+    <div class="L30918-tableWrapper">
+        <div class="L30918-select-Area">
+            <div class="L30918-select-title">
+                RFタグNo
+            </div>
+            <select class="L30918-select">
+                @if (Model != null && Model.RFIDTagInfo != null)
+                {
+                    foreach (var item in Model.RFIDTagInfo)
+                    {
+                        @*表示は末尾2桁のみ**@
+                        <option value="@item.tagInfo">@item.tagInfo.Substring(@item.tagInfo.Length - 2, 2)</option>
+                    }    
+                }
+            </select>
+        </div>
+        <div class="L30918-btn-Area">
+            <div class="L30918-btn L30918-cancel">
+                キャンセル
+            </div>
+            <div class="L30918-btn L30918-regist">
+                登録
+            </div>
+        </div>
+    </div>
+</div>

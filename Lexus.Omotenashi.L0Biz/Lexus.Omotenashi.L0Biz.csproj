@@ -215,6 +215,7 @@
     <Compile Include="Service\Interface\IIC9L09902Service.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />
+    <Compile Include="Service\Interface\IRFtagInfoService.cs" />
     <Compile Include="Service\Interface\ISC9L00401Service.cs" />
     <Compile Include="Service\Interface\ISC9L09803Service.cs" />
     <Compile Include="Service\Interface\IScStaffControlService.cs" />
@@ -253,6 +254,7 @@
     <Compile Include="Service\PurposeService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\ReservationService.cs" />
+    <Compile Include="Service\RFtagInfoService.cs" />
     <Compile Include="Service\SC9L00243Service.cs" />
     <Compile Include="Service\SC9L00242Service.cs" />
     <Compile Include="Service\SC9L00401Service.cs" />

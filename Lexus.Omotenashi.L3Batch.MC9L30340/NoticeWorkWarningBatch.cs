@@ -421,37 +421,47 @@ namespace Lexus.Omotenashi.L3Batch
         {
             bool isWorkComped = false;
 
-            if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.ON)
+            if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
             {
-            // 洗車管理区分が1: 洗車管理有の時 
-                if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
-                   checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
-                   checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                // 来店目的が「サービス」
+                if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.ON ||
+                    kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
                 {
-                    // 来店目的が「洗車」かつ作業ステータスが「拭上完了」 
-                    isWorkComped = true;
-                }
-                else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
-                        checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
+                    // 洗車管理区分が1: 洗車管理有 または2: セルフ洗車の時
+                    if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
                         checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
                         checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
-                {
-                    // 来店目的が「サービス」かつ作業ステータスが「整備完了」かつ「拭上完了」
-                    isWorkComped = true;
+                    {
+                        // 作業ステータスが「整備完了」かつ「洗車完了」かつ「拭上完了」 
+                        isWorkComped = true;
+                    }
                 }
+                else
+                {
+                    // 洗車管理区分が0: 洗車管理無の時
+                    if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE)
+                    {
+                        // 作業ステータスが「整備完了」
+                        isWorkComped = true;
+                    }
+                }
+
             }
-            else
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
             {
-            // 洗車管理区分が0: 洗車管理無の時
-                if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
-                        checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE)
+                // 来店目的が「洗車」
+                if (kbWashManage != L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
                 {
-                    // 来店目的が「サービス」かつ作業ステータスが「整備完了」かつ「拭上完了」
-                    isWorkComped = true;
+                    // 洗車管理区分が2: セルフ洗車【以外】の時
+                    if (checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                        checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                    {
+                        // 作業ステータスが「洗車完了」かつ「拭上完了」
+                        isWorkComped = true;
+                    }
+
                 }
-
             }
-
             return isWorkComped;
         }
 
