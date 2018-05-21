@@ -203,7 +203,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 return null;
             }
 
-            return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":");
+            return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":") + ":00";
         }
 
         /// <summary>

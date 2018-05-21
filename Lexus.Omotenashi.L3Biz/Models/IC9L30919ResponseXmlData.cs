@@ -218,6 +218,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public class WashInfo
         {
             /// <summary>
+            /// mjWashChipタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outmjWashChip;
+
+            /// <summary>
+            /// mjWashChipタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "mjWashChip", IsNullable = false)]
+            public string mjWashChip
+            {
+                get { return outmjWashChip; }
+                set { outmjWashChip = value; }
+            }
+
+            /// <summary>
             /// RFタグNoタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -272,25 +291,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outSMBStatus; }
                 set { outSMBStatus = value; }
-            }
-
-            /// <summary>
-            /// mjWashChipタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            private string outmjWashChip;
-
-            /// <summary>
-            /// mjWashChipタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [XmlElementAttribute(ElementName = "mjWashChip", IsNullable = false)]
-            public string mjWashChip
-            {
-                get { return outmjWashChip; }
-                set { outmjWashChip = value; }
             }
 
             /// <summary>
