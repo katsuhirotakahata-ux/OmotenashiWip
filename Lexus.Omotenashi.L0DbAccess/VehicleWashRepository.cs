@@ -1520,7 +1520,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ,CASE WHEN L315T.KB_LINK = :KB_LINK_OMOTENASHI THEN CONCAT('洗車', L315T.MJ_TAGINFO)            ");
             sb.AppendLine("         ELSE L105M.MJ_NYUSYUKKO                                                                     ");
             sb.AppendLine("      END AS TAGNAME     --チップタイトル                                                             ");
-            sb.AppendLine("     ,SUBSTR(L101T.CD_SMBYOYAKU,2)  --SMB予約ID                                                      ");
+            sb.AppendLine("     ,SUBSTR(L101T.CD_SMBYOYAKU,2) AS CD_SMBYOYAKU  --SMB予約ID                                                      ");
             sb.AppendLine("     ,L315T.DD_HKYOTEI  --引渡年月日                                                      ");
             sb.AppendLine("     ,L315T.TM_HKYOTEI  --引渡時間                                                      ");
             sb.AppendLine("FROM TVWL315T L315T                                                                                  ");

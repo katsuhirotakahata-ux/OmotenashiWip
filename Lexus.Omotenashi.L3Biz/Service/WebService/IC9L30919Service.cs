@@ -203,7 +203,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 return null;
             }
 
-            return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":");
+            return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":") + ":00";
         }
 
         /// <summary>
@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                     data.RFTagNo = info.RFTagNo;
                     data.Sgyoed = info.Sgyoed;
-                    data.SMBStatus = data.SMBStatus;
+                    data.SMBStatus = info.SMBStatus;
                     data.mjWashChip = info.mjWashChip;
                     data.kbWashChip = info.kbWashChip;
                     data.noWaitTime = info.noWaitTime.ToString();
