@@ -119,6 +119,30 @@ namespace Lexus.Omotenashi.L0Biz.Models
 			public string FirstRegisterDate { get; set; }
 
 			/// <summary>
+			/// 振当て状況区分
+			/// </summary>
+			[System.Xml.Serialization.XmlElementAttribute(ElementName = "AssignmentKb", IsNullable = false)]
+			public string AssignmentKb { get; set; }
+
+			/// <summary>
+			/// 登録状況区分
+			/// </summary>
+			[System.Xml.Serialization.XmlElementAttribute(ElementName = "RegistrationKb", IsNullable = false)]
+			public string RegistrationKb { get; set; }
+
+			/// <summary>
+			/// 車両到着状況区分
+			/// </summary>
+			[System.Xml.Serialization.XmlElementAttribute(ElementName = "ArrivalKb", IsNullable = false)]
+			public string ArrivalKb { get; set; }
+
+			/// <summary>
+			/// ロケ情報
+			/// </summary>
+			[System.Xml.Serialization.XmlElementAttribute(ElementName = "Location", IsNullable = false)]
+			public string Location { get; set; }
+
+			/// <summary>
 			/// 遅れフラグ
 			/// </summary>
 			[System.Xml.Serialization.XmlElementAttribute(ElementName = "DelayFlg", IsNullable = false)]
@@ -185,11 +209,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
 			[System.Xml.Serialization.XmlElementAttribute(ElementName = "CarNo", IsNullable = false)]
 			public string CarNo { get; set; }
 
-			/// <summary>
-			/// 重要説明事項未実施フラグ
-			/// </summary>
-			[System.Xml.Serialization.XmlElementAttribute(ElementName = "DescriptionFlg", IsNullable = false)]
-			public string DescriptionFlg { get; set; }
 			#endregion
 		}
 	}
