@@ -1722,8 +1722,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, washDataDTOList);
+
+            // 洗車計画から表示順に予約を取得する
+            var temp = new List<WashInfoDTO>();
+            foreach (var t in data.TimeTable.AsParallel().AsOrdered())
+            {
+                foreach (var s in t.Schedule.AsParallel().AsOrdered())
+                {
+                    if (s.Data.Count > 0)
+                        temp.AddRange(s.Data);
+                }
+            }
+
+            data.Data = new List<WashInfoDTO>(temp);
+
             // 洗車対象を時間枠に詰め込み
-            return CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, washDataDTOList);
+            return data;
         }
 
         #endregion
@@ -1979,6 +1994,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     elm.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
 
                     if (mode == WashListType.WashAllList || mode == WashListType.WashManageList)
+                    {
+                        elm.DtWorkStartDisp = s.Schedule.StartTime;
+                        elm.DtWorkCompDisp = s.Schedule.EndTime;
+                    }
+                    else if (mode == WashListType.WashAppleWatch)
                     {
                         elm.DtWorkStartDisp = s.Schedule.StartTime;
                         elm.DtWorkCompDisp = s.Schedule.EndTime;
