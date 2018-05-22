@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// IC9L30319_セルフ洗車／サービス洗車一覧（カルテレス連携）を格納するクラス
     /// </summary>
     /// <remarks>解析用のXML情報を格納するクラス</remarks>
-    [System.Xml.Serialization.XmlRoot("Request")]
+    [System.Xml.Serialization.XmlRoot("Request", Namespace = "http://tempuri.org/IC9L30919Request.xsd")]
     public class IC9L30919RequestXmlData
     {
         /// <summary>
