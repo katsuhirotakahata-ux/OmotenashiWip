@@ -1545,7 +1545,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     L315T.CD_KAISYA = :CD_KAISYA                                                                    ");
             sb.AppendLine("     AND L315T.CD_TENPO = :CD_TENPO                                                                  ");
             sb.AppendLine("     AND L315T.DD_WASHPLAN = TO_CHAR(SYSDATE,   'YYYYMMDD')                                          ");
-            sb.AppendLine("     AND L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT                                                       ");
+            sb.AppendLine("     AND (L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT OR L313T.CD_WASHSTAT IS NULL)                        ");
             sb.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE                                                                ");
             sb.AppendLine("     AND (                                                                                                ");
             sb.AppendLine("             (                                                                                            ");
@@ -1621,17 +1621,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND        TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
             sb.AppendLine("  AND        TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
             sb.AppendLine("  AND        TBSA005G.NO_SAGYJUN = '1'");
-            sb.AppendLine("  WHERE      TBSA001G.NO_YOYAKUID IN (:CD_YOYAKUID)");
+            sb.AppendLine("  WHERE      TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
             sb.AppendLine("  AND        TBSA001G.CD_KAISYA  = :CD_KAISYA");
             sb.AppendLine("  AND        TBSA001G.CD_TENPO   = :CD_TENPO");
-            sb.AppendLine("  AND        TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
+            sb.AppendLine("  AND        TBSA001G.NO_YOYAKUID IN (" + cdSmbYoYaKu.Substring(1) + ")");
             sb.AppendLine("  ORDER BY   TBSA005G.NO_YOYAKUID");
             cmd.CommandText = sb.ToString();
 
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-            cmd.Add(":CD_YOYAKUID", cdSmbYoYaKu.Substring(1));
 
             var dt = new DataTable();
             Fill(dt, cmd);

@@ -160,7 +160,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 最初の対象枠時間の取得
-            DateTime firstWashTime = washWaitList.Data[0].DtWorkStart;
+            DateTime firstWashTime = washWaitList.Data[0].DtWorkStartDisp;
 
             // 返却用データ作成
             foreach (WashInfoDTO dtoData in washWaitList.Data)
@@ -183,7 +183,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 }
 
                 washInfoData.RFTagNo = string.IsNullOrEmpty(dtoData.MjTagInfo) ? null : dtoData.MjTagInfo.Substring(dtoData.MjTagInfo.Length - 2);
-                washInfoData.noWaitTime = (int)Math.Ceiling((dtoData.DtWorkStart - firstWashTime).TotalMinutes) + waitTime;
+                washInfoData.noWaitTime = (int)Math.Ceiling((dtoData.DtWorkStartDisp - firstWashTime).TotalMinutes) + waitTime;
                 resList.Add(washInfoData);
             }
 
