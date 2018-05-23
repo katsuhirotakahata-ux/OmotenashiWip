@@ -48,19 +48,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
             sql.AppendLine("     ,L315T.MJ_TAGINFO AS MJ_TAGINFO                 ");
             sql.AppendLine("    FROM                                             ");
             sql.AppendLine("      TVWL315T L315T                                 ");
-            sql.AppendLine("    LEFT JOIN                                        "); 
-            sql.AppendLine("      TVWL313T L313T                                 ");
-            sql.AppendLine("    ON                                               ");
-            sql.AppendLine("      L313T.CD_KAISYA = L315T.CD_KAISYA              ");
-            sql.AppendLine("      AND L313T.CD_TENPO = L315T.CD_TENPO            ");
-            sql.AppendLine("      AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN      ");
-            sql.AppendLine("      AND L313T.NO_WASH = L315T.NO_WASH              ");
+            //sql.AppendLine("    LEFT JOIN                                        "); 
+            //sql.AppendLine("      TVWL313T L313T                                 ");
+            //sql.AppendLine("    ON                                               ");
+            //sql.AppendLine("      L313T.CD_KAISYA = L315T.CD_KAISYA              ");
+            //sql.AppendLine("      AND L313T.CD_TENPO = L315T.CD_TENPO            ");
+            //sql.AppendLine("      AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN      ");
+            //sql.AppendLine("      AND L313T.NO_WASH = L315T.NO_WASH              ");
             sql.AppendLine("    WHERE                                            ");
             sql.AppendLine("      L315T.CD_KAISYA = :CD_KAISYA                   ");
             sql.AppendLine("      AND L315T.CD_TENPO = :CD_TENPO                 ");
             sql.AppendLine("      AND L315T.DD_WASHPLAN = :DT_TODAY              ");
             sql.AppendLine("      AND L315T.KB_DELETE = :KB_DELETE               ");
-            sql.AppendLine("      AND L313T.CD_WIPESTAT <> :CD_WIPESTAT_COMPLETE ");
+            //sql.AppendLine("      AND L313T.CD_WIPESTAT <> :CD_WIPESTAT_COMPLETE ");
             sql.AppendLine("      AND L315T.MJ_TAGINFO IS NOT NULL               ");
             sql.AppendLine("  ) T1                                               ");
             sql.AppendLine("ON                                                   ");
@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":DT_TODAY", DateTime.Now.ToString("yyyyMMdd"));
-                cmd.Add(":CD_WIPESTAT_COMPLETE", L3Constant.DB.CD_WIPESTAT.COMPLETE);
+                //cmd.Add(":CD_WIPESTAT_COMPLETE", L3Constant.DB.CD_WIPESTAT.COMPLETE);
                 cmd.Add(":KB_RFID_ENABLE", L3Constant.DB.KB_RFID_ENABLE.ENABLE);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
