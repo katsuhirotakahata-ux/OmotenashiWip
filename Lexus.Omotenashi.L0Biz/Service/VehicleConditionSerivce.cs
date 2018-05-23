@@ -240,25 +240,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
             work.planTime = plan.WorkComp.PlanTime;
             work.resultTime = plan.WorkComp.ResultTime;
 
-            // 洗車管理区分: ON →　拭上完了　、洗車管理区分： OFF → 整備完了
-            if ((kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON  && plan.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE) || 
-                (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.OFF && plan.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE))
+            // 洗車管理区分: ON →　拭上完了　、洗車管理区分： OFF → 整備完了　、洗車管理区分： SELF → 拭上完了
+            if ((kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON   && plan.CdWipeStatus  == L3Constant.DB.CD_MNTSTAT.COMPLETE) ||
+                (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.OFF  && plan.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE) ||
+                (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF && plan.CdWipeStatus  == L3Constant.DB.CD_MNTSTAT.COMPLETE))
             {
+                // 退店日時が存在する場合
                 if (plan.DbData.DtTaiten != null)
                 {
-                // 退店日時が存在する場合
+                    // 完了とする
                     work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
                 }
-                else if (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON &&
+                // 洗車管理区分がON/SELF かつ 来店目的がサービス かつ 整備未完了の場合
+                else if ((kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON || kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF )&&
                          plan.DbData.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
                          plan.DbData.DtMaintEnd == null)
                 {
-                // 目的: サービスの時、整備未完了状態で拭上が完了した時
+                    // 実施予定とする
                     work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
                 }
+                // 何れにも該当しない場合、
                 else
                 {
-                // 洗車完了済み
+                    // 洗車完了済みとする
                     work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
                 }
             }
