@@ -50,6 +50,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// エラーコード：洗車予約無効化処理(既存処理)でエラーが発生した
         /// </summary>
         public static readonly string OperationFailed = "5002";
+
+        /// <summary>
+        /// エラーコード：洗車予約無効化処理の対象外データが指定された
+        /// </summary>
+        public static readonly string OperationNotSupported = "5003";
         #endregion
 
         #region コンストラクタ
@@ -193,6 +198,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Debug.Assert(!string.IsNullOrEmpty(reservation.CdVcl));
             Debug.Assert(!string.IsNullOrEmpty(reservation.CdYoyaku));
             Debug.Assert(noYoyakuId == Decimal.Parse(reservation.CdYoyaku));
+
+            // 来店予約の入出庫区分が預りの場合、処理対象外とする
+            if (L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_AZUKARI.Equals(reservation.CdNyushukko))
+            {
+                throw new WebServiceException(OperationNotSupported, "入出庫区分が預りの場合、洗車有無を切替できません");
+            }
 
             // 車両IDと来店通知IDを数値に変換
             var cdVcl = Decimal.Parse(reservation.CdVcl);
