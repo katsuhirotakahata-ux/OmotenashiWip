@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.NO_YOUKYU = :NO_YOUKYU ");
-                sql.AppendLine("    AND T1.DT_TUTI >= TO_DATE(:DT_TUTI, 'YYYY/MM/DD HH24:MI:SS') ");
+                sql.AppendLine("    AND T1.DT_TUTI > TO_DATE(:DT_TUTI, 'YYYY/MM/DD HH24:MI:SS') ");
 
                 command.CommandText = sql.ToString();
 
