@@ -697,7 +697,7 @@ var L30333Const
                 
                 $.when(
                     // 
-                    L30333Biz.ShowRFID()
+                    L30333Biz.ShowRFID(attr.id)
                 
                 ).done(function (data) {
 
@@ -708,6 +708,10 @@ var L30333Const
                         return;
                     } else if (data == -1) {
                         L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333018']);
+                        return;
+                    }
+                    else if (data == -2) {
+                        L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333019']);
                         return;
                     }
 
@@ -2475,8 +2479,11 @@ var L30333Const
         /**
          * RFID画面取得
          */
-        ShowRFID: function () {
-            var p = L3Common.getPartialView(L30333Model.Setting.Action.SHOW_RFID);
+        ShowRFID: function (cd_rtt) {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.SHOW_RFID,
+                {
+                    rttId: cd_rtt
+                });
             return p;
         },
 
