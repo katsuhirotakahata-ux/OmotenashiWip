@@ -84,6 +84,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         private ISC9L00401Repository _ISC9L00401;
 
+        private IIC9L09902Repository _IC9L09902;
         private IRFtagInfoRepository _RFtagInfo;
 
         #region テーブル
@@ -379,6 +380,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _ISC9L00401 ?? (_ISC9L00401 = DbProxy<ISC9L00401Repository>.Create(new SC9L00401Repository(this))); }
         }
 
+        public IIC9L09902Repository IC9L09902
+        {
+            get { return _IC9L09902 ?? (_IC9L09902 = DbProxy<IIC9L09902Repository>.Create(new IC9L09902Repository(this))); }
+        }
+        
         public IRFtagInfoRepository RFtagInfo
         {
             get { return _RFtagInfo ?? (_RFtagInfo = DbProxy<IRFtagInfoRepository>.Create(new RFtagInfoRepository(this))); }

@@ -62,8 +62,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("     AND (                                                                        ");
             sb.AppendLine("             (                                                                    ");
             sb.AppendLine("                 L315T.KB_LINK = :KB_LINK_OMOTENASHI                              ");
-            sb.AppendLine("                 AND L315T.DT_RFIDLINK >= TO_TIMESTAMP(TO_CHAR(SYSDATE,   'YYYY-MM-DD'))");
-            sb.AppendLine("                 AND L315T.DT_RFIDLINK < TO_TIMESTAMP(TO_CHAR(SYSDATE + 1,   'YYYY-MM-DD'))");
+            sb.AppendLine("                 AND L315T.DT_RFIDLINK >= :DT_TODAY");
+            sb.AppendLine("                 AND L315T.DT_RFIDLINK < :DT_NEXTDAY");
             sb.AppendLine("             ) OR L315T.KB_LINK = :KB_LINK_SMB                                    ");
             sb.AppendLine("         )                                                                        ");
             sb.AppendLine("     ORDER BY L313T.DT_WASHST DESC                                                ");
@@ -80,6 +80,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":KB_LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
             cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
+            cmd.Add(":DT_TODAY", DateTime.Today);
+            cmd.Add(":DT_NEXTDAY", DateTime.Today.AddDays(1));
+
 
             var dt = new DataTable();
             Fill(dt, cmd);

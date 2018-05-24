@@ -1235,24 +1235,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
         [ValidateInput(false)]
         public IC9L30919ResponseXmlData IC9L30919(string paraXml)
         {
-            int CHUNK = 1000;
-            List<string> cdSMBYoyakuList = new List<string>();
-            cdSMBYoyakuList.Add("000076066");
-            cdSMBYoyakuList.Add("000011161");
-            cdSMBYoyakuList.Add("000075893");
-            cdSMBYoyakuList.Add("000074627");
-            cdSMBYoyakuList.Add("000011223");
-
-            var list = new List<string>(cdSMBYoyakuList);
-            var lines = new List<string>();
-            while (list.Any())
-            {
-                var chunk = list.Take(CHUNK);
-                string cdYoyakuId = String.Join(",", chunk);
-                lines.Add(" TBSA001G.NO_YOYAKUID IN ( " + cdYoyakuId + " ) ");
-                list = list.Skip(CHUNK).ToList();
-            }
-
             Log.Trace("セルフ洗車_サービス洗車一覧取得 開始");
 
             const string FUNC_ID = "IC9L30919";

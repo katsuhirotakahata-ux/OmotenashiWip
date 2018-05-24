@@ -1758,10 +1758,10 @@ var L30332Const;
                     }
                     // 洗車枠なし
                     else if (washNo < 0 || L30332Model.washManage == "0"
-                            || (L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "20" && L30337Model.draggingData.RFIDlink == "")) {
+                            || (L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "20")) {
                         // 洗車無し
                         // 洗車管理有無区分が0: なしの時
-                        // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車且つ、RFIDの紐づけがないの時
+                        // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車の時
                         postFunc()
                     }
                     else {

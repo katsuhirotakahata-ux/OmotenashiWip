@@ -160,7 +160,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 最初の対象枠時間の取得
-            DateTime firstWashTime = washWaitList.Data[0].DtWorkStart;
+            DateTime firstWashTime = washWaitList.Data[0].DtWorkStartDisp;
 
             // 返却用データ作成
             foreach (WashInfoDTO dtoData in washWaitList.Data)
@@ -176,14 +176,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 }
                 else if (dtoData.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                 {
-                    washInfoData.Sgyoed = "";
-                    washInfoData.SMBStatus = "";
+                    washInfoData.Sgyoed = null;
+                    washInfoData.SMBStatus = null;
                     washInfoData.mjWashChip = "洗車";
                     washInfoData.kbWashChip = L3Constant.DB.KB_RFID_CHIP_WASH_MODE.SELF_WASH;
                 }
 
-                washInfoData.RFTagNo = dtoData.MjTagInfo.Substring(-2);
-                washInfoData.noWaitTime = (int)Math.Ceiling((dtoData.DtWorkStart - firstWashTime).TotalMinutes) + waitTime;
+                washInfoData.RFTagNo = string.IsNullOrEmpty(dtoData.MjTagInfo) ? null : dtoData.MjTagInfo.Substring(dtoData.MjTagInfo.Length - 2);
+                washInfoData.noWaitTime = (int)Math.Ceiling((dtoData.DtWorkStartDisp - firstWashTime).TotalMinutes) + waitTime;
                 resList.Add(washInfoData);
             }
 
@@ -198,7 +198,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         private string GetDtDateFormat(string DdDate, string TmTime)
         {
-            return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":");
+            if (string.IsNullOrEmpty(DdDate) || string.IsNullOrEmpty(TmTime))
+            {
+                return null;
+            }
+
+            return DdDate.Insert(4, "/").Insert(7, "/") + " " + TmTime.Insert(2, ":") + ":00";
         }
 
         /// <summary>
@@ -208,6 +213,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         private string GetSMBKanKyouStatus(string CdSmbJiseKiST)
         {
+            if (string.IsNullOrEmpty(CdSmbJiseKiST))
+            {
+                return "0";
+            }
+
             return (Array.IndexOf(SMB_KANRYOUSTAUTS, CdSmbJiseKiST) < 0 ? "0" : "1");
         }
 
@@ -257,7 +267,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                     data.RFTagNo = info.RFTagNo;
                     data.Sgyoed = info.Sgyoed;
-                    data.SMBStatus = data.SMBStatus;
+                    data.SMBStatus = info.SMBStatus;
                     data.mjWashChip = info.mjWashChip;
                     data.kbWashChip = info.kbWashChip;
                     data.noWaitTime = info.noWaitTime.ToString();

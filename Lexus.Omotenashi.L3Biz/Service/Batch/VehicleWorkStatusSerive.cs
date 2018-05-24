@@ -497,7 +497,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 洗車中の車両を取得する。
             List<WashingCarInfoDTO> washingCarInfoDTOList = DbContext.VehicleWorkStatus.GetWashingCarInfoList(ck.KaisyaCd, ck.TenpoCd);
-            DbUtil.SetDTOListValueFromDTOList<WashingCarInfoModel, WashingCarInfoDTO>(WashingCarInfoModelList, washingCarInfoDTOList);
+            //レコードが0件のときNullが返るので処理を行わない
+            if (washingCarInfoDTOList != null)
+            {
+                DbUtil.SetDTOListValueFromDTOList<WashingCarInfoModel, WashingCarInfoDTO>(WashingCarInfoModelList, washingCarInfoDTOList);
+            }
 
             return WashingCarInfoModelList;
         }
