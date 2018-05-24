@@ -371,7 +371,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     J001.CD_KAISYA = J002.CD_KAISYA ");
                 sql.AppendLine(" AND J001.NO_SEIRI  = J002.NO_SEIRI ");
                 sql.AppendLine(" AND J001.NO_SEIRI <> J002.NO_KARISEI    --仮整理NOでないこと ");
-                sql.AppendLine(" AND J002.KB_REKUSASU = 'L'              --レクサスであること ");
+                //sql.AppendLine(" AND J002.KB_REKUSASU = 'L'              --レクサスであること ");
                 sql.AppendLine(" AND J002.DD_RECALLST <= SYSDATE         --リコール開始していること ");
                 sql.AppendLine(" AND J002.DD_RECALLDT <= SYSDATE         --削除されていない事 ");
                 sql.AppendLine(" LEFT JOIN ");
