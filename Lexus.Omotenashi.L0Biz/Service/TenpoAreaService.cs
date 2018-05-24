@@ -75,12 +75,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (AC9L30325 tenpoCd)");
             }
 
+            // Netz東埼玉で発生した障害事象の確認ログ
+            var tvwl310t = this.DbContext.TVWL310T.Select(kaisyaCd, tenpoCd, RttCd, ChipNo);
+            if (tvwl310t.DdTaiten != null)
+            {
+                Log.Error(string.Format("退店済顧客のエリア移動. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
+                                        , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
+            }
+
             int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
 
             if (cnt <= 0){
-                throw new ApplicationException("DB Update Err (AC9L30325 " + dbaccess + 
-                                 string.Format(" kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5} )",
-                                               kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
+                throw new ApplicationException("DB Update Err (AC9L30325 " + dbaccess +
+                                 string.Format(" kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, FromTAreaCd:{4}, FromTableNo:{5}, ToTAreaCd:{6}, ToTableNo:{7})",
+                                               kaisyaCd, tenpoCd, RttCd, ChipNo, tvwl310t.CdTArea, tvwl310t.CdTableNo, TAreaCd, TableNo));
             }
 
             Log.Trace(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
