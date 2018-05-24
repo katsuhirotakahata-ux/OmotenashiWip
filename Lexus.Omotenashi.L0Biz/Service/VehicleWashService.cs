@@ -1971,8 +1971,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // セルフ洗車/サービス洗車一覧取得対応で追加
                             else if (mode == WashListType.WashAppleWatch)
                             {
-                                r.DtWorkStartDisp = r.DtWorkStart;
-                                r.DtWorkCompDisp = r.DtWorkComp;
+                                r.DtWorkStartDisp = elm.StartTime;
+                                r.DtWorkCompDisp = elm.EndTime;
                             }
 
                             elm.Data.Add(r);
