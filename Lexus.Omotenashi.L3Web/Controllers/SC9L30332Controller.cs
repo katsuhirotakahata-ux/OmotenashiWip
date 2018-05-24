@@ -1061,13 +1061,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="word"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult ShowRFID()
+        public ActionResult ShowRFID(decimal rttId)
         {
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
             try
             {
+                var l0context = new L0ServiceContext(Context.DbContext.ProgramId, Context);
+                if (l0context.ReceptionService.IsReceptionAcceptComp(rttId) != ReceptionService.ResultCode.Success)
+                {
+                    return Json(-2);
+                }
+
                 //マスタからRFIDタグ情報を取得する(使用中のIDは除く)
                 SC9L30918Model ret = Context.SC9L30918.GetRFIDList(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
