@@ -1313,6 +1313,82 @@ namespace Lexus.Omotenashi.L3Web.WebService
         }
         #endregion
 
+        #region セルフ洗車_洗車有無切替
+        /// <summary>
+        ///  セルフ洗車_洗車有無切替
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30920ResponseXmlData IC9L30920(string paraXml)
+        {
+            Log.Trace("セルフ洗車_洗車有無切替 開始");
+
+            const string FUNC_ID = "IC9L30920";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30920RequestXmlData xmlData = null;         // RequestXML
+            IC9L30920ResponseXmlData resData = null;        // ResponseXML
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30920RequestXmlData));
+                    xmlData = (IC9L30920RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30920Service.CheckXmlData(xmlData);
+
+                // 洗車有無切替処理を実施
+                l3ServiceContext.IC9L30920Service.DisableCarWash(xmlData);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30920Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30920ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+
+                Log.Trace(writer.ToString());
+            }
+
+            Log.Trace("セルフ洗車_洗車有無切替 終了");
+
+            return resData;
+        }
+        #endregion
 
         #region Private Method
 

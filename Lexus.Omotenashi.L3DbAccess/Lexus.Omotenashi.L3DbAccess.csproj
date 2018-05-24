@@ -50,6 +50,7 @@
     <Compile Include="DTO\IC9L30330_DTO.cs" />
     <Compile Include="DTO\IC9L30907_DTO.cs" />
     <Compile Include="DTO\IC9L30919_DTO.cs" />
+    <Compile Include="DTO\IC9L30920_DTO.cs" />
     <Compile Include="DTO\Matser\ButtonM_DTO.cs" />
     <Compile Include="DTO\Matser\FloorM_DTO.cs" />
     <Compile Include="DTO\Matser\StaffActionM_DTO.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="Interface\WebService\IIC9L30909Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30919Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30917Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30920Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -141,6 +143,7 @@
     </Compile>
     <Compile Include="Repository\WebService\IC9L30919Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30917Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30920Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
