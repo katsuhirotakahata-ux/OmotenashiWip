@@ -1840,6 +1840,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 開始時間を算出
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
             }
+            // セルフ洗車/サービス洗車一覧取得対応
+            else if (mode == WashListType.WashAppleWatch)
+            {
+                // 無料枠取得
+                free.AddRange(targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                    .OrderBy(o => o.DtWorkComp)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r)));
+
+                // 予約枠取得
+                reservAll.AddRange(targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
+                    .OrderBy(o => o.DtWorkComp)
+                    // 開始時間を算出
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r)));
+            }
             else
             {
                 // 無料枠取得
@@ -1847,7 +1863,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                     .OrderBy(o => o.NoWash)
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
-
 
                 // 予約枠取得
                 reservAll.AddRange(targetList
