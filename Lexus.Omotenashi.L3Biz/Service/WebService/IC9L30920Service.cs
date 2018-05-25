@@ -172,7 +172,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             string cdKaisya = xmlData.Detail.CdKaisya;
             string cdTenpo = xmlData.Detail.CdTenpo;
             decimal noSmbYoyakuId = Decimal.Parse(xmlData.Detail.NoYoyakuId);
-            bool disable = DISABLED_ON.Equals(xmlData.Detail.IsDisabled);
+            bool disable = !DISABLED_ON.Equals(xmlData.Detail.IsDisabled);
 
             // SMB予約IDを10桁前ゼロ埋めのコードに変換
             string cdSmbYoyaku = string.Format("{0:0000000000}", noSmbYoyakuId);
