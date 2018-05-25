@@ -372,7 +372,7 @@ body {
     position: absolute;
     text-align: center;
     width: 100%;
-    z-index:50;
+    z-index:30;
 }
 
 .scrollArrowUp {
@@ -614,7 +614,7 @@ td[rowspan="1"] .table .L30337-chip-wrap {
     border-color: #606060;
     position: absolute;
     top: 0;
-    z-index: 20;
+    z-index: 40;
 }
 
 .SCAreaButton {
