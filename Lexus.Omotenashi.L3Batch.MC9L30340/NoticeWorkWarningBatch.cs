@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L3Batch
                         NoticeWorkComp(commonParam, instoreCustomer, setting.SettingValue, wMgSetting.SettingValue);
                     }
 
-                    if (wCompNtcSetting.SettingValue == L3Constant.DB.KB_WORK_COMP_NOTICE.ON)
+                    if (wDlyNtcSetting.SettingValue == L3Constant.DB.KB_WORK_DELAY_NOTICE.ON)
                     {//作業遅延通知区分が1: 通知有　になっている場合
                         // 作業遅延警告通知フラグ更新
                         NoticeWorkTien(commonParam, instoreCustomer, setting.SettingValue, wMgSetting.SettingValue);
@@ -474,49 +474,50 @@ namespace Lexus.Omotenashi.L3Batch
         {
             bool isWorkTien = true;
 
-            if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
+            if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
             {
-                //洗車管理区分がセルフ
-                isWorkTien = false;
-            }
-            else
-            {
-                //洗車管理区分がセルフ以外
-                if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+                // 来店目的が「サービス」
+                if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.ON ||
+                    kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
                 {
-                    // 来店目的が「サービス」
-                    if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.ON )
+                    // 洗車管理区分が1: 洗車管理有 または2: セルフ洗車の時
+                    if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
+                        checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                        checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
                     {
-                        // 洗車管理区分が1: 洗車管理有 または2: セルフ洗車の時
-                        if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
-                            checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
-                            checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
-                        {
-                            // 作業ステータスが「整備完了」かつ「洗車完了」かつ「拭上完了」 
-                            isWorkTien = false;
-                        }
-                    }
-                    else
-                    {
-                        // 洗車管理区分が0: 洗車管理無の時
-                        if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE)
-                        {
-                            // 作業ステータスが「整備完了」
-                            isWorkTien = false;
-                        }
+                        // 作業ステータスが「整備完了」かつ「洗車完了」かつ「拭上完了」 
+                        isWorkTien = false;
                     }
                 }
-                else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+                else
                 {
-                    // 来店目的が「洗車」
+                    // 洗車管理区分が0: 洗車管理無の時
+                    if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE)
+                    {
+                        // 作業ステータスが「整備完了」
+                        isWorkTien = false;
+                    }
+                }
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            {
+                // 来店目的が「洗車」
+                if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
+                {
+                    // 洗車管理区分が2: セルフ洗車の時
+                    isWorkTien = false;
+                }
+                else
+                {
+                    // 洗車管理区分が2: セルフ洗車【以外】の時
                     if (checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
                         checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
                     {
                         // 作業ステータスが「洗車完了」かつ「拭上完了」
                         isWorkTien = false;
                     }
-                }        
-            }
+                }
+            }        
             return isWorkTien;
         }
 
