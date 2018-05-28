@@ -1729,6 +1729,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 washDataDTOList.Add(resData);
             }
 
+            // SMB引渡時間が現在時間を過ぎたサービス洗車のみ場合、NULLを返す。
+            if (washDataDTOList.Count < 1)
+            {
+                return null;
+            }
+
             // SMB実績ステータス取得
             List<SMBINFODTO> smbInfoList = DbContext.VehicleWash.GetVehicleSMBStatusList(cdKaisya, cdTenpo, washDataDTOList);
             if (smbInfoList != null)
