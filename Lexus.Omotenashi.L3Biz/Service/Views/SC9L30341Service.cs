@@ -239,8 +239,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     // 来店通知が前日の場合
                     if (notifyVisit.DtKenti.CompareTo(DateTime.Now.Date) < 0)
                     {
-                        // 前日の来店目的は取得できないので、「洗車を伴う目的」がない、とみなす
-                        return false; 
+                        // 前日の来店目的は取得できないので、「洗車を伴う目的」があるとみなして既存処理を走らせる
+                        return true;
                     }
 
                     // 来店目的取得
