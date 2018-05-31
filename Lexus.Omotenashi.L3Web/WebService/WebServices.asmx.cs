@@ -1359,12 +1359,8 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     // ログ出力済みなので、ここではログ出力しない
                     resultCode = wex.ResultCode;
                     message = wex.Message;
-                }
-                catch (Exception e)                 // DB例外エラー
-                {
-                    // ログ出力済みなので、ここではログ出力しない
-                    resultCode = WebServiceUtil.SystemError;
-                    message = e.Message;
+                    // 調査しやすいようにデバッグログにもログ出力しておく
+                    Log.Trace(wex.Message);
                 }
 
             }
