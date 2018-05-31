@@ -261,6 +261,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetReservWashDisable(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable);
 
         /// <summary>
+        /// 洗車有無切替
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washplan"></param>
+        /// <param name="washNo"></param>
+        /// <param name="disable"></param>
+        /// <returns>更新件数</returns>
+        /// <remarks>SetReservWashDisableの改造版。洗車有無を切り替えない場合にエラーとしない点と発生例外を分けている点が異なる。</remarks>
+        int SwitchReservWash(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable);
+
+        /// <summary>
         /// 現在枠の洗車計画を取得する
         /// </summary>
         /// <param name="cdKaisya"></param>

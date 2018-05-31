@@ -209,12 +209,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
             var cdVcl = Decimal.Parse(reservation.CdVcl);
             var rttId = !string.IsNullOrEmpty(reservation.CdRtt) ? Decimal.Parse(reservation.CdRtt) : (decimal?)null;
 
-            // 来店予約に紐付く洗車計画計画を取得
+            // 来店予約に紐付く洗車計画を取得
             var washPlanInfo = L0Service.VehicleWash.GetWashPlanInfo(cdKaisya, cdTenpo, cdVcl, noYoyakuId, rttId).FirstOrDefault();
 
-            // アプリ仕様より以下の条件が成立するケースは考慮不要
-            Debug.Assert(washPlanInfo != null);
-            Debug.Assert(!string.IsNullOrEmpty(washPlanInfo.ddWashPlan));
+            // 洗車計画を取得できない場合はエラーとする
+            if (washPlanInfo == null
+                || String.IsNullOrEmpty(washPlanInfo.ddWashPlan)
+                || 0 == washPlanInfo.noWash)
+            {
+                throw new WebServiceException(OperationFailed, "指定された洗車予約が存在しません");
+            }
 
             // 洗車計画日と洗車Noを取得
             var washPlan = washPlanInfo.ddWashPlan;
@@ -223,14 +227,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
             try
             {
                 // 洗車予約の有効無効を切替
-                var ret = L0Service.VehicleWash.SetReservWashDisable(cdKaisya, cdTenpo, washPlan, washNo, disable);
+                var ret = L0Service.VehicleWash.SwitchReservWash(cdKaisya, cdTenpo, washPlan, washNo, disable);
 
-                // アプリ仕様より以下の条件が成立するケースは考慮不要
-                Debug.Assert(1 == ret);
+                // 更新件数が0件だった場合
+                if (0 == ret)
+                {
+                    Log.Trace("洗車リストは更新されませんでした");
+                }
             }
-            catch (ArgumentException e)
+            catch (InvalidOperationException oex) //洗車予約の状態エラー
             {
-                throw new WebServiceException(OperationFailed, e.Message);
+                throw new WebServiceException(OperationFailed, oex.Message);
             }
         }
  

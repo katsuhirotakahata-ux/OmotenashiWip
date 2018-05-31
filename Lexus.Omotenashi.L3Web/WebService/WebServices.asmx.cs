@@ -1349,8 +1349,24 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30920Service.CheckXmlData(xmlData);
 
-                // 洗車有無切替処理を実施
-                l3ServiceContext.IC9L30920Service.DisableCarWash(xmlData);
+                try
+                {
+                    // 洗車有無切替処理を実施
+                    l3ServiceContext.IC9L30920Service.DisableCarWash(xmlData);
+                }
+                catch (WebServiceException wex)     // 引数エラー
+                {
+                    // ログ出力済みなので、ここではログ出力しない
+                    resultCode = wex.ResultCode;
+                    message = wex.Message;
+                }
+                catch (Exception e)                 // DB例外エラー
+                {
+                    // ログ出力済みなので、ここではログ出力しない
+                    resultCode = WebServiceUtil.SystemError;
+                    message = e.Message;
+                }
+
             }
             catch (InvalidOperationException xmlEx) // XMLエラー
             {
