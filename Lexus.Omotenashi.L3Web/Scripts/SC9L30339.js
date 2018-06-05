@@ -218,9 +218,15 @@ var SC9L30339;
          */
         onClickDlgBtn: function (aCallBack, aFlg) {
             return function () {
-                if(typeof aCallBack === "function") aCallBack(aFlg, SC9L30339.getDateTimeValue());
-                $(this).dialog('close');
-                $(".dlgContent").remove();
+                var dtUModori = $(".ans input[type='hidden']").val();
+                if (SC9L30339.checkDateTimeFormat(dtUModori) || aFlg == 0) {
+                    if(typeof aCallBack === "function") aCallBack(aFlg, SC9L30339.getDateTimeValue());
+                    $(this).dialog('close');
+                    $(".dlgContent").remove();
+                }
+                else {
+                    L3Common.ErrDailog("戻り時間の取得に失敗しました\nもう一度戻り時間を選択しなおして決定を押下してください");
+                }
             };
         },
 
@@ -315,6 +321,23 @@ var SC9L30339;
             date = SC9L30339.increaseNearTime(date, interval);
 
             return date;
+        },
+
+        /* 
+            入力データがYYYY/MM/DD HH:MM形式またはYYYY/MM/DD --:--であるかをチェックする
+            @param [string]   日付時刻データ
+            @return [boolean] true:チェックOK false:チェックNG 
+        */
+        checkDateTimeFormat: function (inDateTime) {
+            if (inDateTime.match(/^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}$/)) {
+                return true;
+            }
+            else if (inDateTime.match(/^\d{4}\/\d{2}\/\d{2} --:--$/)) {
+                return true;
+            }
+            else {
+                return false;
+            }
         },
 
     }
