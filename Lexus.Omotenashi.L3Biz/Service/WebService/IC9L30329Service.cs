@@ -336,7 +336,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                  : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
                                  : " "
                                  ,
-                    CarLocation = customerInfo.CarLocation != null ? customerInfo.CarLocation : "",
+                    CarLocation = customerInfo.CarLocation != null ? customerInfo.CarLocation : "-",
                     SelfCarWashFlg = customerInfo.SelfCarWashFlg != null ? customerInfo.SelfCarWashFlg : "",
                 };
 
@@ -407,6 +407,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // L0サービス作成
             L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
+
+            // 設定値マスタからカルテレスロケ情報取得区分を取得
+            var kartelessLocation = L0Service.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.KARTELESS_LOCATION);
+            if (kartelessLocation == null || L3Constant.DB.KB_KARTELESS_LOCATION.OFF.Equals(kartelessLocation.SettingValue))
+            {
+                return ""; //ロケ機能を使用しない(responseで空タグを送信)
+            }
 
             // 顧客IDを数値に変換
             decimal cdCstmr;
