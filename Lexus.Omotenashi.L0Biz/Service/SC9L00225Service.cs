@@ -9,6 +9,8 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -55,9 +57,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SC9L00225Model model = new SC9L00225Model();
 
+            // 設定値マスタよりSC役職コードを取得する
+            string scCode = GetSetteingMasterValue(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.ScYakusyokuCode.CdSetting, "04");
+
             //担当Scリスト取得
             List<SC9L00225SelectItems> ScList = new List<SC9L00225SelectItems>();
-            DataTable ScDt = this.DbContext.SC9L00225.GetSCSyainList(kaisyaCd, tenpoCd);
+            DataTable ScDt = this.DbContext.SC9L00225.GetSCSyainList(kaisyaCd, tenpoCd, scCode);
             CommonUtil.SetDTOListValueFromDataTable(ScList, ScDt);
             model.ScList = ScList;
 
@@ -769,6 +774,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 非公開関数
 
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string kaisyaCd, string tenpoCd, string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var settingData = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
+        }
         #endregion
     }
 }

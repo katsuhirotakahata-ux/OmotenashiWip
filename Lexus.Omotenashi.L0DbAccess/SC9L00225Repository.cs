@@ -1298,8 +1298,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="scCode">SC役職コード</param>
         /// <returns>スタッフ情報</returns>
-        public DataTable GetSCSyainList(string kaisyaCd, string tenpoCd)
+        public DataTable GetSCSyainList(string kaisyaCd, string tenpoCd, string scCode)
         {
             DataTable dt = new DataTable();
 
@@ -1318,12 +1319,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  and CD_TENPO = :CD_TENPO");
-                sb.AppendLine("  and CD_YAKUSYOKU = '04'");
+                sb.AppendLine("  and CD_YAKUSYOKU = :CD_YAKUSYOKU");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_SYAIN");
 
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_YAKUSYOKU", scCode);
 
                 command.CommandText = sb.ToString();
 
