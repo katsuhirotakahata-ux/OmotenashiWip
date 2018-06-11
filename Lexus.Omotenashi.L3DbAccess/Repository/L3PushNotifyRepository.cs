@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       L240V.KN_OKYAKUME,  -- お客様名カナ名
                       L240V.KJ_OKYAKUM,   -- お客様名漢字
                       L240V.FG_NEW,       -- 新規フラグ
-                      L226T.MJ_SSKAOIMG MJ_LKAOIMG,
+                      L241V.MJ_SSKAOIMG MJ_LKAOIMG,
                       L240V.MJ_SYASYU,
                       L240V.MJ_COLOR,
                       L240V.NO_NOSEIRI,
@@ -95,12 +95,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       TVWL240V L240V
                       ON L310T.CD_RTT  = L240V.CD_RTT
                     LEFT JOIN
-                      TVWL227T L227T
-                      ON L310T.CD_RTT   = L227T.CD_RTT
-                      AND L310T.CD_CSTMR = L227T.CD_CSTMR
-                    LEFT JOIN
-                      TVWL226T L226T
-                      ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                      TVWL241V L241V
+                      ON L310T.CD_RTT   = L241V.CD_RTT
+                      AND L310T.CD_CSTMR = L241V.CD_CSTMR
                     LEFT JOIN 
                       TVWL302M L302M 
                       ON  L310T.CD_KAISYA   = L302M.CD_KAISYA
