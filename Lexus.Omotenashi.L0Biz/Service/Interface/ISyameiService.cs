@@ -11,6 +11,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface ISyameiService
     {
-        List<SyameiModel> GetSyamei(string kaisyaCd);
+        List<SyameiModel> GetSyamei(string kaisyaCd, string tenpoCd);
     }
 }

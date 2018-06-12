@@ -122,8 +122,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="scCode">SC役職コード</param>
         /// <returns>スタッフ情報</returns>
-        DataTable GetSCSyainList(string kaisyaCd, string tenpoCd);
+        DataTable GetSCSyainList(string kaisyaCd, string tenpoCd, string scCode);
 
         /// <summary>
         /// 陸支名称リストを取得

@@ -1809,6 +1809,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+            Log.Info(paraXml);
 
             // RequestXML
             IC9L20141RequestXmlData xmlData = null;
@@ -1983,6 +1984,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     l2ServiceContext.Abort();
                     resultCode = wex.ResultCode;
                     message = wex.Message;
+                    Log.Info(string.Format("WebServiceException Occurred. ResultCode:{0} Message:{1}", resultCode, message));
                 }
                 catch (XmlException xmlEx)
                 {
