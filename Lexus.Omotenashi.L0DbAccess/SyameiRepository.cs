@@ -33,17 +33,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" KJ_SYAMEKNJ, KN_MEISYOU, KN_HINMEI, MIN(SU_HYOJIJUN)");
             sb.AppendLine(" FROM TVWL245C");
             sb.AppendLine(" WHERE");
-            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" Trim(CD_KAISYA) = :CD_KAISYA");
 
             if (isLexus)
             {
                 // レクサス
-                sb.AppendLine("    AND KB_OEM IN('6') ");
+                sb.AppendLine("    AND Trim(KB_OEM) IN('6') ");
             }
             else
             {
                 // トヨタ
-                sb.AppendLine("    AND KB_OEM IN('0', '3') ");
+                sb.AppendLine("    AND Trim(KB_OEM) IN('0', '3') ");
             }
 
             sb.AppendLine(" GROUP BY");
