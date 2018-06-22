@@ -91,7 +91,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            //チップ作成店内エリアコードの設定値を取得
+            //ゲートカメラ毎に設定したチップ作成先エリア情報を取得
+            string chipCreateArea = this.DbContext.VisitorRepository.GetChipCreateTArea(kaisyaCd, tenpoCd, rttCd);
+
+            //取得設定値チェック
+            if (string.IsNullOrWhiteSpace(chipCreateArea))
+            {
+                //ゲートカメラ毎に設定したチップ作成先エリア情報が存在しない場合、設定値マスタよりチップ作成店内エリアコードを取得
             SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.CHIP_CREATE_AREA);
 
             //取得設定値チェック
@@ -104,19 +110,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new InvalidOperationException("InvalidOperation Err (AC9L30312  SettingMaster setting.SettingValue)");
             }
 
+                chipCreateArea = setting.SettingValue;
+            }
+
             //チップ作成店内エリアコードのフロアを取得
-            TAreaDTO TAreaDTO = this.DbContext.VisitorRepository.GetFloorCode(kaisyaCd, tenpoCd, setting.SettingValue);
+            TAreaDTO TAreaDTO = this.DbContext.VisitorRepository.GetFloorCode(kaisyaCd, tenpoCd, chipCreateArea);
 
             if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
             {
                 //お客様チップ登録APIを呼び出す
                 var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
-                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, setting.SettingValue);
+                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, chipCreateArea);
             }
             else
             {
                 //既存のメインチップを更新
-                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, setting.SettingValue);
+                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipCreateArea);
             }
 
             //同伴者ステータステーブルに未登録の顧客IDを取得
@@ -134,7 +143,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             SetinitStatuResult.resultInitData = new ResultInitData();
             SetinitStatuResult.resultInitData.FloorCd = TAreaDTO != null ? TAreaDTO.cdTFloor : "";
-            SetinitStatuResult.resultInitData.AreaCd = setting.SettingValue;
+            SetinitStatuResult.resultInitData.AreaCd = chipCreateArea;
             return SetinitStatuResult;
 
         }

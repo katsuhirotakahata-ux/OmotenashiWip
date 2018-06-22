@@ -284,5 +284,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="aftrRttId"></param>
         /// <returns></returns>
         int SetVehicleWashPlanRttId(string kaisyaCd, decimal vclCd, string washPlan, int noWash, decimal aftrRttId);
+
+
+        /// <summary>
+        /// 来店通知IDよりゲートカメラ毎のチップ作成先エリアの取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知コード</param>
+        /// <returns>チップ作成先エリアコード</returns>
+        string GetChipCreateTArea(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }
