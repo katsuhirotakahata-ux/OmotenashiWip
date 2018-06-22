@@ -1,0 +1,110 @@
+﻿@model Lexus.Omotenashi.L1Biz.Models.SC9L10109Model
+@{
+  ViewBag.Title = "Reservation Board";
+  ViewData["DisplayType"] = "1";
+}
+
+
+@section header{
+  <!-- CSS -->
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css?201709271000")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10109.css?201709271000")" />
+
+  <!-- JS -->
+  <script>
+    var PUSH_SERVER_IP = '@WebUtil.PushServer';
+  </script>
+  
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201709271000")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?201709271000")"></script>
+  
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709271000")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709271000")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709271000")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10109.js?201709271000")"></script>
+  
+  <script>
+    // プッシュID登録
+    icrop.getUser = function () {
+      return '@Model.PushUserId';
+    };
+
+    // 各種パス設定
+    SC9L10109.controllerPath = "@Url.Content("~/SC9L10109")";
+  </script>
+  <style>
+    body {
+      background-image: url(@Url.Content(WebUtil.PathPrefix + "/Image/background1.png"));
+    }
+  </style>
+}
+
+<!-- Loading -->
+<div id="divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+</div>
+<!-- End Loading -->
+
+<!-- Overlay -->
+<div id="overlay"></div>
+<!-- End Overlay -->
+
+<div id="mainArea" class="main">
+    <div id="menu">
+        <div class="calendar-control">
+            <input type="hidden" id="SC9L10109-datepicker" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()"/>
+        </div>
+        <div class="schedule-number-box">
+            <div class="schedule-total">
+                <div class="schedule-number-name">来店予定</div>
+                <div id="yotei-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">洗車</div>
+                <div id="sensya-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">ｻｰﾋﾞｽ</div>
+                <div id="sabis-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">商談</div>
+                <div id="syodan-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">その他</div>
+                <div id="sonota-num">0</div>
+            </div>
+        </div>
+
+        <div class="filter-box">
+            <select id="main" class="filter">
+                <option value="0">お客様名</option>
+                <option value="1" selected="selected">予約ｽﾃｰﾀｽ</option>
+                <option value="2">来店目的</option>
+                <option value="3">入出庫区分</option>
+                <option value="4">担当SC</option>
+                <option value="5">担当ｻｰﾋﾞｽ</option>
+            </select>
+            <input type="text" id="okyaku" style="display:none"/>
+            <input type="button" id="kensaku" style="display:none"/>
+            <select id="status" class="sabFilter">
+            </select>
+            <select id="mokuteki" class="sabFilter" style="display:none">
+            </select>
+            <select id="katudo" class="sabFilter" style="display:none">
+            </select>
+            <select id="tanto" class="sabFilter" style="display:none">
+            </select>
+            <select id="service" class="sabFilter" style="display:none">
+            </select>
+        </div>
+    </div>
+
+    <!-- チップリスト -->
+    <div id="chip-list-border">
+        <div id="chip-list">
+        </div>
+    </div>
+</div>
+

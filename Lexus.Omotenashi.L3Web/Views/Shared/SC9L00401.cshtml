@@ -14,11 +14,14 @@
   <div class="log">
       <ul id="header-menu">
         <li><img id="header-logo" class="header-logo" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")" alt="LEXUS" />
+        @if (!(ViewData.ContainsKey("DisplayType")))
+        {
           <ul id="header-menu-list">
             <script type="text/javascript">
                 writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
             </script>
           </ul>
+        }
         </li>
       </ul>
   </div>

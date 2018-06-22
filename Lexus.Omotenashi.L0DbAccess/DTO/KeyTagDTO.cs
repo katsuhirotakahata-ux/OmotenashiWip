@@ -113,5 +113,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_SNTAGYME")]
         public string MjSntagyme { get; set; }
+
+        /// <summary>
+        /// ゲートカメラコード
+        /// </summary>
+        [Column("CD_GCAMERA")]
+        public string CdGCamera { get; set; }
     }
 }

@@ -105,7 +105,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string printerName = GetPrinterName(kaisyaCd, tenpoCd, dto);
             if (string.IsNullOrEmpty(printerName))
             {
-                Log.Error("プリンターが設定されていません");
                 return;
             }
 
@@ -191,30 +190,82 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 鍵タグラベル打ち分けモードがゲートカメラ打ち分けモードかを判定します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        private bool IsGateCameraMode(string kaisyaCd, string tenpoCd)
+        {
+            // 設定値マスタより、鍵タグラベル打ち分けモードを取得する。
+            SettingMasterModel sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0019");
+            if ((sm != null) && (sm.SettingValue == "1"))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
         /// プリンター名を取得します。
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
         private string GetPrinterName(string kaisyaCd, string tenpoCd, KeyTagDTO dto)
         {
-            SettingMasterModel sm = null;
-            if (IsService(dto))
+            string name = null;
+
+            if (IsGateCameraMode(kaisyaCd, tenpoCd))
             {
-                // サービス用のプリンタ名取得
-                sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0014");
+                if (!string.IsNullOrEmpty(dto.CdGCamera))
+                {
+                    // ゲートカメラ打ち分けモードの場合
+                    name = DbContext.KeyTagLabel.GetPrinterName(kaisyaCd, tenpoCd, dto.CdGCamera);
+                    if (string.IsNullOrEmpty(name))
+                    {
+                        Log.Error(string.Format("ゲートコード[{0}]のプリンターが設定されていません", dto.CdGCamera.Trim()));
+                    }
+                }
+                else
+                {
+                    Log.Error("ゲートカメラコードが未入力");
+                }
             }
             else
             {
-                // サービス以外用のプリンタ名取得
-                sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0013");
+                // サービス打ち分けモードの場合
+                if (IsService(dto))
+                {
+                    // サービス用のプリンタ名取得
+                    var sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0014");
+                    if ((sm == null) || (string.IsNullOrEmpty(sm.SettingValue)))
+                    {
+                        Log.Error("サービス用のプリンターが設定されていません");
+                    }
+                    else
+                    {
+                        name = sm.SettingValue;
+                    }
+                }
+                else
+                {
+                    // サービス以外用のプリンタ名取得
+                    var sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0013");
+                    if ((sm == null) || (string.IsNullOrEmpty(sm.SettingValue)))
+                    {
+                        Log.Error("サービス以外用のプリンターが設定されていません");
+                    }
+                    else
+                    {
+                        name = sm.SettingValue;
+                    }
+                }
             }
 
-            if (sm != null)
-            {
-                return sm.SettingValue;
-            }
-
-            return null;
+            return name;
         }
 
         /// <summary>
