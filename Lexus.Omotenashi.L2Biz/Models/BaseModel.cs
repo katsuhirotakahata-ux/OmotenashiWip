@@ -178,7 +178,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns>表示用のスタッフ名</returns>
         public string GetGoyoumei(string goyoumei)
         {
-            return string.IsNullOrWhiteSpace(goyoumei) ? string.Empty : goyoumei.Replace(',', '/');
+            if (string.IsNullOrWhiteSpace(goyoumei))
+            {
+                return string.Empty;
+            }
+
+            string ret = goyoumei.Replace(',', '/');
+            return System.Web.HttpUtility.HtmlDecode(ret);
         }
         #endregion
 

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -15,6 +16,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class NotificationHistoryService : BaseService<L0ServiceContext, L0DbAccessContext>, INotificationHistoryService
     {
+        /// <summary>
+        /// 一意制約エラーのデフォルトリトライ回数
+        /// </summary>
+        private const int DEFAULT_RETRY_COUNT = 10;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -86,8 +92,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tutiData">通知内容</param>
         public void CreateNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData)
         {
+            int retryCount;
+
+            SettingMasterModel sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0020");
+            if (sm != null)
+            {
+                try
+                {
+                    retryCount = Convert.ToInt32(sm.SettingValue);
+                }
+                catch (Exception)
+                {
+                    retryCount = DEFAULT_RETRY_COUNT;
+                }
+            }
+            else
+            {
+                retryCount = DEFAULT_RETRY_COUNT;
+            }
+
+            Log.Trace(string.Format("Get. retryCount:{0}", retryCount));
+
             // 通知情報を保存
-            this.DbContext.NotificationHistory.CreateNotificationHistory(kaisyaCd, tenpoCd, tutiCd, transDate, tutiData);
+            this.DbContext.NotificationHistory.CreateNotificationHistory(kaisyaCd, tenpoCd, tutiCd, transDate, tutiData, retryCount);
         }
 
         /// <summary>

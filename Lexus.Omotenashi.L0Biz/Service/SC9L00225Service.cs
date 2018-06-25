@@ -383,13 +383,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                      noSeiriNo, null, null, null, null, null, null, CdDcstmr);
 
             //おもてなし車両情報顧客情報取得
-            DataTable dtOmtns = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForOmtns(
-                     kaisyaCd,
-                     tenpoCd,
-                     rikusimKj,
-                     noSyasyuKb,
-                     noGyotaiCd,
-                     noSeiriNo, null, null, null, null, CdDcstmr, orgCdCstmr);
+            DataTable dtOmtns = null;
+
+            // 車番がすべて指定されている場合は、車番でおもてなし情報を検索する。
+            if (!string.IsNullOrWhiteSpace(rikusimKj) &&
+                !string.IsNullOrWhiteSpace(noSyasyuKb) &&
+                !string.IsNullOrWhiteSpace(noGyotaiCd) &&
+                !string.IsNullOrWhiteSpace(noSeiriNo))
+            {
+                dtOmtns = this.DbContext.SC9L00225.GetCarAndCustInfoForOmtns(
+                             kaisyaCd,
+                             tenpoCd,
+                             rikusimKj,
+                             noSyasyuKb,
+                             noGyotaiCd,
+                             noSeiriNo);
+            }
+
+            // 車番での検索で取得できない場合
+            // 又は、車番が指定されていない場合は、基幹の顧客IDで検索する
+            if (dtOmtns == null)
+            {
+                dtOmtns = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForOmtns(
+                             kaisyaCd,
+                             tenpoCd,
+                             rikusimKj,
+                             noSyasyuKb,
+                             noGyotaiCd,
+                             noSeiriNo, null, null, null, null, CdDcstmr, orgCdCstmr);
+            }
 
             var dbKbn = string.Empty;//1:ai21	2:J	3:NOA	4:おもてなし
 

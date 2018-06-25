@@ -340,7 +340,8 @@ SC9L10109.setReservationList = function (data) {
 
     // ご用命情報
     if (item.MjGyme) {
-      var gyme = '<div class="chip-gyme">' + escapeHTML(item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
+      var gymeRep = item.MjGyme.replace(/,/g, "\/");
+      var gyme = '<div class="chip-gyme">' + escapeHTML(gymeRep.replace(/&#44;/g, "\,") || '') + '</div>';
       chipMain.append(gyme);
     }
 

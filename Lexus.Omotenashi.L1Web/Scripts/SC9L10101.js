@@ -378,9 +378,10 @@ SC9L10101.setReservationList = function(data) {
     okyaku += '</div></div></div>';
     chipMain.append(okyaku);
 
-      // ご用命情報
+    // ご用命情報
     if (item.MjGyme) {
-      var gyme = '<div class="chip-gyme">' + escapeHTML(item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
+      var gymeRep = item.MjGyme.replace(/,/g, "\/");
+      var gyme = '<div class="chip-gyme">' + escapeHTML(gymeRep.replace(/&#44;/g, "\,") || '') + '</div>';
         chipMain.append(gyme);
     }
 
