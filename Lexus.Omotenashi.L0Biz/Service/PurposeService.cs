@@ -540,7 +540,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 実績の紐づけ
                         var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(cdKaisya, cdTenpo, purpose.CdRtt, purpose.CdVcl, true);
 
-                        if (ret == -1)
+                        if (ret == (int)VehicleWashService.LinkErr.Err)
                         {
                             // 洗車実施失敗
                             throw new ApplicationException(MSG_ID_FAILED_WASH_PLAN_LINK);
