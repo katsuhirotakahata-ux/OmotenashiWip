@@ -282,6 +282,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Log.Trace(cp.TraceProgress("SetScOutaiCancel"));
                 l0context.ScStaffControlService.SetScOutaiCancel(cp, taitenInfo.RttCd);
 
+                //RFID紐づけ解除処理
+                Log.Trace(cp.TraceProgress("DeleteRFIDNotSendNotify"));
+                l0context.RFtagInfo.DeleteRFIDNotSendNotify(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd);
+
                 // 退店処理(予約)
                 Log.Trace(cp.TraceProgress("ReservationsCustomer.Leave"));
                 l0context.ReservationsCustomer.Leave(taitenInfo.RttCd);

@@ -29,6 +29,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private ISC9L30337Service _SC9L30337 = null;                      // お客様チップ
         private ISC9L30341Service _SC9L30341 = null;                      // 外出一覧画面
         private ISC9L30342Service _SC9L30342 = null;                      // お客様検索結果一覧画面
+        private ISC9L30918Service _SC9L30918 = null;                      // 
         #endregion
 
         #region Batch
@@ -48,6 +49,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private IIC9L30330Service _IC9L30330 = null;                      // 店内顧客一覧情報取得(ビーコン)WebService
         private IIC9L30414Service _IC9L30414 = null;                      // 洗車待ち時間取得WebService
         private IIC9L30505Service _IC9L30505 = null;                      // 作業応対登録WebService
+        private IIC9L30917Service _IC9L30917 = null;                      // 洗車開始実績登録WebService
+        private IIC9L30919Service _IC9L30919 = null;                      // セルフ洗車／サービス洗車一覧取得WebService
         #endregion 
 
         #endregion
@@ -168,7 +171,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             get { return _SC9L30342 ?? (_SC9L30342 = BizProxy<ISC9L30342Service>.Create(new SC9L30342Service((L3ServiceContext)this))); }
         }
+
+        /// <summary>
+        /// RFIDタグ紐づけ
+        /// </summary>
+        public ISC9L30918Service SC9L30918
+        {
+            get { return _SC9L30918 ?? (_SC9L30918 = BizProxy<ISC9L30918Service>.Create(new SC9L30918Service((L3ServiceContext)this))); }
+        }
         #endregion
+
 
         #region Batch
         #endregion
@@ -254,6 +266,22 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public IIC9L30505Service IC9L30505Service
         {
             get { return _IC9L30505 ?? (_IC9L30505 = BizProxy<IIC9L30505Service>.Create(new IC9L30505Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 洗車開始実績登録WebService
+        /// </summary>
+        public IIC9L30917Service IC9L30917Service
+        {
+            get { return _IC9L30917 ?? (_IC9L30917 = BizProxy<IIC9L30917Service>.Create(new IC9L30917Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// セルフ洗車／サービス洗車一覧取得WebService
+        /// </summary>
+        public IIC9L30919Service IC9L30919Service
+        {
+            get { return _IC9L30919 ?? (_IC9L30919 = BizProxy<IIC9L30919Service>.Create(new IC9L30919Service((L3ServiceContext)this))); }
         }
         #endregion
 

@@ -271,9 +271,10 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 // サービス
                 case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
                     // サービス+洗車ありモード
-                    if (IsWashCancel && WashManageKb.Equals(L0Constant.TVWL003MConst.L0.WashManageKbn.ON))
+                    if (IsWashCancel && (WashManageKb.Equals(L0Constant.TVWL003MConst.L0.WashManageKbn.ON)
+                        || WashManageKb.Equals(L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)))
                     {
-                        // 洗車あり　整備/洗車/拭上の完了をチェック
+                        // 洗車あり・洗車セルフ　整備/洗車/拭上の完了をチェック
                         if (cdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE &&
                             cdWashStatus == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
                             cdWipeStatus == L3Constant.DB.CD_WIPESTAT.COMPLETE)

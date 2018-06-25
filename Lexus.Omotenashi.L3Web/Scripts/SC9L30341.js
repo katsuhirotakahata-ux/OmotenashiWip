@@ -238,7 +238,11 @@ var app = {
             /**
              * リフレッシュタイマー(本体)
              */
-            _autoRefreshTimer: null
+            _autoRefreshTimer: null,
+            /**
+             * 洗車管理有無区分: セルフ洗車
+             */
+            selfWash: ''
 
         },
 
@@ -326,10 +330,7 @@ var app = {
         /** 更新処理中フラグ
          * @type {string, string}
          */
-        ProcessingFlg: '',
-
-        //洗車管理機能有無フラグ
-        WashManage: '',
+        ProcessingFlg: ''
 
     },
 
@@ -1319,7 +1320,7 @@ var app = {
          * @param {array} selectData - 選択顧客情報配列
          */
         CheckFreeWash: function (selectData) {
-            
+
             var d = L30341Biz.getFreeWash(selectData);
 
             d.done(function (ret) {

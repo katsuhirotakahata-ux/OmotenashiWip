@@ -413,6 +413,10 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// 洗車管理無
                     /// </summary>
                     public static readonly string OFF = "0";
+                    /// <summary>
+                    /// セルフ洗車
+                    /// </summary>
+                    public static readonly string SELF = "2";
                 }
 
                 /// <summary>
@@ -475,6 +479,49 @@ namespace Lexus.Omotenashi.Common.Constant
                             return new string[] { On, Off };
                         }
                     }
+                }
+
+                /// <summary>
+                /// eケアWNG通知送信有無フラグ
+                /// </summary>
+                public static class ECareWarningNotificationFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0027";
+
+                    /// <summary>
+                    /// 送信する
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 送信しない
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// ケアWNG通知送信有無フラグの取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// eケアWNG通知再通知時間
+                /// </summary>
+                public static class ECareWarningNotificationReTryTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0028";
                 }
             }
 

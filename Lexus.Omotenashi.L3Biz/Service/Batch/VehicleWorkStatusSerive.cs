@@ -483,6 +483,45 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
         #endregion
 
+
+        #region セルフ洗車対応
+
+        /// <summary>
+        /// 洗車中車両情報リスト取得
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <returns>洗車中車両情報リスト</returns>
+        public List<WashingCarInfoModel> GetWashingCarInfoList(CommonKey ck)
+        {
+            List<WashingCarInfoModel> WashingCarInfoModelList = new List<WashingCarInfoModel>();
+
+            // 洗車中の車両を取得する。
+            List<WashingCarInfoDTO> washingCarInfoDTOList = DbContext.VehicleWorkStatus.GetWashingCarInfoList(ck.KaisyaCd, ck.TenpoCd);
+            //レコードが0件のときNullが返るので処理を行わない
+            if (washingCarInfoDTOList != null)
+            {
+                DbUtil.SetDTOListValueFromDTOList<WashingCarInfoModel, WashingCarInfoDTO>(WashingCarInfoModelList, washingCarInfoDTOList);
+            }
+
+            return WashingCarInfoModelList;
+        }
+
+        /// <summary>
+        /// 1台当たりにかかる時間（分）の取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="washminute">洗車時間（分）</param>
+        /// <returns></returns>
+        public int GetOneCarWashMinute(CommonKey ck, int washminute)
+        {
+            return DbContext.VehicleWorkStatus.GetOneCarWashMinute(ck.KaisyaCd, ck.TenpoCd, washminute);
+        }
+
+        #endregion
+
+
+
+
         #endregion
     }
 }

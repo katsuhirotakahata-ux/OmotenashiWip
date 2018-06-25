@@ -284,6 +284,9 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
             //CdKaisya = kaisyaCd;
             //CdTenpo = tenpoCd;
 
+            //セルフ洗車モードが有効か？
+            var isSelfWashEnabled = L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage);
+
             List<TaitenCustomers> tList = new List<TaitenCustomers>();
             if (visitorDTO != null && visitorDTO.Count > 0)
             {
@@ -329,12 +332,14 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
 
-                    data.MjSttsWork    = ConvUtil.IsWorkComplete(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts, !visitor.DtDisabled.HasValue, washManage) ? "完了"
+                    data.MjSttsWork    = isSelfWashEnabled && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) ? ""
+                                       : ConvUtil.IsWorkComplete(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts, !visitor.DtDisabled.HasValue, washManage) ? "完了"
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "作業遅延"
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "作業遅延"
                                        : ConvUtil.GetJissekiWorkStatusText(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts);
 
-                    data.flgTien       = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "1"
+                    data.flgTien       = isSelfWashEnabled && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) ? "0"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "1"
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "1"
                                        : "0";
 

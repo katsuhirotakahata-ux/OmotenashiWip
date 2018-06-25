@@ -294,6 +294,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.WashManagementKb = washManage;                                    // 洗車管理有無区分(0:洗車なし 1:洗車あり)
             ret.NoticeCompletedKb = noticeComp;                                   // 作業完了通知区分(0:通知なし 1:通知あり)
             ret.NoticeDelayKb = noticeDelay;                                      // 作業完了通知区分(0:通知なし 1:通知あり)
+            ret.MjTagInfo = cstmr.MjTagInfo;                                      // RFIDタグ情報
+            ret.DtRfidLink = cstmr.DtRfidLink;                                    // セルフ洗車紐づけ日時
 
             ret.ElapseTimeTea = (ret.NextTeaTime.HasValue ? ret.NextTeaTime.Value.AddMinutes(dtea) : ret.ElapseTimeTea);
             ret.ElapseTimeDelay = (ret.OutTime.HasValue ? ret.OutTime.Value.AddMinutes(ddelay) : ret.OutTime);

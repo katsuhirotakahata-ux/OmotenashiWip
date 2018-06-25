@@ -427,5 +427,101 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
         #endregion
+
+        #region 洗車中車両情報リスト取得
+        /// <summary>
+        /// 洗車中車両情報リスト取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public List<WashingCarInfoDTO> GetWashingCarInfoList(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("-- 車両作業実績テーブルから作業状況取得");
+                sb.AppendLine(" SELECT");
+                sb.AppendLine("          L313T.CD_KAISYA");
+                sb.AppendLine(" ,        L313T.CD_VCL");
+                sb.AppendLine(" ,        L313T.CD_TENPO");
+                sb.AppendLine(" ,        L313T.CD_RTT");
+                sb.AppendLine(" ,        L313T.DD_WASHPLAN");
+                sb.AppendLine(" ,        L313T.NO_WASH");
+                sb.AppendLine(" ,        L313T.DT_WASHST");
+                sb.AppendLine(" ,        TRUNC(EXTRACT(DAY FROM (SYSTIMESTAMP - L313T.DT_WASHST)) * (24*60)");
+                sb.AppendLine("          + EXTRACT(HOUR   FROM (SYSTIMESTAMP - L313T.DT_WASHST)) * 60");
+                sb.AppendLine("          + EXTRACT(MINUTE FROM (SYSTIMESTAMP - L313T.DT_WASHST))) AS TOTAL_LAPSETIME");
+                sb.AppendLine(" FROM     TVWL313T L313T");
+                sb.AppendLine(" WHERE    L313T.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine(" AND      L313T.CD_TENPO   = :CD_TENPO");
+                sb.AppendLine(" AND      L313T.DT_WASHST IS NOT NULL");
+                sb.AppendLine(" AND      L313T.DT_WASHED IS NULL");
+                sb.AppendLine(" ORDER BY L313T.DT_WASHST");
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                // コマンド実行
+                var data = new DataTable();
+                this.Fill(data, cmd);
+
+                if (data.Rows.Count == 0)
+                {
+                    return null;
+                }
+
+                // データの領域確保
+                List<WashingCarInfoDTO> WashingCarInfoList = new List<WashingCarInfoDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(WashingCarInfoList, data);
+
+                return WashingCarInfoList;
+            }
+        }
+
+
+        /// <summary>
+        /// 洗車時間枠マスタから1台当たりかかる分数の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washminute">洗車時間（分）</param>
+        /// <returns></returns>
+        public int GetOneCarWashMinute(string kaisyaCd, string tenpoCd, int washminute)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("-- 車両作業実績テーブルから作業状況取得");
+                sb.AppendLine(" SELECT");
+                sb.AppendLine("          L314M.NO_HOURSPEC");
+                sb.AppendLine(" ,        CEIL(60 / L314M.NO_HOURSPEC) AS WASHMINUTE");
+                sb.AppendLine(" FROM     TVWL314M L314M");
+                sb.AppendLine(" WHERE    L314M.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine(" AND      L314M.CD_TENPO   = :CD_TENPO");
+                sb.AppendLine(" AND      '*' = TRIM(L314M.DD_WASHPLAN)");
+                sb.AppendLine(" AND      L314M.TM_WASHHOUR = :TM_WASHHOUR");
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":TM_WASHHOUR", washminute);
+
+                // コマンド実行
+                DataTable data = new DataTable();
+                this.Fill(data, cmd);
+
+                if (data.Rows.Count == 0)
+                {
+                    return 0;
+                }
+
+                return int.Parse(data.Rows[0]["WASHMINUTE"].ToString());
+            }
+        }
+        #endregion
     }
 }

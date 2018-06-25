@@ -8,6 +8,7 @@
 @{
     ViewBag.Title = "Customer Info Board";
     ViewBag.isEnableMemo = true;
+    ViewBag.isEnableRfid = (Model.WashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF);
     ViewBag.Search = true;
     // タブ用部分レイアウト適用
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
@@ -60,6 +61,7 @@
     @Html.Css("~/Content/ScStaffChip.css")
     @Html.Css("~/Content/SC9L30339.css")
     @Html.Css("~/Content/SC9L30342.css")
+    @Html.Css("~/Content/SC9L30918.css")
 }
 
 @section scripts {
@@ -67,6 +69,7 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Html.Js("~/Scripts/icrop.push.Lexus.js")
     @Html.Js("~/Scripts/L3PushNotification.js")
+    @Html.Js("~/Scripts/SC9L30918.js")
     @Html.Js("~/Scripts/SC9L00243.js")
     @Html.Js("~/Scripts/SC9L00243PopUp.js")
     @Html.Js("~/Scripts/SC9L00248.js")
@@ -76,6 +79,8 @@
     @Html.Js(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")
     @Html.Js("~/Scripts/SC9L30339.js")
     @Html.Js("~/Scripts/SC9L30342.js")
+    
+    
 
     <script>
         /* 詳細ポップアップ */
@@ -112,13 +117,17 @@
         L30333Model.Setting.Action.GET_SC = '@Url.Action("GetScInfo")',
         L30333Model.Setting.Action.SET_SC_STATUS = '@Url.Action("SetScStatus")';
         L30333Model.Setting.Action.SET_SC_STAFF_BIND = '@Url.Action("SetStaffBind")',
-        L30333Model.Setting.Action.SET_SC_STAFF_UNBIND = '@Url.Action("SetStaffUnbind")'
+        L30333Model.Setting.Action.SET_SC_STAFF_UNBIND = '@Url.Action("SetStaffUnbind")',
+        L30333Model.Setting.Action.SHOW_RFID = '@Url.Action("ShowRFID")';
+        L30333Model.Setting.Action.UPDATE_RFID = '@Url.Action("UpdateRFID")';
+        L30333Model.Setting.Action.DELETE_RFID = '@Url.Action("DeleteRFID")';
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
         L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'
         L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
         L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
+        L30336Model.IconPath.RFID = '@Url.Content("~/Image/SC9L30336/sensya1.png")'
 
         /* エラーメッセージ */
         L30333Model.ErrMsg = {};
@@ -136,6 +145,10 @@
         L30333Model.ErrMsg['MSG30333012'] = "ＳＣのステータスの更新に失敗しました";
         L30333Model.ErrMsg['MSG30333013'] = "ＳＣ紐づけに失敗しました";
         L30333Model.ErrMsg['MSG30333014'] = "ＳＣ紐づけ解除に失敗しました";
+        L30333Model.ErrMsg['MSG30333015'] = "ＲＦＩＤ紐づけに失敗しました";
+        L30333Model.ErrMsg['MSG30333016'] = "ＲＦＩＤ紐づけ解除に失敗しました";
+        L30333Model.ErrMsg['MSG30333017'] = "紐づけ可能なＲＦＩＤがありません";
+        L30333Model.ErrMsg['MSG30333018'] = "ＲＦＩＤの情報取得に失敗しました";
 
         /* SCエリア表示区分 */
         L30333Model.Setting.KbShowSC = '@Model.KbShowSC';

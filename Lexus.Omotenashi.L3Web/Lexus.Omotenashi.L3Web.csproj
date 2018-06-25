@@ -173,6 +173,7 @@
     <Compile Include="Controllers\SC9L30334Controller.cs" />
     <Compile Include="Controllers\SC9L30336Controller.cs" />
     <Compile Include="Controllers\SC9L30341Controller.cs" />
+    <Compile Include="Controllers\SC9L30918Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -569,6 +570,7 @@
     </Content>
     <Content Include="Content\SC9L30337_Small.css" />
     <Content Include="Content\SC9L30342.css" />
+    <Content Include="Content\SC9L30918.css" />
     <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
@@ -706,6 +708,7 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30333\UketsukeCounter1.png" />
     <Content Include="Image\SC9L30334\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30336\btn_blue.png" />
     <Content Include="Image\SC9L30336\btn_yellow.png" />
     <Content Include="Image\SC9L30336\button_black1.png" />
     <Content Include="Image\SC9L30336\close1.png" />
@@ -713,6 +716,7 @@
     <Content Include="Image\SC9L30336\human1.png" />
     <Content Include="Image\SC9L30336\memo1.png" />
     <Content Include="Image\SC9L30336\Search1.png" />
+    <Content Include="Image\SC9L30336\sensya1.png" />
     <Content Include="Image\SC9L30336\vehicle1.png" />
     <Content Include="Image\SC9L30337\drink_btn.png" />
     <Content Include="Image\SC9L30337\tag1.png" />
@@ -738,6 +742,7 @@
     <Content Include="Scripts\SC9L30339.js" />
     <Content Include="Scripts\SC9L30341.js" />
     <Content Include="Scripts\SC9L30342.js" />
+    <Content Include="Scripts\SC9L30918.js" />
     <Content Include="WebService\WebServices.asmx" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00242\Index.cshtml">
       <Link>Views\SC9L00242\Index.cshtml</Link>
@@ -856,6 +861,7 @@
     <Content Include="Views\SC9L30336\Tab.cshtml" />
     <Content Include="Views\Shared\_SC9L30342.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_Small.cshtml" />
+    <Content Include="Views\Shared\_SC9L30918.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

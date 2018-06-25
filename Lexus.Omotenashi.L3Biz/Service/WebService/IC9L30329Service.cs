@@ -345,6 +345,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 {
                     Memo = customerInfo.MjGoyomei
                 };
+
+                // セルフ洗車フラグがオンの場合、作業状況を編集する
+                if (SELF_CAR_WASH_ON.Equals(customerInfo.SelfCarWashFlg))
+                {
+                    // 洗車管理有無区分＝セルフ洗車、来店目的＝洗車の場合、作業状況を連携しない
+                    createRespDetail.CustomerInfo.CarInfo.WorkSituation = "-";
+                }
             }
 
             //Header,Detailにセットした値をResponseに反映
@@ -404,6 +411,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客IDを数値に変換
             decimal cdCstmr;
             if (!Decimal.TryParse(custmerId, out cdCstmr))
+            {
+                return null;
+            }
+
+            // 予約日がない場合、予約IDは取得できない
+            if (string.IsNullOrEmpty(customer.DtYoyaku) || string.IsNullOrEmpty(customer.TmYoyaku))
             {
                 return null;
             }
@@ -518,8 +531,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>洗車フラグ</returns>
         private string GetSelfCarWashFlg(string kaisyaCd, string tenpoCd, IC9L30329CustomerInfoData customer)
         {
-            // 洗車管理有無区分がセルフ洗車の場合に、セルフ洗車の顧客を識別するフラグを設定
-            var selfCarWashFlg = false;
+            // L0サービス作成
+            L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
+
+            // 洗車管理有無区分
+            var washManage = L0Service.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting).SettingValue;
+
+            //セルフ洗車で来店目的に「洗車」を含む場合
+            var selfCarWashFlg = L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage)
+                && L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(customer.Mokuteki);
+
             return selfCarWashFlg ? SELF_CAR_WASH_ON : SELF_CAR_WASH_OFF;
         }
 

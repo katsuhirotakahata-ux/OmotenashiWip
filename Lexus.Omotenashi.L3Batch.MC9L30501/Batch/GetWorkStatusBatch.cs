@@ -16,6 +16,8 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
 namespace Lexus.Omotenashi.L3Batch
 {
@@ -104,6 +106,9 @@ namespace Lexus.Omotenashi.L3Batch
 
                 // 通知処理
                 SendNotifyWorkStatus(commonKey);
+
+                // セルフ洗車実績更新
+                UpdateSelfWashJiSeki(commonKey);
 
             }
             catch (Exception ex)
@@ -397,6 +402,92 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(string.Format(" *** SendNotifyWorkStatus 失敗 *** "));
             }
         }
+        #endregion
+
+        #region セルフ洗車実績更新
+
+        /// <summary>
+        /// セルフ洗車実績更新
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        static void UpdateSelfWashJiSeki(CommonKey ck)
+        {
+            string WashManagementKbn = "0";
+
+            // 基準サービスコンテキスト生成
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+
+            try
+            {
+                // 設定値マスタの洗車管理区分の取得
+                var mdata = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+
+                if (mdata != null)
+                {
+                    WashManagementKbn = mdata.SettingValue;
+                }
+
+                // 洗車管理区分が「2: セルフ洗車」だった場合、以下の処理を実施する。
+                if (WashManagementKbn == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
+                {
+                    // 洗車中の車両を取得する
+                    List<WashingCarInfoModel> WashingCarInfoList = L3ServiceContext.VehicleWorkStatus.GetWashingCarInfoList(ck);
+
+                    // 洗車中の車両が取得できた場合、以下の処理を実施する。
+                    if (WashingCarInfoList != null && WashingCarInfoList.Count > 0)
+                    {
+                        l0Context.Start();
+
+                        // 洗車中の車両の件数分を以下の処理を行う。
+                        foreach (WashingCarInfoModel washData in WashingCarInfoList)
+                        {
+                            // 洗車時間枠マスタ（TVWL314M）の「1時間あたりの洗車作業可能台数を取得し、1台当たりにかかる時間（分）を取得する。
+                            int carwashminute = L3ServiceContext.VehicleWorkStatus.GetOneCarWashMinute(ck, washData.DtWashST.Hour);
+
+                            // 1台当たりにかかる時間（分）を取得した場合のみ、以下の処理を実施する。
+                            if (carwashminute != 0)
+                            {
+                                // 経過時間　≧　セルフ洗車完了間隔の場合、以下の処理を実施する。
+                                if (washData.TotalLapseTime >= carwashminute)
+                                {
+                                    // 来店通知IDがなければ、ダミーデータを設定する。
+                                    if (washData.CdRtt == null)
+                                    {
+                                        // 洗車計画日または洗車NoがNullの場合、次のレコード処理を行う。
+                                        if (washData.strWashPlan == null || washData.iWashNo == null)
+                                        {
+                                            continue;
+                                        }
+
+                                        // ダミーデータを設定する。
+                                        ConvertWashPlan conWashPlan = new ConvertWashPlan(washData.strWashPlan, (int)washData.iWashNo);
+                                        washData.CdRtt = l0Context.VehicleWash.ecodeWashPlan(conWashPlan);
+                                    }
+
+                                    // 1工程扱いで洗車拭上完了登録を行う。
+                                    int code = l0Context.VehicleWash.SetResultWash(ck.KaisyaCd, ck.TenpoCd, washData.CdVcl, washData.CdRtt, L3Constant.DB.CD_STTSWORK.WASH_COMPLETE, "");
+                                }
+                            }
+                        }
+
+                        l0Context.Success();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** UpdateSelfWashJiSeki 失敗 *** KaisyaCd:{0} TenpoCd:{1}"), ck.KaisyaCd, ck.TenpoCd);
+
+                // ロールバック
+                l0Context.Abort();
+            }
+        }
+
         #endregion
     }
 }

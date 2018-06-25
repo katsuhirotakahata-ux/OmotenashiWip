@@ -151,6 +151,13 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/SC9L30342").Include(
                 "~/Scripts/SC9L30342.js"));
 
+            // RFID紐づけポップアップ
+            bundles.Add(new StyleBundle("~/Content/SC9L30918").Include(
+                "~/Content/SC9L30918.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30918").Include(
+                "~/Scripts/SC9L30918.js"));
+
+
             //SessionStorage共通部品
             bundles.Add(new StyleBundle("~/bundles/SessionStorage").Include(
                 "~/Scripts/SessionStorage.js"));

@@ -79,5 +79,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         void UpdateLastUpdateDate(CommonKey ck);
 
         List<string> GetUpdateCdRttList();
+
+        #region セルフ洗車対応
+
+        /// <summary>
+        /// 洗車中車両情報リスト取得
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <returns>洗車中車両情報リスト</returns>
+        List<WashingCarInfoModel> GetWashingCarInfoList(CommonKey ck);
+
+        /// <summary>
+        /// 1台当たりにかかる時間（分）の取得
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="washminute">洗車時間（分）</param>
+        /// <returns></returns>
+        int GetOneCarWashMinute(CommonKey ck, int washminute);
+
+        #endregion
     }
 }

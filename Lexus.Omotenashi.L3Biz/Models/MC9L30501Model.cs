@@ -215,4 +215,58 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime? DtLastUpdateSMB { get; set; }
 
     }
+
+    /// <summary>
+    /// 洗車中の車両情報
+    /// </summary>
+    public class WashingCarInfoModel
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal? CdRtt { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 洗車開始実績日時
+        /// </summary>
+        [Column("DT_WASHST")]
+        public DateTime DtWashST { get; set; }
+
+        /// <summary>
+        /// 洗車経過時間(分数)
+        /// </summary>
+        [Column("TOTAL_LAPSETIME")]
+        public int TotalLapseTime { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("DD_WASHPLAN")]
+        public string strWashPlan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public int? iWashNo { get; set; }
+    }
 }

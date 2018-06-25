@@ -68,6 +68,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IScStaffControlService _ScStaffControlService;
         private ISC9L09803Service _SC9L09803Service;
         private IGetBatchTargetTenpoService _GetBatchTargetTenpoService;
+        private IRFtagInfoService _RFtagInfoService;
 
         private ISC9L09801Service _SC9L09801;
         private ISC9L09802Service _SC9L09802;
@@ -77,6 +78,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09807Service _SC9L09807;
 
         private ISC9L00401Service _SC9L00401;
+
+        private IIC9L09902Service _IC9L09902;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -489,6 +492,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SendNotifyUpdateReservationInfo ?? (_SendNotifyUpdateReservationInfo = BizProxy<ISendNotifyUpdateReservationInfoService>.Create(new SendNotifyUpdateReservationInfoService((L0ServiceContext)this))); }
         }
 
+        /// <summary>
+        /// RFID更新サービス取得
+        /// </summary>
+        public IRFtagInfoService RFtagInfo
+        {
+            get { return _RFtagInfoService ?? (_RFtagInfoService = BizProxy<IRFtagInfoService>.Create(new RFtagInfoService((L0ServiceContext)this))); }
+        }
+
         public ISC9L00252Service SC9L00252Service
         {
             get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
@@ -554,6 +565,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L00401Service SC9L00401
         {
             get { return _SC9L00401 ?? (_SC9L00401 = BizProxy<ISC9L00401Service>.Create(new SC9L00401Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// eケアウォーニング通知
+        /// </summary>
+        public IIC9L09902Service IC9L09902
+        {
+            get { return _IC9L09902 ?? (_IC9L09902 = BizProxy<IIC9L09902Service>.Create(new IC9L09902Service((L0ServiceContext)this))); }
         }
 
         #region テーブル

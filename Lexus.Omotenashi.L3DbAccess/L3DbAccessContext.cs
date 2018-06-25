@@ -29,6 +29,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30337Repository _SC9L30337 = null;                    // お客様チップ
         private ISC9L30341Repository _SC9L30341 = null;                    // 外出画面
         private ISC9L30342Repository _SC9L30342 = null;                    // 車両検索画面
+        private ISC9L30918Repository _SC9L30918 = null;                    // RFIDタグ紐づけ
         #endregion
 
         #region Batch
@@ -51,6 +52,8 @@ namespace Lexus.Omotenashi.L3DbAccess
         private IIC9L30505Repository _IC9L30505 = null;                    // 作業応対連携I/F
         private IIC9L30907Repository _IC9L30907 = null;                    // 洗車実績登録I/F
         private IIC9L30909Repository _IC9L30909 = null;                    // 洗車情報一覧取得I/F
+        private IIC9L30919Repository _IC9L30919 = null;                    // セルフ洗車／サービス洗車一覧取得
+        private IIC9L30917Repository _IC9L30917 = null;                    // 洗車実績登録I/F
         #endregion 
 
         #endregion
@@ -124,6 +127,14 @@ namespace Lexus.Omotenashi.L3DbAccess
         public ISC9L30342Repository SC9L30342
         {
             get { return _SC9L30342 ?? (_SC9L30342 = DbProxy<ISC9L30342Repository>.Create(new SC9L30342Repository(this))); }
+        }
+
+        /// <summary>
+        /// RFIDタグ紐づけ
+        /// </summary>
+        public ISC9L30918Repository SC9L30918
+        {
+            get { return _SC9L30918 ?? (_SC9L30918 = DbProxy<ISC9L30918Repository>.Create(new SC9L30918Repository(this))); }
         }
         #endregion
 
@@ -227,6 +238,22 @@ namespace Lexus.Omotenashi.L3DbAccess
         public IIC9L30909Repository IC9L30909
         {
             get { return _IC9L30909 ?? (_IC9L30909 = DbProxy<IIC9L30909Repository>.Create(new IC9L30909Repository(this))); }
+        }
+
+        /// <summary>
+        /// セルフ洗車／サービス洗車一覧取得
+        /// </summary>
+        public IIC9L30919Repository IC9L30919
+        {
+            get { return _IC9L30919 ?? (_IC9L30919 = DbProxy<IIC9L30919Repository>.Create(new IC9L30919Repository(this))); }
+        }
+
+        /// <summary>
+        /// カルテレスで検知した洗車実績を登録する
+        /// </summary>
+        public IIC9L30917Repository IC9L30917
+        {
+            get { return _IC9L30917 ?? (_IC9L30917 = DbProxy<IIC9L30917Repository>.Create(new IC9L30917Repository(this))); }
         }
 
         #endregion
