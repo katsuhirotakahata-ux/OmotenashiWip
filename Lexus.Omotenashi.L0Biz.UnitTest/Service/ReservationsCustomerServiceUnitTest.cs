@@ -39,8 +39,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal vclCd = 1010501;
             decimal cstmrCd = 1010501;
             decimal rttCd = 1010501;
+            string kaisyaCd = "01";
+            string tenpoCd = "30";
             var context = new L0ServiceContext("AC9L10105");
-            context.ReservationsCustomer.Visit(vclCd, cstmrCd, rttCd);
+            context.ReservationsCustomer.Visit(vclCd, cstmrCd, rttCd, kaisyaCd, tenpoCd);
         }
 
         /// <summary>

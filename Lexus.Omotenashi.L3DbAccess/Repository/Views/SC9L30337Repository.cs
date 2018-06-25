@@ -230,12 +230,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("     , L313T.CD_WASHSTAT  AS CD_WASHSTAT   -- 洗車ステータス                                    ");
                 sql.AppendLine("     , L313T.CD_WIPESTAT  AS CD_WIPESTAT   -- 拭上ステータス                                    ");
                 sql.AppendLine("     , L315T.DT_DISABLED  AS DT_WASHCANCEL -- 洗車キャンセル日時                                ");
-                sql.AppendLine("     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')    ");
-                sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  =  '30' AND L313T.CD_WIPESTAT =  '30') THEN 2             -- 作業完了   ");
-                sql.AppendLine("            WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT <> '01' AND L313T.CD_WASHSTAT <> '01' AND L313T.CD_WIPESTAT <> '01')    ");
-                sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  <> '01' AND L313T.CD_WIPESTAT <> '01') THEN 1             -- 作業中     ");
-                sql.AppendLine("            ELSE 0                      -- 待ち                                         ");
-                sql.AppendLine("            END AS WORK_STATUS          -- 作業完了フラグ                               ");
+                // 不要 2018-03-22 
+                //sql.AppendLine("     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')    ");
+                //sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  =  '30' AND L313T.CD_WIPESTAT =  '30') THEN 2             -- 作業完了   ");
+                //sql.AppendLine("            WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT <> '01' AND L313T.CD_WASHSTAT <> '01' AND L313T.CD_WIPESTAT <> '01')    ");
+                //sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  <> '01' AND L313T.CD_WIPESTAT <> '01') THEN 1             -- 作業中     ");
+                //sql.AppendLine("            ELSE 0                      -- 待ち                                         ");
+                //sql.AppendLine("            END AS WORK_STATUS          -- 作業完了フラグ                               ");
+
                 sql.AppendLine("     , CASE WHEN L240V.FG_RYUUI = '1' OR L240V.FG_TANJYOBI = '1' OR L240V.FG_EKEA = '1' OR  ");
                 sql.AppendLine("                 ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR             ");
                 sql.AppendLine("                 L240V.MJ_SNTAGYME IS NOT NULL THEN '1'                                 ");
@@ -309,6 +311,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("              FROM TVWL241V L241V                                                       ");
                 sql.AppendLine("         LEFT JOIN TVWL301T L301T                                                       ");
                 sql.AppendLine("                ON L241V.CD_CSTMR = L301T.CD_CSTMR                                      ");
+                sql.AppendLine("                AND L241V.CD_TENPO = L301T.CD_TENPO                                     ");
+                sql.AppendLine("                AND L241V.CD_KAISYA = L301T.CD_KAISYA                                   ");
                 sql.AppendLine("               AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN                   ");
                 sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN                       ");
                 sql.AppendLine("          GROUP BY L241V.CD_RTT  ) COMPANION                                            ");

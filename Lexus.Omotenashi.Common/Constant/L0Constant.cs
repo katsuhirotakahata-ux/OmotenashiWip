@@ -395,6 +395,55 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0023";
                 }
+
+                /// <summary>
+                /// 洗車管理有無区分
+                /// </summary>
+                public static class WashManageKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0024";
+                    /// <summary>
+                    /// 洗車管理有
+                    /// </summary>
+                    public static readonly string ON = "1";
+                    /// <summary>
+                    /// 洗車管理無
+                    /// </summary>
+                    public static readonly string OFF = "0";
+                }
+
+                /// <summary>
+                /// 作業進捗管理有無区分
+                /// </summary>
+                public static class WorkProgressManageKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0025";
+                    /// <summary>
+                    /// 作業進捗管理有
+                    /// </summary>
+                    public static readonly string On = "1";
+                    /// <summary>
+                    /// 作業進捗管理無
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 作業進捗管理有無区分の取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
             }
 
             /// <summary>
@@ -764,6 +813,32 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region バッチ処理対象店舗マスタ(TVWL034M) 定数値
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタクラス
+        /// </summary>
+        public static class TVWL034MConst
+        {
+            /// <summary>
+            /// 有効フラグ
+            /// </summary>
+            public static class FL_ENABLE
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static readonly string DISABLE = "0";
+
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static readonly string ENABLE = "1";
+            }
+        }
+
+        #endregion
+
         #region 画面表示エラーメッセージ 定数値
 
         /// <summary>
@@ -794,5 +869,30 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region メニューマスタ(TVWL035M) 定数値
+
+        /// <summary>
+        /// メニューマスタクラス
+        /// </summary>
+        public static class TVWL035MConst
+        {
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYO
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
     }
 }

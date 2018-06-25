@@ -73,8 +73,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 指定された予約IDの施設予約リストを取得します。
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>施設予約リスト</returns>
-        public List<FacilityReservationDTO> GetFacilityReservationList(decimal cdYoyaku)
+        public List<FacilityReservationDTO> GetFacilityReservationList(decimal cdYoyaku, string cdKaisya, string cdTenpo)
         {
             // SQL構築
             string sql = "SELECT TVWL111T.CD_SISETU "
@@ -90,6 +92,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                        + "  FROM TVWL111T "
                        + "  LEFT JOIN TVWL110M "
                        + "    ON TVWL110M.CD_SISETU = TVWL111T.CD_SISETU "
+                       + "   AND TVWL110M.CD_KAISYA = :CD_KAISYA "
+                       + "   AND TVWL110M.CD_TENPO = :CD_TENPO "
                        + " WHERE TVWL111T.CD_YOYAKU = :CD_YOYAKU "
                        + " ORDER BY TVWL110M.NU_DISPORDR "
                        + "        , TVWL111T.DD_KAISI "
@@ -98,6 +102,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":CD_YOYAKU", cdYoyaku);
+            command.Add(":CD_KAISYA", cdKaisya ?? string.Empty);
+            command.Add(":CD_TENPO", cdTenpo ?? string.Empty);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
@@ -129,6 +135,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                        + "  FROM TVWL111T "
                        + "  LEFT JOIN TVWL110M "
                        + "    ON TVWL110M.CD_SISETU = TVWL111T.CD_SISETU "
+                       + " INNER JOIN TVWL101T "
+                       + "    ON TVWL111T.CD_YOYAKU = TVWL101T.CD_YOYAKU "
+                       + "   AND TVWL101T.CD_KAISYA = :CD_KAISYA "
+                       + "   AND TVWL101T.CD_TENPO = :CD_TENPO "
                        + " WHERE TVWL110M.CD_KAISYA = :CD_KAISYA "
                        + "   AND TVWL110M.CD_TENPO = :CD_TENPO "
                        + "   AND TVWL110M.KB_SISETU = :KB_SISETU "
@@ -360,6 +370,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     ON T5.CD_CSTMR = T4.CD_KANRENCSTMR ");
             sql.AppendLine("  WHERE T2.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("    AND T2.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine("    AND T3.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("    AND T3.CD_TENPO = :CD_TENPO ");
             sql.AppendLine("    AND T2.CD_TAREA IS NOT NULL ");
             sql.AppendLine("    AND T2.MJ_TABLENO IS NOT NULL ");
             if (yoyakuDd != null)

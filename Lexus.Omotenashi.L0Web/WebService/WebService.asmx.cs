@@ -6,9 +6,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Diagnostics;
@@ -393,6 +391,99 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 using (StringWriter writer = new StringWriter())
                 {
                     XmlSerializer outXml = new XmlSerializer(typeof(IC9L00304ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
+        /// 設定値情報取得
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L00306ResponseXmlData IC9L00306(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            const string FUNC_ID = "IC9L00306";
+
+            // RequestXml
+            IC9L00306RequestXmlData xmlData = null;
+            
+            // ResponseXml
+            IC9L00306ResponseXmlData resData = null;
+
+            // 受信時間
+            System.DateTime rcvTime = System.DateTime.Now;
+
+            var Common = new IC9L00306ResponseXmlData.DetailCommon()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+			IC9L00306Model watchSettings = new IC9L00306Model();
+
+            //　エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+            try
+            {
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L00306RequestXmlData));
+                    xmlData = (IC9L00306RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // 入力チェック
+                l0ServiceContext.IC9L00306Service.CheckXmlData(xmlData);
+
+				//ウォッチ設定値情報取得
+				watchSettings = l0ServiceContext.IC9L00306Service.GetWatchSettings(xmlData);
+
+            }
+            catch (WebServiceException wex)
+            {
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+				resData = l0ServiceContext.IC9L00306Service.CreateResponseXml(Common, watchSettings, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L00306ResponseXmlData));
                     outXml.Serialize(writer, resData);
 
                     // エビデンス出力

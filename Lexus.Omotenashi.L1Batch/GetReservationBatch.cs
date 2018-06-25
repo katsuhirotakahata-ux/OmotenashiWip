@@ -11,6 +11,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L1Batch
 {
@@ -19,6 +20,17 @@ namespace Lexus.Omotenashi.L1Batch
     /// </summary>
     class GetReservationBatch
     {
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "BC9L10104";
+
+        #endregion
+
+        #region 公開関数
+
         /// <summary>
         /// メイン関数
         /// </summary>
@@ -33,22 +45,44 @@ namespace Lexus.Omotenashi.L1Batch
             try
             {
                 // サービスコンテキスト生成
-                L1ServiceContext cont = new L1ServiceContext("BC9L10104");
+                L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
                 // configから設定値を取得
-                string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-                string[] tenpoCodes = ConfigurationManager.AppSettings["TenpoCode"].Split(',');
                 string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
-                // 設定値をログ出力
-                Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
-                    , kaisyaCode, string.Join(",", tenpoCodes), strCurrentDate));
-                // 設定値をコンソール出力
-                Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
-                    , kaisyaCode, string.Join(",", tenpoCodes), strCurrentDate);
-                foreach (string tenpoCode in tenpoCodes)
+
+                //処理対象の会社コード、店鋪コードのリストを取得
+                List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
+
+                if (batchTargetList == null || !batchTargetList.Any())
                 {
-                    // 他システムDB抽出 呼び出し
-                    cont.GetReservationBatch.GetReservationBatch(kaisyaCode, tenpoCode, strCurrentDate);
+                    // 処理対象が存在しない場合は処理終了
+                    Log.Info(string.Format("GetReservationBatchEnd. No Processing Target"));
+                    Environment.Exit(0);
+                    return;
                 }
+
+                foreach (var item in batchTargetList)
+                {
+                    try
+                    {
+                        Log.Info(string.Format("GetReservation Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                            , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
+                        
+                        cont.GetReservationBatch.GetReservationBatch(item.CdKaisya, item.CdTenpo, strCurrentDate);
+
+                        Log.Info(string.Format("GetReservation End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                            , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
+                    }
+                    catch (Exception e)
+                    {
+                        // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
+                        Log.Error(string.Format("GetReservation End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
+                        Log.Error(e.Message);
+                        Log.Error(e.StackTrace);
+                    }
+                }
+
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10104", DateTime.Now);
                 // バッチ処理終了時間をログ出力
@@ -63,5 +97,7 @@ namespace Lexus.Omotenashi.L1Batch
                 Environment.Exit(ex.HResult);
             }
         }
+
+        #endregion
     }
 }

@@ -48,6 +48,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
         private IIC9L00303Repository _IC9L00303Repository;
         private IIC9L00304Repository _IC9L00304Repository;
+        private IIC9L00306Repository _IC9L00306Repository;
         private IVehicleWashRepository _VehicleWash;
         private IReceptionRepository _ReceptionRepository;
         private ICreateReservationRepository _CreateReservation;
@@ -70,6 +71,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IVehicleConditionRepository _VehicleCondition;
         private IScStaffControlRepository _ScStaffControlRepository;
         private ISC9L09803Repository _SC9L09803Repository;
+        private IGetBatchTargetTenpoRepository _GetBatchTargetTenpoRepository;
 
         private IVehicleWashMasterRepository _VehicleWashMaster;
 
@@ -79,6 +81,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISC9L09805Repository _ISC9L09805;
         private ISC9L09806Repository _ISC9L09806;
         private ISC9L09807Repository _ISC9L09807;
+
+        private ISC9L00401Repository _ISC9L00401;
 
         #region テーブル
         private ITVWL301TRepository _TVWL301T;
@@ -232,6 +236,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _IC9L00304Repository ?? (_IC9L00304Repository = DbProxy<IIC9L00304Repository>.Create(new IC9L00304Repository(this))); }
         }
+        public IIC9L00306Repository IC9L00306Repository
+        {
+            get { return _IC9L00306Repository ?? (_IC9L00306Repository = DbProxy<IIC9L00306Repository>.Create(new IC9L00306Repository(this))); }
+        }
         public IVehicleWashRepository VehicleWash
         {
             get { return _VehicleWash ?? (_VehicleWash = DbProxy<IVehicleWashRepository>.Create(new VehicleWashRepository(this))); }
@@ -325,6 +333,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _SC9L09803Repository ?? (_SC9L09803Repository = DbProxy<ISC9L09803Repository>.Create(new SC9L09803Repository(this))); }
         }
+        public IGetBatchTargetTenpoRepository GetBatchTargetTenpoRepository
+        {
+            get { return _GetBatchTargetTenpoRepository ?? (_GetBatchTargetTenpoRepository = DbProxy<IGetBatchTargetTenpoRepository>.Create(new GetBatchTargetTenpoRepository(this))); }
+        }
 
         
 
@@ -360,6 +372,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _ISC9L09807 ?? (_ISC9L09807 = DbProxy<ISC9L09807Repository>.Create(new SC9L09807Repository(this))); }
         }
 
+        public ISC9L00401Repository SC9L00401
+        {
+            get { return _ISC9L00401 ?? (_ISC9L00401 = DbProxy<ISC9L00401Repository>.Create(new SC9L00401Repository(this))); }
+        }
         
 
         #region テーブルアクセス

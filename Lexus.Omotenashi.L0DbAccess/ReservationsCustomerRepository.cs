@@ -60,8 +60,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        public void UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd)
+        public void UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd, string kaisyaCd, string tenpoCd)
         {
             StringBuilder sql = new StringBuilder();
             sql.AppendLine(" UPDATE TVWL101T ");
@@ -79,6 +81,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     OR CD_STATUS IS NULL) ");
             sql.AppendLine("    AND (KB_DELETE IS NULL ");
             sql.AppendLine("     OR KB_DELETE = '0') ");
+            sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
@@ -89,6 +93,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", vclCd);
             command.Add(":CD_CSTMR", cstmrCd);
             command.Add(":CD_RTT2", rttCd);
+            command.Add(":CD_KAISYA", kaisyaCd ?? string.Empty);
+            command.Add(":CD_TENPO", tenpoCd ?? string.Empty);
 
             this.ExecuteNonQuery(command);
         }

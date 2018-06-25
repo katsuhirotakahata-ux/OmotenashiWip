@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="workSequence"></param>
         /// <param name="work"></param>
         /// <returns></returns>
-        private workSequenceInfo GetWorkSequenceMainteEnd(WorkSequence_DTO workSequence, workSequenceInfo work)
+        private workSequenceInfo GetWorkSequenceMainteEnd(WorkSequence_DTO workSequence, workSequenceInfo work, string kbWashMng)
         {
             if ((!string.IsNullOrEmpty(workSequence.DdSgyoed) || !string.IsNullOrWhiteSpace(workSequence.DdSgyoed)) && (!string.IsNullOrEmpty(workSequence.TmSgyoed) || !string.IsNullOrWhiteSpace(workSequence.TmSgyoed)))
             {
@@ -171,13 +171,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (workSequence.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
             {
-                if (workSequence.DtWashStart != null)
+                if (workSequence.DtWashStart == null && kbWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON)
                 {
-                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
                 }
                 else
                 {
-                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
                 }
             }
             else
@@ -233,20 +233,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="workSequence"></param>
         /// <param name="work"></param>
         /// <returns></returns>
-        private workSequenceInfo GetWorkSequenceMainteService(VehicleConditionInfo plan)
+        private workSequenceInfo GetWorkSequenceMainteService(VehicleConditionInfo plan, string kbnWashMng)
         {
             var work = new workSequenceInfo();
             work.workSeqName = "作業完了";
             work.planTime = plan.WorkComp.PlanTime;
             work.resultTime = plan.WorkComp.ResultTime;
-            if (plan.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
+
+            // 洗車管理区分: ON →　拭上完了　、洗車管理区分： OFF → 整備完了
+            if ((kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON  && plan.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE) || 
+                (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.OFF && plan.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE))
             {
                 if (plan.DbData.DtTaiten != null)
                 {
+                // 退店日時が存在する場合
                     work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                }
+                else if (kbnWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON &&
+                         plan.DbData.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
+                         plan.DbData.DtMaintEnd == null)
+                {
+                // 目的: サービスの時、整備未完了状態で拭上が完了した時
+                    work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
                 }
                 else
                 {
+                // 洗車完了済み
                     work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
                 }
             }
@@ -439,8 +451,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //作業名を取得する
                 List<WorkNameService> seqName = GetWorkSequenceNames(workSequence);
 
+                //設定値マスタから洗車管理区分を取得
+                cp.GetSettingMaster(L0Constant.TVWL003MConst.L0.CdGmBlock, new L0ServiceContext(FUNC_ID, this.ServiceContext));
+                string kbWashMng = cp.GetDbSettingVal(L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+
                 // 計画情報格納エリア
-                VehicleConditionInfo plan = new VehicleConditionInfo(rttId, mokutekiCd, workSequence);
+                VehicleConditionInfo plan = new VehicleConditionInfo(rttId, mokutekiCd, workSequence, kbWashMng);
+
 
                 // 洗車の計画情報を設定する
                 plan = SetWashPlanInfo(cp, plan);
@@ -460,7 +477,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             break;
                         case WorkNameService.MainteEnd:
                             work.workSeqName = "整備完了";
-                            work = GetWorkSequenceMainteEnd(plan.DbData, work);
+                            work = GetWorkSequenceMainteEnd(plan.DbData, work, kbWashMng);
                             break;
                         case WorkNameService.WashStart:
                             work = GetWorkSequenceMainteWash(plan);
@@ -469,7 +486,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work = GetWorkSequenceMainteWipe(plan);
                             break;
                         case WorkNameService.WorkComp:
-                            work = GetWorkSequenceMainteService(plan);
+                            work = GetWorkSequenceMainteService(plan, kbWashMng);
                             break;
                         case WorkNameService.WashNone:
                             work.workSeqName = "洗車なし";

@@ -162,7 +162,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 来店目的リスト
         /// </summary>
         public List<MokutekiMasterModel> VisitPurposeList { get; set; }
-        
+
+        /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string KbWashManage { get; set; }
+
         #endregion
 
         #region 公開関数

@@ -83,7 +83,6 @@
       SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
       SC9L20115.SC9L20118ControllerPath = '@Url.Content("~/SC9L20118")';
       SC9L20115.PushSoundFilePath = '@Url.Content("~/Sound/003.mp3?201705100001")';
-      SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
 
       // HurryUp!表示までの時間
       SC9L20115.CONST.HURRY_UP_DISPLAY_TIME = @Model.HurryUpDisplayTime;
@@ -93,6 +92,7 @@
     @Html.HiddenFor(model => model.MSG20115011)
     @Html.HiddenFor(model => model.MSG20115013)
     @Html.HiddenFor(model => model.IsDispLoungeAndon)
+    @Html.HiddenFor(model => model.KbWashManage)
     
     <input id="hdnCarWashTime" type="hidden" />
 
@@ -126,14 +126,24 @@
             
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
-                <div id="MngBtnCarWash" class="MngChip">
-                    <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle">洗車待ち</div>
-                    <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt"></div>
-                    <div class="MngChipTitle CarWashTxt2">分</div>
-                </div>
-                <div id="MngBtnMenu" class="MngChip">
-                    <div class="MngChipTitle">メニュー</div>
-                </div>
+              @{
+                string style = "";
+                string childStyle = "";
+
+                if (Model.KbWashManage == "0")
+                {
+                  style = "cursor: default;";
+                  childStyle = "display:none;";
+                }
+              }
+              <div id="MngBtnCarWash" class="MngChip" style="@style">
+                <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle" style="@childStyle">洗車待ち</div>
+                <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt" style="@childStyle"></div>
+                <div class="MngChipTitle CarWashTxt2" style="@childStyle">分</div>
+              </div>
+              <div id="MngBtnMenu" class="MngChip">
+                <div class="MngChipTitle">メニュー</div>
+              </div>
             </div>
             <!-- End ContorlerArea -->
           
@@ -188,18 +198,18 @@
 
             <!-- VisitNotifyListArea -->
             <div id="VisitNotifyListArea">
-                <div class="section visitNotifyList">
+              <div class="section visitNotifyList">
                     
-                    <!-- 来店通知リスト ローディング-->
-                    <div id="visitListLoading" class="SC9L20115_Loading">
-                        <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
-                    </div>
-
-                    <!-- 来店通知リスト -->
-                    <div id="VisitListArea" class="visitScroll" data-detail="1">
-                        @Html.Partial("_NotifyVisitList", Model)
-                    </div>
+                <!-- 来店通知リスト ローディング-->
+                <div id="visitListLoading" class="SC9L20115_Loading">
+                  <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
                 </div>
+
+                <!-- 来店通知リスト -->
+                <div id="VisitListArea" class="visitScroll" data-detail="1">
+                  @Html.Partial("_NotifyVisitList", Model)
+                </div>
+              </div>
             </div>
             <!-- End VisitNotifyListArea -->
         </div>

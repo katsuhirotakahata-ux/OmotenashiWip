@@ -36,9 +36,40 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("TenpoOutRegistrationBatchStart. "));
 
-            //configから設定値を取得
-            string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-            string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"].PadRight(3, ' ');
+            try
+            {
+                //L0コンテキスト取得
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
+
+                // 対象店舗分処理を繰り返す
+                for (int i = 0; i < tList.Count; i++)
+                {
+                    TaitenProcess(tList[i].CdKaisya, tList[i].CdTenpo);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+
+
+            //バッチ処理終了時間をログ出力
+            Log.Info(string.Format("TenpoOutRegistrationBatchEnd. "));
+
+            //一秒間（1000ミリ秒）停止する
+            System.Threading.Thread.Sleep(1000);
+
+            //バッチ処理終了メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30343", DateTime.Now);
+
+        }
+
+        static void TaitenProcess(string kaisyaCode, string tenpoCode)
+        {
+
             DateTime tenpoOutDateTime = DateTime.Today.AddSeconds(-1);
 
 
@@ -54,26 +85,17 @@ namespace Lexus.Omotenashi.L3Batch
                 MC9L30343Model model = ServiceContext.TenpoOut.GetTaitenCstmr(kaisyaCode, tenpoCode);
 
                 // 退店処理を実行する
-                for (int i = 0; i < model.list.Count; i++) 
+                for (int i = 0; i < model.list.Count; i++)
                 {
                     // 対象の子を退店登録
                     TaitenToroku(kaisyaCode, tenpoCode, model.list[i]);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
-
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("TenpoOutRegistrationBatchEnd. "));
-
-            //一秒間（1000ミリ秒）停止する
-            System.Threading.Thread.Sleep(1000);
-
-            //バッチ処理終了メッセージ、コンソール出力
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30343", DateTime.Now);
 
         }
 

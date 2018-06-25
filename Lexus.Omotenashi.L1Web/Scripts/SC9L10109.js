@@ -13,6 +13,7 @@ SC9L10109.mokutekiFilter = new Array();
 SC9L10109.katudoFilter = new Array();
 SC9L10109.tantoFilter = new Array();
 SC9L10109.serviceFilter = new Array();
+SC9L10109.KbWashManage = '';
 
 SC9L10109.kensakuFlag = 0;
 SC9L10109.Flag = 0;
@@ -185,6 +186,7 @@ SC9L10109.load = function (date, isPushReload) {
       success: function (data) {
         SC9L10109.kaisyaCd = data.CdKaisya;
         SC9L10109.tenpoCd = data.CdTenpo;
+        SC9L10109.KbWashManage = data.KbWashManage;
         SC9L10109.setReservationList(data);
         SC9L10109.reservationList = data.reservationList;
         SC9L10109.setFilter(data);
@@ -217,6 +219,10 @@ SC9L10109.load = function (date, isPushReload) {
  */
 SC9L10109.setReservationList = function (data) {
   $('#chip-list').find('div').remove();
+
+  ///////////////////////////////////////////////////////////////////
+  // アンドン情報表示
+  ///////////////////////////////////////////////////////////////////
   $('#yotei-num').text(data.totalReservation);
   $('#sensya-num').text(data.totalSensya);
   if (data.totalSensya >= 100) {
@@ -242,6 +248,22 @@ SC9L10109.setReservationList = function (data) {
   } else {
     $('#sonota-num').removeClass('schedule-threeDigit-numbar');
   }
+
+  // 洗車機能有効/無効
+  if (SC9L10109.KbWashManage == "1") {
+    // 洗車機能が有効の場合、アンドン「洗車」を表示
+    $('#sensya-num-name').css('display', 'block');
+    $('#sensya-num').css('display', 'block');
+  }
+  else {
+    // 洗車機能が無効の場合、アンドン「洗車」を非表示
+    $('#sensya-num-name').css('display', 'none');
+    $('#sensya-num').css('display', 'none');
+  }
+
+  ///////////////////////////////////////////////////////////////////
+  // チップリスト表示
+  ///////////////////////////////////////////////////////////////////
   var today = new Date();
   var todayStr = today.getFullYear() + '/' + ('0' + (today.getMonth() + 1)).substr(-2) + '/' + ('0' + today.getDate()).substr(-2);
   var todayFlag = $('#SC9L10109-datepicker').val() == todayStr;

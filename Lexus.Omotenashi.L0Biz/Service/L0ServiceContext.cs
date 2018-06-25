@@ -42,6 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
         private IIC9L00304Service _IC9L00304Service;
+        private IIC9L00306Service _IC9L00306Service;
         private IVehicleWashService _VehicleWash = null;
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
@@ -65,6 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L00252Service _SC9L00252Service = null;
         private IScStaffControlService _ScStaffControlService;
         private ISC9L09803Service _SC9L09803Service;
+        private IGetBatchTargetTenpoService _GetBatchTargetTenpoService;
 
         private ISC9L09801Service _SC9L09801;
         private ISC9L09802Service _SC9L09802;
@@ -72,6 +74,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09805Service _SC9L09805;
         private ISC9L09806Service _SC9L09806;
         private ISC9L09807Service _SC9L09807;
+
+        private ISC9L00401Service _SC9L00401;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -309,6 +313,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 工程情報取得サービスを取得する
+        /// </summary>
+        public IIC9L00306Service IC9L00306Service
+        {
+            get { return _IC9L00306Service ?? (_IC9L00306Service = BizProxy<IIC9L00306Service>.Create(new IC9L00306Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
         /// 洗車計画および洗車待ち時間の算出をする
         /// </summary>
         public IVehicleWashService VehicleWash
@@ -516,6 +528,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L09803Service SC9L09803Service
         {
             get { return _SC9L09803Service ?? (_SC9L09803Service = BizProxy<ISC9L09803Service>.Create(new SC9L09803Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタ取得
+        /// </summary>
+        public IGetBatchTargetTenpoService GetBatchTargetTenpoService
+        {
+            get { return _GetBatchTargetTenpoService ?? (_GetBatchTargetTenpoService = BizProxy<IGetBatchTargetTenpoService>.Create(new GetBatchTargetTenpoService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 画面遷移メニュー
+        /// </summary>
+        public ISC9L00401Service SC9L00401
+        {
+            get { return _SC9L00401 ?? (_SC9L00401 = BizProxy<ISC9L00401Service>.Create(new SC9L00401Service((L0ServiceContext)this))); }
         }
 
         #region テーブル

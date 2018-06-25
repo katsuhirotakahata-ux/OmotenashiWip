@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -258,6 +259,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 return dto.NoWash;
             }
+        }
+
+        /// <summary>
+        /// SCスタッフ表示区分取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>0: 表示無し, 1: 表示あり</returns>
+        public string GetKbShowSc(CommonParameter cp)
+        {
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, ServiceContext));
+            return cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_SHOW);
         }
 
         #endregion 取得系
