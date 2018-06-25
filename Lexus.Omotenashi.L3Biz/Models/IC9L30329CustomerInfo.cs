@@ -280,6 +280,15 @@ namespace Lexus.Omotenashi.L3Biz.Models
             //this.Reservation = new List<ReservationModel>();
         }
 
+        /// <summary>
+        /// ロケーション
+        /// </summary>
+        public string CarLocation { get; set; }
+
+        /// <summary>
+        /// セルフ洗車フラグ
+        /// </summary>
+        public string SelfCarWashFlg { get; set; }
     }
 
     /// <summary>

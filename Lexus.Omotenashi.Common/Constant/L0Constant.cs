@@ -271,7 +271,7 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
-        #region 設定値マスタ(TVWL010T) 定数値
+        #region 設定値マスタ(TVWL003M) 定数値
 
         /// <summary>
         /// 設定値マスタクラス
@@ -435,6 +435,38 @@ namespace Lexus.Omotenashi.Common.Constant
 
                     /// <summary>
                     /// 作業進捗管理有無区分の取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// 来店通知リコール情報送信区分
+                /// </summary>
+                public static class EnableRecallInfoVisitNoticeKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0026";
+
+                    /// <summary>
+                    /// 送信する
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 送信しない
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 来店通知リコール情報送信区分の取りうる値の範囲
                     /// </summary>
                     public static string[] Range
                     {
