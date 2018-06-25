@@ -377,6 +377,7 @@
     <Content Include="Image\selectScheduleBox.png" />
     <Content Include="Image\ttl_pop.png" />
     <Content Include="Image\ttl_pop_red.png" />
+    <Content Include="Image\washWaitBox.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
