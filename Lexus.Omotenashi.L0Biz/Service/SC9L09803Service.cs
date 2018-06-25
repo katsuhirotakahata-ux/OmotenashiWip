@@ -151,6 +151,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 削除行動無害化
+
+        /// <summary>
+        /// 削除対象の行動を行っているスタッフに対して「出勤」を設定する
+        /// </summary>
+        /// <param name="JsonDrinkList">マスタに登録するスタッフ行動リスト</param>
+        /// <returns>表示スタッフ行動マスタリスト</returns>
+        public int CancelScStaffAction(CommonParameter cp, string JsonDelActionList)
+        {
+            // 登録するスタッフ行動マスタをJsonからキャストする
+            DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(List<string>));
+            byte[] bytes = Encoding.UTF8.GetBytes(JsonDelActionList);
+            MemoryStream ms = new MemoryStream(bytes);
+            List<string> infoc = (List<string>)serializer.ReadObject(ms);
+
+            // 必須項目の確認
+            IsParameter(cp);
+
+            // 削除された行動が1つ以上ある場合
+            if (infoc.Count > 0)
+            {
+                // SCスタッフ行動の変更
+                DbContext.SC9L09803Repository.CancelScStaffAction(cp.cdKaisya, cp.cdTenpo, infoc);
+            }
+
+            return SUCCESS;
+
+        }
+
+        #endregion
+
         #region マスタ登録
 
         /// <summary>

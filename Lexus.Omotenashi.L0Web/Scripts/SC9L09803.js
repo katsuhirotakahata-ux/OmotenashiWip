@@ -118,6 +118,11 @@ var L09803Const;
         ],
 
         /**
+         * 削除済スタッフ行動区分配列.
+         */
+        DeletedActId: [],
+
+        /**
          * エラーコード.
          */
         ERR_CODE: {
@@ -315,8 +320,20 @@ var L09803Const;
 
         /* 削除ボタン */
         onbtnDelete: function (obj) {
+            // クリック行のIDを取得
+            var actId = obj.id.replace(/L09803_RowDel_/g, "");
+
+            // 新規追加されたスタッフ活動か確認
+            if (actId.indexOf('ADDED') == -1)
+                // 削除済み配列へ加える
+                L09803Model.DeletedActId.push(actId);
+
+            // TODO: 削除
+            console.log(L09803Model.DeletedActId);
+
             // クリック行を削除
             var tr = obj.parentNode.parentNode;
+
             $(tr).remove();
 
             // 表示順番を更新する
@@ -520,6 +537,7 @@ var L09803Const;
             L09803Biz.post(L09803Model.Setting.Action.RegistMasterTable,
             {
                 aData: JSON.stringify(para),
+                aDelData: JSON.stringify(L09803Model.DeletedActId)
             },
             function (aData, aTextStatus, aJqXHR) {
                 // 成功時

@@ -195,6 +195,12 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00252Controller.cs" />
+    <Compile Include="Controllers\SC9L09801Controller.cs" />
+    <Compile Include="Controllers\SC9L09802Controller.cs" />
+    <Compile Include="Controllers\SC9L09804Controller.cs" />
+    <Compile Include="Controllers\SC9L09805Controller.cs" />
+    <Compile Include="Controllers\SC9L09806Controller.cs" />
+    <Compile Include="Controllers\SC9L09807Controller.cs" />
     <Compile Include="Controllers\SC9L09803Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -237,6 +243,12 @@
     <Content Include="Content\SC9L00252.css" />
     <Content Include="Content\SC9L00253.css" />
     <Content Include="Content\SC9L00253_ipad.css" />
+    <Content Include="Content\SC9L09801.css" />
+    <Content Include="Content\SC9L09802.css" />
+    <Content Include="Content\SC9L09804.css" />
+    <Content Include="Content\SC9L09805.css" />
+    <Content Include="Content\SC9L09806.css" />
+    <Content Include="Content\SC9L09807.css" />
     <Content Include="Content\SC9L09803.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
@@ -372,6 +384,8 @@
     <Content Include="Image\Common\featuresListPhoto004.jpg" />
     <Content Include="Image\Common\featuresListPhoto005.jpg" />
     <Content Include="Image\Common\greenButton.png" />
+    <Content Include="Image\Common\LoadingIcon.png" />
+    <Content Include="Image\Common\ms_header_tit.png" />
     <Content Include="Image\Common\pop_button.png" />
     <Content Include="Image\Common\pop_m2.png" />
     <Content Include="Image\Common\pop_m3.png" />
@@ -517,6 +531,12 @@
     <Content Include="Scripts\SC9L00248PopUp.js" />
     <Content Include="Scripts\SC9L00248.js" />
     <Content Include="Scripts\SC9L00252.js" />
+    <Content Include="Scripts\SC9L09801.js" />
+    <Content Include="Scripts\SC9L09802.js" />
+    <Content Include="Scripts\SC9L09804.js" />
+    <Content Include="Scripts\SC9L09805.js" />
+    <Content Include="Scripts\SC9L09806.js" />
+    <Content Include="Scripts\SC9L09807.js" />
     <Content Include="Scripts\SC9L09803.js" />
     <Content Include="Scripts\SessionStorage.js" />
     <Content Include="SqlServerTypes\readme.htm" />
@@ -599,6 +619,12 @@
     <Content Include="Views\SC9L00251\Index.cshtml" />
     <Content Include="Views\SC9L00251\TimeSetting.cshtml" />
     <Content Include="Views\Shared\_SC9L00253.cshtml" />
+    <Content Include="Views\SC9L09801\Index.cshtml" />
+    <Content Include="Views\SC9L09802\Index.cshtml" />
+    <Content Include="Views\SC9L09804\Index.cshtml" />
+    <Content Include="Views\SC9L09805\Index.cshtml" />
+    <Content Include="Views\SC9L09806\Index.cshtml" />
+    <Content Include="Views\SC9L09807\Index.cshtml" />
     <Content Include="Views\SC9L09803\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>

@@ -46,7 +46,10 @@ SC9L20115 = {
         CD_MOKUTEKI_CAR_WASH: "",
 
         // 来店目的(サービス飛び込み)
-        CD_MOKUTEKI_WAARK_IN: ""
+        CD_MOKUTEKI_WAARK_IN: "",
+
+        // HurryUp!表示までの時間(単位:秒)
+        HURRY_UP_DISPLAY_TIME: 10
     },
     ACTIONS: {
         // 来店通知チップ削除取消
@@ -122,48 +125,57 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     
     // 初期表示処理
-    function init() {   
-        //// 来店エリア更新
-        //ReloadChipArea("", false, false);
+    function init() {
+      //// 来店エリア更新
+      //ReloadChipArea("", false, false);
 
-        //// 顔認証更新
-        //ReloadFaceArea(false);
+      //// 顔認証更新
+      //ReloadFaceArea(false);
 
-        // 洗車待ち時間更新
+      // 洗車待ち時間更新
+      ReloadCarWaitTime();
+      
+      // HurryUp表示判定
+      HuryyUpDisplayJudgment();
+
+      // 通知ID毎の各エリアのリロード有無を設定
+      tutiSetting['2100'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2110'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2120'] = "0,1,1,0,0,1,1,0";
+      tutiSetting['2130'] = "0,0,1,0,0,1,1,0";
+      tutiSetting['2140'] = "1,0,1,1,0,0,1,0";
+      tutiSetting['2150'] = "0,1,1,1,1,1,1,0";
+      tutiSetting['2160'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2170'] = "0,0,1,0,0,1,1,0";
+      tutiSetting['2180'] = "1,1,1,1,1,0,1,0";
+      tutiSetting['2190'] = "0,1,1,0,0,1,1,0";
+      tutiSetting['2200'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2210'] = "1,0,1,0,0,0,1,0";
+      tutiSetting['2220'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2230'] = "0,0,1,1,0,0,1,0";
+      tutiSetting['2240'] = "0,0,1,1,1,0,1,0";
+      tutiSetting['2250'] = "0,0,0,1,1,0,1,0";
+      tutiSetting['2260'] = "0,0,1,0,0,1,1,0";
+      tutiSetting['2270'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2280'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2290'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2320'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2340'] = "0,0,0,0,0,0,1,0";
+      tutiSetting['4030'] = "0,0,0,0,0,0,0,1";
+      tutiSetting['4120'] = "0,0,0,0,0,0,0,1";
+      tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
+
+      var getCarWashWaitTime = function () {
         ReloadCarWaitTime();
+      }
 
-        // 通知ID毎の各エリアのリロード有無を設定
-        tutiSetting['2100'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2110'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2120'] = "0,1,1,0,0,1,1,0";
-        tutiSetting['2130'] = "0,0,1,0,0,1,1,0";
-        tutiSetting['2140'] = "1,0,1,1,0,0,1,0";
-        tutiSetting['2150'] = "0,1,1,1,1,1,1,0";
-        tutiSetting['2160'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2170'] = "0,0,1,0,0,1,1,0";
-        tutiSetting['2180'] = "1,1,1,1,1,0,1,0";
-        tutiSetting['2190'] = "0,1,1,0,0,1,1,0";
-        tutiSetting['2200'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2210'] = "1,0,1,0,0,0,1,0";
-        tutiSetting['2220'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2230'] = "0,0,1,1,0,0,1,0";
-        tutiSetting['2240'] = "0,0,1,1,1,0,1,0";
-        tutiSetting['2250'] = "0,0,0,1,1,0,1,0";
-        tutiSetting['2260'] = "0,0,1,0,0,1,1,0";
-        tutiSetting['2270'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2280'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2290'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2320'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2340'] = "0,0,0,0,0,0,1,0";
-        tutiSetting['4030'] = "0,0,0,0,0,0,0,1";
-        tutiSetting['4120'] = "0,0,0,0,0,0,0,1";
-        tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
+      setInterval(getCarWashWaitTime, 60000);
 
-        var getCarWashWaitTime = function () {
-            ReloadCarWaitTime();
-        }
-
-        setInterval(getCarWashWaitTime, 60000);
+      // HurryUp表示判定
+      var displayJudgment = function () {
+        HuryyUpDisplayJudgment();
+      }
+      setInterval(displayJudgment, 1000);
     }
 
     /////////////////////////////////////////////////////////////////////////
@@ -1429,6 +1441,30 @@ function InitSelectChips() {
         }
     });
 }
+
+// HurryUp表示判定
+function HuryyUpDisplayJudgment()
+{
+  $(".visitChip").each(function (index, element) {
+
+    if ($(element).find("#hurryUp").length == 0) {
+      return;
+    }
+
+    try {
+      var nowTime = new Date();
+      var kentiTime = new Date($(element).find("#KentiDate").val());
+      var elapsedTime = (nowTime.getTime() - kentiTime.getTime()) / 1000;
+
+      if (elapsedTime > SC9L20115.CONST.HURRY_UP_DISPLAY_TIME) {
+        $(element).find("#hurryUp").show();
+      }
+    } catch (e) {
+      // エラーが出ても何もしない。
+    }
+  });
+}
+
 
 /////////////////////////////////////////////////////////////////////////
 // 通知関連

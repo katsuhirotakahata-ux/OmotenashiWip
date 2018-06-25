@@ -85,6 +85,12 @@
     <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
+    <Compile Include="Interface\ISC9L09801Repository.cs" />
+    <Compile Include="Interface\ISC9L09802Repository.cs" />
+    <Compile Include="Interface\ISC9L09804Repository.cs" />
+    <Compile Include="Interface\ISC9L09805Repository.cs" />
+    <Compile Include="Interface\ISC9L09806Repository.cs" />
+    <Compile Include="Interface\ISC9L09807Repository.cs" />
     <Compile Include="Interface\ISC9L09803Repository.cs" />
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
@@ -104,6 +110,12 @@
     <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
+    <Compile Include="SC9L09801Repository.cs" />
+    <Compile Include="SC9L09802Repository.cs" />
+    <Compile Include="SC9L09804Repository.cs" />
+    <Compile Include="SC9L09805Repository.cs" />
+    <Compile Include="SC9L09806Repository.cs" />
+    <Compile Include="SC9L09807Repository.cs" />
     <Compile Include="SC9L09803Repository.cs" />
     <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />

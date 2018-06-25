@@ -1076,7 +1076,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 return string.Empty;
             }
-            return "  " + frameNo.Trim().PadLeft(7, '0');
+            var frameNoRef = frameNo.Trim().PadLeft(7, '0');
+            return frameNoRef.PadLeft(9, ' ');
         }
 
         /// <summary>

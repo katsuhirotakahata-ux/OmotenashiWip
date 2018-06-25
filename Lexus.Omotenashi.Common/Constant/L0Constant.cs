@@ -362,6 +362,39 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0007";
                 }
+
+                /// <summary>
+                /// ご用命固定選択項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfGoyoumei
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0021";
+                }
+
+                /// <summary>
+                /// メモ固定選択項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfMemo
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0022";
+                }
+
+                /// <summary>
+                /// 留意事項固定選択項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfRyui
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0023";
+                }
             }
 
             /// <summary>
@@ -590,6 +623,16 @@ namespace Lexus.Omotenashi.Common.Constant
                     }
                 }
 
+                /// <summary>
+                /// HurryUp!表示までの時間(単位:秒)
+                /// </summary>
+                public static class HurryUpDisplayTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0014";
+                }
             }
         }
 

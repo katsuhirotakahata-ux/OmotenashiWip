@@ -55,5 +55,47 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
         }
+
+        /// <summary>
+        /// ご用命入力補助マスタを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdGoyomei">ご用命コード</param>
+        /// <returns>ご用命入力補助マスタ情報</returns>
+        public GoyomeiMasterDTO GetGoyomeiMaster(string cdKaisya, string cdTenpo, string cdGoyomei)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL220M T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_GOYOMEI = :CD_GOYOMEI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_GOYOMEI", cdGoyomei.PadRight(3));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            if (dt.Rows.Count == 0)
+            {
+                return null;
+            }
+
+            var dto = new GoyomeiMasterDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
     }
 }

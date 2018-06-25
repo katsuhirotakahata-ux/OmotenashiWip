@@ -18,6 +18,7 @@
         <input type="hidden" id="YoyokuFlg" value="@item.FgYotei"/>
         <input type="hidden" id="NoWash" value="@item.NoWash"/>
         <input type="hidden" id="ControlKbn" value="@item.KbCtl"/>
+        <input type="hidden" id="KentiDate" value="@Model.GetDisplayValueOfDateTimeYMD(item.DtKenti)"/>
 
         <!-- 左ボタンエリア -->
         @if (Model.dispAreaType == "00")

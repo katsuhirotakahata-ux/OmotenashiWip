@@ -1,0 +1,33 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09801Model
+@{
+  ViewBag.Title = "Setting";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09801.css?201801101100">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09801.js?201801161457"></script>
+  <script>
+    // アクション設定
+    SC9L09801.ACTIONS.LOAD = '@Url.Action("Load")';
+  </script>
+}
+
+<!-- Loading -->
+<div id="SC9L09801-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- main部 -->
+<div class="SC9L09801-main">
+  <div class="SC9L09801-menu-list">
+  </div>
+</div>
+<!-- main部 -->

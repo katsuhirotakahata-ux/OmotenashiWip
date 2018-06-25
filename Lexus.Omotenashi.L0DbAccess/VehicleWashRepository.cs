@@ -2516,7 +2516,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L240V.KN_OKYAKUME,  -- お客様名");
             sb.AppendLine("   L240V.KN_SIYOSEI,   -- 使用者姓");
             sb.AppendLine("   L240V.KN_SIYOMEI,   -- 使用者名");
-            sb.AppendLine("   LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,   -- お客さま名漢字");
+            sb.AppendLine("   L240V.KJ_OKYAKUM,   -- お客さま名漢字");
             sb.AppendLine("   L240V.DD_SGYOED,    -- 作業完了時間");
             sb.AppendLine("   L240V.TM_SGYOED,    -- 作業完了時間");
             sb.AppendLine("   L315V.DT_WASHST,    -- 作業開始実績時間");
@@ -2603,7 +2603,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_KN_OKYAKUME KN_OKYAKUME,  -- お客様名");
             sb.AppendLine("  L010T.KN_OKYAKUSE KN_SIYOSEI, -- 使用者姓");
             sb.AppendLine("  L010T.KN_OKYAKUME KN_SIYOMEI, -- 使用者名");
-            sb.AppendLine("  L010T.KJ_OKYAKUM,   -- お客さま名漢字");
+            sb.AppendLine("  LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(L315V.Y_KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM,   -- お客さま名漢字");
             sb.AppendLine("  L315V.Y_DD_SGYOED DD_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.Y_TM_SGYOED TM_SGYOED,    -- 作業完了時間");
             sb.AppendLine("  L315V.DT_WASHST,    -- 作業開始実績時間");

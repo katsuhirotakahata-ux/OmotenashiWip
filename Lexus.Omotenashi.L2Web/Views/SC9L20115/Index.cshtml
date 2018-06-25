@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201711021700">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201801221000">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
 
@@ -26,7 +26,7 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201705100001")"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201707281300"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201801221000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201705100001")"></script>
@@ -84,14 +84,13 @@
       SC9L20115.SC9L20118ControllerPath = '@Url.Content("~/SC9L20118")';
       SC9L20115.PushSoundFilePath = '@Url.Content("~/Sound/003.mp3?201705100001")';
       SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
+
+      // HurryUp!表示までの時間
+      SC9L20115.CONST.HURRY_UP_DISPLAY_TIME = @Model.HurryUpDisplayTime;
     </script>
 }
-    @Html.HiddenFor(model => model.MSG20115009)
-    @Html.HiddenFor(model => model.MSG20115010)
-    @Html.HiddenFor(model => model.DelayTime)
     @Html.HiddenFor(model => model.ModoriTimeInterval)
     @Html.HiddenFor(model => model.MSG20115011)
-    @Html.HiddenFor(model => model.MSG20115012)
     @Html.HiddenFor(model => model.MSG20115013)
     @Html.HiddenFor(model => model.IsDispLoungeAndon)
     

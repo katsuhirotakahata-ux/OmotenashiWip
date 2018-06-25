@@ -66,6 +66,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IScStaffControlService _ScStaffControlService;
         private ISC9L09803Service _SC9L09803Service;
 
+        private ISC9L09801Service _SC9L09801;
+        private ISC9L09802Service _SC9L09802;
+        private ISC9L09804Service _SC9L09804;
+        private ISC9L09805Service _SC9L09805;
+        private ISC9L09806Service _SC9L09806;
+        private ISC9L09807Service _SC9L09807;
+
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
         private ITVWL303MService _TVWL303MService = null;
@@ -463,6 +470,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L00252Service SC9L00252Service
         {
             get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09801Service SC9L09801
+        {
+            get { return _SC9L09801 ?? (_SC9L09801 = BizProxy<ISC9L09801Service>.Create(new SC9L09801Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09802Service SC9L09802
+        {
+            get { return _SC9L09802 ?? (_SC9L09802 = BizProxy<ISC9L09802Service>.Create(new SC9L09802Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09804Service SC9L09804
+        {
+            get { return _SC9L09804 ?? (_SC9L09804 = BizProxy<ISC9L09804Service>.Create(new SC9L09804Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09805Service SC9L09805
+        {
+            get { return _SC9L09805 ?? (_SC9L09805 = BizProxy<ISC9L09805Service>.Create(new SC9L09805Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09806Service SC9L09806
+        {
+            get { return _SC9L09806 ?? (_SC9L09806 = BizProxy<ISC9L09806Service>.Create(new SC9L09806Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09807Service SC9L09807
+        {
+            get { return _SC9L09807 ?? (_SC9L09807 = BizProxy<ISC9L09807Service>.Create(new SC9L09807Service((L0ServiceContext)this))); }
         }
 
         /// <summary>
