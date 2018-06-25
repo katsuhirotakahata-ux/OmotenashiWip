@@ -130,7 +130,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             //検索条件漢字チェック
-            bool isKanji = IsKanji(word);
+            bool? isKanji = null;
+
+            if (!string.IsNullOrEmpty(word))
+            {
+                isKanji = IsKanji(word);
+            }
 
             if (isKanji == false)
             {
@@ -192,7 +197,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             //検索条件漢字チェック
-            bool isKanji = IsKanji(word);
+            bool? isKanji = null;
+
+            if (!string.IsNullOrEmpty(word))
+            {
+                isKanji = IsKanji(word);
+            }
 
             if (isKanji == false)
             {
