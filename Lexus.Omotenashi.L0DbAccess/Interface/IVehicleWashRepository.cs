@@ -276,8 +276,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
         /// <param name="syainCd"></param>
+        /// <param name="kbTanmatsu"></param>
+        /// <param name="kbKanryo"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWipeInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu);
+        List<WashInfoDTO> GetWipeInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu, string kbKanryo);
 
         /// <summary>
         /// 洗車予約が既にあるか確認する
@@ -298,7 +300,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="targetDate"></param>
         /// <param name="syainCd"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWashInfoListAW(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu);
+        List<WashInfoDTO> GetWashInfoListAW(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu, string kbKanryo);
 
         /// <summary>
         /// 洗車一覧リスト取得

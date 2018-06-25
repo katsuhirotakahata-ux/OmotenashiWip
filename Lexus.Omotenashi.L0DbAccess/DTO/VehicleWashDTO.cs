@@ -675,6 +675,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_WASHST")]
         public DateTime? washStartTime { get; set; }
 
+        /// <summary>
+        /// 入庫状態フラグ 0:未入庫 1:入庫済
+        /// </summary>
+        [Column("FG_NYUKO")]
+        public string fgNyuko { get; set; }
+
+        /// <summary>
+        /// 整備洗車フラグ 0:洗車 1:入整備洗車
+        /// </summary>
+        [Column("FG_SEIBI")]
+        public string fgSeibi { get; set; }
+
     }
 
 

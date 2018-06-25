@@ -70,9 +70,46 @@ SC9L40101.VehicleWashNumber = new Object();
  */
 SC9L40101.WashWaitVehicleList = new Array();
 /**
+ * 洗車拭上完了リスト  
+ */
+SC9L40101.FinishList = new Array();
+/**
  * 一時間当たりの洗車台数
  */
 SC9L40101.WashNumberPerHour = 0;
+/**
+ * 入庫フラグ
+ */
+SC9L40101.NyukoFlg = false;
+/**
+ * 洗車フラグ
+ */
+SC9L40101.WashFlg = false;
+/**
+ * 整備フラグ
+ */
+SC9L40101.ServiceFlg = false;
+/**
+ * 完了車両フラグ
+ */
+SC9L40101.FinishFlg = false;
+
+/**
+ * 入庫フラグのローカルストレージキー名
+ */
+SC9L40101.NyukoFlgKey = 'SC9L40101.NyukoFlg';
+/**
+ * 洗車フラグのローカルストレージキー名
+ */
+SC9L40101.WashFlgKey = 'SC9L40101.WashFlg';
+/**
+ * 整備フラグのローカルストレージキー名
+ */
+SC9L40101.ServiceFlgKey = 'SC9L40101.ServiceFlg';
+/**
+ * 完了車両フラグのローカルストレージキー名
+ */
+SC9L40101.FinishFlgKey = 'SC9L40101.FinishFlg';
 
 /**
  * 読み込み
@@ -91,6 +128,12 @@ SC9L40101.Load = function() {
     success: function(data) {
       // 全データの読み込みが完了
       SC9L40101.SetData(data);
+
+      // 完了車両フラウが立っていたら、
+      if (SC9L40101.FinishFlg) {
+        // 完了車両データを読み込む
+        SC9L40101.GetFinishList();
+      }
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       // エラーが発生
@@ -98,6 +141,33 @@ SC9L40101.Load = function() {
     }
   });
 }
+
+/**
+ * 完了車両データ読み込み
+ */
+SC9L40101.GetFinishList = function () {
+  SC9L40101.ShowLoading();
+  $.ajax({
+    type: 'POST',
+    url: SC9L40101.ControllerPath + '/GetFinishList',
+    data: {
+      'cdKaisya': SC9L40101.cdKaisya,
+      'cdTenpo': SC9L40101.cdTenpo,
+      'cdSyain': SC9L40101.cdSyain,
+    },
+    success: function (data) {
+      // 完了車両データの読み込みが完了
+      SC9L40101.FinishList = data.WashWaitVehicleList;
+      SC9L40101.SetChipList(data.WashWaitVehicleList, true);
+      SC9L40101.HideLoading();
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+    }
+  });
+}
+
 /**
  * 登録
  */
@@ -177,7 +247,7 @@ SC9L40101.SetData = function(data) {
   SC9L40101.SetWaitTime(data.WashWaitTime);
   SC9L40101.SetWorkerNumber(data.WorkerNumber);
   SC9L40101.WashWaitVehicleList = data.WashWaitVehicleList;
-  SC9L40101.SetChipList(data.WashWaitVehicleList);
+  SC9L40101.SetChipList(data.WashWaitVehicleList, false);
   SC9L40101.WashNumberPerHour = data.WashNumberPerHour;
   SC9L40101.SetUpdateWashFrameTimer();
   SC9L40101.HideLoading();
@@ -186,9 +256,30 @@ SC9L40101.SetData = function(data) {
  * アンドン画面に件数をセットします
  */
 SC9L40101.SetWashNumber = function (data, waitTime, workerNumber) {
-  // 予定
-  $('#wait-num').text(data.wait.TotalNumber);
+  // 洗車待ち数
+  var washNumber = data.wait.FreeNumber + data.wait.OtherNumber;
+  if (washNumber >= 100) {
+    $('#wash-wait-num').addClass('hundred-display');
+  }
+  else {
+    $('#wash-wait-num').removeClass('hundred-display');
+  }
+  $('#wash-wait-num').text(washNumber);
+  // 整備待ち数
+  if (data.wait.MaintNumber >= 100) {
+    $('#service-wait-num').addClass('hundred-display');
+  }
+  else {
+    $('#service-wait-num').removeClass('hundred-display');
+  }
+  $('#service-wait-num').text(data.wait.MaintNumber);
   // 完了
+  if (data.comp.TotalNumber >= 100) {
+    $('#finish-num').addClass('hundred-display');
+  }
+  else {
+    $('#finish-num').removeClass('hundred-display');
+  }
   $('#finish-num').text(data.comp.TotalNumber);
 }
 /**
@@ -263,18 +354,28 @@ SC9L40101.SetUpdateWashFrameTimer = function () {
 /**
  * リストにチップをセットします
  */
-SC9L40101.SetChipList = function(data) {
+SC9L40101.SetChipList = function(data, kanryo) {
   SC9L40101.waitCount = 0;
   $('#chip-list').find('div').remove();
   var a = new Array();
   var a = new Array();
   var a = new Array();
   var a = new Array();
+
   for (var i = 0; i < data.length; i++) {
     var item = data[i];
+    if (!SC9L40101.isTargetItem(item)) {
+      continue;
+    }
     var chip = '';
     chip += '<div class="reservation-chip active" id="' + i + '" style="display: block;">';
-    chip += '<div class="chip-num">' + SC9L40101.GetStatusName(item) + '</div>';
+    if (kanryo) {
+      SC9L40101.waitCount += 1;
+      chip += '<div class="chip-num">' + SC9L40101.waitCount + '</div>';
+    }
+    else {
+      chip += '<div class="chip-num">' + SC9L40101.GetStatusName(item) + '</div>';
+    }
     chip += '<div class="chip-carinfo">';
     chip += '<div class="chip-carinfo-model-box">';
     chip += '<div class="chip-carinfo-model">' + (item.model || '') + '</div>';
@@ -300,27 +401,46 @@ SC9L40101.SetChipList = function(data) {
     chip += '</div>';
     chip += '</div>';
     chip += '</div>';
-    chip += '<div class="chip-schedule">';
-    chip += '<div class="chip-start ' + SC9L40101.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
-    chip += '<span>' + SC9L40101.GetTime(item.dispStartTime) + '</span>';
-    chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
-    chip += '</div>';
-    chip += '<div class="chip-finish ' + SC9L40101.CheckOverTime(item.workEndTime) + '">完了：';
-    chip += '<span>' + SC9L40101.GetTime(item.dispEndTime) + '</span>';
-    chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
-    chip += '</div>';
-    chip += '</div>';
+    if (kanryo) {
+      chip += '<div class="chip-schedule">';
+      chip += '<div class="chip-start">着工：';
+      chip += '<span>' + SC9L40101.GetTime(item.workActStartTime) + '</span>';
+      chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
+      chip += '</div>';
+      chip += '<div class="chip-finish">完了：';
+      chip += '<span>' + SC9L40101.GetTime(item.workActEndTime) + '</span>';
+      chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
+      chip += '</div>';
+      chip += '</div>';
+    }
+    else {
+      chip += '<div class="chip-schedule">';
+      chip += '<div class="chip-start ' + SC9L40101.CheckOverTime(item.workStartTime, item.workActStartTime) + '">着工：';
+      chip += '<span>' + SC9L40101.GetTime(item.dispStartTime) + '</span>';
+      chip += '<span class="chip-start-check">' + SC9L40101.GetTime(item.workStartTime) + '</span>';
+      chip += '</div>';
+      chip += '<div class="chip-finish ' + SC9L40101.CheckOverTime(item.workEndTime) + '">完了：';
+      chip += '<span>' + SC9L40101.GetTime(item.dispEndTime) + '</span>';
+      chip += '<span class="chip-finish-check">' + SC9L40101.GetTime(item.workEndTime) + '</span>';
+      chip += '</div>';
+      chip += '</div>';
+    }
     chip += '</div>';
     chip = $(chip);
     // ステータス確認
-    if (item.CdStatus == '01') {
+    if (kanryo) {
       chip.addClass('schedule-chip');
-    } else if (item.CdStatus == '10') {
-      chip.addClass('working-chip');
     }
-    // 特急確認
-    if (item.FgExpress == '1') {
-      chip.addClass('urgent-chip');
+    else {
+      if (item.CdStatus == '01') {
+        chip.addClass('schedule-chip');
+      } else if (item.CdStatus == '10') {
+        chip.addClass('working-chip');
+      }
+      // 特急確認
+      if (item.FgExpress == '1') {
+        chip.addClass('urgent-chip');
+      }
     }
     chip.click(function() {
       SC9L40101.SetPop(this.id);
@@ -330,11 +450,35 @@ SC9L40101.SetChipList = function(data) {
   }
   $('#chip-list').scrollTop(1);
 }
+
+/**
+ * 表示するデータを判定する
+ */
+SC9L40101.isTargetItem = function (item) {
+  if ((SC9L40101.NyukoFlg) && (item.FgNyuko != '1')) {
+    return false;
+  }
+  if ((SC9L40101.WashFlg) && (item.FgSeibi != '0')) {
+    return false;
+  }
+  if ((SC9L40101.ServiceFlg) && (item.FgSeibi != '1')) {
+    return false;
+  }
+
+  return true;
+}
+
 /**
  * ポップアップにデータをセットします
  */
-SC9L40101.SetPop = function(index) {
-  var item = SC9L40101.WashWaitVehicleList[index];
+SC9L40101.SetPop = function (index) {
+  var item;
+  if (!SC9L40101.FinishFlg) {
+    item = SC9L40101.WashWaitVehicleList[index];
+  }
+  else {
+    item = SC9L40101.FinishList[index];
+  }
   $('#popup .chip-carinfo-model').text(item.model || '');
   $('#popup .chip-carinfo-color').text(SC9L40101.FormatColor(item.color));
   $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
@@ -349,36 +493,55 @@ SC9L40101.SetPop = function(index) {
   }
   $('#popup .chip-consideration').html(SC9L40101.CommaToNewLine(item.ryui));
   $('#popup .chip-order').html(SC9L40101.CommaToNewLine(item.Sntagyme));
-  if (item.CdStatus == '01') {
+  if (!SC9L40101.FinishFlg) {
+    if (item.CdStatus == '01') {
+      // 開始ボタンの設定
+      $('#popup-start').removeClass('button-gray');
+      $('#popup-start').addClass('button-blue');
+      $('#popup-start').text('開始');
+      $('#popup-start').unbind('click');
+      $('#popup-start').click(function () {
+        SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_START);
+        SC9L40101.HidePop();
+      });
+      // 完了ボタンの設定
+      $('#popup-complete').removeClass('button-blue');
+      $('#popup-complete').addClass('button-gray');
+      $('#popup-complete').prop('disabled', true);
+      $('#popup-complete').unbind('click');
+    } else if (item.CdStatus == '10') {
+      // 取消ボタンの設定
+      $('#popup-start').removeClass('button-gray');
+      $('#popup-start').addClass('button-blue');
+      $('#popup-start').text('取消');
+      $('#popup-start').unbind('click');
+      $('#popup-start').click(function () {
+        SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_CANCEL);
+        SC9L40101.HidePop();
+      });
+      // 完了ボタンの設定
+      $('#popup-complete').removeClass('button-gray');
+      $('#popup-complete').addClass('button-blue');
+      $('#popup-complete').prop('disabled', false);
+      $('#popup-complete').unbind('click');
+      $('#popup-complete').click(function () {
+        SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_END);
+        SC9L40101.HidePop();
+      });
+    }
+  }
+  else {
     // 開始ボタンの設定
     $('#popup-start').text('開始');
+    $('#popup-start').removeClass('button-blue');
+    $('#popup-start').addClass('button-gray');
+    $('#popup-start').prop('disabled', true);
     $('#popup-start').unbind('click');
-    $('#popup-start').click(function() {
-      SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_START);
-      SC9L40101.HidePop();
-    });
     // 完了ボタンの設定
     $('#popup-complete').removeClass('button-blue');
     $('#popup-complete').addClass('button-gray');
     $('#popup-complete').prop('disabled', true);
     $('#popup-complete').unbind('click');
-  } else if (item.CdStatus == '10') {
-    // 取消ボタンの設定
-    $('#popup-start').text('取消');
-    $('#popup-start').unbind('click');
-    $('#popup-start').click(function() {
-      SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_CANCEL);
-      SC9L40101.HidePop();
-    });
-    // 完了ボタンの設定
-    $('#popup-complete').removeClass('button-gray');
-    $('#popup-complete').addClass('button-blue');
-    $('#popup-complete').prop('disabled', false);
-    $('#popup-complete').unbind('click');
-    $('#popup-complete').click(function() {
-      SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_END);
-      SC9L40101.HidePop();
-    });
   }
 }
 /**
@@ -553,10 +716,83 @@ SC9L40101.defaultScroll = function(eventName) {
   }
 }
 
+/**
+ * 入庫ボタンを更新する
+ */
+SC9L40101.changeNyukoFlag = function (flag) {
+  if (flag) {
+    $('#nyuko-num-box').addClass('button-on');
+  }
+  else {
+    $('#nyuko-num-box').removeClass('button-on');
+  }
+  SC9L40101.NyukoFlg = flag;
+
+  // ローカルストレージに入庫フラグを保存
+  localStorage.setItem(SC9L40101.NyukoFlgKey, (SC9L40101.NyukoFlg ? '1' : ''));
+}
+
+/**
+ * 洗車待ちボタンを更新する
+ */
+SC9L40101.changeWashFlag = function (flag) {
+  if (flag) {
+    $('#wash-num-box').addClass('button-on');
+  }
+  else {
+    $('#wash-num-box').removeClass('button-on');
+  }
+  SC9L40101.WashFlg = flag;
+
+  // ローカルストレージに洗車待ちフラグを保存
+  localStorage.setItem(SC9L40101.WashFlgKey, (SC9L40101.WashFlg ? '1' : ''));
+}
+
+/**
+ * 整備待ちボタンを更新する
+ */
+SC9L40101.changeServiceFlag = function (flag) {
+  if (flag) {
+    $('#service-num-box').addClass('button-on');
+  }
+  else {
+    $('#service-num-box').removeClass('button-on');
+  }
+  SC9L40101.ServiceFlg = flag;
+
+  // ローカルストレージに整備待ちフラグを保存
+  localStorage.setItem(SC9L40101.ServiceFlgKey, (SC9L40101.ServiceFlg ? '1' : ''));
+}
+
+/**
+ * 完了車両ボタンを更新する
+ */
+SC9L40101.changeFinishFlag = function (flag) {
+  if (flag) {
+    $('#finish-num-box').addClass('button-on');
+  }
+  else {
+    $('#finish-num-box').removeClass('button-on');
+  }
+  SC9L40101.FinishFlg = flag;
+
+  // ローカルストレージに完了車両フラグを保存
+  localStorage.setItem(SC9L40101.FinishFlgKey, (SC9L40101.FinishFlg ? '1' : ''));
+}
+
 // jQuery
 $(function() {
   // 画面表示時の処理
-  $(document).ready(function() {
+  $(document).ready(function () {
+    SC9L40101.NyukoFlg = (localStorage.getItem(SC9L40101.NyukoFlgKey) == '1');
+    SC9L40101.changeNyukoFlag(SC9L40101.NyukoFlg);
+    SC9L40101.WashFlg = (localStorage.getItem(SC9L40101.WashFlgKey) == '1');
+    SC9L40101.changeWashFlag(SC9L40101.WashFlg);
+    SC9L40101.ServiceFlg = (localStorage.getItem(SC9L40101.ServiceFlgKey) == '1');
+    SC9L40101.changeServiceFlag(SC9L40101.ServiceFlg);
+    SC9L40101.FinishFlg = (localStorage.getItem(SC9L40101.FinishFlgKey) == '1');
+    SC9L40101.changeFinishFlag(SC9L40101.FinishFlg);
+
     // スクロールを無効にする
     $(window).on('touchmove.noScroll', function(event) {
       event.preventDefault();
@@ -644,10 +880,51 @@ $(function() {
     SC9L40101.Load();
   });
   // ロゴ
-  $('#titleArea').click(function() {
+  $('#titleArea').click(function () {
     // 再読み込み
     location.reload();
   });
+  // 入庫
+  $('#nyuko-num-box').click(function () {
+    SC9L40101.changeNyukoFlag(!SC9L40101.NyukoFlg);
+    if (SC9L40101.NyukoFlg) {
+      SC9L40101.changeFinishFlag(false);
+    }
+    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
+  });
+  // 洗車待ち
+  $('#wash-num-box').click(function () {
+    SC9L40101.changeWashFlag(!SC9L40101.WashFlg);
+    if (SC9L40101.WashFlg) {
+      SC9L40101.changeServiceFlag(false);
+      SC9L40101.changeFinishFlag(false);
+    }
+    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
+  });
+  // 整備待ち
+  $('#service-num-box').click(function () {
+    SC9L40101.changeServiceFlag(!SC9L40101.ServiceFlg);
+    if (SC9L40101.ServiceFlg) {
+      SC9L40101.changeWashFlag(false);
+      SC9L40101.changeFinishFlag(false);
+    }
+    SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
+  });
+  // 完了台数
+  $('#finish-num-box').click(function () {
+    SC9L40101.changeFinishFlag(!SC9L40101.FinishFlg);
+    if (SC9L40101.FinishFlg) {
+      SC9L40101.changeNyukoFlag(false);
+      SC9L40101.changeWashFlag(false);
+      SC9L40101.changeServiceFlag(false);
+
+      SC9L40101.GetFinishList();
+    }
+    else {
+      SC9L40101.SetChipList(SC9L40101.WashWaitVehicleList, false);
+    }
+  });
+
   // 作業人数
   $('#worker-num-box').click(function () {
     // マスタメンテナンス画面へ遷移
@@ -672,16 +949,20 @@ $(function() {
   // 予定時間以降になったら赤くする処理
   $('#header-time').change(function() {
     // 開始時間が現在の時間以降になったら赤くする
-    $('.chip-start-check').each(function(index, element) {
-      if ($(this).text() <= SC9L40101.GetTime(new Date()) &&
-        $(this).parent().parent().parent().hasClass('schedule-chip')) {
-        $(this).parent().addClass('chip-over-time');
+    $('.chip-start-check').each(function (index, element) {
+      if (!SC9L40101.FinishFlg) {
+        if ($(this).text() <= SC9L40101.GetTime(new Date()) &&
+          $(this).parent().parent().parent().hasClass('schedule-chip')) {
+          $(this).parent().addClass('chip-over-time');
+        }
       }
     });
     // 完了時間が現在の時間以降になったら赤くする
     $('.chip-finish-check').each(function(index, element) {
-      if ($(this).text() <= SC9L40101.GetTime(new Date())) {
-        $(this).parent().addClass('chip-over-time');
+      if (!SC9L40101.FinishFlg) {
+        if ($(this).text() <= SC9L40101.GetTime(new Date())) {
+          $(this).parent().addClass('chip-over-time');
+        }
       }
     });
   });
