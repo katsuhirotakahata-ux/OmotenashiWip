@@ -765,6 +765,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("NO_STALL")]
         public int NO_STALL { get; set; }
 
+        /// <summary>
+        /// DUO区分
+        /// </summary>
+        [Column("KB_DUO")]
+        public string KBDUO { get; set; }
+
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();

@@ -108,6 +108,11 @@ SC9L40102.ServiceFlgKey = 'SC9L40102.ServiceFlg';
 SC9L40102.FinishFlgKey = 'SC9L40102.FinishFlg';
 
 /**
+ * タッチイベントのイベント名
+ */
+SC9L40102.EVENTNAME_TOUCHSTART = 'touchstart';
+
+/**
  * 読み込み
  */
 SC9L40102.Load = function() {
@@ -397,7 +402,7 @@ SC9L40102.SetChipList = function(data, kanryo) {
         chip.addClass('urgent-chip');
       }
     }
-    chip.click(function() {
+    chip.on(SC9L40102.EVENTNAME_TOUCHSTART, function() {
       SC9L40102.SetPop(this.id);
       SC9L40102.ShowPop();
     });
@@ -454,8 +459,8 @@ SC9L40102.SetPop = function (index) {
       $('#popup-start').removeClass('button-gray');
       $('#popup-start').addClass('button-blue');
       $('#popup-start').text('開始');
-      $('#popup-start').unbind('click');
-      $('#popup-start').click(function () {
+      $('#popup-start').off(SC9L40102.EVENTNAME_TOUCHSTART);
+      $('#popup-start').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
         SC9L40102.Commit(item.cdVcl, item.rttId, SC9L40102.STATUS_START);
         SC9L40102.HidePop();
       });
@@ -463,14 +468,14 @@ SC9L40102.SetPop = function (index) {
       $('#popup-complete').removeClass('button-blue');
       $('#popup-complete').addClass('button-gray');
       $('#popup-complete').prop('disabled', true);
-      $('#popup-complete').unbind('click');
+      $('#popup-complete').off(SC9L40102.EVENTNAME_TOUCHSTART);
     } else if (item.CdStatus == '10') {
       // 取消ボタンの設定
       $('#popup-start').removeClass('button-gray');
       $('#popup-start').addClass('button-blue');
       $('#popup-start').text('取消');
-      $('#popup-start').unbind('click');
-      $('#popup-start').click(function () {
+      $('#popup-start').off(SC9L40102.EVENTNAME_TOUCHSTART);
+      $('#popup-start').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
         SC9L40102.Commit(item.cdVcl, item.rttId, SC9L40102.STATUS_CANCEL);
         SC9L40102.HidePop();
       });
@@ -478,8 +483,8 @@ SC9L40102.SetPop = function (index) {
       $('#popup-complete').removeClass('button-gray');
       $('#popup-complete').addClass('button-blue');
       $('#popup-complete').prop('disabled', false);
-      $('#popup-complete').unbind('click');
-      $('#popup-complete').click(function () {
+      $('#popup-complete').off(SC9L40102.EVENTNAME_TOUCHSTART);
+      $('#popup-complete').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
         SC9L40102.Commit(item.cdVcl, item.rttId, SC9L40102.STATUS_END);
         SC9L40102.HidePop();
       });
@@ -491,12 +496,12 @@ SC9L40102.SetPop = function (index) {
     $('#popup-start').removeClass('button-blue');
     $('#popup-start').addClass('button-gray');
     $('#popup-start').prop('disabled', true);
-    $('#popup-start').unbind('click');
+    $('#popup-start').off(SC9L40102.EVENTNAME_TOUCHSTART);
     // 完了ボタンの設定
     $('#popup-complete').removeClass('button-blue');
     $('#popup-complete').addClass('button-gray');
     $('#popup-complete').prop('disabled', true);
-    $('#popup-complete').unbind('click');
+    $('#popup-complete').off(SC9L40102.EVENTNAME_TOUCHSTART);
   }
 }
 /**
@@ -737,6 +742,10 @@ SC9L40102.changeFinishFlag = function (flag) {
 
 // jQuery
 $(function() {
+  var supportTouch = 'ontouchend' in document;
+
+  SC9L40102.EVENTNAME_TOUCHSTART = supportTouch ? 'touchstart' : 'mousedown';
+
   // 画面表示時の処理
   $(document).ready(function() {
     SC9L40102.NyukoFlg = (localStorage.getItem(SC9L40102.NyukoFlgKey) == '1');
@@ -835,12 +844,12 @@ $(function() {
     SC9L40102.Load();
   });
   // ロゴ
-  $('#titleArea').click(function() {
+  $('#titleArea').on(SC9L40102.EVENTNAME_TOUCHSTART, function() {
     // 再読み込み
     location.reload();
   });
   // 入庫
-  $('#nyuko-num-box').click(function () {
+  $('#nyuko-num-box').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
     SC9L40102.changeNyukoFlag(!SC9L40102.NyukoFlg);
     if (SC9L40102.NyukoFlg) {
       SC9L40102.changeFinishFlag(false);
@@ -848,7 +857,7 @@ $(function() {
     SC9L40102.SetChipList(SC9L40102.WipeWaitVehicleList, false);
   });
   // 洗車待ち
-  $('#wash-num-box').click(function () {
+  $('#wash-num-box').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
     SC9L40102.changeWashFlag(!SC9L40102.WashFlg);
     if (SC9L40102.WashFlg) {
       SC9L40102.changeServiceFlag(false);
@@ -857,7 +866,7 @@ $(function() {
     SC9L40102.SetChipList(SC9L40102.WipeWaitVehicleList, false);
   });
   // 整備待ち
-  $('#service-num-box').click(function () {
+  $('#service-num-box').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
     SC9L40102.changeServiceFlag(!SC9L40102.ServiceFlg);
     if (SC9L40102.ServiceFlg) {
       SC9L40102.changeWashFlag(false);
@@ -866,7 +875,7 @@ $(function() {
     SC9L40102.SetChipList(SC9L40102.WipeWaitVehicleList, false);
   });
   // 完了台数
-  $('#finish-num-box').click(function () {
+  $('#finish-num-box').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
     SC9L40102.changeFinishFlag(!SC9L40102.FinishFlg);
     if (SC9L40102.FinishFlg) {
       SC9L40102.changeNyukoFlag(false);
@@ -881,21 +890,21 @@ $(function() {
   });
 
   // 作業人数
-  $('#worker-num-box').click(function () {
+  $('#worker-num-box').on(SC9L40102.EVENTNAME_TOUCHSTART, function () {
     // マスタメンテナンス画面へ遷移
     location.href = SC9L40102.MasterMaintenancePath + '?cdKaisya=' + SC9L40102.cdKaisya + '&cdTenpo=' + SC9L40102.cdTenpo + '&backUrl=' + encodeURIComponent(location.href);
   });
   // 作業人数定期更新
   SC9L40102.UpdateWorkerNumber();
   // ポップアップの黒背景
-  $('#overlay').click(function() {
+  $('#overlay').on(SC9L40102.EVENTNAME_TOUCHSTART, function() {
     if (SC9L40102.isReception) {
       SC9L40102.Load();
     }
     SC9L40102.HidePop();
   });
   // ポップアップの×ボタン
-  $('#btn-pop-close').click(function() {
+  $('#btn-pop-close').on(SC9L40102.EVENTNAME_TOUCHSTART, function() {
     if (SC9L40102.isReception) {
       SC9L40102.Load();
     }
