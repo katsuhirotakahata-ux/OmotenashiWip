@@ -502,7 +502,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (DateTime.Now.Date < back.Date && (t == null || t.Data.Count > 0))
                 {
                     // 翌日以降で空きがない場合は先頭枠を返す
-                    t = past.First();
+                    t = past.FirstOrDefault();
                 }
             }
             return t;
