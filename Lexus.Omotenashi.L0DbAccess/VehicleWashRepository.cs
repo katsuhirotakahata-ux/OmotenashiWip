@@ -1259,15 +1259,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="statusFlg"></param>
         /// <param name="cdStatus"></param>
         /// <param name="isService"></param>
-        /// <param name="workProcess">洗車工程区分</param>
         /// <returns></returns>
-        public int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService, string workProcess)
+        public int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService)
         {
-            return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rtt, null, null, cdStatusDB, cdSyain, statusFlg, cdStatus, isService, workProcess);
+            return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rtt, null, null, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
         }
-        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService, string workProcess) 
+        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService) 
         { 
-            return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, null, washPlan, washNo, cdStatusDB, cdSyain, statusFlg, cdStatus, isService, workProcess);
+            return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, null, washPlan, washNo, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
         }
          /// <summary>
         /// 洗車拭上実績を登録する
@@ -1280,7 +1279,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdSyain">社員コード</param>
         /// <param name="cdStatus">ステータスコード</param>
         /// <returns></returns>
-        private int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rtt, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService, string workProcess)
+        private int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rtt, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService)
         {
             var sb = new StringBuilder();
             using (DbCommand cmd = this.Connection.CreateCommand())
@@ -1299,103 +1298,45 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("   CD_STTSWORK = :CD_STATUS,  ");
                 }
 
-                // 洗車工程別処理
-                switch (workProcess)
+                switch (statusFlg)
                 {
-                    // 洗車工程区分が標準値のとき
-                    case L3Constant.DB.KB_WPROCESS.DEFAULT:
-                        switch (statusFlg)
+                    case VEHICLE_MAINTE:   /* 整備の実績登録 */
+                        break;
+                    case VEHICLE_WASH:     /* 洗車の実績登録 */
+
+                        sb.AppendLine("    CD_WASHSTAT   = :CD_STATUSDB,");
+                        switch (cdStatusDB)
                         {
-                            case VEHICLE_MAINTE:   /* 整備の実績登録 */
+                            case L3Constant.DB.CD_WASHSTAT.WAIT:        /* 待ち */
+                                sb.AppendLine(" CD_WASHSYAIN = NULL,      ");
+                                sb.AppendLine(" DT_WASHST    = NULL,      ");
                                 break;
-                            case VEHICLE_WASH:     /* 洗車の実績登録 */
-
-                                sb.AppendLine("    CD_WASHSTAT   = :CD_STATUSDB,");
-                                switch (cdStatusDB)
-                                {
-                                    case L3Constant.DB.CD_WASHSTAT.WAIT:        /* 待ち */
-                                        sb.AppendLine(" CD_WASHSYAIN = NULL,      ");
-                                        sb.AppendLine(" DT_WASHST    = NULL,      ");
-                                        break;
-                                    case L3Constant.DB.CD_WASHSTAT.WORKING:     /* 開始 */
-                                        sb.AppendLine(" DT_WASHST    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
-                                        break;
-                                    case L3Constant.DB.CD_WASHSTAT.COMPLETE:    /* 完了 */
-                                        sb.AppendLine(" DT_WASHED    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
-                                        break;
-                                }
+                            case L3Constant.DB.CD_WASHSTAT.WORKING:     /* 開始 */
+                                sb.AppendLine(" DT_WASHST    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
                                 break;
-                            case VEHICLE_WIPE:     /* 拭上の実績登録 */
-
-                                sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
-                                switch (cdStatusDB)
-                                {
-                                    case L3Constant.DB.CD_WIPESTAT.WAIT:        /* 待ち */
-                                        sb.AppendLine(" DT_WIPEST    = NULL,      ");
-                                        sb.AppendLine(" CD_WIPESYAIN = NULL,      ");
-                                        break;
-                                    case L3Constant.DB.CD_WIPESTAT.WORKING:     /* 開始 */
-                                        sb.AppendLine(" DT_WIPEST    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
-                                        break;
-                                    case L3Constant.DB.CD_WIPESTAT.COMPLETE:    /* 完了 */
-                                        sb.AppendLine(" DT_WIPEED    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
-                                        break;
-                                }
+                            case L3Constant.DB.CD_WASHSTAT.COMPLETE:    /* 完了 */
+                                sb.AppendLine(" DT_WASHED    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
                                 break;
                         }
                         break;
-                    // 洗車工程区分が1工程のとき
-                    case L3Constant.DB.KB_WPROCESS.SINGLE:
-                        switch (statusFlg)
-                        {
-                            case VEHICLE_MAINTE:   /* 整備の実績登録 */
-                                break;
-                            case VEHICLE_WASH:     /* 洗車の実績登録 */
+                    case VEHICLE_WIPE:     /* 拭上の実績登録 */
 
-                                sb.AppendLine("    CD_WASHSTAT   = :CD_STATUSDB,");
-                                switch (cdStatusDB)
-                                {
-                                    case L3Constant.DB.CD_WASHSTAT.WAIT:        /* 待ち */
-                                        sb.AppendLine(" CD_WASHSYAIN = NULL,      ");
-                                        sb.AppendLine(" DT_WASHST    = NULL,      ");
-                                        break;
-                                    case L3Constant.DB.CD_WASHSTAT.WORKING:     /* 開始 */
-                                        sb.AppendLine(" DT_WASHST    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
-                                        break;
-                                    case L3Constant.DB.CD_WASHSTAT.COMPLETE:    /* 完了 */
-                                        // 洗車完了時に拭上完了までステータスを進める
-                                        sb.AppendLine(" DT_WASHED    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
-                                        sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
-                                        sb.AppendLine(" DT_WIPEST    =  SYSDATE,  ");
-                                        sb.AppendLine(" DT_WIPEED    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
-                                        break;
-                                }
+                        sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
+                        switch (cdStatusDB)
+                        {
+                            case L3Constant.DB.CD_WIPESTAT.WAIT:        /* 待ち */
+                                sb.AppendLine(" DT_WIPEST    = NULL,      ");
+                                sb.AppendLine(" CD_WIPESYAIN = NULL,      ");
                                 break;
-                            case VEHICLE_WIPE:     /* 拭上の実績登録 */
-                                // オペレーション上、通らない想定
-                                sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
-                                switch (cdStatusDB)
-                                {
-                                    case L3Constant.DB.CD_WIPESTAT.WAIT:        /* 待ち */
-                                        sb.AppendLine(" DT_WIPEST    = NULL,      ");
-                                        sb.AppendLine(" CD_WIPESYAIN = NULL,      ");
-                                        break;
-                                    case L3Constant.DB.CD_WIPESTAT.WORKING:     /* 開始 */
-                                        sb.AppendLine(" DT_WIPEST    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
-                                        break;
-                                    case L3Constant.DB.CD_WIPESTAT.COMPLETE:    /* 完了 */
-                                        sb.AppendLine(" DT_WIPEED    =  SYSDATE,  ");
-                                        sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
-                                        break;
-                                }
+                            case L3Constant.DB.CD_WIPESTAT.WORKING:     /* 開始 */
+                                sb.AppendLine(" DT_WIPEST    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
+                                break;
+                            case L3Constant.DB.CD_WIPESTAT.COMPLETE:    /* 完了 */
+                                sb.AppendLine(" DT_WIPEED    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
                                 break;
                         }
                         break;
@@ -1420,28 +1361,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":NO_WASH", washNo);
 
                 }
-
-                // 洗車工程別処理
-                switch (workProcess)
+                switch (statusFlg)
                 {
-                    // 洗車工程区分が標準値のとき
-                    case L3Constant.DB.KB_WPROCESS.DEFAULT:
-                        switch (statusFlg)
-                        {
-                            case VEHICLE_WASH:     /* 洗車の実績登録 */
-                                sb.AppendLine("   AND ( CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
-                                break;
-                            case VEHICLE_WIPE:     /* 拭上の実績登録 */
-                                sb.AppendLine("   AND ( CD_WIPESYAIN IS NULL OR CD_WIPESYAIN = :CD_SYAIN)");
-                                break;
-                        }
+                    case VEHICLE_WASH:     /* 洗車の実績登録 */
+                        sb.AppendLine("   AND ( CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
                         break;
-                    // 洗車工程区分が1工程のとき
-                    case L3Constant.DB.KB_WPROCESS.SINGLE:
-                        if (statusFlg == VEHICLE_WASH)
-                                    sb.AppendLine("   AND ( CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
+                    case VEHICLE_WIPE:     /* 拭上の実績登録 */
+                        sb.AppendLine("   AND ( CD_WIPESYAIN IS NULL OR CD_WIPESYAIN = :CD_SYAIN)");
                         break;
                 }
+
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
@@ -1716,7 +1645,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.MJ_RYUUI,               -- 25.留意事項");
             sb.AppendLine("  L240V.MJ_SNTAGYME,            -- 26.受付時その他ご用命");
             sb.AppendLine("  CASE WHEN L240V.NO_UMOKUTEKI > 1 THEN 'その他'");
-            sb.AppendLine("       WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH   THEN '洗車'");
+            sb.AppendLine("       WHEN L315V.KB_LINK = '02'   THEN '洗車'");
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,    -- 27.洗車ステータス");
             sb.AppendLine("   L240V.DD_HKYOTEI,            -- 28.引渡予定日");
             sb.AppendLine("   L240V.TM_HKYOTEI,            -- 29.引渡予定時間");
@@ -1798,7 +1727,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315V.Y_MJ_SNTAGYME,                       -- 26.受付時その他ご用命");
             sb.AppendLine("  CASE WHEN YOYAKU.NO_UMOKUTEKI > 1");
             sb.AppendLine("       THEN 'その他'");
-            sb.AppendLine("       WHEN YOYAKU.CD_MOKUTEKI = :CD_UMOKUTEKI_WASH THEN '洗車'");
             sb.AppendLine("       ELSE '整備' END AS MJ_SENSYA,         -- 27.洗車ステータス");
             sb.AppendLine("   L315V.Y_DD_HKYOTEI,                       -- 28.引渡予定日");
             sb.AppendLine("   L315V.Y_TM_HKYOTEI,                       -- 29.引渡予定時間");
@@ -1825,7 +1753,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("LEFT JOIN");
             sb.AppendLine("    (SELECT");
             sb.AppendLine("      CD_YOYAKU,");
-            sb.AppendLine("      CD_MOKUTEKI,");
             sb.AppendLine("      YOYAKU_WORK.CNT NO_UMOKUTEKI");
             sb.AppendLine("    FROM");
             sb.AppendLine("      TVWL101T L101T");
@@ -1881,7 +1808,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
                 cmd.Add(":KB_LINK", L3Constant.DB.KB_LINK.SMB);
                 cmd.Add(":KB_ZOKUGARA", "0");
-                cmd.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
@@ -2015,7 +1941,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.MJ_RYUUI,     -- 留意事項                                                        ");
             sb.AppendLine("  L240V.MJ_SNTAGYME,  -- 受付時その他ご用命                                              ");
             sb.AppendLine("  CASE WHEN L240V.NO_UMOKUTEKI > 1 THEN 'その他'                                         ");
-            sb.AppendLine("       WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH THEN '洗車'                          ");
+            sb.AppendLine("       WHEN L315T.KB_LINK = '02'   THEN '洗車'                                           ");
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,                                                             ");
             sb.AppendLine("  L240V.DD_HKYOTEI,   -- 引渡予定日         (追加)                                       ");
             sb.AppendLine("  L240V.TM_HKYOTEI,   -- 引渡予定時間       (追加)                                       ");
@@ -2103,7 +2029,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ) MJ_RYUUI,	    				-- 25.留意事項										");
             sb.AppendLine("     L242V.MJ_VALUE AS MJ_SNTAGYME, 	-- 26.受付時その他ご用命							");
             sb.AppendLine("     CASE WHEN YOYAKU.NO_UMOKUTEKI > 1 THEN 'その他'										");
-            sb.AppendLine("          WHEN YOYAKU.CD_MOKUTEKI = :CD_UMOKUTEKI_WASH   THEN '洗車'                     ");
             sb.AppendLine("          ELSE '整備'																	");
             sb.AppendLine("     END MJ_SENSYA,				-- 来店目的												");
             sb.AppendLine("     L101T.DD_HKYOTEI, 			-- 引渡予定日  											");
@@ -2139,7 +2064,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ON  L010T.CD_CSTMR = L013T.CD_CSTMR												    ");
             sb.AppendLine("     LEFT JOIN	--予約テーブルより来店目的数を算出										");
             sb.AppendLine("         (   SELECT																		");
-            sb.AppendLine("                 CD_YOYAKU, CD_MOKUTEKI, YOYAKU_WORK.CNT NO_UMOKUTEKI	                ");
+            sb.AppendLine("                 CD_YOYAKU, YOYAKU_WORK.CNT NO_UMOKUTEKI									");
             sb.AppendLine("             FROM																		");
             sb.AppendLine("                 TVWL101T L101T															");
             sb.AppendLine("                 INNER JOIN																");
@@ -2221,7 +2146,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
                 cmd.Add(":KB_LINK", L3Constant.DB.KB_LINK.SMB);
                 cmd.Add(":KB_ZOKUGARA", "0");
-                cmd.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
@@ -2361,7 +2285,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L240V.DD_UMODORI,       -- 戻り時間(日)       ");
             sb.AppendLine("   L240V.TM_UMODORI,       -- 戻り時間(時分)     ");
             sb.AppendLine("   L240V.MJ_SNTAGYME,  -- 受付時その他ご用命");
-            sb.AppendLine("   CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH");
+            sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_OMOTENASHI");
             sb.AppendLine("     THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("   L240V.DD_HKYOTEI,   -- 引渡予定日");
             sb.AppendLine("   L240V.TM_HKYOTEI,   -- 引渡予定時間");
@@ -2513,6 +2437,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 cmd.Add(":CD_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
@@ -2521,7 +2446,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
                 cmd.Add(":LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
-                cmd.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);

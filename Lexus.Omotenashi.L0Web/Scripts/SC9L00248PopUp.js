@@ -45,50 +45,32 @@ SC9L00248.Show = function (rttId, cdCstmr, cdVcl, callBackLoadComplete, callBack
   SC9L00248.CallBackRegist = callBackRegist;
   SC9L00248.CallBackCancel = callBackCancel;
 
-  //// iFrame生成
-  //frame = $('<iframe id="POPUP_SC9L00248" class="popup" src="' + SC9L00248.controllerPath + '/Index?rttId=' + rttId + '&cdCstmr=' + cdCstmr + '&cdVcl=' + cdVcl + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+  // iFrame生成
+  frame = $('<iframe id="POPUP_SC9L00248" class="popup" src="' + SC9L00248.controllerPath + '/Index?rttId=' + rttId + '&cdCstmr=' + cdCstmr + '&cdVcl=' + cdVcl + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
-  //$("body").append(frame);
+  $("body").append(frame);
 
-  //frame.load(function () {
-  //  $(this).show();
-  //  if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
-  //    callBackLoadComplete();
-  //  }
-  //});
-
-  var popup = $("<div id='POPUP_SC9L00248'></div>");
-  popup.load(SC9L00248.controllerPath + '/Index?rttId=' + rttId + '&cdCstmr=' + cdCstmr + '&cdVcl=' + cdVcl, function () {
-      $("#POPUP_SC9L00248").removeClass("ui-dialog-content");
-      $("#POPUP_SC9L00248").removeClass("ui-widget-content");
-      $(this).show();
-      if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
-          callBackLoadComplete();
-      }
+  frame.load(function () {
+    $(this).show();
+    if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
+      callBackLoadComplete();
+    }
   });
 
-  var frame = popup.dialog({
-      modal: true,
-      overlay: { backgroundColor: '#000', opacity: '0.5' },
-      draggable: true,
-      width: 467,
-      height: 765,
-      title: 'メモ',
-      dialogClass: "memoDlg",    //ダイアログのclass
-      resizable: false,
-      open: function (event, ui) {
-          $(this).css('width', '465px');  // Dialog内に表示するiframeの幅の設定
-          $(this).css('height', '766px'); // Dialog内に表示するiframeの高さの設定
-          $('.ui-dialog-titlebar-close').hide(); // titlebarのcloseボタンを隠す
-          $("#POPUP_SC9L00248").removeClass("ui-dialog-content");
-          $("#POPUP_SC9L00248").removeClass("ui-widget-content");
-      },
-      close: function () {
-          frame.dialog("destroy");
-          setTimeout(function () {
-              popup.remove();
-          }, 500);
-      }
+  $("#POPUP_SC9L00248").dialog({
+    modal: true,
+    overlay: { backgroundColor: '#000', opacity: '0.5' },
+    draggable: true,
+    width: 467,
+    height: 765,
+    title: 'メモ',
+    dialogClass: "memoDlg",    //ダイアログのclass
+    resizable: false,
+    open: function (event, ui) {
+      $(this).css('width', '465px');  // Dialog内に表示するiframeの幅の設定
+      $(this).css('height', '766px'); // Dialog内に表示するiframeの高さの設定
+      $('.ui-dialog-titlebar-close').hide(); // titlebarのcloseボタンを隠す
+    }
   });
 
   // dialogのheightがautoになっているのを上書き
@@ -100,11 +82,6 @@ SC9L00248.Show = function (rttId, cdCstmr, cdVcl, callBackLoadComplete, callBack
 
   // dialogのoverlayのクリックイベント（ダイアログごと消去）
   $(document).on("click", ".ui-widget-overlay", function () {
-    // ローディングアイコン表示中は無効化する
-    if ($("#SC9L00248_Loading").is(':visible')) {
-      return;
-    }
-
     SC9L00248.Cancel();
   });
 }
@@ -133,17 +110,17 @@ SC9L00248.Cancel = function () {
  * メモ情報登録・編集の閉じる処理
  */
 SC9L00248.Hide = function () {
-    $('.ui-dialog-titlebar-close').click();
-  //$(".ui-dialog-content").dialog("close");
-  //frame.hide();
 
-  //// 削除する前にフォーカスをセットする
-  //var dummyText = $('<input type="text" style="position:absolute; left:0px; top:0px;"/>');
-  //$('body').append(dummyText);
-  //dummyText.focus();
-  //dummyText.remove();
+  $(".ui-dialog-content").dialog("close");
+  frame.hide();
 
-  //setTimeout(function () {
-  //  frame.remove();
-  //}, 500);
+  // 削除する前にフォーカスをセットする
+  var dummyText = $('<input type="text" style="position:absolute; left:0px; top:0px;"/>');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
+  setTimeout(function () {
+    frame.remove();
+  }, 500);
 }

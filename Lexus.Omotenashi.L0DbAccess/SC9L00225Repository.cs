@@ -859,12 +859,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND (P008.CD_STAFFTEN = :CD_TENPO OR T08.CD_JTTENPO = :CD_TENPO )");
             }
 
-            sql.AppendLine("  ORDER BY ");
-            sql.AppendLine("        CASE WHEN P008.CD_STAFFTEN = :CD_TENPO THEN 0 ");
-            sql.AppendLine("             ELSE 1");
-            sql.AppendLine("        END");
-            sql.AppendLine("      , T05.DT_KOSIN DESC");
-
             command.CommandText = sql.ToString();
 
             // パラメータ構築
@@ -1112,83 +1106,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
 
             return dt;
-        }
-
-
-        /// <summary>
-        /// おもてなし顧客車両情報を取得（存在チェック用）
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録NO陸支名称</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
-        public DataTable GetCarAndCustInfoForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
-        {
-            DbCommand command = this.Connection.CreateCommand();
-
-            // SQL構築
-            StringBuilder sql = new StringBuilder();
-
-            sql.AppendLine("SELECT");
-            sql.AppendLine("    T1.*");
-            sql.AppendLine("  , T2.*");
-            sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL010T T1");
-            sql.AppendLine("  INNER JOIN TVWL011T T2");
-            sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
-
-            sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
-
-            if (!string.IsNullOrEmpty(rikusimKj))
-            {
-                sql.AppendLine("          AND RTRIM(T2.KJ_RIKUSIM, ' 　') = :KJ_RIKUSIM ");
-                command.Add(":KJ_RIKUSIM", rikusimKj);
-            }
-            if (!string.IsNullOrEmpty(noSyasyuKb))
-            {
-                sql.AppendLine("          AND TRIM(T2.KB_NOSYASYU) = :KB_NOSYASYU ");
-                // 登録NO車種区分(右半角スペース埋め)
-                string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
-                command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
-            }
-            if (!string.IsNullOrEmpty(noGyotaiCd))
-            {
-                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAI) = :CD_NOGYOTAI ");
-                // 登録NO業態コード(半角カナ変換)
-                string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
-                            Microsoft.VisualBasic.VbStrConv.Katakana |
-                            Microsoft.VisualBasic.VbStrConv.Narrow,
-                            0x411);
-                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
-            }
-            if (!string.IsNullOrEmpty(noSeiriNo))
-            {
-                sql.AppendLine("          AND TRIM(T2.NO_NOSEIRI) = :NO_NOSEIRI");
-                // 登録NO整理番号(左0埋め)
-                string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
-                command.Add(":NO_NOSEIRI", keyNoSeiriNo);
-            }
-
-            command.CommandText = sql.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_KAISYA", kaisyaCd);
-
-            // 実行
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-
-            if (dt != null && dt.Rows.Count != 0)
-            {
-                return dt;
-            }
-
-            // 取得できない場合はNULL
-            return null;
         }
 
         /// <summary>

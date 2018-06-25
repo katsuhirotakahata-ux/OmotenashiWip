@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             try
             {
                 l0Context.Start();
-                int code = l0Context.VehicleWash.SendResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+                int code = l0Context.VehicleWash.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
                 l0Context.Success();
             }
             catch (Exception ex)
@@ -165,6 +165,43 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 l0Context.Abort();
                 Log.Error(ex);
                 msg = WebUtil.GetErrorMessage(FuncDivision, FuncName, FuncId);
+            }
+
+            // 通知送信
+            if (msg == SUCCESS_MESSAGE)
+            {
+                // 通知IDの判定
+                string tutiCd = "0";
+                switch (cdStatus)
+                {
+                    case "30":
+                        tutiCd = CARWASH_WAIT;
+                        break;
+                    case "31":
+                        tutiCd = CARWASH_START;
+                        break;
+                    case "32":
+                        tutiCd = CARWASH_COMPLETE;
+                        break;
+                    default:
+                        break;
+                }
+
+                // 通知の内容を作成
+                Dictionary<string, string> parameters = new Dictionary<string, string>();
+                parameters[KAISYA_CD] = cdKaisya;
+                parameters[TENPO_CD] = cdTenpo;
+                if (rttId.HasValue)
+                {
+                    parameters[RTT_CD] = rttId.Value.ToString();
+                }
+
+                Log.Trace("通知送信 開始");
+                // 通知送信
+                // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
+                l0Context = new L0ServiceContext(FuncId);
+                l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, tutiCd, parameters);
+                Log.Trace("通知送信 終了");
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

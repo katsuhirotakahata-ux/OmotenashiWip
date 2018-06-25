@@ -9,37 +9,27 @@
 <head>
     <title>メモ情報登録・編集</title>
 
+    <!-- CSS -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00248.css")" />
+
+    <!-- script -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00248.js?2017090041700")"></script>
     <script>
         // 引数退避
-        SC9L00248PopUp.rttId = @Model.CdRtt;
-        SC9L00248PopUp.cstmrCd = @Model.CstmrCd;
-        SC9L00248PopUp.vclCd = @Model.VclCd;
+        SC9L00248.rttId = @Model.CdRtt;
+        SC9L00248.cstmrCd = @Model.CstmrCd;
+        SC9L00248.vclCd = @Model.VclCd;
         
         // 申し送り読み込み
-        SC9L00248PopUp.loadAll(SC9L00248PopUp.cstmrCd, SC9L00248PopUp.vclCd, SC9L00248PopUp.rttId);
+        SC9L00248.loadAll(SC9L00248.cstmrCd, SC9L00248.vclCd, SC9L00248.rttId);
 
-        // jQuery
-        $(function () {
-
-            // キャンセルボタン
-            $('.SC9L00248-cancel').click(function () {
-                SC9L00248.Cancel();
-            });
-
-            // 登録ボタン押下
-            $('.SC9L00248-commit').click(function () {
-                SC9L00248PopUp.commit()
-                .done(function () {
-                    // 全データの保存が完了
-                    SC9L00248.Regist();
-                })
-                .fail(function (msg) {
-                    // エラーが発生
-                    alert(msg);
-                    SC9L00248PopUp.hideLoading();
-                });
-            });
-        });
     </script>
 </head>
 <body>
@@ -61,7 +51,7 @@
                     <ul id="SC9L00248-pop-choice-ul">
                     </ul>
                 </div>
-                <div id="SC9L00248-transfer-func-setting" class="SC9L00248-free" style="height:5px;"></div>
+                <div id="SC9L00248-transfer-func-setting" class="SC9L00248-free"></div>
                 <div style="float:left;">
                     <ul id="SC9L00248-func-setting-ul">
                     </ul>

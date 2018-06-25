@@ -410,11 +410,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
         #region 洗車拭上リスト取得サービス
         /// <summary>
         /// 洗車拭上リスト取得サービス
-        /// ※現在使用していない　2017/10/20 北中
         /// </summary>
         /// <param name="paraXml"></param>
         /// <returns></returns>
-        /// [WebMethod]
+        [WebMethod]
         [ValidateInput(false)]
         public IC9L30907ResponseXmlData IC9L30907(string paraXml)
         {
@@ -492,11 +491,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
         #region 洗車拭上実績登録サービス
         /// <summary>
         /// 洗車拭上実績登録サービス
-        /// ※現在使用していない　2017/10/20 北中
         /// </summary>
         /// <param name="paraXml"></param>
         /// <returns></returns>
-        /// [WebMethod]
+        [WebMethod]
         [ValidateInput(false)]
         public IC9L30909ResponseXmlData IC9L30909(string paraXml)
         {

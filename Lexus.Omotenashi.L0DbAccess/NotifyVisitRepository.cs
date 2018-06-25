@@ -297,7 +297,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
-            sb.AppendLine("  , CD_DCSTMR = :CD_DCSTMR");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT");
             sb.AppendLine("(");
