@@ -385,7 +385,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_OKYAKU", dto.CdOkyaku ?? string.Empty);
                         command.Add(":DT_YOYAKU", dto.DtYoyaku ?? "99999999");
                         command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
-                        command.Add(":TM_YOTEI", dto.TmYotei ?? "0000");
+
+                        if (string.IsNullOrWhiteSpace(dto.TmYotei))
+                        {
+                            command.Add(":TM_YOTEI", "0000");
+                        }
+                        else
+                        {
+                            command.Add(":TM_YOTEI", dto.TmYotei);
+                        }
+
                         command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
                         command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
                         command.Add(":KJ_OKYAKUM1", dto.KjOkyakum1 ?? string.Empty);

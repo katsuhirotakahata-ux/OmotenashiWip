@@ -73,10 +73,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 			IC9L00306Model watchSettings = new IC9L00306Model();
 
 			// 洗車機能使用有無取得
-			SettingMasterModel useWashFunc = new SettingMasterModel();
-			useWashFunc = ServiceContext.SettingMaster.GetSettingMaster(request.Detail.CdKaisya, request.Detail.CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
-
-			watchSettings.UseWashFunc = useWashFunc.SettingValue;
+			SettingMasterModel useWashFunc = ServiceContext.SettingMaster.GetSettingMaster(request.Detail.CdKaisya, request.Detail.CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+            if (useWashFunc != null)
+            {
+                watchSettings.UseWashFunc = useWashFunc.SettingValue;
+            }
+            else
+            {
+                watchSettings.UseWashFunc = L0Constant.TVWL003MConst.L0.WashManageKbn.OFF;
+            }
 
 			return watchSettings;
 		}

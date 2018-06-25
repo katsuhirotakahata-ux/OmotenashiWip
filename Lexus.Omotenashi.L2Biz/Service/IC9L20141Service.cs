@@ -210,21 +210,33 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public static class ItemError
         {
             /// <summary>
-            /// データ存在エラー
+            /// データ存在エラー(1101)
             /// </summary>
             public static readonly string MandatoryError = "1101";
 
             /// <summary>
-            /// モジュール固有エラー
+            /// モジュール固有エラー(5001)
             /// </summary>
             /// <remarks>洗車を実施する目的が複数指定されている</remarks>
             public static readonly string CarWashDuplicateInputError = "5001";
 
             /// <summary>
-            /// モジュール固有エラー
+            /// モジュール固有エラー(5002)
             /// </summary>
             /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている</remarks>
             public static readonly string CarWashExclusiveError = "5002";
+
+            /// <summary>
+            /// モジュール固有エラー(5003)
+            /// </summary>
+            /// <remarks>更新対象の来店通知情報のステータスがお出迎え中でない場合</remarks>
+            public static readonly string StatusError = "5003";
+
+            /// <summary>
+            /// モジュール固有エラー(5004)
+            /// </summary>
+            /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている</remarks>
+            public static readonly string NotVisitStoreTodayError = "5004";
 
             /// <summary>
             /// データ登録エラー
@@ -348,9 +360,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 排他チェック
             // 来店通知情報を取得
             Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+
+            // 来店通知情報が取得できない場合(当日の来店通知でない)
+            if (dto == null)
+            {
+                throw new WebServiceException(ItemError.NotVisitStoreTodayError, ItemErrorMessage.ModuleError);
+            }
+
+            // ステータスがお出迎え中でない場合
             if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
             {
-                throw new WebServiceException("5001", "排他チェックエラー");
+                throw new WebServiceException(ItemError.StatusError, "排他チェックエラー");
             }
         }
 
@@ -413,7 +433,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 // すでに洗車予約が含まれている場合はエラー
                                 if (!carWashCancelflag)
                                 {
-                                    throw new WebServiceException("5003", "排他チェックエラー");
+                                    throw new WebServiceException(ItemError.CarWashExclusiveError, "排他チェックエラー");
                                 }
                                 else
                                 {
@@ -460,7 +480,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         if (yoteiRows.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p.Field<string>("CD_MOKUTEKI"))) && 
                             L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(cdmokuteki))
                         {
-                            throw new WebServiceException("5003", "排他チェックエラー");
+                            throw new WebServiceException(ItemError.CarWashExclusiveError, "排他チェックエラー");
                         }
 
                         // 予約ID採番
@@ -503,7 +523,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 対象0件の場合
                 if (ret == 0)
                 {
-                    throw new WebServiceException("5001", "排他チェックエラー");
+                    throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
                 }
 
                 //来店通知情報を登録
