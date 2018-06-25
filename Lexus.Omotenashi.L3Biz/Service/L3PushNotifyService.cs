@@ -870,6 +870,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param["TANTO"] = dto.Tanto;
             //担当SCコード
             param["TANTOCODE"] = dto.CdStaff;
+            // L0サービス作成(サービス表示区分取得のため)
+            L0ServiceContext L0Service = new L0ServiceContext(funcId, this.ServiceContext);
+            SettingMasterModel setting = L0Service.SettingMaster.GetSettingMaster(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
+            //担当TS(サービス表示区分が非表示でない時)
+            param["TANTOTS"] = setting.SettingValue != "0" ? dto.TantoTS : "";
             //自店舗客フラグ
             param["FGOWN"] = (dto.CdStaffTenpo == cp.cdTenpo ? "1" : "0");
             // 来店時刻

@@ -83,6 +83,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       L240V.CD_STAFF,      -- スタッフコード
                       L240V.CD_STAFFTEN,   -- スタッフ店舗コード
                       L240V.MJ_WTANTO,     -- 担当SC
+                      L240V.KJ_MEKA,       -- 担当TS
                       L240V.MJ_UMOKUTEKI,  -- 来店目的
                       L240V.DT_KENTI,      -- 来店時間
                       L240V.DD_SGYOED,     -- 作業完了予定年月日
@@ -141,6 +142,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CdStaff       = dt.Rows[0]["CD_STAFF"].ToString();
                     result.CdStaffTenpo  = dt.Rows[0]["CD_STAFFTEN"].ToString();
                     result.Tanto         = dt.Rows[0]["MJ_WTANTO"].ToString();
+                    result.TantoTS       = dt.Rows[0]["KJ_MEKA"].ToString();
                     result.Raiten        = (DateTime)dt.Rows[0]["DT_KENTI"];
                     result.DdSagyo       = dt.Rows[0]["DD_SGYOED"].ToString();
                     result.TmSagyo       = dt.Rows[0]["TM_SGYOED"].ToString();

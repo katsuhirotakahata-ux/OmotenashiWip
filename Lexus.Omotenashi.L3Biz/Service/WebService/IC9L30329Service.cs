@@ -168,6 +168,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                             customer.DrinkCustomerInfo[i].DrinkInfoDataList, drinkInfoDTO);
             }
 
+            // 設定値マスタからサービス入庫区分取得
+            SettingMasterModel setting = L0Service.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
+            customer.KbServiceDisp = setting.SettingValue;
+
             return customer;
         }
 
@@ -236,6 +240,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                     ? "1"
                                     : "0",
                     Daisya = customerInfo.Daisyame != null ? customerInfo.Daisyame : "",
+                    TantoCode = customerInfo.TantoSCCd != null ? customerInfo.TantoSCCd : "",
+                    TantoTS = (customerInfo.TantoTSMei != null) && (customerInfo.KbServiceDisp != "0") ? customerInfo.TantoTSMei : "",
                 };
 
                 // DrinkInfo値の設定

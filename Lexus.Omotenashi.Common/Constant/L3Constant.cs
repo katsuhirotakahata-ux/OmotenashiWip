@@ -19,6 +19,11 @@ namespace Lexus.Omotenashi.Common.Constant
         public const string L00 = "L00";
 
         /// <summary>
+        /// 予約
+        /// </summary>
+        public const string L01 = "L01";
+
+        /// <summary>
         /// 人・車管理システム
         /// </summary>
         public const string L03 = "L03";
@@ -243,6 +248,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0001:次回呈茶予定の間隔
             /// </summary>
             public const string NEXT_TEICYA_TIME = "0001";
+            
+            /// <summary>
+            /// 0001:サービス表示区分（L01）
+            /// </summary>
+            public const string KB_SERVICE_DISP = "0001";
 
             /// <summary>
             /// 0002:時間経過による呈茶必要/不要区分

@@ -50,6 +50,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string TantoSCMei { get; set; }
 
         /// <summary>
+        /// 担当TS名
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string TantoTSMei { get; set; }
+
+        /// <summary>
+        /// 担当SCコード
+        /// </summary>
+        [Column("CD_STAFF")]
+        public string TantoSCCd { get; set; }
+
+        /// <summary>
         /// 担当SCペア名
         /// </summary>
         [Column("KJ_TANSCPMEI")]
@@ -251,6 +263,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }
+
+        /// <summary>
+        /// サービス表示区分(設定値マスタ)
+        /// </summary>
+        public string KbServiceDisp { get; set; }
 
         ///// <summary>
         ///// 予約情報

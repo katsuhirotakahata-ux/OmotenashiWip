@@ -87,6 +87,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdStaff { get; set; }
 
         /// <summary>
+        /// 担当TS名
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string KjTStanto { get; set; }
+
+        /// <summary>
         /// 担当店舗コード
         /// </summary>
         [Column("CD_STAFFTEN")]

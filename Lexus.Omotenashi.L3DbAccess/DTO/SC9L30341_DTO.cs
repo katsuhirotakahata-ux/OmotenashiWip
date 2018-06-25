@@ -84,6 +84,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string MjWtanto { get; set; }
 
         /// <summary>
+        /// 担当TS社員名
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string MjTStanto { get; set; }
+
+        /// <summary>
         /// 車名
         /// </summary>
         [Column("MJ_SYASYU")]
