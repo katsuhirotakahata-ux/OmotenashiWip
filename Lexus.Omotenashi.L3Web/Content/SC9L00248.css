@@ -27,7 +27,12 @@ html, body {
 	scrollbar-3dlight-color:#767676;
 	scrollbar-darkshadow-color:#1c1c1c;
 }
-
+#POPUP_SC9L00248 {
+  background: #595959;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 25px;
+  color: #dee1e3;
+}
 /*申し送り*/
 .detailsbox-acceptance02 {
 	width: 465px;
