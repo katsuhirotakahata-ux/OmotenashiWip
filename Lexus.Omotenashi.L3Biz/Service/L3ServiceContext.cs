@@ -51,6 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private IIC9L30505Service _IC9L30505 = null;                      // 作業応対登録WebService
         private IIC9L30917Service _IC9L30917 = null;                      // 洗車開始実績登録WebService
         private IIC9L30919Service _IC9L30919 = null;                      // セルフ洗車／サービス洗車一覧取得WebService
+        private IIC9L30920Service _IC9L30920 = null;                      // 洗車有無切り替えWebService
         #endregion 
 
         #endregion
@@ -282,6 +283,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public IIC9L30919Service IC9L30919Service
         {
             get { return _IC9L30919 ?? (_IC9L30919 = BizProxy<IIC9L30919Service>.Create(new IC9L30919Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 洗車有無切り替えWebService
+        /// </summary>
+        public IIC9L30920Service IC9L30920Service
+        {
+            get { return _IC9L30920 ?? (_IC9L30920 = BizProxy<IIC9L30920Service>.Create(new IC9L30920Service((L3ServiceContext)this))); }
         }
         #endregion
 

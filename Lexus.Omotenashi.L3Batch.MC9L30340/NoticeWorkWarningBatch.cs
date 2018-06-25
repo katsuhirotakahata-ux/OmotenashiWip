@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L3Batch
                         NoticeWorkComp(commonParam, instoreCustomer, setting.SettingValue, wMgSetting.SettingValue);
                     }
 
-                    if (wCompNtcSetting.SettingValue == L3Constant.DB.KB_WORK_COMP_NOTICE.ON)
+                    if (wDlyNtcSetting.SettingValue == L3Constant.DB.KB_WORK_DELAY_NOTICE.ON)
                     {//作業遅延通知区分が1: 通知有　になっている場合
                         // 作業遅延警告通知フラグ更新
                         NoticeWorkTien(commonParam, instoreCustomer, setting.SettingValue, wMgSetting.SettingValue);
@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L3Batch
             List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&                 // 作業完了日時が現在日付より過去
                                                                                                    warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
                                                                                                    IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
-                                                                                                   IsWorkComped(warning, kbWashManage) == false &&                          // 作業完了していない
+                                                                                                   IsWorkTien(warning, kbWashManage) == true &&                             // 作業遅延している
                                                                                                    warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                 // 通知OKである
                                                                                                    warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
             foreach (MC9L30340Model data in workTienList)
@@ -463,6 +463,62 @@ namespace Lexus.Omotenashi.L3Batch
                 }
             }
             return isWorkComped;
+        }
+
+        /// <summary>
+        /// 作業遅延取得
+        /// </summary>
+        /// <param name="checkData"></param>
+        /// <returns>true:作業遅延あり  false:作業遅延なし</returns>
+        static bool IsWorkTien(MC9L30340Model checkData, string kbWashManage)
+        {
+            bool isWorkTien = true;
+
+            if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            {
+                // 来店目的が「サービス」
+                if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.ON ||
+                    kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
+                {
+                    // 洗車管理区分が1: 洗車管理有 または2: セルフ洗車の時
+                    if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
+                        checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                        checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                    {
+                        // 作業ステータスが「整備完了」かつ「洗車完了」かつ「拭上完了」 
+                        isWorkTien = false;
+                    }
+                }
+                else
+                {
+                    // 洗車管理区分が0: 洗車管理無の時
+                    if (checkData.CdMntStts == L3Constant.DB.CD_MAINTSTAT.COMPLETE)
+                    {
+                        // 作業ステータスが「整備完了」
+                        isWorkTien = false;
+                    }
+                }
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            {
+                // 来店目的が「洗車」
+                if (kbWashManage == L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)
+                {
+                    // 洗車管理区分が2: セルフ洗車の時
+                    isWorkTien = false;
+                }
+                else
+                {
+                    // 洗車管理区分が2: セルフ洗車【以外】の時
+                    if (checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                        checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
+                    {
+                        // 作業ステータスが「洗車完了」かつ「拭上完了」
+                        isWorkTien = false;
+                    }
+                }
+            }        
+            return isWorkTien;
         }
 
     }

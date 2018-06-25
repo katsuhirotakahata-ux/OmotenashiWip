@@ -640,7 +640,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 commonResult.ResultCode = wex.ResultCode;
                 commonResult.Message = wex.Message;
                 resultList.Add(commonResult);
-                Log.Error(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+                Log.Info(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
             }
             catch (InvalidOperationException xmlEx)
             {

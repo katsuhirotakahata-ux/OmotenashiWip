@@ -1695,14 +1695,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
+            // セルフ洗車/サービス洗車一覧整理用
+            List<WashInfoDTO> tempWashDataSeiRiList = new List<WashInfoDTO>(washDataDTOList);
+
+            // セルフ洗車/サービス洗車一覧初期化
+            washDataDTOList = new List<WashInfoDTO>();
+            // 引渡し時間
+            DateTime tmHkyoutei = new DateTime();
+
             // 取得データの整理
-            for (int i = 0; i < washDataDTOList.Count; i++ )
+            foreach (WashInfoDTO resData in tempWashDataSeiRiList)
             {
                 // セルフ洗車の場合、作業完了時間に [ＲＦＩＤ紐づけ時間＋ 洗車枠時間 ] をセット
-                if (washDataDTOList[i].KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
+                if (resData.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
                 {
-                    washDataDTOList[i].DtWorkComp = washDataDTOList[i].DtWorkComp.Add(TimeSpan.FromMinutes(washTime));
+                    resData.DtWorkComp = resData.DtWorkComp.Add(TimeSpan.FromMinutes(washTime));
                 }
+                // SMBの場合
+                else if (resData.KbLink == L3Constant.DB.KB_LINK.SMB)
+                {
+                    if (resData.DdHkyoTei != null && resData.TmHkyoTei != null)
+                    {
+                        // 引渡し時間をdatetimeに変換
+                        tmHkyoutei = DateTime.Parse(resData.DdHkyoTei.Insert(4, "/").Insert(7, "/") + " " + resData.TmHkyoTei.Insert(2, ":") + ":00");
+                        // 現在の日時と比較し、SMB引渡時間が現在時間を過ぎたとき、次のレコード処理する
+                        if (tmHkyoutei.CompareTo(DateTime.Parse(DateTime.Now.ToString("yyyy/MM/dd HH:mm:00"))) < 0)
+                        {
+                            continue;
+                        }
+                    }
+                }
+
+                washDataDTOList.Add(resData);
             }
 
             // SMB実績ステータス取得
@@ -1711,13 +1735,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 for(int i = 0; i < washDataDTOList.Count; i++)
                 {
-                    // 取得したSMB実績ステータスをWashInfoDTOのSMB実績ステータスにセット
-                    foreach (SMBINFODTO smbDTO in smbInfoList)
+                    if (washDataDTOList[i].KbLink == L3Constant.DB.KB_LINK.SMB)
                     {
-                        if (washDataDTOList[i].CdSmbYoYaKu == smbDTO.CdSmbYoYaKu)
+                        // 取得したSMB実績ステータスをWashInfoDTOのSMB実績ステータスにセット
+                        foreach (SMBINFODTO smbDTO in smbInfoList)
                         {
-                            washDataDTOList[i].CdSmbJiseKiST = smbDTO.CdSmbJiseKiST;
-                            break;
+                            if (washDataDTOList[i].CdSmbYoYaKu == smbDTO.CdSmbYoYaKu)
+                            {
+                                washDataDTOList[i].CdSmbJiseKiST = smbDTO.CdSmbJiseKiST;
+                                break;
+                            }
                         }
                     }
                 }
@@ -1840,6 +1867,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 開始時間を算出
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
             }
+            // セルフ洗車/サービス洗車一覧取得対応
+            else if (mode == WashListType.WashAppleWatch)
+            {
+                // 無料枠取得
+                free.AddRange(targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                    .OrderBy(o => o.DtWorkComp)
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r)));
+
+                // 予約枠取得
+                reservAll.AddRange(targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
+                    .OrderBy(o => o.DtWorkComp)
+                    // 開始時間を算出
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r)));
+            }
             else
             {
                 // 無料枠取得
@@ -1847,7 +1890,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
                     .OrderBy(o => o.NoWash)
                     .Select(r => SetWorkStartTime(washList.TimeTable, r)));
-
 
                 // 予約枠取得
                 reservAll.AddRange(targetList
@@ -1956,8 +1998,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // セルフ洗車/サービス洗車一覧取得対応で追加
                             else if (mode == WashListType.WashAppleWatch)
                             {
-                                r.DtWorkStartDisp = r.DtWorkStart;
-                                r.DtWorkCompDisp = r.DtWorkComp;
+                                r.DtWorkStartDisp = elm.StartTime;
+                                r.DtWorkCompDisp = elm.EndTime;
                             }
 
                             elm.Data.Add(r);

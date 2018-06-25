@@ -77,25 +77,28 @@
                 }
                 switch (selectbtn) {
                     case "btn01":
-                        $("#url").val("WebService/WebServices.asmx/");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/")');
                         break;
                     case "btn02":
-                        $("#url").val("WebService/WebServices.asmx/IC9L30326");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30326")');
                         break;
                     case "btn03":
-                        $("#url").val("WebService/WebServices.asmx/IC9L30327");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30327")');
                         break;
                     case "btn04":
-                        $("#url").val("WebService/WebServices.asmx/IC9L30329");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30329")');
                         break;
                     case "btn05":
-                        $("#url").val("WebService/WebServices.asmx/IC9L30909");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30909")');
                         break;
                     case "btn06":
-                        $("#url").val("WebService/WebServices.asmx/IC9L30907");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30907")');
                         break;
                     case "btn07":
-                        $("#url").val("WebService/WebServices.asmx/IC9L30505");
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30505")');
+                        break;
+                    case "btn08":
+                        $("#url").val('@Url.Content("~/WebService/WebServices.asmx/IC9L30920")');
                         break;
                 }
 
@@ -135,6 +138,9 @@
                         break;
                     case "btn07":
                         btn07Send();
+                        break;
+                    case "btn08":
+                        btn08Send();
                         break;
                 }
             });
@@ -255,6 +261,15 @@
                 xml.push("    <CdChip>" + $("#CdChip").val() + "</CdChip>");
                 xml.push("    <KbnOtai>" + $("#KbnOtai").val() + "</KbnOtai>");
                 xml.push("    <CdSyain>" + $("#Syain07").val() + "</CdSyain>");
+                post(header(xml));
+                return;
+            }
+            function btn08Send() {
+                var xml = [];
+                xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
+                xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
+                xml.push("    <NoYoyakuId>" + $("#yoyakuId08").val() + "</NoYoyakuId>");
+                xml.push("    <IsDisabled>" + $("#disabled08").val() + "</IsDisabled>");
                 post(header(xml));
                 return;
             }
@@ -516,7 +531,7 @@
                   <td><div id="btn05" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車実績<br />登録</div></td>
                   <td><div id="btn06" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車リスト<br />取得</div></td>
                   <td><div id="btn07" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>作業応対<br />登録</div></td>
-                  <td><div id="" class="mbtn"><div style=""></div></div></td>
+                  <td><div id="btn08" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車有無<br />切替</div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
@@ -643,6 +658,18 @@
                               </div>
                           </div>
 
+                          <div id="Panel08" style="height: 95%; width: 100%;display:none;">
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:5px;">
+                                  <div style="display: inline-block;">SMB予約ID</div>
+                                  <div style="display: inline-block; margin-left: 41px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="yoyakuId08" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">無効化区分</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="disabled08" value="" /></div>
+                              </div>
+                          </div>
                       </div>
                   </td>
                   <td style="height: 100%; width: 48%; background-color: #B0B0B0;">
