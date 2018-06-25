@@ -199,6 +199,25 @@ var L30333Const
             return area.attr('data-area-category')
         },
 
+        /**
+         * 店内エリア呈茶アラート区分
+         * @param {jQuery} area - エリア要素
+         */
+        getTeicyaAlertKb: function (area) {
+            if (L3Common.isNullOrEmpty(area))
+                return ''
+            return area.attr('data-area-teaaleart')
+        },
+
+        /**
+         * 店内エリア呈茶同一エリア区分
+         * @param {jQuery} area - エリア要素
+         */
+        getTeicyaAreaKb: function (area) {
+            if (L3Common.isNullOrEmpty(area))
+                return ''
+            return area.attr('data-area-teicyaarea')
+        },
 
         /**
          * テーブルNo取得
@@ -632,20 +651,27 @@ var L30333Const
                         var target = $(event.target)
                         var id = L30337Model.draggingData.id
                         var no = L30337Model.draggingData.chipNo
+                        var warningtype = L30337Model.draggingData.warningtype
+                        var tsijiKb = L30337Model.draggingData.tsijiKb
+                        var fteicyaflg = L30337Model.draggingData.fteicyaFlg
                         var fromArea = L30337Model.draggingData.areaCode
                         var fromAreaKb = L30337Model.draggingData.areaKb
                         var fromTable = L30337Model.draggingData.tableNo
+                        var fromTeicyaAreaKb = L30337Model.draggingData.teicyaAreaKb
+                        var fromTeicyaAlertKb = L30337Mode.draggingData.teicyaAlertKb
                         var toArea = L30333.getAreaCd(target.parents('.area'))
                         var toAreaKb = L30333.getAreaKb(target.parents('.area'))
+                        var toTeicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
+                        var toTeicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
 
                         // お客様位置登録API実行
                         var tbl = chip.parents('.table')
                         if (tbl.length > 0) {
                             var toTable = L30333.getTableNo(tbl)
-                            L30333Biz.moveTable(id, no, toArea, toAreaKb, toTable, fromArea, fromAreaKb, fromTable)
+                            L30333Biz.moveTable(id, no, tsijiKb, warningtype, fteicyaflg, toArea, toAreaKb, toTable, toTeicyaAlertKb, toTeicyaAreaKb, fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb)
                         }
                         else {
-                            L30333Biz.moveArea(id, no, toArea, toAreaKb, fromArea, fromAreaKb, fromTable)
+                            L30333Biz.moveArea(id, no, tsijiKb, warningtype, fteicyaflg, toArea, toAreaKb, toTeicyaAlertKb, toTeicyaAreaKb, fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb)
                         }
                     },
                     true)
@@ -1230,6 +1256,9 @@ var L30333Const
          * チップ移動(フロア)
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {string} tshijiKb - 呈茶指示区分
+         * @param {string} warningtype - アラート状態
+         * @param {string} fteicyaflg - 初回呈茶フラグ
          * @param {string} floorCd - フロアコード
          * @param {string} areaCd - 店内エリアコード
          * @param {string} fromArea - 移動元店内エリアコード
@@ -1238,11 +1267,14 @@ var L30333Const
          * @param {string} btnKb - ボタン種別
          * @param {Date} outTime - 戻り時間
          */
-        moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable, chipType, btnKb, outDate, outTime) {
+        moveFloor: function (rttId, chipNo, tsijiKb, warningtype, fteicyaflg, floorCd, areaCd, fromArea, fromTable, chipType, btnKb, outDate, outTime) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_FLOOR,
                 {
                     rttId: rttId,
                     chipNo: chipNo,
+                    tsijiKb: tsijiKb,
+                    warningtype: warningtype,
+                    fteicyaflg : fteicyaflg,
                     toFloor: floorCd,
                     toArea: areaCd,
                     fromArea: fromArea,
@@ -1263,24 +1295,38 @@ var L30333Const
 
         /**
          * チップ移動(エリア)
-         * @param {number} rttId - 来店通知ID
-         * @param {number} chipNo - チップNo
-         * @param {string} areaCd - エリアコード
-         * @param {string} areaKb - エリア区分
-         * @param {string} fromArea   - 移動前エリアコード
-         * @param {string} fromAreaKb - 移動前エリア区分
-         * @param {string} fromTable - 移動前テーブルNo
+         * @param {number} rttId         　　- 来店通知ID
+         * @param {number} chipNo        　　- チップNo
+         * @param {string} tsijiKb           - 呈茶指示区分
+         * @param {string} warningtype       - アラート状態
+         * @param {string} fteicyaflg        - 初回呈茶フラグ
+         * @param {string} areaCd        　　- エリアコード
+         * @param {string} areaKb        　　- エリア区分
+         * @param {string} teicyaAlertKb 　　- 呈茶アラート区分
+         * @param {string} teicyaAreKb   　　- 呈茶同一エリア区分
+         * @param {string} fromArea          - 移動前エリアコード
+         * @param {string} fromAreaKb        - 移動前エリア区分
+         * @param {string} fromTable         - 移動前テーブルNo
+         * @param {string} fromteicyaAlertKb - 移動前呈茶アラート区分
+         * @param {string} fromteicyaAreaKb  - 移動前呈茶同一エリア区分
          */
-        moveArea: function (rttId, chipNo, areaCd, areaKb, fromArea, fromAreaKb, fromTable) {
+        moveArea: function (rttId, chipNo, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, teicyaAlertKb, teicyaAreKb, fromArea, fromAreaKb, fromTable, fromteicyaAlertKb, fromteicyaAreaKb) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_AREA,
                 {
                     rttId: rttId,
                     chipNo: chipNo,
+                    tsijiKb: tsijiKb,
+                    warningtype: warningtype,
+                    fteicyaflg : fteicyaflg,
                     toArea: areaCd,
                     toAreaKb: areaKb,
+                    toTeicyaAlertKb: teicyaAlertKb,
+                    toTeicyaAreaKb : teicyaAreKb,
                     fromArea: fromArea,
                     fromAreaKb: fromAreaKb,
-                    fromTable: fromTable
+                    fromTable: fromTable,
+                    fromTeicyaAlertKb: fromteicyaAlertKb,
+                    fromTeicyaAreaKb:fromteicyaAreaKb
                 })
             p.done(function (data) {
                 if (data == -1) {
@@ -1293,26 +1339,42 @@ var L30333Const
 
         /**
          * チップ移動(テーブル)
-         * @param {number} rttId - 来店通知ID
-         * @param {number} chipNo - チップNo
-         * @param {string} areaCd - エリアコード
-         * @param {string} areaKb - エリア区分
-         * @param {string} tableNo - テーブルNo
-         * @param {string} fromArea - 移動前エリアコード
-         * @param {string} fromAreaKb - 移動前エリア区分
-         * @param {string} fromTable - 移動前テーブルNo
+         * @param {number} rttId             - 来店通知ID
+         * @param {number} chipNo            - チップNo
+         * @param {string} tsijiKb           - 呈茶指示区分
+         * @param {string} warningtype       - アラート状態
+         * @param {string} fteicyaflg        - 初回呈茶フラグ
+         * @param {string} areaCd            - エリアコード
+         * @param {string} areaKb            - エリア区分
+         * @param {string} tableNo           - テーブルNo
+         * @param {string} teicyaalertKb     - 呈茶アラート区分
+         * @param {string} teicyaareaKb      - 呈茶同一エリア区分
+         * @param {string} fromArea          - 移動前エリアコード
+         * @param {string} fromAreaKb        - 移動前エリア区分
+         * @param {string} fromTable         - 移動前テーブルNo
+         * @param {string} fromTeicyaAlertKb - 移動前呈茶アラート区分
+         * @param {string} fromTeicyaAreaKb  - 移動前呈茶同一エリア区分
          */
-        moveTable: function (rttId, chipNo, areaCd, areaKb, tableNo, fromArea, fromAreaKb, fromTable) {
+        moveTable: function (rttId, chipNo, tsijiKb, warningtype, fteicyaflg,
+                                                      areaCd, areaKb, tableNo, teicyaalertKb, teicyaareaKb,
+                                                      fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_TABLE,
                 {
                     rttId: rttId,
                     chipNo: chipNo,
+                    tsijiKb: tsijiKb,
+                    warningtype: warningtype,
+                    fteicyaflg : fteicyaflg,
                     toArea: areaCd,
                     toAreaKb: areaKb,
                     toTable: tableNo,
+                    toTeicyaAlertKb: teicyaalertKb,
+                    toTeicyaAreaKb: teicyaareaKb,
                     fromArea: fromArea,
                     fromAreaKb: fromAreaKb,
-                    fromTable: fromTable
+                    fromTable: fromTable,
+                    fromTeicyaAlertKb: fromTeicyaAlertKb,
+                    fromTeicyaAreaKb: fromTeicyaAreaKb
                 })
             p.done(function (data) {
                 if (data == -1) {
@@ -2063,17 +2125,20 @@ $(function () {
             var areaCd = L30333.getButtonAreaCd(target)
             var floorCd = L30333.getButtonFloorCd(target)
             var btnKb = target.data('btn-kb')
+            var tsijiKb = L30337Model.draggingData.tsijiKb
+            var warningtype = L30337Model.draggingData.warningtype
+            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
 
             if (btnKb == '1 ') {
                 var date = L30337Model.draggingData.dtretTime
                 var time = L30337Model.draggingData.tmretTime
                 var p = L30333.openReturnTimeInputDlg(date, time)
                 p.done(function () {
-                    L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.date, L30333.time)
+                    L30333Biz.moveFloor(id, no, tsijiKb, warningtype, fteicyaflg, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.date, L30333.time)
                 })
             }
             else {
-                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, '', '')
+                L30333Biz.moveFloor(id, no, tsijiKb, warningtype, fteicyaflg, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, '', '')
             }
 
             event.stopPropagation()
@@ -2151,6 +2216,11 @@ $(function () {
             var areaCd = L30333.getAreaCd(target.parents('.area'))
             var areaKb = L30333.getAreaKb(target.parents('.area'))
             var tableNo = L30333.getTableNo(target)
+            var teicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
+            var teicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
+            var tsijiKb = L30337Model.draggingData.checkTeaTime
+            var warningtype = L30337Model.draggingData.warningtype
+            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
 
             if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
                 // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
@@ -2158,7 +2228,8 @@ $(function () {
 
                     if (areaCd != L30337Model.draggingData.areaCode ||
                         areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
-                        L30333Biz.moveTable(id, no, areaCd, areaKb, tableNo, L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo)
+                        L30333Biz.moveTable(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, tableNo, teicyaAlertKb, teicyaAreaKb,
+                              L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, L30337Model.draggingData.tableNo, L30337Model.draggingData.teicyaAlertKb, L30337Model.draggingData.teicyaAreaKb)
                 }
             }
             else {
@@ -2181,10 +2252,16 @@ $(function () {
             var target = $(event.target)
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
+            var fromTeicyaAlertKb = L30337Model.draggingData.teicyaAlertKb
+            var fromTeicyaAreaKb = L30337Model.draggingData.teicyaAreaKb
             var areaCd = L30333.getAreaCd(target.parents('.area'))
             var areaKb = L30333.getAreaKb(target.parents('.area'))
             var tableNo = L30337Model.draggingData.tableNo
-            
+            var teicyaAlertKb = L30333.getTeicyaAlertKb(target.parents('.area'))
+            var teicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
+            var tsijiKb = L30337Model.draggingData.checkTeaTime
+            var warningtype = L30337Model.draggingData.warningtype
+            var fteicyaflg = L30337Model.draggingData.fteicyaFlg
 
 
             if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
@@ -2193,7 +2270,8 @@ $(function () {
 
                     // チップなら移動
                     if (areaCd != L30337Model.draggingData.areaCode)
-                        L30333Biz.moveArea(id, no, areaCd, areaKb, L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo)
+                        L30333Biz.moveArea(id, no, tsijiKb, warningtype, fteicyaflg, areaCd, areaKb, teicyaAlertKb, teicyaAreaKb,
+                                                                        L30337Model.draggingData.areaCode, L30337Model.draggingData.areaKb, tableNo, fromTeicyaAlertKb, fromTeicyaAreaKb)
                 }
             }
             else {

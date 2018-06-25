@@ -467,16 +467,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップNo</param>
+        /// <param name="tsijiKb">呈茶指示区分</param>
+        /// <param name="warningtype">アラート状態</param>
+        /// <param name="fteicyaflg">初回呈茶フラグ</param>
         /// <param name="toArea">エリアコード</param>
         /// <param name="toAreaKb">エリア区分</param>
+        /// <param name="toTeicyaAlertKb">呈茶アラート区分</param>
+        /// <param name="toTeicyaAreaKb">呈茶同一エリア区分</param>
         /// <param name="fromArea">移動前エリアコード</param>
         /// <param name="fromAreaKb">移動前エリア区分</param>
         /// <param name="fromTable"></param>
+        /// <param name="fromTeicyaAlertKb">移動前呈茶アラート区分</param>
+        /// <param name="fromTeicyaAreaKb">移動前呈茶同一エリア区分</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string toAreaKb, string fromArea, string fromAreaKb, string fromTable)
+        public ActionResult MoveArea(decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg,
+            string toArea, string toAreaKb, string toTeicyaAlertKb, string toTeicyaAreaKb,
+            string fromArea, string fromAreaKb, string fromTable, string fromTeicyaAlertKb, string fromTeicyaAreaKb)
         {
             var cp = CommonParam;
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             Log.Trace(cp.TraceStart());
 
             try
@@ -486,11 +498,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var va = new VisitorAreaInfo();
                 va.RttCd = rttId;
                 va.ChipNo = chipNo;
+                va.KbTsiji = tsijiKb;
+                va.WarningType = warningtype;
+                va.FTeicyaFlg = fteicyaflg;
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
                 va.TAreaKb = toAreaKb;
+                va.TeicyaAlertKb = toTeicyaAlertKb;
+                va.TeicyaAreaKb = toTeicyaAreaKb;
                 va.PrevTAreaCd = fromArea;
                 va.PrevTAreaKb = fromAreaKb;
+                va.PrevTeicyaAlertKb = fromTeicyaAlertKb;
+                va.PrevTeicyaAreaKb = fromTeicyaAreaKb;
 
                 var ret = Context.SC9L30333.MoveArea(cp, va, fromArea, fromAreaKb);
 
@@ -525,24 +544,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップNo</param>
+        /// <param name="tsijiKb">呈茶指示区分</param>
+        /// <param name="warningtype">アラート状態</param>
+        /// <param name="fteicyaflg">初回呈茶フラグ</param>
         /// <param name="toArea">エリアコード</param>
         /// <param name="toAreaKb">エリア区分</param>
         /// <param name="toTable">テーブルNo</param>
+        /// <param name="toTeicyaAlertKb">呈茶アラート区分</param>
+        /// <param name="toTeicyaAreaKb">呈茶同一エリア区分</param>
         /// <param name="fromArea">移動前エリアコード</param>
         /// <param name="fromAreaKb">移動前エリア区分</param>
         /// <param name="fromTable">移動前テーブルNo</param>
+        /// <param name="fromTeicyaAlertKb">移動前呈茶アラート区分</param>
+        /// <param name="fromTeicyaAreaKb">移動前呈茶同一エリア区分</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toAreaKb, string toTable, string fromArea, string fromAreaKb, string fromTable)
+        public ActionResult MoveTable(decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg,
+            string toArea, string toAreaKb, string toTable, string toTeicyaAlertKb, string toTeicyaAreaKb,
+            string fromArea, string fromAreaKb, string fromTable, string fromTeicyaAlertKb, string fromTeicyaAreaKb)
         {
             var cp = CommonParam;
+
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             Log.Trace(cp.TraceStart());
 
             try
             {
                 Context.Start();
 
-                var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromAreaKb, fromTable, toArea, toAreaKb, toTable);
+                var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, tsijiKb, warningtype, fteicyaflg,  FloorCd, 
+                                                      fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb,
+                                                      toArea, toAreaKb, toTable, toTeicyaAlertKb, toTeicyaAreaKb);
 
                 Context.Success();
 
@@ -575,6 +609,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="warningtype"></param>
+        /// <param name="fteicyaflg"></param>
         /// <param name="toFloor"></param>
         /// <param name="toArea"></param>
         /// <param name="toAreaKb"></param>
@@ -587,9 +624,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="outTime"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string toAreaKb, string fromArea, string fromAreaKb, string fromTable, string chipType, string btnKb, string outDate, string outTime)
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg,
+            string toFloor, string toArea, string toAreaKb, 
+            string fromArea, string fromAreaKb, string fromTable, 
+            string chipType, string btnKb, string outDate, string outTime)
         {
             var cp = CommonParam;
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             Log.Trace(cp.TraceStart());
 
             try
@@ -603,6 +646,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.ChipNo = chipNo;
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
+                va.KbTsiji = tsijiKb;
+                va.WarningType = warningtype;
+                va.FTeicyaFlg = fteicyaflg;
                 WashWaitInfo washInfo = new WashWaitInfo();
                 washInfo.Result = (int)VehicleWashService.RetakeErr.Err;
 
@@ -623,7 +669,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     if (ScClear)
                     {
                         // SC紐づけ解除
-                        ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
+                        ret = l0context_wash.ScStaffControlService.SetScOutaiCancel(cp, rttId);
 
                         // 外出時洗車枠取り直し
                         if (isValidDate)

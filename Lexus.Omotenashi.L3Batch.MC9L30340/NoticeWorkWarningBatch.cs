@@ -83,6 +83,9 @@ namespace Lexus.Omotenashi.L3Batch
 
                     // 再呈茶警告通知フラグ更新
                     NoticeTeitya(commonParam, instoreCustomer, setting.SettingValue);
+
+                    // 初回呈茶フラグ更新
+                    NoticeFirstTeitya(commonParam, instoreCustomer, setting.SettingValue);
                 }
             }
             catch(Exception ex)
@@ -221,6 +224,8 @@ namespace Lexus.Omotenashi.L3Batch
                                 instoreCustomer.Where(warning => warning.DtNTeicya < DateTime.Now &&                      // 再呈茶日時が現在日時より過去日時
                                                       warning.FlgTSiji == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&   // 再呈茶通知が未実施
                                                       warning.KbTeicyaHuyo == "1" &&                                      // 再呈茶が必要
+                                                      warning.FlFTeicha == L3Constant.DB.FL_FTEICHA.COMP &&               // 初回呈茶通知フラグ
+                                                      warning.FlNTeicha == L3Constant.DB.FL_NTEICHA.DISP &&               // 呈茶/再呈茶アラート表示フラグ
                                                       warning.KbTArea == L3Constant.DB.KB_TAREA.TENPO_AREA).ToList();     // 店内エリア区分が店内エリア
 
                 foreach (MC9L30340Model data in teityaList)
@@ -267,13 +272,80 @@ namespace Lexus.Omotenashi.L3Batch
                 // エラーログ出力
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** NoticeTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+                Log.Error(string.Format(" *** NoticeTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3} commonParam.cdKaisya={4} commonParam.cdTenpo={5}"
+                                            , data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki, commonParam.cdKaisya, commonParam.cdTenpo));
 
                 // ロールバック
                 cont.Abort();
             }
         }
 
+        /// <summary>
+        /// 初回呈茶警告通知
+        /// </summary>
+        static void NoticeFirstTeitya(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer, string kbServiceDisp)
+        {
+            try
+            {
+                // 再呈茶対象抽出
+                List<MC9L30340Model> teityaList =
+                                instoreCustomer.Where(warning => warning.DtNTeicya < DateTime.Now &&                      // 再呈茶日時が現在日時より過去日時
+                                                      warning.FlgTSiji == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&   // 再呈茶通知が未実施
+                                                      warning.KbTeicyaHuyo == "1" &&                                      // 呈茶が必要
+                                                      warning.FlFTeicha == L3Constant.DB.FL_FTEICHA.NONE &&               // 初回呈茶通知フラグ
+                                                      warning.FlNTeicha == L3Constant.DB.FL_NTEICHA.DISP &&               // 呈茶/再呈茶アラート表示フラグ
+                                                      warning.KbTArea == L3Constant.DB.KB_TAREA.TENPO_AREA).ToList();     // 店内エリア区分が店内エリア
+
+                foreach (MC9L30340Model data in teityaList)
+                {
+                    // サービス表示区分を格納
+                    data.KbServiceDisp = kbServiceDisp;
+                    // 再呈茶通知を行う
+                    NoticeFirstTeitya(commonParam, data);
+                }
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeFirstTeitya 失敗 *** "));
+            }
+        }
+
+        /// <summary>
+        /// 初回呈茶警告通知
+        /// </summary>
+        static void NoticeFirstTeitya(CommonParameter commonParam, MC9L30340Model data)
+        {
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340");
+
+            try
+            {
+                // トランザクション
+                cont.Start();
+
+                // 呈茶通知フラグ更新
+                cont.NoticeWorkWarning.NoticeFirstTeitya(commonParam, data);
+
+                // コミット
+                cont.Success();
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeFirstTeitya 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+
+                // ロールバック
+                cont.Abort();
+            }
+        }
 
         /// <summary>
         /// 作業報告対象チェック

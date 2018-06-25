@@ -257,10 +257,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>処理結果</returns>
         public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
         {
-            CommonKey ck = cp.ToCommonKey();
+            //CommonKey ck = cp.ToCommonKey();
 
             cp.TraceProgress("MoveVisitorSet");
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
             return ret;
         }

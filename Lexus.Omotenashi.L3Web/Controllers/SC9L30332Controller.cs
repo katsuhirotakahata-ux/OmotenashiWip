@@ -372,6 +372,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             Log.Trace(cp.TraceStart());
 
             int ret = -ReturnCode.ERR_MODULE;
@@ -400,7 +404,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // メインチップの外出
                     if (MainOut)
                     {
-                        ret = this.Context.scStaff.SetScOutaiCancel(cp, rtt);
+                        ret = l0context.ScStaffControlService.SetScOutaiCancel(cp, rtt);
                     }
 
                     // 戻り時間入力
@@ -874,8 +878,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     this.Context.Start();
 
+                    // L0のコンテキスト生成
+                    L0ServiceContext l0context = new L0ServiceContext(FUNC_ID, this.Context);
+
                     // SC紐づけ解除
-                    ret = this.Context.scStaff.SetScOutaiCancel(cp, aRttId);
+                    ret = l0context.ScStaffControlService.SetScOutaiCancel(cp, aRttId);
 
                     this.Context.Success();
 

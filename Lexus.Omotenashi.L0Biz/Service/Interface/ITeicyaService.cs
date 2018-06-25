@@ -70,5 +70,20 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         int DeleteJisseki(CommonParameter cp, decimal RttCd);
 
+
+        /// <summary>
+        /// 呈茶・再呈茶アラート設定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="dtNTeicya"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="flFTeicya"></param>
+        /// <param name="flNTeicya"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        bool SetTeicyaAlert(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? dtNTeicya, string tsijiKb, string flFTeicya, string flNTeicya);
+
     }
 }

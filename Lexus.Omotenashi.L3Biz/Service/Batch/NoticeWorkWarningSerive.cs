@@ -96,6 +96,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
+        /// 初回呈茶フラグ更新
+        /// </summary>
+        public void NoticeFirstTeitya(CommonParameter commonParam, MC9L30340Model warningInfoModel)
+        {
+            // Model ⇒ DTO変換
+            MC9L30340DTO warningInfoDTO = new MC9L30340DTO();
+            DbUtil.SetDTOValueFromDTO<MC9L30340DTO, MC9L30340Model>(warningInfoDTO, warningInfoModel);
+
+            DbContext.NoticeWorkWarning.UpdateNoticedFirstTeicyaFlg(warningInfoDTO, DateTime.Now);
+            this.OutputLog("*** 初回呈茶フラグ更新 ***  UPDATE ", warningInfoDTO);
+        }
+
+        /// <summary>
         /// 作業完了通知
         /// </summary>
         public void NoticeWorkComp(CommonParameter commonParam, MC9L30340Model warningInfoModel)

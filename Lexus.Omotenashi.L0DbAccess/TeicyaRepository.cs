@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now)
+        public int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now) 
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 来店者_店内情報テーブル:更新 (AC9L30310) --");
@@ -217,6 +217,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      END,");
             sb.AppendLine("  FL_TSIJI     = :FL_TSIJI,");
             sb.AppendLine("  CD_TSIJISC   = NULL,");
+            sb.AppendLine("  FL_FTEICYA   = :FL_FTEICYA,");     //初回呈茶フラグ：呈茶済みとする
             sb.AppendLine("  DT_KOSIN     = SYSTIMESTAMP,");
             sb.AppendLine("  CD_KSNSYA    = :CD_KSNSYA,");
             sb.AppendLine("  CD_KSNKINO   = :CD_KSNKINO");
@@ -241,6 +242,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":KB_TEI", isTeicyaTime);
                 cmd.Add(":ACT", L3Constant.MJ_SETVALUE.ID_0002.ACT);
                 cmd.Add(":DT_NEXT", nextTeicyaTime);
+                cmd.Add(":FL_FTEICYA", "1");
 
                 // コマンド実行
                 int count = this.ExecuteNonQuery(cmd);
@@ -879,6 +881,78 @@ namespace Lexus.Omotenashi.L0DbAccess
         
         #endregion
 
+        #region 呈茶アラート設定
+
+        /// <summary>
+        /// 呈茶アラート設定の更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="dtNTeicya"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="flFTeicya"></param>
+        /// <param name="flNTeicya"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        public int UpdateSetTeicyaAlert(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? dtNTeicya, string tsijiKb, string flFTeicya, string flNTeicya, DateTime now)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 来店者_店内情報テーブル:更新 (AC9L30310) --");
+            sb.AppendLine("UPDATE TVWL310T ");
+            if (dtNTeicya != null)
+            {
+                sb.AppendLine("   SET DT_NTEICYA  = :DT_NTEICYA, ");
+            }
+            else
+            {
+                sb.AppendLine("   SET DT_NTEICYA  = NULL, ");
+            }
+            if (!string.IsNullOrWhiteSpace(tsijiKb))
+            {
+                sb.AppendLine("       KB_TSIJI  = :KB_TSIJI, ");
+            }
+            if (!string.IsNullOrWhiteSpace(flFTeicya))
+            {
+                sb.AppendLine("       FL_FTEICYA= :FL_FTEICYA, ");
+            }
+            sb.AppendLine("       FL_NTEICYA= :FL_NTEICYA, ");
+            sb.AppendLine("       DT_KOSIN  = :DT_KOSIN, ");
+            sb.AppendLine("       CD_KSNSYA = :CD_KSNSYA,");
+            sb.AppendLine("       CD_KSNKINO= :CD_KSNKINO");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                if (dtNTeicya != null)
+                {
+                    cmd.Add(":DT_NTEICYA", dtNTeicya);
+                }
+                if (!string.IsNullOrWhiteSpace(tsijiKb))
+                {
+                    cmd.Add(":KB_TSIJI", tsijiKb);
+                }
+                if (!string.IsNullOrWhiteSpace(flFTeicya))
+                {
+                    cmd.Add(":FL_FTEICYA", flFTeicya);
+                }
+                cmd.Add(":FL_NTEICYA", flNTeicya);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
+        #endregion
         #endregion
 
     }

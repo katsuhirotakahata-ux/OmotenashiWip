@@ -46,6 +46,9 @@
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
+    <Compile Include="DTO\SC9L09803DTO.cs" />
+    <Compile Include="DTO\ScStaffControlDTO.cs" />
+    <Compile Include="DTO\StaffActionMasterDTO.cs" />
     <Compile Include="DTO\VisitorDbTableDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TecyaServiceDTO.cs" />
@@ -82,6 +85,8 @@
     <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
+    <Compile Include="Interface\ISC9L09803Repository.cs" />
+    <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
     <Compile Include="Interface\IVisitPurposeInfoRepository.cs" />
@@ -99,6 +104,8 @@
     <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
+    <Compile Include="SC9L09803Repository.cs" />
+    <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />

@@ -663,7 +663,37 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 CommonParameter cp = new CommonParameter("AC9L30339" , "02", null);
 
-                this.Context.scStaff.SetScOutaiCancel(cp, 1751);
+                L0ServiceContext l0context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                l0context.ScStaffControlService.SetScOutaiCancel(cp, 1751);
+
+                // コピーチップ作成
+                //a.VisitorChipService.SetVisitorChip("01", "77 ", "0", 246, 270);
+                this.Context.Success();
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            return Json("1", JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// SC応対スタッフ解除
+        /// </summary>
+        public ActionResult AC9L09808Cacel(string cdStaff)
+        {
+
+            try
+            {
+                this.Context.Start();
+
+                CommonParameter cp = new CommonParameter("AC9L09808", "02", "108");
+
+                L0ServiceContext l0context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                List<decimal> ret = l0context.ScStaffControlService.SetScOutaiStaffCancel(cp, cdStaff);
 
                 // コピーチップ作成
                 //a.VisitorChipService.SetVisitorChip("01", "77 ", "0", 246, 270);

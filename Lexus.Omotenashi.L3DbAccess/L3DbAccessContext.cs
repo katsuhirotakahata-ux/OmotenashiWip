@@ -11,10 +11,7 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository;
-using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
-using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
-using Lexus.Omotenashi.L3DbAccess.Repository;
 using Lexus.Omotenashi.L3DbAccess.Repository.Common;
 using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
 

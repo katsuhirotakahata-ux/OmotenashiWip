@@ -195,6 +195,7 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00252Controller.cs" />
+    <Compile Include="Controllers\SC9L09803Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -236,6 +237,7 @@
     <Content Include="Content\SC9L00252.css" />
     <Content Include="Content\SC9L00253.css" />
     <Content Include="Content\SC9L00253_ipad.css" />
+    <Content Include="Content\SC9L09803.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
@@ -460,6 +462,7 @@
     <Content Include="Image\timeline.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Image\verticalline1.png" />
     <Content Include="Image\visitdate_select.png" />
     <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Image\OC9L00231_pop_tit.png" />
@@ -514,6 +517,7 @@
     <Content Include="Scripts\SC9L00248PopUp.js" />
     <Content Include="Scripts\SC9L00248.js" />
     <Content Include="Scripts\SC9L00252.js" />
+    <Content Include="Scripts\SC9L09803.js" />
     <Content Include="Scripts\SessionStorage.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
@@ -595,6 +599,7 @@
     <Content Include="Views\SC9L00251\Index.cshtml" />
     <Content Include="Views\SC9L00251\TimeSetting.cshtml" />
     <Content Include="Views\Shared\_SC9L00253.cshtml" />
+    <Content Include="Views\SC9L09803\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

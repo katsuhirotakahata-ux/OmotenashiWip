@@ -44,13 +44,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <returns></returns>
         int SetScOutai(CommonParameter cp, decimal rttId, List<SetScInfo> sc);
 
-        /// <summary>
-        /// SC応対解除 
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        int SetScOutaiCancel(CommonParameter cp, decimal rttId);
         #endregion
 
         #region スタッフスケジュール

@@ -133,6 +133,11 @@
                 post('DebugApi/AC9L30338', obj);
             });
 
+            $("#AC9L09808").on('click', function () {  // SC応対スタッフ解除
+                var obj = { cdStaff: $('#AC9L09808_cdstaff').val() }
+                post('DebugApi/AC9L09808Cacel', obj);
+            });
+
 
             function post(controller, data) {
 
@@ -341,6 +346,12 @@
             <div class="mItemTitle">来店通知ID</div><div><input type="text" class="mItemValue" id="AC9L30338_rtt" style="width:120px;" value="" /></div>
             <div class="mItemTitle">チップNo</div><div><input type="text" class="mItemValue" id="AC9L30338_chip" style="width:120px;" value="" /></div>
             <div class="mItemTitle">取得件数</div><div><input type="text" class="mItemValue" id="AC9L30338_getcnt" style="width:120px;" value="" /></div>
+            <div style="width:100px"></div>
+        </div>
+        
+        <div class="tr"><!-- SC応対スタッフ解除 -->
+            <div class="mTitle">SC応対スタッフ解除</div><div id="AC9L09808" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">スタッフコード</div><div><input type="text" class="mItemValue" id="AC9L09808_cdstaff" style="width:120px;" value="" /></div>
             <div style="width:100px"></div>
         </div>
 

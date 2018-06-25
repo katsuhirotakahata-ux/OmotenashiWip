@@ -252,6 +252,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("     , L310T.CD_TAREA    AS CD_TAREA                        -- エリアコード             ");
                 sql.AppendLine("     , L301M.KB_TAREA    AS KB_TAREA                        -- エリア区分               ");
                 sql.AppendLine("     , L310T.CD_TABLENO  AS CD_TABLENO                      -- テーブルNo               ");
+                sql.AppendLine("     , L301M.KB_TEICYAALERT AS KB_TEICYAALERT               -- 呈茶アラート表示区分     ");
+                sql.AppendLine("     , L301M.KB_TEICYAAREA  AS KB_TEICYAAREA                -- 呈茶同一エリア区分       ");
+                sql.AppendLine("     , L310T.FL_NTEICYA  AS FL_NTEICYA                      -- 再呈茶アラート表示フラグ ");
+                sql.AppendLine("     , L310T.FL_FTEICYA  AS FL_FTEICYA                      -- 初回呈茶指示フラグ       ");
                 sql.AppendLine("     , CASE WHEN COMPANION.CNT IS NULL THEN 0                                           ");
                 sql.AppendLine("            ELSE COMPANION.CNT END COMPANION_CNT            -- 同伴者人数               ");
                 sql.AppendLine("     , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          ");

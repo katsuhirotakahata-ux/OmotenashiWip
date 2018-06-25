@@ -1,0 +1,452 @@
+﻿body {
+}
+/**
+ * @fileOverview スタッフ行動設定(SC9L09803).
+ */
+.L09803 {
+    height: 1020px;
+    width: 100%;
+    font-size:20px;
+}
+
+.L09803-Area1 {
+    background-color:#BBBBBB;
+    height:100%;
+    width:100%;
+    border-radius:8px;
+}
+
+.L09803-Head {
+    background-color:black;
+    height:80px;
+    font-size:0;
+    border-radius:8px;
+    margin-top: 10px;
+}
+
+.L09803-Head div{
+    display: inline-block;
+    font-size:21pt;
+    padding-top: 1%;
+    text-align: center;
+}
+
+    .L09803-Head-No {
+        width: 6.7%;
+        margin-left: 15px;
+    }
+
+    .L09803-Head-ActName {
+        width: 34%;
+    }
+
+    .L09803-Head-Color {
+        width: 9%;
+    }
+
+    .L09803-Head div.L09803-Head-Kikan {
+        width: 29%;
+        text-align: right;
+        padding-right: 25px;
+    }
+
+    .L09803-Head-Order {
+        width: 9%;
+    }
+
+    .L09803-Head-Delete {
+        width: 8%;
+    }
+
+.L09803-Add-Action-tr {
+    background:linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    border-radius:8px;
+    width:97.5%;
+    height:90px;
+    margin-top:20px;
+    margin-left:10px;
+}
+
+    .L09803-Add-Action-tr > div {
+        display: inline-block;
+        padding-top: 1%;
+    }
+
+.L09803-Add-Action-Name {
+    width: 30.5%;
+    margin-left: 10.3%;
+    vertical-align: top;
+}
+
+.L09803-Add-Action-tr > span.L09803-Add-Action-Color {
+    display: inline-block;
+    margin-left: 3.9%;
+    padding-top: 0;
+    margin-top: -15px;
+    width: 70px;
+    height: 70px;
+    border: 1px black solid;
+    background-color: #AAA;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.L09803-Add-Action-Btn {
+    width: 3%;
+    margin-left: 2%;
+}
+
+.L09803-Add-Action-tr2 {
+    background:linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    border-radius:8px;
+    width:98.9%;
+    height:90px;
+    margin-left:0px;
+    margin-top:5px;
+}
+.L09803-Add-Action-tr2 > div {
+    display:inline-block;
+}
+
+.L09803-Add-Action-td1 {
+    padding-top: 1.2%; 
+    width: 7.5%;
+}
+.L09803-Add-Action-td1-btn {
+    height: 100%; 
+    position: relative; 
+    vertical-align: middle; 
+    text-align: center; 
+    font-size: 25pt; 
+    color: white;
+}
+.L09803-Add-Action-td2 {
+    padding-top: 1.2%; 
+    width: 2%;
+}
+.L09803-Add-Action-td2-bar {
+    height: 42px; 
+    width: 1px; 
+    vertical-align: text-bottom;
+}
+.L09803-Add-Action-td3 {
+    padding-top: 1.2%; 
+    width: 34.5%;
+}
+.L09803-Add-Action-td4 {
+    width: 26%;
+}
+    .L09803-list-color {
+        display: inline-block;
+        width: 3.5%;
+        padding-top: 0;
+        margin-top: -14px;
+        width: 70px;
+        height: 70px;
+        vertical-align: middle;
+        border: 1px black solid;
+        cursor: default;
+    }
+
+.L09803-Add-Action-td5 {
+    vertical-align:middle;
+    width: 10.7%; 
+    padding-left:15px;
+}
+.L09803-Add-Action-td6 {
+    width: 8%; 
+    vertical-align:middle;
+}
+.L09803-Add-Action-td7 {
+    /*margin-left:10px;*/
+    vertical-align:middle;
+    width: 5%; 
+    padding-left:19px;
+}
+
+#L09803_txtNewActionName
+{
+    /* 飲物リストの文字サイズ 追加されるドリンクは背景白の為追記*/
+    background-color:#FFFFFF;
+    font-size: 23px;
+}
+
+#L09803_txtNewActionName {
+    text-align: left;
+}
+#L09803_txtNewActionName {
+    /* テキスト部分の高さ */
+    height: 55px;
+    width: 100%;
+}
+/* スタッフ活動リスト */
+.L09803-scrollbar {
+    /*スクロールバー*/
+    height: 670px;
+    margin-top: 17px;
+    margin-left: 10px;
+    overflow-y: scroll;
+    scrollbar-base-color:#BBBBBB;
+    scrollbar-track-color:#BBBBBB;
+    scrollbar-face-color:#595959;
+    scrollbar-shadow-color:#BBBBBB;
+    scrollbar-darkshadow-color:#BBBBBB;
+    scrollbar-highlight-color:#BBBBBB;
+    scrollbar-3dlight-color:#BBBBBB;
+    scrollbar-arrow-color:#BBBBBB;
+    filter:chroma(color=#BBBBBB);
+}
+.L09803_table {
+    /* background-color: gray; */
+    padding: 5px;
+
+    /* 角丸の指定 */
+    -moz-border-bottom-left-radius: 6px;
+    -moz-border-bottom-right-radius: 6px;
+    -webkit-border-bottom-left-radius: 6px;
+    -webkit-border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+.L09803_table {
+    width: 44.5%;
+}
+/* グラデーションボタン */
+.L09803-btn {
+    /* 追加、削除ボタン */
+    font-size: 1.2em;
+    padding:5px 12.7px;
+    height:55px;
+    width:55px;
+}
+/* グラデーションボタン */
+#L09803_btnRowAdd {
+    /* 追加、削除ボタン */
+    font-size: 1.6em;
+    padding:5px 12.7px;
+}
+/* 削除ボタン */
+.L09803-btn-delete {
+    font-size: 1.2em;
+    padding:5px 12.7px;
+    height:55px;
+    width:90px;
+    font-size: 60px;
+    line-height: 48px;
+    color: white;
+    border-radius: 4px;
+    border-width: 0;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #ff4d4e), color-stop(0.50, #ff4d4d), color-stop(0.50, #f43434), color-stop(1.00, #fe7b7b));
+    background: -webkit-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: -moz-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: -o-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: -ms-linear-gradient(top, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    background: linear-gradient(to bottom, #ff4d4e 0%, #ff4d4d 50%, #f43434 50%, #fe7b7b 100%);
+    cursor: pointer;
+}
+
+.L09803_Regist {
+    /* 登録、キャンセルボタン */
+    text-align: center;
+    margin: 25px;
+}
+.L09803_Regist .L09803-btn {
+    font-size: 1.2em;
+    margin: 0 20px;
+    padding: 16px 35px;
+}
+.L0-chk-btn {
+    width:32px;
+    height:32px;
+}
+td {
+   vertical-align: middle;
+}
+
+/* 下部ボタン表示部 */
+#L09803-footer-wrap {
+    width: 100%;
+    height: 120px;
+    margin-top: 15px;
+    padding-top: 20px;
+    background-color: black;
+    text-align: center;
+}
+
+.L09803_footer_btn {
+    width: 250px;
+    height: 45px;
+    border-width: 0;
+    border-radius: 5px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+	background-image: url(../Image/calendarButton2.png);
+    background-size: 252px 46px;
+	background-repeat: no-repeat;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
+
+}
+
+#L09803_regist_btn {
+    margin-left: 100px;
+}
+
+
+/********************************
+   テキスト
+********************************/
+
+.L0-txt {
+    border-color: silver;
+    background-color: white;
+}
+
+/********************************
+   チェックボックス
+********************************/
+
+.L0-chk {
+    display: none;
+}
+
+.L0-chk, .L0-chk:after, .L0-chk:before, .L0-chk *, .L0-chk *:after, .L0-chk *:before, .L0-chk + .L0-chk-btn {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.L0-chk::-moz-selection, .L0-chk:after::-moz-selection, .L0-chk:before::-moz-selection, .L0-chk *::-moz-selection, .L0-chk *:after::-moz-selection, .L0-chk *:before::-moz-selection, .L0-chk + .L0-chk-btn::-moz-selection {
+    background: none;
+}
+
+.L0-chk::selection, .L0-chk:after::selection, .L0-chk:before::selection, .L0-chk *::selection, .L0-chk *:after::selection, .L0-chk *:before::selection, .L0-chk + .L0-chk-btn::selection {
+    background: none;
+}
+
+.L0-chk + .L0-chk-btn {
+    outline: 0;
+    display: block;
+    width: 4em;
+    height: 2em;
+    position: relative;
+    cursor: pointer;
+}
+
+.L0-chk + .L0-chk-btn:after, .L0-chk + .L0-chk-btn:before {
+    position: relative;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+}
+
+.L0-chk + .L0-chk-btn:after {
+    left: 0;
+}
+
+.L0-chk + .L0-chk-btn:before {
+    display: none;
+}
+
+.L0-chk:checked + .L0-chk-btn:after {
+    left: 50%;
+}
+
+.L0-chk-light + .L0-chk-btn {
+    background: #f0f0f0;
+    border-radius: 2em;
+    padding: 2px;
+    -webkit-transition: all .4s ease;
+    transition: all .4s ease;
+}
+
+.L0-chk-light + .L0-chk-btn:after {
+    border-radius: 50%;
+    background: #fff;
+    -webkit-transition: all .2s ease;
+    transition: all .2s ease;
+}
+
+.L0-chk-light:checked + .L0-chk-btn {
+    background: #4cd864;
+}
+
+/********************************
+   ボタン
+********************************/
+
+.L0-btn {
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    cursor:pointer;
+}
+
+.L0-btnShadow {
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+
+    box-shadow: 2px 2px 6px 1px #0f0f0f;
+    -moz-box-shadow: 2px 2px 6px 1px #0f0f0f;
+    -webkit-box-shadow: 2px 2px 6px 1px #0f0f0f;
+    cursor:pointer;
+}
+
+
+.L0-btn-Disable {
+    background-color: silver;
+    border: 0px;
+    color: white;
+
+    box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -moz-box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -webkit-box-shadow: 0px 2px 6px 1px #0f0f0f;
+}
+
+/* 色区分別背景色 */
+.L09803-Action-Color-blue {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+}
+.L09803-Action-Color-yellow {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+ }
+.L09803-Action-Color-gray {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+}
+.L09803-Action-Color-green {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+}
+.L09803-Action-Color-purple {
+    background-image: -ms-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+    background-image: -moz-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+}
+
+.L09803-Add-Action-tr2:first-child > div >input[value="↑"],
+.L09803-Add-Action-tr2:last-child > div >input[value="↓"]
+ {
+    visibility: hidden;
+}

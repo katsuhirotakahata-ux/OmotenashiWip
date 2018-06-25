@@ -368,6 +368,12 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0027:洗車工程区分
             /// </summary>
             public const string WORK_PROCESS = "0027";
+
+            /// <summary>
+            /// 0028:初回呈茶経過時間(経過後に呈茶アラート表示)
+            /// </summary>
+            public const string FIRST_TEA_WARNING = "0028";
+
         }
 
 
@@ -752,6 +758,42 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 呈茶指示フラグ 2：応対済
                 /// </summary>
                 public const string CHECKED = "2";
+            }
+            #endregion
+
+            #region 呈茶/再呈茶アラート指示フラグ
+            /// <summary>
+            /// 呈茶/再呈茶アラート指示フラグ
+            /// </summary>
+            public static class FL_NTEICHA
+            {
+                /// <summary>
+                /// 呈茶/再呈茶アラート指示フラグ 0：非表示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 呈茶/再呈茶アラート指示フラグ 1：表示
+                /// </summary>
+                public const string DISP = "1";
+            }
+            #endregion
+
+            #region 初回呈茶指示フラグ
+            /// <summary>
+            /// 初回呈茶指示フラグ
+            /// </summary>
+            public static class FL_FTEICHA
+            {
+                /// <summary>
+                /// 初回呈茶指示フラグ 0：初回呈茶未指示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 初回呈茶指示フラグ 1：初回呈茶指示済
+                /// </summary>
+                public const string COMP = "1";
             }
             #endregion
 
