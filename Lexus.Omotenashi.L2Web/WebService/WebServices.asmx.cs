@@ -968,6 +968,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             }
 
                                             customerEntity.KbSex = customerEntityAi21j.KbSex;
+                                            customerEntity.CdDcstmr = customerEntityAi21j.CdDcstmr;
                                             customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakuse));
                                             customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakume));
                                             customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
@@ -1068,6 +1069,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         }
 
                                         customerEntity.KbSex = customerEntityAi21j.KbSex;
+                                        customerEntity.CdDcstmr = customerEntityAi21j.CdDcstmr;
                                         customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakuse));
                                         customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakume));
                                         customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
