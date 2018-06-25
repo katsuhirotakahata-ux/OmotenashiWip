@@ -75,6 +75,7 @@
                         @{
                             if (string.IsNullOrEmpty(item.MjBiko) != true){
                                 item.MjBiko = item.MjBiko.Replace(",", "、");
+                                item.MjBiko = item.MjBiko.Replace("\\", "\\\\");
                                 item.MjBiko = @Util.cnvMemo(item.MjBiko);
                             }
                         };
