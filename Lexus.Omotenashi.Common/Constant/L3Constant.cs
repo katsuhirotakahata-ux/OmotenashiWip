@@ -426,6 +426,10 @@ namespace Lexus.Omotenashi.Common.Constant
             /// </summary>
             public const string SC_STAFF_SHOW = "0031";
 
+            /// <summary>
+            /// 0032:カルテレスロケ情報取得区分
+            /// </summary>
+            public const string KARTELESS_LOCATION = "0032";
         }
 
 
@@ -1664,6 +1668,21 @@ namespace Lexus.Omotenashi.Common.Constant
 
                 /// <summary>
                 /// 表示無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region カルテレスロケ情報取得区分
+            public static class KB_KARTELESS_LOCATION
+            {
+                /// <summary>
+                /// 取得有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 取得無し
                 /// </summary>
                 public const string OFF = "0";
             }

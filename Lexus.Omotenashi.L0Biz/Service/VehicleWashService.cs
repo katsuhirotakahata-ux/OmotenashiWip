@@ -1031,6 +1031,65 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
+        #region 洗車有無切替
+        /// <summary>
+        /// 洗車有無の切替を行う
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washplan"></param>
+        /// <param name="washNo"></param>
+        /// <param name="disable">true:無効化, false:有効化</param>
+        /// <returns>更新件数</returns>
+        /// <remarks>SetReservWashDisableの改造版。洗車有無を切り替えない場合にエラーとしない点と発生例外を分けている点が異なる。</remarks>
+        public int SwitchReservWash(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+            if (String.IsNullOrEmpty(washplan))
+                throw new ArgumentException("Argument Err (washplan)");
+
+            var dbService = new TVWL315TService(ServiceContext);
+            TVWL315TModel model = dbService.Select(cdKaisya, cdTenpo, washplan, washNo);
+
+            // エラーチェック
+            if (model.NoWash == 0)
+            {
+                throw new InvalidOperationException("指定された洗車予約が存在しません");
+            }
+
+            if (model.KbLink != L3Constant.DB.KB_LINK.SMB)
+            {
+                throw new InvalidOperationException("指定された洗車予約はSMB予約のものではありません");
+            }
+
+            if (disable)
+            {
+                if (model.DtDisabled != null)
+                {
+                    Log.Trace("指定された洗車予約は削除済みです");
+                    return 0; //更新件数0件
+                }
+                model.DtDisabled = DateTime.Now;
+            }
+            else
+            {
+                if (model.DtDisabled == null)
+                {
+                    Log.Trace("指定された洗車予約は未削除です");
+                    return 0; //更新件数0件
+                }
+                model.DtDisabled = null;
+                model.FlRestore = L3Constant.DB.FL_RESTORE.RESTORE;
+            }
+            var ret = dbService.Update(model);
+            return ret;
+        }
+        #endregion
+
         #region 洗車情報紐づけ
         /// <summary>
         /// 洗車計画と実績テーブルを紐づける
@@ -1727,6 +1786,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 washDataDTOList.Add(resData);
+            }
+
+            // SMB引渡時間が現在時間を過ぎたサービス洗車のみ場合、NULLを返す。
+            if (washDataDTOList.Count < 1)
+            {
+                return null;
             }
 
             // SMB実績ステータス取得
