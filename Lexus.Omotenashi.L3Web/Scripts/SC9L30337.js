@@ -35,7 +35,9 @@ var L30337Const;
             chipkb: 1,
             cstmrId: 1,
             floorCd: '01',
+            floorKb: '',
             areaCd: '03',
+            areaKb: '',
             tableNo: '01'
         }
     },
@@ -71,14 +73,19 @@ var L30337Const;
             C_DELAYED: 2,
 
             /**
+             * 呈茶.
+             */
+            C_TEA_TIME_FIRST: 3,
+
+            /**
              * 再呈茶.
              */
-            C_TEA_TIME: 3,
+            C_TEA_TIME: 4,
 
             /**
              * 作業完了(WATCH).
              */
-            C_COMPLETED_WATCH: 4
+            C_COMPLETED_WATCH: 5
 
     },
     },
@@ -179,6 +186,7 @@ var L30337Const;
             var spnCompleted = warning.find('.L30337-spnCompleted');
             var spnDelayed = warning.find('.L30337-spnDelayed');
             var spnTeaTime = warning.find('.L30337-spnTeaTime');
+            var spnTeaTimeFirst = warning.find('.L30337-spnTeaTimeFirst');
 
             // カスタム属性取得.
             var chip = warning.parents('.L30337-divChip');
@@ -197,6 +205,10 @@ var L30337Const;
                 // 作業遅延.
                 //chip.data('check-delayed', 'True');
                 type = L30337Const.WARNING_TYPE.C_DELAYED;
+
+            } else if (!spnTeaTimeFirst.hasClass('L30337-hidden')) {
+                //呈茶
+                type = L30337Const.WARNING_TYPE.C_TEA_TIME_FIRST;
 
             } else {
 
@@ -347,6 +359,7 @@ var L30337Const;
             var warning = aChip.find('.L30337-divWarning');
             var spnCompleted = warning.find('.L30337-spnCompleted');
             var spnDelayed = warning.find('.L30337-spnDelayed');
+            var spnTeaTimeFirst = warning.find('.L30337-spnTeaTimeFirst');
             var spnTeaTime = warning.find('.L30337-spnTeaTime');
 
             var attr = L30337.getChipCustomAttributes(aChip);
@@ -363,6 +376,7 @@ var L30337Const;
                         L30337.removeClass(warning, 'L30337-hidden');
                         L30337.removeClass(spnCompleted, 'L30337-hidden');
                         L30337.addClass(spnDelayed, 'L30337-hidden');
+                        L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
                         L30337.addClass(spnTeaTime, 'L30337-hidden');
                         return;
                     }
@@ -380,10 +394,32 @@ var L30337Const;
                         L30337.removeClass(warning, 'L30337-hidden');
                         L30337.addClass(spnCompleted, 'L30337-hidden');
                         L30337.removeClass(spnDelayed, 'L30337-hidden');
+                        L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
                         L30337.addClass(spnTeaTime, 'L30337-hidden');
                         return;
                     }
                 //}
+            }
+            // 呈茶(親チップ)
+            if (attr.checkTeaTime == "1" && attr.chipType == "1") {
+                // 呈茶を表示.
+                L30337.removeClass(warning, 'L30337-hidden');
+                L30337.addClass(spnCompleted, 'L30337-hidden');
+                L30337.addClass(spnDelayed, 'L30337-hidden');
+                L30337.removeClass(spnTeaTimeFirst, 'L30337-hidden');
+                L30337.addClass(spnTeaTime, 'L30337-hidden');
+                return;
+            }
+
+            // 呈茶(コピーチップ)
+            if (attr.checkTeaTime == "1" && attr.chipType != "1") {
+                // 呈茶を表示.
+                L30337.addClass(warning, 'L30337-hidden');
+                L30337.addClass(spnCompleted, 'L30337-hidden');
+                L30337.addClass(spnDelayed, 'L30337-hidden');
+                L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
+                L30337.addClass(spnTeaTime, 'L30337-hidden');
+                return;
             }
 
             // 再呈茶.
@@ -393,6 +429,7 @@ var L30337Const;
                 L30337.removeClass(warning, 'L30337-hidden');
                 L30337.addClass(spnCompleted, 'L30337-hidden');
                 L30337.addClass(spnDelayed, 'L30337-hidden');
+                L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
                 L30337.removeClass(spnTeaTime, 'L30337-hidden');
                 return;
             }
@@ -401,6 +438,7 @@ var L30337Const;
             L30337.addClass(warning, 'L30337-hidden');
             L30337.addClass(spnCompleted, 'L30337-hidden');
             L30337.addClass(spnDelayed, 'L30337-hidden');
+            L30337.addClass(spnTeaTimeFirst, 'L30337-hidden');
             L30337.addClass(spnTeaTime, 'L30337-hidden');
         },
 
@@ -601,7 +639,9 @@ var L30337Const;
             var mCustomerNo = aChip.data('mcustomer-no');
             var chipType = aChip.data('chip-type');
             var floorCode = aChip.data('floor-code');
+            var floorKb = aChip.data('floor-kb');
             var areaCode = aChip.data('area-code');
+            var areaKb = aChip.data('area-kb');
             var tableNo = aChip.data('table-no');
             var completed = (aChip.data('completed') == 'True');
             var teaTime = (aChip.data('tea-time') != '') ? new Date(aChip.data('tea-time')) : null;
@@ -610,7 +650,8 @@ var L30337Const;
             var scCode = aChip.data('sc-code');
             var checkCompleted = (aChip.data('check-completed') == 'True');
             var checkDelayed = (aChip.data('check-delayed') == 'True');
-            var checkTeaTime = (aChip.data('check-tea-time') == 'True');
+            //var checkTeaTime = (aChip.data('check-tea-time') == 'True');    /*要変更 kura*/
+            var checkTeaTime = aChip.data('check-tea-time');    
             var companionCount = aChip.data('companion-count');
             var IsWork = (aChip.data('iswork') == 'True');
             var isCheckTeaTimeInfo = (aChip.data('ischeckteatimeinfo') == 'True');
@@ -640,6 +681,8 @@ var L30337Const;
                 /* 戻り時間          */  retTime: (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null,
                 /* 戻り時間(日付)    */  dtretTime: aChip.data('dtret-time'),
                 /* 戻り時間(時間)    */  tmretTime: aChip.data('tmret-time'),
+                /* フロア区分    　　*/  floorKb: floorKb,
+                /* エリア区分    　　*/  areaKb: areaKb,
 
             };
         },

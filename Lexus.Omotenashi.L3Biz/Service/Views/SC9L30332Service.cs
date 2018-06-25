@@ -88,8 +88,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 店内エリア情報取得
             List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
             for (int i = 0; i < tAreaDto.Count; i++)
+            {
                 model.setTAreaInfo(tAreaDto[i]);
-
+                for (int j = 0; j < tFloorDto.Count; j++)
+                {
+                    if (tAreaDto[i].cdTArea == tFloorDto[j].cdTArea)
+                    {
+                        model.tAreaSelect.Add(tAreaDto[i].cdTFloor, tAreaDto[i].kbTArea);
+                        break;
+                    }
+                }
+            }
             // 外出エリアデータを取得
             List<TAREA> tOutArea = model.tArea.Where(o => o.kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT).ToList();
             if (tOutArea.Count > 0)

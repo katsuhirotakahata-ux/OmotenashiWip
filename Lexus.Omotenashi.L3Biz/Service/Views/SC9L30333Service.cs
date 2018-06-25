@@ -267,10 +267,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 店内お客様位置登録API呼び出し
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="va"></param>
+        /// <param name="prevTAreaCd">移動前エリアコード</param>
+        /// <param name="prevTAreaKb">移動前エリア区分</param>
         /// <returns></returns>
-        public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
+        public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd, string prevTAreaKb)
         {
             Log.Trace(cp.TraceStart("MoveArea"));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
@@ -285,13 +287,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable)
+        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromAreaKb, string fromTable, string toArea, string toAreaKb, string toTable)
         {
             Log.Trace(cp.TraceProgress("MoveTable"));
             var va = new VisitorAreaInfo();
             va.RttCd = rttId;
             va.ChipNo = chipNo;
             va.TAreaCd = toArea;
+            va.TAreaKb = toAreaKb;
+            va.PrevTAreaCd = fromArea;
+            va.PrevTAreaKb = fromAreaKb;
+
             va.TSijiFlag = false;
             var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
 

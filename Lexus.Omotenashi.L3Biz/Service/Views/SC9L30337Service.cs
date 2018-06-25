@@ -224,6 +224,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                                                                 
             ret.FloorCode = cstmr.cdTFloor;                                       // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                         // エリアコード
+            ret.AreaKb = cstmr.kbTArea;                                           // エリア区分
             ret.TableNo = cstmr.cdTableNo;                                        // テーブルNo
             ret.ImagePath = Util.GetImagePath(cstmr.mjKaoImage);                  // 顔イメージ
             ret.Name = cstmr.mjOkyaku;                                            // お客様名称
@@ -271,7 +272,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
             ret.IsCheckCompleted = (cstmr.kbWorkComp != "0" ? true : false);      // 作業完了チェックフラグ（1：画面から更新→true、2：ウォッチから更新→true）
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);       // 作業遅延チェックフラグ
-            ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);           // 呈茶チェックフラグ
+            //ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);           // 呈茶チェックフラグ
+            ret.IsCheckTeaTime = cstmr.kbTSiji;                                   // 呈茶チェックフラグ
 
             ret.IsCheckTeaTimeInfo = (cstmr.flTSiji == "1" ? true : false);       // 再呈茶遅延通知フラグ
             ret.IsCheckDelayedInfo = (cstmr.flWDelayPh == "1" ? true : false);    // 作業遅延報告通知フラグ

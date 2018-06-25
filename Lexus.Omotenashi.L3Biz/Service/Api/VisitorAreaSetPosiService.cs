@@ -34,6 +34,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 呈茶指示実行フラグ
         /// </summary>
         public bool TSijiFlag { get; set; }
+
+        /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string TAreaKb { get; set; }
+
+        /// <summary>
+        /// 移動前店内エリアCD
+        /// </summary>
+        public string PrevTAreaCd { get; set; }
+
+        /// <summary>
+        /// 移動前店内エリア区分
+        /// </summary>
+        public string PrevTAreaKb { get; set; }
     }
     #endregion
 
@@ -94,18 +109,42 @@ namespace Lexus.Omotenashi.L3Biz.Service
             
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             
-            if (arg.TSijiFlag)
+
+            //FromToチェック
+            int intFromTo = 0;
+            if (arg.TAreaKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
+            {
+                intFromTo = 1;
+            }
+            else
+            //else if (arg.PrevTAreaKb == L3Constant.DB.KB_TAREA.TENPO_AREA
+            //    && (arg.TAreaKb == L3Constant.DB.KB_TAREA.RAITEN || arg.TAreaKb == L3Constant.DB.KB_TAREA.ENTRANCE))
+            {
+                intFromTo = 2;
+            }
+
+            if (arg.TSijiFlag || intFromTo > 0)
             {
                 // 呈茶指示登録API実行
                 var si = new ServingInstructInfo();
                 si.rttCd = arg.RttCd;
                 si.chipNo = arg.ChipNo;
-                si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
-                var ret = l0context.TeicyaService.SetSiji(ck.KaisyaCd, ck.TenpoCd, new[] { si });
+                int ret = 0;
+                if (arg.TSijiFlag || intFromTo == 1)
+                {
+                    si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
+                    ret = l0context.TeicyaService.SetSiji(ck.KaisyaCd, ck.TenpoCd, new[] { si });
+                }
+                else
+                {
+                    si.instructKbn = L3Constant.DB.KB_TSIJIOPR.CANCEL;
+                    ret = l0context.TeicyaService.SetSijiCancel(ck.KaisyaCd, ck.TenpoCd, new[] { si });
+                }
                 if (ret != ReturnCode.SUCCESS)
                 {
                     return ret;
                 }
+
                 // 呈茶通知
                 var pushResult = ServiceContext.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, arg.RttCd, arg.ChipNo);
                 if (pushResult.Result != PushNotify.OK)

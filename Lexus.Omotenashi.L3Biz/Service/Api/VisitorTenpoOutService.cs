@@ -282,6 +282,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return TAITEN_CODE_API.RECEP_COMP_ERR;
             }
 
+
+
+            // 呈茶指示登録キャンセルAPI実行
+            if (kentiDate.Value.Date == DateTime.Now.Date)
+            {
+                var si = new ServingInstructInfo();
+                si.rttCd = ro.RttCd;
+                si.chipNo = ro.ChipNo;
+                int intret = 0;
+                si.instructKbn = L3Constant.DB.KB_TSIJIOPR.CANCEL;
+                intret = l0context.TeicyaService.SetSijiCancel(cp.cdKaisya, cp.cdTenpo, new[] { si });
+                if (intret != ReturnCode.SUCCESS)
+                {
+                    //return ret;
+                }
+            }
+
+
+
             // 来店者/同伴者ステータスの生成、情報設定
             var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId) { 
                 CdKaisya = cp.cdKaisya,

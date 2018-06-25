@@ -177,6 +177,7 @@
                 class="TFloorArea"   
                 data-tFloor ="@Model.tFloor[j].cdTFloor"
                 data-tArea="@Model.tFloor[j].cdTArea"
+                data-tAreaKb="@Model.tAreaSelect[Model.tFloor[j].cdTFloor]"
                 data-Area-first="@((Model.IsOutArea == "0" && outBtnAreaIdx == i) ? "true" : "false")" 
                 data-Area-last="false" 
                 data-kbtFloor="@Model.tFloor[j].kbTFloor" 
@@ -203,6 +204,7 @@
             <div id="btnOutArea"
                  data-tfloor="@Model.OutArea.cdTFloor"
                  data-tarea="@Model.OutArea.cdTArea"
+                data-tAreaKb="@Model.OutArea.kbTArea"
                  class="OutArea btn-area"
                  style='background: url("@Url.Content("~/Image/SC9L30332/button_green1.png")") no-repeat; background-size: 100% 100%;'>
                 <img class="btn-img" draggable="false" src="~/Image/SC9L30332/Gaishutsu1.png" />
@@ -219,6 +221,7 @@
         string cdtFloor = "";
         string mjtFloor = "";
         string tArea = "";
+        string tAreaKb = "";
         string kbtFloor = "";
         for (int k = 0; k < Model.tFloor.Count; k++)
         {
@@ -227,6 +230,7 @@
                 cdtFloor = Model.tFloor[k].cdTFloor;
                 mjtFloor = Model.tFloor[k].mjTFloor;
                 tArea = Model.tFloor[k].cdTArea;
+                tAreaKb = Model.tAreaSelect[cdtFloor];
                 kbtFloor = Model.tFloor[k].kbTFloor;
                 break;
             }
@@ -237,6 +241,7 @@
             class="TFloorArea TFloor8" 
             data-tFloor ="@cdtFloor" 
             data-tArea="@tArea" 
+            data-tAreaKb="@tAreaKb"
             data-Area-first="false" 
             data-Area-last="true" 
             data-kbtFloor="@kbtFloor"

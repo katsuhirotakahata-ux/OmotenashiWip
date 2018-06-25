@@ -465,11 +465,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// お客様チップ移動
         /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="toArea">エリアコード</param>
+        /// <param name="toAreaKb">エリア区分</param>
+        /// <param name="fromArea">移動前エリアコード</param>
+        /// <param name="fromAreaKb">移動前エリア区分</param>
+        /// <param name="fromTable"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea, string fromTable)
+        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string toAreaKb, string fromArea, string fromAreaKb, string fromTable)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -483,8 +488,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.ChipNo = chipNo;
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
+                va.TAreaKb = toAreaKb;
+                va.PrevTAreaCd = fromArea;
+                va.PrevTAreaKb = fromAreaKb;
 
-                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
+                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea, fromAreaKb);
 
                 Context.Success();
 
@@ -515,15 +523,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// テーブル移動
         /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
-        /// <param name="toArea"></param>
-        /// <param name="toTable"></param>
-        /// <param name="fromArea"></param>
-        /// <param name="fromTable"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="toArea">エリアコード</param>
+        /// <param name="toAreaKb">エリア区分</param>
+        /// <param name="toTable">テーブルNo</param>
+        /// <param name="fromArea">移動前エリアコード</param>
+        /// <param name="fromAreaKb">移動前エリア区分</param>
+        /// <param name="fromTable">移動前テーブルNo</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toTable, string fromArea, string fromTable)
+        public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toAreaKb, string toTable, string fromArea, string fromAreaKb, string fromTable)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -532,7 +542,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Context.Start();
 
-                var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromTable, toArea, toTable);
+                var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromAreaKb, fromTable, toArea, toAreaKb, toTable);
 
                 Context.Success();
 
@@ -565,11 +575,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
-        /// <param name="floorCd"></param>
-        /// <param name="areaCd"></param>
+        /// <param name="toFloor"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toAreaKb"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromAreaKb"></param>
+        /// <param name="fromTable"></param>
+        /// <param name="chipType"></param>
+        /// <param name="btnKb"></param>
+        /// <param name="outDate"></param>
+        /// <param name="outTime"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, string outDate, string outTime)
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string toAreaKb, string fromArea, string fromAreaKb, string fromTable, string chipType, string btnKb, string outDate, string outTime)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -592,7 +610,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 bool ScClear = (btnKb == L3Constant.DB.KB_MVBTN.OUT && chipType == L3Constant.DB.KB_RCHIP.PARENT);
 
                 // フロア移動
-                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
+                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea, fromAreaKb);
 
                 if (btnKb == L3Constant.DB.KB_MVBTN.OUT)
                 {

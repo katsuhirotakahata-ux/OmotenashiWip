@@ -521,14 +521,11 @@ var L30332Const;
                         var orgTFloor = elm.para.movePrevTenpoFloor;
                         var dstTFloor = elm.para.moveNextTenpoFloor;
 
-                        if (orgTFloor != dstTFloor) {
+                        // 呈茶アラート表示対応の為、同一フロアでも更新する
+                        L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
+                        // 移動先フロアを更新
+                        L30332Biz.GetTFloorCstmrInfo(dstTFloor);
 
-                            //L30332Biz.GetTFloorCstmrInfo(orgTFloor);
-                            L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
-
-                            // 移動先フロアを更新
-                            L30332Biz.GetTFloorCstmrInfo(dstTFloor);
-                        }
                         L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', orgTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
                         L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', dstTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
 
@@ -678,7 +675,7 @@ var L30332Const;
                                 });
                                 break;
                             case 2:  // 再呈茶指示
-                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 1);
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 2);
                                 break;
                         }
                         break;
@@ -812,6 +809,11 @@ var L30332Const;
                 case L30337Const.WARNING_TYPE.C_DELAYED:
                     // 作業遅延報告
                     L30332Biz.SetWorkStatus(id, "1", "0", chipno);
+                    break;
+
+                case L30337Const.WARNING_TYPE.C_TEA_TIME_FIRST:
+                    //呈茶
+                    //何もしない
                     break;
 
                 case L30337Const.WARNING_TYPE.C_TEA_TIME:
@@ -1143,12 +1145,13 @@ var L30332Const;
                 var wId = L30337Model.draggingData.rttId;                         // 来店通知
                 var wNo = L30337Model.draggingData.chipNo;                        // チップNo
                 var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード
+                var wOrgTFloorKb = L30337Model.draggingData.floorKb;              // 移動前フロア区分
                 var wOrgTArea = L30337Model.draggingData.areaCd;                  // 移動前エリアコード
 
                 // 一時保存
                 L30332Model.DragChipData = {
                     id: wId, no: wNo,
-                    orgTFloor: wOrgTFloor, orgTArea: wOrgTArea,
+                    orgTFloor: wOrgTFloor, orgTFloorKb: wOrgTFloorKb, orgTArea: wOrgTArea,
                     dstTFloor: attr.floorCode, dstTArea: attr.areaCode,
                 }
 
@@ -1173,9 +1176,13 @@ var L30332Const;
                                     L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
                                                              L30332Model.DragChipData.no,
                                                              L30332Model.DragChipData.orgTFloor,
+                                                             L30332Model.DragChipData.orgTFloorKb,
                                                              L30332Model.DragChipData.orgTArea,
+                                                             L30332Model.DragChipData.orgTAreaKb,
                                                              L30332Model.DragChipData.dstTFloor,
+                                                             L30332Model.DragChipData.dstTFloorKb,
                                                              L30332Model.DragChipData.dstTArea,
+                                                             L30332Model.DragChipData.dstTAreaKb,
                                                              "0", null, null);
                                 }
                                 $(this).dialog('close');
@@ -1207,7 +1214,9 @@ var L30332Const;
             L30337Model.draggingData.rttId = L30332.GetChipParameter(target, 'data-id');
             L30337Model.draggingData.chipNo = L30332.GetChipParameter(target, 'data-chip-no');
             L30337Model.draggingData.floorCd = L30332.GetChipParameter(target, 'data-floor-code');
+            L30337Model.draggingData.floorKb = L30332.GetChipParameter(target, 'data-floor-kb');
             L30337Model.draggingData.areaCd = L30332.GetChipParameter(target, 'data-area-code');
+            L30337Model.draggingData.areaKb = L30332.GetChipParameter(target, 'data-area-kb');
             L30337Model.draggingData.cstmrId = L30332.GetChipParameter(target, 'data-customer-no');
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
             L30337Model.draggingData.mCustomerNo = L30332.GetChipParameter(target, 'data-mcustomer-no');
@@ -1576,15 +1585,15 @@ var L30332Const;
         },
 
         /* お客様位置を登録する */
-        SetMoveVisitor: function (aRttid, aChipNo, aOrgTFloor, aOrgTArea, aDstTFloor, aDstTArea, aFlgTaiten, aDtOutTime, aTmOutTime, aChipType) {
+        SetMoveVisitor: function (aRttid, aChipNo, aOrgTFloor, aOrgTFloorKb, aOrgTArea, aOrgTAreaKb, aDstTFloor, aDstTFloorKb, aDstTArea, aDstTAreaKb, aFlgTaiten, aDtOutTime, aTmOutTime, aChipType) {
 
             L3Common.post(L30332Model.Setting.Action.SetVisitorMove,
                           {
                               data:{
                               rttid: aRttid,
                               chipNo: aChipNo,
-                                  orgTFloor: aOrgTFloor, orgTArea: aOrgTArea,
-                                  dstTFloor: aDstTFloor, dstTArea: aDstTArea,
+                                  orgTFloor: aOrgTFloor, orgTFloorKb: aOrgTFloorKb, orgTArea: aOrgTArea, orgTAreaKb: aOrgTAreaKb,
+                                  dstTFloor: aDstTFloor, dstTFloorKb: aDstTFloorKb, dstTArea: aDstTArea, dstTAreaKb: aDstTAreaKb,
                                   flgGaisyutu: aFlgTaiten,
                                   dtOutTime: aDtOutTime, tmOutTime: aTmOutTime,
                               chipType: aChipType
@@ -1994,6 +2003,7 @@ $(function () {
             var dstTFloor = event.target.getAttribute('data-tFloor');
             var dstKbTFloor = event.target.getAttribute('data-kbtFloor');
             var dstTArea = event.target.getAttribute('data-tarea');
+            var dstTAreaKb = event.target.getAttribute('data-tAreaKb');
 
             if (ui.helper.hasClass('L30337-divChip')) {
 
@@ -2007,8 +2017,8 @@ $(function () {
                     var p = L30332.openReturnTimeInputDlg(L30332Model.drgData.dtretTime, L30332Model.drgData.tmretTime);
                         p.done(function () {
                         L30332Biz.SetMoveVisitor(L30332Model.drgData.id, L30332Model.drgData.chipNo,
-                                                 L30332Model.drgData.floorCode, L30332Model.drgData.areaCode, /* 移動前 */
-                                                 dstTFloor, dstTArea,                                         /* 移動後 */
+                                                 L30332Model.drgData.floorCode, L30332Model.drgData.floorKb, L30332Model.drgData.areaCode, L30332Model.drgData.areaKb, /* 移動前 */
+                                                 dstTFloor, dstKbTFloor, dstTArea, dstTAreaKb,                                                         /* 移動後 */
                                                      "1",
                                                  L30332Model.outTime.dt, L30332Model.outTime.tm,              /* 戻り時間 */
                                                  L30332Model.drgData.chipType);
@@ -2017,8 +2027,8 @@ $(function () {
                     } else {
                         // お客様移動処理
                     L30332Biz.SetMoveVisitor(L30332Model.drgData.id, L30332Model.drgData.chipNo,
-                                             L30332Model.drgData.floorCode, L30332Model.drgData.areaCode,     /* 移動前 */
-                                             dstTFloor, dstTArea,                                             /* 移動後 */
+                                             L30332Model.drgData.floorCode, L30332Model.drgData.floorKb, L30332Model.drgData.areaCode, L30332Model.drgData.areaKb,     /* 移動前 */
+                                             dstTFloor, dstKbTFloor, dstTArea, dstTAreaKb,                                                            /* 移動後 */
                                              "0",
                                              L30332Model.outTime.dt, L30332Model.outTime.tm,                  /* 戻り時間 */
                                              L30332Model.drgData.chipType);
@@ -2085,9 +2095,13 @@ $(function () {
                 L30332Biz.SetMoveVisitor(L30332Model.drgData.id,
                                          L30332Model.drgData.chipNo,
                                          L30332Model.drgData.floorCode,
+                                         L30332Model.drgData.floorKb,
                                          L30332Model.drgData.areaCode,
+                                         L30332Model.drgData.areaCodeKb,
                                          event.target.getAttribute('data-tFloor'),
+                                         event.target.getAttribute('data-tFloorKb'),
                                          event.target.getAttribute('data-tarea'),
+                                         event.target.getAttribute('data-tareaKb'),
                                          "1",
                                          L30332Model.outTime.dt,
                                          L30332Model.outTime.tm,

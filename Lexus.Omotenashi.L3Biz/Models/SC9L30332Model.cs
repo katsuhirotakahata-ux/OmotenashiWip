@@ -48,11 +48,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// フロア情報
         /// </summary>
         public List<TFLOOR> tFloor { get; set; }
-
+                       
         /// <summary>
         /// エリア情報
         /// </summary>
         public List<TAREA> tArea { get; set; }
+
+        /// <summary>
+        /// エリア情報(統合管理保持分)
+        /// </summary>
+        public Dictionary<string, string> tAreaSelect { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -62,6 +67,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             Layout = new List<LAYOUT>();
             tFloor = new List<TFLOOR>();
             tArea = new List<TAREA>();
+            tAreaSelect = new Dictionary<string, string>();
         }
 
         /// <summary>
@@ -345,21 +351,41 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// 移動前フロアコード
         /// </summary>
         public string orgTFloor { get; set; }
-        
+
+        /// <summary>
+        /// 移動前フロア区分
+        /// </summary>
+        public string orgTFloorKb { get; set; }
+
         /// <summary>
         /// 移動前エリアコード
         /// </summary>
         public string orgTArea { get; set; }
-        
+
+        /// <summary>
+        /// 移動前エリア区分
+        /// </summary>
+        public string orgTAreaKb { get; set; }
+
         /// <summary>
         /// 移動後フロアコード
         /// </summary>
         public string dstTFloor { get; set; }
 
         /// <summary>
+        /// 移動後フロア区分
+        /// </summary>
+        public string dstTFloorKb { get; set; }
+
+        /// <summary>
         /// 移動後エリアコード
         /// </summary>
         public string dstTArea { get; set; }
+
+        /// <summary>
+        /// 移動後エリア区分
+        /// </summary>
+        public string dstTAreaKb { get; set; }
 
         /// <summary>
         /// 外出フラグ
