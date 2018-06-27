@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L0Batch
 
                 if (tList == null || tList.Count == 0)
                 {
-                    Log.Info(" *** スプール削除処理対象の会社・店舗が存在しません ***");
+                    Log.Info("処理対象の会社・店舗が存在しないため、スプール削除処理を終了します。");
                 }
                 else
                 {
@@ -72,10 +72,10 @@ namespace Lexus.Omotenashi.L0Batch
         static void PrinterJobDeleteProcess(string kaisyaCode, string tenpoCode)
         {
             //設定値をログ出力
-            Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode));
+            Log.Info(string.Format("会社コード:{0}, 店舗コード:{1}", kaisyaCode, tenpoCode));
 
             //設定値をコンソール出力
-            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode);
+            Console.WriteLine("会社コード:{0}, 店舗コード:{1}", kaisyaCode, tenpoCode);
 
             try
             {
@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0Batch
                 // 鍵タグラベル印刷を行うか判定し、'0'「印刷無し」の場合、削除処理を行わない
                 if (smPrintUmu != null && smPrintUmu.SettingValue == "0")
                 {
-                    Log.Info(" *** 鍵タグラベル印刷無しのため、スプール削除処理無し ***");
+                    Log.Info("鍵タグラベル印刷無しのため、スプール削除処理を行いません。");
                     return;
                 }
 
@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L0Batch
 
                 if (printerFlg == false)
                 {
-                    Log.Error(" *** スプール削除処理対象プリンターが存在しません ***");
+                    Log.Info("スプール削除処理対象プリンター名が存在しないため、スプール削除処理を行いません。");
                 }
             }
             catch (Exception ex)
@@ -185,18 +185,19 @@ namespace Lexus.Omotenashi.L0Batch
 
                 if (intDeleteCnt == 0)
                 {
-                    Log.Info(string.Format(" *** 削除するスプールがありませんでした *** プリンター名={0}", printerName));
+                    Log.Info(string.Format("削除するスプールがありませんでした。 プリンター名={0}", printerName));
                 }
                 else
                 {
-                    Log.Info(string.Format(" *** 正常にスプール削除しました *** プリンター名={0}", printerName));
+                    Log.Info(string.Format("正常にスプール削除しました。 プリンター名={0} 削除件数={1}", printerName, intDeleteCnt));
                 }
             }
             catch(Exception ex)
             {
+                Log.Info(string.Format("エラーが発生しました。エラーログを確認してください。 プリンター名={0}", printerName));
+                Log.Error(string.Format("スプール削除に失敗しました。 プリンター名={0}", printerName));
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** スプール削除に失敗しました *** プリンター名={0}", printerName));
             }
         }
     }
