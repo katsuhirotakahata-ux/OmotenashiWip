@@ -39,6 +39,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顧客車両取込ワークより取込対象データを取得
             List<TVWL099WDTO> targetList = this.DbContext.BC9L09904.GetImportTarget(cdKaisya, cdTenpo, int.Parse(importCnt));
 
+            Log.Info(string.Format("対象件数 {0}件", targetList.Count));
+
             foreach (var targetDto in targetList)
             {
                 try
