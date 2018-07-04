@@ -136,7 +136,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KJ_RIKUSIM", kjRikusim);
                 command.Add(":KB_NOSYASYU", kbNosyasyu.PadRight(3));
                 command.Add(":CD_NOGYOTAID", cdNogyotai);
-                command.Add(":NO_NOSEIRI", noNoseiri);
+                command.Add(":NO_NOSEIRI", noNoseiri.PadLeft(4, '0'));
 
                 // 実行
                 this.Fill(dt, command);
