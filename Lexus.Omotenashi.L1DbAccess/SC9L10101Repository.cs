@@ -250,8 +250,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL011T.CD_HANTENPO ");
                 sql.AppendLine("      , TVWL101TG.KJ_HANTENPO ");
                 sql.AppendLine("      , TVWL101TG.CD_TNTSC ");
-                sql.AppendLine("      , TVWL101TG.KJ_TANTO ");
-                sql.AppendLine("      , SUBSTR(PAIR.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(PAIR.KJ_SYAINMEI), '　')) AS KJ_SYAINMEI ");
+                // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                // ペア表示は現状行っていない為取得しないように合わせて修正
+                //sql.AppendLine("      , TVWL101TG.KJ_TANTO ");
+                //sql.AppendLine("      , SUBSTR(PAIR.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(PAIR.KJ_SYAINMEI), '　')) AS KJ_SYAINMEI ");
+                sql.AppendLine("      , TVWL224V.SYAINSEIYAKU AS KJ_TANTO ");
+                // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                 sql.AppendLine("      , TVWL101T.KJ_MEKA ");
                 sql.AppendLine("      , ( ");
                 sql.AppendLine(" 		SELECT COUNT(*) ");
@@ -559,10 +563,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     ON TVWL101T.CD_KAISYA = TVWL224V.CD_KAISYA ");
                 sql.AppendLine("    AND TVWL101T.CD_TENPO = TVWL224V.CD_TENPO ");
                 sql.AppendLine("    AND TVWL101T.CD_TNTSC = TVWL224V.CD_SYAIN ");
-                sql.AppendLine("   LEFT JOIN TVWL224V PAIR ");
-                sql.AppendLine("     ON TVWL224V.CD_KAISYA = PAIR.CD_KAISYA ");
-                sql.AppendLine("    AND TVWL224V.CD_TENPO = PAIR.CD_TENPO ");
-                sql.AppendLine("    AND TVWL224V.CD_PEASYAIN = PAIR.CD_SYAIN ");
+
+                // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                // ペア表示は現状行っていない為取得しないように合わせて修正
+                // sql.AppendLine("   LEFT JOIN TVWL224V PAIR ");
+                // sql.AppendLine("     ON TVWL224V.CD_KAISYA = PAIR.CD_KAISYA ");
+                // sql.AppendLine("    AND TVWL224V.CD_TENPO = PAIR.CD_TENPO ");
+                // sql.AppendLine("    AND TVWL224V.CD_PEASYAIN = PAIR.CD_SYAIN ");
+                // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
+
                 sql.AppendLine("   LEFT JOIN TBV0201M@ai21j BV201 ");
                 sql.AppendLine("     ON BV201.CD_KAISYA = MEIGI.CD_KAISYA ");
                 sql.AppendLine("    AND BV201.CD_TENPO = MEIGI.CD_STAFFTEN ");

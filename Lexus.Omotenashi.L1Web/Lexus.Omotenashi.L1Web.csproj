@@ -142,12 +142,6 @@
     <Compile Include="Controllers\CommonController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
-    <Compile Include="Controllers\OC9L00206Controller.cs" />
-    <Compile Include="Controllers\OC9L00207Controller.cs" />
-    <Compile Include="Controllers\OC9L00208Controller.cs" />
-    <Compile Include="Controllers\OC9L00209Controller.cs" />
-    <Compile Include="Controllers\OC9L00210Controller.cs" />
-    <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\OC9L00229Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00227Controller.cs" />
@@ -155,7 +149,6 @@
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L10101Controller.cs" />
-    <Compile Include="Controllers\SC9L10103Controller.cs" />
     <Compile Include="Controllers\SC9L10108Controller.cs" />
     <Compile Include="Controllers\SC9L10109Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -169,24 +162,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00204.css">
       <Link>Content\OC9L00204.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00206.css">
-      <Link>Content\OC9L00206.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00207.css">
-      <Link>Content\OC9L00207.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00208.css">
-      <Link>Content\OC9L00208.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00209.css">
-      <Link>Content\OC9L00209.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00210.css">
-      <Link>Content\OC9L00210.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00211.css">
-      <Link>Content\OC9L00211.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
       <Link>Content\OC9L00221.css</Link>
@@ -217,9 +192,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00402.css">
       <Link>Content\SC9L00402.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\HeaderMenu.html">
-      <Link>HeaderMenu.html</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\background1.png">
       <Link>Image\background1.png</Link>
@@ -449,24 +421,6 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00204.js">
       <Link>Scripts\OC9L00204.js</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00206.js">
-      <Link>Scripts\OC9L00206.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00207.js">
-      <Link>Scripts\OC9L00207.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00208.js">
-      <Link>Scripts\OC9L00208.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00209.js">
-      <Link>Scripts\OC9L00209.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00210.js">
-      <Link>Scripts\OC9L00210.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00211.js">
-      <Link>Scripts\OC9L00211.js</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
       <Link>Scripts\OC9L00221.js</Link>
     </Content>
@@ -514,7 +468,6 @@
     </Content>
     <Content Include="Content\Common.css" />
     <Content Include="Content\L1Common.css" />
-    <Content Include="Content\SC9L10103.css" />
     <Content Include="Content\SC9L10108.css" />
     <Content Include="Content\SC9L10109.css" />
     <Content Include="Content\themes\base\accordion.css" />
@@ -561,41 +514,8 @@
     <Content Include="Content\themes\base\tooltip.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00206.cshtml">
-      <Link>Views\Shared\_OC9L00206.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00206_Anniversary.cshtml">
-      <Link>Views\Shared\_OC9L00206_Anniversary.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00206_Info.cshtml">
-      <Link>Views\Shared\_OC9L00206_Info.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00206_PurchaseHistory.cshtml">
-      <Link>Views\Shared\_OC9L00206_PurchaseHistory.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00206_VisitHistory.cshtml">
-      <Link>Views\Shared\_OC9L00206_VisitHistory.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00207.cshtml">
-      <Link>Views\Shared\_OC9L00207.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00208.cshtml">
-      <Link>Views\Shared\_OC9L00208.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00209.cshtml">
-      <Link>Views\Shared\_OC9L00209.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00210.cshtml">
-      <Link>Views\Shared\_OC9L00210.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00211.cshtml">
-      <Link>Views\Shared\_OC9L00211.cshtml</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00206\Index.cshtml">
-      <Link>Views\OC9L00206\Index.cshtml</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00402\Index.cshtml">
       <Link>Views\SC9L00402\Index.cshtml</Link>
@@ -675,7 +595,6 @@
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
     <Content Include="Scripts\SC9L10101.js" />
-    <Content Include="Scripts\SC9L10103.js" />
     <Content Include="Scripts\SC9L10101Swipe.js" />
     <Content Include="Scripts\SC9L10108.js" />
     <Content Include="Scripts\SC9L10108PopUp.js" />
@@ -698,7 +617,6 @@
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Views\SC9L10101\Graph.cshtml" />
     <Content Include="Views\SC9L10101\Index.cshtml" />
-    <Content Include="Views\SC9L10103\Index.cshtml" />
     <Content Include="Views\SC9L10108\Index.cshtml" />
     <Content Include="Views\SC9L10109\Index.cshtml" />
   </ItemGroup>
