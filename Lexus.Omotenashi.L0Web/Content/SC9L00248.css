@@ -169,7 +169,10 @@ html, body {
 
 .SC9L00248-pop #SC9L00248-pop-choice-ul li:nth-child(odd){
   float: left;
-  width: 200px;
+  /* おもてなし-928,926対応 ST */
+  /* width: 200px;　*/
+  width: 199px;
+  /* おもてなし-928,926対応 ED */
   padding-left: 1em;
   text-indent: -1em;
   word-break: break-all;
