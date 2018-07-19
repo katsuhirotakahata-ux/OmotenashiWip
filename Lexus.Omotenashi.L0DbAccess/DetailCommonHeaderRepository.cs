@@ -81,6 +81,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
+            sb.AppendLine("         AND T10.CD_KAISYA = V224.CD_KAISYA");
             sb.AppendLine("        LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
             sb.AppendLine("    LEFT JOIN TVWL023M M023 /* 客属性マスタ */");
@@ -166,6 +167,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
+            sb.AppendLine("         AND T10.CD_KAISYA = V224.CD_KAISYA");
             sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
             sb.AppendLine("    INNER JOIN TVWL011T T11 /* おもてなし_車両基本 */");
@@ -276,6 +278,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
+            sb.AppendLine("         AND T10.CD_KAISYA = V224.CD_KAISYA");
             sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
             sb.AppendLine("    LEFT JOIN TVWL023M M023 /* 客属性マスタ */");
