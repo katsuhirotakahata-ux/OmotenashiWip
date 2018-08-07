@@ -363,7 +363,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     else
                     {
-                        return dto.KjTanto + "SC";
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                        //return dto.KjTanto + "SC";
+                        return dto.KjTanto;
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                     }
 
                 case "03":
@@ -387,7 +390,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         }
                         else
                         {
-                            return dto.KjTanto + "SC";
+                            // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                            //return dto.KjTanto + "SC";
+                            return dto.KjTanto;
+                            // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                         }
                     }
                     else
@@ -403,7 +409,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 default:
                     if (!string.IsNullOrEmpty(dto.KjTanto))
                     {
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                        //return dto.KjTanto + "SC";
                         return dto.KjTanto + "SC";
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                     }
                     else
                     {

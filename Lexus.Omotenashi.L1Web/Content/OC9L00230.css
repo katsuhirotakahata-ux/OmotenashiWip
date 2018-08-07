@@ -1,4 +1,4 @@
-﻿/*ご用命*/
+/*ご用命*/
 .detailsbox-order02 {
 	width: 465px;
 	height: 177px;
@@ -154,7 +154,10 @@
 
 .OC9L00230-pop #OC9L00230-pop-choice-ul li:nth-child(odd){
   float: left;
-  width: 200px;
+  /* おもてなし-928,926対応 ST */
+  /* width: 200px;　*/
+  width: 199px;
+  /* おもてなし-928,926対応 ED */
   padding-left: 1em;
   text-indent: -1em;
   word-break: break-all;
