@@ -606,8 +606,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 return;
             }
 
+            // 洗車管理を実施しない場合は、「洗車」又は「拭上」工程を除外する
             foreach (var item in this.Model.Reservation.WorkSequence.workSequenceInfoList.ToArray())
             {
+                // 工程名が「洗車無し」の場合は、無視する
+                if (item.workSeqName == "洗車なし")
+                {
+                    continue;
+                }
+
                 if (item.workSeqName.IndexOf("洗車") >= 0 || item.workSeqName.IndexOf("拭上") >= 0)
                 {
                     this.Model.Reservation.WorkSequence.workSequenceInfoList.Remove(item);
