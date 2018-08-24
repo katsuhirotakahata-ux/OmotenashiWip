@@ -208,6 +208,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 var cdyoyakus = yoyakuCd.Split(',');
 
+
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi START
+                int delete = 0;
+
                 foreach (var cdyoyaku in cdyoyakus)
                 {
                     // 来店中か判断
@@ -218,7 +222,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         break;
                     }
 
-                    this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                    delete = this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+
+                    if (delete != 0)
+                    {
+                        result = "8000";
+                        break;
+                    }
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi END
                 }
 
                 // 正常終了時

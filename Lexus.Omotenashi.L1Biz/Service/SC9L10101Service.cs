@@ -614,9 +614,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 削除出来なかった場合はエラーを返します
             if (del101tCount == 0)
             {
-                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi START
+                Log.Info(string.Format("削除済 削除不可 yoyakuCd:{0}", yoyakuCd));
+                return -1;
+                //throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi END
             }
-
 
             return 0;
         }
