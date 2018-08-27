@@ -787,7 +787,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             else if (dto.CDSRCSYS == 2)
             {
                 // ICJ目的名称
-                if (dto.CDACTITEM == "0")
+                // 2018/08/27 おもてなし-927対応 ken.takeuchi START
+                update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
+                update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
+                // 2018/08/27 おもてなし-927対応 ken.takeuchi END
+
+                // ICJ目的名称
+                /*if (dto.CDACTITEM == "0")
                 {
                     update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
                     update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
@@ -797,6 +803,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.MjMokua = dto.KJKIKKAKE ?? strMokutekiJkyaku;
                     update.MjMokup = dto.KJKIKKAKE ?? strMokutekiJkyaku;
                 }
+                 * */
             }
             else if (dto.CDSRCSYS == 3)
             {
