@@ -786,6 +786,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             else if (dto.CDSRCSYS == 2)
             {
+
+                // 2018/08/27 おもてなし-969対応 ken.takeuchi START
+
                 // ICJ目的名称
                 // 目的名称が空の場合、カテゴリ名称を入れる
                 if (!string.IsNullOrEmpty(dto.KJKMNM))
@@ -805,10 +808,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
 
                 /*
-                // 2018/08/27 おもてなし-927対応 ken.takeuchi START
                 update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
                 update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
-                // 2018/08/27 おもてなし-927対応 ken.takeuchi END
                  */
 
                 /*
@@ -824,7 +825,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.MjMokup = dto.KJKIKKAKE ?? strMokutekiJkyaku;
                 }
                  */
-
+                // 2018/08/27 おもてなし-969対応 ken.takeuchi END
             }
             else if (dto.CDSRCSYS == 3)
             {
