@@ -787,13 +787,33 @@ namespace Lexus.Omotenashi.L1Biz.Service
             else if (dto.CDSRCSYS == 2)
             {
                 // ICJ目的名称
+                // 目的名称が空の場合、カテゴリ名称を入れる
+                if (!string.IsNullOrEmpty(dto.KJKMNM))
+                {
+                    update.MjMokua = dto.KJKMNM;
+                    update.MjMokup = dto.KJKMNM;
+                }
+                else if (!string.IsNullOrEmpty(dto.KJ_STDKMNM))
+                {
+                    update.MjMokua = dto.KJ_STDKMNM;
+                    update.MjMokup = dto.KJ_STDKMNM;
+                }
+                else
+                {
+                    update.MjMokua = strMokutekiJkyaku;
+                    update.MjMokup = strMokutekiJkyaku;
+                }
+
+                /*
                 // 2018/08/27 おもてなし-927対応 ken.takeuchi START
                 update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
                 update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
                 // 2018/08/27 おもてなし-927対応 ken.takeuchi END
+                 */
 
+                /*
                 // ICJ目的名称
-                /*if (dto.CDACTITEM == "0")
+                if (dto.CDACTITEM == "0")
                 {
                     update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
                     update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
@@ -803,7 +823,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.MjMokua = dto.KJKIKKAKE ?? strMokutekiJkyaku;
                     update.MjMokup = dto.KJKIKKAKE ?? strMokutekiJkyaku;
                 }
-                 * */
+                 */
+
             }
             else if (dto.CDSRCSYS == 3)
             {
