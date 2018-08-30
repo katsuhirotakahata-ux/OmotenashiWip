@@ -193,6 +193,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KB_NOSYASYU = SMB.KB_NOSYASYU,");
                         sb.AppendLine("  TVWL101T.CD_NOGYOTAI = SMB.CD_NOGYOTAI,");
                         sb.AppendLine("  TVWL101T.CD_NOGYOTAID = SMB.CD_NOGYOTAID,");
+                        sb.AppendLine("  TVWL101T.NO_NOSEIRI = SMB.NO_NOSEIRI,");
                         sb.AppendLine("  TVWL101T.MJ_SYAMEI = SMB.MJ_SYAMEI,");
                         sb.AppendLine("  TVWL101T.KJ_COLOR = SMB.KJ_COLOR,");
                         sb.AppendLine("  TVWL101T.CD_COLOR = SMB.CD_COLOR,");
@@ -851,10 +852,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("    , DT_KOSIN = SYSDATE");
             sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
-
-            sb.AppendLine("    , MJ_MEM = :MJ_MEM");
-
-
             sb.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
 
             DbCommand command = this.Connection.CreateCommand();

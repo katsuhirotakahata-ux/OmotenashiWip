@@ -580,14 +580,15 @@ SC9L00227.setPurposeDataTo = function (purposeClass, purposeData, length) {
 
       $('.SC9L00227-purpose-box').append(purposeData.MjMokup);
 
-      $('.SC9L00227-info-box').append('<p class="info-title">&lt;その他&gt;</p>');
+      //$('.SC9L00227-info-box').append('<p class="info-title">&lt;その他&gt;</p>');
 
-      /*
-      //$('.SC9L00227-purpose-box').append('その他');      
+      //$('.SC9L00227-purpose-box').append('その他');
+
       if (length > 1) {
-          //$('.SC9L00227-info-box').append('<p class="info-title">&lt;その他&gt;</p>');
+          $('.SC9L00227-info-box').append('<p class="info-title">&lt;その他&gt;</p>');
       }
-      */
+      
+      // 2018/08/30 おもてなし-969対応 ken.takeuchi END
       
   } else {
       $('.SC9L00227-purpose-box').append(purposeData.MjMokup);
@@ -596,7 +597,6 @@ SC9L00227.setPurposeDataTo = function (purposeClass, purposeData, length) {
           $('.SC9L00227-info-box').append('<p class="info-title">&lt;' + purposeData.MjMokup + '&gt;</p>');
       }
       
-      // 2018/08/30 おもてなし-969対応 ken.takeuchi END
   }
 
   // 情報設定
