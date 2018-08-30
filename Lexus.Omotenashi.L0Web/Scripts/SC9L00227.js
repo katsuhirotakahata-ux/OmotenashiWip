@@ -578,7 +578,13 @@ SC9L00227.setPurposeDataTo = function (purposeClass, purposeData, length) {
 
       // 2018/08/30 おもてなし-969対応 ken.takeuchi START
 
-      $('.SC9L00227-purpose-box').append(purposeData.MjMokup);
+      if (purposeData.MjMem == null) {
+          $('.SC9L00227-purpose-box').append(purposeData.MjMokup);
+      }
+      else{
+          $('.SC9L00227-purpose-box').append(purposeData.MjMem);
+      }
+
       //$('.SC9L00227-purpose-box').append('その他');
 
       if (length > 1) {
