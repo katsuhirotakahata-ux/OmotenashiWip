@@ -196,13 +196,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("         TBSA005G.DT_KOSIN,");
                 sb.AppendLine("         TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN");
                 sb.AppendLine("    FROM TBSA001G@ai21j TBSA001G");
-                sb.AppendLine("   INNER JOIN TBSA006G@ai21j TBSA005G");
+                sb.AppendLine("   INNER JOIN TBSA005G@ai21j TBSA005G");
                 sb.AppendLine("      ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
                 sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
-                sb.AppendLine("     AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)");
+                sb.AppendLine("     AND TBSA005G.DT_KOSIN >= TO_DATE(:DT_LASTUPDATE, :FORMAT)");
+                sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
                 sb.AppendLine("    LEFT JOIN TBSA010G@ai21j TBSA010G");
                 sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA");
                 sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO");
