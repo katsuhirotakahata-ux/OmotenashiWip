@@ -101,5 +101,38 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_CSTMR")]
         public decimal? cdCstmr { get; set; }
+
+
+        // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi START
+        /// <summary>
+        /// 留意事項1
+        /// </summary>
+        [Column("MJ_RYUUI1")]
+        public string mjRyuui1 { get; set; }
+
+        /// <summary>
+        /// 留意事項2
+        /// </summary>
+        [Column("MJ_RYUUI2")]
+        public string mjRyuui2 { get; set; }
+
+        /// <summary>
+        /// 留意事項3
+        /// </summary>
+        [Column("MJ_RYUUI3")]
+        public string mjRyuui3 { get; set; }
+
+        /// <summary>
+        /// 留意事項4
+        /// </summary>
+        [Column("MJ_RYUUI4")]
+        public string mjRyuui4 { get; set; }
+
+        /// <summary>
+        /// 留意事項5
+        /// </summary>
+        [Column("MJ_RYUUI5")]
+        public string mjRyuui5 { get; set; }
+        // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi END
     }
 }
