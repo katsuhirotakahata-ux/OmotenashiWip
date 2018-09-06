@@ -3,6 +3,7 @@ using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0DbAccess;
 
@@ -81,6 +82,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else
             {
                 watchSettings.UseWashFunc = L0Constant.TVWL003MConst.L0.WashManageKbn.OFF;
+
+                Log.Error(string.Format("設定値マスタに洗車管理有無区分が設定されていません。 会社コード:{0}, 店舗コード:{1}", request.Detail.CdKaisya, request.Detail.CdTenpo));
             }
 
 			return watchSettings;
