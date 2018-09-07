@@ -1018,18 +1018,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 return false;
             }
+            // 2018/09/07 おもてなし-1007対応 ken.takeuchi START
+            DateTime work = new DateTime(dtToday.Year, dtBirthday.Month, 1);
+            DateTime check = work.AddDays(dtBirthday.Day - 1);
+
+
             // 年またぎ調整
-            if (dtToday.Month == 1 && dtBirthday.Month == 12)
+            if (dtToday.Month == 1 && check.Month == 12)
             {
-                dtBirthday = dtBirthday.AddYears(-1);
+                check = check.AddYears(-1);
             }
-            else if (dtToday.Month == 12 && dtBirthday.Month == 1)
+            else if (dtToday.Month == 12 && check.Month == 1)
             {
-                dtBirthday = dtBirthday.AddYears(1);
+                check = check.AddYears(1);
             }
             DateTime begind = dtToday.AddDays(beforeDays);
             DateTime endd = dtToday.AddDays(afterDays);
-            if (dtBirthday >= begind && dtBirthday <= endd)
+            if (check >= begind && check <= endd)
+            // 2018/09/07 おもてなし-1007対応 ken.takeuchi END
             {
                 return true;
             }
