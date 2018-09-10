@@ -1011,14 +1011,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 return false;
             }
+
+            // 2018/09/10 おもてなし-1007対応 ken.takeuchi START
+
             // 対象の生年月日を現在年で生成
-            string formatted = string.Format("{0}/{1}/{2}", dtToday.Year.ToString(), dts.Substring(4, 2), dts.Substring(6, 2));
+            string formatted = string.Format("{0}/{1}/{2}", dts.Substring(0, 4), dts.Substring(4, 2), dts.Substring(6, 2));
             DateTime dtBirthday;
             if (!DateTime.TryParse(formatted, out dtBirthday))
             {
                 return false;
             }
-            // 2018/09/07 おもてなし-1007対応 ken.takeuchi START
             DateTime work = new DateTime(dtToday.Year, dtBirthday.Month, 1);
             DateTime check = work.AddDays(dtBirthday.Day - 1);
 
