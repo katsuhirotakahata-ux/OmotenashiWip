@@ -1037,7 +1037,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             DateTime begind = dtToday.AddDays(beforeDays);
             DateTime endd = dtToday.AddDays(afterDays);
             if (check >= begind && check <= endd)
-            // 2018/09/07 おもてなし-1007対応 ken.takeuchi END
+            // 2018/09/10 おもてなし-1007対応 ken.takeuchi END
             {
                 return true;
             }
