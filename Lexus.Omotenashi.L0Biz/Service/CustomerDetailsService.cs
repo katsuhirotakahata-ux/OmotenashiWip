@@ -735,7 +735,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DateTime date;
             if (DateTime.TryParse(FormatBirthday(birthday), out date))
             {
-                DateTime check = new DateTime(yoyaku.Year, date.Month, date.Day);
+                // 2018/09/07 おもてなし-1007対応 ken.takeuchi START
+                DateTime workDate = new DateTime(yoyaku.Year, date.Month, 1);
+                DateTime check = workDate.AddDays(date.Day - 1);
+                //DateTime check = new DateTime(yoyaku.Year, date.Month, date.Day);
+                // 2018/09/07 おもてなし-1007対応 ken.takeuchi END
+
                 if (yoyaku.Month == 1 && check.Month == 12)
                 {
                     check = check.AddYears(-1);
