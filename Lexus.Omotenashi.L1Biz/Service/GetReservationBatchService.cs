@@ -1015,7 +1015,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 2018/09/10 おもてなし-1007対応 ken.takeuchi START
 
             // 対象の生年月日を現在年で生成
-            string formatted = string.Format("{0}/{1}/{2}", dts.Substring(0, 4), dts.Substring(4, 2), dts.Substring(6, 2));
+            // DBに年月のみが設定されている場合があるので、先頭4桁(年)が0000の場合は2000として処理する
+            // 2000年であればうるう年も対応可
+            string birthdayYear = dts.Substring(0, 4);
+            if (birthdayYear == "0000")
+            {
+                birthdayYear = "2000";
+            }
+
+            string formatted = string.Format("{0}/{1}/{2}", birthdayYear, dts.Substring(4, 2), dts.Substring(6, 2));
             DateTime dtBirthday;
             if (!DateTime.TryParse(formatted, out dtBirthday))
             {
@@ -1023,7 +1031,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             DateTime work = new DateTime(dtToday.Year, dtBirthday.Month, 1);
             DateTime check = work.AddDays(dtBirthday.Day - 1);
-
 
             // 年またぎ調整
             if (dtToday.Month == 1 && check.Month == 12)
