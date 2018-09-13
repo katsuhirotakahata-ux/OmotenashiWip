@@ -271,6 +271,33 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region システムURLマスタ取得API(TVWL037M) 定数値
+        /// <summary>
+        /// システムURLマスタ取得APIクラス
+        /// </summary>
+        public static class TVWL037MConst
+        {
+            /// <summary>
+            /// 店舗共通
+            /// </summary>
+            public static readonly string CommonTenpoCode = "   ";
+
+            /// <summary>
+            /// URL区分
+            /// </summary>
+            public static class KB_URL
+            {
+                /// <summary>
+                /// 入庫連携
+                /// </summary>
+                public static readonly string NyuukoRenkei = "01";
+            }
+        }
+
+
+        #endregion
+
+
         #region 設定値マスタ(TVWL003M) 定数値
 
         /// <summary>

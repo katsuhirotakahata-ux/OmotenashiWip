@@ -166,6 +166,7 @@
     <Compile Include="Models\SC9L09807Model.cs" />
     <Compile Include="Models\SC9L09803Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
+    <Compile Include="Models\SystemUrlMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
     <Compile Include="Models\TenpoFloorModel.cs" />
     <Compile Include="Models\TransferOfModel.cs" />
@@ -208,6 +209,7 @@
     <Compile Include="Service\FacilityReservationService.cs" />
     <Compile Include="Service\GetBatchTargetTenpoService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\GetSystemUrlMasterService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\IC9L00306Service.cs" />
     <Compile Include="Service\IC9L09902Service.cs" />
@@ -216,6 +218,7 @@
     <Compile Include="Service\Interface\IFacilityReservationService.cs" />
     <Compile Include="Service\Interface\IGetBatchTargetTenpoService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\Interface\IGetSystemUrlMasterService.cs" />
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />
     <Compile Include="Service\Interface\IIC9L09902Service.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
