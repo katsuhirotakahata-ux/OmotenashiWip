@@ -43,14 +43,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public SystemUrlMasterModel GetSystemUrlMaster(string kaisyaCd, string tenpoCd, string kbUrl)
         {
             // kaisyaCd, kbUrlいずれかがNULLあるいは空白の場合、例外処理
-            if (String.IsNullOrEmpty(kaisyaCd))
+            if (String.IsNullOrWhiteSpace(kaisyaCd))
             {
                 throw new ArgumentException("kaisyaCd");
             }
-            if (String.IsNullOrEmpty(kbUrl))
+            if (String.IsNullOrWhiteSpace(kbUrl))
             {
                 throw new ArgumentException("kbUrl");
             }
+
 
             // DBアクセス層の呼び出し
             List<SystemUrlMasterDTO> systemurlmasterList = this.DbContext.GetSystemUrlMaster.GetSystemUrlMaster(kaisyaCd, tenpoCd, kbUrl);
