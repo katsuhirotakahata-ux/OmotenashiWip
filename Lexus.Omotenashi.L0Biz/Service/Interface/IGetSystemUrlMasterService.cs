@@ -9,9 +9,11 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
+    /// <summary>
+    /// システムURLマスタ取得インターフェイス
+    /// </summary>
     public interface IGetSystemUrlMasterService
     {
         SystemUrlMasterModel GetSystemUrlMaster(string kaisyaCd, string tenpoCd, string kbUrl);
-
     }
 }

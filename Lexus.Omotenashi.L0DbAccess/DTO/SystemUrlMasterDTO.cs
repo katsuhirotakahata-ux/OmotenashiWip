@@ -7,6 +7,9 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
+    /// <summary>
+    /// システムURL取得マスタDTO
+    /// </summary>
     public class SystemUrlMasterDTO
     {
         /// <summary>

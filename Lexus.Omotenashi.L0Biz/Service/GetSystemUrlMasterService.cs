@@ -12,12 +12,18 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 
-
 namespace Lexus.Omotenashi.L0Biz.Service
 {
+    /// <summary>
+    /// システムURLマスタ取得APIクラス
+    /// </summary>
     public class GetSystemUrlMasterService : BaseService<L0ServiceContext, L0DbAccessContext>, IGetSystemUrlMasterService
     {
         #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
         public GetSystemUrlMasterService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {

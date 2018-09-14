@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
+    /// <summary>
+    /// システムURL取得　
+    /// </summary>
     public class SystemUrlMasterModel
     {
         /// <summary>

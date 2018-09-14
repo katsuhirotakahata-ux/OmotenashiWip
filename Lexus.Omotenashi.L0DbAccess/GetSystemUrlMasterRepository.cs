@@ -10,11 +10,19 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Constant;
 
+
 namespace Lexus.Omotenashi.L0DbAccess
 {
+   /// <summary>
+   /// システムURLマスタ取得APIクラス
+   /// </summary>
     class GetSystemUrlMasterRepository : BaseRepository, IGetSystemUrlMasterRepository
     {
         #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
         public GetSystemUrlMasterRepository(BaseDbAccessContext context)
             : base(context)
         {
