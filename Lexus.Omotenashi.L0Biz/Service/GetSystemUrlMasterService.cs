@@ -33,11 +33,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region メソッド
         /// <sammary>
         /// システムURLマスタより設定値情報を取得する。
+        /// </sammary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kbUrl">URL区分</param>
-        /// </sammary>
         /// <exception cref="ArgumentException">引数必須エラー時に送出</exception>
+        /// <returns>null:取得0件</returns>
+        /// <returns>SystemUrlMasterModel(システムURL情報)</returns>
         public SystemUrlMasterModel GetSystemUrlMaster(string kaisyaCd, string tenpoCd, string kbUrl)
         {
             // kaisyaCd, kbUrlいずれかがNULLあるいは空白の場合、例外処理

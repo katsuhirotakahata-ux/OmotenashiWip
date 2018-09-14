@@ -32,10 +32,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region メソッド
         /// <sammary>
         /// システムURLマスタからURL区分単位の設定値情報を取得する。
+        /// </sammary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kbUrl">URL区分</param>
-        /// </sammary>
+        /// <returns>listデータ</returns>
         public List<SystemUrlMasterDTO> GetSystemUrlMaster(string kaisyaCd, string tenpoCd, string kbUrl)
         {
             StringBuilder sb = new StringBuilder();
@@ -55,8 +56,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             command.Add(":CD_TENPO_COMMON", L0Constant.TVWL037MConst.CommonTenpoCode);
             command.Add(":KB_URL", kbUrl);
-
-            //ソート条件
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
