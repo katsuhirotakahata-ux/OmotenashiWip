@@ -60,6 +60,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>更新件数</returns>
         int UpdateMjSyamei(decimal cdVcl, decimal cdCstmr, string mjSyamei);
 
+        // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi START
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="mjRyuui">留意事項</param> 
+        /// <returns>件数</returns>
+        int CreateRyuui(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr,string mjRyuui);
+        // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi END
+
         /// <summary>
         /// 取込処理を実施済みに更新する
         /// </summary>

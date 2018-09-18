@@ -52,6 +52,7 @@
     <Compile Include="DTO\SC9L09803DTO.cs" />
     <Compile Include="DTO\ScStaffControlDTO.cs" />
     <Compile Include="DTO\StaffActionMasterDTO.cs" />
+    <Compile Include="DTO\SystemUrlMasterDTO.cs" />
     <Compile Include="DTO\TBV0201MDTO.cs" />
     <Compile Include="DTO\TVWL099WDTO.cs" />
     <Compile Include="DTO\VisitorDbTableDTO.cs" />
@@ -79,6 +80,7 @@
     <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
+    <Compile Include="GetSystemUrlMasterRepository.cs" />
     <Compile Include="IC9L00306Repository.cs" />
     <Compile Include="IC9L09902Repository.cs" />
     <Compile Include="Interface\IBC9L09904Repository.cs" />
@@ -89,6 +91,7 @@
     <Compile Include="Interface\IFacilityReservationRepository.cs" />
     <Compile Include="Interface\IGetBatchTargetTenpoRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
+    <Compile Include="Interface\IGetSystemUrlMasterRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\IIC9L00306Repository.cs" />
     <Compile Include="Interface\IIC9L09902Repository.cs" />

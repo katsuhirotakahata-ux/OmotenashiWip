@@ -23,6 +23,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
+
+        private IGetSystemUrlMasterRepository _SystemUrlMaster;
+        
         private IChangeUtilityRepository _ChangeUtility;
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
@@ -145,6 +148,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _SettingMaster ?? (_SettingMaster = DbProxy<IGetSettingMasterRepository>.Create(new GetSettingMasterRepository(this))); }
         }
+
+        public IGetSystemUrlMasterRepository GetSystemUrlMaster
+        {
+            get { return _SystemUrlMaster ?? (_SystemUrlMaster = DbProxy<IGetSystemUrlMasterRepository>.Create(new GetSystemUrlMasterRepository(this))); }
+        }
+
         public IChangeUtilityRepository ChangeUtility
         {
             get { return _ChangeUtility ?? (_ChangeUtility = DbProxy<IChangeUtilityRepository>.Create(new ChangeUtilityRepository(this))); }
@@ -342,8 +351,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _GetBatchTargetTenpoRepository ?? (_GetBatchTargetTenpoRepository = DbProxy<IGetBatchTargetTenpoRepository>.Create(new GetBatchTargetTenpoRepository(this))); }
         }
-
-        
 
 
         /* 来店者/同伴者ステータス  */

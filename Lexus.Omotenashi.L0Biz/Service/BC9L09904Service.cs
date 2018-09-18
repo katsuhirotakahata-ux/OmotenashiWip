@@ -92,18 +92,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         this.DbContext.BC9L09904.UpdateMjRtMemo(omotenashiDto.CdCstmr, targetDto.mjOkonomi);
                     }
-
-                    // お客様名情報を更新
+                    
+                     // お客様名情報を更新
                     if (string.IsNullOrWhiteSpace(omotenashiDto.CdDcstmr))
                     {
                         this.DbContext.BC9L09904.UpdateOkyakumei(omotenashiDto.CdCstmr, targetDto.knOkyakuse, targetDto.knOkyakume, targetDto.kjOkyakum);
                     }
-
-                    // 車名を更新
+                     
+                     // 車名を更新
                     if (string.IsNullOrWhiteSpace(omotenashiDto.CdDcstmr))
                     {
                         this.DbContext.BC9L09904.UpdateMjSyamei(omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.mjSyamei);
                     }
+                    
+                    // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi START
+                    // 留意事項追加
+                    if (!string.IsNullOrWhiteSpace(targetDto.mjRyuui1))
+                    {
+                        this.DbContext.BC9L09904.CreateRyuui(cdKaisya, cdTenpo, omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.mjRyuui1);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(targetDto.mjRyuui2))
+                    {
+                        this.DbContext.BC9L09904.CreateRyuui(cdKaisya, cdTenpo, omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.mjRyuui2);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(targetDto.mjRyuui3))
+                    {
+                        this.DbContext.BC9L09904.CreateRyuui(cdKaisya, cdTenpo, omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.mjRyuui3);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(targetDto.mjRyuui4))
+                    {
+                        this.DbContext.BC9L09904.CreateRyuui(cdKaisya, cdTenpo, omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.mjRyuui4);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(targetDto.mjRyuui5))
+                    {
+                        this.DbContext.BC9L09904.CreateRyuui(cdKaisya, cdTenpo, omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.mjRyuui5);
+                    }
+                    // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi END
+
 
                     // 顧客車両取込ワークを更新
                     this.DbContext.BC9L09904.UpdateImportDone(omotenashiDto.CdVcl, omotenashiDto.CdCstmr, targetDto.cdKaisya, targetDto.cdTenpo, targetDto.cdRnban);

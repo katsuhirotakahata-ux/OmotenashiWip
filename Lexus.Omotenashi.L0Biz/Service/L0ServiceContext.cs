@@ -18,6 +18,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGeneralNotificationService _generalPurposeNotificationService;
         private IGetReservationListService _getReservationListService;
         private IGetSettingMasterService _getSettingMasterService;
+
+        private IGetSystemUrlMasterService _getSystemUrlMasterService;
+
         private ICustomerDetailsService _customerDetailsService;
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
@@ -139,6 +142,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IGetSettingMasterService SettingMaster
         {
             get { return _getSettingMasterService ?? (_getSettingMasterService = BizProxy<IGetSettingMasterService>.Create(new GetSettingMasterService(this))); }
+        }
+
+        /// <summary>
+        /// システムURLマスタを取得
+        /// </summary>
+        public IGetSystemUrlMasterService SystemUrlMaster
+        {
+            get { return _getSystemUrlMasterService ?? (_getSystemUrlMasterService = BizProxy<IGetSystemUrlMasterService>.Create(new GetSystemUrlMasterService(this))); }
         }
 
         /// <summary>

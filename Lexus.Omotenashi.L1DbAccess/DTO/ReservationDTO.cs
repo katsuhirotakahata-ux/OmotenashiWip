@@ -243,11 +243,13 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("NU_SOUKOUKM")]
         public string NuSokoukm { get; set; }
 
+        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
         /// <summary>
         /// メモ
         /// </summary>
         [Column("MJ_MEM")]
         public string MjMem { get; set; }
+        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
         /// <summary>
         /// 使用者

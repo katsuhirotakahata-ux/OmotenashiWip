@@ -59,6 +59,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("              , KB_JIKKO ");
                 sql.AppendLine("              , CD_VCL ");
                 sql.AppendLine("              , CD_CSTMR ");
+
+                // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi START
+                sql.AppendLine("              , MJ_RYUUI1 ");
+                sql.AppendLine("              , MJ_RYUUI2 ");
+                sql.AppendLine("              , MJ_RYUUI3 ");
+                sql.AppendLine("              , MJ_RYUUI4 ");
+                sql.AppendLine("              , MJ_RYUUI5 ");
+                // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi END
+
                 sql.AppendLine("           FROM ");
                 sql.AppendLine("                TVWL099W ");
                 sql.AppendLine("          WHERE ");
@@ -286,6 +295,85 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
 
         }
+
+        // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi START
+
+        /// <summary>
+        /// 留意事項作成
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="mjRyuui">留意事項</param>
+        /// <returns>件数</returns>
+        public int CreateRyuui(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+
+                    sql.AppendLine(" INSERT into TVWL012T ");
+                    sql.AppendLine(" (CD_RYUI,");
+                    sql.AppendLine("  CD_KAISYA,");
+                    sql.AppendLine("  CD_TENPO,");
+                    sql.AppendLine("  CD_VCL,");
+                    sql.AppendLine("  CD_CSTMR,");
+                    sql.AppendLine("  CD_KOTEI,");
+                    sql.AppendLine("  MJ_RYUUI,");
+                    sql.AppendLine("  DT_SAKUSEI,");
+                    sql.AppendLine("  DT_KOSIN,");
+                    sql.AppendLine("  CD_SKSISYA,");
+                    sql.AppendLine("  CD_KSNSYA,");
+                    sql.AppendLine("  CD_SKSIKINO,");
+                    sql.AppendLine("  CD_KSNKINO,");
+                    sql.AppendLine("  CD_RYUUI)");
+
+                    sql.AppendLine("  VALUES");
+                    sql.AppendLine(" (TVWL012S.NEXTVAL,");
+                    sql.AppendLine(" :CD_KAISYA,");
+                    sql.AppendLine(" :CD_TENPO,");
+                    sql.AppendLine(" :CD_VCL,");
+                    sql.AppendLine(" :CD_CSTMR,");
+                    sql.AppendLine(" '5',");
+                    sql.AppendLine(" :MJ_RYUUI,");
+                    sql.AppendLine(" SYSDATE,");
+                    sql.AppendLine(" SYSDATE,");
+                    sql.AppendLine(" :CD_SKSISYA,");
+                    sql.AppendLine(" :CD_KSNSYA,");
+                    sql.AppendLine(" :CD_SKSIKINO,");
+                    sql.AppendLine(" :CD_KSNKINO,");
+                    sql.AppendLine(" '')");
+
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", cdKaisya);
+                    command.Add(":CD_TENPO", cdTenpo);
+                    command.Add(":CD_VCL", cdVcl);
+                    command.Add(":CD_CSTMR", cdCstmr);
+                    command.Add(":MJ_RYUUI", mjRyuui);
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    command.CommandText = sql.ToString();
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL012T  Insert Error", ex);
+            }
+            
+            return ret;
+        }
+        // 2018/09/06 おもてなし-一宮点導入対応 ken.takeuchi END
 
         /// <summary>
         /// 取込処理を実施済みに更新する
