@@ -663,9 +663,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // システムURLマスタ取得
                     SystemUrlMasterModel url = this.ServiceContext.SystemUrlMaster.GetSystemUrlMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo,L0Constant.TVWL037MConst.KB_URL.NyuukoRenkei);
 
-                    //システムURLマスタがNULLでない　または 　システムURLがNULLor空文字でなければ
+                    //システムURLマスタがNULLでない　かつ　システムURLがNULLor空文字でなければ
                     //システムURL設定
-                    if (url != null || !string.IsNullOrWhiteSpace(url.MjUrl))
+                    if (url != null && !string.IsNullOrWhiteSpace(url.MjUrl))
                     {
                         smbService.Url = url.MjUrl;
 
