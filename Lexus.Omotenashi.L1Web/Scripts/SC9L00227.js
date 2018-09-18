@@ -585,7 +585,6 @@ SC9L00227.setPurposeDataTo = function (purposeClass, purposeData, length) {
           $('.SC9L00227-purpose-box').append(purposeData.MjMem);
       }
 
-
       //$('.SC9L00227-purpose-box').append('その他');
 
       if (length > 1) {

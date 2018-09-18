@@ -643,7 +643,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 try
                 {
                     var linkSmb = Stopwatch.StartNew();
-                    Log.Trace(string.Format("{0} SMB入庫連携 開始.", MethodBase.GetCurrentMethod().Name));
+                    Log.Info(string.Format("{0} SMB入庫連携 開始.", MethodBase.GetCurrentMethod().Name));
 
                     //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
                     var list = info.PlanInfoList.Where(t => (!string.IsNullOrEmpty(t.CdNyusyukko) && t.CdNyusyukko.StartsWith("1")) && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
@@ -671,18 +671,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         foreach (var item in list)
                         {
+                            Log.Info(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}, url={5}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode, url.MjUrl));
                             smbService.UpdateNyuko(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
-                            Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode));
                         }
                     }
                     //システムURL設定なし　ログ出力
                     else
                     {
-                        Log.Trace(string.Format("SMB入庫連携なし"));                        
+                        Log.Info(string.Format("SMB入庫連携なし"));                        
                     }
                     // 2018/09/14 おもてなし-1008対応 ken.takeuchi END
 
-                    Log.Trace(string.Format("{0} SMB入庫連携 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, linkSmb.Elapsed));
+                    Log.Info(string.Format("{0} SMB入庫連携 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, linkSmb.Elapsed));
                     linkSmb.Stop();
                 }
                 catch (Exception)
