@@ -2770,6 +2770,8 @@ $(function () {
                         L30333.removeChip(elm.para.rttCd)
                     }
                     else if (kb == '0') {    // 来店通知の削除取消/来店通知の非通知取消
+                        // おもてなし-1018対応
+                        $('.L30337-chip-wrap').remove();
                         // 来店情報取得
                         var p = L30333.loadAllVisitor()
                         p.done(function () {
