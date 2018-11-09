@@ -126,7 +126,29 @@ var L30333Const
             if (L30333Model._autoRefreshTimer == null) {
                 L30333Model._autoRefreshTimer = setInterval(function () {
                     L3Common.Loading()
-                    $('.L30337-chip-wrap').remove()
+
+                    // おもてなし-1018対応
+                    var beforeRemoveCnt = $('.L30337-chip-wrap').length;
+                    $('.L30337-chip-wrap').remove();
+                    var afterRemoveCnt = $('.L30337-chip-wrap').length;
+                    // おもてなし-1018 調査用にログを埋め込む
+                    if (afterRemoveCnt != 0) {
+                        var countErrorObj = { "method": "toggleAutoRefresh", "code": "おもてなし-1018", "type": "remove fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt": afterRemoveCnt };
+                        Common.errorLog(JSON.stringify(countErrorObj));
+
+                        // 削除を別の方法でリトライ
+                        var myChips = document.querySelectorAll('div.L30337-chip-wrap');
+                        Array.prototype.forEach.call(myChips, function (elm) {
+                            elm.remove();
+                        });
+
+                        var afterRemoveCnt2 = $('.L30337-chip-wrap').length;
+                        if (afterRemoveCnt2 != 0) {
+                            var countErrorObj = { "method": "toggleAutoRefresh", "code": "おもてなし-1018", "type": "remove retry fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt2": afterRemoveCnt2 };
+                            Common.errorLog(JSON.stringify(countErrorObj));
+                        }
+                    }
+
                     var p = L30333.loadAllVisitor()
                     p.done(function () {
                         if (L30333Model.SearchCustomerInfo.rttId !== "" &&
@@ -613,12 +635,62 @@ var L30333Const
                 function (data) {
                     var chips = $($.parseHTML(data)).find('.L30337-chip-wrap')
                     var table = $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
+                    
+                    var beforeRemoveCnt = table.find('.L30337-chip-wrap').length;
                     table.find('.L30337-chip-wrap').remove()
+                    var afterRemoveCnt = table.find('.L30337-chip-wrap').length;
+
+                    // おもてなし-1018 調査用にログを埋め込む
+                    if (afterRemoveCnt != 0) {
+                        var countErrorObj = {"method": "loadVisitorTable", "code": "おもてなし-1018", "type": "remove fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt": afterRemoveCnt};
+                        Common.errorLog(JSON.stringify(countErrorObj));
+
+                        // 削除を別の方法でリトライ
+                        var tableCss = L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo);
+                        var table2 = document.querySelector(tableCss);
+                        var myChips = table2.querySelectorAll('div.L30337-chip-wrap');
+                        Array.prototype.forEach.call(myChips, function (elm) {
+                            elm.remove();
+                        });
+
+                        var table3 = $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
+                        var afterRemoveCnt2 = table3.find('.L30337-chip-wrap').length;
+                        if (afterRemoveCnt2 != 0) {
+                            var countErrorObj = {"method": "loadVisitorTable", "code": "おもてなし-1018", "type": "remove retry fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt2": afterRemoveCnt2};
+                            Common.errorLog(JSON.stringify(countErrorObj));
+                        }
+                    }
+
                     $.each(chips, function (index, elm) {
                         $(elm).appendTo(table)
                         L3Common.clampString($(elm).find('.L30337-tag-body, .L30337-tag-small-body'))
                         L30333.resetChipEvent($(elm))
                     })
+
+                    // おもてなし-1018 調査用にログを埋め込む
+                    var cdRttChipNoList = {};
+                    var newChips = table.find('.L30337-chip-wrap');
+                    $.each(newChips, function (index, element) {
+                        var chipDetail = $(element).find('.L30337-divChip');
+                        if (0 < chipDetail.length) {
+                            var key = (chipDetail).data("id") + "_" + $(chipDetail).data("chip-no");
+                            if (cdRttChipNoList.hasOwnProperty(key)) {
+                                cdRttChipNoList[key] += 1;
+                            } else {
+                                cdRttChipNoList[key] = 1;
+                            }
+                        }
+                    });
+                    $.each(cdRttChipNoList, function (key, value) {
+                        // 同じ来店通知ID && 同じチップNO のチップが2つ以上ある場合
+                        if (2 <= value) {
+                            var errorObject = {"method": "loadVisitorTable", "code": "おもてなし-1018", "type": "same chip"};
+                            errorObject["cdRttChipNoList"] = cdRttChipNoList;
+                            Common.errorLog(JSON.stringify(errorObject));
+                            return false;
+                        }
+                    });
+
                     L30333.sortLocalChip(areaCd, tableNo)
                     L30333.checkAllScrollButton()
                 },
@@ -2771,7 +2843,27 @@ $(function () {
                     }
                     else if (kb == '0') {    // 来店通知の削除取消/来店通知の非通知取消
                         // おもてなし-1018対応
+                        var beforeRemoveCnt = $('.L30337-chip-wrap').length;
                         $('.L30337-chip-wrap').remove();
+                        var afterRemoveCnt = $('.L30337-chip-wrap').length;
+                        // おもてなし-1018 調査用にログを埋め込む
+                        if (afterRemoveCnt != 0) {
+                            var countErrorObj = { "method": "SetPopCallBack", "code": "おもてなし-1018", "type": "remove fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt": afterRemoveCnt };
+                            Common.errorLog(JSON.stringify(countErrorObj));
+
+                            // 削除を別の方法でリトライ
+                            var myChips = document.querySelectorAll('div.L30337-chip-wrap');
+                            Array.prototype.forEach.call(myChips, function (elm) {
+                                elm.remove();
+                            });
+
+                            var afterRemoveCnt2 = $('.L30337-chip-wrap').length;
+                            if (afterRemoveCnt2 != 0) {
+                                var countErrorObj = { "method": "SetPopCallBack", "code": "おもてなし-1018", "type": "remove retry fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt2": afterRemoveCnt2 };
+                                Common.errorLog(JSON.stringify(countErrorObj));
+                            }
+                        }
+
                         // 来店情報取得
                         var p = L30333.loadAllVisitor()
                         p.done(function () {
