@@ -139,7 +139,7 @@ var L30333Const
                         // 削除を別の方法でリトライ
                         var myChips = document.querySelectorAll('div.L30337-chip-wrap');
                         Array.prototype.forEach.call(myChips, function (elm) {
-                            elm.remove();
+                            elm.parentNode.removeChild(elm);
                         });
 
                         var afterRemoveCnt2 = $('.L30337-chip-wrap').length;
@@ -650,7 +650,7 @@ var L30333Const
                         var table2 = document.querySelector(tableCss);
                         var myChips = table2.querySelectorAll('div.L30337-chip-wrap');
                         Array.prototype.forEach.call(myChips, function (elm) {
-                            elm.remove();
+                            elm.parentNode.removeChild(elm);
                         });
 
                         var table3 = $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
@@ -2854,7 +2854,7 @@ $(function () {
                             // 削除を別の方法でリトライ
                             var myChips = document.querySelectorAll('div.L30337-chip-wrap');
                             Array.prototype.forEach.call(myChips, function (elm) {
-                                elm.remove();
+                                elm.parentNode.removeChild(elm);
                             });
 
                             var afterRemoveCnt2 = $('.L30337-chip-wrap').length;
