@@ -335,6 +335,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 resultCode = "OK";
                 message = string.Empty;
             }
+            catch (ApplicationException aex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                resultCode = "9999";
+
+                if (aex.Message == "7000")
+                {
+                    // 排他エラー(顔顔排他エラー)
+                    message = Message[Msg.MSG00243002];
+                }
+                else
+                {
+                    // 上記以外
+                    message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                }
+            }
             catch (Exception ex)
             {
                 this.Context.Abort();
@@ -346,7 +364,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             return Json(new { ResultCode = resultCode, Message = message });
-
         }
 
         /// <summary>
