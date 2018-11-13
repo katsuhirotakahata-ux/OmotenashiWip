@@ -498,8 +498,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 顧客ID
         /// </summary>
         /// <param name="cdCstmr">基幹顧客ID</param>
+        /// <param name="cdKaisya">会社コード</param>
         /// <returns>顧客ID</returns>
-        public decimal GetCdCstmr(string cdDCstmr)
+        public decimal GetCdCstmr(string cdDCstmr, string cdKaisya)
         {
             decimal cdCstmr = 0;
 
@@ -537,11 +538,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL010T");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("  TRIM(CD_DCSTMR) = :CD_DCSTMR");
+                sb.AppendLine("     CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" AND TRIM(CD_DCSTMR) = :CD_DCSTMR");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_CSTMR");
 
                 command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_DCSTMR", cdDCstmr);
 
                 // 実行

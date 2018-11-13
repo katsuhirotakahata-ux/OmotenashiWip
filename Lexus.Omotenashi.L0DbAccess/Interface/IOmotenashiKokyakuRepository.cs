@@ -68,8 +68,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 顧客ID
         /// </summary>
         /// <param name="cdCstmr">基幹顧客ID</param>
+        /// <param name="cdKaisya">会社コード</param>
         /// <returns>顧客ID</returns>
-        decimal GetCdCstmr(string cdDCstmr);
+        decimal GetCdCstmr(string cdDCstmr, string cdKaisya);
 
         /// <summary>
         /// 使用者名を取得
