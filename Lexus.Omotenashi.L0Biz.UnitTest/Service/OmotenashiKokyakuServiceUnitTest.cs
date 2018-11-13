@@ -184,5 +184,46 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual(result, "0");
         }
         #endregion
+
+        #region おもてなし-1049対応
+        
+        [TestMethod, TestCategory("CreateUpdate"), TestCategory("疎通確認用")]
+        public void CreateUpdate_Omo1049_001()
+        {
+            L0ServiceContext context = new L0ServiceContext("UNITTEST");
+            var meigi = new OmotenashiKokyakuModel()
+            {
+                CdCstmr = 0,
+                CdDcstmr = "A18111301",
+                CdKaisya = "02",
+                KnOkyakuse = "ﾃｽﾄｾｲ",
+                KnOkyakume = "ﾃｽﾄﾒｲ",
+                KjOkyakum = "テスト姓名"
+            };
+
+            string result = context.OmotenashiKokyakuService.CreateUpdate(meigi, null);
+
+            Assert.AreEqual(result, "0");
+        }
+
+        [TestMethod, TestCategory("CreateUpdate"), TestCategory("疎通確認用")]
+        public void CreateUpdate_Omo1049_002()
+        {
+            L0ServiceContext context = new L0ServiceContext("UNITTEST");
+            var meigi = new OmotenashiKokyakuModel()
+            {
+                CdCstmr = 0,
+                CdDcstmr = "A18111302",
+                CdKaisya = "02",
+                KnOkyakuse = "ﾃｽﾄｾｲ",
+                KnOkyakume = "ﾃｽﾄﾒｲ",
+                KjOkyakum = "テスト姓名"
+            };
+
+            string result = context.OmotenashiKokyakuService.CreateUpdate(meigi, null);
+
+            Assert.AreEqual(result, "0");
+        }
+        #endregion
     }
 }
