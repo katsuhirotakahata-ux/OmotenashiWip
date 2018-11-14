@@ -175,6 +175,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 this.Model.InitJsonData = JsonConvert.SerializeObject(jsonData);
 
+                var msgMSG00243002 = Message[Msg.MSG00243002];
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
