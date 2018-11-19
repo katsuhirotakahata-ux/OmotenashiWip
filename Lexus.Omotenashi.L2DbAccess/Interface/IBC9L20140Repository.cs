@@ -25,5 +25,14 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaotutiCd">会社コード</param>
         /// <returns></returns>
         int UpdateFaceNotifyHistory(decimal kaotutiCd);
+
+        //おもてなし-1029 a.yoneda 2018/11/19 ST
+        /// <summary>
+        /// 顔通知履歴のデータを削除する
+        /// </summary>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <returns></returns>
+        int DeleteFaceNotifyHistory(decimal kaotutiCd);
+        //おもてなし-1029 a.yoneda 2018/11/19 ED
     }
 }

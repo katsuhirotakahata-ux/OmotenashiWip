@@ -117,8 +117,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         Log.Error(string.Format("File({0})を削除失敗しました", path));
                     }
-
-                    int ret = this.DbContext.BC9L20140Repository.UpdateFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
+                    //おもてなし-1029 a.yoneda 2018/11/19 ST
+                    //int ret = this.DbContext.BC9L20140Repository.UpdateFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
+                    //対象データを削除
+                    int ret = this.DbContext.BC9L20140Repository.DeleteFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
+                    //おもてなし-1029 a.yoneda 2018/11/19 ED
                 }
             }
             else

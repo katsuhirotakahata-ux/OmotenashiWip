@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 顔通知履歴のファイル削除フラグを更新する
         /// </summary>
-        /// <param name="kaotutiCd">会社コード</param>
+        /// <param name="kaotutiCd">顔通知ID</param>
         /// <returns></returns>
         public int UpdateFaceNotifyHistory(decimal kaotutiCd)
         {
@@ -115,6 +115,32 @@ namespace Lexus.Omotenashi.L2DbAccess
             // 実行
             return this.ExecuteNonQuery(command);
         }
+
+        //おもてなし-1029 a.yoneda 2018/11/19 ST
+        /// <summary>
+        /// 顔通知履歴のデータを削除する
+        /// </summary>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <returns></returns>
+        public int DeleteFaceNotifyHistory(decimal kaotutiCd)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine(" DELETE FROM TVWL226T");
+            sql.AppendLine(" WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAOTUTI", kaotutiCd);
+
+            // 実行
+            return this.ExecuteNonQuery(command);
+        }
+        //おもてなし-1029 a.yoneda 2018/11/19 ED
         #endregion
     }
 }
