@@ -89,6 +89,7 @@
     <Compile Include="Models\SC9L20218Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BC9L20140Service.cs" />
+    <Compile Include="Service\BC9L20154Service.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\IC9L20130Service.cs" />
     <Compile Include="Service\IC9L20132Service.cs" />
@@ -96,6 +97,7 @@
     <Compile Include="Service\IC9L20136Service.cs" />
     <Compile Include="Service\IC9L20201Service.cs" />
     <Compile Include="Service\Interface\IBC9L20140Service.cs" />
+    <Compile Include="Service\Interface\IBC9L20154Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
     <Compile Include="Service\Interface\IIC9L20130Service.cs" />
     <Compile Include="Service\Interface\IIC9L20132Service.cs" />
