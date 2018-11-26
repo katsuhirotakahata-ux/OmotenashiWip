@@ -532,26 +532,29 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private string GetCsvValue(CsvItem item, SC9L10101DTO dto, string yoyskuDt)
         {
+
 			//おもてなし-1021 Tsubaki 2018/11/26 START
-            switch (item.Column)
-            {
-                case "DtYoyaku":
-                    return yoyskuDt.Replace("/", "");
-                case "StatusName":
-                    return GetStatusName(dto.CdStatus);
-				case "MjGyme":
-					return dto.MjGyme.Replace(",", "/").Replace("\"", "”").Replace("&#44;", "，");
-				case "MjTransfer":
-					return dto.MjTransfer.Replace("\"", "”").Replace(",", "，");
-				case "MjRyui":
-					return dto.MjRyui.Replace("\"", "”").Replace(",", "，");
-				default:
-					if (item.Property != null && item.Property.GetValue(dto) != null)
-					{
+			if (item.Property != null && item.Property.GetValue(dto) != null)
+			{
+				switch (item.Column)
+				{
+					case "DtYoyaku":
+						return yoyskuDt.Replace("/", "");
+					case "MjGyme":
+						return dto.MjGyme.Replace(",", "/").Replace("\"", "”").Replace("&#44;", "，");
+					case "MjTransfer":
+						return dto.MjTransfer.Replace("\"", "”").Replace(",", "，");
+					case "MjRyui":
+						return dto.MjRyui.Replace("\"", "”").Replace(",", "，");
+					default:
 						return item.Property.GetValue(dto).ToString();
-					}
-                    return string.Empty;
-            }
+				}
+			}
+			if (item.Column == "StatusName")
+			{
+				return GetStatusName(dto.CdStatus);
+			}
+			return string.Empty;
 			//おもてなし-1021 Tsubaki 2018/11/26 END
         }
 
