@@ -357,15 +357,15 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             }
             catch (ApplicationException aex)
             {
-                //おもてなし-972,978 a,yoneda 2018/11/22 ST
-                Log.info(aex);
+                //おもてなし-972,978 a.yoneda 2018/11/22 ST
+                Log.Info(aex);
                 Log.Info("登録失敗データ:" + jsonStr);
                 //Log.Error(aex);
                 //Log.Error("登録失敗データ:" + jsonStr);
-                //おもてなし-972,978 a,yoneda 2018/11/22 ED
+                //おもてなし-972,978 a.yoneda 2018/11/22 ED
                 string msg = WebUtil.GetErrorMessage(1, msgKino, string.Empty);
 
-                //おもてなし-972,978 a,yoneda 2018/11/22 ST
+                //おもてなし-972,978 a.yoneda 2018/11/22 ST
                 if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(aex.Message))
                 //if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
@@ -376,7 +376,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 {
                     msg = Message[Msg.MSG00228002];
                 }
-                //おもてなし-972,978 a,yoneda 2018/11/22 ED
+                //おもてなし-972,978 a.yoneda 2018/11/22 ED
 
                 this.Context.Abort();
                 return Json(new { ResultCode = "NG", Message = msg });
