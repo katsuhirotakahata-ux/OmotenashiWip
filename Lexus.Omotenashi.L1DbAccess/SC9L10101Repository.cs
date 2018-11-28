@@ -266,7 +266,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR ");
                 sql.AppendLine(" 		)  AS KB_RYUI ");
                 sql.AppendLine("      , NVL2(TVWL242V.MJ_VALUE, '1', '0') KB_GOYOMEI ");
-                sql.AppendLine(" 	, ( ");
+				// メモ件数を取得
+				sql.AppendLine(" 	, ( ");
                 sql.AppendLine(" 		SELECT	COUNT(T22.CD_MSOKLIST) ");
                 sql.AppendLine(" 		FROM	TVWL022T T22 ");
                 sql.AppendLine(" 		WHERE	T22.CD_KAISYA = TVWL101T.CD_KAISYA  ");
@@ -314,10 +315,50 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL101TG.KB_DNOSYASYU --代車_車種区分 ");
                 sql.AppendLine("      , TVWL101TG.CD_DNOGYOTAID --代車_業態コード ");
                 sql.AppendLine("      , TVWL101TG.NO_DNOSEIRI --代車_整理番号 ");
+				// ご用命内容を取得
                 sql.AppendLine("      , CASE WHEN TVWL101T.CD_STATUS = '01' THEN TVWL242V.MJ_VALUE ");
                 sql.AppendLine("             WHEN TVWL101T.CD_STATUS = '04' THEN TVWL242V.MJ_VALUE ");
                 sql.AppendLine("             ELSE V242RTT.MJ_VALUE ");
                 sql.AppendLine("        END AS MJ_GYME ");
+
+				//おもてなし-1021 Tsubaki 2018/11/26 START
+				//CSV出力の場合のみ、メモ内容、留意事項内容を取得
+				if (csvFlg == "1")
+                {
+					// メモ内容を取得
+					sql.AppendLine(" 	, ( ");
+					sql.AppendLine(" 		SELECT	LISTAGG ( MJ_VALUE, '/') WITHIN GROUP (ORDER BY CD_MOUSI, CD_MSOKLIST) ");
+					sql.AppendLine(" 		FROM	TVWL022T T22 ");
+					sql.AppendLine(" 		WHERE	T22.CD_KAISYA = TVWL101T.CD_KAISYA  ");
+					sql.AppendLine(" 		AND		T22.CD_TENPO  = TVWL101T.CD_TENPO  ");
+					sql.AppendLine(" 		AND		T22.CD_CSTMR  = TVWL101T.CD_CSTMR ");
+					sql.AppendLine(" 		AND		T22.CD_VCL	  = TVWL101T.CD_VCL  ");
+					sql.AppendLine(" 		AND		( ");
+					sql.AppendLine(" 					(	 ");
+					sql.AppendLine(" 						TVWL101T.CD_STATUS <> '" + L1Constant.TVWL101TConst.CD_STATUS.Leaving + "'	--退店していない場合 ");
+					sql.AppendLine(" 					AND	T22.CD_STATUS = '" + L0Constant.TVWL022TConst.CD_STATUS.Effectiveness + "'	--未完了※期間指定の場合は、通知期間内 ");
+					sql.AppendLine(" 					AND ( ");
+					sql.AppendLine(" 							T22.KB_TUTI <> '" + L0Constant.TVWL022TConst.KB_TUTI.PeriodDesignation + "'  ");
+					sql.AppendLine(" 						OR (T22.KB_TUTI = '" + L0Constant.TVWL022TConst.KB_TUTI.PeriodDesignation + "'	AND  TVWL101T.DT_YOYAKU BETWEEN TO_CHAR(T22.DT_SAKUSEI,'YYYYMMDD') AND T22.DD_TUTIED) ");
+					sql.AppendLine(" 						) ");
+					sql.AppendLine(" 					) ");
+					sql.AppendLine(" 					OR ( ");
+					sql.AppendLine(" 						TVWL101T.CD_STATUS = '" + L1Constant.TVWL101TConst.CD_STATUS.Leaving + "'			--退店している場合 ");
+					sql.AppendLine(" 					AND TVWL101T.CD_RTT = T22.CD_RTUKE	--退店時の来店通知ID ");
+					sql.AppendLine(" 						) ");
+					sql.AppendLine(" 				) ");
+					sql.AppendLine(" 	)  AS MJ_TRANSFER ");
+					// 留意事項内容を取得
+					sql.AppendLine("      , ( ");
+					sql.AppendLine(" 		SELECT LISTAGG ( MJ_RYUUI, '/') WITHIN GROUP (ORDER BY CD_RYUUI, CD_RYUI) ");
+					sql.AppendLine(" 		  FROM TVWL012T ");
+					sql.AppendLine(" 		 WHERE TVWL012T.CD_KAISYA = TVWL101T.CD_KAISYA ");
+					sql.AppendLine(" 		   AND TVWL012T.CD_TENPO = TVWL101T.CD_TENPO ");
+					sql.AppendLine(" 		   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL ");
+					sql.AppendLine(" 		   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR ");
+					sql.AppendLine(" 		)  AS MJ_RYUI ");
+				}
+				//おもてなし-1021 Tsubaki 2018/11/26 END
 
                 //  今日の未来店の予約の中で時間順にランク付け
                 sql.AppendLine("       , RANK() OVER(PARTITION BY TVWL101T.CD_VCL ");
