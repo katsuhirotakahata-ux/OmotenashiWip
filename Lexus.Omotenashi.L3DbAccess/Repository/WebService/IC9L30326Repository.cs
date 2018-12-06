@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      L301M.CD_TENPO,                                                                         ");
                 sql.AppendLine("      L301M.CD_TAREA,                                                                         ");
                 sql.AppendLine("      L301M.KB_TAREA,                                                                         ");
-                sql.AppendLine("      L301M.MJ_TANAME,                                                                        ");
+                sql.AppendLine("      L301M.MJ_TANAMEA as MJ_TANAME,                                                          ");
                 sql.AppendLine("      L301M.KB_DISPCAPA,                                                                      ");
                 sql.AppendLine("      L301M.KB_MANSEKI,                                                                       ");
                 sql.AppendLine("      L301M.NU_DSPORDRA,                                                                      ");
