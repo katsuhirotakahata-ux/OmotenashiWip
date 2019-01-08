@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
-using System.Diagnostics;
+using System.Diagnostics;                                         
 using System.Reflection;
 using System.IO;
 using System.Xml;
@@ -64,6 +64,10 @@ namespace Lexus.Omotenashi.L0Web.WebService
 
         private const string FIELD_VALUE_NAME = "value";
 
+        //おもてなし-979 p.sandymyat 2019/01/07 add start
+        private const string FIELD_SUB_KBN_NAME = "SubKbn";
+        private const int FIELD_SUB_KBN_INDEX = 4;
+        //おもてなし-979 p.sandymyat 2019/01/07 add end
 
         #endregion
 
@@ -82,12 +86,18 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 string kaisyaCd;
                 string tenpoCd;
                 string tutiCd;
+                //おもてなし-979 p.sandymyat 2019/01/07 add start
+                string subKbn;
+                //おもてなし-979 p.sandymyat 2019/01/07 add end
                 Dictionary<string, string> parameters;
-                resultCode = ParseOC9L00301Request(paraXml, out kaisyaCd, out tenpoCd, out tutiCd, out parameters);
+                resultCode = ParseOC9L00301Request(paraXml, out kaisyaCd, out tenpoCd, out tutiCd, out subKbn, out parameters);
                 if (resultCode == NO_ERROR_CODE)
                 {
+                    //おもてなし-979 p.sandymyat 2019/01/07 upd start
                     var serviceContext = new L0ServiceContext("OC9L00301");
+                    serviceContext.GeneralPurposeNotification.SubKbn = subKbn;
                     serviceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiCd, parameters);
+                    //おもてなし-979 p.sandymyat 2019/01/07 upd end
                 }
             }
             catch (Exception ex)
@@ -99,12 +109,15 @@ namespace Lexus.Omotenashi.L0Web.WebService
             return CreateOC9L00301Response(startDt, resultCode, responseMessage);
         }
 
-        private int ParseOC9L00301Request(string paraXml, out string kaisyaCd, out string tenpoCd, out string tutiCd, out Dictionary<string, string> parameters)
+        private int ParseOC9L00301Request(string paraXml, out string kaisyaCd, out string tenpoCd, out string tutiCd, out string subkbn,  out Dictionary<string, string> parameters)
         {
             kaisyaCd = null;
             tenpoCd = null;
             tutiCd = null;
             parameters = new Dictionary<string, string>();
+            //おもてなし-979 p.sandymyat 2019/01/07 add start
+            subkbn = null;
+            //おもてなし-979 p.sandymyat 2019/01/07 add end
 
             try
             {
@@ -128,6 +141,14 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 {
                     return FIELD_REQUIRED_ERROR + FIELD_TUTI_CD_INDEX;
                 }
+
+                //おもてなし-979 p.sandymyat 2019/01/07 add start
+                subkbn = GetXmlElementValue(xml, FIELD_SUB_KBN_NAME);
+                if (string.IsNullOrEmpty(subkbn))
+                {
+                    return FIELD_REQUIRED_ERROR + FIELD_SUB_KBN_INDEX;
+                }
+                //おもてなし-979 p.sandymyat 2019/01/07 add end
                 
                 var para = xml.GetElementsByTagName(FIELD_PARAMETERS_NAME);
                 if (para != null && para.Count > 0)

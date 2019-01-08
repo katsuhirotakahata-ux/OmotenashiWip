@@ -8,6 +8,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IGeneralNotificationService
     {
+        //おもてなし-979 p.sandymyat 2019/01/07 add start
+        string SubKbn
+        {
+            get;
+            set;
+        }
+        //おもてなし-979 p.sandymyat 2019/01/07 add end
+        
         int Notify(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null);
     }
 }

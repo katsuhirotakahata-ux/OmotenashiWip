@@ -78,6 +78,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public string _applicationId;
 
+        //おもてなし-979 p.sandymyat 2019/01/07 add start
+        /// <summary>
+        /// サブ区分
+        /// </summary>
+        private string subKbn = "0";
+
+        /// <summary>
+        /// サブ区分プロパーティー
+        /// </summary>
+        public string SubKbn
+        {
+            get { return subKbn; }
+            set { subKbn = value; }
+        }
+        //おもてなし-979 p.sandymyat 2019/01/07 add end
+
         /// <summary>
         /// Pushサービスで通知します。
         /// </summary>
@@ -109,16 +125,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("tutiCd");
             }
-
+            //おもてなし-979 p.sandymyat 2019/01/07 add start
+            if (string.IsNullOrEmpty(subKbn))
+            {
+                throw new ArgumentException("subKbn"); 
+            }
+            //おもてなし-979 p.sandymyat 2019/01/07 add end
             if (parameters == null)
             {
                 parameters = new Dictionary<string, string>();
             }
 
+            //おもてなし-979 p.sandymyat 2019/01/07 upd start
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd));
+            Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd, subKbn));
 
-            var destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd);
+            var destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd, subKbn);
+            //おもてなし-979 p.sandymyat 2019/01/07 upd end
             foreach (var dest in destList)
             {
                 Notify(dest, tutiCd, parameters);
