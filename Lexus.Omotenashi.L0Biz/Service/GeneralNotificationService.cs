@@ -69,6 +69,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string DATE_FORMAT = "yyyy/MM/dd HH:mm:ss.fff";
 
         /// <summary>
+        /// 作業通知区分
+        /// </summary>
+        private const string TSUCHI_KBN_4310 = "4310";
+
+        /// <summary>
+        /// 作業報告区分
+        /// </summary>
+        private const string HOKOKU_KBN_OTAI = "OTAIKBN";
+
+        /// <summary>
         /// PushサービスURL
         /// </summary>
         private string _pushUrl;
@@ -84,76 +94,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// サブ区分
         /// </summary>
         private string _subKbn = "0";
-        
-        /// <summary>
-        /// Pushサービスで通知します。
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tutiCd">通知ID</param>
-        /// <param name="subKbn">通知ID</param>
-        /// <param name="parameters">パラメータ</param>
-        /// <returns>Pushサービスで通知した件数</returns>
-        public int Notify(string kaisyaCd, string tenpoCd, string tutiCd, string subKbn, Dictionary<string, string> parameters = null)
-        {
-            if (string.IsNullOrEmpty(_pushUrl))
-            {
-                throw new InvalidOperationException("PushUrl is not set.");
-            }
-            if (string.IsNullOrEmpty(_applicationId))
-            {
-                throw new InvalidOperationException("ApplicationId is not set.");
-            }
-
-            if (string.IsNullOrEmpty(kaisyaCd))
-            {
-                throw new ArgumentException("kaisyaCd");
-            }
-            if (string.IsNullOrEmpty(tenpoCd))
-            {
-                throw new ArgumentException("tenpoCd");
-            }
-            if (string.IsNullOrEmpty(tutiCd))
-            {
-                throw new ArgumentException("tutiCd");
-            }
-
-            //おもてなし-979 サブ区分を取得してNullチェック
-            _subKbn = subKbn;
-            if (string.IsNullOrEmpty(_subKbn))
-            {
-                throw new ArgumentException("subKbn");
-            }
-
-            if (parameters == null)
-            {
-                parameters = new Dictionary<string, string>();
-            }
-                        
-            var watch = Stopwatch.StartNew();
-
-            //おもてなし-979 サブ区分含めてログ
-            Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd, _subKbn));
-            //おもてなし-979 サブ区分含めてメソッド実行
-            var destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd, _subKbn);
-            foreach (var dest in destList)
-            {
-                Notify(dest, tutiCd, parameters);
-            }
-
-            // 通知履歴保存
-            if (destList.Count > 0)
-            {
-                DateTime transDate = DateTime.Now;
-                this.ServiceContext.NotificationHistoryService.CreateNotificationHistory(destList[0].CdKaisya, destList[0].CdTenpo, tutiCd, transDate, CreateDetail(destList[0], tutiCd, parameters, transDate));
-            }
-
-            Log.Info(string.Format("Notify End. elapsed:{0}, count:{1}", watch.Elapsed.ToString("s'.'ffff"), destList.Count));
-
-            return destList.Count;
-        }
-        //おもてなし-979 p.sandymyat 2019/01/07 add end
-
+       
         /// <summary>
         /// Pushサービスで通知します。
         /// </summary>
@@ -189,8 +130,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 parameters = new Dictionary<string, string>();
             }
-
+            
             //おもてなし-979 p.sandymyat 2019/01/07 upd start
+
+            if (tutiCd == TSUCHI_KBN_4310)
+            {
+                _subKbn = (string)parameters[HOKOKU_KBN_OTAI];
+            }
+            else
+            {
+                _subKbn = "0";
+            }
+
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd, _subKbn));
 
