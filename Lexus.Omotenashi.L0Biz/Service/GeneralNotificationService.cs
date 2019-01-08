@@ -68,15 +68,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private const string DATE_FORMAT = "yyyy/MM/dd HH:mm:ss.fff";
 
+        //おもてなし-979 p.sandymyat 2019/01/07 add start
         /// <summary>
         /// 作業通知区分
         /// </summary>
         private const string TSUCHI_KBN_4310 = "4310";
 
         /// <summary>
-        /// 作業報告区分
+        /// 通知する作業報告区分のキー名
         /// </summary>
-        private const string HOKOKU_KBN_OTAI = "OTAIKBN";
+        private const string OTAIKBN_KEY = "OTAIKBN";
+        //おもてなし-979 p.sandymyat 2019/01/07 add end
 
         /// <summary>
         /// PushサービスURL
@@ -89,11 +91,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string _applicationId;
 
         //おもてなし-979 p.sandymyat 2019/01/07 add start
-
         /// <summary>
         /// サブ区分
         /// </summary>
         private string _subKbn = "0";
+        //おもてなし-979 p.sandymyat 2019/01/07 add end
        
         /// <summary>
         /// Pushサービスで通知します。
@@ -130,12 +132,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 parameters = new Dictionary<string, string>();
             }
-            
             //おもてなし-979 p.sandymyat 2019/01/07 upd start
 
-            if (tutiCd == TSUCHI_KBN_4310)
+            if (tutiCd == TSUCHI_KBN_4310 && parameters.ContainsKey(OTAIKBN_KEY) )
             {
-                _subKbn = (string)parameters[HOKOKU_KBN_OTAI];
+                _subKbn = (string)parameters[OTAIKBN_KEY];
             }
             else
             {

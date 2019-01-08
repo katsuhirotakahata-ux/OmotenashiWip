@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Util
         {
             L0ServiceContext context = new L0ServiceContext("");
             Dictionary<string,string> parameters = new Dictionary<string,string>();
-            parameters.Add("OTAIKBN", "4310");
+            parameters.Add("OTAIKBN", "3");
             context.GeneralPurposeNotification.Notify("02", "108", "4310", parameters);
         }
     }
