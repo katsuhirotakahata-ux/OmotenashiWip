@@ -85,6 +85,7 @@
     <Compile Include="Service\VehicleWashServiceUnitTest.cs" />
     <Compile Include="Service\VisitorServiceUnitTest.cs" />
     <Compile Include="Util\ConvUtilTest.cs" />
+    <Compile Include="Util\UnitTest_979Notify.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
