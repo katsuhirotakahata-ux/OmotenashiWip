@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 + "  AND CD_TENPO = :CD_TENPO "
                 + "  AND CD_TUTI = :CD_TUTI "
                 + "  AND KB_SUB = :KB_SUB "
-                + "  AND KB_TUTI = 1 ";
+                + "  AND KB_TUTI = '1' ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
