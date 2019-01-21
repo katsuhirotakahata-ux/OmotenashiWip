@@ -448,6 +448,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int CancelWash(CommonParameter cp, decimal rttId)
         {
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            // おもてなし-1068対応
+            if (dto == null)
+            {
+                // 退店確認ダイアログ表示中に、別の処理で対象レコードが変更され対象レコードが取得出来なくても、更新成功とみなし OK を返却する
+                return (int)VehicleWashService.ReservErr.OK;
+            }
+            
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
