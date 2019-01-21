@@ -536,6 +536,9 @@ function BindRowCliceEvent() {
         var action = function () {
             // ローディングアイコン表示
             ShowLoading();
+            if ($("#displayMode").val() == "11") {
+                $(".searchResultDetail").css("-ms-overflow-style", "none");
+            }
 
             var rikusimKj = $("#item_KjRikusim", this).val().trim();
             var noSyasyuKb = $("#item_KbNosyasyu", this).val().trim();
@@ -571,11 +574,11 @@ function BindRowCliceEvent() {
                     mode: mode
                 },
                 success: function (data) {
-                    // ローディングアイコン非表示
-                    CloseLoading();
 
                     data = eval(data);
                     if (data.ResultCode != "0") {
+                        // ローディングアイコン非表示
+                        CloseLoading();
                         alert(data.Message);
                         return false;
                     }
@@ -584,33 +587,31 @@ function BindRowCliceEvent() {
                         if ($('#divLoadingIcon').is(':visible')) {
                             return;
                         }
-                        var hideLoading = function () {
-                            $('#divLoadingIcon').hide();
-                        };
                         var action = function () {
-                            $('#divLoadingIcon').show();
                             SC9L09812.showResave(
                               data.CdCstmr,data.CdVcl,
                               0,0,0,
                               function () {
                                   // 画面読込完了
-                                  $('#divLoadingIcon').hide();
+                                  CloseLoading();
                               },
                               function () {
                                   // 画面更新
-                                  $('#divLoadingIcon').hide();
+                                  CloseLoading();
                               },
                               function () {
                               });
                         };
-                        var error = hideLoading();
+                        var error = CloseLoading;
                         SC9L00225.tryAction.call(this, action, error);
                     } else {
+                        // ローディングアイコン非表示
+                        CloseLoading();
                         // popUpクローズ処理
                         ClosePopUp(data);
                     }
                 }
-            }, CloseLoading);
+            });
         };
 
         var error = CloseLoading;
@@ -651,5 +652,8 @@ function CloseLoading() {
 
     setTimeout(function () {
         $("#SC9L00225_Loading").css("z-index", "0");
+        if ($("#displayMode").val() == "11") {
+            $(".searchResultDetail").css("-ms-overflow-style", "-ms-autohiding-scrollbar");
+        }
     }, 100);
 }
