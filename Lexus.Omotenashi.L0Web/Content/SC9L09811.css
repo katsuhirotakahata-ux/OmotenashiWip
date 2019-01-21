@@ -1,0 +1,32 @@
+html {
+    height:100%;
+    width:100%;
+}
+
+body {
+    height:100%;
+    width:100%;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+}
+
+#detailsbox-btn {
+    width: 290px;
+    height: 47px;
+    margin: 0 auto;
+}
+
+  #detailsbox-btn .SC9L09811-cancel {
+    float: left;
+    width: 274px;
+    height: 47px;
+    font-size: 21px;
+    line-height: 50px;
+    font-weight: bold;
+    background-image: url(../Image/calendarButton2.png);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+  }

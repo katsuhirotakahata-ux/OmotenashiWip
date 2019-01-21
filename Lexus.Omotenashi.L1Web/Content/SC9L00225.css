@@ -17,6 +17,12 @@ body {
     margin: 22px auto;
 }
 
+.popupInputArea1 {
+    width: 1240px;
+    height: 100%;
+    margin: 22px auto;
+}
+
 .popupResultArea {
     display: none;
 }
@@ -240,6 +246,15 @@ select, .popupButton, .popupButton2, .closebtn {
     /*padding-top: 15px;*/
     height: 348px;
 }
+.searchResultRow1 {
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction: column;
+    padding-right: 25px;
+    /*padding-top: 15px;*/
+    height: 440px;
+}
 
 .resultTblHead {
     width: 100%;
@@ -347,6 +362,10 @@ ul {
     -ms-overflow-style: -ms-autohiding-scrollbar;
     overflow-y: auto;
     height: 280px;
+}
+
+.searchResultDetail1 {
+    height: 360px!important;
 }
 
 #SC9L00225_Loading {
