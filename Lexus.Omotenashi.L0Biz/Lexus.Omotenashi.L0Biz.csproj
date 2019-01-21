@@ -202,6 +202,7 @@
     <Compile Include="Models\IC9L00306Model.cs" />
     <Compile Include="Models\IC9L09901RequestXmlData.cs" />
     <Compile Include="Models\IC9L09901ResponseXmlData.cs" />
+    <Compile Include="Models\SC9L09812Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BC9L09904Service.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
