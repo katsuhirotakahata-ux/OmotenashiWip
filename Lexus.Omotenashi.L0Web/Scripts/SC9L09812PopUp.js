@@ -8,7 +8,7 @@ SC9L09812 = function () {
 /**
  * 予約登録画面を管理するコントローラへのパス
  */
-SC9L09812.controllerPath = 'SC9L00228';
+SC9L09812.controllerPath = 'SC9L09812';
 
 /**
  * 登録時のコールバック関数

@@ -965,7 +965,7 @@ $(function() {
 
   // キャンセル
   $('.SC9L09812-cancel').click(function() {
-    SC9L09812.close();
+      SC9L09812.closeCancel();
   });
 
     // お好みボタン押下
