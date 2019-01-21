@@ -579,9 +579,36 @@ function BindRowCliceEvent() {
                         alert(data.Message);
                         return false;
                     }
-
-                    // popUpクローズ処理
-                    ClosePopUp(data);
+                    
+                    if ($("#displayMode").val() == "11") {
+                        if ($('#divLoadingIcon').is(':visible')) {
+                            return;
+                        }
+                        var hideLoading = function () {
+                            $('#divLoadingIcon').hide();
+                        };
+                        var action = function () {
+                            $('#divLoadingIcon').show();
+                            SC9L09812.showResave(
+                              data.CdCstmr,data.CdVcl,
+                              0,0,0,
+                              function () {
+                                  // 画面読込完了
+                                  $('#divLoadingIcon').hide();
+                              },
+                              function () {
+                                  // 画面更新
+                                  $('#divLoadingIcon').hide();
+                              },
+                              function () {
+                              });
+                        };
+                        var error = hideLoading();
+                        SC9L00225.tryAction.call(this, action, error);
+                    } else {
+                        // popUpクローズ処理
+                        ClosePopUp(data);
+                    }
                 }
             }, CloseLoading);
         };
