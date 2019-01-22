@@ -587,6 +587,7 @@ function BindRowCliceEvent() {
                         if ($('#divLoadingIcon').is(':visible')) {
                             return;
                         }
+                        // お客様情報編集画面を開きます。
                         var action = function () {
                             SC9L09812.showResave(
                               data.CdCstmr,data.CdVcl,

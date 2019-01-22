@@ -1,12 +1,12 @@
 ﻿/**
- * @fileoverview 予約登録画面で利用するJavaScript
+ * @fileoverview お客様情報編集画面で利用するJavaScript
  */
 
 SC9L09812 = function () {
 };
 
 /**
- * 予約登録画面を管理するコントローラへのパス
+ * お客様情報編集画面を管理するコントローラへのパス
  */
 SC9L09812.controllerPath = 'SC9L09812';
 
@@ -26,7 +26,7 @@ SC9L09812.callBackCancel = null;
 SC9L09812.frame = null;
 
 /**
- * 予約登録画面を開きます。
+ * お客様情報編集画面を開きます。
  * @param {number} cstmrCd - 顧客ID
  * @param {number} vclCd - 車両ID
  * @param {number} yoyakuCd - 予約ID
@@ -70,7 +70,7 @@ SC9L09812.show = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoad
 };
 
 /**
- * 予約登録画面を開きます。
+ * お客様情報編集画面を開きます。
  * @param {number} cstmrCd - 顧客ID
  * @param {number} vclCd - 車両ID
  * @param {number} yoyakuCd - 予約ID
@@ -134,7 +134,7 @@ SC9L09812.cancel = function() {
 }
 
 /**
- * 予約登録画面を閉じます。
+ * お客様情報編集画面を閉じます。
  */
 SC9L09812.hide = function() {
   SC9L09812.frame.hide();
