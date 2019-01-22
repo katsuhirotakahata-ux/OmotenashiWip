@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
             var model = new SC9L09812Model();
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L09812", this.Context);
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             model.GoyomeiList = new GoyomeiListModel();
             model.GoyomeiList.EditMode = 0;
             model.TransferOfList = new TransferOfListModel();
@@ -140,16 +140,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 this.Context.Start();
 
-                // 排他チェック
-                if (model.CdRtt != 0)
-                {
-                    if (!l0Context.ReceptionService.CheckWelcomeExclusiveControl(model.CdRtt))
-                    {
-                        Log.Trace(string.Format("登録排他エラー cdRtt:{0}", model.CdRtt));
-                        return Json(new { ResultCode = "HAITA", Message = Message[Msg.MSG00228003] });
-                    }
-                }
-
                 // 留意事項リスト更新
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
@@ -171,7 +161,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return Json(new { ResultCode = "NG", Message = WebUtil.GetErrorMessage(1, msgKino, string.Empty) });
             }
         }
-
 
         /// <summary>
         /// リクエストの各種IDを数値で取得します。

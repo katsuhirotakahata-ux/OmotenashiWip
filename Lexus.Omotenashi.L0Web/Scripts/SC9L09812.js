@@ -36,21 +36,6 @@ SC9L09812.vclCd = 0;
 SC9L09812.yoyakuId = 0;
 
 /**
- * 対象データの来店予定年月日
- */
-SC9L09812.yoyakuDt = '';
-
-/**
- * 対象データの来店予定時間
- */
-SC9L09812.yoteiTm = '';
-
-/**
- * 洗車待ち時間
- */
-SC9L09812.washWaitTime = 0;
-
-/**
  * エラートラップ用の関数を定義する
  * @param {object} ns - 名前空間(namespace)
  */
@@ -378,9 +363,6 @@ SC9L09812.commitAll = function () {
                 if (msg.ResultCode == 'OK') {
                     // 登録が完了
                     SC9L09812.closeRegist();
-                } else if (msg.ResultCode == 'HAITA') {
-                    // 排他エラー発生
-                    SC9L09812.confirmDialog('登録に失敗', msg.Message, SC9L09812.closeCancel, null);
                 } else {
                     // エラーが発生
                     console.error(msg);

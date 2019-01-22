@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Model.CdVcl = GetId("CdVcl");
                 Model.CdYoyaku = GetId("CdYoyaku");
                 Model.CdRtt = GetId("CdRtt");
-                Model.ChipNo = GetId("ChipNo");
+                Model.ChipNo = GetId("ChipNo");                
                 Model.FgCallResave = "0";
 
                 if (!string.IsNullOrEmpty(Request["FgCallResave"]))
