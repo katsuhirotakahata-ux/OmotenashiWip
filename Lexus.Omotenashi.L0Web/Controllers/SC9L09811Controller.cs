@@ -27,8 +27,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         #endregion
 
-        //
-        // GET: /SC9L09811/
         #region 非公開定数
 
         /// <summary>
@@ -40,6 +38,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         #region 公開関数
 
+        /// <summary>
+        /// 初期表示処理
+        /// </summary>
+        /// <returns></returns>
         public ActionResult Index()
         {
 
