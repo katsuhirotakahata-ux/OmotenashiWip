@@ -51,16 +51,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L09811", this.Context);
                 this.Model = l0SvcContext.SC9L00225Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
-                // プッシュID登録
-                if (this.Model != null)
-                {
-                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
-                }
-
                 //引数：画面表示モード
                 this.Model.displayMode = "11";
-                this.Model.MSG20123013 = Message[Msg.MSG20123013];
-                this.Model.MSG20123014 = Message[Msg.MSG20123014];
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return View(this.Model);
