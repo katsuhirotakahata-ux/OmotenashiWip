@@ -6,7 +6,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
-    /// 予約確認モデル
+    /// お客様情報編集モデル
     /// </summary>
     public class SC9L09812Model : BaseModel
     {
@@ -51,6 +51,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予定時間
         /// </summary>
         public string TmYotei { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal ChipNo { get; set; }
+
+        /// <summary>
+        /// お客様情報編集画面呼び出しフラグ
+        /// </summary>
+        public string FgCallResave { get; set; }
 
         /// <summary>
         /// 詳細画面共通ヘッダモデル

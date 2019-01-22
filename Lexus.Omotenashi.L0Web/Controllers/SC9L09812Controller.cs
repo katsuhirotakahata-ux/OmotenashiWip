@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 using System.Web.Mvc;
+using System.Text;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -30,6 +31,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FuncId = "SC9L09812";
+
+        /// <summary>
+        /// 機能名
+        /// </summary>
+        private const string CarWashPara = "お客様情報編集";
         #endregion
 
         public ActionResult Index()
@@ -40,39 +46,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Model.CdKaisya = UserInfo.CdKaisya;
                 Model.CdTenpo = UserInfo.CdSyozoTen;
-                Model.CdCstmr = 12286;
-                Model.CdVcl = 9623;
-                Model.DtYoyaku = "20181129";
-                Model.TmYotei = "1445";
+                Model.CdCstmr = GetId("CdCstmr");
+                Model.CdVcl = GetId("CdVcl");
+                Model.CdYoyaku = GetId("CdYoyaku");
+                Model.CdRtt = GetId("CdRtt");
+                Model.ChipNo = GetId("ChipNo");
+                Model.FgCallResave = "0";
 
-                Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}",
-                    Model.CdCstmr, Model.CdVcl, Model.CdYoyaku));
-
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L09812", this.Context);
-
-                // 予約ID取得
-                List<decimal> yoyakuCdList = l0Context.PurposeService.GetYoyakuId(Model.CdKaisya, Model.CdTenpo, Model.CdCstmr, Model.CdVcl, Model.DtYoyaku, Model.TmYotei);
-
-                if (yoyakuCdList.Count > 0)
+                if (!string.IsNullOrEmpty(Request["FgCallResave"]))
                 {
-                    Model.CdYoyaku = yoyakuCdList[0];
-                    Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
-                    Model.CdYoyaku,
-                    null,
+                    Model.FgCallResave = Request["FgCallResave"];
+                }
+
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                    GetNullableId(Model.CdYoyaku),
+                    GetNullableId(Model.CdRtt),
                     GetNullableId(Model.CdVcl),
                     GetNullableId(Model.CdCstmr),
-                    Model.CdTenpo, "0");
-                }
-                else
-                {
-                    Model.CdYoyaku = 0;
-                    Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
-                        null,
-                        null,
-                        GetNullableId(Model.CdVcl),
-                        GetNullableId(Model.CdCstmr),
-                        Model.CdTenpo, "0");
-                }
+                    Model.CdTenpo, "1");
 
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -86,7 +80,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
         }
 
-
         /// <summary>
         /// データを読み込みます。
         /// </summary>
@@ -96,38 +89,20 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="vclCd"></param>
         /// <param name="yoyakuId"></param>
         /// <returns></returns>
-        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
-                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
+                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
             var model = new SC9L09812Model();
             L0ServiceContext l0Context = new L0ServiceContext("SC9L09812", this.Context);
-            //model.PurposeList = l0Context.PurposeService.GetPurposeList(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
-            //model.CdYoyaku = model.PurposeList[0].CdYoyaku;
-            //// 対象日の確認
-            //var date = DateTime.Now.ToString("yyyyMMdd");
-            //foreach (var purpose in model.PurposeList)
-            //{
-            //    if (!string.IsNullOrEmpty(purpose.DdRaiten))
-            //    {
-            //        date = purpose.DdRaiten;
-            //        break;
-            //    }
-            //}
-            //model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            //model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(0, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm, 0, 1);
             model.GoyomeiList = new GoyomeiListModel();
             model.GoyomeiList.EditMode = 0;
-            //decimal cdRtuke = 0;
-            //if (model.PurposeList[0].CdRtt != 0)
-            //{
-            //    cdRtuke = model.PurposeList[0].CdRtt;
-            //}
-            //model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0);
             model.TransferOfList = new TransferOfListModel();
             model.TransferOfList.EditMode = 0;
+
+            //  留意事項リスト取得
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 
             // お好み取得
@@ -137,6 +112,79 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
+        }
+
+        /// <summary>
+        /// 配下のパーシャルのサービスを呼び出し、お客様情報編集画面の入力内容を保存する
+        /// </summary>
+        /// <returns>正常終了時は"OK"</returns>
+        public object CommitAll()
+        {
+            string jsonStr = string.Empty;
+            string msgKino = string.Empty;
+
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                jsonStr = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var model = JsonConvert.DeserializeObject<SC9L09812Model>(jsonStr);
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
+                    model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
+                                
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
+                {
+                    return Json(new { ResultCode = "NG", Message = Message[Msg.MSG00243001] });
+                }
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                this.Context.Start();
+
+                // 排他チェック
+                if (model.CdRtt != 0)
+                {
+                    if (!l0Context.ReceptionService.CheckWelcomeExclusiveControl(model.CdRtt))
+                    {
+                        Log.Trace(string.Format("登録排他エラー cdRtt:{0}", model.CdRtt));
+                        return Json(new { ResultCode = "HAITA", Message = Message[Msg.MSG00228003] });
+                    }
+                }
+
+                // 留意事項リスト更新
+                l0Context.CautionService.CommitCautionList(model.CautionList);
+
+                // お好み更新
+                l0Context.SC9L00243Service.UpdateOkonomiJoho(model.CdCstmr, model.Okonomi);
+
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                return Json(new { ResultCode = "OK", Message = string.Empty });
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                Log.Error("登録失敗データ:" + jsonStr);
+
+                return Json(new { ResultCode = "NG", Message = WebUtil.GetErrorMessage(1, msgKino, string.Empty) });
+            }
+        }
+
+
+        /// <summary>
+        /// リクエストの各種IDを数値で取得します。
+        /// </summary>
+        /// <param name="name">パラメータ名</param>
+        /// <returns></returns>
+        private decimal GetId(string name)
+        {
+            if (!string.IsNullOrEmpty(Request[name]))
+            {
+                return decimal.Parse(Request[name]);
+            }
+            return 0;
         }
 
         /// <summary>

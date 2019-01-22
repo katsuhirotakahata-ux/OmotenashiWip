@@ -1,4 +1,4 @@
-﻿@*予約登録(SC9L09812)*@
+﻿@*お客様情報編集(SC9L09812)*@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L09812Model
 @using Lexus.Omotenashi.L0Biz.Models;
 @{
@@ -8,7 +8,7 @@
 <!DOCTYPE html>
 <html lang="">
 <head>
-    <title>予約確認</title>
+    <title>お客様情報編集</title>
 
     <!-- CSS -->
     @Styles.Render("~/Content/themes/base/css")
@@ -34,9 +34,12 @@
     <script>
         $(function () {
             SC9L09812.controllerPath = '@Url.Content("~/SC9L09812")';
-            SC9L09812.yoyakuId = '@Model.CdYoyaku';
-            SC9L09812.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.DtYoyaku', '@Model.TmYotei');
             OC9L00230.calendarIconPath = '@Url.Content("~/Image/OC9L00230_calendar.png")';
+        });
+        $(window).load(function () {
+            // 日時ドラムコントロールはスタイルシート・画像の読込が完了してから初期化しないと位置がずれるので
+            // $(function() {}); ではなく $(window).load(function() {}); のタイミングで行う
+            SC9L09812.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt', '@Model.ChipNo', '@Model.FgCallResave');
         });
     </script>
 </head>
@@ -66,14 +69,14 @@
                 <!-- 来店日時 -->
 
                 <div class="detailsbox-visitdate02">
-                    
-                        <div class="tit">来店日時</div>
+
+                    <div class="tit">来店日時</div>
                     <div class="detailsbox-visitdate-kake">
                     </div>
                 </div>
                 <!-- 来店目的 -->
                 <div class="detailsbox-purpose02">
-                        <div class="tit">来店目的</div>
+                    <div class="tit">来店目的</div>
                     <div class="detailsbox-visitdate-kake">
                     </div>
 
@@ -84,8 +87,8 @@
 
                 <!-- 情報 -->
                 <div class="detailsbox-info">
-                        <div class="tit">情　報</div>
-                        <div class="detailsbox-visitdate-kake">
+                    <div class="tit">情　報</div>
+                    <div class="detailsbox-visitdate-kake">
                     </div>
                 </div>
 
@@ -126,15 +129,6 @@
                         </div>
                         <div class="edit">
                             <input class="edit-text" type="text" maxlength="20" />
-                            <!--
-            <div class="period">
-                <select>
-                    <option value="10">今回のみ</option>
-                    <option value="30">毎回</option>
-                </select>
-                <input type="hidden" class="detail-picker"/>
-            </div>
--->
                             <div>
                                 <input class="next" type="button" />
                             </div>
@@ -145,17 +139,14 @@
                         <input class="OC9L00230-commit" type="button" value="登録" />
                     </div>
                 </div>
-                <div class="detailsbox-order02">   
+                <div class="detailsbox-order02">
                     <div class="tit infoIconMaintenance">ご用命</div>
                     <div class="detailsbox-visitdate-kake">
-                     
                     </div>
-
                 </div>
                 <div class="detailsbox-acceptance02">
                     <div class="tit infoIconShin">メモ</div>
                     <div class="detailsbox-visitdate-kake">
-                        
                     </div>
                 </div>
                 <div class="detailsbox-attention03">
