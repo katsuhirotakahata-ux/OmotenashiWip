@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -54,7 +55,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model = l0SvcContext.SC9L00225Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
                 //引数：画面表示モード
-                this.Model.displayMode = "11";
+                this.Model.displayMode = L0Constant.DisplayMode.SC9L00225.MODE_11;
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return View(this.Model);

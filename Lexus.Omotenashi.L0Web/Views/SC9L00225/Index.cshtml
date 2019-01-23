@@ -1,4 +1,5 @@
 ﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00225Model
+@using Lexus.Omotenashi.Common.Constant
 @{
     Layout = null;
     
@@ -15,7 +16,8 @@
     var popupInputArea = "";
     var searchResultRow = "";
     var searchResultDetail = "";
-    if (Model.displayMode == "11"){
+    if (Model.displayMode == L0Constant.DisplayMode.SC9L00225.MODE_11)
+    {
         popupContentsArea = "";
         popupInputArea = "popupInputArea1";
         searchResultRow = "searchResultRow1";
@@ -32,7 +34,7 @@
 <!DOCTYPE html>
 <html lang="">
 <head>
-    @if (Model.displayMode != "11"){
+    @if (Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11){
     <title>@popupHeader</title>
     }
 	<meta name="Author" content="" charset="utf-8"/>
@@ -57,14 +59,15 @@
 
     <!-- MainArea -->
     <div class="popupMain">
-        @if (Model.displayMode != "11"){
+        @if (Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
+        {
         <div class="closebtn"></div>
         <div class="popupHeader">@popupHeader</div>
         }
         <!-- ContentsArea -->
         <div class="@popupContentsArea">
             <div class="@popupInputArea">
-                @if (!string.IsNullOrEmpty(Model.displayMode) && Model.displayMode != "11")
+                @if (!string.IsNullOrEmpty(Model.displayMode) && Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
                 {
                     <ul class="inputRow">
                         <li>
@@ -112,7 +115,8 @@
                   <li class="liLongWidth">
                       <input id="KjOkyakum" class="cstinfoTxt imeActive" type="text" maxlength="120" value="">
                   </li>
-                  @if (Model.displayMode != "11"){
+                  @if (Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
+                  {
                   <li>
                       <div id="createVcl" class="popupButton2 graybutton">新規顧客</div>
                   </li>
