@@ -1,3 +1,6 @@
+//お客様情報編集画面用の定数
+var MODE_11 = "11";
+
 $(function () {
 
     // 匿名関数内で閉じた名前空間を作る
@@ -536,7 +539,7 @@ function BindRowCliceEvent() {
         var action = function () {
             // ローディングアイコン表示
             ShowLoading();
-            if ($("#displayMode").val() == "11") {
+            if ($("#displayMode").val() == MODE_11) {
                 $(".searchResultDetail").css("-ms-overflow-style", "none");
             }
 
@@ -583,7 +586,7 @@ function BindRowCliceEvent() {
                         return false;
                     }
                     
-                    if ($("#displayMode").val() == "11") {
+                    if ($("#displayMode").val() == MODE_11) {
                         if ($('#divLoadingIcon').is(':visible')) {
                             return;
                         }
@@ -653,7 +656,7 @@ function CloseLoading() {
 
     setTimeout(function () {
         $("#SC9L00225_Loading").css("z-index", "0");
-        if ($("#displayMode").val() == "11") {
+        if ($("#displayMode").val() == MODE_11) {
             $(".searchResultDetail").css("-ms-overflow-style", "-ms-autohiding-scrollbar");
         }
     }, 100);
