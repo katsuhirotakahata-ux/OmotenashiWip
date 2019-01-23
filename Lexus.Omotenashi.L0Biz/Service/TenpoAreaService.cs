@@ -77,11 +77,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // Netz東埼玉で発生した障害事象の確認ログ
             var tvwl310t = this.DbContext.TVWL310T.Select(kaisyaCd, tenpoCd, RttCd, ChipNo);
-            if (tvwl310t.DdTaiten != null)
-            {
-                Log.Error(string.Format("退店済顧客のエリア移動. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
-                                        , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
-            }
+
+            // 退店済み顧客のエリア移動時のエラーログ出力を事象が発生しなくなったため停止
+            //if (tvwl310t.DdTaiten != null)
+            //{
+            //    Log.Error(string.Format("退店済顧客のエリア移動. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
+            //                            , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
+            //}
 
             int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
 
