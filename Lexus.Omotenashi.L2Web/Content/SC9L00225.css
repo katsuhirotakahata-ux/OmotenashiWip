@@ -17,7 +17,7 @@ body {
     margin: 22px auto;
 }
 
-.popupInputArea1 {
+.popupInputArea_edit {
     width: 1240px;
     height: 100%;
     margin: 22px auto;
@@ -246,7 +246,7 @@ select, .popupButton, .popupButton2, .closebtn {
     /*padding-top: 15px;*/
     height: 348px;
 }
-.searchResultRow1 {
+.searchResultRow_edit {
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
@@ -364,7 +364,7 @@ ul {
     height: 280px;
 }
 
-.searchResultDetail1 {
+.searchResultDetail_edit {
     height: 360px!important;
 }
 
