@@ -298,3 +298,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+.reservation-information-Birthdays {
+    float:left;
+    width:90px;
+}

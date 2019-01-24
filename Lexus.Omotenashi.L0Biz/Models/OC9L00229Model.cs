@@ -102,6 +102,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string FgTanjyobi { get; set; }
 
         /// <summary>
+        /// 誕生日フラグ(本人)
+        /// </summary>
+        public string FgTanjyobiHonin { get; set; }
+
+        /// <summary>
         /// 代車フラグ
         /// </summary>
         public string FgDaisya { get; set; }
@@ -135,6 +140,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 誕生日リスト
         /// </summary>
         public string BirthdayList { get; set; }
+
+        /// <summary>
+        /// 誕生日本人
+        /// </summary>
+        public string Birthday { get; set; }
 
         /// <summary>
         /// 来店通知ID
