@@ -246,25 +246,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
             model.FgTanjyobiHonin = "0";
             if (birthdayList != null && birthdayList.Count != 0 && birthdayList[0].Length == 8 ) 
             {
-                //TimeSpan Nowday = new TimeSpan(DateTime.Now.Ticks);
-                //TimeSpan birthday = new TimeSpan(DateTime.ParseExact(birthdayList[0], "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture).Ticks);
-              
-
-                //if ((Nowday.Subtract(birthday).Duration()).Days <= 7) 
-                //{
-                //    model.FgTanjyobiHonin = "1";
-                //}
-                 
                 DateTime Nowday = DateTime.Now;
                 string strbirthday = Nowday.Year + birthdayList[0].Substring(4);
                 DateTime Birthday = DateTime.ParseExact(strbirthday, "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture);
-                if (Math.Abs((Birthday - Nowday).Days) <= 7) 
+                if (Math.Abs((Birthday - Nowday).Days) <= 7 || Math.Abs((Birthday.AddYears(1) - Nowday).Days) <= 7 || Math.Abs((Birthday.AddYears(-1) - Nowday).Days) <= 7) 
                 {
                     model.FgTanjyobiHonin = "1";
                 }
 
+                if (model.FgTanjyobi == "1" && model.FgTanjyobiHonin != "1")
+                {
+                    if (Math.Abs((Birthday - dto.DtKenti).Days) <= 7 || Math.Abs((Birthday.AddYears(1) - dto.DtKenti).Days) <= 7 || Math.Abs((Birthday.AddYears(-1) - dto.DtKenti).Days) <= 7)
+                    {
+                        model.FgTanjyobiHonin = "1";
+                    }
+                }
+
                 model.Birthday = birthdayList[0].Substring(4, 2) + "/" + birthdayList[0].Substring(6, 2);
-            }           
+            }
+
+            
 
             // 名前変更フラグ
             if (nameChangeFlgScreen == "1" && string.IsNullOrWhiteSpace(dto.CdDcstmr))

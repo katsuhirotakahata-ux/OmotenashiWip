@@ -300,6 +300,6 @@
 }
 
 .reservation-information-Birthdays {
-    float:left;
-    width:90px;
+    float:left!important;
+    width:100px!important;
 }

@@ -51,20 +51,24 @@
                     {
                         <span class="single-keisyo" >様</span>
                     }
-                    @if (Model.FgTanjyobiHonin == "1" && !string.IsNullOrWhiteSpace(Model.KjKyayobi))
+                    @{
+                        string styleBirthdays = "display: none";
+                        if (@Model.FgTanjyobiHonin == "1")
+                        {
+                            styleBirthdays = string.Empty;
+                        }
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                     {
                         <div class="reservation-information-car-position">
-                            <div class="reservation-information-Birthdays">@Model.Birthday</div>
+                            <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
                             <div>@Model.KjKyayobi</div>
                         </div>
-                    }
-                    else if (Model.FgTanjyobiHonin == "1")
+                    }else
                     {
-                        <div class="reservation-information-car-position">@Model.Birthday</div>
-                    }
-                    else if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
-                    {
-                        <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+                        <div class="reservation-information-car-position">
+                            <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
+                        </div>
                     }
                 </div>
             }
@@ -118,20 +122,25 @@
                     <div id="kyakuKjViewDoubleMeigi" class="reservation-information-shimei-val">@Model.KjOkyakuMeigi</div>
                     <span class="double-keisyo">様</span>
                 </div>
-                @if (Model.FgTanjyobiHonin == "1" && !string.IsNullOrWhiteSpace(Model.KjKyayobi))
+                @{
+                    string styleBirthdays = "display: none";
+                    if (@Model.FgTanjyobiHonin == "1")
+                    {
+                        styleBirthdays = string.Empty;
+                    }
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                 {
                     <div class="reservation-information-car-position">
-                        <div class="reservation-information-Birthdays">@Model.Birthday</div>
+                        <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
                         <div>@Model.KjKyayobi</div>
                     </div>
                 }
-                else if (Model.FgTanjyobiHonin == "1")
+                else
                 {
-                    <div class="reservation-information-car-position">@Model.Birthday</div>
-                }
-                else if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
-                {
-                    <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+                    <div class="reservation-information-car-position">
+                        <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
+                    </div>
                 }
             </div>
             <div class="reservation-information-okyakusama-name">
