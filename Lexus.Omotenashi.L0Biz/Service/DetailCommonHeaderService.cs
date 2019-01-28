@@ -244,7 +244,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             model.BirthdayList = JsonConvert.SerializeObject(birthdayList);
             // 誕生日(本人)
             model.FgTanjyobiHonin = "0";
-            if (birthdayList != null && birthdayList.Count != 0 && birthdayList[0].Length == 8 ) 
+            if (birthdayList != null && birthdayList.Count != 0 && birthdayList[0].Length == 8 && birthdayList[0] != "00000000") 
             {
                 DateTime Nowday = DateTime.Now;
                 string strbirthday = Nowday.Year + birthdayList[0].Substring(4);
