@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 顧客付加DBまたはJ顧客付加DBから本人の誕生日を取得します。
+        /// 顧客付加DBから本人の誕生日を取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdOkyaku">お客様コード</param>
