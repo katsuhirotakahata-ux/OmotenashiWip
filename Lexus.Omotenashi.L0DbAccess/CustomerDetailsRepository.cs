@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 顧客付加DBから本人の誕生日を取得します。
+        /// 顧客付加DBまたはJ顧客付加DBから本人の誕生日を取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdOkyaku">お客様コード</param>
@@ -70,10 +70,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         public FamilyBirthdayDTO GetCustomerBirthday(string cdKaisya, string cdOkyaku)
         {
             string sql =
-                "SELECT DD_SEINEN "
-              + "FROM TBAZ001M@ai21j "
-              + "WHERE CD_KAISYA = :CD_KAISYA "
-              + "  AND CD_OKYAKU = :CD_OKYAKU ";
+                    "SELECT DD_SEINEN "
+                  + "FROM TBAZ001M@ai21j "
+                  + "WHERE CD_KAISYA = :CD_KAISYA "
+                  + "  AND CD_OKYAKU = :CD_OKYAKU "
+                  + "  AND TRIM(DD_SEINEN) IS NOT NULL "
+                  + "  AND DD_SEINEN != '00000000' ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
