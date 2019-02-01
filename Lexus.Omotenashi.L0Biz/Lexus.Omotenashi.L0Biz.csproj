@@ -129,6 +129,7 @@
     <Compile Include="Models\IC9L09902ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20101RequestXml.cs" />
     <Compile Include="Models\IC9L20101ResponseXml.cs" />
+    <Compile Include="Models\InformationMarkModel.cs" />
     <Compile Include="Models\KeyTagLabelModel.cs" />
     <Compile Include="Models\MokutekiMasterModel.cs" />
     <Compile Include="Models\NotificationHistoryRequestXmlData.cs" />
@@ -213,6 +214,7 @@
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\IC9L00306Service.cs" />
     <Compile Include="Service\IC9L09902Service.cs" />
+    <Compile Include="Service\InformationMarkService.cs" />
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
     <Compile Include="Service\Interface\IFacilityReservationService.cs" />
@@ -221,6 +223,7 @@
     <Compile Include="Service\Interface\IGetSystemUrlMasterService.cs" />
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />
     <Compile Include="Service\Interface\IIC9L09902Service.cs" />
+    <Compile Include="Service\Interface\IInformationMarkService.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />
     <Compile Include="Service\Interface\IRFtagInfoService.cs" />

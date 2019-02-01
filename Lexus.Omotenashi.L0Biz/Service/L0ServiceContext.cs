@@ -86,6 +86,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private IBC9L09904Service _BC9L09904Service;
 
+        private IInformationMarkService _InformationMarkService;
+
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
         private ITVWL303MService _TVWL303MService = null;
@@ -594,6 +596,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IBC9L09904Service BC9L09904
         {
             get { return _BC9L09904Service ?? (_BC9L09904Service = new BC9L09904Service(this)); }
+        }
+
+        /// <summary>
+        /// インフォメーションマーク表示有無を取得する
+        /// </summary>
+        public IInformationMarkService InformationMarkService
+        {
+            get { return _InformationMarkService ?? (_InformationMarkService = BizProxy<IInformationMarkService>.Create(new InformationMarkService((L0ServiceContext)this))); }
         }
 
         #region テーブル
