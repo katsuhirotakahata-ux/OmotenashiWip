@@ -137,15 +137,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // 基幹顧客IDがある場合のみ、家族と本人の誕生日を取得する
-                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
-
-                foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
-                {
-                    if (!string.IsNullOrEmpty(birthdayDto.DdSeinen) && birthdayDto.DdSeinen != "00000000")
-                    {
-                        birthdayList.Add(birthdayDto.DdSeinen);
-                    }
-                }
+                //List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
+                
+                //foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
+                //{
+                //    if (!string.IsNullOrEmpty(birthdayDto.DdSeinen) && birthdayDto.DdSeinen != "00000000")
+                //    {
+                //        birthdayList.Add(birthdayDto.DdSeinen);
+                //    }
+                //}
             }
 
             SetModel(headerInfo, dto, ryuuiList, recall, birthdayList, nameChangeFlgScreen);
@@ -242,30 +242,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 誕生日リスト
             model.BirthdayList = JsonConvert.SerializeObject(birthdayList);
-            // 誕生日(本人)
-            model.FgTanjyobiHonin = "0";
-            if (birthdayList != null && birthdayList.Count != 0 && birthdayList[0].Length == 8 && birthdayList[0] != "00000000") 
+            if (birthdayList != null && birthdayList.Count != 0 && birthdayList[0].Length == 8) 
             {
-                DateTime Nowday = DateTime.Now;
-                string strbirthday = Nowday.Year + birthdayList[0].Substring(4);
-                DateTime Birthday = DateTime.ParseExact(strbirthday, "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture);
-                if (Math.Abs((Birthday - Nowday).Days) <= 7 || Math.Abs((Birthday.AddYears(1) - Nowday).Days) <= 7 || Math.Abs((Birthday.AddYears(-1) - Nowday).Days) <= 7) 
-                {
-                    model.FgTanjyobiHonin = "1";
-                }
-
-                if (model.FgTanjyobi == "1" && model.FgTanjyobiHonin != "1")
-                {
-                    if (Math.Abs((Birthday - dto.DtKenti).Days) <= 7 || Math.Abs((Birthday.AddYears(1) - dto.DtKenti).Days) <= 7 || Math.Abs((Birthday.AddYears(-1) - dto.DtKenti).Days) <= 7)
-                    {
-                        model.FgTanjyobiHonin = "1";
-                    }
-                }
-
+                // 誕生日
                 model.Birthday = birthdayList[0].Substring(4, 2) + "/" + birthdayList[0].Substring(6, 2);
             }
-
-            
 
             // 名前変更フラグ
             if (nameChangeFlgScreen == "1" && string.IsNullOrWhiteSpace(dto.CdDcstmr))

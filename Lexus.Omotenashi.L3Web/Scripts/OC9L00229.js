@@ -37,13 +37,9 @@ OC9L00229.updateBirthdayMark = function (date) {
 
     if (OC9L00229.isBirthdayWithinOneWeek(date)) {
         $('#birthdayIcon').css('display', '');
-    } else {
-        $('#birthdayIcon').css('display', 'none');
-    }
-
-    if (OC9L00229.isBirthdayWithinOneWeekHonin(date)) {
         $('.reservation-information-Birthdays').css('display', '');
     } else {
+        $('#birthdayIcon').css('display', 'none');
         $('.reservation-information-Birthdays').css('display', 'none');
     }
 };
@@ -60,19 +56,6 @@ OC9L00229.isBirthdayWithinOneWeek = function (date) {
             re = true;
             break;
         }
-    }
-    return re;
-};
-
-/**
- * 一週間以内に誕生日があるか判定する(本人のみ)
- * @param {string} date - 判定する日付(YYYYMMDD)
- * @return {boolean} 一週間以内に誕生日がある場合は true
- */
-OC9L00229.isBirthdayWithinOneWeekHonin = function (date) {
-    var re = false;
-    if (OC9L00229.birthdayList !=null && OC9L00229.isWithinOneWeek(date, OC9L00229.birthdayList[0])) {
-        re = true;
     }
     return re;
 };

@@ -989,18 +989,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     dto.KbExtbirth = "1";
                 }
-                else
-                {
-                    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
-                    foreach (var fbirth in list)
-                    {
-                        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
-                        {
-                            dto.KbExtbirth = "1";
-                            break;
-                        }
-                    }
-                }
+                //else
+                //{
+                //    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
+                //    foreach (var fbirth in list)
+                //    {
+                //        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
+                //        {
+                //            dto.KbExtbirth = "1";
+                //            break;
+                //        }
+                //    }
+                //}
             }
 
             dto.CdStatus = cdStatus;
@@ -1117,18 +1117,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     dto.KbExtbirth = "1";
                 }
-                else
-                {
-                    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
-                    foreach (var fbirth in list)
-                    {
-                        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
-                        {
-                            dto.KbExtbirth = "1";
-                            break;
-                        }
-                    }
-                }
+                //else
+                //{
+                //    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
+                //    foreach (var fbirth in list)
+                //    {
+                //        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
+                //        {
+                //            dto.KbExtbirth = "1";
+                //            break;
+                //        }
+                //    }
+                //}
             }
 
             if (TYPE_RESERVATION.Equals(type))
