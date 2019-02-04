@@ -137,6 +137,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // 基幹顧客IDがある場合のみ、家族と本人の誕生日を取得する
+                // おもてなし-664　本人の誕生日のみを取得するので、家族の誕生日の取得処理を削除する
                 //List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
                 
                 //foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)

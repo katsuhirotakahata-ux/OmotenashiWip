@@ -989,6 +989,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     dto.KbExtbirth = "1";
                 }
+                // おもてなし-664　本人の誕生日のみを取得するので、家族の誕生日の取得処理を削除する
                 //else
                 //{
                 //    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
@@ -1117,6 +1118,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     dto.KbExtbirth = "1";
                 }
+                // おもてなし-664　本人の誕生日のみを取得するので、家族の誕生日の取得処理を削除する
                 //else
                 //{
                 //    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
