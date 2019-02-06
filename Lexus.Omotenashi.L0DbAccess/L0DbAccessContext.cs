@@ -75,6 +75,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IScStaffControlRepository _ScStaffControlRepository;
         private ISC9L09803Repository _SC9L09803Repository;
         private IGetBatchTargetTenpoRepository _GetBatchTargetTenpoRepository;
+        //UT895_インフォメーションマーク表示判定 ADD ↓
+        private IInformationMarkRepostory _InformationMarkRepository;
+        //UT895_インフォメーションマーク表示判定 ADD ↑
 
         private IVehicleWashMasterRepository _VehicleWashMaster;
 
@@ -330,6 +333,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _FacilityReservation ?? (_FacilityReservation = DbProxy<IFacilityReservationRepository>.Create(new FacilityReservationRepository(this))); }
         }
+        /* UT895_インフォメーションマーク表示判定 */
+        public IInformationMarkRepostory GetInformationMarkRepository
+        {
+            get { return _InformationMarkRepository ?? (_InformationMarkRepository = DbProxy<IInformationMarkRepostory>.Create(new InformationMarkRepository(this))); }
+        }
         public IKeyTagLabelRepository KeyTagLabel
         {
             get { return _KeyTagLabel ?? (_KeyTagLabel = DbProxy<IKeyTagLabelRepository>.Create(new KeyTagLabelRepository(this))); }
@@ -351,7 +359,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _GetBatchTargetTenpoRepository ?? (_GetBatchTargetTenpoRepository = DbProxy<IGetBatchTargetTenpoRepository>.Create(new GetBatchTargetTenpoRepository(this))); }
         }
-
 
         /* 来店者/同伴者ステータス  */
         public IVehicleWashMasterRepository VehicleWashMaster

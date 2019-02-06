@@ -37,115 +37,130 @@ namespace Lexus.Omotenashi.L0Biz.Service
             InformationMarkDisplayResultInfo resultInfo = new InformationMarkDisplayResultInfo();
 
             // 1.入力チェック
+            // **************************************************************
+            bool inputcheck = true;
             // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+            {
+                Log.Error("入力項目[会社コード]は未入力です。");
+                inputcheck = false;
+            }
             // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                Log.Error("入力項目[店舗コード]は未入力です。");
+                inputcheck = false;
+            }
             // 判断情報
-
+            if (judgeInfo == null)
+            {
+                Log.Error("入力項目[判断情報]はNullです。");
+                inputcheck = false;
+            }
+            // 判断情報 - キー
+            if ((judgeInfo != null) &&  string.IsNullOrEmpty(judgeInfo.Key) )
+            {
+                Log.Error("入力項目[判断情報]の[キー項目]はNullです。");
+                inputcheck = false;
+            }
+            
+            //入力チェックエラーの場合、
+            if (!inputcheck)
+            {
+                if (judgeInfo == null)
+                {
+                    resultInfo.Key = "";
+                }
+                else
+                {
+                    resultInfo.Key = judgeInfo.Key;
+                }                
+                resultInfo.Result = false;
+                return resultInfo;
+            }
 
             // 2.インフォメーションマーク表示条件取得
+            // **************************************************************
+            List<InformationMarkDTO>  dtlist =  DbContext.GetInformationMarkRepository.getInformationMarkData(cdKaisya, cdTenpo);
 
+            //DB取得結果0件の場合、
+            if (dtlist == null || dtlist.Count == 0)
+            {
+                Log.Error("インフォメーションマーク表示条件取得結果件数：0件です。会社コード:" + cdKaisya + " 店舗コード：" + cdTenpo);
+                resultInfo.Key = judgeInfo.Key;
+                resultInfo.Result = false;
+                return resultInfo;
+            }
 
             // 3.インフォメーションマーク表示判定
             // **************************************************************
-            resultInfo.Key = judgeInfo.Key;
-            
             bool bFlg = false;
+            foreach (InformationMarkDTO idto in dtlist)
+            {
+                //①メモあり
+                if ((idto.CdDisplay == "01" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Memo))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //②ご用命あり
+                else if ((idto.CdDisplay == "02" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Goyomei))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //③留意事項あり
+                else if ((idto.CdDisplay == "03" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Ryuui))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //④車両予備区分記載あり
+                else if ((idto.CdDisplay == "04" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.CarYobiKbn))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //⑤顧客予備区分記載あり
+                else if ((idto.CdDisplay == "05" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.CustomersYobiKbn))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //⑥eケア検知あり
+                else if ((idto.CdDisplay == "06" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.ECare))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //⑦誕生日登録者前後1週間該当あり
+                else if ((idto.CdDisplay == "07" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Birthday))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //⑧代車あり
+                else if ((idto.CdDisplay == "08" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Daisya))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //⑨お好みあり
+                else if ((idto.CdDisplay == "09" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Okonomi))
+                {
+                    bFlg = true;
+                    break;
+                }
+                //⑩リコールあり
+                else if ((idto.CdDisplay == "10" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Recall))
+                {
+                    bFlg = true;
+                    break;
+                }
+            }
 
-            //①メモあり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Memo))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //②ご用命あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Goyomei))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //③留意事項あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Ryuui))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //④車両予備区分記載あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.CarYobiKbn))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //⑤顧客予備区分記載あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.CustomersYobiKbn))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //⑥eケア検知あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.ECare))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //⑦誕生日登録者前後1週間該当あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Birthday))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //⑧代車あり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Daisya))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //⑨お好みあり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Okonomi))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            //⑩リコールあり
-            if (bFlg == false && String.IsNullOrEmpty(judgeInfo.Recall))
-            {
-                bFlg = false;
-            }
-            else
-            {
-                bFlg = true;
-            }
-            
-            resultInfo.Result = bFlg;
-            // **************************************************************
-
-
+            resultInfo.Key = judgeInfo.Key;
+            resultInfo.Result = bFlg;            
             return resultInfo;
         }
 
@@ -159,123 +174,170 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<InformationMarkDisplayResultInfo> CheckInformationMarkDisplay(string cdKaisya, string cdTenpo, List<InformationMarkDisplayJudgeInfo> judgeInfoList)
         {
             List<InformationMarkDisplayResultInfo> resultInfoList = new List<InformationMarkDisplayResultInfo>();
+            InformationMarkDisplayResultInfo resultInfo;
+            bool inputcheck = true;
+            bool NoDBError = true;
 
             // 1.入力チェック
-            // 会社コード
-            // 店舗コード
-            // 判断情報
+            // **************************************************************
 
+            // 判断情報リストが無い場合
+            if ((judgeInfoList == null) || judgeInfoList.Count == 0)
+            {
+                Log.Error("入力項目リスト[判断情報]はNullです。");
+                resultInfo = new InformationMarkDisplayResultInfo();
+                resultInfo.Key = "";
+                resultInfo.Result = false;
+                resultInfoList.Add(resultInfo);
+                return resultInfoList;
+            }
 
+            // 会社コードがない場合、
+            if (string.IsNullOrEmpty(cdKaisya))
+            {
+                Log.Error("入力項目[会社コード]は未入力です。");
+                inputcheck = false;
+            }
+            // 店舗コードがない場合、
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                Log.Error("入力項目[店舗コード]は未入力です。");
+                inputcheck = false;
+            }
+            
             // 2.インフォメーションマーク表示条件取得
+            // **************************************************************
+            List<InformationMarkDTO> dtlist = new List<InformationMarkDTO>();
+            if (inputcheck)
+            {
+                dtlist = DbContext.GetInformationMarkRepository.getInformationMarkData(cdKaisya, cdTenpo);
 
-
+                // DB取得結果0件の場合、
+                if (dtlist == null || dtlist.Count == 0)
+                {
+                    Log.Error("インフォメーションマーク表示条件取得結果件数：0件です。会社コード：" + cdKaisya + " 店舗コード：" + cdTenpo);
+                    NoDBError = false;
+                }
+            }
+                        
             // 3.インフォメーションマーク表示判定
             // **************************************************************
             for (int i = 0; i < judgeInfoList.Count; i++)
-            {
-                InformationMarkDisplayResultInfo resultInfo = new InformationMarkDisplayResultInfo();
+            {                
+                //判断情報取得
+                InformationMarkDisplayJudgeInfo judgeInfo = judgeInfoList[i];
 
+                //判断情報オブジェクト=Nullの場合、
+                if (judgeInfo == null)
+                {
+                    Log.Error("入力項目[判断情報]はNullです。");
+                    resultInfo = new InformationMarkDisplayResultInfo();
+                    resultInfo.Key = null;
+                    resultInfo.Result = false;
+                    resultInfoList.Add(resultInfo);
+                    continue;
+                }
+                else
+                {
+                    //入力チェック/DB取得にエラーが有りました場合、
+                    if (!inputcheck || !NoDBError)
+                    {
+                        resultInfo = new InformationMarkDisplayResultInfo();
+                        resultInfo.Key = judgeInfo.Key == null ? "" : judgeInfo.Key;
+                        resultInfo.Result = false;
+                        resultInfoList.Add(resultInfo);
+                        continue;
+                    }
+                    //キー項目がNullの場合、
+                    if (judgeInfo.Key == null || judgeInfo.Key == "" )
+                    {
+                        Log.Error("入力項目[判断情報]の[キー項目]はNullです。");
+                        resultInfo = new InformationMarkDisplayResultInfo();
+                        resultInfo.Key = "";
+                        resultInfo.Result = false;
+                        resultInfoList.Add(resultInfo);
+                        continue;
+                    }
+                }
+                
+                //判断結果準備
+                resultInfo = new InformationMarkDisplayResultInfo();
                 resultInfo.Key = judgeInfoList[i].Key;
-
                 bool bFlg = false;
 
-                //①メモあり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Memo))
+                //毎DBローに対し、判定処理実行
+                foreach (InformationMarkDTO idto in dtlist)
                 {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //②ご用命あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Goyomei))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //③留意事項あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Ryuui))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //④車両予備区分記載あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].CarYobiKbn))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //⑤顧客予備区分記載あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].CustomersYobiKbn))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //⑥eケア検知あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].ECare))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //⑦誕生日登録者前後1週間該当あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Birthday))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //⑧代車あり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Daisya))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //⑨お好みあり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Okonomi))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
-                //⑩リコールあり
-                if (bFlg == false && String.IsNullOrEmpty(judgeInfoList[i].Recall))
-                {
-                    bFlg = false;
-                }
-                else
-                {
-                    bFlg = true;
-                }
+                    //①メモあり
+                    if ((idto.CdDisplay == "01" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Memo))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //②ご用命あり
+                    else if ((idto.CdDisplay == "02" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Goyomei))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //③留意事項あり
+                    else if ((idto.CdDisplay == "03" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Ryuui))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //④車両予備区分記載あり
+                    else if ((idto.CdDisplay == "04" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.CarYobiKbn))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //⑤顧客予備区分記載あり
+                    else if ((idto.CdDisplay == "05" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.CustomersYobiKbn))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //⑥eケア検知あり
+                    else if ((idto.CdDisplay == "06" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.ECare))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //⑦誕生日登録者前後1週間該当あり
+                    else if ((idto.CdDisplay == "07" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Birthday))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //⑧代車あり
+                    else if ((idto.CdDisplay == "08" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Daisya))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //⑨お好みあり
+                    else if ((idto.CdDisplay == "09" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Okonomi))
+                    {
+                        bFlg = true;
+                        break;
+                    }
+                    //⑩リコールあり
+                    else if ((idto.CdDisplay == "10" && idto.KbDisplay == "1") && !String.IsNullOrEmpty(judgeInfo.Recall))
+                    {
+                        bFlg = true;
+                        break;
+                    }
 
+                }//end of DBローループ
+
+                //キー、結果を戻りリストに設置
                 resultInfo.Result = bFlg;
-
                 resultInfoList.Add(resultInfo);
-            }
-            // **************************************************************
 
+            }//end of 判定情報ループ
+
+            //結果リストを戻す
             return resultInfoList;
         }
     }

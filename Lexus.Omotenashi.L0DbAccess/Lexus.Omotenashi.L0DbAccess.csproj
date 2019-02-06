@@ -83,6 +83,8 @@
     <Compile Include="GetSystemUrlMasterRepository.cs" />
     <Compile Include="IC9L00306Repository.cs" />
     <Compile Include="IC9L09902Repository.cs" />
+    <Compile Include="DTO\InformationMarkDTO.cs" />
+    <Compile Include="InformationMarkRepository.cs" />
     <Compile Include="Interface\IBC9L09904Repository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
@@ -95,6 +97,7 @@
     <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\IIC9L00306Repository.cs" />
     <Compile Include="Interface\IIC9L09902Repository.cs" />
+    <Compile Include="Interface\IInformationMarkRepostory.cs" />
     <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />
