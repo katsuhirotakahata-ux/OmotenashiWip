@@ -362,6 +362,13 @@ $(function () {
     $('#CdTantoSc').bind('change', function () {
         ChangeButtonActive();
     });
+
+    $("input[type=text]").focus(function () {
+        var inpObj = $(this)[0];
+        if (inpObj.setSelectionRange) {
+            inpObj.setSelectionRange(inpObj.value.length, inpObj.value.length);
+        }
+    });
 });
 
 // 検索ボタン及び新規作成ボタンの活性非活性を切り替え
