@@ -71,18 +71,16 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             // 顧客付加DBの誕生日を取得します
             FamilyBirthdayDTO dto = GetCustomerBirthdayFromAi(cdKaisya, cdOkyaku);
-            if (dto != null && dto.DdSeinen != null) 
+            // 顧客付加DBの誕生日を取得なかった場合、J顧客付加DBの誕生日を取得します
+            if (dto != null) 
             {
                 return dto;
             }
 
             //　J顧客付加DBの誕生日を取得します
-            dto = GetCustomerBirthdayFromIcj(cdKaisya, cdOkyaku);
-            if (dto != null && dto.DdSeinen != null)
-            {
-                return dto;
-            }
+            dto = GetCustomerBirthdayFromICropJ(cdKaisya, cdOkyaku);
 
+            // J顧客付加DBの誕生日を戻す、またはNULLを戻す
             return dto;
         }
 
@@ -125,7 +123,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdOkyaku"></param>
         /// <returns></returns>
-        public FamilyBirthdayDTO GetCustomerBirthdayFromIcj(string cdKaisya, string cdOkyaku)
+        public FamilyBirthdayDTO GetCustomerBirthdayFromICropJ(string cdKaisya, string cdOkyaku)
         {
             string sql =
                     "SELECT DD_SEINEN "
