@@ -202,6 +202,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private const string NOTIFY_MAIL_BODY = "NotifyMailBody";
 
+        /// <summary>
+        /// インフォメーションマーク
+        /// </summary>
+        private const string FGINFOMARK = "FGINFOMARK";
+
+        /// <summary>
+        /// インフォメーションマーク表示
+        /// </summary>
+        private const string INFORMATION_HYOUJI = "1";
+
+        /// <summary>
+        /// インフォメーションマーク非表示
+        /// </summary>
+        private const string INFORMATION_HIHYOUJI = "0";
+
 
         #endregion
 
@@ -597,6 +612,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // リコール情報有無
                     Parameter["RECALL"] = recall;
+
+                    // 判断情報
+                    InformationMarkDisplayJudgeInfo judgeInfo = new InformationMarkDisplayJudgeInfo();
+                    // Key項目
+                    judgeInfo.Key = FGINFOMARK;
+                    // メモ
+                    judgeInfo.Memo = mousi;
+                    // ご用命
+                    judgeInfo.Goyomei = goyomei;
+                    // 代車
+                    if (Parameter["FGDAIARI"] == EXISTS_LOANER_CAR)
+                    {
+                        judgeInfo.Daisya = Parameter["FGDAIARI"];
+                    }
+                    // お好み
+                    judgeInfo.Okonomi = okonomi;
+                    // リコール
+                    judgeInfo.Recall = recall;
+
+                    // インフォメーションマーク表示フラグを取得
+                    InformationMarkDisplayResultInfo informDisplayInfo = this.ServiceContext.InformationMarkService.CheckInformationMarkDisplay(info.Notification.CdKaisya, info.Notification.CdTenpo, judgeInfo);
+                    Parameter["FGINFOMARK"] = informDisplayInfo.Result ? INFORMATION_HYOUJI : INFORMATION_HIHYOUJI;
 
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Trace(" iPhone（AppleWatch用)へ来店通知 開始");
