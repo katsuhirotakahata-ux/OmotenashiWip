@@ -622,7 +622,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // ご用命
                     judgeInfo.Goyomei = goyomei;
                     // 代車
-                    if (Parameter["FGDAIARI"] == EXISTS_LOANER_CAR)
+                    if (Parameter.ContainsKey("FGDAIARI") && Parameter["FGDAIARI"] == EXISTS_LOANER_CAR)
                     {
                         judgeInfo.Daisya = Parameter["FGDAIARI"];
                     }
