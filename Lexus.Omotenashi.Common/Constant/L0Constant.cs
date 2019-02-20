@@ -1000,5 +1000,26 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region 画面表示エラーメッセージ 定数値
+
+        /// <summary>
+        /// 画面表示モード
+        /// </summary>
+        public static class DisplayMode
+        {
+            /// <summary>
+            /// お客様検索画面
+            /// </summary>
+            public static class SC9L00225
+            {
+                /// <summary>
+                /// お客様情報編集
+                /// </summary>
+                public static readonly string MODE_11 = "11";
+            }
+        }
+
+        #endregion
     }
 }
