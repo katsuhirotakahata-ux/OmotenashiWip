@@ -228,6 +228,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("FG_MOUSI")]
         public string MousiFlag { get; set; }
+
+        /// <summary>
+        /// インフォメーションマーク表示フラグ（0:インフォメーションマークを表示しない、1:インフォメーションマークを表示する）
+        /// </summary>
+        public string InformationMarkFlag { get; set; }
+
         #endregion
     
     }

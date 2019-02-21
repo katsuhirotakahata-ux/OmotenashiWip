@@ -879,6 +879,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             SettingMasterModel setting = L0Service.SettingMaster.GetSettingMaster(cp.cdKaisya, cp.cdTenpo, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
             //担当TS(サービス表示区分が非表示でない時)
             param["TANTOTS"] = setting.SettingValue != "0" ? dto.TantoTS : "";
+            // インフォメーションマーク
+            param["FGINFOMARK"] = GetInformationMarkFlag(funcId, cp.cdKaisya, cp.cdTenpo, rtt.ToString(), dto.Note, dto.Mousiokuri);
             //自店舗客フラグ
             param["FGOWN"] = (dto.CdStaffTenpo == cp.cdTenpo ? "1" : "0");
             // 来店時刻
@@ -1184,6 +1186,43 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 ret.SetErrId(pushId);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// インフォメーションマークフラグの取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <param name="ryuui"></param>
+        /// <param name="memo"></param>
+        /// <returns></returns>
+        private string GetInformationMarkFlag(string funcId, string cdKaisya, string cdTenpo, string cdRtt, string ryuui, string memo)
+        {
+            const string HIHYOUJI = "0";
+            const string HYOUJI = "1";
+
+            string result = HIHYOUJI;
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(funcId);
+
+            // インフォメーションマークフラグの取得用パラメータのセット(利用している値のみセットする)
+            var infMarkParam = new InformationMarkDisplayJudgeInfo()
+            {
+                Key = cdRtt,
+                Ryuui = (!string.IsNullOrEmpty(ryuui)) ? ryuui : null,
+                Memo = (!string.IsNullOrEmpty(memo)) ? memo : null
+            };
+
+            // インフォメーションマークフラグの取得
+            var infMarkRet = l0ServiceContext.InformationMarkService.CheckInformationMarkDisplay(cdKaisya, cdTenpo, infMarkParam);
+            if (infMarkRet != null && infMarkRet.Result == true)
+            {
+                result = HYOUJI;
+            }
+
+            return result;
         }
         #endregion
 
