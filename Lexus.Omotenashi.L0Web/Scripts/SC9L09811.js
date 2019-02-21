@@ -9,7 +9,7 @@ $(function () {
         $('#divLoadingIcon').show();
 
         // マスタメンテメニューへ戻る
-        window.location = "/SC9L09801";
+        window.location.href = "/SC9L09801";
     });
 });
 
