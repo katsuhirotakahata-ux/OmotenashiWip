@@ -86,10 +86,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// リコール情報取得
         /// </summary>
-        /// <param name="CdKaisya"></param>
-        /// <param name="CdTenpo"></param>
-        /// <param name="CdCstmr"></param>
-        /// <param name="CdVcl"></param>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
         /// <returns></returns>
         bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl);
 

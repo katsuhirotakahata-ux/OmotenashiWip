@@ -866,10 +866,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// リコール情報取得共通化
         /// </summary>
-        /// <param name="CdKaisya"></param>
-        /// <param name="CdTenpo"></param>
-        /// <param name="CdCstmr"></param>
-        /// <param name="CdVcl"></param>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
         /// <returns></returns>
         public bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl) 
         {
@@ -885,6 +885,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         L0Constant.TVWL003MConst.L0.CdGmBlock,
                         L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.CdSetting);
 
+                // 来店通知リコール情報送信区分
                 string isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
                 if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
                 {
