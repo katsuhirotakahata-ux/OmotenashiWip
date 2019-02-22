@@ -83,5 +83,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr, string[] CdKotei);
 
+        /// <summary>
+        /// リコール情報取得
+        /// </summary>
+        /// <param name="CdKaisya"></param>
+        /// <param name="CdTenpo"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="CdVcl"></param>
+        /// <returns></returns>
+        bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl);
+
     }
 }

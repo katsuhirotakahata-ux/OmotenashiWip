@@ -203,11 +203,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string NOTIFY_MAIL_BODY = "NotifyMailBody";
 
         /// <summary>
-        /// インフォメーションマーク
-        /// </summary>
-        private const string FGINFOMARK = "FGINFOMARK";
-
-        /// <summary>
         /// インフォメーションマーク表示
         /// </summary>
         private const string INFORMATION_HYOUJI = "1";
@@ -343,36 +338,40 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // リコール情報取得
-                if (notifyEntity.CdCstmr != 0 && notifyEntity.CdVcl != 0)
+                if (this.IsRecall(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdCstmr, notifyEntity.CdVcl)) 
                 {
-                    // 設定値マスタより「来店通知リコール情報送信区分」を取得する
-                    var settingData = 
-                        this.ServiceContext.SettingMaster.GetSettingMaster(
-                            notifyEntity.CdKaisya, 
-                            notifyEntity.CdTenpo, 
-                            L0Constant.TVWL003MConst.L0.CdGmBlock,
-                            L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.CdSetting);
-
-                    string isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
-                    if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
-                    {
-                        isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
-                    }
-                    else
-                    {
-                        isSendRecall = settingData.SettingValue.Trim();
-                    }
-
-                    // リコール情報を送信する場合、リコール有無を取得
-                    if (L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.On.Equals(isSendRecall))
-                    {
-                        if (this.ServiceContext.OmotenashiSyaryoService.HasRecall(notifyEntity.CdVcl, notifyEntity.CdCstmr))
-                        {
-                            // リコール情報が存在する場合
-                            recall = "リコールあり";
-                        }
-                    }
+                    recall = "リコールあり";
                 }
+                //if (notifyEntity.CdCstmr != 0 && notifyEntity.CdVcl != 0)
+                //{
+                //    // 設定値マスタより「来店通知リコール情報送信区分」を取得する
+                //    var settingData = 
+                //        this.ServiceContext.SettingMaster.GetSettingMaster(
+                //            notifyEntity.CdKaisya, 
+                //            notifyEntity.CdTenpo, 
+                //            L0Constant.TVWL003MConst.L0.CdGmBlock,
+                //            L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.CdSetting);
+
+                //    string isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
+                //    if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+                //    {
+                //        isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
+                //    }
+                //    else
+                //    {
+                //        isSendRecall = settingData.SettingValue.Trim();
+                //    }
+
+                //    // リコール情報を送信する場合、リコール有無を取得
+                //    if (L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.On.Equals(isSendRecall))
+                //    {
+                //        if (this.ServiceContext.OmotenashiSyaryoService.HasRecall(notifyEntity.CdVcl, notifyEntity.CdCstmr))
+                //        {
+                //            // リコール情報が存在する場合
+                //            recall = "リコールあり";
+                //        }
+                //    }
+                //}
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
                    || planInfoListTarget.Count != 0)                               //予約ありかつ入出庫区分[11,13]以外が存在
@@ -616,7 +615,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 判断情報
                     InformationMarkDisplayJudgeInfo judgeInfo = new InformationMarkDisplayJudgeInfo();
                     // Key項目
-                    judgeInfo.Key = FGINFOMARK;
+                    judgeInfo.Key = notifyEntity.CdRtt.ToString();
                     // メモ
                     judgeInfo.Memo = mousi;
                     // ご用命
@@ -864,6 +863,51 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return retResultCode;
         }
 
+        /// <summary>
+        /// リコール情報取得共通化
+        /// </summary>
+        /// <param name="CdKaisya"></param>
+        /// <param name="CdTenpo"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="CdVcl"></param>
+        /// <returns></returns>
+        public bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl) 
+        {
+            bool recall = false;
+
+            if (CdCstmr != 0 && CdVcl != 0) 
+            {
+                // 設定値マスタより「来店通知リコール情報送信区分」を取得する
+                var settingData =
+                    this.ServiceContext.SettingMaster.GetSettingMaster(
+                        CdKaisya,
+                        CdTenpo,
+                        L0Constant.TVWL003MConst.L0.CdGmBlock,
+                        L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.CdSetting);
+
+                string isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
+                if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+                {
+                    isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
+                }
+                else
+                {
+                    isSendRecall = settingData.SettingValue.Trim();
+                }
+
+                // リコール情報を送信する場合、リコール有無を取得
+                if (L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.On.Equals(isSendRecall))
+                {
+                    if (this.ServiceContext.OmotenashiSyaryoService.HasRecall(CdVcl, CdCstmr))
+                    {
+                        // リコール情報が存在する場合
+                        recall = true;
+                    }
+                }
+            }
+
+            return recall;
+        }
 
         // TODO
         // これ以降の処理はL2のナンバー受信と共通化したほうがいい
