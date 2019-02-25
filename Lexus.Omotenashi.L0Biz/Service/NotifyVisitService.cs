@@ -342,36 +342,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     recall = "リコールあり";
                 }
-                //if (notifyEntity.CdCstmr != 0 && notifyEntity.CdVcl != 0)
-                //{
-                //    // 設定値マスタより「来店通知リコール情報送信区分」を取得する
-                //    var settingData = 
-                //        this.ServiceContext.SettingMaster.GetSettingMaster(
-                //            notifyEntity.CdKaisya, 
-                //            notifyEntity.CdTenpo, 
-                //            L0Constant.TVWL003MConst.L0.CdGmBlock,
-                //            L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.CdSetting);
-
-                //    string isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
-                //    if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
-                //    {
-                //        isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
-                //    }
-                //    else
-                //    {
-                //        isSendRecall = settingData.SettingValue.Trim();
-                //    }
-
-                //    // リコール情報を送信する場合、リコール有無を取得
-                //    if (L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.On.Equals(isSendRecall))
-                //    {
-                //        if (this.ServiceContext.OmotenashiSyaryoService.HasRecall(notifyEntity.CdVcl, notifyEntity.CdCstmr))
-                //        {
-                //            // リコール情報が存在する場合
-                //            recall = "リコールあり";
-                //        }
-                //    }
-                //}
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
                    || planInfoListTarget.Count != 0)                               //予約ありかつ入出庫区分[11,13]以外が存在
