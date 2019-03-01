@@ -1,4 +1,4 @@
-﻿//
+//
 // Lexus おもてなし管理
 //
 // SRC_VERSION=00.01.00
@@ -437,6 +437,11 @@ var app = {
                 L30341Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('外出客リスト取得失敗');
+
+                // おもてなし-1117 対応
+                var errorObj = L3Common.createErrorObject("1117", response);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
                 //初期化
                 L30341Biz.clearSearchInfo();        //検索情報
