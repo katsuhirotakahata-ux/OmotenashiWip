@@ -1065,6 +1065,11 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+
+                              // おもてなし-1115 対応
+                              var errorObj = L3Common.createErrorObject("1115", XMLHttpRequest);
+                              Common.errorLog(JSON.stringify(errorObj));
+
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[10], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
