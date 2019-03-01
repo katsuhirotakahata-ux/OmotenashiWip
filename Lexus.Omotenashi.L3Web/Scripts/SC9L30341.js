@@ -1359,6 +1359,11 @@ var app = {
             }).fail(function (response) {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
+
+                // おもてなし-1116 対応
+                var errorObj = L3Common.createErrorObject("1116(2)", response);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
 
                 // 処理中パネル非表示 
@@ -1388,6 +1393,11 @@ var app = {
                 if (ret != "0") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
+
+                    // おもてなし-1116 対応
+                    var errorObj = L3Common.createErrorObject("1116(1)", ret);
+                    Common.errorLog(JSON.stringify(errorObj));
+
                     L3Common.ErrDailog(Common.getDispErrorMsg(3, "洗車枠", "処理結果：" + ret));
 
                     // 処理中パネル非表示 
@@ -1409,6 +1419,11 @@ var app = {
                 if (ret == "-1") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
+
+                    // おもてなし-1116 対応
+                    var errorObj = L3Common.createErrorObject("1116(3)", ret);
+                    Common.errorLog(JSON.stringify(errorObj));
+
                     L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + ret));
 
                 } else if (ret == "-2") {
@@ -1432,6 +1447,11 @@ var app = {
             q.fail(function (ret) {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
+
+                // おもてなし-1116 対応
+                var errorObj = L3Common.createErrorObject("1116(4)", ret);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + "退店登録処理失敗"));
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();

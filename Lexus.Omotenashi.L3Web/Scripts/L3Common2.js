@@ -471,6 +471,57 @@ L3Common = {
     },
 
     /**
+     * ログ出力用のエラーオブジェクトを作成します。
+     * @Param {string}
+     * @Param {*}
+     */
+    createErrorObject: function (id, response) {
+        var errorObj = { m: "", s: "" };
+        var message = "おもてなし-" + id + " ";
+        var status = "";
+
+        if (typeof response == "object") {
+            if (response.hasOwnProperty("responseText")) {
+                var msg = response.responseText;
+                // レスポンスを HTML とみなして配列に置換
+                var html = $.parseHTML(msg);
+                if (html != null && html.length == 1) {
+                    // HTML 以外の場合はそのまま出力
+                    message = html[0].data;
+                } else {
+                    // ノード分繰り返し
+                    $.each(html, function (idx, h) {
+                        // ノードの中身を取得
+                        var itext = h.innerText;
+                        if (typeof itext == "string") {
+                            var nname = h.nodeName;
+                            // 不要情報ノードの場合は出力しない
+                            if (typeof nname == "string" && nname == "STYLE") {
+                                return true;
+                            }
+                            // 改行コード等の情報を削除
+                            itext = itext.replace(/\r\n|\r|\n|'|"|<|>|\//g, "");
+                            message += itext + ' ';
+                        }
+                    });
+                }
+                // サイズを抑えるため空白の連続を空白1文字に置換
+                message = message.replace(/ +/g, " ");
+            }
+            if (response.hasOwnProperty("status")) {
+                status = response.status;
+            }
+            // 出力メッセージは最大1万文字までとする
+            errorObj.m = message.substring(0, 10000);
+            errorObj.s = status;
+        } else if (typeof response == "string" || typeof response == "number") {
+            errorObj.m = message + response;
+        } else {
+            errorObj.m = message;
+        }
+        return errorObj;
+    },
+    /**
      * SessionStorageの指定キー名に値が格納されているか確認
      * @param {string} key - 指定するキー名
      */
