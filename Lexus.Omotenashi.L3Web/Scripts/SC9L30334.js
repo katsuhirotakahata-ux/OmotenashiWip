@@ -251,6 +251,11 @@ var app = {
                 // エラー処理
                 Common.errorLog('退店リスト取得失敗');
                 L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
+
+                // おもてなし-1121
+                var errorObj = L3Common.createResponseLogObject("1121", {sInfo: sInfo, sStat: sStat}, response);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 //初期化
                 L30334Biz.clearSortStatus();        //並び替え状況
                 L30334Biz.clearSearchInfo();        //検索情報
