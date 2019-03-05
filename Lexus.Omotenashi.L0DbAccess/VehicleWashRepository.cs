@@ -874,7 +874,51 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL315T Insert Error", ex);
+                throw new ApplicationException("TVWL315T Insert Error " +
+                    string.Format("CD_KAISYA={0}, "
+                    + "CD_TENPO={1}, "
+                    + "DD_WASHPLAN={2}, "
+                    + "NO_WASH={3}, "
+                    + "CD_VCL={4}, "
+                    + "KB_RESERV={5}, "
+                    + "KB_LINK={6}, "
+                    + "KB_SCSUPPORT={7}, "
+                    + "DT_WORKCOMP={8}, "
+                    + "KB_DELETE={9}, "
+                    + "DD_SGYOED={10}, "
+                    + "CD_YOYAKU={11}, "
+                    + "CD_RTT={12}, "
+                    + "CD_SKSISYA={13}, "
+                    + "CD_KSNSYA={14}, "
+                    + "CD_SKSIKINO={15}, "
+                    + "CD_KSNKINO={16}, "
+                    + "DT_SETEXPR={17}, "
+                    + "DD_HKYOTEI={18}, "
+                    + "TM_HKYOTEI={19}, "
+                    + "CD_JISEKIST={20} ",
+                    data.CdKaisya,
+                    data.CdTenpo,
+                    data.DdWashPlan,
+                    data.NoWash.ToString(),
+                    data.CdVcl.ToString(),
+                    data.KbReserv,
+                    data.KbLink,
+                    data.KbScSupport,
+                    data.DtWorkComp.ToString(),
+                    data.KbDelete,
+                    ((data.ddSeibiComp != null) ? data.ddSeibiComp : "NULL"),
+                    ((data.CdYoyaku.HasValue) ? data.CdYoyaku.ToString() : "NULL"),
+                    ((data.CdRtt.HasValue) ? data.CdRtt.ToString() : "NULL"),
+                    this.UserId,
+                    this.UserId,
+                    this.ProgramId,
+                    this.ProgramId,
+                    ((data.dtSetExpr != null) ? data.dtSetExpr.ToString() : "NULL"),
+                    ((data.ddHYotei != null) ? data.ddHYotei : "NULL"),
+                    ((data.tmHYotei != null) ? data.tmHYotei : "NULL"),
+                    ((data.cdJisekiSt != null) ? data.cdJisekiSt : "NULL")
+                    ), ex);
+
             }
 
             return ret;

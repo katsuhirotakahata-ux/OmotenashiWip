@@ -644,7 +644,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
                         if (ret <= 0)
                         {
-                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                            throw new Exception("UpdateVehicleData DbUpdate Err (SC9L30341:UpdateVehicleData UpdateFail)" 
+                                + " kaisya=" + CommonParam.cdKaisya 
+                                + " tenpo=" + CommonParam.cdTenpo
+                                + " rttId=" + rttId.ToString()
+                                + " updateClm=" + updateClm.ToString()
+                                + " param=" + param
+                                );
                         }
                     }
                     else    // 受付が完了していない場合
@@ -653,7 +659,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var ret = Context.SC9L30341.ResetVehicleData(CommonParam, vclCd, rttId, updateClm, param);
                         if (ret <= 0)
                         {
-                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                            throw new Exception("ResetVehicleData DbUpdate Err (SC9L30341:UpdateVehicleData UpdateFail)"
+                                + " kaisya=" + CommonParam.cdKaisya 
+                                + " tenpo=" + CommonParam.cdTenpo
+                                + " vclCd=" + vclCd.ToString()
+                                + " rttId=" + rttId.ToString()
+                                + " updateClm=" + updateClm.ToString()
+                                + " param=" + param
+                                );
                         }
                     }
                 }
@@ -663,7 +676,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                     if (ret <= 0)
                     {
-                        throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                        throw new Exception("InsertVehicleData DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)"
+                                + " kaisya=" + CommonParam.cdKaisya
+                                + " tenpo=" + CommonParam.cdTenpo
+                                + " vclCd=" + vclCd.ToString()
+                                + " rttId=" + rttId.ToString()
+                                + " updateClm=" + updateClm.ToString()
+                                + " param=" + param
+                                );
                     }
                 }
 
