@@ -471,16 +471,25 @@ L3Common = {
     },
 
     /**
-     * ログ出力用のエラーオブジェクトを作成します。
+     * ログ出力用のレスポンスログオブジェクトを作成します。
      * @Param {string}
+     * @Param {object}
      * @Param {*}
      */
-    createErrorObject: function (id, response) {
-        var errorObj = { m: "", s: "" };
-        var message = "おもてなし-" + id + " ";
-        var status = "";
+    createResponseLogObject: function (id, paramObj, response) {
+        var resultObj = {t : "", p : "", s : "", m : ""};
 
+        // タイトルのセット
+        resultObj.t = "おもてなし-" + id;
+
+        // パラメータ情報のセット
+        if (typeof paramObj == "object") {
+            resultObj.p = JSON.stringify(paramObj);
+        }
+
+        // レスポンス・ステータス情報のセット
         if (typeof response == "object") {
+            var message = "";
             if (response.hasOwnProperty("responseText")) {
                 var msg = response.responseText;
                 // レスポンスを HTML とみなして配列に置換
@@ -508,18 +517,20 @@ L3Common = {
                 // サイズを抑えるため空白の連続を空白1文字に置換
                 message = message.replace(/ +/g, " ");
             }
+            // 出力メッセージは最大1万文字までとする
+            resultObj.m = message.substring(0, 10000);
+
+            var status = "";
             if (response.hasOwnProperty("status")) {
                 status = response.status;
             }
-            // 出力メッセージは最大1万文字までとする
-            errorObj.m = message.substring(0, 10000);
-            errorObj.s = status;
+            resultObj.s = status;
         } else if (typeof response == "string" || typeof response == "number") {
-            errorObj.m = message + response;
+            resultObj.m = response;
         } else {
-            errorObj.m = message;
+            resultObj.m = "";
         }
-        return errorObj;
+        return resultObj;
     },
     /**
      * SessionStorageの指定キー名に値が格納されているか確認

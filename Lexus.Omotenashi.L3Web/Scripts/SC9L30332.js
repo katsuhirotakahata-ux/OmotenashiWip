@@ -1051,14 +1051,15 @@ var L30332Const;
                             : "0";
                 time = scChip.find('[id^=ScOutTime] option:selected').val();
             }
+            var paramObj = {
+                syainCd: syainCd,
+                actionKb: actionKb,
+                ScModoriKb: modori,
+                retTIme: time
+            };
 
             L3Common.post(L30332Model.Setting.Action.SetScStatus,
-                          {
-                              syainCd: syainCd,
-                              actionKb: actionKb,
-                              ScModoriKb: modori,
-                              retTIme: time
-                          },
+                          paramObj,
                           function (data, textStatus, xhr) {
                               if (data != "0") {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[10]);
@@ -1067,7 +1068,7 @@ var L30332Const;
                           function (XMLHttpRequest, textStatus, errorThrown) {
 
                               // おもてなし-1115 対応
-                              var errorObj = L3Common.createErrorObject("1115", XMLHttpRequest);
+                              var errorObj = L3Common.createResponseLogObject("1115", paramObj, XMLHttpRequest);
                               Common.errorLog(JSON.stringify(errorObj));
 
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[10], XMLHttpRequest, textStatus, errorThrown);
