@@ -1181,7 +1181,11 @@ var L30333Const
                     });
                     p.resolve();
                 },
-                L30333.aJaxErr('getPrivateRoomReserv'));
+                function (response) {
+                    // おもてなし-1120 対応
+                    var errorObj = L3Common.createResponseLogObject("1120", null, response);
+                    Common.errorLog(JSON.stringify(errorObj));
+                });
             return p;
         },
 
