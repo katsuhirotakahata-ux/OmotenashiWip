@@ -135,18 +135,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 return true;
             }
 
+            //おもてなし-UT664 DEL START
             //家族の誕生日を判定
-            if (dto.FMLBTHS == null)
-            {
-                return false;
-            }
-            foreach (var bday in dto.FMLBTHS)
-            {
-                if (InRegion(bday, dto.DDYOTEI))
-                {
-                    return true;
-                }
-            }
+            //if (dto.FMLBTHS == null)
+            //{
+            //    return false;
+            //}
+            //foreach (var bday in dto.FMLBTHS)
+            //{
+            //    if (InRegion(bday, dto.DDYOTEI))
+            //    {
+            //        return true;
+            //    }
+            //}
+            //おもてなし-UT664 DEL END
 
             return false;
         }

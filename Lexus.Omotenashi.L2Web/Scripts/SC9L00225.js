@@ -1,3 +1,6 @@
+//お客様情報編集画面用の定数
+var MODE_11 = "11";
+
 $(function () {
 
     // 匿名関数内で閉じた名前空間を作る
@@ -359,6 +362,13 @@ $(function () {
     $('#CdTantoSc').bind('change', function () {
         ChangeButtonActive();
     });
+
+    $("input[type=text]").focus(function () {
+        var inpObj = $(this)[0];
+        if (inpObj.setSelectionRange) {
+            inpObj.setSelectionRange(inpObj.value.length, inpObj.value.length);
+        }
+    });
 });
 
 // 検索ボタン及び新規作成ボタンの活性非活性を切り替え
@@ -536,6 +546,9 @@ function BindRowCliceEvent() {
         var action = function () {
             // ローディングアイコン表示
             ShowLoading();
+            if ($("#displayMode").val() == MODE_11) {
+                $(".searchResultDetail").css("-ms-overflow-style", "none");
+            }
 
             var rikusimKj = $("#item_KjRikusim", this).val().trim();
             var noSyasyuKb = $("#item_KbNosyasyu", this).val().trim();
@@ -571,19 +584,45 @@ function BindRowCliceEvent() {
                     mode: mode
                 },
                 success: function (data) {
-                    // ローディングアイコン非表示
-                    CloseLoading();
 
                     data = eval(data);
                     if (data.ResultCode != "0") {
+                        // ローディングアイコン非表示
+                        CloseLoading();
                         alert(data.Message);
                         return false;
                     }
-
-                    // popUpクローズ処理
-                    ClosePopUp(data);
+                    
+                    if ($("#displayMode").val() == MODE_11) {
+                        if ($('#divLoadingIcon').is(':visible')) {
+                            return;
+                        }
+                        // お客様情報編集画面を開きます。
+                        var action = function () {
+                            SC9L09812.showResave(
+                              data.CdCstmr,data.CdVcl,
+                              0,0,0,
+                              function () {
+                                  // 画面読込完了
+                                  CloseLoading();
+                              },
+                              function () {
+                                  // 画面更新
+                                  CloseLoading();
+                              },
+                              function () {
+                              });
+                        };
+                        var error = CloseLoading;
+                        SC9L00225.tryAction.call(this, action, error);
+                    } else {
+                        // ローディングアイコン非表示
+                        CloseLoading();
+                        // popUpクローズ処理
+                        ClosePopUp(data);
+                    }
                 }
-            }, CloseLoading);
+            });
         };
 
         var error = CloseLoading;
@@ -624,5 +663,8 @@ function CloseLoading() {
 
     setTimeout(function () {
         $("#SC9L00225_Loading").css("z-index", "0");
+        if ($("#displayMode").val() == MODE_11) {
+            $(".searchResultDetail").css("-ms-overflow-style", "-ms-autohiding-scrollbar");
+        }
     }, 100);
 }
