@@ -89,6 +89,7 @@
     <Compile Include="Util\UnitTest_895.cs" />
     <Compile Include="Util\UnitTest_979Push.cs" />
     <Compile Include="Util\UnitTest_979Notify.cs" />
+    <Compile Include="Util\UnitTest_664.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
@@ -106,6 +107,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Web\Lexus.Omotenashi.L0Web.csproj">
       <Project>{767bf114-ceb2-4eec-94d6-37dec5359d2a}</Project>
       <Name>Lexus.Omotenashi.L0Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L1Biz\Lexus.Omotenashi.L1Biz.csproj">
+      <Project>{8859c59d-a5d9-48a1-adb1-b74547854d48}</Project>
+      <Name>Lexus.Omotenashi.L1Biz</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L2Biz\Lexus.Omotenashi.L2Biz.csproj">
       <Project>{1d4c6ebe-3513-472f-9da3-1a324035d564}</Project>

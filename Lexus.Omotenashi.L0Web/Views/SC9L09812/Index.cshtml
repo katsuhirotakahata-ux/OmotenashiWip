@@ -1,0 +1,168 @@
+﻿@*お客様情報編集(SC9L09812)*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09812Model
+@using Lexus.Omotenashi.L0Biz.Models;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>お客様情報編集</title>
+
+    <!-- CSS -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L09812.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?201807111000")" />
+
+    <!-- script -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201709041700")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L09812.js?201808301800")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703221200")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703221200")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
+
+    <script>
+        $(function () {
+            SC9L09812.controllerPath = '@Url.Content("~/SC9L09812")';
+            OC9L00230.calendarIconPath = '@Url.Content("~/Image/OC9L00230_calendar.png")';
+        });
+        $(window).load(function () {
+            // 日時ドラムコントロールはスタイルシート・画像の読込が完了してから初期化しないと位置がずれるので
+            // $(function() {}); ではなく $(window).load(function() {}); のタイミングで行う
+            SC9L09812.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt', '@Model.ChipNo', '@Model.FgCallResave');
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+
+    <!-- MainArea -->
+    <div id="mainArea" class="main">
+
+        <!-- 詳細画面共通ヘッダ -->
+        <div id="reservation-information">
+            @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
+        </div>
+
+        <div id="reservation-information-details">
+            <div id="reservation-information-detailsbox01">
+
+                <!-- 来店日時 -->
+
+                <div class="detailsbox-visitdate02">
+
+                    <div class="tit">来店日時</div>
+                    <div class="detailsbox-visitdate-kake">
+                    </div>
+                </div>
+                <!-- 来店目的 -->
+                <div class="detailsbox-purpose02">
+                    <div class="tit">来店目的</div>
+                    <div class="detailsbox-visitdate-kake">
+                    </div>
+
+                </div>
+
+            </div>
+            <div id="reservation-information-detailsbox02">
+
+                <!-- 情報 -->
+                <div class="detailsbox-info">
+                    <div class="tit">情　報</div>
+                    <div class="detailsbox-visitdate-kake">
+                    </div>
+                </div>
+
+                <div class="detailsbox-tea">
+                    <div class="tit">呈茶情報</div>
+                    <div class="inner">
+                        <div class="textBox">
+                            <div class="editBtn" id="btnFavorite">お好み</div>
+                            <div id="okonomiView" class="okonomi view"></div>
+                            <input id="okonomiEdit" class="okonomi edit" value="" style="display: none" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="reservation-information-detailsbox03">
+                <!-- ご用命 -->
+                <div class="OC9L00230-pop">
+                    <div class="OC9L00230-title">
+                        <div class="tit">項目タイトル</div>
+                    </div>
+                    <div class="inner">
+                        <div class="choice-list">
+                            <div style="float: left;">
+                                <ul id="OC9L00230-pop-choice-ul">
+                                </ul>
+                            </div>
+                            <div id="OC9L00230-transfer-func-setting" class="OC9L00230-free"></div>
+                            <div style="float: left;">
+                                <ul id="OC9L00230-func-setting-ul">
+                                </ul>
+                            </div>
+                            <div class="OC9L00230-free">フリー項目</div>
+                            <div style="float: left;">
+                                <ul id="OC9L00230-pop-free-ul">
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="edit">
+                            <input class="edit-text" type="text" maxlength="20" />
+                            <div>
+                                <input class="next" type="button" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="edit-button">
+                        <input class="OC9L00230-cancel" type="button" value="キャンセル" />
+                        <input class="OC9L00230-commit" type="button" value="登録" />
+                    </div>
+                </div>
+                <div class="detailsbox-order02">
+                    <div class="tit infoIconMaintenance">ご用命</div>
+                    <div class="detailsbox-visitdate-kake">
+                    </div>
+                </div>
+                <div class="detailsbox-acceptance02">
+                    <div class="tit infoIconShin">メモ</div>
+                    <div class="detailsbox-visitdate-kake">
+                    </div>
+                </div>
+                <div class="detailsbox-attention03">
+                    <div class="tit infoIcon">留意事項</div>
+                    <div class="inner">
+                        <ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 下部ボタン -->
+        <div id="detailsbox-btn">
+            <div class="btn-box-left SC9L09812-cancel">キャンセル</div>
+            <div class="btn-box-right SC9L09812-commit">修正完了</div>
+        </div>
+    </div>
+</body>
+</html>

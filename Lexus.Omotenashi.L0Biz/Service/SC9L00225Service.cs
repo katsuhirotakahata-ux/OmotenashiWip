@@ -612,7 +612,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //お客様属性取得呼び出し
             this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, OutCdCstmr.Value);
 
-            if (string.IsNullOrEmpty(mode))
+            if (string.IsNullOrEmpty(mode) || mode == L0Constant.DisplayMode.SC9L00225.MODE_11)
             {
                 return "0";
             }

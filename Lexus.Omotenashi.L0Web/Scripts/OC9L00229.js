@@ -37,8 +37,10 @@ OC9L00229.updateBirthdayMark = function (date) {
 
     if (OC9L00229.isBirthdayWithinOneWeek(date)) {
         $('#birthdayIcon').css('display', '');
+        $('.reservation-information-Birthdays').css('display', '');
     } else {
         $('#birthdayIcon').css('display', 'none');
+        $('.reservation-information-Birthdays').css('display', 'none');
     }
 };
 

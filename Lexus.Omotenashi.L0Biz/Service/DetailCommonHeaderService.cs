@@ -137,15 +137,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // 基幹顧客IDがある場合のみ、家族と本人の誕生日を取得する
-                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
-
-                foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
-                {
-                    if (!string.IsNullOrEmpty(birthdayDto.DdSeinen) && birthdayDto.DdSeinen != "00000000")
-                    {
-                        birthdayList.Add(birthdayDto.DdSeinen);
-                    }
-                }
+                // おもてなし-664　本人の誕生日のみを取得するので、家族の誕生日の取得処理を削除する
+                //List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, birth==null);
+                
+                //foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
+                //{
+                //    if (!string.IsNullOrEmpty(birthdayDto.DdSeinen) && birthdayDto.DdSeinen != "00000000")
+                //    {
+                //        birthdayList.Add(birthdayDto.DdSeinen);
+                //    }
+                //}
             }
 
             SetModel(headerInfo, dto, ryuuiList, recall, birthdayList, nameChangeFlgScreen);
@@ -242,6 +243,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 誕生日リスト
             model.BirthdayList = JsonConvert.SerializeObject(birthdayList);
+            if (birthdayList != null && birthdayList.Count != 0 && birthdayList[0].Length == 8) 
+            {
+                // 誕生日
+                model.Birthday = birthdayList[0].Substring(4, 2) + "/" + birthdayList[0].Substring(6, 2);
+            }
 
             // 名前変更フラグ
             if (nameChangeFlgScreen == "1" && string.IsNullOrWhiteSpace(dto.CdDcstmr))
