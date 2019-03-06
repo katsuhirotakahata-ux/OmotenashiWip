@@ -1181,6 +1181,14 @@ var app = {
             //選択客のデータをキャッシュ
             var selectVisitor = L30341Model.SelectVisitors[0];
 
+            // おもてなし-1127 対応
+            var paramObj = {
+                rttid: selectVisitor.cdRtt,
+                chipNo: selectVisitor.chipNo,
+                orgTFloor: L30341Model.Setting.CdOutTenpoFloor,
+                orgTArea: L30341Model.Setting.CdOutTenpoArea
+            };
+
             var d = L30341Biz.SetMoveVisitor(selectVisitor.cdRtt,
                                              selectVisitor.chipNo,
                                              L30341Model.Setting.CdOutTenpoFloor,
@@ -1189,6 +1197,11 @@ var app = {
                 if (ret != "0") {
                     // エラー処理
                     Common.errorLog('外出戻処理API失敗');
+
+                    // おもてなし-1127 対応
+                    var errorObj = L3Common.createResponseLogObject("1127", paramObj, ret);
+                    Common.errorLog(JSON.stringify(errorObj));
+
                     L3Common.ErrDailog(Common.getDispErrorMsg(2, "店内エリア", "来店通知ID：" + selectVisitor.cdRtt + "\n" +
                                                                       "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + "\n" +
                                                                       "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + "\n" +
@@ -1210,6 +1223,10 @@ var app = {
                                                                   "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + "\n" +
                                                                   "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + "\n" +
                                                                   "処理結果：" + "店内移動処理の呼出失敗"));
+ 
+                // おもてなし-1127 対応
+                var errorObj = L3Common.createResponseLogObject("1127", paramObj, response);
+                Common.errorLog(JSON.stringify(errorObj));
 
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
