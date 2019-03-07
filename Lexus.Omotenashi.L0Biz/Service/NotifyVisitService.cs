@@ -590,6 +590,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     judgeInfo.Memo = mousi;
                     // ご用命
                     judgeInfo.Goyomei = goyomei;
+                    // 留意事項
+                    judgeInfo.Ryuui = ryui;
                     // 代車
                     if (Parameter.ContainsKey("FGDAIARI") && Parameter["FGDAIARI"] == EXISTS_LOANER_CAR)
                     {
