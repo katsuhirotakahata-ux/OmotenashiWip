@@ -880,7 +880,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //担当TS(サービス表示区分が非表示でない時)
             param["TANTOTS"] = setting.SettingValue != "0" ? dto.TantoTS : "";
             // インフォメーションマーク
-            param["FGINFOMARK"] = GetInformationMarkFlag(funcId, cp.cdKaisya, cp.cdTenpo, rtt.ToString(), dto.Note, dto.Mousiokuri);
+            param["FGINFOMARK"] = GetInformationMarkFlag(funcId, cp.cdKaisya, cp.cdTenpo, rtt.ToString(), dto.Note, dto.Mousiokuri, dto.Tokki);
             //自店舗客フラグ
             param["FGOWN"] = (dto.CdStaffTenpo == cp.cdTenpo ? "1" : "0");
             // 来店時刻
@@ -1197,8 +1197,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="cdRtt"></param>
         /// <param name="ryuui"></param>
         /// <param name="memo"></param>
+        /// <param name="kyayobi"></param>
         /// <returns></returns>
-        private string GetInformationMarkFlag(string funcId, string cdKaisya, string cdTenpo, string cdRtt, string ryuui, string memo)
+        private string GetInformationMarkFlag(string funcId, string cdKaisya, string cdTenpo, string cdRtt, string ryuui, string memo, string kyayobi)
         {
             const string HIHYOUJI = "0";
             const string HYOUJI = "1";
@@ -1212,7 +1213,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 Key = cdRtt,
                 Ryuui = (!string.IsNullOrEmpty(ryuui)) ? ryuui : null,
-                Memo = (!string.IsNullOrEmpty(memo)) ? memo : null
+                Memo = (!string.IsNullOrEmpty(memo)) ? memo : null,
+                CustomersYobiKbn = (!string.IsNullOrEmpty(kyayobi)) ? kyayobi : null
             };
 
             // インフォメーションマークフラグの取得
