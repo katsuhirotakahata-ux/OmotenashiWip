@@ -26,6 +26,8 @@ namespace Lexus.Omotenashi.L3Batch
 
         private const string FUNC_ID = "MC9L30901";
 
+        static private List<string> m_UpdateRttList;
+
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -47,6 +49,8 @@ namespace Lexus.Omotenashi.L3Batch
                 // 対象店舗分処理を繰り返す
                 for (int i = 0; i < tList.Count; i++)
                 {
+                    m_UpdateRttList = new List<string>();
+
                     GetCarWashReservProcess(tList[i].CdKaisya, tList[i].CdTenpo);
                 }
 
@@ -110,11 +114,8 @@ namespace Lexus.Omotenashi.L3Batch
                     MakeCarWashReserv(commonKey, makeList);
                 }
 
-                // 更新された通知IDを取得する
-                List<string> rttIdList = L3ServiceContext.SMBCarWashReservation.GetUpdateCdRttList();
-
                 // 通知対象有無判定を行う
-                if (0 < rttIdList.Count)
+                if (0 < m_UpdateRttList.Count)
                 {   // 通知対象が有る場合
                     // 作業状況通知を行う
                     L3ServiceContext.L3PushNotify.SendNotifySMBCarWashReservation(L3ServiceContext.ProgramId, commonKey);
@@ -366,6 +367,10 @@ namespace Lexus.Omotenashi.L3Batch
 
                 //0.1秒間（100ミリ秒）停止する
                 System.Threading.Thread.Sleep(100);
+
+                // おもてなし-1152 cont(L3ServiceContext) が本メソッドのスコープ内のみに存在するため
+                //   更新対象の来店通知IDを m_UpdateRttList に足し込む
+                m_UpdateRttList.AddRange(cont.SMBCarWashReservation.GetUpdateCdRttList());
             }
             catch (Exception ex)
             {
