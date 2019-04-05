@@ -391,7 +391,7 @@ namespace Lexus.Omotenashi.L3Batch
                 if (0 < rttIdList.Count)
                 {   // 通知対象が有る場合
                     // 作業状況通知
-                    L3ServiceContext.L3PushNotify.SendNotifyVehicleWorkStatus(L3ServiceContext.UserId, ck, rttIdList);
+                    L3ServiceContext.L3PushNotify.SendNotifyVehicleWorkStatus(L3ServiceContext.ProgramId, ck, rttIdList);
                 }
             }
             catch (Exception ex)
