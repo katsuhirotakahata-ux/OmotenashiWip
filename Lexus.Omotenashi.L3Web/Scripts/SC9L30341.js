@@ -954,7 +954,8 @@ var app = {
                 }
                 else {
                     // 更新処理が行われている時
-                    Common.errorLog('更新処理中');
+                    // おもてなし-1137 対応
+                    // Common.errorLog('更新処理中');
                     L3Common.ErrDailog("更新処理中です。");
 
                     // 成功・失敗時に
@@ -1041,7 +1042,8 @@ var app = {
             }
             else {
                 // 更新処理が行われている時
-                Common.errorLog('更新処理中');
+                // おもてなし-1137 対応
+                // Common.errorLog('更新処理中');
                 L3Common.ErrDailog("更新処理中です。");
 
                 // 処理中パネル非表示 
@@ -1122,7 +1124,8 @@ var app = {
             }
             else {
                 // 更新処理が行われている時
-                Common.errorLog('更新処理中');
+                // おもてなし-1137 対応
+                // Common.errorLog('更新処理中');
                 L3Common.ErrDailog("更新処理中です。");
 
                 // 処理中パネル非表示 
@@ -1146,7 +1149,8 @@ var app = {
             }
             else {
                 // 更新処理が行われている時
-                Common.errorLog('更新処理中');
+                // おもてなし-1137 対応
+                // Common.errorLog('更新処理中');
                 L3Common.ErrDailog("更新処理中です。");
             }
         },
@@ -1449,7 +1453,7 @@ var app = {
                 } else if (ret == "-2") {
 
                     // エラー処理
-                    Common.errorLog('受付未完了');
+                    Common.infoLog('受付未完了');
                     L3Common.ErrDailog(L30341Model.ErrMsg[6]);
 
                 } else {
