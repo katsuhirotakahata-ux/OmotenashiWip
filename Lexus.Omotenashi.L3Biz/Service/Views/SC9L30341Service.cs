@@ -287,6 +287,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             foreach (TaitenCustomer item in tList)
             {
                 var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
+                // おもてなし-1142対応
+                if (dto == null)
+                {
+                    // 退店確認ダイアログ表示中に、別の処理で対象レコードが変更され対象レコードが取得出来なくても、更新成功とみなし OK を返却する
+                    return (int)VehicleWashService.ReservErr.OK;
+                }
 
                 var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
                 result = l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
