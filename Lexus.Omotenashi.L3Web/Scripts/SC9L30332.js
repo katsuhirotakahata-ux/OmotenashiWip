@@ -1706,6 +1706,25 @@ var L30332Const;
         /* お客様位置を登録する */
         SetMoveVisitor: function (aRttid, aChipNo, aOrgTFloor, aOrgTFloorKb, aOrgTArea, aOrgTAreaKb, aDstTFloor, aDstTFloorKb, aDstTArea, aDstTAreaKb, aFlgTaiten, aDtOutTime, aTmOutTime, aChipType) {
 
+            //おもてなし-1134対応
+            var paramObj = {
+                rttid: aRttid,
+                chipNo: aChipNo,
+                orgTFloor: aOrgTFloor,
+                orgTFloorKb: aOrgTFloorKb,
+                orgTArea: aOrgTArea,
+                orgTAreaKb: aOrgTAreaKb,
+                dstTFloor: aDstTFloor,
+                dstTFloorKb: aDstTFloorKb,
+                dstTArea: aDstTArea,
+                dstTAreaKb: aDstTAreaKb,
+                flgGaisyutu: aFlgTaiten,
+                dtOutTime: aDtOutTime,
+                tmOutTime: aTmOutTime,
+                chipType: aChipType
+            };
+
+
             L3Common.post(L30332Model.Setting.Action.SetVisitorMove,
                           {
                               data:{
@@ -1724,6 +1743,11 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+
+                              // おもてなし-1134 対応
+                              var errorObj = L3Common.createResponseLogObject("1134", paramObj, XMLHttpRequest);
+                              Common.errorLog(JSON.stringify(errorObj));
+
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[2], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
