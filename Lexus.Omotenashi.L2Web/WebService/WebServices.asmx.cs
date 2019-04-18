@@ -277,7 +277,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 var CdKaisya = xmlData.CdKaisya;
                 var CdTenpo = xmlData.CdTenpo;
                 var NoRikush = xmlData.NoRikush;
-                var NoSyasyu = xmlData.NoSyasyu;
+                var NoSyasyu = xmlData.NoSyasyu.PadRight(3, ' ');
                 var NoGyotai = xmlData.NoGyotai;
                 var NoSeiri = xmlData.NoSeiri;
                 var CdKamera = xmlData.CdKamera;
