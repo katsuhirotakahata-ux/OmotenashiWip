@@ -927,7 +927,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  WHERE V310.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND V310.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND V310.FL_GAISYUTU = '1' ");
-                sql.AppendLine("    AND T225.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("    AND TRIM(T225.KJ_RIKUSIM) = :KJ_RIKUSIM ");
                 sql.AppendLine("    AND T225.KB_NOSYASYU = :KB_NOSYASYU ");
                 sql.AppendLine("    AND T225.CD_NOGYOTAI = :CD_NOGYOTAI ");
                 sql.AppendLine("    AND T225.NO_NOSEIRI = :NO_NOSEIRI ");
@@ -937,7 +937,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                command.Add(":KJ_RIKUSIM", rikusimKj.PadRight(5, ' '));
+                command.Add(":KJ_RIKUSIM", rikusimKj);
                 command.Add(":KB_NOSYASYU", noSyasyuKb);
                 command.Add(":CD_NOGYOTAI", noGyotaiCd);
                 command.Add(":NO_NOSEIRI", noSeiriNo);
