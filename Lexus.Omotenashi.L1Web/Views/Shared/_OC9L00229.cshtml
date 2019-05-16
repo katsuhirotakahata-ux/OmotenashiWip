@@ -61,13 +61,16 @@
                     @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                     {
                         <div class="reservation-information-car-position">
-                            <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
-                            <div>@Model.KjKyayobi</div>
+                            <!--文言"誕生日"を追加-->
+                            <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
+                            <!--顧客予備区分の高さを指定-->
+                            <div class="reservation-information-Kyayobi">@Model.KjKyayobi</div>
                         </div>
                     }else
                     {
                         <div class="reservation-information-car-position">
-                            <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
+                            <!--文言"誕生日"を追加-->
+                            <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
                         </div>
                     }
                 </div>
@@ -132,14 +135,17 @@
                 @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                 {
                     <div class="reservation-information-car-position">
-                        <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
-                        <div>@Model.KjKyayobi</div>
+                        <!--文言"誕生日"を追加-->
+                        <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
+                        <!--顧客予備区分の高さを指定-->
+                        <div class="reservation-information-Kyayobi">@Model.KjKyayobi</div>
                     </div>
                 }
                 else
                 {
                     <div class="reservation-information-car-position">
-                        <div class="reservation-information-Birthdays" style="@styleBirthdays">@Model.Birthday</div>
+                        <!--文言"誕生日"を追加-->
+                        <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
                     </div>
                 }
             </div>

@@ -1006,18 +1006,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 return true;
             }
-            // 家族の誕生日を判定
-            if (dto.FMLBTHS == null)
-            {
-                return false;
-            }
-            foreach (var bday in dto.FMLBTHS)
-            {
-                if (InRegion(bday, dto.DDYOTEI))
-                {
-                    return true;
-                }
-            }
+            // 2019/05/16 おもてなし-664対応 NSK y.kim START
+            // ご本人の誕生日のみフラグに設定させるため、
+            // 家族の誕生日の判定処理をコメントアウト
+
+            //// 家族の誕生日を判定
+            //if (dto.FMLBTHS == null)
+            //{
+            //    return false;
+            //}
+            //foreach (var bday in dto.FMLBTHS)
+            //{
+            //    if (InRegion(bday, dto.DDYOTEI))
+            //    {
+            //        return true;
+            //    }
+            //}
+
+            // 2019/05/16 おもてなし-664対応 NSK y.kim END
             return false;
         }
 

@@ -98,7 +98,8 @@
 	color: #daba24;
 	line-height: 1.2;
     overflow: hidden;
-    padding: 10px 0px 0px 5px;
+    /*文言"誕生日"上の名義人 (または、使用者)の名前の位置に合わせる*/
+    /* padding: 10px 0px 0px 5px; */
 }
 .reservation-information-store {
 	float: left;
@@ -301,5 +302,14 @@
 
 .reservation-information-Birthdays {
     float:left!important;
-    width:100px!important;
+    /*幅を設定*/
+    width:80px!important;
+    /*色を指定*/
+    color: #ff66ff;
+    /*フォントサイズ16pxに指定*/
+    font-size: 16px;
+}
+
+.reservation-information-Kyayobi {
+    padding-top: 5px;
 }
