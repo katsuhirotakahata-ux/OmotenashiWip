@@ -2737,7 +2737,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店通知IDをコンバートする
             decimal rtt = decimal.Parse(rttId.ToString());
             TVWL315T_DTO dto315 = null;
-            string errStr = "";
+            string errStr = string.Format("rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}", cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
 
             ConvertWashPlan wash = dcodeWashPlan(rtt);
             switch (wash.result)
@@ -2759,11 +2759,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 洗車実績を更新
                             cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo,
                                 cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
-                            if (cnt == 0)
-                            {
-                                errStr = string.Format("おもてなし-1072(1) rtt convert Err param: cdKaisya:{0} cdTenpo:{1} cdVcl:{2} rtt:{3} cdStatusDB:{4} cdSyain:{5} statusFlg:{6} cdStatus:{7} dto315.KbLink:{8} workProcess.SettingValue:{9}", cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink, workProcess.SettingValue);
-                                Log.Error(errStr);
-                            }
+                            if (cnt == 0) Log.Error(errStr);
                         }
                         else
                         {
@@ -2829,11 +2825,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                     break;
                             }
                             cnt = this.DbContext.TVWL313T.Insert(dto);
-                            if (cnt == 0)
-                            {
-                                errStr = string.Format("おもてなし-1072(2) rtt convert Err param: noActual:{0} cdKaisya:{1} cdVcl:{2} noActual:{3} cdTenpo:{4} dto315.CdYoyaku:{5} dto315.CdRtt:{6} dto315.DdWashPlan:{7} dto315.NoWash:{8} cdStatus:{9}", noActual, cdKaisya, cdVcl, noActual, cdTenpo, dto315.CdYoyaku, dto315.CdRtt, dto315.DdWashPlan, dto315.NoWash, cdStatus);
-                                Log.Error(errStr);
-                            }
+                            if (cnt == 0) Log.Error(errStr);
                         }
                         else
                         {
@@ -2841,11 +2833,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             noActual = (int)dto313.noActual;
                             // 洗車実績を更新
                             cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
-                            if (cnt == 0)
-                            {
-                                errStr = string.Format("おもてなし-1072(3) rtt convert Err param: cdKaisya:{0} cdTenpo:{1} cdVcl:{2} wash.plan:{3} wash.no:{4} cdStatusDB:{5} cdSyain:{6} statusFlg:{7} cdStatus:{8} dto315.KbLink:{9} workProcess.SettingValue:{10}", cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink, workProcess.SettingValue);
-                                Log.Error(errStr);
-                            }
+                            if (cnt == 0) Log.Error(errStr);
                         }
                     }
                     break;
@@ -2857,14 +2845,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // 洗車実績を登録
                     cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
-                    if (cnt == 0)
-                    {
-                        errStr = string.Format("おもてなし-1072(4) rtt convert Err param: cdKaisya:{0} cdTenpo:{1} cdVcl:{2} rtt:{3} cdStatusDB:{4} cdSyain:{5} statusFlg:{6} cdStatus:{7} dto315.KbLink:{8} workProcess.SettingValue:{9}", cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink, workProcess.SettingValue);
-                        Log.Error(errStr);
-                    }
+                    if (cnt == 0) Log.Error(errStr);
                     break;
                 default:
-                    errStr = string.Format("おもてなし-1072(5) rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}", cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
                     Log.Error(errStr);
                     return 0;
             }
