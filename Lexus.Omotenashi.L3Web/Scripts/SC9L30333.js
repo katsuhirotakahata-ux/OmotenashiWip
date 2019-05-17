@@ -131,22 +131,13 @@ var L30333Const
                     var beforeRemoveCnt = $('.L30337-chip-wrap').length;
                     $('.L30337-chip-wrap').remove();
                     var afterRemoveCnt = $('.L30337-chip-wrap').length;
-                    // おもてなし-1018 調査用にログを埋め込む
-                    if (afterRemoveCnt != 0) {
-                        var countErrorObj = { "method": "toggleAutoRefresh", "code": "おもてなし-1018", "type": "remove fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt": afterRemoveCnt };
-                        Common.errorLog(JSON.stringify(countErrorObj));
 
+                    if (afterRemoveCnt != 0) {
                         // 削除を別の方法でリトライ
                         var myChips = document.querySelectorAll('div.L30337-chip-wrap');
                         Array.prototype.forEach.call(myChips, function (elm) {
                             elm.parentNode.removeChild(elm);
                         });
-
-                        var afterRemoveCnt2 = $('.L30337-chip-wrap').length;
-                        if (afterRemoveCnt2 != 0) {
-                            var countErrorObj = { "method": "toggleAutoRefresh", "code": "おもてなし-1018", "type": "remove retry fail", "beforeRemoveCnt": beforeRemoveCnt, "afterRemoveCnt2": afterRemoveCnt2 };
-                            Common.errorLog(JSON.stringify(countErrorObj));
-                        }
                     }
 
                     var p = L30333.loadAllVisitor()
