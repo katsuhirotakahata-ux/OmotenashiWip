@@ -57,7 +57,7 @@
 }
 .reservation-information-shimei {
     width: 350px;
-	height: 70px;
+	height: 65px;
 	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
@@ -74,7 +74,7 @@
 
 .reservation-information-shimei-val {
     max-width: 254px;
-	height: 70px;
+	height: 65px;
 	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
@@ -302,12 +302,12 @@
 
 .reservation-information-Birthdays {
     float:left!important;
-    /*幅を設定*/
+    /*幅*/
     width:80px!important;
-    /*色を指定*/
+    /*色*/
     color: #ff66ff;
-    /*フォントサイズ16pxに指定*/
-    font-size: 16px;
+    /*フォントサイズ*/
+    font-size: 18px;
 }
 
 .reservation-information-Kyayobi {
