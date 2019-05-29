@@ -462,9 +462,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 登録失敗していたら例外を飛ばす
             if (result != 0)
             {
+                //おもてなし-1079 詳細ログ
                 throw new ApplicationException(
-                    string.Format("Vehicle Change rtt Error Code:{0} param=(befRtt:{1},aftrRtt:{2},vcl:{3},ddWashPlan:{4},noWash:{5})"
-                                 , result, GetLogString(dto306t.rttId), rttId, vclid, GetLogString(dto306t.ddWashPlan), GetLogString(dto306t.noWash)));
+                    string.Format("Vehicle Change rtt Error Code:{0} param=(befRtt:{1},aftrRtt:{2},vcl:{3},ddWashPlan:{4},noWash:{5},noWorkAct:{6} )"
+                                 , result, GetLogString(dto306t.rttId), rttId, vclid, GetLogString(dto306t.ddWashPlan), GetLogString(dto306t.noWash), GetLogString(dto306t.noActual)));
             }
 
             return result;
