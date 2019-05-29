@@ -963,15 +963,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 予約をキャンセルする
             cnt = DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, div, washPlan, washNo, cdYoyaku, rttId);
-            if (cnt == 0) result = 3;
-
-            // 登録エラー
-            if (result != 0)
-            {
-                throw new ApplicationException(
-                    string.Format("DB Update Err (AC9L30914 SetReservWashCancel kaisyaCd:{0} tenpoCd:{1} div:{2} cdVcl:{3} washPlan:{4} washNo:{5} cdYoyaku:{6} rttId:{7}",
-                                                                                cdKaisya, cdTenpo, div, cdVcl, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
-            }
 
             return cnt;
         }
@@ -2410,7 +2401,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // 洗車予約を登録する
-                DbContext.VehicleWash.SetReserv(dto);
+                //DbContext.VehicleWash.SetReserv(dto);
+                // おもてなし-1069対応
+                for (int i = 1; i <= 3; i++)
+                {
+                    try
+                    {
+                        if (DbContext.VehicleWash.SetReserv(dto) != -1) break;
+
+                    }
+                    catch (Exception ex)
+                    {
+
+                        if (i < 3)
+                        {
+                            //洗車番号の再取得
+                            dto.NoWash = GetNextWashNo(dto.CdKaisya, dto.CdTenpo, dto.DdWashPlan);
+                        }
+                        else
+                        {
+                            throw ex;
+                        }
+                    }
+                }
             });
 
             TVWL315T_DTO chgDto = null;
@@ -2591,6 +2604,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="reserv"></param>
         private WashInfoDTO SetWorkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data)
         {
+            //おもてなし-1093 詳細ログ
+            string strStatus = string.Empty;
+            string strDtWorkComp = string.Empty;
+            string strSpecTime = string.Empty;
+
             for (int j = 0; j < timeSchedule.Count; j++)
             {
                 // 作業終了時間
@@ -2599,34 +2617,51 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 作業時間
                 if (hour == timeSchedule[j].Param.TmWashHour)
                 {
-                    // 開始時間を算出
-                    DateTime startTime = data.DtWorkComp.AddMinutes(-timeSchedule[j].Param.SpecTime);
-                    data.DtWorkStart = startTime;
-
-                    // 開始の時間
-                    var starthour = int.Parse(startTime.ToString("HH"));
-
-                    // 開始時と終了時が異なる時
-                    if (starthour != hour)
+                    try
                     {
-                        int idx = j - 1;
-                        if (idx < 0)
+                        strStatus = "開始時間算出";
+                        strDtWorkComp = data.DtWorkComp.ToString();
+                        strSpecTime = timeSchedule[j].Param.SpecTime.ToString();
+
+                        // 開始時間を算出
+                        DateTime startTime = data.DtWorkComp.AddMinutes(-timeSchedule[j].Param.SpecTime);
+                        data.DtWorkStart = startTime;
+
+                        // 開始の時間
+                        var starthour = int.Parse(startTime.ToString("HH"));
+
+                        // 開始時と終了時が異なる時
+                        if (starthour != hour)
                         {
-                            // 作業終了時間の頭とする
-                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                            int idx = j - 1;
+                            if (idx < 0)
+                            {
+                                // 作業終了時間の頭とする
+                                data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                            }
+                            else if (starthour < hour)
+                            {
+                                strStatus = "完了時間 - 作業完了前の時間帯処理時間";
+                                strSpecTime = timeSchedule[idx].Param.SpecTime.ToString();
+
+                                // 作業完了時間の前の時間帯の処理時間を完了時間から引く
+                                data.DtWorkStart = data.DtWorkComp.AddMinutes(-(timeSchedule[idx].Param.SpecTime));
+                            }
+                            else if (starthour > hour)
+                            {
+                                // 作業終了時間の頭とする
+                                data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
+                            }
                         }
-                        else if (starthour < hour)
-                        {
-                            // 作業完了時間の前の時間帯の処理時間を完了時間から引く
-                            data.DtWorkStart = data.DtWorkComp.AddMinutes(-(timeSchedule[idx].Param.SpecTime));
-                        }
-                        else if (starthour > hour)
-                        {
-                            // 作業終了時間の頭とする
-                            data.DtWorkStart = new DateTime(data.DtWorkComp.Year, data.DtWorkComp.Month, data.DtWorkComp.Day, hour, 0, 0);
-                        }
+                        break;
+
                     }
-                    break;
+                    catch (ArgumentOutOfRangeException ax)
+                    {
+                        //おもてなし-1093 詳細ログ
+                        Log.Error(string.Format("ArgumentOutOfRangeException (GetWorkTime Status:{0} dtWorkComp:{1} SpecTime:{2}", strStatus, strDtWorkComp, strSpecTime));
+                        throw ax;
+                    }
                 }
             }
             return data;
