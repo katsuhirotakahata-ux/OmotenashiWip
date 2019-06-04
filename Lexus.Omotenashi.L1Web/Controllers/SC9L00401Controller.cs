@@ -129,6 +129,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             ActionResult ret;
             SC9L00401Model data = new SC9L00401Model();
+
             try
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
@@ -137,6 +138,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 data.ResultCode = ResultCode.Success;
+
+                if (this.Model != null)
+                {
+                    this.Model.IsLexus = UserInfo.IsLexus;
+                }
             }
             catch (Exception e)
             {
@@ -153,6 +159,18 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             return ret;
         }
 
+        // おもてなし-1004 y.abe 2019/06/04 START
+        /// <summary>
+        /// レクサス店か判定する
+        /// </summary>
+        /// <returns>true:レクサス店 false:レクサス店以外</returns>
+        public ActionResult JudgeStoreType()
+        {
+            bool data = UserInfo.IsLexus;
+            ActionResult ret = Content(JsonConvert.SerializeObject(data), "application/json");
+            return ret;
+        }
+        // おもてなし-1004 y.abe 2019/06/04 END
         #endregion
     }
 }

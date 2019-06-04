@@ -238,6 +238,7 @@
     <Compile Include="Service\Interface\ISC9L09806Service.cs" />
     <Compile Include="Service\Interface\ISC9L09807Service.cs" />
     <Compile Include="Service\Interface\ISendNotifyUpdateReservationInfoService.cs" />
+    <Compile Include="Service\Interface\IStoreTypeService.cs" />
     <Compile Include="Service\Interface\ITenpoFloorService.cs" />
     <Compile Include="Service\Interface\ISC9L00149Service.cs" />
     <Compile Include="Service\Interface\ISC9L00225Service.cs" />
@@ -279,6 +280,7 @@
     <Compile Include="Service\SC9L09806Service.cs" />
     <Compile Include="Service\SC9L09807Service.cs" />
     <Compile Include="Service\SendNotifyUpdateReservationInfoService.cs" />
+    <Compile Include="Service\StoreTypeService.cs" />
     <Compile Include="Service\TenpoFloorService.cs" />
     <Compile Include="Service\TransferOfService.cs" />
     <Compile Include="Service\VehicleConditionSerivce.cs" />

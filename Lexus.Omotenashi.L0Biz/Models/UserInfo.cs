@@ -38,6 +38,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string MjPassword { get; set; }
 
+        // おもてなし-1004 y.abe 2019/06/04 START
+        /// <summary>
+        /// レクスサ店舗
+        /// </summary>
+        public bool IsLexus { get; set; }
+        // おもてなし-1004 y.abe 2019/06/04 END
+
         /// <summary>
         /// 最新更新日
         /// </summary>

@@ -548,6 +548,7 @@
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendar.png" />
+    <Content Include="Image\channel_e-crb_logo.png" />
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\chipList_active.jpg" />
     <Content Include="Image\Common\button_black1.png" />

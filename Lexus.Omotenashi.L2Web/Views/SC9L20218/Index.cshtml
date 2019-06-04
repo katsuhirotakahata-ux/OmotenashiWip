@@ -1,6 +1,12 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 @{
   Layout = null;
+  
+  // レクサス店ロゴのパス
+  string lexusLogo = Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png");
+  
+  // チャネル店ロゴのパス
+  string channelLogo = Url.Content(WebUtil.PathPrefix + "/Image/channel_e-crb_logo.png");
 }
 
 <!DOCTYPE html>
@@ -48,7 +54,11 @@
           </script>
         </ul>
           <div class="title">Car Washing Board</div>
-        <img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
+          @*<img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">*@
+          <script type="text/javascript">
+              SC9L00401.JudgeStoreType('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/JudgeStoreType")', '@lexusLogo', '@channelLogo');
+          </script>
+          <img id="header-logo" class="page-header-title-logo" src="" alt="" />
       </div>
 
 

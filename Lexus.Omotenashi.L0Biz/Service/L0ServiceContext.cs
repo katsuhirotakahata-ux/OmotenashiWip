@@ -88,6 +88,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private IInformationMarkService _InformationMarkService;
 
+        // おもてなし-1004 y.abe 2019/06/04 START
+        private IStoreTypeService _StoreTypeService;
+        // おもてなし-1004 y.abe 2019/06/04 END
+
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
         private ITVWL303MService _TVWL303MService = null;
@@ -605,6 +609,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _InformationMarkService ?? (_InformationMarkService = BizProxy<IInformationMarkService>.Create(new InformationMarkService((L0ServiceContext)this))); }
         }
+
+        // おもてなし-1004 y.abe 2019/06/04 START
+        /// <summary>
+        /// 店舗種類サービスを取得する
+        /// </summary>
+        public IStoreTypeService StoreTypeService
+        {
+            get { return _StoreTypeService ?? (_StoreTypeService = BizProxy<IStoreTypeService>.Create(new StoreTypeService(this))); }
+        }
+        // おもてなし-1004 y.abe 2019/06/04 END
 
         #region テーブル
         public ITVWL310TService TVWL310TService

@@ -21,6 +21,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// メニュー情報リスト
         /// </summary>
         public List<SC9L00401MenuInformation> MenuInformationList { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool IsLexus { get; set; }
     }
 
     /// <summary>

@@ -153,6 +153,19 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return ret;
         }
 
+        // おもてなし-1004 y.abe 2019/06/04 START
+        /// <summary>
+        /// レクサス店か判定する
+        /// </summary>
+        /// <returns>true:レクサス店 false:レクサス店以外</returns>
+        public ActionResult JudgeStoreType()
+        {
+            bool data = UserInfo.IsLexus;
+            ActionResult ret = Content(JsonConvert.SerializeObject(data), "application/json");
+            return ret;
+        }
+        // おもてなし-1004 y.abe 2019/06/04 END
+
         #endregion
     }
 }

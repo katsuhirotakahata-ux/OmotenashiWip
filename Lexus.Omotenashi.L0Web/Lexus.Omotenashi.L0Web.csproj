@@ -341,6 +341,7 @@
     <Content Include="Image\calendarNextButton.png" />
     <Content Include="Image\calendarNextButton2.png" />
     <Content Include="Image\caution.png" />
+    <Content Include="Image\channel_e-crb_logo.png" />
     <Content Include="Image\checkboxoff.png" />
     <Content Include="Image\checkboxon.png" />
     <Content Include="Image\close.png" />
@@ -672,7 +673,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>63466</DevelopmentServerPort>
+          <DevelopmentServerPort>60919</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>
