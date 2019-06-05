@@ -81,27 +81,6 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo) {
   });
 }
 
-// おもてなし-1004 y.abe 2019/06/04 START
-/**
- * ロゴを表示する
- */
-SC9L00401.JudgeStoreType = function (postUrl, lexusLogo, channelLogo) {
-    $.ajax({
-        type: 'POST',
-        url: postUrl,
-        data: null,
-        success: function (data) {
-            if (data) {
-                $('#header-logo').attr({ 'src': lexusLogo, 'alt': 'LEXUS' });
-            } else {
-                $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
-            }
-        },
-        error: function (data) { }
-    });
-}
-// おもてなし-1004 y.abe 2019/06/04 END
-
 /**
  * 画面遷移メニューを生成する
  */

@@ -22,10 +22,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public List<SC9L00401MenuInformation> MenuInformationList { get; set; }
 
+        // おもてなし-1004 y.abe 2019/06/04 START
         /// <summary>
-        /// 
+        /// レクサス店
         /// </summary>
         public bool IsLexus { get; set; }
+        // おもてなし-1004 y.abe 2019/06/04 END
     }
 
     /// <summary>

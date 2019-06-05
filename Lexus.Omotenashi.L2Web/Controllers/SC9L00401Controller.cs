@@ -137,6 +137,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 data.ResultCode = ResultCode.Success;
+
+                // おもてなし-1004 y.abe 2019/06/04 START
+                data.IsLexus = UserInfo.IsLexus;
+                // おもてなし-1004 y.abe 2019/06/04 END
             }
             catch (Exception e)
             {
@@ -152,19 +156,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             return ret;
         }
-
-        // おもてなし-1004 y.abe 2019/06/04 START
-        /// <summary>
-        /// レクサス店か判定する
-        /// </summary>
-        /// <returns>true:レクサス店 false:レクサス店以外</returns>
-        public ActionResult JudgeStoreType()
-        {
-            bool data = UserInfo.IsLexus;
-            ActionResult ret = Content(JsonConvert.SerializeObject(data), "application/json");
-            return ret;
-        }
-        // おもてなし-1004 y.abe 2019/06/04 END
 
         #endregion
     }

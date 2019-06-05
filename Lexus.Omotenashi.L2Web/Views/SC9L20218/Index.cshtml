@@ -50,14 +50,11 @@
       <div class="page-header-title">
         <ul id="header-menu-list" class="SC9L20218-menu">
           <script type="text/javascript">
-            SC9L00401.GetMenuList('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/Load")');
+              SC9L00401.GetMenuList('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/Load")', '@lexusLogo', '@channelLogo');
           </script>
         </ul>
           <div class="title">Car Washing Board</div>
           @*<img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">*@
-          <script type="text/javascript">
-              SC9L00401.JudgeStoreType('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/JudgeStoreType")', '@lexusLogo', '@channelLogo');
-          </script>
           <img id="header-logo" class="page-header-title-logo" src="" alt="" />
       </div>
 
