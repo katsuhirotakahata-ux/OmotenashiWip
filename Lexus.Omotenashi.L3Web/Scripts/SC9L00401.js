@@ -67,15 +67,22 @@ function setHeaderMenuZIndex(zIndex) {
 /**
  * 画面遷移メニューの情報を生成する
  */
-SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo) {
+SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuList) {
   $.ajax({
     type: 'POST',
     url: postUrl,
     data: null,
     success: function (data) {
-      if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.SUCCESS) {
-          SC9L00401.CreateMenu(data, lexusLogo, channelLogo);
-      }
+        if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.SUCCESS) {
+            if (displayMenuList == "1") {
+                SC9L00401.CreateMenu(data);
+            }
+            if (data.IsLexus) {
+                $('#header-logo').attr({ 'src': lexusLogo, 'alt': 'LEXUS' });
+            } else {
+                $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
+            }
+        }
     },
     error: function (data) {}
   });
@@ -84,18 +91,12 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo) {
 /**
  * 画面遷移メニューを生成する
  */
-SC9L00401.CreateMenu = function (data, lexusLogo, channelLogo) {
-
-  for (var i = 0; i < data.MenuInformationList.length; i++) {
-    var item = data.MenuInformationList[i];
-    var html = '<li class="basic-menu"><a href="' + item.MjUtl + '">' + item.KjMnitem + '</a></li>';
-    $('#header-menu-list').append(html);
-  }
-  if (data.IsLexus) {
-      $('#header-logo').attr({ 'src': lexusLogo, 'alt': 'LEXUS' });
-  } else {
-      $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
-  }
+SC9L00401.CreateMenu = function (data) {
+    for (var i = 0; i < data.MenuInformationList.length; i++) {
+        var item = data.MenuInformationList[i];
+        var html = '<li class="basic-menu"><a href="' + item.MjUtl + '">' + item.KjMnitem + '</a></li>';
+        $('#header-menu-list').append(html);
+    }
 }
 
 $(function() {

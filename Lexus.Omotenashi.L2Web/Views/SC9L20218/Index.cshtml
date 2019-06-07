@@ -7,6 +7,9 @@
   
   // チャネル店ロゴのパス
   string channelLogo = Url.Content(WebUtil.PathPrefix + "/Image/channel_e-crb_logo.png");
+
+  // メニューリスト表示 "0"(非表示) "1"(表示)
+  string displayMenuList = "1";
 }
 
 <!DOCTYPE html>
@@ -50,7 +53,7 @@
       <div class="page-header-title">
         <ul id="header-menu-list" class="SC9L20218-menu">
           <script type="text/javascript">
-              SC9L00401.GetMenuList('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/Load")', '@lexusLogo', '@channelLogo');
+              SC9L00401.GetMenuList('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/Load")', '@lexusLogo', '@channelLogo', '@displayMenuList');
           </script>
         </ul>
           <div class="title">Car Washing Board</div>
