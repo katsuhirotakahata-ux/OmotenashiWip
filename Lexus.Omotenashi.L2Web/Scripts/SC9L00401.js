@@ -66,6 +66,10 @@ function setHeaderMenuZIndex(zIndex) {
 
 /**
  * 画面遷移メニューの情報を生成する
+ * @param {string} postUrl - 画面遷移メニューとロゴ情報取得処理を行うPOST先URL
+ * @param {string} lexusLogo - レクサス店ロゴのファイルのフルパス
+ * @param {string} channelLogo - チャネル店ロゴのファイルのフルパス
+ * @param {string} displayMenuList - 画面遷移メニューリスト表示 "0"(非表示) "1"(表示)
  */
 SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuList) {
   $.ajax({
