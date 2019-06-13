@@ -368,53 +368,141 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private VehicleConditionInfo SetWashPlanInfo(CommonParameter cp, VehicleConditionInfo plan) 
         {
-            VehicleConditionInfo work = plan;
+            try
+            {
+                VehicleConditionInfo work = plan;
 
-            // 作業完了時間が不正の時は何も処理しない
-            if (plan.DbData.DtWorkComp == System.DateTime.MinValue)
+                // 作業完了時間が不正の時は何も処理しない
+                if (plan.DbData.DtWorkComp == System.DateTime.MinValue)
+                    return work;
+
+                // 作業完了時間を設定
+                plan.WorkComp.PlanTime = plan.DbData.DtWorkComp;
+
+                // 無料洗車の待ちの時
+                if (plan.cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
+                    plan.DbData.kbReserv == L3Constant.DB.KB_RESERV.FREE)
+                {
+                    switch (plan.CdWashStatus)
+                    {
+                        case L3Constant.DB.CD_WASHSTAT.WAIT:
+                            // 未着手：現在枠の時間を基準にする
+                            NowWashPlanInfo nowWashPlan = ServiceContext.VehicleWash.GetNowWashPlanInfo(cp, plan.rttId);
+                            work.WashStart.PlanTime = nowWashPlan.DtWashStart;
+                            work.WorkComp.PlanTime = nowWashPlan.DtWipeEnd;
+                            break;
+                        case L3Constant.DB.CD_WASHSTAT.WORKING:
+                        case L3Constant.DB.CD_WASHSTAT.COMPLETE:
+
+                            // 作業中 or 完了：洗車開始実績を基準にする
+                            work.WashStart.PlanTime = plan.WashStart.ResultTime;
+                            work.WorkComp.PlanTime = ServiceContext.VehicleWash.GetWorkEndTime(cp, (DateTime)plan.WashStart.PlanTime, plan.DbData.DdWashPlan);
+                            break;
+                    }
+
+                    // 拭上開始時間を算出
+                    WorkTimeInfo w1 = ServiceContext.VehicleWash.GetWorkTime(cp.cdKaisya, cp.cdTenpo, plan.DbData.DdWashPlan, (DateTime)work.WorkComp.PlanTime);
+                    work.WipeStart.PlanTime = w1.wipeStartTime;
+
+                }
+                else
+                {
+                    // SMBと無洗の外出
+                    if (!IsNullOrEmptyOrWhiteSpace(plan.DbData.DdWashPlan))
+                    {
+                        WorkTimeInfo workTime = ServiceContext.VehicleWash.GetWorkTime(cp.cdKaisya, cp.cdTenpo, plan.DbData.DdWashPlan, plan.DbData.DtWorkComp);
+                        work.WashStart.PlanTime = workTime.washStartTime;
+                        work.WipeStart.PlanTime = workTime.wipeStartTime;
+                    }
+                }
+
                 return work;
-
-            // 作業完了時間を設定
-            plan.WorkComp.PlanTime = plan.DbData.DtWorkComp;
-
-            // 無料洗車の待ちの時
-            if (plan.cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
-                plan.DbData.kbReserv == L3Constant.DB.KB_RESERV.FREE)
-            {
-                switch(plan.CdWashStatus)
-                {
-                    case L3Constant.DB.CD_WASHSTAT.WAIT:
-                        // 未着手：現在枠の時間を基準にする
-                        NowWashPlanInfo nowWashPlan = ServiceContext.VehicleWash.GetNowWashPlanInfo(cp, plan.rttId);
-                        work.WashStart.PlanTime = nowWashPlan.DtWashStart;
-                        work.WorkComp.PlanTime = nowWashPlan.DtWipeEnd;
-                        break;
-                    case L3Constant.DB.CD_WASHSTAT.WORKING:
-                    case L3Constant.DB.CD_WASHSTAT.COMPLETE:
-
-                        // 作業中 or 完了：洗車開始実績を基準にする
-                        work.WashStart.PlanTime = plan.WashStart.ResultTime;
-                        work.WorkComp.PlanTime = ServiceContext.VehicleWash.GetWorkEndTime(cp, (DateTime)plan.WashStart.PlanTime, plan.DbData.DdWashPlan);
-                        break;
-                }
-
-                // 拭上開始時間を算出
-                WorkTimeInfo w1 = ServiceContext.VehicleWash.GetWorkTime(cp.cdKaisya, cp.cdTenpo, plan.DbData.DdWashPlan, (DateTime)work.WorkComp.PlanTime);
-                work.WipeStart.PlanTime = w1.wipeStartTime;
-
             }
-            else 
+            catch (Exception ex)
             {
-                // SMBと無洗の外出
-                if (!IsNullOrEmptyOrWhiteSpace(plan.DbData.DdWashPlan))
-                {
-                    WorkTimeInfo workTime = ServiceContext.VehicleWash.GetWorkTime(cp.cdKaisya, cp.cdTenpo, plan.DbData.DdWashPlan, plan.DbData.DtWorkComp);
-                    work.WashStart.PlanTime = workTime.washStartTime;
-                    work.WipeStart.PlanTime = workTime.wipeStartTime;
-                }
+                //おもてなし-1098 詳細ログ出力
+                Log.Error("SetWashPlanInfo:" + ex.Message);
+                Log.Error(string.Format("SetWashPlanInfoエラー:"
+                    +" cdKaisya:{0}, "
+                    +" cdTenpo:{1}, "
+                    +" cdMokuteki:{2}, "
+                    +" rttId:{3}, "
+                    +" WashStart.PlanTime:{4}, "
+                    +" WashStart.ResultTime:{5}, "
+                    +" WipeStart.PlanTime:{6}, "
+                    +" WipeStart.ResultTime:{7}, "
+                    +" WorkComp.PlanTime:{8}, "
+                    +" WorkComp.ResultTime:{9}, "
+                    +" CdWashStatus:{10},"
+                    +" CdWipeStatus:{11},"
+                    +" CdMaintStatus:{12},"
+                    +" DbData.cdUmokuteki:{13},"
+                    +" DbData.DtYoyaku:{14},"
+                    +" DbData.TmYotei:{15},"
+                    +" DbData.DdSgyost:{16},"
+                    +" DbData.TmSgyost:{17},"
+                    +" DbData.DdSgyoed:{18},"
+                    +" DbData.TmSgyoed:{19},"
+                    +" DbData.ddHikiYotei:{20},"
+                    +" DbData.tmHikiYotei:{21},"
+                    +" DbData.ddUModori:{22},"
+                    +" DbData.tmUModori:{23},"
+                    +" DbData.DdWashPlan:{24},"
+                    +" DbData.DtWorkComp:{25},"
+                    +" DbData.dtKenti:{26},"
+                    +" DbData.CdMaintStatus:{27},"
+                    +" DbData.DtMaintStart:{28},"
+                    +" DbData.DtMaintEnd:{29},"
+                    +" DbData.CdWashStatus:{30},"
+                    +" DbData.DtWashStart:{31},"
+                    +" DbData.CdWipeStatus:{32},"
+                    +" DbData.DtWipeStart:{33},"
+                    +" DbData.DtWipeEnd:{34},"
+                    +" DbData.DtTaiten:{35},"
+                    +" DbData.DtDisabled:{36},"
+                    +" DbData.kbReserv:{37},"
+                    +" DbData.kbLink:{38}", 
+                    cp.cdKaisya,
+                    cp.cdTenpo,
+                    plan.cdMokuteki, 
+                    plan.rttId,
+                    plan.WashStart.PlanTime != null ? plan.WashStart.PlanTime.ToString() : "null" ,
+                    plan.WashStart.ResultTime != null ? plan.WashStart.ResultTime.ToString() : "null" ,
+                    plan.WipeStart.PlanTime != null ? plan.WipeStart.PlanTime.ToString() : "null" ,
+                    plan.WipeStart.ResultTime != null ? plan.WipeStart.ResultTime.ToString() : "null" ,
+                    plan.WorkComp.PlanTime != null ? plan.WorkComp.PlanTime.ToString() : "null" , 
+                    plan.WorkComp.ResultTime != null ? plan.WorkComp.ResultTime.ToString() : "null" , 
+                    plan.CdWashStatus,
+                    plan.CdWipeStatus,
+                    plan.CdMaintStatus,
+                    plan.DbData.cdUmokuteki,
+                    plan.DbData.DtYoyaku,
+                    plan.DbData.TmYotei,
+                    plan.DbData.DdSgyost,
+                    plan.DbData.TmSgyost,
+                    plan.DbData.DdSgyoed,
+                    plan.DbData.TmSgyoed,
+                    plan.DbData.ddHikiYotei,
+                    plan.DbData.tmHikiYotei,
+                    plan.DbData.ddUModori,
+                    plan.DbData.tmUModori,
+                    plan.DbData.DdWashPlan,
+                    plan.DbData.DtWorkComp != null ? plan.DbData.DtWorkComp.ToString() : "null" ,
+                    plan.DbData.dtKenti != null ? plan.DbData.dtKenti.ToString() : "null",
+                    plan.DbData.CdMaintStatus,
+                    plan.DbData.DtMaintStart != null ? plan.DbData.DtMaintStart.ToString() : "null",
+                    plan.DbData.DtMaintEnd != null ? plan.DbData.DtMaintEnd.ToString() : "null",
+                    plan.DbData.CdWashStatus,
+                    plan.DbData.DtWashStart != null ? plan.DbData.DtWashStart.ToString() : "null",
+                    plan.DbData.CdWipeStatus,
+                    plan.DbData.DtWipeStart != null ? plan.DbData.DtWipeStart.ToString() : "null",
+                    plan.DbData.DtWipeEnd != null ? plan.DbData.DtWipeEnd.ToString() : "null",
+                    plan.DbData.DtTaiten != null ? plan.DbData.DtTaiten.ToString() : "null",
+                    plan.DbData.DtDisabled != null ? plan.DbData.DtDisabled.ToString() : "null",
+                    plan.DbData.kbReserv,
+                    plan.DbData.kbLink));
+                throw;
             }
-            
-            return work;
         }
 
 
