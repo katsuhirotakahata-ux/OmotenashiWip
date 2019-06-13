@@ -155,7 +155,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
             {
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-                //Log.Info(paraXml.ToString());
 
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
@@ -202,51 +201,12 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                //Log.Info(writer.ToString());
             }
 
             Log.Trace("エリア内顧客情報一覧取得 終了");
 
             return resData;
-        
             
-#region コメントアウト
-            //try
-            //{
-            //    // サービスコンテキスト
-            //    var l0ServiceContext = new L0ServiceContext(FUNC_ID);
-
-            //    // パラメータ取得
-            //    var xdoc = XDocument.Parse(paraXml);
-            //    var kaisyaCd = xdoc.Element("CdKaisya");
-            //    var tenpoCd = xdoc.Element("CdTenpo");
-
-            //    // レスポンス生成
-            //    var resultXml = new XDocument(new XElement("Response",
-            //        new XElement("Head",
-            //            new XElement("ReceivedDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
-            //            new XElement("TransmissionDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))),
-            //        new XElement("Detail",
-            //            new XElement("Common",
-            //                new XElement("ResultCode", "0000"),
-            //                new XElement("Message", string.Empty)),
-            //            new XElement("CustomerList",
-            //                new XElement("Count", 1),
-            //                new XElement("Index", 0),
-            //                new XElement("CustomerInfo",
-            //                    new XElement("CustomerId", "0001"),
-            //                    new XElement("Okyakusei", "苗字"),
-            //                    new XElement("Okyakumei", "名前"),
-            //                    new XElement("ImageUrl", "/image/no-image.png"),
-            //                    new XElement("RyuuiFlag", 0))))));
-            //    result = resultXml.ToString();
-            //}
-            //catch (Exception ex)
-            //{
-            //}
-            //Log.Info("エリア内顧客情報一覧取得 終了");
-            //return result;
-#endregion
         }
         #endregion
 
@@ -274,7 +234,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
             {
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-                //Log.Trace(paraXml.ToString());
 
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
@@ -322,7 +281,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                //Log.Trace(writer.ToString());
             }
 
             Log.Trace("顧客詳細情報取得 終了");
@@ -434,7 +392,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
             {
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-                //Log.Trace(paraXml.ToString());
 
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
@@ -481,7 +438,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                //Log.Trace(writer.ToString());
             }
 
             Log.Trace("洗車拭上リスト取得 終了");
@@ -515,7 +471,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
             {
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-                //Log.Trace(paraXml.ToString());
 
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
@@ -575,7 +530,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                //Log.Trace(writer.ToString());
             }
             Log.Trace("洗車拭上実績登録 終了");
             return resData;
@@ -910,7 +864,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-                //Log.Trace(paraXml.ToString());
 
                 using (StringReader reader = new StringReader(paraXml))
                 {
@@ -1027,7 +980,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                //Log.Trace(writer.ToString());
             }
             Log.Trace("作業応対登録 終了");
             return resData;
@@ -1249,7 +1201,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
             {
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-                //Log.Trace(paraXml.ToString());
 
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);

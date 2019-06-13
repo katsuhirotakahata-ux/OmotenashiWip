@@ -359,7 +359,6 @@ var L30333Const
          * @param {number} state - 警告状態
          */
         setWarning: function (id, no, state) {
-            //L30337.setCheckWarning(id, no, parseInt(state) + 1)
             switch (parseInt(state)) {
                 case 2:
                     L30337.setCheckWarning(id, no, parseInt(state) + 2)
@@ -1144,7 +1143,6 @@ var L30333Const
                 //チップ1つの高さを確認
                 var aChipHgt = $(aChip).outerHeight(true);
                 //カラムの結合数を確認
-                //var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
                 var spanedCols = Math.floor($(elm).width() / $(aChip).outerWidth())
 
                 return aChipHgt * Math.ceil(hasChips / spanedCols);
@@ -1557,14 +1555,8 @@ var L30333Const
 
                     // PUSH通知キュー監視停止
                     gPushQueue.StopMonitor();
-
-                    // SCの社員コードを取得保持
-                    //L30333Model.DragScData.ScCode = L30333.GetChipParameter(event.target, 'data-sc-code');
                 },
                 stop: function (event, ui) {
-
-                    // SCの選択状態を解除
-                    // L30333.scSelectClear();
 
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
@@ -2995,9 +2987,7 @@ $(function () {
                 var chip = L30337.getChipCustomAttributes($(L3Common.formatString('.L30337-divChip[data-id="{0}"][data-chip-no="{1}"]', id, no)));
 
                 // SCが紐づいていたら解除する
-                //if (chip.scCode != undefined && chip.scCode != "") {
                 L30333Biz.SetStaffUnbind(chip.id);
-                //}
 
                 event.stopPropagation();
 

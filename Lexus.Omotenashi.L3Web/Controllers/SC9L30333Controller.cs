@@ -1097,8 +1097,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                //var yoyakuArr = YoyakuCds.Split(',');
-                //var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, Decimal.Parse(yoyakuArr[0]));
                 var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, YoyakuCds);
                 return Json(reserv);
             }

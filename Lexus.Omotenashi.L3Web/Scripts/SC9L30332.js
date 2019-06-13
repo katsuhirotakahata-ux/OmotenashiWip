@@ -543,7 +543,6 @@ var L30332Const;
                             var targetTFloor = [];
                             $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                                //var attr = L30337.getChipCustomAttributes(this);
                                 var target = this.getAttribute('data-floor-code');
 
                                 if ($.inArray(target, targetTFloor) == -1) {
@@ -939,15 +938,8 @@ var L30332Const;
 
                     // PUSH通知キュー監視停止
                     gPushQueue.StopMonitor();
-
-                    // SCの社員コードを取得保持
-                    //L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
                 },
                 stop: function (event, ui) {
-
-                    // SCの選択状態を解除
-                    // L30332.scSelectClear();
-
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
                 },
@@ -1322,7 +1314,6 @@ var L30332Const;
                 // SCエリアを閉じる
                 $("#scArea").animate({ "right": "-240px" }, "fast",
                     function () {
-                        //L30332.changeDisp("ScTitle", false);
                         L30332.changeDisp("#ScAreaList", false);
                         L30332.changeDisp(".ScScrollUp", false);
                         L30332.changeDisp(".ScScrollDown", false);
@@ -1333,8 +1324,6 @@ var L30332Const;
                 $("#scArea").animate({ "right": "0px" }, "fast");
                 L30332.changeDisp("#ScTitle", true);
                 L30332.changeDisp("#ScAreaList", true);
-                //L30332.changeDisp(".ScScrollUp", true);
-                //L30332.changeDisp(".ScScrollDown", true);
                 L30332.dispScroll($("#ScAreaList")[0], '.ScScrollUp', '.ScScrollDown');
 
             }
@@ -1981,8 +1970,6 @@ var L30332Const;
                                               url: data.url
                                           };
                                           L30332.searchSelect(aMode, aKeyWord, obj);
-
-                                          //L30333.highlightChip();
                                       },
                                       function () {
                                           // 検索状態解除

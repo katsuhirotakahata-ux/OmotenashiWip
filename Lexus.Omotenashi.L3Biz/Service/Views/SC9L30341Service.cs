@@ -60,7 +60,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        //public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo)
         public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
@@ -82,7 +81,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             SC9L30341Model ResultData = new SC9L30341Model();
 
-            //ResultData.setParameter(cp.cdKaisya, cp.cdTenpo, customerList);
             ResultData.setParameter(customerList, washManage);
             ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
@@ -99,7 +97,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="target">検索対象</param>
         /// <param name="word">検索条件</param>
         /// <returns></returns>
-        //public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word)
         public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
@@ -137,7 +134,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            //ResultData.setParameter(cdKaisya, cdTenpo, customerList);
             ResultData.setParameter(customerList, washManage);
             ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
@@ -194,7 +190,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, rttId, chipNo, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            //ResultData.setParameter(cdKaisya, cdTenpo, customerList);
             ResultData.setParameter(customerList, washManage);
             ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
@@ -315,8 +310,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>処理結果</returns>
         public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
         {
-            //CommonKey ck = cp.ToCommonKey();
-
             cp.TraceProgress("MoveVisitorSet");
             var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 

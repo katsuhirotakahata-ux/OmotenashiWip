@@ -48,15 +48,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tTableNo">テーブルNo<param>
         /// <returns></returns>
         int SetCancelTaiten(VisitorStatusT_DTO dto, decimal chipNo, string tAreaCd, string tTableNo);
-
-// 使用しなくなったメソッド
-//        /// <summary>
-//        /// 来店者/店内情報テーブルの更新[AF対応前]
-//        /// </summary>
-//        /// <param name="dto">アップデートデータ</param>
-//        /// <param name="chipNo">チップNo</param>
-//        /// <returns></returns>
-//        int SetCancelTaiten(VisitorStatusT_DTO dto, decimal chipNo);
         #endregion
     }
 }

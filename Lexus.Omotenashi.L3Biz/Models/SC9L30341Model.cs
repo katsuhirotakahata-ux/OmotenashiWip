@@ -278,12 +278,8 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
         /// <summary>
         /// パラメータを設定
         /// </summary>
-        //public void setParameter(string kaisyaCd, string tenpoCd, List<SC9L30341_Visitor_DTO> visitorDTO)
         public void setParameter(List<SC9L30341_Visitor_DTO> visitorDTO, string washManage)
         {
-            //CdKaisya = kaisyaCd;
-            //CdTenpo = tenpoCd;
-
             //セルフ洗車モードが有効か？
             var isSelfWashEnabled = L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage);
 
@@ -324,7 +320,6 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
                     data.KbnNouSyasyu = visitor.KbnNouSyasyu;
                     data.CdNoGyotai   = visitor.CdNoGyotai;
                     data.NoNoseiri    = visitor.NoNoseiri;
-                    //data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjNoToroku1 = visitor.KjRikusim + " " + visitor.KbnNouSyasyu;
                     data.MjNoToroku2 = visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjSkaoImg   = Util.GetImagePath(visitor.MjSkaoImg);

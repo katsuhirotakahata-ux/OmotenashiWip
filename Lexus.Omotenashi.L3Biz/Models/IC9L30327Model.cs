@@ -38,59 +38,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public List<L30327_AreaListData> Data { get; set; }
 
-        ///// <summary>
-        ///// レコード総数
-        ///// </summary>
-        //public string Count { get; set; }
-
-        ///// <summary>
-        ///// リスト開始位置
-        ///// </summary>
-        //public string Index { get; set; }
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        //public List<L30327_CustomerInfoData> Data { get; set; }
         #endregion
 
         #region メソッド
-        
-        // 2016/12/12 del 
-        /// <summary>
-        /// パラメータを設定
-        /// </summary>
-        /// <param name="dtReceivedDate">受信日時</param>
-        /// <param name="strResultCode">結果コード</param>
-        /// <param name="strMSG">メッセージ</param>
-        /// <param name="visitorDTO">データ保持クラスIC9L30327_DTO)(</param>
-        //public void setParameter(string strReceivedDate, string strResultCode, string strMSG, List<IC9L30327_DTO> visitorDTO)
-        //{
-
-        //    List<L30327_CustomerInfoData> tList = new List<L30327_CustomerInfoData>();
-        //    if (visitorDTO != null && visitorDTO.Count > 0)
-        //    {
-        //        foreach (var visitor in visitorDTO)
-        //        {
-        //            L30327_CustomerInfoData data = new L30327_CustomerInfoData();
-        //            data.CdRtt = visitor.CdRtt.ToString();
-        //            data.CdCstmr = visitor.CdCstmr.ToString();
-        //            data.KnOkyakuse = visitor.KnOkyakuse;
-        //            data.KnOkyakume = visitor.KnOkyakume;
-        //            data.ImageUrl = visitor.ImageUrl;
-        //            data.RyuuiFlag = visitor.RyuuiFlag;
-        //            tList.Add(data);
-        //        }
-        //        //this.Data = tList.ToArray();
-        //        this.ReceivedDate = strReceivedDate;
-        //        this.TransmissionDate = DateTime.Now.ToString();
-        //        this.ResultCode = strResultCode;
-        //        this.Message = string.Empty;
-        //        this.Count = tList.Count.ToString();
-        //        this.Data = (tList.Count != 0) ? tList : null;
-
-        //    }
-        //}
         #endregion
     }
 

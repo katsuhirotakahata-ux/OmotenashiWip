@@ -235,7 +235,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
-            //ServiceContext.L3PushNotify.SendNotifyTodo(funcId, cp.ToCommonKey(), rttId);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
             return ReturnCode.SUCCESS;

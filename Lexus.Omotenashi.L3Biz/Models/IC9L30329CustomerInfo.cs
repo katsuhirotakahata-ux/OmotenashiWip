@@ -269,15 +269,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string KbServiceDisp { get; set; }
 
-        ///// <summary>
-        ///// 予約情報
-        ///// </summary>
-        //public List<ReservationModel> Reservation { get; set; }
-
         public IC9L30329CustomerInfoData() 
         {
             DrinkCustomerInfo = new List<IC9L30329DrinkCustomerInfo>();
-            //this.Reservation = new List<ReservationModel>();
         }
 
         /// <summary>

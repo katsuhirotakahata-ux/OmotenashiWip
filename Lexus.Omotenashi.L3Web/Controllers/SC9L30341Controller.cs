@@ -99,7 +99,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 //洗車管理機能有無の情報取得
                 CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
                 string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
-                //ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
                 ret = this.Context.SC9L30341.GetViewInfo(CommonParam, washManage);
                 ret.KbServiceDisp = this.GetKbServiceDispVal(CommonParam.cdKaisya, CommonParam.cdTenpo);
                 return PartialView("_TenpoOutList", ret);
@@ -131,7 +130,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 //洗車管理機能の取得
                 CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
                 string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
-                //ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word);
                 ret = this.Context.SC9L30341.GetViewInfo(CommonParam, washManage, target, word);
                 ret.KbServiceDisp = this.GetKbServiceDispVal(CommonParam.cdKaisya, CommonParam.cdTenpo);
                 ret.WashManage = washManage;
@@ -165,7 +163,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
                 string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
 
-                //ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word, rttId, chipNo);
                 ret = this.Context.SC9L30341.GetViewInfo(CommonParam, washManage, target, word, rttId, chipNo);
                 return PartialView("_TenpoOutList", ret);
             }
@@ -589,13 +586,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                // トランザクション処理の開始
-                //this.Context.Start();
-
                 pAreaMaster = Context.SC9L30341.GetPAreaMaster(CommonParam);
-
-                // コミット
-                //this.Context.Success();
             }
             catch (ArgumentException ex)
             {
