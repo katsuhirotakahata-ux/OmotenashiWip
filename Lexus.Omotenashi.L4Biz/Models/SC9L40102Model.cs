@@ -48,5 +48,11 @@ namespace Lexus.Omotenashi.L4Biz.Models
         /// 作業人数
         /// </summary>
         public int WorkerNumber { get; set; }
+
+        /// <summary>
+        /// Lexus店か
+        /// </summary>
+        /// <remarks>True:レクサス店 False:レクサス店以外</remarks>
+        public bool IsLexus { get; set; }
     }
 }

@@ -53,5 +53,11 @@ namespace Lexus.Omotenashi.L4Biz.Models
         /// 一時間当たりの洗車台数
         /// </summary>
         public int WashNumberPerHour { get; set; }
+
+        /// <summary>
+        /// Lexus店か
+        /// </summary>
+        /// <remarks>True:レクサス店 False:レクサス店以外</remarks>
+        public bool IsLexus { get; set; }
     }
 }
