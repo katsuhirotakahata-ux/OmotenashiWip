@@ -1,0 +1,91 @@
+﻿@using Lexus.Omotenashi.L0Biz.Models
+
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09814Model
+
+    <script>
+        L09814.L302M_kosin = '@Model.L302M_DtKosin';
+        L09814.L312M_kosin = '@Model.L312M_DtKosin';
+        L09814.FlgTaiten = @(Model.ShowOutButton ? "true" : "false")
+
+    </script>
+
+        <table class="L09814-layout-table" border="1">
+            <tbody>
+                @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
+                {
+                    <tr class="L09814-layout-row">
+                    @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
+                    {
+                        var dispNo = rows * Model.Layout.Width + cols;
+                        var dispArea = (Model.Layout.DispAreas.Count > 0) ? Model.Layout.DispAreas.DefaultIfEmpty(null).FirstOrDefault(d => d.DispAreaNo == dispNo) : null;
+
+                        if (dispArea == null)
+                        {
+                            dispArea = new Lexus.Omotenashi.L0Biz.Models.SC9L09814.DispArea(dispNo, "", null, "", 0);
+                        }
+                        <td class="L09814-layout-cell" data-dispno="@dispNo">
+                            <!-- 画面初期表示時の各設定値 -->
+                            <input type="hidden" id="before_cdArea_@dispNo" value="@dispArea.AreaCd" />
+                            <input type="hidden" id="before_tableMode_@dispNo" value="@dispArea.TableMode" />
+                            <input type="hidden" id="before_tableName_@dispNo" value="@dispArea.TableName" />
+                            <input type="hidden" id="before_people_@dispNo" value="@dispArea.TableNumbers" />
+
+                            @if (dispNo < 29 || Model.ShowOutButton == false)
+                            {
+                                //通常選択エリア
+                                
+                            <!-- エリア -->
+                            <select class="L09814-select L09814-area" size="1">
+                                <option value="" data-kbDispCapa="">なし</option>
+                            @foreach (var area in Model.Areas)
+                            {
+                                <option value="@area.Id" data-kbdispcapa="@area.DispCapaMode" @(dispArea.AreaCd == area.Id ? "selected" : "")>@area.Name</option>
+                            
+                            }
+                            </select>
+
+                            <!-- テーブル状態 -->
+                            <select class="L09814-select L09814-table-mode L09814-table-mode-none">
+                                <option value=""></option>
+                            </select>
+                            <select class="L09814-select L09814-table-mode L09814-table-mode-table">
+                                <option value="0" @(dispArea.TableMode == "0" ? "selected" : "")>なし</option>
+                                <option value="1" @(dispArea.TableMode == "1" ? "selected" : "")>個別</option>
+                            </select>
+                            <select class="L09814-select L09814-table-mode L09814-table-mode-merge">
+                                <option value="2" @(dispArea.TableMode == "2" ? "selected" : "")>連結</option>
+                            </select>
+
+                            <!-- テーブル名 -->
+                            <input type="text" class="L09814-tableName" value="@dispArea.TableName" maxlength="20">
+
+                            <!-- テーブル席数 -->
+                            <select class="L09814-select L09814-people L09814-people-input">
+                                @foreach (var tableNum in Model.NoPeoples)
+                                {
+                                    <option value="@tableNum" @(dispArea.TableNumbers.ToString() == tableNum ? "selected" : "")>@tableNum</option>
+                                }
+                            </select>
+
+                            <select class="L09814-select L09814-people L09814-people-none">
+                                <option value="">なし</option>
+                            </select>
+                            }
+                            else
+                            {
+                                //退店ボタンエリア
+                                <div id="L09814-out-btn-wrap">
+                                    <div id="L09814-out-btn" style='background-image: url("@Url.Content("~/image/SC9L09814/button_blue1.png")");'>
+                                        <div>
+                                            <img class="L09814-out-btn-img" src="~/Image/SC9L09814/taiten1.png" draggable="false" />
+                                        </div>
+                                        <div class="L09814-out-btn-text">退店</div>
+                                    </div>
+                                </div>
+                            }
+                        </td>
+                    }
+                    </tr>
+                }
+            </tbody>
+        </table>

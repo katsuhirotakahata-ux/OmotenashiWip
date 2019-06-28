@@ -92,6 +92,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IStoreTypeService _StoreTypeService;
         // おもてなし-1004 y.abe 2019/06/04 END
 
+        private ISC9L09814Service _SC9L09814;
+
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
         private ITVWL303MService _TVWL303MService = null;
@@ -619,6 +621,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _StoreTypeService ?? (_StoreTypeService = BizProxy<IStoreTypeService>.Create(new StoreTypeService(this))); }
         }
         // おもてなし-1004 y.abe 2019/06/04 END
+        
+        /// <summary>
+        /// フロアレイアウトマスメン用サービスを取得する
+        /// </summary>
+        public ISC9L09814Service SC9L09814
+        {
+            get { return _SC9L09814 ?? (_SC9L09814 = BizProxy<IInformationMarkService>.Create(new SC9L09814Service((L0ServiceContext)this))); }
+        }
 
         #region テーブル
         public ITVWL310TService TVWL310TService

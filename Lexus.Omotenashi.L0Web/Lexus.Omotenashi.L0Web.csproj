@@ -204,6 +204,7 @@
     <Compile Include="Controllers\SC9L09803Controller.cs" />
     <Compile Include="Controllers\SC9L09811Controller.cs" />
     <Compile Include="Controllers\SC9L09812Controller.cs" />
+    <Compile Include="Controllers\SC9L09814Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -254,6 +255,7 @@
     <Content Include="Content\SC9L09803.css" />
     <Content Include="Content\SC9L09811.css" />
     <Content Include="Content\SC9L09812.css" />
+    <Content Include="Content\SC9L09814.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
@@ -470,7 +472,10 @@
     <Content Include="Image\SC9L00252\pop_header1.png" />
     <Content Include="Image\SC9L00252\pop_header2.png" />
     <Content Include="Image\SC9L00252\pop_header3.png" />
+    <Content Include="Image\SC9L09814\button_blue1.png" />
+    <Content Include="Image\SC9L09814\Taiten1.png" />
     <Content Include="Image\setting.png" />
+    <Content Include="Image\tabHeader.png" />
     <Content Include="Image\tab_btn01_off.png" />
     <Content Include="Image\tab_btn01_on.png" />
     <Content Include="Image\tab_btn02_off.png" />
@@ -547,6 +552,7 @@
     <Content Include="Scripts\SC9L09811.js" />
     <Content Include="Scripts\SC9L09812PopUp.js" />
     <Content Include="Scripts\SC9L09812.js" />
+    <Content Include="Scripts\SC9L09814.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
@@ -636,6 +642,9 @@
     <Content Include="Views\SC9L09803\Index.cshtml" />
     <Content Include="Views\SC9L09811\Index.cshtml" />
     <Content Include="Views\SC9L09812\Index.cshtml" />
+    <Content Include="Views\SC9L09814\Index.cshtml" />
+    <Content Include="Views\SC9L09814\_Tab.cshtml" />
+    <Content Include="Views\SC9L09814\_Area.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

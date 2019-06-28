@@ -95,6 +95,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         private IBC9L09904Repository _BC9L09904Repository;
 
+        private ISC9L09814Repository _ISC9L09814;
+
         #region テーブル
         private ITVWL301TRepository _TVWL301T;
         private ITVWL303TRepository _TVWL303T;
@@ -409,6 +411,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IBC9L09904Repository BC9L09904
         {
             get { return _BC9L09904Repository ?? (_BC9L09904Repository = new BC9L09904Repository(this)); }
+        }
+
+        public ISC9L09814Repository SC9L09814
+        {
+            get { return _ISC9L09814 ?? (_ISC9L09814 = DbProxy<ISC9L09814Repository>.Create(new SC9L09814Repository(this))); }
         }
 
         #region テーブルアクセス

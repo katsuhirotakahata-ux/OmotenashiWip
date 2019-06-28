@@ -1,0 +1,324 @@
+﻿* {
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+            user-select: none;
+}
+
+html {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(185deg, rgb(208, 208, 208), rgb(95, 95, 95));
+    color: white;
+    font-size: 64px;
+    height:100%;
+}
+
+body {
+    /*height: 100%;
+    width: 1536px;
+    position: fixed;*/
+    background-repeat:round;
+    background-image: url(../Image/background1.png);
+    height:100%;
+    width:100%;
+    overflow:hidden;
+}
+
+#L09814-root {
+    display: flex;
+    display: -webkit-flex;
+    -webkit-flex-direction: column;
+            flex-direction: column;
+    height: 91%;
+    -webkit-justify-content: space-between;
+            justify-content: space-between;
+    -webkit-align-content: center;
+            align-content: center;
+    margin: 12px;
+    border-radius: 6px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: black;
+    background: linear-gradient(185deg, rgb(100, 100, 100), rgb(50, 50, 50));
+    padding: 8px;
+}
+
+/* タイトル */
+#L09814-title {
+    -webkit-flex: 0 0 content;
+            flex: 0 0 content;
+    width: 100%;
+    -webkit-align-self: center;
+            align-self: center;
+    text-align: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+#L09814-bottom {
+    -webkit-flex: 0 0 content;
+            flex: 0 0 content;
+    display: flex;
+    display: -webkit-flex;
+    -webkit-flex-direction: row;
+            flex-direction: row;
+    -webkit-justify-content: center;
+            justify-content: center;
+    -webkit-align-content: center;
+            align-content: center;
+    margin-top: 10px;
+}
+
+/* ボタン共通 */
+.L09814-btn {
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    text-align: center;
+    padding: 2px;
+    cursor: pointer;
+}
+
+/* 登録・キャンセルボタン */
+#L09814-cancel-btn {
+    margin-right: 20px;
+}
+#L09814-regist-btn {
+    margin-left: 20px;
+}
+
+/* 画面ローディング */
+#divLoadingIcon {
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    z-index: 100;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+    border-radius: 5px;
+}
+
+#imgLoadingIcon {
+    -webkit-animation: LoadingAnimation 2s linear infinite;
+            animation: LoadingAnimation 2s linear infinite;
+    left: 48%;
+    top: 45%;
+    width: 75px;
+    height: 75px;
+    position: absolute;
+}
+
+/* Tab */
+.L09814-tab-base {
+    background: rgba(158, 158, 158, 0.6);
+    height: 100%;
+    margin: 5px;
+    padding: 5px;
+}
+
+.L09814-tab {
+    display: flex;
+    flex-direction: row;
+    height: 71px;
+    padding-top: 4px;
+    width: 100%;
+}
+
+/* タブ共通 */
+.L09814-tab-item {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 250px;
+    align-content: center;
+    padding-left: 5px;
+    text-align: center;
+    justify-content: center;
+    background-repeat: no-repeat;
+    text-shadow: -1px 1px 2px dimgray;
+    border: 0;
+}
+
+.L09814-tab-label {
+    /* 3点リーダーでの省略用 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    position: relative;
+    font-size: 25px;
+}
+
+/* 未選択タブ */
+.L09814-tab-item-normal {
+    quotes: " " " ";
+    background: transparent;
+    color: black;
+    cursor: pointer;
+}
+
+/* 区切り */
+.L09814-tab-item-normal + .L09814-tab-item-normal {
+    border-style: solid;
+    border-left-width: 1px;
+    border-color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.L09814-tab > .L09814-tab-item-normal:first-child {
+    border-style: solid;
+    border-left-width: 1px;
+    border-color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.L09814-tab > .L09814-tab-item-normal:last-child {
+    border-style: solid;
+    border-right-width: 1px;
+    border-color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* 選択タブ */
+.L09814-tab-item-active {
+    color: white;
+    cursor:default;
+}
+
+/* コンテンツ */
+#L09814-layout {
+    background: #1E1E1E;
+    height: 919px;
+    position: relative;
+    overflow: hidden;
+    padding-top: 10px;
+}
+
+/* レイアウトテーブル全体*/
+.L09814-layout-table {
+    border: 1px solid dimgray;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+/* レイアウトテーブル行*/
+.L09814-layout-row {
+    /*border: 1px solid dimgray;*/
+    height: 135px;
+}
+
+/* レイアウトテーブルセル*/
+.L09814-layout-cell {
+    border: 1px solid black;
+    width: 230px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    line-height: 1em;
+    padding: 5px 0px 0px 13px;
+    vertical-align: top;
+}
+
+/* セレクトボックス共通 */
+select::-ms-expand {
+    display: none;
+}
+
+.L09814-select {
+    border: none;
+    border-radius: 2px;
+    background: url("../Image/Common/dropdown2.png") no-repeat;
+    background-size: 100% 100%;
+    margin-top: 5px;
+    width: 94%;
+    padding-right: 63px;
+}
+
+/* エリア入力 */
+.L09814-area {
+}
+
+/* テーブル状態(共通) */
+.L09814-table-mode {
+}
+
+/* テーブル状態(個別) */
+.L09814-table-mode-none {
+}
+
+/* テーブル状態(結合) */
+.L09814-table-mode-table {
+}
+
+/* テーブル状態(結合) */
+.L09814-table-mode-merge {
+}
+
+/* テーブル名 */
+.L09814-tableName {
+    width: 94%;
+    border-radius: 5px;
+}
+
+.L09814-tableName:disabled {
+    background-color:#999999;
+}
+
+/* テーブル席数(共通) */
+.L09814-people {
+}
+
+/* テーブル席数(選択無し) */
+.L09814-people-input {
+}
+
+/* テーブル席数(選択無し) */
+.L09814-people-none {
+}
+
+/* 退店ボタン表示 */
+#L09814-out-btn-wrap {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    height: 100%;
+    width: 94%;
+}
+
+#L09814-out-btn {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-content: center;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    vertical-align: middle;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    padding-top: 10px;
+    font-weight: bold;
+}
+
+#L09814-out-btn > div {
+    flex: 0 0 auto;
+    text-shadow: -1px 1px 3px #336;
+}
+
+.L09814-out-btn-text {
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
