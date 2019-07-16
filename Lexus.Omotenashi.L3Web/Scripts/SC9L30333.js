@@ -676,6 +676,10 @@ var L30333Const
                         if (2 <= value) {
                             var errorObject = {"method": "loadVisitorTable", "code": "おもてなし-1018", "type": "same chip"};
                             errorObject["cdRttChipNoList"] = cdRttChipNoList;
+                            var logResData = data.replace(/</g, "&lt;");
+                            logResData = logResData.replace(/>/g, "&gt;");
+                            logResData = logResData.replace(/ +/g, " ");
+                            errorObject["data"] = logResData;
                             Common.errorLog(JSON.stringify(errorObject));
                             return false;
                         }
