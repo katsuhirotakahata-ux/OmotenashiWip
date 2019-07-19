@@ -1142,6 +1142,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlException)
             {
@@ -1291,7 +1294,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     result.resultCode = wex.ResultCode;
                     result.resultMessage = wex.Message;
                     resultList.Add(result);
-                    Log.Error(wex.Message);
+                    // おもてなし-1183 sh.ka 2019/07/19 START
+                    //Log.Error(wex.Message);
+                    Log.Error(wex.ToString());
+                    // おもてなし-1183 sh.ka 2019/07/19 END
                 }
                 catch (XmlException xmlEx)
                 {
@@ -1374,6 +1380,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1547,6 +1556,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 resultCode = wex.ResultCode;
                 message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1657,6 +1669,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1756,6 +1771,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     ResultCode = wex.ResultCode,
                     Message = wex.Message
                 });
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1985,6 +2003,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     resultCode = wex.ResultCode;
                     message = wex.Message;
                     Log.Info(string.Format("WebServiceException Occurred. ResultCode:{0} Message:{1}", resultCode, message));
+                    // おもてなし-1183 sh.ka 2019/07/19 START
+                    Log.Error(wex.ToString());
+                    // おもてなし-1183 sh.ka 2019/07/19 END
                 }
                 catch (XmlException xmlEx)
                 {
@@ -2096,6 +2117,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -2206,6 +2230,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {

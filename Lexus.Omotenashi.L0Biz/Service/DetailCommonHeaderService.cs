@@ -77,7 +77,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 引数チェック
             if (!CheckId(yoyakuCd) && !CheckId(rttCd) && (!CheckId(cstmrCd) && !CheckId(vclCd)))
             {
-                throw new ArgumentException("引数エラー");
+                // おもてなし-1190 sh.ka 2019/07/19 START
+                //throw new ArgumentException("引数エラー");
+                throw new ArgumentException("引数エラー" + string.Format("<yoyakuCd:{0},rttCd:{1},cstmrCd:{2},vclCd:{3},cstmrCd:{4},tenpoCd:{5}>"
+                    , yoyakuCd == null ? "null" : yoyakuCd.ToString(), rttCd == null ? "null" : rttCd.ToString(), cstmrCd == null ? "null" : cstmrCd.ToString()
+                    , vclCd == null ? "null" : vclCd.ToString(), cstmrCd == null ? "null" : cstmrCd.ToString(), tenpoCd == null ? "null" : tenpoCd.ToString()));
+                // おもてなし-1190 sh.ka 2019/07/19 END
             }
 
             if (CheckId(rttCd))
