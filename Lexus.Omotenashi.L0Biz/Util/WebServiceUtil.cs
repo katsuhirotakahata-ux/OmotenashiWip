@@ -357,7 +357,10 @@ namespace Lexus.Omotenashi.L0Biz.Util
         {
             if (target.Length > size)
             {
-                throw new WebServiceException(ErrorType.Length + itemCode, ErrorTypeMessage.Length);
+                // おもてなし-1183 y.abe 2019/06/28 START
+                //throw new WebServiceException(ErrorType.Length + itemCode, ErrorTypeMessage.Length);
+                throw new WebServiceException(ErrorType.Length + itemCode, string.Format(ErrorTypeMessage.Length + "<Target:{0}, ItemCode:{1}, Actual:{2}, Expected:{3}>", target, itemCode, target.Length, size));
+                // おもてなし-1183 y.abe 2019/06/28 END
             }
         }
 

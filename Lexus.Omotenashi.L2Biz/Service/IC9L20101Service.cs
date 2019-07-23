@@ -664,6 +664,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
 
+            // おもてなし-1155 y.abe 2019/06/28 START
+            L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+            var dto = l0DbAccessContext.KeyTagLabel.GetKagiTag(rttCd);
+            if (dto == null)
+            {
+                Log.Error(string.Format("来店リストViewが取得できませんでした。 <rttCd:{0}>", rttCd));
+            }
+
+            DataTable dt = l0DbAccessContext.NotifyVisitInfomation.GetNotifyVisitInfoOrg(rttCd);
+            if (dt.Rows.Count == 0)
+            {
+                Log.Error(string.Format("来店通知テーブルが取得できませんでした。 <rttCd:{0}>", rttCd));
+            }
+            // おもてなし-1155 y.abe 2019/06/28 END
+
             Log.Trace(" 鍵タグラベルの印刷 開始");
             l0ServiceContext.KeyTagLabelService.Print(
                                                     kaisyaCd,

@@ -184,7 +184,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             HttpResponseMessage response = client.PostAsync(_pushUrl, content).Result;
             if (!response.IsSuccessStatusCode)
             {
-                Log.Error("PushServer response .. " + response.ToString());
+                // おもてなし-1189 sh.ka 2019/07/19 START
+                //Log.Error("PushServer response .. " + response.ToString());
+                Log.Error("PushServer response .. " + response.ToString() + "\n" + xml + "\n" + string.Format("<_pushUrl:{0}>", _pushUrl));
+                // おもてなし-1189 sh.ka 2019/07/19 END
                 throw new ApplicationException(response.ToString());
             }
         }
