@@ -467,7 +467,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     else if ("HAITA".Equals(ret))
                     {
                         resultCode = "HAITA";
-                        Log.Error(string.Format("洗車予約キャンセル排他エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        // おもてなし-1193 sh.ka 2019/07/25 START
+                        //Log.Error(string.Format("洗車予約キャンセル排他エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        Log.Info(string.Format("洗車予約キャンセル排他制御(お出迎え中のため中断):kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        // おもてなし-1193 sh.ka 2019/07/25 END
                         msg = Message[Msg.MSG00228003];
                     }
                     else
