@@ -211,8 +211,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <remarks>本メソッドは受付完了前のみ使用可能です。受付完了後に実施すると、対象予約が直近ではなく、予約当日の別時刻の予約（次の予約）になりデータに矛盾が生じます。</remarks>
         public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
         {
+            // おもてなし-953 sh.ka 2019/08/01 START
             // 来店目的ワークから、来店予定リストにマージ（削除以外）
-            DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
+            int ret = DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
+            if (ret != 0) 
+            {
+                return ret;
+            }
+            // おもてなし-953 sh.ka 2019/08/01 END
 
             // 来店目的ワークから、来店予定リストにマージ（削除）
             DbContext.VisitPurposeInfo.UpdateVisitPurposeDelete(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
