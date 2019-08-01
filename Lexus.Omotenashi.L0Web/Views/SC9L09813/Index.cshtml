@@ -1,0 +1,50 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09813Model
+@{
+    ViewBag.Title = "店内エリア設定";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Css("~/Content/SC9L09813.css")
+@Html.Js("~/Scripts/SC9L09813.js")
+<script>
+    SC9L09813.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09813.ACTIONS.COMMIT = '@Url.Action("Commit")';
+    SC9L09813.cdKaisya = "@Model.cdKaisya";
+    SC9L09813.cdTenpo = "@Model.cdTenpo";
+</script>
+
+<!-- Loading -->
+<div id="SC9L09813-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<form>
+<div class="SC9L09813-main">
+    <div class="SC9L09813-contents-area">
+        <div class="SC9L09813-list-area">
+            <div class="SC9L09813-list-header">
+                <div class="SC9L09813-list-delete">削除</div>
+                <div class="SC9L09813-list-cd-tarea">エリア区分</div>
+                <div class="SC9L09813-list-mj-taname">表示名(PC)</div>
+                <div class="SC9L09813-list-mj-tanamea">表示名(AW)</div>
+                <div class="SC9L09813-list-cd-tfloor">表示フロア</div>
+                <div class="SC9L09813-list-nu-dispordr">表示順</div>
+                <div class="SC9L09813-list-no-randon">受付アンドン表示順</div>
+                <div class="SC9L09813-list-kb-dispcapa">エリア分割設定</div>
+                <div class="SC9L09813-list-kb-teicyaalert">呈茶アラート</div>
+                <div class="SC9L09813-list-kb-teicyaarea">呈茶エリア名</div>
+                <div class="SC9L09813-list-addbtn">追加</div>
+                <div></div>
+            </div>
+            <div class="SC9L09813-list-add"></div>
+            <div class="SC9L09813-list-body"></div>
+        </div>
+    </div>
+    <div class="SC9L09813-button-area">
+        <div id="SC9L09813-cancel-button" class="SC9L09813-button">キャンセル</div>
+        <div id="SC9L09813-update-button" class="SC9L09813-button">登録</div>
+    </div>
+</div>
+</form>

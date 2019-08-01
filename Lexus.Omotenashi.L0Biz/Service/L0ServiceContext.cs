@@ -79,6 +79,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09805Service _SC9L09805;
         private ISC9L09806Service _SC9L09806;
         private ISC9L09807Service _SC9L09807;
+        private ISC9L09813Service _SC9L09813;
 
         private ISC9L00401Service _SC9L00401;
 
@@ -554,6 +555,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L09807Service SC9L09807
         {
             get { return _SC9L09807 ?? (_SC9L09807 = BizProxy<ISC9L09807Service>.Create(new SC9L09807Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09813Service SC9L09813
+        {
+            get { return _SC9L09813 ?? (_SC9L09813 = BizProxy<ISC9L09813Service>.Create(new SC9L09813Service((L0ServiceContext)this))); }
         }
 
         /// <summary>

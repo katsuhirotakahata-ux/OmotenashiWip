@@ -167,6 +167,7 @@
     <Compile Include="Models\SC9L09807Model.cs" />
     <Compile Include="Models\SC9L09803Model.cs" />
     <Compile Include="Models\SC9L09814Model.cs" />
+    <Compile Include="Models\SC9L09813Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\SystemUrlMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
@@ -231,6 +232,7 @@
     <Compile Include="Service\Interface\IRFtagInfoService.cs" />
     <Compile Include="Service\Interface\ISC9L00401Service.cs" />
     <Compile Include="Service\Interface\ISC9L09803Service.cs" />
+    <Compile Include="Service\Interface\ISC9L09813Service.cs" />
     <Compile Include="Service\Interface\IScStaffControlService.cs" />
     <Compile Include="Service\Interface\ISC9L09801Service.cs" />
     <Compile Include="Service\Interface\ISC9L09802Service.cs" />
@@ -274,6 +276,7 @@
     <Compile Include="Service\SC9L00242Service.cs" />
     <Compile Include="Service\SC9L00401Service.cs" />
     <Compile Include="Service\SC9L09803Service.cs" />
+    <Compile Include="Service\SC9L09813Service.cs" />
     <Compile Include="Service\ScStaffControlService.cs" />
     <Compile Include="Service\SC9L09801Service.cs" />
     <Compile Include="Service\SC9L09802Service.cs" />
