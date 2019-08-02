@@ -856,6 +856,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     else
                     {                        
                         Log.Error(string.Format("来店目的ワークを来店予定リストにマージする処理で、予期せぬ例外が発生しました。 <cdKaisya:{0}>,<cdTenpo:{1}>,<cdVcl:{2}>,<cdCstmr:{3}>,<dtRaiten:{4}>,<cdRtt:{5}>", cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt));
+                        Log.Error(ex.StackTrace);
                     }
                     return errorCode;
                 }
