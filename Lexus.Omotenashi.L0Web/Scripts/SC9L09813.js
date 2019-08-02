@@ -725,8 +725,10 @@ SC9L09813.addRowToList = function () {
                 }
             });
 
-            // 表示順変更対象の表示順配列を昇順にソート
-            nuDispordrList = nuDispordrList.sort();
+            // 表示順変更対象の表示順配列を数値順に昇順にソート
+            nuDispordrList.sort(function (a,  b) {
+                return (a < b ? -1 : 1);
+            });
 
             // 表示順変更対象の表示順配列から対象の targetSelectList を取得する
             var targetSelectList = [];
@@ -1116,11 +1118,13 @@ SC9L09813.validateListData = function () {
  */
 SC9L09813.getModel = function () {
     var model = new Array();
+    var deleteFlg = false;
     $("div.SC9L09813-list-row").each(function (idx, val) {
         var kbDelete = $(val).find("input[name=kbDelete]").prop("checked");
 
         // 削除にチェックがある場合はリクエストパラメータに含めない
         if (kbDelete) {
+            deleteFlg = true;
             return true;
         }
 
@@ -1138,6 +1142,21 @@ SC9L09813.getModel = function () {
         m.kbTeicyaarea= $(val).find("select[name=kbTeicyaarea]").val();
         model.push(m);
     });
+
+    // 表示順の自動採番フラグの設定がオンの場合
+    if (SC9L09813.autoNumberingFlg) {
+        // 削除が行われた場合
+        if (deleteFlg) {
+            // 表示順でソート
+            model.sort(function (a, b) {
+                return (a.nuDispordr < b.nuDispordr ? -1 : 1);
+            });
+            // 配列インデックスを表示順として利用(番号を詰める)
+            model.forEach(function (val, idx) {
+                val.nuDispordr = String(idx);
+            });
+        }
+    }
     return model;
 };
 
