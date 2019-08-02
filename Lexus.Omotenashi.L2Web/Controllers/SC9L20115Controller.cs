@@ -124,6 +124,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         private const string HurryUpDisplayTimeDefault = "10";
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            /// <remarks>既に別端末にて、受付完了の為画面を最新化します。</remarks>
+            public static readonly int ExclusiveError = 7000;
+
+        }
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -817,8 +834,19 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 int ret = l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
                 if (ret != 0) 
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
                     resultCode = ret.ToString();
-                    message = Message[Msg.MSG20115001];
+                    if (ret == ResultCode.ExclusiveError)
+                    {
+                        // 排他エラーメッセージ
+                        message = Message[Msg.MSG20115001];
+                    }
+                    else 
+                    {
+                        // システムエラーメッセージ
+                        message = Message[Msg.MSG20115004];
+                    }
                     Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                     return Json(new { ResultCode = resultCode, Message = message });
                 }

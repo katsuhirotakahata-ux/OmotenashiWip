@@ -30,6 +30,22 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            /// <remarks>既に別端末にて、受付完了の為画面を最新化します。</remarks>
+            public static readonly int ExclusiveError = 7000;
+
+        }
+
+        #endregion
         #region 公開関数
 
         /// <summary>
@@ -834,7 +850,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     int errorCode = 9999;
                     if (ex.Message.Contains("ORA-00001"))
                     {
-                        errorCode = -1;
+                        errorCode = ResultCode.ExclusiveError;
                         Log.Info("同タイミングで受付完了を行ったことによる一意制約違反。先に処理された方にて受付完了処理は済んでいるため、後に処理された方(一意制約違反が発生した方)は、処理中断で問題なし。");
                     }
                     else

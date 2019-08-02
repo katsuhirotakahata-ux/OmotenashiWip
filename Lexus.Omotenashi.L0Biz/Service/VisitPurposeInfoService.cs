@@ -214,7 +214,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // おもてなし-953 sh.ka 2019/08/01 START
             // 来店目的ワークから、来店予定リストにマージ（削除以外）
             int ret = DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
-            if (ret != 0) 
+            if (ret != 1) 
             {
                 return ret;
             }
