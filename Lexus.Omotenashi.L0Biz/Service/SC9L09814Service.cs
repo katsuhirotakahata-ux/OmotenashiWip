@@ -25,8 +25,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region 定数
         private const string FUNC_ID = "SC9L09814";
         private const string TABLE_MODE_NONE = "0";         // テーブル状態(無し)
-        private const string TABLE_MODE_INDIVIDUAL = "1";   // テーブル状態(個別)
-        private const string TABLE_MODE_MERGE = "2";        // テーブル状態(連結)
+        private const string TABLE_MODE_INDIVIDUAL = "1";   // テーブル状態(分割あり or 分割+席数あり)
+        private const string TABLE_MODE_MERGE = "2";        // テーブル状態(分割なし)
         #endregion
 
         #region コンストラクタ
@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // エリア選択がされていないセルの場合は次のループへ
                         if (areaCd == null || areaCd.Length == 0) continue;
 
-                        // テーブル状態が"連結"以外の場合は、TVWL302Mの登録処理に進む
+                        // テーブル状態が"分割なし"以外の場合は、TVWL302Mの登録処理に進む
                         if (tableMode != TABLE_MODE_MERGE)
                         {
                             // そのエリアに該当するテーブルNoのデータが無ければ初期値として1で設定
@@ -273,6 +273,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (area != null)
                 {
                     dispCapa = area.DispCapaMode;
+                    dArea.DispCapaMode = dispCapa;
                 }
 
                 var areaTable = new AreaTable();
@@ -296,12 +297,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // そのエリアの表示順に該当するテーブルデータがなければテーブル状態以外はセットしない
                     if (dispCapa == "0")
                     {
-                        // 連結
+                        // 分割なし
                         dArea.TableMode = TABLE_MODE_MERGE;
                     }
                     else 
                     {
-                        // テーブルなし
+                        // 分割あり or 分割+席数あり
                         dArea.TableMode = TABLE_MODE_NONE;
                     }
 

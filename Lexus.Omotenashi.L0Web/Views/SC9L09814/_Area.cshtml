@@ -50,10 +50,11 @@
                             </select>
                             <select class="L09814-select L09814-table-mode L09814-table-mode-table">
                                 <option value="0" @(dispArea.TableMode == "0" ? "selected" : "")>なし</option>
-                                <option value="1" @(dispArea.TableMode == "1" ? "selected" : "")>個別</option>
+                                <!-- KB_DISPKAPA が 1, 2 の場合 text は js でセットする -->
+                                <option value="1" @(dispArea.TableMode == "1" ? "selected" : "")></option>
                             </select>
                             <select class="L09814-select L09814-table-mode L09814-table-mode-merge">
-                                <option value="2" @(dispArea.TableMode == "2" ? "selected" : "")>連結</option>
+                                <option value="2" @(dispArea.TableMode == "2" ? "selected" : "")>分割なし</option>
                             </select>
 
                             <!-- テーブル名 -->

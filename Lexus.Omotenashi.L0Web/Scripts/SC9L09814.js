@@ -44,6 +44,8 @@ L09814 = {
     KB_DISP_CAPA_MERGE: "0",
     KB_DISP_CAPA_TABLE: "1",
     KB_DISP_CAPA_PEOPLE: "2",
+    KB_DISP_CAPA_TABLE_LABEL: "分割あり",
+    KB_DISP_CAPA_PEOPLE_LABEL: "分割(+席数)あり",
     TABLE_MODE_NONE: "0",
     TABLE_MODE_INDIVIDUAL: "1",
     TABLE_MODE_MERGE: "2",
@@ -196,6 +198,10 @@ L09814 = {
                 // テーブル状態の選択によってテーブル席数とテーブル名の入力可否を変更
                 dispTableModeObj = $(cellObj).find(".L09814-table-mode-table");
                 L09814.checkTableMode(dispTableModeObj);
+                // セレクトボックスのキャプションを変更
+                if ($(cellObj).find(".L09814-table-mode-table option").length == 2) {
+                    $(cellObj).find(".L09814-table-mode-table option[value='1']").text(L09814.KB_DISP_CAPA_TABLE_LABEL);
+                }
 
                 // テーブル席数選択を"1"固定で変更不可に
                 $(cellObj).find(".L09814-people-input").val(L09814.TABLENUMBER_MODE_1);
@@ -206,6 +212,10 @@ L09814 = {
                 // テーブル状態の選択によってテーブル席数とテーブル名の入力可否を変更
                 dispTableModeObj = $(cellObj).find(".L09814-table-mode-table");
                 L09814.checkTableMode(dispTableModeObj);
+                // セレクトボックスのキャプションを変更
+                if ($(cellObj).find(".L09814-table-mode-table option").length == 2) {
+                    $(cellObj).find(".L09814-table-mode-table option[value='1']").text(L09814.KB_DISP_CAPA_PEOPLE_LABEL);
+                }
 
                 break;
             default:    // なし選択時
@@ -260,7 +270,7 @@ L09814 = {
 	    // 文字列を配列に変換
 	    var strAry = str.split("");
 
-	    for (i = 0; i < strAry.length; i++, resultLen++) {
+	    for (var i = 0; i < strAry.length; i++, resultLen++) {
 	        if (str[i].match(/[ｦ-ﾟ]+/)) {
 	            // 半角カタカナ(0xA6-0xDF)
 	            len++;

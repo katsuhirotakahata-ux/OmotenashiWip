@@ -206,6 +206,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
             public string TableMode { get; set; }
 
             /// <summary>
+            /// 残席表示区分
+            /// </summary>
+            public string DispCapaMode { get; set; }
+
+            /// <summary>
             /// テーブル名
             /// </summary>
             public string TableName { get; set; }
