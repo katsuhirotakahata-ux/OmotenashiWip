@@ -568,6 +568,8 @@ L09814 = {
                         // 成功時は成功メッセージ表示のみ
                         alert(L09814.ERRMSG_REGISTDATA_SUCCESS);
 
+                        // XXX レイアウトの再取得をするため処理中パネルの非表示はしない
+
                         // レイアウトの再取得
                         L09814.getLayoutData();
 
@@ -575,15 +577,16 @@ L09814 = {
                         // 排他失敗時は排他失敗メッセージ表示とレイアウト再取得
                         alert(L09814.ERRMSG_REGISTDATA_EXCLUSIVE);
 
+                        // XXX レイアウトの再取得をするため処理中パネルの非表示はしない
+
                         // 現在のタブのレイアウト再取得
                         L09814.getLayoutData();
                     } else {
                         // その他失敗時は失敗メッセージ表示
                         alert(L09814.ERRMSG_REGISTDATA_FAILED);
+                        // 処理中パネルの非表示
+                        L09814.offLoadingPanel();
                     }
-
-                    // 処理中パネルの非表示
-                    L09814.offLoadingPanel();
                 },
                 error: function (data) {
                     // 何らかデータ登録に失敗した場合はエラーメッセージ表示
