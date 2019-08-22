@@ -681,7 +681,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     };
 
                     // 顔紐付け処理
-                    l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
+                    // おもてなし-1094 sh.ka 2019/08/22 START
+                    string ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
+                    if (ret.Equals(ResultCode.ExclusiveError.ToString())) 
+                    {
+                        // トランザクション終了[ロールバック]
+                        this.Context.Abort();
+                        resultCode = ResultCode.ExclusiveError.ToString();
+
+                        // 排他エラー
+                        message = Message[Msg.MSG20115001];
+
+                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        return Json(new { ResultCode = resultCode, Message = message });
+
+                    }
+                    // おもてなし-1094 sh.ka 2019/08/22 END
                     isSuccess = true;
                 }
                 
@@ -749,15 +764,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 resultCode = "9999";
 
-                if (aex.Message == "7000")
-                {
-                    // 排他エラー
-                    message = Message[Msg.MSG20115001];
-                }
-                else
-                {
-                    message = Message[Msg.MSG20115014];
-                }
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                //if (aex.Message == "7000")
+                //{
+                //    // 排他エラー
+                //    message = Message[Msg.MSG20115001];
+                //}
+                //else
+                //{
+                message = Message[Msg.MSG20115014];
+                //}
+                // おもてなし-1094 sh.ka 2019/08/22 END
             }
             catch (Exception e)
             {
