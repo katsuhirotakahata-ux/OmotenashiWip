@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         SC9L09804StaffInformation GetStaffInformation(string cdKaisya, string cdTenpo, string cdSyain);
 
         /// <summary>
-        /// スタッフマスタ情報取得
+        /// スタッフマスタ件数取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdSyain">社員コード</param>

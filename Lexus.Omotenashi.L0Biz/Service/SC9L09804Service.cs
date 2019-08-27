@@ -116,7 +116,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// スタッフマスタ情報取得
+        /// スタッフマスタ件数取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdSyain">社員コード</param>
@@ -126,6 +126,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // スタッフ情報取得
             DataTable staffDb = this.DbContext.SC9L09804.GetStaffDb(cdKaisya, cdSyain);
 
+            // スタッフマスタ件数取得
             if (staffDb == null)
             {
                 return 0;
