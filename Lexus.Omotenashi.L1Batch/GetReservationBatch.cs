@@ -78,8 +78,11 @@ namespace Lexus.Omotenashi.L1Batch
                     {
                         // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
                         Log.Error(string.Format("GetReservation End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
-                        Log.Error(e.Message);
-                        Log.Error(e.StackTrace);
+                        // おもてなし-1203 sh.ka 2019/08/28 START
+                        //Log.Error(e.Message);
+                        //Log.Error(e.StackTrace);
+                        Log.Error(e.ToString());
+                        // おもてなし-1203 sh.ka 2019/08/28 END
                     }
                 }
 

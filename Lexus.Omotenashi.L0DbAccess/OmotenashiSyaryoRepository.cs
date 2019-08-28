@@ -8,6 +8,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -256,7 +257,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL011T Update Error", ex);
+                // おもてなし-1203 sh.ka 2019/08/28 START
+                //throw new ApplicationException("TVWL011T Update Error", ex);
+                throw new ApplicationException("TVWL011T Update Error " + string.Format("<CdKaisya:{0},CdVcl:{1},CD_CSTMR:{2},CdNorikusi:{3},KjRikusim:{4},KbNosyasyu:{5},CdNogyotai:{6},CdNogyotaid:{7},\r\n NoNoseiri:{8},MjSyamei:{9},MjColor:{10},DdSyotoro:{11},CdHankaisy:{12},CdHantenpo:{13},NoFrame:{14},MjFramekat:{15},KbSyutoku:{16},KbSyryskbt:{17}>"
+                    , dto.CdKaisya, dto.CdVcl, dto.CdCstmr, dto.CdNorikusi, dto.KjRikusim, dto.KbNosyasyu, dto.CdNogyotai, dto.CdNogyotaid, dto.NoNoseiri, dto.MjSyamei, dto.MjColor, dto.DdSyotoro, dto.CdHankaisy, dto.CdHantenpo, dto.NoFrame, dto.MjFramekat, dto.KbSyutoku, dto.KbSyryskbt), ex);
+                // おもてなし-1203 sh.ka 2019/08/28 END
             }
 
             return ret;
