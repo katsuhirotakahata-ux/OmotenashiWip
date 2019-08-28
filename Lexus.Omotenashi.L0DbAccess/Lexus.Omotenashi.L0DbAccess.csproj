@@ -128,6 +128,7 @@
     <Compile Include="Interface\IVisitorDbTableRepository.cs" />
     <Compile Include="Interface\IVehicleWashMasterRepository.cs" />
     <Compile Include="Interface\ISC9L00252Repository.cs" />
+    <Compile Include="Interface\ISC9L09815Repository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
@@ -251,6 +252,7 @@
     <Compile Include="MemoRepository.cs" />
     <Compile Include="VehicleWashMasterRepository.cs" />
     <Compile Include="SC9L00252Repository.cs" />
+    <Compile Include="SC9L09815Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
