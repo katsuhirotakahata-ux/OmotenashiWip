@@ -919,7 +919,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL226T Update Error", ex);
+                // おもてなし-1204 sh.ka 2019/08/28 START
+                //throw new ApplicationException("TVWL226T Update Error", ex);
+                throw new ApplicationException("TVWL226T Update Error " + string.Format("<cdKaotuti:{0},cdGroup:{1}>", cdKaotuti, cdGroup), ex);
+                // おもてなし-1204 sh.ka 2019/08/28 END
             }
             return ret;
         }

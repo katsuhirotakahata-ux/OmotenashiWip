@@ -494,8 +494,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション終了[ロールバック]
                 this.Context.Abort();
 
-                Log.Error(e.Message);
-                Log.Error(e.StackTrace);
+                // おもてなし-1204 sh.ka 2019/08/28 START
+                //Log.Error(e.Message);
+                //Log.Error(e.StackTrace);
+                Log.Error(e.ToString());
+                // おもてなし-1204 sh.ka 2019/08/28 END
 
                 resultCode = "9999";
                 message = Message[Msg.MSG20115003];
