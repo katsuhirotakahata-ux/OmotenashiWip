@@ -100,7 +100,7 @@ SC9L09815 その他目的入力補助
 
 .SC9L09815-list-edit-input-area {
   position: relative;
-  width: 800px;
+  width: 815px;
   height: 75px;
   float: left;
   padding-top: 12px;
@@ -111,7 +111,7 @@ SC9L09815 その他目的入力補助
   position: absolute;
   top: 12px;
   left: 10px;
-  width: 210px;
+  width: 260px;
   height: 50px;
   border-color: #000;
   border-style: solid;
@@ -125,8 +125,8 @@ SC9L09815 その他目的入力補助
 .SC9L09815-list-edit-add-value {
   position: absolute;
   top: 12px;
-  left: 230px;
-  width: 360px;
+  left: 280px;
+  width: 465px;
   height: 50px;
   border-color: #000;
   border-style: solid;
@@ -140,7 +140,7 @@ SC9L09815 その他目的入力補助
 .SC9L09815-list-edit-add-btn {
   position: absolute;
   top: 12px;
-  left: 600px;
+  left: 755px;
   width: 50px;
   height: 50px;
   background-color: #5a75ef;
@@ -157,7 +157,7 @@ SC9L09815 その他目的入力補助
 }
 
 .SC9L09815-list-edit-description {
-  width: 1024px;
+  width: 1009px;
   height: 75px;
   line-height: 75px;
   float: left;
