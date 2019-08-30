@@ -1,7 +1,7 @@
 ﻿@using Lexus.Omotenashi.Common.Constant
 @model Lexus.Omotenashi.L0Biz.Models.SC9L09815Model
 @{
-  ViewBag.Title = "その他目的入力補助";
+  ViewBag.Title = "その他目的設定";
   Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -48,16 +48,16 @@
     <div class="SC9L09815-list-area">
       <div class="SC9L09815-list-header">
         <div class="SC9L09815-list-no">No</div>
-        <div class="SC9L09815-list-buttonname">ボタン名称</div>
-        <div class="SC9L09815-list-buttontext">登録文字列</div>
+        <div class="SC9L09815-list-buttonname">ボタン表示名</div>
+        <div class="SC9L09815-list-buttontext">その他目的登録内容</div>
         <div class="SC9L09815-list-order">表示順</div>
         <div class="SC9L09815-list-delete">削除</div>
       </div>
       <div class="SC9L09815-list-edit">
         <div class="SC9L09815-list-edit-inner">
           <div class="SC9L09815-list-edit-input-area">
-            <input class="SC9L09815-list-edit-add-text" placeholder="ボタン名称" type="text" maxlength="20"/>
-            <input class="SC9L09815-list-edit-add-value" placeholder="登録文字列" type="text" maxlength="40"/>
+            <input class="SC9L09815-list-edit-add-text" placeholder="ボタン表示名" type="text" maxlength="20"/>
+            <input class="SC9L09815-list-edit-add-value" placeholder="その他目的登録内容" type="text" maxlength="40"/>
             <input class="SC9L09815-list-edit-add-btn" type="button" value="＋">
           </div>
           <div class="SC9L09815-list-edit-description">※ @Model.MaximumNumber 個まで登録可能</div>

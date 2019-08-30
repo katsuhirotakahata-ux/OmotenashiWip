@@ -126,7 +126,7 @@ SC9L09815 その他目的入力補助
   position: absolute;
   top: 12px;
   left: 230px;
-  width: 210px;
+  width: 360px;
   height: 50px;
   border-color: #000;
   border-style: solid;
@@ -140,7 +140,7 @@ SC9L09815 その他目的入力補助
 .SC9L09815-list-edit-add-btn {
   position: absolute;
   top: 12px;
-  left: 470px;
+  left: 600px;
   width: 50px;
   height: 50px;
   background-color: #5a75ef;
