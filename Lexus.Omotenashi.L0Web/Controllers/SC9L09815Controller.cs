@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// その他目的登録最大件数(初期値)
         /// </summary>
-        private const string MaxDefaultValue = "16";
+        private const string MaxDefaultValue = "12";
         
         #endregion
 

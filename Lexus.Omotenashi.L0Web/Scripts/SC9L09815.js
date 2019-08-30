@@ -29,7 +29,7 @@ SC9L09815.CONST = {
   },
 
   // 最大登録件数
-  MAX_NUMBER: 16
+  MAX_NUMBER: 12
 };
 
 /**
