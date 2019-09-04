@@ -81,6 +81,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             bool isCreate = false;
+            targetList = targetList.OrderByDescending(o => o.CdSMokuteki).ToList();
             foreach (var item in targetList)
             {
                 isCreate = false;

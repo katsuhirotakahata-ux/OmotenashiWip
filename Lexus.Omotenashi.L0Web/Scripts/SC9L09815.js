@@ -62,11 +62,6 @@ SC9L09815.ACTIONS = {
 };
 
 /**
- * 削除されたチップのリスト
- */
-SC9L09815.deleteChipList = [];
-
-/**
  * エラートラップ用の関数を定義する
  * @param {object} ns - 名前空間(namespace)
  */
@@ -204,9 +199,6 @@ SC9L09815.deleteChipList = [];
 SC9L09815.init = function () {
 
   SC9L09815.showLoading();
-
-  // リスト初期化
-  SC9L09815.deleteChipList = [];
 
   var action = function () {
     SC9L09815.tryAjax({
@@ -361,9 +353,6 @@ SC9L09815.addNewGoyoumeiChip = function (postParam) {
 SC9L09815.chipDelete = function (obj) {
 
   var chip = $(obj).parents(".SC9L09815-list-chip");
-  chip.data("type", SC9L09815.CONST.CHIP_KIND.DELETE);
-  SC9L09815.deleteChipList.push(SC9L09815.createChipJson(chip));
-
   chip.remove();
 }
 
@@ -384,8 +373,7 @@ SC9L09815.registration = function () {
   SC9L09815.showLoading();
 
   var postParam = {
-    updateList: SC9L09815.createJson(),
-    deleteList: SC9L09815.deleteChipList
+    updateList: SC9L09815.createJson()
   };
 
   var action = function () {
