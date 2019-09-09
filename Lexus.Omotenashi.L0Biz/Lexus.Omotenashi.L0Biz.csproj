@@ -258,6 +258,7 @@
     <Compile Include="Service\Interface\ISC9L00252Service.cs" />
     <Compile Include="Service\Interface\IIC9L09901Service.cs" />
     <Compile Include="Service\Interface\ISC9L09815Service.cs" />
+    <Compile Include="Service\Interface\IBC9L09907Service.cs" />
     <Compile Include="Service\KeyTagLabelService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
@@ -353,6 +354,7 @@
     <Compile Include="Service\SC9L00252Service.cs" />
     <Compile Include="Service\IC9L09901Service.cs" />
     <Compile Include="Service\SC9L09815Service.cs" />
+    <Compile Include="Service\BC9L09907Service.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
