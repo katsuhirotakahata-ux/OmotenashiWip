@@ -86,6 +86,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private IBC9L09904Service _BC9L09904Service;
 
+        private IBC9L09906Service _BC9L09906Service;
+
         private IInformationMarkService _InformationMarkService;
 
         // おもてなし-1004 y.abe 2019/06/04 START
@@ -600,6 +602,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IBC9L09904Service BC9L09904
         {
             get { return _BC9L09904Service ?? (_BC9L09904Service = new BC9L09904Service(this)); }
+        }
+
+        /// <summary>
+        /// バッチ実行判定サービスを取得する
+        /// </summary>
+        public IBC9L09906Service BC9L09906
+        {
+            get { return _BC9L09906Service ?? (_BC9L09906Service = new BC9L09906Service(this)); }
         }
 
         /// <summary>

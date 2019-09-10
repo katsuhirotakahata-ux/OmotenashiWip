@@ -42,9 +42,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BC9L09904Repository.cs" />
+    <Compile Include="BC9L09906Repository.cs" />
     <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\BatchTargetTenpoDTO.cs" />
     <Compile Include="DTO\BC9L09904OmotenashiDTO.cs" />
+    <Compile Include="DTO\BC9L09906DTO.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
@@ -86,6 +88,7 @@
     <Compile Include="DTO\InformationMarkDTO.cs" />
     <Compile Include="InformationMarkRepository.cs" />
     <Compile Include="Interface\IBC9L09904Repository.cs" />
+    <Compile Include="Interface\IBC9L09906Repository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
