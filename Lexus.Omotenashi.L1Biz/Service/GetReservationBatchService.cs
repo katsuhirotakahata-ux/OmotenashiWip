@@ -704,7 +704,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             // 走行キロ
-            update.NuSokoukm = string.Empty;
+            update.NuSokoukm = dto.NUSOUKOUKM ?? string.Empty;
 
             // 活動コード
             update.CdNyushukko = string.Empty;
