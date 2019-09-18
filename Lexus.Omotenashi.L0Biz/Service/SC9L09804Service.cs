@@ -116,29 +116,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// スタッフマスタ件数取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdSyain">社員コード</param>
-        /// <returns>スタッフマスタ情報</returns>
-        public int GetStaffDb(string cdKaisya, string cdSyain) 
-        {
-            // スタッフ情報取得
-            DataTable staffDb = this.DbContext.SC9L09804.GetStaffDb(cdKaisya, cdSyain);
-
-            // スタッフマスタ件数取得
-            if (staffDb == null)
-            {
-                return 0;
-            }
-            else 
-            {
-                return staffDb.Rows.Count;
-            }
-
-        }
-
-        /// <summary>
         /// スタッフ情報を各種マスタより削除する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -157,10 +134,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var cdSyain in cdSyainList)
             {
                 // ダミーログインマスタの削除
-                // おもてなし-1158 sh.ka 2019/08/23 START
-                //DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, cdSyain);
-                DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, cdSyain, cdTenpo);
-                // おもてなし-1158 sh.ka 2019/08/23 END
+                DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, cdSyain);
 
                 // スタッフマスタの削除
                 DbContext.SC9L09804.DeleteStaffMaster(cdKaisya, cdTenpo, cdSyain);

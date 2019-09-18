@@ -51,11 +51,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             public static readonly string InputError = "1001";
 
             /// <summary>
-            /// 重複入力エラー(別の店舗既に登録済)
-            /// </summary>
-            public static readonly string OverlapError = "1002";
-
-            /// <summary>
             /// システムエラー
             /// </summary>
             public static readonly string SystemError = "9999";
@@ -210,14 +205,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09804005];
                 }
-                // おもてなし-1158 sh.ka 2019/08/23 START
-                // 重複チェック(別の店舗登録したか)
-                if (this.Context.SC9L09804.GetStaffDb(UserInfo.CdKaisya, addData.CdSyain) == 1) 
-                {
-                    resCode = ResultCode.OverlapError;
-                    message = Message[Msg.MSG09804008];
-                }
-                // おもてなし-1158 sh.ka 2019/08/23 END
             }
             catch (Exception e)
             {

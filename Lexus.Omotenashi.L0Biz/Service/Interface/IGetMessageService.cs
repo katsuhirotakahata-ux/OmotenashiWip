@@ -31,7 +31,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         MSG09804005,
         MSG09804006,
         MSG09804007,
-        MSG09804008, // 別の店舗に登録されている為追加できません。
 
         MSG09805001,
         MSG09805002,
