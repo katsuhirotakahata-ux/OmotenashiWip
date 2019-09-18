@@ -935,10 +935,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
             sql.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
             sql.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
-            sql.AppendLine("      LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
+            // おもてなし-1123 sh.ka 2019/09/18 START
+            //sql.AppendLine("      LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
+            sql.AppendLine("      LEFT JOIN TVWL244S M2141 /* 社員DB マテリアライズドビュー */");
+            // おもてなし-1123 sh.ka 2019/09/18 END
             sql.AppendLine("        ON T10.CD_KAISYA = M2141.CD_KAISYA");
             sql.AppendLine("        AND T10.CD_STAFF = M2141.CD_SYAIN");
-            sql.AppendLine("      LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
+            // おもてなし-1123 sh.ka 2019/09/18 START
+            //sql.AppendLine("      LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
+            sql.AppendLine("      LEFT JOIN TVWL243S M201 /* 共通店舗DB マテリアライズドビュー */");
+            // おもてなし-1123 sh.ka 2019/09/18 END
             sql.AppendLine("        ON T10.CD_KAISYA = M201.CD_KAISYA");
             sql.AppendLine("        AND T10.CD_STAFFTEN = M201.CD_TENPO");
             sql.AppendLine("    WHERE");
@@ -976,8 +982,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
-                sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
+                // おもてなし-1123 sh.ka 2019/09/18 START
+                //sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
+                sql.AppendLine("          AND ((T10.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T10.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                sql.AppendLine("          OR (T10_2.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T10_2.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
+                // おもてなし-1123 sh.ka 2019/09/18 END
                 string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
                             Microsoft.VisualBasic.VbStrConv.Wide,
                             0x411);
@@ -989,8 +999,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
-                sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
+                // おもてなし-1123 sh.ka 2019/09/18 START
+                //sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
+                sql.AppendLine("          AND ((T10.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T10.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                sql.AppendLine("          OR (T10_2.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T10_2.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
+                // おもてなし-1123 sh.ka 2019/09/18 END
                 string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
                              Microsoft.VisualBasic.VbStrConv.Wide,
                              0x411);
