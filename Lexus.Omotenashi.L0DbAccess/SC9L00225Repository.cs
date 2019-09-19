@@ -591,7 +591,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
+                // おもてなし-1123 sh.ka 2019/09/19 START
+                //sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
+                sql.AppendLine("          AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
+                // おもてなし-1123 sh.ka 2019/09/19 END
                 string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
                  Microsoft.VisualBasic.VbStrConv.Wide,
                  0x411);
@@ -603,7 +606,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                // おもてなし-1123 sh.ka 2019/09/19 START
+                //sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                sql.AppendLine("          AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                // おもてなし-1123 sh.ka 2019/09/19 END
                 string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
                              Microsoft.VisualBasic.VbStrConv.Wide,
                              0x411);
@@ -811,7 +817,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
+                // おもてなし-1123 sh.ka 2019/09/19 START
+                //sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
+                sql.AppendLine("          AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
+                // おもてなし-1123 sh.ka 2019/09/19 END
                 string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
                  Microsoft.VisualBasic.VbStrConv.Wide,
                  0x411);
@@ -823,7 +832,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                // おもてなし-1123 sh.ka 2019/09/19 START
+                //sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                sql.AppendLine("          AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                // おもてなし-1123 sh.ka 2019/09/19 END
                 string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
                              Microsoft.VisualBasic.VbStrConv.Wide,
                              0x411);
