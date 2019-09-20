@@ -93,6 +93,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
 			/// </summary>
 			[System.Xml.Serialization.XmlElementAttribute(ElementName = "UseWashFunc", IsNullable = false)]
 			public string UseWashFunc { get; set; }
+
+            /// <summary>
+            /// UseNotifyBeforeCompleteFuncタグ用
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "UseNotifyBeforeCompleteFunc", IsNullable = false)]
+            public string UseNotifyBeforeCompleteFunc { get; set; }
 			#endregion
 		}
 	}
