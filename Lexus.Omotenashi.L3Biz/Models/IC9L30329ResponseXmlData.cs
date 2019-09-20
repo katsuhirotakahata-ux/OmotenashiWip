@@ -699,6 +699,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// WorkCompletionBeforeTimeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outWorkCompletionBeforeTime;
+
+            /// <summary>
+            /// WorkCompletionBeforeTimeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "WorkCompletionBeforeTime", IsNullable = false)]
+            public string WorkCompletionBeforeTime
+            {
+                get { return outWorkCompletionBeforeTime; }
+                set { outWorkCompletionBeforeTime = value; }
+            }
+
+            /// <summary>
             /// WorkCompletionTimeタグの定義
             /// </summary>
             /// <remarks></remarks>

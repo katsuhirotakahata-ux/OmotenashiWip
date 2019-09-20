@@ -157,6 +157,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             IC9L30329CustomerInfoData customer = new IC9L30329CustomerInfoData();
             DbUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
 
+            // 顧客情報に完了前通知年月日をセットする
+            SetWorkCompletionBeforeTime(kaisyaCd, tenpoCd, customer);
+
             // 呈茶リスト取得
             List<IC9L30329_CustomerDTO> teicyaCus = DbContext.IC9L30329.GetTeicyaCustomer(kaisyaCd, tenpoCd, cdNotifyVisit);
             DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkCustomerInfo, IC9L30329_CustomerDTO>(customer.DrinkCustomerInfo, teicyaCus);
@@ -329,6 +332,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     CarNumber = customerInfo.noNoseiri ?? "",
                     WarehousingTime = Util.CnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku),
                     WorkSituation = ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttsmaint, customerInfo.cdSttswash, customerInfo.cdSttswipe),
+                    WorkCompletionBeforeTime = customerInfo.WorkCompletionBeforeTime != null ? customerInfo.WorkCompletionBeforeTime : "",
                     WorkCompletionTime = Util.CnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
 
@@ -549,6 +553,51 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 && L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(customer.Mokuteki);
 
             return selfCarWashFlg ? SELF_CAR_WASH_ON : SELF_CAR_WASH_OFF;
+        }
+
+        /// <summary>
+        /// 顧客情報に作業完了前通知時間をセットする
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="customer"></param>
+        private void SetWorkCompletionBeforeTime(string kaisyaCd, string tenpoCd, IC9L30329CustomerInfoData customer)
+        {
+            // L0サービス作成
+            L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
+
+            //設定値マスタから作業完了前通知有無区分取得
+            SettingMasterModel wCompbfrNtcSetting = L0Service.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd,
+                                                                                                 L3Constant.DB.CD_GMBLOCK.L03,
+                                                                                                 L3Constant.CD_SETTING.WORK_COMPBFR_NOTICE);
+            //設定値マスタから作業完了前通知するN分前時間を取得
+            SettingMasterModel wCompbfrNtcNMinSetting = L0Service.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd,
+                                                                                                 L3Constant.DB.CD_GMBLOCK.L03,
+                                                                                                 L3Constant.CD_SETTING.WORK_COMPBFR_NOTICE_TIME);
+
+            int wCompbfrNMin;
+            if (wCompbfrNtcSetting.SettingValue == L3Constant.DB.KB_WORK_COMPBFR_NOTICE.ON &&
+                    int.TryParse(wCompbfrNtcNMinSetting.SettingValue, out wCompbfrNMin) == true)
+            {//作業完了前通知区分が1: 通知有　になっている かつ 作業完了前通知するN分前時間が数値の場合
+
+                // SMB予約である かつ 入庫状態である場合
+                if (!string.IsNullOrEmpty(customer.CdSmbyoyaku) &&
+                    customer.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO)
+                {
+                    DateTime? dtSagyoStart = Util.ConvDbDate(customer.ddSgyostart, customer.tmSgyostart);
+                    DateTime? dtSagyoEnd = Util.ConvDbDate(customer.ddSgyoend, customer.tmSgyoend);
+
+                    // 開始・終了時間の取得に成功した場合
+                    if (dtSagyoStart != null && dtSagyoEnd != null)
+                    {
+                        // XXX 作業時間が、作業完了前通知するN分前時間より大きかどうかは見ない
+                        // XXX 現在時刻が、作業完了のN分前時間～作業完了時間に、含まれるかどうかは見ない
+
+                        // 作業完了前通知年月日に値をセット
+                        customer.WorkCompletionBeforeTime = dtSagyoEnd.Value.AddMinutes(-wCompbfrNMin).ToString("yyyyMMddHHmm");
+                    }
+                }
+            }
         }
 
         #endregion

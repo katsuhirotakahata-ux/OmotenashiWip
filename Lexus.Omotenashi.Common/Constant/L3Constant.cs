@@ -81,6 +81,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 2:作業遅延通知
                 /// </summary>
                 public const string WORK_DELAY = "2";
+
+                /// <summary>
+                /// 3:作業完了前通知
+                /// </summary>
+                public const string WORK_COMPBFR = "3";
             }
 
             /// <summary>
@@ -430,6 +435,16 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0032:カルテレスロケ情報取得区分
             /// </summary>
             public const string KARTELESS_LOCATION = "0032";
+
+            /// <summary>
+            /// 0033:作業完了前通知有無区分
+            /// </summary>
+            public const string WORK_COMPBFR_NOTICE = "0033";
+
+            /// <summary>
+            /// 0034:作業完了前通知するN分前時間
+            /// </summary>
+            public const string WORK_COMPBFR_NOTICE_TIME = "0034";
         }
 
 
@@ -1645,6 +1660,21 @@ namespace Lexus.Omotenashi.Common.Constant
 
             #region 作業遅延通知区分
             public static class KB_WORK_DELAY_NOTICE
+            {
+                /// <summary>
+                /// 通知有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region 作業完了前通知区分
+            public static class KB_WORK_COMPBFR_NOTICE
             {
                 /// <summary>
                 /// 通知有
