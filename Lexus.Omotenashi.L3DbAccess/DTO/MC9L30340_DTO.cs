@@ -123,6 +123,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string MjUMokuteki { get; set; }
 
         /// <summary>
+        /// 作業開始予定年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string DdSagyoStart { get; set; }
+
+        /// <summary>
+        /// 作業開始予定時分
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string TmSagyoStart { get; set; }
+
+        /// <summary>
         /// 作業完了予定年月日
         /// </summary>
         [Column("DD_SGYOED")]
@@ -236,6 +248,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("FL_WCOMPPH")]
         public string FlgWCompph { get; set; }
 
+        /// <summary>
+        /// 作業完了前報告通知フラグ
+        /// </summary>
+        [Column("FL_WCOMPBFRPH")]
+        public string FlgWCompbfrph { get; set; }
+
         ///// <summary>
         ///// お客様顔写真
         ///// </summary>
@@ -290,6 +308,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("FL_FTEICYA")]
         public string FlFTeicha { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbyoyaku { get; set; }
 
     }
 

@@ -111,6 +111,16 @@ namespace Lexus.Omotenashi.L3Batch
                                                                                                      L3Constant.DB.CD_GMBLOCK.L03,
                                                                                                      L3Constant.CD_SETTING.WORK_DELAY_NOTICE);
 
+                //設定値マスタから作業完了前通知有無区分取得
+                SettingMasterModel wCompbfrNtcSetting = l0ServiceContext.SettingMaster.GetSettingMaster(commonParam.cdKaisya, commonParam.cdTenpo,
+                                                                                                     L3Constant.DB.CD_GMBLOCK.L03,
+                                                                                                     L3Constant.CD_SETTING.WORK_COMPBFR_NOTICE);
+
+                //設定値マスタから作業完了前通知するN分前時間を取得
+                SettingMasterModel wCompbfrNtcNMinSetting = l0ServiceContext.SettingMaster.GetSettingMaster(commonParam.cdKaisya, commonParam.cdTenpo,
+                                                                                                     L3Constant.DB.CD_GMBLOCK.L03,
+                                                                                                     L3Constant.CD_SETTING.WORK_COMPBFR_NOTICE_TIME);
+
                 // 在店顧客情報取得
                 List<MC9L30340Model> instoreCustomer = l3ServiceContext.NoticeWorkWarning.GetInstoreCustomer(commonParam);
                 if (instoreCustomer != null)
@@ -125,6 +135,14 @@ namespace Lexus.Omotenashi.L3Batch
                     {//作業遅延通知区分が1: 通知有　になっている場合
                         // 作業遅延警告通知フラグ更新
                         NoticeWorkTien(commonParam, instoreCustomer, setting.SettingValue, wMgSetting.SettingValue);
+                    }
+
+                    int wCompbfrNMin;
+                    if (wCompbfrNtcSetting.SettingValue == L3Constant.DB.KB_WORK_COMPBFR_NOTICE.ON &&
+                        int.TryParse(wCompbfrNtcNMinSetting.SettingValue, out wCompbfrNMin) == true)
+                    {//作業完了前通知区分が1: 通知有　になっている かつ 作業完了前通知するN分前時間が数値の場合
+                        // 作業完了前通知フラグ更新
+                        NoticeWorkCompbfr(commonParam, instoreCustomer, setting.SettingValue, wMgSetting.SettingValue, wCompbfrNMin);
                     }
 
                     // 再呈茶警告通知フラグ更新
@@ -152,7 +170,9 @@ namespace Lexus.Omotenashi.L3Batch
             List<MC9L30340Model> workCompList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
                                                                                  IsWorkComped(warning, kbWashManage) == true &&                           // 作業完了している
                                                                                  warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                 // 通知OKである
-                                                                                 warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
+                                                                                 warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU &&          // 作業完了報告が未実施
+                                                                                 warning.FlgWCompbfrph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE      // 作業前完了通知が未実施
+                                                                     ).ToList();
 
             foreach (MC9L30340Model data in workCompList)
             {
@@ -253,6 +273,62 @@ namespace Lexus.Omotenashi.L3Batch
             }
         }
 
+        /// <summary>
+        /// 作業完了前通知
+        /// </summary>
+        static void NoticeWorkCompbfr(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer, string kbServiceDisp, string kbWashManage, int wCompbfrNMin)
+        {
+            // 作業完了前対象抽出
+            List<MC9L30340Model> workCompbfrList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業完了通知が未実施
+                                                                                    warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                // 通知OKである
+                                                                                    !string.IsNullOrEmpty(warning.CdSmbyoyaku) &&                           // SMB予約である
+                                                                                    warning.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO &&           // 入庫状態である
+                                                                                    warning.FlgWCompbfrph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&  // 作業前完了通知が未実施
+                                                                                    IsCompbfrNtcTm(warning.DdSagyoStart, warning.TmSagyoStart,              // 作業完了前通知の時間内である
+                                                                                        warning.DdSagyoEnd, warning.TmSagyoEnd, wCompbfrNMin)
+                                                                        ).ToList();
+
+            foreach (MC9L30340Model data in workCompbfrList)
+            {
+                // サービス表示区分を格納
+                data.KbServiceDisp = kbServiceDisp;
+                // 作業完了前通知
+                NoticeWorkCompbrf(commonParam, data);
+            }
+        }
+
+        /// <summary>
+        /// 作業完了前通知
+        /// </summary>
+        static void NoticeWorkCompbrf(CommonParameter commonParam, MC9L30340Model data)
+        {
+            L3ServiceContext cont = new L3ServiceContext("MC9L30340");
+
+            try
+            {
+                // トランザクション
+                cont.Start();
+
+                // 作業完了前通知
+                cont.NoticeWorkWarning.NoticeWorkCompbfr(commonParam, data);
+
+                // コミット
+                cont.Success();
+
+                //0.1秒間（100ミリ秒）停止する
+                System.Threading.Thread.Sleep(100);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** NoticeWorkCompbfr 失敗 *** CdRtt={0} CdCstmr={1} CdTArea={2} CdUMokuteki={3}", data.CdRtt, data.CdCstmr, data.CdTArea, data.CdUMokuteki));
+
+                // ロールバック
+                cont.Abort();
+            }
+        }
 
         /// <summary>
         /// 再呈茶警告通知
@@ -521,5 +597,39 @@ namespace Lexus.Omotenashi.L3Batch
             return isWorkTien;
         }
 
+        /// <summary>
+        /// 作業完了前通知の時間内かどうか確認する
+        /// </summary>
+        /// <param name="DdSagyoStart"></param>
+        /// <param name="TmSagyoStart"></param>
+        /// <param name="DdSagyoEnd"></param>
+        /// <param name="TmSagyoEnd"></param>
+        /// <param name="wCompbfrNMin"></param>
+        /// <returns>true:作業完了前通知の送信対象の時間内である  false:時間外である</returns>
+        static bool IsCompbfrNtcTm(string DdSagyoStart, string TmSagyoStart, string DdSagyoEnd, string TmSagyoEnd, int wCompbfrNMin)
+        {
+            bool isCompbfrNtcTm = false;
+            DateTime dtNow = DateTime.Now;
+
+            // 作業開始・完了の予定日時を取得
+            DateTime? dtSagyoStart = Util.ConvDbDate(DdSagyoStart, TmSagyoStart);
+            DateTime? dtSagyoEnd = Util.ConvDbDate(DdSagyoEnd, TmSagyoEnd);
+
+            // 作業開始・完了の予定日の取得成功
+            if (dtSagyoStart != null && dtSagyoEnd != null)
+            {
+                // 作業時間が、作業完了前通知するN分前時間より大きい場合
+                TimeSpan workTs = dtSagyoEnd.Value.Subtract(dtSagyoStart.Value);
+                if (wCompbfrNMin < workTs.TotalMinutes)
+                {
+                    // 現在時刻が、作業完了のN分前時間～作業完了時間に、含まれる場合は通知フラグを ON
+                    if (dtSagyoEnd.Value.AddMinutes(-wCompbfrNMin) <= dtNow && dtNow < dtSagyoEnd.Value)
+                    {
+                        isCompbfrNtcTm = true;
+                    }
+                }
+            }
+            return isCompbfrNtcTm;
+        }
     }
 }

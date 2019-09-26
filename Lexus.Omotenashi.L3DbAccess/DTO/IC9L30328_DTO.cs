@@ -189,6 +189,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string Mokuteki { get; set; }
 
         /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string ddSgyostart { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string tmSgyostart { get; set; }
+
+        /// <summary>
         /// 作業完了年月日
         /// </summary>
         [Column("DD_SGYOED")]
@@ -253,6 +265,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("MJ_SNTAGYME")]
         public string MjGoyomei { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbyoyaku { get; set; }
 
         /// <summary>
         /// 呈茶実績
