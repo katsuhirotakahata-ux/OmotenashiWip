@@ -518,7 +518,7 @@ var app = {
 
                     }
                     else {
-                        Common.errorLog("GetPAreaMaster 失敗");
+                        Common.infoLog("GetPAreaMaster 取得失敗");
                         dfd.reject();
                     }
 
