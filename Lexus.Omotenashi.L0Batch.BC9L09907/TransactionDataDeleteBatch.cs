@@ -34,10 +34,6 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09907
             try
             {
                 //configから設定値を取得
-                //string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-                //string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
-                //string hanbaitenCode = ConfigurationManager.AppSettings["HanbaitenCode"];
-                //string torikomiKensu = ConfigurationManager.AppSettings["TorikomiKensu"];
                 string SQLFolderUrl = ConfigurationManager.AppSettings["SQLFOLDERURL"];
                 if (string.IsNullOrWhiteSpace(SQLFolderUrl))
                 {
