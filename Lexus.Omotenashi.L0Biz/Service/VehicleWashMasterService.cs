@@ -329,7 +329,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("GetVehicleWashWorkerCount Begin. kaisyaCd:{0}, tenpoCd:{1}, targetTime:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetTime));
+            Log.Trace(string.Format("おもてなし-1219 GetVehicleWashWorkerCount Begin. kaisyaCd:{0}, tenpoCd:{1}, targetTime:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetTime));
 
             // 必須項目チェック
             if (String.IsNullOrEmpty(commonParam.cdKaisya))
@@ -354,8 +354,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 ret.noHourSpec = list.ElementAt(0).NoHourSpec;
             }
 
-            // おもてなし-1199 調査
-            Log.Trace(string.Format("おもてなし-1199 GetVehicleWashWorkerCount End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}"
+            // おもてなし-1219 調査
+            Log.Trace(string.Format("おもてなし-1219 GetVehicleWashWorkerCount End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}"
                 , watch.Elapsed.ToString("s'.'ffff")
                 , commonParam.cdKaisya
                 , commonParam.cdTenpo));
