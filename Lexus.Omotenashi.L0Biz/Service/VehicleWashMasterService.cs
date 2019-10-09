@@ -329,7 +329,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, targetTime:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetTime));
+            Log.Trace(string.Format("GetVehicleWashWorkerCount Begin. kaisyaCd:{0}, tenpoCd:{1}, targetTime:{2}", commonParam.cdKaisya, commonParam.cdTenpo, targetTime));
 
             // 必須項目チェック
             if (String.IsNullOrEmpty(commonParam.cdKaisya))

@@ -3025,8 +3025,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 parameters[RTT_CD] = rttId.Value.ToString();
             }
-            
-            Log.Trace("通知送信 開始");
+
+            Log.Trace("おもてなし-1199 SendResultWash 通知送信 開始");
             foreach (var item in tutiCdAry)
             {
                 // 通知送信
@@ -3034,8 +3034,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 L0ServiceContext l0Context = new L0ServiceContext(funcId);
                 l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, item, parameters);
             }
-            Log.Trace("通知送信 終了");
-
+            Log.Trace("おもてなし-1199 SendResultWash通知送信 終了");
 
             // おもてなし-1199 調査
             Log.Trace(string.Format("おもてなし-1199 SendResultWash End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}"
