@@ -321,11 +321,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>洗車待ち時間(分)</returns>
         public int GetWashWaitTime(string cdKaisya, string cdTenpo)
         {
+            // おもてなし-1199 調査
+            var watch = Stopwatch.StartNew();
+
             // 洗車日
             var washDate = DateTime.Now.ToWashPlan();
 
             // 洗車リストを取得する
             List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
+            
+            // おもてなし-1199 調査
+            Log.Trace(string.Format("おもてなし-1199 GetWashWaitTime_SelectCarWashList(DB) End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}, washDate:{3}"
+                , watch.Elapsed.ToString("s'.'ffff")
+                , cdKaisya
+                , cdTenpo
+                , washDate.ToString()));
+
+
+            // おもてなし-1199 調査
+            var watch1 = Stopwatch.StartNew();
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashWaitTime, list);
@@ -336,6 +350,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             reserv.CdTenpo = cdTenpo;
             reserv.WashCompleteTime = DateTime.Now;
             WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, reserv);
+
+            // おもてなし-1199 調査
+            Log.Trace(string.Format("おもてなし-1199 GetWashWaitTime_洗車計画作成 End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}, WashCompleteTime:{3}"
+                , watch1.Elapsed.ToString("s'.'ffff")
+                , cdKaisya
+                , cdTenpo
+                , reserv.WashCompleteTime.ToString()));
 
             return ret.WaitTime;
         }
@@ -1228,6 +1249,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo)
         {
+            // おもてなし-1199 調査
+            var watch = Stopwatch.StartNew();
 
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -1251,6 +1274,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ret.comp.OtherNumber = andon.COMP_MULTI;
             ret.comp.TotalNumber = ret.comp.FreeNumber + ret.comp.MaintNumber + ret.comp.OtherNumber;
 
+            // おもてなし-1199 調査
+            Log.Trace(string.Format("おもてなし-1199 GetVehicleWashNumber End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}", watch.Elapsed.ToString("s'.'ffff"), cdKaisya, cdTenpo));
             return ret;
         }
 
@@ -1266,6 +1291,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0")
         //public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbKanryo, string kbTanmatsh)
         {
+            // おもてなし-1199 調査
+            var watch = Stopwatch.StartNew();
+
             List<WashWaitVehicleInfo> retList = null;
 
             switch (kbKanryo)
@@ -1273,10 +1301,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 洗車リスト
                 case WASH_PROCLIST:
                     retList = GetVehicleWashListProc(cdKaisya, cdTenpo, cdSyain, kbTanmatsh, kbKanryo);
+                    // おもてなし-1199 調査
+                    Log.Trace(string.Format("おもてなし-1199 GetVehicleWashList_GetVehicleWashListProc End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}, cdSyain:{3}, kbTanmatsh:{4}, kbKanryo:{5}"
+                        , watch.Elapsed.ToString("s'.'ffff")
+                        , cdKaisya
+                        , cdTenpo
+                        , cdSyain
+                        , kbTanmatsh
+                        , kbKanryo                        
+                        ));
                     break;
 
                 case WASH_COMPLIST:
                     retList = GetVehicleWashListComp(cdKaisya, cdTenpo, cdSyain, kbTanmatsh, kbKanryo);
+                    // おもてなし-1199 調査
+                    Log.Trace(string.Format("おもてなし-1199 GetVehicleWashList_GetVehicleWashListComp End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}, cdSyain:{3}, kbTanmatsh:{4}, kbKanryo:{5}"
+                        , watch.Elapsed.ToString("s'.'ffff")
+                        , cdKaisya
+                        , cdTenpo
+                        , cdSyain
+                        , kbTanmatsh
+                        , kbKanryo
+                        ));
                     break;
 
                 default:
@@ -2913,6 +2959,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>msg</returns>
         public int SendResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
         {
+
+            // おもてなし-1199 調査
+            var watch = Stopwatch.StartNew();
+
             int cnt = 0;
             cnt = this.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
 
@@ -2985,6 +3035,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, item, parameters);
             }
             Log.Trace("通知送信 終了");
+
+
+            // おもてなし-1199 調査
+            Log.Trace(string.Format("おもてなし-1199 SendResultWash End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}"
+                , watch.Elapsed.ToString("s'.'ffff")
+                , cdKaisya
+                , cdTenpo
+                ));
 
             return cnt;
         }

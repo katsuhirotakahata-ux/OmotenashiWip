@@ -354,7 +354,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 ret.noHourSpec = list.ElementAt(0).NoHourSpec;
             }
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            // おもてなし-1199 調査
+            Log.Trace(string.Format("おもてなし-1199 GetVehicleWashWorkerCount End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}"
+                , watch.Elapsed.ToString("s'.'ffff")
+                , commonParam.cdKaisya
+                , commonParam.cdTenpo));
+            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return ret;
         }
