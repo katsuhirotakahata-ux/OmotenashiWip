@@ -125,11 +125,61 @@ SC9L40102.startY = 0;
 SC9L40102.isTap = true;
 
 
+/*
+ * 画面リフレッシュのリクエスト中か否かを判断するフラグ
+ * true:リクエスト中
+ * false:リクエストしていない
+  * */
+SC9L40102.isInRefresh = false;
+
+
+
+/*
+ * 画面リフレッシュのリクエストの保留フラグ
+ * 多重リクエストが発生するのを防ぐために
+ * 拭上データ取得中に再度拭上データ取得のリクエストが飛んできた場合にフラグをオンにし
+ * 拭上データ取得後に１度のみ洗車データ取得のリクエストを行う
+ * */
+SC9L40102.isOnHoldRefresh = false;
+
+
+/*
+ * 洗車待ち時間リフレッシュのリクエスト中か否かを判断するフラグ
+ * true:リクエスト中
+ * false:リクエストしていない
+  * */
+SC9L40102.isInRefreshWashWaitTime = false;
+
+
+
+/*
+ * 洗車待ち時間リフレッシュのリクエストの保留フラグ
+ * 多重リクエストが発生するのを防ぐために
+ * 洗車待ち時間取得中に洗車待ち時間取得のリクエストが飛んできた場合にフラグをオンにし
+ * 洗車待ち時間取得後に１度のみ洗車待ち時間取得のリクエストを行う
+ * */
+SC9L40102.isOnHoldRefreshWashWaitTime = false;
+
+
 /**
  * 読み込み
  */
 SC9L40102.Load = function () {
     SC9L40102.ShowLoading();
+
+    console.log("拭上データ取得リクエスト");
+
+    if (SC9L40102.isInRefresh) {
+        //画面リフレッシュのリクエスト中の場合、リクエストを保留にし処理を終了する
+        SC9L40102.isOnHoldRefresh = true;
+        console.log("拭上データ取得リクエスト保留");
+        return;
+    }
+
+    //画面リフレッシュのリクエスト状態を更新(リクエスト中)
+    SC9L40102.isInRefresh = true;
+
+
     SC9L40102.isReception = false;
     $.ajax({
         type: 'POST',
@@ -152,6 +202,22 @@ SC9L40102.Load = function () {
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             // エラーが発生
             console.error(XMLHttpRequest);
+        },
+        complete: function(data){
+            console.log("拭上データ取得リクエスト完了");
+
+            //画面リフレッシュのリクエスト状態を更新(リクエスト完了)
+            SC9L40102.isInRefresh = false;
+
+            if (SC9L40102.isOnHoldRefresh) {
+                //保留中のリクエストがあった場合は、画面リフレッシュのリクエストを行う
+                //リクエストの保留状態を更新(保留なし)
+                SC9L40102.isOnHoldRefresh = false;
+                console.log("拭上データ取得リクエスト保留解除");
+
+                //画面リフレッシュリクエスト
+                SC9L40102.Load();
+            }
         }
     });
 }
@@ -214,6 +280,21 @@ SC9L40102.Commit = function (cdVcl, rttId, cdStatus) {
  * 洗車待ち時間取得
  */
 SC9L40102.GetWashWaitTime = function () {
+    console.log("洗車待ち時間取得リクエスト");
+
+   if (SC9L40102.isInRefreshWashWaitTime) {
+        //洗車待ち時間リフレッシュのリクエスト中の場合、リクエストを保留にし処理を終了する
+        SC9L40102.isOnHoldRefreshWashWaitTime = true;
+
+        console.log("洗車待ち時間取得リクエスト保留");
+
+        return;
+    }
+
+
+    //洗車待ち時間リフレッシュのリクエスト状態を更新(リクエスト中)
+    SC9L40102.isInRefreshWashWaitTime = true;
+
     $.ajax({
         type: 'POST',
         url: SC9L40102.ControllerPath + '/GetWashWaitTime',
@@ -228,6 +309,23 @@ SC9L40102.GetWashWaitTime = function () {
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             // エラーが発生
             console.error(XMLHttpRequest);
+        },
+        complete: function(data){
+            console.log("洗車待ち時間取得リクエスト完了");
+
+            //洗車待ち時間リフレッシュのリクエスト状態を更新(リクエスト完了)
+            SC9L40102.isInRefreshWashWaitTime = false;
+
+            if (SC9L40102.isOnHoldRefreshWashWaitTime) {
+                //保留中のリクエストがあった場合は、洗車待ち時間取得のリクエストを行う
+                //リクエストの保留状態を更新(保留なし)
+                SC9L40102.isOnHoldRefreshWashWaitTime = false;
+
+　              console.log("洗車待ち時間取得リクエスト保留解除");
+
+                //洗車待ち時間取得リクエスト
+                SC9L40102.GetWashWaitTime();
+            }
         }
     });
 }
