@@ -1264,18 +1264,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var ret = new VehicleWashNumberModel();
 
-            WASH_ANDON_DTO andon = this.DbContext.VehicleWash.GetWashAndon(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"));
+            //WASH_ANDON_DTO andon = this.DbContext.VehicleWash.GetWashAndon(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"));
+            //// 待ち枠
+            //ret.wait.FreeNumber = andon.WAIT_OMOTENASHI;
+            //ret.wait.MaintNumber = andon.WAIT_SMB;
+            //ret.wait.OtherNumber = andon.WAIT_MULTI;
+            //ret.wait.TotalNumber = ret.wait.FreeNumber + ret.wait.MaintNumber + ret.wait.OtherNumber;
+
+            //// 完了枠
+            //ret.comp.FreeNumber = andon.COMP_OMOTENASHI;
+            //ret.comp.MaintNumber = andon.COMP_SMB;
+            //ret.comp.OtherNumber = andon.COMP_MULTI;
+            //ret.comp.TotalNumber = ret.comp.FreeNumber + ret.comp.MaintNumber + ret.comp.OtherNumber;
+
             // 待ち枠
-            ret.wait.FreeNumber = andon.WAIT_OMOTENASHI;
-            ret.wait.MaintNumber = andon.WAIT_SMB;
-            ret.wait.OtherNumber = andon.WAIT_MULTI;
-            ret.wait.TotalNumber = ret.wait.FreeNumber + ret.wait.MaintNumber + ret.wait.OtherNumber;
+            ret.wait.FreeNumber = 0;
+            ret.wait.MaintNumber = 0;
+            ret.wait.OtherNumber = 0;
+            ret.wait.TotalNumber = 0;
 
             // 完了枠
-            ret.comp.FreeNumber = andon.COMP_OMOTENASHI;
-            ret.comp.MaintNumber = andon.COMP_SMB;
-            ret.comp.OtherNumber = andon.COMP_MULTI;
-            ret.comp.TotalNumber = ret.comp.FreeNumber + ret.comp.MaintNumber + ret.comp.OtherNumber;
+            ret.comp.FreeNumber = 0;
+            ret.comp.MaintNumber = 0;
+            ret.comp.OtherNumber = 0;
+            ret.comp.TotalNumber = 0;
 
             // おもてなし-1219 調査
             Log.Trace(string.Format("おもてなし-1219 GetVehicleWashNumber End. elapsed:{0}, kaisyaCd:{1}, tenpoCd:{2}", watch.Elapsed.ToString("s'.'ffff"), cdKaisya, cdTenpo));
