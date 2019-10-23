@@ -86,6 +86,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error(string.Format("設定値マスタに洗車管理有無区分が設定されていません。 会社コード:{0}, 店舗コード:{1}", request.Detail.CdKaisya, request.Detail.CdTenpo));
             }
 
+            // 作業完了前通知使用有無取得
+            SettingMasterModel useNotifyBeforeComplete = ServiceContext.SettingMaster.GetSettingMaster(request.Detail.CdKaisya, request.Detail.CdTenpo, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.WORK_COMPBFR_NOTICE);
+            if (useNotifyBeforeComplete != null)
+            {
+                watchSettings.UseNotifyBeforeCompleteFunc = useNotifyBeforeComplete.SettingValue;
+            }
+            else
+            {
+                watchSettings.UseNotifyBeforeCompleteFunc = L3Constant.DB.KB_WORK_COMPBFR_NOTICE.OFF;
+
+                Log.Error(string.Format("設定値マスタに作業完了前通知使用有無区分が設定されていません。 会社コード:{0}, 店舗コード:{1}", request.Detail.CdKaisya, request.Detail.CdTenpo));
+            }
 			return watchSettings;
 		}
 
@@ -117,6 +129,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 			createRespDetail.SettingInfo = new IC9L00306ResponseXmlData.SettingInfo();
 			//洗車機能使用有無フラグ設定
 			createRespDetail.SettingInfo.UseWashFunc = watchSettings.UseWashFunc;
+
+            //作業完了前通知使用有無フラグ設定
+            createRespDetail.SettingInfo.UseNotifyBeforeCompleteFunc = watchSettings.UseNotifyBeforeCompleteFunc;
 
 			//Header,Detailにセットした値をResponseに反映
 			createResponse.Head = createRespHead;

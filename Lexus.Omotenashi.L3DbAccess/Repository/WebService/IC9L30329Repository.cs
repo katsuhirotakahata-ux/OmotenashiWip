@@ -86,6 +86,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L313T.CD_WASHSTAT CD_WASHSTAT,");       // 洗車ステータス
                 sql.AppendLine("    L313T.CD_WIPESTAT CD_WIPESTAT,");       // 拭上ステータス
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 来店目的コード
+                sql.AppendLine("    L101T.DD_SGYOST,");                     // 作業開始年月日
+                sql.AppendLine("    L101T.TM_SGYOST,");                     // 作業開始時間
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
@@ -96,6 +98,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
+                sql.AppendLine("    L101T.CD_NYUSYUKKO, ");                 // 入出庫区分
+                sql.AppendLine("    L101T.CD_SMBYOYAKU, ");                 // SMB予約ID
                 // ----------------  BusinessInfo ----------------
                 sql.AppendLine("    L240V.MJ_SNTAGYME ");                   // その他ご用命
                 // ----------------       END       ----------------
@@ -199,6 +203,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L313T.CD_WASHSTAT CD_WASHSTAT,");       // 洗車ステータス
                 sql.AppendLine("    L313T.CD_WIPESTAT CD_WIPESTAT,");       // 拭上ステータス
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 来店目的コード
+                sql.AppendLine("    L101T.DD_SGYOST,");                     // 作業開始年月日
+                sql.AppendLine("    L101T.TM_SGYOST,");                     // 作業開始時間
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
@@ -209,6 +215,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
+                sql.AppendLine("    L101T.CD_NYUSYUKKO, ");                 // 入出庫区分
+                sql.AppendLine("    L101T.CD_SMBYOYAKU, ");                 // SMB予約ID
                 // ----------------  BusinessInfo ----------------
                 sql.AppendLine("    L240V.MJ_SNTAGYME ");                   // その他ご用命
                 // ----------------       END       ----------------
