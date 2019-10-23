@@ -282,7 +282,7 @@ namespace Lexus.Omotenashi.L3Batch
             List<MC9L30340Model> workCompbfrList = instoreCustomer.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業完了通知が未実施
                                                                                     warning.IS_NOTICE == L3Constant.DB_L2.FG_TUTIKINSI.OK &&                // 通知OKである
                                                                                     !string.IsNullOrEmpty(warning.CdSmbyoyaku) &&                           // SMB予約である
-                                                                                    warning.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO &&           // 入庫状態である
+                                                                                    warning.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI &&           // 入庫状態である
                                                                                     warning.FlgWCompbfrph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&  // 作業前完了通知が未実施
                                                                                     IsCompbfrNtcTm(warning.DdSagyoStart, warning.TmSagyoStart,              // 作業完了前通知の時間内である
                                                                                         warning.DdSagyoEnd, warning.TmSagyoEnd, wCompbfrNMin)
