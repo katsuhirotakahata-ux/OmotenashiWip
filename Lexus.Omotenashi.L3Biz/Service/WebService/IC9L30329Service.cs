@@ -582,7 +582,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 // SMB予約である かつ 入庫状態である場合
                 if (!string.IsNullOrEmpty(customer.CdSmbyoyaku) &&
-                    customer.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI)
+                    customer.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI &&
+                    customer.Mokuteki ==  L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)           // 来店目的がサービスである
                 {
                     DateTime? dtSagyoStart = Util.ConvDbDate(customer.ddSgyostart, customer.tmSgyostart);
                     DateTime? dtSagyoEnd = Util.ConvDbDate(customer.ddSgyoend, customer.tmSgyoend);
