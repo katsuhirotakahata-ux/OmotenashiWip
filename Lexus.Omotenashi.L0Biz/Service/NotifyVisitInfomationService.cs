@@ -537,6 +537,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 申し送りリストテーブルにステータスを更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCDLeave(NotifyVisitID, true);
             }
+            this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = null, CdTenpo = null, CdCstmr = decimal.Zero, CdVcl = decimal.Zero, CdRtuke = NotifyVisitID });
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
@@ -571,6 +572,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, L0Constant.TVWL021TConst.CD_STATUS.Effectiveness, id);
                     }
                 }
+                this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = null, CdTenpo = null, CdCstmr = decimal.Zero, CdVcl = decimal.Zero, CdRtuke = NotifyVisitID });
             }
             
             // 申し送りリストテーブルに来店通知IDを更新する

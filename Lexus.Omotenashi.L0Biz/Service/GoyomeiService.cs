@@ -213,6 +213,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             this.DbContext.Goyomei.DeleteGoyomeiList(model.CdGymelist);
                         }
                     }
+                    UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = modelList.CdKaisya, CdTenpo = modelList.CdTenpo, CdCstmr = modelList.CdCstmr, CdVcl = modelList.CdVcl, CdRtuke = cdRtt });
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

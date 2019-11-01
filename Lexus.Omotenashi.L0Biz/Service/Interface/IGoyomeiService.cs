@@ -23,5 +23,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>ご用命マスタリスト</returns>
         List<GoyomeiMasterDTO> GetMasterList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// ご用命集約更新情報
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="goyomeiType">ご用命集約更新種別</param>
+        void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyomeiAgg);
     }
 }
