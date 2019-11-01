@@ -276,5 +276,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return masterDtoList;
         }
+
+        /// <summary>
+        /// ご用命集約更新情報
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="goyomeiType">ご用命集約更新種別</param>
+        public void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyomeiAgg) 
+        {
+            if (goyomeiAgg.CdType == GoyomeiAggregationModel.GoyomeiAggregationType.Reservation) 
+            {
+                // 予約時
+                // TODO削除処理
+
+            }
+            else if (goyomeiAgg.CdType == GoyomeiAggregationModel.GoyomeiAggregationType.Reservation)
+            {
+                // 受付完了前
+                // TODO削除処理
+            }
+            else 
+            {
+                // 受付完了後
+                // TODO削除処理
+            }
+        }
     }
 }
