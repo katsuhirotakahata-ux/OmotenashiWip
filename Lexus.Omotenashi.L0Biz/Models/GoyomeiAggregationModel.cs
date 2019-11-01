@@ -49,9 +49,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
         public enum GoyomeiAggregationType 
         {
-            Reservation = "10",
-            Reception = "20",
-            Recepted = "30"
+            Reservation = 10,
+            Reception = 20,
+            Recepted = 30
         }
 
     }
