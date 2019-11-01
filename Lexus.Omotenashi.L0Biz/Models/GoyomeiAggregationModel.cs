@@ -42,17 +42,5 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public decimal CdRtuke { get; set; }
 
-        /// <summary>
-        /// 来店受付ID
-        /// </summary>
-        public GoyomeiAggregationType CdType { get; set; }
-
-        public enum GoyomeiAggregationType 
-        {
-            Reservation = 10,
-            Reception = 20,
-            Recepted = 30
-        }
-
     }
 }

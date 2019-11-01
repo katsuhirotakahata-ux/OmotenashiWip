@@ -288,22 +288,39 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="goyomeiType">ご用命集約更新種別</param>
         public void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyomeiAgg) 
         {
-            if (goyomeiAgg.CdType == GoyomeiAggregationModel.GoyomeiAggregationType.Reservation) 
+            // ご用命集約更新情報を削除
+            if (!string.IsNullOrEmpty(goyomeiAgg.CdKaisya) && !string.IsNullOrEmpty(goyomeiAgg.CdTenpo) && goyomeiAgg.CdCstmr != 0 && goyomeiAgg.CdVcl != 0)
             {
                 // 予約時
-                // TODO削除処理
-
-            }
-            else if (goyomeiAgg.CdType == GoyomeiAggregationModel.GoyomeiAggregationType.Reservation)
-            {
+                this.DbContext.GoyomeiMaster.DeleteTVWL042T(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
                 // 受付完了前
-                // TODO削除処理
+                this.DbContext.GoyomeiMaster.DeleteTVWL043T(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
             }
-            else 
+
+            // 受付完了後
+            if (goyomeiAgg.CdRtuke != 0)
             {
-                // 受付完了後
-                // TODO削除処理
+                this.DbContext.GoyomeiMaster.DeleteTVWL044T(goyomeiAgg.CdRtuke);
             }
+
+            DataTable dt = this.DbContext.GoyomeiMaster.GetGoyomeiInfo(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
+
+            // ご用命集約更新情報を作成
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                if (!string.IsNullOrEmpty(goyomeiAgg.CdKaisya) && !string.IsNullOrEmpty(goyomeiAgg.CdTenpo) && goyomeiAgg.CdCstmr != 0 && goyomeiAgg.CdVcl != 0)
+                {
+                    // 予約時
+                    this.DbContext.GoyomeiMaster.InsertTVWL042T(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
+                    // 受付完了前
+                    this.DbContext.GoyomeiMaster.InsertTVWL043T(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
+                }
+                // 受付完了後
+                if (goyomeiAgg.CdRtuke != 0) 
+                {
+                    this.DbContext.GoyomeiMaster.InsertTVWL044T(goyomeiAgg.CdRtuke);
+                }
+            }            
         }
     }
 }
