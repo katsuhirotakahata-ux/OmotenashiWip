@@ -237,15 +237,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 //入庫ID、出庫IDを元におもてなし予約IDを作成し格納
                 string omotenashiNyuukoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, nyuukoId);
                 string omotenashiShukkoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, shukkoId);
+                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
 
                 //削除対象の予約IDが存在する場合
                 if (omotenashiNyuukoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId);
+                    //ご用命集約更新情報(予約ID)
+                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
                 }
                 if (omotenashiShukkoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId);
+                    //ご用命集約更新情報(予約ID)
+                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
                 }
             }
 

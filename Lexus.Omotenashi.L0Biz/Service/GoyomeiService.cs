@@ -303,6 +303,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.DbContext.GoyomeiMaster.DeleteTVWL044T(goyomeiAgg.CdRtuke);
             }
 
+            // 集約対象の存在チェック
             DataTable dt = this.DbContext.GoyomeiMaster.GetGoyomeiInfo(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
 
             // ご用命集約更新情報を作成
@@ -321,6 +322,96 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     this.DbContext.GoyomeiMaster.InsertTVWL044T(goyomeiAgg.CdRtuke);
                 }
             }            
+        }
+
+        /// <summary>
+        /// ご用命集約更新情報(予約ID)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void UpdateGoyomeiAggregation(string cdKaisya, string cdTenpo, decimal cdYoyaku) 
+        {
+            GoyomeiAggregationModel goyomeiAgg = new GoyomeiAggregationModel();
+            goyomeiAgg.CdKaisya = cdKaisya;
+            goyomeiAgg.CdTenpo = cdTenpo;
+
+            // 来店予定リストDBから車両ID、顧客IDの取得
+            DataTable gokyakuInfo = this.DbContext.GoyomeiMaster.GetGokyakuInfo(cdKaisya, cdTenpo, cdYoyaku);
+            if (gokyakuInfo.Rows.Count > 0)
+            {
+                goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
+                goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
+                goyomeiAgg.CdRtuke = decimal.Zero;
+            }
+
+            // ご用命集約更新情報
+            UpdateGoyomeiAggregation(goyomeiAgg);
+            
+        }
+
+        /// <summary>
+        /// ご用命集約更新情報(来店通知ID)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void UpdateGoyomeiAggregation(decimal cdRtt)
+        {
+            GoyomeiAggregationModel goyomeiAgg = new GoyomeiAggregationModel();
+
+            // 来店予定リストDBから車両ID、顧客IDの取得
+            DataTable gokyakuInfo = this.DbContext.GoyomeiMaster.GetGokyakuInfo(cdRtt);
+            if (gokyakuInfo.Rows.Count > 0)
+            {
+                goyomeiAgg.CdKaisya = gokyakuInfo.Rows[0]["CD_KAISYA"].ToString();
+                goyomeiAgg.CdTenpo = gokyakuInfo.Rows[0]["CD_TENPO"].ToString();
+                goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
+                goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
+                goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
+            }
+
+            // ご用命集約更新情報
+            UpdateGoyomeiAggregation(goyomeiAgg);
+
+        }
+
+        /// <summary>
+        /// ご用命集約更新情報(全体)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void UpdateGoyomeiAggregation(string cdKaisya, string cdTenpo)
+        {
+            GoyomeiAggregationModel goyomeiAgg = new GoyomeiAggregationModel();
+            goyomeiAgg.CdKaisya = cdKaisya;
+            goyomeiAgg.CdTenpo = cdTenpo;
+
+            // ご用命情報を取得
+            DataTable goyomeiInfo = this.DbContext.GoyomeiMaster.GetGoyomeiInfo(cdKaisya, cdTenpo);
+            foreach (DataRow item in goyomeiInfo.Rows)
+            {
+                if (item["CD_VCL"] != null)
+                {
+                    goyomeiAgg.CdVcl = (decimal)item["CD_VCL"];
+                }
+                if (item["CD_CSTMR"] != null)
+                {
+                    goyomeiAgg.CdCstmr = (decimal)item["CD_CSTMR"];
+                }
+                if (item["CD_RTUKE"] != null && !string.IsNullOrEmpty(item["CD_RTUKE"].ToString()))
+                {
+                    goyomeiAgg.CdRtuke = (decimal)item["CD_RTUKE"];
+                }
+                else 
+                {
+                    goyomeiAgg.CdRtuke = 0;
+                }
+
+                // ご用命集約更新情報
+                UpdateGoyomeiAggregation(goyomeiAgg);
+            }
         }
     }
 }

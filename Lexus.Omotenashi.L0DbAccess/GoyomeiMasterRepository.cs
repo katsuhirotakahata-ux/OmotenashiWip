@@ -235,12 +235,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine("SELECT *");
+                sql.AppendLine("SELECT t.CD_KAISYA , t.CD_TENPO , t.CD_CSTMR , t.CD_VCL");
                 sql.AppendLine("  FROM TVWL021T t ");
                 sql.AppendLine(" WHERE t.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND t.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("   AND t.CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("   AND t.CD_VCL = :CD_VCL ");
+                sql.AppendLine("   GROUP BY t.CD_KAISYA , t.CD_TENPO , t.CD_CSTMR , t.CD_VCL ");
 
                 command.CommandText = sql.ToString();
 
@@ -249,6 +250,44 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
                 command.Add(":CD_CSTMR", cdCstmr);
                 command.Add(":CD_VCL", cdVcl);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// ご用命情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public DataTable GetGoyomeiInfo(string cdKaisya, string cdTenpo)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("	SELECT CD_RTUKE	");
+                sql.AppendLine("	  ,CD_KAISYA	");
+                sql.AppendLine("	  ,CD_TENPO	");
+                sql.AppendLine("	  ,CD_CSTMR	");
+                sql.AppendLine("	  ,CD_VCL	");
+                sql.AppendLine("	FROM TVWL021T	");
+                sql.AppendLine("	WHERE CD_KAISYA = :CD_KAISYA	");
+                sql.AppendLine("	 AND CD_TENPO = :CD_TENPO	");
+                sql.AppendLine("	GROUP BY CD_RTUKE, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL	");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
 
                 // 実行
                 this.Fill(dt, command);
@@ -304,6 +343,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  AND T.CD_VCL = :CD_VCL      ");
                     sql.AppendLine("  GROUP BY T.CD_KAISYA , T.CD_TENPO , T.CD_VCL, T.CD_CSTMR , T.DT_YOYAKU , T.TM_YOTEI      ");
 
+                    command.CommandText = sql.ToString();
                     // パラメータ構築
                     command.Add(":CD_KAISYA", cdKaisya);
                     command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
@@ -370,6 +410,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine(" AND T.CD_VCL = :CD_VCL   ");
                     sql.AppendLine(" GROUP BY T.CD_KAISYA , T.CD_TENPO , T.CD_CSTMR , T.CD_VCL , TRUNC(T.DT_SAKUSEI)   ");
 
+                    command.CommandText = sql.ToString();
+
                     // パラメータ構築
                     command.Add(":CD_KAISYA", cdKaisya);
                     command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
@@ -423,7 +465,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  WHERE T.DT_SAKUSEI >= TRUNC(SYSDATE - 90)  ");
                     sql.AppendLine("  AND T.CD_RTUKE IS NOT NULL  ");
                     sql.AppendLine("  AND T.CD_RTUKE = :CD_RTUKE  ");
-                    sql.AppendLine("  GROUP BY T.CD_RTUKE;  ");
+                    sql.AppendLine("  GROUP BY T.CD_RTUKE  ");
+
+                    command.CommandText = sql.ToString();
 
                     // パラメータ構築
                     command.Add(":CD_RTUKE", cdRtuke);
@@ -441,6 +485,74 @@ namespace Lexus.Omotenashi.L0DbAccess
                 throw new ApplicationException("TVWL044T Insert Error", ex);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// 来店予定リストDBから車両ID、顧客IDの取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">予約ID</param>
+        /// <returns></returns>
+        public DataTable GetGokyakuInfo(string cdKaisya, string cdTenpo, decimal cdYoyaku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT *");
+                sql.AppendLine("  FROM TVWL101T t ");
+                sql.AppendLine(" WHERE t.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND t.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("   AND t.CD_YOYAKU = :CD_YOYAKU ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知DBから車両ID、顧客IDの取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">予約ID</param>
+        /// <returns></returns>
+        public DataTable GetGokyakuInfo(decimal cdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("SELECT *");
+                sql.AppendLine("  FROM TVWL225T t ");
+                sql.AppendLine(" WHERE t.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", cdRtt);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
         }
     }
 

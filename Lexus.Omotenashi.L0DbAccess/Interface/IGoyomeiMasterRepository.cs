@@ -64,6 +64,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         DataTable GetGoyomeiInfo(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl);
 
         /// <summary>
+        /// ご用命情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        DataTable GetGoyomeiInfo(string cdKaisya, string cdTenpo);
+
+        /// <summary>
         /// ご用命集約情報を作成(予約時)
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -90,5 +98,22 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         int InsertTVWL044T(decimal cdRtuke);
 
+        /// <summary>
+        /// 来店予定リストDBから車両ID、顧客IDの取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">予約ID</param>
+        /// <returns></returns>
+        DataTable GetGokyakuInfo(string cdKaisya, string cdTenpo, decimal cdYoyaku);
+
+        /// <summary>
+        /// 来店通知DBから車両ID、顧客IDの取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">予約ID</param>
+        /// <returns></returns>
+        DataTable GetGokyakuInfo(decimal cdRtt);
     }
 }
