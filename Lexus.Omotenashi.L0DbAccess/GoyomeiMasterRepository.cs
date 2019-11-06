@@ -350,8 +350,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_VCL", cdVcl);
 
-                    command.Add(":CD_SKSISYA", this.UserId);
-                    command.Add(":CD_KSNSYA", this.UserId);
+                    if (this.UserId != "unknown")
+                    {
+                        command.Add(":CD_SKSISYA", this.UserId);
+                        command.Add(":CD_KSNSYA", this.UserId);
+                    }
+                    else 
+                    {
+                        command.Add(":CD_SKSISYA", DBNull.Value);
+                        command.Add(":CD_KSNSYA", DBNull.Value);
+                    }
+
                     command.Add(":CD_SKSIKINO", "OC9L00245");
                     command.Add(":CD_KSNKINO", "OC9L00245");
 
@@ -418,8 +427,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_VCL", cdVcl);
 
-                    command.Add(":CD_SKSISYA", this.UserId);
-                    command.Add(":CD_KSNSYA", this.UserId);
+                    if (this.UserId != "unknown")
+                    {
+                        command.Add(":CD_SKSISYA", this.UserId);
+                        command.Add(":CD_KSNSYA", this.UserId);
+                    }
+                    else
+                    {
+                        command.Add(":CD_SKSISYA", DBNull.Value);
+                        command.Add(":CD_KSNSYA", DBNull.Value);
+                    }
+
                     command.Add(":CD_SKSIKINO", "OC9L00245");
                     command.Add(":CD_KSNKINO", "OC9L00245");
 
@@ -472,8 +490,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築
                     command.Add(":CD_RTUKE", cdRtuke);
 
-                    command.Add(":CD_SKSISYA", this.UserId);
-                    command.Add(":CD_KSNSYA", this.UserId);
+                    if (this.UserId != "unknown")
+                    {
+                        command.Add(":CD_SKSISYA", this.UserId);
+                        command.Add(":CD_KSNSYA", this.UserId);
+                    }
+                    else
+                    {
+                        command.Add(":CD_SKSISYA", DBNull.Value);
+                        command.Add(":CD_KSNSYA", DBNull.Value);
+                    }
+
                     command.Add(":CD_SKSIKINO", "OC9L00245");
                     command.Add(":CD_KSNKINO", "OC9L00245");
 
