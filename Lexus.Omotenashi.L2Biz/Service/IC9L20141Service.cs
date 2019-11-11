@@ -550,7 +550,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, item.CdGoyomei, item.MjValue);
                         }
-                        this.l0ServiceContent.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = dto.CdKaisya, CdTenpo = dto.CdTenpo, CdCstmr = dto.CdCstmr, CdVcl = dto.CdVcl, CdRtuke = decimal.Parse(xmlData.Detail.CdNotifyVisit) });
+                        l0SvcCon.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = dto.CdKaisya, CdTenpo = dto.CdTenpo, CdCstmr = dto.CdCstmr, CdVcl = dto.CdVcl, CdRtuke = decimal.Parse(xmlData.Detail.CdNotifyVisit) });
                     }
                 }
             }
