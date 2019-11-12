@@ -335,6 +335,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             GoyomeiAggregationModel goyomeiAgg = new GoyomeiAggregationModel();
             goyomeiAgg.CdKaisya = cdKaisya;
             goyomeiAgg.CdTenpo = cdTenpo;
+            goyomeiAgg.CdRtuke = 0;
 
             // 来店予定リストDBから車両ID、顧客IDの取得
             DataTable gokyakuInfo = this.DbContext.GoyomeiMaster.GetGokyakuInfo(cdKaisya, cdTenpo, cdYoyaku);
@@ -342,7 +343,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
                 goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
-                goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
+                if (gokyakuInfo.Rows[0]["CD_RTT"] != null)
+                {
+                    goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
+                }
             }
 
             // ご用命集約更新情報
