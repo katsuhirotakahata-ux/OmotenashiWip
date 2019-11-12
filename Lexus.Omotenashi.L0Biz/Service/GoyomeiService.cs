@@ -343,7 +343,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
                 goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
-                if (gokyakuInfo.Rows[0]["CD_RTT"] != null)
+                if (gokyakuInfo.Rows[0]["CD_RTT"] != DBNull.Value)
                 {
                     goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
                 }
