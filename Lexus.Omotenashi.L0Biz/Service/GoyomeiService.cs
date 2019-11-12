@@ -342,7 +342,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
                 goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
-                goyomeiAgg.CdRtuke = decimal.Zero;
+                goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
             }
 
             // ご用命集約更新情報
