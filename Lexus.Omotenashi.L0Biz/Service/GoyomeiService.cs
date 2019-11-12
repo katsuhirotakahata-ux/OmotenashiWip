@@ -359,12 +359,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
         public void UpdateGoyomeiAggregation(decimal cdRtt)
         {
             GoyomeiAggregationModel goyomeiAgg = new GoyomeiAggregationModel();
 
-            // 来店予定リストDBから車両ID、顧客IDの取得
+            // 来店通知DBから車両ID、顧客IDの取得
             DataTable gokyakuInfo = this.DbContext.GoyomeiMaster.GetGokyakuInfo(cdRtt);
             if (gokyakuInfo.Rows.Count > 0)
             {
@@ -385,7 +385,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdYoyaku">予約ID</param>
         public void UpdateGoyomeiAggregation(string cdKaisya, string cdTenpo)
         {
             GoyomeiAggregationModel goyomeiAgg = new GoyomeiAggregationModel();

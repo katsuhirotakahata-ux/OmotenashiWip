@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
         void UpdateGoyomeiAggregation(decimal cdRtt);
 
         /// <summary>
@@ -55,7 +55,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdYoyaku">予約ID</param>
         void UpdateGoyomeiAggregation(string cdKaisya, string cdTenpo);
     }
 }
