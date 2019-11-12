@@ -279,7 +279,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// ご用命集約更新情報
+        /// ご用命集約情報更新
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
@@ -288,7 +288,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="goyomeiType">ご用命集約更新種別</param>
         public void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyomeiAgg) 
         {
-            // ご用命集約更新情報を削除
+            // ご用命集約情報を削除
             if (!string.IsNullOrEmpty(goyomeiAgg.CdKaisya) && !string.IsNullOrEmpty(goyomeiAgg.CdTenpo) && goyomeiAgg.CdCstmr != 0 && goyomeiAgg.CdVcl != 0)
             {
                 // 予約時
@@ -306,7 +306,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 集約対象の存在チェック
             DataTable dt = this.DbContext.GoyomeiMaster.GetGoyomeiInfo(goyomeiAgg.CdKaisya, goyomeiAgg.CdTenpo, goyomeiAgg.CdCstmr, goyomeiAgg.CdVcl);
 
-            // ご用命集約更新情報を作成
+            // ご用命集約情報を作成
             if (dt != null && dt.Rows.Count != 0)
             {
                 if (!string.IsNullOrEmpty(goyomeiAgg.CdKaisya) && !string.IsNullOrEmpty(goyomeiAgg.CdTenpo) && goyomeiAgg.CdCstmr != 0 && goyomeiAgg.CdVcl != 0)
@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// ご用命集約更新情報(予約ID)
+        /// ご用命集約情報更新(予約ID)
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
@@ -349,13 +349,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            // ご用命集約更新情報
+            // ご用命集約情報更新
             UpdateGoyomeiAggregation(goyomeiAgg);
             
         }
 
         /// <summary>
-        /// ご用命集約更新情報(来店通知ID)
+        /// ご用命集約情報更新(来店通知ID)
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
@@ -375,13 +375,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
             }
 
-            // ご用命集約更新情報
+            // ご用命集約情報更新
             UpdateGoyomeiAggregation(goyomeiAgg);
 
         }
 
         /// <summary>
-        /// ご用命集約更新情報(全体)
+        /// ご用命集約情報更新(全体)
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
@@ -413,7 +413,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     goyomeiAgg.CdRtuke = 0;
                 }
 
-                // ご用命集約更新情報
+                // ご用命集約情報更新
                 UpdateGoyomeiAggregation(goyomeiAgg);
             }
         }
