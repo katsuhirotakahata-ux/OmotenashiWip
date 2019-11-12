@@ -644,10 +644,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="dtRaiten">来店日</param>
         /// <param name="cdRtt">来店通知ID</param>
-        /// <returns>処理件数</returns>
-        public int MergeVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
+        /// <returns>処理結果</returns>
+        public VisitPurposeInfoRepositoryResultDTO MergeVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
         {
-            int ret = 0;
+            // おもてなし-953 sh.ka 2019/11/12 START
+            VisitPurposeInfoRepositoryResultDTO ret = new VisitPurposeInfoRepositoryResultDTO();
+            ret.UpdateCount = 0;
+            ret.ResultCode = 0;
+            // おもてなし-953 sh.ka 2019/11/12 END
+
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
@@ -840,27 +845,27 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
-                // おもてなし-953 sh.ka 2019/08/01 START
+                // おもてなし-953 sh.ka 2019/11/12 START
                 try
-                {                    
-                    ret = this.ExecuteNonQuery(command);
+                {
+                    ret.UpdateCount = this.ExecuteNonQuery(command);
                 }
                 catch (Exception ex)
                 {
-                    int errorCode = 9999;
+                    ret.ResultCode = 9999;
                     if (ex.Message.Contains("ORA-00001"))
                     {
-                        errorCode = ResultCode.ExclusiveError;
+                        ret.ResultCode = ResultCode.ExclusiveError;
                         Log.Info("同タイミングで受付完了を行ったことによる一意制約違反。先に処理された方にて受付完了処理は済んでいるため、後に処理された方(一意制約違反が発生した方)は、処理中断で問題なし。");
                     }
                     else
                     {                        
                         Log.Error(string.Format("来店目的ワークを来店予定リストにマージする処理で、予期せぬ例外が発生しました。 <cdKaisya:{0}>,<cdTenpo:{1}>,<cdVcl:{2}>,<cdCstmr:{3}>,<dtRaiten:{4}>,<cdRtt:{5}>", cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt));
-                        Log.Error(ex.StackTrace);
+                        Log.Error(ex.ToString());
                     }
-                    return errorCode;
+                    return ret;
                 }
-                // おもてなし-953 sh.ka 2019/08/01 END
+                // おもてなし-953 sh.ka 2019/11/12 END
             }
             return ret;
         }

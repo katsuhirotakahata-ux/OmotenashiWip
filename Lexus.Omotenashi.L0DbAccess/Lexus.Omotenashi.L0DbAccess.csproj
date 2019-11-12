@@ -77,6 +77,7 @@
     <Compile Include="DTO\TVWL108TDTO.cs" />
     <Compile Include="DTO\VehicleWashMasterDTO.cs" />
     <Compile Include="DTO\SC9L00252DTO.cs" />
+    <Compile Include="DTO\VisitPurposeInfoRepositoryResultDTO.cs" />
     <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />

@@ -108,8 +108,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="dtRaiten">来店日</param>
         /// <param name="cdRtt">来店通知ID</param>
-        /// <returns>処理件数</returns>
-        int MergeVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt);
+        /// <returns>処理結果</returns>
+        VisitPurposeInfoRepositoryResultDTO MergeVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt);
 
         /// <summary>
         /// 来店目的ワークを来店予定リストにマージする（削除用）
