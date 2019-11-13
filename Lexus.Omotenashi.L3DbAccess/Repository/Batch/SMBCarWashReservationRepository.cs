@@ -102,6 +102,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
+                //おもてなし-1232 洗車キャンセル情報の追加(T315.DT_DISABLED, T315.FL_RESTORE)
                 cmd.CommandText =
 
                     @"-- おもてなし洗車予約追加/更新対象
@@ -119,7 +120,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_NYUSYUKKO,
                         T101.DD_HKYOTEI,
                         T101.TM_HKYOTEI,
-                        T101.CD_JISEKIST
+                        T101.CD_JISEKIST,
+                        T315.DT_DISABLED,
+                        NVL(T315.FL_RESTORE, '0') FL_RESTORE
                       FROM TVWL101T T101
                       LEFT JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU    = T315.CD_YOYAKU
@@ -149,7 +152,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_NYUSYUKKO,
                         T101.DD_HKYOTEI,
                         T101.TM_HKYOTEI,
-                        T101.CD_JISEKIST
+                        T101.CD_JISEKIST,
+                        T315.DT_DISABLED,
+                        NVL(T315.FL_RESTORE, '0') FL_RESTORE
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU       = T315.CD_YOYAKU

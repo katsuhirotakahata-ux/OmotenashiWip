@@ -278,10 +278,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                         dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi, info.CdJisekiSt));
 
             // 洗車予約作成を行う
+            //おもてなし-1232 引数：洗車キャンセル情報追加
             context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
                                                     dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
-                                                    info.CdJisekiSt);
-
+                                                    info.CdJisekiSt, info.DtDisable, info.FlRestore);
             // 更新された洗車予約リストに追加する
             if (info.CdRtt.HasValue)
                 m_UpdateRttList.Add(info.CdRtt.ToString());
