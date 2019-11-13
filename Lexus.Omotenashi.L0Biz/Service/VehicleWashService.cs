@@ -401,7 +401,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
                                     DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
-                                    string CdJisekiSt)
+                                    string CdJisekiSt, DateTime? dtDisable, string flRestore)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -418,6 +418,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, WashCompTime, WashListType.WashReserv, carWashList);
 
             // 予約登録情報を設定する
+            // おもてなし-1232 洗車キャンセル情報を追加
             var vehicleWashReservInfoData = new VehicleWashReservInfo()
             {
                 CdKaisya = cdKaisya,
@@ -431,7 +432,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 TmSagyoEnd = tmSeibiComp,
                 DdHYotei = ddHYotei,
                 TmHYotei = tmHYotei,
-                CdJisekiSt = CdJisekiSt
+                CdJisekiSt = CdJisekiSt,
+                DtDisable = dtDisable,
+                FlRestore = flRestore
             };
 
             // 予約登録
@@ -2294,7 +2297,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.dtSetExpr = (fl_express) ? setData.dtSetExpress : null;    //
 
             // 洗車予約を登録確認
-            if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
+            if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt, true) == 1)
             {
                 // 洗車予約をキャンセルする
                 cnt = SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, dto.CdYoyaku, dto.CdRtt);
@@ -2346,6 +2349,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.DdHYotei = reservData.DdHYotei;
             setData.TmHYotei = reservData.TmHYotei;
             setData.CdJisekiSt = reservData.CdJisekiSt;
+            setData.DtDisable = reservData.DtDisable;   //おもてなし-1232対応 洗車キャンセル情報追加
+            setData.FlRestore = reservData.FlRestore;   //おもてなし-1232対応 洗車キャンセル情報追加
 
             // 作業開始時間の時刻を取得
             int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
@@ -2413,6 +2418,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.ddHYotei = setData.DdHYotei;
             dto.tmHYotei = setData.TmHYotei;
             dto.cdJisekiSt = setData.CdJisekiSt;
+            dto.DtDisable = setData.DtDisable;  //おもてなし-1232対応　洗車キャンセル情報追加
+            dto.FlRestore = setData.FlRestore;  //おもてなし-1232対応　洗車キャンセル情報追加
 
             switch (div)
             {
@@ -2436,14 +2443,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (div == ReservDiv.RESERV_SMB)
                 {   
                     if (dto.CdYoyaku.HasValue &&
-                        DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
+                        DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null, false) == 1)
                     {   // 整備の洗車予約
                         // 予約に紐づく洗車予約をキャンセルする
                         SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
                     }
 
                     if (dto.CdRtt.HasValue &&
-                        DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                        DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt, false) == 1)
                     {   // サービス飛込受付後の整備の洗車予約
 
                         // 来店に紐づく洗車予約をキャンセルする
@@ -2451,7 +2458,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
                 else if ((div == ReservDiv.RESERV_RAITEN || div == ReservDiv.RESERV_RECEPT) &&
-                         DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                         DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt, true) == 1)
                 {   // 無料洗車予約
 
                     // 来店に紐づく洗車予約をキャンセルする
