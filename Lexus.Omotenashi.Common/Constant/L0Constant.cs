@@ -789,6 +789,28 @@ namespace Lexus.Omotenashi.Common.Constant
                     public static readonly string CdSetting = "0014";
                 }
             }
+
+            /// <summary>
+            /// L3関連設定値
+            /// </summary>
+            public static class L3
+            {
+                /// <summary>
+                /// 業務ブロックコード
+                /// </summary>
+                public static readonly string CdGmBlock = "L03";
+
+                /// <summary>
+                /// 受付表示アンドン対象人掛数
+                /// </summary>
+                public static class AndonSheetNumbers
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0015";
+                }
+            }
         }
 
         #endregion
