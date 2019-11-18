@@ -84,13 +84,6 @@ SC9L09813.MESSAGE = {
 };
 
 /**
- * URL定義
- */
-SC9L09813.URL = {
-    MASTER_MAINT_MENU: "/SC9L09801"
-};
-
-/**
  * ACTION定義
  */
 SC9L09813.ACTIONS = {
@@ -107,6 +100,11 @@ SC9L09813.cdKaisya = "";
  * 対象データの店舗コード
  */
 SC9L09813.cdTenpo = "";
+
+/**
+ * メニュー画面のURL
+ */
+SC9L09813.backUrl = "";
 
 /**
  * 排他制御用のエリア最終更新日時
@@ -1012,7 +1010,7 @@ SC9L09813.createSelectKbTeichaArea = function (kbTeichaArea) {
  */
 SC9L09813.cancel = function () {
     SC9L09813.showLoading();
-    window.location.href = SC9L09813.URL.MASTER_MAINT_MENU;
+    window.location.href = SC9L09813.backUrl;
 };
 
 /**
@@ -1038,7 +1036,7 @@ SC9L09813.commit = function () {
             success: function (data) {
                 if (data.ResultCode == SC9L09813.CONST.RESULT_CODE.SUCCESS) {
                     // 登録完了 > メニュー画面に戻る
-                    window.location.href = SC9L09813.URL.MASTER_MAINT_MENU;
+                    window.location.href = SC9L09813.backUrl;
                 } else if (data.ResultCode == SC9L09813.CONST.RESULT_CODE.EXCLUSIVE_ERROR) {
                     // 排他エラーを通知
                     alert(SC9L09813.MESSAGE.MSG09813004);
