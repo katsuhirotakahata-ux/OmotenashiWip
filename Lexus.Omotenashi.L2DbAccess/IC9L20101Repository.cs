@@ -181,6 +181,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("                                       WHEN UT.KB_TANTOBUN = '2' THEN 6 --サブ担当");
             sql.AppendLine("                                       ELSE 7  ");
             sql.AppendLine("                                  END  ");
+            //sql.AppendLine("                         ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_STAFFTEN THEN 0  ");
             //sql.AppendLine("                                       ELSE 0  ");
             //sql.AppendLine("                                  END  ");
             //sql.AppendLine("                                , CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'  ");
