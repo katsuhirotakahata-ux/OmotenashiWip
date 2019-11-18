@@ -563,7 +563,43 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" FROM TBAZ000M@ai21j C1");
             sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBAZ015M@ai21j C3 ON C3.CD_KAISYA=C1.CD_KAISYA AND C3.CD_OKYAKU=C1.CD_OKYAKU");
-            sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j C4 ON C4.CD_KAISYA = C1.CD_KAISYA AND C4.CD_OKYAKU = C1.CD_OKYAKU AND C4.KB_TANTOBUN='5'");
+
+            // おもてなし-1242 2019/11/18 sh.ka START
+            //sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j C4 ON C4.CD_KAISYA = C1.CD_KAISYA AND C4.CD_OKYAKU = C1.CD_OKYAKU AND C4.KB_TANTOBUN='5'");
+            sb.AppendLine("   LEFT JOIN  ");
+            sb.AppendLine("     (   ");
+            sb.AppendLine("       SELECT T.CD_KAISYA    ");
+            sb.AppendLine("            , T.CD_OKYAKU    ");
+            sb.AppendLine("            , T.CD_STAFFTEN   ");
+            sb.AppendLine("            , T.CD_STAFF   ");
+            sb.AppendLine("         FROM    ");
+            sb.AppendLine("         (   ");
+            sb.AppendLine("          SELECT UT.CD_KAISYA    ");
+            sb.AppendLine("               , UT.CD_OKYAKU    ");
+            sb.AppendLine("               , UT.CD_STAFFTEN , UT.CD_STAFF    ");
+            sb.AppendLine("               , ROW_NUMBER() OVER (   ");
+            sb.AppendLine("                   PARTITION BY UT.CD_KAISYA    ");
+            sb.AppendLine("                               , UT.CD_OKYAKU    ");
+            sb.AppendLine("                       ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_Tenpo  THEN 0    ");
+            sb.AppendLine("                                       ELSE 1  ");
+            sb.AppendLine("                                  END  ");
+            sb.AppendLine("                               ,CASE WHEN UT.KB_TANTOBUN = '3' THEN 2 --ＤＵＯ担当");
+            sb.AppendLine("                                     WHEN UT.KB_TANTOBUN = '5' THEN 3 --レクサス担当");
+            sb.AppendLine("                                     WHEN UT.KB_TANTOBUN = '1' THEN 4 --主担当");
+            sb.AppendLine("                                     WHEN UT.KB_TANTOBUN = '4' THEN 5 --Ｕ－Ｃａｒ担当");
+            sb.AppendLine("                                     WHEN UT.KB_TANTOBUN = '2' THEN 6 --サブ担当");
+            sb.AppendLine("                                       ELSE 7  ");
+            sb.AppendLine("                                  END  ");
+            sb.AppendLine("                 ) PICK   ");
+            sb.AppendLine("            FROM TBAZ006M@AI21J UT   ");
+            sb.AppendLine("           WHERE UT.CD_KAISYA = :CD_KAISYA  ");
+            sb.AppendLine("         ) T   ");
+            sb.AppendLine("        WHERE T.PICK = 1   ");
+            sb.AppendLine("     )  C4 /* 顧客担当DB */ ");
+            sb.AppendLine("     ON  C1.CD_KAISYA = C4.CD_KAISYA ");
+            sb.AppendLine("     AND  C1.CD_OKYAKU = C4.CD_OKYAKU ");
+            // おもてなし-1242 2019/11/18 sh.ka END
+
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=C4.CD_KAISYA AND SYND.CD_SYAIN=C4.CD_STAFF");
 
             sb.AppendLine(" WHERE ");
@@ -575,6 +611,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Okyaku", CD_Okyaku);
+
+            // おもてなし-1242 2019/11/18 sh.ka START
+            command.Add(":CD_Tenpo", CD_TENPO);
+            // おもてなし-1242 2019/11/18 sh.ka END
 
             DataTable dt = new DataTable();
             try
