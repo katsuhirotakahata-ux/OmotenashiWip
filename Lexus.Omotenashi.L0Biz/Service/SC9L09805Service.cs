@@ -90,6 +90,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // ご用命リストを更新(固定選択項目をフリー項目へ変更)
                 DbContext.SC9L09805.ChangeFreeItemGoyoumeiList(cdKaisya, cdTenpo, item.CdGoyomei);
+
+                // ご用命集約情報更新(全体)
+                this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(cdKaisya, cdTenpo);
             }
         }
 

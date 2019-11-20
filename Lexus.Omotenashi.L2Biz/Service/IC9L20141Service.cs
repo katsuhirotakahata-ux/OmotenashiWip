@@ -9,6 +9,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -549,6 +550,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, item.CdGoyomei, item.MjValue);
                         }
+                        l0SvcCon.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = dto.CdKaisya, CdTenpo = dto.CdTenpo, CdCstmr = dto.CdCstmr, CdVcl = dto.CdVcl, CdRtuke = decimal.Parse(xmlData.Detail.CdNotifyVisit) });
                     }
                 }
             }
