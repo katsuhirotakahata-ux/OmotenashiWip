@@ -56,6 +56,7 @@ L09814 = {
     ERRMSG_REGISTDATA_EXCLUSIVE: "他の画面にてマスタデータが更新されました。再度やり直してください。",
     ERRMSG_CHECKDATA_RECT_FAILED: "同一エリアの選択が矩形になっていません。　エリア：",
     ERRMSG_CHECKDATA_CONTAINS: "同一エリアの選択内に他のエリアが混ざっています。　エリア：",
+    ERRMSG_CHECKDATA_TABLE_NONE: "同一エリア内にテーブルが1つも置かれていません。　エリア：",
     WARNMSG_TAB_CHANGE: "データ変更がされていますが、保存せずタブ移動しても宜しいですか？",
     WARNMSG_AREA_NONE: "エリア選択が一つもされていませんが登録して宜しいですか？",
     RESULT_SUCCESS: "0",
@@ -388,6 +389,7 @@ L09814 = {
         // 画面の入力データをループし、各エリアごとの左端の最上部・最下部、右端の最上部・最下部の座標を取得
         for (var i = 0; i < L09814.MAX_LAYOUT_NUM; i++) {
             var areaCd = data[i].AreaCd;
+            var tableMode = Number(data[i].TableMode);
 
             // エリア選択されていないものは判定しない
             if (areaCd.length == 0) continue;
@@ -400,6 +402,9 @@ L09814 = {
 
                 // エリア内の個数の増分
                 areaObj[areaCd].Number++;
+
+                // エリア内のテーブルモードを足し込む
+                areaObj[areaCd].TableModeSum += tableMode;
 
                 // 左上座標のX判定
                 if (areaData.leftTop.x > col) {
@@ -436,6 +441,7 @@ L09814 = {
                 // エリアごとの判定用オブジェクトの初期化
                 areaObj[areaCd] = {
                     Number: 1,
+                    TableModeSum: tableMode,
                     AreaName: data[i].AreaName,
                     leftTop: { x: col, y: row},
                     rightTop: { x: col, y: row },
@@ -448,6 +454,13 @@ L09814 = {
         // エリア選択が一つもされていない場合は、確認メッセージの設定
         if (Object.keys(areaObj).length == 0) {
             msg.warnMsg = L09814.WARNMSG_AREA_NONE;
+        }
+
+        // エリアのテーブルモードの合計が0の場合は、エリア内でテーブルが1つも置かれてない為エラー
+        for (var areaCd in areaObj) {
+            if (areaObj[areaCd].TableModeSum == 0) {
+                msg.errMsg += L09814.ERRMSG_CHECKDATA_TABLE_NONE + areaData.AreaName + "\n";
+            }
         }
 
         // 各エリアごとに左右の４点座標から矩形になっていて、中に違うエリアが混ざっていないか確認
