@@ -40,12 +40,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 洗車待ち時間
         /// </summary>
-        public int CarWashWaitTime { get; set; }
+        public int? CarWashWaitTime { get; set; }
 
         /// <summary>
         /// 作業人数
         /// </summary>
-        public int WorkerNumber { get; set; }
+        public int? WorkerNumber { get; set; }
 
         /// <summary>
         /// 詳細

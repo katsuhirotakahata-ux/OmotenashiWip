@@ -1144,9 +1144,11 @@
     <Content Include="Views\SC9L20115\_InStoreInfoAndonArea.cshtml" />
     <Content Include="Views\SC9L20218\Index.cshtml" />
     <Content Include="Views\SC9L20218\_Detail.cshtml" />
-    <Content Include="Views\SC9L20218\_Andon.cshtml" />
+    <Content Include="Views\SC9L20218\_AndonCarWashWaitTime.cshtml" />
     <Content Include="Views\SC9L20115\_VisitPurposeList.cshtml" />
     <Content Include="Views\SC9L20115\_VisitHistoryList.cshtml" />
+    <Content Include="Views\SC9L20218\_AndonWorkerNumber.cshtml" />
+    <Content Include="Views\SC9L20218\_AndonVehicleWashNumber.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

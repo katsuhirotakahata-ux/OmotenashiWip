@@ -34,7 +34,9 @@
         SC9L20218.kaisyaCd = "@Model.KaisyaCd";
         SC9L20218.tenpoCd = "@Model.TenpoCd";
         // おもてなし-1219 2019/11/21 sh.ka START
-        SC9L20218.reloadAndon();
+        SC9L20218.reloadAndonCarWashWaitTime();
+        SC9L20218.reloadAndonVehicleWashNumber();
+        SC9L20218.reloadAndonWorkerNumber();
         // おもてなし-1219 2019/11/21 sh.ka END
     });
   </script>
@@ -78,8 +80,14 @@
         <div class="searchResultRow">
           <div class="searchResultHeader">
             <div class="resultTitle">
-            <div id="andon">
-                @Html.Partial("_Andon", Model)
+            <div id="andonCarWashWaitTime">
+                @Html.Partial("_AndonCarWashWaitTime", Model)
+            </div>
+            <div id="andonVehicleWashNumber">
+                @Html.Partial("_AndonVehicleWashNumber", Model)
+            </div>
+            <div id="andonWorkerNumber">
+                @Html.Partial("_AndonWorkerNumber", Model)
             </div>
               <div class="resultSearch">
                 <div id="resultSearchName" class="resultSearchBtn">

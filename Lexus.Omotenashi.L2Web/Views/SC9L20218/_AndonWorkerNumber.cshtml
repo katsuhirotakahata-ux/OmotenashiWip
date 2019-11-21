@@ -1,0 +1,16 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
+<div class="schedule-number">
+    <div id="AndonWorkerLoadingIcon">
+        <img id="AndonWorkerimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+    </div>
+    @if (Model.WorkerNumber != null)
+    { 
+        <div class="schedule-number-name">作業人数</div>
+        <div class="schedule-number-num" id="sonota-num">@Model.WorkerNumber</div>    
+    }
+    else
+    {
+        <div class="schedule-number-name">作業人数</div>
+        <div class="schedule-number-num" id="sonota-num"></div>
+    }
+</div>

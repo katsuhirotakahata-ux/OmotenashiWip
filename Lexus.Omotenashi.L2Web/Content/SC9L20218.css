@@ -192,7 +192,11 @@ body {
   padding-right: 10px;
 }
 
-#andon {
+/*#andon {
+  padding-top: 10px;
+}*/
+
+#andonCarWashWaitTime {
   padding-top: 10px;
 }
 
@@ -854,3 +858,38 @@ input[type='text'], textarea, #okonomiEdit {
     input[type='text']:focus, textarea:focus, #okonomiEdit:focus {
         background-color: #00ffff!important;
     }
+
+#AndonCarWashLoadingIcon,#AndonVehicleWashWaitLoadingIcon,#AndonVehicleWashCompLoadingIcon,#AndonWorkerLoadingIcon {
+  left: 20px;
+  top: 135px;
+  width: 140px;
+  height: 90px;
+  display: none;
+  position: absolute;
+  float :left;
+  z-index: 5000;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+}
+
+#AndonVehicleWashWaitLoadingIcon {
+  left: 185px;
+}
+
+#AndonVehicleWashCompLoadingIcon {
+  left: 350px;
+}
+
+#AndonWorkerLoadingIcon {
+  left: 515px;
+}
+
+#AndonCarWashimgLoadingIcon,#AndonVehicleWashWaitimgLoadingIcon,#AndonVehicleWashCompimgLoadingIcon,#AndonWorkerimgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 35%; top: 30%; width: 45px; height: 45px; position: absolute;
+}
+
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}
