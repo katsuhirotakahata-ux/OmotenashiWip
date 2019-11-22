@@ -106,12 +106,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 洗車あんどんリロード
+        /// あんどんリロード
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>あんどんView</returns>
-        public PartialViewResult ReloadAndonVehicleWashNumber(string kaisyaCd, string tenpoCd)
+        public PartialViewResult ReloadAndon(string kaisyaCd, string tenpoCd)
         {
             if (string.IsNullOrEmpty(kaisyaCd))
             {
@@ -131,74 +131,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.KaisyaCd = kaisyaCd;
             Model.TenpoCd = tenpoCd;
             Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return PartialView("_AndonVehicleWashNumber", Model);
-        }
-
-        /// <summary>
-        /// 洗車待ち時間リロード
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>あんどんView</returns>
-        public PartialViewResult ReloadAndonCarWashWaitTime(string kaisyaCd, string tenpoCd)
-        {
-            if (string.IsNullOrEmpty(kaisyaCd))
-            {
-                kaisyaCd = UserInfo.CdKaisya;
-            }
-            if (string.IsNullOrEmpty(tenpoCd))
-            {
-                tenpoCd = UserInfo.CdSyozoTen;
-            }
-
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}",
-                kaisyaCd, tenpoCd));
-            var watch = Stopwatch.StartNew();
-
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
-
-            Model.KaisyaCd = kaisyaCd;
-            Model.TenpoCd = tenpoCd;
             Model.CarWashWaitTime = GetCarWashWaitTime();
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return PartialView("_AndonCarWashWaitTime", Model);
-        }
-
-        /// <summary>
-        /// 作業人数リロード
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>あんどんView</returns>
-        public PartialViewResult ReloadAndonWorkerNumber(string kaisyaCd, string tenpoCd)
-        {
-            if (string.IsNullOrEmpty(kaisyaCd))
-            {
-                kaisyaCd = UserInfo.CdKaisya;
-            }
-            if (string.IsNullOrEmpty(tenpoCd))
-            {
-                tenpoCd = UserInfo.CdSyozoTen;
-            }
-
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}",
-                kaisyaCd, tenpoCd));
-            var watch = Stopwatch.StartNew();
-
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
-
-            Model.KaisyaCd = kaisyaCd;
-            Model.TenpoCd = tenpoCd;
             Model.WorkerNumber = GetWorkerNumber(kaisyaCd, tenpoCd);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return PartialView("_AndonWorkerNumber", Model);
+            return PartialView("_Andon", Model);
         }
 
         /// <summary>
