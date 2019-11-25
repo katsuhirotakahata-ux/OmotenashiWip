@@ -615,7 +615,17 @@ LoadingIcon */
 }
 
 .andon-loading {
-    position:relative;
+    position:absolute;
+    height:70px;
+    width:110px;
+    margin:auto;
+    top:35px;
+    bottom:0;
+    right:0;
+    left:0;
 }
 
+.andon-loading.wait-num {
+    width:150px;
+}
 /*=======================================================
