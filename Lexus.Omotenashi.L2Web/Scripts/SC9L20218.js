@@ -161,11 +161,15 @@ SC9L20218.reloadList = function() {
     },
     success: function(data) {
       $('#Detail').html(data);
-      if ($(data).find('.resultDetail').length == 0) {
-        $('#popupCsv').hide();
-      } else {
-        $('#popupCsv').show();
-      }
+
+      // おもてなし-1219 2019/11/25 sh.ka START
+      //if ($(data).find('.resultDetail').length == 0) {
+      //  $('#popupCsv').hide();
+      //} else {
+      //  $('#popupCsv').show();
+      //}
+      // おもてなし-1219 2019/11/25 sh.ka END
+
       // フィルター更新
       SC9L20218.reloadFilter('.resultMokuteki');
       SC9L20218.reloadFilter('.resultMatigaisyutsu');
