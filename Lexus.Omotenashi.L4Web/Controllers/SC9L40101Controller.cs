@@ -121,7 +121,32 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdSyain">社員コード</param>
         /// <returns>車両リスト</returns>
         [HttpPost]
-        public ActionResult Load(string cdKaisya, string cdTenpo, string cdSyain)
+        public ActionResult LoadVehicleList(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            var watch = Stopwatch.StartNew();
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            var model = new SC9L40101Model();
+            
+            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
+            CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+
+        /// <summary>
+        /// あんどん情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>あんどん情報</returns>
+        [HttpPost]
+        public ActionResult LoadAndon(string cdKaisya, string cdTenpo, string cdSyain)
         {
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
             var watch = Stopwatch.StartNew();
@@ -130,7 +155,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             var model = new SC9L40101Model();
             
             model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
-            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
             CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
             var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
