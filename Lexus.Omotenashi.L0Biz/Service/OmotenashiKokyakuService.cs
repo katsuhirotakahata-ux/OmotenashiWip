@@ -418,7 +418,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         else
                         {
-                            kbType = "13";
+                            // おもてなし-1242 2019/11/15 sh.ka START
+                            if (CdStaffTenpo == CdTenpo)
+                            {
+                                kbType = "20";
+                            }
+                            else
+                            {
+                                kbType = "13";
+                            }
+                            // おもてなし-1242 2019/11/15 sh.ka END
                         }
                     }
                     else

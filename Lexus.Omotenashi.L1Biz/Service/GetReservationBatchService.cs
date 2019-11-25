@@ -243,13 +243,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (omotenashiNyuukoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId);
-                    //ご用命集約更新情報(予約ID)
+                    //ご用命集約情報更新(予約ID)
                     l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
                 }
                 if (omotenashiShukkoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId);
-                    //ご用命集約更新情報(予約ID)
+                    //ご用命集約情報更新(予約ID)
                     l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
                 }
             }
@@ -888,7 +888,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Zero });
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
             }
 
             // サービス飛び込みとの紐付け
@@ -992,7 +992,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Zero });
+                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
                 }
             }
         }

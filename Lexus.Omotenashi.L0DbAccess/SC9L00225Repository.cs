@@ -515,12 +515,24 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("               , ROW_NUMBER() OVER (   ");
             sql.AppendLine("                   PARTITION BY UT.CD_KAISYA    ");
             sql.AppendLine("                               , UT.CD_OKYAKU    ");
-            sql.AppendLine("                       ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_TENPO  THEN '0'    ");
-            sql.AppendLine("                                     ELSE UT.CD_STAFFTEN    ");
-            sql.AppendLine("                                END    ");
-            sql.AppendLine("                              , CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'    ");
-            sql.AppendLine("                                     ELSE UT.KB_TANTOBUN     ");
-            sql.AppendLine("                                END    ");
+            // おもてなし-1242 2019/11/18 sh.ka START
+            sql.AppendLine("                       ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_TENPO  THEN 0    ");
+            sql.AppendLine("                                       ELSE 1  ");
+            sql.AppendLine("                                  END  ");
+            sql.AppendLine("                               ,CASE WHEN UT.KB_TANTOBUN = '3' THEN 2 --ＤＵＯ担当");
+            sql.AppendLine("                                     WHEN UT.KB_TANTOBUN = '5' THEN 3 --レクサス担当");
+            sql.AppendLine("                                     WHEN UT.KB_TANTOBUN = '1' THEN 4 --主担当");
+            sql.AppendLine("                                     WHEN UT.KB_TANTOBUN = '4' THEN 5 --Ｕ－Ｃａｒ担当");
+            sql.AppendLine("                                     WHEN UT.KB_TANTOBUN = '2' THEN 6 --サブ担当");
+            sql.AppendLine("                                       ELSE 7  ");
+            sql.AppendLine("                                  END  ");
+            //sql.AppendLine("                       ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_TENPO  THEN 0    ");
+            //sql.AppendLine("                                     ELSE UT.CD_STAFFTEN    ");
+            //sql.AppendLine("                                END    ");
+            //sql.AppendLine("                              , CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'    ");
+            //sql.AppendLine("                                     ELSE UT.KB_TANTOBUN     ");
+            //sql.AppendLine("                                END    ");
+            // おもてなし-1242 2019/11/18 sh.ka END
             sql.AppendLine("                 ) PICK   ");
             sql.AppendLine("            FROM TBAZ006M@AI21J UT   ");
             sql.AppendLine("           WHERE UT.CD_KAISYA = :CD_KAISYA  ");

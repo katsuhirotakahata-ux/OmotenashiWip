@@ -405,6 +405,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 case "18":
                 case "19":
                     return string.Empty;
+                // おもてなし-1242 2019/11/15 sh.ka START
+                case "20":
+                    return dto.KjTanto;
+                // おもてなし-1242 2019/11/15 sh.ka END
 
                 default:
                     if (!string.IsNullOrEmpty(dto.KjTanto))
