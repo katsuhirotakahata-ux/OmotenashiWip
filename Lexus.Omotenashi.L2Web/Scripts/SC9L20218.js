@@ -85,8 +85,6 @@ SC9L20218.csv = function () {
 SC9L20218.reload = function () {
     // 洗車一覧のリロード処理
     SC9L20218.reloadList();
-    // アンドンのリロード処理
-    SC9L20218.reloadAndon();
 };
 
 /**
@@ -149,6 +147,7 @@ SC9L20218.reloadList = function() {
     // おもてなし-1219 2019/11/21 sh.ka START
     //var dfd = new jQuery.Deferred();
     SC9L20218.showListLoading();
+    SC9L20218.showAndonLoading();
     // おもてなし-1219 2019/11/21 sh.ka END
   $.ajax({
     type: 'POST',
@@ -174,6 +173,8 @@ SC9L20218.reloadList = function() {
       SC9L20218.reloadFilter('.resultMokuteki');
       SC9L20218.reloadFilter('.resultMatigaisyutsu');
       // おもてなし-1219 2019/11/21 sh.ka START
+      // アンドンのリロード処理
+      SC9L20218.reloadAndon();
       SC9L20218.hideListLoading();
       //dfd.resolve();
       // おもてなし-1219 2019/11/21 sh.ka END
