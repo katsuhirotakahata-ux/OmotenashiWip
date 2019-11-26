@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L4Web.Controllers
 {
+    [System.Web.Mvc.SessionState(System.Web.SessionState.SessionStateBehavior.ReadOnly)]
     public class SC9L40101Controller : BaseController<SC9L40101Model>
     {
         //
@@ -123,7 +124,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         [HttpPost]
         public ActionResult LoadVehicleList(string cdKaisya, string cdTenpo, string cdSyain)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("LoadVehicleList  Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
             var watch = Stopwatch.StartNew();
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
@@ -133,7 +134,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("LoadVehicleList  End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
         }
@@ -148,7 +149,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         [HttpPost]
         public ActionResult LoadAndon(string cdKaisya, string cdTenpo, string cdSyain)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("LoadAndon  Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
             var watch = Stopwatch.StartNew();
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
@@ -163,7 +164,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("LoadAndon  End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
         }

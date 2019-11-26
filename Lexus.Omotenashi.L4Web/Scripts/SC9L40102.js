@@ -126,21 +126,35 @@ SC9L40102.isTap = true;
 
 
 /*
- * 画面リフレッシュのリクエスト中か否かを判断するフラグ
+ * 車両リスト部分リフレッシュのリクエスト中か否かを判断するフラグ
  * true:リクエスト中
  * false:リクエストしていない
-  * */
-SC9L40102.isInRefresh = false;
-
+ * */
+SC9L40102.isInRefreshVehicleList = false;
 
 
 /*
- * 画面リフレッシュのリクエストの保留フラグ
+ *アンドン部分リフレッシュのリクエスト中か否かを判断するフラグ
+ *true:リクエスト中
+ *false:リクエストしていない
+ */
+SC9L40102.isInRefreshAndon = false;
+
+/*
+ * 車両リスト部分リフレッシュのリクエストの保留フラグ
  * 多重リクエストが発生するのを防ぐために
- * 拭上データ取得中に再度拭上データ取得のリクエストが飛んできた場合にフラグをオンにし
- * 拭上データ取得後に１度のみ洗車データ取得のリクエストを行う
+ * 車両リスト取得中に再度車両リスト取得のリクエストが飛んできた場合にフラグをオンにし
+ * 車両リスト取得後に１度のみ車両リスト取得のリクエストを行う
  * */
-SC9L40102.isOnHoldRefresh = false;
+SC9L40102.isOnHoldRefreshVehicleList = false;
+
+/*
+ * アンドン部分リフレッシュのリクエストの保留フラグ
+ * 多重リクエストが発生するのを防ぐために
+ * アンドン部分情報取得中に再度アンドン部分情報取得のリクエストが飛んできた場合にフラグをオンにし
+ * アンドン部分情報取得後に１度のみアンドン部分情報取得のリクエストを行う
+ * */
+SC9L40102.isOnHoldRefreshAndon = false;
 
 
 /*
@@ -164,26 +178,26 @@ SC9L40102.isOnHoldRefreshWashWaitTime = false;
 /**
  * 読み込み
  */
-SC9L40102.Load = function () {
+SC9L40102.LoadVehicleList = function () {
     SC9L40102.ShowLoading();
 
     console.log("拭上データ取得リクエスト");
 
-    if (SC9L40102.isInRefresh) {
+    if (SC9L40102.isInRefreshVehicleList) {
         //画面リフレッシュのリクエスト中の場合、リクエストを保留にし処理を終了する
-        SC9L40102.isOnHoldRefresh = true;
+        SC9L40102.isOnHoldRefreshVehicleList = true;
         console.log("拭上データ取得リクエスト保留");
         return;
     }
 
     //画面リフレッシュのリクエスト状態を更新(リクエスト中)
-    SC9L40102.isInRefresh = true;
+    SC9L40102.isInRefreshVehicleList = true;
 
 
     SC9L40102.isReception = false;
     $.ajax({
         type: 'POST',
-        url: SC9L40102.ControllerPath + '/Load',
+        url: SC9L40102.ControllerPath + '/LoadVehicleList',
         data: {
             'cdKaisya': SC9L40102.cdKaisya,
             'cdTenpo': SC9L40102.cdTenpo,
@@ -191,7 +205,7 @@ SC9L40102.Load = function () {
         },
         success: function (data) {
             // 全データの読み込みが完了
-            SC9L40102.SetData(data);
+            SC9L40102.SetVehicleList(data);
 
             // 完了車両フラグが立っていたら、
             if (SC9L40102.FinishFlg) {
@@ -204,19 +218,76 @@ SC9L40102.Load = function () {
             console.error(XMLHttpRequest);
         },
         complete: function(data){
+            SC9L40102.HideLoading();
             console.log("拭上データ取得リクエスト完了");
 
             //画面リフレッシュのリクエスト状態を更新(リクエスト完了)
-            SC9L40102.isInRefresh = false;
+            SC9L40102.isInRefreshVehicleList = false;
 
-            if (SC9L40102.isOnHoldRefresh) {
+            if (SC9L40102.isOnHoldRefreshVehicleList) {
                 //保留中のリクエストがあった場合は、画面リフレッシュのリクエストを行う
                 //リクエストの保留状態を更新(保留なし)
-                SC9L40102.isOnHoldRefresh = false;
+                SC9L40102.isOnHoldRefreshVehicleList = false;
                 console.log("拭上データ取得リクエスト保留解除");
 
                 //画面リフレッシュリクエスト
-                SC9L40102.Load();
+                SC9L40102.LoadVehicleList();
+            }
+        }
+    });
+}
+
+/**
+ * 読み込み
+ */
+SC9L40102.LoadAndon = function () {
+    SC9L40102.ShowLoadingAndon();
+    SC9L40102.GetWashWaitTime();
+    console.log("アンドン取得リクエスト");
+
+    if (SC9L40102.isInRefreshAndon) {
+        //画面リフレッシュのリクエスト中の場合、リクエストを保留にし処理を終了する
+        SC9L40102.isOnHoldRefreshAndon = true;
+        console.log("アンドン取得リクエスト保留");
+        return;
+    }
+
+    //画面リフレッシュのリクエスト状態を更新(リクエスト中)
+    SC9L40102.isInRefreshAndon = true;
+
+
+    SC9L40102.isReception = false;
+    $.ajax({
+        type: 'POST',
+        url: SC9L40102.ControllerPath + '/LoadAndon',
+        data: {
+            'cdKaisya': SC9L40102.cdKaisya,
+            'cdTenpo': SC9L40102.cdTenpo,
+            'cdSyain': SC9L40102.cdSyain,
+        },
+        success: function (data) {
+            // 全データの読み込みが完了
+            SC9L40102.SetAndon(data);
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            // エラーが発生
+            console.error(XMLHttpRequest);
+        },
+        complete: function(data){
+            SC9L40102.HideLoadingAndon();
+            console.log("アンドン取得リクエスト完了");
+
+            //画面リフレッシュのリクエスト状態を更新(リクエスト完了)
+            SC9L40102.isInRefreshAndon = false;
+
+            if (SC9L40102.isOnHoldRefreshAndon) {
+                //保留中のリクエストがあった場合は、画面リフレッシュのリクエストを行う
+                //リクエストの保留状態を更新(保留なし)
+                SC9L40102.isOnHoldRefreshAndon = false;
+                console.log("アンドン取得リクエスト保留解除");
+
+                //画面リフレッシュリクエスト
+                SC9L40102.LoadAndon();
             }
         }
     });
@@ -350,18 +421,25 @@ SC9L40102.GetWorkerNumber = function () {
         }
     });
 }
+
 /**
- * 読み込んだデータをセットします
+ * 読み込んだ拭上リストをセットします
  */
-SC9L40102.SetData = function (data) {
+SC9L40102.SetVehicleList = function (data) {
+    SC9L40102.WipeWaitVehicleList = data.WipeWaitVehicleList;
+    SC9L40102.SetChipList(data.WipeWaitVehicleList, false);
+}
+
+/**
+ * 読み込んだアンドンデータをセットします
+ */
+SC9L40102.SetAndon = function (data) {
     SC9L40102.VehicleWipeNumber = data.VehicleWipeNumber;
     SC9L40102.SetWashNumber(data.VehicleWipeNumber);
     SC9L40102.SetWaitTime(data.WashWaitTime);
     SC9L40102.SetWorkerNumber(data.WorkerNumber);
-    SC9L40102.WipeWaitVehicleList = data.WipeWaitVehicleList;
-    SC9L40102.SetChipList(data.WipeWaitVehicleList, false);
-    SC9L40102.HideLoading();
 }
+
 /**
  * アンドン画面に件数をセットします
  */
@@ -759,6 +837,22 @@ SC9L40102.HideLoading = function () {
     $('#divLoadingIcon').hide();
 }
 /**
+ *andonローディングアイコンを表示する
+ */
+SC9L40102.ShowLoadingAndon = function () {
+    let target = ".class-andon-loading-icon"; 
+    $(".schedule-number-box").css("pointer-events", "none");
+    $(target).show();
+}
+/**
+ * andonローディングアイコンを非表示にする
+ */
+SC9L40102.HideLoadingAndon = function () {
+    let target = ".class-andon-loading-icon";
+    $(".schedule-number-box").css("pointer-events", "auto");
+    $(target).hide();
+}
+/**
  * ポップアップを表示する
  */
 SC9L40102.ShowPop = function () {
@@ -985,7 +1079,8 @@ $(function () {
             }
         });
         // データ取得
-        SC9L40102.Load();
+        SC9L40102.LoadVehicleList();
+        SC9L40102.LoadAndon();
     });
     // ロゴ
     $('#titleArea').on(SC9L40102.EVENT_TOUCH_END, function () {
@@ -1102,7 +1197,8 @@ function ReceiveXML(aXmlDocument) {
                 SC9L40102.isReception = true;
             } else {
                 // 
-                SC9L40102.Load();
+                SC9L40102.LoadVehicleList();
+                SC9L40102.LoadAndon();
             }
         }
     }

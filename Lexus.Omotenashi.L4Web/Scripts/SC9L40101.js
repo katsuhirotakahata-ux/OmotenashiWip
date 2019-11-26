@@ -265,30 +265,30 @@ SC9L40101.LoadAndon = function () {
         },
         success: function (data) {
             // 全データの読み込みが完了
-                SC9L40101.SetAndon(data);
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                // エラーが発生
-                console.error(XMLHttpRequest);
-            },
-            complete: function(data){
-                SC9L40101.HideLoadingAndon();
-                console.log("アンドン部分取得リクエスト完了");
-                //画面リフレッシュのリクエスト状態を更新(リクエスト完了)
-                SC9L40101.isInRefreshAndon = false;
+            SC9L40101.SetAndon(data);
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            // エラーが発生
+            console.error(XMLHttpRequest);
+        },
+        complete: function(data){
+            SC9L40101.HideLoadingAndon();
+            console.log("アンドン部分取得リクエスト完了");
+            //画面リフレッシュのリクエスト状態を更新(リクエスト完了)
+            SC9L40101.isInRefreshAndon = false;
 
-                if (SC9L40101.isOnHoldRefreshAndon) {
-                    //保留中のリクエストがあった場合は、画面リフレッシュのリクエストを行う
-                    //リクエストの保留状態を更新(保留なし)
-                    SC9L40101.isOnHoldRefreshAndon = false;
-                    console.log("アンドン部分取得リクエスト保留解除");
+            if (SC9L40101.isOnHoldRefreshAndon) {
+                //保留中のリクエストがあった場合は、画面リフレッシュのリクエストを行う
+                //リクエストの保留状態を更新(保留なし)
+                SC9L40101.isOnHoldRefreshAndon = false;
+                console.log("アンドン部分取得リクエスト保留解除");
 
-                    //画面リフレッシュリクエスト
-                    SC9L40101.LoadAndon();
-                }
+                //画面リフレッシュリクエスト
+                SC9L40101.LoadAndon();
             }
-        });
-    }
+        }
+    });
+}
 
     /**
      * 完了車両データ読み込み
@@ -884,7 +884,7 @@ SC9L40101.LoadAndon = function () {
      */
     SC9L40101.ShowLoadingAndon = function () {
         let target = ".class-andon-loading-icon"; 
-        $(target).css("pointer-events", "none");
+        $(".schedule-number-box").css("pointer-events", "none");
         $(target).show();
     }
     /**
@@ -892,7 +892,7 @@ SC9L40101.LoadAndon = function () {
      */
     SC9L40101.HideLoadingAndon = function () {
         let target = ".class-andon-loading-icon";
-        $(target).css("pointer-events", "auto");
+        $(".schedule-number-box").css("pointer-events", "auto");
         $(target).hide();
     }
     /**
@@ -1123,9 +1123,8 @@ SC9L40101.LoadAndon = function () {
             }
         });
         // データ取得
-        SC9L40101.LoadAndon();
         SC9L40101.LoadVehicleList();
-        
+        SC9L40101.LoadAndon();
     });
     // ロゴ
     $('#titleArea').on(SC9L40101.EVENT_TOUCH_END, function () {

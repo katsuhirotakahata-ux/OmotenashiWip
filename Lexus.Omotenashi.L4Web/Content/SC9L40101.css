@@ -601,7 +601,7 @@ LoadingIcon */
   height: 100%;
   position: absolute;
   display:none;
-  z-index: 1;
+  z-index: 5000;
   opacity: 0.6;
   background-color: black;
   -webkit-tap-highlight-color: #000000;
