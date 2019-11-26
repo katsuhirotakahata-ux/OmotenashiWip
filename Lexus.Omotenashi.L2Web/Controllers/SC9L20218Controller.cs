@@ -61,12 +61,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.TenpoCd = tenpoCd;
             Model.KnOkyakuseum = knOkyakuseum;
             Model.NoSeiriNo = noSeiriNo;
-            // おもてなし-1219 2019/11/25 sh.ka START
+            // おもてなし-1219 2019/11/26 sh.ka START
             //Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
             //Model.CarWashWaitTime = GetCarWashWaitTime();
             //Model.WorkerNumber = GetWorkerNumber(kaisyaCd, tenpoCd);
-            //Model.Details = Context.SC9L20218Service.GetWashCarList(kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo);
-            // おもてなし-1219 2019/11/25 sh.ka END
+            // おもてなし-1219 2019/11/26 sh.ka END
+            Model.Details = Context.SC9L20218Service.GetWashCarList(kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
