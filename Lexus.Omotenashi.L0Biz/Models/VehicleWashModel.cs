@@ -105,6 +105,19 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 実績ステータス
         /// </summary>
         public string CdJisekiSt { get; set; }
+
+        //おもてなし-1232対応
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        public DateTime? DtDisable { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        public string FlRestore { get; set; }
+        //-------------------
+
     }
 
     /// <summary>
@@ -243,6 +256,19 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 実績ステータス
         /// </summary>
         public string CdJisekiSt { get; set; }
+
+        //おもてなし-1232対応
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        public DateTime? DtDisable { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        public string FlRestore { get; set; }
+        //-------------------
+
     }
 
     /// <summary>

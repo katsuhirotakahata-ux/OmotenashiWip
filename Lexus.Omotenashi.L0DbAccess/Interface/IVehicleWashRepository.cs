@@ -289,8 +289,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdVcl"></param>
         /// <param name="cdYoyaku"></param>
         /// <param name="rttId"></param>
+        /// <param name="blnDtDisable"></param>     //おもてなし-1232対応
         /// <returns></returns>
-        int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
+        int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, bool blnDtDisable);
 
         /// <summary>
         /// 洗車待ちリスト取得
