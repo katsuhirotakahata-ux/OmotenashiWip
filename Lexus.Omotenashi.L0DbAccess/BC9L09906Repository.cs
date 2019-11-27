@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    ,MJ_NITIPT31                        ");
                 sql.AppendLine("    ,MJ_YORUPT31                        ");
                 sql.AppendLine("    ,KB_POWJTA31                        ");
-                sql.AppendLine("FROM @TBZS001M                           ");
+                sql.AppendLine("FROM TBZS001M@ai21j                     ");
                 sql.AppendLine("WHERE CD_KAISYA = :CD_KAISYA            ");
                 sql.AppendLine("    AND NU_SEIREKI = :NU_SEIREKI        ");
                 sql.AppendLine("    AND NU_TUKI = :NU_TUKI              ");
@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    ,KB_REBUTOUM                ");
                 sql.AppendLine("    ,KB_KOSIUM                  ");
                 sql.AppendLine("    ,TM_TENONEND                ");
-                sql.AppendLine("FROM @TBWP001M                   ");
+                sql.AppendLine("FROM TBWP001M@ai21j             ");
                 sql.AppendLine("WHERE CD_KAISYA = :CD_KAISYA    ");
 
                 cmd.CommandText = sql.ToString();
