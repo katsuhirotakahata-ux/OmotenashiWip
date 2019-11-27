@@ -242,7 +242,6 @@ SC9L40102.LoadVehicleList = function () {
  */
 SC9L40102.LoadAndon = function () {
     SC9L40102.ShowLoadingAndon();
-    SC9L40102.GetWashWaitTime();
     console.log("アンドン取得リクエスト");
 
     if (SC9L40102.isInRefreshAndon) {

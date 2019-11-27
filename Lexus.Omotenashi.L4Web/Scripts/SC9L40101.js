@@ -242,7 +242,6 @@ SC9L40101.LoadVehicleList = function () {
  */
 SC9L40101.LoadAndon = function () {
     SC9L40101.ShowLoadingAndon();
-    SC9L40101.GetWashWaitTime();
     console.log("アンドン部分取得リクエスト");
     if (SC9L40101.isInRefreshAndon) {
         //画面リフレッシュのリクエスト中の場合、リクエストを保留にし処理を終了する
