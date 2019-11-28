@@ -342,12 +342,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         if (!string.IsNullOrWhiteSpace(TVWL041TDTO.TmOnlnEd))
                         {
                             DateTime endDt;
-                            DateTime.TryParseExact(dtOnlnEd + TVWL041TDTO.TmOnlnEd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None, out endDt);
-
-                            // 現在時刻が当日のオンライン終了時間以下の場合
-                            if (nowDt <= endDt)
+                            if (DateTime.TryParseExact(dtOnlnEd + TVWL041TDTO.TmOnlnEd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None, out endDt))
                             {
-                                result = true;
+                                // 現在時刻が当日のオンライン終了時間以下の場合
+                                if (nowDt <= endDt)
+                                {
+                                    result = true;
+                                }
+                            }
+                            else
+                            {
+                                throw new Exception(string.Format("TVWL041T のオンライン終了日時が不正です。 CdKaisya:{0}, DtOnlnEd:{1}, TmOnlnEd:{2}", cdKaisya, TVWL041TDTO.DtOnlnEd, TVWL041TDTO.TmOnlnEd));
                             }
                         }
                     }
