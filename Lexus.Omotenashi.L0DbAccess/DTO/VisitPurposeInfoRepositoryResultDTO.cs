@@ -8,7 +8,7 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     /// <summary> 
-    /// おもてなし_顧客基本DTO
+    /// 来店目的処理結果DTO
     /// </summary> 
     public class VisitPurposeInfoRepositoryResultDTO
     {        
