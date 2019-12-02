@@ -96,8 +96,10 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09907
                                 Log.Info(conStr);
                                 Console.WriteLine(conStr);
                                 reader.Close();
-                                // 顧客車両取込処理
+                                //削除SQLを実行
                                 context.BC9L09907.SQLImplement(item.CdKaisya, item.CdTenpo, conStr);
+                                //ご用命集約情報更新(全体)
+                                context.GoyomeiService.UpdateGoyomeiAggregation(item.CdKaisya, item.CdTenpo);
 
                             }
                             // コミット

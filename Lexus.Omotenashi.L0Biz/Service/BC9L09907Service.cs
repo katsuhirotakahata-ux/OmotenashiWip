@@ -53,8 +53,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     sqlStr = sqlStr.Replace(CD_TENPO, "'" + cdTenpo + "'");
                     // SQL実施
                     this.DbContext.BC9L09907.SQLImplement(sqlStr);
-                    // ご用命集約情報更新(全体)
-                    this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(cdKaisya, cdTenpo);
                 }
                 catch (Exception ex)
                 {
