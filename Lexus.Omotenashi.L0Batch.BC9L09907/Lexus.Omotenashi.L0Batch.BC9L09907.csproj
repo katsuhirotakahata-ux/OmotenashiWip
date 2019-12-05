@@ -97,34 +97,34 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Content Include="SQL\311_TVWL229T_DELETE.sql">
+    <Content Include="SQL\311_NSK_TVWL229T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\312_TVWL227T_DELETE.sql">
+    <Content Include="SQL\312_NSK_TVWL227T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\313_TVWL226T_DELETE.sql">
+    <Content Include="SQL\313_NSK_TVWL226T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\390_TVWL225T_DELETE.sql">
+    <Content Include="SQL\390_NSK_TVWL225T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\410_TVWL111T_DELETE.sql">
+    <Content Include="SQL\410_NSK_TVWL111T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\415_TVWL108T_DELETE.sql">
+    <Content Include="SQL\415_NSK_TVWL108T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\420_TVWL106T_DELETE.sql">
+    <Content Include="SQL\420_NSK_TVWL106T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\490_TVWL101T_DELETE.sql">
+    <Content Include="SQL\490_NSK_TVWL101T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\510_TVWL021T_DELETE.sql">
+    <Content Include="SQL\510_NSK_TVWL021T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\515_TVWL022T_DELETE.sql">
+    <Content Include="SQL\515_NSK_TVWL022T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
