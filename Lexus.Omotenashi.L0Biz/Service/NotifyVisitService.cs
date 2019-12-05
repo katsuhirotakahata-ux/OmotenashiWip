@@ -1025,6 +1025,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     try
                     {
+                        // 陸支コードの存在チェック
+                        if (string.IsNullOrEmpty(carEntity.CdNorikusi) && !string.IsNullOrEmpty(carEntity.KjRikusim)) 
+                        {
+                            // 陸支コードの取得
+                            carEntity.CdNorikusi = this.DbContext.NotifyVisitRepository.GetRikush(carEntity.CdKaisya, carEntity.KjRikusim, transaction);
+                        }
                         var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
 
                         if (tvwl216mCnt == 0)

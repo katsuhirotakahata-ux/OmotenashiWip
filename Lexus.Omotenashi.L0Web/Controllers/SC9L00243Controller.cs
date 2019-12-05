@@ -64,6 +64,22 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            public static readonly string ExclusiveError = "7000";
+
+        }
+
+        #endregion
+
         #region 公開関数
 
         public ActionResult Index()
@@ -248,7 +264,20 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 来店者情報登録
                 faceData.FaceChipList = faceChipDataList;
-                l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                string ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+                if (ret.Equals(ResultCode.ExclusiveError)) 
+                {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+                    resultCode = ResultCode.ExclusiveError;
+
+                    // 排他エラー(顔排他エラー)
+                    message = Message[Msg.MSG00243002];
+
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+                // おもてなし-1094 sh.ka 2019/08/22 END
 
                 // 呈茶情報
                 List<CustomerTeicyaInfo> customerTeicyaInfoList = new List<CustomerTeicyaInfo>();
@@ -344,16 +373,17 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 resultCode = "9999";
 
-                if (aex.Message == "7000")
-                {
-                    // 排他エラー(顔顔排他エラー)
-                    message = Message[Msg.MSG00243002];
-                }
-                else
-                {
-                    // 上記以外
-                    message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
-                }
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                //if (aex.Message == "7000")
+                //{
+                //    // 排他エラー(顔排他エラー)
+                //    message = Message[Msg.MSG00243002];
+                //}
+                //else
+                //{
+                message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                //}
+                // おもてなし-1094 sh.ka 2019/08/22 END
             }
             catch (Exception ex)
             {

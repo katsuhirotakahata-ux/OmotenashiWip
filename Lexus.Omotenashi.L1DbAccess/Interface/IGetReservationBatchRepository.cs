@@ -52,5 +52,22 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>SMBの単位(0:ストール単位 1:エンジニア単位)</returns>
         string GetSmbUnit(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 顧客関連性情報の取得(本人以外)
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>顧客関連性情報</returns>
+        DataTable IsHasTVWL013T(decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// 顧客関連性の新規・更新処理
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdKanrenCstmr">関連顧客ID</param>
+        /// <returns>処理結果件数</returns>
+        int MergeTVWL013T(decimal cdVcl, decimal cdCstmr, decimal cdKanrenCstmr);
     }
 }

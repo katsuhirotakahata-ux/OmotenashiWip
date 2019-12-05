@@ -79,12 +79,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09805Service _SC9L09805;
         private ISC9L09806Service _SC9L09806;
         private ISC9L09807Service _SC9L09807;
+        private ISC9L09815Service _SC9L09815;
 
         private ISC9L00401Service _SC9L00401;
 
         private IIC9L09902Service _IC9L09902;
 
         private IBC9L09904Service _BC9L09904Service;
+        private IBC9L09907Service _BC9L09907Service;
 
         private IInformationMarkService _InformationMarkService;
 
@@ -554,6 +556,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SC9L09807 ?? (_SC9L09807 = BizProxy<ISC9L09807Service>.Create(new SC9L09807Service((L0ServiceContext)this))); }
         }
 
+        public ISC9L09815Service SC9L09815
+        {
+            get { return _SC9L09815 ?? (_SC9L09815 = BizProxy<ISC9L09815Service>.Create(new SC9L09815Service((L0ServiceContext)this))); }
+        }
+
         /// <summary>
         /// SCスタッフメンテ
         /// </summary>
@@ -600,6 +607,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IBC9L09904Service BC9L09904
         {
             get { return _BC9L09904Service ?? (_BC9L09904Service = new BC9L09904Service(this)); }
+        }
+
+        /// <summary>
+        /// トランザクションデータ削除サービスを取得する
+        /// </summary>
+        public IBC9L09907Service BC9L09907
+        {
+            get { return _BC9L09907Service ?? (_BC9L09907Service = new BC9L09907Service(this)); }
         }
 
         /// <summary>

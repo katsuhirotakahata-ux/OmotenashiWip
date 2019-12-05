@@ -154,7 +154,8 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");                          //社員DB.ストール社員名(エンジニア単位）
             sb.AppendLine(",SD.MJ_SNTAGYME");                                               //ストール予約詳細DB.その他ご用命
-            sb.AppendLine(",NYKR.NU_SOUKOUKM");                                             //入庫暦DB.走行キロ
+            // 取得値が未使用であるため、外部結合は不要												
+            //sb.AppendLine(",NYKR.NU_SOUKOUKM");                                             //入庫暦DB.走行キロ
             sb.AppendLine(",TM.KJ_TENPOMEI");                                               //共通店舗DB.店舗名
             sb.AppendLine(",S.CD_KAISYA");                                                  //ストール予約DB.会社コード
             sb.AppendLine(",S.CD_TENPO");                                                   //ストール予約DB.店舗コード
@@ -227,7 +228,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=SD.CD_KAISYA AND D.CD_SYUTENPO=SD.CD_TENPO AND D.NO_DAIYOYAK=SD.CD_DASYYOYK ");
             sb.AppendLine(" LEFT JOIN TBTPK01M@ai21j DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM ON TM.CD_KAISYA=S.CD_KAISYA AND TM.CD_TENPO=S.CD_TENPO");
-            sb.AppendLine(" LEFT JOIN TBAZ032M@ai21j NYKR ON NYKR.CD_KAISYA=S.CD_KAISYA AND NYKR.CD_OKYAKU=S.CD_OKYAKU AND NYKR.CD_NORIKUSI=S.CD_NORIKUSI AND NYKR.KB_NOSYASYU=S.KB_NOSYASYU AND NYKR.CD_NOGYOTAI=S.CD_NOGYOTAI AND NYKR.NO_NOSEIRI=S.NO_NOSEIRI");
+            // 取得値が未使用であるため、外部結合は不要												
+            //sb.AppendLine(" LEFT JOIN TBAZ032M@ai21j NYKR ON NYKR.CD_KAISYA=S.CD_KAISYA AND NYKR.CD_OKYAKU=S.CD_OKYAKU AND NYKR.CD_NORIKUSI=S.CD_NORIKUSI AND NYKR.KB_NOSYASYU=S.KB_NOSYASYU AND NYKR.CD_NOGYOTAI=S.CD_NOGYOTAI AND NYKR.NO_NOSEIRI=S.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI,MIN(CD_SYAIN) CD_SYAIN, MAX(DT_KOSIN) DT_KOSIN FROM TBSA012G@ai21j GROUP BY CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI) EP ON EP.CD_KAISYA=SR.CD_KAISYA AND EP.CD_TENPO=SR.CD_TENPO AND EP.NO_YOYAKUID=SR.NO_YOYAKUID AND EP.CD_YOYKMSAI=SR.CD_YOYKMSAI");
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND2 ON SYND2.CD_KAISYA=EP.CD_KAISYA AND SYND2.CD_SYAIN=EP.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
@@ -244,7 +246,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("     ) BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND (S.DT_NYUUKOYT >= TO_DATE(:DD_NowDate1 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine("   OR S.DT_SYUKOYT >= TO_DATE(:DD_NowDate2 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ) ");
-            sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M@ai21j XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
+            // 取得値が未使用であるため、外部結合は不要												
+            //sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M@ai21j XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
             sb.AppendLine(" AND S.MJ_SAKUJYO='0' AND S.KB_NOUSYA <> '9' AND S.KB_CANCEL='0' AND (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' AND (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
             sb.AppendLine(" AND SR.CD_YOYKMSAI IS NOT NULL");
             sb.AppendLine(" ORDER BY S.DT_KOSIN");
@@ -1516,6 +1519,114 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 顧客関連性情報の取得(本人以外)
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>顧客関連性情報</returns>
+        public DataTable IsHasTVWL013T(decimal cdVcl, decimal cdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine(" SELECT * ");
+            sql.AppendLine("   FROM TVWL013T T1 ");
+            sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
+            sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+            sql.AppendLine("    AND T1.KB_ZOKUGARA <> :KB_ZOKUGARA ");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 顧客関連性の新規・更新処理
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdKanrenCstmr">関連顧客ID</param>
+        /// <returns>処理結果件数</returns>
+        public int MergeTVWL013T(decimal cdVcl, decimal cdCstmr, decimal cdKanrenCstmr)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" MERGE INTO TVWL013T T1 ");
+                sql.AppendLine(" USING ( ");
+                sql.AppendLine("       SELECT :CD_VCL AS CD_VCL ");
+                sql.AppendLine("            , :CD_CSTMR AS CD_CSTMR ");
+                sql.AppendLine("            , :KB_ZOKUGARA AS KB_ZOKUGARA ");
+                sql.AppendLine("         FROM DUAL  ");
+                sql.AppendLine("       ) T2 ");
+                sql.AppendLine("    ON ( ");
+                sql.AppendLine("             T1.CD_VCL = T2.CD_VCL ");
+                sql.AppendLine("         AND T1.CD_CSTMR = T2.CD_CSTMR ");
+                sql.AppendLine("         AND T1.KB_ZOKUGARA = T2.KB_ZOKUGARA ");
+                sql.AppendLine("       ) ");
+                sql.AppendLine("  WHEN MATCHED THEN ");
+                sql.AppendLine("       UPDATE  ");
+                sql.AppendLine("         SET T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("           , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("           , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHEN NOT MATCHED THEN ");
+                sql.AppendLine("       INSERT ( ");
+                sql.AppendLine("            CD_VCL ");
+                sql.AppendLine("          , CD_CSTMR ");
+                sql.AppendLine("          , CD_KANRENCSTMR ");
+                sql.AppendLine("          , KB_ZOKUGARA ");
+                sql.AppendLine("          , DT_SAKUSEI ");
+                sql.AppendLine("          , DT_KOSIN ");
+                sql.AppendLine("          , CD_SKSISYA ");
+                sql.AppendLine("          , CD_KSNSYA ");
+                sql.AppendLine("          , CD_SKSIKINO ");
+                sql.AppendLine("          , CD_KSNKINO ");
+                sql.AppendLine("       ) ");
+                sql.AppendLine("       VALUES( ");
+                sql.AppendLine("            :CD_VCL ");
+                sql.AppendLine("          , :CD_CSTMR ");
+                sql.AppendLine("          , :CD_KANRENCSTMR ");
+                sql.AppendLine("          , :KB_ZOKUGARA ");
+                sql.AppendLine("          , SYSDATE ");
+                sql.AppendLine("          , SYSDATE ");
+                sql.AppendLine("          , :CD_SKSISYA ");
+                sql.AppendLine("          , :CD_KSNSYA ");
+                sql.AppendLine("          , :CD_SKSIKINO ");
+                sql.AppendLine("          , :CD_KSNKINO ");
+                sql.AppendLine("       ) ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_KANRENCSTMR", cdKanrenCstmr);
+                command.Add(":KB_ZOKUGARA", L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal);
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
         }
     }
 }

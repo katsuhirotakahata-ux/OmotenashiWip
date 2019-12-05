@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns>実行結果</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        void CheckAndSaveData(IC9L20141RequestXmlData xmlData);
+        List<IC9L20141ResultData> CheckAndSaveData(IC9L20141RequestXmlData xmlData);
 
         /// <summary>
         /// 来店目的の登録処理

@@ -207,12 +207,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="dtRaiten">来店日</param>
         /// <param name="cdRtt">来店通知ID</param>
-        /// <returns>処理件数</returns>
+        /// <returns>処理結果</returns>
         /// <remarks>本メソッドは受付完了前のみ使用可能です。受付完了後に実施すると、対象予約が直近ではなく、予約当日の別時刻の予約（次の予約）になりデータに矛盾が生じます。</remarks>
         public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
         {
+            // おもてなし-953 sh.ka 2019/11/12 START
             // 来店目的ワークから、来店予定リストにマージ（削除以外）
-            DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
+            VisitPurposeInfoRepositoryResultDTO ret = DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
+            if (ret.ResultCode != 0) 
+            {
+                return ret.ResultCode;
+            }
+            // おもてなし-953 sh.ka 2019/11/12 END
 
             // 来店目的ワークから、来店予定リストにマージ（削除）
             DbContext.VisitPurposeInfo.UpdateVisitPurposeDelete(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);

@@ -45,7 +45,6 @@ namespace Lexus.Omotenashi.L1Batch
             try
             {
                 // サービスコンテキスト生成
-                L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
                 // configから設定値を取得
@@ -62,10 +61,11 @@ namespace Lexus.Omotenashi.L1Batch
                     return;
                 }
 
-                foreach (var item in batchTargetList)
+                Parallel.ForEach(batchTargetList, item =>
                 {
                     try
                     {
+                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
                         Log.Info(string.Format("GetReservation Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
                         
@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L1Batch
                         Log.Error(e.ToString());
                         // おもてなし-1203 sh.ka 2019/08/28 END
                     }
-                }
+                });
 
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10104", DateTime.Now);
