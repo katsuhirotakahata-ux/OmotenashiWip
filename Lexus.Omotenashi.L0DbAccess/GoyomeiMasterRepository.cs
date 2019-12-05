@@ -337,6 +337,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  AND T.CD_RTUKE IS NULL -- 受付完了していないもの      ");
                     sql.AppendLine("  AND T.CD_STATUS = '00'      ");
                     sql.AppendLine("  AND T.CD_YOYAKU > 0      ");
+                    // おもてなし-1219 不具合修正 2019/12/04 sh.ka START
+                    sql.AppendLine("  AND T.DT_YOYAKU IS NOT NULL      ");
+                    sql.AppendLine("  AND T.TM_YOTEI IS NOT NULL      ");
+                    // おもてなし-1219 不具合修正 2019/12/04 sh.ka END
                     sql.AppendLine("  AND T.CD_KAISYA = :CD_KAISYA      ");
                     sql.AppendLine("  AND T.CD_TENPO = :CD_TENPO      ");
                     sql.AppendLine("  AND T.CD_CSTMR = :CD_CSTMR      ");
