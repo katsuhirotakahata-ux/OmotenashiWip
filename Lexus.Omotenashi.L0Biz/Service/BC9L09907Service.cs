@@ -44,20 +44,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="sqlStr">SQL文</param>
         public void SQLImplement(string cdKaisya, string cdTenpo, string sqlStr)
         {
-
-                try
-                {
-                    //会社コード置換
-                    sqlStr = sqlStr.Replace(CD_KAISYA, "'" + cdKaisya + "'");
-                    //店舗コード置換
-                    sqlStr = sqlStr.Replace(CD_TENPO, "'" + cdTenpo + "'");
-                    // SQL実施
-                    this.DbContext.BC9L09907.SQLImplement(sqlStr);
-                }
-                catch (Exception ex)
-                {
-                    throw;
-                }
+            //実行件数
+            int ret = 0;
+            //会社コード置換
+            sqlStr = sqlStr.Replace(CD_KAISYA, "'" + cdKaisya + "'");
+            //店舗コード置換
+            sqlStr = sqlStr.Replace(CD_TENPO, "'" + cdTenpo + "'");
+            //SQL実施
+            ret = this.DbContext.BC9L09907.SQLImplement(sqlStr);
+            //実行件数
+            Log.Info("実行件数：" + ret);
         }
     }
 }
