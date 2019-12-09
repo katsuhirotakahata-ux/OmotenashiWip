@@ -5,7 +5,7 @@
 ------------------------------------------------------------------------------------------
 
 DELETE FROM TVWL021T
-WHERE CD_YOYAKU IN (SELECT CD_YOYAKU
+WHERE CD_GYMELIST IN (SELECT CD_GYMELIST
 					FROM TVWL021T T2
 					INNER JOIN TVWL003M T3
 					 ON T2.CD_KAISYA = T3.CD_KAISYA
