@@ -550,6 +550,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0028";
                 }
+
+                /// <summary>
+                /// その他目的項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfSonotaMokuteki
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0029";
+                }
             }
 
             /// <summary>
@@ -787,6 +798,28 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// 設定値コード
                     /// </summary>
                     public static readonly string CdSetting = "0014";
+                }
+            }
+
+            /// <summary>
+            /// L3関連設定値
+            /// </summary>
+            public static class L3
+            {
+                /// <summary>
+                /// 業務ブロックコード
+                /// </summary>
+                public static readonly string CdGmBlock = "L03";
+
+                /// <summary>
+                /// 受付表示アンドン対象人掛数
+                /// </summary>
+                public static class AndonSheetNumbers
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0015";
                 }
             }
         }
@@ -1059,6 +1092,32 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// お客様情報編集
                 /// </summary>
                 public static readonly string MODE_11 = "11";
+            }
+        }
+
+        #endregion
+
+        #region その他目的入力補助マスタ(TVWL232M) 定数値
+
+        /// <summary>
+        /// その他目的入力補助マスタクラス
+        /// </summary>
+        public static class TVWL232MConst
+        {
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYOU
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
             }
         }
 

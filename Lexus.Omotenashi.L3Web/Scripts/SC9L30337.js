@@ -398,7 +398,7 @@ var L30337Const;
                 }
             }
             // 呈茶(親チップ)
-            if (attr.chipType == "1" && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())
+            if (attr.chipType == "1" && (new Date(attr.teaTime).getTime() < new Date(Date.now()).getTime())
                 && attr.teicyaAlertKb == "1" && attr.fteicyaFlg == "0" && attr.nteicyaFlg == "1") {
 
                 // 呈茶を表示.
@@ -412,7 +412,7 @@ var L30337Const;
             }
 
             // 呈茶(コピーチップ)
-            if (attr.chipType != "1" && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())
+            if (attr.chipType != "1" && (new Date(attr.teaTime).getTime() < new Date(Date.now()).getTime())
                 && attr.teicyaAlertKb == "1" && attr.fteicyaFlg == "0" && attr.nteicyaFlg == "1") {
                 // 呈茶を表示.
                 L30337.addClass(warning, 'L30337-hidden');

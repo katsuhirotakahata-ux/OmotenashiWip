@@ -61,10 +61,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="ddHYotei"></param>
         /// <param name="tmHYotei"></param>
         /// <param name="cdJisekiSt"></param>
+        /// <param name="dtDisable"></param>
+        /// <param name="flRestore"></param>
         /// <returns></returns>
         int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
                              DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
-                             string CdJisekiSt);
+                             string CdJisekiSt, DateTime? dtDisable, string flRestore);
 
         /// <summary>
         /// サービス洗車予約(預り用)

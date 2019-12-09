@@ -124,6 +124,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         private const string HurryUpDisplayTimeDefault = "10";
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            /// <remarks>既に別端末にて、受付完了の為画面を最新化します。</remarks>
+            public static readonly int ExclusiveError = 7000;
+
+        }
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -664,7 +681,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     };
 
                     // 顔紐付け処理
-                    l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
+                    // おもてなし-1094 sh.ka 2019/08/22 START
+                    string ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
+                    if (ret.Equals(ResultCode.ExclusiveError.ToString())) 
+                    {
+                        // トランザクション終了[ロールバック]
+                        this.Context.Abort();
+                        resultCode = ResultCode.ExclusiveError.ToString();
+
+                        // 排他エラー
+                        message = Message[Msg.MSG20115001];
+
+                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        return Json(new { ResultCode = resultCode, Message = message });
+
+                    }
+                    // おもてなし-1094 sh.ka 2019/08/22 END
                     isSuccess = true;
                 }
                 
@@ -732,15 +764,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 resultCode = "9999";
 
-                if (aex.Message == "7000")
-                {
-                    // 排他エラー
-                    message = Message[Msg.MSG20115001];
-                }
-                else
-                {
-                    message = Message[Msg.MSG20115014];
-                }
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                //if (aex.Message == "7000")
+                //{
+                //    // 排他エラー
+                //    message = Message[Msg.MSG20115001];
+                //}
+                //else
+                //{
+                message = Message[Msg.MSG20115014];
+                //}
+                // おもてなし-1094 sh.ka 2019/08/22 END
             }
             catch (Exception e)
             {
@@ -812,8 +846,28 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 }
 
+                // おもてなし-953 sh.ka 2019/08/01 START
                 // 来店目的の確定処理
-                l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
+                int ret = l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
+                if (ret != 0) 
+                {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+                    resultCode = ret.ToString();
+                    if (ret == ResultCode.ExclusiveError)
+                    {
+                        // 排他エラーメッセージ
+                        message = Message[Msg.MSG20115001];
+                    }
+                    else 
+                    {
+                        // システムエラーメッセージ
+                        message = Message[Msg.MSG20115004];
+                    }
+                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+                // おもてなし-953 sh.ka 2019/08/01 END
 
                 // 受付完了処理
                 resultCode = 

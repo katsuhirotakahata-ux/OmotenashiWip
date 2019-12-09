@@ -750,6 +750,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , DD_HKYOTEI   ");
             sql.AppendLine("      , TM_HKYOTEI   ");
             sql.AppendLine("      , CD_JISEKIST  ");
+            sql.AppendLine("      , DT_DISABLED  ");    //削除指定日時 --おもてなし-1232対応
+            sql.AppendLine("      , FL_RESTORE   ");    //復元フラグ   --おもてなし-1232対応
             sql.AppendLine(" ) ");
             sql.AppendLine(" VALUES ( ");
             sql.AppendLine("        :CD_KAISYA    ");
@@ -776,6 +778,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , :DD_HKYOTEI   ");
             sql.AppendLine("      , :TM_HKYOTEI   ");
             sql.AppendLine("      , :CD_JISEKIST  ");
+            sql.AppendLine("      , :DT_DISABLED  ");   //削除指定日時 --おもてなし-1232対応
+            sql.AppendLine("      , :FL_RESTORE   ");   //復元フラグ   --おもてなし-1232対応
             sql.AppendLine("      )               ");
 
             try
@@ -868,6 +872,23 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         cmd.Add(":CD_JISEKIST", DBNull.Value);
                     }
+                    //おもてなし-1232
+                    if (data.DtDisable == null)
+                    {
+                        cmd.Add(":DT_DISABLED", DBNull.Value);
+                    }
+                    else
+                    {
+                        cmd.Add(":DT_DISABLED", data.DtDisable.Value);
+                    }
+                    if (data.FlRestore == null || string.IsNullOrWhiteSpace(data.FlRestore))
+                    {
+                        cmd.Add(":FL_RESTORE", L3Constant.DB.FL_RESTORE.NONE);
+                    }
+                    else
+                    {
+                        cmd.Add(":FL_RESTORE", data.FlRestore);
+                    }
 
                     ret = this.ExecuteNonQuery(cmd);
                 }
@@ -895,7 +916,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     + "DT_SETEXPR={17}, "
                     + "DD_HKYOTEI={18}, "
                     + "TM_HKYOTEI={19}, "
-                    + "CD_JISEKIST={20} ",
+                    + "CD_JISEKIST={20}, "
+                    + "DT_DISABLED={21}, "
+                    + "FL_RESTORE={22} "
+                    ,
                     data.CdKaisya,
                     data.CdTenpo,
                     data.DdWashPlan,
@@ -916,7 +940,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     ((data.dtSetExpr != null) ? data.dtSetExpr.ToString() : "NULL"),
                     ((data.ddHYotei != null) ? data.ddHYotei : "NULL"),
                     ((data.tmHYotei != null) ? data.tmHYotei : "NULL"),
-                    ((data.cdJisekiSt != null) ? data.cdJisekiSt : "NULL")
+                    ((data.cdJisekiSt != null) ? data.cdJisekiSt : "NULL"),
+                    ((data.DtDisable != null) ? data.DtDisable.ToString() : "NULL"),
+                    ((data.FlRestore != null || string.IsNullOrWhiteSpace(data.FlRestore)) ? data.FlRestore : "NULL")
                     ), ex);
 
             }
@@ -2354,7 +2380,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         AND L012T.CD_CSTMR = L101T.CD_CSTMR												");
             sb.AppendLine("         AND L012T.CD_VCL = L101T.CD_VCL													");
             sb.AppendLine("     ) MJ_RYUUI,	    				-- 25.留意事項										");
-            sb.AppendLine("     L244V.MJ_VALUE AS MJ_SNTAGYME, 	-- 26.受付時その他ご用命							");
+            sb.AppendLine("     L242V.MJ_VALUE AS MJ_SNTAGYME, 	-- 26.受付時その他ご用命							");
             sb.AppendLine("     CASE WHEN YOYAKU.NO_UMOKUTEKI > 1 THEN 'その他'										");
             sb.AppendLine("          WHEN YOYAKU.CD_MOKUTEKI = :CD_UMOKUTEKI_WASH   THEN '洗車'                     ");
             sb.AppendLine("          ELSE '整備'																	");
@@ -2379,13 +2405,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         TVWL101T L101T        -- 来店予定リスト                           				");
             sb.AppendLine("     ON  L315T.CD_YOYAKU = L101T.CD_YOYAKU												");
             sb.AppendLine("     LEFT JOIN																			");
-            sb.AppendLine("         TVWL244V L244V        -- ご用命                        				            ");
-            sb.AppendLine("     ON  L244V.CD_KAISYA    = L101T.CD_KAISYA                                            ");
-            sb.AppendLine("    AND  L244V.CD_TENPO     = L101T.CD_TENPO                                             ");
-            sb.AppendLine("    AND  L244V.CD_CSTMR     = L101T.CD_CSTMR                                             ");
-            sb.AppendLine("    AND  L244V.CD_VCL       = L101T.CD_VCL                                               ");
-            sb.AppendLine("    AND  L244V.DT_YOYAKU    = L101T.DT_YOYAKU                                            ");
-            sb.AppendLine("    AND  L244V.TM_YOTEI     = L101T.TM_YOTEI                                             ");
+            sb.AppendLine("         TVWL242V L242V        -- ご用命                        				            ");
+            sb.AppendLine("     ON  L242V.CD_KAISYA    = L101T.CD_KAISYA                                            ");
+            sb.AppendLine("    AND  L242V.CD_TENPO     = L101T.CD_TENPO                                             ");
+            sb.AppendLine("    AND  L242V.CD_CSTMR     = L101T.CD_CSTMR                                             ");
+            sb.AppendLine("    AND  L242V.CD_VCL       = L101T.CD_VCL                                               ");
+            sb.AppendLine("    AND  L242V.DT_YOYAKU    = L101T.DT_YOYAKU                                            ");
+            sb.AppendLine("    AND  L242V.TM_YOTEI     = L101T.TM_YOTEI                                             ");
             sb.AppendLine("     LEFT JOIN																			");
             sb.AppendLine("         TVWL013T L013T        -- 顧客関連性                    				            ");
             sb.AppendLine("     ON  L013T.KB_ZOKUGARA  = :KB_ZOKUGARA												");
@@ -2969,8 +2995,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdVcl"></param>
         /// <param name="cdYoyaku">
         /// <param name="rttId"></param>
+        /// <param name="blnDtDisable"></param> //おもてなし-1232対応
         /// <returns></returns>
-        public int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        public int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, bool blnDtDisable)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -2982,7 +3009,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
                 sb.AppendLine("    AND CD_TENPO   = :CD_TENPO  ");
                 sb.AppendLine("    AND KB_DELETE  = :KB_DELETE ");
-                sb.AppendLine("    AND DT_DISABLED IS NULL     ");
+                if (blnDtDisable)                                           //おもてなし-1232対応
+                    sb.AppendLine("    AND DT_DISABLED IS NULL     ");
                 if (cdYoyaku.HasValue)
                 {
                     sb.AppendLine("    AND CD_YOYAKU  = :CD_YOYAKU ");

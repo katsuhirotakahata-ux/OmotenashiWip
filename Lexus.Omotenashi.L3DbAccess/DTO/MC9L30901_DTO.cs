@@ -115,6 +115,21 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("FL_VEWASH_PREV")]
         public string FlVeWashPrev { get; set; }
+
+        //おもてなし-1232対応
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtDisable { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        [Column("FL_RESTORE")]
+        public string FlRestore { get; set; }
+        //-------------------
+
     }
 
 

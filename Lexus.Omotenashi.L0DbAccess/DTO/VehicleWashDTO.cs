@@ -221,6 +221,20 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_JISEKIST")]
         public string cdJisekiSt { get; set; }
 
+        //おもてなし-1232対応
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtDisable { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        [Column("FL_RESTORE")]
+        public string FlRestore { get; set; }
+        //-------------------
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]

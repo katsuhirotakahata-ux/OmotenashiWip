@@ -243,7 +243,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
                     {
                         Log.Info(string.Format("{0} End. This cdKaotuti {1} is an error in exclusion check. elapsed:{2:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, item.CdKaotuti, watch.Elapsed));
-                        throw new ApplicationException(ResultCode.ExclusiveError);
+                        // おもてなし-1094 sh.ka 2019/08/22 START
+                        //throw new ApplicationException(ResultCode.ExclusiveError);
+                        return ResultCode.ExclusiveError;
+                        // おもてなし-1094 sh.ka 2019/08/22 END
                     }
                 }
 
@@ -317,21 +320,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //// 受付完了の場合
             //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
             //{
-                // 新規で紐付けられた顔情報を絞り込む
-                var cstNewList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
-                var cstDelList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
-                if (cstNewList.Any())
-                {
-                    //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
-                    this.ServiceContext.VisitorService.CreateVisitor(notifyData.CdKaisya, notifyData.CdTenpo, cstNewList.ToArray());
-                }
-                if (cstDelList.Any())
-                {
-                    //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
-                    this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, cstDelList.ToArray());
-                }
+            // 新規で紐付けられた顔情報を絞り込む
+            var cstNewList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
+            var cstDelList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+            if (cstNewList.Any())
+            {
+                //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
+                this.ServiceContext.VisitorService.CreateVisitor(notifyData.CdKaisya, notifyData.CdTenpo, cstNewList.ToArray());
+            }
+            if (cstDelList.Any())
+            {
+                //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
+                this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, cstDelList.ToArray());
+            }
 
-                this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
+            this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
             //}
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -564,7 +567,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Info("共通引数チェック 終了 [kaisyaCd] 異常");
                 throw new ArgumentException("Invalid value of argument [kaisyaCd]");
             }
-            
+
             // 引数チェック
             // 店舗コード
             if (string.IsNullOrWhiteSpace(tenpoCd))
@@ -572,7 +575,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Info("共通引数チェック 終了 [tenpoCd] 異常");
                 throw new ArgumentException("Invalid value of argument [tenpoCd]");
             }
-            
+
             // 引数チェック
             // 来店通知ID
             if (raitenTutiId == 0)
@@ -580,7 +583,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Info("共通引数チェック 終了 [raitenTutiId] 異常");
                 throw new ArgumentException("Invalid value of argument [raitenTutiId]");
             }
-            
+
             // 引数チェック
             // 顔通知ID
             if (kaoTutiId == 0)
@@ -588,7 +591,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Info("共通引数チェック 終了 [kaoTutiId] 異常");
                 throw new ArgumentException("Invalid value of argument [kaoTutiId]");
             }
-            
+
             Log.Info("共通引数チェック 終了");
         }
 

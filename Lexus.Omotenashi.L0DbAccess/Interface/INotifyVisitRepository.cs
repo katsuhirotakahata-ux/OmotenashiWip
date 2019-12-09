@@ -183,6 +183,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int GetRikush(string rikush);
 
         /// <summary>
+        /// 陸支名称DBの陸支コードの取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="rikush">陸支名称</param>
+        /// <returns></returns>
+        string GetRikush(string kaisyaCd, string rikush, DbTransaction tx);
+
+        /// <summary>
         /// 来店通知IDを取得
         /// </summary>
         /// <returns>来店通知ID</returns>
