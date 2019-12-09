@@ -420,6 +420,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
             sb.AppendLine("  , KB_SYRYSKBT = :KB_SYRYSKBT");
+            sb.AppendLine("  , CD_NORIKUSI = :CD_NORIKUSI");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
             sb.AppendLine("  CD_VCL");
@@ -1383,6 +1384,49 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
 
             return dt.Rows.Count;
+        }
+
+        /// <summary>
+        /// 陸支名称DBの陸支コードの取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns></returns>
+        public string GetRikush(string kaisyaCd, string rikush, DbTransaction tx)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+            command.Transaction = tx;
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT CD_RIKUSI");
+            sql.AppendLine("  FROM TBV0213M@AI21J");
+            sql.AppendLine(" WHERE RTRIM(KJ_RIKUSIM,' 　') = RTRIM(:KJ_RIKUSIM,' 　')");
+            sql.AppendLine("  AND CD_KAISYA = :CD_KAISYA ");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":KJ_RIKUSIM", rikush);
+            command.Add(":CD_KAISYA", kaisyaCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            string cdRukusi = "";
+            if (dt.Rows.Count > 0) 
+            {
+                try
+                {
+                    cdRukusi = dt.Rows[0]["CD_RIKUSI"].ToString().Trim();
+                }
+                catch (Exception)
+                {                    
+                    cdRukusi = "";
+                }
+            }
+
+            return cdRukusi;
         }
 
         /// <summary>

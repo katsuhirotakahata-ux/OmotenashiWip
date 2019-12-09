@@ -841,9 +841,11 @@ function DragVisitChip(raitenTutiId, cameraCode) {
                     SC9L20115.AddPurposeAddChips(raitenTutiId);
                 }
             } else {
-                if (data.ResultCode == "9999") {
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                if (data.ResultCode == "9999" || data.ResultCode == "7000") {
                     isRefresh = true;
                 }
+                // おもてなし-1094 sh.ka 2019/08/22 END
 
                 // 異常終了時
                 ShowMessage(data.Message);

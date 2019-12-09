@@ -1852,6 +1852,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
             L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, l2ServiceContext);
 
+            //リクエストデータの項目チェック結果を保持
+            List<IC9L20141ResultData> resultList = new List<IC9L20141ResultData>();
+
             // トランザクション開始
             l2ServiceContext.Start();
 
@@ -1870,7 +1873,29 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
 
                     // リクエストデータの項目チェックを実施
-                    l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+                    resultList = l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+                    if (resultList.Count != 0 && !resultList[0].resultCode.Equals(WebServiceUtil.Succeed))
+                    {
+                        // トランザクション終了[ロールバック]
+                        l2ServiceContext.Abort();
+
+                        // ResponseXML生成
+                        resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultList[0].resultCode, resultList[0].resultMessage, rcvTime);
+
+                        using (StringWriter writer = new StringWriter())
+                        {
+                            XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
+                            outXml.Serialize(writer, resData);
+
+                            // エビデンス出力
+                            WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
+
+                            Log.Info(writer.ToString());
+                        }
+
+                        Log.Info(string.Format("{0} WebService End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        return resData;
+                    }
                     // リクエストデータのモジュール固有チェックを実施
                     l2ServiceContext.IC9L20141Service.CheckModuleInput(xmlData);
 
@@ -2024,22 +2049,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     Log.Error(message);
                     Log.Error(ex.StackTrace);
                 }
-                finally
+
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultCode, message, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
                 {
-                    // ResponseXML生成
-                    resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultCode, message, rcvTime);
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
+                    outXml.Serialize(writer, resData);
 
-                    using (StringWriter writer = new StringWriter())
-                    {
-                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
-                        outXml.Serialize(writer, resData);
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
 
-                        // エビデンス出力
-                        WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
-
-                        Log.Info(writer.ToString());
-                    }
-                }
+                    Log.Info(writer.ToString());
+                }                
 
                 Log.Info(string.Format("{0} WebService End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return resData;
