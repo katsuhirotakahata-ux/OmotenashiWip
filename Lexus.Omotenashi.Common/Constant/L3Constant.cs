@@ -1511,6 +1511,21 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 受付行先表示フラグ
+            public static class FL_RECPDEST
+            {
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string SHOW = "1";
+
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+            }
+            #endregion
+
             #region 受付アンドン表示区分
             public static class FL_RANDON
             {

@@ -90,6 +90,7 @@
     <Compile Include="Api\WebServiceCaller.cs" />
     <Compile Include="Models\BaseModel.cs" />
     <Compile Include="Models\BatchTargetTenpoModel.cs" />
+    <Compile Include="Models\BC9L09906Model.cs" />
     <Compile Include="Models\CautionListModel.cs" />
     <Compile Include="Models\CautionModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
@@ -166,6 +167,8 @@
     <Compile Include="Models\SC9L09806Model.cs" />
     <Compile Include="Models\SC9L09807Model.cs" />
     <Compile Include="Models\SC9L09803Model.cs" />
+    <Compile Include="Models\SC9L09814Model.cs" />
+    <Compile Include="Models\SC9L09813Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\SystemUrlMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
@@ -208,6 +211,7 @@
     <Compile Include="Models\GoyomeiAggregationModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BC9L09904Service.cs" />
+    <Compile Include="Service\BC9L09906Service.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
     <Compile Include="Service\FacilityReservationService.cs" />
@@ -219,6 +223,7 @@
     <Compile Include="Service\IC9L09902Service.cs" />
     <Compile Include="Service\InformationMarkService.cs" />
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
+    <Compile Include="Service\Interface\IBC9L09906Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
     <Compile Include="Service\Interface\IFacilityReservationService.cs" />
     <Compile Include="Service\Interface\IGetBatchTargetTenpoService.cs" />
@@ -232,6 +237,7 @@
     <Compile Include="Service\Interface\IRFtagInfoService.cs" />
     <Compile Include="Service\Interface\ISC9L00401Service.cs" />
     <Compile Include="Service\Interface\ISC9L09803Service.cs" />
+    <Compile Include="Service\Interface\ISC9L09813Service.cs" />
     <Compile Include="Service\Interface\IScStaffControlService.cs" />
     <Compile Include="Service\Interface\ISC9L09801Service.cs" />
     <Compile Include="Service\Interface\ISC9L09802Service.cs" />
@@ -257,6 +263,7 @@
     <Compile Include="Service\Interface\IVehicleWashMasterService.cs" />
     <Compile Include="Service\Interface\ISC9L00252Service.cs" />
     <Compile Include="Service\Interface\IIC9L09901Service.cs" />
+    <Compile Include="Service\Interface\ISC9L09814Service.cs" />
     <Compile Include="Service\Interface\ISC9L09815Service.cs" />
     <Compile Include="Service\Interface\IBC9L09907Service.cs" />
     <Compile Include="Service\KeyTagLabelService.cs" />
@@ -276,6 +283,7 @@
     <Compile Include="Service\SC9L00242Service.cs" />
     <Compile Include="Service\SC9L00401Service.cs" />
     <Compile Include="Service\SC9L09803Service.cs" />
+    <Compile Include="Service\SC9L09813Service.cs" />
     <Compile Include="Service\ScStaffControlService.cs" />
     <Compile Include="Service\SC9L09801Service.cs" />
     <Compile Include="Service\SC9L09802Service.cs" />
@@ -353,6 +361,7 @@
     <Compile Include="Service\VehicleWashMasterService.cs" />
     <Compile Include="Service\SC9L00252Service.cs" />
     <Compile Include="Service\IC9L09901Service.cs" />
+    <Compile Include="Service\SC9L09814Service.cs" />
     <Compile Include="Service\SC9L09815Service.cs" />
     <Compile Include="Service\BC9L09907Service.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />

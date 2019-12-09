@@ -1,0 +1,269 @@
+/* 
+================================
+SC9L09813 店内エリア設定
+================================ 
+*/
+
+.SC9L09813-main {
+  width: 1920px;
+  height: 1009px;
+  background: url('../Image/background1.png') no-repeat;
+}
+
+/*  コンテンツエリア
+------------------------*/
+.SC9L09813-contents-area {
+  width: 1920px;
+  height: 944px;
+  padding: 20px 20px 0px 20px;
+}
+
+/*  リストエリア
+------------------------*/
+.SC9L09813-list-area {
+  width: 100%;
+  height: 100%;
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(255, 255, 255);
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+}
+
+/*  リストエリア-ヘッダー
+------------------------*/
+.SC9L09813-list-header {
+  width: 100%;
+  height: 75px;
+  padding: 0px 20px 0px 20px;
+  background: url('../Image/Common/ms_header_tit.png') no-repeat;
+  background-size: 100%;
+}
+
+.SC9L09813-list-delete, .SC9L09813-list-cd-tarea,
+.SC9L09813-list-mj-taname, .SC9L09813-list-mj-tanamea,
+.SC9L09813-list-cd-tfloor,
+.SC9L09813-list-no-randon, .SC9L09813-list-nu-dispordr,
+.SC9L09813-list-kb-dispcapa, .SC9L09813-list-kb-teicyaalert,
+.SC9L09813-list-kb-teicyaarea, .SC9L09813-list-addbtn {
+  float: left;
+  height: 75px;
+  line-height: 75px;
+  text-align: center;
+  font-size: 20px;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.SC9L09813-list-delete {
+    width: 60px;
+}
+.SC9L09813-list-cd-tarea {
+    width: 200px;
+    display: none; /* エリア区分を非表示(仕様変更対応) */
+}
+.SC9L09813-list-mj-taname {
+    width: 300px;
+}
+.SC9L09813-list-mj-tanamea {
+    width: 200px;
+}
+.SC9L09813-list-cd-tfloor {
+    width: 150px;
+}
+.SC9L09813-list-no-randon {
+    width: 200px;
+}
+.SC9L09813-list-nu-dispordr {
+    width: 150px;
+}
+.SC9L09813-list-kb-dispcapa {
+    width: 250px;
+}
+.SC9L09813-list-kb-teicyaalert {
+    width: 150px;
+}
+.SC9L09813-list-kb-teicyaarea {
+    width: 150px;
+}
+.SC9L09813-list-addbtn {
+    width: 60px;
+}
+.SC9L09813-list-add-delete {
+    width: 30px;
+}
+.SC9L09813-list-add-cd-tarea {
+    width: 160px;
+}
+.SC9L09813-list-add-mj-taname {
+    width: 260px;
+}
+.SC9L09813-list-add-mj-tanamea {
+    width: 160px;
+}
+.SC9L09813-list-add-cd-tfloor {
+    width: 110px;
+}
+.SC9L09813-list-add-no-randon {
+    width: 160px;
+}
+.SC9L09813-list-add-nu-dispordr {
+    width: 110px;
+}
+.SC9L09813-list-add-kb-dispcapa {
+    width: 210px;
+}
+.SC9L09813-list-add-kb-teicyaalert {
+    width: 110px;
+}
+.SC9L09813-list-add-kb-teicyaarea {
+    width: 110px;
+}
+.SC9L09813-list-add-addbtn {
+    width: 45px;
+    font-size: 1.6em;
+    padding: 12.7px 12.7px;
+}
+
+/*  リストエリア-追加
+------------------------*/
+.SC9L09813-list-add {
+  width: 100%;
+  height: 120px;
+  padding: 0px 20px 0px 20px;
+}
+
+.SC9L09813-list-add-area {
+  width: 1830px;
+  height: 100px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-style: solid;
+  border-width: 3px;
+  border-color: rgb(0, 0, 0);
+  border-radius: 3px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+}
+
+.SC9L09813-list-add-text {
+  position: relative;
+  margin-top: 10px;
+}
+
+.SC9L09813-list-add-delete, .SC9L09813-list-add-cd-tarea,
+.SC9L09813-list-add-mj-taname, .SC9L09813-list-add-mj-tanamea,
+.SC9L09813-list-add-cd-tfloor,
+.SC9L09813-list-add-no-randon, .SC9L09813-list-add-nu-dispordr,
+.SC9L09813-list-add-kb-dispcapa, .SC9L09813-list-add-kb-teicyaalert,
+.SC9L09813-list-add-kb-teicyaarea, .SC9L09813-list-add-addbtn {
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  height: 55px;
+  font-size: 20px;
+  border-color: silver;
+}
+
+.SC9L09813-list-add-group {
+  border-color: #000;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 4px;
+  box-shadow: inset 0px 1px 2px 0px rgba(0,0,0,0.4);
+}
+
+/*  リストエリア-ボディ
+------------------------*/
+.SC9L09813-list-body {
+  width: 100%;
+  height: 715px;
+  padding: 0px 20px 0px 20px;
+  overflow: auto;
+  scrollbar-base-color: #000;
+  scrollbar-face-color: #4a4a4a;
+  scrollbar-track-color: #303030;
+  scrollbar-arrow-color: #c2c2c2;
+  scrollbar-highlight-color: #767676;
+  scrollbar-shadow-color: #767676;
+  scrollbar-3dlight-color: #767676;
+  scrollbar-darkshadow-color: #1c1c1c;
+}
+
+.SC9L09813-list-row {
+  width: 1830px;
+  height: 100px;
+  margin-top: 10px;
+  border-style: solid;
+  border-width: 3px;
+  border-color: rgb(0, 0, 0);
+  border-radius: 3px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+}
+
+/*  ボタンエリア
+------------------------*/
+.SC9L09813-button-area {
+  width: 1920px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+}
+
+.SC9L09813-button {
+  width: 402px;
+  height: 46px;
+  line-height: 46px;
+  float: left;
+  background: url('../Image/Common/pop_button.png') no-repeat;
+  text-align: center;
+  cursor: pointer;
+  margin: 10px 100px 10px 10px;
+  background-size: 400px 46px;
+}
+
+.SC9L09813-addbtn {
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    cursor:pointer;
+}
+
+/*  テキスト入力
+------------------------*/
+.SC9L09813-text {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    margin: 0 5px;
+}
+
+/*  セレクトボックス
+------------------------*/
+select::-ms-expand {
+    display: none;
+}
+
+.SC9L09813-select {
+    border: none;
+    border-radius: 2px;
+    background: url("../Image/Common/dropdown2.png") no-repeat;
+    background-size: 100% 100%;
+  /*margin-top: 5px;*/
+    width: 94%;
+    padding-right: 63px;
+}

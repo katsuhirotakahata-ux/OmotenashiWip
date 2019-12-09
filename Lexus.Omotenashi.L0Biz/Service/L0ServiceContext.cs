@@ -79,6 +79,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09805Service _SC9L09805;
         private ISC9L09806Service _SC9L09806;
         private ISC9L09807Service _SC9L09807;
+        private ISC9L09813Service _SC9L09813;
         private ISC9L09815Service _SC9L09815;
 
         private ISC9L00401Service _SC9L00401;
@@ -88,11 +89,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IBC9L09904Service _BC9L09904Service;
         private IBC9L09907Service _BC9L09907Service;
 
+        private IBC9L09906Service _BC9L09906Service;
+
         private IInformationMarkService _InformationMarkService;
 
         // おもてなし-1004 y.abe 2019/06/04 START
         private IStoreTypeService _StoreTypeService;
         // おもてなし-1004 y.abe 2019/06/04 END
+
+        private ISC9L09814Service _SC9L09814;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -556,6 +561,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SC9L09807 ?? (_SC9L09807 = BizProxy<ISC9L09807Service>.Create(new SC9L09807Service((L0ServiceContext)this))); }
         }
 
+        public ISC9L09813Service SC9L09813
+        {
+            get { return _SC9L09813 ?? (_SC9L09813 = BizProxy<ISC9L09813Service>.Create(new SC9L09813Service((L0ServiceContext)this))); }
+        }
+
         public ISC9L09815Service SC9L09815
         {
             get { return _SC9L09815 ?? (_SC9L09815 = BizProxy<ISC9L09815Service>.Create(new SC9L09815Service((L0ServiceContext)this))); }
@@ -610,6 +620,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// バッチ実行判定サービスを取得する
+        /// </summary>
+        public IBC9L09906Service BC9L09906
+        {
+            get { return _BC9L09906Service ?? (_BC9L09906Service = new BC9L09906Service(this)); }
+        }
+
         /// トランザクションデータ削除サービスを取得する
         /// </summary>
         public IBC9L09907Service BC9L09907
@@ -634,6 +651,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _StoreTypeService ?? (_StoreTypeService = BizProxy<IStoreTypeService>.Create(new StoreTypeService(this))); }
         }
         // おもてなし-1004 y.abe 2019/06/04 END
+        
+        /// <summary>
+        /// フロアレイアウトマスメン用サービスを取得する
+        /// </summary>
+        public ISC9L09814Service SC9L09814
+        {
+            get { return _SC9L09814 ?? (_SC9L09814 = BizProxy<IInformationMarkService>.Create(new SC9L09814Service((L0ServiceContext)this))); }
+        }
 
         #region テーブル
         public ITVWL310TService TVWL310TService

@@ -1,0 +1,21 @@
+﻿@* フロアレイアウトマスメン(SC9L09814) タブ *@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09814Model
+<div class="L09814-tab">
+    @foreach (var t in Model.Tabs)
+    {
+        if (t.IsActive)
+        {
+
+        <div class="L09814-tab-item L09814-tab-item-active" style='background: url("@Url.Content("~/image/tabheader.png")") no-repeat;' onclick="L09814.onTabClick(this);" data-floorCd="@t.CdFloor" data-layoutCd="@t.CdLayout">
+            <div class="L09814-tab-label">@t.Label</div>
+        </div>
+        }
+        else
+        {
+
+        <div class="L09814-tab-item L09814-tab-item-normal" onclick="L09814.onTabClick(this);" data-floorCd="@t.CdFloor" data-layoutCd="@t.CdLayout">
+            <div class="L09814-tab-label">@t.Label</div>
+        </div>
+        }
+    }
+</div>

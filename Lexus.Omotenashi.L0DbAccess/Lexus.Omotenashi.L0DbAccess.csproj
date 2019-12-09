@@ -42,18 +42,22 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BC9L09904Repository.cs" />
+    <Compile Include="BC9L09906Repository.cs" />
     <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\BatchTargetTenpoDTO.cs" />
     <Compile Include="DTO\BC9L09904OmotenashiDTO.cs" />
+    <Compile Include="DTO\BC9L09906DTO.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
     <Compile Include="DTO\SC9L09803DTO.cs" />
+    <Compile Include="DTO\SC9L09813DTO.cs" />
     <Compile Include="DTO\ScStaffControlDTO.cs" />
     <Compile Include="DTO\StaffActionMasterDTO.cs" />
     <Compile Include="DTO\SystemUrlMasterDTO.cs" />
     <Compile Include="DTO\TBV0201MDTO.cs" />
+    <Compile Include="DTO\SC9L09814DTO.cs" />
     <Compile Include="DTO\TVWL099WDTO.cs" />
     <Compile Include="DTO\VisitorDbTableDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
@@ -87,6 +91,7 @@
     <Compile Include="DTO\InformationMarkDTO.cs" />
     <Compile Include="InformationMarkRepository.cs" />
     <Compile Include="Interface\IBC9L09904Repository.cs" />
+    <Compile Include="Interface\IBC9L09906Repository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
@@ -113,6 +118,7 @@
     <Compile Include="Interface\ISC9L09806Repository.cs" />
     <Compile Include="Interface\ISC9L09807Repository.cs" />
     <Compile Include="Interface\ISC9L09803Repository.cs" />
+    <Compile Include="Interface\ISC9L09813Repository.cs" />
     <Compile Include="Interface\IScStaffControlRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
@@ -129,6 +135,7 @@
     <Compile Include="Interface\IVisitorDbTableRepository.cs" />
     <Compile Include="Interface\IVehicleWashMasterRepository.cs" />
     <Compile Include="Interface\ISC9L00252Repository.cs" />
+    <Compile Include="Interface\ISC9L09814Repository.cs" />
     <Compile Include="Interface\ISC9L09815Repository.cs" />
     <Compile Include="Interface\IBC9L09907Repository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
@@ -143,6 +150,7 @@
     <Compile Include="SC9L09806Repository.cs" />
     <Compile Include="SC9L09807Repository.cs" />
     <Compile Include="SC9L09803Repository.cs" />
+    <Compile Include="SC9L09813Repository.cs" />
     <Compile Include="ScStaffControlRepository.cs" />
     <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
@@ -254,6 +262,7 @@
     <Compile Include="MemoRepository.cs" />
     <Compile Include="VehicleWashMasterRepository.cs" />
     <Compile Include="SC9L00252Repository.cs" />
+    <Compile Include="SC9L09814Repository.cs" />
     <Compile Include="SC9L09815Repository.cs" />
     <Compile Include="BC9L09907Repository.cs" />
   </ItemGroup>
