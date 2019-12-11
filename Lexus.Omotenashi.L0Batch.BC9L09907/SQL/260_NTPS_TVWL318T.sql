@@ -1,5 +1,5 @@
---TVWL318T (SC���΃��X�g�e�[�u��)
---�폜�����F���X�e�[�u��(225T)�̑ޓX�ς�(��t�X�e�[�^�X = 60)�Ŋ��ޓX�����w����ȑO�̗��X�ʒmID��Key�Ƃ���SC�Ή����X�g�e�[�u��(318T)�̃f�[�^���폜
+--TVWL318T (SC応対リストテーブル)
+--削除条件：来店テーブル(225T)の退店済み(受付ステータス = 60)で且つ退店日が指定日以前の来店通知IDをKeyとしてSC対応リストテーブル(318T)のデータを削除
 DELETE FROM TVWL318T 
 WHERE CD_KAISYA = :CD_KAISYA 
 AND CD_TENPO = :CD_TENPO 

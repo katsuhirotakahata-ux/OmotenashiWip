@@ -1,5 +1,5 @@
---TVWL315T (��ԃ��X�g)
---�폜�����F��Ԍv������ߋ�(�w����ԈȑO)�̃f�[�^���폜
+--TVWL315T (洗車リスト)
+--削除条件：洗車計画日が過去(指定期間以前)のデータを削除
 DELETE FROM TVWL315T 
 WHERE  CD_KAISYA = :CD_KAISYA 
 AND CD_TENPO = :CD_TENPO
