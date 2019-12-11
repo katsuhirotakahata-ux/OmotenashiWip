@@ -30,6 +30,9 @@ L09814 = {
         GetLayout: '',
         Commit: ''
     },
+    Image: {
+        Tabheader: '',
+    },
     cdKaisya: '',
     cdTenpo: '',
     cdFloor: '',
@@ -97,7 +100,7 @@ L09814 = {
         $(oldActiveTab).addClass("L09814-tab-item-normal").removeClass("L09814-tab-item-active");
         $(oldActiveTab).css("background-image", "none");
         $(selectedTab).addClass("L09814-tab-item-active").removeClass("L09814-tab-item-normal");
-        $(selectedTab).css("background-image", "url(/image/tabheader.png)");
+        $(selectedTab).css("background-image", "url(" + decodeURIComponent(L09814.Image.Tabheader) + ")");
 
         // ローディング表示
         L09814.onLoadingPanel();
