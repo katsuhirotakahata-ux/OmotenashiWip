@@ -1,5 +1,5 @@
 --申し送りリスト_TVWL022T
---削除条件：テータ更新日時(DT_KOSIN)が過去(指定期間以前)のデータを削除
+--削除条件：テータ更新日時(DT_KOSIN)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
 
 DELETE FROM TVWL022T
 WHERE CD_MSOKLIST IN (SELECT CD_MSOKLIST

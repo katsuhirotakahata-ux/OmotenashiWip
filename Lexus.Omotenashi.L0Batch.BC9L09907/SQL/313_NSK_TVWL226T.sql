@@ -1,5 +1,5 @@
 --顔通知履歴_TVWL226T
---削除条件：顔通知日時(DT_KAOTUTI)が過去(指定期間以前)のデータを削除
+--削除条件：顔通知日時(DT_KAOTUTI)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
 
 DELETE FROM TVWL226T
 WHERE CD_KAOTUTI in (SELECT CD_KAOTUTI

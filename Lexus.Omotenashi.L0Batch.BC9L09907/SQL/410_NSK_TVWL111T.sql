@@ -1,5 +1,5 @@
 --施設予約_TVWL111T
---削除条件：TVWL101Tと結合して(予約ID)、予約年月日(DT_YOYAKU)が過去(指定期間以前)のデータを削除
+--削除条件：TVWL101Tと結合して(予約ID)、予約年月日(DT_YOYAKU)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
 
 DELETE FROM TVWL111T
 WHERE CD_YOYAKU IN (SELECT CD_YOYAKU

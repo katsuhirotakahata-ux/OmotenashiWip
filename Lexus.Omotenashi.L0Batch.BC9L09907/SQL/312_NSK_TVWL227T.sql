@@ -1,5 +1,5 @@
 --来店_客リスト_TVWL227T
---削除条件：TVWL226Tと結合して(顔通知ID)、顔通知日時(DT_KAOTUTI)が過去(指定期間以前)のデータを削除
+--削除条件：TVWL226Tと結合して(顔通知ID)、顔通知日時(DT_KAOTUTI)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
 
 DELETE FROM TVWL227T
 WHERE CD_KAOTUTI in (SELECT CD_KAOTUTI
