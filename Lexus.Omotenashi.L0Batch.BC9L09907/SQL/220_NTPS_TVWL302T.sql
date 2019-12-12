@@ -1,5 +1,5 @@
---TVWL302T (�撃�w�������e�[�u��)
---�폜�����F�w���������ߋ�(�w����ԈȑO)�̃f�[�^���폜
+--TVWL302T (呈茶指示履歴テーブル)
+--削除条件：指示日時が過去(指定期間以前)のデータを削除
 DELETE FROM TVWL302T 
 WHERE CD_KAISYA = :CD_KAISYA 
 AND CD_TENPO = :CD_TENPO 
