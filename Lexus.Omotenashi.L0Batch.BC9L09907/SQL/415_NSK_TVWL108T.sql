@@ -1,5 +1,5 @@
 --商談_検討車種_TVWL108T
---TVWL101Tと結合して(予約ID)、予約年月日(DT_YOYAKU)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
+--TVWL101Tと結合して(予約ID)、予約年月日(DT_YOYAKU)が過去(指定日数より前)のデータを削除
 
 DELETE FROM TVWL108T
 WHERE CD_YOYAKU IN (SELECT CD_YOYAKU

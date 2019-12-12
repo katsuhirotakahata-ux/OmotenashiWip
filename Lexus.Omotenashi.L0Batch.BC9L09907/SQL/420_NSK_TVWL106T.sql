@@ -1,5 +1,5 @@
 --来店目的ワーク_TVWL106T
---削除条件：来店年月日(DT_RAITEN)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
+--削除条件：来店年月日(DT_RAITEN)が過去(指定日数より前)のデータを削除
 
 DELETE FROM TVWL106T
 WHERE CD_YOYAKU IN (SELECT CD_YOYAKU

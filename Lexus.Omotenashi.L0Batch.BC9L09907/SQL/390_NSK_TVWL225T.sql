@@ -1,5 +1,5 @@
 --来店通知_TVWL225T
---削除条件：検知日時(DT_KENTI)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
+--削除条件：検知日時(DT_KENTI)が過去(指定日数より前)のデータを削除
 
 DELETE FROM TVWL225T
 WHERE CD_RTT IN (SELECT CD_RTT

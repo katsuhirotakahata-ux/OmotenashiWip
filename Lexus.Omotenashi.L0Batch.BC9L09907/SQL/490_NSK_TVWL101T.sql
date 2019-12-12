@@ -1,5 +1,5 @@
 --来店予定リストDB_TVWL101T
---削除条件：予約年月日(DT_YOYAKU)が過去(指定日数より前)+1日(バッチ実行の日またぎ分)のデータを削除
+--削除条件：予約年月日(DT_YOYAKU)が過去(指定日数より前)のデータを削除
 
 DELETE FROM TVWL101T
 WHERE CD_YOYAKU IN (SELECT CD_YOYAKU
