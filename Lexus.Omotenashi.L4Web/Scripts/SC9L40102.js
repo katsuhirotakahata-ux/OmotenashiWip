@@ -531,7 +531,8 @@ SC9L40102.SetChipList = function (data, kanryo) {
         chip += '</div>';
         chip += '</div>';
         chip += '<div class="chip-status">';
-        chip += '<div class="chip-status-state">' + (item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || '') + '</div>';
+        chip += '<div class="chip-status-mokuteki">' + (item.mjSensya || '') + '</div>';
+        chip += '<div class="chip-status-state">' + (item.mjMatigaisyutsu || '') + '</div>';
         chip += '<div class="chip-status-time">納期：<span>' + SC9L40102.FormatTime(item.Hikiwatasi) + '</span></div>';
         if (item.DdUmodori) {
             chip += '<div class="chip-status-time">戻り：<span>' + SC9L40102.GetTimeOrDate(item.DdUmodori, item.TmUmodori) + '</span></div>';
@@ -629,7 +630,8 @@ SC9L40102.SetPop = function (index) {
     $('#popup .chip-carinfo-color').text(SC9L40102.FormatColor(item.color));
     $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
     $('#popup .chip-carinfo-number02').text(item.addNumber || '');
-    $('#popup .chip-status-state').text((item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || ''));
+    $('#popup .chip-status-mokuteki').text((item.mjSensya || ''));
+    $('#popup .chip-status-state').text((item.mjMatigaisyutsu || ''));
     $('#popup-noki span').text(SC9L40102.FormatTime(item.Hikiwatasi));
     if (item.DdUmodori) {
         $('#popup-modori').show();
