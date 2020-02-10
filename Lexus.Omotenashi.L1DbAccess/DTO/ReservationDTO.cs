@@ -405,5 +405,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("DT_SYUKOYT")]
         public DateTime DtSyukoyt { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KB_SENSHA { get; set; }
     }
 }

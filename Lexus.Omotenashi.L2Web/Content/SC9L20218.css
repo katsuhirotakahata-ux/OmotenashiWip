@@ -288,21 +288,7 @@ body {
   z-index:600;
   display:none;
 }
-#pop-cancel {
-    background-image: url(../Image/SC9L20218/pop.png);
-    background-size:601px 362px;
-    background-repeat:no-repeat;
-  width:601px;
-  height:362px;
-  top:0;
-  left:0;
-  bottom:0;
-  right:0;
-  margin:auto;
-  position:absolute;
-  z-index:600;
-  display:none;
-}
+
 .pop-express-header {
   height: 34px;
   width: 100%;

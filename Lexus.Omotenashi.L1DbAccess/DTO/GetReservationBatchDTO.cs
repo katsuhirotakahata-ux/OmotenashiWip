@@ -779,6 +779,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KB_DUO")]
         public string KBDUO { get; set; }
 
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KB_SENSHA { get; set; }
+
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();

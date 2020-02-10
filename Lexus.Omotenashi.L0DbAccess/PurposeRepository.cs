@@ -886,5 +886,41 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return list;
         }
+
+        /// <summary>
+        /// 洗車区分を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>洗車区分</returns>
+        public string GetSenshaKb(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+            string kbSensha = string.Empty;
+
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT KB_SENSHA ");
+            sql.Append("FROM TVWL101T ");
+            sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
+            sql.Append("  AND CD_TENPO = :CD_TENPO ");
+            sql.Append("  AND CD_RTT = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_RTT", cdRtt);
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                if (dt.Rows[0]["KB_SENSHA"] != null)
+                {
+                    kbSensha = dt.Rows[0]["KB_SENSHA"].ToString();
+                }
+            }
+            return kbSensha;
+        }
     }
 }
