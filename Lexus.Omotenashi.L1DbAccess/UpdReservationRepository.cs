@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :DD_SGYOST AS DD_SGYOST,");
                         sb.AppendLine(" :TM_SGYOST AS TM_SGYOST,");
                         sb.AppendLine(" :CD_JISEKIST AS CD_JISEKIST,");
-                        sb.AppendLine(" :DT_SYUKOYT AS DT_SYUKOYT");
+                        sb.AppendLine(" :DT_SYUKOYT AS DT_SYUKOYT,");
                         sb.AppendLine(" :KB_SENSHA AS KB_SENSHA");
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
@@ -249,7 +249,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("          END ");
                         sb.AppendLine("  ), ");
                         sb.AppendLine("  TVWL101T.CD_JISEKIST = SMB.CD_JISEKIST,");
-                        sb.AppendLine("  TVWL101T.DT_SYUKOYT = SMB.DT_SYUKOYT ");
+                        sb.AppendLine("  TVWL101T.DT_SYUKOYT = SMB.DT_SYUKOYT, ");
                         sb.AppendLine("  TVWL101T.KB_SENSHA = SMB.KB_SENSHA ");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
