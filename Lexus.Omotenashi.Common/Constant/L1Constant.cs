@@ -138,12 +138,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 洗車あり
                 /// </summary>
-                public static readonly string SenshaAri = "0";
+                public static readonly string SenshaAri = "1";
 
                 /// <summary>
                 /// エンジニア洗車
                 /// </summary>
-                public static readonly string EnjiniaSensha = "0";
+                public static readonly string EnjiniaSensha = "2";
             }
         }
 
