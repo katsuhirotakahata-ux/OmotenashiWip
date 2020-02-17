@@ -1698,16 +1698,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // SMBの洗車予約は引渡時間(SMB出庫日時)
                     work.Hikiwatasi = dto.CstmrInfo.tmHikiYotei;
                 }
-                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT)
+                // おもてなし-1278 mod start
+                //else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT)
+                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT && dto.CstmrInfo.fgKyukeigaisyutsu != L3Constant.DB_L2.FG_KYUKEIGAISYUTU.ON)
+                // おもてなし-1278 mod end
                 {
                     // 洗車枠の作業完了時間
                     work.Hikiwatasi = dto.DtWorkComp.ToString("HHmm");
                 }
-                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                // おもてなし-1278 mod start
+                //else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT && dto.CstmrInfo.fgKyukeigaisyutsu != L3Constant.DB_L2.FG_KYUKEIGAISYUTU.ON)
+                // おもてなし-1278 mod end
                 {
                     // 外出時の戻り時間
                     work.Hikiwatasi = string.IsNullOrEmpty(dto.CstmrInfo.tmUModori) ? "----" : dto.CstmrInfo.tmUModori;
                 }
+                // おもてなし-1278 add start
+                else if (dto.CstmrInfo.kbMatigaisyutsu == L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT && dto.CstmrInfo.fgKyukeigaisyutsu == L3Constant.DB_L2.FG_KYUKEIGAISYUTU.ON)
+                {
+                    // 外出時の戻り時間
+                    work.Hikiwatasi = string.IsNullOrEmpty(dto.CstmrInfo.tmUModori) ? "----" : dto.CstmrInfo.tmUModori;
+                }
+                // おもてなし-1278 add end
                 work.custmrMei = dto.CstmrInfo.KnOkyakume;
                 work.custmrSei = dto.CstmrInfo.KnOkyakuse;
                 work.interiorOnly = dto.CstmrInfo.FgSeiso;

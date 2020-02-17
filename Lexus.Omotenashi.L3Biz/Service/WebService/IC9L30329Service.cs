@@ -335,10 +335,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     WorkCompletionBeforeTime = customerInfo.WorkCompletionBeforeTime != null ? customerInfo.WorkCompletionBeforeTime : "",
                     WorkCompletionTime = Util.CnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
-
-                    DeliveryTime = customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait ? Util.CnvNullToString(customerInfo.ddUHkyotei + customerInfo.tmUHkyotei)
-                                 : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
+                    // おもてなし-1278 mod start
+                    //DeliveryTime = customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait ? Util.CnvNullToString(customerInfo.ddUHkyotei + customerInfo.tmUHkyotei)
+                    //             : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
+                    //             : " "
+                    DeliveryTime = customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait && customerInfo.fgKyukeigaisyutu != "1" ? Util.CnvNullToString(customerInfo.ddUHkyotei + customerInfo.tmUHkyotei)
+                                 : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut && customerInfo.fgKyukeigaisyutu != "1" ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
+                                 : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait && customerInfo.fgKyukeigaisyutu == "1" ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
                                  : " "
+                    // おもてなし-1278 mod end
                                  ,
                     CarLocation = customerInfo.CarLocation != null ? customerInfo.CarLocation : "-",
                     SelfCarWashFlg = customerInfo.SelfCarWashFlg != null ? customerInfo.SelfCarWashFlg : "",

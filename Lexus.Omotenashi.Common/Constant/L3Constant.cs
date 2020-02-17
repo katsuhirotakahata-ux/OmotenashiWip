@@ -615,6 +615,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string OUT = "2";
             }
 
+            // おもてなし-1278 add start
+            /// <summary>
+            /// 休憩外出フラグ
+            /// </summary>
+            public static class FG_KYUKEIGAISYUTU
+            {
+                /// <summary>
+                /// 休憩外出する
+                /// </summary>
+                public static readonly string ON = "1";
+
+                /// <summary>
+                /// 休憩外出しない
+                /// </summary>
+                public static readonly string OFF = "0";
+            }
+            // おもてなし-1278 add end
+
             /// <summary>
             /// 洗車予約取得元区分
             /// </summary>

@@ -95,6 +95,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.TM_UMODORI,");                    // 戻時間（受付）
                 sql.AppendLine("    L240V.DD_HKYOTEI DD_UHKYOTEI,");        // 引渡時間（受付）
                 sql.AppendLine("    L240V.TM_HKYOTEI TM_UHKYOTEI,");        // 引渡時間（受付）
+                // おもてなし-1278 add start
+                sql.AppendLine("    L240V.FG_KYUKEIGAISYUTU,");             // 休憩外出区分
+                // おもてなし-1278 add end
                 sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
@@ -212,6 +215,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L240V.TM_UMODORI,");                    // 戻時間（受付）
                 sql.AppendLine("    L240V.DD_HKYOTEI DD_UHKYOTEI,");        // 引渡時間（受付）
                 sql.AppendLine("    L240V.TM_HKYOTEI TM_UHKYOTEI,");        // 引渡時間（受付）
+                // おもてなし-1278 add start
+                sql.AppendLine("    L240V.FG_KYUKEIGAISYUTU,");             // 休憩外出区分
+                // おもてなし-1278 add end
                 sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
@@ -252,7 +258,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-
 
                 // 実行
                 this.Fill(dt, command);

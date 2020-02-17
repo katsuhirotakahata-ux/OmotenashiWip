@@ -743,6 +743,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("FG_SEIBI")]
         public string fgSeibi { get; set; }
 
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 受付時休憩外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgKyukeigaisyutsu { get; set; }
+        // おもてなし-1278 add end
+
     }
 
     /// <summary>
@@ -1237,6 +1245,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_LINK")]
         public string kblink { get; set; }
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgkyukeigaisyutu { get; set; }
+        // おもてなし-1278 add end
     }
 }
 

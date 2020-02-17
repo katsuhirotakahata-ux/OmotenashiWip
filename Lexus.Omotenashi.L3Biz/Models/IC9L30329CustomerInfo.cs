@@ -218,6 +218,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("KB_UMATIGAISYUTU")]
         public string kbUmatigaisyutu { get; set; }
 
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 休憩外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgKyukeigaisyutu { get; set; }
+        // おもてなし-1278 add end
+
         /// <summary>
         /// 戻り予定年月日
         /// </summary>

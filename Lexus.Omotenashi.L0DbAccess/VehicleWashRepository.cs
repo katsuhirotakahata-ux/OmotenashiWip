@@ -126,6 +126,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  L240V.CD_VCL,");
                 sb.AppendLine("  L240V.DD_SGYOED,");
                 sb.AppendLine("  L240V.TM_SGYOED,");
+                // おもてなし-1278 add start
+                sb.AppendLine("  L240V.FG_KYUKEIGAISYUTU,");
+                // おもてなし-1278 add end
                 sb.AppendLine("  L315T.KB_RESERV,");
                 sb.AppendLine("  L315T.KB_LINK");
                 sb.AppendLine("FROM");
@@ -1943,10 +1946,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  ELSE '整備' END MJ_SENSYA,    -- 27.洗車ステータス");
             sb.AppendLine("   L244V.DD_HKYOTEI,            -- 28.引渡予定日");
             sb.AppendLine("   L244V.TM_HKYOTEI,            -- 29.引渡予定時間");
+            // おもてなし-1278 mod start
+            //sb.AppendLine("CASE WHEN L315V.KB_LINK = :LINK_SMB                    THEN L105M.MJ_NYUSYUKKO -- 01:SMB   ");
+            //sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT THEN '待ち'   ");
+            //sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_OUT  THEN '外出'   ");
+            //sb.AppendLine("     ELSE ''   ");
             sb.AppendLine("CASE WHEN L315V.KB_LINK = :LINK_SMB                    THEN L105M.MJ_NYUSYUKKO -- 01:SMB   ");
-            sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT THEN '待ち'   ");
-            sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_OUT  THEN '外出'   ");
+            sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT AND ");
+            sb.AppendLine("          (L244V.FG_KYUKEIGAISYUTU <> :KYUKEIGAISYUTU_ON OR L244V.FG_KYUKEIGAISYUTU IS NULL ) THEN '待ち'   ");
+            sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_OUT AND ");
+            sb.AppendLine("          (L244V.FG_KYUKEIGAISYUTU <> :KYUKEIGAISYUTU_ON OR L244V.FG_KYUKEIGAISYUTU IS NULL ) THEN '外出'   ");
+            sb.AppendLine("     WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT AND ");
+            sb.AppendLine("          L244V.FG_KYUKEIGAISYUTU = :KYUKEIGAISYUTU_ON THEN '休憩⇒外出'   ");
             sb.AppendLine("     ELSE ''   ");
+            // おもてなし-1278 mod end
             sb.AppendLine("     END MJ_UMATIGAISYUTU,  -- 待ち外出区分名称   ");
             sb.AppendLine("   CASE WHEN L244V.CD_UMOKUTEKI = :CLEANING -- 21:洗車(車内清掃)");
             sb.AppendLine("     THEN '1' ELSE '' END FG_SEISO,  -- 31.室内清掃のみフラグ");
@@ -2143,6 +2156,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
+                // おもてなし-1278 add start
+                cmd.Add(":KYUKEIGAISYUTU_ON", L3Constant.DB_L2.FG_KYUKEIGAISYUTU.ON);
+                // おもてなし-1278 add end
 
                 Fill(dt, cmd);
                 var dtoList = new List<WashInfoDTO>();
@@ -2659,12 +2675,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     THEN '洗車' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("   L244V.DD_HKYOTEI,   -- 引渡予定日");
             sb.AppendLine("   L244V.TM_HKYOTEI,   -- 引渡予定時間");
+            // おもてなし-1278 mod start
+            //sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_SMB -- 01:SMB");
+            //sb.AppendLine("     THEN MJ_NYUSYUKKO   -- 入出庫区分名称");
+            //sb.AppendLine("     ELSE CASE WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT  -- 1:待ち");
+            //sb.AppendLine("     THEN '待ち'");
+            //sb.AppendLine("     ELSE CASE WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_OUT   -- 2:外出");
+            //sb.AppendLine("     THEN '外出' ELSE '' END END END MJ_MATIGAISYUTSU,  -- 待ち外出区分名称");
             sb.AppendLine("   CASE WHEN L315V.KB_LINK = :LINK_SMB -- 01:SMB");
             sb.AppendLine("     THEN MJ_NYUSYUKKO   -- 入出庫区分名称");
             sb.AppendLine("     ELSE CASE WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT  -- 1:待ち");
-            sb.AppendLine("     THEN '待ち'");
+            sb.AppendLine("          AND (L244V.FG_KYUKEIGAISYUTU <> :KYUKEIGAISYUTU_ON OR L244V.FG_KYUKEIGAISYUTU IS NULL ) ");
+            sb.AppendLine("     THEN '待ち' ");
             sb.AppendLine("     ELSE CASE WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_OUT   -- 2:外出");
-            sb.AppendLine("     THEN '外出' ELSE '' END END END MJ_MATIGAISYUTSU,  -- 待ち外出区分名称");
+            sb.AppendLine("          AND (L244V.FG_KYUKEIGAISYUTU <> :KYUKEIGAISYUTU_ON OR L244V.FG_KYUKEIGAISYUTU IS NULL ) ");
+            sb.AppendLine("     THEN '外出' ");
+            sb.AppendLine("     ELSE CASE WHEN L244V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT   -- 2:休憩⇒外出");
+            sb.AppendLine("          AND L244V.FG_KYUKEIGAISYUTU = :KYUKEIGAISYUTU_ON ");
+            sb.AppendLine("     THEN '休憩⇒外出' ");
+            sb.AppendLine("     ELSE '' END END END END MJ_MATIGAISYUTSU,  -- 待ち外出区分名称");
+            // おもてなし-1278 mod end
             sb.AppendLine("   CASE WHEN L244V.CD_UMOKUTEKI = :CLEANING -- 21:洗車(車内清掃)");
             sb.AppendLine("     THEN '1' ELSE '' END FG_SEISO,  -- 室内清掃のみフラグ");
             sb.AppendLine("   CASE WHEN L244V.CD_UMOKUTEKI = :SERVICE OR        -- 10:サービス");
@@ -2691,6 +2721,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        END ODR_STATUS                                    -- ソート条件");
             sb.AppendLine(" , L315V.DT_DISABLED                                      -- 削除指定日時");
             sb.AppendLine(" , L315V.FL_RESTORE                                       -- 復元フラグ");
+            // おもてなし-1278 add start
+            sb.AppendLine(" , L244V.FG_KYUKEIGAISYUTU                                -- 休憩外出フラグ");
+            // おもてなし-1278 add end
             sb.AppendLine(" FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine(" LEFT JOIN  TVWL244V L244V -- 来店通知View");
@@ -2778,6 +2811,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       END ODR_STATUS                                        -- ソート条件");
             sb.AppendLine(" , L315V.DT_DISABLED                                         -- 削除指定日時");
             sb.AppendLine(" , L315V.FL_RESTORE                                          -- 復元フラグ");
+            // おもてなし-1278 add start
+            sb.AppendLine(" , '' AS FG_KYUKEIGAISYUTU                                   -- 休憩外出区分");
+            // おもてなし-1278 add end
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315V L315V");
             sb.AppendLine("-- LEFT JOIN TVWL101T L101T  -- 来店予定リストDB");
@@ -2822,6 +2858,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_WASHSTAT_IN", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_WASHSTAT_COMP", L3Constant.DB.CD_WASHSTAT.COMPLETE);
                 cmd.Add(":CD_WIPESTAT_COMP", L3Constant.DB.CD_WIPESTAT.COMPLETE);
+                // おもてなし-1278 add start
+                cmd.Add(":KYUKEIGAISYUTU_ON", L3Constant.DB_L2.FG_KYUKEIGAISYUTU.ON);
+                // おもてなし-1278 add end
 
                 Fill(dt, cmd);
                 var dtoList = new List<WashInfoDTO>();
@@ -2899,6 +2938,9 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     wCstmr.mjSensya = row["MJ_SENSYA"].ToString();                // 洗車名称
                     wCstmr.kbMatigaisyutsu = row["KB_UMATIGAISYUTU"].ToString();  // 受付時待ち外出区分
+                    // おもてなし-1278 add start
+                    wCstmr.fgKyukeigaisyutsu = row["FG_KYUKEIGAISYUTU"].ToString();  // 休憩外出区分
+                    // おもてなし-1278 add end
                     wCstmr.ddUModori = row["DD_UMODORI"].ToString();              // 受付時戻り時間日付
                     wCstmr.tmUModori = row["TM_UMODORI"].ToString();              // 受付時戻り時間日付
 
