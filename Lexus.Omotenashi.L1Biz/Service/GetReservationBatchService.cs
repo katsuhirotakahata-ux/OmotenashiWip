@@ -874,7 +874,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.MjSiyosya = siyosya.KjOkyakum;
             }
             // 洗車区分
-            update.KB_SENSHA = dto.KB_SENSHA;
+            update.KbSensha = dto.KBSENSHA;
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             UpdReservation(update);
 

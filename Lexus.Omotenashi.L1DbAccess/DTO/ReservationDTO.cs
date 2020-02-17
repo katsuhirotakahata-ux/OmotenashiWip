@@ -410,6 +410,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 洗車区分
         /// </summary>
         [Column("KB_SENSHA")]
-        public string KB_SENSHA { get; set; }
+        public string KbSensha { get; set; }
     }
 }

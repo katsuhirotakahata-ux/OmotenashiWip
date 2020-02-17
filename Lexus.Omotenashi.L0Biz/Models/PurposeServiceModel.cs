@@ -39,6 +39,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjDaisyame { get; set; }
     }
 
+    /// <summary>
+    /// 洗車区分判定モデル
+    /// </summary>
     public class SenshaKbModel
     {
 
@@ -52,7 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 洗車区分
         /// </summary>
-        public string SenshaKb { get; set; }
+        public string KbSensha { get; set; }
     
     }
 }

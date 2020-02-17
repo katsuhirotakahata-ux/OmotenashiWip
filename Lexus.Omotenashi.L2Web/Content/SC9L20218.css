@@ -462,14 +462,6 @@ body {
   width: 200px;
   position:relative;
 }
-.fukugen {
-    font-size: 18px;
-    position: absolute;
-    top: 25px;
-    margin: auto;
-    left: 0px;
-    right: 0px;
-}
 
 .resultOkyaku {
   width: 300px;
@@ -553,32 +545,6 @@ body {
   background-image: url("../image/button_gray.png");
   background-size: 100% 100%;
   color: #999;
-  margin-top: 6px;
-  font-size: 35px;
-  font-weight: bold;
-}
-.cancelBtn {
-  width: 152px;
-  height: 76px;
-  border: none;
-  background: none;
-  background-image: url("../image/SC9L20218/button_pink.png");
-  background-size: 100% 100%;
-  cursor: pointer;
-  color: #fff;
-  margin-top: 6px;
-  font-size: 35px;
-  font-weight: bold;
-}
-.resetBtn {
-  width: 152px;
-  height: 76px;
-  border: none;
-  background: none;
-  background-image: url("../image/SC9L20218/greenButton.png");
-  background-size: 100% 100%;
-  cursor: pointer;
-  color: #fff;
   margin-top: 6px;
   font-size: 35px;
   font-weight: bold;

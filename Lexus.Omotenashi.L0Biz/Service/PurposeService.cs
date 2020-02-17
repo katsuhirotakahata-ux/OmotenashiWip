@@ -326,8 +326,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string kbMatigaisyutu = L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait; // 待ち
             string ddModori = string.Empty;
             string tmModori = string.Empty;
-            string kbSensha = "Unspecified";
-            SenshaKbModel sModel;
 
             // 新規予約ID
             decimal newYoyakuCd = 0;
@@ -481,6 +479,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 UpdateRaiten(purpose);
 
+                //洗車区分判定モデル
+                SenshaKbModel sModel;
+                string kbSensha = "Unspecified";
+
                 // 洗車が伴わない目的でかつ洗車枠が取得されている場合、洗車予約のキャンセル
                 if (noWash != null && noWash != 0 && !IsCarWashReservation(purposeList))
                 {
@@ -493,7 +495,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         // 洗車区分判定
                         sModel = CheckKbSensha(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt);
-                        kbSensha = sModel.SenshaKb;
+                        kbSensha = sModel.KbSensha;
                         if (sModel.Result)
                         {
                             // 受付完了以降、洗車のキャンセル
@@ -533,7 +535,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 洗車区分判定
                             sModel = CheckKbSensha(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, kbSensha);
-                            kbSensha = sModel.SenshaKb;
+                            kbSensha = sModel.KbSensha;
                             if (sModel.Result)
                             {
                                 // 洗車枠の取り直しを実施
@@ -553,7 +555,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         // 洗車区分判定
                         sModel = CheckKbSensha(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, kbSensha);
-                        kbSensha = sModel.SenshaKb;
+                        kbSensha = sModel.KbSensha;
                         if (sModel.Result)
                         {
                             // 実績の紐づけ
@@ -761,23 +763,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public SenshaKbModel CheckKbSensha(string kaisyaCd, string tenpoCd, decimal cdRtt, string kbSensha = "Unspecified")
         {
             SenshaKbModel model = new SenshaKbModel();
+            string senshaKb = kbSensha;
             //洗車区分を持っていない場合
-            if (kbSensha == "Unspecified")
+            if (senshaKb == "Unspecified")
             {
-                kbSensha = this.DbContext.PurposeRepository.GetSenshaKb(kaisyaCd, tenpoCd, cdRtt);
+                senshaKb = this.DbContext.PurposeRepository.GetSenshaKb(kaisyaCd, tenpoCd, cdRtt);
             }
-            model.SenshaKb = kbSensha;
+            model.KbSensha = senshaKb;
 
             //洗車区分を判断
-            if (string.IsNullOrEmpty(kbSensha))
+            if (string.IsNullOrEmpty(senshaKb))
             {
                 model.Result = true;
             }
-            else if (kbSensha == L1Constant.TVWL101TConst.KB_SENSHA.SenshaNasi)
+            else if (senshaKb == L1Constant.TVWL101TConst.KB_SENSHA.SenshaNasi)
             {
                 model.Result = false;
             }
-            else if (kbSensha == L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri || kbSensha == L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha)
+            else if (senshaKb == L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri || senshaKb == L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha)
             {
                 model.Result = true;
             }
