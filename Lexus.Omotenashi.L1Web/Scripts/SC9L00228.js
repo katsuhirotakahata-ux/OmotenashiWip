@@ -1517,14 +1517,6 @@ SC9L00228.getMatiGaisyutu = function(purposeClass) {
 };
 
 /**
- * 休憩外出の値を取得します。
- * @param {string} purposeClass - 来店目的クラス
- */
-SC9L00228.getKyukeiGaisyutu = function (purposeClass) {
-    return SC9L00228.kyukeiGaisyutu;
-};
-
-/**
  * 待ちを選択
  * @param {string} purposeClass - 来店目的クラス
  */
@@ -1640,7 +1632,7 @@ SC9L00228.getPurposeDataSMB = function() {
   var data = SC9L00228.purposeSmb;
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.SMB_CLASS);
-    data.FgKyukeigaisyutu = SC9L00228.getKyukeiGaisyutu(SC9L00228.SMB_CLASS);
+    data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.getReturnDate(SC9L00228.SMB_CLASS);
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.SMB_CLASS);
@@ -2279,7 +2271,7 @@ SC9L00228.getPurposeDataCarwash = function() {
   data.MjMokup = SC9L00228.getPurposeName(data.CdMokuteki);
   if (SC9L00228.rttCd > 0) {
       data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.CARWASH_CLASS);
-      data.FgKyukeigaisyutu = SC9L00228.getKyukeiGaisyutu(SC9L00228.CARWASH_CLASS);
+      data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.getReturnDate(SC9L00228.CARWASH_CLASS);
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.CARWASH_CLASS);
@@ -2687,7 +2679,7 @@ SC9L00228.getPurposeDataOther = function() {
   data.MjMokua = data.MjMokup;
   if (SC9L00228.rttCd > 0) {
       data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.OTHER_CLASS);
-      data.FgKyukeigaisyutu = SC9L00228.getKyukeiGaisyutu(SC9L00228.OTHER_CLASS);
+      data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.getReturnDate(SC9L00228.OTHER_CLASS);
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.OTHER_CLASS);
@@ -2764,7 +2756,7 @@ SC9L00228.getPurposeDataService = function() {
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.SERVICE_CD);
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.SERVICE_CLASS);
-    data.FgKyukeigaisyutu = SC9L00228.getKyukeiGaisyutu(SC9L00228.SERVICE_CLASS);
+    data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.getReturnDate(SC9L00228.SERVICE_CLASS);
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.SERVICE_CLASS);
