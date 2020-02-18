@@ -1441,6 +1441,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         notifyEntity.CdUmokuteki = douituRttList[0].CdUmokuteki;
                         notifyEntity.MjUmokuteki = douituRttList[0].MjUmokuteki;
                         notifyEntity.KbUmatigaisyutu = douituRttList[0].KbUmatigaisyutu;
+                        notifyEntity.FgKyukeigaisyutu = douituRttList[0].FgKyukeigaisyutu;
                         notifyEntity.DdUmodori = douituRttList[0].DdUmodori;
                         notifyEntity.TmUmodori = douituRttList[0].TmUmodori;
                         notifyEntity.MjSntagyme = douituRttList[0].MjSntagyme;
@@ -1480,10 +1481,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     var plan = info.PlanInfoList.First();
 
-                    // 「受付時来店目的コード」、「受付時来店目的名称」、「受付時待ち外出区分」、「受付時戻り予定日」「受付時戻り予定時間」、「受付時その他ご用命」
+                    // 「受付時来店目的コード」、「受付時来店目的名称」、「受付時待ち外出区分」、「休憩外出フラグ」、「受付時戻り予定日」「受付時戻り予定時間」、「受付時その他ご用命」
                     notifyEntity.CdUmokuteki = plan.CdMokuteki;
                     notifyEntity.MjUmokuteki = plan.KjMokuteki;
                     notifyEntity.KbUmatigaisyutu = "";
+                    notifyEntity.FgKyukeigaisyutu = "";
                     notifyEntity.DdUmodori = plan.DdHkyotei;
                     notifyEntity.TmUmodori = plan.TmHkyotei;
                     notifyEntity.MjSntagyme = "";

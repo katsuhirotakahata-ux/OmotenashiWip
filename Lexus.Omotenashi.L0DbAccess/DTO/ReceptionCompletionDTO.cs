@@ -57,6 +57,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string MatiazukariKbn { get; set; }
 
         /// <summary>
+        /// 休憩外出フラグ
+        /// </summary>
+        public string KyukeiGaisyutuFlg { get; set; }
+
+        /// <summary>
         /// 引渡し希望日
         /// </summary>
         public string ModoriDate { get; set; }

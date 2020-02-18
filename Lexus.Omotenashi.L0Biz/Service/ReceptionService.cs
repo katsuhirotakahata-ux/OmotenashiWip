@@ -140,11 +140,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="matiazukariKbn">待ち預り区分</param>
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
+        /// <param name="kyukeiGaisyutuFlg">休憩外出フラグ</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <returns></returns>
         public string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
-            , string matiazukariKbn, string modoriDate, string modoriTime, decimal cdCstmr = 0, decimal cdVcl = 0)
+            , string matiazukariKbn, string modoriDate, string modoriTime, string kyukeiGaisyutuFlg, decimal cdCstmr = 0, decimal cdVcl = 0)
         {
             // 排他チェック
             string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
@@ -166,6 +167,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 MatiazukariKbn = matiazukariKbn,
                 ModoriDate = modoriDate,
                 ModoriTime = modoriTime,
+                KyukeiGaisyutuFlg = kyukeiGaisyutuFlg,
                 SyaryoId = cdVcl,
                 MeiKokyakuId = cdCstmr
             };
@@ -521,10 +523,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else
             {
                 // 来店目的が洗車/サービスの場合
-                // 外出かつ戻り予定日、戻り予定時間が共に設定されている場合
+                // 外出/休憩外出かつ戻り予定日、戻り予定時間が共に設定されている場合
                 if (!string.IsNullOrWhiteSpace(raitenTutiDto.DdUmodori) &&
                     !string.IsNullOrWhiteSpace(raitenTutiDto.TmUmodori) &&
-                    L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu))
+                    (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu) ||
+                    L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(raitenTutiDto.FgKyukeigaisyutu)))
                 {
                     // 洗車区分判定
                     SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
@@ -655,7 +658,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, rttData.NoWash.ToString(), rttData.DdSgyoed, rttData.TmSgyoed, rttData.KbWashMoto);
 
             // 来店目的情報を引き継ぐ
-            this.ReceptionTemporarilyRegister(rttData.CdKaisya, rttData.CdTenpo, cdRtt, rttData.CdUmokuteki, rttData.MjUmokuteki, rttData.KbUmatigaisyutu, rttData.DdUmodori, rttData.TmUmodori);
+            this.ReceptionTemporarilyRegister(rttData.CdKaisya, rttData.CdTenpo, cdRtt, rttData.CdUmokuteki, rttData.MjUmokuteki, rttData.KbUmatigaisyutu, rttData.DdUmodori, rttData.TmUmodori, rttData.FgKyukeigaisyutu);
         }
 
         /// <summary>

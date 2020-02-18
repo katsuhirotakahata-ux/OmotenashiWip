@@ -43,6 +43,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KbUmatigaisyutu { get; set; }
 
         /// <summary>
+        /// 休憩外出フラグ
+        /// </summary>
+        public string FgKyukeigaisyutu { get; set; }
+
+        /// <summary>
         /// 受付時戻り予定日時
         /// </summary>
         public string DtUmodori { get; set; }

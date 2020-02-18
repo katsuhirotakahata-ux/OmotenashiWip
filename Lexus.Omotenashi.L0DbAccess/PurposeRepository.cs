@@ -630,6 +630,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "UPDATE TVWL225T SET "
               + " KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU, "
+              + " FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU,"
               + " DD_UMODORI = :DD_UMODORI, "
               + " TM_UMODORI = :TM_UMODORI, "
               + " DT_KOSIN = SYSDATE, "
@@ -640,6 +641,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":KB_UMATIGAISYUTU", dto.KbUmatigaisyutu ?? string.Empty);
+            command.Add(":FG_KYUKEIGAISYUTU", dto.FgKyukeigaisyutu);
             command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
             command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
             command.Add(":CD_KSNSYA", this.UserId);

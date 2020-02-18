@@ -324,6 +324,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 外出待ち区分変数
             string kbMatigaisyutu = L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait; // 待ち
+            string fgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest; // 休憩外出でない
             string ddModori = string.Empty;
             string tmModori = string.Empty;
 
@@ -351,9 +352,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
                 //    && KB_DELETE_DEL.Equals(purpose.KbDelete)))
                 //{
-                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu) || L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(purpose.FgKyukeigaisyutu))
                 {
                     kbMatigaisyutu = purpose.KbMatigaisyutu;
+                    fgKyukeigaisyutu = purpose.FgKyukeigaisyutu;
                     ddModori = purpose.DdModori;
                     if (!OUT_NO_TIME.Equals(purpose.TmModori))
                     {
@@ -470,6 +472,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 PurposeModel purpose = new PurposeModel();
                 purpose.CdRtt = cdRtt;
                 purpose.KbMatigaisyutu = kbMatigaisyutu;
+                purpose.FgKyukeigaisyutu = fgKyukeigaisyutu;
                 purpose.DdModori = ddModori;
                 purpose.TmModori = tmModori;
                 purpose.CdKaisya = cdKaisya;
@@ -531,7 +534,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             this.ServiceContext.PurposeService.UpdateCarWashInfo(cdKaisya, cdTenpo, purpose.CdRtt);
                         }
 
-                        if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) && !string.IsNullOrEmpty(tmModori))
+                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) || 
+                            L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(fgKyukeigaisyutu)) && !string.IsNullOrEmpty(tmModori))
                         {
                             // 洗車区分判定
                             sModel = CheckKbSensha(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, kbSensha);
@@ -845,7 +849,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //    || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(notifyVisitDto.CdUmokuteki)))
                     //{
                     purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
-                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                    purpose.FgKyukeigaisyutu = notifyVisitDto.FgKyukeigaisyutu;
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu) || L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(purpose.FgKyukeigaisyutu))
                     {
                         purpose.DdModori = notifyVisitDto.DdUmodori;
                         purpose.TmModori = notifyVisitDto.TmUmodori;
@@ -862,7 +867,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 purpose.TmRaiten = notifyVisitDto.DtKenti.ToString("HHmm");
 
                 purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
-                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                purpose.FgKyukeigaisyutu = notifyVisitDto.FgKyukeigaisyutu;
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu) || L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(purpose.FgKyukeigaisyutu))
                 {
                     purpose.DdModori = notifyVisitDto.DdUmodori;
                     purpose.TmModori = notifyVisitDto.TmUmodori;
@@ -1284,6 +1290,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL225TDTO dto = new TVWL225TDTO();
             dto.CdRtt = purpose.CdRtt;
             dto.KbUmatigaisyutu = purpose.KbMatigaisyutu;
+            dto.FgKyukeigaisyutu = purpose.FgKyukeigaisyutu;
             dto.DdUmodori = purpose.DdModori;
             dto.TmUmodori = purpose.TmModori;
             DbContext.PurposeRepository.UpdateRaiten(dto);

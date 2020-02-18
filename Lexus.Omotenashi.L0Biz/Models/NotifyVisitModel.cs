@@ -325,6 +325,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KbUmatigaisyutu { get; set; }
 
         /// <summary>
+        /// 休憩外出フラグ
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string FgKyukeigaisyutu { get; set; }
+
+        /// <summary>
         /// 受付時戻り予定日
         /// </summary>
         [Column("DD_UMODORI")]

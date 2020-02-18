@@ -119,6 +119,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DD_MIRAIYOTEI");
             sb.AppendLine("  , TM_MIRAIYOTEI");
             sb.AppendLine("  , MJ_MIRAIYOTEI");
+            sb.AppendLine("  , FG_KYUKEIGAISYUTU");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -188,6 +189,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :DD_MIRAIYOTEI");
             sb.AppendLine("  , :TM_MIRAIYOTEI");
             sb.AppendLine("  , :MJ_MIRAIYOTEI");
+            sb.AppendLine("  , :FG_KYUKEIGAISYUTU");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -246,6 +248,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_UMOKUTEKI", ChangeNulltoDBNull(dto.CdUmokuteki));// 受付時来店目的コード
             command.Add(":MJ_UMOKUTEKI", ChangeNulltoDBNull(dto.MjUmokuteki));// 受付時来店目的名称
             command.Add(":KB_UMATIGAISYUTU", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 受付時待ち外出区分
+            command.Add(":FG_KYUKEIGAISYUTU", ChangeNulltoDBNull(dto.FgKyukeigaisyutu));// 休憩外出フラグ
             command.Add(":DD_UMODORI", ChangeNulltoDBNull(dto.DdUmodori));// 受付時戻り予定日
             command.Add(":TM_UMODORI", ChangeNulltoDBNull(dto.TmUmodori));// 受付時戻り予定時間
             command.Add(":NO_WASH", ChangeNulltoDBNull(dto.NoWash));// 洗車No

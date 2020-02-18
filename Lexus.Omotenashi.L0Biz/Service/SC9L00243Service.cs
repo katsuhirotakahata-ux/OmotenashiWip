@@ -68,11 +68,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 待ち外出区分
             reservation.KbUmatigaisyutu = GetTableData(notifyVisitData, "KB_UMATIGAISYUTU");
 
+            // 休憩外出フラグ
+            reservation.FgKyukeigaisyutu = GetTableData(notifyVisitData, "FG_KYUKEIGAISYUTU");
+
             // 来店目的名称
             reservation.MjUmokuteki = GetTableData(notifyVisitData, "MJ_UMOKUTEKI");
 
             // 待ち外出処理
-            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(reservation.KbUmatigaisyutu))
+            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(reservation.KbUmatigaisyutu) || L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(reservation.FgKyukeigaisyutu))
             {
                 // 外出の場合、戻り時間取得
                 string ddUmodori = GetTableData(notifyVisitData, "DD_UMODORI");
