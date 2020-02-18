@@ -643,7 +643,6 @@ SC9L00228.setData = function(data) {
       // 外出の時のみ初期設定
       if (data.PurposeList[0].KbMatigaisyutu == "2" || data.PurposeList[0].FgKyukeigaisyutu == "1") {
           SC9L00228.initMatiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
-          alert(data.PurposeList[0].FgKyukeigaisyutu);
         SC9L00228.initKyukeiGaisyutu = data.PurposeList[0].FgKyukeigaisyutu;
         SC9L00228.matiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
         
@@ -1445,23 +1444,22 @@ SC9L00228.getReturnTime = function(purposeClass) {
  * 待ち外出の値を設定します。
  * @param {string} purposeClass - 来店目的クラス
  * @param {string} kbMatigaisyutu - 待ち外出区分
- * @param {string} FgKyukeigaisyutu - 休憩外出区分
+ * @param {string} fgKyukeigaisyutu - 休憩外出フラグ
  */
-SC9L00228.setMatiGaisyutu = function (purposeClass, kbMatigaisyutu, FgKyukeigaisyutu) {
+SC9L00228.setMatiGaisyutu = function (purposeClass, kbMatigaisyutu, fgKyukeigaisyutu) {
   $('#' + purposeClass + '-mati').removeClass(SC9L00228.ACTIVE_CLASS);
   $('#' + purposeClass + '-kyukeigaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
   $('#' + purposeClass + '-gaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
   if (kbMatigaisyutu == '1') {
-      if (FgKyukeigaisyutu == '0') {
+      if (fgKyukeigaisyutu == '0') {
           $('#' + purposeClass + '-mati').addClass(SC9L00228.ACTIVE_CLASS);
-      } else if (FgKyukeigaisyutu == '1') {
+      } else if (fgKyukeigaisyutu == '1') {
           $('#' + purposeClass + '-kyukeigaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
       }
   } else if (kbMatigaisyutu == '2') {
     $('#' + purposeClass + '-gaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
   }
     
-  alert(SC9L00228.initMatiGaisyutu);
   // 初期の待ち外出区分が外出の場合、ボタンの操作を不可にする
   if (SC9L00228.initMatiGaisyutu == '2' || SC9L00228.initKyukeiGaisyutu == '1') {
     $('#' + purposeClass + '-mati').prop("disabled", true);
@@ -1474,10 +1472,10 @@ SC9L00228.setMatiGaisyutu = function (purposeClass, kbMatigaisyutu, FgKyukeigais
  * 全部待ち外出の値を設定します。
  * @param {string} kbMatigaisyutu - 待ち外出区分
  */
-SC9L00228.setAllMatiGaisyutu = function (kbMatigaisyutu, FgKyukeigaisyutu) {
+SC9L00228.setAllMatiGaisyutu = function (kbMatigaisyutu, fgKyukeigaisyutu) {
     $(".mati-gaisyutu-button").each(function () {
         var flg = $(this)[0].id.split("-")[1];
-        if (kbMatigaisyutu == 1 && FgKyukeigaisyutu == 0) {
+        if (kbMatigaisyutu == 1 && fgKyukeigaisyutu == 0) {
             if (flg == "mati") {
                 $(this).addClass(SC9L00228.ACTIVE_CLASS);
             } else {
@@ -1489,7 +1487,7 @@ SC9L00228.setAllMatiGaisyutu = function (kbMatigaisyutu, FgKyukeigaisyutu) {
             } else {
                 $(this).removeClass(SC9L00228.ACTIVE_CLASS);
             }
-        } else if (kbMatigaisyutu == 1 && FgKyukeigaisyutu == 1) {
+        } else if (kbMatigaisyutu == 1 && fgKyukeigaisyutu == 1) {
             if (flg == "kyukeigaisyutu") {
                 $(this).addClass(SC9L00228.ACTIVE_CLASS);
             } else {
@@ -1642,7 +1640,8 @@ SC9L00228.getPurposeDataSMB = function() {
   var data = SC9L00228.purposeSmb;
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.SMB_CLASS);
-    if (data.KbMatigaisyutu == '2') {
+    data.FgKyukeigaisyutu = SC9L00228.getKyukeiGaisyutu(SC9L00228.SMB_CLASS);
+    if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.getReturnDate(SC9L00228.SMB_CLASS);
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.SMB_CLASS);
     } else {
@@ -1870,7 +1869,7 @@ SC9L00228.getPurposeDataOpportunity = function() {
   // data.KbMatigaisyutu = '1'
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
-    if (data.KbMatigaisyutu == '2') {
+    if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.modoriDd;
       data.TmModori = SC9L00228.modoriTm;
     }
@@ -1995,7 +1994,7 @@ SC9L00228.getPurposeDataTestdrive = function() {
   data.FacilityReservationList = SC9L00228.TestCarReservationList;
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
-    if (data.KbMatigaisyutu == '2') {
+    if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.modoriDd;
       data.TmModori = SC9L00228.modoriTm;
     }
@@ -2472,7 +2471,7 @@ SC9L00228.getPurposeDataLuse = function() {
   data.FacilityReservationList = SC9L00228.LoungeReservationList;
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
-    if (data.KbMatigaisyutu == '2') {
+    if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.modoriDd;
       data.TmModori = SC9L00228.modoriTm;
     }
@@ -2765,7 +2764,8 @@ SC9L00228.getPurposeDataService = function() {
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.SERVICE_CD);
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.SERVICE_CLASS);
-    if (data.KbMatigaisyutu == '2') {
+    data.FgKyukeigaisyutu = SC9L00228.getKyukeiGaisyutu(SC9L00228.SERVICE_CLASS);
+    if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.getReturnDate(SC9L00228.SERVICE_CLASS);
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.SERVICE_CLASS);
     }
@@ -3032,6 +3032,11 @@ $(function() {
     SC9L00228.clickGaisyutu(SC9L00228.SMB_CLASS);
   });
 
+  // SMB：休憩外出を選択
+  $('#' + SC9L00228.SMB_CLASS + '-kyukeigaisyutu').click(function () {
+    SC9L00228.clickKyukeiGaisyutu(SC9L00228.SMB_CLASS);
+  });
+
   // 洗車：待ちを選択
   $('#' + SC9L00228.CARWASH_CLASS + '-mati').click(function() {
     SC9L00228.clickMati(SC9L00228.CARWASH_CLASS);
@@ -3044,7 +3049,7 @@ $(function() {
 
   // 洗車：休憩外出を選択
   $('#' + SC9L00228.CARWASH_CLASS + '-kyukeigaisyutu').click(function () {
-      SC9L00228.clickKyukeiGaisyutu(SC9L00228.CARWASH_CLASS);
+    SC9L00228.clickKyukeiGaisyutu(SC9L00228.CARWASH_CLASS);
   });
 
   // その他：待ちを選択
@@ -3059,7 +3064,7 @@ $(function() {
 
     // その他：休憩外出を選択
   $('#' + SC9L00228.OTHER_CLASS + '-kyukeigaisyutu').click(function () {
-      SC9L00228.clickKyukeiGaisyutu(SC9L00228.OTHER_CLASS);
+    SC9L00228.clickKyukeiGaisyutu(SC9L00228.OTHER_CLASS);
   });
 
   // サービス飛び込み：待ちを選択
@@ -3076,8 +3081,8 @@ $(function() {
 
     // サービス飛び込み：休憩外出を選択
   $('#' + SC9L00228.SERVICE_CLASS + '-kyukeigaisyutu').click(function () {
-      SC9L00228.clickKyukeiGaisyutu(SC9L00228.SERVICE_CLASS);
-      SC9L00228.getCarWashReservation();
+    SC9L00228.clickKyukeiGaisyutu(SC9L00228.SERVICE_CLASS);
+    SC9L00228.getCarWashReservation();
   });
 
   // 商談：追加を選択
