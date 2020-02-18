@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KbUmatigaisyutu { get; set; }
 
         /// <summary>
-        /// 休憩外出フラグ
+        /// 休憩外出フラグ（0:休憩外出でない、1:休憩外出である）
         /// </summary>
         [Column("FG_KYUKEIGAISYUTU")]
         public string FgKyukeigaisyutu { get; set; }

@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="matiazukariKbn">待ち預り区分</param>
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
-        /// <param name="kyukeiGaisyutuFlg">休憩外出フラグ</param>
+        /// <param name="kyukeiGaisyutuFlg">休憩外出フラグ（0:休憩外出でない、1:休憩外出である）</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <returns></returns>

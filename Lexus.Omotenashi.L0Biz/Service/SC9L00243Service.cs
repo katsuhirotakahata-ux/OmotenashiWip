@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店目的名称
             reservation.MjUmokuteki = GetTableData(notifyVisitData, "MJ_UMOKUTEKI");
 
-            // 待ち外出処理
+            // 待ち外出処理("外出"または"休憩外出"の場合)
             if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(reservation.KbUmatigaisyutu) || L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(reservation.FgKyukeigaisyutu))
             {
                 // 外出の場合、戻り時間取得

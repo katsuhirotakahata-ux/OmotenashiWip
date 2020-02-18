@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KbMatigaisyutu { get; set; }
 
         /// <summary>
-        /// 休憩外出フラグ（0:休憩外出でない、2:休憩外出である）
+        /// 休憩外出フラグ（0:休憩外出でない、1:休憩外出である）
         /// </summary>
         public string FgKyukeigaisyutu { get; set; }
 

@@ -1485,7 +1485,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     notifyEntity.CdUmokuteki = plan.CdMokuteki;
                     notifyEntity.MjUmokuteki = plan.KjMokuteki;
                     notifyEntity.KbUmatigaisyutu = "";
-                    notifyEntity.FgKyukeigaisyutu = "";
+                    notifyEntity.FgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest;
                     notifyEntity.DdUmodori = plan.DdHkyotei;
                     notifyEntity.TmUmodori = plan.TmHkyotei;
                     notifyEntity.MjSntagyme = "";

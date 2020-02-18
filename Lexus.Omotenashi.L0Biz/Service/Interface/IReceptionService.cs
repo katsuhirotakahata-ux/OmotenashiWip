@@ -50,12 +50,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="matiazukariKbn">待ち預り区分</param>
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
-        /// <param name="kyukeiGaisyutuFlg">休憩外出フラグ</param>
+        /// <param name="kyukeiGaisyutuFlg">休憩外出フラグ（0:休憩外出でない、1:休憩外出である）</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <returns></returns>
         string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
-            , string matiazukariKbn, string kyukeiGaisyutuFlg, string modoriDate, string modoriTime, decimal cdCstmr = 0, decimal cdVcl = 0);
+            , string matiazukariKbn, string modoriDate, string modoriTime, string kyukeiGaisyutuFlg, decimal cdCstmr = 0, decimal cdVcl = 0);
 
         /// <summary>
         /// 来店客リストよりメインとなる顧客IDを取得する

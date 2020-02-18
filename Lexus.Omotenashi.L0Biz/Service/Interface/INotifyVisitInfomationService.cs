@@ -103,9 +103,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="KbMatiGaisyutu">待ち外出区分（１：待ち、２：外出）</param>
-        /// <param name="FgKyukeiGaisyutu">休憩外出フラグ（0：休憩外出でない、1：休憩外出である）</param>
         /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
         /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="FgKyukeiGaisyutu">休憩外出フラグ（0：休憩外出でない、1：休憩外出である）</param>
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
