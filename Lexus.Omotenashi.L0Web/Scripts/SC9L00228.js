@@ -645,7 +645,8 @@ SC9L00228.setData = function(data) {
           SC9L00228.initMatiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
         SC9L00228.initKyukeiGaisyutu = data.PurposeList[0].FgKyukeigaisyutu;
         SC9L00228.matiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
-        
+        SC9L00228.kyukeiGaisyutu = data.PurposeList[0].FgKyukeigaisyutu;
+
         SC9L00228.modoriDd = data.PurposeList[0].DdModori;
         SC9L00228.modoriTm = data.PurposeList[0].TmModori;
       }
