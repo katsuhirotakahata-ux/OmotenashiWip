@@ -49,6 +49,16 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// ソースシステムコード：NOA
         /// </summary>
         const int NOA_CODE = 3;
+
+        /// <summary>
+        /// 基幹顧客区分:ai21
+        /// </summary>
+        public string DCSTMR_AI21 = "1";
+
+        /// <summary>
+        /// 基幹顧客区分:i-CROP-J
+        /// </summary>
+        public string DCSTMR_ICJ = "2";
         #endregion
 
         /// <summary>
@@ -269,6 +279,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 //システム由来を１(SMB)に設定する
                 itm.CDSRCSYS = 1;
+                itm.KB_DCSTMR = DCSTMR_AI21;
             }
 
             return list;
@@ -469,7 +480,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
 
             //システム由来を２(ICJ)に設定
-            list.ForEach(a => a.CDSRCSYS = 2);
+            list.ForEach(a => 
+                {
+                    a.CDSRCSYS = 2;
+                    a.KB_DCSTMR = DCSTMR_ICJ;
+                });
 
             //来店情報に各種項目を埋める
             foreach (var r in list)
@@ -654,6 +669,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //システム由来を1(ai21)に設定
             dtoCust.CD_SRCSYS = 1;
+            dtoCust.KB_DCSTMR = DCSTMR_AI21;
 
             return dtoCust;
         }
@@ -784,6 +800,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //システム由来を2(icj)に設定
             dto.CD_SRCSYS = 2;
+            dto.KB_DCSTMR = DCSTMR_ICJ;
 
             return dto;
         }
@@ -819,6 +836,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 reservation.CDSTAFFTEN = customer.CD_STAFFTEN;                     //スタッフ店舗コード
                 reservation.CDSTAFF = customer.CD_STAFF;                           //スタッフコード
                 reservation.KJSYAINMEI = customer.KJ_SYAINMEI;                     //スタッフ名
+                
+                reservation.KB_DCSTMR = customer.KB_DCSTMR;                        //基幹顧客区分
             }
         }
 
@@ -912,6 +931,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //システム由来を1(ai21)に設定
             val.CD_SRCSYS = 1;
+            val.KB_DCSTMR = DCSTMR_AI21;
             return val;
         }
 
@@ -999,6 +1019,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //システム由来を2(icj)に設定
             val.CD_SRCSYS = 2;
+            val.KB_DCSTMR = DCSTMR_ICJ;
 
             if (!string.IsNullOrEmpty(val.DD_SYODOTOR) && val.DD_SYODOTOR.Length == 8)
             {
@@ -1048,6 +1069,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 reservation.KBSYAYOBI8 = carinfo.KB_SYAYOBI8;                     //顧客メモDB.顧客予備区分８
                 reservation.KBSYAYOBI9 = carinfo.KB_SYAYOBI9;                     //顧客メモDB.顧客予備区分９
                 reservation.KBSYAYOB10 = carinfo.KB_SYAYOB10;                     //顧客メモDB.顧客予備区分１0
+
+                reservation.KB_DCSTMR = carinfo.KB_DCSTMR;                        //基幹顧客区分
 
             }
         }
