@@ -389,6 +389,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            // SMB予約の洗車の場合、NoWashは未設定
+            // returnするため、洗車区分の判定も不要
             // 洗車予約が取得済みか判断
             if (raitenTutiDto.NoWash == null || raitenTutiDto.NoWash == 0)
             {
@@ -403,16 +405,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車予約の強制キャンセル 又は 削除対象の来店通知情報以外に同一顧客車両の来店通知情報が存在しない場合
             if (isForced || douituRttList.Count() == 1)
             {
-                // 洗車区分判定
-                SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
-                if (sModel.Result)
-                {
-                    // 洗車予約のキャンセルを行う
-                    this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
+                // 洗車予約のキャンセルを行う
+                this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
 
-                    // 同一顧客車両の来店通知テーブルの洗車予約情報をクリアする
-                    this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
-                }
+                // 同一顧客車両の来店通知テーブルの洗車予約情報をクリアする
+                this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
             }
             
             // 対象の来店通知テーブルの洗車予約情報をクリアする

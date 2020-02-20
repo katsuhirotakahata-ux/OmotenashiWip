@@ -623,6 +623,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店目的情報を取得
             List<PurposeModel> purposeList = GetPurposeList(0, cdRtt);
 
+            // 結論
+            //   サービス(SMB予約)の場合、従来通りの処理のままで良い
+            // 理由
+            //   SMB予約の場合、従来の考え方は、必ず洗車あり
+            //   新しい考え方は、SMB予約の洗車区分で洗車有無を判断するのだが、
+            //   洗車ありの場合は従来どおり、ここで「return "OK"」で良い
+            //   洗車ないの場合だったとしも、後続処理ではNoWashの値判定を行っているため、結果的に何もしないので「return "OK"」と同じになる
             if (purposeList.Count == 0 || IsCarWashReservation(purposeList, true))
             {
                 // 変更前の目的が洗車を含む場合、処理終了
@@ -1435,24 +1442,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="model">来店通知情報</param>
         private void UpdateCarWashInfoAfterReceptionComplete(string cdKaisya, string cdTenpo, NotifyVisitModel model)
         {
-
+            // SMB予約の洗車の場合、NoWashは未設定
+            // returnするため、洗車区分の判定も不要
             // 洗車予約が取得済みであれば処理を抜ける
             if (model.NoWash != null && model.NoWash != 0)
             {
                 return;
             }
 
-            // 洗車区分判定
-            SenshaKbModel sModel = CheckKbSensha(cdKaisya, cdTenpo, model.CdRtt);
-            if (sModel.Result)
-            {
-                // 洗車予約が未取得の場合洗車予約を作成する
-                WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, model.CdRtt, model.CdVcl);
+            // 洗車予約が未取得の場合洗車予約を作成する
+            WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, model.CdRtt, model.CdVcl);
 
-                // 取得した値で来店通知テーブルの洗車予約情報を更新
-                this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(model.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
-                    washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
-            }
+            // 取得した値で来店通知テーブルの洗車予約情報を更新
+            this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(model.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
+                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
         }
 
         /// <summary>
