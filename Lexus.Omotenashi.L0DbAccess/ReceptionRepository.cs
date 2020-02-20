@@ -408,6 +408,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" UPDATE TVWL225T T1 ");
                 sql.AppendLine("    SET T1.KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , T1.FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU ");
                 sql.AppendLine("      , T1.DD_UMODORI = :DD_UMODORI ");
                 sql.AppendLine("      , T1.TM_UMODORI = :TM_UMODORI ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
@@ -419,6 +420,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // パラメータ構築
                 command.Add(":KB_UMATIGAISYUTU", DBNull.Value);
+                command.Add(":FG_KYUKEIGAISYUTU", DBNull.Value);
                 command.Add(":DD_UMODORI", DBNull.Value);
                 command.Add(":TM_UMODORI", DBNull.Value);
                 command.Add(":CD_KSNSYA", this.UserId);
