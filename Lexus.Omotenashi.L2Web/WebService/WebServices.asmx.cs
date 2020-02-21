@@ -1465,10 +1465,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xmlData = new IC9L20134RequestXmlData(reqXml);
 
                 //来店通知情報を取得する
-                L2DbAccess.DTO.TVW240VDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
+                // 排他フラグ
+                bool haitaFlg = false;
+                L2DbAccess.DTO.TVW240VDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId, ref haitaFlg);
                 if (dto == null)
                 {
-                    resultCode = ResultCode_DataRequired;
+                    if (haitaFlg)
+                    {
+                        resultCode = "5001";
+                        message = "排他エラー";
+                        Log.Info("同タイミングでお出迎え回答受信IFを行ったことによる排他エラー発生。先に処理された方にてお出迎え受信処理は済んでいるため、後に処理された方(排他エラーが発生した方)は、処理中断で問題なし。");
+                    }
+                    else
+                    {
+                        resultCode = ResultCode_DataRequired;
+                    }
                 }
                 else
                 {

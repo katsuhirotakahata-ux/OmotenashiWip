@@ -27,8 +27,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店通知情報を取得する
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>
+        /// <param name="haitaFlg">排他フラグ</param>
         /// <returns>来店通知情報</returns>
-        DataTable GetNotifyVisitInfo(string notifyVisitId);
+        DataTable GetNotifyVisitInfo(string notifyVisitId, ref bool haitaFlg);
         
         /// <summary>
         /// 応対中の来店通知情報を取得する

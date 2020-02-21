@@ -9,6 +9,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
+using System.Data.OracleClient;
 
 namespace Lexus.Omotenashi.L2DbAccess
 {
@@ -98,8 +99,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知情報を取得する
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>
+        /// <param name="haitaFlg">排他フラグ</param>
         /// <returns>来店通知情報</returns>
-        public DataTable GetNotifyVisitInfo(string notifyVisitId)
+        public DataTable GetNotifyVisitInfo(string notifyVisitId, ref bool haitaFlg)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -116,7 +118,20 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // 実行
             DataTable dt = new DataTable();
-            this.Fill(dt, command);
+            try
+            {
+                this.Fill(dt, command);
+            }
+            catch (OracleException oex)
+            {
+                if (oex.Code == 54)
+                {
+                    haitaFlg = true;
+                }
+                else {
+                    throw;
+                }
+            }
 
             return dt;
         }
