@@ -53,12 +53,12 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <summary>
         /// 基幹顧客区分:ai21
         /// </summary>
-        public string DCSTMR_AI21 = "1";
+        public const string DCSTMR_AI21 = "1";
 
         /// <summary>
         /// 基幹顧客区分:i-CROP-J
         /// </summary>
-        public string DCSTMR_ICJ = "2";
+        public const string DCSTMR_ICJ = "2";
         #endregion
 
         /// <summary>
