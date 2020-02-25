@@ -106,12 +106,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 来店通知情報を取得する
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>
+        /// <param name="haitaFlg">排他フラグ</param>
         /// <returns>来店通知情報</returns>
-        public TVW240VDTO GetNotifyVisitInfo(string notifyVisitId)
+        public TVW240VDTO GetNotifyVisitInfo(string notifyVisitId, ref bool haitaFlg)
         {
             try
             {
-                DataTable dt = this.DbContext.IC9L20134Repository.GetNotifyVisitInfo(notifyVisitId);
+                DataTable dt = this.DbContext.IC9L20134Repository.GetNotifyVisitInfo(notifyVisitId, ref haitaFlg);
 
                 // 来店通知情報該当無の場合
                 if (dt.Rows.Count <= 0)
@@ -131,11 +132,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             catch (OracleException oex)
             {
-                if (oex.Code == 54)
-                {
-                    throw new WebServiceException("5001", "排他エラー");
-                }
-
                 Log.Error(oex.Message);
                 Log.Error(oex.StackTrace);
                 throw;

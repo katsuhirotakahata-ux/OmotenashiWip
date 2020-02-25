@@ -119,6 +119,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
                 sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
                 sql.AppendLine("      , TM_UMODORI = :TM_MODORI ");
+                sql.AppendLine("      , FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU ");
                 sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -157,6 +158,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn ?? string.Empty);
                 command.Add(":DD_MODORI", dto.ModoriDate ?? string.Empty);
                 command.Add(":TM_MODORI", dto.ModoriTime ?? string.Empty);
+                command.Add(":FG_KYUKEIGAISYUTU", dto.KyukeiGaisyutuFlg ?? string.Empty);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -406,6 +408,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" UPDATE TVWL225T T1 ");
                 sql.AppendLine("    SET T1.KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , T1.FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU ");
                 sql.AppendLine("      , T1.DD_UMODORI = :DD_UMODORI ");
                 sql.AppendLine("      , T1.TM_UMODORI = :TM_UMODORI ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
@@ -417,6 +420,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // パラメータ構築
                 command.Add(":KB_UMATIGAISYUTU", DBNull.Value);
+                command.Add(":FG_KYUKEIGAISYUTU", DBNull.Value);
                 command.Add(":DD_UMODORI", DBNull.Value);
                 command.Add(":TM_UMODORI", DBNull.Value);
                 command.Add(":CD_KSNSYA", this.UserId);
@@ -771,6 +775,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.KB_UMATIGAISYUTU = CASE WHEN T1.KB_UMATIGAISYUTU IS NULL THEN :KB_UMATIGAISYUTU ");
                 sql.AppendLine("                                   ELSE T1.KB_UMATIGAISYUTU ");
                 sql.AppendLine("                              END ");
+                sql.AppendLine("      , T1.FG_KYUKEIGAISYUTU = CASE WHEN T1.FG_KYUKEIGAISYUTU IS NULL THEN :FG_KYUKEIGAISYUTU ");
+                sql.AppendLine("                                   ELSE T1.FG_KYUKEIGAISYUTU ");
+                sql.AppendLine("                              END ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE  ");
                 sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA  ");
                 sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
@@ -784,6 +791,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":KB_UMATIGAISYUTU", L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait);
+                command.Add(":FG_KYUKEIGAISYUTU", L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest);
                 command.Add(":CD_RTT", dto.RaitenTutiId);
 
                 ret = this.ExecuteNonQuery(command);

@@ -333,9 +333,14 @@ body {
   border-right: 1px solid rgba(255, 255, 255, 0.3);
   text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
+.chip-status-mokuteki {
+  height: 45px;
+  padding-top: 0px;
+  font-size: 28px;
+}
 .chip-status-state {
-  height: 97px;
-  padding-top: 40px;
+  height: 45px;
+  padding-top: 0px;
   font-size: 28px;
 }
 .chip-status-time {
@@ -490,15 +495,22 @@ body {
   padding: 0 35px;
   border-right: none;
 }
-#popup .chip-status-state {
-  height: 68px;
+#popup .chip-status-mokuteki {
+  height: 55px;
   padding-top: 0px;
-  font-size: 44px;
+  font-size: 35px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+#popup .chip-status-state {
+  height: 55px;
+  padding-top: 0px;
+  font-size: 35px;
   font-weight: bold;
   white-space: nowrap;
 }
 #popup .chip-status-time >span {
-  font-size: 46px;
+  font-size: 35px;
   font-weight: bold;
   vertical-align: middle;
 }

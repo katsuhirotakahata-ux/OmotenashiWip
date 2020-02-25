@@ -7,7 +7,10 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess.DTO
 {
-    public class GetReservationBatchDTO
+    /// <summary>
+    /// 来店予定取得バッチ機能の取り込みデータ情報のDTOクラス
+    /// </summary>
+    public class GetReservationBatchDTO : ReservationBatchBaseDTO
     {
         /// <summary>
         /// 入庫予定年月日
@@ -778,6 +781,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KB_DUO")]
         public string KBDUO { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KBSENSHA { get; set; }
 
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {

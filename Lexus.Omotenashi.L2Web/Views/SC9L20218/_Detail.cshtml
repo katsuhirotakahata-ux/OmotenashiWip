@@ -7,12 +7,7 @@
   @foreach (var item in Model.Details)
   {
     <div class="resultDetail @item.StatusClass">
-      <div class="resultStatus">@item.mjStatus
-          @if (item.IsRestore && !item.IsCanceled)
-	{
-		 <div class="fukugen">(復元)</div>
-	}
-      </div>
+      <div class="resultStatus">@item.mjStatus</div>
       <div class="resultOkyaku">@item.user</div>
       <div class="resultSyasyu">@item.model</div>
       <div class="resultSyaban">
@@ -58,15 +53,7 @@
           }
       </div>
       <div class="resultExpress">
-          @if (item.IsCancelable && item.CdStatus == "01")
-        {
-        <input class="cancelBtn" type="button" value="洗車なし" />
-        }
-        else if (item.IsCanceled)
-        {
-        <input class="resetBtn" type="button" value="復元" />
-        }
-        else if (item.FgExpress == "1")
+          @if (item.FgExpress == "1")
         {
         <input class="expressYellow" type="button" value="特急" />
         }
