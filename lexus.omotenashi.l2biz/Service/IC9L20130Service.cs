@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// グループID
             /// </summary>
-            public static readonly int GroupId = 10;
+            public static readonly int GroupId = 12;
         }
 
         /// <summary>
