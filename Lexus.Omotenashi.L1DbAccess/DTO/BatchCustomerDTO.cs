@@ -7,7 +7,10 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess.DTO
 {
-    public class BatchCustomerDTO
+    /// <summary>
+    /// 来店予定取得バッチ機能の顧客情報のDTOクラス
+    /// </summary>
+    public class BatchCustomerDTO : ReservationBatchBaseDTO
     {
         //顧客基本DB	TBAZ000M    TBTEC04G
 

@@ -469,6 +469,22 @@ namespace Lexus.Omotenashi.Common.Constant
             }
 
             /// <summary>
+            /// 休憩外出フラグ
+            /// </summary>
+            public static class FG_KYUKEIGAISYUTU
+            {
+                /// <summary>
+                /// 休憩外出でない
+                /// </summary>
+                public static readonly string Rest = "0";
+
+                /// <summary>
+                /// 休憩外出である
+                /// </summary>
+                public static readonly string RestGoOut = "1";
+            }
+
+            /// <summary>
             /// 再来店フラグ
             /// </summary>
             public static class FG_SRAITEN

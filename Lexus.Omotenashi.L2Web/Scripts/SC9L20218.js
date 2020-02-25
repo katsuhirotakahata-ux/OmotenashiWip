@@ -482,7 +482,6 @@ SC9L20218.popupExpressCancel = function() {
   SC9L20218.selectedRow = null;
   $('#overlay').hide();
   $('#pop-express').hide();
-  $('#pop-cancel').hide();
 };
 
 /**
@@ -519,92 +518,6 @@ SC9L20218.popupExpressOk = function() {
       SC9L20218.hideLoading();
     }
   });
-};
-
-/**
- * 洗車なし確認画面でOK
- */
-SC9L20218.popupCandelOk = function () {
-    $('#overlay').hide();
-    $('#pop-cancel').hide();
-    SC9L20218.showLoading();
-    var washNo = SC9L20218.selectedRow.find('#resultNoWash').val();
-    var washplan = SC9L20218.selectedRow.find('#resultWashPlanDate').val();
-    var rttId = SC9L20218.selectedRow.find('.resultRttId').text();
-    $.ajax({
-        type: 'POST',
-        url: SC9L20218.controllerPath + '/Cancel',
-        data: {
-            'kaisyaCd': SC9L20218.kaisyaCd,
-            'tenpoCd': SC9L20218.tenpoCd,
-            'washNo': washNo,
-            'washplan': washplan,
-            'rttId': rttId
-        },
-        success: function (msg) {
-            if (msg == 'OK') {
-                SC9L20218.hideLoading();
-                SC9L20218.reload();
-            } else {
-                console.error(msg);
-                alert(msg);
-                SC9L20218.hideLoading();
-            }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.error(XMLHttpRequest);
-            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
-            SC9L20218.hideLoading();
-        }
-    });
-};
-
-/**
- * 復元ﾎﾞﾀﾝ押下
- */
-SC9L20218.ResetBtnClick = function (row) {
-    $('#overlay').hide();
-    $('#pop-cancel').hide();
-    SC9L20218.showLoading();
-    var washNo = row.find('#resultNoWash').val();
-    var washplan = row.find('#resultWashPlanDate').val();
-    var rttId = row.find('.resultRttId').text();
-    $.ajax({
-        type: 'POST',
-        url: SC9L20218.controllerPath + '/Reset',
-        data: {
-            'kaisyaCd': SC9L20218.kaisyaCd,
-            'tenpoCd': SC9L20218.tenpoCd,
-            'washNo': washNo,
-            'washplan': washplan,
-            'rttId': rttId
-        },
-        success: function (msg) {
-            if (msg == 'OK') {
-                SC9L20218.hideLoading();
-                SC9L20218.reload();
-            } else {
-                console.error(msg);
-                alert(msg);
-                SC9L20218.hideLoading();
-            }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.error(XMLHttpRequest);
-            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
-            SC9L20218.hideLoading();
-        }
-    });
-};
-
-/**
- * 洗車なし確認画面を表示します。
- * @param {Element} row - 選択された行
- */
-SC9L20218.popupCancel = function (row) {
-    SC9L20218.selectedRow = row;
-    $('#overlay').show();
-    $('#pop-cancel').show();
 };
 
 $(function() {
@@ -767,22 +680,6 @@ $(function() {
     return false;
   });
 
-    // 洗車なし
-  $('#Detail').on('click', '.cancelBtn', function () {
-      // 完了している場合は処理を行わない
-      if ($(this).parent().parent().hasClass('status-complete')) {
-          return;
-      }
-      SC9L20218.popupCancel($(this).parents('.resultDetail'));
-      return false;
-  });
-    // 復元
-  $('#Detail').on('click', '.resetBtn', function () {
-
-      SC9L20218.ResetBtnClick($(this).parents('.resultDetail'));
-      return false;
-  });
-
   // 特急確認画面でキャンセル
   $('.pop-express-cancel').click(function() {
     SC9L20218.popupExpressCancel();
@@ -791,17 +688,12 @@ $(function() {
   $('.pop-express-ok').click(function() {
     SC9L20218.popupExpressOk();
   });
-    // 洗車なし確認画面でOK
-  $('.pop-cancel-ok').click(function () {
-      SC9L20218.popupCandelOk();
-  });
 
   // オーバーレイ
   $('#overlay').click(function() {
     $('.resultFilter').hide();
     $('#popup').hide();
     $('#pop-express').hide();
-    $('#pop-cancel').hide();
     $('#overlay').hide();
     SC9L20218.loadFilterCheck();
   });

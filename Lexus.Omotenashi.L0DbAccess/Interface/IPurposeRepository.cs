@@ -175,5 +175,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tmYotei">予約時刻</param>
         /// <returns>予約IDリスト</returns>
         List<decimal> GetYoyakuId(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei);
+
+        /// <summary>
+        /// 洗車区分を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>洗車区分</returns>
+        string GetSenshaKb(string cdKaisya, string cdTenpo, decimal cdRtt);
     }
 }

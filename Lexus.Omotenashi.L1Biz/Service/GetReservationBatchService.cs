@@ -873,11 +873,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 update.MjSiyosya = siyosya.KjOkyakum;
             }
+            // 洗車区分
+            update.KbSensha = dto.KBSENSHA;
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             UpdReservation(update);
 
             //お客様属性登録
-            l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
+            l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.KB_DCSTMR, dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
 
             //おもてなしに取り込み済みのSMB予約を取得
             ReservationDTO omotenashiYoyaku = this.DbContext.GetReservationBatch.GetYoyaku(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);

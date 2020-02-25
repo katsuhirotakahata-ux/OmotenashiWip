@@ -124,6 +124,27 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Delete = "1";
             }
+
+            /// <summary>
+            /// 洗車区分
+            /// </summary>
+            public static class KB_SENSHA
+            {
+                /// <summary>
+                /// 洗車なし
+                /// </summary>
+                public static readonly string SenshaNasi = "0";
+
+                /// <summary>
+                /// 洗車あり
+                /// </summary>
+                public static readonly string SenshaAri = "1";
+
+                /// <summary>
+                /// エンジニア洗車
+                /// </summary>
+                public static readonly string EnjiniaSensha = "2";
+            }
         }
 
         /// <summary>

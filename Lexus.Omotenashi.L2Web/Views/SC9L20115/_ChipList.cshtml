@@ -339,9 +339,13 @@
               {
                   resvMatiGaishutu = "外出";
               }
-              else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+              else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu) && L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest.Equals(item.FgKyukeigaisyutu))
               {
                   resvMatiGaishutu = "待ち";
+              }
+              else if (L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(item.FgKyukeigaisyutu))
+              {
+                  resvMatiGaishutu = "後外";
               }
               else
               {
