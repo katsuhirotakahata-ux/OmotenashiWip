@@ -723,8 +723,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             // 待ち・外出区分が未設定の場合
                             if (string.IsNullOrWhiteSpace(raitenTuti.KbUmatigaisyutu))
                             {
-                                // 対象の来店通知の待ち・外出区分を更新する
-                                l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                                // 対象の来店通知の待ち・外出区分と休憩外出フラグを更新する
+                                l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null, L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest);
                             }
                         }
                         isSuccess = true;

@@ -218,6 +218,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.CD_UMOKUTEKI_ALL AS CD_UMOKUTEKI_ALL ");
                 sql.AppendLine("      , T1.MJ_UMOKUTEKI AS MJ_UMOKUTEKI ");
                 sql.AppendLine("      , T1.KB_UMATIGAISYUTU");
+                sql.AppendLine("      , T1.FG_KYUKEIGAISYUTU");
                 sql.AppendLine("      , T1.DD_UMODORI ");
                 sql.AppendLine("      , T1.TM_UMODORI ");
                 sql.AppendLine("      , T1.FG_SRAITEN ");

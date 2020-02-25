@@ -64,6 +64,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             // 引渡し希望時
             string modoriTime = "1515";
 
+            // 休憩外出フラグ
+            string kyukeigaisyutuFlg = "0";
+
             // 顧客ID
             decimal cdCstmr = 111;
 
@@ -72,7 +75,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             var context = new L0ServiceContext("AC9L20147");
             context.ReceptionService.ReceptionTemporarilyRegister(kaisyaCd, tenpoCd, raitenTutiId, raitenMokutekiCd, raitenMokutekiName,
-                matiazukariKbn, modoriDate, modoriTime, cdCstmr, cdVcl);
+                matiazukariKbn, modoriDate, modoriTime, kyukeigaisyutuFlg, cdCstmr, cdVcl);
         }
     }
 }

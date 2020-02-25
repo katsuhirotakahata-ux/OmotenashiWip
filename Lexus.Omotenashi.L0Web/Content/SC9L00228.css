@@ -438,12 +438,14 @@ body {
 .mati-gaisyutu table td {
   text-align: center;
   width: 420px;
+  vertical-align: middle;
 }
 
 .mati-gaisyutu-button {
   cursor: pointer;
   font-size: 32px;
   width: 300px;
+  margin: 20px;
 }
 
   .mati-gaisyutu-button.active {

@@ -55,6 +55,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  CD_YOYAKU,");
                 sb.AppendLine("  CD_UKEST,");
                 sb.AppendLine("  KB_UMATIGAISYUTU,");
+                sb.AppendLine("  FG_KYUKEIGAISYUTU,");
                 sb.AppendLine("  DD_UMODORI,");
                 sb.AppendLine("  TM_UMODORI,");
                 sb.AppendLine("  MJ_UMOKUTEKI,");

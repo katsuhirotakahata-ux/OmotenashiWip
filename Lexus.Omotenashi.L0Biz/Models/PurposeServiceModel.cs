@@ -38,4 +38,24 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string MjDaisyame { get; set; }
     }
+
+    /// <summary>
+    /// 洗車区分判定モデル
+    /// </summary>
+    public class SenshaKbModel
+    {
+
+        /// <summary>
+        /// 洗車区分判定結果
+        /// TRUE：洗車処理を呼び出してもよい(洗車有無の判断不要もしくは洗車あり)
+        /// FALSE：洗車処理を呼び出してはいけない(洗車なし)
+        /// </summary>
+        public bool Result { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        public string KbSensha { get; set; }
+    
+    }
 }

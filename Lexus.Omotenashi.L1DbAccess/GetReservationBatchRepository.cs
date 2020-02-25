@@ -195,6 +195,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S4.DT_SIYOED");                                                 //ストール予約明細DB.予約時メモ
             sb.AppendLine(",SR.NO_STALL");                                                  //ストール予約明細DB.ストール番号
             sb.AppendLine(",SR.KB_DUO");                                                    //ストール予約明細DB.DUO区分
+            sb.AppendLine(",S.KB_SENSHA");                                                  //ストール予約DB.洗車区分
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
             sb.AppendLine(" LEFT JOIN TBSA003G@ai21j SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
             sb.AppendLine(" LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
