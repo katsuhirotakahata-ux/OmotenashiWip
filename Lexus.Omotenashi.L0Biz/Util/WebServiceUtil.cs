@@ -442,6 +442,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
             // 値エラーの場合、例外送出する
             if (!result)
             {
+                Log.Error(string.Format(ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, valueType));
                 throw new WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
@@ -458,6 +459,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         {
             if (!expects.Contains(target))
             {
+                Log.Error(string.Format(ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, ValueType.RANGE));
                 throw new WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
