@@ -318,6 +318,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     return;
                 }
 
+                Log.Error(string.Format(ErrorTypeMessage.Necessary + "<Target:{0}, ItemCode:{1}>", target, itemCode));
                 // 必須項目の場合は、エラー
                 throw webEx;
             }
