@@ -379,6 +379,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 DateTime result = new DateTime();
                 if (!DateTime.TryParse(target, out result))
                 {
+                    Log.Error(string.Format(ErrorTypeMessage.Type + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, valueType));
                     throw new WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
@@ -388,6 +389,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 decimal result;
                 if (!decimal.TryParse(target, out result))
                 {
+                    Log.Error(string.Format(ErrorTypeMessage.Type + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, valueType));
                     throw new WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
