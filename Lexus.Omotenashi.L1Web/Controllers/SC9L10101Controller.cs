@@ -345,19 +345,32 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 var cdyoyakus = yoyakuCd.Split(',');
 
+                bool deleteFlg = true;
                 foreach (var cdyoyaku in cdyoyakus)
                 {
-                    this.Context.SC9L10101Service.DeleteCancelReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                    int ret = this.Context.SC9L10101Service.DeleteCancelReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                    if (ret == 0) {
+                        deleteFlg = false;
+                        break;
+                    }
                 }
+                if (deleteFlg)
+                {
+                    // コミット
+                    this.Context.Success();
 
-                // コミット
-                this.Context.Success();
+                    // ReservationBoardへのPush
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
+                    l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
-                // ReservationBoardへのPush
-                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
-                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                    Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                }
+                else {
+                    this.Context.Abort();
+                    Log.Info(string.Format("復元処理失敗(既に別端末にて復元済み) yoyakuCd:{0}", yoyakuCd));
+                    result = "7000";
+                    message = "既に別端末にて、復元済みです。";
+                }
             }
             catch (Exception ex)
             {
