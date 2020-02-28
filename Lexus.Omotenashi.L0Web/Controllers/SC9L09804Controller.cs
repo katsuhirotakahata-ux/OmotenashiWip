@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 if (this.Context.SC9L09804.CheckStaffOfTenpo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, addData.CdSyain))
                 {
                     resCode = ResultCode.Success;
-                    message = string.Format(Message[Msg.MSG09804008], addData.CdSyain);
+                    message = Message[Msg.MSG09804008];
                 }
             }
             catch (Exception e)
