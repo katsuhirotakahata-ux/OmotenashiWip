@@ -31,6 +31,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         MSG09804005,
         MSG09804006,
         MSG09804007,
+        MSG09804008,
 
         MSG09805001,
         MSG09805002,

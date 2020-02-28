@@ -173,6 +173,38 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// ダミーログインマスタより社員情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員番号</param>
+        /// <returns>社員情報</returns>
+        public DataTable GetDummyLoginMaster(string cdKaisya, string cdSyain)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT *  ");
+                sql.AppendLine("   FROM TVWL001M ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_SYAIN", cdSyain);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
         #endregion
 
         #region 作成/更新
@@ -207,7 +239,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("       ) ");
                 sql.AppendLine("  WHEN MATCHED THEN ");
                 sql.AppendLine("       UPDATE  ");
-                sql.AppendLine("          SET T1.KJ_SYAINMEI = :KJ_SYAINMEI ");
+                sql.AppendLine("          SET T1.CD_SYOZOTEN = :CD_SYOZOTEN ");
+                sql.AppendLine("            , T1.KJ_SYAINMEI = :KJ_SYAINMEI ");
                 sql.AppendLine("            , T1.DD_SAISINUP = SYSDATE ");
                 sql.AppendLine("  WHEN NOT MATCHED THEN ");
                 sql.AppendLine("       INSERT ( ");
@@ -356,18 +389,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" MERGE INTO TVWL222M T1 ");
                 sql.AppendLine(" USING ( ");
                 sql.AppendLine("       SELECT :CD_KAISYA AS CD_KAISYA ");
-                sql.AppendLine("            , :CD_TENPO AS CD_TENPO ");
                 sql.AppendLine("            , :CD_SYAIN AS CD_SYAIN ");
                 sql.AppendLine("         FROM DUAL ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
                 sql.AppendLine("              T1.CD_KAISYA = T2.CD_KAISYA  ");
-                sql.AppendLine("          AND T1.CD_TENPO = T2.CD_TENPO ");
                 sql.AppendLine("          AND T1.CD_SYAIN = T2.CD_SYAIN ");
                 sql.AppendLine("       ) ");
                 sql.AppendLine("  WHEN MATCHED THEN ");
                 sql.AppendLine("       UPDATE  ");
                 sql.AppendLine("          SET T1.KJ_SYAINMEI = :KJ_SYAINMEI ");
+                sql.AppendLine("            , T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("            , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("            , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("            , T1.CD_KSNKINO = :CD_KSNKINO ");
@@ -421,8 +453,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
         /// <returns>処理結果件数</returns>
-        public int DeleteDummyLoginMaster(string cdKaisya, string cdSyain)
+        public int DeleteDummyLoginMaster(string cdKaisya, string cdTenpo, string cdSyain)
         {
             int ret = 0;
 
@@ -434,12 +467,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" DELETE  ");
                 sql.AppendLine("   FROM TVWL001M ");
                 sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_SYOZOTEN = :CD_SYOZOTEN ");
                 sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_SYOZOTEN", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain);
 
                 ret = this.ExecuteNonQuery(command);
