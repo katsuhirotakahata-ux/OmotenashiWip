@@ -300,13 +300,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" MERGE INTO TVWL223M T1 ");
                 sql.AppendLine(" USING ( ");
                 sql.AppendLine("       SELECT :CD_KAISYA AS CD_KAISYA ");
-                sql.AppendLine("            , :CD_TENPO AS CD_TENPO ");
                 sql.AppendLine("            , :CD_SYAIN AS CD_SYAIN ");
                 sql.AppendLine("         FROM DUAL ");
                 sql.AppendLine("       ) T2 ");
                 sql.AppendLine("    ON ( ");
                 sql.AppendLine("              T1.CD_KAISYA = T2.CD_KAISYA  ");
-                sql.AppendLine("          AND T1.CD_TENPO = T2.CD_TENPO ");
                 sql.AppendLine("          AND T1.CD_SYAIN = T2.CD_SYAIN ");
                 sql.AppendLine("       ) ");
                 sql.AppendLine("  WHEN MATCHED THEN ");
@@ -315,6 +313,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("            , T1.CD_YAKUSYOKU = :CD_YAKUSYOKU ");
                 sql.AppendLine("            , T1.NO_DISPODR = :NO_DISPODR ");
                 sql.AppendLine("            , T1.NO_GROUP = :NO_GROUP ");
+                sql.AppendLine("            , T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("            , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("            , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("            , T1.CD_KSNKINO = :CD_KSNKINO ");
