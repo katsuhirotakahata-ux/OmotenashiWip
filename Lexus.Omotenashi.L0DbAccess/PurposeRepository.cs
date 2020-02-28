@@ -419,6 +419,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "        AND m201.CD_TENPO = t011.CD_HANTENPO "
               + "    LEFT JOIN TVWL224V v224 "
               + "        ON v224.CD_KAISYA = t101.CD_KAISYA "
+              + "        AND v224.CD_TENPO = t101.CD_TENPO "
               + "        AND v224.CD_SYAIN = t010.CD_STAFF ";
 
             DbCommand command = this.Connection.CreateCommand();
