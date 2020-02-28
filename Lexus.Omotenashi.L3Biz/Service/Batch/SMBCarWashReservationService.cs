@@ -64,14 +64,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region メソッド
-        private DateTime GetWashCompDate(string cdKaisya, string cdTenpo, string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
+        private DateTime GetWashCompDate(string cdKaisya, string cdTenpo, string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi, string KbSensha) 
         {
             DateTime washCompDt = new DateTime();
 
             // 待ち判定
             if (CdNyusyuko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI)
             {   // 待ちの場合
-                washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":"));
+                // おもてなし-1300 mod start
+                //washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":"));
+                // 洗車区分がエンジニア洗車の場合
+                if (KbSensha == L3Constant.DB_L1.KB_SENSHA.SENSHA_ENGINEER) 
+                {
+                    washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":"));
+                }
+                // 洗車区分がエンジニア洗車以外の場合
+                else
+                {
+                    washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":"));
+                }
+                // おもてなし-1300 mod end
             }
             else 
             {   // 預り作業の場合
@@ -270,7 +282,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             DateTime dtWashComp = new DateTime();
 
             // 洗車完了予定日時取得
-            dtWashComp = this.GetWashCompDate(ck.KaisyaCd, ck.TenpoCd, info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
+            // おもてなし-1300 mod start
+            //dtWashComp = this.GetWashCompDate(ck.KaisyaCd, ck.TenpoCd, info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
+            dtWashComp = this.GetWashCompDate(ck.KaisyaCd, ck.TenpoCd, info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi, info.KbSensha);
+            // おもてなし-1300 mod end
+
+            // おもてなし-1300 add start
+            // 対象が洗車なしの場合削除日時を設定する
+            if (info.KbSensha == L3Constant.DB_L1.KB_SENSHA.SENSHA_NONE)
+            {
+                info.DtDisable = DateTime.Now;
+            }
+            else
+            {
+                info.DtDisable = null;
+            }
+            // おもてなし-1300 add end
 
             Log.Info(string.Format(@"** SetReservWashSMB ** CdKaisya={0} CdTenpo={1} CdYoyaku={2} CdVcl={3} CdRtt={4}
                                         dtWashComp={5} DdSgyoEd={6} TmSgyoEd={7} DdHyotei={8} TmHkyoi={9} CdJisekiSt={10}",
@@ -279,9 +306,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 洗車予約作成を行う
             //おもてなし-1232 引数：洗車キャンセル情報追加
+            // おもてなし-1300 mod start
+            //context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
+            //                                        dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
+            //                                        info.CdJisekiSt, info.DtDisable, info.FlRestore);
             context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt,
-                                                    dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
-                                                    info.CdJisekiSt, info.DtDisable, info.FlRestore);
+                                        dtWashComp, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi,
+                                        info.CdJisekiSt, info.DtDisable, info.FlRestore, info.KbSensha);
+            // おもてなし-1300 mod end
             // 更新された洗車予約リストに追加する
             if (info.CdRtt.HasValue)
                 m_UpdateRttList.Add(info.CdRtt.ToString());

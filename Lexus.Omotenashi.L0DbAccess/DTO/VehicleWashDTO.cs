@@ -247,6 +247,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdSksiKino { get; set; }
         [Column("CD_KSNKINO")]
         public string CdKsnKino { get; set; }
+
+        // おもてなし-1300 add start
+        /// <summary>
+        /// 洗車フラグ
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
+        // おもてなし-1300 add end
     }
 
     /// <summary>

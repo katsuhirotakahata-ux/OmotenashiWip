@@ -130,6 +130,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string FlRestore { get; set; }
         //-------------------
 
+        // おもてなし-1300 add start
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
+        // おもてなし-1300 end start
     }
 
     /// <summary>

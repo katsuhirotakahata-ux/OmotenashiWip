@@ -755,6 +755,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_JISEKIST  ");
             sql.AppendLine("      , DT_DISABLED  ");    //削除指定日時 --おもてなし-1232対応
             sql.AppendLine("      , FL_RESTORE   ");    //復元フラグ   --おもてなし-1232対応
+            // おもてなし-1300 add start
+            sql.AppendLine("      , KB_SENSHA    ");
+            // おもてなし-1300 add end
             sql.AppendLine(" ) ");
             sql.AppendLine(" VALUES ( ");
             sql.AppendLine("        :CD_KAISYA    ");
@@ -783,6 +786,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , :CD_JISEKIST  ");
             sql.AppendLine("      , :DT_DISABLED  ");   //削除指定日時 --おもてなし-1232対応
             sql.AppendLine("      , :FL_RESTORE   ");   //復元フラグ   --おもてなし-1232対応
+            // おもてなし-1300 add start
+            sql.AppendLine("      , :KB_SENSHA   ");
+            // おもてなし-1300 add end
             sql.AppendLine("      )               ");
 
             try
@@ -892,6 +898,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         cmd.Add(":FL_RESTORE", data.FlRestore);
                     }
+                    // おもてなし-1300 add start
+                    if (data.KbSensha == null || string.IsNullOrWhiteSpace(data.KbSensha))
+                    {
+                        cmd.Add(":KB_SENSHA", DBNull.Value);
+                    }
+                    else
+                    {
+                        cmd.Add(":KB_SENSHA", data.KbSensha);
+                    }
+                    // おもてなし-1300 add end
 
                     ret = this.ExecuteNonQuery(cmd);
                 }

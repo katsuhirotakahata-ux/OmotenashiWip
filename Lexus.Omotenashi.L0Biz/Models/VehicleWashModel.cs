@@ -118,6 +118,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string FlRestore { get; set; }
         //-------------------
 
+        // おもてなし-1300 add start 項目追加
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        public string KbSensha { get; set; }
+        // おもてなし-1300 add end 項目追加
     }
 
     /// <summary>
@@ -269,6 +275,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string FlRestore { get; set; }
         //-------------------
 
+        // おもてなし-1300 add start 項目追加
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        public string KbSensha { get; set; }
+        // おもてなし-1300 add end 項目追加
     }
 
     /// <summary>
@@ -737,20 +749,24 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public DateTime? disabledTime { get; set; }
 
-        /// <summary>
-        /// 洗車枠削除可能フラグ
-        /// </summary>
-        public bool IsCancelable { get; set; }
+        // おもてなし-1300 del start
+        ///// <summary>
+        ///// 洗車枠削除可能フラグ
+        ///// </summary>
+        //public bool IsCancelable { get; set; }
+        // おもてなし-1300 del end
 
         /// <summary>
         /// 洗車枠削除済みフラグ
         /// </summary>
         public bool IsCanceled { get; set; }
 
-        /// <summary>
-        /// 復元フラグ
-        /// </summary>
-        public bool IsRestore { get; set; }
+        // おもてなし-1300 del start
+        ///// <summary>
+        ///// 復元フラグ
+        ///// </summary>
+        //public bool IsRestore { get; set; }
+        // おもてなし-1300 del end
     }
 
     /// <summary>

@@ -223,7 +223,10 @@ namespace Lexus.Omotenashi.L3Batch
         static void NoticeWorkTien(CommonParameter commonParam, List<MC9L30340Model> instoreCustomer, string kbServiceDisp, string kbWashManage)
         {
             // 作業遅延対象抽出
-            List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&                 // 作業完了日時が現在日付より過去
+            // おもてなし-1300 mod start 作業完了日時判定ではなく出庫日時(引渡日時)判定に変更
+            //List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) <= DateTime.Now &&                 // 作業完了日時が現在日付より過去
+            List<MC9L30340Model> workTienList = instoreCustomer.Where(warning => Util.ConvDbDate(warning.DdHYotei, warning.TmHYotei) <= DateTime.Now &&                     // 出庫日時が現在日付より過去
+            // おもてなし-1300 mod end 作業完了日時判定ではなく出庫日時(引渡日時)判定に変更
                                                                                                    warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
                                                                                                    IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
                                                                                                    IsWorkTien(warning, kbWashManage) == true &&                             // 作業遅延している
@@ -285,8 +288,12 @@ namespace Lexus.Omotenashi.L3Batch
                                                                                     warning.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&          // 来店目的がサービスである
                                                                                     warning.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI &&     // 入庫状態である
                                                                                     warning.FlgWCompbfrph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&  // 作業前完了通知が未実施
+            // おもてなし-1300 mod start 作業完了日時判定ではなく出庫日時(引渡日時)判定に変更
+            //                                                                        IsCompbfrNtcTm(warning.DdSagyoStart, warning.TmSagyoStart,              // 作業完了前通知の時間内である
+            //                                                                            warning.DdSagyoEnd, warning.TmSagyoEnd, wCompbfrNMin)
                                                                                     IsCompbfrNtcTm(warning.DdSagyoStart, warning.TmSagyoStart,              // 作業完了前通知の時間内である
-                                                                                        warning.DdSagyoEnd, warning.TmSagyoEnd, wCompbfrNMin)
+                                                                                        warning.DdHYotei, warning.TmHYotei, wCompbfrNMin)
+            // おもてなし-1300 mod end 作業完了日時判定ではなく出庫日時(引渡日時)判定に変更
                                                                         ).ToList();
 
             foreach (MC9L30340Model data in workCompbfrList)

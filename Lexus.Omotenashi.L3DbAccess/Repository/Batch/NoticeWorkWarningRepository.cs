@@ -104,8 +104,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L101T.TM_SGYOST,
                             L101T.CD_NYUSYUKKO,
                             L101T.CD_SMBYOYAKU,
-                            L101T.DD_HKYOTEI,
-                            L101T.TM_HKYOTEI
+                            L240V.DD_HKYOTEI,
+                            L240V.TM_HKYOTEI
                        FROM TVWL310T L310T
                  INNER JOIN TVWL240V L240V   -- 来店通知View
                          ON L240V.CD_RTT     = L310T.CD_RTT

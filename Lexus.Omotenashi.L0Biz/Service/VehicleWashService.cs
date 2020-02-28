@@ -399,10 +399,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <returns></returns>
+        // おもてなし-1300 add start 項目追加
+        //public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
+        //                            DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
+        //                            string CdJisekiSt, DateTime? dtDisable, string flRestore)
+        //{
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
                                     DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
-                                    string CdJisekiSt, DateTime? dtDisable, string flRestore)
+                                    string CdJisekiSt, DateTime? dtDisable, string flRestore, string kbSensha)
         {
+        // おもてなし-1300 add end 項目追加
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
                 throw new ArgumentException("Argument Err (cdKaisya)");
@@ -435,6 +441,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdJisekiSt = CdJisekiSt,
                 DtDisable = dtDisable,
                 FlRestore = flRestore
+                // おもてなし-1300 add start 項目追加
+                ,KbSensha = kbSensha
+                // おもてなし-1300 add end 項目追加
             };
 
             // 予約登録
@@ -1757,10 +1766,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 work.wipeStartTime = dto.wipeStartTime;
                 work.wipeEndTime = dto.wipeEndTime;
                 work.disabledTime = dto.DtDisabled;
-                work.IsCancelable = dto.KbLink == L3Constant.DB.KB_LINK.SMB && dto.DtDisabled == null;  // 洗車なし指定可能なものを指定
+                // おもてなし-1300 del start
+                //work.IsCancelable = dto.KbLink == L3Constant.DB.KB_LINK.SMB && dto.DtDisabled == null;  // 洗車なし指定可能なものを指定
+                // おもてなし-1300 del end
                 work.IsCanceled = dto.DtDisabled.HasValue;  // 洗車なし解除可能なものを指定
-                work.IsRestore = dto.FlRestore == L3Constant.DB.FL_RESTORE.RESTORE;
-
+                // おもてなし-1300 del start
+                //work.IsRestore = dto.FlRestore == L3Constant.DB.FL_RESTORE.RESTORE;
+                // おもてなし-1300 del end
                 washlist.Add(work);
             }
 
@@ -2364,7 +2376,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.CdJisekiSt = reservData.CdJisekiSt;
             setData.DtDisable = reservData.DtDisable;   //おもてなし-1232対応 洗車キャンセル情報追加
             setData.FlRestore = reservData.FlRestore;   //おもてなし-1232対応 洗車キャンセル情報追加
-
+            // おもてなし-1300 add start 項目追加
+            setData.KbSensha = reservData.KbSensha;
+            // おもてなし-1300 add end 項目追加
             // 作業開始時間の時刻を取得
             int hour = int.Parse(wData.DtWorkStart.ToString("HH"));
 
@@ -2433,6 +2447,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.cdJisekiSt = setData.CdJisekiSt;
             dto.DtDisable = setData.DtDisable;  //おもてなし-1232対応　洗車キャンセル情報追加
             dto.FlRestore = setData.FlRestore;  //おもてなし-1232対応　洗車キャンセル情報追加
+            // おもてなし-1300 add start
+            dto.KbSensha = setData.KbSensha;
+            // おもてなし-1300 add end
 
             switch (div)
             {

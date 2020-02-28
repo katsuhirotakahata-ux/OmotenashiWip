@@ -530,6 +530,29 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string HIKIWATASHI_AZUKARI = "24";
             }
+
+            // おもてなし-1300 add start
+            /// <summary>
+            /// 洗車区分
+            /// </summary>
+            public static class KB_SENSHA
+            {
+                /// <summary>
+                /// 洗車なし
+                /// </summary>
+                public const string SENSHA_NONE = "0";
+
+                /// <summary>
+                /// 洗車あり
+                /// </summary>
+                public const string SENSHA_NECESSARY = "1";
+
+                /// <summary>
+                /// エンジニア洗車
+                /// </summary>
+                public const string SENSHA_ENGINEER = "2";
+            }
+            // おもてなし-1300 mod start
         }
 
         public static class DB_L2

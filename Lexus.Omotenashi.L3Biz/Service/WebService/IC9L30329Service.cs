@@ -590,8 +590,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     customer.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI &&
                     customer.Mokuteki ==  L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)           // 来店目的がサービスである
                 {
+                    // おもてなし-1300 mod start 作業完了日時で判断ではなく出庫日時(引渡日時)で判断に変更
+                    //DateTime? dtSagyoStart = Util.ConvDbDate(customer.ddSgyostart, customer.tmSgyostart);
+                    //DateTime? dtSagyoEnd = Util.ConvDbDate(customer.ddSgyoend, customer.tmSgyoend);
                     DateTime? dtSagyoStart = Util.ConvDbDate(customer.ddSgyostart, customer.tmSgyostart);
-                    DateTime? dtSagyoEnd = Util.ConvDbDate(customer.ddSgyoend, customer.tmSgyoend);
+                    DateTime? dtSagyoEnd = Util.ConvDbDate(customer.ddYHkyotei, customer.tmYHkyotei);
+                    // おもてなし-1300 mod end 作業完了日時で判断ではなく出庫日時(引渡日時)で判断に変更
 
                     // 開始・終了時間の取得に成功した場合
                     if (dtSagyoStart != null && dtSagyoEnd != null)
