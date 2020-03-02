@@ -420,6 +420,10 @@ SC9L09804.addNewStaffChip = function (postParam) {
       data: postParam,
       success: function (data) {
         if (data.ResultCode == SC9L09804.CONST.RESULT_CODE.SUCCESS) {
+          if (data.Message != "")
+          {
+              alert(data.Message);
+          }
           // リストへ追加  
           SC9L09804.addStaffListChip(postParam);
 

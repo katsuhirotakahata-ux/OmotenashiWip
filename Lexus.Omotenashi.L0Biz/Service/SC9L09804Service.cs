@@ -116,6 +116,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 別店舗での登録有無チェック
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>true:別店舗での登録有、false:別店舗での登録無</returns>
+        public bool CheckStaffOfTenpo(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            // 社員情報取得
+            DataTable staffInfo = this.DbContext.SC9L09804.GetDummyLoginMaster(cdKaisya, cdSyain);
+
+            if (staffInfo == null || staffInfo.Rows.Count == 0)
+            {
+                return false;
+            }
+            else
+            {
+                if (staffInfo.Rows[0]["CD_SYOZOTEN"].ToString() == cdTenpo)
+                {
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }
+            }
+        }
+
+        /// <summary>
         /// スタッフ情報を各種マスタより削除する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -134,7 +163,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var cdSyain in cdSyainList)
             {
                 // ダミーログインマスタの削除
-                DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, cdSyain);
+                DbContext.SC9L09804.DeleteDummyLoginMaster(cdKaisya, cdTenpo, cdSyain);
 
                 // スタッフマスタの削除
                 DbContext.SC9L09804.DeleteStaffMaster(cdKaisya, cdTenpo, cdSyain);

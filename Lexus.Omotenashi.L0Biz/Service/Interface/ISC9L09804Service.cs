@@ -38,6 +38,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         SC9L09804StaffInformation GetStaffInformation(string cdKaisya, string cdTenpo, string cdSyain);
 
         /// <summary>
+        /// 別店舗での登録有無チェック
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>true:別店舗での登録有、false:別店舗での登録無</returns>
+        bool CheckStaffOfTenpo(string cdKaisya, string cdTenpo, string cdSyain);
+
+        /// <summary>
         /// スタッフ情報を各種マスタより削除する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

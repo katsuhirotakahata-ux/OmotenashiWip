@@ -40,12 +40,21 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         DataTable GetStaffInfo(string cdKaisya, string cdTenpo, string cdSyain);
 
         /// <summary>
+        /// ダミーログインマスタより社員情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdSyain">社員番号</param>
+        /// <returns>社員情報</returns>
+        DataTable GetDummyLoginMaster(string cdKaisya, string cdSyain);
+
+        /// <summary>
         /// ダミーログインマスタの削除
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>処理結果件数</returns>
-        int DeleteDummyLoginMaster(string cdKaisya, string cdSyain);
+        int DeleteDummyLoginMaster(string cdKaisya, string cdTenpo, string cdSyain);
 
         /// <summary>
         /// スタッフマスタの削除

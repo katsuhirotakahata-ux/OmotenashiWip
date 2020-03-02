@@ -205,6 +205,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     resCode = ResultCode.InputError;
                     message = Message[Msg.MSG09804005];
                 }
+
+                // 別店舗での登録有無チェック
+                if (this.Context.SC9L09804.CheckStaffOfTenpo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, addData.CdSyain))
+                {
+                    resCode = ResultCode.Success;
+                    message = Message[Msg.MSG09804008];
+                }
             }
             catch (Exception e)
             {

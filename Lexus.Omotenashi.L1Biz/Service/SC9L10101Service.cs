@@ -669,13 +669,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                   , L1Constant.TVWL101TConst.CD_STATUS.Delete
                   , L1Constant.TVWL101TConst.CD_STATUS.NonVisit);
 
-            // 復元出来なかった場合はエラーを返します
-            if (del101tCount == 0)
-            {
-                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
-            }
-
-            return 0;
+            return del101tCount;
         }
 
         /// <summary>
