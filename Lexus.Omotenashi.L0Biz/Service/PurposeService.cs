@@ -364,7 +364,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 受付完了時には、PUSH通知を飛ばす
                     //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
                     //{
-                    dto.IsPushOutput = true;
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                    {
+                        dto.IsPushOutput = true;
+                    }
                     //}
                 }
                 //}
