@@ -461,6 +461,42 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return 0;
         }
 
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 戻り時間変更判定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="returnDate"></param>
+        /// <param name="returnTime"></param>
+        /// <returns>判定結果(true:変更あり false:変更なし)</returns>
+        public bool JudgeChangeReturnDate(string cdKaisya, string cdTenpo, decimal? RttCd, string returnDate, string returnTime)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (RttCd == null)
+                throw new ArgumentException("Argument Err (RttCd)");
+
+
+            VisitorReturnDateDTO dto = DbContext.VisitorChipRepository.JudgeChangeReturnDate(cdKaisya, cdTenpo, RttCd);
+
+            if (dto.ddUmodori == returnDate && dto.tmUmodori == returnTime)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+
+        }
+        // おもてなし-1278 add end
 
         #region "ログ出力"
         /// <summary>

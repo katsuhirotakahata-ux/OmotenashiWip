@@ -146,6 +146,26 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_TFLOOR")]
         public string cdTFloor { get; set; }
     }
-    
+
+    // おもてなし-1278 add start
+    /// <summary>
+    /// 戻り時間取得DTO
+    /// </summary>
+    public class VisitorReturnDateDTO
+    {
+        /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string ddUmodori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUmodori { get; set; }
+
+    }
+    // おもてなし-1278 add end
 }
 

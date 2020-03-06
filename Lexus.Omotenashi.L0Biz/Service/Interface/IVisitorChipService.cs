@@ -59,5 +59,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tAreaCd"></param>
         /// <returns></returns>
         int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal rttCd, decimal cstmrCd, string tAreaCd);
+
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 戻り時間変更判定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="returnDate"></param>
+        /// <param name="returnTime"></param>
+        /// <returns>判定結果(true:変更なし false:変更あり)</returns>
+        bool JudgeChangeReturnDate(string cdKaisya, string cdTenpo, decimal? RttCd, string returnDate, string returnTime);
+        // おもてなし-1278 add end
     }
 }

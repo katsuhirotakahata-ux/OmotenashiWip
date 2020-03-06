@@ -147,5 +147,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         DataTable GetVclId(string kaisyaCd, string tenpoCd, decimal rttCd);
                 
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 戻り時間変更判定
+        /// </summary>
+        /// <param name="cdKkaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns>判定結果(false:変更あり true:変更なし)</returns>
+        VisitorReturnDateDTO JudgeChangeReturnDate(string cdKkaisya, string cdTenpo, decimal? rttId);
+        // おもてなし-1278 add end
     }
 }

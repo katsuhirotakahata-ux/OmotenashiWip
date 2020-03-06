@@ -684,6 +684,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var retDate = new DateTime();
                     var isValidDate = DateTime.TryParse(String.Format("{0} {1}", outDate, outTime), out retDate);
 
+                    // おもてなし-1278 add start 戻り時間変更判定
+                    var result = l0context_wash.VisitorChipService.JudgeChangeReturnDate(cp.cdKaisya, cp.cdTenpo, rttId, outDate.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(outTime, ":|-", ""));
+                    // おもてなし-1278 add end
+
                     // 戻り時間登録
                     ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(outTime, ":|-", ""));
 
@@ -695,8 +699,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         // 外出時洗車枠取り直し
                         if (isValidDate)
                         {
-                            washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
-                            ret = washInfo.Result;
+                            // おもてなし-1278 add start 戻り時間変更判定
+                            if (result)
+                            {
+                            // おもてなし-1278 add end 戻り時間変更判定
+                                washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
+                                ret = washInfo.Result;
+                            // おもてなし-1278 add start 戻り時間変更判定
+                            }
+                            // おもてなし-1278 add end 戻り時間変更判定
                         }
                     }
 
