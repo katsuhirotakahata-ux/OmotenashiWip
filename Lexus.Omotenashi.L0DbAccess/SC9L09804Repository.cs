@@ -240,6 +240,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  WHEN MATCHED THEN ");
                 sql.AppendLine("       UPDATE  ");
                 sql.AppendLine("          SET T1.CD_SYOZOTEN = :CD_SYOZOTEN ");
+                sql.AppendLine("            , T1.CD_DEALER   = :CD_DEALER ");
                 sql.AppendLine("            , T1.KJ_SYAINMEI = :KJ_SYAINMEI ");
                 sql.AppendLine("            , T1.DD_SAISINUP = SYSDATE ");
                 sql.AppendLine("  WHEN NOT MATCHED THEN ");
