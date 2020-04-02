@@ -1080,13 +1080,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , M201.KJ_TENTANMS KJ_TENPOMEI");
             sql.AppendLine("      , 3 AS KB_DB");
 
-            sql.AppendLine("      /* 来店予定情報取得(車番で紐づけ) */");
-            sql.AppendLine("      ,T101_VCL.TM_YOTEI    ");
-            sql.AppendLine("      ,T101_VCL.MJ_MOKUP_LIST");
-
-            sql.AppendLine("      /* 来店予定情報取得(車両ID、顧客IDで紐づけ) */");
-            sql.AppendLine("      ,T101_ID.TM_YOTEI    ");
-            sql.AppendLine("      ,T101_ID.MJ_MOKUP_LIST");
+            sql.AppendLine("      /* 来店予定情報取得 */");
+            sql.AppendLine("      , NVL(T101_VCL.TM_YOTEI, T101_ID.TM_YOTEI) AS TM_YOTEI");
+            sql.AppendLine("      , NVL(T101_VCL.MJ_MOKUP_LIST, T101_ID.MJ_MOKUP_LIST) AS MJ_MOKUP_LIST");
 
             sql.AppendLine("    FROM");
             sql.AppendLine("    TVWL011T T11 /* おもてなし_車両基本 */");

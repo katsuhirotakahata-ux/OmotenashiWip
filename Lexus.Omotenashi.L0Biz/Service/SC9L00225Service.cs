@@ -143,6 +143,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            foreach(var item in allInOne)
+            {
+                // 車体(色)情報を設定
+                item.Color = item.MjSyamei;
+                if (!string.IsNullOrWhiteSpace(item.MjColor))
+                {
+                    item.Color = item.Color + " ( ";
+                    if (string.IsNullOrWhiteSpace(item.KjColor))
+                    {
+                        item.Color = item.Color + item.MjColor;
+                    }
+                    else
+                    {
+                        item.Color = item.Color + item.KjColor;
+                    }
+
+                    item.Color = item.Color + " )";
+                }
+
+                //// 来店予定内容を設定
+                string strTime = "-";
+                string strMokuteki = "-";
+                
+                if(!string.IsNullOrWhiteSpace(item.TmYotei) & !string.IsNullOrWhiteSpace(item.MjMokupList))
+                {
+
+                    strTime = string.Format("{0}"
+                           , string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2, ":"));
+
+                    strMokuteki = item.MjMokupList;
+
+                }
+
+                item.YoteiCell = strTime + "<div class=\"Ellipsis\">" + strMokuteki + "</div>";
+            
+            }
+
             return allInOne;
         }
 
