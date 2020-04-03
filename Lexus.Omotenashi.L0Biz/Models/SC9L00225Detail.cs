@@ -131,6 +131,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjMokupList { get; set; }
 
         /// <summary>
+        /// 予約時間(車両ID、顧客IDで紐づけ)
+        /// </summary>
+        [Column("TM_YOTEI_ID")]
+        public string TmYoteiId { get; set; }
+
+        /// <summary>
+        /// 来店目的リスト(車両ID、顧客IDで紐づけ)
+        /// </summary>
+        [Column("MJ_MOKUP_LIST_ID")]
+        public string MjMokupListId { get; set; }
+
+
+        /// <summary>
         /// 漢字カラー名称
         /// </summary>
         [Column("KJ_COLOR")]

@@ -504,7 +504,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       , M201.KJ_TENTANMS KJ_TENPOMEI ");
 
             sql.AppendLine("        /* カラー情報取得 */");
-            sql.AppendLine("        , T075.CD_SYATAISK AS CD_COLOR");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
 
             sql.AppendLine("     FROM ");
@@ -799,7 +798,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , NVL(P008.KJ_TENTANMS, M201J.KJ_TENTANMS) AS KJ_TENPOMEI  ");
 
             sql.AppendLine("        /* カラー情報取得 */");
-            sql.AppendLine("        , T075.CD_SYATAISK AS CD_COLOR");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
 
             sql.AppendLine("      FROM  ");
@@ -1080,9 +1078,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , M201.KJ_TENTANMS KJ_TENPOMEI");
             sql.AppendLine("      , 3 AS KB_DB");
 
-            sql.AppendLine("      /* 来店予定情報取得 */");
-            sql.AppendLine("      , NVL(T101_VCL.TM_YOTEI, T101_ID.TM_YOTEI) AS TM_YOTEI");
-            sql.AppendLine("      , NVL(T101_VCL.MJ_MOKUP_LIST, T101_ID.MJ_MOKUP_LIST) AS MJ_MOKUP_LIST");
+            sql.AppendLine("      /* 来店予定情報取得(車番で紐づけ) */");
+            sql.AppendLine("      ,T101_VCL.TM_YOTEI    ");
+            sql.AppendLine("      ,T101_VCL.MJ_MOKUP_LIST");
+
+            sql.AppendLine("      /* 来店予定情報取得(車両ID、顧客IDで紐づけ) */");
+            sql.AppendLine("      ,T101_ID.TM_YOTEI AS TM_YOTEI_ID");
+            sql.AppendLine("      ,T101_ID.MJ_MOKUP_LIST AS MJ_MOKUP_LIST_ID");
 
             sql.AppendLine("    FROM");
             sql.AppendLine("    TVWL011T T11 /* おもてなし_車両基本 */");

@@ -165,15 +165,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //// 来店予定内容を設定
                 string strTime = "-";
                 string strMokuteki = "-";
-                
-                if(!string.IsNullOrWhiteSpace(item.TmYotei) & !string.IsNullOrWhiteSpace(item.MjMokupList))
+
+                if (!string.IsNullOrWhiteSpace(item.MjMokupList))
                 {
 
                     strTime = string.Format("{0}"
-                           , string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2, ":"));
+                           , item.TmYotei.Insert(2, ":"));
 
                     strMokuteki = item.MjMokupList;
 
+                }
+                else if (!string.IsNullOrWhiteSpace(item.MjMokupListId))
+                {
+                    strTime = string.Format("{0}"
+                           , item.TmYoteiId.Insert(2, ":"));
+
+                    strMokuteki = item.MjMokupListId;
                 }
 
                 item.YoteiCell = strTime + "<div class=\"Ellipsis\">" + strMokuteki + "</div>";
