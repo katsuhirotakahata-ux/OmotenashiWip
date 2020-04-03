@@ -162,23 +162,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     item.Color = item.Color + " )";
                 }
 
-                //// 来店予定内容を設定
+                // 来店予定内容を設定
                 string strTime = "-";
                 string strMokuteki = "-";
 
                 if (!string.IsNullOrWhiteSpace(item.MjMokupList))
                 {
 
-                    strTime = string.Format("{0}"
-                           , item.TmYotei.Insert(2, ":"));
+                    strTime = item.TmYotei.Insert(2, ":");
 
                     strMokuteki = item.MjMokupList;
 
                 }
                 else if (!string.IsNullOrWhiteSpace(item.MjMokupListId))
                 {
-                    strTime = string.Format("{0}"
-                           , item.TmYoteiId.Insert(2, ":"));
+                    strTime = item.TmYoteiId.Insert(2, ":");
 
                     strMokuteki = item.MjMokupListId;
                 }

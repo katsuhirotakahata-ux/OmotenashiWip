@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
 
         /// <summary>
-        /// 漢字カラー名称
+        /// カラー名称漢字
         /// </summary>
         [Column("KJ_COLOR")]
         public string KjColor { get; set; }
