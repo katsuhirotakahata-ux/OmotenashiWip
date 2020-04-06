@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       SELECT L101T.CD_KAISYA,
                              L101T.CD_TENPO,
                              TO_NUMBER(SUBSTR(L101T.CD_SMBYOYAKU,2)) CD_SMBYOYAKU,
-                             L101T.CD_RTT,
+                             L225T.CD_RTT,
                              L101T.CD_VCL,
                              L313T.CD_STTSWORK,
                              L225T.DD_SGYOED,
