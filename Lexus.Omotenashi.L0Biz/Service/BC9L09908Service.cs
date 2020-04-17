@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    {
     /// <summary>
     /// スタッフデータ削除サービス
     /// </summary>
