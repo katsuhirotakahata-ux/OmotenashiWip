@@ -980,6 +980,7 @@ SC9L00228.selectPurpose = function(purposeClass) {
             }
             SC9L00228.setTab(purposeClass, "2");
             SC9L00228.checkMatiGaisyutu();
+            SC9L00228.initializeMatiGaisyutuAndKyukeiGaisyutu();
         });
       return;
     }
@@ -1861,7 +1862,8 @@ SC9L00228.getPurposeDataOpportunity = function() {
   });
   // data.KbMatigaisyutu = '1'
   if (SC9L00228.rttCd > 0) {
-    data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+      data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+      data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.modoriDd;
       data.TmModori = SC9L00228.modoriTm;
@@ -1986,7 +1988,8 @@ SC9L00228.getPurposeDataTestdrive = function() {
   //data.KbMatigaisyutu = '1'
   data.FacilityReservationList = SC9L00228.TestCarReservationList;
   if (SC9L00228.rttCd > 0) {
-    data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+      data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+      data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.modoriDd;
       data.TmModori = SC9L00228.modoriTm;
@@ -2463,7 +2466,8 @@ SC9L00228.getPurposeDataLuse = function() {
   //data.KbMatigaisyutu = '1'
   data.FacilityReservationList = SC9L00228.LoungeReservationList;
   if (SC9L00228.rttCd > 0) {
-    data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+      data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+      data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
     if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
       data.DdModori = SC9L00228.modoriDd;
       data.TmModori = SC9L00228.modoriTm;
@@ -3195,4 +3199,37 @@ SC9L00228.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
+};
+
+
+/**
+ * 待ち外出区分、休憩外出フラグが含まれる来店目的クラスリスト
+ */
+SC9L00228.matiGaisyutuAndKyukeiGaisyutupurposeClassList = new Array(
+  SC9L00228.CARWASH_CLASS,
+  SC9L00228.OTHER_CLASS,
+  SC9L00228.SERVICE_CLASS
+);
+
+
+/**
+  * 待ち外出区分、休憩外出フラグが含まれる目的を一つも選択していない場合、待ち外出区分、休憩外出フラグを初期化
+  */
+SC9L00228.initializeMatiGaisyutuAndKyukeiGaisyutu = function (purposeClass) {
+
+    for (var i = 0; i < SC9L00228.matiGaisyutuAndKyukeiGaisyutupurposeClassList.length; i++) {
+        if (SC9L00228.matiGaisyutuAndKyukeiGaisyutupurposeClassList[i] == purposeClass) {
+            continue;
+        }
+
+        var btn = SC9L00228.getPurposeButton(SC9L00228.matiGaisyutuAndKyukeiGaisyutupurposeClassList[i]);
+
+        // 待ち外出区分、休憩外出フラグが含まれる目的を選択している
+        if (btn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+            return;
+        }
+    }
+    SC9L00228.matiGaisyutu = '';
+    SC9L00228.kyukeiGaisyutu = '';
+
 };
