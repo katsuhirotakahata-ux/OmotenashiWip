@@ -13,6 +13,21 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     {
     }
 
+    #region 来店予定リストDB(TVWL101T)
+    public interface ITVWL101TRepository
+    {
+        /// <summary>
+        /// 予約IDを利用してSMB予約IDを取得
+        /// </summary>
+        string GetSmbYoyakuId(decimal cdYoyaku);
+
+        /// <summary>
+        /// SMB予約IDを利用して予約ID、来店通知IDを取得する
+        /// </summary>
+        decimal[] GetYoyakuIdCdRtt(string cdKaisya, string cdTenpo, string cdSmbyoyaku);
+    }
+    #endregion
+
     #region 来店者/同伴者ステータス(TVWL301T)
     public interface ITVWL301TRepository
     {
@@ -100,6 +115,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 来店通知IDを変更する
         /// </summary>
         int UpDateRttChange(string kaisyaCd, decimal vclCd, decimal workActNo, decimal? befRttId, decimal? aftrRttId);
+
+        /// <summary>
+        /// 予約IDを変更(削除)する
+        /// </summary>
+        int UpdateYoyakuDelete(string kaisyaCd, decimal vclCd, decimal cdYoyaku);
     }
     #endregion
 

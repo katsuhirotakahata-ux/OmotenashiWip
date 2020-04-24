@@ -102,6 +102,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISC9L09814Repository _ISC9L09814;
 
         #region テーブル
+        private ITVWL101TRepository _TVWL101T;
         private ITVWL301TRepository _TVWL301T;
         private ITVWL303TRepository _TVWL303T;
         private ITVWL306TRepository _TVWL306T;
@@ -442,6 +443,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         #region テーブルアクセス
+        /* 来店予定リストDB */
+        public ITVWL101TRepository TVWL101T
+        {
+            get { return _TVWL101T ?? (_TVWL101T = DbProxy<ITVWL101TRepository>.Create(new TVWL101TRepository(this))); }
+        }
+
         /* 来店者/同伴者ステータス  */
         public ITVWL301TRepository TVWL301T
         {

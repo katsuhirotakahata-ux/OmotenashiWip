@@ -238,6 +238,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 車両ステータス、車両作業実績、洗車リストの来店通知IDを紐づけ直す
                     SetinitStatuResult.Result = ChangeRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
+
+                    // おもてなし-1213 車両ステータスまたは車両作業実績の更新件数が0件の場合はレコードを復旧して紐づける
+                    if (SetinitStatuResult.Result != (int)ErrCode.OK)
+                    {
+                        SetinitStatuResult.Result = RecoverRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
+                    }
                 }
                 // 新規入庫
                 else
@@ -437,7 +443,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 車両ステータスがなければ引き継ぐデータはない
             if (dto306t.rCnt == 0){
-                return result;
+                return 1;
             }
 
             // 作業実績だけある車両 または 来店通知IDが違う時は変更する
@@ -459,8 +465,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cnt == 0) result = 3;
             }
 
-            // 登録失敗していたら例外を飛ばす
-            if (result != 0)
+            // 洗車リストの来店通知IDの紐づけ変更に失敗していたら例外を飛ばす
+            if (result == 3)
             {
                 //おもてなし-1079 詳細ログ
                 throw new ApplicationException(
@@ -469,6 +475,193 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 車両ステータスと車両作業実績を復旧/紐づけをする(預かり車両の時)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRttOut"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        private int RecoverRttVehicle(string cdKaisya, string cdTenpo, decimal cdRttOut, decimal cdVcl)
+        {
+            // 出庫の来店通知を取得する
+            NotifyVisitModel mdl225tOut = this.ServiceContext.ReceptionService.GetRaitenTutiOrg(cdRttOut);
+            if (mdl225tOut == null || mdl225tOut.CdRtt == 0)
+            {
+                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2})", 1, cdRttOut, cdVcl));
+            }
+
+
+            // 出庫の来店予定リストDBからSMB予約IDを取得する
+            string cdSmbyoyakuIdOut = this.DbContext.TVWL101T.GetSmbYoyakuId(mdl225tOut.CdYoyaku);
+            if (string.IsNullOrEmpty(cdSmbyoyakuIdOut))
+            {
+                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdYoyakuOut:{3})", 2, cdRttOut, cdVcl, mdl225tOut.CdYoyaku));
+            }
+
+
+            // 出庫のSMB予約IDを利用して入庫のSMB予約IDを作成する
+            string cdSmbyoyakuIdIn = String.Concat("0", cdSmbyoyakuIdOut.Substring(1,9));
+
+
+            // 入庫の来店予定リストDBから予約IDと来店通知IDを取得する
+            decimal? cdYoyakuIn, cdRttIn;
+            decimal[] result = this.DbContext.TVWL101T.GetYoyakuIdCdRtt(cdKaisya, cdTenpo, cdSmbyoyakuIdIn);
+            if (result == null || result.Length != 2)
+            {
+                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdSmbyoyakuIdIn:{3})", 3, cdRttOut, cdVcl, cdSmbyoyakuIdIn));
+            }
+            else
+            {
+                cdYoyakuIn  = result[0];
+                cdRttIn     = result[1];
+            }
+
+            // 入庫の予約IDまたは来店通知IDに有効値が入っていない場合
+            if (cdYoyakuIn == null || cdRttIn == null || cdYoyakuIn == 0 || cdRttIn == 0)
+            {
+                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdSmbyoyakuIdIn:{3},cdYoyakuIn:{4},cdRttIn:{5})", 4, cdRttOut, cdVcl, cdSmbyoyakuIdIn, cdYoyakuIn, cdRttIn));
+            }
+
+
+            // 車両作業実績から作業実績番号を取得し、採番する
+            int nextNoWorkAct = this.DbContext.TVWL313T.GetMaxActual(cdKaisya, cdVcl);
+
+
+            // 洗車リストから洗車計画日と洗車Noを取得する
+            VehicleWashReservDTO dto315t = this.DbContext.VisitorRepository.GetWashPlanForYoyaku(cdKaisya, cdVcl, (decimal)cdYoyakuIn);
+
+            // 洗車リストを使って洗車計画情報を作成する
+            VehicleWashReservationDTO plan = new VehicleWashReservationDTO();
+            plan.noWorkact = nextNoWorkAct;
+            plan.cdYoyaku = cdYoyakuIn.ToString();
+            plan.ddWashplan = dto315t.ddWashplan;
+            plan.noWash = dto315t.noWash;
+
+
+            // 車両ステータスを取得する
+            TVWL306T_DTO dto306t = DbContext.TVWL306T.Select(cdKaisya, cdVcl);
+            if (dto306t.rCnt == 0)
+            {
+                // 車両ステータスにレコードが存在しない場合は追加する
+                TVWL306T_DTO dtoSet306t = new TVWL306T_DTO();
+                dtoSet306t.cdKaisya     = cdKaisya;
+                dtoSet306t.cdTenpo      = cdTenpo;
+                dtoSet306t.cdVcl        = cdVcl;
+                dtoSet306t.rttId        = cdRttOut;
+                dtoSet306t.noActual     = nextNoWorkAct;
+                dtoSet306t.ddWashPlan   = plan.ddWashplan;
+                dtoSet306t.noWash       = plan.noWash;
+
+                if (DbContext.TVWL306T.Insert(dtoSet306t) == 0)
+                {
+                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 5, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
+                }
+            }
+            else
+            {
+                // 車両ステータスにレコードが存在する場合は更新する
+                if (dto306t.rttId == cdRttOut)
+                {
+                    // 受付完了前に外出リストで既に車両ステータスを作成済みの場合
+                    // 車両ステータステーブルの、ロケーション・カギ情報以外を初期値で更新する
+                    if (DbContext.VisitorRepository.UpdateVehicleDataPart(cdKaisya, cdTenpo, cdRttOut, cdVcl, null, plan) == 0)
+                    {
+                        throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 6, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
+                    }
+                }
+                else
+                {
+                    // それ以外の場合、車両ステータステーブルを初期値で更新する
+                    if (DbContext.VisitorRepository.UpdateVehicleData(cdKaisya, cdTenpo, cdRttOut, cdVcl, null, plan) == 0)
+                    {
+                        throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 7, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
+                    }
+                }
+            }
+
+
+            // 予約IDから車両作業実績を取得する
+            TVWL313TDTO dto313t = new TVWL313TDTO();
+            dto313t = DbContext.TVWL313T.SelectYoyaku(cdKaisya, cdVcl, (decimal)cdYoyakuIn);
+            if (2 <= dto313t.rCnt)
+            {
+                // 車両作業実績に予約IDに紐付いたレコードが 2 件以上ある場合
+                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},cdYoyakuIn:{4})", 8, cdRttOut, cdVcl, cdRttIn, cdYoyakuIn));
+            }
+            else if (dto313t.rCnt == 0)
+            {
+                // 車両作業実績にレコードが存在しない場合は追加する
+                TVWL313TDTO dtoSet313t = new TVWL313TDTO();
+                dtoSet313t.cdKaisya     = cdKaisya;
+                dtoSet313t.cdVcl        = cdVcl;
+                dtoSet313t.noActual     = nextNoWorkAct;
+                dtoSet313t.cdTenpo      = cdTenpo;
+                dtoSet313t.cdYoyaku     = cdYoyakuIn;
+                dtoSet313t.rttId        = cdRttOut;
+                dtoSet313t.oldRttId     = cdRttIn;
+                dtoSet313t.ddWashPlan   = plan.ddWashplan;
+                dtoSet313t.noWash       = plan.noWash;
+                dtoSet313t.cdWorkStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
+
+                if (this.DbContext.TVWL313T.Insert(dtoSet313t) == 0)
+                {
+                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4})", 9, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct));
+                }
+            }
+            else
+            {
+                // 存在したレコードの予約IDをNULLで更新し紐付けを解除する
+                if (this.DbContext.TVWL313T.UpdateYoyakuDelete(cdKaisya, cdVcl, (decimal)cdYoyakuIn) == 0)
+                {
+                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},cdYoyakuIn:{4})", 10, cdRttOut, cdVcl, cdRttIn, cdYoyakuIn));
+                }
+
+                // 存在したレコードの値を利用してレコードを追加する
+                TVWL313TDTO dtoSet313t = new TVWL313TDTO();
+                dtoSet313t.cdKaisya         = cdKaisya;
+                dtoSet313t.cdVcl            = cdVcl;
+                dtoSet313t.noActual         = nextNoWorkAct;
+                dtoSet313t.cdTenpo          = cdTenpo;
+                dtoSet313t.cdYoyaku         = cdYoyakuIn;
+                dtoSet313t.rttId            = cdRttOut;
+                dtoSet313t.oldRttId         = cdRttIn;
+                dtoSet313t.dtMainteStart    = dto313t.dtMainteStart;
+                dtoSet313t.dtMainteEnd      = dto313t.dtMainteEnd;
+                dtoSet313t.cdMainteStatus   = dto313t.cdMainteStatus;
+                dtoSet313t.ddWashPlan       = plan.ddWashplan;
+                dtoSet313t.noWash           = plan.noWash;
+                dtoSet313t.dtWashStart      = dto313t.dtWashStart;
+                dtoSet313t.dtWashEnd        = dto313t.dtWashEnd;
+                dtoSet313t.cdWashStatus     = dto313t.cdWashStatus;
+                dtoSet313t.cdWashSyain      = dto313t.cdWashSyain;
+                dtoSet313t.dtWipeStart      = dto313t.dtWipeStart;
+                dtoSet313t.dtWipeEnd        = dto313t.dtWipeEnd;
+                dtoSet313t.cdWipeStatus     = dto313t.cdWipeStatus;
+                dtoSet313t.cdWipeSyain      = dto313t.cdWipeSyain;
+                dtoSet313t.cdWorkStatus     = dto313t.cdWorkStatus;
+
+                if (this.DbContext.TVWL313T.Insert(dtoSet313t) == 0)
+                {
+                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4})", 11, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct));
+                }
+            }
+
+
+            // 洗車リストの来店通知IDの紐づけを変更する
+            if (plan.ddWashplan != null && plan.noWash != 0)
+            {
+                if (this.DbContext.TVWL315T.UpDateRtt(cdKaisya, cdTenpo, plan.ddWashplan, (decimal)plan.noWash, cdRttOut) == 0)
+                {
+                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},ddWashPlan:{4},noWash:{5})", 12, cdRttOut, cdVcl, cdRttIn, plan.ddWashplan, plan.noWash));
+                }
+            }
+
+
+            return (int)ErrCode.OK;
         }
 
         #endregion 
