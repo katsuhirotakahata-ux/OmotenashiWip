@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // おもてなし-1213 車両ステータスまたは車両作業実績の更新件数が0件の場合はレコードを復旧して紐づける
                     if (SetinitStatuResult.Result != (int)ErrCode.OK)
                     {
-                        SetinitStatuResult.Result = RecoverRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
+                        SetinitStatuResult.Result = MakeRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
                     }
                 }
                 // 新規入庫
@@ -443,7 +443,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 車両ステータスがなければ引き継ぐデータはない
             if (dto306t.rCnt == 0){
-                return 1;
+                result = 1;
+                return result;
             }
 
             // 作業実績だけある車両 または 来店通知IDが違う時は変更する
@@ -478,14 +479,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 車両ステータスと車両作業実績を復旧/紐づけをする(預かり車両の時)
+        /// 車両ステータスと車両作業実績を新しく作り紐づけをする(預かり車両の時)
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="cdRttOut"></param>
         /// <param name="cdVcl"></param>
         /// <returns></returns>
-        private int RecoverRttVehicle(string cdKaisya, string cdTenpo, decimal cdRttOut, decimal cdVcl)
+        private int MakeRttVehicle(string cdKaisya, string cdTenpo, decimal cdRttOut, decimal cdVcl)
         {
             // 出庫の来店通知を取得する
             NotifyVisitModel mdl225tOut = this.ServiceContext.ReceptionService.GetRaitenTutiOrg(cdRttOut);
