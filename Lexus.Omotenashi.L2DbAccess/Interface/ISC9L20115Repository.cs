@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2DbAccess.Interface
 {
@@ -65,6 +66,31 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
         int DeleteCancelVisitChip(decimal RaitenTutiId, string UketukeStatus);
+
+        /// <summary>
+        /// 入庫来店予約情報取得
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報</returns>
+        DataTable GetNyuukoRaitenYoyaku(decimal RaitenTutiId);
+
+        /// <summary>
+        /// 来店通知を作成
+        /// </summary>
+        /// <param name="dto">設定情報</param>
+        /// <param name="RaitenTutiId">出庫来店通知ID</param>
+        /// <returns>作成件数</returns>
+        int InsertRaitenTuuti(TVWL225TDTO dto, decimal RaitenTutiId);
+
+
+        /// <summary>
+        /// 来店通知ID更新
+        /// </summary>
+        /// <param name="Yoyakuid">予約ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新件数</returns>
+        int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId);
+
 
     }
 }

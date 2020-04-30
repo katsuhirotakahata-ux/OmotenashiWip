@@ -425,6 +425,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("KB_WASHMOTO")]
         public string KbWashMoto { get; set; }
+
+        /// <summary>
+        /// ‘Þ“X“úŽž
+        /// </summary>
+        [Column("DT_TAITEN")]
+        public DateTime? DtTaiten { get; set; }
     }
 }
 

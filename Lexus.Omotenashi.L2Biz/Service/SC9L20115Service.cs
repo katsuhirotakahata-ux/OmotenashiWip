@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
 using System.IO;
+using Lexus.Omotenashi.L0DbAccess;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -253,6 +254,84 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             return list;
+        }
+
+
+        /// <summary>
+        /// 入庫来店予約情報取得
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報</returns>
+        public SC9L20115NyukoRaitenYoyaku GetNyuukoRaitenYoyaku(decimal RaitenTutiId)
+        {
+            SC9L20115NyukoRaitenYoyaku date = null;
+
+            // 入庫来店予約情報取得
+            DataTable dt = this.DbContext.SC9L20115Repository.GetNyuukoRaitenYoyaku(RaitenTutiId);
+            if (dt.Rows.Count > 0)
+            {
+                date = new SC9L20115NyukoRaitenYoyaku();
+                CommonUtil.SetDTOValueFromDataTable(date, dt);
+            }
+
+            return date;
+        }
+
+
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        public decimal GetRaitentuutiId()
+        {
+            decimal id;
+
+            L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            id = l0DbCon.NotifyVisitRepository.GetRttCd();
+
+            return id;
+        }
+
+
+        /// <summary>
+        /// 来店通知を作成
+        /// </summary>
+        /// <param name="id">新規来店通知ID</param>
+        /// <param name="yoyaku">来店予約情報</param>
+        /// <param name="RaitenTutiId">出庫来店通知</param>
+        /// <returns>作成件数</returns>
+        public int InsertRaitenTuuti(decimal id, SC9L20115NyukoRaitenYoyaku yoyaku, decimal RaitenTutiId)
+        {
+            // 時間に変更
+            var date = System.DateTime.ParseExact(yoyaku.DtYoyaku + yoyaku.TmYotei, "yyyyMMddHHmm", null);
+
+            var raitenTuuti = new TVWL225TDTO()
+                {
+                    CdRtt = id,
+                    DtKenti = date,
+                    DtUketsike = date,
+                    KbInout = L2Constant.TVWL225TConst.KB_INOUT.In,
+                    CdYoyaku = yoyaku.CdYoyaku,
+                    CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Leaving,
+                    CdUkesya = this.UserId.Split('@')[0],
+                    DtTaiten = date
+                };
+
+            return this.DbContext.SC9L20115Repository.InsertRaitenTuuti(raitenTuuti, RaitenTutiId);
+
+        }
+
+
+        /// <summary>
+        /// 来店通知ID更新
+        /// </summary>
+        /// <param name="Yoyakuid">予約ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新件数</returns>
+        public int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId)
+        {
+            // 来店通知ID更新
+            return this.DbContext.SC9L20115Repository.UpdateRaitenTutiId(Yoyakuid, RaitenTutiId);
+
         }
 
         #endregion
