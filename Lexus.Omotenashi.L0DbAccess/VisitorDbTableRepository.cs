@@ -776,6 +776,63 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 車両作業実績を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="noActual"></param>
+        /// <returns></returns>
+        public TVWL313TDTO SelectPrimary(string kaisyaCd, decimal vehicleId, decimal noActual)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" SELECT CD_KAISYA     ");
+            sb.AppendLine("       ,CD_VCL        ");
+            sb.AppendLine("       ,NO_WORKACT    ");
+            sb.AppendLine("       ,CD_TENPO      ");
+            sb.AppendLine("       ,CD_YOYAKU     ");
+            sb.AppendLine("       ,CD_RTT        ");
+            sb.AppendLine("       ,CD_RTTOLD     ");
+            sb.AppendLine("       ,CD_STTSWORK   ");
+            sb.AppendLine("       ,DT_MAINTST    ");
+            sb.AppendLine("       ,DT_MAINTED    ");
+            sb.AppendLine("       ,CD_MAINTSTAT  ");
+            sb.AppendLine("       ,DD_WASHPLAN   ");
+            sb.AppendLine("       ,NO_WASH       ");
+            sb.AppendLine("       ,DT_WASHST     ");
+            sb.AppendLine("       ,DT_WASHED     ");
+            sb.AppendLine("       ,CD_WASHSTAT   ");
+            sb.AppendLine("       ,CD_WASHSYAIN  ");
+            sb.AppendLine("       ,DT_WIPEST     ");
+            sb.AppendLine("       ,DT_WIPEED     ");
+            sb.AppendLine("       ,CD_WIPESTAT   ");
+            sb.AppendLine("       ,CD_WIPESYAIN  ");
+            sb.AppendLine("       ,DT_SAKUSEI    ");
+            sb.AppendLine("       ,DT_KOSIN      ");
+            sb.AppendLine("       ,CD_SKSISYA    ");
+            sb.AppendLine("       ,CD_KSNSYA     ");
+            sb.AppendLine("       ,CD_SKSIKINO   ");
+            sb.AppendLine("       ,CD_KSNKINO     ");
+            sb.AppendLine("   FROM TVWL313T       ");
+            sb.AppendLine("   WHERE CD_KAISYA  = :CD_KAISYA  ");
+            sb.AppendLine("     AND CD_VCL     = :CD_VCL     ");
+            sb.AppendLine("     AND NO_WORKACT = :NO_WORKACT ");
+
+            DbCommand cmd = Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_VCL", vehicleId);
+            cmd.Add(":NO_WORKACT", noActual);
+
+            var dt = new DataTable();
+            this.Fill(dt, cmd);
+            TVWL313TDTO dto = new TVWL313TDTO();
+            dto.rCnt = dt.Rows.Count;
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        /// <summary>
         /// 作業実績Noを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>

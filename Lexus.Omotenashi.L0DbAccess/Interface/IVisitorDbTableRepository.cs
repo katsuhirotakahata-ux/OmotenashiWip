@@ -100,6 +100,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         TVWL313TDTO Select(string cdKaisya, string cdTenpo, int noActual);
         TVWL313TDTO SelectRtt(string cdKaisya, decimal cdVcl,  decimal rtt);
         TVWL313TDTO SelectYoyaku(string cdKaisya, decimal cdVcl, decimal cdYoyaku);
+        TVWL313TDTO SelectPrimary(string cdKaisya, decimal cdVcl, decimal noActual);
 
         /// <summary>
         /// 作業実績を追加する

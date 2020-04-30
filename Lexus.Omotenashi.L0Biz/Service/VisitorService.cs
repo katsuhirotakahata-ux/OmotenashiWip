@@ -438,11 +438,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             int cnt = 0, result = 0;
 
+            // 出庫の来店通知IDを利用して入庫の予約IDと来店通知IDを取得する
+            decimal? cdYoyakuIn, cdRttIn;
+            decimal[] resultNyukoInfo = GetInYoyakuIdCdRtt(kaisyaCd, tenpoCd, rttId);
+            cdYoyakuIn = resultNyukoInfo[0];
+            cdRttIn = resultNyukoInfo[1];
+
             // 車両ステータスを取得する
             TVWL306T_DTO dto306t = this.DbContext.TVWL306T.Select(kaisyaCd, vclid);
 
             // 車両ステータスがなければ引き継ぐデータはない
             if (dto306t.rCnt == 0){
+                result = 1;
+                return result;
+            }
+
+            // 車両ステータスの来店通知IDが入庫とも出庫とも違う場合は
+            // 入庫の際に受付完了が行われていない
+            if (dto306t.rttId != rttId && dto306t.rttId != cdRttIn)
+            {
                 result = 1;
                 return result;
             }
@@ -454,6 +468,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cnt == 0) result = 1;
             }
 
+            // 車両ステータスの値を使い車両作業実績を取得する
+            TVWL313TDTO dto313t = new TVWL313TDTO();
+            dto313t = DbContext.TVWL313T.SelectPrimary(kaisyaCd, vclid, (decimal)dto306t.noActual);
+
+            // 車両作業実績が取得できない場合
+            if (dto313t.rCnt == 0)
+            {
+                result = 2;
+                return result;
+            }
+
+            // 車両作業実績の予約IDが入庫の予約IDでない場合
+            if (dto313t.cdYoyaku != cdYoyakuIn)
+            {
+                result = 2;
+                return result;
+            }
 
             // 車両作業実績の来店通知IDの紐づけを変更する
             cnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclid, (decimal)dto306t.noActual, dto306t.rttId, rttId);
@@ -488,45 +519,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private int MakeRttVehicle(string cdKaisya, string cdTenpo, decimal cdRttOut, decimal cdVcl)
         {
-            // 出庫の来店通知を取得する
-            NotifyVisitModel mdl225tOut = this.ServiceContext.ReceptionService.GetRaitenTutiOrg(cdRttOut);
-            if (mdl225tOut == null || mdl225tOut.CdRtt == 0)
-            {
-                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2})", 1, cdRttOut, cdVcl));
-            }
-
-
-            // 出庫の来店予定リストDBからSMB予約IDを取得する
-            string cdSmbyoyakuIdOut = this.DbContext.TVWL101T.GetSmbYoyakuId(mdl225tOut.CdYoyaku);
-            if (string.IsNullOrEmpty(cdSmbyoyakuIdOut))
-            {
-                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdYoyakuOut:{3})", 2, cdRttOut, cdVcl, mdl225tOut.CdYoyaku));
-            }
-
-
-            // 出庫のSMB予約IDを利用して入庫のSMB予約IDを作成する
-            string cdSmbyoyakuIdIn = String.Concat("0", cdSmbyoyakuIdOut.Substring(1,9));
-
-
-            // 入庫の来店予定リストDBから予約IDと来店通知IDを取得する
+            // 出庫の来店通知IDを利用して入庫の予約IDと来店通知IDを取得する
             decimal? cdYoyakuIn, cdRttIn;
-            decimal[] result = this.DbContext.TVWL101T.GetYoyakuIdCdRtt(cdKaisya, cdTenpo, cdSmbyoyakuIdIn);
-            if (result == null || result.Length != 2)
-            {
-                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdSmbyoyakuIdIn:{3})", 3, cdRttOut, cdVcl, cdSmbyoyakuIdIn));
-            }
-            else
-            {
-                cdYoyakuIn  = result[0];
-                cdRttIn     = result[1];
-            }
-
-            // 入庫の予約IDまたは来店通知IDに有効値が入っていない場合
-            if (cdYoyakuIn == null || cdRttIn == null || cdYoyakuIn == 0 || cdRttIn == 0)
-            {
-                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdSmbyoyakuIdIn:{3},cdYoyakuIn:{4},cdRttIn:{5})", 4, cdRttOut, cdVcl, cdSmbyoyakuIdIn, cdYoyakuIn, cdRttIn));
-            }
-
+            decimal[] resultInInfo = GetInYoyakuIdCdRtt(cdKaisya, cdTenpo, cdRttOut);
+            cdYoyakuIn = resultInInfo[0];
+            cdRttIn = resultInInfo[1];
 
             // 車両作業実績から作業実績番号を取得し、採番する
             int nextNoWorkAct = this.DbContext.TVWL313T.GetMaxActual(cdKaisya, cdVcl);
@@ -559,7 +556,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (DbContext.TVWL306T.Insert(dtoSet306t) == 0)
                 {
-                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 5, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
+                    throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 1, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
                 }
             }
             else
@@ -571,7 +568,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 車両ステータステーブルの、ロケーション・カギ情報以外を初期値で更新する
                     if (DbContext.VisitorRepository.UpdateVehicleDataPart(cdKaisya, cdTenpo, cdRttOut, cdVcl, null, plan) == 0)
                     {
-                        throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 6, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
+                        throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 2, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
                     }
                 }
                 else
@@ -579,7 +576,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // それ以外の場合、車両ステータステーブルを初期値で更新する
                     if (DbContext.VisitorRepository.UpdateVehicleData(cdKaisya, cdTenpo, cdRttOut, cdVcl, null, plan) == 0)
                     {
-                        throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 7, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
+                        throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4},ddWashPlan:{5},noWash:{6})", 3, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct, plan.ddWashplan, plan.noWash));
                     }
                 }
             }
@@ -591,7 +588,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (2 <= dto313t.rCnt)
             {
                 // 車両作業実績に予約IDに紐付いたレコードが 2 件以上ある場合
-                throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},cdYoyakuIn:{4})", 8, cdRttOut, cdVcl, cdRttIn, cdYoyakuIn));
+                throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},cdYoyakuIn:{4})", 4, cdRttOut, cdVcl, cdRttIn, cdYoyakuIn));
             }
             else if (dto313t.rCnt == 0)
             {
@@ -610,7 +607,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (this.DbContext.TVWL313T.Insert(dtoSet313t) == 0)
                 {
-                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4})", 9, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct));
+                    throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4})", 5, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct));
                 }
             }
             else
@@ -618,7 +615,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 存在したレコードの予約IDをNULLで更新し紐付けを解除する
                 if (this.DbContext.TVWL313T.UpdateYoyakuDelete(cdKaisya, cdVcl, (decimal)cdYoyakuIn) == 0)
                 {
-                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},cdYoyakuIn:{4})", 10, cdRttOut, cdVcl, cdRttIn, cdYoyakuIn));
+                    throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},cdYoyakuIn:{4})", 6, cdRttOut, cdVcl, cdRttIn, cdYoyakuIn));
                 }
 
                 // 存在したレコードの値を利用してレコードを追加する
@@ -647,7 +644,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (this.DbContext.TVWL313T.Insert(dtoSet313t) == 0)
                 {
-                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4})", 11, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct));
+                    throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},noActual:{4})", 7, cdRttOut, cdVcl, cdRttIn, nextNoWorkAct));
                 }
             }
 
@@ -657,12 +654,63 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 if (this.DbContext.TVWL315T.UpDateRtt(cdKaisya, cdTenpo, plan.ddWashplan, (decimal)plan.noWash, cdRttOut) == 0)
                 {
-                    throw new ApplicationException(string.Format("Vehicle Recover rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},ddWashPlan:{4},noWash:{5})", 12, cdRttOut, cdVcl, cdRttIn, plan.ddWashplan, plan.noWash));
+                    throw new ApplicationException(string.Format("Vehicle Make rtt Error Code:{0} param=(cdRttOut:{1},cdVcl:{2},cdRttIn:{3},ddWashPlan:{4},noWash:{5})", 8, cdRttOut, cdVcl, cdRttIn, plan.ddWashplan, plan.noWash));
                 }
             }
 
 
             return (int)ErrCode.OK;
+        }
+
+        /// <summary>
+        /// 出庫の来店通知IDを利用して入庫の予約IDと来店通知IDを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRttOut"></param>
+        /// <returns></returns>
+        private decimal[] GetInYoyakuIdCdRtt(string cdKaisya, string cdTenpo, decimal cdRttOut)
+        {
+            // 出庫の来店通知を取得する
+            NotifyVisitModel mdl225tOut = this.ServiceContext.ReceptionService.GetRaitenTutiOrg(cdRttOut);
+            if (mdl225tOut == null || mdl225tOut.CdRtt == 0)
+            {
+                throw new ApplicationException(string.Format("Get In YoyakuId & CdRtt Error Code:{0} param=(cdRttOut:{1})", 1, cdRttOut));
+            }
+
+
+            // 出庫の来店予定リストDBからSMB予約IDを取得する
+            string cdSmbyoyakuIdOut = this.DbContext.TVWL101T.GetSmbYoyakuId(mdl225tOut.CdYoyaku);
+            if (string.IsNullOrEmpty(cdSmbyoyakuIdOut))
+            {
+                throw new ApplicationException(string.Format("Get In YoyakuId & CdRtt Error Code:{0} param=(cdRttOut:{1},cdYoyakuOut:{2})", 2, cdRttOut, mdl225tOut.CdYoyaku));
+            }
+
+
+            // 出庫のSMB予約IDを利用して入庫のSMB予約IDを作成する
+            string cdSmbyoyakuIdIn = String.Concat("0", cdSmbyoyakuIdOut.Substring(1, 9));
+
+
+            // 入庫の来店予定リストDBから予約IDと来店通知IDを取得する
+            decimal? cdYoyakuIn, cdRttIn;
+            decimal[] result = this.DbContext.TVWL101T.GetYoyakuIdCdRtt(cdKaisya, cdTenpo, cdSmbyoyakuIdIn);
+            if (result == null || result.Length != 2)
+            {
+                throw new ApplicationException(string.Format("Get In YoyakuId & CdRtt Error Code:{0} param=(cdRttOut:{1},cdSmbyoyakuIdIn:{2})", 3, cdRttOut, cdSmbyoyakuIdIn));
+            }
+            else
+            {
+                cdYoyakuIn = result[0];
+                cdRttIn = result[1];
+            }
+
+            // 入庫の予約IDまたは来店通知IDに有効値が入っていない場合
+            if (cdYoyakuIn == null || cdRttIn == null || cdYoyakuIn == 0 || cdRttIn == 0)
+            {
+                throw new ApplicationException(string.Format("Get In YoyakuId & CdRtt Error Code:{0} param=(cdRttOut:{1},cdSmbyoyakuIdIn:{2},cdYoyakuIn:{3},cdRttIn:{4})", 4, cdRttOut, cdSmbyoyakuIdIn, cdYoyakuIn, cdRttIn));
+            }
+
+            return result;
         }
 
         #endregion 
