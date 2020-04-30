@@ -112,8 +112,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return null;
             }
 
-            decimal? cdYoyaku = System.Convert.ToDecimal(dt.Rows[0].Field<object>(0).ToString());
-            decimal? cdRtt = System.Convert.ToDecimal(dt.Rows[0].Field<object>(1).ToString());
+            decimal? cdYoyaku;
+            if (dt.Rows[0].Field<object>(0) != null)
+                cdYoyaku = System.Convert.ToDecimal(dt.Rows[0].Field<object>(0).ToString());
+            else
+                cdYoyaku = 0;
+
+            decimal? cdRtt;
+            if (dt.Rows[0].Field<object>(1) != null)
+                cdRtt = System.Convert.ToDecimal(dt.Rows[0].Field<object>(1).ToString());
+            else
+                cdRtt = 0;
 
             return new decimal[] { (decimal)cdYoyaku, (decimal)cdRtt };
         }
