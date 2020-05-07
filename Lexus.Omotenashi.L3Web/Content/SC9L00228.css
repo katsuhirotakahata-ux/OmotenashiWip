@@ -438,12 +438,14 @@ body {
 .mati-gaisyutu table td {
   text-align: center;
   width: 420px;
+  vertical-align: middle;
 }
 
 .mati-gaisyutu-button {
   cursor: pointer;
   font-size: 32px;
   width: 300px;
+  margin: 20px;
 }
 
   .mati-gaisyutu-button.active {
@@ -639,19 +641,19 @@ body {
 
 .confirm-cancel-button {
   color: #fff;
-  background-color: #f33;
+  background-color: #33f;
   width: 200px;
   height: 60px;
 }
 
   .confirm-cancel-button:hover {
     color: #fff;
-  background-color: #f66;
+  background-color: #66f;
   }
 
   .confirm-cancel-button:focus {
     color: #fff;
-  background-color: #f66;
+  background-color: #66f;
   }
 
 .confirm-ok-button {
