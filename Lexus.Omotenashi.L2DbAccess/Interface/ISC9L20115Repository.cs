@@ -70,9 +70,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <summary>
         /// 入庫来店予約情報取得
         /// </summary>
-        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店日</param>
         /// <returns>入庫来店予約情報</returns>
-        DataTable GetNyuukoRaitenYoyaku(decimal RaitenTutiId);
+        DataTable GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
 
         /// <summary>
         /// 来店通知を作成

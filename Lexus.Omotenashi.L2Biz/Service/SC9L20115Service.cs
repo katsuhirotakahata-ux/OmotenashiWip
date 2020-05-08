@@ -260,14 +260,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 入庫来店予約情報取得
         /// </summary>
-        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店日</param>
         /// <returns>入庫来店予約情報</returns>
-        public SC9L20115NyukoRaitenYoyaku GetNyuukoRaitenYoyaku(decimal RaitenTutiId)
+        public SC9L20115NyukoRaitenYoyaku GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
             SC9L20115NyukoRaitenYoyaku date = null;
 
             // 入庫来店予約情報取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetNyuukoRaitenYoyaku(RaitenTutiId);
+            DataTable dt = this.DbContext.SC9L20115Repository.GetNyuukoRaitenYoyaku(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
             if (dt.Rows.Count > 0)
             {
                 date = new SC9L20115NyukoRaitenYoyaku();

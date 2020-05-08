@@ -444,9 +444,13 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 入庫来店予約情報取得
         /// </summary>
-        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店日</param>
         /// <returns>入庫来店予約情報</returns>
-        public DataTable GetNyuukoRaitenYoyaku(decimal RaitenTutiId)
+        public DataTable GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
             DataTable dt = new DataTable();
 
@@ -467,13 +471,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("            '0' || substr(CD_SMBYOYAKU, 2)");
                 sql.AppendLine("        FROM TVWL101T");
                 sql.AppendLine("        WHERE");
-                sql.AppendLine("            CD_YOYAKU = ");
-                sql.AppendLine("                (");
-                sql.AppendLine("                    SELECT CD_YOYAKU");
-                sql.AppendLine("                    FROM TVWL225T");
-                sql.AppendLine("                    WHERE ");
-                sql.AppendLine("                        CD_RTT = :CD_RTT");
-                sql.AppendLine("                )");
+                sql.AppendLine("            CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("                    AND CD_TENPO = :CD_TENPO  ");
+                sql.AppendLine("                    AND CD_VCL = :CD_VCL  ");
+                sql.AppendLine("                    AND CD_CSTMR = :CD_CSTMR  ");
+                sql.AppendLine("                    AND DT_YOYAKU = :DT_RAITEN ");
                 sql.AppendLine("            AND CD_NYUSYUKKO IN ('" + L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORINOSYA + "', '"
                     + L3Constant.DB_L1.CD_NYUSYUKKO.NOSYA + "', '"
                     + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_HIKITORI + "', '"
@@ -483,7 +485,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_RTT", RaitenTutiId);
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":DT_RAITEN", dtRaiten);
 
                 // 実行
                 this.Fill(dt, command);
