@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch {1}", DateTime.Now, FUNC_ID);
 
             //バッチ処理開始時間をログ出力
-            Log.Info(string.Format("TransactionDataDeleteBatch Start. "));
+            Log.Info(string.Format("StaffDataDeleteBatch Start. "));
 
             try
             {
@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
                     if (batchTargetList == null || !batchTargetList.Any())
                     {
                         // 処理対象が存在しない場合は処理終了
-                        Log.Info(string.Format("TransactionDataDeleteBatch End. No Processing Target"));
+                        Log.Info(string.Format("StaffDataDeleteBatch End. No Processing Target"));
                         Environment.Exit(0);
                         return;
                     }
@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch {1}", DateTime.Now, FUNC_ID);
 
                 //バッチ処理終了時間をログ出力
-                Log.Info(string.Format("TransactionDataDeleteBatch End. "));
+                Log.Info(string.Format("StaffDataDeleteBatch End. "));
             }
             catch (Exception ex)
             {
