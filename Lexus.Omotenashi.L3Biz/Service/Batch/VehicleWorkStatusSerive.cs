@@ -196,7 +196,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (0 < m_CdSMBYoyakuList.Count)
             {
                 // 作業完了予定日時取得(SMB)
-                List<ChangedWorkEndDateDTO> workEndDateTime = DbContext.VehicleWorkStatus.GetWorkEndDateTime(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+                List<ChangedWorkEndDateDTO> workEndDateTime = DbContext.VehicleWorkStatus.GetWorkEndDateTime(ck.KaisyaCd, ck.TenpoCd, m_CdSMBYoyakuList);
 #if false
                 workEndDateTime = new List<ChangedWorkEndDateDTO>();
                 workEndDateTime.Add(new ChangedWorkEndDateDTO() 
@@ -226,8 +226,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                                                                               TmWorkEnd    = omotenashi.TmSagyoEnd,
                                                                                               DdWorkEndSMB = smb.DdWorkEnd,
                                                                                               TmWorkEndSMB = smb.TmWorkEnd,
-                                                                                          })
-                                                                                          .ToList();
+                                                                                              DtKosin      = smb.DtKosin,
+                                                                                              DtUketsike   = omotenashi.DtUketsike,
+                                                                                          }).Where(x => m_DtLastUpdate <= x.DtUketsike || m_DtLastUpdate <= x.DtKosin).ToList();
                     // 作業完了年月日・時間に差分が有る車両を取得する
                     changedWorkEndModel = workEndModel.Where(data => data.DdWorkEnd != data.DdWorkEndSMB ||
                                                                      data.TmWorkEnd != data.TmWorkEndSMB).ToList();
@@ -293,7 +294,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (0 < m_CdSMBYoyakuList.Count)
             {
                 // 表SMBから作業実績を取得する
-                List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+                List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_CdSMBYoyakuList);
 #if false
                 workStatusSMBList = new List<WorkStatusSMBDTO>();
                 workStatusSMBList.Add(new WorkStatusSMBDTO()
@@ -332,8 +333,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                                                                           KbKoutei = smb.KbKoutei,
                                                                                           CdRtt = omotenashi.CdRtt,
                                                                                           CdVcl = omotenashi.CdVcl,
+                                                                                          DtUketsike = omotenashi.DtUketsike
 
-                                                                                      }).ToList();
+                                                                                      }).Where(x => m_DtLastUpdate <= x.DtUketsike || m_DtLastUpdate <= x.DtKosin).ToList();
 
                     // 変換
                     workStatusModelList = new List<WorkStatusModel>();

@@ -61,6 +61,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業完了予定時間(SMB)
         /// </summary>
         public string TmWorkEndSMB { get; set; }
+
+        /// <summary>
+        /// 更新日時(SMB)
+        /// </summary>
+        public DateTime DtKosin { get; set; }
+
+        /// <summary>
+        /// 受付日時(おもてなし)
+        /// </summary>
+        public DateTime DtUketsike { get; set; }
     }
 
 

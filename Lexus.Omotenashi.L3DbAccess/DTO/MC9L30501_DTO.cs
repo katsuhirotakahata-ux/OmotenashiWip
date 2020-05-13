@@ -26,6 +26,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("TM_WORK_END")]
         public string TmWorkEnd { get; set; }
+
+        /// <summary>
+        /// 更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
     }
 
     /// <summary>
@@ -81,6 +87,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("TM_SGYOED")]
         public string TmSagyoEnd { get; set; }
 
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        [Column("DT_UKETSIKE")]
+        public DateTime DtUketsike { get; set; }
     }
 
     /// <summary>
@@ -165,6 +176,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("DT_CHUDAN")]
         public string DtChudan { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        [Column("DT_UKETSIKE")]
+        public DateTime DtUketsike { get; set; }
     }
 
     /// <summary>
