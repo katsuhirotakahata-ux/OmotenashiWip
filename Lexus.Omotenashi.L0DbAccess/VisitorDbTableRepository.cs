@@ -1051,6 +1051,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   TVWL313T                       ");
             sb.AppendLine(" SET                              ");
             sb.AppendLine("    CD_YOYAKU    = NULL           ");
+            sb.AppendLine("  , DD_WASHPLAN  = NULL           ");
+            sb.AppendLine("  , NO_WASH      = NULL           ");
             sb.AppendLine("  , DT_KOSIN     = :now           ");
             sb.AppendLine("  , CD_KSNSYA    = :USER_ID       ");
             sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID    ");
