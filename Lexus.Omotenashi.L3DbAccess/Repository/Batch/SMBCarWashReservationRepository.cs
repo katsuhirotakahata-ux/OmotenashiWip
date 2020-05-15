@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_TENPO,
                         T101.CD_VCL,
                         T101.CD_YOYAKU,
-                        T101.CD_RTT,
+                        T315.CD_RTT,
                         T101.DD_SGYOED,
                         T101.TM_SGYOED,
                         T101.DT_YOYAKU,

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css?201901251344")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00231.css?201705261700")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201908301700")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?202002121322")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?201807111000")" />
 
   <!-- script -->
@@ -30,7 +30,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00231.js?201705261700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201902041020")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201709071330")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?202004201340")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201707291300")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/jquery.flickEndless-1.0.3.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
@@ -139,11 +139,11 @@
               <div class="mati-gaisyutu">
                 <table>
                   <tr>
-                    <td><button id="smb-mati" class="mati-gaisyutu-button">待ち</button></td>
-                    <td><button id="smb-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
-                  </tr>
-                  <tr>
-                    <td></td>
+                    <td>
+                        <button id="smb-mati" class="mati-gaisyutu-button">待ち</button>
+                        <button id="smb-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                        <button id="smb-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                    </td>
                     <td>
                       <div class="returntime-box">
                         <div id="smb-returntime-ctrl" class="drumroll">
@@ -262,11 +262,11 @@
               <div class="mati-gaisyutu">
                 <table>
                   <tr>
-                    <td><button id="carwash-mati" class="mati-gaisyutu-button">待ち</button></td>
-                    <td><button id="carwash-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
-                  </tr>
-                  <tr>
-                    <td></td>
+                    <td>
+                        <button id="carwash-mati" class="mati-gaisyutu-button">待ち</button>
+                        <button id="carwash-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                        <button id="carwash-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                    </td>
                     <td>
                       <div class="returntime-box">
                         <div id="carwash-returntime-ctrl" class="drumroll">
@@ -346,11 +346,11 @@
               <div class="mati-gaisyutu">
                 <table>
                   <tr>
-                    <td><button id="other-mati" class="mati-gaisyutu-button">待ち</button></td>
-                    <td><button id="other-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
-                  </tr>
-                  <tr>
-                    <td></td>
+                    <td>
+                        <button id="other-mati" class="mati-gaisyutu-button">待ち</button>
+                        <button id="other-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                        <button id="other-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                    </td>
                     <td>
                       <div class="returntime-box">
                         <div id="other-returntime-ctrl" class="drumroll">
@@ -381,11 +381,11 @@
               <div class="mati-gaisyutu">
                 <table>
                   <tr>
-                    <td><button id="service-mati" class="mati-gaisyutu-button">待ち</button></td>
-                    <td><button id="service-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
-                  </tr>
-                  <tr>
-                    <td></td>
+                    <td>
+                        <button id="service-mati" class="mati-gaisyutu-button">待ち</button>
+                        <button id="service-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                        <button id="service-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                    </td>
                     <td>
                       <div class="returntime-box">
                         <div id="service-returntime-ctrl" class="drumroll">

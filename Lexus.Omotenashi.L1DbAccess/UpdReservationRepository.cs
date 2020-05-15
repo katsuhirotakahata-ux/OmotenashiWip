@@ -474,7 +474,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":TM_SGYOST", dto.TmSgyost ?? string.Empty);
                         command.Add(":CD_JISEKIST", dto.CdJisekiSt ?? string.Empty);
                         command.Add(":DT_SYUKOYT", dto.DtSyukoyt);
-                        command.Add(":KB_SENSHA", dto.KbSensha);
+                        command.Add(":KB_SENSHA", dto.KbSensha ?? string.Empty);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
