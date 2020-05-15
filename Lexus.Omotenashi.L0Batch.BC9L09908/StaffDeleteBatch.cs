@@ -76,6 +76,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
                         {
                             // ロールバック
                             context.Abort();
+                            Log.Error(string.Format("CdKaisya:{0};CdTenpo:{1}", item.CdKaisya, item.CdTenpo));
                             Log.Error(ex.ToString());
                         }
                     }
