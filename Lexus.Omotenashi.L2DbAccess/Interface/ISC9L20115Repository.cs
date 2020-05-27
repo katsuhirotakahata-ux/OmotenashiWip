@@ -67,6 +67,17 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <returns>更新結果</returns>
         int DeleteCancelVisitChip(decimal RaitenTutiId, string UketukeStatus);
 
+
+        /// <summary>
+        /// 入庫来店予約情報取得(来店通知IDから来店予約が紐づけられるとき)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtRaiten">来店日</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報</returns>
+        DataTable GetNyuukoRaitenYoyakuFromRaitenTuuti(string cdKaisya, string cdTenpo, string dtRaiten, decimal RaitenTutiId);
+
         /// <summary>
         /// 入庫来店予約情報取得
         /// </summary>

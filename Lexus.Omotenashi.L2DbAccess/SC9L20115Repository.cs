@@ -441,6 +441,67 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
 
+
+        /// <summary>
+        /// 入庫来店予約情報取得(来店通知IDから来店予約が紐づけられるとき)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtRaiten">来店日</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報</returns>
+        public DataTable GetNyuukoRaitenYoyakuFromRaitenTuuti(string cdKaisya, string cdTenpo, string dtRaiten, decimal RaitenTutiId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT");
+                sql.AppendLine("    T101.CD_RTT");
+                sql.AppendLine("    , T101.CD_YOYAKU");
+                sql.AppendLine("    , T101.DT_YOYAKU");
+                sql.AppendLine("    , T101.TM_YOTEI");
+                sql.AppendLine("FROM TVWL101T T101");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("    CD_SMBYOYAKU IN ");
+                sql.AppendLine("        (");
+                sql.AppendLine("            SELECT ");
+                sql.AppendLine("                '0' || substr(CD_SMBYOYAKU, 2)");
+                sql.AppendLine("            FROM TVWL101T");
+                sql.AppendLine("            WHERE");
+                sql.AppendLine("                CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("                AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("                AND CD_RTT =  :CD_RTT");
+                sql.AppendLine("                AND CD_NYUSYUKKO IN ('" + L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORINOSYA + "', '"
+                                                                              + L3Constant.DB_L1.CD_NYUSYUKKO.NOSYA + "', '"
+                                                                              + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_HIKITORI + "', '"
+                                                                              + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_AZUKARI + "')");
+                sql.AppendLine("                AND CD_STATUS = '" + L1Constant.TVWL101TConst.CD_STATUS.ComingStore + "'");
+                sql.AppendLine("        )");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("    AND DT_YOYAKU <> :DT_RAITEN ");
+                // 当日以外
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":DT_RAITEN", dtRaiten);
+                command.Add(":CD_RTT", RaitenTutiId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
+
+
+
         /// <summary>
         /// 入庫来店予約情報取得
         /// </summary>
@@ -465,21 +526,28 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("          , T101.TM_YOTEI");
                 sql.AppendLine("FROM TVWL101T T101");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("          CD_SMBYOYAKU = ");
+                sql.AppendLine("          CD_SMBYOYAKU IN ");
                 sql.AppendLine("            (");
-                sql.AppendLine("                SELECT ");
-                sql.AppendLine("                    '0' || substr(CD_SMBYOYAKU, 2)");
-                sql.AppendLine("                FROM TVWL101T");
-                sql.AppendLine("                WHERE");
-                sql.AppendLine("                      CD_KAISYA = :CD_KAISYA  ");
-                sql.AppendLine("                  AND CD_TENPO = :CD_TENPO  ");
-                sql.AppendLine("                  AND CD_VCL = :CD_VCL  ");
-                sql.AppendLine("                  AND CD_CSTMR = :CD_CSTMR  ");
-                sql.AppendLine("                  AND DT_YOYAKU = :DT_RAITEN ");
-                sql.AppendLine("                  AND CD_NYUSYUKKO IN ('" + L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORINOSYA + "', '"
-                                                                    + L3Constant.DB_L1.CD_NYUSYUKKO.NOSYA + "', '"
-                                                                    + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_HIKITORI + "', '"
-                                                                    + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_AZUKARI + "')");
+                sql.AppendLine("                SELECT '0' || substr(CD_SMBYOYAKU, 2)");
+                sql.AppendLine("                FROM");
+                sql.AppendLine("                 (");
+                sql.AppendLine("                    SELECT ");
+                sql.AppendLine("                        CD_SMBYOYAKU");
+                sql.AppendLine("                        , RANK() over(order by TM_YOTEI) RANK");
+                sql.AppendLine("                    FROM TVWL101T");
+                sql.AppendLine("                    WHERE");
+                sql.AppendLine("                          CD_KAISYA = :CD_KAISYA  ");
+                sql.AppendLine("                      AND CD_TENPO = :CD_TENPO  ");
+                sql.AppendLine("                      AND CD_VCL = :CD_VCL  ");
+                sql.AppendLine("                      AND CD_CSTMR = :CD_CSTMR  ");
+                sql.AppendLine("                      AND DT_YOYAKU = :DT_RAITEN ");
+                sql.AppendLine("                      AND CD_NYUSYUKKO IN ('" + L3Constant.DB_L1.CD_NYUSYUKKO.HIKITORINOSYA + "', '"
+                                                                                + L3Constant.DB_L1.CD_NYUSYUKKO.NOSYA + "', '"
+                                                                                + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_HIKITORI + "', '"
+                                                                                + L3Constant.DB_L1.CD_NYUSYUKKO.HIKIWATASHI_AZUKARI + "')");
+                sql.AppendLine("                      AND CD_STATUS = '" + L1Constant.TVWL101TConst.CD_STATUS.ComingStore + "'");
+                sql.AppendLine("                 )");
+                sql.AppendLine("               WHERE RANK = 1");
                 sql.AppendLine("            )");
                 sql.AppendLine("          AND CD_KAISYA = :CD_KAISYA  ");
                 sql.AppendLine("          AND CD_TENPO = :CD_TENPO");

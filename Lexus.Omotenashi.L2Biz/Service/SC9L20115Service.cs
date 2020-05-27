@@ -265,20 +265,26 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="dtRaiten">来店日</param>
-        /// <returns>入庫来店予約情報</returns>
-        public SC9L20115NyukoRaitenYoyaku GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報リスト</returns>
+        public List<SC9L20115NyukoRaitenYoyaku> GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal RaitenTutiId)
         {
-            SC9L20115NyukoRaitenYoyaku date = null;
+            // 入庫来店予約情報リスト
+            List<SC9L20115NyukoRaitenYoyaku> dateList = new List<SC9L20115NyukoRaitenYoyaku>();
 
-            // 入庫来店予約情報取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetNyuukoRaitenYoyaku(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
-            if (dt.Rows.Count > 0)
+            // 来店通知IDから入庫来店予約情報取得
+            DataTable dt = this.DbContext.SC9L20115Repository.GetNyuukoRaitenYoyakuFromRaitenTuuti(cdKaisya, cdTenpo, dtRaiten, RaitenTutiId);
+            // 来店通知IDから入庫来店予約情報取得を取得できなかった場合
+            if (dt.Rows.Count == 0)
             {
-                date = new SC9L20115NyukoRaitenYoyaku();
-                CommonUtil.SetDTOValueFromDataTable(date, dt);
+                // 当日出庫予約内で来店予定時間の早い予約の入庫来店予約情報取得(同時刻に複数予約が有る場合は複数取得)
+                dt = this.DbContext.SC9L20115Repository.GetNyuukoRaitenYoyaku(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
             }
 
-            return date;
+            // 取得した入庫来店予約情報取得をリストに詰める
+            CommonUtil.SetDTOListValueFromDataTable(dateList, dt);
+
+            return dateList;
         }
 
 

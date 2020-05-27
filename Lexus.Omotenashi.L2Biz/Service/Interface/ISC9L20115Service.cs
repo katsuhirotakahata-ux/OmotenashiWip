@@ -82,8 +82,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="dtRaiten">来店日</param>
-        /// <returns>入庫来店予約情報</returns>
-        SC9L20115NyukoRaitenYoyaku GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報リスト</returns>
+        List<SC9L20115NyukoRaitenYoyaku> GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal RaitenTutiId);
 
         /// <summary>
         /// 来店通知IDを取得

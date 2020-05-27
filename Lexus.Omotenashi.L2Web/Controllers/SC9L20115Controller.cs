@@ -895,21 +895,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // 入庫来店予約情報取得
-                    SC9L20115NyukoRaitenYoyaku nyuukoRaitenYoyaku = this.Context.SC9L20115Service.GetNyuukoRaitenYoyaku(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"));
+                    List<SC9L20115NyukoRaitenYoyaku> nyuukoRaitenYoyakuList = this.Context.SC9L20115Service.GetNyuukoRaitenYoyaku(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
                     // 入庫来店予約があり、来店通知IDが無い場合
-                    if (nyuukoRaitenYoyaku != null && nyuukoRaitenYoyaku.CdRtt == 0)
+                    foreach (SC9L20115NyukoRaitenYoyaku nyuukoRaitenYoyaku in nyuukoRaitenYoyakuList)
                     {
-                        // 来店通知IDを取得
-                        decimal newRaitenTuutiId = this.Context.SC9L20115Service.GetRaitentuutiId();
+                        if ( nyuukoRaitenYoyaku.CdRtt == 0)
+                        {
+                            // 来店通知IDを取得
+                            decimal newRaitenTuutiId = this.Context.SC9L20115Service.GetRaitentuutiId();
 
-                        // 来店通知を作成
-                        this.Context.SC9L20115Service.InsertRaitenTuuti(newRaitenTuutiId, nyuukoRaitenYoyaku, RaitenTutiId);
+                            // 来店通知を作成
+                            this.Context.SC9L20115Service.InsertRaitenTuuti(newRaitenTuutiId, nyuukoRaitenYoyaku, RaitenTutiId);
 
-                        // 予約情報の来店通知IDを更新
-                        this.Context.SC9L20115Service.UpdateRaitenTutiId(nyuukoRaitenYoyaku.CdYoyaku, newRaitenTuutiId);
+                            // 予約情報の来店通知IDを更新
+                            this.Context.SC9L20115Service.UpdateRaitenTutiId(nyuukoRaitenYoyaku.CdYoyaku, newRaitenTuutiId);
                     
+                        }
                     }
-
 
                     var tAreaCd = GetTAreaCd(raitenTuti.CdTFloor, raitenTuti.CdTArea);
                     SetinitStatusAcceptCompResult result = new SetinitStatusAcceptCompResult();
