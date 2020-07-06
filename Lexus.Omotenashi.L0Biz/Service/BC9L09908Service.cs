@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 foreach (BC9L09908DTO date in deleteDate)
                 {
                     // ダミーログインマスタ削除
-                    this.DbContext.BC9L09908.DeleteDummyLogin(date.CdKaisya, date.CdSyain);
+                    this.DbContext.BC9L09908.DeleteDummyLogin(date.CdKaisya, date.CdSyain, date.CdTenpo);
                     // スタッフ付加削除
                     this.DbContext.BC9L09908.DeleteStaffAdd(date.CdKaisya, date.CdSyain, date.CdTenpo);
                 }

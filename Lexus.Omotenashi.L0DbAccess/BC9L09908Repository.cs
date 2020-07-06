@@ -198,8 +198,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>削除件数</returns>
-        public int DeleteDummyLogin(string cdKaisya, string cdSyain)
+        public int DeleteDummyLogin(string cdKaisya, string cdSyain, string cdTenpo)
         {
             int ret = 0;
             using (DbCommand command = this.Connection.CreateCommand())
@@ -210,12 +211,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" DELETE  ");
                 sql.AppendLine("   FROM TVWL001M ");
                 sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_SYOZOTEN = :CD_TENPO ");
                 sql.AppendLine("    AND CD_SYAIN = :CD_SYAIN ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_SYAIN", cdSyain);
 
                 ret = this.ExecuteNonQuery(command);

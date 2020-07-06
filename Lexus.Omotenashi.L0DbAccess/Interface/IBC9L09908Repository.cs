@@ -42,8 +42,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>削除件数</returns>
-        int DeleteDummyLogin(string cdKaisya, string cdSyain);
+        int DeleteDummyLogin(string cdKaisya, string cdSyain, string cdTenpo);
 
         /// <summary>
         /// スタッフ付加情報削除
