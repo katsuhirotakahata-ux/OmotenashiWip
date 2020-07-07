@@ -98,6 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IBC9L09904Repository _BC9L09904Repository;
         private IBC9L09906Repository _BC9L09906Repository;
         private IBC9L09907Repository _BC9L09907Repository;
+        private IBC9L09908Repository _BC9L09908Repository;
 
         private ISC9L09814Repository _ISC9L09814;
 
@@ -440,6 +441,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IBC9L09907Repository BC9L09907
         {
             get { return _BC9L09907Repository ?? (_BC9L09907Repository = new BC9L09907Repository(this)); }
+        }
+
+        public IBC9L09908Repository BC9L09908
+        {
+            get { return _BC9L09908Repository ?? (_BC9L09908Repository = new BC9L09908Repository(this)); }
         }
 
         #region テーブルアクセス

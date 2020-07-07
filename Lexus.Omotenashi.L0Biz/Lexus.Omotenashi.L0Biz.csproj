@@ -212,6 +212,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BC9L09904Service.cs" />
     <Compile Include="Service\BC9L09906Service.cs" />
+    <Compile Include="Service\BC9L09908Service.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
     <Compile Include="Service\FacilityReservationService.cs" />
@@ -224,6 +225,7 @@
     <Compile Include="Service\InformationMarkService.cs" />
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
     <Compile Include="Service\Interface\IBC9L09906Service.cs" />
+    <Compile Include="Service\Interface\IBC9L09908Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
     <Compile Include="Service\Interface\IFacilityReservationService.cs" />
     <Compile Include="Service\Interface\IGetBatchTargetTenpoService.cs" />
