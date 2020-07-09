@@ -30,12 +30,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int DeleteStaff(string cdKaisya, string cdSyain);
 
         /// <summary>
-        /// ai21の社員DBとおもてなしのスタッフマスタDBの両方に存在せず、ダミーログインマスタDBかスタッフ付加DBに存在するスタッフを取得
+        /// ai21の社員DBとおもてなしのスタッフマスタDBの両方に存在せず、ダミーログインマスタDBに存在するスタッフを取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>取得スタッフのリスト</returns>
-        List<BC9L09908DTO> GetDeleteDummyLoginAndStaffAdd(string cdKaisya, string cdTenpo);
+        List<BC9L09908DTO> GetDeleteDummyLogin(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// ai21の社員DBとおもてなしのスタッフマスタDBの両方に存在せず、スタッフ付加DBに存在するスタッフを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>取得スタッフのリスト</returns>
+        List<BC9L09908DTO> GetDeleteStaffAdd(string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// ダミーログインマスタスタッフ削除

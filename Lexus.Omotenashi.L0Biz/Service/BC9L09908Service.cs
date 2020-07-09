@@ -61,26 +61,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         public void DeleteNotExistStaff(string cdKaisya, string cdTenpo)
         {
-            // ai21の社員DBとおもてなしのスタッフマスタDBの両方に存在せず、ダミーログインマスタDBかスタッフ付加DBに存在するスタッフを取得
-            List<BC9L09908DTO> deleteDate = this.DbContext.BC9L09908.GetDeleteDummyLoginAndStaffAdd(cdKaisya, cdTenpo);
+            // ai21の社員DBとおもてなしのスタッフマスタDBの両方に存在せず、ダミーログインマスタDBに存在するスタッフを取得
+            List<BC9L09908DTO> deleteDateDummy = this.DbContext.BC9L09908.GetDeleteDummyLogin(cdKaisya, cdTenpo);
 
-            // 削除対象が0件の場合
-            if (deleteDate.Count == 0)
-            {
-                return;
-            }
-            else
+            // 削除対象が0件以外の場合
+            if (deleteDateDummy.Count != 0)
             {
                 // 該当データの削除
-                foreach (BC9L09908DTO date in deleteDate)
+                foreach (BC9L09908DTO date in deleteDateDummy)
                 {
                     // ダミーログインマスタ削除
                     this.DbContext.BC9L09908.DeleteDummyLogin(date.CdKaisya, date.CdSyain, date.CdTenpo);
+                   
+                }
+
+            }
+
+            // ai21の社員DBとおもてなしのスタッフマスタDBの両方に存在せず、スタッフ付加DBに存在するスタッフを取得
+            List<BC9L09908DTO> deleteDateStaff = this.DbContext.BC9L09908.GetDeleteStaffAdd(cdKaisya, cdTenpo);
+
+            // 削除対象が0件以外の場合
+            if (deleteDateStaff.Count != 0)
+            {
+                // 該当データの削除
+                foreach (BC9L09908DTO date in deleteDateStaff)
+                {
                     // スタッフ付加削除
                     this.DbContext.BC9L09908.DeleteStaffAdd(date.CdKaisya, date.CdSyain, date.CdTenpo);
                 }
 
             }
+
         }
     }
 }
