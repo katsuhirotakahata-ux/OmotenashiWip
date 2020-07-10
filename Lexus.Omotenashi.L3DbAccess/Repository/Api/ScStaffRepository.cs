@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// スタッフ情報取得
         /// </summary>
         /// <returns></returns>
-        public List<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scPstCode, string scCode = null)
+        public List<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode = null)
         {
             DateTime today = DateTime.Now.Date;
 
@@ -54,6 +54,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("        L313M.KB_COLOR,         ");
                 sql.AppendLine("        L313M.KB_DETAIL2        ");
                 sql.AppendLine("   FROM TVWL224V L224V          ");
+                sql.AppendLine("   INNER JOIN TVWL231M L231M    ");
+                sql.AppendLine("           ON L224V.CD_KAISYA    = L231M.CD_KAISYA    ");
+                sql.AppendLine("          AND L224V.CD_TENPO     = L231M.CD_TENPO     ");
+                sql.AppendLine("          AND L224V.CD_YAKUSYOKU = L231M.CD_YAKUSYOKU ");
                 sql.AppendLine("   LEFT JOIN TVWL317T L317T     ");
                 sql.AppendLine("          ON L224V.CD_KAISYA = L317T.CD_KAISYA ");
                 sql.AppendLine("         AND L224V.CD_TENPO  = L317T.CD_TENPO  ");
@@ -64,18 +68,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("         AND L317T.KB_ACTION = L313M.KB_ACTION ");
                 sql.AppendLine(" WHERE L224V.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND L224V.CD_TENPO  = :CD_TENPO  ");
-                if (scPstCode != null)
-                {
-                    string[] tPost = scPstCode.Split(',');
-                    sql.Append("   AND L224V.CD_YAKUSYOKU IN (");
-                    for (int i = 0; i < tPost.Length; i++)
-                    {
-                        if (i != 0) sql.Append(" ,");
-                        sql.Append(" :CD_SC_" + i);
-                        cmd.Add(":CD_SC_" + i, tPost[i]);
-                    }
-                    sql.AppendLine(")");
-                }
                 if (scCode != null)
                 {
                     sql.AppendLine("   AND L224V.CD_SYAIN  = :CD_SYAIN  ");

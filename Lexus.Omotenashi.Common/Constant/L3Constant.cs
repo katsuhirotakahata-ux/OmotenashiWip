@@ -330,11 +330,6 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0013:SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
-
-            /// <summary>
-            /// 0014:SCスタッフの表示エリアの対象役職コード
-            /// </summary>
-            public const string SCAREA_DISP_KB = "0014";
             
             /// <summary>
             /// 0014:洗車開始時間

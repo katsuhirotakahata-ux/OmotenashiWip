@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="scPstCode"></param>
         /// <param name="scCode"></param>
         /// <returns></returns>
-        List<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scPstCode, string scCode = null);
+        List<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode = null);
 
         /// <summary>
         /// スタッフのステータス一覧取得

@@ -43,23 +43,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region 共通
-        /// <summary>
-        /// SC対象のを取得する
-        /// </summary>
-        /// <returns></returns>
-        private string GetScSetting(CommonParameter cp) 
-        {
-            string SettingVal = "";
-
-            // 設定値を取得する
-            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, this.ServiceContext));
-
-            // 設定値取得
-            SettingVal = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SCAREA_DISP_KB);
-
-            return SettingVal;
-
-        }
         #endregion
 
         #region スタッフリスト
@@ -80,7 +63,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // SCリスト取得
             cp.TraceProgress(string.Format("GetScList GetStaffData"));
-            List<STAFF_DTO> staffs = this.DbContext.scStaff.GetStaffData(cp.cdKaisya, cp.cdTenpo, GetScSetting(cp));
+            List<STAFF_DTO> staffs = this.DbContext.scStaff.GetStaffData(cp.cdKaisya, cp.cdTenpo);
 
             // スタッフ社員情報リスト
             var list = new List<ScStaffModel>();
@@ -226,7 +209,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // SCリスト取得
             cp.TraceProgress(string.Format("SetScOutai GetStaffData rttId:{0}", rttId));
-            List<STAFF_DTO> staff = this.DbContext.scStaff.GetStaffData(cp.cdKaisya, cp.cdTenpo, GetScSetting(cp));
+            List<STAFF_DTO> staff = this.DbContext.scStaff.GetStaffData(cp.cdKaisya, cp.cdTenpo);
 
             // SC情報を登録する
             int NoSeq = 1;
