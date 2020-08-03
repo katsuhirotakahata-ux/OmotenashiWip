@@ -145,6 +145,37 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string EnjiniaSensha = "2";
             }
+
+            /// <summary>
+            /// 登録元区分
+            /// </summary>
+            public static class KB_TOROKMOT
+            {
+                /// <summary>
+                /// SMB
+                /// </summary>
+                public static readonly string SMB = "01";
+
+                /// <summary>
+                /// 現行i-CROP-J
+                /// </summary>
+                public static readonly string CurrentICJ = "02";
+
+                /// <summary>
+                /// 次期i-CROP-J
+                /// </summary>
+                public static readonly string NexPeriodICJ = "03";
+
+                /// <summary>
+                /// おもてなし
+                /// </summary>
+                public static readonly string Omotenashi = "04";
+
+                /// <summary>
+                /// ローカルシステム（CST等）
+                /// </summary>
+                public static readonly string LocalSystem = "05";
+            }
         }
 
         /// <summary>
