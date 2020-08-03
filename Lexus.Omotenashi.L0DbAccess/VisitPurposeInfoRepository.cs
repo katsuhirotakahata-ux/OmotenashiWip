@@ -767,6 +767,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  , DD_SGYOED  ");
                 sql.AppendLine("  , TM_SGYOED  ");
                 sql.AppendLine("  , KB_DELETE  ");
+                sql.AppendLine("  , KB_TOROKMOT  ");
                 sql.AppendLine(")  ");
                 sql.AppendLine("VALUES (  ");
                 sql.AppendLine("    V107.CD_YOYAKU  ");
@@ -827,6 +828,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  , V107.DD_SGYOED  ");
                 sql.AppendLine("  , V107.TM_SGYOED  ");
                 sql.AppendLine("  , V107.KB_DELETE  ");
+                sql.AppendLine("  , :KB_TOROKMOT  ");
                 sql.AppendLine(")  ");
 
                 command.CommandText = sql.ToString();
@@ -844,6 +846,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.Omotenashi);
 
                 // おもてなし-953 sh.ka 2019/11/12 START
                 try
