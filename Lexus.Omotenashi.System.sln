@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012 
+# Visual Studio 2012
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.Common", "Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj", "{9E8C32D3-0E9C-4389-A15B-DE7909175FFD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Biz", "Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj", "{3D0E5475-E01C-4F9D-82EE-2AE26665C19D}"
@@ -65,6 +65,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09906", "Lexus.Omotenashi.L0Batch.BC9L09906\Lexus.Omotenashi.L0Batch.BC9L09906.csproj", "{133BB039-8022-4E16-9528-6C163D6DC4B1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Batch.BC9L09907", "Lexus.Omotenashi.L0Batch.BC9L09907\Lexus.Omotenashi.L0Batch.BC9L09907.csproj", "{4D01AA82-E9F5-47EE-BDEB-9AF63FCC68A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L1Batch.BC9L10110", "Lexus.Omotenashi.L1Batch.BC9L10110\Lexus.Omotenashi.L1Batch.BC9L10110.csproj", "{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -347,6 +349,14 @@ Global
 		{4D01AA82-E9F5-47EE-BDEB-9AF63FCC68A7}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4D01AA82-E9F5-47EE-BDEB-9AF63FCC68A7}.Release|x64.ActiveCfg = Release|Any CPU
 		{4D01AA82-E9F5-47EE-BDEB-9AF63FCC68A7}.Release|x86.ActiveCfg = Release|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Release|x64.ActiveCfg = Release|Any CPU
+		{1266ACCC-A50C-45E6-A4A1-EBF78088B60E}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

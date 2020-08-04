@@ -20,10 +20,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
     public class GetReservationBatchService : BaseService<L1ServiceContext, L1DbAccessContext>, IGetReservationBatchService
     {
         #region 定数定義
-        /// <summary>
-        /// プログラムID定数
-        /// </summary>
-        const string strProgramId = "BC9L10104";
 
         /// <summary>
         ///  納車区分定数定義 : 待ち
@@ -237,7 +233,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 //入庫ID、出庫IDを元におもてなし予約IDを作成し格納
                 string omotenashiNyuukoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, nyuukoId);
                 string omotenashiShukkoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, shukkoId);
-                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
 
                 //削除対象の予約IDが存在する場合
                 if (omotenashiNyuukoId != null)
@@ -389,7 +385,157 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (Getlist.Any())
             {
                 // 通知
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(strProgramId);
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
+                l0ServiceContext.GeneralPurposeNotification.Notify(strKaisya, strTenpo, TUTI_ID);
+
+                // ReservationBoardへのPush
+                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(strKaisya, strTenpo);
+            }
+        }
+
+        /// <summary>
+        ///  現行i-CROP-J予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <param name="strCurrentDate">処理日</param>
+        public void GetGenkouICJReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
+        {
+            string noaConnection = string.Empty; //temporarily
+
+            // 最新更新日を取得
+            var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya, strTenpo);
+
+            // 設定ファイルに処理日指定が無い場合、処理当日を設定
+            if (string.IsNullOrEmpty(strCurrentDate))
+            {
+                strCurrentDate = DateTime.Now.ToString("yyyyMMdd");
+            }
+
+            // 現行i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、現行i-CROP-jの更新日が最新更新日自以降（最新更新日至まで）で検索）
+            var Getlist = this.DbContext.GetReservationBatch.GetGenkouICJReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest, noaConnection);
+
+            // 抽出件数をコンソール出力
+            Console.WriteLine("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count);
+
+            // 抽出件数をログ出力
+            Log.Info(string.Format("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count));
+
+            // 設定値マスタからサービス担当表示区分を取得
+            bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
+
+            // 設定値マスタから顧客予備区分情報を取得
+            var yobiList = GetYobiKubunList(strKaisya, strTenpo);
+
+            // 設定値マスタから取込対象外ストールNoを取得
+            var stallNoList = GetOutStallNoList(strKaisya, strTenpo);
+
+            // コード区分DBからコード区分情報を取得
+            var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
+
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
+
+            // 項目編集してDBに書き込む
+            foreach (GetReservationBatchDTO dto in Getlist)
+            {
+                EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList);
+            }
+            Console.WriteLine("GetReservationBatch. write count:{0} ", Getlist.Count);
+            Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
+
+            // 顧客担当DB変更による洗替
+            LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
+            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
+            if (tantoList.Any())
+            {
+                // おもてなし顧客ID=nullは担当者更新の対象外とする
+                foreach (var dto in tantoList.Where(a => !string.IsNullOrEmpty(a.CdCstmr)))
+                {
+                    // おもてなし顧客マスタの担当者を更新
+                    RefreshTVWL010T(dto);
+
+                    this.DbContext.Updreservation.UpdateReservationTBAZ006M(dto);
+                }
+                Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
+                Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
+                string maxDate = tantoList.Max(a => a.DT_KOSIN_SMB);
+                UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 4).First(), maxDate, "tanto");
+            }
+
+            if (displayServiceShain)
+            {
+                // 当日メカ変更による洗替
+                // SMBのストール表示区分を取得
+                string smbUnit = DbContext.GetReservationBatch.GetSmbUnit(strKaisya, strTenpo);
+
+                LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
+
+                List<ReservationCheckMekaDTO> mekaList = new List<ReservationCheckMekaDTO>();
+                if (ENGINEER_UNIT.Equals(smbUnit))
+                {
+                    // エンジニア単位
+                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                }
+                else if (STALL_UNIT.Equals(smbUnit))
+                {
+                    // ストール単位
+                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                }
+
+                if (mekaList.Any())
+                {
+                    var mekaDic = mekaList.ToLookup(a => a.CdYoyaku);
+                    foreach (var rec in mekaDic)
+                    {
+                        var list = mekaDic[rec.Key];
+                        // エンジニア計画DBを優先(スタッフストール割当ＤＢは後)
+                        var item = list.OrderBy(a => a.NO_PRIO).FirstOrDefault();
+                        this.DbContext.Updreservation.UpdateReservationMeka(item);
+                    }
+                    Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
+                    Log.Info(string.Format("  meka modified. count:{0} ", mekaDic.Count()));
+                    string maxDate = mekaList.Max(a => a.DT_KOSIN_SMB);
+                    UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5).First(), maxDate, "meka");
+                }
+            }
+
+            // 最新更新日を保存
+            if (Getlist.Any())
+            {
+                LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == 2).First();
+
+                // 各システムの最終更新日時を採取
+
+                var sysMaxDt = Getlist.Max(a => a.DTKOSIN);
+                if (string.IsNullOrEmpty(sysMaxDt))
+                {
+                    sysMaxDt = DateTime.Now.ToString();
+                }
+                DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
+                DateTime? thisTime = ParseAsDateTime(sysMaxDt);
+
+                // 前回更新日時が今回更新日時と同じ場合
+                if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
+                {
+                    // 今回更新日時を1秒インクリメントする
+                    thisTime = thisTime.Value.AddSeconds(1);
+                    sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
+                }
+                sysLatest.DtLastUpdatefrom = sysMaxDt;
+
+                // 最新更新日マスタを更新
+                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+
+                // 最新更新日をコンソール、ログ出力
+                Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
+                Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
+            }
+
+            // 処理対象の予約データが存在する場合
+            if (Getlist.Any())
+            {
+                // 通知
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
                 l0ServiceContext.GeneralPurposeNotification.Notify(strKaisya, strTenpo, TUTI_ID);
 
                 // ReservationBoardへのPush
@@ -432,6 +578,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 // ストールNoが取込対象外の場合、処理を行わない
                 return;
+            }
+
+            // 現行i-CROP-Jと次期i-CROP-Jが同じデータは対象外
+            if (dto.CDSRCSYS == ICJ_CODE)
+            {
+                int count = this.DbContext.GetReservationBatch.CheckJikiICJ(dto);
+                if (count > 0)
+                {
+                    return;
+                }
             }
 
             ReservationDTO update = new ReservationDTO();
@@ -859,7 +1015,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             //使用者登録
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel();
             if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
             {
@@ -875,6 +1031,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             // 洗車区分
             update.KbSensha = dto.KBSENSHA;
+
+            // 登録元区分
+            if (dto.CDSRCSYS == ICJ_CODE)
+            {
+                update.KbTorokmot = L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ;
+            }
+
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             UpdReservation(update);
 
@@ -1108,7 +1271,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
             {
-                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
                 var list = l0Context.ECareService.GetECareList(dto.CdKaisya, dto.CDTENPO, dto.CDVCL.Value, dto.CDCSTMR.Value);
                 if (list.Count > 0)
                 {
@@ -1154,7 +1317,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             //    return;
             //}
 
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
             {
                 CdVcl = 0,
@@ -1281,7 +1444,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
             }
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
@@ -1335,7 +1498,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns>顧客予備区分設定情報リスト</returns>
         private List<YobiKubun> GetYobiKubunList(string strKaisya, string strTenpo)
         {
-            var l0Context = new L0ServiceContext(strProgramId);
+            var l0Context = new L0ServiceContext(this.ProgramId);
             var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
             var list = new List<YobiKubun>();
 
@@ -1372,7 +1535,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns>取込対象外ストールNoリスト</returns>
         private List<int> GetOutStallNoList(string strKaisya, string strTenpo)
         {
-            var l0Context = new L0ServiceContext(strProgramId);
+            var l0Context = new L0ServiceContext(this.ProgramId);
             var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
 
             var stallNoModel = settingManager.GetSettingMaster(strKaisya, strTenpo, "L01", "0004");
@@ -1399,7 +1562,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns>bool</returns>
         private bool IsDisplayServiceShain(string strKaisya, string strTenpo)
         {
-            var l0Context = new L0ServiceContext(strProgramId);
+            var l0Context = new L0ServiceContext(this.ProgramId);
             var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
 
             var column1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L01", "0001");
@@ -1437,7 +1600,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="dto"></param>
         private void RefreshTVWL010T(ReservationCheckTantoDTO dto)
         {
-            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(strProgramId);
+            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
             var custDto = l0db.CustomerDetails.GetCustomer(decimal.Parse(dto.CdCstmr));
             if (custDto == null)
             {
@@ -1449,7 +1612,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             kokyakuModel.CdStafften = dto.CD_STAFFTEN_NEW;
             kokyakuModel.CdStaff = dto.CD_STAFF_NEW;
 
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
         }
 

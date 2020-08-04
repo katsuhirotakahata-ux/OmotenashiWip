@@ -13,5 +13,13 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
     public interface IGetReservationBatchService
     {
         void GetReservationBatch(string strKaisya, string strTenpo, string strNow = null);
+
+        /// <summary>
+        ///  現行i-CROP-J予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <param name="strCurrentDate">処理日</param>
+        void GetGenkouICJReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null);
     }
 }

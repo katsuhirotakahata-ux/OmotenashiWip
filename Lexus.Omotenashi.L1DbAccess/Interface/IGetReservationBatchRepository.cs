@@ -12,6 +12,16 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
     public interface IGetReservationBatchRepository
     {
         List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates, string sqlConnection);
+        /// <summary>
+        /// 現行i-CROP-Jから予約情報を抽出する。
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_NowDate">処理当日</param>
+        /// <param name="CD_Kaisya">最新更新日自</param>
+        /// <param name="CD_Kaisya">最新更新日至</param>
+        /// <returns>現行i-CROP-Jから取得した予約データのリスト</returns>
+        List<GetReservationBatchDTO> GetGenkouICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string noaConnection);
 
         List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList);
 
@@ -69,5 +79,12 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdKanrenCstmr">関連顧客ID</param>
         /// <returns>処理結果件数</returns>
         int MergeTVWL013T(decimal cdVcl, decimal cdCstmr, decimal cdKanrenCstmr);
+
+        /// <summary>
+        /// 次期i-CROP-Jデータをチェックする
+        /// </summary>
+        /// <param name="dto">現行i-CROP-J予約情報</param>
+        /// <returns>件数</returns>
+        int CheckJikiICJ(GetReservationBatchDTO dto);
     }
 }

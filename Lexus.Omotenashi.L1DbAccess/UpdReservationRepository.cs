@@ -175,7 +175,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :TM_SGYOST AS TM_SGYOST,");
                         sb.AppendLine(" :CD_JISEKIST AS CD_JISEKIST,");
                         sb.AppendLine(" :DT_SYUKOYT AS DT_SYUKOYT,");
-                        sb.AppendLine(" :KB_SENSHA AS KB_SENSHA");
+                        sb.AppendLine(" :KB_SENSHA AS KB_SENSHA,");
+                        sb.AppendLine(" :KB_TOROKMOT AS KB_TOROKMOT");
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
@@ -323,7 +324,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" CD_JISEKIST_PREV,  ");
                         sb.AppendLine(" CD_JISEKIST, ");
                         sb.AppendLine(" DT_SYUKOYT, ");
-                        sb.AppendLine(" KB_SENSHA ) ");
+                        sb.AppendLine(" KB_SENSHA, ");
+                        sb.AppendLine(" KB_TOROKMOT ) ");
                         sb.AppendLine("  VALUES");
                         sb.AppendLine(" (SMB.CD_KAISYA,");
                         sb.AppendLine(" SMB.CD_TENPO,");
@@ -394,7 +396,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" NULL, ");
                         sb.AppendLine(" SMB.CD_JISEKIST, ");
                         sb.AppendLine(" SMB.DT_SYUKOYT, ");
-                        sb.AppendLine(" SMB.KB_SENSHA ) ");
+                        sb.AppendLine(" SMB.KB_SENSHA, ");
+                        sb.AppendLine(" SMB.KB_TOROKMOT ) ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
@@ -475,6 +478,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_JISEKIST", dto.CdJisekiSt ?? string.Empty);
                         command.Add(":DT_SYUKOYT", dto.DtSyukoyt);
                         command.Add(":KB_SENSHA", dto.KbSensha ?? string.Empty);
+                        command.Add(":KB_TOROKMOT", dto.KbTorokmot ?? string.Empty);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);

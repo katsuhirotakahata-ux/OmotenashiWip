@@ -110,6 +110,32 @@ namespace Lexus.Omotenashi.L1DbAccess
             return lstResult;
         }
 
+        /// <summary>
+        /// 現行i-CROP-Jから予約情報を抽出する。
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_NowDate">処理当日</param>
+        /// <param name="CD_Kaisya">最新更新日自</param>
+        /// <param name="CD_Kaisya">最新更新日至</param>
+        /// <returns>現行i-CROP-Jから取得した予約データのリスト</returns>
+        public List<GetReservationBatchDTO> GetGenkouICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string noaConnection)
+        {
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
+            var listGenkouIcropj = new List<GetReservationBatchDTO>();
+
+            //ICJ来店予定DBから取得
+            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == ICJ_CODE).First();
+            listGenkouIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
+
+            //ai,icjから顧客車両情報を取得
+            GetCustomerAndCarInfo(CD_Kaisya, listGenkouIcropj);
+
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
+
+            return listGenkouIcropj;
+        }
+
         #region SMB取得メソッド
         /// <summary>
         /// SMBの予約情報を抽出し、ストール予約テーブルの更新日時の昇順でリストを返します。
@@ -454,7 +480,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE ");
             sb.AppendLine(" S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
-            sb.AppendLine(" AND S.DD_YOTEI >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.DD_YOTEI >= :DD_NowDate ");
             sb.AppendLine(" AND S.NO_YOYAKUID = 0 ");
             sb.AppendLine(" AND S.KB_SNYUUKO = ' '");
 
@@ -1651,6 +1677,46 @@ namespace Lexus.Omotenashi.L1DbAccess
                 ret = this.ExecuteNonQuery(command);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// 次期i-CROP-Jデータをチェックする
+        /// </summary>
+        /// <param name="dto">現行i-CROP-J予約情報</param>
+        /// <returns>件数</returns>
+        public int CheckJikiICJ(GetReservationBatchDTO dto)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT *");
+            sb.AppendLine("  FROM TVWL101T");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
+            sb.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
+            sb.AppendLine("   AND TM_YOTEI = :TM_YOTEI");
+            sb.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
+            sb.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+            sb.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+            sb.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+            sb.AppendLine("   AND KB_TOROKMOT = :KB_TOROKMOT");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", dto.CdKaisya);
+            command.Add(":CD_TENPO", dto.CDTENPO);
+            command.Add(":CD_OKYAKU", dto.CDOKYAKU);
+            command.Add(":DT_YOYAKU", dto.DDYOTEI);
+            command.Add(":TM_YOTEI", dto.TMYOTEI);
+            command.Add(":CD_NORIKUSI", dto.CDNORIKUSI);
+            command.Add(":KB_NOSYASYU", dto.KBNOSYASYU);
+            command.Add(":CD_NOGYOTAI", dto.CDNOGYOTAI);
+            command.Add(":NO_NOSEIRI", dto.NONOSEIRI);
+            command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.NexPeriodICJ);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows.Count;
         }
     }
 }
