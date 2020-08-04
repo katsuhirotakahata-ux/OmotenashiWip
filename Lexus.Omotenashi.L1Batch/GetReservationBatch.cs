@@ -66,18 +66,18 @@ namespace Lexus.Omotenashi.L1Batch
                     try
                     {
                         L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
-                        Log.Info(string.Format("GetReservation Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                        Log.Info(string.Format("GetSMBReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
                         
-                        cont.GetReservationBatch.GetReservationBatch(item.CdKaisya, item.CdTenpo, strCurrentDate);
+                        cont.GetReservationBatch.GetSMBReservationBatch(item.CdKaisya, item.CdTenpo, strCurrentDate);
 
-                        Log.Info(string.Format("GetReservation End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                        Log.Info(string.Format("GetSMBReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
                     }
                     catch (Exception e)
                     {
                         // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
-                        Log.Error(string.Format("GetReservation End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
+                        Log.Error(string.Format("GetSMBReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
                         // おもてなし-1203 sh.ka 2019/08/28 START
                         //Log.Error(e.Message);
                         //Log.Error(e.StackTrace);

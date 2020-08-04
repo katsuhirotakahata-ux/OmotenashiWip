@@ -196,12 +196,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
-        ///  他システムＤＢを抽出し、項目編集後「来店予定リストＤＢ」にマージします
+        ///  SMB予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
         /// </summary>
         /// <param name="strKaisya">会社コード</param>
         /// <param name="strTenpo">店舗コード</param>
         /// <param name="strCurrentDate">処理日</param>
-        public void GetReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
+        public void GetSMBReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
         {
             string noaConnection = string.Empty; //temporarily
 
@@ -250,20 +250,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
-            // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
-            var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest, noaConnection);
+            // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
+            var Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest, noaConnection);
 
             // 抽出件数をコンソール出力
-            Console.WriteLine("GetReservationBatch. count:{0} ", Getlist.Count);
-            Console.WriteLine("  from SMB count:{0} ", Getlist.Where(a => a.CDSRCSYS == 1).Count());
-            Console.WriteLine("  from ICJ count:{0} ", Getlist.Where(a => a.CDSRCSYS == 2).Count());
-            Console.WriteLine("  from NOA count:{0} ", Getlist.Where(a => a.CDSRCSYS == 3).Count());
+            Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
 
             // 抽出件数をログ出力
-            Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
-            Log.Info(string.Format("  from SMB count:{0} ", Getlist.Where(a => a.CDSRCSYS == 1).Count()));
-            Log.Info(string.Format("  from ICJ count:{0} ", Getlist.Where(a => a.CDSRCSYS == 2).Count()));
-            Log.Info(string.Format("  from NOA count:{0} ", Getlist.Where(a => a.CDSRCSYS == 3).Count()));
+            Log.Info(string.Format("GetReservationBatch. from SMB count:{0} ", Getlist.Count));
 
             // 設定値マスタからサービス担当表示区分を取得
             bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
@@ -280,13 +274,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
 
             // 項目編集してDBに書き込む
-            var writeTargetList = Getlist.Where(a => a.CDSRCSYS == 1 || a.CDSRCSYS == 2 || a.CDSRCSYS == 3).ToList();
-            foreach (GetReservationBatchDTO dto in writeTargetList)
+            foreach (GetReservationBatchDTO dto in Getlist)
             {
                 EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList);
             }
-            Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
-            Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
+            Console.WriteLine("GetReservationBatch. write count:{0} ", Getlist.Count);
+            Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
 
             // 顧客担当DB変更による洗替
             LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
@@ -345,40 +338,35 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             // 最新更新日を保存
-            for (int i = 1; i <= 3; i++)
+            if (Getlist.Any())
             {
-                // S更新日時を採取
-                var sysList = Getlist.Where(s => s.CDSRCSYS == i);
-                if (sysList.Any())
+                LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First();
+
+                // 各システムの最終更新日時を採取
+
+                var sysMaxDt = Getlist.Max(a => a.DTKOSIN);
+                if (string.IsNullOrEmpty(sysMaxDt))
                 {
-                    LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == i).First();
-
-                    // 各システムの最終更新日時を採取
-
-                    var sysMaxDt = sysList.Max(a => a.DTKOSIN);
-                    if (string.IsNullOrEmpty(sysMaxDt))
-                    {
-                        sysMaxDt = DateTime.Now.ToString();
-                    }
-                    DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
-                    DateTime? thisTime = ParseAsDateTime(sysMaxDt);
-
-                    // 前回更新日時が今回更新日時と同じ場合
-                    if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
-                    {
-                        // 今回更新日時を1秒インクリメントする
-                        thisTime = thisTime.Value.AddSeconds(1);
-                        sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
-                    }
-                    sysLatest.DtLastUpdatefrom = sysMaxDt;
-
-                    // 最新更新日マスタを更新
-                    this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
-
-                    // 最新更新日をコンソール、ログ出力
-                    Console.WriteLine("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i);
-                    Log.Info(string.Format("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i));
+                    sysMaxDt = DateTime.Now.ToString();
                 }
+                DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
+                DateTime? thisTime = ParseAsDateTime(sysMaxDt);
+
+                // 前回更新日時が今回更新日時と同じ場合
+                if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
+                {
+                    // 今回更新日時を1秒インクリメントする
+                    thisTime = thisTime.Value.AddSeconds(1);
+                    sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
+                }
+                sysLatest.DtLastUpdatefrom = sysMaxDt;
+
+                // 最新更新日マスタを更新
+                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+
+                // 最新更新日をコンソール、ログ出力
+                Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
+                Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
             }
 
             // 処理対象の予約データが存在する場合
@@ -1033,7 +1021,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.KbSensha = dto.KBSENSHA;
 
             // 登録元区分
-            if (dto.CDSRCSYS == ICJ_CODE)
+            if (dto.CDSRCSYS == AI21_CODE)
+            {
+                update.KbTorokmot = L1Constant.TVWL101TConst.KB_TOROKMOT.SMB;
+            }
+            else if (dto.CDSRCSYS == ICJ_CODE)
             {
                 update.KbTorokmot = L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ;
             }

@@ -11,7 +11,18 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 {
     public interface IGetReservationBatchRepository
     {
-        List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates, string sqlConnection);
+
+        /// <summary>
+        /// SMBから予約情報を抽出する。
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_NowDate">処理当日</param>
+        /// <param name="CD_Kaisya">最新更新日自</param>
+        /// <param name="CD_Kaisya">最新更新日至</param>
+        /// <returns>SMBから取得した予約データのリスト</returns>
+        List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates, string sqlConnection);
+
         /// <summary>
         /// 現行i-CROP-Jから予約情報を抽出する。
         /// </summary>

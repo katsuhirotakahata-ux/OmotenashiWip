@@ -62,52 +62,29 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
         /// <summary>
-        /// 各DBから予約情報を抽出する。
+        /// SMBから予約情報を抽出する。
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="DD_NowDate">処理当日</param>
         /// <param name="CD_Kaisya">最新更新日自</param>
         /// <param name="CD_Kaisya">最新更新日至</param>
-        /// <returns>各システムから取得した予約データのリスト</returns>
-        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string noaConnection)
+        /// <returns>SMBから取得した予約データのリスト</returns>
+        public List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string noaConnection)
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
-            var lstResult = new List<GetReservationBatchDTO>();
+            var listSmb = new List<GetReservationBatchDTO>();
 
             //SMBストール予約DBから取得
             LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == AI21_CODE).First();
-            var lstSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
-            if (lstSmb != null)
-            {
-                lstResult = lstResult.Union(lstSmb).ToList();
-            }
-
-            //ICJ来店予定DBから取得
-            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == ICJ_CODE).First();
-            var lstIcropj1 = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
-            if (lstIcropj1 != null)
-            {
-                lstResult = lstResult.Union(lstIcropj1).ToList();
-            }
-
-            //NOAへの接続文字列が設定されている場合、NOA.NA_T_JIKAI_KTDテーブルから取得
-            if (!string.IsNullOrEmpty(noaConnection))
-            {
-                LastestUpdateDTO noaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == NOA_CODE).First();
-                var lstNoa = getReservationBatchFromNoa(CD_Kaisya, CD_Tenpo, DD_CurrentDate, noaLastUpdate.DtLastUpdatefrom, noaLastUpdate.DtLastUpdateto);
-                if (lstNoa != null)
-                {
-                    lstResult = lstResult.Union(lstNoa).ToList();
-                }
-            }
+            listSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
 
             //ai,icjから顧客車両情報を取得
-            GetCustomerAndCarInfo(CD_Kaisya, lstResult);
+            GetCustomerAndCarInfo(CD_Kaisya, listSmb);
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
-            return lstResult;
+            return listSmb;
         }
 
         /// <summary>
