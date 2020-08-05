@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using System.IO;
 
 namespace Lexus.Omotenashi.L1Batch
 {
@@ -60,6 +61,20 @@ namespace Lexus.Omotenashi.L1Batch
                     Environment.Exit(0);
                     return;
                 }
+                SettingMasterModel settingModel = l0ServiceContext.SettingMaster.GetSettingMaster("**", "***", "L01", "0011");
+                string fileName = settingModel.SettingValue;
+                if (File.Exists(fileName))
+                {
+                    File.Delete(fileName);
+                }
+                else
+                {
+                    string directoryName = fileName.Substring(0, fileName.LastIndexOf('\\'));
+                    if (!Directory.Exists(directoryName))
+                    {
+                        Directory.CreateDirectory(directoryName);
+                    }
+                }
 
                 Parallel.ForEach(batchTargetList, item =>
                 {
@@ -70,6 +85,19 @@ namespace Lexus.Omotenashi.L1Batch
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
                         
                         cont.GetReservationBatch.GetSMBReservationBatch(item.CdKaisya, item.CdTenpo, strCurrentDate);
+
+                        try
+                        {
+                            // ファイルに書き込む
+                            using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                            {
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 1));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
 
                         Log.Info(string.Format("GetSMBReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
@@ -83,6 +111,18 @@ namespace Lexus.Omotenashi.L1Batch
                         //Log.Error(e.StackTrace);
                         Log.Error(e.ToString());
                         // おもてなし-1203 sh.ka 2019/08/28 END
+                        try
+                        {
+                            // ファイルに書き込む
+                            using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                            {
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 0));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
                     }
                 });
 

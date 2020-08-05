@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L1Biz.Service;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -53,6 +54,57 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                     Environment.Exit(0);
                     return;
                 }
+                SettingMasterModel settingModel = l0ServiceContext.SettingMaster.GetSettingMaster("**", "***", "L01", "0013");
+                string fileName = settingModel.SettingValue;
+                if (File.Exists(fileName))
+                {
+                    File.Delete(fileName);
+                }
+                else {
+                    string directoryName = fileName.Substring(0,fileName.LastIndexOf('\\'));
+                    if (!Directory.Exists(directoryName))
+                    {
+                        Directory.CreateDirectory(directoryName);
+                    }
+                }
+                // 次期-iCROP-Jの処理結果をファイルに読込
+                settingModel = l0ServiceContext.SettingMaster.GetSettingMaster("**", "***", "L01", "0012");
+                string JikiFileName = settingModel.SettingValue;
+                if (File.Exists(JikiFileName))
+                {
+                    try
+                    {
+                        StreamReader objReader = new StreamReader(JikiFileName, Encoding.GetEncoding("utf-8"));
+                        string sLine = "";
+                        while (sLine != null)
+                        {
+                            sLine = objReader.ReadLine();
+                            if (sLine != null && !sLine.Equals(""))
+                            {
+                                string[] strList = sLine.Split(',');
+                                string cdKaisya = strList[0];
+                                string cdTenpo = strList[1];
+                                string result = strList[2];
+                                if (result == "0")
+                                {
+                                    foreach (var item in batchTargetList)
+                                    {
+                                        if (item.CdKaisya == cdKaisya && item.CdTenpo == cdTenpo)
+                                        {
+                                            batchTargetList.Remove(item);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        objReader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(string.Format("GetGenkouICJReservationBatch. re read err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                    }
+                }
 
                 Parallel.ForEach(batchTargetList, item =>
                 {
@@ -63,6 +115,19 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
 
                         cont.GetReservationBatch.GetGenkouICJReservationBatch(item.CdKaisya, item.CdTenpo, strCurrentDate);
+
+                        try
+                        {
+                            // ファイルに書き込む
+                            using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                            {
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 1));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
 
                         Log.Info(string.Format("GetGenkouICJReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
@@ -76,6 +141,18 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                         //Log.Error(e.StackTrace);
                         Log.Error(e.ToString());
                         // おもてなし-1203 sh.ka 2019/08/28 END
+                        try
+                        {
+                            // ファイルに書き込む
+                            using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                            {
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 0));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
                     }
                 });
 
