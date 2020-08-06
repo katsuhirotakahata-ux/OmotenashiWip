@@ -21,6 +21,15 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
         /// </summary>
         private const string FUNC_ID = "BC9L10110";
 
+        /// <summary>
+        /// 処理結果 正常終了
+        /// </summary>
+        private const string RESULT_SUCCESS = "0";
+        /// <summary>
+        /// 処理結果 異常終了
+        /// </summary>
+        private const string RESULT_ERROR = "1";
+
         #endregion
 
         #region 公開関数
@@ -54,55 +63,66 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                     Environment.Exit(0);
                     return;
                 }
-                SettingMasterModel settingModel = l0ServiceContext.SettingMaster.GetSettingMaster("**", "***", "L01", "0013");
-                string fileName = settingModel.SettingValue;
+
+                string filePath = ConfigurationManager.AppSettings["ResultFilePath"];
+                if (string.IsNullOrEmpty(filePath))
+                {
+                    // 結果ファイルのパスが存在しない場合は処理終了
+                    Log.Info(string.Format("GetReservationBatchEnd. No result file"));
+                    Environment.Exit(0);
+                    return;
+                }
+                string fileName = filePath + "BC9L10110Result.txt";
                 if (File.Exists(fileName))
                 {
                     File.Delete(fileName);
                 }
                 else {
-                    string directoryName = fileName.Substring(0,fileName.LastIndexOf('\\'));
-                    if (!Directory.Exists(directoryName))
+                    if (!Directory.Exists(filePath))
                     {
-                        Directory.CreateDirectory(directoryName);
+                        Directory.CreateDirectory(filePath);
                     }
                 }
+
                 // 次期-iCROP-Jの処理結果をファイルに読込
-                settingModel = l0ServiceContext.SettingMaster.GetSettingMaster("**", "***", "L01", "0012");
-                string JikiFileName = settingModel.SettingValue;
-                if (File.Exists(JikiFileName))
+                string JikiFilePath = ConfigurationManager.AppSettings["JikiICJResultFilePath"];
+                if (!string.IsNullOrEmpty(JikiFilePath))
                 {
-                    try
+                    string JikiFileName = JikiFilePath + "BC9L10109Result.txt";
+                    if (File.Exists(JikiFileName))
                     {
-                        StreamReader objReader = new StreamReader(JikiFileName, Encoding.GetEncoding("utf-8"));
-                        string sLine = "";
-                        while (sLine != null)
+                        try
                         {
-                            sLine = objReader.ReadLine();
-                            if (sLine != null && !sLine.Equals(""))
+                            StreamReader objReader = new StreamReader(JikiFileName, Encoding.GetEncoding("utf-8"));
+                            string sLine = "";
+                            while (sLine != null)
                             {
-                                string[] strList = sLine.Split(',');
-                                string cdKaisya = strList[0];
-                                string cdTenpo = strList[1];
-                                string result = strList[2];
-                                if (result == "0")
+                                sLine = objReader.ReadLine();
+                                if (sLine != null && !sLine.Equals(""))
                                 {
-                                    foreach (var item in batchTargetList)
+                                    string[] strList = sLine.Split(',');
+                                    string cdKaisya = strList[0];
+                                    string cdTenpo = strList[1];
+                                    string result = strList[2];
+                                    if (result == RESULT_ERROR)
                                     {
-                                        if (item.CdKaisya == cdKaisya && item.CdTenpo == cdTenpo)
+                                        foreach (var item in batchTargetList)
                                         {
-                                            batchTargetList.Remove(item);
-                                            break;
+                                            if (item.CdKaisya == cdKaisya && item.CdTenpo == cdTenpo)
+                                            {
+                                                batchTargetList.Remove(item);
+                                                break;
+                                            }
                                         }
                                     }
                                 }
                             }
+                            objReader.Close();
                         }
-                        objReader.Close();
-                    }
-                    catch (Exception ex)
-                    {
-                        Log.Error(string.Format("GetGenkouICJReservationBatch. re read err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. re read err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
                     }
                 }
 
@@ -121,7 +141,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                             // ファイルに書き込む
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
-                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 1));
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_SUCCESS));
                             }
                         }
                         catch (Exception ex)
@@ -146,7 +166,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                             // ファイルに書き込む
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
-                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 0));
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_ERROR));
                             }
                         }
                         catch (Exception ex)

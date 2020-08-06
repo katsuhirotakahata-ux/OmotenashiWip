@@ -28,6 +28,14 @@ namespace Lexus.Omotenashi.L1Batch
         /// </summary>
         private const string FUNC_ID = "BC9L10104";
 
+        /// <summary>
+        /// 処理結果 正常終了
+        /// </summary>
+        private const string RESULT_SUCCESS = "0";
+        /// <summary>
+        /// 処理結果 異常終了
+        /// </summary>
+        private const string RESULT_ERROR = "1";
         #endregion
 
         #region 公開関数
@@ -61,18 +69,25 @@ namespace Lexus.Omotenashi.L1Batch
                     Environment.Exit(0);
                     return;
                 }
-                SettingMasterModel settingModel = l0ServiceContext.SettingMaster.GetSettingMaster("**", "***", "L01", "0011");
-                string fileName = settingModel.SettingValue;
+
+                string filePath = ConfigurationManager.AppSettings["ResultFilePath"];
+                if (string.IsNullOrEmpty(filePath))
+                {
+                    // 結果ファイルのパスが存在しない場合は処理終了
+                    Log.Info(string.Format("GetReservationBatchEnd. No result file"));
+                    Environment.Exit(0);
+                    return;
+                }
+                string fileName = filePath + "BC9L10104Result.txt";
                 if (File.Exists(fileName))
                 {
                     File.Delete(fileName);
                 }
                 else
                 {
-                    string directoryName = fileName.Substring(0, fileName.LastIndexOf('\\'));
-                    if (!Directory.Exists(directoryName))
+                    if (!Directory.Exists(filePath))
                     {
-                        Directory.CreateDirectory(directoryName);
+                        Directory.CreateDirectory(filePath);
                     }
                 }
 
@@ -91,7 +106,7 @@ namespace Lexus.Omotenashi.L1Batch
                             // ファイルに書き込む
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
-                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 1));
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_SUCCESS));
                             }
                         }
                         catch (Exception ex)
@@ -116,7 +131,7 @@ namespace Lexus.Omotenashi.L1Batch
                             // ファイルに書き込む
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
-                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, 0));
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_ERROR));
                             }
                         }
                         catch (Exception ex)

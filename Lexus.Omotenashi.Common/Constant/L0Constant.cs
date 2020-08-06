@@ -965,12 +965,12 @@ namespace Lexus.Omotenashi.Common.Constant
             public static class FL_ENABLE
             {
                 /// <summary>
-                /// 有効
+                /// 無効
                 /// </summary>
                 public static readonly string DISABLE = "0";
 
                 /// <summary>
-                /// 無効
+                /// 有効
                 /// </summary>
                 public static readonly string ENABLE = "1";
             }
