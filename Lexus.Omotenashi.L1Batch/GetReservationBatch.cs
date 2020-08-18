@@ -79,14 +79,18 @@ namespace Lexus.Omotenashi.L1Batch
                     return;
                 }
                 string fileName = filePath + "BC9L10104Result.txt";
+                // 取得したパスにSMB来店予定取得バッチ処理結果ファイルが存在の判断
                 if (File.Exists(fileName))
                 {
+                    // 存在する、該当ファイルを削除する
                     File.Delete(fileName);
                 }
                 else
                 {
+                    // 取得したパスのフォルダが存在の判断
                     if (!Directory.Exists(filePath))
                     {
+                        // 存在しない、該当フォルダを作成する
                         Directory.CreateDirectory(filePath);
                     }
                 }
@@ -106,6 +110,7 @@ namespace Lexus.Omotenashi.L1Batch
                             // ファイルに書き込む
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
+                                // 正常終了の処理結果を記載する
                                 evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_SUCCESS));
                             }
                         }
@@ -131,6 +136,7 @@ namespace Lexus.Omotenashi.L1Batch
                             // ファイルに書き込む
                             using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                             {
+                                // 異常終了の処理結果を記載する
                                 evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_ERROR));
                             }
                         }

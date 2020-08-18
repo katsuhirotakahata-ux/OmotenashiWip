@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// <param name="strKaisya">会社コード</param>
         /// <param name="strTenpo">店舗コード</param>
         /// <param name="strCurrentDate">処理日</param>
-        void GetSMBReservationBatch(string strKaisya, string strTenpo, string strNow = null);
+        void GetSMBReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null);
 
         /// <summary>
         ///  現行i-CROP-J予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
