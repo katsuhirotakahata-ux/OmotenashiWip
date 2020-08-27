@@ -130,6 +130,13 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                         {
                             Log.Error(string.Format("GetGenkouICJReservationBatch. re read err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
                         }
+                        if (batchTargetList == null || !batchTargetList.Any())
+                        {
+                            // 処理対象が存在しない場合は処理終了
+                            Log.Info(string.Format("GetReservationBatchEnd. No Processing Target"));
+                            Environment.Exit(0);
+                            return;
+                        }
                     }
                 }
 

@@ -176,7 +176,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");                                      //エンジニア計画ＤＢ.ストール社員コード
             sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
             sb.AppendLine(",SR.MJ_GYME");                                                   //ストール予約明細ＤＢ.ご用命
-            sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約明細ＤＢ.予約ID または 来店予定DB.来店ID
+            sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約DB.予約ID または 来店予定DB.来店ID
             sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");                      //ストール予約明細ＤＢ.引取予定日(開始)
             sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");                        //ストール予約明細ＤＢ.引取予定時間(開始)
             sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'YYYYMMDD') HE_DATE");                     //ストール予約明細ＤＢ.引取予定日(終了)
@@ -734,34 +734,34 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT");
-            sb.AppendLine(" C1.CD_KAISYA");                 //顧客基本DB.会社コード
-            sb.AppendLine(",C1.CD_OKYAKU");                 //顧客基本DB.お客コード
-            sb.AppendLine(",C1.KN_OKYAKUSE");               //顧客基本DB.お客様カナ姓
-            sb.AppendLine(",C1.KN_OKYAKUME");               //顧客基本DB.お客様カナ名
-            sb.AppendLine(",C1.KJ_OKYAKUM1");               //顧客基本DB.お客さま名漢字1
-            sb.AppendLine(",C1.KJ_OKYAKUM2");               //顧客基本DB.お客さま名漢字2
-            sb.AppendLine(",C1.NO_TEL");                    //顧客基本DB.電話番号
-            sb.AppendLine(",C1.KB_KYAMASYO");               //顧客基本DB.顧客抹消区分
-            sb.AppendLine(",C1.DT_KOSIN");                  //顧客基本DB.更新日時
+            sb.AppendLine(" C1.CD_KAISYA");                 //顧客管理DB.会社コード
+            sb.AppendLine(",C1.CD_OKYAKU");                 //顧客管理DB.お客コード
+            sb.AppendLine(",C1.KN_OKYAKUSE");               //顧客管理DB.お客様カナ姓
+            sb.AppendLine(",C1.KN_OKYAKUME");               //顧客管理DB.お客様カナ名
+            sb.AppendLine(",C1.KJ_OKYAKUM1");               //顧客管理DB.お客さま名漢字1
+            sb.AppendLine(",C1.KJ_OKYAKUM2");               //顧客管理DB.お客さま名漢字2
+            sb.AppendLine(",C1.NO_TEL");                    //顧客管理DB.電話番号
+            sb.AppendLine(",C1.KB_KYAMASYO");               //顧客管理DB.顧客抹消区分
+            sb.AppendLine(",C1.DT_KOSIN");                  //顧客管理DB.更新日時
 
-            sb.AppendLine(",C2.KB_SEIBETU");                //顧客付加DB.性別区分
-            sb.AppendLine(",C2.NO_KEITAI");                 //顧客付加DB.携帯電話番号
-            sb.AppendLine(",C2.DD_SEINEN");                 //顧客付加DB.生年月日
+            sb.AppendLine(",C2.KB_SEIBETU");                //Ｊ顧客付加ＤＢ.性別区分
+            sb.AppendLine(",C2.NO_KEITAI");                 //Ｊ顧客付加ＤＢ.携帯電話番号
+            sb.AppendLine(",C2.DD_SEINEN");                 //Ｊ顧客付加ＤＢ.生年月日
 
-            sb.AppendLine(",C2.CD_JTTENPO CD_STAFFTEN");    //顧客担当DB.スタッフ店舗コード
-            sb.AppendLine(",C2.CD_JTSTAFF CD_STAFF");       //顧客担当DB.スタッフコード
+            sb.AppendLine(",C2.CD_JTTENPO CD_STAFFTEN");    //Ｊ顧客付加ＤＢ.スタッフ店舗コード
+            sb.AppendLine(",C2.CD_JTSTAFF CD_STAFF");       //Ｊ顧客付加ＤＢ.スタッフコード
             sb.AppendLine(",SYND.KJ_SYAINMEI");             //顧客担当社員名
 
-            sb.AppendLine(",C3.KB_KYAYOBI1 ");              //顧客メモDB.顧客予備区分１ 
-            sb.AppendLine(",C3.KB_KYAYOBI2 ");              //顧客メモDB.顧客予備区分２ 
-            sb.AppendLine(",C3.KB_KYAYOBI3 ");              //顧客メモDB.顧客予備区分３ 
-            sb.AppendLine(",C3.KB_KYAYOBI4 ");              //顧客メモDB.顧客予備区分４ 
-            sb.AppendLine(",C3.KB_KYAYOBI5 ");              //顧客メモDB.顧客予備区分５ 
-            sb.AppendLine(",C3.KB_KYAYOBI6 ");              //顧客メモDB.顧客予備区分６ 
-            sb.AppendLine(",C3.KB_KYAYOBI7 ");              //顧客メモDB.顧客予備区分７ 
-            sb.AppendLine(",C3.KB_KYAYOBI8 ");              //顧客メモDB.顧客予備区分８ 
-            sb.AppendLine(",C3.KB_KYAYOBI9 ");              //顧客メモDB.顧客予備区分９ 
-            sb.AppendLine(",C3.KB_KYAYOB10 ");              //顧客メモDB.顧客予備区分１０ 
+            sb.AppendLine(",C3.KB_KYAYOBI1 ");              //Ｊ顧客メモDB.顧客予備区分１ 
+            sb.AppendLine(",C3.KB_KYAYOBI2 ");              //Ｊ顧客メモDB.顧客予備区分２ 
+            sb.AppendLine(",C3.KB_KYAYOBI3 ");              //Ｊ顧客メモDB.顧客予備区分３ 
+            sb.AppendLine(",C3.KB_KYAYOBI4 ");              //Ｊ顧客メモDB.顧客予備区分４ 
+            sb.AppendLine(",C3.KB_KYAYOBI5 ");              //Ｊ顧客メモDB.顧客予備区分５ 
+            sb.AppendLine(",C3.KB_KYAYOBI6 ");              //Ｊ顧客メモDB.顧客予備区分６ 
+            sb.AppendLine(",C3.KB_KYAYOBI7 ");              //Ｊ顧客メモDB.顧客予備区分７ 
+            sb.AppendLine(",C3.KB_KYAYOBI8 ");              //Ｊ顧客メモDB.顧客予備区分８ 
+            sb.AppendLine(",C3.KB_KYAYOBI9 ");              //Ｊ顧客メモDB.顧客予備区分９ 
+            sb.AppendLine(",C3.KB_KYAYOB10 ");              //Ｊ顧客メモDB.顧客予備区分１０ 
 
             sb.AppendLine(" FROM TBTEC04G@ai21j C1");
             sb.AppendLine(" LEFT JOIN TBTEC08G@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
@@ -870,7 +870,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S2.KB_SYRYSKBT");                                       //車両付加DB.車両識別区分
             sb.AppendLine(",S1.MJ_FRAMEKAT");                                       //車両基本DB.フレーム型式
             sb.AppendLine(",S1.NO_FRAME");                                          //車両基本DB.フレームＮＯ
-            sb.AppendLine(",S1.DT_KOSIN");                                          //顧客基本DB.更新日時
+            sb.AppendLine(",S1.DT_KOSIN");                                          //車両基本DB.更新日時
             sb.AppendLine(",TMHN.KJ_TENTANMS");                                     //共通店舗DB.販売店舗名称
             sb.AppendLine(",SRMM.KB_SYAYOBI1 ");              //車両メモDB.車両予備区分１ 
             sb.AppendLine(",SRMM.KB_SYAYOBI2 ");              //車両メモDB.車両予備区分２ 
@@ -945,34 +945,34 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT");
-            sb.AppendLine(" S1.CD_KAISYA");                                         //車両基本DB.会社コード
-            sb.AppendLine(",S1.CD_OKYAKU");                                         //車両基本DB.お客さまコード
-            sb.AppendLine(",S1.CD_NORIKUSI");                                       //車両基本DB.登録ＮＯ陸支コード
-            sb.AppendLine(",S1.KB_NOSYASYU");                                       //車両基本DB.登録ＮＯ車種区分
-            sb.AppendLine(",S1.CD_NOGYOTAI");                                       //車両基本DB.登録ＮＯ業態コード
-            sb.AppendLine(",S1.NO_NOSEIRI");                                        //車両基本DB.登録ＮＯ整理番号
+            sb.AppendLine(" S1.CD_KAISYA");                                         //車両管理DB.会社コード
+            sb.AppendLine(",S1.CD_OKYAKU");                                         //車両管理DB.お客さまコード
+            sb.AppendLine(",S1.CD_NORIKUSI");                                       //車両管理DB.登録ＮＯ陸支コード
+            sb.AppendLine(",S1.KB_NOSYASYU");                                       //車両管理DB.登録ＮＯ車種区分
+            sb.AppendLine(",S1.CD_NOGYOTAI");                                       //車両管理DB.登録ＮＯ業態コード
+            sb.AppendLine(",S1.NO_NOSEIRI");                                        //車両管理DB.登録ＮＯ整理番号
             sb.AppendLine(",RKD.KJ_RIKUSIM");                                       //陸支コードDB.登録NO陸支名称
-            sb.AppendLine(",S1.MJ_SYAMEI");                                         //車両基本DB.車名
-            sb.AppendLine(",S1.CD_COLOR");                                          //車両基本DB.カラーコード
-            sb.AppendLine(",S1.KB_SINCYU");                                         //車両基本DB.顧客分類（新中区分）
-            sb.AppendLine(",S1.DD_SYOTORO DD_SYODOTOR");                            //車両基本DB.初度登録年月日
-            sb.AppendLine(",S1.DD_SYAKENMN DD_SYKNMANR");                           //車両基本DB.車検満了日
+            sb.AppendLine(",S1.MJ_SYAMEI");                                         //車両管理DB.車名
+            sb.AppendLine(",S1.CD_COLOR");                                          //車両管理DB.カラーコード
+            sb.AppendLine(",S1.KB_SINCYU");                                         //車両管理DB.顧客分類（新中区分）
+            sb.AppendLine(",S1.DD_SYOTORO DD_SYODOTOR");                            //車両管理DB.初度登録年月日
+            sb.AppendLine(",S1.DD_SYAKENMN DD_SYKNMANR");                           //車両管理DB.車検満了日
             //sb.AppendLine(",S2.CD_HANKAISY");                                       //車両付加DB.販売会社
             //sb.AppendLine(",S2.CD_HANTENPO");                                       //車両付加DB.販売店舗コード
             //sb.AppendLine(",S2.MJ_SIYOSYA");                                        //車両付加DB.使用者
-            sb.AppendLine(",S1.MJ_FRAMEKAT");                                       //車両基本DB.フレーム型式
-            sb.AppendLine(",S1.NO_FRAME");                                          //車両基本DB.フレームＮＯ
-            sb.AppendLine(",S1.DT_KOSIN");                                          //顧客基本DB.更新日時
-            sb.AppendLine(",SRMM.KB_SYAYOBI1 ");              //車両メモDB.車両予備区分１ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI2 ");              //車両メモDB.車両予備区分２ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI3 ");              //車両メモDB.車両予備区分３ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI4 ");              //車両メモDB.車両予備区分４ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI5 ");              //車両メモDB.車両予備区分５ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI6 ");              //車両メモDB.車両予備区分６ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI7 ");              //車両メモDB.車両予備区分７ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI8 ");              //車両メモDB.車両予備区分８ 
-            sb.AppendLine(",SRMM.KB_SYAYOBI9 ");              //車両メモDB.車両予備区分９ 
-            sb.AppendLine(",SRMM.KB_SYAYOB10 ");              //車両メモDB.車両予備区分１０ 
+            sb.AppendLine(",S1.MJ_FRAMEKAT");                                       //車両管理DB.フレーム型式
+            sb.AppendLine(",S1.NO_FRAME");                                          //車両管理DB.フレームＮＯ
+            sb.AppendLine(",S1.DT_KOSIN");                                          //車両管理DB.更新日時
+            sb.AppendLine(",SRMM.KB_SYAYOBI1 ");              //Ｊ車両メモDB.車両予備区分１ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI2 ");              //Ｊ車両メモDB.車両予備区分２ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI3 ");              //Ｊ車両メモDB.車両予備区分３ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI4 ");              //Ｊ車両メモDB.車両予備区分４ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI5 ");              //Ｊ車両メモDB.車両予備区分５ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI6 ");              //Ｊ車両メモDB.車両予備区分６ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI7 ");              //Ｊ車両メモDB.車両予備区分７ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI8 ");              //Ｊ車両メモDB.車両予備区分８ 
+            sb.AppendLine(",SRMM.KB_SYAYOBI9 ");              //Ｊ車両メモDB.車両予備区分９ 
+            sb.AppendLine(",SRMM.KB_SYAYOB10 ");              //Ｊ車両メモDB.車両予備区分１０ 
 
             sb.AppendLine(" FROM TBTEC05G@ai21j S1");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S1.CD_KAISYA AND RKD.CD_RIKUSI=S1.CD_NORIKUSI");
