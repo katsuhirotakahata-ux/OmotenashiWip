@@ -451,12 +451,19 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM ON TM.CD_KAISYA=S.CD_KAISYA AND TM.CD_TENPO=S.CD_TENPO");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TMHN ON TMHN.CD_KAISYA=S.CD_KAISYA AND TMHN.CD_TENPO=S.CD_BDHANTEN");
 
+            //次期i-CROP-Jと同じデータは対象外
+            sb.AppendLine(" LEFT JOIN TVWL101T T101 ON T101.CD_KAISYA=S.CD_KAISYA AND T101.CD_TENPO=S.CD_BDHANTEN AND T101.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine("                        AND T101.DT_YOYAKU=S.DD_YOTEI AND T101.TM_YOTEI=S.TM_YOTEI AND T101.CD_NORIKUSI=S.CD_NORIKUSI");
+            sb.AppendLine("                        AND T101.KB_NOSYASYU=S.KB_NOSYASYU AND T101.CD_NOGYOTAI=S.CD_NOGYOTAI AND T101.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine("                        AND T101.KB_TOROKMOT=:KB_TOROKMOT");
+
             sb.AppendLine(" WHERE ");
             sb.AppendLine(" S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND S.DD_YOTEI >= :DD_CurrentDate ");
             sb.AppendLine(" AND S.NO_YOYAKUID = 0 ");
             sb.AppendLine(" AND S.KB_SNYUUKO = ' '");
+            sb.AppendLine(" AND T101.CD_YOYAKU IS NULL");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -465,6 +472,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);
+            command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ);
 
             DataTable dt = new DataTable();
             try
@@ -1651,46 +1659,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 ret = this.ExecuteNonQuery(command);
             }
             return ret;
-        }
-
-        /// <summary>
-        /// 次期i-CROP-Jデータをチェックする
-        /// </summary>
-        /// <param name="dto">現行i-CROP-J予約情報</param>
-        /// <returns>件数</returns>
-        public int CheckJikiICJ(GetReservationBatchDTO dto)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine("SELECT *");
-            sb.AppendLine("  FROM TVWL101T");
-            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
-            sb.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
-            sb.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
-            sb.AppendLine("   AND TM_YOTEI = :TM_YOTEI");
-            sb.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
-            sb.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
-            sb.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
-            sb.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
-            sb.AppendLine("   AND KB_TOROKMOT = :KB_TOROKMOT");
-
-            DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sb.ToString();
-            command.Add(":CD_KAISYA", dto.CdKaisya);
-            command.Add(":CD_TENPO", dto.CDTENPO);
-            command.Add(":CD_OKYAKU", dto.CDOKYAKU);
-            command.Add(":DT_YOYAKU", dto.DDYOTEI);
-            command.Add(":TM_YOTEI", dto.TMYOTEI);
-            command.Add(":CD_NORIKUSI", dto.CDNORIKUSI);
-            command.Add(":KB_NOSYASYU", dto.KBNOSYASYU);
-            command.Add(":CD_NOGYOTAI", dto.CDNOGYOTAI);
-            command.Add(":NO_NOSEIRI", dto.NONOSEIRI);
-            command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.NexPeriodICJ);
-
-            var dt = new DataTable();
-            this.Fill(dt, command);
-
-            return dt.Rows.Count;
         }
     }
 }

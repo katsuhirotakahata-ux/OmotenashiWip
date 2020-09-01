@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 次期i-CROP-J
                 /// </summary>
-                public static readonly string NexPeriodICJ = "03";
+                public static readonly string NextICJ = "03";
 
                 /// <summary>
                 /// おもてなし

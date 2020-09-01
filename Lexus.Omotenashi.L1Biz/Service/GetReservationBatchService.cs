@@ -560,16 +560,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 return;
             }
 
-            // 現行i-CROP-Jと次期i-CROP-Jが同じデータは対象外
-            if (dto.CDSRCSYS == ICJ_CODE)
-            {
-                int count = this.DbContext.GetReservationBatch.CheckJikiICJ(dto);
-                if (count > 0)
-                {
-                    return;
-                }
-            }
-
             ReservationDTO update = new ReservationDTO();
 
             // 会社、店舗

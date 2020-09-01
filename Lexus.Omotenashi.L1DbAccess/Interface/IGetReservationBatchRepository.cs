@@ -88,12 +88,5 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdKanrenCstmr">関連顧客ID</param>
         /// <returns>処理結果件数</returns>
         int MergeTVWL013T(decimal cdVcl, decimal cdCstmr, decimal cdKanrenCstmr);
-
-        /// <summary>
-        /// 次期i-CROP-Jデータをチェックする
-        /// </summary>
-        /// <param name="dto">現行i-CROP-J予約情報</param>
-        /// <returns>件数</returns>
-        int CheckJikiICJ(GetReservationBatchDTO dto);
     }
 }
