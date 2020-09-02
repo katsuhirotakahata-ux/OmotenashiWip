@@ -53,7 +53,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.changeOwnPasswordResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
