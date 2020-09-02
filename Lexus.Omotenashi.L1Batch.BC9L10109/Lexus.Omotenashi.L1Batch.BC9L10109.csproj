@@ -35,6 +35,8 @@
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -44,9 +46,369 @@
   <ItemGroup>
     <Compile Include="GetReservationBatch.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\SfApi\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.changeOwnPasswordResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.ChangeOwnPasswordResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.convertLeadResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.createResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DebuggingInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.deleteByExampleResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DeleteByExampleResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.deleteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DeleteResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeAllTabsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeAppMenuItem.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeAppMenuResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeApprovalLayout.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeApprovalLayoutResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeAvailableQuickActionResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeAvailableQuickActionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeCompactLayout.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeCompactLayoutsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeCompactLayoutsResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeDataCategoryGroupResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeDataCategoryGroupsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeDataCategoryGroupStructureResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeDataCategoryGroupStructuresResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeDataCategoryMappingResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeDataCategoryMappingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeGlobalResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeGlobalResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeGlobalTheme.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeGlobalThemeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeKnowledgeSettingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeLayoutResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeLayoutResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeNounResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeNounsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribePathAssistant.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describePathAssistantsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describePrimaryCompactLayoutsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeQuickActionResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeQuickActionsForRecordTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeQuickActionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSearchableEntitiesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeSearchableEntityResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeSearchLayoutResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSearchLayoutsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSearchScopeOrderResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeSearchScopeOrderResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSObjectListViewsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSObjectResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeSObjectResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSObjectsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSoftphoneLayoutResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeSoftphoneLayoutResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeSoqlListView.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeSoqlListViewsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeTab.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeTabSetResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeTabsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeThemeItem.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeThemeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.describeVisualForceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.DescribeVisualForceResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.emptyRecycleBinResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.EmptyRecycleBinResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.executeListViewResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.ExecuteListViewResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.findDuplicatesByIdsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.findDuplicatesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.FindDuplicatesResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.getDeletedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.GetDeletedResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.getServerTimestampResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.GetServerTimestampResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.getUpdatedResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.GetUpdatedResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.getUserInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.GetUserInfoResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.invalidateSessionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.InvalidateSessionsResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.KnowledgeSettings.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.LeadConvertResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.LimitInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.loginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.LoginResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.logoutResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.mergeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.MergeResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.PerformQuickActionResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.performQuickActionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.processResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.ProcessResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.queryAllResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.queryMoreResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.queryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.QueryResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.QuickActionTemplateResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.renderEmailTemplateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.RenderEmailTemplateResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.renderStoredEmailTemplateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.RenderStoredEmailTemplateResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.resetPasswordResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.ResetPasswordResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.retrieveMassQuickActionTemplatesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.retrieveQuickActionTemplatesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.retrieveResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.SaveResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.searchResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.SearchResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.sendEmailMessageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.sendEmailResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.SendEmailResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.setPasswordResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.SetPasswordResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.sObject.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.undeleteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.UndeleteResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.updateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.upsertResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\Lexus.Omotenashi.L1Batch.BC9L10109.SfApi.UpsertResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SfApi\partner.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
@@ -61,6 +423,24 @@
       <Project>{8859c59d-a5d9-48a1-adb1-b74547854d48}</Project>
       <Name>Lexus.Omotenashi.L1Biz</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\SfApi\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SfApi\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SfApi\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SfApi\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
