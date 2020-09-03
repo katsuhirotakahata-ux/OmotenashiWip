@@ -157,8 +157,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 else {
                     if (!string.IsNullOrEmpty(item.KatsudoKaishiJikan))
                     {
-                        int index = item.KatsudoKaishiJikan.IndexOf('T');
-                        dto.TMYOTEI = item.KatsudoKaishiJikan.Substring(index + 1, 5).Replace(":","");
+                        DateTime formatTime = DateTime.Parse(item.KatsudoKaishiJikan, null, System.Globalization.DateTimeStyles.RoundtripKind);
+                        dto.TMYOTEI = formatTime.ToString("hhmm");
                     }
                 }
                 //活動開始日
@@ -227,8 +227,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                     dto.MJICHKKKJ = item.OkyakusamaMeiKanji;
                 }
 
-                //社員コード
-
+                //社員コード TODO
+                dto.CDSTAFF = item.StaffCode;
                 //会社コード
                 dto.CdKaisya = item.KaishaCode;
                 //店舗コード
@@ -240,13 +240,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 //最終更新日
                 if (!string.IsNullOrEmpty(item.LastModifiedDate))
                 {
-                    int index = item.KatsudoKaishiJikan.IndexOf('T');
-                    string date = item.KatsudoKaishiJikan.Substring(0, index);
-                    string time = item.KatsudoKaishiJikan.Substring(index + 1, 8);
+                    DateTime formatTime = DateTime.Parse(item.KatsudoKaishiJikan, null, System.Globalization.DateTimeStyles.RoundtripKind);
 
-                    dto.DTKOSIN = date + " " + time;
+                    dto.DTKOSIN = formatTime.ToString("yyyy/MM/dd HH:mm:ss");
                 }
-                //店舗短縮名
+                //店舗短縮名 TODO
                 dto.KJTENTANMS = item.TenpoTanshukuMeisho;
                 //活動名称
                 if (!string.IsNullOrEmpty(item.KatsudoMeisho))

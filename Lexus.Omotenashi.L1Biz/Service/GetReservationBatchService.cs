@@ -545,11 +545,22 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 最新更新日を取得
             var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya, strTenpo);
             LastestUpdateDTO nextIcjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
-
+            string dtLastUpdatefrom = nextIcjLastUpdate.DtLastUpdatefrom;
+            if (!string.IsNullOrEmpty(dtLastUpdatefrom))
+            {
+                DateTime formatTime = DateTime.Parse(dtLastUpdatefrom);
+                dtLastUpdatefrom = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            }
+            string dtLastUpdateto = nextIcjLastUpdate.DtLastUpdateto;
+            if (!string.IsNullOrEmpty(dtLastUpdateto))
+            {
+                DateTime formatTime = DateTime.Parse(dtLastUpdateto);
+                dtLastUpdateto = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            }
             // 設定ファイルに処理日指定が無い場合、処理当日を設定
             if (string.IsNullOrEmpty(strCurrentDate))
             {
-                strCurrentDate = DateTime.Now.ToString("yyyyMMdd");
+                strCurrentDate = DateTime.Now.ToString("yyyy-MM-dd");
             }
             //納期CS以外来店情報抽出SQL
             string soql1 = @"SELECT 
@@ -584,7 +595,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                              WHERE tcrm__Kenmei__c = '来店'
                                AND tcrm__CancelKatsudo__c = False
                                AND tcrm__HyojiTaishoFlg__c = True
-                               AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('01','02','03','04','05')";
+                               AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('01','02','03','04','05')
+                               AND tcrm__YoyakuID__c = null
+                               AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + strKaisya.Trim() + @"'
+                               AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + strTenpo.Trim() + @"'
+                               AND LastModifiedDate >= " + dtLastUpdatefrom + @"
+                               AND LastModifiedDate <= " + dtLastUpdateto + @"
+                               AND tcrm__KatsudoKaishiBi__c > " + strCurrentDate;
 
             //納期CS来店情報抽出SQL
             string soql2 = @"SELECT 
@@ -618,7 +635,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                              WHERE tcrm__Kenmei__c LIKE '%来店%' 
                                AND tcrm__CancelKatsudo__c = False
                                AND tcrm__HyojiTaishoFlg__c = True
-                               AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('06','07')";
+                               AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('06','07')
+                               AND tcrm__YoyakuID__c = null
+                               AND tcrm__NokiCs__c <> null
+                               AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + strKaisya.Trim() + @"'
+                               AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + strTenpo.Trim() + @"'
+                               AND LastModifiedDate >= " + dtLastUpdatefrom + @"
+                               AND LastModifiedDate <= " + dtLastUpdateto + @"
+                               AND tcrm__KatsudoKaishiBi__c > " + strCurrentDate;
 
 
             List<GetJikiICJReservationBatchDTO> dtoList = new List<GetJikiICJReservationBatchDTO>();
