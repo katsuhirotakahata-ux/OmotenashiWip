@@ -112,12 +112,41 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
 
                         cont.GetReservationBatch.GetJikiICJReservationBatch(item.CdKaisya, item.CdTenpo, lr.serverUrl, lr.sessionId, strCurrentDate);
+
+                        try
+                        {
+                            // ファイルに書き込む
+                            using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                            {
+                                // 正常終了の処理結果を記載する
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_SUCCESS));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
+
                     }
                     catch (Exception e)
                     {
                         // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
                         Log.Error(string.Format("GetJikiICJReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
                         Log.Error(e.ToString());
+
+                        try
+                        {
+                            // ファイルに書き込む
+                            using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
+                            {
+                                // 異常終了の処理結果を記載する
+                                evidence.WriteLine(string.Format("{0},{1},{2}", item.CdKaisya, item.CdTenpo, RESULT_ERROR));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                        }
                     }
                 });
 
