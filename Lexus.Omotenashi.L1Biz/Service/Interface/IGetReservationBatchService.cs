@@ -27,5 +27,15 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// <param name="strTenpo">店舗コード</param>
         /// <param name="strCurrentDate">処理日</param>
         void GetGenkouICJReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null);
+
+        /// <summary>
+        ///  次期i-CROP-J予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <param name="serverUrl">サーバURL</param>
+        /// <param name="sessionId">セッションId</param>
+        /// <param name="strCurrentDate">処理日</param>
+        void GetJikiICJReservationBatch(string strKaisya, string strTenpo, string serverUrl, string sessionId, string strCurrentDate = null);
     }
 }

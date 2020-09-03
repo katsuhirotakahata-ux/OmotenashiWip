@@ -1,5 +1,12 @@
-﻿using System;
+﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L1Batch.BC9L10109.SfApi;
+using Lexus.Omotenashi.L1Biz.Service;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,8 +15,126 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
 {
     class GetReservationBatch
     {
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "BC9L10109";
+
+        /// <summary>
+        /// 処理結果 正常終了
+        /// </summary>
+        private const string RESULT_SUCCESS = "0";
+        /// <summary>
+        /// 処理結果 異常終了
+        /// </summary>
+        private const string RESULT_ERROR = "1";
+
+        #endregion
+
+        #region 公開関数
+        /// <summary>
+        /// メイン関数
+        /// </summary>
+        /// <param name="args">引数</param>
         static void Main(string[] args)
         {
+            // バッチ開始メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L10109", DateTime.Now);
+            // バッチ処理開始時間をログ出力
+            Log.Info(string.Format("GetReservationBatchStart. "));
+
+            try
+            {
+                System.Net.ServicePointManager.SecurityProtocol =
+                    System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
+
+                // SFDCログインユーザー
+                string username = ConfigurationManager.AppSettings["SFDCUserID"];
+                // SFDCログインパスワード
+                string password = ConfigurationManager.AppSettings["SFDCPassword"];
+
+                SoapClient client = new SoapClient();
+                LoginResult lr;
+                // SFDCログイン
+                lr = client.login(null, null, username, password);
+
+                // サービスコンテキスト生成
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                // configから設定値を取得
+                string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
+
+                // 処理対象の会社コード、店鋪コードのリストを取得
+                List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
+
+                if (batchTargetList == null || !batchTargetList.Any())
+                {
+                    // 処理対象が存在しない場合は処理終了
+                    Log.Info(string.Format("GetReservationBatchEnd. No Processing Target"));
+                    Environment.Exit(0);
+                    return;
+                }
+
+                // 次期i-CROP-J来店予定取得バッチ処理結果ファイルの保存先を取得
+                string filePath = ConfigurationManager.AppSettings["ResultFilePath"];
+                if (string.IsNullOrEmpty(filePath))
+                {
+                    // 結果ファイルのパスが存在しない場合は処理終了
+                    Log.Info(string.Format("GetReservationBatchEnd. No result file"));
+                    Environment.Exit(0);
+                    return;
+                }
+                string fileName = filePath + "BC9L10109Result.txt";
+                // 取得したパスに次期-iCROP-J来店予定取得バッチ処理結果ファイルが存在の判断
+                if (File.Exists(fileName))
+                {
+                    // 存在する、該当ファイルを削除する
+                    File.Delete(fileName);
+                }
+                else
+                {
+                    // 取得したパスのフォルダが存在の判断
+                    if (!Directory.Exists(filePath))
+                    {
+                        // 存在しない、該当フォルダを作成する
+                        Directory.CreateDirectory(filePath);
+                    }
+                }
+
+                Parallel.ForEach(batchTargetList, item =>
+                {
+                    try
+                    {
+                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+                        Log.Info(string.Format("GetJikiICJReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                            , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
+
+                        cont.GetReservationBatch.GetJikiICJReservationBatch(item.CdKaisya, item.CdTenpo, lr.serverUrl, lr.sessionId, strCurrentDate);
+                    }
+                    catch (Exception e)
+                    {
+                        // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
+                        Log.Error(string.Format("GetJikiICJReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
+                        Log.Error(e.ToString());
+                    }
+                });
+
+                // バッチ処理終了メッセージ、コンソール出力
+                Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10109", DateTime.Now);
+                // バッチ処理終了時間をログ出力
+                Log.Info(string.Format("GetReservationBatchEnd. "));
+
+                Environment.Exit(0);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                Log.Error(ex);
+                Environment.Exit(ex.HResult);
+            }
         }
+        #endregion
     }
 }

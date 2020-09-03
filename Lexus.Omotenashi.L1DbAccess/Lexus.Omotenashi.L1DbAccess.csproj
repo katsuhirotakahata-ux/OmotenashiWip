@@ -45,6 +45,7 @@
     <Compile Include="DTO\BatchCustomerDTO.cs" />
     <Compile Include="DTO\CodeKubunDTO.cs" />
     <Compile Include="DTO\FilterDTO.cs" />
+    <Compile Include="DTO\GetJikiICJReservationBatchDTO.cs" />
     <Compile Include="DTO\ReservationBatchBaseDTO.cs" />
     <Compile Include="DTO\ReservationCheckMekaDTO.cs" />
     <Compile Include="DTO\ReservationDeleteCheckDTO.cs" />
