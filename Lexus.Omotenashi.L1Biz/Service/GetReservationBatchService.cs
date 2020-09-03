@@ -545,12 +545,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 最新更新日を取得
             var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya, strTenpo);
             LastestUpdateDTO nextIcjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
+            //予約最新更新日自
             string dtLastUpdatefrom = nextIcjLastUpdate.DtLastUpdatefrom;
             if (!string.IsNullOrEmpty(dtLastUpdatefrom))
             {
                 DateTime formatTime = DateTime.Parse(dtLastUpdatefrom);
                 dtLastUpdatefrom = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
             }
+            //予約最新更新日至
             string dtLastUpdateto = nextIcjLastUpdate.DtLastUpdateto;
             if (!string.IsNullOrEmpty(dtLastUpdateto))
             {
@@ -665,6 +667,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     foreach (var item in result.records)
                     {
+                        // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
                         GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
                         dtoList.Add(dto);
                     }
@@ -687,6 +690,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     foreach (var item in result.records)
                     {
+                        // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
                         GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
                         dtoList.Add(dto);
                     }
@@ -698,6 +702,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
             }
 
+            // 次期i-CROP-J予約情報の項目変換、顧客車両情報抽出
             var Getlist = this.DbContext.GetReservationBatch.GetJikiICJReservationBatch(strKaisya, dtoList);
 
             // 抽出件数をコンソール出力
@@ -1915,9 +1920,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
-        /// 
+        /// 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
         /// </summary>
-        /// <param name="xml"></param>
+        /// <param name="xml">取得した次期i-CROP-J予約情報XML</param>
         /// <returns></returns>
         private GetJikiICJReservationBatchDTO SetJikiICJDto(System.Xml.XmlElement[] xml)
         {
@@ -1948,6 +1953,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     else
                     {
+                        // 他のオブジェクトの列を設定
                         string[] columnList = columnNm.Split('.');
                         xmlItem = xml.Where(a => a.LocalName == columnList[0]);
                         if (xmlItem != null && xmlItem.Count() > 0)
@@ -1986,6 +1992,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             return dto;
         }
 
+        /// <summary>
+        /// DTOのプロパティのタイプに合わせて値を設定する
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <param name="p"></param>
+        /// <param name="val"></param>
         private void SetValue(GetJikiICJReservationBatchDTO dto, PropertyInfo p, string val)
         {
             switch (p.PropertyType.FullName)
