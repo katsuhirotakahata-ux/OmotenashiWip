@@ -234,7 +234,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 //店舗コード
                 dto.CDTENPO = item.TenpoCode;
                 //予約来店ID
-                dto.CDRAITENID = item.YoyakuID;
+                dto.CDRAITENID = GetCdSmbyoyaku(dto.CdKaisya, dto.CDTENPO, dto.CDCSTMOBJID);
                 //最終更新日
                 if (!string.IsNullOrEmpty(item.LastModifiedDate))
                 {
@@ -1841,8 +1841,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sql.ToString();
 
             // パラメータ構築
-            command.Add(":CD_KAISYA", cdKaisya);
-            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
             command.Add(":CD_CSTMOBJID", cdCstmObjId);
 
             // 実行
@@ -1863,8 +1863,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 command.CommandText = sql.ToString();
                 // パラメータ構築
-                command.Add(":CD_KAISYA", cdKaisya);
-                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3));
                 // 実行
                 dt = new DataTable();
                 this.Fill(dt, command);

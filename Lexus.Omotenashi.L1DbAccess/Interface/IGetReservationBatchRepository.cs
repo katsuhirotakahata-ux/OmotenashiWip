@@ -96,14 +96,5 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdKanrenCstmr">関連顧客ID</param>
         /// <returns>処理結果件数</returns>
         int MergeTVWL013T(decimal cdVcl, decimal cdCstmr, decimal cdKanrenCstmr);
-
-        /// <summary>
-        /// SMB予約IDを取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdCstmObjId">カスタムオブジェクトID</param>
-        /// <returns></returns>
-        string GetCdSmbyoyaku(string cdKaisya, string cdTenpo, string cdCstmObjId);
     }
 }

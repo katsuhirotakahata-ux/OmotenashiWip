@@ -861,13 +861,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.NoTel = dto.NOTEL ?? string.Empty;
 
             // SMB予約ID
-            if (!string.IsNullOrEmpty(dto.CDRAITENID))
-            {
-                update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
-            }
-            else {
-                update.CdSmbyoyaku = this.DbContext.GetReservationBatch.GetCdSmbyoyaku(update.CdKaisya, update.CdTenpo, dto.CDCSTMOBJID);
-            }
+            update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
             // おもてなし_顧客基本
             CreateKokyaku(dto, yobiList, codeKubunList);
