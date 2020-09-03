@@ -233,10 +233,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 dto.CdKaisya = item.KaishaCode;
                 //店舗コード
                 dto.CDTENPO = item.TenpoCode;
-                //店舗コード
-                dto.CDTENPO = item.TenpoCode;
-                //予約ＩＤ
-                dto.NOYOYAKUID = item.YoyakuID;
+                //予約来店ID
+                dto.CDRAITENID = item.YoyakuID;
                 //最終更新日
                 if (!string.IsNullOrEmpty(item.LastModifiedDate))
                 {
