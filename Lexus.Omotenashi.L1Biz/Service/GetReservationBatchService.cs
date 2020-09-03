@@ -588,8 +588,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                             ,tcrm__Sharyo__r.tcrm__TorokuNoRikushiMeisho__r.Name
                             ,tcrm__KatsudoTenpo__r.Name
                             ,tcrm__KatsudoTenpo__r.tcrm__TenpoTanshukuMeisho__c
-                            ,tcrm__KatsudoNoShurui_DaiBunrui__c
-                            ,tcrm__KatsudoNoShurui_ChuBunrui__c
                             ,tcrm__KatsudoMeisho__c
                              FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
                              WHERE tcrm__Kenmei__c = '来店'
@@ -631,6 +629,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                             ,tcrm__NokiCs__r.tcrm__TorokuNoRikushiMeisho__r.Name
                             ,tcrm__KatsudoTenpo__r.Name
                             ,tcrm__KatsudoTenpo__r.tcrm__TenpoTanshukuMeisho__c
+                            ,tcrm__KatsudoMeisho__c
                               FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
                              WHERE tcrm__Kenmei__c LIKE '%来店%' 
                                AND tcrm__CancelKatsudo__c = False
