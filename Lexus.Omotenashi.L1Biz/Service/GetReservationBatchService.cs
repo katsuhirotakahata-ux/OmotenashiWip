@@ -140,17 +140,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// ソースシステムコード：SMB
         /// </summary>
-        const int SMB_CODE = 1;
+        public static const int SMB_CODE = 1;
 
         /// <summary>
         /// ソースシステムコード：現行ICJ
         /// </summary>
-        const int ICJ_CODE = 2;
+        public static const int ICJ_CODE = 2;
 
         /// <summary>
         /// ソースシステムコード：次期ICJ
         /// </summary>
-        const int NEXT_ICJ_CODE = 3;
+        public static const int NEXT_ICJ_CODE = 3;
 
         /// <summary>
         /// ご用命区分「SMBメモ」
@@ -192,7 +192,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// ストール表示区分:エンジニア単位
         /// </summary>
         const string ENGINEER_UNIT = "1";
-
         #endregion
 
         /// <summary>
@@ -205,12 +204,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
-        ///  SMB予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
+        ///  予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
         /// </summary>
         /// <param name="strKaisya">会社コード</param>
         /// <param name="strTenpo">店舗コード</param>
+        /// <param name="kbCaller">呼び出し元区分</param>
         /// <param name="strCurrentDate">処理日</param>
-        public void GetSMBReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
+        public void GetReservationBatch(string strKaisya, string strTenpo, int kbCaller, string strCurrentDate = null)
         {
 
             // 最新更新日を取得
@@ -258,14 +258,34 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
-            // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
-            var Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest);
+            List<GetReservationBatchDTO> Getlist = new List<GetReservationBatchDTO>();
+            if (SMB_CODE.Equals(kbCaller))
+            {
+                // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
+                Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest);
 
-            // 抽出件数をコンソール出力
-            Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
+                // 抽出件数をコンソール出力
+                Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
 
-            // 抽出件数をログ出力
-            Log.Info(string.Format("GetReservationBatch. from SMB count:{0} ", Getlist.Count));
+                // 抽出件数をログ出力
+                Log.Info(string.Format("GetReservationBatch. from SMB count:{0} ", Getlist.Count));
+            }
+            else if (ICJ_CODE.Equals(kbCaller))
+            {
+                // 現行i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、現行i-CROP-jの更新日が最新更新日自以降（最新更新日至まで）で検索）
+                Getlist = this.DbContext.GetReservationBatch.GetGenkouICJReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest);
+
+                // 抽出件数をコンソール出力
+                Console.WriteLine("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count);
+
+                // 抽出件数をログ出力
+                Log.Info(string.Format("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count));
+
+            }
+            else if (NEXT_ICJ_CODE.Equals(kbCaller))
+            {
+
+            }
 
             // 設定値マスタからサービス担当表示区分を取得
             bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
@@ -350,153 +370,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 // 最新更新日を保存
                 LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First();
-
-                var sysMaxDt = Getlist.Max(a => a.DTKOSIN);
-                if (string.IsNullOrEmpty(sysMaxDt))
-                {
-                    sysMaxDt = DateTime.Now.ToString();
-                }
-                DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
-                DateTime? thisTime = ParseAsDateTime(sysMaxDt);
-
-                // 前回更新日時が今回更新日時と同じ場合
-                if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
-                {
-                    // 今回更新日時を1秒インクリメントする
-                    thisTime = thisTime.Value.AddSeconds(1);
-                    sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
-                }
-                sysLatest.DtLastUpdatefrom = sysMaxDt;
-
-                // 最新更新日マスタを更新
-                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
-
-                // 最新更新日をコンソール、ログ出力
-                Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
-                Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
-
-
-                // 通知
-                L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
-                l0ServiceContext.GeneralPurposeNotification.Notify(strKaisya, strTenpo, TUTI_ID);
-
-                // ReservationBoardへのPush
-                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(strKaisya, strTenpo);
-            }
-        }
-
-        /// <summary>
-        ///  現行i-CROP-J予約を抽出し、項目編集後「来店予定リストＤＢ」にマージします
-        /// </summary>
-        /// <param name="strKaisya">会社コード</param>
-        /// <param name="strTenpo">店舗コード</param>
-        /// <param name="strCurrentDate">処理日</param>
-        public void GetGenkouICJReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
-        {
-
-            // 最新更新日を取得
-            var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya, strTenpo);
-
-            // 設定ファイルに処理日指定が無い場合、処理当日を設定
-            if (string.IsNullOrEmpty(strCurrentDate))
-            {
-                strCurrentDate = DateTime.Now.ToString("yyyyMMdd");
-            }
-
-            // 現行i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、現行i-CROP-jの更新日が最新更新日自以降（最新更新日至まで）で検索）
-            var Getlist = this.DbContext.GetReservationBatch.GetGenkouICJReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest);
-
-            // 抽出件数をコンソール出力
-            Console.WriteLine("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count);
-
-            // 抽出件数をログ出力
-            Log.Info(string.Format("GetReservationBatch. from 現行ICJ count:{0} ", Getlist.Count));
-
-            // 設定値マスタからサービス担当表示区分を取得
-            //bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
-            bool displayServiceShain = false;
-
-            // 設定値マスタから顧客予備区分情報を取得
-            var yobiList = GetYobiKubunList(strKaisya, strTenpo);
-
-            // 設定値マスタから取込対象外ストールNoを取得
-            //var stallNoList = GetOutStallNoList(strKaisya, strTenpo);
-            var stallNoList = new List<int>();// 現行i-CROP-J予約にストールNoはありません、取得の処理をコメントアウト、リストを空に設定する
-
-            // コード区分DBからコード区分情報を取得
-            var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
-
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
-
-            // 項目編集してDBに書き込む
-            foreach (GetReservationBatchDTO dto in Getlist)
-            {
-                EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList);
-            }
-            Console.WriteLine("GetReservationBatch. write count:{0} ", Getlist.Count);
-            Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
-
-            // 顧客担当DB変更による洗替
-            LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
-            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
-            if (tantoList.Any())
-            {
-                // おもてなし顧客ID=nullは担当者更新の対象外とする
-                foreach (var dto in tantoList.Where(a => !string.IsNullOrEmpty(a.CdCstmr)))
-                {
-                    // おもてなし顧客マスタの担当者を更新
-                    RefreshTVWL010T(dto);
-
-                    this.DbContext.Updreservation.UpdateReservationTBAZ006M(dto);
-                }
-                Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
-                Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
-                string maxDate = tantoList.Max(a => a.DT_KOSIN_SMB);
-                UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 4).First(), maxDate, "tanto");
-            }
-
-            //if (displayServiceShain)
-            //{
-            //    // 当日メカ変更による洗替
-            //    // SMBのストール表示区分を取得
-            //    string smbUnit = DbContext.GetReservationBatch.GetSmbUnit(strKaisya, strTenpo);
-
-            //    LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-
-            //    List<ReservationCheckMekaDTO> mekaList = new List<ReservationCheckMekaDTO>();
-            //    if (ENGINEER_UNIT.Equals(smbUnit))
-            //    {
-            //        // エンジニア単位
-            //        mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-            //    }
-            //    else if (STALL_UNIT.Equals(smbUnit))
-            //    {
-            //        // ストール単位
-            //        mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-            //    }
-
-            //    if (mekaList.Any())
-            //    {
-            //        var mekaDic = mekaList.ToLookup(a => a.CdYoyaku);
-            //        foreach (var rec in mekaDic)
-            //        {
-            //            var list = mekaDic[rec.Key];
-            //            // エンジニア計画DBを優先(スタッフストール割当ＤＢは後)
-            //            var item = list.OrderBy(a => a.NO_PRIO).FirstOrDefault();
-            //            this.DbContext.Updreservation.UpdateReservationMeka(item);
-            //        }
-            //        Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
-            //        Log.Info(string.Format("  meka modified. count:{0} ", mekaDic.Count()));
-            //        string maxDate = mekaList.Max(a => a.DT_KOSIN_SMB);
-            //        UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5).First(), maxDate, "meka");
-            //    }
-            //}
-
-            // 処理対象の予約データが存在する場合
-            if (Getlist.Any())
-            {
-                // 最新更新日を保存
-                LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == 2).First();
 
                 var sysMaxDt = Getlist.Max(a => a.DTKOSIN);
                 if (string.IsNullOrEmpty(sysMaxDt))
