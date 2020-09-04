@@ -369,7 +369,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (Getlist.Any())
             {
                 // 最新更新日を保存
-                LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First();
+                LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == kbCaller).First();
 
                 var sysMaxDt = Getlist.Max(a => a.DTKOSIN);
                 if (string.IsNullOrEmpty(sysMaxDt))
