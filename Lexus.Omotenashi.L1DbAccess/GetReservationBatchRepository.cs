@@ -502,7 +502,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 //最終更新日
                 if (!string.IsNullOrEmpty(item.LastModifiedDate))
                 {
-                    DateTime formatTime = DateTime.Parse(item.KatsudoKaishiJikan, null, System.Globalization.DateTimeStyles.RoundtripKind);
+                    DateTime formatTime = DateTime.Parse(item.LastModifiedDate, null, System.Globalization.DateTimeStyles.RoundtripKind);
 
                     dto.DTKOSIN = formatTime.ToString("yyyy/MM/dd HH:mm:ss");
                 }
