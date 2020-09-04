@@ -3,6 +3,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L1Batch.BC9L10109.SfApi;
 using Lexus.Omotenashi.L1Biz.Service;
+using Lexus.Omotenashi.L1Biz.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -108,10 +109,18 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                     try
                     {
                         L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
-                        Log.Info(string.Format("GetJikiICJReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                        Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
 
-                        cont.GetReservationBatch.GetJikiICJReservationBatch(item.CdKaisya, item.CdTenpo, lr.serverUrl, lr.sessionId, strCurrentDate);
+                        GetReservationBatchParamModel param = new GetReservationBatchParamModel();
+                        param.strKaisya = item.CdKaisya;
+                        param.strTenpo = item.CdTenpo;
+                        param.kbCaller = GetReservationBatchService.NEXT_ICJ_CODE;
+                        param.serverUrl = lr.serverUrl;
+                        param.sessionId = lr.sessionId;
+                        param.strCurrentDate = strCurrentDate;
+
+                        cont.GetReservationBatch.GetReservationBatch(param);
 
                         try
                         {
@@ -124,14 +133,14 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                         }
                         catch (Exception ex)
                         {
-                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                            Log.Error(string.Format("GetReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
                         }
 
                     }
                     catch (Exception e)
                     {
                         // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
-                        Log.Error(string.Format("GetJikiICJReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
+                        Log.Error(string.Format("GetReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
                         Log.Error(e.ToString());
 
                         try
@@ -145,7 +154,7 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                         }
                         catch (Exception ex)
                         {
-                            Log.Error(string.Format("GetGenkouICJReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                            Log.Error(string.Format("GetReservationBatch. evidence output err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
                         }
                     }
                 });

@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L1Biz.Models;
 
 namespace Lexus.Omotenashi.L1Batch
 {
@@ -68,8 +69,14 @@ namespace Lexus.Omotenashi.L1Batch
                         L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
                         Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
-                        
-                        cont.GetReservationBatch.GetReservationBatch(item.CdKaisya, item.CdTenpo, GetReservationBatchService.SMB_CODE, strCurrentDate);
+
+                        GetReservationBatchParamModel param = new GetReservationBatchParamModel();
+                        param.strKaisya = item.CdKaisya;
+                        param.strTenpo = item.CdTenpo;
+                        param.kbCaller = GetReservationBatchService.SMB_CODE;
+                        param.strCurrentDate = strCurrentDate;
+
+                        cont.GetReservationBatch.GetReservationBatch(param);
 
                         Log.Info(string.Format("GetReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));

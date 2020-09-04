@@ -1,15 +1,20 @@
 ﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
+using Lexus.Omotenashi.L1DbAccess.SfApi;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
+using System.Reflection;
+using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
@@ -41,14 +46,14 @@ namespace Lexus.Omotenashi.L1DbAccess
         const int SMB_CODE = 1;
 
         /// <summary>
-        /// ソースシステムコード：J
+        /// ソースシステムコード：現行ICJ
         /// </summary>
         const int ICJ_CODE = 2;
 
         /// <summary>
-        /// ソースシステムコード：NOA
+        /// ソースシステムコード：次期ICJ
         /// </summary>
-        const int NOA_CODE = 3;
+        const int NEXT_ICJ_CODE = 3;
 
         /// <summary>
         /// 基幹顧客区分:ai21
@@ -120,14 +125,179 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// 次期i-CROP-J予約情報の項目変換、顧客車両情報抽出
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
-        /// <param name="jikiICJDtoList">次期i-CROP-Jから取得した予約データリスト</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="lstUpdateLatest">最新更新日リスト</param>
+        /// <param name="serverUrl">サーバURL</param>
+        /// <param name="sessionId">セッションId</param>
         /// <returns>次期i-CROP-J予約データのリスト</returns>
-        public List<GetReservationBatchDTO> GetJikiICJReservationBatch(string CD_Kaisya, List<GetJikiICJReservationBatchDTO> jikiICJDtoList)
+        public List<GetReservationBatchDTO> GetJikiICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string serverUrl, string sessionId)
         {
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
             var listJikiIcropj = new List<GetReservationBatchDTO>();
+            
+            LastestUpdateDTO nextIcjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
+            //予約最新更新日自
+            string dtLastUpdatefrom = nextIcjLastUpdate.DtLastUpdatefrom;
+            if (!string.IsNullOrEmpty(dtLastUpdatefrom))
+            {
+                DateTime formatTime = DateTime.Parse(dtLastUpdatefrom);
+                dtLastUpdatefrom = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            }
+            //予約最新更新日至
+            string dtLastUpdateto = nextIcjLastUpdate.DtLastUpdateto;
+            if (!string.IsNullOrEmpty(dtLastUpdateto))
+            {
+                DateTime formatTime = DateTime.Parse(dtLastUpdateto);
+                dtLastUpdateto = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            }
+            //処理当日
+            if (!string.IsNullOrEmpty(DD_CurrentDate))
+            {
+                DateTime formatTime = DateTime.Now;
+                DateTime.TryParseExact(DD_CurrentDate, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out formatTime);
+                DD_CurrentDate = formatTime.ToString("yyyy-MM-dd");
+            }
+            //納期CS以外来店情報抽出SQL
+            string soql1 = @"SELECT 
+                            Id
+                            ,tcrm__ShujitsuFlg__c
+                            ,tcrm__KatsudoKaishiBi__c
+                            ,tcrm__KatsudoKaishiJikan__c
+                            ,tcrm__KatsudoShuryoBi__c
+                            ,tcrm__KatsudoShuryoJikan__c
+                            ,tcrm__NyukoKubunMei__r.tcrm__KubunCode__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaCode__c
+                            ,tcrm__Sharyo__r.tcrm__TorokuNoRikushiMeisho__r.tcrm__RikushiCode__c
+                            ,tcrm__Sharyo__r.tcrm__TorokuNoShashuKubun__c
+                            ,tcrm__Sharyo__r.tcrm__TorokuNoGyotaiCode__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaKanasei__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaKanamei__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaMeiKanji1__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaMeiKanji2__c
+                            ,tcrm__Sharyo__r.tcrm__TorokuNoSeiriBango__c
+                            ,tcrm__KatsudoStaff__r.tcrm__StaffCode__c
+                            ,tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c
+                            ,tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c
+                            ,tcrm__YoyakuID__c
+                            ,LastModifiedDate
+                            ,tcrm__Sharyo__r.tcrm__TorokuNoRikushiMeisho__r.Name
+                            ,tcrm__KatsudoTenpo__r.Name
+                            ,tcrm__KatsudoTenpo__r.tcrm__TenpoTanshukuMeisho__c
+                            ,tcrm__KatsudoMeisho__c
+                             FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
+                             WHERE tcrm__Kenmei__c = '来店'
+                               AND tcrm__CancelKatsudo__c = False
+                               AND tcrm__HyojiTaishoFlg__c = True
+                               AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('01','02','03','04','05')
+                               AND tcrm__YoyakuID__c = null
+                               AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + CD_Kaisya.Trim() + @"'
+                               AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
+                               AND LastModifiedDate >= " + dtLastUpdatefrom + @"
+                               AND LastModifiedDate <= " + dtLastUpdateto + @"
+                               AND tcrm__KatsudoKaishiBi__c > " + DD_CurrentDate;
+
+            //納期CS来店情報抽出SQL
+            string soql2 = @"SELECT 
+                            Id
+                            ,tcrm__ShujitsuFlg__c
+                            ,tcrm__KatsudoKaishiBi__c
+                            ,tcrm__KatsudoKaishiJikan__c
+                            ,tcrm__KatsudoShuryoBi__c
+                            ,tcrm__KatsudoShuryoJikan__c
+                            ,tcrm__NyukoKubunMei__r.tcrm__KubunCode__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaCode__c
+                            ,tcrm__NokiCs__r.tcrm__TorokuNoRikushiMeisho__r.tcrm__RikushiCode__c
+                            ,tcrm__NokiCs__r.tcrm__TorokuNoShashuKubun__c
+                            ,tcrm__NokiCs__r.tcrm__TorokuNoGyotaiCode__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaKanasei__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaKanamei__c
+                            ,tcrm__NokiCs__r.tcrm__OkyakusamaMeiKana__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaMeiKanji1__c
+                            ,tcrm__Okyakusama__r.tcrm__OkyakusamaMeiKanji2__c
+                            ,tcrm__NokiCs__r.tcrm__OkyakusamaMeiKanji__c
+                            ,tcrm__NokiCs__r.tcrm__TorokuNoSeiriBango__c
+                            ,tcrm__KatsudoStaff__r.tcrm__StaffCode__c
+                            ,tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c
+                            ,tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c
+                            ,tcrm__YoyakuID__c
+                            ,LastModifiedDate
+                            ,tcrm__NokiCs__r.tcrm__TorokuNoRikushiMeisho__r.Name
+                            ,tcrm__KatsudoTenpo__r.Name
+                            ,tcrm__KatsudoTenpo__r.tcrm__TenpoTanshukuMeisho__c
+                            ,tcrm__KatsudoMeisho__c
+                              FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
+                             WHERE tcrm__Kenmei__c LIKE '%来店%' 
+                               AND tcrm__CancelKatsudo__c = False
+                               AND tcrm__HyojiTaishoFlg__c = True
+                               AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('06','07')
+                               AND tcrm__YoyakuID__c = null
+                               AND tcrm__NokiCs__c <> null
+                               AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + CD_Kaisya.Trim() + @"'
+                               AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
+                               AND LastModifiedDate >= " + dtLastUpdatefrom + @"
+                               AND LastModifiedDate <= " + dtLastUpdateto + @"
+                               AND tcrm__KatsudoKaishiBi__c > " + DD_CurrentDate;
+
+
+            List<GetJikiICJReservationBatchDTO> dtoList = new List<GetJikiICJReservationBatchDTO>();
+
+            // SOAPクライアントを作成する
+            SoapClient sc = new SoapClient("Soap", new EndpointAddress(new Uri(serverUrl)));
+
+            SessionHeader sh = new SessionHeader();
+            sh.sessionId = sessionId;
+
+            QueryResult result = new QueryResult();
+
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
+            // SOAPクライアント.queryを呼び出す、納期CS以外来店の予約抽出
+            sc.query(sh, null, null, null, null, soql1, out result);
+            // 実施結果を判断
+            if (result.done)
+            {
+                // 実行成功の場合
+                if (result.size > 0)
+                {
+                    foreach (var item in result.records)
+                    {
+                        // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
+                        GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
+                        dtoList.Add(dto);
+                    }
+                }
+            }
+            else
+            {
+                // 実行失敗の場合
+                throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
+            }
+
+            // SOAPクライアント.queryを呼び出す、納期CS以外来店の予約抽出
+            result = new QueryResult();
+            sc.query(sh, null, null, null, null, soql2, out result);
+            // 実施結果を判断
+            if (result.done)
+            {
+                // 実行成功の場合
+                if (result.size > 0)
+                {
+                    foreach (var item in result.records)
+                    {
+                        // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
+                        GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
+                        dtoList.Add(dto);
+                    }
+                }
+            }
+            else
+            {
+                // 実行失敗の場合
+                throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
+            }
 
             //項目変換
-            FillReservationList(listJikiIcropj, jikiICJDtoList);
+            FillReservationList(listJikiIcropj, dtoList);
 
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(CD_Kaisya, listJikiIcropj);
@@ -135,6 +305,101 @@ namespace Lexus.Omotenashi.L1DbAccess
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
             return listJikiIcropj;
+        }
+
+        /// <summary>
+        /// 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
+        /// </summary>
+        /// <param name="xml">取得した次期i-CROP-J予約情報XML</param>
+        /// <returns></returns>
+        private GetJikiICJReservationBatchDTO SetJikiICJDto(System.Xml.XmlElement[] xml)
+        {
+
+            GetJikiICJReservationBatchDTO dto = new GetJikiICJReservationBatchDTO();
+
+            IEnumerable<PropertyInfo> properties = dto.GetType().GetProperties(BindingFlags.GetProperty | BindingFlags.Instance
+                                                   | BindingFlags.Public).Where(o => o.GetCustomAttributes(typeof(ColumnAttribute), true).Length > 0);
+
+            foreach (PropertyInfo p in properties)
+            {
+                // DTO項目のColumnAttributeを取得する
+                CustomAttributeData columnAttribute = p.CustomAttributes.First(o => o.AttributeType.Name == "ColumnAttribute");
+
+                // DTO項目がColumnAttributeを設定された場合
+                if (columnAttribute != null)
+                {
+                    // 列名
+                    string columnNm = columnAttribute.ConstructorArguments[0].Value.ToString();
+                    IEnumerable<XmlElement> xmlItem;
+                    if (columnNm.IndexOf('.') < 0)
+                    {
+                        xmlItem = xml.Where(a => a.LocalName == columnNm);
+                        if (xmlItem.Count() > 0)
+                        {
+                            SetValue(dto, p, xmlItem.First().InnerText);
+                        }
+                    }
+                    else
+                    {
+                        // 他のオブジェクトの列を設定
+                        string[] columnList = columnNm.Split('.');
+                        xmlItem = xml.Where(a => a.LocalName == columnList[0]);
+                        if (xmlItem != null && xmlItem.Count() > 0)
+                        {
+                            XmlNodeList nodeList = xmlItem.First().ChildNodes;
+                            foreach (XmlNode node in nodeList)
+                            {
+                                if (node.LocalName == columnList[1])
+                                {
+                                    if (columnList.Length == 2)
+                                    {
+                                        SetValue(dto, p, node.InnerText);
+                                    }
+                                    else
+                                    {
+                                        foreach (XmlNode node2 in node.ChildNodes)
+                                        {
+                                            if (node2.LocalName == columnList[2])
+                                            {
+                                                SetValue(dto, p, node2.InnerText);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+
+            dto.CdSrcsys = NEXT_ICJ_CODE;
+            dto.KbNousya = "0";
+            dto.MjNousya = "待ち";
+
+            return dto;
+        }
+
+        /// <summary>
+        /// DTOのプロパティのタイプに合わせて値を設定する
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <param name="p"></param>
+        /// <param name="val"></param>
+        private void SetValue(GetJikiICJReservationBatchDTO dto, PropertyInfo p, string val)
+        {
+            switch (p.PropertyType.FullName)
+            {
+                case "System.String":
+                    p.SetValue(dto, val.Trim().Trim('　'));
+                    break;
+                case "System.Boolean":
+                    p.SetValue(dto, Convert.ToBoolean(val));
+                    break;
+                default:
+                    p.SetValue(dto, val);
+                    break;
+            }
         }
 
         /// <summary>

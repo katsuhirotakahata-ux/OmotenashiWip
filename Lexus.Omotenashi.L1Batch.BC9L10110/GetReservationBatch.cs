@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1Biz.Service;
 using System;
 using System.Collections.Generic;
@@ -103,12 +104,12 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                         }
                         catch (Exception ex)
                         {
-                            Log.Error(string.Format("GetGenkouICJReservationBatch. re read err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
+                            Log.Error(string.Format("GetReservationBatch. reader err : appid:{0}, message:{1}", FUNC_ID, ex.Message));
                         }
                         if (batchTargetList == null || !batchTargetList.Any())
                         {
                             // 処理対象が存在しない場合は処理終了
-                            Log.Info(string.Format("GetReservationBatchEnd. No Processing Target"));
+                            Log.Info(string.Format("GetReservationBatch. No Processing Target"));
                             Environment.Exit(0);
                             return;
                         }
@@ -123,7 +124,13 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10110
                         Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
 
-                        cont.GetReservationBatch.GetReservationBatch(item.CdKaisya, item.CdTenpo, GetReservationBatchService.ICJ_CODE, strCurrentDate);
+                        GetReservationBatchParamModel param = new GetReservationBatchParamModel();
+                        param.strKaisya = item.CdKaisya;
+                        param.strTenpo = item.CdTenpo;
+                        param.kbCaller = GetReservationBatchService.ICJ_CODE;
+                        param.strCurrentDate = strCurrentDate;
+
+                        cont.GetReservationBatch.GetReservationBatch(param);
 
                         Log.Info(string.Format("GetReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
                             , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));

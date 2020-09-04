@@ -36,9 +36,13 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// 次期i-CROP-J予約情報の項目変換、顧客車両情報抽出
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
-        /// <param name="jikiICJDtoList">次期i-CROP-Jから取得した予約データリスト</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="lstUpdateLatest">最新更新日リスト</param>
+        /// <param name="serverUrl">サーバURL</param>
+        /// <param name="sessionId">セッションId</param>
         /// <returns>次期i-CROP-J予約データのリスト</returns>
-        List<GetReservationBatchDTO> GetJikiICJReservationBatch(string CD_Kaisya, List<GetJikiICJReservationBatchDTO> jikiICJDtoList);
+        List<GetReservationBatchDTO> GetJikiICJReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string serverUrl, string sessionId);
 
         List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList);
 
