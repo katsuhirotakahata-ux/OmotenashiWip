@@ -788,12 +788,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KB_SENSHA")]
         public string KBSENSHA { get; set; }
 
-        /// <summary>
-        /// カスタムオブジェクトID
-        /// </summary>
-        [Column("CD_CSTMOBJID")]
-        public string CDCSTMOBJID { get; set; }
-
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();

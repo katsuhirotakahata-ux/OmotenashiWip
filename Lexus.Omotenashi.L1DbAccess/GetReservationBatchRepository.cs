@@ -147,8 +147,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             foreach (var item in jikiReservationList)
             {
                 GetReservationBatchDTO dto = new GetReservationBatchDTO();
-                //カスタムオブジェクトID
-                dto.CDCSTMOBJID = item.Id;
+
                 //活動開始時間
                 if (item.ShujitsuFlg)
                 {
@@ -234,7 +233,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 //店舗コード
                 dto.CDTENPO = item.TenpoCode;
                 //予約来店ID
-                dto.CDRAITENID = GetCdSmbyoyaku(dto.CdKaisya, dto.CDTENPO, dto.CDCSTMOBJID);
+                dto.CDRAITENID = GetCdSmbyoyaku(dto.CdKaisya, dto.CDTENPO, item.Id);
                 //最終更新日
                 if (!string.IsNullOrEmpty(item.LastModifiedDate))
                 {
