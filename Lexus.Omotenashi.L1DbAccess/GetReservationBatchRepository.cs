@@ -273,7 +273,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
             }
 
-            // SOAPクライアント.queryを呼び出す、納期CS以外来店の予約抽出
+            // SOAPクライアント.queryを呼び出す、納期CS来店の予約抽出
             result = new QueryResult();
             sc.query(sh, null, null, null, null, soql2, out result);
             // 実施結果を判断
