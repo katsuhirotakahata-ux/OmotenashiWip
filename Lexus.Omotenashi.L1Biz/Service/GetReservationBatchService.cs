@@ -205,8 +205,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // 最新更新日を取得
             var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(param.strKaisya, param.strTenpo);
-            string strLastestDatefrom = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdatefrom;
-            string strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdateto;
+            string strLastestDatefrom = lstUpdateLatest.Where(s => s.CdSrcsys == param.kbCaller).First().DtLastUpdatefrom;
+            string strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == param.kbCaller).First().DtLastUpdateto;
 
             // 設定ファイルに処理日指定が無い場合、処理当日を設定
             if (string.IsNullOrEmpty(param.strCurrentDate))
