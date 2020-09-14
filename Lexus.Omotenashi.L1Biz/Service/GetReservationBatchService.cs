@@ -143,7 +143,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// ソースシステムコード：次期ICJ
         /// </summary>
-        public const int NEXT_ICJ_CODE = 3;
+        public const int NEXT_ICJ_CODE = 6;
 
         /// <summary>
         /// ご用命区分「SMBメモ」

@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <summary>
         /// ソースシステムコード：次期ICJ
         /// </summary>
-        const int NEXT_ICJ_CODE = 3;
+        const int NEXT_ICJ_CODE = 6;
 
         /// <summary>
         /// 基幹顧客区分:ai21
