@@ -11,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Net;
 
 namespace Lexus.Omotenashi.L1Batch.BC9L10109
 {
@@ -32,6 +33,11 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
         /// </summary>
         private const string RESULT_ERROR = "1";
 
+        /// <summary>
+        /// 信頼されない証明書を回避する
+        /// </summary>
+        private const string AVOID_CERTIFICATES = "1";
+
         #endregion
 
         #region 公開関数
@@ -48,6 +54,14 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
 
             try
             {
+                // テスト環境証明書回避フラグ
+                string isMock = ConfigurationManager.AppSettings["IsMock"];
+                if (isMock == AVOID_CERTIFICATES)
+                {
+                    // ----テスト用、SSL通信で信頼されない証明書を回避する-------------------------------------------------
+                    ServicePointManager.ServerCertificateValidationCallback += (s, cert, chain, sslPolicyErrors) => true;
+                    // ----------------------------------------------------------------------------------------------------
+                }
                 System.Net.ServicePointManager.SecurityProtocol =
                     System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
 
