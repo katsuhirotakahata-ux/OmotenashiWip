@@ -8,7 +8,7 @@
     <OutputType>Exe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Lexus.Omotenashi.L1Batch.BC9L10109</RootNamespace>
-    <AssemblyName>Lexus.Omotenashi.L1Batch.BC9L10109</AssemblyName>
+    <AssemblyName>Lexus.Omotenashi.BC9L10109</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
