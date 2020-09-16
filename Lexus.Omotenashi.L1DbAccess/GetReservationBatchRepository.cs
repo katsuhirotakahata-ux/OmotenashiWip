@@ -69,6 +69,11 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// 活動名称の最大バイト数
         /// </summary>
         public const int MJ_KATUDOU_BYTE_LEN = 20;
+
+        /// <summary>
+        /// UTCと現地時間の差
+        /// </summary>
+        public const double UtcTimeDiffFromSys = 9;
         #endregion
 
         /// <summary>
@@ -142,6 +147,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             if (!string.IsNullOrEmpty(dtLastUpdatefrom))
             {
                 DateTime formatTime = DateTime.Parse(dtLastUpdatefrom);
+                formatTime = formatTime.AddHours(-UtcTimeDiffFromSys);
                 dtLastUpdatefrom = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
             }
             //予約最新更新日至
@@ -195,7 +201,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
                                AND LastModifiedDate >= " + dtLastUpdatefrom + @"
                                AND LastModifiedDate <= " + dtLastUpdateto + @"
-                               AND tcrm__KatsudoKaishiBi__c > " + DD_CurrentDate;
+                               AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate;
 
             //納期CS来店情報抽出SQL
             string soql2 = @"SELECT 
@@ -237,7 +243,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
                                AND LastModifiedDate >= " + dtLastUpdatefrom + @"
                                AND LastModifiedDate <= " + dtLastUpdateto + @"
-                               AND tcrm__KatsudoKaishiBi__c > " + DD_CurrentDate;
+                               AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate;
 
 
             List<GetJikiICJReservationBatchDTO> dtoList = new List<GetJikiICJReservationBatchDTO>();
@@ -422,7 +428,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (!string.IsNullOrEmpty(item.KatsudoKaishiJikan))
                     {
                         DateTime formatTime = DateTime.Parse(item.KatsudoKaishiJikan, null, System.Globalization.DateTimeStyles.RoundtripKind);
-                        dto.TMYOTEI = formatTime.ToString("hhmm");
+                        formatTime = formatTime.AddHours(UtcTimeDiffFromSys);
+                        dto.TMYOTEI = formatTime.ToString("HHmm");
                     }
                 }
                 //活動開始日
@@ -434,44 +441,65 @@ namespace Lexus.Omotenashi.L1DbAccess
                 {
                     dto.CDNORIKUSI = item.RikushiCode1;
                 }
-                else {
+                else if (!string.IsNullOrEmpty(item.RikushiCode2))
+                {
                     dto.CDNORIKUSI = item.RikushiCode2;
+                }
+                else
+                {
+                    dto.CDNORIKUSI = string.Empty;
                 }
                 //登録ＮＯ車種区分
                 if (!string.IsNullOrEmpty(item.TorokuNoShashuKubun1))
                 {
                     dto.KBNOSYASYU = item.TorokuNoShashuKubun1;
                 }
-                else
+                else if (!string.IsNullOrEmpty(item.TorokuNoShashuKubun2))
                 {
                     dto.KBNOSYASYU = item.TorokuNoShashuKubun2;
+                }
+                else
+                {
+                    dto.KBNOSYASYU = string.Empty;
                 }
                 //登録ＮＯ業態コード
                 if (!string.IsNullOrEmpty(item.TorokuNoGyotaiCode1))
                 {
                     dto.CDNOGYOTAI = item.TorokuNoGyotaiCode1;
                 }
-                else
+                else if (!string.IsNullOrEmpty(item.TorokuNoGyotaiCode2))
                 {
                     dto.CDNOGYOTAI = item.TorokuNoGyotaiCode2;
+                }
+                else
+                {
+                    dto.CDNOGYOTAI = string.Empty;
                 }
                 //登録ＮＯ整理番号
                 if (!string.IsNullOrEmpty(item.TorokuNoSeiriBango1))
                 {
                     dto.NONOSEIRI = item.TorokuNoSeiriBango1;
                 }
-                else
+                else if (!string.IsNullOrEmpty(item.TorokuNoSeiriBango2))
                 {
                     dto.NONOSEIRI = item.TorokuNoSeiriBango2;
+                }
+                else
+                {
+                    dto.NONOSEIRI = string.Empty;
                 }
                 //陸支名称
                 if (!string.IsNullOrEmpty(item.RikushiName1))
                 {
                     dto.KJRIKUSIM = item.RikushiName1;
                 }
-                else
+                else if (!string.IsNullOrEmpty(item.RikushiName2))
                 {
                     dto.KJRIKUSIM = item.RikushiName2;
+                }
+                else
+                {
+                    dto.KJRIKUSIM = string.Empty;
                 }
                 //お客様名カナ姓
                 dto.KNOKYAKUSE = item.OkyakusamaKanasei;
@@ -503,7 +531,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 if (!string.IsNullOrEmpty(item.LastModifiedDate))
                 {
                     DateTime formatTime = DateTime.Parse(item.LastModifiedDate, null, System.Globalization.DateTimeStyles.RoundtripKind);
-
+                    formatTime = formatTime.AddHours(UtcTimeDiffFromSys);
                     dto.DTKOSIN = formatTime.ToString("yyyy/MM/dd HH:mm:ss");
                 }
                 //店舗短縮名 TODO
