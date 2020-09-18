@@ -199,10 +199,16 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string TenpoTanshukuMeisho { get; set; }
 
         /// <summary>
-        /// 活動名称
+        /// 活動種類
         /// </summary>
-        [Column("tcrm__KatsudoMeisho__c")]
-        public string KatsudoMeisho { get; set; }
+        [Column("tcrm__KatsudoNoShurui_ChuBunrui__c")]
+        public string KatsudoNoShurui { get; set; }
+
+        /// <summary>
+        /// 目的
+        /// </summary>
+        [Column("tcrm__Mokuteki__c")]
+        public string Mokuteki { get; set; }
 
         /// <summary>
         /// 納車区分

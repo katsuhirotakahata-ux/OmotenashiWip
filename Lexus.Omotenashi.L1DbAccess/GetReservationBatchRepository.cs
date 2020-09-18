@@ -190,7 +190,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                             ,tcrm__Sharyo__r.tcrm__TorokuNoRikushiMeisho__r.Name
                             ,tcrm__KatsudoTenpo__r.Name
                             ,tcrm__KatsudoTenpo__r.tcrm__TenpoTanshukuMeisho__c
-                            ,tcrm__KatsudoMeisho__c
+                            ,toLabel(tcrm__KatsudoNoShurui_ChuBunrui__c)
+                            ,tcrm__Mokuteki__c
                              FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
                              WHERE tcrm__Kenmei__c = '来店'
                                AND tcrm__CancelKatsudo__c = False
@@ -231,7 +232,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                             ,tcrm__NokiCs__r.tcrm__TorokuNoRikushiMeisho__r.Name
                             ,tcrm__KatsudoTenpo__r.Name
                             ,tcrm__KatsudoTenpo__r.tcrm__TenpoTanshukuMeisho__c
-                            ,tcrm__KatsudoMeisho__c
+                            ,toLabel(tcrm__KatsudoNoShurui_ChuBunrui__c)
+                            ,tcrm__Mokuteki__c
                               FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
                              WHERE tcrm__Kenmei__c LIKE '%来店%' 
                                AND tcrm__CancelKatsudo__c = False
@@ -519,7 +521,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                     dto.MJICHKKKJ = item.OkyakusamaMeiKanji;
                 }
 
-                //社員コード TODO
+                //社員コード
                 dto.CDSTAFF = item.StaffCode;
                 //会社コード
                 dto.CdKaisya = item.KaishaCode;
@@ -534,18 +536,30 @@ namespace Lexus.Omotenashi.L1DbAccess
                     formatTime = formatTime.AddHours(UtcTimeDiffFromSys);
                     dto.DTKOSIN = formatTime.ToString("yyyy/MM/dd HH:mm:ss");
                 }
-                //店舗短縮名 TODO
+                //店舗短縮名
                 dto.KJTENTANMS = item.TenpoTanshukuMeisho;
-                //活動名称
-                if (!string.IsNullOrEmpty(item.KatsudoMeisho))
+                //目的名称
+                string mokutekiStr = string.Empty;
+                if (!string.IsNullOrEmpty(item.KatsudoNoShurui))
+                {
+                    //活動種類
+                    mokutekiStr = item.KatsudoNoShurui;
+                }
+                else if (!string.IsNullOrEmpty(item.Mokuteki))
+                {
+                    //目的
+                    mokutekiStr = item.Mokuteki;
+                }
+                if (!string.IsNullOrEmpty(mokutekiStr))
                 {
                     Encoding e = Encoding.GetEncoding("Shift_JIS");
-                    if (e.GetByteCount(item.KatsudoMeisho) > MJ_KATUDOU_BYTE_LEN)
+                    //最大バイト数を判断
+                    if (e.GetByteCount(mokutekiStr) > MJ_KATUDOU_BYTE_LEN)
                     {
-                        dto.KJKMNM = new String(item.KatsudoMeisho.TakeWhile((c, i) => e.GetByteCount(item.KatsudoMeisho.Substring(0, i + 1)) <= MJ_KATUDOU_BYTE_LEN).ToArray());
+                        dto.KJKMNM = new String(mokutekiStr.TakeWhile((c, i) => e.GetByteCount(mokutekiStr.Substring(0, i + 1)) <= MJ_KATUDOU_BYTE_LEN).ToArray());
                     }
                     else {
-                        dto.KJKMNM = item.KatsudoMeisho;
+                        dto.KJKMNM = mokutekiStr;
                     }
                 }
                 //納車区分
