@@ -193,7 +193,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                             ,toLabel(tcrm__KatsudoNoShurui_ChuBunrui__c)
                             ,tcrm__Mokuteki__c
                              FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
-                             WHERE tcrm__Kenmei__c = '来店'
+                             WHERE tcrm__Kenmei__c LIKE '%来店%'
+                               AND (NOT tcrm__Kenmei__c LIKE '%来店（%')
                                AND tcrm__CancelKatsudo__c = False
                                AND tcrm__HyojiTaishoFlg__c = True
                                AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('01','02','03','04','05')
@@ -236,6 +237,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                             ,tcrm__Mokuteki__c
                               FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
                              WHERE tcrm__Kenmei__c LIKE '%来店%' 
+                               AND (NOT tcrm__Kenmei__c LIKE '%来店（%')
                                AND tcrm__CancelKatsudo__c = False
                                AND tcrm__HyojiTaishoFlg__c = True
                                AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('06','07')
@@ -917,7 +919,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TVWL101T T101 ON T101.CD_KAISYA=S.CD_KAISYA AND T101.CD_TENPO=S.CD_TENPO AND T101.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine("                        AND T101.DT_YOYAKU=S.DD_YOTEI AND T101.TM_YOTEI=S.TM_YOTEI AND T101.CD_NORIKUSI=S.CD_NORIKUSI");
             sb.AppendLine("                        AND T101.KB_NOSYASYU=S.KB_NOSYASYU AND T101.CD_NOGYOTAI=S.CD_NOGYOTAI AND T101.NO_NOSEIRI=S.NO_NOSEIRI");
-            sb.AppendLine("                        AND T101.CD_STATUS=:CD_STATUS AND T101.KB_TOROKMOT=:KB_TOROKMOT");
+            sb.AppendLine("                        AND T101.KB_TOROKMOT=:KB_TOROKMOT");
 
             sb.AppendLine(" WHERE ");
             sb.AppendLine(" S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
@@ -934,7 +936,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);
-            command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.NonVisit);
+
             command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ);
 
             DataTable dt = new DataTable();
