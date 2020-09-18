@@ -844,6 +844,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 update.MjMokua = dto.KJKMNM;
                 update.MjMokup = dto.KJKMNM;
+                update.MjMem = dto.KJKMNM;
             }
 
             // 目的名称が空の場合、カテゴリ名称を入れる

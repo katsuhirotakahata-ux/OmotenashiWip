@@ -443,11 +443,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 //陸支コード
                 if (!string.IsNullOrEmpty(item.RikushiCode1))
                 {
-                    dto.CDNORIKUSI = item.RikushiCode1;
+                    dto.CDNORIKUSI = item.RikushiCode1.PadRight(5);
                 }
                 else if (!string.IsNullOrEmpty(item.RikushiCode2))
                 {
-                    dto.CDNORIKUSI = item.RikushiCode2;
+                    dto.CDNORIKUSI = item.RikushiCode2.PadRight(5);
                 }
                 else
                 {
