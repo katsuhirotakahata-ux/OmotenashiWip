@@ -542,15 +542,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                 dto.KJTENTANMS = item.TenpoTanshukuMeisho;
                 //目的名称
                 string mokutekiStr = string.Empty;
-                if (!string.IsNullOrEmpty(item.KatsudoNoShurui))
-                {
-                    //活動種類
-                    mokutekiStr = item.KatsudoNoShurui;
-                }
-                else if (!string.IsNullOrEmpty(item.Mokuteki))
+                if (!string.IsNullOrEmpty(item.Mokuteki))
                 {
                     //目的
                     mokutekiStr = item.Mokuteki;
+                }
+                else if (!string.IsNullOrEmpty(item.KatsudoNoShurui))
+                {
+                    //活動種類
+                    mokutekiStr = item.KatsudoNoShurui;
                 }
                 if (!string.IsNullOrEmpty(mokutekiStr))
                 {
