@@ -2236,5 +2236,48 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             return cdSmbyoyaku;
         }
+
+        /// <summary>
+        /// 除外ストールマスタから取込対象外ストールNo取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>取込対象外ストールNoリスト</returns>
+        public List<int> GetOutStallNoList(string cdKaisya, string cdTenpo)
+        {
+            List<int> list = new List<int>();
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine(" SELECT T1.NO_STALL ");
+            sql.AppendLine("   FROM TVWL116M T1 ");
+            sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow item in dt.Rows)
+                {
+                    if (item["NO_STALL"] != null && item["NO_STALL"].ToString().Trim() != "")
+                    {
+                        list.Add(Int16.Parse(item["NO_STALL"].ToString().Trim()));
+                    }
+                }
+            }
+
+            return list;
+        }
     }
 }

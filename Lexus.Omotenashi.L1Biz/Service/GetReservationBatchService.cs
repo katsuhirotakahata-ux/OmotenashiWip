@@ -1394,21 +1394,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns>取込対象外ストールNoリスト</returns>
         private List<int> GetOutStallNoList(string strKaisya, string strTenpo)
         {
-            var l0Context = new L0ServiceContext(this.ProgramId);
-            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
-
-            var stallNoModel = settingManager.GetSettingMaster(strKaisya, strTenpo, "L01", "0004");
-
-            List<int> list = new List<int>();
-
-            if (!(stallNoModel == null || string.IsNullOrWhiteSpace(stallNoModel.SettingValue)))
-            {
-                var stallNoArray = stallNoModel.SettingValue.Split(',');
-                foreach (string stallNo in stallNoArray)
-                {
-                    list.Add(Int16.Parse(stallNo));
-                }
-            }
+            List<int> list = this.DbContext.GetReservationBatch.GetOutStallNoList(strKaisya, strTenpo);
 
             return list;
         }

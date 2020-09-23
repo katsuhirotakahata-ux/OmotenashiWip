@@ -100,5 +100,13 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdKanrenCstmr">関連顧客ID</param>
         /// <returns>処理結果件数</returns>
         int MergeTVWL013T(decimal cdVcl, decimal cdCstmr, decimal cdKanrenCstmr);
+
+        /// <summary>
+        /// 除外ストールマスタから取込対象外ストールNo取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>取込対象外ストールNoリスト</returns>
+        List<int> GetOutStallNoList(string cdKaisya, string cdTenpo);
     }
 }
