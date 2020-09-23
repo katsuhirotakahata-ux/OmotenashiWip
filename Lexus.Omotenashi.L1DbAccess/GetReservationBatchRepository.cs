@@ -917,8 +917,11 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //次期i-CROP-Jと同じデータは対象外
             sb.AppendLine(" LEFT JOIN TVWL101T T101 ON T101.CD_KAISYA=S.CD_KAISYA AND T101.CD_TENPO=S.CD_TENPO AND T101.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine("                        AND T101.DT_YOYAKU=S.DD_YOTEI AND T101.TM_YOTEI=S.TM_YOTEI AND T101.CD_NORIKUSI=S.CD_NORIKUSI");
-            sb.AppendLine("                        AND T101.KB_NOSYASYU=S.KB_NOSYASYU AND T101.CD_NOGYOTAI=S.CD_NOGYOTAI AND T101.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine("                        AND T101.DT_YOYAKU=S.DD_YOTEI AND T101.TM_YOTEI=S.TM_YOTEI");
+            sb.AppendLine("                        AND (T101.CD_NORIKUSI=S.CD_NORIKUSI OR (T101.CD_NORIKUSI IS NULL AND TRIM(S.CD_NORIKUSI) IS NULL))");
+            sb.AppendLine("                        AND (T101.KB_NOSYASYU=S.KB_NOSYASYU OR (T101.KB_NOSYASYU IS NULL AND TRIM(S.KB_NOSYASYU) IS NULL))");
+            sb.AppendLine("                        AND (T101.CD_NOGYOTAI=S.CD_NOGYOTAI OR (T101.CD_NOGYOTAI IS NULL AND TRIM(S.CD_NOGYOTAI) IS NULL))");
+            sb.AppendLine("                        AND (T101.NO_NOSEIRI=S.NO_NOSEIRI OR (T101.NO_NOSEIRI IS NULL AND TRIM(S.NO_NOSEIRI) IS NULL))");
             sb.AppendLine("                        AND T101.KB_TOROKMOT=:KB_TOROKMOT");
 
             sb.AppendLine(" WHERE ");
