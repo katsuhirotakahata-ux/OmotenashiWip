@@ -2266,15 +2266,9 @@ namespace Lexus.Omotenashi.L1DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            if (dt.Rows.Count > 0)
+            foreach (DataRow item in dt.Rows)
             {
-                foreach (DataRow item in dt.Rows)
-                {
-                    if (item["NO_STALL"] != null && item["NO_STALL"].ToString().Trim() != "")
-                    {
-                        list.Add(Int16.Parse(item["NO_STALL"].ToString().Trim()));
-                    }
-                }
+                list.Add(int.Parse(item["NO_STALL"].ToString()));
             }
 
             return list;
