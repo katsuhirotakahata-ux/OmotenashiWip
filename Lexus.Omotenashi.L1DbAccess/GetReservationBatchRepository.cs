@@ -2135,7 +2135,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmObjId">カスタムオブジェクトID</param>
-        /// <returns></returns>
+        /// <returns>SMB予約ID</returns>
         public string GetCdSmbyoyaku(string cdKaisya, string cdTenpo, string cdCstmObjId)
         {
             string cdSmbyoyaku = string.Empty;
@@ -2163,35 +2163,14 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             if (dt.Rows.Count > 0)
             {
+                // 既に登録済
                 cdSmbyoyaku = dt.Rows[0]["CD_SMBYOYAKU"].ToString();
             }
             else
             {
+                // 新規登録
                 sql = new StringBuilder();
-                command = this.Connection.CreateCommand();
-                sql.AppendLine(" SELECT MAX(T1.CD_SMBYOYAKU) AS CD_SMBYOYAKU ");
-                sql.AppendLine("   FROM TVWL115T T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
-                command.CommandText = sql.ToString();
-                // パラメータ構築
-                command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
-                command.Add(":CD_TENPO", cdTenpo.PadRight(3));
-                // 実行
-                dt = new DataTable();
-                this.Fill(dt, command);
 
-                string maxCdSmbyoyaku = dt.Rows[0]["CD_SMBYOYAKU"].ToString();
-                if (!string.IsNullOrEmpty(maxCdSmbyoyaku))
-                {
-                    int newCdSmbyoyaku = Convert.ToInt32(maxCdSmbyoyaku.Substring(2)) + 1;
-                    cdSmbyoyaku = "0X" + newCdSmbyoyaku.ToString().PadLeft(8, '0');
-                }
-                else {
-                    cdSmbyoyaku = "0X00000000";
-                }
-
-                sql = new StringBuilder();
                 command = this.Connection.CreateCommand();
                 sql.AppendLine(" INSERT INTO TVWL115T ");
                 sql.AppendLine("   ( ");
@@ -2210,7 +2189,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   ( ");
                 sql.AppendLine("     :CD_KAISYA, ");
                 sql.AppendLine("     :CD_TENPO, ");
-                sql.AppendLine("     :CD_SMBYOYAKU, ");
+                sql.AppendLine("     LPAD(TVWL115S.NEXTVAL, 10, 0), ");
                 sql.AppendLine("     :CD_CSTMOBJID, ");
                 sql.AppendLine("     SYSDATE, ");
                 sql.AppendLine("     SYSDATE, ");
@@ -2225,14 +2204,19 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
-                command.Add(":CD_SMBYOYAKU", cdSmbyoyaku);
                 command.Add(":CD_CSTMOBJID", cdCstmObjId);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
-                this.ExecuteNonQuery(command);
+                int result = this.ExecuteNonQuery(command);
+                if (result > 0)
+                {
+                    // SMB予約ID取得のために再起呼び出し
+                    return GetCdSmbyoyaku(cdKaisya, cdTenpo, cdCstmObjId);
+                }
+
             }
             return cdSmbyoyaku;
         }
