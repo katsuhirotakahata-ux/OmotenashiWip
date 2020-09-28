@@ -528,6 +528,7 @@
     <Content Include="Scripts\SC9L00251.js" />
     <Content Include="Scripts\SC9L00253.js" />
     <Content Include="Scripts\SC9L00401.js" />
+    <None Include="Properties\PublishProfiles\L0.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
