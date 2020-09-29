@@ -139,7 +139,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 社員DB(ai21)より社員情報を取得
+        /// スタッフマスタViewより社員情報を取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
@@ -154,17 +154,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TBV0214M@AI21J T1 ");
+                sql.AppendLine("   FROM TVWL224V T1 ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_SYAIN = :CD_SYAIN ");
-                sql.AppendLine("    AND T1.CD_SYOZOTEN = :CD_SYOZOTEN ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_SYAIN", cdSyain);
-                command.Add(":CD_SYOZOTEN", cdTenpo);
+                command.Add(":CD_TENPO", cdTenpo);
 
                 // 実行
                 this.Fill(dt, command);
