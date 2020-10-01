@@ -327,3 +327,48 @@ Common.getDispErrorMsg = function (division, para1, para2) {
 
     return retMsg;
 };
+
+/**
+ * 文字のバイト数を取得する
+ * @see http://javascript.dohow.jp/tips/form/countbyte.shtml
+ * @param {string} strSrc パラメータをプロパティとして定義したオブジェクト
+ */
+Common.getBytes = function (strSrc) {
+    var len = 0;
+    strSrc = escape(strSrc);
+    for (i = 0; i < strSrc.length; i++, len++) {
+        if (strSrc.charAt(i) == "%") {
+            if (strSrc.charAt(++i) == "u") {
+                i += 3;
+                len++;
+            }
+            i++;
+        }
+    }
+    return len;
+};
+
+
+/**
+* 文字列の最大文字数入力チェック
+* @param {string} str    チェック対象の文字列
+* @param {string} maxLen 最大文字数
+* @return 置き換えた文字列
+*/
+Common.maxLengthCheck = function (str, maxLen) {
+    var w = 0;
+    var tempCount = 0;
+    for (var i = 0; i < str.value.length; i++) {
+        var c = str.value.charCodeAt(i);
+        if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+            w++;
+        }
+        else {
+            w += 2;
+        }
+        if (w > maxLen) {
+            str.value = str.value.substr(0, i);
+            break;
+        }
+    }
+}

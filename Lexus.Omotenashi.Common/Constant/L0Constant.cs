@@ -1122,5 +1122,96 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region サービスカテゴリマスタDB(TBSA006M) 定数値
+
+        /// <summary>
+        /// 店舗整備マスタDBクラス
+        /// </summary>
+        public static class TBSA006MConst
+        {
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_YOYKRNKE
+            {
+                /// <summary>
+                /// 連携しない
+                /// </summary>
+                public static readonly string NotLink = "0";
+                /// <summary>
+                /// 連携する
+                /// </summary>
+                public static readonly string Link = "1";
+            }
+
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_SAKUJYO
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string NotDelete = "0";
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+        }
+
+        #endregion
+
+        #region 共通整備マスタDB(TBSA014M) 定数値
+
+        /// <summary>
+        /// 共通整備マスタDBクラス
+        /// </summary>
+        public static class TBSA014MConst
+        {
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_SAKUJYO
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string NotDelete = "0";
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+        }
+
+        #endregion
+
+        #region 店舗整備マスタDB(TBSA015M) 定数値
+
+        /// <summary>
+        /// 店舗整備マスタDBクラス
+        /// </summary>
+        public static class TBSA015MConst
+        {
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_SAKUJYO
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string NotDelete = "0";
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+        }
+
+        #endregion
+
     }
 }

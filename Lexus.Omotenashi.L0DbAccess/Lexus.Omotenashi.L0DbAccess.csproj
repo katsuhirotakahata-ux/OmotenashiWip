@@ -82,6 +82,7 @@
     <Compile Include="DTO\VehicleWashMasterDTO.cs" />
     <Compile Include="DTO\SC9L00252DTO.cs" />
     <Compile Include="DTO\VisitPurposeInfoRepositoryResultDTO.cs" />
+    <Compile Include="DTO\VisitPurposeInfoDTO.cs" />
     <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
@@ -138,6 +139,7 @@
     <Compile Include="Interface\ISC9L09814Repository.cs" />
     <Compile Include="Interface\ISC9L09815Repository.cs" />
     <Compile Include="Interface\IBC9L09907Repository.cs" />
+    <Compile Include="Interface\ISC9L09816Repository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
@@ -265,6 +267,7 @@
     <Compile Include="SC9L09814Repository.cs" />
     <Compile Include="SC9L09815Repository.cs" />
     <Compile Include="BC9L09907Repository.cs" />
+    <Compile Include="SC9L09816Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
