@@ -327,18 +327,18 @@ SC9L09816.createJson = function () {
 /**
  * チップのJsonオブジェクトを作成処理
  */
-SC9L09816.createLowInfoJson = function (low) {svcategory-nm
+SC9L09816.createLowInfoJson = function (low) {
 
     var lowInfoJson = {
-        MjKategrme: $(low).children(".SC9L09816-list-column svcategory-nm").text(),
-        NoSyohin: $(low).children(".SC9L09816-list-column smb-item-no").text(),
-        MjMokuP: $(low).children(".SC9L09816-list-chip-text").text(),
-        MJMokuA: $(low).children(".SC9L09816-list-chip-value").text(),
-        CdTeitensb: $(low).children(".SC9L09816-list-chip-no").text(),
-        KbDuo: $(low).children(".SC9L09816-list-chip-no").text()
-  };
+        MjKategrme: $(low).children(".svcategory-nm").text(),
+        NoSyohin: $(low).children(".smb-item-no").text(),
+        MjMokuP: $(low).find(".inputTextMokuP").text(),
+        MJMokuA: $(low).find(".inputTextMokuA").text(),
+        CdTeitensb: $(low).children(".maintenance-cd").text(),
+        KbDuo: $(low).children(".duo-type").text()
+    };
 
-  return chipJson;
+    return lowInfoJson;
 }
 
 
