@@ -332,8 +332,8 @@ SC9L09816.createLowInfoJson = function (low) {
     var lowInfoJson = {
         MjKategrme: $(low).children(".svcategory-nm").text(),
         NoSyohin: $(low).children(".smb-item-no").text(),
-        MjMokuP: $(low).find(".inputTextMokuP").text(),
-        MJMokuA: $(low).find(".inputTextMokuA").text(),
+        MjMokuP: $(low).find(".inputTextMokuP").val(),
+        MJMokuA: $(low).find(".inputTextMokuA").val(),
         CdTeitensb: $(low).children(".maintenance-cd").text(),
         KbDuo: $(low).children(".duo-type").text()
     };
