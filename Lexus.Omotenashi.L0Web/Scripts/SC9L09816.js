@@ -448,7 +448,7 @@ SC9L09816.convertKataAlphabetNumber = function (text) {
     var s = $(text).val();
 
     // 英数字以外・/_()を削除
-    s = s.replace(/[^ァ-ヶ｡-ﾟa-zA-Z0-9・/_()]/g, '');
+    s = s.replace(/[^ァ-ヶ｡-ﾟa-zA-Z0-9ａ-ｚＡ-Ｚ０-９・/_()]/g, '');
 
     if ($(text).val() != s) {
         var cp = text.selectionStart;
@@ -468,7 +468,7 @@ SC9L09816.convertHiraKataAlphabetNumber = function (text) {
     var s = $(text).val();
 
     // 漢字かなカナ英数字以外・/_()を削除
-    s = s.replace(/[^ぁ-んァ-ヶ｡-ﾟa-zA-Z0-9・/_()\u4E00-\u9FFF]/g, '');
+    s = s.replace(/[^ぁ-んァ-ヶ｡-ﾟa-zA-Z0-9ａ-ｚＡ-Ｚ０-９)・/／_＿()（）\u4E00-\u9FFF]/g, '');
 
     if ($(text).val() != s) {
         var cp = text.selectionStart;
