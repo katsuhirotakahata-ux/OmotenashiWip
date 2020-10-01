@@ -146,12 +146,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdSMokuteki">その他目的コード</param>
-        /// <param name="mjText">ボタン名称</param>
-        /// <param name="mjValue">登録文字列</param>
-        /// <param name="cdSort">表示順</param>
+        /// <param name="noSyohin">SMB商品番号</param>
+        /// <param name="mJMokuA">通知用来店目的名称(AppleWatch)</param>
+        /// <param name="mjMokuP">通知用来店目的名称(PC)</param>
+        /// <param name="cdTeitensb">定点整備コード</param>
+        /// <param name="kbDuo">DUO区分</param>
+        /// <param name="cdSyain">社員コード</param>
         /// <returns>処理結果件数</returns>
-        public int CreateRaitenMokutekiHenkanMaster(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo)
+        public int CreateRaitenMokutekiHenkanMaster(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo, string cdSyain)
         {
             int ret = 0;
 
@@ -202,8 +204,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":MJ_MOKUA", mJMokuA);
                 command.Add(":MJ_MOKUP", mjMokuP);
                 command.Add(":CD_TAREA", DBNull.Value);
-                command.Add(":CD_SKSISYA", this.ProgramId);
-                command.Add(":CD_KSNSYA", this.ProgramId);
+                command.Add(":CD_SKSISYA", cdSyain);
+                command.Add(":CD_KSNSYA", cdSyain);
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_TEITENSB", cdTeitensb);

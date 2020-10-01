@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 来店目的(SMB)情報の登録処理
-                this.Context.SC9L09816.resistrationRaitenMokutekiInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, updateList);
+                this.Context.SC9L09816.resistrationRaitenMokutekiInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, updateList);
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
