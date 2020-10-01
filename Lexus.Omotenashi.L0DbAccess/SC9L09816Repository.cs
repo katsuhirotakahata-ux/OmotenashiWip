@@ -151,9 +151,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="mjMokuP">通知用来店目的名称(PC)</param>
         /// <param name="cdTeitensb">定点整備コード</param>
         /// <param name="kbDuo">DUO区分</param>
-        /// <param name="cdSyain">社員コード</param>
         /// <returns>処理結果件数</returns>
-        public int CreateRaitenMokutekiHenkanMaster(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo, string cdSyain)
+        public int CreateRaitenMokutekiHenkanMaster(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo)
         {
             int ret = 0;
 
@@ -204,8 +203,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":MJ_MOKUA", mJMokuA);
                 command.Add(":MJ_MOKUP", mjMokuP);
                 command.Add(":CD_TAREA", DBNull.Value);
-                command.Add(":CD_SKSISYA", cdSyain);
-                command.Add(":CD_KSNSYA", cdSyain);
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_TEITENSB", cdTeitensb);

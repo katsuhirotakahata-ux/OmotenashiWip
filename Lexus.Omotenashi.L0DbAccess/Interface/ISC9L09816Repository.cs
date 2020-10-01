@@ -32,9 +32,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="mjMokuP">通知用来店目的名称(PCモニタ)</param>
         /// <param name="cdTeitensb">定点整備コード</param>
         /// <param name="kbDuo">DUO区分</param>
-        /// <param name="cdSyain">社員コード</param>
         /// <returns>処理結果件数</returns>
-        int CreateRaitenMokutekiHenkanMaster(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo, string cdSyain);
+        int CreateRaitenMokutekiHenkanMaster(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo);
 
         #endregion
 

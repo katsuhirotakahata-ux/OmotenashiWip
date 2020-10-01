@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // その他目的情報取得
+                // 来店目的(SMB)情報取得
                 data.SmbRaitenMokutekiList = this.Context.SC9L09816.GetRaitenMokutekiList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 data.ResultCode = ResultCode.Success;
@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 来店目的(SMB)情報の登録処理
-                this.Context.SC9L09816.resistrationRaitenMokutekiInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, updateList);
+                this.Context.SC9L09816.resistrationRaitenMokutekiInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, updateList);
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
@@ -179,7 +179,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// ログ出力用文字列を作成
         /// </summary>
-        /// <param name="list">その他目的情報リスト</param>
+        /// <param name="list">来店目的(SMB)情報リスト</param>
         /// <returns>ログ出力用文字列</returns>
         private string CreateLogMassage(List<SC9L09816SmbRaitenMokuteki> list)
         {

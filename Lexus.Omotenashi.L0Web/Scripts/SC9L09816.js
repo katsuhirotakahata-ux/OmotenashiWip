@@ -11,39 +11,9 @@ SC9L09816.CONST = {
     SUCCESS: "0",
     INPUT_ERROR: "1001",
     SYSYEM_ERROR: "9999"
-  },
-
-  // その他目的情報チップの状態
-  CHIP_KIND: {
-    // 初期
-    INIT: "0",
-
-    // 新規追加
-    ADD: "1",
-
-    // 削除
-    DELETE: "2",
-
-    // 変更
-    UPDATE: "3"
-  },
-
-  // 最大登録件数
-  MAX_NUMBER: 12
+  }
 };
 
-/**
- * MESSAGE定義
- */
-SC9L09816.MESSAGE = {
-  MSG09815001: "ボタン表示名が未入力です。値を入力して下さい。",
-  MSG09815002: "ボタン表示名の入力値が最大文字数を超えています。半角20文字又は全角10文字未満で入力して下さい。",
-  MSG09815003: "既に登録されているボタン表示名の為追加できません。",
-  MSG09815004: "その他目的登録内容が未入力です。値を入力して下さい。",
-  MSG09815005: "その他目的登録内容の入力値が最大文字数を超えています。半角40文字又は全角20文字未満で入力して下さい。",
-  MSG09815006: "既に登録されているその他目的登録内容の為追加できません。",
-  MSG09815007: "登録できるデータは16個までです。"
-};
 
 /**
  * URL定義
@@ -65,7 +35,6 @@ SC9L09816.ACTIONS = {
  * 日本語の入力中を示すフラグ
  */
 SC9L09816.inputting = false;
-SC9L09816.inputvalue = "";
 
 /**
  * エラートラップ用の関数を定義する
@@ -214,7 +183,7 @@ SC9L09816.init = function () {
       success: function (data) {
 
         if (data.ResultCode == SC9L09816.CONST.RESULT_CODE.SUCCESS) {
-          // その他目的リスト設定
+            // 来店目的(SMB)リスト設定
             SC9L09816.setRaitenMokutekiList(data);
         }
       }
@@ -228,13 +197,13 @@ SC9L09816.init = function () {
 }
 
 /**
- * その他目的リスト設定
+ * 来店目的(SMB)情報リスト設定
  */
 SC9L09816.setRaitenMokutekiList = function (data) {
-    // その他目的情報リストを一括削除
+    // 来店目的(SMB)情報リストを一括削除
     $('.SC9L09816-list-body').find('div').remove();
 
-    // その他目的情報リスト作成
+    // 来店目的(SMB)情報リスト作成
     for (var i = 0; i < data.SmbRaitenMokutekiList.length; i++) {
         var item = data.SmbRaitenMokutekiList[i];
         SC9L09816.addRaitenMokutekiListChip(item);
@@ -242,7 +211,7 @@ SC9L09816.setRaitenMokutekiList = function (data) {
 }
 
 /**
- * その他目的情報リストチップを作成
+ * 来店目的(SMB)情報リスト行を作成
  */
 SC9L09816.addRaitenMokutekiListChip = function (data) {
 

@@ -334,18 +334,34 @@ Common.getDispErrorMsg = function (division, para1, para2) {
  * @param {string} strSrc パラメータをプロパティとして定義したオブジェクト
  */
 Common.getBytes = function (strSrc) {
-    var len = 0;
-    strSrc = escape(strSrc);
-    for (i = 0; i < strSrc.length; i++, len++) {
-        if (strSrc.charAt(i) == "%") {
-            if (strSrc.charAt(++i) == "u") {
-                i += 3;
-                len++;
-            }
-            i++;
+
+    //for (var i = 0; i < str.length; i++) {
+    //    var chr = str.charCodeAt(i);
+    //    if ((chr >= 0x00 && chr < 0x81) ||
+    //       (chr === 0xf8f0) ||
+    //       (chr >= 0xff61 && chr < 0xffa0) ||
+    //       (chr >= 0xf8f1 && chr < 0xf8f4)) {
+    //        //半角文字の場合は1を加算
+    //        len += 1;
+    //    } else {
+    //        //それ以外の文字の場合は2を加算
+    //        len += 2;
+    //    }
+    //}
+    var len = strSrc.length;
+    var i, cd, blen = 0;
+
+    for (i = 0; i < len; i++) {
+        blen += 2;
+        cd = strSrc.charCodeAt(i);
+        if (0x20 <= cd && cd <= 0x7e) {
+            blen--;
+        }
+        if (0xff61 <= cd && cd <= 0xff9f) {
+            blen--;
         }
     }
-    return len;
+    return blen;
 };
 
 

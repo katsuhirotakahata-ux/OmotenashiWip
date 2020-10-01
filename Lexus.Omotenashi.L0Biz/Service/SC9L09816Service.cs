@@ -59,9 +59,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdSyain">社員コード</param>
         /// <param name="targetList">来店目的(SMB)情報リスト</param>
-        public void resistrationRaitenMokutekiInfo(string cdKaisya, string cdTenpo, string cdSyain, List<SC9L09816SmbRaitenMokuteki> targetList)
+        public void resistrationRaitenMokutekiInfo(string cdKaisya, string cdTenpo, List<SC9L09816SmbRaitenMokuteki> targetList)
         {
             // 来店目的名称変換マスタを削除
             DeleteRaitenMokutekiHenkanInfo(cdKaisya, cdTenpo);
@@ -75,7 +74,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
 
                 //来店目的名称変換マスタを作成
-                CreateRaitenMokutekiInfo(cdKaisya, cdTenpo, item.NoSyohin, item.MJMokuA, item.MjMokuP, item.CdTeitensb, item.KbDuo, item.MjKategrme, cdSyain);
+                CreateRaitenMokutekiInfo(cdKaisya, cdTenpo, item.NoSyohin, item.MJMokuA, item.MjMokuP, item.CdTeitensb, item.KbDuo, item.MjKategrme);
                 
             }
 
@@ -147,7 +146,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTeitensb">定点整備コード</param>
         /// <param name="kbDuo">DUO区分</param>
         /// <param name="cdSyain">社員コード</param>
-        private void CreateRaitenMokutekiInfo(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo , string mjKategrme,string cdSyain)
+        private void CreateRaitenMokutekiInfo(string cdKaisya, string cdTenpo, string noSyohin, string mJMokuA, string mjMokuP, string cdTeitensb, string kbDuo , string mjKategrme)
         {
             //通知用来店目的名称(AppleWatch)が空の場合、カテゴリー名称を最大バイト数以下の文字列にする
             if (string.IsNullOrWhiteSpace(mJMokuA))
@@ -162,7 +161,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 来店目的名称変換マスタ作成
-            DbContext.SC9L09816.CreateRaitenMokutekiHenkanMaster(cdKaisya, cdTenpo, noSyohin, mJMokuA, mjMokuP, cdTeitensb, kbDuo, cdSyain);
+            DbContext.SC9L09816.CreateRaitenMokutekiHenkanMaster(cdKaisya, cdTenpo, noSyohin, mJMokuA, mjMokuP, cdTeitensb, kbDuo);
 
         }
 

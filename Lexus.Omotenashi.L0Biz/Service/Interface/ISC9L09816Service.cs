@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
@@ -26,8 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdSyain">社員コード/param>
         /// <param name="cdSyain">来店目的(SMB)情報/param>
-        void resistrationRaitenMokutekiInfo(string cdKaisya, string cdTenpo, string cdSyain, List<SC9L09816SmbRaitenMokuteki> targetList);
+        void resistrationRaitenMokutekiInfo(string cdKaisya, string cdTenpo, List<SC9L09816SmbRaitenMokuteki> targetList);
     }
 }
