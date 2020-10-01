@@ -1,0 +1,540 @@
+﻿SC9L09816 = function () {
+};
+
+/**
+ * CONST定義
+ */
+SC9L09816.CONST = {
+
+  // 処理結果コード
+  RESULT_CODE: {
+    SUCCESS: "0",
+    INPUT_ERROR: "1001",
+    SYSYEM_ERROR: "9999"
+  },
+
+  // その他目的情報チップの状態
+  CHIP_KIND: {
+    // 初期
+    INIT: "0",
+
+    // 新規追加
+    ADD: "1",
+
+    // 削除
+    DELETE: "2",
+
+    // 変更
+    UPDATE: "3"
+  },
+
+  // 最大登録件数
+  MAX_NUMBER: 12
+};
+
+/**
+ * MESSAGE定義
+ */
+SC9L09816.MESSAGE = {
+  MSG09815001: "ボタン表示名が未入力です。値を入力して下さい。",
+  MSG09815002: "ボタン表示名の入力値が最大文字数を超えています。半角20文字又は全角10文字未満で入力して下さい。",
+  MSG09815003: "既に登録されているボタン表示名の為追加できません。",
+  MSG09815004: "その他目的登録内容が未入力です。値を入力して下さい。",
+  MSG09815005: "その他目的登録内容の入力値が最大文字数を超えています。半角40文字又は全角20文字未満で入力して下さい。",
+  MSG09815006: "既に登録されているその他目的登録内容の為追加できません。",
+  MSG09815007: "登録できるデータは16個までです。"
+};
+
+/**
+ * URL定義
+ */
+SC9L09816.URL = {
+  MASTER_MAINT_MENU: "/SC9L09801"
+};
+
+/**
+ * ACTION定義
+ */
+SC9L09816.ACTIONS = {
+  LOAD: "Load",
+  INPUT_CHECK: "InputCheck",
+  REGISTRATION: "Registration"
+};
+
+/**
+ * 日本語の入力中を示すフラグ
+ */
+SC9L09816.inputting = false;
+SC9L09816.inputvalue = "";
+
+/**
+ * エラートラップ用の関数を定義する
+ * @param {object} ns - 名前空間(namespace)
+ */
+(function (ns) {
+  /**
+   * エラートラップを行いつつ引数で指定されたアクションを実行します
+   * @param {function} action - 実行したいアクション
+   * @param {function} error - 例外発生時に行う処理
+   * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.tryAction = ns.tryAction || function (action, error, complete) {
+
+    try {
+
+      if (action) {
+
+        action.call(this);
+      }
+
+    } catch (e) {
+
+      console.log("tryAction Error: " + e.message, e);
+
+      if (error) {
+
+        error.call(this, e);
+      }
+
+    } finally {
+
+      if (complete) {
+
+        complete.call(this);
+      }
+    }
+  };
+
+  /**
+   * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+   * @param {function} action - 実行したいアクション
+   * @param {function} error - 例外発生時に行う処理
+   * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+    return function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
+    };
+  };
+
+  /**
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+   * @param {object} params - Ajaxのパラメータ
+   * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+   */
+  ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+
+    var innerSuccess = params.success;
+    var innerError = params.error;
+    var innerComplete = params.complete;
+
+    if (params.success) {
+
+      params.success = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
+      };
+    }
+
+    if (params.error) {
+
+      params.error = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerError.apply(this, args); });
+      };
+    }
+
+    params.complete = function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () {
+
+        if (innerComplete) {
+
+          innerComplete.apply(this, args);
+        }
+
+      }, null, finallyAction);
+    };
+
+    return $.ajax(params);
+  };
+
+  /** 
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+   * @param {string} url - POST先URL 
+   * @param {object} data - 送信データ 
+   * @param {function} resultAction - サーバーからの応答に対する処理関数 
+   * @param {string} dataType - サーバー応答のデータ種別 
+   * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+   */
+  ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+    var innerAction = resultAction;
+
+    if (resultAction) {
+
+      resultAction = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
+      };
+
+    } else {
+
+      resultAction = finallyAction;
+    }
+
+    return $.post(url, data, resultAction, dataType);
+  };
+})(SC9L09816);
+
+/**
+ * 初期表示時
+ */
+SC9L09816.init = function () {
+
+  SC9L09816.showLoading();
+
+  var action = function () {
+    SC9L09816.tryAjax({
+      type: 'POST',
+      url: SC9L09816.ACTIONS.LOAD,
+      data: null,
+      success: function (data) {
+
+        if (data.ResultCode == SC9L09816.CONST.RESULT_CODE.SUCCESS) {
+          // その他目的リスト設定
+            SC9L09816.setRaitenMokutekiList(data);
+        }
+      }
+    },
+    SC9L09816.hideLoading);
+  };
+
+  var error = SC9L09816.hideLoading;
+
+  SC9L09816.tryAction.call(this, action, error);
+}
+
+/**
+ * その他目的リスト設定
+ */
+SC9L09816.setRaitenMokutekiList = function (data) {
+    // その他目的情報リストを一括削除
+    $('.SC9L09816-list-body').find('div').remove();
+
+    // その他目的情報リスト作成
+    for (var i = 0; i < data.SmbRaitenMokutekiList.length; i++) {
+        var item = data.SmbRaitenMokutekiList[i];
+        SC9L09816.addRaitenMokutekiListChip(item);
+    }
+}
+
+/**
+ * その他目的情報リストチップを作成
+ */
+SC9L09816.addRaitenMokutekiListChip = function (data) {
+
+  var html = '';
+
+    html += '<div class="SC9L09816-list-low">';
+    html += '<div class="SC9L09816-list-column svcategory-cd">' + SC9L09816.escapeHTML(data.CdSvkategr) + '</div>';
+    html += '<div class="SC9L09816-list-column svcategory-nm">' + SC9L09816.escapeHTML(data.MjKategrme) + '</div>';
+    html += '<div class="SC9L09816-list-column smb-item-no">' + SC9L09816.escapeHTML(data.NoSyohin) + '</div>';
+    html += '<div class="SC9L09816-list-column smb-item-name">' + SC9L09816.escapeHTML(data.KjSyohinm) + '</div>';
+    html += '<div class="SC9L09816-list-column maintenance-cd">' + SC9L09816.escapeHTML(data.CdTeitensb) + '</div>';
+    html += '<div class="SC9L09816-list-column duo-type">' + SC9L09816.escapeHTML(data.KbDuo) + '</div>';
+    html += '<div class="SC9L09816-list-column maintenance-name">' + SC9L09816.escapeHTML(data.KjSeibimei) + '</div>';
+    html += '<div class="SC9L09816-list-column pc-name"><input type="text" maxlength="16" class="inputTextMokuP limit-hirakanaalphabetnumber" name="mjmokup" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MjMokuP),16) + '"></div>';
+    html += '<div class="SC9L09816-list-column applewatch-name"><input type="text" maxlength="10"  class="inputTextMokuA limit-kanaalphabetnumber" name="mjmokua" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MJMokuA),10) + '"></div>';
+    html += '</div>';
+
+  $('.SC9L09816-list-body').append(html);
+}
+
+
+/**
+ * キャンセルボタン押下時
+ */
+SC9L09816.cancel = function () {
+  SC9L09816.showLoading();
+
+  window.location.href = SC9L09816.URL.MASTER_MAINT_MENU;
+}
+
+/**
+ * 登録処理
+ */
+SC9L09816.registration = function () {
+
+    SC9L09816.showLoading();
+
+    var postParam = {
+        updateList: SC9L09816.createJson()
+    };
+
+    var action = function () {
+        SC9L09816.tryAjax({
+            type: 'POST',
+            url: SC9L09816.ACTIONS.REGISTRATION,
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data.ResultCode == SC9L09816.CONST.RESULT_CODE.SUCCESS)
+                {
+                    window.location.href = SC9L09816.URL.MASTER_MAINT_MENU;
+                }
+                else
+                {
+                alert(data.Message);
+                SC9L09816.hideLoading();
+                }
+            }
+        },
+        null);
+    };
+
+    var error = SC9L09816.hideLoading;
+
+    SC9L09816.tryAction.call(this, action, error);
+}
+
+/**
+ * 登録処理用のJsonを作成
+ */
+SC9L09816.createJson = function () {
+
+    var data = [];
+
+        $(".SC9L09816-list-low").each(function (index, element) {
+        data.push(SC9L09816.createLowInfoJson(element));
+    });
+
+    return data;
+}
+
+/**
+ * チップのJsonオブジェクトを作成処理
+ */
+SC9L09816.createLowInfoJson = function (low) {
+
+  var lowInfoJson = {
+      NoSyohin: $(low).children(".SC9L09816-list-chip-text").data("code"),
+      MjMokuP: $(low).children(".SC9L09816-list-chip-text").text(),
+      MJMokuA: $(low).children(".SC9L09816-list-chip-value").text(),
+      CdTeitensb: $(low).children(".SC9L09816-list-chip-no").text(),
+      KbDuo: $(low).children(".SC9L09816-list-chip-no").text()
+  };
+
+  return chipJson;
+}
+
+
+/**
+ * htmlエスケープ
+ */
+SC9L09816.escapeHTML = function (val) {
+
+  if (val == null) {
+    return "";
+  }
+
+  return $('<div>').text(val).html();
+};
+
+SC9L09816.inputLimit = function () {
+
+    // ------------------------------------------------------------------------
+    // 入力制限（カナ英数字） limit-alphabetnumber
+    // ------------------------------------------------------------------------
+
+    /**
+     * 入力制限（数値）の日本語入力開始
+     */
+    $(document).off('compositionstart', '.limit-kanaalphabetnumber');
+    $(document).on('compositionstart', '.limit-kanaalphabetnumber', function () {
+        SC9L09816.inputting = true;
+    });
+
+    /**
+     * 入力制限（数値）の日本語入力確定
+     */
+    $(document).off('compositionend', '.limit-kanaalphabetnumber');
+    $(document).on('compositionend', '.limit-kanaalphabetnumber', function () {
+        SC9L09816.inputting = false;
+        SC9L09816.convertKataAlphabetNumber(this);
+    });
+
+    /**
+     * 入力制限（数値）のキー入力
+     */
+    $(document).off('keyup', '.limit-kanaalphabetnumber');
+    $(document).on('keyup', '.limit-kanaalphabetnumber', function () {
+        if (!SC9L09816.inputting) {
+            SC9L09816.convertKataAlphabetNumber(this);
+        }
+    });
+
+    /**
+     * 入力制限（数値）のフォーカス喪失
+     */
+    $(document).off('blur', '.limit-kanaalphabetnumber');
+    $(document).on('blur', '.limit-kanaalphabetnumber', function () {
+        SC9L09816.convertKataAlphabetNumber(this);
+    });
+
+
+    // ------------------------------------------------------------------------
+    // 入力制限（漢字かなカナ英数字） limit-alphabetnumber
+    // ------------------------------------------------------------------------
+
+    /**
+     * 入力制限（数値）の日本語入力開始
+     */
+    $(document).off('compositionstart', '.limit-hirakanaalphabetnumber');
+    $(document).on('compositionstart', '.limit-hirakanaalphabetnumber', function () {
+        SC9L09816.inputting = true;
+
+    });
+
+    /**
+     * 入力制限（数値）の日本語入力確定
+     */
+    $(document).off('compositionend', '.limit-hirakanaalphabetnumber');
+    $(document).on('compositionend', '.limit-hirakanaalphabetnumber', function () {
+        SC9L09816.inputting = false;
+        SC9L09816.convertHiraKataAlphabetNumber(this);
+    });
+
+    /**
+     * 入力制限（数値）のキー入力
+     */
+    $(document).off('keyup', '.limit-hirakanaalphabetnumber');
+    $(document).on('keyup', '.limit-hirakanaalphabetnumber', function () {
+        if (!SC9L09816.inputting) {
+            SC9L09816.convertHiraKataAlphabetNumber(this);
+        }
+    });
+
+    /**
+     * 入力制限（数値）のフォーカス喪失
+     */
+    $(document).off('blur', '.limit-hirakanaalphabetnumber');
+    $(document).on('blur', '.limit-hirakanaalphabetnumber', function () {
+        SC9L09816.convertHiraKataAlphabetNumber(this);
+    });
+
+
+
+
+}
+
+/**
+ * 入力された文字列をカナ英数字に変換します。
+ * @param {Object} text - 対象のテキストボックス
+ */
+SC9L09816.convertKataAlphabetNumber = function (text) {
+    var s = $(text).val();
+
+    // 英数字以外・/_()を削除
+    s = s.replace(/[^ァ-ヶ｡-ﾟa-zA-Z0-9・/_()]/g, '');
+
+    if ($(text).val() != s) {
+        var cp = text.selectionStart;
+        $(text).val(s);
+        text.setSelectionRange(cp, cp);
+    }
+
+    s = SC9L09816.TruncateStringByte(s, $(text).attr("maxlength"))
+    $(text).val(s);
+};
+
+/**
+ * 入力された文字列を英数字に変換します。
+ * @param {Object} text - 対象のテキストボックス
+ */
+SC9L09816.convertHiraKataAlphabetNumber = function (text) {
+    var s = $(text).val();
+
+    // 漢字かなカナ英数字以外・/_()を削除
+    s = s.replace(/[^ぁ-んァ-ヶ｡-ﾟa-zA-Z0-9・/_()\u4E00-\u9FFF]/g, '');
+
+    if ($(text).val() != s) {
+        var cp = text.selectionStart;
+        $(text).val(s);
+        text.setSelectionRange(cp, cp);
+    }
+
+    s = SC9L09816.TruncateStringByte(s, $(text).attr("maxlength"))
+    $(text).val(s);
+};
+
+/**
+ * 文字列を指定バイト数に変換します。
+ */
+SC9L09816.TruncateStringByte = function (value, maxByte) {
+
+    var byte = Common.getBytes(value);
+
+    if (maxByte === undefined || maxByte === null)
+    {
+        return value;
+    }
+    if(maxByte >= byte)
+    {
+        return value;
+    }
+    do {
+        value = value.slice(0, -1);
+        byte = Common.getBytes(value);
+    } while (byte > maxByte)
+
+    return value;
+};
+
+
+
+
+
+/**
+ * Loading表示
+ */
+SC9L09816.showLoading = function () {
+  $("#SC9L09816-Loading").show();
+};
+
+/**
+ * Loading非表示
+ */
+SC9L09816.hideLoading = function () {
+  $("#SC9L09816-Loading").hide();
+};
+
+$(function () {
+
+    // 初期表示処理
+    SC9L09816.init();
+
+    // キャンセルボタン押下時
+    $("#SC9L09816-cancel-button").on("click", function () {
+    SC9L09816.cancel();
+    });
+
+    // 登録ボタン押下時
+    $("#SC9L09816-regist-button").on("click", function () {
+    SC9L09816.registration();
+    });
+
+    SC9L09816.inputLimit();
+});

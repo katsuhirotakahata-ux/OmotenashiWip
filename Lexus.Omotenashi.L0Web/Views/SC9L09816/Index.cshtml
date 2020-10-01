@@ -1,0 +1,71 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09816Model
+@{
+    ViewBag.Title = "来店目的(SMB)表示設定";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09816.css?202009300000">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09816.js?202009300000"></script>
+  <script type="text/javascript" src="~/Scripts/Common.js?202009300000"></script>
+  <script>
+    // URL設定
+    SC9L09816.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+
+    // メッセージ設定
+    @*SC9L09816.MESSAGE.MSG09815001 = '@ViewBag.errMsg1';
+    SC9L09816.MESSAGE.MSG09815002 = '@ViewBag.errMsg2';
+    SC9L09816.MESSAGE.MSG09815003 = '@ViewBag.errMsg3';
+    SC9L09816.MESSAGE.MSG09815004 = '@ViewBag.errMsg4';
+    SC9L09816.MESSAGE.MSG09815005 = '@ViewBag.errMsg5';
+    SC9L09816.MESSAGE.MSG09815006 = '@ViewBag.errMsg6';
+    SC9L09816.MESSAGE.MSG09815007 = '@ViewBag.errMsg7';*@
+
+    // アクション設定
+    SC9L09816.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09816.ACTIONS.INPUT_CHECK = '@Url.Action("InputCheck")';
+    SC9L09816.ACTIONS.REGISTRATION = '@Url.Action("Registration")';
+
+    // 定数
+    @*SC9L09816.CONST.MAX_NUMBER = @Model.MaximumNumber;*@
+  </script>
+}
+
+<!-- Loading -->
+<div id="SC9L09816-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- body部 -->
+<div class="SC9L09816-main">
+  <div class="SC9L09816-contents-area">
+    <div class="SC9L09816-list-area">
+        <div class="SC9L09816-list-header">
+            <div class="SC9L09816-list-column svcategory-cd hd">サービス<br>カテゴリ<br>コード</div>
+            <div class="SC9L09816-list-column svcategory-nm hd">サービス<br>カテゴリ<br>名称</div>
+            <div class="SC9L09816-list-column smb-item-no hd">SMB<br>商品番号</div>
+            <div class="SC9L09816-list-column smb-item-name hd">SMB<br>商品名</div>
+            <div class="SC9L09816-list-column maintenance-cd hd">定点整備<br>コード</div>
+            <div class="SC9L09816-list-column duo-type hd">DUO区分</div>
+            <div class="SC9L09816-list-column maintenance-name hd">定点整備<br>名称</div>
+            <div class="SC9L09816-list-column pc-name hd">PC表示<br><p>(漢字かなカナ英数)<br>全角:8文字<br>半角:16文字</p></div>
+            <div class="SC9L09816-list-column applewatch-name hd">ApplleWatch表示<br><p>(カナ英数)<br>全角:5文字<br>半角:10文字</p></div>
+        </div>
+    
+        <div class="SC9L09816-list-body">
+        </div>
+    </div>
+  </div>
+  <div class="SC9L09816-button-area">
+    <div id="SC9L09816-cancel-button" class="SC9L09816-button">キャンセル</div>
+    <div id="SC9L09816-regist-button" class="SC9L09816-button">登録</div>
+  </div>
+</div>
+<!-- body部 -->
