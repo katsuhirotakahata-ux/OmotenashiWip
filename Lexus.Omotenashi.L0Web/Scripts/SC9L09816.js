@@ -257,7 +257,7 @@ SC9L09816.addRaitenMokutekiListChip = function (data) {
     html += '<div class="SC9L09816-list-column duo-type">' + SC9L09816.escapeHTML(data.KbDuo) + '</div>';
     html += '<div class="SC9L09816-list-column maintenance-name">' + SC9L09816.escapeHTML(data.KjSeibimei) + '</div>';
     html += '<div class="SC9L09816-list-column pc-name"><input type="text" maxlength="16" class="inputTextMokuP limit-hirakanaalphabetnumber" name="mjmokup" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MjMokuP),16) + '"></div>';
-    html += '<div class="SC9L09816-list-column applewatch-name"><input type="text" maxlength="10"  class="inputTextMokuA limit-kanaalphabetnumber" name="mjmokua" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MJMokuA),10) + '"></div>';
+    html += '<div class="SC9L09816-list-column applewatch-name"><input type="text" maxlength="10"  class="inputTextMokuA limit-hirakanaalphabetnumber" name="mjmokua" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MJMokuA), 10) + '"></div>';
     html += '</div>';
 
   $('.SC9L09816-list-body').append(html);
@@ -327,14 +327,15 @@ SC9L09816.createJson = function () {
 /**
  * チップのJsonオブジェクトを作成処理
  */
-SC9L09816.createLowInfoJson = function (low) {
+SC9L09816.createLowInfoJson = function (low) {svcategory-nm
 
-  var lowInfoJson = {
-      NoSyohin: $(low).children(".SC9L09816-list-chip-text").data("code"),
-      MjMokuP: $(low).children(".SC9L09816-list-chip-text").text(),
-      MJMokuA: $(low).children(".SC9L09816-list-chip-value").text(),
-      CdTeitensb: $(low).children(".SC9L09816-list-chip-no").text(),
-      KbDuo: $(low).children(".SC9L09816-list-chip-no").text()
+    var lowInfoJson = {
+        MjKategrme: $(low).children(".SC9L09816-list-column svcategory-nm").text(),
+        NoSyohin: $(low).children(".SC9L09816-list-column smb-item-no").text(),
+        MjMokuP: $(low).children(".SC9L09816-list-chip-text").text(),
+        MJMokuA: $(low).children(".SC9L09816-list-chip-value").text(),
+        CdTeitensb: $(low).children(".SC9L09816-list-chip-no").text(),
+        KbDuo: $(low).children(".SC9L09816-list-chip-no").text()
   };
 
   return chipJson;
@@ -355,46 +356,7 @@ SC9L09816.escapeHTML = function (val) {
 
 SC9L09816.inputLimit = function () {
 
-    // ------------------------------------------------------------------------
-    // 入力制限（カナ英数字） limit-alphabetnumber
-    // ------------------------------------------------------------------------
-
-    /**
-     * 入力制限（数値）の日本語入力開始
-     */
-    $(document).off('compositionstart', '.limit-kanaalphabetnumber');
-    $(document).on('compositionstart', '.limit-kanaalphabetnumber', function () {
-        SC9L09816.inputting = true;
-    });
-
-    /**
-     * 入力制限（数値）の日本語入力確定
-     */
-    $(document).off('compositionend', '.limit-kanaalphabetnumber');
-    $(document).on('compositionend', '.limit-kanaalphabetnumber', function () {
-        SC9L09816.inputting = false;
-        SC9L09816.convertKataAlphabetNumber(this);
-    });
-
-    /**
-     * 入力制限（数値）のキー入力
-     */
-    $(document).off('keyup', '.limit-kanaalphabetnumber');
-    $(document).on('keyup', '.limit-kanaalphabetnumber', function () {
-        if (!SC9L09816.inputting) {
-            SC9L09816.convertKataAlphabetNumber(this);
-        }
-    });
-
-    /**
-     * 入力制限（数値）のフォーカス喪失
-     */
-    $(document).off('blur', '.limit-kanaalphabetnumber');
-    $(document).on('blur', '.limit-kanaalphabetnumber', function () {
-        SC9L09816.convertKataAlphabetNumber(this);
-    });
-
-
+      
     // ------------------------------------------------------------------------
     // 入力制限（漢字かなカナ英数字） limit-alphabetnumber
     // ------------------------------------------------------------------------
@@ -434,31 +396,8 @@ SC9L09816.inputLimit = function () {
     $(document).on('blur', '.limit-hirakanaalphabetnumber', function () {
         SC9L09816.convertHiraKataAlphabetNumber(this);
     });
-
-
-
-
+    
 }
-
-/**
- * 入力された文字列をカナ英数字に変換します。
- * @param {Object} text - 対象のテキストボックス
- */
-SC9L09816.convertKataAlphabetNumber = function (text) {
-    var s = $(text).val();
-
-    // 英数字以外・/_()を削除
-    s = s.replace(/[^ァ-ヶ｡-ﾟa-zA-Z0-9ａ-ｚＡ-Ｚ０-９・/_()]/g, '');
-
-    if ($(text).val() != s) {
-        var cp = text.selectionStart;
-        $(text).val(s);
-        text.setSelectionRange(cp, cp);
-    }
-
-    s = SC9L09816.TruncateStringByte(s, $(text).attr("maxlength"))
-    $(text).val(s);
-};
 
 /**
  * 入力された文字列を英数字に変換します。

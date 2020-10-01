@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
 
                 //来店目的名称変換マスタを作成
-                CreateRaitenMokutekiInfo(cdKaisya, cdTenpo, item.NoSyohin, item.MJMokuA, item.MjMokuP, item.CdTeitensb, item.KbDuo);
+                CreateRaitenMokutekiInfo(cdKaisya, cdTenpo, item.NoSyohin, item.MJMokuA, item.MjMokuP, item.CdTeitensb, item.KbDuo, item.MjKategrme);
                 
             }
 
@@ -140,15 +140,61 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="targetList">その他目的リスト</param>
-        private void CreateRaitenMokutekiInfo(string cdKaisya, string cdTenpo, string NoSyohin, string MJMokuA, string MjMokuP, string CdTeitensb, string KbDuo)
+        /// <param name="noSyohin">SMB商品番号</param>
+        /// <param name="mJMokuA">通知用来店目的名称(AppleWatch)</param>
+        /// <param name="mjMokuP">通知用来店目的名称(PCモニタ)</param>
+        /// <param name="cdTeitensb">定点整備コード</param>
+        /// <param name="kbDuo">DUO区分</param>
+        private void CreateRaitenMokutekiInfo(string cdKaisya, string cdTenpo, string NoSyohin, string MJMokuA, string MjMokuP, string CdTeitensb, string KbDuo , string MjKategrme)
         {
+            //通知用来店目的名称が空の場合、カテゴリー名称を最大バイト数以下の文字列にする
+            if (string.IsNullOrWhiteSpace(MjKategrme))
+            {
+                MJMokuA = RoundDownByteString(MjKategrme,10);
+            }
+
+            //通知用来店目的名称が空の場合、カテゴリー名称を最大バイト数以下の文字列にする
+            if (string.IsNullOrWhiteSpace(MjKategrme))
+            {
+                MjMokuP = RoundDownByteString(MjKategrme, 16);
+            }
+            
+            
+
+
 
             // その他目的コード作成
             DbContext.SC9L09816.CreateRaitenMokutekiHenkanMaster(cdKaisya, cdTenpo, NoSyohin, MJMokuA, MjMokuP, CdTeitensb, KbDuo);
 
         }
 
+
+
+        /// <summary>
+        /// 文字列を指定バイト数以下に切り捨てる
+        /// </summary>
+        /// <param name="strValue"></param>
+        /// <param name="maxByte"></param>
+        private string RoundDownByteString(string strValue, int maxByte)
+        {
+            var resultString = strValue;
+
+            if (Encoding.GetEncoding("Shift_JIS").GetByteCount(strValue) <= maxByte)
+            {
+                return resultString;
+            }
+            else
+            {
+                do
+                {
+                    strValue = strValue.Substring(0, strValue.Length);
+                }
+                while ((Encoding.GetEncoding("Shift_JIS").GetByteCount(strValue) <= maxByte));
+            
+            }
+
+            return resultString;
+        }
 
         #endregion
     }
