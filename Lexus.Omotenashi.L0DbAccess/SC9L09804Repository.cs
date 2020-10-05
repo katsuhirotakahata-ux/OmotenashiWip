@@ -252,6 +252,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("            , CD_DEALER ");
                 sql.AppendLine("            , MJ_PASSWORD ");
                 sql.AppendLine("            , DD_SAISINUP ");
+                sql.AppendLine("            , KB_LEAVE ");
                 sql.AppendLine("       ) ");
                 sql.AppendLine("       VALUES( ");
                 sql.AppendLine("              :CD_KAISYA ");
@@ -261,6 +262,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("            , :CD_DEALER ");
                 sql.AppendLine("            , :MJ_PASSWORD ");
                 sql.AppendLine("            , SYSDATE ");
+                sql.AppendLine("            , '0' ");
                 sql.AppendLine("       ) ");
 
                 command.CommandText = sql.ToString();

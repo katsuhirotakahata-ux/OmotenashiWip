@@ -981,7 +981,7 @@ SC9L00228.selectPurpose = function(purposeClass) {
             SC9L00228.setTab(purposeClass, "2");
             SC9L00228.checkMatiGaisyutu();
             SC9L00228.initializeMatiGaisyutuAndKyukeiGaisyutu();
-        });
+        }, function () { });
       return;
     }
     btn.removeClass(SC9L00228.ACTIVE_CLASS);
