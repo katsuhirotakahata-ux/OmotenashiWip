@@ -77,10 +77,14 @@ SC9L09816 来店目的(SMB)表示設定
 .SC9L09816-list-column.svcategory-cd,
 .SC9L09816-list-column.svcategory-nm,
 .SC9L09816-list-column.smb-item-no,
-.SC9L09816-list-column.maintenance-cd,
+.SC9L09816-list-column.maintenance-cd{
+    width:135px;
+    min-width:135px;
+}
+
 .SC9L09816-list-column.duo-type {
-    width:145px;
-    min-width:145px;
+    width:130px;
+    min-width:130px;
 }
 
 .SC9L09816-list-column.smb-item-name,
@@ -88,9 +92,12 @@ SC9L09816 来店目的(SMB)表示設定
     width:310px;
 }
 
-.SC9L09816-list-column.pc-name,
+.SC9L09816-list-column.pc-name{
+    width:340px;
+}
+
 .SC9L09816-list-column.applewatch-name{
-    width:250px;
+    width:220px;
 }
 
 .SC9L09816-list-order {
@@ -148,8 +155,12 @@ SC9L09816 来店目的(SMB)表示設定
 .SC9L09816-list-column.pc-name:not(.hd) > input,
 .SC9L09816-list-column.applewatch-name:not(.hd) > input{
     height: 100px;
-    width:250px;
+    width:340px;
     font-size:25px;
+}
+
+.SC9L09816-list-column.applewatch-name:not(.hd) > input{
+    width:220px;
 }
 
 input[type="text"]::-ms-clear {

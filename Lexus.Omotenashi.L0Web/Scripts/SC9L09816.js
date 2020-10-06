@@ -232,13 +232,13 @@ SC9L09816.addRaitenMokutekiListChip = function (data) {
   var html = '';
 
     html += '<div class="SC9L09816-list-low">';
-    html += '<div class="SC9L09816-list-column svcategory-cd">' + SC9L09816.escapeHTML(data.CdSvkategr) + '</div>';
-    html += '<div class="SC9L09816-list-column svcategory-nm">' + SC9L09816.escapeHTML(data.MjKategrme) + '</div>';
-    html += '<div class="SC9L09816-list-column smb-item-no">' + SC9L09816.escapeHTML(data.NoSyohin) + '</div>';
-    html += '<div class="SC9L09816-list-column smb-item-name">' + SC9L09816.escapeHTML(data.KjSyohinm) + '</div>';
-    html += '<div class="SC9L09816-list-column maintenance-cd">' + SC9L09816.escapeHTML(data.CdTeitensb) + '</div>';
-    html += '<div class="SC9L09816-list-column duo-type">' + SC9L09816.escapeHTML(data.KbDuo) + '</div>';
-    html += '<div class="SC9L09816-list-column maintenance-name">' + SC9L09816.escapeHTML(data.KjSeibimei) + '</div>';
+    html += '<div class="SC9L09816-list-column svcategory-cd omit">' + SC9L09816.escapeHTML(data.CdSvkategr) + '</div>';
+    html += '<div class="SC9L09816-list-column svcategory-nm omit">' + SC9L09816.escapeHTML(data.MjKategrme) + '</div>';
+    html += '<div class="SC9L09816-list-column smb-item-no omit">' + SC9L09816.escapeHTML(data.NoSyohin) + '</div>';
+    html += '<div class="SC9L09816-list-column smb-item-name omit">' + SC9L09816.escapeHTML(data.KjSyohinm) + '</div>';
+    html += '<div class="SC9L09816-list-column maintenance-cd omit">' + SC9L09816.escapeHTML(data.CdTeitensb) + '</div>';
+    html += '<div class="SC9L09816-list-column duo-type omit">' + SC9L09816.escapeHTML(data.KbDuo) + '</div>';
+    html += '<div class="SC9L09816-list-column maintenance-name omit">' + SC9L09816.escapeHTML(data.KjSeibimei) + '</div>';
     html += '<div class="SC9L09816-list-column pc-name"><input type="text" maxlength="16" class="inputTextMokuP limit-hirakanaalphabetnumber" name="mjmokup" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MjMokuP),16) + '"></div>';
     html += '<div class="SC9L09816-list-column applewatch-name"><input type="text" maxlength="10"  class="inputTextMokuA limit-hirakanaalphabetnumber" name="mjmokua" value="' + SC9L09816.TruncateStringByte(SC9L09816.escapeHTML(data.MJMokuA), 10) + '"></div>';
     html += '</div>';
