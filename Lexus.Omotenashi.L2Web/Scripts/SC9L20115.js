@@ -1216,18 +1216,17 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound, rtt) {
 
         var action = L2Common.createTryAction(function (data) {
 
-            if (isSound) {
-                Common.warnLog('1.来店予定リスト更新開始:' + rtt);
-            }
             $("#VisitListArea").html(data);
             if (isSound) {
-                Common.warnLog('2.来店予定リスト更新成功:' + rtt);
+                Common.warnLog('3.来店リストエリア更新成功:' + rtt);
             }
 
             if (isSound) {
                 execSound(rtt);
             }
-        }, null, hideLoading);
+        }, function () {
+            Common.warnLog('2.来店予定リストエリア更新失敗:' + rtt);
+        }, hideLoading);
 
         // 来店通知リスト取得
         L2Common.executePost(
@@ -1235,7 +1234,7 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound, rtt) {
             param
         ).done(action).fail(function ()
         {
-            Common.warnLog('3.来店リスト取得失敗:' + rtt);
+            Common.warnLog('1.来店リスト取得失敗:' + rtt);
         }).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
