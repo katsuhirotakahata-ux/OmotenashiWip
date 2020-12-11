@@ -93,7 +93,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IBC9L09906Service _BC9L09906Service;
 
         private IBC9L09908Service _BC9L09908Service;
-        private IBC9L09909Service _BC9L09909Service;
 
         private IInformationMarkService _InformationMarkService;
 
@@ -648,14 +647,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IBC9L09908Service BC9L09908
         {
             get { return _BC9L09908Service ?? (_BC9L09908Service = new BC9L09908Service(this)); }
-        }
-
-        /// <summary>
-        /// バッチ代理実行サービスを取得する
-        /// </summary>
-        public IBC9L09909Service BC9L09909
-        {
-            get { return _BC9L09909Service ?? (_BC9L09909Service = new BC9L09909Service(this)); }
         }
 
         /// <summary>
