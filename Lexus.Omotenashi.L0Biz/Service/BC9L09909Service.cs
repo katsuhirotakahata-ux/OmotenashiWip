@@ -1,0 +1,84 @@
+﻿using System;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using FL_ONLN_FAIL = Lexus.Omotenashi.Common.Constant.L0Constant.TVWL041TConst.FL_ONLN_FAIL;
+using FL_ONLN_STOP = Lexus.Omotenashi.Common.Constant.L0Constant.TVWL041TConst.FL_ONLN_STOP;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    class BC9L09909Service : BaseService<L0ServiceContext, L0DbAccessContext>, IBC9L09909Service
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext">サービスコンテキスト</param>
+        public BC9L09909Service(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class EXIT_CODE
+        {
+            /// <summary>
+            /// DB値不正: 5000
+            /// </summary>
+            public static readonly Int32 DbValueInvalid = 5000;
+
+            /// <summary>
+            /// DB値不足: 6000
+            /// </summary>
+            public static readonly Int32 DbValueNone = 6000;
+        }
+
+        /// <summary>
+        /// 当日のおもてなしのスケジュールを確認する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <returns></returns>
+        public bool CheckOnOmtnsSchedule(string cdKaisya)
+        {
+            bool result = false;
+            DateTime nowDt = DateTime.Now;
+            string dtOnlnEd = nowDt.ToString("yyyyMMdd");
+
+            // 当日のai21運用情報(TVWL041T)を取得する
+            BC9L09909TVWL041TDTO TVWL041TDTO = this.DbContext.BC9L09909.SelectTVWL041T(cdKaisya, dtOnlnEd);
+            if (TVWL041TDTO != null)
+            {
+                // オンライン稼働異常フラグ及び、オンライン終日停止フラグがオフ
+                if (TVWL041TDTO.FlOnlnFail == FL_ONLN_FAIL.Off &&
+                    TVWL041TDTO.FlOnlnStop == FL_ONLN_STOP.Off)
+                {
+                    DateTime endDt;
+                    if (DateTime.TryParseExact(dtOnlnEd + TVWL041TDTO.TmOnlnEd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None, out endDt))
+                    {
+                        // 現在時刻が当日のオンライン終了時間以下の場合
+                        if (nowDt <= endDt)
+                        {
+                            result = true;
+                        }
+                    }
+                    else
+                    {
+                        Exception e = new Exception(string.Format("ai21運用情報(TVWL041T)のオンライン終了日時が不正です。 CdKaisya:{0}, DtOnlnEd:{1}, TmOnlnEd:{2}", cdKaisya, TVWL041TDTO.DtOnlnEd, TVWL041TDTO.TmOnlnEd));
+                        e.Data.Add("ExitCode", EXIT_CODE.DbValueInvalid);
+                        throw e;
+                    }
+                }
+            }
+            else
+            {
+                Exception e = new Exception(string.Format("ai21運用情報(TVWL041T)が取得できませんでした。 CdKaisya:{0}", cdKaisya));
+                e.Data.Add("ExitCode", EXIT_CODE.DbValueNone);
+                throw e;
+            }
+
+            return result;
+        }
+    }
+}

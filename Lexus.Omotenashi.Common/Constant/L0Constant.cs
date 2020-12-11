@@ -306,6 +306,11 @@ namespace Lexus.Omotenashi.Common.Constant
         public static class TVWL003MConst
         {
             /// <summary>
+            /// 共通の店舗コード
+            /// </summary>
+            public static string CommonCdTenpo = "***";
+
+            /// <summary>
             /// L0関連設定値
             /// </summary>
             public static class L0
@@ -560,6 +565,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// 設定値コード
                     /// </summary>
                     public static readonly string CdSetting = "0029";
+                }
+
+                /// <summary>
+                /// ai21稼働開始時間
+                /// </summary>
+                public static class Ai21StartTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0044";
                 }
             }
 
