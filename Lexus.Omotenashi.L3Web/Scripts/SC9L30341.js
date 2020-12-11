@@ -443,10 +443,9 @@ var app = {
                 // リスト選択色解除
                 L30341Biz.tr_default("#resultTblDetail");
                 // エラー処理
-                Common.errorLog('外出客リスト取得失敗');
-
                 var detailLog = "";
-                detailLog += "XMLHttpRequest.status=" + response.status;
+                detailLog += "外出客リスト取得失敗";
+                detailLog += ",XMLHttpRequest.status=" + response.status;
                 detailLog += ",XMLHttpRequest.statusText=" + response.statusText;
                 detailLog += ",XMLHttpRequest.readyState=" + response.readyState;
                 detailLog += ",textStatus=" + textStatus;
