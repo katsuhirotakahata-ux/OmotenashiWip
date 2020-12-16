@@ -412,6 +412,11 @@ SC9L00228.hideParentLoading = function () {
 SC9L00228.SMB_CD = '10';
 
 /**
+ * SMB予約（洗車）の来店目的コード
+ */
+SC9L00228.SMB_CARWASH_CD = '20';
+
+/**
  * SMB予約（サービス）のクラス名
  * @const {string}
  */
@@ -902,7 +907,7 @@ SC9L00228.setRaitenDateTime = function(purposeData) {
   }
 
   // 日付ドラムへ日時設定
-  if (SC9L00228.rttCd > 0 || purposeData.CdMokuteki == SC9L00228.SMB_CD) {
+  if (SC9L00228.rttCd > 0 || purposeData.CdMokuteki == SC9L00228.SMB_CD || purposeData.CdMokuteki == SMB_CARWASH_CD) {
     // 来店通知・SMB予約は1分間隔で読取専用
     initDatetimeDrumroll('visitdatetime-ctl', SC9L00228.raitenDateTime, 1, 1, true);
   } else {
@@ -2982,6 +2987,7 @@ $(function() {
 
   // 洗車来店を選択
   $('.' + SC9L00228.CARWASH_CLASS).click(function () {
+
       if (!SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
           SC9L00228.selectPurpose(SC9L00228.CARWASH_CLASS);
           if (SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
