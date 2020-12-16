@@ -29,6 +29,11 @@
         /// リトライカウント
         /// </summary>
         public int RetryCount { get; set; }
+
+        /// <summary>
+        /// TNSリスナーエラーコード
+        /// </summary>
+        public string TnsLstnrErrCode { get; set; }
     }
 
     public class BC9L09906Ai21ScheduleModel

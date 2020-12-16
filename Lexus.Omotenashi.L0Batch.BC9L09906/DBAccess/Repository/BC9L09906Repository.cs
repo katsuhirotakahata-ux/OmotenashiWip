@@ -40,19 +40,15 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         private static readonly Int32 EXIT_CODE_RETRY_OVER = 5000;
 
         /// <summary>
-        /// TNS リスナーエラーコード
-        /// </summary>
-        private const int ERR_CODE_ORA_LITENER = 12541;
-
-        /// <summary>
         /// ai21から TBZS001M を取得する。TNS リスナーエラーの場合、リトライする。
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="year"></param>
         /// <param name="month"></param>
+        /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        public BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, ref int retryCnt)
+        public BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, ref int retryCnt)
         {
             Boolean retryFlg = true;
             BC9L09906TBZS001MDTO result = new BC9L09906TBZS001MDTO();
@@ -68,7 +64,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                 catch (System.Data.OracleClient.OracleException ex)
                 {
                     // ai21への接続エラーの場合は、再度SQLを実行する。 
-                    if (ex.Code == ERR_CODE_ORA_LITENER)
+                    if (tnsLstnrErrCode.Contains(ex.Code.ToString()))
                     {
                         if (0 < retryCnt)
                         {
@@ -230,9 +226,10 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// ai21から TBWP001M を取得する。TNS リスナーエラーの場合、リトライする。
         /// </summary>
         /// <param name="cdKaisya"></param>
+        /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        public List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, ref int retryCnt)
+        public List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, ref int retryCnt)
         {
             Boolean retryFlg = true;
             List<BC9L09906TBWP001MDTO> result = new List<BC9L09906TBWP001MDTO>();
@@ -248,7 +245,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                 catch (System.Data.OracleClient.OracleException ex)
                 {
                     // ai21への接続エラーの場合は、再度SQLを実行する。 
-                    if (ex.Code == ERR_CODE_ORA_LITENER)
+                    if (tnsLstnrErrCode.Contains(ex.Code.ToString()))
                     {
                         if (0 < retryCnt)
                         {

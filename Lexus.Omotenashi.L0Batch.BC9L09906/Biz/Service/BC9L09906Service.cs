@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             DateTime startDtCopy = startDt;
 
             // ai21の本社日中運用パターン情報DBを取得
-            List<BC9L09906TBWP001MDTO> TBWP001MDTOList = this.DbContext.BC9L09906Repository.SelectTBWP001M(cdKaisya, ref retryCnt);
+            List<BC9L09906TBWP001MDTO> TBWP001MDTOList = this.DbContext.BC9L09906Repository.SelectTBWP001M(cdKaisya, model.TnsLstnrErrCode, ref retryCnt);
             if (TBWP001MDTOList.Count == 0)
             {
                 if (model.CdKaisyaIsMultiple == false)
@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             BC9L09906TBZS001MDTO TBZS001MDTO = null;
             do
             {
-                TBZS001MDTO = this.DbContext.BC9L09906Repository.SelectTBZS001M(cdKaisya, startDt.Year, startDt.Month, ref retryCnt);
+                TBZS001MDTO = this.DbContext.BC9L09906Repository.SelectTBZS001M(cdKaisya, startDt.Year, startDt.Month, model.TnsLstnrErrCode, ref retryCnt);
 
                 // 対象のレコードが取得出来なかった場合
                 if (TBZS001MDTO == null)

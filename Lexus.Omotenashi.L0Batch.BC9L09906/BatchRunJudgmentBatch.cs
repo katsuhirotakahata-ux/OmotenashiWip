@@ -219,6 +219,16 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             // モデルに正常値をセット
             model.RetryCount = RetryCount;
 
+            // TNSリスナーエラーコードが空の場合
+            string TnsLstnrErrCode = ConfigurationManager.AppSettings["TnsLstnrErrCode"];
+            if (string.IsNullOrEmpty(TnsLstnrErrCode))
+            {
+                Log.Error(string.Format("設定値が不足しています。 TnsLstnrErrCode:"));
+                return EXIT_CODE.ConfigNone;
+            }
+            // モデルに正常値をセット
+            model.TnsLstnrErrCode = TnsLstnrErrCode;
+
             return EXIT_CODE.Success;
         }
     }
