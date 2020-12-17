@@ -63,6 +63,12 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         List<string> GetUpdateCdRttList();
 
         /// <summary>
+        /// 更新有り予約ID件数 取得関数
+        /// </summary>
+        /// <returns></returns>
+        int GetUpdateYoyakuIdCnt();
+
+        /// <summary>
         /// クラス内共通データの作成
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

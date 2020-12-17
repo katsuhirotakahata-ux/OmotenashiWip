@@ -40,6 +40,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
             m_UpdateRttList = new List<string>();
+            m_UpdateYoyakuIdCnt = 0;
             m_L0ServiceContext = new L0ServiceContext(FUNC_ID, ServiceContext);
         }
         #endregion
@@ -61,6 +62,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// 更新有り来店通知IDリスト
         /// </summary>
         private List<string> m_UpdateRttList;
+
+        // 不具合-098 2020/12/14 mod start
+        /// <summary>
+        /// 更新有り予約ID件数
+        /// </summary>
+        private int m_UpdateYoyakuIdCnt;
+        // 不具合-098 2020/12/14 mod end
         #endregion
 
         #region メソッド
@@ -317,6 +325,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 更新された洗車予約リストに追加する
             if (info.CdRtt.HasValue)
                 m_UpdateRttList.Add(info.CdRtt.ToString());
+
+            // 不具合-098 2020/12/14 mod start
+            // 更新された洗車予約リストに追加する
+            if (!info.CdYoyaku.Equals(null))
+                m_UpdateYoyakuIdCnt++;
+            // 不具合-098 2020/12/14 mod end
+
         }
 
 
@@ -327,6 +342,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             return m_UpdateRttList;
         }
+
+
+        // 不具合-098 2020/12/14 mod start
+        /// <summary>
+        /// 更新有り予約ID件数 取得関数
+        /// </summary>
+        public int GetUpdateYoyakuIdCnt()
+        {
+            return m_UpdateYoyakuIdCnt;
+        }
+        // 不具合-098 2020/12/14 mod end
 
         #endregion メソッド
     }
