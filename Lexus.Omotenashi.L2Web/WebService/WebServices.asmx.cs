@@ -291,6 +291,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             Microsoft.VisualBasic.VbStrConv.Katakana |
                             Microsoft.VisualBasic.VbStrConv.Narrow,
                             0x411);
+                // 登録NO業態コード(全角変換)
+                string UpperNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(NoGyotai,
+                            Microsoft.VisualBasic.VbStrConv.Hiragana |
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
 
@@ -399,7 +404,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             DtKenti = DateTime.Parse(DdKenchi),
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
-                            CdNogyotai = NoGyotai,
+                            CdNogyotai = UpperNoGyotaiCd,
                             NoNoseiri = keyNoSeiriNo,
                             CdGcamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
@@ -752,7 +757,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdKaisya = CdKaisya;
                                     carEntity.CdCstmr = customerEntity.CdCstmr;
                                     carEntity.KjRikusim = NoRikush;
-                                    carEntity.CdNogyotaid = NoGyotai;
+                                    carEntity.CdNogyotaid = UpperNoGyotaiCd;
                                     carEntity.MjColor = ChangeUtility.ChangeColorName(CdKaisya, carEntity.MjColor);
                                     //車両情報を保持
                                     carEntity.DtSakusei = DateTime.Now;
@@ -793,7 +798,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdNogyotai = NoGyotai;
                                     carEntity.CdNorikusi = string.Empty;
                                     carEntity.KbNosyasyu = NoSyasyu;
-                                    carEntity.CdNogyotaid = NoGyotai;
+                                    carEntity.CdNogyotaid = UpperNoGyotaiCd;
                                     carEntity.CdNogyotai = keyNoGyotaiCd;
                                     carEntity.NoNoseiri = keyNoSeiriNo;
                                     carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns;
