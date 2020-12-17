@@ -333,7 +333,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     customerInfo.cdSttsmaint == CD_MAINTSTAT.COMPLETE &&
                     customerInfo.cdSttswash == CD_WASHSTAT.WAIT &&
                     customerInfo.cdSttswipe == CD_WIPESTAT.WAIT
-                    ) ? (customerInfo.DtYoyaku != null ? true : false) : false;
+                    ) ? (customerInfo.DtWashDisabled != null ? true : false) : false;
 
                 // CarInfo値の設定
                 createRespDetail.CustomerInfo.CarInfo = new IC9L30329ResponseXmlData.CarInfo()
