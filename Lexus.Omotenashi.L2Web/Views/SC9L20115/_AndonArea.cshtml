@@ -3,15 +3,7 @@
 <div class="andon visitNotifyAndon">
     <ul class="andonHeader">
         <li><div class="andonTitle">来店数</div></li>
-        <!-- 洗車機能有効/無効化切り替え -->
-        @if (Model.KbWashManage == "1")
-        {
-          <li><div class="andonTitleSub andonColLine">洗車</div></li>
-        }
-        else 
-        { 
-          <li><div class="andonTitleSub andonColLine"></div></li>
-        }
+        <li><div class="andonTitleSub andonColLine">洗車</div></li>
         <li><div class="andonTitleSub andonColLine">サービス</div></li>
         <li><div class="andonTitleSub andonColLine">商談</div></li>
         <li><div class="andonTitleSub andonColLine">その他</div></li>
@@ -27,16 +19,7 @@
         <li><div class="andonVal andonColLine"></div></li>
     } else {
         <li><div id="andonVisitCount" class="andonVal">@Model.AndonData.VisitCount<span class="andonValUnit">組</span></div></li>
-      
-        <!-- 洗車機能有効/無効化切り替え -->
-        if (Model.KbWashManage == "1")
-        { 
-        　<li><div class="andonVal andonColLine">@Model.AndonData.CarWashCount</div></li>
-        }
-        else 
-        { 
-        　<li><div class="andonVal andonColLine"></div></li>
-        }
+        <li><div class="andonVal andonColLine">@Model.AndonData.CarWashCount</div></li>
         <li><div class="andonVal andonColLine">@Model.AndonData.ServiceCount</div></li>
         <li><div class="andonVal andonColLine">@Model.AndonData.NewCarCount</div></li>
         <li><div class="andonVal andonColLine">@Model.AndonData.OtherCount</div></li>

@@ -249,18 +249,6 @@ SC9L10109.setReservationList = function (data) {
     $('#sonota-num').removeClass('schedule-threeDigit-numbar');
   }
 
-  // 洗車機能有効/無効
-  if (SC9L10109.KbWashManage == "1") {
-    // 洗車機能が有効の場合、アンドン「洗車」を表示
-    $('#sensya-num-name').css('display', 'block');
-    $('#sensya-num').css('display', 'block');
-  }
-  else {
-    // 洗車機能が無効の場合、アンドン「洗車」を非表示
-    $('#sensya-num-name').css('display', 'none');
-    $('#sensya-num').css('display', 'none');
-  }
-
   ///////////////////////////////////////////////////////////////////
   // チップリスト表示
   ///////////////////////////////////////////////////////////////////
