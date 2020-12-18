@@ -672,6 +672,26 @@ body {
   color: #fff;
   background-color: #66f;
   }
+
+ /* 警告ダイアログ関連 */
+ 
+.alert-ok-button {
+  color: #fff;
+  background-color: #33f;
+  width: 200px;
+  height: 60px;
+}
+
+.alert-ok-button:hover {
+  color: #fff;
+  background-color: #66f;
+}
+
+.alert-ok-button:focus {
+  color: #fff;
+  background-color: #66f;
+}
+
 .infoCar {
     margin-left:30px;
     max-height: 180px;
