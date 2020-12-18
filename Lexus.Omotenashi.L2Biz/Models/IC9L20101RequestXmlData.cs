@@ -5,9 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
-using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -94,7 +92,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             LoadData(xmlDocument);
             CheckData();
-            CheckContainQuestionMark();
         }
 
         #endregion
@@ -382,16 +379,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
             // 車両画像ファイル名
             WebServiceUtil.CheckItemValue(VclPicNm, ItemID.VclPicNm, WebServiceUtil.ItemType.OPTIONAL, ItemSize.VclPicNm, WebServiceUtil.ValueType.OTHER);
         }
-
-        private void CheckContainQuestionMark()
-        {
-            if (NoGyotai.Contains("？") || NoGyotai.Contains("?"))
-            {
-                Log.Info(string.Format(WebServiceUtil.ErrorTypeMessage.Check + WebServiceUtil.ErrorType.Check + ItemID.NoGyotai + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", NoGyotai, ItemID.NoGyotai, WebServiceUtil.ValueType.OTHER));
-                throw new WebServiceException(WebServiceUtil.ErrorType.Check + ItemID.NoGyotai, WebServiceUtil.ErrorTypeMessage.Check);
-            }
-        }
-
         #endregion
     }
 }

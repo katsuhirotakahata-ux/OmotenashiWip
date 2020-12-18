@@ -263,6 +263,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20101RequestXmlData(reqXml);
 
+                //業態コードに"？"または"?"が含まれているかチェック
+                if(l2ServiceContext.IC9L20101Service.CheckContainQuestionMark(xmlData.NoGyotai))
+                {
+                    resXml = l2ServiceContext.IC9L20101Service.CreateResponseXml(WebServiceUtil.ErrorType.Check + IC9L20101RequestXmlData.ItemID.NoGyotai, WebServiceUtil.ErrorTypeMessage.Check, startDt);
+                    Log.Info(string.Format(WebServiceUtil.ErrorTypeMessage.Check + WebServiceUtil.ErrorType.Check +  "<Target:{0}, ItemCode:{1}, ValueType:{2}>", xmlData.NoGyotai, IC9L20101RequestXmlData.ItemID.NoGyotai, WebServiceUtil.ValueType.OTHER));
+                    return resXml;
+                }
+
                 //陸支コードDB存在チェック
                 int rikushCount = l2ServiceContext.IC9L20101Service.CheckRikush(xmlData.NoRikush);
 
@@ -325,7 +333,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             DdKenchi,
                             NoRikush,
                             NoSyasyu,
-                            NoGyotai,
+                            UpperNoGyotaiCd,
                             keyNoSeiriNo,
                             CdGeto,
                             KbSyasyu,
@@ -375,7 +383,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 DdKenchi,
                                 NoRikush,
                                 NoSyasyu,
-                                NoGyotai,
+                                UpperNoGyotaiCd,
                                 keyNoSeiriNo,
                                 CdGeto,
                                 KbSyasyu,
@@ -465,7 +473,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     DdKenchi,
                                     NoRikush,
                                     NoSyasyu,
-                                    NoGyotai,
+                                    UpperNoGyotaiCd,
                                     keyNoSeiriNo,
                                     CdGeto,
                                     KbSyasyu,
@@ -587,7 +595,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             DdKenchi,
                                             NoRikush,
                                             NoSyasyu,
-                                            NoGyotai,
+                                            UpperNoGyotaiCd,
                                             keyNoSeiriNo,
                                             CdGeto,
                                             KbSyasyu,
@@ -903,7 +911,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 DdKenchi,
                                                 NoRikush,
                                                 NoSyasyu,
-                                                NoGyotai,
+                                                UpperNoGyotaiCd,
                                                 keyNoSeiriNo,
                                                 CdGeto,
                                                 KbSyasyu,

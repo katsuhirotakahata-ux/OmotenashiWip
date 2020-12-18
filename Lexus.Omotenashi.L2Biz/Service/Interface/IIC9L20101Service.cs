@@ -235,5 +235,11 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
         void PrintKeyTagLabel(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
+        /// 業態コードに"？"または"?"が含まれているかチェック
+        /// </summary>
+        /// <param name="NoGyotai">業態コード</param>
+        bool CheckContainQuestionMark(string NoGyotai);
     }
 }
