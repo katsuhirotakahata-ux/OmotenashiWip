@@ -3029,6 +3029,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 case "20":
                 case "21":
                 case "22":
+                case "30":
+                case "31":
+                case "32":
                     decimal rtt = decimal.Parse(rttId.ToString());
                     ConvertWashPlan wash = dcodeWashPlan(rtt);
                     if (wash.result == (int)cnvWashPlanErr.OK)
