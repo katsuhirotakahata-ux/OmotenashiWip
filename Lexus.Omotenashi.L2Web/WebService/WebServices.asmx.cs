@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 if(l2ServiceContext.IC9L20101Service.CheckContainQuestionMark(xmlData.NoGyotai))
                 {
                     resXml = l2ServiceContext.IC9L20101Service.CreateResponseXml(WebServiceUtil.ErrorType.Check + IC9L20101RequestXmlData.ItemID.NoGyotai, WebServiceUtil.ErrorTypeMessage.Check, startDt);
-                    Log.Info(string.Format(WebServiceUtil.ErrorTypeMessage.Check + WebServiceUtil.ErrorType.Check +  "<Target:{0}, ItemCode:{1}, ValueType:{2}>", xmlData.NoGyotai, IC9L20101RequestXmlData.ItemID.NoGyotai, WebServiceUtil.ValueType.OTHER));
+                    Log.Info(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", xmlData.NoGyotai, IC9L20101RequestXmlData.ItemID.NoGyotai, WebServiceUtil.ValueType.OTHER));
                     return resXml;
                 }
 
