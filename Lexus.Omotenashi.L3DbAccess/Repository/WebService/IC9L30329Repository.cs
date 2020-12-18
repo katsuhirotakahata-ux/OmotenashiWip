@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L315T.CD_TENPO    = L313T.CD_TENPO");
                 sql.AppendLine("      AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN");
                 sql.AppendLine("      AND L315T.NO_WASH     = L313T.NO_WASH");
-                sql.AppendLine("      AND L315T.KB_DELETE   = '0'");
+                sql.AppendLine("      AND L315T.KB_DELETE   = :KB_DELETE");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
                 // 実行
                 this.Fill(dt, command);
@@ -258,7 +259,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L315T.CD_TENPO    = L313T.CD_TENPO");
                 sql.AppendLine("      AND L315T.DD_WASHPLAN = L313T.DD_WASHPLAN");
                 sql.AppendLine("      AND L315T.NO_WASH     = L313T.NO_WASH");
-                sql.AppendLine("      AND L315T.KB_DELETE   = '0'");
+                sql.AppendLine("      AND L315T.KB_DELETE   = :KB_DELETE");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
@@ -272,6 +273,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
                 // 実行
                 this.Fill(dt, command);
