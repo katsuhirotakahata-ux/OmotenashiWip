@@ -520,6 +520,12 @@ SC9L00228.SERVICE_CD = '40';
 SC9L00228.SERVICE_CLASS = 'service';
 
 /**
+*SMB登録元区分
+*/
+SC9L00228.KB_TOROKUMOT_SMB = '01';
+
+
+/**
  * 来店目的のクラスを取得します。
  * @param {string} mokutekiCd - 来店目的コード
  * @return {string} クラス
@@ -2987,8 +2993,10 @@ $(function() {
       for (var i = 0; i < SC9L00228.purposeList.length; i++) {
           //来店目的リストに目的コード「SMB洗車」がある場合
           if (SC9L00228.purposeList[i].CdMokuteki == SC9L00228.CARWASH_CD) {
-              SC9L00228.confirmDialog('削除確認', 'SMBで作成された洗車です。<br>編集する場合は、SMBを変更してください。', function () { }, null);
-              return;
+              if ((SC9L00228.purposeList[i].KbTorokmot == SC9L00228.KB_TOROKUMOT_SMB) || (!SC9L00228.purposeList[i].KbTorokmot && SC9L00228.purposeList[i].CdSmbYoyaku)) {
+                  SC9L00228.confirmDialog('削除確認', $("#MSG00228004").val(), function () { }, null);
+                  return;
+              }
           }
       }
       if (!SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {

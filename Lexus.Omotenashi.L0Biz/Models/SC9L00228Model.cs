@@ -164,5 +164,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// お好み
         /// </summary>
         public string Okonomi;
+
+        /// <summary>
+        /// SMBで作成された洗車です。<br>編集する場合は、SMBを変更してください。
+        /// </summary>
+        public string MSG00228004 { get; set; }
     }
 }

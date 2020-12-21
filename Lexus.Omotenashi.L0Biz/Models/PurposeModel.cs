@@ -24,6 +24,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        public string CdSmbYoyaku { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         public decimal CdRtt { get; set; }
@@ -122,6 +127,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 削除フラグ
         /// </summary>
         public string KbDelete { get; set; }
+
+        /// <summary>
+        /// 登録元区分
+        /// </summary>
+        public string KbTorokmot { get; set; }
 
         /// <summary>
         /// サービスの情報

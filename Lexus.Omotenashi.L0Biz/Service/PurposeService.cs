@@ -932,6 +932,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 purpose.DdPModori = dto.DdHkyotei;
                 purpose.TmPModori = dto.TmHkyotei;
                 purpose.MjMem = dto.MjMem;
+                purpose.KbTorokmot = dto.KbTorokmot;        /*登録元区分*/
+                purpose.CdSmbYoyaku = dto.CdSmbyoyaku;      /*SMB予約ID*/
 
                 if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
                 {
