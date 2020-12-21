@@ -108,7 +108,76 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             Assert.IsNotNull( srv.Leave(699,DateTime.Now,"0" ));
 
-        }        
+        }
+
+        [TestMethod]
+        public void TestFuguai_112()
+        {
+            var srv = new Lexus.Omotenashi.L2Web.WebService.WebServices();
+
+            srv.FUNC_ID_RECV_NUMBER = "UNIT_TEST";
+
+            var target = new List<string[]>();
+            target.Add(new string[] { "1", "123456789", "名古屋", "304", "た", "6604" });//既存車両
+            target.Add(new string[] { "2", "123456789", "名古屋", "301", "あ", "6601" });//既存車両
+            target.Add(new string[] { "3", "123456789", "名古屋", "333", "ｻ", "3333" });
+            target.Add(new string[] { "4", "123456789", "名古屋", "360", "１", "1121" });//既存車両
+            target.Add(new string[] { "5", "123456789", "名古屋", "555", "2", "5555" });
+            target.Add(new string[] { "6", "123456789", "名古屋", "678", "Ｋ", "4563" });//既存車両
+            target.Add(new string[] { "7", "123456789", "名古屋", "777", "B", "7777" });
+            target.Add(new string[] { "8", "123456789", "名古屋", "888", "？", "8888" });
+            target.Add(new string[] { "9", "123456789", "名古屋", "999", "?", "9999" });
+
+            foreach (var t in target)
+            {
+                IC9L20101ResponseXmlData result =  srv.IC9L20101(string.Format(paraxml, t[2], t[3], t[4], t[5], DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
+
+                //取得結果比較
+                switch (t[0])
+                {
+                    case "1":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "2":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "3":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "4":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "5":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "6":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "7":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "8":
+                        Assert.AreEqual("4009", result.Detail.ResultCode.ToString());
+                        Assert.AreEqual("値チェックエラー", result.Detail.Message.ToString());
+                        break;
+
+                    case "9":
+                        Assert.AreEqual("4009", result.Detail.ResultCode.ToString());
+                        Assert.AreEqual("値チェックエラー", result.Detail.Message.ToString());
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
     
     }
 }
