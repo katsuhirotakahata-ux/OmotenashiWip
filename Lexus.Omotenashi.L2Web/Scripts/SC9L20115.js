@@ -265,30 +265,7 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
-    //洗車待ち時間表示
-    $(document).on("click", "#MngBtnCarWash", function () {
-
-        if (isOperation) {
-            return;
-        }
-
-        var isDisp = $("#KbWashManage").val();
-        if (isDisp !== "1") {
-          return;
-        }
-
-        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-        SC9L20117.Show(function () {
-            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            $('#SC9L20115-MainOverlay').show();
-        },
-        function () {
-            $('#SC9L20115-MainOverlay').hide();
-            // エリア更新
-            ReloadAll();
-        });
-    });
-
+    
     // メニューボタン押下
     $(document).on("click", "#MngBtnMenu", function () {
 
