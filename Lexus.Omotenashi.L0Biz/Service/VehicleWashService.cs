@@ -3024,25 +3024,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 不具合-098 受付完了前にSMBを開始すると洗車開始完了ができない不具合で
             // 事前に洗車計画を取得して0件であればエラーコードを返却する
-            switch (cdStatus)
+            decimal rtt = decimal.Parse(rttId.ToString());
+            ConvertWashPlan wash = dcodeWashPlan(rtt);
+            if (wash.result == (int)cnvWashPlanErr.OK)
             {
-                case "20":
-                case "21":
-                case "22":
-                    decimal rtt = decimal.Parse(rttId.ToString());
-                    ConvertWashPlan wash = dcodeWashPlan(rtt);
-                    if (wash.result == (int)cnvWashPlanErr.OK)
-                    {
-                        // 洗車計画情報を取得
-                        TVWL315T_DTO dto315 = this.DbContext.VehicleWash.GetVehicleWashPlan(cdKaisya, cdTenpo, wash.plan, wash.no);
+                // 洗車計画情報を取得
+                TVWL315T_DTO dto315 = this.DbContext.VehicleWash.GetVehicleWashPlan(cdKaisya, cdTenpo, wash.plan, wash.no);
 
-                        //取得件数が0件であればエラーコードを返却して処理を終了する
-                        if (dto315.RecordCount == 0)
-                        {
-                            return (int)ReservErr.NothingWashPlan;
-                        }
-                    }
-                    break;
+                //取得件数が0件であればエラーコードを返却して処理を終了する
+                if (dto315.RecordCount == 0)
+                {
+                    return (int)ReservErr.NothingWashPlan;
+                }
             }
 
             cnt = this.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
