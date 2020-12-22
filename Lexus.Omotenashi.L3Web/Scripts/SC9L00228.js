@@ -3000,7 +3000,11 @@ $(function() {
       for (var i = 0; i < SC9L00228.purposeList.length; i++) {
           //来店目的リストに目的コード「SMB洗車」がある場合
           if (SC9L00228.purposeList[i].CdMokuteki == SC9L00228.CARWASH_CD) {
-              if ((SC9L00228.purposeList[i].KbTorokmot == SC9L00228.KB_TOROKUMOT_SMB) || (SC9L00228.purposeList[i].KbTorokmot == null && SC9L00228.purposeList[i].CdSmbYoyaku > 0)) {
+              if (SC9L00228.purposeList[i].KbTorokmot == SC9L00228.KB_TOROKUMOT_SMB
+                  || (SC9L00228.purposeList[i].KbTorokmot == null
+                        && SC9L00228.purposeList[i].CdSmbYoyaku > 0
+                     )
+                  ){
                   SC9L00228.confirmDialog('削除できません', $("#MSG00228004").val(), function () { }, null);
                   return;
               }
