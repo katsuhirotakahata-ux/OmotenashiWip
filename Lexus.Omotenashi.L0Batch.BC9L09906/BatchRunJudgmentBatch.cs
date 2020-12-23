@@ -109,6 +109,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                         exitCode = Convert.ToInt32(de.Value);
                     }
                 }
+                Log.Info(string.Format("ai21非稼働状態制御(取込) End.(例外時) code:{0}", exitCode));
                 Environment.Exit(exitCode);
             }
 
@@ -116,7 +117,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09906", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("ai21非稼働状態制御(取込) End. "));
+            Log.Info(string.Format("ai21非稼働状態制御(取込) End. code:{0}", EXIT_CODE.Success));
 
             Environment.Exit(EXIT_CODE.Success);
         }

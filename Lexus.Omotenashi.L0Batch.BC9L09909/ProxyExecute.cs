@@ -264,7 +264,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09909", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("ai21非稼働状態制御(実行) End. "));
+            Log.Info(string.Format("ai21非稼働状態制御(実行) End. code:{0}", code));
 
             Environment.Exit(code);
         }
