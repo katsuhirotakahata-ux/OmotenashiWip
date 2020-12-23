@@ -97,9 +97,9 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             }
             catch (Exception e)
             {
-                context.Abort();
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
+                context.Abort();
 
                 Int32 exitCode = EXIT_CODE.SystemError;
                 foreach (DictionaryEntry de in e.Data)
