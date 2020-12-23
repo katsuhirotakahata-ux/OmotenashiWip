@@ -461,14 +461,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //新規以外の顔情報の場合
                         //顔認証非通知設定を取得する
                         DataTable dtKaoHtt = this.DbContext.IC9L20130Repository.GetNonNotifFaceInfo(kaisyaCd, tenpoCd, kaoTourokuId);
-                        TVWL229TDTO dto = new TVWL229TDTO();
-                        CommonUtil.SetDTOValueFromDataTable(dto, dtKaoHtt);
 
                         //該当データが存在する場合
                         if (dtKaoHtt != null && dtKaoHtt.Rows.Count != 0)
                         {
                             try
                             {
+                                TVWL229TDTO dto = new TVWL229TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(dto, dtKaoHtt);
                                 CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, GroupId);
                                 this.DbContext.IC9L20130Repository.UpdateNonNotifFaceInfo(kaotutiCd, dto.CdKaohtt);
                             }
