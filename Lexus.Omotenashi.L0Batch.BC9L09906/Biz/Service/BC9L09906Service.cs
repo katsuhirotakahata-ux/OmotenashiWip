@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lexus.Omotenashi.BC9L09906Common.MVCUtil;
+using Lexus.Omotenashi.BC9L09906Common.Util;
 using Lexus.Omotenashi.BC9L09906Biz.Models;
 using Lexus.Omotenashi.BC9L09906Biz.Interface;
 using Lexus.Omotenashi.BC9L09906Biz.Service;
@@ -74,6 +75,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         {
             foreach (BC9L09906Ai21ScheduleModel Ai21ScheduleModel in Ai21ScheduleModelList)
             {
+                Log.Info(string.Format("ai21非稼働状態制御(取込) ai21運用情報(おもてなし)取込開始 cdKaisya:{0}, DtOnlnEd:{1}, TmOnlnEd:{2}, FlOnlnStop:{3}", Ai21ScheduleModel.CdKaisya, Ai21ScheduleModel.DtOnlnEd, Ai21ScheduleModel.TmOnlnEd, Ai21ScheduleModel.FlOnlnStop));
+
                 // ai21のスケジュールを利用して、対応するおもてなしのスケジュール取得する
                 BC9L09906OmtnsScheduleModel OmtnsScheduleModel = 
                     OmtnsScheduleModelList.Where(n => n.CdKaisya == Ai21ScheduleModel.CdKaisya && n.DtOnlnEd == Ai21ScheduleModel.DtOnlnEd).FirstOrDefault();
@@ -123,6 +126,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             // くり返しの際に変更する可能性があるため startDt をコピーしておく
             DateTime startDtCopy = startDt;
 
+            Log.Info(string.Format("ai21非稼働状態制御(取込) 本社日中運用パターン情報DB(ai21)取得開始 cdKaisya:{0}", cdKaisya));
+
             // ai21の本社日中運用パターン情報DBを取得
             List<BC9L09906TBWP001MDTO> TBWP001MDTOList = this.DbContext.BC9L09906Repository.SelectTBWP001M(cdKaisya, model.TnsLstnrErrCode, ref retryCnt);
             if (TBWP001MDTOList.Count == 0)
@@ -147,6 +152,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             BC9L09906TBZS001MDTO TBZS001MDTO = null;
             do
             {
+                Log.Info(string.Format("ai21非稼働状態制御(取込) 本社自動運転情報DB(ai21)取得開始 cdKaisya:{0}, year:{1}, month:{2}", cdKaisya, startDt.Year, startDt.Month));
+
                 TBZS001MDTO = this.DbContext.BC9L09906Repository.SelectTBZS001M(cdKaisya, startDt.Year, startDt.Month, model.TnsLstnrErrCode, ref retryCnt);
 
                 // 対象のレコードが取得出来なかった場合
@@ -201,6 +208,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         /// <returns></returns>
         public BC9L09906Ai21ScheduleModel GetAi21Schedule(string cdKaisya, DateTime targetDt, List<BC9L09906TBWP001MDTO> TBWP001MDTOList, List<BC9L09906TBZS001MDTO> TBZS001MDTOList)
         {
+            Log.Info(string.Format("ai21非稼働状態制御(取込) ai21スケジュールモデル作成 cdKaisya:{0}, targetDt:{1}", cdKaisya, targetDt.ToString("yyyyMMdd")));
+
             BC9L09906Ai21ScheduleModel Ai21ScheduleModel = new BC9L09906Ai21ScheduleModel();
 
             // 年と月で TBZS001MDTOList を特定する
@@ -261,6 +270,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
 
             DateTime startDt = DateTime.Now;
 
+            Log.Info(string.Format("ai21非稼働状態制御(取込) ai21運用情報(おもてなし)取得開始 cdKaisya:{0}, startDt:{1}, syncDays:{2}", cdKaisya, startDt.ToString("yyyyMMdd"), syncDays));
+
             // オンライン終了日の条件リストを作成する
             List<string> dtOnlnEdList = new List<string>();
 
@@ -306,6 +317,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
                 DateTime targetDt = startDt.AddDays(i);
                 string targetDtStr = targetDt.ToString("yyyyMMdd");
 
+                Log.Info(string.Format("ai21非稼働状態制御(取込) ai21運用情報(おもてなし)集約開始 targetDtStr:{0}", targetDtStr));
+
                 // おもてなしのai21運用情報の件数をチェックする
                 if (this.DbContext.BC9L09906Repository.CountTVWL041T(model.CdKaisyaAry, targetDtStr) == 0)
                 {
@@ -318,6 +331,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
 
                 // おもてなしDBのai21運用情報から有効なオンライン終了時間の最小値を取得する
                 int? minTmOnlnEd = this.DbContext.BC9L09906Repository.SelectTVWL041TMinTmOnlnEd(model.CdKaisyaAry, targetDtStr);
+
+                Log.Info(string.Format("ai21非稼働状態制御(取込) ai21運用情報(おもてなし)オンライン終了時間の最小値取得 minTmOnlnEd:{0}", minTmOnlnEd));
 
                 // おもてなしDBのai21運用情報を設定値「代表会社コード」と同一のレコードに集約する
                 SummarizeOmtnsSchedule(model.CdKaisyaTop, targetDtStr, minTmOnlnEd);
@@ -334,6 +349,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         {
             // おもてなしDBのai21運用情報から設定値「代表会社コード」と同一のレコードを取得する
             BC9L09906TVWL041TDTO TVWL041TDTO = this.DbContext.BC9L09906Repository.SelectTVWL041T(cdKaisyaTop, targetDtStr);
+
+            Log.Info(string.Format("ai21非稼働状態制御(取込) ai21運用情報(おもてなし)代表会社コードと同一のレコードを集約 cdKaisyaTop:{0}, targetDtStr:{1}", cdKaisyaTop, targetDtStr));
 
             if (TVWL041TDTO != null)
             {

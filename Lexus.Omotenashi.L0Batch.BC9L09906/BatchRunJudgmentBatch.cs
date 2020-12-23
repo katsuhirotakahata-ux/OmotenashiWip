@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L09906", DateTime.Now);
 
-            Log.Info(string.Format("BatchRunJudgmentBatch Start. "));
+            Log.Info(string.Format("ai21非稼働状態制御(取込) Start. "));
 
             BC9L09906Model model = new BC9L09906Model();
 
@@ -65,6 +65,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             {
                 Environment.Exit(code);
             }
+
+            Log.Info(string.Format("ai21非稼働状態制御(取込) 設定値/パラメータ取得成功"));
 
             //サービスコンテキスト生成
             BC9L09906ServiceContext context = new BC9L09906ServiceContext(FUNC_ID);
@@ -76,6 +78,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 // 該当会社コードのくり返し
                 foreach (string cdkaisya in model.CdKaisyaAry)
                 {
+                    Log.Info(string.Format("ai21非稼働状態制御(取込) 該当会社コードのくり返し開始 cdkaisya:{0}", cdkaisya));
+
                     // ai21スケジュールを利用して、おもてなしスケジュールを更新する
                     context.BC9L09906Service.SyncOmtnsSchedules(cdkaisya, model);
                 }
@@ -83,6 +87,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 // 該当会社コードの複数指定の場合
                 if (model.CdKaisyaIsMultiple == true)
                 {
+                    Log.Info(string.Format("ai21非稼働状態制御(取込) 該当会社コードの集約開始"));
+
                     // おもてなしスケジュールを設定値「代表会社コード」と同一のレコードに集約する
                     context.BC9L09906Service.SummarizeOmtnsSchedules(model);
                 }
@@ -110,7 +116,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09906", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("BatchRunJudgmentBatch End. "));
+            Log.Info(string.Format("ai21非稼働状態制御(取込) End. "));
 
             Environment.Exit(EXIT_CODE.Success);
         }
