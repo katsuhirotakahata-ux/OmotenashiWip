@@ -49,14 +49,14 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
         public static class EXIT_CODE
         {
             /// <summary>
+            /// ai21データ不足: 4000
+            /// </summary>
+            public static readonly Int32 Ai21NoRecord = 4000;
+
+            /// <summary>
             /// DB値不正: 5000
             /// </summary>
             public static readonly Int32 DbValueInvalid = 5000;
-
-            /// <summary>
-            /// DB値不足: 6000
-            /// </summary>
-            public static readonly Int32 DbValueNone = 6000;
         }
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
             else
             {
                 Exception e = new Exception(string.Format("ai21運用情報(TVWL041T)が取得できませんでした。 CdKaisya:{0}", cdKaisya));
-                e.Data.Add("ExitCode", EXIT_CODE.DbValueNone);
+                e.Data.Add("ExitCode", EXIT_CODE.Ai21NoRecord);
                 throw e;
             }
 
