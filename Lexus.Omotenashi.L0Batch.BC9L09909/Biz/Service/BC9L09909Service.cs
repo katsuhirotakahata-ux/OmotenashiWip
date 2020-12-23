@@ -70,10 +70,14 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
             DateTime nowDt = DateTime.Now;
             string dtOnlnEd = nowDt.ToString("yyyyMMdd");
 
+            Log.Info(string.Format("ai21非稼働状態制御(実行) ai21運用情報(おもてなし)確認開始 cdKaisya:{0}, dtOnlnEd:{1}", cdKaisya, dtOnlnEd));
+
             // 当日のai21運用情報(TVWL041T)を取得する
             BC9L09909TVWL041TDTO TVWL041TDTO = this.DbContext.BC9L09909Repository.SelectTVWL041T(cdKaisya, dtOnlnEd);
             if (TVWL041TDTO != null)
             {
+                Log.Info(string.Format("ai21非稼働状態制御(実行) ai21運用情報(おもてなし)取得 cdKaisya:{0}, dtOnlnEd:{1}, TmOnlnEd:{2}, FlOnlnStop:{3}", cdKaisya, dtOnlnEd, TVWL041TDTO.TmOnlnEd, TVWL041TDTO.FlOnlnStop));
+
                 // オンライン稼働異常フラグ及び、オンライン終日停止フラグがオフ
                 if (TVWL041TDTO.FlOnlnFail == FL_ONLN_FAIL.Off &&
                     TVWL041TDTO.FlOnlnStop == FL_ONLN_STOP.Off)

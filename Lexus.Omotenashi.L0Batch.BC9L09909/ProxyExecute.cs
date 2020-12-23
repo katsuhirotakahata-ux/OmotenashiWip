@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L09909", DateTime.Now);
 
-            Log.Info(string.Format("ProxyExecute Start. "));
+            Log.Info(string.Format("ai21非稼働状態制御(実行) Start. "));
 
             //サービスコンテキスト生成
             BC9L09909ServiceContext context = new BC9L09909ServiceContext(FUNC_ID);
@@ -78,6 +78,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             BC9L09909Model model = new BC9L09909Model();
 
             // パラメータ数のチェック
+            Log.Info(string.Format("ai21非稼働状態制御(実行) パラメータ数チェック開始"));
             if (args.Length != PARAMETER_CNT)
             {
                 Log.Error(string.Format("パラメータ数が不正です。 args:{0}", String.Join(" ", args)));
@@ -100,6 +101,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             }
 
             // ai21稼働開始時間の確認
+            Log.Info(string.Format("ai21非稼働状態制御(実行) ai21稼働開始時間チェック開始 Ai21StartTime:{0}", model.Ai21StartTime));
             if (int.Parse(DateTime.Now.ToString("HHmm")) < int.Parse(model.Ai21StartTime))
             {
                 // 現在時刻がai21稼働開始時間よりも前の場合、プロセスの正常な終了処理を行う
@@ -132,6 +134,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             if (CanExecute == true)
             {
                 // 外部バッチを代理実行する
+                Log.Info(string.Format("ai21非稼働状態制御(実行) 外部バッチ代理実行開始 filePath:{0}", GetProxyPgFilePath(model.BatchPath)));
                 Process proc = new Process();
                 proc.StartInfo.FileName = GetProxyPgFilePath(model.BatchPath);
                 proc.Start();
@@ -149,6 +152,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
         /// <returns></returns>
         static Int32 ValidateConfig(BC9L09909Model model)
         {
+            Log.Info(string.Format("ai21非稼働状態制御(実行) 設定値チェック開始"));
+
             // 代表会社コードが空の場合
             string KaisyaCodeTop = ConfigurationManager.AppSettings["KaisyaCodeTop"];
             if (string.IsNullOrEmpty(KaisyaCodeTop))
@@ -189,6 +194,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
         /// <returns></returns>
         static Int32 ValidateSettingMaster(BC9L09909ServiceContext context, BC9L09909Model model)
         {
+            Log.Info(string.Format("ai21非稼働状態制御(実行) 設定値マスタ値チェック開始"));
+
             try
             {
                 //設定値マスタからai21稼働開始時間を取得
@@ -243,7 +250,6 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             string pgUpperDirPath = pgDirPath.Substring(0, pgDirPath.LastIndexOf(@"\") + 1);
 
             proxyPgFilePath = Path.Combine(pgUpperDirPath, relativePath);
-            Log.Info(proxyPgFilePath);
 
             return proxyPgFilePath;
         }
@@ -258,7 +264,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09909", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("ProxyExecute End. "));
+            Log.Info(string.Format("ai21非稼働状態制御(実行) End. "));
 
             Environment.Exit(code);
         }
