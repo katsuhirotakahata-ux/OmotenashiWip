@@ -16,6 +16,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="facePicturePath">顔画像のルートパス</param>
         /// <returns></returns>
         /// <remarks></remarks>
-        void DelFaceImgBatch(string p1, string p2, string facePicturePath);
+        void DelFaceImgBatch(string kaisyaCd, string tenpoCd, string facePicturePath);
     }
 }

@@ -55,11 +55,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sql.AppendLine("	ON T2.CD_KAISYA = T3.CD_KAISYA ");
                     sql.AppendLine("	AND T2.CD_TENPO = T3.CD_TENPO ");
                     sql.AppendLine("	AND T3.CD_GMBLOCK = 'L00' ");
-                    sql.AppendLine("	AND T3.CD_SETTING = '0031' ");
+                    sql.AppendLine("	AND T3.CD_SETTING = '0033' ");
                     sql.AppendLine("	INNER JOIN TVWL003M T4 ON T2.CD_KAISYA = T4.CD_KAISYA ");
                     sql.AppendLine("	AND T2.CD_TENPO = T4.CD_TENPO ");
                     sql.AppendLine("	AND T4.CD_GMBLOCK = 'L00' ");
-                    sql.AppendLine("	AND T4.CD_SETTING = '0032' ");
+                    sql.AppendLine("	AND T4.CD_SETTING = '0034' ");
                     sql.AppendLine("	WHERE T2.CD_KAISYA = :CD_KAISYA ");
                     sql.AppendLine("	AND T2.CD_TENPO = :CD_TENPO ");
                     sql.AppendLine("	AND ((T2.KB_ZYOUTAI = '8' AND TO_CHAR(T2.DT_KAOTUTI,'YYYYMMDD') < TO_CHAR((SYSDATE - T3.MJ_SETVALUE),'YYYYMMDD')) ");
@@ -73,12 +73,11 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                     // 実行
                     this.Fill(dt, command);
-
                 }
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("GetDelFaceImgs error", ex);
+                throw new ApplicationException("TVWL226T Select error", ex);
             }
 
             return dt;
@@ -126,7 +125,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("DeleteFaceRecognitionNonNotify error", ex);
+                throw new ApplicationException("TVWL229T Delete error", ex);
             }
 
             return ret;
@@ -180,7 +179,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("DeleteFaceRecognitionNonNotify error", ex);
+                throw new ApplicationException("TVWL227T Delete error", ex);
             }
 
             return ret;
@@ -233,7 +232,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("DeleteFaceNotifyHistory error", ex);
+                throw new ApplicationException("TVWL226T Delete error", ex);
             }
 
             return ret;

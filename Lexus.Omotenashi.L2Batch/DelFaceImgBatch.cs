@@ -60,13 +60,31 @@ namespace Lexus.Omotenashi.L2Batch
                     return;
                 }
 
-                L2ServiceContext l2ServiceContext = new L2ServiceContext(FUNC_ID);
+                L2ServiceContext l2ServiceContext;
+
 
                 foreach (var item in batchTargetList)
                 {
-                    Log.Info(string.Format("Delete Face Image Start<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
-                    l2ServiceContext.BC9L20140Service.DelFaceImgBatch(item.CdKaisya, item.CdTenpo, facePicturePath);
-                    Log.Info(string.Format("Delete Face Image End<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
+                    l2ServiceContext = new L2ServiceContext(FUNC_ID);
+
+                    try
+                    {
+                        // トランザクション開始
+                        l2ServiceContext.Start();
+
+                        Log.Info(string.Format("Delete Face Image Start<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
+                        l2ServiceContext.BC9L20140Service.DelFaceImgBatch(item.CdKaisya, item.CdTenpo, facePicturePath);
+                        Log.Info(string.Format("Delete Face Image End<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
+
+                        // コミット
+                        l2ServiceContext.Success();
+                    }
+                    catch (Exception ex)
+                    {
+                        // ロールバック
+                        l2ServiceContext.Abort();
+                        Log.Error(string.Format("CdKaisya:{0},CdTenpo:{1},例外発生処理名:{2}", item.CdKaisya, item.CdTenpo, ex));
+                    }
                 }
 
                 // バッチ処理終了時間をログ出力
