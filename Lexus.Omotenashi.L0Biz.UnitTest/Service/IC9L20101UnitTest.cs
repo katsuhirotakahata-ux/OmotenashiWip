@@ -127,6 +127,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             target.Add(new string[] { "7", "123456789", "名古屋", "777", "B", "7777" });
             target.Add(new string[] { "8", "123456789", "名古屋", "888", "？", "8888" });
             target.Add(new string[] { "9", "123456789", "名古屋", "999", "?", "9999" });
+            target.Add(new string[] { "10", "123456789", "名古屋", "304", "ﾀ", "6604" });//既存車両
+            target.Add(new string[] { "11", "123456789", "名古屋", "360", "1", "1121" });//既存車両
+            target.Add(new string[] { "12", "123456789", "名古屋", "678", "K", "4563" });//既存車両
 
             foreach (var t in target)
             {
@@ -171,6 +174,18 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     case "9":
                         Assert.AreEqual("4009", result.Detail.ResultCode.ToString());
                         Assert.AreEqual("値チェックエラー", result.Detail.Message.ToString());
+                        break;
+
+                    case "10":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "11":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "12":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
                         break;
 
                     default:

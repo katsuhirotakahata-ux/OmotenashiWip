@@ -645,7 +645,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      CdTenpo,
                                      NoRikush,
                                      NoSyasyu,
-                                     NoGyotai,
+                                     UpperNoGyotaiCd,
                                      keyNoSeiriNo);
 
                             //i-CROP-J車両情報顧客情報取得
@@ -654,7 +654,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      CdTenpo,
                                      NoRikush,
                                      NoSyasyu,
-                                     NoGyotai,
+                                     UpperNoGyotaiCd,
                                      keyNoSeiriNo);
 
                             //おもてなし車両情報顧客情報取得
@@ -663,7 +663,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdTenpo,
                                     NoRikush,
                                     NoSyasyu,
-                                    NoGyotai,
+                                    UpperNoGyotaiCd,
                                     keyNoSeiriNo);
 
                             if (dtOmtns == null)
