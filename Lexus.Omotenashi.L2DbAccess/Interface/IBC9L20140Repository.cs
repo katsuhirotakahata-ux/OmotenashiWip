@@ -14,31 +14,25 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="jyogaiJikan">除外時間</param>
+        /// <param name="faceImgSaveFlg">顔画像保存フラグ</param>
         /// <returns></returns>
-        DataTable GetDelFaceImgs(string kaisyaCd, string tenpoCd);
+        DataTable GetDelFaceImgs(string kaisyaCd, string tenpoCd, decimal jyogaiJikan, string faceImgSaveFlg);
 
         /// <summary>
-        /// 顔認証非通知設定を削除する
+        /// 顔通知履歴のファイル削除フラグを更新する
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="kaotutiCd">会社コード</param>
         /// <returns></returns>
-        int DeleteFaceRecognitionNonNotify(string kaisyaCd, string tenpoCd);
+        int UpdateFaceNotifyHistory(decimal kaotutiCd);
 
-        /// <summary>
-        /// 来店_客リストを削除する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns></returns>
-        int DeleteVisitList(string kaisyaCd, string tenpoCd);
-
+        //おもてなし-1029 a.yoneda 2018/11/19 ST
         /// <summary>
         /// 顔通知履歴のデータを削除する
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="kaotutiCd">顔通知ID</param>
         /// <returns></returns>
-        int DeleteFaceNotifyHistory(string kaisyaCd, string tenpoCd);
+        int DeleteFaceNotifyHistory(decimal kaotutiCd);
+        //おもてなし-1029 a.yoneda 2018/11/19 ED
     }
 }
