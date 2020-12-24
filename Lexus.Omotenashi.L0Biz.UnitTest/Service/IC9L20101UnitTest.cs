@@ -119,7 +119,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             var target = new List<string[]>();
             target.Add(new string[] { "1", "123456789", "名古屋", "304", "た", "6604" });//既存車両
-            target.Add(new string[] { "2", "123456789", "名古屋", "301", "あ", "6601" });//既存車両
+            target.Add(new string[] { "2", "123456789", "名古屋", "301", "ア", "6601" });//既存車両
             target.Add(new string[] { "3", "123456789", "名古屋", "333", "ｻ", "3333" });
             target.Add(new string[] { "4", "123456789", "名古屋", "360", "１", "1121" });//既存車両
             target.Add(new string[] { "5", "123456789", "名古屋", "555", "2", "5555" });
@@ -130,6 +130,20 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             target.Add(new string[] { "10", "123456789", "名古屋", "304", "ﾀ", "6604" });//既存車両
             target.Add(new string[] { "11", "123456789", "名古屋", "360", "1", "1121" });//既存車両
             target.Add(new string[] { "12", "123456789", "名古屋", "678", "K", "4563" });//既存車両
+            target.Add(new string[] { "13", "123456789", "名古屋", "310", "わ", "6610" });//既存車両(Aiのみ)
+            target.Add(new string[] { "14", "123456789", "名古屋", "346", "り", "0007" });//既存車両(iCJのみ)
+            target.Add(new string[] { "15", "123456789", "名古屋", "012", "あ", "8888" });//既存車両(おもてなしのみ)
+            target.Add(new string[] { "16", "123456789", "名古屋", "310", "わ", "6610" });//既存車両(Aiとおもてなしのみ)
+            target.Add(new string[] { "17", "123456789", "名古屋", "346", "り", "0007" });//既存車両(iCJとおもてなしのみ)
+            target.Add(new string[] { "18", "123456789", "名古屋", "999", "あ", "9999" });//既存車両(AiとiCJとおもてなし)
+            target.Add(new string[] { "19", "123456789", "名古屋", "951", "え", "3589" });//新規車両(Ai、iCJ、おもてなし)
+            target.Add(new string[] { "20", "123456789", "名古屋", "341", "Ｅ", "7000" });//既存車両(Aiのみ)
+            target.Add(new string[] { "21", "123456789", "名古屋", "000", "Ｈ", "9154" });//既存車両(iCJのみ)
+            target.Add(new string[] { "22", "123456789", "名古屋", "678", "Ｍ", "4563" });//既存車両(おもてなしのみ)
+            target.Add(new string[] { "23", "123456789", "名古屋", "341", "Ｅ", "7000" });//既存車両(Aiとおもてなしのみ)
+            target.Add(new string[] { "24", "123456789", "名古屋", "000", "Ｈ", "9154" });//既存車両(iCJとおもてなしのみ)
+            target.Add(new string[] { "25", "123456789", "名古屋", "000", "Ｈ", "9154" });//既存車両(AiとiCJとおもてなし)
+            target.Add(new string[] { "26", "123456789", "名古屋", "123", "Ｚ", "1234" });//新規車両(Ai、iCJ、おもてなし)
 
             foreach (var t in target)
             {
@@ -185,6 +199,62 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                         break;
 
                     case "12":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "13":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "14":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "15":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "16":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "17":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "18":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "19":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "20":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "21":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "22":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "23":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "24":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "25":
+                        Assert.AreEqual("0", result.Detail.ResultCode.ToString());
+                        break;
+
+                    case "26":
                         Assert.AreEqual("0", result.Detail.ResultCode.ToString());
                         break;
 
