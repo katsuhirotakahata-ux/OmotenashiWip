@@ -35,12 +35,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="facePicturePath">顔画像のルートパス</param>
-        /// <param name="jyogaiJikan">除外時間</param>
         /// <returns></returns>
         /// <remarks></remarks>
-        public void DelFaceImgBatch(string kaisyaCd, string tenpoCd, string facePicturePath, decimal jyogaiJikan)
+        public void DelFaceImgBatch(string kaisyaCd, string tenpoCd, string facePicturePath)
         {
-            if (facePicturePath.Substring(facePicturePath.Length - 1, 1) != "\\") {
+            if (facePicturePath.Substring(facePicturePath.Length - 1, 1) != "\\")
+            {
                 facePicturePath = facePicturePath + "\\";
             }
 
@@ -52,81 +52,110 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 //設定値マスタ取得APIを用いて顔認証画像保存フラグを取得する
                 faceImgSaveFlg = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0003").SettingValue;
             }
-            catch (Exception e) {
+            catch (Exception e)
+            {
                 Log.Error(e.Message);
                 throw new Exception("顔認証画像保存フラグが取得できません");
             }
 
-            //削除対象データの取得
-            DataTable dt = this.DbContext.BC9L20140Repository.GetDelFaceImgs(kaisyaCd, tenpoCd, jyogaiJikan, faceImgSaveFlg);
-
-            if (dt.Rows.Count > 0)
+            // もしコネクションが閉じている場合はオープンする
+            if (DbContext.Connection.State != System.Data.ConnectionState.Open)
             {
-                Log.Info(string.Format("対象{0}件",dt.Rows.Count));
-                string path = string.Empty;
-                foreach (DataRow item in dt.Rows)
-                {
-                    try
-                    {
-                        path = facePicturePath + item["MJ_SKAOIMG"].ToString();
-                        if (File.Exists(path))
-                        {
-                            File.Delete(path);
-                            Log.Info("Delete File (S): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
-                        }
-                        else
-                        {
-                            Log.Info("Not Exists File (S): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
-                        }
-                    }
-                    catch
-                    {
-                        Log.Error(string.Format("File({0})を削除失敗しました", path));
-                    }
-                    try
-                    {
-                        path = facePicturePath + item["MJ_LKAOIMG"].ToString();
-                        if (File.Exists(path))
-                        {
-                            File.Delete(path);
-                            Log.Info("Delete File (L): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
-                        }
-                        else
-                        {
-                            Log.Info("Not Exists File (L): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
-                        }
-                    }
-                    catch
-                    {
-                        Log.Error(string.Format("File({0})を削除失敗しました", path));
-                    }
-                    try
-                    {
-                        path = facePicturePath + item["MJ_SSKAOIMG"].ToString();
-                        if (File.Exists(path))
-                        {
-                            File.Delete(path);
-                            Log.Info("Delete File (SS): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
-                        }
-                        else
-                        {
-                            Log.Info("Not Exists File (SS): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
-                        }
-                    }
-                    catch
-                    {
-                        Log.Error(string.Format("File({0})を削除失敗しました", path));
-                    }
-                    //おもてなし-1029 a.yoneda 2018/11/19 ST
-                    //int ret = this.DbContext.BC9L20140Repository.UpdateFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
-                    //対象データを削除
-                    int ret = this.DbContext.BC9L20140Repository.DeleteFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
-                    //おもてなし-1029 a.yoneda 2018/11/19 ED
-                }
+                DbContext.Connection.Open();
             }
-            else
+
+            // トランザクション開始
+            using (var transaction = DbContext.Connection.BeginTransaction())
             {
-                Log.Info("対象なし");
+                try
+                {
+                    // 顔認証非通知設定削除
+                    int faceDelete = this.DbContext.BC9L20140Repository.DeleteFaceRecognitionNonNotify(kaisyaCd, tenpoCd);
+
+                    // 来店_客リスト削除
+                    int deleteVisitList = this.DbContext.BC9L20140Repository.DeleteVisitList(kaisyaCd, tenpoCd);
+
+                    //削除対象データの取得
+                    DataTable dt = this.DbContext.BC9L20140Repository.GetDelFaceImgs(kaisyaCd, tenpoCd);
+
+                    if (dt.Rows.Count > 0)
+                    {
+                        Log.Info(string.Format("対象{0}件", dt.Rows.Count));
+                        string path = string.Empty;
+                        foreach (DataRow item in dt.Rows)
+                        {
+                            try
+                            {
+                                path = facePicturePath + item["MJ_SKAOIMG"].ToString();
+                                if (File.Exists(path))
+                                {
+                                    File.Delete(path);
+                                    Log.Info("Delete File (S): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                                }
+                                else
+                                {
+                                    Log.Info("Not Exists File (S): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                                }
+                            }
+                            catch
+                            {
+                                Log.Error(string.Format("File({0})を削除失敗しました", path));
+                            }
+                            try
+                            {
+                                path = facePicturePath + item["MJ_LKAOIMG"].ToString();
+                                if (File.Exists(path))
+                                {
+                                    File.Delete(path);
+                                    Log.Info("Delete File (L): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                                }
+                                else
+                                {
+                                    Log.Info("Not Exists File (L): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                                }
+                            }
+                            catch
+                            {
+                                Log.Error(string.Format("File({0})を削除失敗しました", path));
+                            }
+                            try
+                            {
+                                path = facePicturePath + item["MJ_SSKAOIMG"].ToString();
+                                if (File.Exists(path))
+                                {
+                                    File.Delete(path);
+                                    Log.Info("Delete File (SS): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                                }
+                                else
+                                {
+                                    Log.Info("Not Exists File (SS): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                                }
+                            }
+                            catch
+                            {
+                                Log.Error(string.Format("File({0})を削除失敗しました", path));
+                            }
+
+                            // 顔通知履歴削除
+                            int deleteFaceNotifyHistory = this.DbContext.BC9L20140Repository.DeleteFaceNotifyHistory(kaisyaCd, tenpoCd);
+                        }
+                    }
+                    else
+                    {
+                        Log.Info("対象なし");
+                    }
+
+                    // コミット
+                    transaction.Commit();
+
+                }
+                catch (ApplicationException e)
+                {
+                    // エラー発生時ロールバックする
+                    transaction.Rollback();
+
+                    Log.Error(string.Format("会社コード:{0},店舗コード:{1},例外発生処理名:{2}", kaisyaCd, tenpoCd, e));
+                }
             }
         }
         #endregion

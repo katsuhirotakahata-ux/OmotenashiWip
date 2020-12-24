@@ -49,16 +49,6 @@ namespace Lexus.Omotenashi.L2Batch
                     throw new Exception("顔画像パスが存在しません");
                 }
 
-                string jyogaiJikan = ConfigurationManager.AppSettings["JyogaiJikan"];
-                decimal jyogaiJikanInt;
-                if(string.IsNullOrWhiteSpace(jyogaiJikan)){
-                    jyogaiJikanInt = 0;
-                }
-                else if (!decimal.TryParse(jyogaiJikan, out jyogaiJikanInt) || jyogaiJikanInt <= 0)
-                {
-                    throw new Exception("除外時間は正の数値を設定してください");
-                }
-
                 //処理対象の会社コード、店鋪コードのリストを取得
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
                 List<BatchTargetTenpoModel> batchTargetList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
@@ -71,10 +61,11 @@ namespace Lexus.Omotenashi.L2Batch
                 }
 
                 L2ServiceContext l2ServiceContext = new L2ServiceContext(FUNC_ID);
+
                 foreach (var item in batchTargetList)
                 {
                     Log.Info(string.Format("Delete Face Image Start<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
-                    l2ServiceContext.BC9L20140Service.DelFaceImgBatch(item.CdKaisya, item.CdTenpo, facePicturePath, jyogaiJikanInt);
+                    l2ServiceContext.BC9L20140Service.DelFaceImgBatch(item.CdKaisya, item.CdTenpo, facePicturePath);
                     Log.Info(string.Format("Delete Face Image End<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
                 }
 
