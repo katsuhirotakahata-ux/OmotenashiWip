@@ -35,9 +35,14 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -46,25 +51,59 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BatchRunJudgmentBatch.cs" />
+    <Compile Include="Biz\BC9L09906ServiceContext.cs" />
+    <Compile Include="Biz\Interface\IBC9L09906Service.cs" />
+    <Compile Include="Biz\Model\BC9L09906Model.cs" />
+    <Compile Include="Biz\Service\BC9L09906Service.cs" />
+    <Compile Include="Common\Constant\L0Constant.cs" />
+    <Compile Include="Common\DbUtil\Attribute\ColumnAttribute.cs" />
+    <Compile Include="Common\DbUtil\Attribute\CommonPrimaryKeyAttribute.cs" />
+    <Compile Include="Common\DbUtil\Attribute\CommonSequenceAttribute.cs" />
+    <Compile Include="Common\DbUtil\BaseDbAccessContext.cs" />
+    <Compile Include="Common\DbUtil\BaseRepository.cs" />
+    <Compile Include="Common\DbUtil\CommonUtil.cs" />
+    <Compile Include="Common\DbUtil\TransactionHolder.cs" />
+    <Compile Include="Common\MVCUtil\BaseService.cs" />
+    <Compile Include="Common\MVCUtil\BaseServiceContext.cs" />
+    <Compile Include="Common\MVCUtil\BizProxy.cs" />
+    <Compile Include="Common\MVCUtil\DbProxy.cs" />
+    <Compile Include="Common\Util\Log.cs" />
+    <Compile Include="Common\Util\LoggerProvider.cs" />
+    <Compile Include="DBAccess\BC9L09906BaseRepository.cs" />
+    <Compile Include="DBAccess\BC9L09906DbAccessContext.cs" />
+    <Compile Include="DBAccess\DTO\BC9L09906_DTO.cs" />
+    <Compile Include="DBAccess\Interface\IBC9L09906BaseRepository.cs" />
+    <Compile Include="DBAccess\Interface\IBC9L09906Repository.cs" />
+    <Compile Include="DBAccess\Repository\BC9L09906Repository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
-      <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
-      <Name>Lexus.Omotenashi.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
-      <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
-      <Name>Lexus.Omotenashi.L0Biz</Name>
-    </ProjectReference>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -1,12 +1,9 @@
-﻿using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
-using System;
+﻿using System;
 using System.Collections;
 using System.Configuration;
-using System.Diagnostics;
-using System.IO;
-using System.Reflection;
+using Lexus.Omotenashi.BC9L09906Common.Util;
+using Lexus.Omotenashi.BC9L09906Biz;
+using Lexus.Omotenashi.BC9L09906Biz.Models;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09906
 {
@@ -14,16 +11,40 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
     {
         private const string FUNC_ID = "BC9L09906";
 
-        public static class RESULT_CODE
+        /// <summary>
+        /// 最大のバッチの同期対象日数
+        /// </summary>
+        private const int MAX_SYNC_DAYS = 30;
+
+        /// <summary>
+        /// 最大のリトライカウント
+        /// </summary>
+        public const int MAX_RETRY_CNT = 10;
+
+        /// <summary>
+        /// システムの終了コード
+        /// </summary>
+        public static class EXIT_CODE
         {
             /// <summary>
-            /// BatRequest: 400
+            /// 正常終了: 0
             /// </summary>
-            public static readonly Int32 BatRequest = 400;
+            public static readonly Int32 Success = 0;
+            
             /// <summary>
-            /// InternalError: 500
+            /// 設定値不足: 2000
             /// </summary>
-            public static readonly Int32 InternalError = 500;
+            public static readonly Int32 ConfigNone = 2000;
+
+            /// <summary>
+            /// 設定値不正: 3000
+            /// </summary>
+            public static readonly Int32 ConfigInvalid = 3000;
+
+            /// <summary>
+            /// システムエラー: 9999
+            /// </summary>
+            public static readonly Int32 SystemError = 9999;
         }
 
         /// <summary>
@@ -34,152 +55,188 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L09906", DateTime.Now);
 
-            Log.Info(string.Format("BatchRunJudgmentBatch Start. "));
+            Log.Info(string.Format("ai21非稼働状態制御(取込) Start. "));
 
             BC9L09906Model model = new BC9L09906Model();
 
-            // パラメータをチェック
-            Int32 code = ValidParam(args);
-            if (code != 0)
+            // 設定値のチェックおよび取得
+            Int32 code = ValidateConfig(model);
+            if (code != EXIT_CODE.Success)
             {
                 Environment.Exit(code);
             }
 
-            // パラメータをモデルにセット
-            model.BatchName = args[0];
-            model.FlgUpdate = args[1] == "1" ? true : false;
+            Log.Info(string.Format("ai21非稼働状態制御(取込) 設定値/パラメータ取得成功"));
 
             //サービスコンテキスト生成
-            L0ServiceContext context = new L0ServiceContext(FUNC_ID);
-
-            //configから設定値を取得しモデルにセット
-            model.CdKaisya = ConfigurationManager.AppSettings["KaisyaCode"];
-            model.BatchPath = ConfigurationManager.AppSettings["BatchRelativePath:" + model.BatchName];
-            model.BatchSyncDays = int.Parse(ConfigurationManager.AppSettings["BatchSyncDays"]);
-            if (model.BatchSyncDays < 0)
-            {
-                Log.Error(string.Format("BatchRunJudgmentBatch Invalid config. BatchSyncDays:{0}", model.BatchSyncDays));
-                Environment.Exit(RESULT_CODE.BatRequest);
-            }
-
-            // 更新フラグ:ON の場合
-            if (model.FlgUpdate)
-            {
-                try
-                {
-                    // ai21スケジュールを利用して、おもてなしスケジュールを更新する
-                    context.BC9L09906.SyncOmtnsSchedules(model.CdKaisya, model.BatchSyncDays);
-                }
-                catch (Exception e)
-                {
-                    bool isLoggedOnceExp = false;
-                    foreach (DictionaryEntry de in e.Data)
-                    {
-                        if (de.Key.ToString() == "IsLoggedOnce")
-                            isLoggedOnceExp = true;
-                    }
-
-                    if (isLoggedOnceExp == true)
-                    {
-                        // 想定内の例外は正常終了とする。
-                        Environment.Exit(0);
-                    }
-                    else
-                    {
-                        Log.Error(e.Message);
-                        Log.Error(e.StackTrace);
-                        Environment.Exit(RESULT_CODE.InternalError);
-                    }
-                }
-            }
+            BC9L09906ServiceContext context = new BC9L09906ServiceContext(FUNC_ID);
 
             try
             {
-                // 当日のおもてなしのスケジュールを確認する
-                if (context.BC9L09906.CheckOnOmtnsSchedule(model.CdKaisya))
-                {
-                    // 接続確認のため ai21 へ接続するメソッドを呼び出す
-                    // 接続失敗時は catch 句に入る。オンスケジュールにも関わらず、接続が失敗した場合はエラーログを出力する。
-                    context.BC9L09906.GetAi21Schedules(model.CdKaisya, model.BatchSyncDays);
+                context.Start();
 
-                    // パラメータで受け取ったバッチPGを代理実行する
-                    Process proc = new Process();
-                    proc.StartInfo.FileName = GetProxyPgFilePath(model.BatchPath);
-                    proc.Start();
-                    proc.WaitForExit();
-                    code = proc.ExitCode;
+                // 該当会社コードのくり返し
+                foreach (string cdkaisya in model.CdKaisyaAry)
+                {
+                    Log.Info(string.Format("ai21非稼働状態制御(取込) 該当会社コードのくり返し開始 cdkaisya:{0}", cdkaisya));
+
+                    // ai21スケジュールを利用して、おもてなしスケジュールを更新する
+                    context.BC9L09906Service.SyncOmtnsSchedules(cdkaisya, model);
                 }
+
+                // 該当会社コードの複数指定の場合
+                if (model.CdKaisyaIsMultiple == true)
+                {
+                    Log.Info(string.Format("ai21非稼働状態制御(取込) 該当会社コードの集約開始"));
+
+                    // おもてなしスケジュールを設定値「代表会社コード」と同一のレコードに集約する
+                    context.BC9L09906Service.SummarizeOmtnsSchedules(model);
+                }
+
+                context.Success();
             }
             catch (Exception e)
             {
-                Log.Error(string.Format("BatchRunJudgmentBatch Proxy excute exception. e.Message:{0}", e.Message));
+                Log.Error(e.Message);
                 Log.Error(e.StackTrace);
-                Environment.Exit(RESULT_CODE.InternalError);
+                context.Abort();
+
+                Int32 exitCode = EXIT_CODE.SystemError;
+                foreach (DictionaryEntry de in e.Data)
+                {
+                    if (de.Key.ToString() == "ExitCode")
+                    {
+                        exitCode = Convert.ToInt32(de.Value);
+                    }
+                }
+                Log.Info(string.Format("ai21非稼働状態制御(取込) End.(例外時) code:{0}", exitCode));
+                Environment.Exit(exitCode);
             }
 
             //バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09906", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("BatchRunJudgmentBatch End. "));
+            Log.Info(string.Format("ai21非稼働状態制御(取込) End. code:{0}", EXIT_CODE.Success));
 
-            Environment.Exit(code);
+            Environment.Exit(EXIT_CODE.Success);
         }
 
         /// <summary>
-        /// パラメータのチェックを行う
+        /// 設定値のチェックおよび取得を行う
         /// </summary>
         /// <param name="args"></param>
         /// <returns></returns>
-        static Int32 ValidParam(string[] args)
+        static Int32 ValidateConfig(BC9L09906Model model)
         {
-            // パラメータが足りない
-            if (args.Length != 2)
+            // 代表会社コードが空の場合
+            string KaisyaCodeTop = ConfigurationManager.AppSettings["KaisyaCodeTop"];
+            if (string.IsNullOrEmpty(KaisyaCodeTop))
             {
-                Log.Error(string.Format("BatchRunJudgmentBatch Invalid parameter. args.Length:{0}", args.Length));
-                return RESULT_CODE.BatRequest;
+                Log.Error(string.Format("設定値が不足しています。 KaisyaCodeTop:"));
+                return EXIT_CODE.ConfigNone;
+            }
+            // モデルに正常値をセット
+            model.CdKaisyaTop = KaisyaCodeTop;
+
+            // 該当会社コードが空の場合
+            string KaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
+            if (string.IsNullOrEmpty(KaisyaCode))
+            {
+                Log.Error(string.Format("設定値が不足しています。 KaisyaCode:"));
+                return EXIT_CODE.ConfigNone;
             }
 
-            if (String.IsNullOrEmpty(args[0]))
+            // 該当会社コードに代表会社コードが含まれない場合
+            if (!KaisyaCode.Contains(KaisyaCodeTop))
             {
-                Log.Error(string.Format("BatchRunJudgmentBatch Invalid parameter. args[0]:{0}", args[0]));
-                return RESULT_CODE.BatRequest;
+                Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが含まれない) KaisyaCode:{0}", KaisyaCode));
+                return EXIT_CODE.ConfigInvalid;
             }
 
-            if (String.IsNullOrEmpty(args[1]))
+            if (KaisyaCode.Contains(","))
             {
-                Log.Error(string.Format("BatchRunJudgmentBatch Invalid parameter. args[1]:{0}", args[1]));
-                return RESULT_CODE.BatRequest;
+                // 該当会社コードの複数指定の場合(モデルに正常値をセット)
+                model.CdKaisyaAry = KaisyaCode.Split(',');
+                foreach (string cdKaisyaBuff in model.CdKaisyaAry)
+                {
+                    // 複数指定の中に空の会社コードが存在した場合
+                    if (cdKaisyaBuff == "")
+                    {
+                        Log.Error(string.Format("設定値が不正です。(空の該当会社コードが存在する) KaisyaCode:{0}", KaisyaCode));
+                        return EXIT_CODE.ConfigInvalid;
+                    }
+                }
+                model.CdKaisyaIsMultiple = true;
+            }
+            else
+            {
+                // 該当会社コードの単数指定の場合(モデルに正常値をセット)
+                model.CdKaisyaAry = new string[1] {KaisyaCode};
+                model.CdKaisyaIsMultiple = false;
             }
 
-            int flUpdate = 0;
-            if (!int.TryParse(args[1], out flUpdate))
+            // バッチの同期対象日数が空の場合
+            string BatchSyncDaysStr = ConfigurationManager.AppSettings["BatchSyncDays"];
+            if (string.IsNullOrEmpty(BatchSyncDaysStr))
             {
-                Log.Error(string.Format("BatchRunJudgmentBatch Invalid parameter. args[1]:{0}", args[1]));
-                return RESULT_CODE.BatRequest;
+                Log.Error(string.Format("設定値が不足しています。 BatchSyncDays:"));
+                return EXIT_CODE.ConfigNone;
             }
-            return 0;
-        }
 
-        /// <summary>
-        /// 代理実行する PG のフルパスを取得する
-        /// </summary>
-        /// <param name="relativePath"></param>
-        /// <returns></returns>
-        static string GetProxyPgFilePath(string relativePath)
-        {
-            string proxyPgFilePath = "";
+            // バッチの同期対象日数が数値以外の場合
+            int BatchSyncDays;
+            if (!int.TryParse(BatchSyncDaysStr, out BatchSyncDays))
+            {
+                Log.Error(string.Format("設定値が不正です。 BatchSyncDays:{0}", BatchSyncDaysStr));
+                return EXIT_CODE.ConfigInvalid;
+            }
 
-            Assembly assembly = Assembly.GetEntryAssembly();
+            // バッチの同期対象日数が範囲外の場合
+            if (BatchSyncDays < 0 || MAX_SYNC_DAYS < BatchSyncDays)
+            {
+                Log.Error(string.Format("設定値が不正(範囲外)です。 BatchSyncDays:{0}", BatchSyncDays));
+                return EXIT_CODE.ConfigInvalid;
+            }
+            // モデルに正常値をセット
+            model.BatchSyncDays = BatchSyncDays;
 
-            string pgFilePath = assembly.Location;
-            string pgDirPath = Path.GetDirectoryName(pgFilePath);
-            string pgUpperDirPath = pgDirPath.Substring(0, pgDirPath.LastIndexOf(@"\") + 1);
+            // リトライカウントが空の場合
+            string RetryCountStr = ConfigurationManager.AppSettings["RetryCount"];
+            if (string.IsNullOrEmpty(RetryCountStr))
+            {
+                Log.Error(string.Format("設定値が不足しています。 RetryCount:"));
+                return EXIT_CODE.ConfigNone;
+            }
 
-            proxyPgFilePath = Path.Combine(pgUpperDirPath, relativePath);
-            Log.Info(proxyPgFilePath);
+            // リトライカウントが数値以外の場合
+            int RetryCount;
+            if (!int.TryParse(RetryCountStr, out RetryCount))
+            {
+                Log.Error(string.Format("設定値が不正です。 RetryCount:{0}", RetryCountStr));
+                return EXIT_CODE.ConfigInvalid;
+            }
 
-            return proxyPgFilePath;
+            // リトライカウントが範囲外の場合
+            if (RetryCount < 0 || MAX_RETRY_CNT < RetryCount)
+            {
+                Log.Error(string.Format("設定値が不正(範囲外)です。 RetryCount:{0}", RetryCount));
+                return EXIT_CODE.ConfigInvalid;
+            }
+            // モデルに正常値をセット
+            model.RetryCount = RetryCount;
+
+            // TNSリスナーエラーコードが空の場合
+            string TnsLstnrErrCode = ConfigurationManager.AppSettings["TnsLstnrErrCode"];
+            if (string.IsNullOrEmpty(TnsLstnrErrCode))
+            {
+                Log.Error(string.Format("設定値が不足しています。 TnsLstnrErrCode:"));
+                return EXIT_CODE.ConfigNone;
+            }
+            // モデルに正常値をセット
+            model.TnsLstnrErrCode = TnsLstnrErrCode;
+
+            return EXIT_CODE.Success;
         }
     }
 }

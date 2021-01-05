@@ -1,16 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.BC9L09906Common.DbUtil.Attribute;
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil.Attribute;
-
-namespace Lexus.Omotenashi.L0DbAccess.DTO
+namespace Lexus.Omotenashi.BC9L09906DBAccess.DTO
 {
     public class BC9L09906DTO
     {

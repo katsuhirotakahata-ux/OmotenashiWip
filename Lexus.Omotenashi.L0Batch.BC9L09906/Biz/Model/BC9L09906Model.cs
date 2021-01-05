@@ -1,38 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Lexus.Omotenashi.L0Biz.Models
+﻿namespace Lexus.Omotenashi.BC9L09906Biz.Models
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public class BC9L09906Model
     {
         /// <summary>
-        /// 会社コード
+        /// 代表会社コード
         /// </summary>
-        public string CdKaisya { get; set; }
+        public string CdKaisyaTop { get; set; }
 
         /// <summary>
-        /// 更新フラグ
+        /// 該当会社コード(配列)
         /// </summary>
-        public bool FlgUpdate { get; set; }
+        public string[] CdKaisyaAry { get; set; }
 
         /// <summary>
-        /// バッチPG名
+        /// 該当会社コードの複数指定フラグ
         /// </summary>
-        public string BatchName { get; set; }
-        
-        /// <summary>
-        /// バッチPGの相対パス
-        /// </summary>
-        public string BatchPath { get; set; }
+        public bool CdKaisyaIsMultiple { get; set; }
 
         /// <summary>
         /// 同期するスケジュールの日数
         /// </summary>
         public int BatchSyncDays { get; set; }
 
+        /// <summary>
+        /// リトライカウント
+        /// </summary>
+        public int RetryCount { get; set; }
+
+        /// <summary>
+        /// TNSリスナーエラーコード
+        /// </summary>
+        public string TnsLstnrErrCode { get; set; }
     }
 
     public class BC9L09906Ai21ScheduleModel

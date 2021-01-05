@@ -97,7 +97,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IRFtagInfoRepository _RFtagInfo;
 
         private IBC9L09904Repository _BC9L09904Repository;
-        private IBC9L09906Repository _BC9L09906Repository;
         private IBC9L09907Repository _BC9L09907Repository;
         private IBC9L09908Repository _BC9L09908Repository;
 
@@ -432,11 +431,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IBC9L09904Repository BC9L09904
         {
             get { return _BC9L09904Repository ?? (_BC9L09904Repository = new BC9L09904Repository(this)); }
-        }
-
-        public IBC9L09906Repository BC9L09906
-        {
-            get { return _BC9L09906Repository ?? (_BC9L09906Repository = new BC9L09906Repository(this)); }
         }
 
         public ISC9L09814Repository SC9L09814
