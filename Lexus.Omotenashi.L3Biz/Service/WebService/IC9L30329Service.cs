@@ -21,6 +21,10 @@ using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329;
 using System.Globalization;
+using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
+using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT;
+using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
+using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -182,9 +186,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // 呈茶実績の取得
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo: " + i));
                 List<IC9L30329DrinkInfoDataDTO> drinkInfoDTO = DbContext.IC9L30329.GetDrinkInfo(
-                                                                    kaisyaCd, 
-                                                                    tenpoCd, 
-                                                                    cdNotifyVisit, 
+                                                                    kaisyaCd,
+                                                                    tenpoCd,
+                                                                    cdNotifyVisit,
                                                                     customer.DrinkCustomerInfo[i].CdCstmr);
 
                 DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(
@@ -323,6 +327,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 }
                 createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = latestTJisseki != null ? ((DateTime)latestTJisseki).ToString("yyyy/MM/dd HH:mm:ss") : "";
 
+                // 洗車が無効か
+                bool isWashDisabled = (
+                    customerInfo.Mokuteki == CD_MOKUTEKI.SERVICE &&
+                    customerInfo.cdSttsmaint == CD_MAINTSTAT.COMPLETE &&
+                    customerInfo.cdSttswash == CD_WASHSTAT.WAIT &&
+                    customerInfo.cdSttswipe == CD_WIPESTAT.WAIT
+                    ) ? (customerInfo.DtWashDisabled != null ? true : false) : false;
+
                 // CarInfo値の設定
                 createRespDetail.CustomerInfo.CarInfo = new IC9L30329ResponseXmlData.CarInfo()
                 {
@@ -331,7 +343,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
                     CarNumber = customerInfo.noNoseiri ?? "",
                     WarehousingTime = Util.CnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku),
-                    WorkSituation = ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttsmaint, customerInfo.cdSttswash, customerInfo.cdSttswipe),
+                    WorkSituation = ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttsmaint, customerInfo.cdSttswash, customerInfo.cdSttswipe, isWashDisabled),
                     WorkCompletionBeforeTime = customerInfo.WorkCompletionBeforeTime != null ? customerInfo.WorkCompletionBeforeTime : "",
                     WorkCompletionTime = Util.CnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
@@ -343,7 +355,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                  : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut && customerInfo.fgKyukeigaisyutu != "1" ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
                                  : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait && customerInfo.fgKyukeigaisyutu == "1" ? Util.CnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
                                  : " "
-                    // おもてなし-1278 mod end
+                        // おもてなし-1278 mod end
                                  ,
                     CarLocation = customerInfo.CarLocation != null ? customerInfo.CarLocation : "-",
                     SelfCarWashFlg = customerInfo.SelfCarWashFlg != null ? customerInfo.SelfCarWashFlg : "",
@@ -588,7 +600,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // SMB予約である かつ 入庫状態である場合
                 if (!string.IsNullOrEmpty(customer.CdSmbyoyaku) &&
                     customer.CdNyusyukko == L3Constant.DB_L1.CD_NYUSYUKKO.NYUKO_MACHI &&
-                    customer.Mokuteki ==  L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)           // 来店目的がサービスである
+                    customer.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)           // 来店目的がサービスである
                 {
                     // おもてなし-1300 mod start 作業完了日時で判断ではなく出庫日時(引渡日時)で判断に変更
                     //DateTime? dtSagyoStart = Util.ConvDbDate(customer.ddSgyostart, customer.tmSgyostart);

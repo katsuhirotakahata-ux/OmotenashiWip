@@ -287,6 +287,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string CdSmbyoyaku { get; set; }
 
         /// <summary>
+        /// 洗車リスト削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtWashDisabled { get; set; }
+
+        /// <summary>
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoDataDTO> DrinkInfoDataList { get; set; }
