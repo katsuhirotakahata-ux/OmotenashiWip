@@ -3068,12 +3068,16 @@ $(function () {
     $('#out-btn').droppable({
         accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
+
+            // ドラッグ&ドロップの連続操作による書き換えで不整合を起こさないようにクローンする
+            var cloneDraggingData = $.extend(true,{}, L30337Model.draggingData);
+
             var outProc = function () {
                 var p = L30333Biz.registOutside(
-                    L30337Model.draggingData.id,
-                    L30337Model.draggingData.chipNo,
-                    L30337Model.draggingData.customerNo,
-                    L30337Model.draggingData.chipType);
+                    cloneDraggingData.id,
+                    cloneDraggingData.chipNo,
+                    cloneDraggingData.customerNo,
+                    cloneDraggingData.chipType);
 
                 p.done(function (data) {
                     switch (data) {
@@ -3086,17 +3090,17 @@ $(function () {
                     }
                 });
             };
-            if (L30337Model.draggingData.chipType == '2') {
+            if (cloneDraggingData.chipType == '2') {
                 outProc();
             }
             else {
-                var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
+                var d = L30333Biz.getFreeWash(cloneDraggingData.id)
                 d.done(function (washNo) {
                     if (washNo == -2) {
                         L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333011'])
                     }
                     else if (washNo == -1 || L30333Model.Setting.WashManage == "0"
-                            || (L30333Model.Setting.WashManage == "2" && L30337Model.draggingData.PurposeCode == "20")) {
+                            || (L30333Model.Setting.WashManage == "2" && cloneDraggingData.PurposeCode == "20")) {
                         // 洗車無し
                         // 洗車管理有無区分が0: なしの時
                         // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車の時
@@ -3108,7 +3112,7 @@ $(function () {
                             function () {
                                 var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
                                     {
-                                        rttId: L30337Model.draggingData.id
+                                        rttId: cloneDraggingData.id
                                     });
 
                                 cancel.done(function () {
