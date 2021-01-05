@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Linq;
 using System.Collections;
+using System.Collections.Generic;
 using System.Configuration;
 using Lexus.Omotenashi.BC9L09906Common.Util;
 using Lexus.Omotenashi.BC9L09906Biz;
@@ -147,17 +149,27 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 return EXIT_CODE.ConfigNone;
             }
 
+            // 該当会社コードが空でない場合はリストに変換し、以降のチェックは配列に対して行う
+            List<string> KaisyaCodeList = new List<string>(KaisyaCode.Split(','));
+
             // 該当会社コードに代表会社コードが含まれない場合
-            if (!KaisyaCode.Contains(KaisyaCodeTop))
+            if (!KaisyaCodeList.Contains(KaisyaCodeTop))
             {
                 Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが含まれない) KaisyaCode:{0}", KaisyaCode));
                 return EXIT_CODE.ConfigInvalid;
             }
 
-            if (KaisyaCode.Contains(","))
+            // 該当会社コードに代表会社コードが複数含まれる場合
+            if (KaisyaCodeList.Count(value => value == KaisyaCodeTop) > 1)
+            {
+                Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが複数含まれる) KaisyaCode:{0},KaisyaCodeTop:{1}", KaisyaCode,KaisyaCodeTop));
+                return EXIT_CODE.ConfigInvalid;
+            }
+
+            if (KaisyaCodeList.Count > 1)
             {
                 // 該当会社コードの複数指定の場合(モデルに正常値をセット)
-                model.CdKaisyaAry = KaisyaCode.Split(',');
+                model.CdKaisyaAry = KaisyaCodeList.ToArray();
                 foreach (string cdKaisyaBuff in model.CdKaisyaAry)
                 {
                     // 複数指定の中に空の会社コードが存在した場合
