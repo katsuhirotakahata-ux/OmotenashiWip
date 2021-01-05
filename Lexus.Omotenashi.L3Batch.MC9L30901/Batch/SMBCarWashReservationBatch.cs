@@ -27,6 +27,8 @@ namespace Lexus.Omotenashi.L3Batch
 
         static private List<string> m_UpdateRttList;
 
+        static private int m_UpdateYoyakuIdCnt;
+
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -49,6 +51,8 @@ namespace Lexus.Omotenashi.L3Batch
                 for (int i = 0; i < tList.Count; i++)
                 {
                     m_UpdateRttList = new List<string>();
+
+                    m_UpdateYoyakuIdCnt = 0;
 
                     GetCarWashReservProcess(tList[i].CdKaisya, tList[i].CdTenpo);
                 }
@@ -114,7 +118,7 @@ namespace Lexus.Omotenashi.L3Batch
                 }
 
                 // 通知対象有無判定を行う
-                if (0 < m_UpdateRttList.Count)
+                if (0 < m_UpdateRttList.Count || 0 < m_UpdateYoyakuIdCnt)
                 {   // 通知対象が有る場合
                     // 作業状況通知を行う
                     L3ServiceContext.L3PushNotify.SendNotifySMBCarWashReservation(L3ServiceContext.ProgramId, commonKey);
@@ -370,6 +374,8 @@ namespace Lexus.Omotenashi.L3Batch
                 // おもてなし-1152 cont(L3ServiceContext) が本メソッドのスコープ内のみに存在するため
                 //   更新対象の来店通知IDを m_UpdateRttList に足し込む
                 m_UpdateRttList.AddRange(cont.SMBCarWashReservation.GetUpdateCdRttList());
+
+                m_UpdateYoyakuIdCnt += cont.SMBCarWashReservation.GetUpdateYoyakuIdCnt();
             }
             catch (Exception ex)
             {

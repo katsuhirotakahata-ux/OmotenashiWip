@@ -179,6 +179,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             FreeReservErr = 1,
             ExpressReservErr = 2,
             SelfWashWontBeManaged = 10000, //セルフ洗車対応
+            NothingWashPlan = 1101, //洗車計画0件時
         }
 
         /// <summary>
@@ -3019,6 +3020,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("おもてなし-1219 SendResultWash Begin. kaisyaCd:{0}, tenpoCd:{1}", cdKaisya, cdTenpo));
 
             int cnt = 0;
+            int resultCode = (int)ReservErr.OK;
+
+            // 不具合-098 受付完了前にSMBを開始すると洗車開始完了ができない不具合で
+            // 事前に洗車計画を取得して0件であればエラーコードを返却する
+            decimal rtt = decimal.Parse(rttId.ToString());
+            ConvertWashPlan wash = dcodeWashPlan(rtt);
+            if (wash.result == (int)cnvWashPlanErr.OK)
+            {
+                // 洗車計画情報を取得
+                TVWL315T_DTO dto315 = this.DbContext.VehicleWash.GetVehicleWashPlan(cdKaisya, cdTenpo, wash.plan, wash.no);
+
+                //取得件数が0件であればエラーコードを返却して処理を終了する
+                if (dto315.RecordCount == 0)
+                {
+                    return (int)ReservErr.NothingWashPlan;
+                }
+            }
+
             cnt = this.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
 
             //設定値マスタから洗車工程区分を取得
@@ -3098,7 +3117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 , cdTenpo
                 ));
 
-            return cnt;
+            return resultCode;
         }
 
         /// <summary>
