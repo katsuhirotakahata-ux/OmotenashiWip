@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             // 該当会社コードに代表会社コードが複数含まれる場合
             if (KaisyaCodeList.Count(value => value == KaisyaCodeTop) > 1)
             {
-                Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが複数含まれる) KaisyaCode:{0}", KaisyaCode));
+                Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが複数含まれる) KaisyaCode:{0},KaisyaCodeTop:{1}", KaisyaCode,KaisyaCodeTop));
                 return EXIT_CODE.ConfigInvalid;
             }
 
