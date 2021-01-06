@@ -375,7 +375,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 来店通知情報が取得できない場合(当日の来店通知でない)
                 if (dto == null)
                 {
-                    throw new WebServiceException(ItemError.NotVisitStoreTodayError, ItemErrorMessage.ModuleError);
+                    Log.Info("来店通知情報取得失敗");
+                    resultList[0].resultCode = ItemError.NotVisitStoreTodayError;
+                    resultList[0].resultMessage = ItemErrorMessage.ModuleError;
+                    return resultList;
                 }
 
                 // ステータスがお出迎え中でない場合
