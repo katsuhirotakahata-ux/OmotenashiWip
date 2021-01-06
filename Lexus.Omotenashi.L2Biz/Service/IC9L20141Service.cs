@@ -376,8 +376,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 if (dto == null)
                 {
                     Log.Info("来店通知情報取得失敗");
-                    resultList[0].resultCode = ItemError.NotVisitStoreTodayError;
-                    resultList[0].resultMessage = ItemErrorMessage.ModuleError;
+                    result.resultCode = ItemError.NotVisitStoreTodayError;
+                    result.resultMessage = ItemErrorMessage.ModuleError;
+                    resultList.Add(result);
                     return resultList;
                 }
 
