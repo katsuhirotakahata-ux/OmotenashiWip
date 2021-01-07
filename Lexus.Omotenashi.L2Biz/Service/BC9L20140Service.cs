@@ -35,34 +35,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="facePicturePath">顔画像のルートパス</param>
-        /// <param name="jyogaiJikan">除外時間</param>
         /// <returns></returns>
         /// <remarks></remarks>
-        public void DelFaceImgBatch(string kaisyaCd, string tenpoCd, string facePicturePath, decimal jyogaiJikan)
+        public void DelFaceImgBatch(string kaisyaCd, string tenpoCd, string facePicturePath)
         {
-            if (facePicturePath.Substring(facePicturePath.Length - 1, 1) != "\\") {
+            if (facePicturePath.Substring(facePicturePath.Length - 1, 1) != "\\")
+            {
                 facePicturePath = facePicturePath + "\\";
             }
 
-            L0ServiceContext l0ServiceContext = new L0ServiceContext("BC9L20140");
-            string faceImgSaveFlg = "";
+            // 顔認証非通知設定削除
+            int deleteFace = this.DbContext.BC9L20140Repository.DeleteFaceRecognitionNonNotify(kaisyaCd, tenpoCd);
 
-            try
-            {
-                //設定値マスタ取得APIを用いて顔認証画像保存フラグを取得する
-                faceImgSaveFlg = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0003").SettingValue;
-            }
-            catch (Exception e) {
-                Log.Error(e.Message);
-                throw new Exception("顔認証画像保存フラグが取得できません");
-            }
+            // 来店_客リスト削除
+            int deleteVisitList = this.DbContext.BC9L20140Repository.DeleteVisitList(kaisyaCd, tenpoCd);
 
             //削除対象データの取得
-            DataTable dt = this.DbContext.BC9L20140Repository.GetDelFaceImgs(kaisyaCd, tenpoCd, jyogaiJikan, faceImgSaveFlg);
+            DataTable dt = this.DbContext.BC9L20140Repository.GetDelFaceImgs(kaisyaCd, tenpoCd);
 
             if (dt.Rows.Count > 0)
             {
-                Log.Info(string.Format("対象{0}件",dt.Rows.Count));
+                // Log.Info(string.Format("対象{0}件", dt.Rows.Count));
                 string path = string.Empty;
                 foreach (DataRow item in dt.Rows)
                 {
@@ -117,17 +110,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         Log.Error(string.Format("File({0})を削除失敗しました", path));
                     }
-                    //おもてなし-1029 a.yoneda 2018/11/19 ST
-                    //int ret = this.DbContext.BC9L20140Repository.UpdateFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
-                    //対象データを削除
-                    int ret = this.DbContext.BC9L20140Repository.DeleteFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
-                    //おもてなし-1029 a.yoneda 2018/11/19 ED
                 }
             }
             else
             {
                 Log.Info("対象なし");
             }
+
+            // 顔通知履歴削除
+            int deleteFaceNotifyHistory = this.DbContext.BC9L20140Repository.DeleteFaceNotifyHistory(kaisyaCd, tenpoCd);
+
+            Log.Info(string.Format("CdKaisya:{0},CdTenpo:{1},TVWL229T Delete:{2}件,TVWL227T Delete:{3}件,顔画像削除件数:{4}件,TVWL226T Delete:{5}件", kaisyaCd, tenpoCd, deleteFace, deleteVisitList, dt.Rows.Count, deleteFaceNotifyHistory));
+
         }
         #endregion
     }

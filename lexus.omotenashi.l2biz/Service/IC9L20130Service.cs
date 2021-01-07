@@ -467,7 +467,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             try
                             {
+                                TVWL229TDTO dto = new TVWL229TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(dto, dtKaoHtt);
                                 CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, GroupId);
+                                this.DbContext.IC9L20130Repository.UpdateNonNotifFaceInfo(kaotutiCd, dto.CdKaohtt);
                             }
                             catch (Exception ex)
                             {
