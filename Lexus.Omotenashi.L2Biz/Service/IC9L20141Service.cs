@@ -236,7 +236,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// モジュール固有エラー(5004)
             /// </summary>
-            /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている</remarks>
+            /// <remarks>対象の来店通知情報が当日の来店通知情報でない場合</remarks>
             public static readonly string NotVisitStoreTodayError = "5004";
 
             /// <summary>
@@ -375,15 +375,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 来店通知情報が取得できない場合(当日の来店通知でない)
                 if (dto == null)
                 {
-                    Log.Info("対象の来店通知情報が当日の来店通知情報でない" + "_" + "対象来店通知ID：" + xmlData.Detail.CdNotifyVisit);
+                    Log.Info("対象の来店通知情報が当日の来店通知情報でない_対象来店通知ID：" + xmlData.Detail.CdNotifyVisit);
                     result.resultCode = ItemError.NotVisitStoreTodayError;
                     result.resultMessage = ItemErrorMessage.ModuleError;
-                    resultList.Add(result);
-                    return resultList;
                 }
-
                 // ステータスがお出迎え中でない場合
-                if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
+                else if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
                 {
                     throw new WebServiceException(ItemError.StatusError, "排他チェックエラー");
                 }
