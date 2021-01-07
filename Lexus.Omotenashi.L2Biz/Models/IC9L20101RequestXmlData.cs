@@ -365,7 +365,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             WebServiceUtil.CheckItemValue(NoSyasyu, ItemID.NoSyasyu, WebServiceUtil.ItemType.MANDATORY, ItemSize.NoSyasyu, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
 
             // 車番エンジン認識業態コード
-            WebServiceUtil.CheckItemValue(NoGyotai, ItemID.NoGyotai, WebServiceUtil.ItemType.MANDATORY, ItemSize.NoGyotai, WebServiceUtil.ValueType.FULLWIDTH);
+            WebServiceUtil.CheckItemValue(NoGyotai, ItemID.NoGyotai, WebServiceUtil.ItemType.MANDATORY, ItemSize.NoGyotai, WebServiceUtil.ValueType.OTHER);
 
             // 車番エンジン認識整理番号
             WebServiceUtil.CheckItemValue(NoSeiri, ItemID.NoSeiri, WebServiceUtil.ItemType.MANDATORY, ItemSize.NoSeiri, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
@@ -379,7 +379,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
             // 車両画像ファイル名
             WebServiceUtil.CheckItemValue(VclPicNm, ItemID.VclPicNm, WebServiceUtil.ItemType.OPTIONAL, ItemSize.VclPicNm, WebServiceUtil.ValueType.OTHER);
         }
-
         #endregion
     }
 }
