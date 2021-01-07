@@ -903,6 +903,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
             int ct = this.DbContext.IC9L20101Repository.GetRikush(rikush);
             return ct;
         }
+
+        /// <summary>
+        /// 業態コードに"？"または"?"が含まれているかチェック
+        /// </summary>
+        /// <param name="nogyotai">業態コード</param>
+        /// <returns>業態コードに？の有無</returns>
+        /// <remarks>true:有り, false:無し</remarks>
+        public bool CheckContainQuestionMark(string nogyotai)
+        {
+            if (nogyotai.Contains("？") || nogyotai.Contains("?"))
+            {
+                return true;
+            }
+            
+            return false;
+        }
         #endregion
     }
 }

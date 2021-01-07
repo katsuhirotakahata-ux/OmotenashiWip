@@ -273,6 +273,11 @@ Common.errorLog = function (message) {
     _writeLog(2, message);
 };
 
+// サーバのログファイルに警告ログを出力する。
+Common.warnLog = function (message) {
+    _writeLog(3, message);
+};
+
 // ログ出力用のプライベート関数。
 // traceLog(), infoLog(), errorLog() 以外から呼んではいけない。
 function _writeLog(level, message) {

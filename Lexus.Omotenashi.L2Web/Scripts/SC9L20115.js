@@ -265,30 +265,7 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
-    //洗車待ち時間表示
-    $(document).on("click", "#MngBtnCarWash", function () {
-
-        if (isOperation) {
-            return;
-        }
-
-        var isDisp = $("#KbWashManage").val();
-        if (isDisp !== "1") {
-          return;
-        }
-
-        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-        SC9L20117.Show(function () {
-            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            $('#SC9L20115-MainOverlay').show();
-        },
-        function () {
-            $('#SC9L20115-MainOverlay').hide();
-            // エリア更新
-            ReloadAll();
-        });
-    });
-
+    
     // メニューボタン押下
     $(document).on("click", "#MngBtnMenu", function () {
 
@@ -1189,7 +1166,7 @@ function SetFaceGroupDispPriority(chip) {
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////
 // 来店通知チップ非同期更新
-function ReloadChipArea(cameraCode, isDispLoading, isSound) {
+function ReloadChipArea(cameraCode, isDispLoading, isSound, rtt) {
 
     try{
         // ゲートカメラ情報取得
@@ -1215,18 +1192,26 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound) {
         };
 
         var action = L2Common.createTryAction(function (data) {
+
             $("#VisitListArea").html(data);
             if (isSound) {
-                execSound();
+                Common.warnLog('3.来店リストエリア更新成功:' + rtt);
             }
-        }, null, hideLoading);
+
+            if (isSound) {
+                execSound(rtt);
+            }
+        }, function () {
+            Common.warnLog('2.来店予定リストエリア更新失敗:' + rtt);
+        }, hideLoading);
 
         // 来店通知リスト取得
         L2Common.executePost(
             SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
             param
-        ).done(action).fail(function () {
-
+        ).done(action).fail(function ()
+        {
+            Common.warnLog('1.来店リスト取得失敗:' + rtt);
         }).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
@@ -1494,6 +1479,7 @@ function ReceiveXML(aXmlDocument){
 
         var tutiId = "";
         var cameraCode = "";
+        var rtt = "";
         if ($(xml) != null && $(xml).length > 0) {
 
             tutiId = $(xml).find("TutiID").text();
@@ -1503,6 +1489,9 @@ function ReceiveXML(aXmlDocument){
                 if (key === "CAMERACODE") {
                     cameraCode = $(elem).find("value").text();
                 }
+                else if (key === "TUTI") {
+                    rtt = $(elem).find("value").text();
+                }
             });
         }
 
@@ -1510,7 +1499,7 @@ function ReceiveXML(aXmlDocument){
 
         // 通知IDによって処理を振り分ける
         if (tutiId != "") {
-            PushReload(tutiId, cameraCode);
+            PushReload(tutiId, cameraCode, rtt);
         }
     }
     catch (e)
@@ -1521,7 +1510,7 @@ function ReceiveXML(aXmlDocument){
 }
 
 // Push受信リロード処理
-function PushReload(tutiId, cameraCode) {
+function PushReload(tutiId, cameraCode, rtt) {
 
     // リロード対象を取得する
     var setting = tutiSetting[tutiId];
@@ -1547,9 +1536,9 @@ function PushReload(tutiId, cameraCode) {
     if (setList[2] == "1") {
         var gkList = GetDispGateCameraInfo();
         if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
-            ReloadChipArea(cameraCode, true, true);
+            ReloadChipArea(cameraCode, true, true, rtt);
         } else {
-            ReloadChipArea(cameraCode, true, false);
+            ReloadChipArea(cameraCode, true, false, rtt);
         }
     }
 
@@ -1565,9 +1554,12 @@ function PushReload(tutiId, cameraCode) {
 }
 
 // 鳴音
-function execSound() {
+function execSound(rtt) {
+    Common.warnLog('4.通知音再生処理開始:' + rtt);
     var sound = new Audio(SC9L20115.PushSoundFilePath);
     sound.play();
+    Common.warnLog('5.通知音再生処理終了:' + rtt);
+
 }
 
 /////////////////////////////////////////////////////////////////////////

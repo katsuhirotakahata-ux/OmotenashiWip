@@ -86,6 +86,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     GetNullableId(Model.CdCstmr),
                     Model.CdTenpo, "1");
 
+                //メッセージ情報取得
+                this.Model.MSG00228004 = Message[Msg.MSG00228004];
+
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);

@@ -75,6 +75,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   LEFT JOIN TBFY222M@AI21J SO ");
                 sql.AppendLine("     ON SO.CD_KAISYA = SH.CD_KAISYA ");
                 sql.AppendLine("    AND SO.CD_TEITENSB = SH.CD_TEITENSB ");
+                sql.AppendLine("    AND SO.KB_DUO = SH.KB_DUO ");
                 sql.AppendLine("  WHERE SH.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND SH.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND SH.MJ_SAKUJYO = :MJ_SAKUJYO_015M ");

@@ -318,20 +318,6 @@ SC9L10108.updateAndon = function (data) {
     $("#andon-act-opp").text("0");
     $("#andon-act-oht").text("0");
   }
-
-  // 洗車機能有効/無効
-  if (data.KbWashManage == "1") {
-    // 洗車機能が有効の場合、アンドン「洗車」を表示
-    $('#andon-title-crw').text("洗車");
-  }
-  else {
-    // 洗車機能が無効の場合、アンドン「洗車」を非表示
-    $('#andon-title-crw').text("");
-    $("#andon-pln-crw").text("");
-    $("#andon-act-crw").text("");
-    //$("#andon-pln-vis").text(data.AndonData.Plan.VisitCount - data.AndonData.Plan.CarWashCount);
-    //$("#andon-act-vis").text(data.AndonData.Actual.VisitCount - data.AndonData.Actual.CarWashCount);
-  }
 }
 
 /**

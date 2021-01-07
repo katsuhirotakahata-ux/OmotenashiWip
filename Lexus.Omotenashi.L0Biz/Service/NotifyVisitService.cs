@@ -628,6 +628,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Dictionary<string, string> parameters = new Dictionary<string, string>();
                 // 来店通知ID
                 parameters["CAMERACODE"] = notifyEntity.CdGcamera.Trim();
+                parameters["TUTI"] = notifyEntity.CdRtt.ToString();
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115, parameters);
                 Log.Trace("  ReceptionBoardへ来店通知(ゲートカメラ検知) 終了");
             }

@@ -520,6 +520,12 @@ SC9L00228.SERVICE_CD = '40';
 SC9L00228.SERVICE_CLASS = 'service';
 
 /**
+*SMB登録元区分
+*/
+SC9L00228.KB_TOROKUMOT_SMB = '01';
+
+
+/**
  * 来店目的のクラスを取得します。
  * @param {string} mokutekiCd - 来店目的コード
  * @return {string} クラス
@@ -632,6 +638,7 @@ SC9L00228.setData = function(data) {
   SC9L00228.mokutekiMasterList = data.MokutekiMasterList;
   SC9L00228.timeInterval = data.TimeInterval;
   SC9L00228.washWaitTime = data.WashWaitTime;
+  SC9L00228.purposeList = data.PurposeList;
   if (data.PurposeList.length > 0) {
     SC9L00228.oldMokutekiCd = data.PurposeList[0].CdMokutekiOld;
   }
@@ -902,7 +909,14 @@ SC9L00228.setRaitenDateTime = function(purposeData) {
   }
 
   // 日付ドラムへ日時設定
-  if (SC9L00228.rttCd > 0 || purposeData.CdMokuteki == SC9L00228.SMB_CD) {
+  if (SC9L00228.rttCd > 0
+     || purposeData.CdMokuteki == SC9L00228.SMB_CD
+     || (purposeData.CdMokuteki == SC9L00228.CARWASH_CD &&
+      　　(purposeData.KbTorokmot == SC9L00228.KB_TOROKUMOT_SMB
+      　　　|| (purposeData.KbTorokmot == null && purposeData.CdSmbYoyaku > 0)
+      　　)
+        )
+      ) {
     // 来店通知・SMB予約は1分間隔で読取専用
     initDatetimeDrumroll('visitdatetime-ctl', SC9L00228.raitenDateTime, 1, 1, true);
   } else {
@@ -2982,6 +2996,20 @@ $(function() {
 
   // 洗車来店を選択
   $('.' + SC9L00228.CARWASH_CLASS).click(function () {
+
+      for (var i = 0; i < SC9L00228.purposeList.length; i++) {
+          //来店目的リストに目的コード「SMB洗車」がある場合
+          if (SC9L00228.purposeList[i].CdMokuteki == SC9L00228.CARWASH_CD) {
+              if (SC9L00228.purposeList[i].KbTorokmot == SC9L00228.KB_TOROKUMOT_SMB
+                  || (SC9L00228.purposeList[i].KbTorokmot == null
+                        && SC9L00228.purposeList[i].CdSmbYoyaku > 0
+                     )
+                  ){
+                  SC9L00228.confirmDialog('削除できません', $("#MSG00228004").val(), function () { }, null);
+                  return;
+              }
+          }
+      }
       if (!SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
           SC9L00228.selectPurpose(SC9L00228.CARWASH_CLASS);
           if (SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {

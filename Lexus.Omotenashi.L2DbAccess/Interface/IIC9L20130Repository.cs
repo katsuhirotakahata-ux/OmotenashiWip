@@ -122,5 +122,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="groupCd">グループID</param>
         /// <returns></returns>
         bool IsFaceChipAssignToVisitChip(decimal groupCd);
+
+        /// <summary>
+        /// 顔認証非通知設定を更新する
+        /// </summary>
+        /// <param name="kaotutiid">顔通知ID</param>
+        /// <param name="kaohitutiid">顔認証非通知ID</param>
+        void UpdateNonNotifFaceInfo(decimal kaotutiid, decimal kaohitutiid);
     }
 }

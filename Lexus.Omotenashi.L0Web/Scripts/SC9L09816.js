@@ -292,7 +292,6 @@ SC9L09816.registration = function () {
 
     SC9L09816.tryAction.call(this, action, error);
 
-    SC9L09816.omit();
 }
 
 /**
@@ -472,40 +471,42 @@ SC9L09816.omit = function () {
         $('.omit').each(function () {
 
             var $target = $(this);
-            var rest = "";
+            if ($target.height() > SC9L09816.CONST.LOW.HEIGHT) {
+                var rest = "";
 
-            // オリジナルの文章を取得
-            var html = $target.html();
+                // オリジナルの文章を取得
+                var html = $target.html();
 
-            // 対象の要素を、高さにautoを指定し非表示で複製する
-            var $clone = $target.clone();
-            $clone
-                .css({
-                    display: 'none',
-                })
-                .width($target.width() + SC9L09816.CONST.COLUMN.PADDING ) 
-                .height('auto');
+                // 対象の要素を、高さにautoを指定し非表示で複製する
+                var $clone = $target.clone();
+                $clone
+                    .css({
+                        display: 'none',
+                    })
+                    .width($target.width() + SC9L09816.CONST.COLUMN.PADDING)
+                    .height('auto');
 
-            // 目印クラスをつけて
-            // DOMを追加
-            $clone.addClass("omit-rest");
-            $target.after($clone);
-            var width = $target.width();
-            // 指定した高さになるまで、1文字ずつ消去していく
-            while ((html.length > 0) && ($clone.height() > SC9L09816.CONST.LOW.HEIGHT)) {
-                rest = html.substr(html.length - 1, 1) + rest;
-                html = html.substr(0, html.length - 1);
-                $clone.html(html + "..."); // 高さ更新
+                // 目印クラスをつけて
+                // DOMを追加
+                $clone.addClass("omit-rest");
+                $target.after($clone);
+                var width = $target.width();
+                // 指定した高さになるまで、1文字ずつ消去していく
+                while ((html.length > 0) && ($clone.height() > SC9L09816.CONST.LOW.HEIGHT)) {
+                    rest = html.substr(html.length - 1, 1) + rest;
+                    html = html.substr(0, html.length - 1);
+                    $clone.html(html + "..."); // 高さ更新
+                }
+
+                // 文章差し替え
+                if (rest == "") {
+                    $target.html(html);
+                } else {
+                    $target.html(html + '...');
+                }
+                // リサイズ用に次の要素に残りの文章を入れておく
+                $clone.html(rest);
             }
-
-            // 文章差し替え
-            if (rest == "") {
-                $target.html(html);
-            } else {
-                $target.html(html + '...');
-            }
-            // リサイズ用に次の要素に残りの文章を入れておく
-            $clone.html(rest);
         });
     });
 

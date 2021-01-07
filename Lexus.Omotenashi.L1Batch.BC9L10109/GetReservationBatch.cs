@@ -70,6 +70,14 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                 // SFDCログインパスワード
                 string password = ConfigurationManager.AppSettings["SFDCPassword"];
 
+                if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+                {
+                    // SFDCログインユーザーまたはパスワードが存在しない場合は処理終了
+                    Log.Info(string.Format("GetReservationBatchEnd. No SFDC UserID Password"));
+                    Environment.Exit(0);
+                    return;
+                }
+
                 SoapClient client = new SoapClient();
                 LoginResult lr;
                 // SFDCログイン
