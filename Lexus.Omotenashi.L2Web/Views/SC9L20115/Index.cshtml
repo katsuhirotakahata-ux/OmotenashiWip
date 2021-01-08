@@ -127,7 +127,6 @@
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
               @{
-                string style = "";
                 string childStyle = "";
 
                 if (Model.KbWashManage != "1")
@@ -135,7 +134,7 @@
                   childStyle = "display:none;";
                 }
               }
-              <div id="MngBtnCarWash" class="MngChip" style="@style">
+              <div id="MngBtnCarWash" class="MngChip">
                 <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle" style="@childStyle">洗車待ち</div>
                 <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt" style="@childStyle"></div>
                 <div class="MngChipTitle CarWashTxt2" style="@childStyle">分</div>
