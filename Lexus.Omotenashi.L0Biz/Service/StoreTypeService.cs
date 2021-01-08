@@ -47,9 +47,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             catch (Exception ex)
             {
                 // 例外発生時、引数の情報とエラー内容をログに出力
-                Log.Error(string.Format("StoreTypeService.IsLexus Param cdKaisya:{0} cdTenpo:{1}", cdKaisya, cdTenpo));
-                Log.Error(ex.Message);
-                Log.Error(ex.StackTrace);
+                Log.Info(string.Format("StoreTypeService.IsLexus Param cdKaisya:{0} cdTenpo:{1}", cdKaisya, cdTenpo));
+                Log.Info(ex.Message);
+                Log.Info(ex.StackTrace);
 
                 throw;
             }
