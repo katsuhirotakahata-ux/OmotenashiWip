@@ -175,8 +175,7 @@ SC9L40101.isInRefreshWashWaitTime = false;
  * 洗車待ち時間取得中に洗車待ち時間取得のリクエストが飛んできた場合にフラグをオンにし
  * 洗車待ち時間取得後に１度のみ洗車待ち時間取得のリクエストを行う
  * */
-SC9L40101.isOnHoldRefreshWashWaitTime = false;
-
+SC9L40101.isOnHoldRefreshWashWaitTime = false; 
 
 /**
  * 洗車リスト読み込み
@@ -333,8 +332,16 @@ SC9L40101.LoadAndon = function () {
             success: function (data) {
                 // 更新していない場合
                 if (data != 'OK') {
-                    // エラーメッセージを表示
-                    alert(data);
+                    //不具合-098対応　エラーコード1101取得後の処理
+                    if(data == '1101'){
+                        SC9L40101.BoardLordErrorPop();
+                    }
+                    else
+                    {
+                        // エラーメッセージを表示
+                        alert(data);
+                    }
+                    
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -662,6 +669,7 @@ SC9L40101.LoadAndon = function () {
      * ポップアップにデータをセットします
      */
     SC9L40101.SetPop = function (index) {
+
         var item;
         if (!SC9L40101.FinishFlg) {
             item = SC9L40101.WashWaitVehicleList[index];
@@ -692,6 +700,7 @@ SC9L40101.LoadAndon = function () {
                 $('#popup-start').text('開始');
                 $('#popup-start').off(SC9L40101.EVENT_TOUCH_END);
                 $('#popup-start').on(SC9L40101.EVENT_TOUCH_END, function () {
+                    
                     //スワイプの場合は処理終了
                     if (!SC9L40101.isTap) return false;
                     SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_START);
@@ -741,6 +750,28 @@ SC9L40101.LoadAndon = function () {
             $('#popup-complete').off(SC9L40101.EVENT_TOUCH_END);
         }
     }
+
+    /**
+     * 不具合-098　エラーコード1101を受信した場合の処理
+     */
+    SC9L40101.BoardLordErrorPop = function(){
+        SC9L40101.HidePop()
+        var DialogDiv = document.getElementById('LordErrorDialog')
+        DialogDiv.style.display = 'block'
+        SC9L40101.ShowLoading();
+        setTimeout(SC9L40101.closeDialog,2000)
+    }
+
+　　
+　　/**
+ 　　* エラーダイアログを閉じる処理
+ 　　*/
+    SC9L40101.closeDialog = function(){
+        var DialogDiv = document.getElementById('LordErrorDialog')
+        DialogDiv.style.display = 'none'
+        SC9L40101.UpdateWashFrame();
+    }  
+
     /**
      * ステータスコードからステータスの文字を取得します
      */
@@ -1031,6 +1062,7 @@ SC9L40101.LoadAndon = function () {
 
         // 画面表示時の処理
         $(document).ready(function () {
+
             SC9L40101.NyukoFlg = (localStorage.getItem(SC9L40101.NyukoFlgKey) == '1');
             SC9L40101.changeNyukoFlag(SC9L40101.NyukoFlg);
             SC9L40101.WashFlg = (localStorage.getItem(SC9L40101.WashFlgKey) == '1');
@@ -1243,9 +1275,8 @@ function ReceiveXML(aXmlDocument) {
                 // 操作中ならフラグを立てる
                 SC9L40101.isReception = true;
             } else {
-                // 
                 SC9L40101.LoadVehicleList();
-                SC9L40101.LoadAndon();
+                SC9L40101.LoadAndon();                    
             }
         }
     }
