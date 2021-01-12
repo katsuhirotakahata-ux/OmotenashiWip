@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201801221000">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202101081800">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
 
@@ -127,7 +127,6 @@
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
               @{
-                string style = "";
                 string childStyle = "";
 
                 if (Model.KbWashManage != "1")
@@ -135,7 +134,7 @@
                   childStyle = "display:none;";
                 }
               }
-              <div id="MngBtnCarWash" class="MngChip" style="@style">
+              <div id="MngBtnCarWash" class="MngChip">
                 <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle" style="@childStyle">洗車待ち</div>
                 <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt" style="@childStyle"></div>
                 <div class="MngChipTitle CarWashTxt2" style="@childStyle">分</div>
