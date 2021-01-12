@@ -177,9 +177,6 @@ SC9L40101.isInRefreshWashWaitTime = false;
  * */
 SC9L40101.isOnHoldRefreshWashWaitTime = false; 
 
-//洗車ボード未更新フラグ
-var BoardLoadErrorFlg = false;
-
 /**
  * 洗車リスト読み込み
  */
