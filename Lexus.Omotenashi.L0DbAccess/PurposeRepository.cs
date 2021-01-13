@@ -157,6 +157,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
               + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
               + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM "
+              + ", CD_SMBYOYAKU  "
+              + ", KB_TOROKMOT  "
               + "FROM TVWL101T "
               + "WHERE CD_RTT = :CD_RTT "
               + "  AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) ";
