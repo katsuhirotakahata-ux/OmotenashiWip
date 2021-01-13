@@ -845,6 +845,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     purpose.DdPModori = dto.DdHkyotei;
                     purpose.TmPModori = dto.TmHkyotei;
                     purpose.MjMem = dto.MjMem;
+                    purpose.KbTorokmot = dto.KbTorokmot;
+                    purpose.CdSmbYoyaku = dto.CdSmbyoyaku;
 
                     if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(purpose.CdMokuteki))
                     {

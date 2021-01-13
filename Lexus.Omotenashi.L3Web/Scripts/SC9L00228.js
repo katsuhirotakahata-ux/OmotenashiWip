@@ -2285,6 +2285,23 @@ SC9L00228.getPurposeDataCarwash = function() {
   } else {
     data.CdMokuteki = SC9L00228.CARWASH_RAITEN_CD;
   }
+
+    for (var i = 0; i < SC9L00228.purposeList.length; i++) {
+        //来店目的リストに目的コード「SMB洗車」がある場合
+        if (SC9L00228.purposeList[i].CdMokuteki == SC9L00228.CARWASH_CD)
+        {
+            if (SC9L00228.purposeList[i].KbTorokmot == SC9L00228.KB_TOROKUMOT_SMB
+                  || (SC9L00228.purposeList[i].KbTorokmot == null
+                      && SC9L00228.purposeList[i].CdSmbYoyaku > 0
+                      )
+                  )
+            {
+                data.CdMokuteki = SC9L00228.CARWASH_CD;
+            }
+        }
+    }
+
+
   data.MjMokua = SC9L00228.getPurposeName(data.CdMokuteki);
   data.MjMokup = SC9L00228.getPurposeName(data.CdMokuteki);
   if (SC9L00228.rttCd > 0) {
