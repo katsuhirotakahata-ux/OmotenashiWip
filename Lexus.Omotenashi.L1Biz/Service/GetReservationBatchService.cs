@@ -252,7 +252,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
                 catch (Exception ex)
                 {
-                    if (ex.ToString().Contains("ORA-00001"))
+                    if (ex.Message.ToString().Contains("ORA-00001"))
                     {
                         string cdyoyaku = omotenashiNyuukoId != null ? Convert.ToString(omotenashiNyuukoId) : Convert.ToString(omotenashiShukkoId);
                         Log.Info(string.Format(ex + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", dto.CdKaisya, dto.CdTenpo, cdyoyaku));
@@ -934,7 +934,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
                 catch(Exception ex)
                 {
-                    if (ex.ToString().Contains("ORA-00001"))
+                    if (ex.Message.ToString().Contains("ORA-00001"))
                     {
                         string cdyoyaku = Convert.ToString(update.CdYoyaku);
                         Log.Info(string.Format(ex + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", update.CdKaisya, update.CdTenpo, cdyoyaku));
@@ -1053,7 +1053,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     catch(Exception ex)
                     {
-                        if (ex.ToString().Contains("ORA-00001"))
+                        if (ex.Message.ToString().Contains("ORA-00001"))
                         {
                             string cdyoyaku = Convert.ToString(update.CdYoyaku);
                             Log.Info(string.Format(ex + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", update.CdKaisya, update.CdTenpo, cdyoyaku));
