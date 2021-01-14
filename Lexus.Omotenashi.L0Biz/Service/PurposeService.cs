@@ -373,7 +373,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //}
 
                 // サービスの場合、更新処理を行わない(SMBによる更新のみ可）
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(purpose.CdMokuteki))
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(purpose.CdMokuteki)
+                    || (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(purpose.CdMokuteki)
+                        && L1Constant.TVWL101TConst.KB_TOROKMOT.SMB.Equals(purpose.KbTorokmot)))
                 {
                     continue;
                 }
