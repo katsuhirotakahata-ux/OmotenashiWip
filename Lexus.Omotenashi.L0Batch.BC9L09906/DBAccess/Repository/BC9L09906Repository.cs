@@ -8,6 +8,7 @@ using Lexus.Omotenashi.BC9L09906Common.DbUtil;
 using Lexus.Omotenashi.BC9L09906DBAccess.DTO;
 using Lexus.Omotenashi.BC9L09906DBAccess.Interface;
 using Lexus.Omotenashi.BC9L09906DBAccess.Repository;
+using Lexus.Omotenashi.BC9L09906Common.Util;
 
 namespace Lexus.Omotenashi.BC9L09906DBAccess
 {
@@ -70,8 +71,9 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                         {
                             retryFlg = true;
                             retryCnt = retryCnt - 1;
-                            // 1秒間（1000ミリ秒）停止する
-                            System.Threading.Thread.Sleep(1000);
+                            // 10分停止する
+                            System.Threading.Thread.Sleep(1000 * 60 * 10);
+                            Log.Info("リトライ処理開始");
                         }
                         else
                         {
@@ -251,8 +253,9 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                         {
                             retryFlg = true;
                             retryCnt = retryCnt - 1;
-                            // 1秒間（1000ミリ秒）停止する
-                            System.Threading.Thread.Sleep(1000);
+                            // 10分停止する
+                            System.Threading.Thread.Sleep(1000 * 60 * 10);
+                            Log.Info("リトライ処理開始");
                         }
                         else
                         {
