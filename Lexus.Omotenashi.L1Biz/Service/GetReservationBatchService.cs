@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     catch (OracleException oex)
                     {
-                        if (oex.Code.ToString() == "ORA-00001")
+                        if (oex.Code == 1)
                         {
                             Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId));
                         }
@@ -265,7 +265,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     catch (OracleException oex)
                     {
-                        if (oex.Code.ToString() == "ORA-00001")
+                        if (oex.Code == 1)
                         {
                             Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId));
                         }
@@ -947,7 +947,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
                 catch(OracleException oex)
                 {
-                    if (oex.Code.ToString() == "ORA-00001")
+                    if (oex.Code == 1)
                     {
                         string cdyoyaku = Convert.ToString(update.CdYoyaku);
                         Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", update.CdKaisya, update.CdTenpo, cdyoyaku));
@@ -990,7 +990,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     catch (OracleException oex)
                     {
-                        if (oex.Code.ToString() == "ORA-00001")
+                        if (oex.Code ==1)
                         {
                             Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl, update.CdRtt));
                         }
@@ -1080,7 +1080,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     catch(OracleException oex)
                     {
-                        if (oex.Code.ToString() == "ORA-00001")
+                        if (oex.Code == 1)
                         {
                             string cdyoyaku = Convert.ToString(update.CdYoyaku);
                             Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", update.CdKaisya, update.CdTenpo, cdyoyaku));
