@@ -8,6 +8,7 @@ using Lexus.Omotenashi.BC9L09906Common.DbUtil;
 using Lexus.Omotenashi.BC9L09906DBAccess.DTO;
 using Lexus.Omotenashi.BC9L09906DBAccess.Interface;
 using Lexus.Omotenashi.BC9L09906DBAccess.Repository;
+using Lexus.Omotenashi.BC9L09906Common.Util;
 
 namespace Lexus.Omotenashi.BC9L09906DBAccess
 {
@@ -48,7 +49,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        public BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, ref int retryCnt)
+        public BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, int retryCnt)
         {
             Boolean retryFlg = true;
             BC9L09906TBZS001MDTO result = new BC9L09906TBZS001MDTO();
@@ -70,8 +71,9 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                         {
                             retryFlg = true;
                             retryCnt = retryCnt - 1;
-                            // 1秒間（1000ミリ秒）停止する
-                            System.Threading.Thread.Sleep(1000);
+                            // 10分停止する
+                            System.Threading.Thread.Sleep(1000 * 60 * 10);
+                            Log.Info("リトライ処理開始");
                         }
                         else
                         {
@@ -229,7 +231,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        public List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, ref int retryCnt)
+        public List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, int retryCnt)
         {
             Boolean retryFlg = true;
             List<BC9L09906TBWP001MDTO> result = new List<BC9L09906TBWP001MDTO>();
@@ -251,8 +253,9 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
                         {
                             retryFlg = true;
                             retryCnt = retryCnt - 1;
-                            // 1秒間（1000ミリ秒）停止する
-                            System.Threading.Thread.Sleep(1000);
+                            // 10分停止する
+                            System.Threading.Thread.Sleep(1000 * 60 * 10);
+                            Log.Info("リトライ処理開始");
                         }
                         else
                         {

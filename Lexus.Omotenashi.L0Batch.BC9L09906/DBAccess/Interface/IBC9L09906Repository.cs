@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Interface
         /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, ref int retryCnt);
+        BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, int retryCnt);
 
         /// <summary>
         /// ai21から TBZS001M を取得する
@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Interface
         /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, ref int retryCnt);
+        List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, int retryCnt);
 
         /// <summary>
         /// ai21から TBWP001M リストを取得する
