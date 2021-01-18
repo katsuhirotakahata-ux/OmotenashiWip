@@ -12,7 +12,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Data.OracleClient;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -239,41 +238,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId);
                     //ご用命集約情報更新(予約ID)
-                    try
-                    {
-                        l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
-                    }
-                    catch (OracleException oex)
-                    {
-                        if (oex.Code == 1)
-                        {
-                            Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId));
-                        }
-                        else
-                        {
-                            throw new ApplicationException("TVWL044T Insert Error", oex);
-                        }
-                    }
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
                 }
                 if (omotenashiShukkoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId);
                     //ご用命集約情報更新(予約ID)
-                    try
-                    {
-                        l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
-                    }
-                    catch (OracleException oex)
-                    {
-                        if (oex.Code == 1)
-                        {
-                            Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId));
-                        }
-                        else
-                        {
-                            throw new ApplicationException("TVWL044T Insert Error", oex);
-                        }
-                    }
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
                 }
             }
 
@@ -941,22 +912,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                try
-                {
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
-                }
-                catch(OracleException oex)
-                {
-                    if (oex.Code == 1)
-                    {
-                        string cdyoyaku = Convert.ToString(update.CdYoyaku);
-                        Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", update.CdKaisya, update.CdTenpo, cdyoyaku));
-                    }
-                    else
-                    {
-                        throw new ApplicationException("TVWL044T Insert Error", oex);
-                    }
-                }
+                UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
             }
 
             // サービス飛び込みとの紐付け
@@ -984,21 +940,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                     // 予約に紐づくご用命の来店通知IDを更新する
                     l0Context.GoyomeiService.UpdateCdRtuke(decimal.Parse(update.CdYoyaku), decimal.Parse(update.CdRtt));
-                    try
-                    {
-                        l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Parse(update.CdRtt) });
-                    }
-                    catch (OracleException oex)
-                    {
-                        if (oex.Code ==1)
-                        {
-                            Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl, update.CdRtt));
-                        }
-                        else
-                        {
-                            throw new ApplicationException("TVWL044T Insert Error", oex);
-                        }
-                    }
+                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Parse(update.CdRtt) });
                 }
             }
 
@@ -1074,22 +1016,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                    try
-                    {
-                        l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
-                    }
-                    catch(OracleException oex)
-                    {
-                        if (oex.Code == 1)
-                        {
-                            string cdyoyaku = Convert.ToString(update.CdYoyaku);
-                            Log.Info(string.Format(oex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", update.CdKaisya, update.CdTenpo, cdyoyaku));
-                        }
-                        else
-                        {
-                            throw new ApplicationException("TVWL044T Insert Error", oex);
-                        }
-                    }
+                    UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
                 }
             }
         }
@@ -1581,6 +1508,58 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (cdStatus != L1Constant.TVWL101TConst.CD_STATUS.Delete)
             {
                 this.DbContext.Updreservation.UpdReservation(dto);
+            }
+        }
+
+        /// <summary>
+        /// ご用命登録
+        /// </summary>
+        /// <param name="cdkaisya"></param>
+        /// <param name="cdtenpo"></param>
+        /// <param name="cdyoyaku"></param>
+        private void UpdateGoyomeiAggregation(string cdkaisya, string cdtenpo, decimal cdyoyaku)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            try
+            {
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(cdkaisya, cdtenpo, cdyoyaku);
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message.ToString().Contains("ORA - 00001"))
+                {
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", cdkaisya, cdtenpo, cdyoyaku));
+                }
+                else
+                {
+                    throw new ApplicationException("TVWL044T Insert Error", ex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// ご用命登録
+        /// </summary>
+        /// <param name="cdkaisya"></param>
+        /// <param name="cdtenpo"></param>
+        /// <param name="cdyoyaku"></param>
+        private void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyoumeiagg)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            try
+            {
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = goyoumeiagg.CdKaisya, CdTenpo = goyoumeiagg.CdTenpo, CdCstmr = goyoumeiagg.CdCstmr, CdVcl = goyoumeiagg.CdVcl, CdRtuke = goyoumeiagg.CdRtuke });
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message.ToString().Contains("ORA - 00001"))
+                {
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
+                }
+                else
+                {
+                    throw new ApplicationException("TVWL044T Insert Error", ex);
+                }
             }
         }
     }

@@ -4,7 +4,6 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.OracleClient;
 using System.Data.Common;
 using System.Text;
 using System;
@@ -511,10 +510,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     ret = this.ExecuteNonQuery(command);
                 }
-            }
-            catch (OracleException oex)
-            {
-                throw;
             }
             catch (Exception ex)
             {
