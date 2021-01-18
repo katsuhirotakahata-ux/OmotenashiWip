@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        public BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, ref int retryCnt)
+        public BC9L09906TBZS001MDTO SelectTBZS001M(string cdKaisya, int year, int month, string tnsLstnrErrCode, int retryCnt)
         {
             Boolean retryFlg = true;
             BC9L09906TBZS001MDTO result = new BC9L09906TBZS001MDTO();
@@ -231,7 +231,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="tnsLstnrErrCode"></param>
         /// <param name="retryCnt"></param>
         /// <returns></returns>
-        public List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, ref int retryCnt)
+        public List<BC9L09906TBWP001MDTO> SelectTBWP001M(string cdKaisya, string tnsLstnrErrCode, int retryCnt)
         {
             Boolean retryFlg = true;
             List<BC9L09906TBWP001MDTO> result = new List<BC9L09906TBWP001MDTO>();
