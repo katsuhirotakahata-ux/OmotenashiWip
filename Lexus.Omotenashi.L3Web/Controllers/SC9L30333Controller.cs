@@ -300,14 +300,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
                     if (model.Id == 0)
-                        throw new ArgumentException(string.Format("来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}", rttId, chipNo));
+                    {
+                        // 再検索
+                        var dto2 = dbService.GetTable(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+                        if (dto2.kbDelete == "0" && !dto2.ddTaiten.HasValue)
+                        {
+                            // 1度消えて復活した場合※ほぼ発生しないと思われるが退店→復元のタイミングが合えば発生する？
+                            throw new ArgumentException(string.Format(
+                                "来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}, 店内エリアコード=[{2} -> {3}], テーブルNo=[{4} -> {5}]"
+                                , rttId, chipNo
+                                , dto.cdTArea, dto2.cdTArea
+                                , dto.cdTableNo, dto2.cdTableNo));
+                        }
+                        else
+                        {
+                            return new EmptyResult();
+                        }
+                    }
 
                     return PartialView("_SC9L30337", model);
                 }
                 catch (Exception ex)
                 {
                     Log.Error(cp.TraceProgress(ex.ToString()));
-                    return new EmptyResult();
+                    throw;
                 }
                 finally
                 {
