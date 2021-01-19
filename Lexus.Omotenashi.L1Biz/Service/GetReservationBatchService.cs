@@ -185,6 +185,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// ストール表示区分:エンジニア単位
         /// </summary>
         const string ENGINEER_UNIT = "1";
+
+        /// <summary>
+        /// OracleExceptionエラーコード
+        /// </summary>
+        const string OracleException_00001 = "ORA - 00001";
         #endregion
 
         /// <summary>
@@ -1526,13 +1531,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             catch (Exception ex)
             {
-                if (ex.Message.ToString().Contains("ORA - 00001"))
+                if (ex.Message.ToString().Contains(OracleException_00001))
                 {
                     Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", cdkaisya, cdtenpo, cdyoyaku));
                 }
                 else
                 {
-                    throw new ApplicationException("TVWL044T Insert Error", ex);
+                    throw;
                 }
             }
         }
@@ -1552,13 +1557,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             catch (Exception ex)
             {
-                if (ex.Message.ToString().Contains("ORA - 00001"))
+                if (ex.Message.ToString().Contains(OracleException_00001))
                 {
                     Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
                 }
                 else
                 {
-                    throw new ApplicationException("TVWL044T Insert Error", ex);
+                    throw;
                 }
             }
         }
