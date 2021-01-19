@@ -1036,16 +1036,6 @@ var L30333Const
         /**
          * aJaxエラー時の処理
          */
-        aJaxErrPlusDialog: function (logMsg, dispMsg) {
-            return function () {
-                L3Common.ErrDailog(dispMsg);
-                L30333.aJaxErr(logMsg);
-            }
-        },
-
-        /**
-         * aJaxエラー時の処理
-         */
         aJaxErr: function (msg) {
             return function (XMLHttpRequest, textStatus, errorThrown) {
                 if (XMLHttpRequest.readyState == 0 || XMLHttpRequest.status == 0)
@@ -1882,6 +1872,11 @@ var L30333Const
                     chipNo: chipNo
                 },
                 function (ret) {
+                    if (ret === -1) {
+                        L3Common.ErrDailog("お客様情報の取得に失敗しました。\n画面を更新してください。");
+                        return;
+                    }
+
                     var c = L30333.getChipElement(rttId, chipNo)
                     if (c.length > 0) {
                         return
@@ -1906,7 +1901,7 @@ var L30333Const
                         }
                     })
                 },
-                L30333.aJaxErrPlusDialog('createChip', 'お客様情報の取得に失敗しました。\n画面を更新してください。'))
+                L30333.aJaxErr('createChip'))
             return p
         },
 
@@ -1926,6 +1921,11 @@ var L30333Const
                     chipNo: chipNo
                 })
             p.done(function (ret) {
+                if (ret === -1) {
+                    L3Common.ErrDailog("お客様情報の取得に失敗しました。\n画面を更新してください。");
+                    return;
+                }
+
                 var chip = L30333.getChipElement(rttId, chipNo);
                 if (chip.length > 0) {
                     chip.prop('outerHTML', ret)
@@ -1942,7 +1942,7 @@ var L30333Const
                     })
                 }
             })
-            p.fail(L30333.aJaxErrPlusDialog('updateChip', 'お客様情報の取得に失敗しました。\n画面を更新してください。'));
+            p.fail(L30333.aJaxErr('updateChip'));
         },
 
         /**
