@@ -81,9 +81,6 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         L0Constant.TVWL003MConst.L1.TmDisplayEndTime.CdSetting, "20");
                 this.Model.TmDisplayIntervalTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
                         L0Constant.TVWL003MConst.L1.TmDisplayIntervalTime.CdSetting, "60");
-                this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
-                        L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
-                        L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
 
                 // 表示対象時間情報を取得
                 this.Context.SC9L10108Service.SetTmDisplayData(this.Model);
@@ -151,9 +148,6 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         L0Constant.TVWL003MConst.L1.GraphEndTime.CdSetting, "20");
                 data.GraphData.GraphIntervalTime = GetSetteingMasterValueToInt(L0Constant.TVWL003MConst.L1.CdGmBlock,
                         L0Constant.TVWL003MConst.L1.GraphIntervalTime.CdSetting, "30");
-                data.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
-                        L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
-                        L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
 
                 // ラベル情報を取得
                 this.Context.SC9L10108Service.SetGraphLabelData(data);
