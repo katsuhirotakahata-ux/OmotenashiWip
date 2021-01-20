@@ -1531,7 +1531,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             catch (Exception ex)
             {
-                if (ex.InnerException.ToString().Contains(OracleException_00001))
+                if (ex != null && ex.InnerException.ToString().Contains(OracleException_00001))
                 {
                     Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", cdkaisya, cdtenpo, cdyoyaku));
                 }
@@ -1557,7 +1557,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             catch (Exception ex)
             {
-                if (ex.InnerException.ToString().Contains(OracleException_00001))
+                if (ex != null && ex.InnerException.ToString().Contains(OracleException_00001))
                 {
                     Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
                 }
