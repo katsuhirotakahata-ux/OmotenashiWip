@@ -1537,7 +1537,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
                 else
                 {
-                    throw;
+                    throw ex;
                 }
             }
         }
@@ -1563,7 +1563,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
                 else
                 {
-                    throw;
+                    throw ex;
                 }
             }
         }
