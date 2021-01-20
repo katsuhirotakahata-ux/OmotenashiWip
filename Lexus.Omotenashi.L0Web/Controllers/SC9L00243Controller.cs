@@ -366,33 +366,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 resultCode = "OK";
                 message = string.Empty;
             }
-            catch (ApplicationException aex)
+            catch (Exception ex)
             {
                 // トランザクション終了[ロールバック]
                 this.Context.Abort();
 
-                resultCode = "9999";
+                // トランザクションのロックによるタイムアウトである場合、
+                // ログ出力をINFOレベルにして専用のメッセージを設定する
+                if (IsTransactionTimeoutException(ex))
+                {
+                    Log.Info(ex);
+                    Log.Info("来店詳細更新失敗データ:" + jsonStr);
+                    message = Message[Msg.MSG00243003];
+                }
+                else
+                {
+                    Log.Error(ex);
+                    Log.Error("来店詳細更新失敗データ:" + jsonStr);
+                    message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                }
 
-                // おもてなし-1094 sh.ka 2019/08/22 START
-                //if (aex.Message == "7000")
-                //{
-                //    // 排他エラー(顔排他エラー)
-                //    message = Message[Msg.MSG00243002];
-                //}
-                //else
-                //{
-                message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
-                //}
-                // おもてなし-1094 sh.ka 2019/08/22 END
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-
-                Log.Error(ex);
-                Log.Error("来店詳細更新失敗データ:" + jsonStr);
                 resultCode = "9999";
-                message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
             }
 
             return Json(new { ResultCode = resultCode, Message = message });
@@ -671,6 +665,36 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
 
             return;
+        }
+
+        /// <summary>
+        /// 例外がトランザクションのロックによるタイムアウトであるかをチェックする
+        /// </summary>
+        /// <param name="ex">チェック対象の例外</param>
+        /// <returns>チェック結果(true：トランザクションのロックによるタイムアウトである)</returns>
+        /// <remarks>Exceptionメッセージに"ORA-02049"が含まれているかでチェックする</remarks>
+        private bool IsTransactionTimeoutException(Exception ex)
+        {
+            // 引数チェック
+            if (ex == null)
+            {
+                return false;
+            }
+
+            if (ex.Message.Contains("ORA-02049"))
+            {
+                return true;
+            }
+
+            var innerEx = ex.InnerException;
+
+            if (innerEx != null)
+            {
+                // Exceptionを格納している場合は再帰的にチェック
+                return IsTransactionTimeoutException(innerEx);
+            }
+
+            return false;
         }
 
         #endregion
