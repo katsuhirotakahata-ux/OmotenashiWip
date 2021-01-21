@@ -62,6 +62,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         private const string DEL_FLG = "1";
 
+        /// <summary>
+        /// トランザクションのロックによるタイムアウトで発生するエラーコード
+        /// </summary>
+        private const string ERR_CD_TRANSACTION_TIMEOUT = "ORA-02049";
+
         #endregion
 
         #region 公開定数
@@ -681,7 +686,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 return false;
             }
 
-            if (ex.Message.Contains("ORA-02049"))
+            if (ex.Message != null && ex.Message.Contains(ERR_CD_TRANSACTION_TIMEOUT))
             {
                 return true;
             }
