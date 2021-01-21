@@ -215,6 +215,9 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             {
                 l0Context.Start();
                 int code = l0Context.VehicleWash.SendResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+                if (code == 1101) {
+                    msg = "1101";
+                }
                 l0Context.Success();
             }
             catch (Exception ex)
