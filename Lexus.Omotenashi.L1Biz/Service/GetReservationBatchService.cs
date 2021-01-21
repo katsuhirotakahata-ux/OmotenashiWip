@@ -1531,8 +1531,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             catch (Exception ex)
             {
-                if (ex.Message != null && ex.InnerException != null &&
-                    ex.Message.Contains(OracleException_00001) || ex.InnerException.Message.Contains(OracleException_00001))
+                if (IsUniqueConstraintException(ex))
                 {
                     Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", cdkaisya, cdtenpo, cdyoyaku));
                 }
@@ -1558,8 +1557,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             catch (Exception ex)
             {
-                if (ex.Message != null && ex.InnerException != null && 
-                    ex.Message.Contains(OracleException_00001) || ex.InnerException.ToString().Contains(OracleException_00001))
+                if (IsUniqueConstraintException(ex))
                 {
                     Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
                 }
@@ -1568,6 +1566,35 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     throw ex;
                 }
             }
+        }
+
+        /// <summary>
+        /// 例外が一意制約違反かチェックする
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <return>チェック結果(true:一意制約違反である)</return>
+        private bool IsUniqueConstraintException(Exception ex)
+        {
+            //引数チェック
+            if(ex == null)
+            {
+                return false;
+            }
+
+            if(ex.Message != null && ex.Message.Contains(OracleException_00001))
+            {
+                return true;
+            }
+
+            var innerEx = ex.InnerException;
+
+            if (innerEx != null)
+            {
+                //Exceptionを格納している場合は再帰的にチェック
+                return IsUniqueConstraintException(innerEx);
+            }
+
+            return false;
         }
     }
 }
