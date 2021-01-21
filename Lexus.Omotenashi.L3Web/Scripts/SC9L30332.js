@@ -1608,7 +1608,7 @@ var L30332Const;
                              if ($.isFunction(callback)) {
                                  callback();
                              }
-                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown);
+                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown, true);
                              dfd.reject();
                          });
             return dfd.promise();
@@ -1631,11 +1631,11 @@ var L30332Const;
                           },
 
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown, true);
                           });
         },
 
-        /* 来店単位の顧客情報を取得する */
+        /* (不到達メソッド)来店単位の顧客情報を取得する */
         GetRttCstmrInfo: function (aRtt) {
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmr, { rttId: rtt },
@@ -1647,7 +1647,7 @@ var L30332Const;
                           });
         },
 
-        /* 来店単位の顧客情報を取得する */
+        /* (不到達メソッド)来店単位の顧客情報を取得する */
         GetRttCstmrPic: function (aRtt) {
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmrFloor, { rttId: aRtt },
@@ -1667,7 +1667,7 @@ var L30332Const;
                           });
         },
 
-        /* チップ単位の顧客情報を取得する */
+        /* (不到達メソッド)チップ単位の顧客情報を取得する */
         GetChipCstmrInfo: function (aRtt, aNoChip) {
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetChipCstmr, { rttId: rtt, noChip: aNoChip },
@@ -2109,14 +2109,24 @@ var L30332Const;
         },
 
         /* aJaxエラー時の処理 */
-        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
+        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown, isTimeoutInfoLog) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
             if (msg != undefined && msg != "") {
                 msg = msg + ":";
             }
             console.error(msg + err);
             L3Common.LoadComplete();
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
+
+            if (isTimeoutInfoLog) {
+                if (textStatus === "timeout") {
+                    // タイムアウトはインフォログに出力
+                    Common.infoLog(msg + err);
+                } else {
+                    Common.errorLog(msg + err);
+                }
+            } else {
+                Common.errorLog(msg + err); // サーバーにエラーlog送信
+            }
         },
 
         /* aJaxエラー時の処理 */
