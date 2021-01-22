@@ -358,6 +358,13 @@ var app = {
                     : L30341Biz.getSearchVisitorData(sInfo)
                     : L30341Biz.getVisitorData();
 
+            // 通信時のURL
+            var url = (sInfo.status)
+                    ? (sInfo.rttId)
+                    ? L30341Model.Setting.Action.GetAssignVisitorData
+                    : L30341Model.Setting.Action.GetSearchVisitorData
+                    : L30341Model.Setting.Action.GetVisitorData;
+
             //通信完了時
             p.done(function (response) {
                 //検索結果表示
@@ -432,15 +439,27 @@ var app = {
 
             });
             //通信失敗時
-            p.fail(function (response) {
+            p.fail(function (response, textStatus, errorThrown) {
                 // リスト選択色解除
                 L30341Biz.tr_default("#resultTblDetail");
                 // エラー処理
-                Common.errorLog('外出客リスト取得失敗');
+                var detailLog = "";
+                detailLog += "外出客リスト取得失敗";
+                detailLog += ",XMLHttpRequest.status=" + response.status;
+                detailLog += ",XMLHttpRequest.statusText=" + response.statusText;
+                detailLog += ",XMLHttpRequest.readyState=" + response.readyState;
+                detailLog += ",textStatus=" + textStatus;
+                detailLog += ",errorThrown=" + errorThrown;
+                detailLog += ",url=" + url;
+                detailLog += ",param=[";
+                detailLog += "status=" + sInfo.status;
+                detailLog += ",target=" + sInfo.target;
+                detailLog += ",word=" + sInfo.word;
+                detailLog += ",rttId=" + sInfo.rttId;
+                detailLog += ",chipNo=" + sInfo.chipNo;
+                detailLog += "]";
 
-                // おもてなし-1117 対応
-                var errorObj = L3Common.createResponseLogObject("1117", sInfo, response);
-                Common.errorLog(JSON.stringify(errorObj));
+                Common.errorLog(detailLog);
 
                 L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
                 //初期化
