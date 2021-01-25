@@ -1393,20 +1393,33 @@ var app = {
                         true
                     );
                 }
-            }).fail(function (response) {
+            }).fail(function (response, textStatus, errorThrown) {
+
                 // エラー処理
-                Common.errorLog('退店処理API失敗');
+                var detailLog = "";
+                detailLog += "退店処理API失敗";
+                detailLog += ",XMLHttpRequest.status=" + response.status;
+                detailLog += ",XMLHttpRequest.statusText=" + response.statusText;
+                detailLog += ",XMLHttpRequest.readyState=" + response.readyState;
+                detailLog += ",textStatus=" + textStatus;
+                detailLog += ",errorThrown=" + errorThrown;
+                detailLog += ",url=" + L30341Model.Setting.Action.GetFreeWash;
+                detailLog += ",param=[";
+                detailLog += "tList=" + selectData;
+                detailLog += "]";
 
-                // おもてなし-1116 対応
-                var errorObj = L3Common.createResponseLogObject("1116(2)", {tList: selectData}, response);
-                Common.errorLog(JSON.stringify(errorObj));
-
-                L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
+                if (textStatus == "parsererror") {
+                    // セッションタイムアウト
+                    Common.infoLog(detailLog);
+                    L3Common.ErrDailog(L30341Model.ErrMsg[7] + response);
+                } else {
+                    Common.errorLog(detailLog);
+                    L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
+                }
 
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });
-
         },
 
         /**
