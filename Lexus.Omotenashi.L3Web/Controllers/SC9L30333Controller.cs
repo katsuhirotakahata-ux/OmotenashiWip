@@ -305,12 +305,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var dto2 = dbService.GetTable(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
                         if (dto2.kbDelete == "0" && !dto2.ddTaiten.HasValue)
                         {
+                            var forLogCdTableNo = dto.cdTableNo == null ? "<null>" : dto.cdTableNo;
+                            var forLogCdTableNo2 = dto2.cdTableNo == null ? "<null>" : dto2.cdTableNo;
+
                             // 1度消えて復活した場合※ほぼ発生しないと思われるが退店→復元のタイミングが合えば発生する？
                             throw new ArgumentException(string.Format(
                                 "来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}, 店内エリアコード=[{2} -> {3}], テーブルNo=[{4} -> {5}]"
                                 , rttId, chipNo
                                 , dto.cdTArea, dto2.cdTArea
-                                , dto.cdTableNo, dto2.cdTableNo));
+                                , forLogCdTableNo, forLogCdTableNo2));
                         }
                         else
                         {
