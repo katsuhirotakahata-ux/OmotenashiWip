@@ -543,7 +543,7 @@ var L30333Const
                     // 全チップを配置したら完了とする
                     p.resolve()
                 },
-                L30333.aJaxErr('loadAllVisitor', true))
+                L30333.aJaxErr('loadAllVisitor'))
             return p
         },
 
@@ -600,7 +600,7 @@ var L30333Const
                     // 全チップを配置したら完了とする
                     p.resolve()
                 },
-                L30333.aJaxErr('loadVisitorGroup', true))
+                L30333.aJaxErr('loadVisitorGroup'))
             return p
         },
 
@@ -688,7 +688,7 @@ var L30333Const
                     L30333.sortLocalChip(areaCd, tableNo)
                     L30333.checkAllScrollButton()
                 },
-                L30333.aJaxErr('loadVisitorTable', true))
+                L30333.aJaxErr('loadVisitorTable'))
             return p
         },
 
@@ -1036,30 +1036,16 @@ var L30333Const
         /**
          * aJaxエラー時の処理
          */
-        aJaxErr: function (msg, isTimeoutInfoLog) {
+        aJaxErr: function (msg) {
             return function (XMLHttpRequest, textStatus, errorThrown) {
-
-                if (!isTimeoutInfoLog) {
-                    if (XMLHttpRequest.readyState == 0 || XMLHttpRequest.status == 0)
-                        // タイムアウトをインフォログに出力しない時、どこにもログ出力しない
-                        return;
-                }
+                if (XMLHttpRequest.readyState == 0 || XMLHttpRequest.status == 0)
+                    return;
 
                 var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
                 if (msg != undefined && msg != "") {
                     msg = msg + ":";
                 }
-
-                if (isTimeoutInfoLog) {
-                    if (textStatus === "timeout") {
-                        // タイムアウトはインフォログに出力
-                        Common.infoLog(msg + err);
-                    } else {
-                        Common.errorLog(msg + err);
-                    }
-                } else {
-                    Common.errorLog(msg + err); // サーバーにエラーlog送信
-                }
+                Common.errorLog(msg + err); // サーバーにエラーlog送信
             }
         },
 
@@ -1915,7 +1901,7 @@ var L30333Const
                         }
                     })
                 },
-                L30333.aJaxErr('createChip', true))
+                L30333.aJaxErr('createChip'))
             return p
         },
 
@@ -1956,7 +1942,7 @@ var L30333Const
                     })
                 }
             })
-            p.fail(L30333.aJaxErr('updateChip', true));
+            p.fail(L30333.aJaxErr('updateChip'));
         },
 
         /**
@@ -2641,7 +2627,7 @@ $(function () {
                             }
                             L30333.closePopup(model.AreaCode)
                         },
-                        L30333.aJaxErr('push 2030', true));
+                        L30333.aJaxErr('push 2030'));
 
                     L30336.load()
                     break
@@ -2660,7 +2646,7 @@ $(function () {
                                 L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
                             }
                         },
-                        L30333.aJaxErr('push 2330', true));
+                        L30333.aJaxErr('push 2330'));
 
                     L30336.load()
                     break
@@ -2751,7 +2737,7 @@ $(function () {
                                     L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
                                     L30333.closePopup(model.AreaCode)
                                 },
-                                L30333.aJaxErr('push 4120', true))
+                                L30333.aJaxErr('push 4120'))
                         }
                     }
                     L30333.displayPrivateRoomReserv();
