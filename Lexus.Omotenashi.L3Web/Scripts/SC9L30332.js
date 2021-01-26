@@ -52,7 +52,11 @@ var L30332Const;
 
         CHIP_SIZE: 92,
 
-        DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
+        DRAG_DISTANCE: 30,                        // ドラッグ開始と判定するまでの移動量
+
+        ERROR_TYPE: {
+            TIMEOUT: 'timeout',
+        },
 
 
     },
@@ -1927,7 +1931,7 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              if (textStatus === "timeout") {
+                              if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
                                   L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param);
                               } else {
                                   L30332Biz.aJaxErr2(L30332Model.ErrMsg[9], L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param);
@@ -2192,7 +2196,7 @@ var L30332Const;
             var detailLog = logMsg + err;
             detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
 
-            if (textStatus === "timeout") {
+            if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
                 Common.infoLog(detailLog);
             } else {
                 Common.errorLog(detailLog);
