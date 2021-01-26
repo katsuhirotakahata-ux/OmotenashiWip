@@ -1694,8 +1694,13 @@ var L30332Const;
                               L30332.setScChipStatusEvent($(L30332Const.SC_STATUS));
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
-                                 L30332Model.Setting.Action.GetSc, "");
+                              if (textStatus === "timeout") {
+                                  L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
+                                     L30332Model.Setting.Action.GetSc, {});
+                              } else {
+                                  L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
+                                     L30332Model.Setting.Action.GetSc, "");
+                              }
                           });
         },
 
