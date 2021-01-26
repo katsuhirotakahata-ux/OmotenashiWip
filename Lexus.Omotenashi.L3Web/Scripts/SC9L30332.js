@@ -1913,18 +1913,25 @@ var L30332Const;
         /* 再呈茶 */
         SetTeicyaResponce: function (rttId, chipNo) {
 
-            L3Common.post(L30332Model.Setting.Action.SetTeicyaResponce,
-                          {
-                              rttId: rttId,
-                              chipNo: chipNo,
-                          },
+            var url = L30332Model.Setting.Action.SetTeicyaResponce;
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+            };
+
+            L3Common.post(url,
+                          param,
                           function (data, textStatus, xhr) {
                               if (data != "0") {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[9]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
+                              if (textStatus === "timeout") {
+                                  L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param);
+                              } else {
+                                  L30332Biz.aJaxErr2(L30332Model.ErrMsg[9], L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param);
+                              }
                           });
         },
 
@@ -2157,7 +2164,40 @@ var L30332Const;
             L3Common.ErrDailog(msg + err);
             L3Common.LoadComplete();
             Common.errorLog(msg + err); // サーバーにエラーlog送信
-        }
+        },
+
+        /*
+         * aJaxエラー時の処理
+         * 対応No:不具合-120
+         * aJaxErr()との違い：
+         * 　①ログ出力形式
+         * 　　→引数の数が異なる
+         * 　②タイムアウト時はInfoログで出力
+         * 　③ダイアログ出力とログ出力でメッセージが異なる
+         */
+        aJaxErr2: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param) {
+            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+
+            if (logMsg != undefined && logMsg != "") {
+                logMsg = logMsg + ":";
+            }
+            if (dialogMsg != undefined && dialogMsg != "") {
+                dialogMsg = dialogMsg + ":";
+            }
+
+            console.error(logMsg + err);
+            L3Common.ErrDailog(dialogMsg + err);
+            L3Common.LoadComplete();
+
+            var detailLog = logMsg + err;
+            detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
+
+            if (textStatus === "timeout") {
+                Common.infoLog(detailLog);
+            } else {
+                Common.errorLog(detailLog);
+            }
+        },
     };
 
 })();
