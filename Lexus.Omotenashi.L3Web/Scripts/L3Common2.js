@@ -377,6 +377,27 @@ L3Common = {
     },
 
     /**
+     * Ajax の通信で発生したエラーメッセージを取得します。
+     * @param {Object} XMLHttpRequest - 
+     * @param {string} textStatus - 
+     * @param {string} errorThrown - 
+     * @param {string} url - 通信時URL
+     * @param {string} param - key=valのカンマ区切り文字列
+     */
+    getAjaxErrorMessageDetail: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
+        var detailLog = "";
+        detailLog += ",XMLHttpRequest.status=" + XMLHttpRequest.status;
+        detailLog += ",XMLHttpRequest.statusText=" + XMLHttpRequest.statusText;
+        detailLog += ",XMLHttpRequest.readyState=" + XMLHttpRequest.readyState;
+        detailLog += ",textStatus=" + textStatus;
+        detailLog += ",errorThrown=" + errorThrown;
+        detailLog += ",url=" + url;
+        detailLog += ",param=[" + param + "]";
+
+        return detailLog;
+    },
+
+    /**
      * C#のDateTimeをシリアライズした文字列からJavaScriptのDateオブジェクトを生成する
      * @param {string} str - シリアライズ文字列
      * @return {Date} 引数と対応する日時オブジェクト

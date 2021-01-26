@@ -1608,7 +1608,8 @@ var L30332Const;
                              if ($.isFunction(callback)) {
                                  callback();
                              }
-                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown, true);
+                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown,
+                                 L30332Model.Setting.Action.GetAllCstmr, "");
                              dfd.reject();
                          });
             return dfd.promise();
@@ -1631,7 +1632,8 @@ var L30332Const;
                           },
 
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown, true);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown,
+                                  L30332Model.Setting.Action.GetTFloorCstmr, "cdTFloor=" + aTFloor);
                           });
         },
 
@@ -1688,7 +1690,8 @@ var L30332Const;
                               L30332.setScChipStatusEvent($(L30332Const.SC_STATUS));
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
+                                 L30332Model.Setting.Action.GetSc, "");
                           });
         },
 
@@ -2109,7 +2112,7 @@ var L30332Const;
         },
 
         /* aJaxエラー時の処理 */
-        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown, isTimeoutInfoLog) {
+        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown, url, param) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
             if (msg != undefined && msg != "") {
                 msg = msg + ":";
@@ -2117,15 +2120,15 @@ var L30332Const;
             console.error(msg + err);
             L3Common.LoadComplete();
 
-            if (isTimeoutInfoLog) {
-                if (textStatus === "timeout") {
-                    // タイムアウトはインフォログに出力
-                    Common.infoLog(msg + err);
-                } else {
-                    Common.errorLog(msg + err);
-                }
+            var detailLog = msg + err;
+            detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, param);
+
+            // サーバーにlog送信
+            if (textStatus === "timeout") {
+                // タイムアウトはインフォログに出力
+                Common.infoLog(detailLog);
             } else {
-                Common.errorLog(msg + err); // サーバーにエラーlog送信
+                Common.errorLog(detailLog);
             }
         },
 
