@@ -1405,7 +1405,15 @@ var app = {
                 detailLog += ",errorThrown=" + errorThrown;
                 detailLog += ",url=" + L30341Model.Setting.Action.GetFreeWash;
                 detailLog += ",param=[";
-                detailLog += "tList=" + selectData;
+                detailLog += "tList=[";
+                selectData.forEach(function(row){
+                    detailLog += "[";
+                    detailLog += "CdRtt=" + row.CdRtt;
+                    detailLog += ",NoRchip=" + row.NoRchip;
+                    detailLog += ",CdCstmr=" + row.CdCstmr;
+                    detailLog += "],";
+                });
+                detailLog = detailLog.slice(0, -1);
                 detailLog += "]";
 
                 if (textStatus == "parsererror") {
