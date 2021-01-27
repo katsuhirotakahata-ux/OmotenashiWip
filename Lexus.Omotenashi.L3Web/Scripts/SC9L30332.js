@@ -1697,6 +1697,7 @@ var L30332Const;
                               if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
                                   L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
                                      L30332Model.Setting.Action.GetSc, {});
+                                     L30332Model.Setting.Action.GetSc, {}, L3Const2.MESSAGE.INFO);
                               } else {
                                   L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
                                      L30332Model.Setting.Action.GetSc, "");
