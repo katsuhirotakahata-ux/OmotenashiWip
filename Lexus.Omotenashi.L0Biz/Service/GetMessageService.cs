@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Util;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -22,12 +23,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private static Dictionary<string, Dictionary<string, Dictionary<string, string>>> messages = null;
 
+        /// <summary>
+        /// ロック用オブジェクト
+        /// </summary>
+        private static Object lockObject = new Object();
+
         public string GetMessage(Msg message, string cdKaisya, string cdTenpo)
         {
-            if (messages == null)
+            // GetAllMessages(L0DbAccessContext)を複数呼び出さないようにロックをかける
+            lock (lockObject)
             {
-                GetAllMessages(this.DbContext);
+                if (messages == null)
+                {
+                    GetAllMessages(this.DbContext);
+                }
+                else
+                {
+                    var currentMethod = MethodBase.GetCurrentMethod();
+                    var sb = new StringBuilder();
+                    sb.Append(this.GetType().FullName + ".");
+                    sb.Append(currentMethod.Name + ": ");
+                    sb.Append("メッセージ情報は取得済みであるため、データ取得処理をスキップします");
+                    sb.Append("(message:").Append(message.ToString());
+                    sb.Append(", cdKaisya:").Append(cdKaisya);
+                    sb.Append(", cdTenpo:").Append(cdTenpo).Append(")");
+
+                    Log.Info(sb.ToString());
+                }
             }
+
             string msgstr = message.ToString();
             Dictionary<string, Dictionary<string, string>> messageNode;
             if (!messages.TryGetValue(message.ToString(), out messageNode))
