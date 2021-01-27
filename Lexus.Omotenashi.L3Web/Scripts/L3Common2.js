@@ -390,11 +390,11 @@ L3Common = {
      * @param {string} textStatus - 
      * @param {string} errorThrown - 
      * @param {string} url - 通信時URL
-     * @param {string} param - key=valのカンマ区切り文字列
+     * @param {string} param - 通信時のパラメータ
      */
     getAjaxErrorMessageDetail: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
         var detailLog = "";
-        detailLog += ",XMLHttpRequest.status=" + XMLHttpRequest.status;
+        detailLog += "XMLHttpRequest.status=" + XMLHttpRequest.status;
         detailLog += ",XMLHttpRequest.statusText=" + XMLHttpRequest.statusText;
         detailLog += ",XMLHttpRequest.readyState=" + XMLHttpRequest.readyState;
         detailLog += ",textStatus=" + textStatus;

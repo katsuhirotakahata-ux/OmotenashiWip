@@ -2145,7 +2145,7 @@ var L30332Const;
             console.error(msg + err);
             L3Common.LoadComplete();
 
-            var detailLog = msg + err;
+            var detailLog = msg + err + ",";
             detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, param);
 
             // サーバーにlog送信
