@@ -230,6 +230,14 @@ L3Common = {
         return ret;
     },
 
+    /// <summary>
+    /// 文字列のNULL判定
+    /// <summary>
+    /// <param name="str" type="string">判定対象</param>
+    isNullOrEmptyStr: function (str) {
+        return !(str != null && str != "");
+    },
+
     /**
      * 日付フォーマット処理
      * @param {Date} date - 対象

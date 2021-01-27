@@ -1936,11 +1936,20 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              var dialogMsg = "";
+                              var logLevel = 0;
+
                               if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
-                                  L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param);
+                                  dialogMsg = L30332Model.ErrMsg[19];
+                                  logLevel = L3Const2.MESSAGE.INFO;
                               } else {
-                                  L30332Biz.aJaxErr2(L30332Model.ErrMsg[9], L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param);
+                                  dialogMsg = L30332Model.ErrMsg[9];
+                                  logLevel = L3Const2.MESSAGE.ERR;
+
                               }
+
+                              // 共通エラー処理の呼び出し
+                              L30332Biz.aJaxErr2(dialogMsg, L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param, logLevel);
                           });
         },
 
@@ -2184,15 +2193,14 @@ var L30332Const;
          * 　②タイムアウト時はInfoログで出力
          * 　③ダイアログ出力とログ出力でメッセージが異なる
          */
-        aJaxErr2: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param) {
+        aJaxErr2: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param,logLevel) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
 
-            if (logMsg != undefined && logMsg != "") {
+            if (!L3Common.isNullOrEmptyStr(logMsg))
                 logMsg = logMsg + ":";
-            }
-            if (dialogMsg != undefined && dialogMsg != "") {
+
+            if (!L3Common.isNullOrEmptyStr(dialogMsg))
                 dialogMsg = dialogMsg + ":";
-            }
 
             console.error(logMsg + err);
             L3Common.ErrDailog(dialogMsg + err);
@@ -2201,10 +2209,13 @@ var L30332Const;
             var detailLog = logMsg + err;
             detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
 
-            if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
-                Common.infoLog(detailLog);
-            } else {
-                Common.errorLog(detailLog);
+            switch (logLevel) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                case L3Const2.MESSAGE.ERR:
+                    Common.errorLog(detailLog);
+                    break;
             }
         },
     };
