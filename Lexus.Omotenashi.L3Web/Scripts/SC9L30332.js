@@ -2197,10 +2197,10 @@ var L30332Const;
         aJaxErr2: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param,logLevel) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
 
-            if (!L3Common.isNullOrEmptyStr(logMsg))
+            if (!L3Common.isNullOrEmptyString(logMsg))
                 logMsg = logMsg + ":";
 
-            if (!L3Common.isNullOrEmptyStr(dialogMsg))
+            if (!L3Common.isNullOrEmptyString(dialogMsg))
                 dialogMsg = dialogMsg + ":";
 
             console.error(logMsg + err);

@@ -234,7 +234,7 @@ L3Common = {
     /// 文字列のNULL判定
     /// <summary>
     /// <param name="str" type="string">判定対象</param>
-    isNullOrEmptyStr: function (str) {
+    isNullOrEmptyString: function (str) {
         return !(str != null && str != "");
     },
 
