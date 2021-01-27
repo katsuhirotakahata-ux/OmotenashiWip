@@ -55,7 +55,7 @@ var L30332Const;
         DRAG_DISTANCE: 30,                        // ドラッグ開始と判定するまでの移動量
 
         ERROR_TYPE: {
-            TIMEOUT: 'timeout',
+            TIMEOUT: 'timeout',                 // ajax通信時のtextStatusの値でエラー判別する際に使用
         },
 
 
