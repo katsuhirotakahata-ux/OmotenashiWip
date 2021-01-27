@@ -2207,13 +2207,13 @@ var L30332Const;
             L3Common.LoadComplete();
 
             var detailLog = logMsg + err;
-            detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
+            detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
 
             switch (logLevel) {
                 case L3Const2.MESSAGE.INFO:
                     Common.infoLog(detailLog);
                     break;
-                case L3Const2.MESSAGE.ERR:
+                default:
                     Common.errorLog(detailLog);
                     break;
             }
