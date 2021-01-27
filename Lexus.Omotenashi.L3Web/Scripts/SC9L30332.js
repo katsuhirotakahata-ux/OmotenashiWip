@@ -1694,7 +1694,7 @@ var L30332Const;
                               L30332.setScChipStatusEvent($(L30332Const.SC_STATUS));
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              if (textStatus === "timeout") {
+                              if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
                                   L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
                                      L30332Model.Setting.Action.GetSc, {});
                               } else {
@@ -2140,7 +2140,7 @@ var L30332Const;
             detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, param);
 
             // サーバーにlog送信
-            if (textStatus === "timeout") {
+            if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
                 // タイムアウトはインフォログに出力
                 Common.infoLog(detailLog);
             } else {
