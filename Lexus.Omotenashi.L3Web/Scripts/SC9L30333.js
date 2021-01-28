@@ -505,11 +505,12 @@ var L30333Const
         loadAllVisitor: function () {
             var p = new $.Deferred();
 
+            var url = L30333Model.Setting.Action.GET_ALL_VISITOR;
             var param = {
                 floorCd: L30333Model.Setting.Floor
             };
             // 部分ビュー取得
-            L3Common.getPartialView(L30333Model.Setting.Action.GET_ALL_VISITOR, param,
+            L3Common.getPartialView(url, param,
                 function (data) {
                     var chips = $($.parseHTML(data.trim())).filter('.L30337-chip-wrap')
                     // 各チップを表示エリアに振り分け
@@ -549,11 +550,7 @@ var L30333Const
                     p.resolve()
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                        ? L3Const2.MESSAGE.INFO
-                        : L3Const2.MESSAGE.ERR;
-                    L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                        'loadAllVisitor', L30333Model.Setting.Action.GET_ALL_VISITOR, param, level);
+                    L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'loadAllVisitor', url, param);
                 })
             return p
         },
@@ -569,11 +566,12 @@ var L30333Const
                 return p;
             }
 
+            var url = L30333Model.Setting.Action.GET_VISITOR_GROUP;
             var param = {
                 rttId: rttId
             };
             // 部分ビュー取得
-            L3Common.getPartialView(L30333Model.Setting.Action.GET_VISITOR_GROUP, param,
+            L3Common.getPartialView(url, param,
                 function (data) {
                     var chips = $($.parseHTML(data)).filter('.L30337-chip-wrap')
                     // 各チップを更新
@@ -612,11 +610,7 @@ var L30333Const
                     p.resolve()
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                        ? L3Const2.MESSAGE.INFO
-                        : L3Const2.MESSAGE.ERR;
-                    L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                        'loadVisitorGroup', L30333Model.Setting.Action.GET_VISITOR_GROUP, param, level);
+                    L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'loadVisitorGroup', url, param);
                 })
             return p
         },
@@ -633,12 +627,13 @@ var L30333Const
                 return p
             }
 
+            var url = L30333Model.Setting.Action.GET_TABLE_DATA;
             var param = {
                 areaCd: areaCd,
                 tableId: tableNo
             };
             // 部分ビュー取得
-            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_TABLE_DATA, param,
+            var p = L3Common.getPartialView(url, param,
                 function (data) {
                     var chips = $($.parseHTML(data)).find('.L30337-chip-wrap')
                     var table = $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
@@ -706,11 +701,7 @@ var L30333Const
                     L30333.checkAllScrollButton()
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                        ? L3Const2.MESSAGE.INFO
-                        : L3Const2.MESSAGE.ERR;
-                    L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                        'loadVisitorTable', L30333Model.Setting.Action.GET_TABLE_DATA, param, level);
+                    L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'loadVisitorTable', url, param);
                 })
             return p
         },
@@ -1094,6 +1085,16 @@ var L30333Const
             if (dialogMsg !== undefined) {
                 L3Common.ErrDailog(dialogMsg);
             }
+        },
+
+        /**
+         * aJaxエラー時の処理(チップデータ取得失敗時)
+         */
+        aJaxErrChipDataFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+            var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
+                ? L3Const2.MESSAGE.INFO
+                : L3Const2.MESSAGE.ERR;
+            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, level);
         },
 
         /**
@@ -1913,11 +1914,12 @@ var L30333Const
          * @param {string} tableNo - テーブルNo
          */
         createChip: function (rttId, chipNo, areaCd, tableNo) {
+            var url = L30333Model.Setting.Action.GET_CHIP_DATA;
             var param = {
                 rttId: rttId,
                 chipNo: chipNo
             };
-            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA, param,
+            var p = L3Common.getPartialView(url, param,
                 function (ret) {
                     if (ret === -1) {
                         L3Common.ErrDailog("お客様情報の取得に失敗しました。\n画面を更新してください。");
@@ -1949,12 +1951,7 @@ var L30333Const
                     })
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-
-                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                        ? L3Const2.MESSAGE.INFO
-                        : L3Const2.MESSAGE.ERR;
-                    L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                        'createChip', L30333Model.Setting.Action.GET_CHIP_DATA, param, level);
+                    L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'createChip', url, param);
                 })
             return p
         },
@@ -1969,11 +1966,12 @@ var L30333Const
             if (elm.length == 0)
                 return
 
+            var url = L30333Model.Setting.Action.GET_CHIP_DATA;
             var param = {
                 rttId: rttId,
                 chipNo: chipNo
             };
-            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA, param);
+            var p = L3Common.getPartialView(url, param);
             p.done(function (ret) {
                 if (ret === -1) {
                     L3Common.ErrDailog("お客様情報の取得に失敗しました。\n画面を更新してください。");
@@ -1997,11 +1995,7 @@ var L30333Const
                 }
             })
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
-                var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                    ? L3Const2.MESSAGE.INFO
-                    : L3Const2.MESSAGE.ERR;
-                L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                    'updateChip', L30333Model.Setting.Action.GET_CHIP_DATA, param, level);
+                L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'updateChip', url, param);
             });
         },
 
@@ -2668,16 +2662,18 @@ $(function () {
     gPushQueue.pushIntervalTimer = 100
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
+        var url = "";
         var param = {};
         pushData.forEach(function (elm) {
             log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para)
             switch (elm.id) {
                 case 2030:  // 来店受付通知
+                    url = L30333Model.Setting.Action.GET_CHIP_AREA;
                     param = {
                         rttId: elm.para.rttCd,
                         chipNo: 1
                     };
-                    L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA, param,
+                    L3Common.post(url, param,
                         function (model) {
                             var chip = L30333.getChipElement(elm.para.rttCd, 1)
                             if (chip.length > 0) {
@@ -2689,21 +2685,18 @@ $(function () {
                             L30333.closePopup(model.AreaCode)
                         },
                         function (XMLHttpRequest, textStatus, errorThrown) {
-                            var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                                ? L3Const2.MESSAGE.INFO
-                                : L3Const2.MESSAGE.ERR;
-                            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                                'push 2030', L30333Model.Setting.Action.GET_CHIP_AREA, param, level);
+                            L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'push 2030', url, param);
                         });
 
                     L30336.load()
                     break
                 case 2330:  //来店通知
+                    url = L30333Model.Setting.Action.GET_CHIP_AREA;
                     param = {
                         rttId: elm.para.rttCd,
                         chipNo: 1
                     };
-                    L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA, param,
+                    L3Common.post(url, param,
                         function (model) {
                             var chip = L30333.getChipElement(elm.para.rttCd, 1)
                             if (chip.length > 0) {
@@ -2714,11 +2707,7 @@ $(function () {
                             }
                         },
                         function (XMLHttpRequest, textStatus, errorThrown) {
-                            var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                                ? L3Const2.MESSAGE.INFO
-                                : L3Const2.MESSAGE.ERR;
-                            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                                'push 2330', L30333Model.Setting.Action.GET_CHIP_AREA, param, level);
+                            L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'push 2330', url, param);
                         });
 
                     L30336.load()
@@ -2801,21 +2790,18 @@ $(function () {
                     else if (elm.para.operationKbn == '1') {    // 退店キャンセル
                         var chip = L30333.getChipElement(elm.para.rttCd, 1)
                         if (chip.length == 0) {
+                            url = L30333Model.Setting.Action.GET_CHIP_AREA;
                             param = {
                                 rttId: elm.para.rttCd,
                                 chipNo: elm.para.ChipNo
                             };
-                            L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA, param,
+                            L3Common.post(url, param,
                                 function (model) {
                                     L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
                                     L30333.closePopup(model.AreaCode)
                                 },
                                 function (XMLHttpRequest, textStatus, errorThrown) {
-                                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
-                                        ? L3Const2.MESSAGE.INFO
-                                        : L3Const2.MESSAGE.ERR;
-                                    L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
-                                        'push 4120', L30333Model.Setting.Action.GET_CHIP_AREA, param, level);
+                                    L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'push 4120', url, param);
                                 })
                         }
                     }
