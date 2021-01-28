@@ -57,6 +57,9 @@ var L30332Const;
         ERROR_TYPE: {
             TIMEOUT: 'timeout',                 // ajax通信時のtextStatusの値でエラー判別する際に使用
         },
+        RESULT_CODE: {
+            DB_DUPLICATE: -2,                 // ajax通信時の返却値の判別に使用
+        },
 
 
     },
@@ -1859,16 +1862,32 @@ var L30332Const;
         /* 作業報告登録 */
         SetWorkStatus: function (arttId, adelay, acomp, achipno) {
 
-            L3Common.post(L30332Model.Setting.Action.SetWorkStatus,
-                          {
-                              rttId: arttId,
-                              delay: adelay,
-                              comp: acomp,
-                              chipno: achipno
-                          },
+            var url = L30332Model.Setting.Action.SetWorkStatus;
+            var param = {
+                rttId: arttId,
+                delay: adelay,
+                comp: acomp,
+                chipno: achipno
+            };
+
+            L3Common.post(url,
+                          param,
                           function (data, textStatus, xhr) {
                               if (data != "0") {
-                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[6]);
+                                  var dialogMsg = '';
+                                  var logMsg =  L30332Model.ErrMsg[6];
+                                  var logLevel = 0;
+
+                                  if (data == L30332Const.RESULT_CODE.DB_DUPLICATE.toString()) {
+                                      dialogMsg = L30332Model.ErrMsg[20];
+                                      logLevel = L3Const2.MESSAGE.INFO;
+                                  } else {
+                                      dialogMsg = L30332Model.ErrMsg[6];
+                                      logLevel = L3Const2.MESSAGE.ERR;
+                                  }
+
+                                  // 共通エラー処理の呼び出し
+                                  L30332Biz.aJaxRetunCodeErr(dialogMsg, logMsg, data, xhr, textStatus, url, param, logLevel);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2208,6 +2227,36 @@ var L30332Const;
 
             var detailLog = logMsg + err;
             detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
+
+            switch (logLevel) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                default:
+                    Common.errorLog(detailLog);
+                    break;
+            }
+        },
+
+
+        /*
+         * ajaxのリターンコードがエラー時の処理
+         * 対応No:不具合-115
+         */
+        aJaxRetunCodeErr: function (dialogMsg, logMsg, resultCode, XMLHttpRequest, textStatus, url, param, logLevel) {
+
+            if (!L3Common.isNullOrEmptyString(logMsg))
+                logMsg = logMsg + ":";
+
+            if (!L3Common.isNullOrEmptyString(dialogMsg))
+                dialogMsg = dialogMsg + ":";
+
+            console.error(logMsg + resultCode);
+            L3Common.ErrDailog(dialogMsg + resultCode);
+            L3Common.LoadComplete();
+
+            var detailLog = logMsg + resultCode;
+            detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, resultCode, url, JSON.stringify(param));
 
             switch (logLevel) {
                 case L3Const2.MESSAGE.INFO:
