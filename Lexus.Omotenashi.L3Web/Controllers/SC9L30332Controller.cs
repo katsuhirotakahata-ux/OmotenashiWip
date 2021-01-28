@@ -41,7 +41,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             cp = new CommonParameter(func, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
         }
-
+        /// <summary>
+        /// エラーコード
+        /// </summary>
+        private const int DB_DUPLICATE = -2;
+        
         /// <summary>
         /// 外出エリア移動かの区分
         /// </summary>
@@ -735,6 +739,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+
+                // 一意制約違反でcatchされた場合はデータ重複エラーのエラーコードをセットする
+                if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint)) {
+                    ret = DB_DUPLICATE;
+                }
+
             }
 
             Log.Trace(cp.TraceEnd());
