@@ -825,6 +825,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 来店通知情報の取得(目的確定用 兼 洗車来店対応用)
                 var raitenTutiPurpose = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
 
+                // 来店通知情報取得にて当日以外の来店通知IDを引数に設定した場合
+                if(raitenTutiPurpose.CdRtt == 0)
+                {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
+                    // インフォログを出力し、画面にエラーメッセージを表示する
+                    Log.Info(string.Format("当日の来店ではない来店通知IDです。来店通知ID：{0}", RaitenTutiId));
+                    resultCode = "9999"; 
+                    message = Message[Msg.MSG20115016];
+
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+
                 // 来店目的取得
                 List<VisitPurposeModel> visitPurposes = l0SvcCon.VisitPurposeInfo.GetVisitPurposeDataFromView(
                                                                                     raitenTutiPurpose.CdKaisya,
