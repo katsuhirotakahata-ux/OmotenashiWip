@@ -1399,7 +1399,7 @@ var app = {
                 }
             }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
                 // 退店登録エラー処理の呼び出し
-                L30341Biz.registOutsideErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.GetFreeWash, selectData);
+                L30341Biz.registOutsideAJaxErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.GetFreeWash, selectData);
             });
         },
 
@@ -1437,7 +1437,7 @@ var app = {
                 }
             }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
                 // 退店登録エラー処理の呼び出し
-                L30341Biz.registOutsideErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.CancelWash, param);
+                L30341Biz.registOutsideAJaxErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.CancelWash, param);
             });
         },
 
@@ -1478,7 +1478,7 @@ var app = {
 
             q.fail(function (XMLHttpRequest, textStatus, errorThrown) {
                 // 退店登録エラー処理の呼び出し
-                L30341Biz.registOutsideErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.RegistOutSide, selectData);
+                L30341Biz.registOutsideAJaxErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.RegistOutSide, selectData);
             });
         },
 
@@ -1778,9 +1778,9 @@ var app = {
         },
 
         /**
-         * 退店処理エラー時の処理
+         * 退店処理中のaJaxエラー時の処理
          */
-        registOutsideErr: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
+        registOutsideAJaxErr: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
             // エラー処理
             var dialogMsg = "";
             var logLevel = 0;
