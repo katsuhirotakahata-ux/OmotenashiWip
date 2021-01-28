@@ -186,8 +186,12 @@ var app = {
         /**
          * 更新対象区分
          */
-        UPDATE_KEY:     0,      //鍵区分
-        UPDATE_PAERA:   1     //駐車エリア
+        UPDATE_KEY:   0,      //鍵区分
+        UPDATE_PAERA: 1,      //駐車エリア
+        
+        ERROR_TYPE: {
+            SESSION_TIMEOUT: 'parsererror',                 // ajax通信時のtextStatusの値でエラー判別する際に使用
+        },
     },
 
     /////////
@@ -1394,25 +1398,8 @@ var app = {
                     );
                 }
             }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
-
-                // エラー処理
-                var dialogMsg = "";
-                var logLevel = 0;
-
-                if (textStatus == "parsererror") {
-                    // セッションタイムアウト
-                    dialogMsg = L30341Model.ErrMsg[7];
-                    logLevel = L3Const2.MESSAGE.INFO;
-                } else {
-                    dialogMsg = L30341Model.ErrMsg[1];
-                    logLevel = L3Const2.MESSAGE.ERR;
-                }
-
-                // 共通エラー処理の呼び出し
-                L30341Biz.aJaxErr(dialogMsg, "退店処理API失敗", XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.GetFreeWash, selectData, logLevel);
-
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
+                // 退店登録エラー処理の呼び出し
+                L30341Biz.registOutsideErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.GetFreeWash, selectData);
             });
         },
 
@@ -1449,25 +1436,8 @@ var app = {
                     L30341Biz.RegistCustomerOutside(selectData);
                 }
             }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
-
-                // エラー処理
-                var dialogMsg = "";
-                var logLevel = 0;
-
-                if (textStatus == "parsererror") {
-                    // セッションタイムアウト
-                    dialogMsg = L30341Model.ErrMsg[7];
-                    logLevel = L3Const2.MESSAGE.INFO;
-                } else {
-                    dialogMsg = L30341Model.ErrMsg[1];
-                    logLevel = L3Const2.MESSAGE.ERR;
-                }
-
-                // 共通エラー処理の呼び出し
-                L30341Biz.aJaxErr(dialogMsg, "退店処理API失敗", XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.CancelWash, param, logLevel);
-
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
+                // 退店登録エラー処理の呼び出し
+                L30341Biz.registOutsideErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.CancelWash, param);
             });
         },
 
@@ -1507,25 +1477,8 @@ var app = {
             });
 
             q.fail(function (XMLHttpRequest, textStatus, errorThrown) {
-
-                // エラー処理
-                var dialogMsg = "";
-                var logLevel = 0;
-
-                if (textStatus == "parsererror") {
-                    // セッションタイムアウト
-                    dialogMsg = L30341Model.ErrMsg[7];
-                    logLevel = L3Const2.MESSAGE.INFO;
-                } else {
-                    dialogMsg = L30341Model.ErrMsg[1];
-                    logLevel = L3Const2.MESSAGE.ERR;
-                }
-
-                // 共通エラー処理の呼び出し
-                L30341Biz.aJaxErr(dialogMsg, "退店処理API失敗", XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.RegistOutSide, selectData, logLevel);
-
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
+                // 退店登録エラー処理の呼び出し
+                L30341Biz.registOutsideErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.RegistOutSide, selectData);
             });
         },
 
@@ -1825,26 +1778,40 @@ var app = {
         },
 
         /**
+         * 退店処理エラー時の処理
+         */
+        registOutsideErr: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
+            // エラー処理
+            var dialogMsg = "";
+            var logLevel = 0;
+
+            if (textStatus == L30341Const.ERROR_TYPE.SESSION_TIMEOUT) {
+                // セッションタイムアウト
+                dialogMsg = L30341Model.ErrMsg[7];
+                logLevel = L3Const2.MESSAGE.INFO;
+            } else {
+                dialogMsg = L30341Model.ErrMsg[1];
+                logLevel = L3Const2.MESSAGE.ERR;
+            }
+
+            L30341Biz.aJaxErr(dialogMsg, "退店処理API失敗", XMLHttpRequest, textStatus, errorThrown, url, param, logLevel);
+        },
+
+        /**
          * aJaxエラー時の処理
-         * 
-         * @Param {string} エラーログ用メッセージ
          */
         aJaxErr: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param, logLevel) {
-            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-
-            if (!L3Common.isNullOrEmptyString(logMsg))
-                logMsg = logMsg + ":";
-
-            if (!L3Common.isNullOrEmptyString(dialogMsg))
-                dialogMsg = dialogMsg + ":";
-
-            console.error(logMsg + err);
-            L3Common.ErrDailog(dialogMsg + err);
+            L3Common.ErrDailog(dialogMsg);
             L3Common.LoadComplete();
 
-            var detailLog = logMsg + err;
+            // ログ出力する文字列を生成
+            var detailLog = logMsg;
             detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
 
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            // サーバーにlog送信
             switch (logLevel) {
                 case L3Const2.MESSAGE.INFO:
                     Common.infoLog(detailLog);
@@ -1853,7 +1820,7 @@ var app = {
                     Common.errorLog(detailLog);
                     break;
             }
-        }
+        },
     }
 })();
 
