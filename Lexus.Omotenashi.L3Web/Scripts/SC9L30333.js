@@ -549,7 +549,7 @@ var L30333Const
                     p.resolve()
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-                    var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                         ? L3Const2.MESSAGE.INFO
                         : L3Const2.MESSAGE.ERR;
                     L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -612,7 +612,7 @@ var L30333Const
                     p.resolve()
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-                    var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                         ? L3Const2.MESSAGE.INFO
                         : L3Const2.MESSAGE.ERR;
                     L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -706,7 +706,7 @@ var L30333Const
                     L30333.checkAllScrollButton()
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-                    var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                         ? L3Const2.MESSAGE.INFO
                         : L3Const2.MESSAGE.ERR;
                     L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -1076,15 +1076,19 @@ var L30333Const
          * aJaxエラー時の処理(ログレベル指定)
          */
         aJaxErrLogLevel: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, level, dialogMsg) {
-            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-
-            var detailLog = logMsg + ":" + err + ",";
+            var detailLog = logMsg + ",";
             detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
 
-            if (level === L3Const2.MESSAGE.INFO) {
-                Common.infoLog(detailLog);
-            } else {
-                Common.errorLog(detailLog);
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            switch (level) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                default:
+                    Common.errorLog(detailLog);
+                    break;
             }
             // ダイアログメッセージがあればダイアログ表示
             if (dialogMsg !== undefined) {
@@ -1946,7 +1950,7 @@ var L30333Const
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
 
-                    var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                         ? L3Const2.MESSAGE.INFO
                         : L3Const2.MESSAGE.ERR;
                     L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -1993,7 +1997,7 @@ var L30333Const
                 }
             })
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
-                var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                     ? L3Const2.MESSAGE.INFO
                     : L3Const2.MESSAGE.ERR;
                 L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -2685,7 +2689,7 @@ $(function () {
                             L30333.closePopup(model.AreaCode)
                         },
                         function (XMLHttpRequest, textStatus, errorThrown) {
-                            var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                            var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                                 ? L3Const2.MESSAGE.INFO
                                 : L3Const2.MESSAGE.ERR;
                             L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -2710,7 +2714,7 @@ $(function () {
                             }
                         },
                         function (XMLHttpRequest, textStatus, errorThrown) {
-                            var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                            var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                                 ? L3Const2.MESSAGE.INFO
                                 : L3Const2.MESSAGE.ERR;
                             L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
@@ -2807,7 +2811,7 @@ $(function () {
                                     L30333.closePopup(model.AreaCode)
                                 },
                                 function (XMLHttpRequest, textStatus, errorThrown) {
-                                    var level = textStatus === L30333Const.ERROR_TYPE.TIMEOUT
+                                    var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                                         ? L3Const2.MESSAGE.INFO
                                         : L3Const2.MESSAGE.ERR;
                                     L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown,
