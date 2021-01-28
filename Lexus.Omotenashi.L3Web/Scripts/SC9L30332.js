@@ -1887,7 +1887,7 @@ var L30332Const;
                                   }
 
                                   // 共通エラー処理の呼び出し
-                                  L30332Biz.aJaxRetunCodeErr(dialogMsg, logMsg, data, xhr, textStatus, url, param, logLevel);
+                                  L30332Biz.aJaxReturnCodeErr(dialogMsg, logMsg, data, xhr, textStatus, url, param, logLevel);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2238,7 +2238,7 @@ var L30332Const;
          * ajaxのリターンコードがエラー時の処理
          * 対応No:不具合-115
          */
-        aJaxRetunCodeErr: function (dialogMsg, logMsg, resultCode, XMLHttpRequest, textStatus, url, param, logLevel) {
+        aJaxReturnCodeErr: function (dialogMsg, logMsg, resultCode, XMLHttpRequest, textStatus, url, param, logLevel) {
             L3Common.ErrDailog(dialogMsg);
             L3Common.LoadComplete();
 
