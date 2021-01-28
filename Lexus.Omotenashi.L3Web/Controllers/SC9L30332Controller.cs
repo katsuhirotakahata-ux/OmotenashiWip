@@ -44,7 +44,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// エラーコード
         /// </summary>
-        private const int DB_DUPLICATE = -2;
+        private const int OTHER_ERROR = -1;     //その他エラー
+        private const int DB_DUPLICATE = -2;    //データ重複エラー
         
         /// <summary>
         /// 外出エリア移動かの区分
@@ -749,6 +750,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         Log.Info(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                         break;
                     default:
+                        ret = OTHER_ERROR;
                         Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                         break;
                 }
