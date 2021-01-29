@@ -61,7 +61,13 @@ var L30333Const
         // ajax通信時のtextStatusの値でエラー判別する際に使用
         ERROR_TYPE: {
             TIMEOUT: 'timeout',
-        }
+        },
+
+        // ajax通信時の返却値の判別に使用
+        RESULT_CODE: {
+            DB_DUPLICATE: -2,                   // 一意制約違反(ORA-00001)発生時
+        },
+
     }
 
     //
@@ -1085,6 +1091,36 @@ var L30333Const
             if (dialogMsg !== undefined) {
                 L3Common.ErrDailog(dialogMsg);
             }
+        },
+
+        /*
+         * ajaxのリターンコードがエラー時の処理
+         * 対応No:不具合-115
+         */
+        aJaxReturnCodeErr: function (logMsg, resultCode, XMLHttpRequest, textStatus, url, param, logLevel, dialogMsg) {
+
+            // ログ出力する文字列を生成
+            var detailLog = logMsg;
+            detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, resultCode, url, JSON.stringify(param));
+
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            // サーバーにlog送信
+            switch (logLevel) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                default:
+                    Common.errorLog(detailLog);
+                    break;
+            }
+
+            // ダイアログメッセージがあればダイアログ表示
+            if (dialogMsg !== undefined) {
+                L3Common.ErrDailog(dialogMsg);
+            }
+            L3Common.LoadComplete();
         },
 
         /**
@@ -2263,18 +2299,37 @@ var L30333Const
          * @param {string} comp - 完了報告完了フラグ
          */
         setWorkStat: function (rttId, chipNo, delay, comp) {
-            var p = L3Common.post(L30333Model.Setting.Action.SET_COMP_STAT,
-                {
-                    rttId: rttId,
-                    chipNo: chipNo,
-                    delayCheck: delay,
-                    compCheck: comp
-                })
-            p.done(function (data) {
-                if (data == -1) {
-                    L30333.errorDialog(2, '作業完了報告ステータス', L3Common.formatString('来店通知ID:{0},チップNo:{1},遅延報告完了フラグ:{2},完了報告フラグ:{3}', rttId, chipNo, delay, comp));
+
+            var url = L30333Model.Setting.Action.SET_COMP_STAT;
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+                delayCheck: delay,
+                compCheck: comp
+            }
+
+            var p = L3Common.post(url, param)
+            p.done(function (data, textStatus, xhr) {
+
+                if (data != 0) {
+
+                    var logMsg = '作業完了報告ステータス';
+                    var dialogMsg = '';
+                    var loglevel = '';
+
+                    // 一意制約違反の場合はメッセージを変える
+                    if (data == L30333Const.RESULT_CODE.DB_DUPLICATE.toString()) {
+                        dialogMsg = L30333Model.ErrMsg['MSG30333021']; // "別の端末で操作されました 画面を更新してください"
+                        loglevel = L3Const2.MESSAGE.INFO;
+                    } else {
+                        dialogMsg = L30333Model.ErrMsg['MSG30333005']; // "作業報告の登録に失敗しました"
+                        loglevel = L3Const2.MESSAGE.ERR;
+                    }
+
+                    // エラーダイアログとログ出力
+                    L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, loglevel, dialogMsg);
                 }
-            });
+            })
             p.fail(L30333.aJaxErr('setWorkStat'))
             return p
         },
