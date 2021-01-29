@@ -1116,6 +1116,21 @@ var L30333Const
         },
 
         /**
+         * aJaxエラー時の処理(スタッフ情報取得失敗時)
+         */
+        aJaxErrScInfoFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+            var logLevel = L3Const2.MESSAGE.ERR;
+            var dialogMsg;
+
+            if (textStatus === L30333Const.ERROR_TYPE.TIMEOUT) {
+                dialogMsg = L30333Model.ErrMsg['MSG30333020'];
+                logLevel = L3Const2.MESSAGE.INFO;
+            }
+
+            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
+        },
+
+        /**
          * エラーダイアログ表示
          * @param {number} kb - メッセージ区分
          * @param {string} funcName - 機能名
@@ -2347,15 +2362,16 @@ var L30333Const
 
         /* スタッフの情報を取得する */
         GetScInfo: function () {
+            var url = L30333Model.Setting.Action.GET_SC;
 
-            return L3Common.getPartialView(L30333Model.Setting.Action.GET_SC, {},
+            return L3Common.getPartialView(url, {},
                           function (data, textStatus, xhr) {
                               L30333.SCRefresh(data);
                               L30333.setScChipDraggable($(L30333Const.SC_CHIP));
                               L30333.setScChipStatusEvent($(L30333Const.SC_STATUS));
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30333Biz.ajaxErrDataNoLog(L30333Model.ErrMsg['MSG30333002']);
+                              L30333.aJaxErrScInfoFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333002'], url, {});
                           });
         },
 
