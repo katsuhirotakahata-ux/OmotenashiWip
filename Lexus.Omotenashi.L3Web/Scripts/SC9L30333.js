@@ -2313,7 +2313,7 @@ var L30333Const
 
                 if (data != 0) {
 
-                    var logMsg = '作業完了報告ステータス';
+                    var logMsg = L30333Model.ErrMsg['MSG30333005'];    // "作業報告の登録に失敗しました"
                     var dialogMsg = '';
                     var loglevel = '';
 
