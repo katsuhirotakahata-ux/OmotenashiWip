@@ -1152,6 +1152,24 @@ var L30333Const
         },
 
         /**
+         * aJaxエラー時の処理(作業報告ラベル押下時)
+         */
+        aJaxErrWorkStatusFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+            var logLevel = L3Const2.MESSAGE.INFO;
+            var dialogMsg = "";
+
+            if (textStatus === L30333Const.ERROR_TYPE.TIMEOUT) {
+                dialogMsg = L30333Model.ErrMsg['MSG30333020'];
+                logLevel = L3Const2.MESSAGE.INFO;
+            } else {
+                dialogMsg = L30333Model.ErrMsg['MSG30333005'];
+                logLevel = L3Const2.MESSAGE.ERR;
+
+            }
+            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
+        },
+
+        /**
          * aJaxエラー時の処理(スタッフ情報取得失敗時)
          */
         aJaxErrScInfoFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
@@ -2308,7 +2326,7 @@ var L30333Const
                 compCheck: comp
             }
 
-            var p = L3Common.post(url, param)
+            var p = L3Common.post(url, param);
             p.done(function (data, textStatus, xhr) {
 
                 if (data != 0) {
@@ -2329,8 +2347,12 @@ var L30333Const
                     // エラーダイアログとログ出力
                     L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, loglevel, dialogMsg);
                 }
-            })
-            p.fail(L30333.aJaxErr('setWorkStat'))
+            });
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+
+                // エラー処理の呼び出し
+                L30333.aJaxErrWorkStatusFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333005'], url, param)
+            });
             return p
         },
 
