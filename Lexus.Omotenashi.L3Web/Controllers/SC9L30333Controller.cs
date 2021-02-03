@@ -984,8 +984,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                Log.Trace(cp.TraceProgress(ex.ToString()));
-
                 // 一意制約違反でcatchされた場合はデータ重複エラーのエラーコードをセットする
                 if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint))
                 {
