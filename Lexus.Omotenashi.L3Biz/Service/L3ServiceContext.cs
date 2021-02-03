@@ -16,12 +16,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         #region 変数定義
 
         #region Views
-        //private ISC9L30302Service _SC9L30302 = null;                      // (廃止)顧客管理画面
-        //private ISC9L30303Service _SC9L30303 = null;                      // (廃止)お客様詳細画面
-        //private ISC9L30305Service _SC9L30305 = null;                      // (廃止)退店画面
         private ISC9L30313Service _SC9L30313 = null;                      // 呈茶マスタ画面
-        //private ISC9L30321Service _SC9L30321 = null;                      // (廃止)スタッフスケジュール登録画面
-        //private ISC9L30328Service _SC9L30328 = null;                      // (廃止)店内利用状況詳細データの取得画面
         private ISC9L30332Service _SC9L30332 = null;                      // 統合画面
         private ISC9L30333Service _SC9L30333 = null;                      // フロア画面
         private ISC9L30334Service _SC9L30334 = null;                      // 退店一覧画面
@@ -29,6 +24,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private ISC9L30337Service _SC9L30337 = null;                      // お客様チップ
         private ISC9L30341Service _SC9L30341 = null;                      // 外出一覧画面
         private ISC9L30342Service _SC9L30342 = null;                      // お客様検索結果一覧画面
+        private ISC9L30918Service _SC9L30918 = null;                      // 
         #endregion
 
         #region Batch
@@ -48,6 +44,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private IIC9L30330Service _IC9L30330 = null;                      // 店内顧客一覧情報取得(ビーコン)WebService
         private IIC9L30414Service _IC9L30414 = null;                      // 洗車待ち時間取得WebService
         private IIC9L30505Service _IC9L30505 = null;                      // 作業応対登録WebService
+        private IIC9L30917Service _IC9L30917 = null;                      // 洗車開始実績登録WebService
+        private IIC9L30919Service _IC9L30919 = null;                      // セルフ洗車／サービス洗車一覧取得WebService
+        private IIC9L30920Service _IC9L30920 = null;                      // 洗車有無切り替えWebService
         #endregion 
 
         #endregion
@@ -65,30 +64,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         #region サービスコンテキスト取得
 
         #region Views
-        ///// <summary>
-        ///// 顧客管理画面
-        ///// </summary>
-        //public ISC9L30302Service SC9L30302
-        //{
-        //    get { return _SC9L30302 ?? (_SC9L30302 = BizProxy<ISC9L30302Service>.Create(new SC9L30302Service((L3ServiceContext)this))); }
-        //}
-
-        ///// <summary>
-        ///// お客様詳細画面
-        ///// </summary>
-        //public ISC9L30303Service SC9L30303
-        //{
-        //    get { return _SC9L30303 ?? (_SC9L30303 = BizProxy<ISC9L30303Service>.Create(new SC9L30303Service((L3ServiceContext)this))); }
-        //}
-
-        ///// <summary>
-        ///// 退店画面
-        ///// </summary>
-        //public ISC9L30305Service SC9L30305
-        //{
-        //    get { return _SC9L30305 ?? (_SC9L30305 = BizProxy<ISC9L30305Service>.Create(new SC9L30305Service((L3ServiceContext)this))); }
-        //}
-
         /// <summary>
         /// 呈茶マスタ画面
         /// </summary>
@@ -96,22 +71,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             get { return _SC9L30313 ?? (_SC9L30313 = BizProxy<ISC9L30313Service>.Create(new SC9L30313Service((L3ServiceContext)this))); }
         }
-
-        ///// <summary>
-        ///// スタッフスケジュール登録画面
-        ///// </summary>
-        //public ISC9L30321Service SC9L30321
-        //{
-        //    get { return _SC9L30321 ?? (_SC9L30321 = BizProxy<ISC9L30321Service>.Create(new SC9L30321Service(this))); }
-        //}
-
-        ///// <summary>
-        ///// 店内利用状況表示画面
-        ///// </summary>
-        //public ISC9L30328Service SC9L30328
-        //{
-        //    get { return _SC9L30328 ?? (_SC9L30328 = BizProxy<ISC9L30328Service>.Create(new SC9L30328Service(this))); }
-        //}
 
         /// <summary>
         /// 統合画面
@@ -168,7 +127,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             get { return _SC9L30342 ?? (_SC9L30342 = BizProxy<ISC9L30342Service>.Create(new SC9L30342Service((L3ServiceContext)this))); }
         }
+
+        /// <summary>
+        /// RFIDタグ紐づけ
+        /// </summary>
+        public ISC9L30918Service SC9L30918
+        {
+            get { return _SC9L30918 ?? (_SC9L30918 = BizProxy<ISC9L30918Service>.Create(new SC9L30918Service((L3ServiceContext)this))); }
+        }
         #endregion
+
 
         #region Batch
         #endregion
@@ -254,6 +222,30 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public IIC9L30505Service IC9L30505Service
         {
             get { return _IC9L30505 ?? (_IC9L30505 = BizProxy<IIC9L30505Service>.Create(new IC9L30505Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 洗車開始実績登録WebService
+        /// </summary>
+        public IIC9L30917Service IC9L30917Service
+        {
+            get { return _IC9L30917 ?? (_IC9L30917 = BizProxy<IIC9L30917Service>.Create(new IC9L30917Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// セルフ洗車／サービス洗車一覧取得WebService
+        /// </summary>
+        public IIC9L30919Service IC9L30919Service
+        {
+            get { return _IC9L30919 ?? (_IC9L30919 = BizProxy<IIC9L30919Service>.Create(new IC9L30919Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 洗車有無切り替えWebService
+        /// </summary>
+        public IIC9L30920Service IC9L30920Service
+        {
+            get { return _IC9L30920 ?? (_IC9L30920 = BizProxy<IIC9L30920Service>.Create(new IC9L30920Service((L3ServiceContext)this))); }
         }
         #endregion
 

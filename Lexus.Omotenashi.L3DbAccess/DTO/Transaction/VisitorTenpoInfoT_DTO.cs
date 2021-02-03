@@ -42,6 +42,15 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：呈茶指示フラグ</summary>
         public const string KB_TEICYA_SIJI = "KB_TSIJI";
 
+        /// <summary>カラム名：初回呈茶予定日時</summary>
+        //public const string DT_FIRST_TEICYA = "DT_FTEICYA";  //del 2018-02-14
+
+        /// <summary>カラム名：初回呈茶指示フラグ</summary>
+        public const string FL_FIRST_TEICYA = "FL_FTEICYA";
+
+        /// <summary>カラム名：呈茶/再呈茶アラート表示フラグ</summary
+        public const string FL_TEICYA_AREA = "FL_NTEICYA";
+
         /// <summary>カラム名：次回呈茶予定日時</summary>
         public const string DT_NEXT_TEICYA = "DT_NTEICYA";
 
@@ -121,6 +130,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(KB_TEICYA_SIJI)]
         public string KbTeicyaSiji { get; set; }
+
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ
+        /// </summary>
+        [Column(FL_TEICYA_AREA)]
+        public string FlTeicyaArea { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        [Column(FL_FIRST_TEICYA)]
+        public string FlfTeicya { get; set; }
+
 
         /// <summary>
         /// 次回呈茶予定日時

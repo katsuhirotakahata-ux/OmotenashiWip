@@ -1,0 +1,76 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09815Model
+@{
+  ViewBag.Title = "その他目的設定";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09815.css?201908270000">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09815.js?201908270000"></script>
+  <script>
+    // URL設定
+    SC9L09815.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+
+    // メッセージ設定
+    SC9L09815.MESSAGE.MSG09815001 = '@ViewBag.errMsg1';
+    SC9L09815.MESSAGE.MSG09815002 = '@ViewBag.errMsg2';
+    SC9L09815.MESSAGE.MSG09815003 = '@ViewBag.errMsg3';
+    SC9L09815.MESSAGE.MSG09815004 = '@ViewBag.errMsg4';
+    SC9L09815.MESSAGE.MSG09815005 = '@ViewBag.errMsg5';
+    SC9L09815.MESSAGE.MSG09815006 = '@ViewBag.errMsg6';
+    SC9L09815.MESSAGE.MSG09815007 = '@ViewBag.errMsg7';
+
+    // アクション設定
+    SC9L09815.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09815.ACTIONS.INPUT_CHECK = '@Url.Action("InputCheck")';
+    SC9L09815.ACTIONS.REGISTRATION = '@Url.Action("Registration")';
+
+    // 定数
+    SC9L09815.CONST.MAX_NUMBER = @Model.MaximumNumber;
+  </script>
+}
+
+<!-- Loading -->
+<div id="SC9L09815-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- body部 -->
+<div class="SC9L09815-main">
+  <div class="SC9L09815-contents-area">
+    <div class="SC9L09815-list-area">
+      <div class="SC9L09815-list-header">
+        <div class="SC9L09815-list-no">No</div>
+        <div class="SC9L09815-list-buttonname">ボタン表示名</div>
+        <div class="SC9L09815-list-buttontext">その他目的登録内容</div>
+        <div class="SC9L09815-list-order">表示順</div>
+        <div class="SC9L09815-list-delete">削除</div>
+      </div>
+      <div class="SC9L09815-list-edit">
+        <div class="SC9L09815-list-edit-inner">
+          <div class="SC9L09815-list-edit-input-area">
+            <input class="SC9L09815-list-edit-add-text" placeholder="ボタン表示名" type="text" maxlength="20"/>
+            <input class="SC9L09815-list-edit-add-value" placeholder="その他目的登録内容" type="text" maxlength="40"/>
+            <input class="SC9L09815-list-edit-add-btn" type="button" value="＋">
+          </div>
+          <div class="SC9L09815-list-edit-description">※ @Model.MaximumNumber 個まで登録可能</div>
+        </div>
+      </div>
+      <div class="SC9L09815-list-body">
+
+      </div>
+    </div>
+  </div>
+  <div class="SC9L09815-button-area">
+    <div id="SC9L09815-cancel-button" class="SC9L09815-button">キャンセル</div>
+    <div id="SC9L09815-regist-button" class="SC9L09815-button">登録</div>
+  </div>
+</div>
+<!-- body部 -->

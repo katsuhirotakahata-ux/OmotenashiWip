@@ -11,21 +11,8 @@
         <tr>
             <td>@item.KjRikusim @item.KbNosyasyu @item.CdNogyotaid @item.NoNoseiri</td>
             
-            @if (string.IsNullOrWhiteSpace(item.MjColor))
-            {
-                <td>@item.MjSyamei</td>
-            }
-            else
-            {
-                string colName = ChangeUtility.ChangeColorName(item.CdKaisya, item.MjColor);
-                if (string.IsNullOrWhiteSpace(colName)) { 
-                    <td>@item.MjSyamei ( @item.MjColor )</td>
-                }
-                else {
-                    <td>@item.MjSyamei ( @colName )</td>
-                }
-            }
-
+            <td>@item.Color</td>
+           
             <td>
                 @item.GetCustNameForDisplay()
                 @if (!string.IsNullOrWhiteSpace(item.KjSiyosya)) {
@@ -36,7 +23,7 @@
             <td class="Ellipsis">@item.KjTenpomei</td>
             <td class="Ellipsis">@item.KjTntsc</td>
             <td>
-                <div>@Html.Raw(item.FgYoteiCell)</div>
+                <div>@Html.Raw(item.YoteiCell)</div>
             </td>
             @Html.HiddenFor(model => item.KjRikusim)
             @Html.HiddenFor(model => item.KbNosyasyu)

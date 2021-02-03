@@ -148,5 +148,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdYoyaku">予約ID</param>
         void DeleteReservation(decimal cdYoyaku);
 
+        /// <summary>
+        /// 洗車区分の判定
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="kbSensha">洗車区分</param>
+        /// <returns>洗車区分判定モデル</returns>
+        SenshaKbModel CheckKbSensha(string kaisyaCd, string tenpoCd, decimal cdRtt, string kbSensha = "Unspecified");
+
     }
 }

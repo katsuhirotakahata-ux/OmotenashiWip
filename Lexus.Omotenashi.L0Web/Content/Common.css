@@ -112,6 +112,18 @@ LoadingIcon */
   background-color: black;
   -webkit-tap-highlight-color: #000000;
 }
+.common-loading {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: absolute;
+  z-index: 5000;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+}
 #imgLoadingIcon {
 	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
 }
@@ -134,6 +146,17 @@ overlay */
   background-color: rgba(0, 0, 0, 0.5);
 }
 
+.common-overlay {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: absolute;
+  z-index: 500;
+  -webkit-tap-highlight-color: #000000;
+  background-color: rgba(0, 0, 0, 0.5);
+}
 /*=======================================================*/
 
 .page-title {
@@ -523,3 +546,9 @@ input[type='text'], input[type='password'], textarea, #okonomiEdit {
     input[type='text']:focus, input[type='password']:focus, textarea:focus, #okonomiEdit:focus {
         background-color: #00ffff!important;
     }
+
+.Ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

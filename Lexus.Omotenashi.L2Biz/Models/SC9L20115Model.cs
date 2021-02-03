@@ -119,6 +119,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string DelayTime { get; set; }
 
         /// <summary>
+        ///  HurryUp!表示までの時間
+        /// </summary>
+        public int HurryUpDisplayTime { get; set; }
+
+        /// <summary>
         /// 来店目的未選択時のエラーメッセージ
         /// </summary>
         public string MSG20115009 { get; set; }
@@ -157,7 +162,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 来店目的リスト
         /// </summary>
         public List<MokutekiMasterModel> VisitPurposeList { get; set; }
-        
+
+        /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string KbWashManage { get; set; }
+
         #endregion
 
         #region 公開関数

@@ -14,8 +14,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        void Visit(decimal vclCd, decimal cstmrCd, decimal rttCd);
+        void Visit(decimal vclCd, decimal cstmrCd, decimal rttCd, string kaisyaCd, string tenpoCd);
         
         /// <summary>
         /// 来店完了時に実行する

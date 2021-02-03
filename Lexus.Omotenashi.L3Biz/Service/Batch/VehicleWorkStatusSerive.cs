@@ -196,7 +196,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (0 < m_CdSMBYoyakuList.Count)
             {
                 // 作業完了予定日時取得(SMB)
-                List<ChangedWorkEndDateDTO> workEndDateTime = DbContext.VehicleWorkStatus.GetWorkEndDateTime(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+                List<ChangedWorkEndDateDTO> workEndDateTime = DbContext.VehicleWorkStatus.GetWorkEndDateTime(ck.KaisyaCd, ck.TenpoCd, m_CdSMBYoyakuList);
 #if false
                 workEndDateTime = new List<ChangedWorkEndDateDTO>();
                 workEndDateTime.Add(new ChangedWorkEndDateDTO() 
@@ -226,8 +226,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                                                                               TmWorkEnd    = omotenashi.TmSagyoEnd,
                                                                                               DdWorkEndSMB = smb.DdWorkEnd,
                                                                                               TmWorkEndSMB = smb.TmWorkEnd,
-                                                                                          })
-                                                                                          .ToList();
+                                                                                              DtKosin      = smb.DtKosin,
+                                                                                              DtUketsike   = omotenashi.DtUketsike,
+                                                                                          }).Where(x => m_DtLastUpdate <= x.DtUketsike || m_DtLastUpdate <= x.DtKosin).ToList();
                     // 作業完了年月日・時間に差分が有る車両を取得する
                     changedWorkEndModel = workEndModel.Where(data => data.DdWorkEnd != data.DdWorkEndSMB ||
                                                                      data.TmWorkEnd != data.TmWorkEndSMB).ToList();
@@ -293,7 +294,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (0 < m_CdSMBYoyakuList.Count)
             {
                 // 表SMBから作業実績を取得する
-                List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate, m_CdSMBYoyakuList);
+                List<WorkStatusSMBDTO> workStatusSMBList = DbContext.VehicleWorkStatus.GetWorkStatusSMBList(ck.KaisyaCd, ck.TenpoCd, m_CdSMBYoyakuList);
 #if false
                 workStatusSMBList = new List<WorkStatusSMBDTO>();
                 workStatusSMBList.Add(new WorkStatusSMBDTO()
@@ -332,8 +333,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                                                                                           KbKoutei = smb.KbKoutei,
                                                                                           CdRtt = omotenashi.CdRtt,
                                                                                           CdVcl = omotenashi.CdVcl,
+                                                                                          DtUketsike = omotenashi.DtUketsike
 
-                                                                                      }).ToList();
+                                                                                      }).Where(x => m_DtLastUpdate <= x.DtUketsike || m_DtLastUpdate <= x.DtKosin).ToList();
 
                     // 変換
                     workStatusModelList = new List<WorkStatusModel>();
@@ -482,6 +484,45 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return m_UpdateCdRttList;
         }
         #endregion
+
+
+        #region セルフ洗車対応
+
+        /// <summary>
+        /// 洗車中車両情報リスト取得
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <returns>洗車中車両情報リスト</returns>
+        public List<WashingCarInfoModel> GetWashingCarInfoList(CommonKey ck)
+        {
+            List<WashingCarInfoModel> WashingCarInfoModelList = new List<WashingCarInfoModel>();
+
+            // 洗車中の車両を取得する。
+            List<WashingCarInfoDTO> washingCarInfoDTOList = DbContext.VehicleWorkStatus.GetWashingCarInfoList(ck.KaisyaCd, ck.TenpoCd);
+            //レコードが0件のときNullが返るので処理を行わない
+            if (washingCarInfoDTOList != null)
+            {
+                DbUtil.SetDTOListValueFromDTOList<WashingCarInfoModel, WashingCarInfoDTO>(WashingCarInfoModelList, washingCarInfoDTOList);
+            }
+
+            return WashingCarInfoModelList;
+        }
+
+        /// <summary>
+        /// 1台当たりにかかる時間（分）の取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="washminute">洗車時間（分）</param>
+        /// <returns></returns>
+        public int GetOneCarWashMinute(CommonKey ck, int washminute)
+        {
+            return DbContext.VehicleWorkStatus.GetOneCarWashMinute(ck.KaisyaCd, ck.TenpoCd, washminute);
+        }
+
+        #endregion
+
+
+
 
         #endregion
     }

@@ -12,11 +12,11 @@
     }
     
     // 来店入店エリアと高さが2マス分以上のエリアはスクロールボタンを大きくする
-    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN; //|| Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE;
+    var isLargeScroll = Model.Category == L3Constant.DB.KB_TAREA.RAITEN; 
                     
 }
 
-<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode">
+<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode" data-area-category ="@Model.Category" data-area-teaaleart ="@Model.KbTeicyaAlert" data-area-teicyaarea ="@Model.KbTeicyaArea">
     @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN || Model.Category == L3Constant.DB.KB_TAREA.ENTRANCE)
     {
         <div class="area-title-in ellipsis">@Model.Name</div>
@@ -64,7 +64,7 @@
                     else
                     {
                         // 対象データが存在しない場合はダミー要素を表示する
-                    <div style="flex: 1 1 auto; height: @(cellHeight)%;">
+                    <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
                         <div style="border-width: 1px; border-style: solid; border-color: gray; height: 100%;"></div>
                     </div>
                     }

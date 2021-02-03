@@ -24,8 +24,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 指定された予約IDの施設予約リストを取得します。
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>施設予約リスト</returns>
-        List<FacilityReservationDTO> GetFacilityReservationList(decimal cdYoyaku);
+        List<FacilityReservationDTO> GetFacilityReservationList(decimal cdYoyaku, string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 指定された予約ID以外の施設予約リストを取得します。

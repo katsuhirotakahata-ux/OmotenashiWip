@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -223,6 +224,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     result.ResultCode = wex.ResultCode;
                     result.Message = wex.Message;
+                    // おもてなし-1183 sh.ka 2019/07/29 START
+                    Log.Error(wex.ToString());
+                    // おもてなし-1183 sh.ka 2019/07/29 END
                 }
                 finally
                 {

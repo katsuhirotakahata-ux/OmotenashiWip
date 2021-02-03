@@ -318,6 +318,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     return;
                 }
 
+                Log.Error(string.Format(ErrorTypeMessage.Necessary + "<Target:{0}, ItemCode:{1}>", target, itemCode));
                 // 必須項目の場合は、エラー
                 throw webEx;
             }
@@ -357,7 +358,10 @@ namespace Lexus.Omotenashi.L0Biz.Util
         {
             if (target.Length > size)
             {
+                // おもてなし-1183 sh.ka 2019/07/29 START
+                Log.Error(string.Format(ErrorTypeMessage.Length + "<Target:{0}, ItemCode:{1}, Actual:{2}, Expected:{3}>", target, itemCode, target.Length, size));
                 throw new WebServiceException(ErrorType.Length + itemCode, ErrorTypeMessage.Length);
+                // おもてなし-1183 sh.ka 2019/07/29 END
             }
         }
 
@@ -376,6 +380,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 DateTime result = new DateTime();
                 if (!DateTime.TryParse(target, out result))
                 {
+                    Log.Error(string.Format(ErrorTypeMessage.Type + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, valueType));
                     throw new WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
@@ -385,6 +390,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 decimal result;
                 if (!decimal.TryParse(target, out result))
                 {
+                    Log.Error(string.Format(ErrorTypeMessage.Type + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, valueType));
                     throw new WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
@@ -439,6 +445,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
             // 値エラーの場合、例外送出する
             if (!result)
             {
+                Log.Error(string.Format(ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, valueType));
                 throw new WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
@@ -455,6 +462,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         {
             if (!expects.Contains(target))
             {
+                Log.Error(string.Format(ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", target, itemCode, ValueType.RANGE));
                 throw new WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }

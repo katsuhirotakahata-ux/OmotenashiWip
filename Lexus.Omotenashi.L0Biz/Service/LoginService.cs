@@ -128,6 +128,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
+            // おもてなし-1004 y.abe 2019/06/04 START
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
+            // おもてなし-1004 y.abe 2019/06/04 END
+
             UserInfo userInfo = new UserInfo
             {
                 CdKaisya = dto.CdKaisya,
@@ -135,6 +139,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyainMei = dto.KjSyainMei,
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = splited[1],
+
+                // おもてなし-1004 y.abe 2019/06/04 START
+                IsLexus = isLexus
+                // おもてなし-1004 y.abe 2019/06/04 END
+
             };
             return userInfo;
         }
@@ -160,6 +169,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
+            // おもてなし-1004 y.abe 2019/06/04 START
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
+            // おもてなし-1004 y.abe 2019/06/04 END
+
+
             UserInfo userInfo = new UserInfo
             {
                 CdKaisya = dto.CdKaisya,
@@ -167,6 +181,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyainMei = dto.KjSyainMei,
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = dto.CdDealer,
+
+                // おもてなし-1004 y.abe 2019/06/04 START
+                IsLexus = isLexus
+                // おもてなし-1004 y.abe 2019/06/04 END
+
             };
             return userInfo;
         }
@@ -217,6 +236,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
+            // おもてなし-1004 y.abe 2019/06/04 START
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
+            // おもてなし-1004 y.abe 2019/06/04 END
+
             UserInfo userInfo = new UserInfo
             {
                 CdKaisya = dto.CdKaisya,
@@ -225,6 +248,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = splited[1],
                 DdSaisinUp = dto.DdSaisinUp,
+
+                // おもてなし-1004 y.abe 2019/06/04 START
+                IsLexus = isLexus
+                // おもてなし-1004 y.abe 2019/06/04 END
+
             };
             return userInfo;
         }
@@ -249,6 +277,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
+            // おもてなし-1004 y.abe 2019/06/04 START
+            bool isLexus = this.ServiceContext.StoreTypeService.IsLexus(dto.CdKaisya, dto.CdSyozoTen);
+            // おもてなし-1004 y.abe 2019/06/04 END
+
             UserInfo userInfo = new UserInfo
             {
                 CdKaisya = dto.CdKaisya,
@@ -256,6 +288,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyainMei = dto.KjSyainMei,
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = dto.CdDealer,
+
+                // おもてなし-1004 y.abe 2019/06/04 START
+                IsLexus = isLexus
+                // おもてなし-1004 y.abe 2019/06/04 END
+
             };
             return userInfo;
         }

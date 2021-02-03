@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<ChangedWorkEndDateDTO> GetWorkEndDateTime(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, List<string> cdSMBYoyakuList)
+        public List<ChangedWorkEndDateDTO> GetWorkEndDateTime(string kaisyaCd, string tenpoCd, List<string> cdSMBYoyakuList)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -55,7 +55,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("-- 車両ステータス（車両：店内/来店目的：サービス）");
                 sb.AppendLine("    SELECT TBSA001G.NO_YOYAKUID,");
                 sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD'), NULL) DD_WORK_END,");
-                sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI')  , NULL) TM_WORK_END");
+                sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI')  , NULL) TM_WORK_END,");
+                sb.AppendLine("           TBSA005G.DT_KOSIN");
                 sb.AppendLine("      FROM TBSA001G@ai21j TBSA001G");
                 sb.AppendLine("     INNER JOIN TBSA005G@ai21j TBSA005G");
                 sb.AppendLine("        ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
@@ -63,7 +64,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("       AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
                 sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("       AND TBSA005G.KB_KOUTEI = :LAST_SAGYO");
-                sb.AppendLine("       AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)");
                 sb.AppendLine("     WHERE (");
                 var list = new List<string>(cdSMBYoyakuList);
                 var lines = new List<string>();
@@ -86,8 +86,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
-                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
-                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -125,11 +123,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       SELECT L101T.CD_KAISYA,
                              L101T.CD_TENPO,
                              TO_NUMBER(SUBSTR(L101T.CD_SMBYOYAKU,2)) CD_SMBYOYAKU,
-                             L101T.CD_RTT,
+                             L225T.CD_RTT,
                              L101T.CD_VCL,
                              L313T.CD_STTSWORK,
                              L225T.DD_SGYOED,
-                             L225T.TM_SGYOED
+                             L225T.TM_SGYOED,
+                             L225T.DT_UKETSIKE
                         FROM TVWL306T L306T
                        INNER JOIN TVWL225T L225T
                           ON L306T.CD_RTT       = L225T.CD_RTT
@@ -184,7 +183,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<WorkStatusSMBDTO> GetWorkStatusSMBList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate, List<string> cdSMBYoyakuList)
+        public List<WorkStatusSMBDTO> GetWorkStatusSMBList(string kaisyaCd, string tenpoCd, List<string> cdSMBYoyakuList)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -196,13 +195,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("         TBSA005G.DT_KOSIN,");
                 sb.AppendLine("         TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN");
                 sb.AppendLine("    FROM TBSA001G@ai21j TBSA001G");
-                sb.AppendLine("   INNER JOIN TBSA006G@ai21j TBSA005G");
+                sb.AppendLine("   INNER JOIN TBSA005G@ai21j TBSA005G");
                 sb.AppendLine("      ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
                 sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
-                sb.AppendLine("     AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)");
+                sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
                 sb.AppendLine("    LEFT JOIN TBSA010G@ai21j TBSA010G");
                 sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA");
                 sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO");
@@ -234,8 +233,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
                 cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
-                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
-                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -424,6 +421,102 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 this.Fill(dt, cmd);
 
                 return;
+            }
+        }
+        #endregion
+
+        #region 洗車中車両情報リスト取得
+        /// <summary>
+        /// 洗車中車両情報リスト取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public List<WashingCarInfoDTO> GetWashingCarInfoList(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("-- 車両作業実績テーブルから作業状況取得");
+                sb.AppendLine(" SELECT");
+                sb.AppendLine("          L313T.CD_KAISYA");
+                sb.AppendLine(" ,        L313T.CD_VCL");
+                sb.AppendLine(" ,        L313T.CD_TENPO");
+                sb.AppendLine(" ,        L313T.CD_RTT");
+                sb.AppendLine(" ,        L313T.DD_WASHPLAN");
+                sb.AppendLine(" ,        L313T.NO_WASH");
+                sb.AppendLine(" ,        L313T.DT_WASHST");
+                sb.AppendLine(" ,        TRUNC(EXTRACT(DAY FROM (SYSTIMESTAMP - L313T.DT_WASHST)) * (24*60)");
+                sb.AppendLine("          + EXTRACT(HOUR   FROM (SYSTIMESTAMP - L313T.DT_WASHST)) * 60");
+                sb.AppendLine("          + EXTRACT(MINUTE FROM (SYSTIMESTAMP - L313T.DT_WASHST))) AS TOTAL_LAPSETIME");
+                sb.AppendLine(" FROM     TVWL313T L313T");
+                sb.AppendLine(" WHERE    L313T.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine(" AND      L313T.CD_TENPO   = :CD_TENPO");
+                sb.AppendLine(" AND      L313T.DT_WASHST IS NOT NULL");
+                sb.AppendLine(" AND      L313T.DT_WASHED IS NULL");
+                sb.AppendLine(" ORDER BY L313T.DT_WASHST");
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                // コマンド実行
+                var data = new DataTable();
+                this.Fill(data, cmd);
+
+                if (data.Rows.Count == 0)
+                {
+                    return null;
+                }
+
+                // データの領域確保
+                List<WashingCarInfoDTO> WashingCarInfoList = new List<WashingCarInfoDTO>();
+                CommonUtil.SetDTOListValueFromDataTable(WashingCarInfoList, data);
+
+                return WashingCarInfoList;
+            }
+        }
+
+
+        /// <summary>
+        /// 洗車時間枠マスタから1台当たりかかる分数の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washminute">洗車時間（分）</param>
+        /// <returns></returns>
+        public int GetOneCarWashMinute(string kaisyaCd, string tenpoCd, int washminute)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("-- 車両作業実績テーブルから作業状況取得");
+                sb.AppendLine(" SELECT");
+                sb.AppendLine("          L314M.NO_HOURSPEC");
+                sb.AppendLine(" ,        CEIL(60 / L314M.NO_HOURSPEC) AS WASHMINUTE");
+                sb.AppendLine(" FROM     TVWL314M L314M");
+                sb.AppendLine(" WHERE    L314M.CD_KAISYA  = :CD_KAISYA");
+                sb.AppendLine(" AND      L314M.CD_TENPO   = :CD_TENPO");
+                sb.AppendLine(" AND      '*' = TRIM(L314M.DD_WASHPLAN)");
+                sb.AppendLine(" AND      L314M.TM_WASHHOUR = :TM_WASHHOUR");
+                cmd.CommandText = sb.ToString();
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":TM_WASHHOUR", washminute);
+
+                // コマンド実行
+                DataTable data = new DataTable();
+                this.Fill(data, cmd);
+
+                if (data.Rows.Count == 0)
+                {
+                    return 0;
+                }
+
+                return int.Parse(data.Rows[0]["WASHMINUTE"].ToString());
             }
         }
         #endregion

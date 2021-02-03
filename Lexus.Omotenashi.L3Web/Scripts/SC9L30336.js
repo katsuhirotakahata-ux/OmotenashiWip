@@ -18,7 +18,8 @@ var L30336Model = {
     },
     IconPath: {
         Memo: '',
-        DustBox: ''
+        DustBox: '',
+        RFID:''
     },
 
     SearchCallBack: null,          // 検索コールバック
@@ -55,12 +56,19 @@ var L30336 = {
         p.done(function (data) {
             $('.L30336-tab-holder').html(data)
             L30336.loadMemo($('.L30336-memo').data('memo-disp'));
+            L30336.loadRfid($('.L30336-rfid').data('rfid-disp'));
         })
     },
-    
+
     loadMemo: function (disp) {
         if (disp != null && disp == 'True') {
-            $('.L30336-memo').css('display','');
+            $('.L30336-memo').css('display', '');
+        }
+    },
+    
+    loadRfid: function (disp) {
+        if (disp != null && disp == 'True') {
+            $('.L30336-rfid').css('display', '');
         }
     },
 
@@ -84,6 +92,15 @@ var L30336 = {
 
     toLabel: function () {
         $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.Memo))
+    },
+
+    //RFIDゴミ箱・アイコン切替処理
+    toDustBoxRFID: function () {
+        $('.L30336-rfid').html($('<img>').attr('src', L30336Model.IconPath.DustBox))
+    },
+
+    toLabelRFID: function () {
+        $('.L30336-rfid').html($('<img>').attr('src', L30336Model.IconPath.RFID))
     },
 
     /* 検索時ボタン押した時のコールバック */
@@ -270,4 +287,17 @@ $(function () {
             }
         }
     })
+
+    $('.L30336-rfid').draggable({
+        cursor: 'move',
+        helper: 'clone',
+        scroll: false,
+        zIndex: 20,
+        distance: 30,  // ドラッグ開始と判定するまでの移動量
+        start: function (event, ui) {
+        },
+        stop: function (event, ui) {
+        }
+    })
+
 })

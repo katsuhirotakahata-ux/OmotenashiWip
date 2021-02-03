@@ -37,8 +37,6 @@ SC9L20115 = {
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3",
 
-        FG_RUIJIYOYAKU_Have: "",
-
         // SessionStorageのキー名称(来店目的追加リスト)
         KEY_ADD_VISIT_PURPOSE_CHIPS: "ADD_VISIT_PURPOSE_CHIPS",
 
@@ -46,7 +44,10 @@ SC9L20115 = {
         CD_MOKUTEKI_CAR_WASH: "",
 
         // 来店目的(サービス飛び込み)
-        CD_MOKUTEKI_WAARK_IN: ""
+        CD_MOKUTEKI_WAARK_IN: "",
+
+        // HurryUp!表示までの時間(単位:秒)
+        HURRY_UP_DISPLAY_TIME: 10
     },
     ACTIONS: {
         // 来店通知チップ削除取消
@@ -122,48 +123,61 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     
     // 初期表示処理
-    function init() {   
-        //// 来店エリア更新
-        //ReloadChipArea("", false, false);
+    function init() {
+      //// 来店エリア更新
+      //ReloadChipArea("", false, false);
 
-        //// 顔認証更新
-        //ReloadFaceArea(false);
+      //// 顔認証更新
+      //ReloadFaceArea(false);
 
-        // 洗車待ち時間更新
-        ReloadCarWaitTime();
+      // 洗車待ち時間更新
+      ReloadCarWaitTime();
+      
+      // HurryUp表示判定
+      HuryyUpDisplayJudgment();
 
-        // 通知ID毎の各エリアのリロード有無を設定
-        tutiSetting['2100'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2110'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2120'] = "0,1,1,0,0,1,1,0";
-        tutiSetting['2130'] = "0,0,1,0,0,1,1,0";
-        tutiSetting['2140'] = "1,0,1,1,0,0,1,0";
-        tutiSetting['2150'] = "0,1,1,1,1,1,1,0";
-        tutiSetting['2160'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2170'] = "0,0,1,0,0,1,1,0";
-        tutiSetting['2180'] = "1,1,1,1,1,0,1,0";
-        tutiSetting['2190'] = "0,1,1,0,0,1,1,0";
-        tutiSetting['2200'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2210'] = "1,0,1,0,0,0,1,0";
-        tutiSetting['2220'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2230'] = "0,0,1,1,0,0,1,0";
-        tutiSetting['2240'] = "0,0,1,1,1,0,1,0";
-        tutiSetting['2250'] = "0,0,0,1,1,0,1,0";
-        tutiSetting['2260'] = "0,0,1,0,0,1,1,0";
-        tutiSetting['2270'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2280'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2290'] = "0,1,0,0,0,0,1,0";
-        tutiSetting['2320'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2340'] = "0,0,0,0,0,0,1,0";
-        tutiSetting['4030'] = "0,0,0,0,0,0,0,1";
-        tutiSetting['4120'] = "0,0,0,0,0,0,0,1";
-        tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
+      // 通知ID毎の各エリアのリロード有無を設定
+      tutiSetting['2100'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2110'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2120'] = "0,1,1,0,0,1,1,0";
+      tutiSetting['2130'] = "0,0,1,0,0,1,1,0";
+      tutiSetting['2140'] = "1,0,1,1,0,0,1,0";
+      tutiSetting['2150'] = "0,1,1,1,1,1,1,0";
+      tutiSetting['2160'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2170'] = "0,0,1,0,0,1,1,0";
+      tutiSetting['2180'] = "1,1,1,1,1,0,1,0";
+      tutiSetting['2190'] = "0,1,1,0,0,1,1,0";
+      tutiSetting['2200'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2210'] = "1,0,1,0,0,0,1,0";
+      tutiSetting['2220'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2230'] = "0,0,1,1,0,0,1,0";
+      tutiSetting['2240'] = "0,0,1,1,1,0,1,0";
+      tutiSetting['2250'] = "0,0,0,1,1,0,1,0";
+      tutiSetting['2260'] = "0,0,1,0,0,1,1,0";
+      tutiSetting['2270'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2280'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2290'] = "0,1,0,0,0,0,1,0";
+      tutiSetting['2320'] = "0,0,1,0,0,0,1,0";
+      tutiSetting['2340'] = "0,0,0,0,0,0,1,0";
+      tutiSetting['4030'] = "0,0,0,0,0,0,0,1";
+      tutiSetting['4120'] = "0,0,0,0,0,0,0,1";
+      tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
 
-        var getCarWashWaitTime = function () {
-            ReloadCarWaitTime();
+      var getCarWashWaitTime = function () {
+        var isDisp = $("#KbWashManage").val();
+        if (isDisp !== "1") {
+          return;
         }
+        ReloadCarWaitTime();
+      }
 
-        setInterval(getCarWashWaitTime, 60000);
+      setInterval(getCarWashWaitTime, 60000);
+
+      // HurryUp表示判定
+      var displayJudgment = function () {
+        HuryyUpDisplayJudgment();
+      }
+      setInterval(displayJudgment, 1000);
     }
 
     /////////////////////////////////////////////////////////////////////////
@@ -251,25 +265,7 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
-    //洗車待ち時間表示
-    $(document).on("click", "#MngBtnCarWash", function () {
-
-        if (isOperation) {
-            return;
-        }
-
-        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-        SC9L20117.Show(function () {
-            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            $('#SC9L20115-MainOverlay').show();
-        },
-        function () {
-            $('#SC9L20115-MainOverlay').hide();
-            // エリア更新
-            ReloadAll();
-        });
-    });
-
+    
     // メニューボタン押下
     $(document).on("click", "#MngBtnMenu", function () {
 
@@ -822,9 +818,11 @@ function DragVisitChip(raitenTutiId, cameraCode) {
                     SC9L20115.AddPurposeAddChips(raitenTutiId);
                 }
             } else {
-                if (data.ResultCode == "9999") {
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                if (data.ResultCode == "9999" || data.ResultCode == "7000") {
                     isRefresh = true;
                 }
+                // おもてなし-1094 sh.ka 2019/08/22 END
 
                 // 異常終了時
                 ShowMessage(data.Message);
@@ -1168,7 +1166,7 @@ function SetFaceGroupDispPriority(chip) {
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////
 // 来店通知チップ非同期更新
-function ReloadChipArea(cameraCode, isDispLoading, isSound) {
+function ReloadChipArea(cameraCode, isDispLoading, isSound, rtt) {
 
     try{
         // ゲートカメラ情報取得
@@ -1194,18 +1192,26 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound) {
         };
 
         var action = L2Common.createTryAction(function (data) {
+
             $("#VisitListArea").html(data);
             if (isSound) {
-                execSound();
+                Common.warnLog('3.来店リストエリア更新成功:' + rtt);
             }
-        }, null, hideLoading);
+
+            if (isSound) {
+                execSound(rtt);
+            }
+        }, function () {
+            Common.warnLog('2.来店予定リストエリア更新失敗:' + rtt);
+        }, hideLoading);
 
         // 来店通知リスト取得
         L2Common.executePost(
             SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
             param
-        ).done(action).fail(function () {
-
+        ).done(action).fail(function ()
+        {
+            Common.warnLog('1.来店リスト取得失敗:' + rtt);
         }).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
@@ -1430,6 +1436,30 @@ function InitSelectChips() {
     });
 }
 
+// HurryUp表示判定
+function HuryyUpDisplayJudgment()
+{
+  $(".visitChip").each(function (index, element) {
+
+    if ($(element).find("#hurryUp").length == 0) {
+      return;
+    }
+
+    try {
+      var nowTime = new Date();
+      var kentiTime = new Date($(element).find("#KentiDate").val());
+      var elapsedTime = (nowTime.getTime() - kentiTime.getTime()) / 1000;
+
+      if (elapsedTime > SC9L20115.CONST.HURRY_UP_DISPLAY_TIME) {
+        $(element).find("#hurryUp").show();
+      }
+    } catch (e) {
+      // エラーが出ても何もしない。
+    }
+  });
+}
+
+
 /////////////////////////////////////////////////////////////////////////
 // 通知関連
 /////////////////////////////////////////////////////////////////////////
@@ -1449,6 +1479,7 @@ function ReceiveXML(aXmlDocument){
 
         var tutiId = "";
         var cameraCode = "";
+        var rtt = "";
         if ($(xml) != null && $(xml).length > 0) {
 
             tutiId = $(xml).find("TutiID").text();
@@ -1458,6 +1489,9 @@ function ReceiveXML(aXmlDocument){
                 if (key === "CAMERACODE") {
                     cameraCode = $(elem).find("value").text();
                 }
+                else if (key === "TUTI") {
+                    rtt = $(elem).find("value").text();
+                }
             });
         }
 
@@ -1465,7 +1499,7 @@ function ReceiveXML(aXmlDocument){
 
         // 通知IDによって処理を振り分ける
         if (tutiId != "") {
-            PushReload(tutiId, cameraCode);
+            PushReload(tutiId, cameraCode, rtt);
         }
     }
     catch (e)
@@ -1476,7 +1510,7 @@ function ReceiveXML(aXmlDocument){
 }
 
 // Push受信リロード処理
-function PushReload(tutiId, cameraCode) {
+function PushReload(tutiId, cameraCode, rtt) {
 
     // リロード対象を取得する
     var setting = tutiSetting[tutiId];
@@ -1502,9 +1536,9 @@ function PushReload(tutiId, cameraCode) {
     if (setList[2] == "1") {
         var gkList = GetDispGateCameraInfo();
         if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
-            ReloadChipArea(cameraCode, true, true);
+            ReloadChipArea(cameraCode, true, true, rtt);
         } else {
-            ReloadChipArea(cameraCode, true, false);
+            ReloadChipArea(cameraCode, true, false, rtt);
         }
     }
 
@@ -1520,9 +1554,12 @@ function PushReload(tutiId, cameraCode) {
 }
 
 // 鳴音
-function execSound() {
+function execSound(rtt) {
+    Common.warnLog('4.通知音再生処理開始:' + rtt);
     var sound = new Audio(SC9L20115.PushSoundFilePath);
     sound.play();
+    Common.warnLog('5.通知音再生処理終了:' + rtt);
+
 }
 
 /////////////////////////////////////////////////////////////////////////

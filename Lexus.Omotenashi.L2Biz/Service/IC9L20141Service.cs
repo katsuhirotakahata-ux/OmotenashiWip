@@ -9,6 +9,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -210,21 +211,33 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public static class ItemError
         {
             /// <summary>
-            /// データ存在エラー
+            /// データ存在エラー(1101)
             /// </summary>
             public static readonly string MandatoryError = "1101";
 
             /// <summary>
-            /// モジュール固有エラー
+            /// モジュール固有エラー(5001)
             /// </summary>
             /// <remarks>洗車を実施する目的が複数指定されている</remarks>
             public static readonly string CarWashDuplicateInputError = "5001";
 
             /// <summary>
-            /// モジュール固有エラー
+            /// モジュール固有エラー(5002)
             /// </summary>
             /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている</remarks>
             public static readonly string CarWashExclusiveError = "5002";
+
+            /// <summary>
+            /// モジュール固有エラー(5003)
+            /// </summary>
+            /// <remarks>更新対象の来店通知情報のステータスがお出迎え中でない場合</remarks>
+            public static readonly string StatusError = "5003";
+
+            /// <summary>
+            /// モジュール固有エラー(5004)
+            /// </summary>
+            /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている</remarks>
+            public static readonly string NotVisitStoreTodayError = "5004";
 
             /// <summary>
             /// データ登録エラー
@@ -299,59 +312,101 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns>実行結果</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        public void CheckAndSaveData(IC9L20141RequestXmlData xmlData)
+        public List<IC9L20141ResultData> CheckAndSaveData(IC9L20141RequestXmlData xmlData)
         {
-            if (xmlData.Head == null)
+            List<IC9L20141ResultData> resultList = new List<IC9L20141ResultData>();
+
+            // チェック結果
+            IC9L20141ResultData result = new IC9L20141ResultData()
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
-            }
-
-            // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
-
-            if (xmlData.Detail == null)
+                resultCode = WebServiceUtil.Succeed,
+                resultMessage = string.Empty
+            };
+            try
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                if (xmlData.Head == null)
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                }
+
+                // 送信日付
+                WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+                if (xmlData.Detail == null)
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                }
+                // 会社コード
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+
+                // 店舗コード
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+
+                // 来店通知ID
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
+
+                // 待ち/外出区分
+                WebServiceUtil.CheckItemValue(xmlData.Detail.KbGaisyutu, ItemID.KbGaisyutu, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGaisyutu, WebServiceUtil.ValueType.OTHER);
+
+                // 戻り日付
+                WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+                DateTime dataTime = new DateTime();
+                if (!string.IsNullOrEmpty(xmlData.Detail.DdModori) && 
+                    !DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.DdModori, WebServiceUtil.ErrorTypeMessage.Type);
+                }
+
+                // 戻り時間
+                WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+                if (!string.IsNullOrEmpty(xmlData.Detail.TmModori) &&
+                    !DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
+                }
+
+                // ご用命
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdSntagyme, ItemID.CdSntagyme, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdSntagyme, WebServiceUtil.ValueType.OTHER);
+
+                // 排他チェック
+                // 来店通知情報を取得
+                Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+
+                // 来店通知情報が取得できない場合(当日の来店通知でない)
+                if (dto == null)
+                {
+                    throw new WebServiceException(ItemError.NotVisitStoreTodayError, ItemErrorMessage.ModuleError);
+                }
+
+                // ステータスがお出迎え中でない場合
+                if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
+                {
+                    throw new WebServiceException(ItemError.StatusError, "排他チェックエラー");
+                }
             }
-            // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-            // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
-            // 来店通知ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
-
-            // 待ち/外出区分
-            WebServiceUtil.CheckItemValue(xmlData.Detail.KbGaisyutu, ItemID.KbGaisyutu, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGaisyutu, WebServiceUtil.ValueType.OTHER);
-
-            // 戻り日付
-            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
-            DateTime dataTime = new DateTime();
-            if (!string.IsNullOrEmpty(xmlData.Detail.DdModori) && 
-                !DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            catch (WebServiceException wex)
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.DdModori, WebServiceUtil.ErrorTypeMessage.Type);
+                //項目チェックエラー
+                result.resultCode = wex.ResultCode;
+                result.resultMessage = wex.Message;
+                if (wex.ResultCode.Equals(ItemError.StatusError))
+                {
+                    Log.Info("更新対象の来店通知情報のステータスがお出迎え中でない場合、モジュール固有エラーが発生した方、レスポンスXML生成処理を行うで問題無し");
+                }
+                else
+                {
+                    Log.Error(wex.ToString());
+                }
             }
-
-            // 戻り時間
-            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
-            if (!string.IsNullOrEmpty(xmlData.Detail.TmModori) &&
-                !DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            catch (Exception ex)
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
+                //システムエラー
+                result.resultCode = WebServiceUtil.SystemError;
+                result.resultMessage = ex.Message;
+                Log.Error(ex.ToString());
             }
-
-            // ご用命
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdSntagyme, ItemID.CdSntagyme, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdSntagyme, WebServiceUtil.ValueType.OTHER);
-
-            // 排他チェック
-            // 来店通知情報を取得
-            Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
-            if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
-            {
-                throw new WebServiceException("5001", "排他チェックエラー");
-            }
+            resultList.Add(result);
+            return resultList;
         }
 
         /// <summary>
@@ -413,7 +468,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 // すでに洗車予約が含まれている場合はエラー
                                 if (!carWashCancelflag)
                                 {
-                                    throw new WebServiceException("5003", "排他チェックエラー");
+                                    throw new WebServiceException(ItemError.CarWashExclusiveError, "排他チェックエラー");
                                 }
                                 else
                                 {
@@ -460,7 +515,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         if (yoteiRows.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p.Field<string>("CD_MOKUTEKI"))) && 
                             L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(cdmokuteki))
                         {
-                            throw new WebServiceException("5003", "排他チェックエラー");
+                            throw new WebServiceException(ItemError.CarWashExclusiveError, "排他チェックエラー");
                         }
 
                         // 予約ID採番
@@ -503,7 +558,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 対象0件の場合
                 if (ret == 0)
                 {
-                    throw new WebServiceException("5001", "排他チェックエラー");
+                    throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
                 }
 
                 //来店通知情報を登録
@@ -529,6 +584,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, item.CdGoyomei, item.MjValue);
                         }
+                        l0SvcCon.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = dto.CdKaisya, CdTenpo = dto.CdTenpo, CdCstmr = dto.CdCstmr, CdVcl = dto.CdVcl, CdRtuke = decimal.Parse(xmlData.Detail.CdNotifyVisit) });
                     }
                 }
             }

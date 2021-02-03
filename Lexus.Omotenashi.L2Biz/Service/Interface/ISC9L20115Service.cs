@@ -73,5 +73,39 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="cameraList">選択中カメラリスト</param>
         /// <returns>ゲートカメラ情報</returns>
         List<SC9L20115GateCameraData> GetFaceCameraList(string kaisyaCd, string tenpoCd, string[] cameraList);
+
+        /// <summary>
+        /// 入庫来店予約情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店日</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>入庫来店予約情報リスト</returns>
+        List<SC9L20115NyukoRaitenYoyaku> GetNyuukoRaitenYoyaku(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal RaitenTutiId);
+
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        decimal GetRaitentuutiId();
+
+        /// <summary>
+        /// 来店通知を作成
+        /// </summary>
+        /// <param name="id">新規来店通知ID</param>
+        /// <param name="yoyaku">来店予約情報</param>
+        /// <param name="RaitenTutiId">出庫来店通知</param>
+        /// <returns>作成件数</returns>
+        int InsertRaitenTuuti(decimal id, SC9L20115NyukoRaitenYoyaku yoyaku, decimal RaitenTutiId);
+
+        /// <summary>
+        /// 来店通知ID更新
+        /// </summary>
+        /// <param name="Yoyakuid">予約ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新件数</returns>
+        int UpdateRaitenTutiId(decimal Yoyakuid, decimal RaitenTutiId);
     }
 }

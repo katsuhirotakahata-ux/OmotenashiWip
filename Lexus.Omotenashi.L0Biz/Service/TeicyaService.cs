@@ -240,6 +240,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 呈茶指示Cancel
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="sevInfo">呈茶指示データクラス</param>
+        /// <returns></returns>
+        public int SetSijiCancel(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo)
+        {
+            int err = (int)ErrCode.OK;
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Set TeicyaSijiCancelService Begin. kaisyaCd:{0}, tenpoCd:{1}"
+                        , kaisyaCd, tenpoCd));
+
+            // 必須項目チェック
+            IsParameter(kaisyaCd, tenpoCd, sevInfo);
+
+            // 現時刻取得
+            DateTime now = DateTime.Now;
+
+            //更新件数取得
+            int count = sevInfo.Count<ServingInstructInfo>();
+
+            // 更新+登録ループ開始
+            for (int i = 0; i < count; i++)
+            {
+                // 呈茶ステータス更新
+                if (UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo[i], sevInfo[i].instructKbn, now) == 0)
+                    //更新0件の場合はError
+                    throw new ApplicationException("DB  Update Err (SC9L30310 UpdateTeicyaSiji "
+                                                        + " kaisyaCd:" + kaisyaCd
+                                                        + " tenpoCd:" + tenpoCd
+                                                        + " sevinfo.rttCd:" + sevInfo[i].rttCd.ToString()
+                                                        + " sevinfo.chipNo:" + sevInfo[i].chipNo.ToString()
+                                                        + " sevinfo.instructKbn:" + sevInfo[i].instructKbn);
+            }
+
+            Log.Trace(string.Format("Set TeicyaSijiCancelService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return err;
+        }
+
+        /// <summary>
         /// 呈茶指示情報を更新する
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -257,6 +299,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return ret;
         }
+
+        /// <summary>
+        /// 呈茶指示情報を更新する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="sevInfo"></param>
+        /// <param name="KbTecyaSiji"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        private int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo sevInfo, string KbTeicyaSiji, DateTime now)
+        {
+            int ret = this.DbContext.TeicyaRepository.UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, KbTeicyaSiji, now);
+            return ret;
+        }
+
 
 
         /// <summary>
@@ -837,6 +895,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         
         
+        #endregion
+
+
+        #region 呈茶アラート設定
+        public bool SetTeicyaAlert(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? dtNTeicya, string tsijiKb, string flFTeicya, string flNTeicya)
+        {
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Set SetTeicyaAlert Begin. kaisyaCd:{0}, tenpoCd:{1}"
+                        , kaisyaCd, tenpoCd));
+
+            // 必須項目チェック
+            //IsParameter(kaisyaCd, tenpoCd, sevInfo);
+
+            // 現時刻取得
+            DateTime now = DateTime.Now;
+
+
+            int ret = this.DbContext.TeicyaRepository.UpdateSetTeicyaAlert(kaisyaCd, tenpoCd, rttCd, dtNTeicya, tsijiKb, flFTeicya, flNTeicya, now);
+
+            Log.Trace(string.Format("Set SetTeicyaAlert End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret > 0;
+        }
         #endregion
 
         /// <summary>

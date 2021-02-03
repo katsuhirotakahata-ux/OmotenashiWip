@@ -375,6 +375,20 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_GYME")]
         public string MjGyme { get; set; }
 
+		//来店予定リストCSV出力対応 Tsubaki 2018/11/22 START
+		/// <summary>
+		/// 申し送りフラグ
+		/// </summary>
+		[Column("MJ_TRANSFER")]
+		public string MjTransfer { get; set; }
+		
+		/// <summary>
+		/// 留意事項フラグ
+		/// </summary>
+		[Column("MJ_RYUI")]
+		public string MjRyui { get; set; }
+		//来店予定リストCSV出力対応 Tsubaki 2018/11/22 END
+
         /// <summary>
         /// 予約優先順位
         /// </summary>

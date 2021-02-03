@@ -202,6 +202,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private const string NOTIFY_MAIL_BODY = "NotifyMailBody";
 
+        /// <summary>
+        /// インフォメーションマーク表示
+        /// </summary>
+        private const string INFORMATION_HYOUJI = "1";
+
+        /// <summary>
+        /// インフォメーションマーク非表示
+        /// </summary>
+        private const string INFORMATION_HIHYOUJI = "0";
+
 
         #endregion
 
@@ -286,9 +296,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string kjSiyomei = string.Empty;        //使用者名漢字
                 string newFlg = string.Empty;           //新規フラグ
                 string zokusei = string.Empty;          //客属性
-                string wTantoTen = string.Empty;         //ウォッチ用担当者/社
+                string wTantoTen = string.Empty;        //ウォッチ用担当者/社
                 string staffTen = string.Empty;         //担当店舗コード
                 string okonomi = string.Empty;          //お好み
+                string tantoTs = string.Empty;          //担当TS
+                string ryui = string.Empty;             //留意事項
+                string recall = string.Empty;           //リコール有無
 
                 //登録した来店通知情報を取得する
                 var registData = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(info.Notification.CdRtt);
@@ -296,10 +309,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (registData.Rows.Count > 0)
                 {
-
                     //情報更新
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
                     mousi = registRow["MJ_MOUSI"].ToString();
+                    ryui = registRow["MJ_RYUUI"].ToString();
                     
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
@@ -310,12 +323,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     zokusei = registRow["KB_KYAKUZOKUSEI"].ToString();              //客属性
                     wTantoTen = registRow["MJ_WTANTO"].ToString();                  //ウォッチ用担当者/社
                     staffTen = registRow["CD_STAFFTEN"].ToString();                 //担当店舗コード
+
+                    // 担当TS
+                    if (IsDispTantoTs(notifyEntity.CdKaisya, notifyEntity.CdTenpo))
+                    {
+                        tantoTs = registRow["KJ_MEKA"].ToString().Trim();
+                    }
                 }
 
                 // お好み取得
                 if (notifyEntity.CdCstmr != 0)
                 {
                     okonomi = this.DbContext.SC9L00243Repository.GetMjRtMemo(notifyEntity.CdCstmr);
+                }
+
+                // リコール情報取得
+                if (this.IsRecall(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdCstmr, notifyEntity.CdVcl)) 
+                {
+                    recall = "リコールあり";
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
@@ -345,10 +370,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["SYASYU"] = vehicleEntity.MjSyamei;
                         // 車色
                         Parameter["IRO"] = vehicleEntity.MjColor;
-                        // 留意事項 ※お出迎え時のみ取得
-                        Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
-                            notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr, new string[] { "1", "5" });
+                        // 留意事項
+                        Parameter["RYUI"] = ryui;
                     }
                     // 登録番号
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
@@ -361,6 +384,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["TANTO"] = wTantoTen;
                     //担当SCコード
                     Parameter["TANTOCODE"] = customerEntity.CdStaff;
+
+                    //担当TS
+                    Parameter["TANTOTS"] = tantoTs;
+
                     //自店舗客フラグ
                     Parameter["FGOWN"] = (customerEntity.CdStafften == notifyEntity.CdTenpo ? "1" : "0");
 
@@ -552,6 +579,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                     }
 
+                    // リコール情報有無
+                    Parameter["RECALL"] = recall;
+
+                    // 判断情報
+                    InformationMarkDisplayJudgeInfo judgeInfo = new InformationMarkDisplayJudgeInfo();
+                    // Key項目
+                    judgeInfo.Key = notifyEntity.CdRtt.ToString();
+                    // メモ
+                    judgeInfo.Memo = mousi;
+                    // ご用命
+                    judgeInfo.Goyomei = goyomei;
+                    // 留意事項
+                    judgeInfo.Ryuui = ryui;
+                    // 顧客予備区分(特記事項渡す、車両予備区分設定の必要無し)
+                    judgeInfo.CustomersYobiKbn = Parameter["TOKKI"];
+                    // 代車
+                    if (Parameter.ContainsKey("FGDAIARI") && Parameter["FGDAIARI"] == EXISTS_LOANER_CAR)
+                    {
+                        judgeInfo.Daisya = Parameter["FGDAIARI"];
+                    }
+                    // お好み
+                    judgeInfo.Okonomi = okonomi;
+                    // リコール
+                    judgeInfo.Recall = recall;
+
+                    // インフォメーションマーク表示フラグを取得
+                    InformationMarkDisplayResultInfo informDisplayInfo = this.ServiceContext.InformationMarkService.CheckInformationMarkDisplay(info.Notification.CdKaisya, info.Notification.CdTenpo, judgeInfo);
+                    Parameter["FGINFOMARK"] = informDisplayInfo.Result ? INFORMATION_HYOUJI : INFORMATION_HIHYOUJI;
+
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Trace(" iPhone（AppleWatch用)へ来店通知 開始");
                     SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
@@ -572,6 +628,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Dictionary<string, string> parameters = new Dictionary<string, string>();
                 // 来店通知ID
                 parameters["CAMERACODE"] = notifyEntity.CdGcamera.Trim();
+                parameters["TUTI"] = notifyEntity.CdRtt.ToString();
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115, parameters);
                 Log.Trace("  ReceptionBoardへ来店通知(ゲートカメラ検知) 終了");
             }
@@ -594,30 +651,55 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //4-4.SMB入庫連携	
             if (info.PlanInfoList != null && info.PlanInfoList.Exists(t => (!string.IsNullOrEmpty(t.CdNyusyukko) && t.CdNyusyukko.StartsWith("1"))))
             {
-                var linkSmb = Stopwatch.StartNew();
-                Log.Trace(string.Format("{0} SMB入庫連携 開始.", MethodBase.GetCurrentMethod().Name));
-
-                //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
-                var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1") && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
-                //<LOOP>上記該当する予定数分のループ	
-                //会社コードDBの販売店コードを取得する
-                string hanbaitenCode = null;
-                string lexhanCode = null;
-                this.DbContext.NotifyVisitRepository.GetHanbaitenCode(notifyEntity.CdKaisya, notifyEntity.CdTenpo, ref hanbaitenCode, ref lexhanCode);
-
-                //JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス
-                SMB.I46C5301 smbService = new SMB.I46C5301();
-                //「JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス」の実行URL取得
-                smbService.Url = ConfigurationManager.AppSettings["URL_SMB_UpdateNyuko"];
-
-                foreach (var item in list)
+                try
                 {
-                    smbService.UpdateNyuko(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
-                    Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode));
-                }
+                    var linkSmb = Stopwatch.StartNew();
+                    Log.Info(string.Format("{0} SMB入庫連携 開始.", MethodBase.GetCurrentMethod().Name));
 
-                Log.Trace(string.Format("{0} SMB入庫連携 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, linkSmb.Elapsed));
-                linkSmb.Stop();
+                    //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
+                    var list = info.PlanInfoList.Where(t => (!string.IsNullOrEmpty(t.CdNyusyukko) && t.CdNyusyukko.StartsWith("1")) && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
+                    //<LOOP>上記該当する予定数分のループ	
+                    //会社コードDBの販売店コードを取得する
+                    string hanbaitenCode = null;
+                    string lexhanCode = null;
+                    this.DbContext.NotifyVisitRepository.GetHanbaitenCode(notifyEntity.CdKaisya, notifyEntity.CdTenpo, ref hanbaitenCode, ref lexhanCode);
+
+                    //JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス
+                    SMB.I46C5301 smbService = new SMB.I46C5301();
+                    //「JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス」の実行URL取得
+
+                    // 2018/09/14 おもてなし-1008対応 ken.takeuchi START
+                    //smbService.Url = ConfigurationManager.AppSettings["URL_SMB_UpdateNyuko"];
+
+                    // システムURLマスタ取得
+                    SystemUrlMasterModel url = this.ServiceContext.SystemUrlMaster.GetSystemUrlMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo,L0Constant.TVWL037MConst.KB_URL.NyuukoRenkei);
+
+                    //システムURLマスタがNULLでない　かつ　システムURLがNULLor空文字でなければ
+                    //システムURL設定
+                    if (url != null && !string.IsNullOrWhiteSpace(url.MjUrl))
+                    {
+                        smbService.Url = url.MjUrl;
+
+                        foreach (var item in list)
+                        {
+                            Log.Info(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}, url={5}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode, url.MjUrl));
+                            smbService.UpdateNyuko(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
+                        }
+                    }
+                    //システムURL設定なし　ログ出力
+                    else
+                    {
+                        Log.Info(string.Format("SMB入庫連携なし"));                        
+                    }
+                    // 2018/09/14 おもてなし-1008対応 ken.takeuchi END
+
+                    Log.Info(string.Format("{0} SMB入庫連携 終了. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, linkSmb.Elapsed));
+                    linkSmb.Stop();
+                }
+                catch (Exception)
+                {
+                    // SMB入庫連携でエラーが起こった場合、後続処理を行う
+                }
             }
             #endregion
 
@@ -756,6 +838,52 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return retResultCode;
         }
 
+        /// <summary>
+        /// リコール情報取得共通化
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <returns></returns>
+        public bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl) 
+        {
+            bool recall = false;
+
+            if (CdCstmr != 0 && CdVcl != 0) 
+            {
+                // 設定値マスタより「来店通知リコール情報送信区分」を取得する
+                var settingData =
+                    this.ServiceContext.SettingMaster.GetSettingMaster(
+                        CdKaisya,
+                        CdTenpo,
+                        L0Constant.TVWL003MConst.L0.CdGmBlock,
+                        L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.CdSetting);
+
+                // 来店通知リコール情報送信区分
+                string isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
+                if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+                {
+                    isSendRecall = L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.Off;
+                }
+                else
+                {
+                    isSendRecall = settingData.SettingValue.Trim();
+                }
+
+                // リコール情報を送信する場合、リコール有無を取得
+                if (L0Constant.TVWL003MConst.L0.EnableRecallInfoVisitNoticeKbn.On.Equals(isSendRecall))
+                {
+                    if (this.ServiceContext.OmotenashiSyaryoService.HasRecall(CdVcl, CdCstmr))
+                    {
+                        // リコール情報が存在する場合
+                        recall = true;
+                    }
+                }
+            }
+
+            return recall;
+        }
 
         // TODO
         // これ以降の処理はL2のナンバー受信と共通化したほうがいい
@@ -898,6 +1026,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     try
                     {
+                        // 陸支コードの存在チェック
+                        if (string.IsNullOrEmpty(carEntity.CdNorikusi) && !string.IsNullOrEmpty(carEntity.KjRikusim)) 
+                        {
+                            // 陸支コードの取得
+                            carEntity.CdNorikusi = this.DbContext.NotifyVisitRepository.GetRikush(carEntity.CdKaisya, carEntity.KjRikusim, transaction);
+                        }
                         var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
 
                         if (tvwl216mCnt == 0)
@@ -1298,7 +1432,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 予約無しの場合
                     // 同一顧客車両の来店通知情報を取得する
-                    var douituRttList = this.ServiceContext.ReceptionService.GetRaitenTutiInfoToSameCustVcl(notifyEntity.CdCstmr, notifyEntity.CdVcl);
+                    var douituRttList = this.ServiceContext.ReceptionService.GetRaitenTutiInfoToSameCustVcl(notifyEntity.CdCstmr, notifyEntity.CdVcl, notifyEntity.CdKaisya, notifyEntity.CdTenpo);
 
                     if (douituRttList.Any())
                     {
@@ -1308,6 +1442,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         notifyEntity.CdUmokuteki = douituRttList[0].CdUmokuteki;
                         notifyEntity.MjUmokuteki = douituRttList[0].MjUmokuteki;
                         notifyEntity.KbUmatigaisyutu = douituRttList[0].KbUmatigaisyutu;
+                        notifyEntity.FgKyukeigaisyutu = douituRttList[0].FgKyukeigaisyutu;
                         notifyEntity.DdUmodori = douituRttList[0].DdUmodori;
                         notifyEntity.TmUmodori = douituRttList[0].TmUmodori;
                         notifyEntity.MjSntagyme = douituRttList[0].MjSntagyme;
@@ -1347,10 +1482,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     var plan = info.PlanInfoList.First();
 
-                    // 「受付時来店目的コード」、「受付時来店目的名称」、「受付時待ち外出区分」、「受付時戻り予定日」「受付時戻り予定時間」、「受付時その他ご用命」
+                    // 「受付時来店目的コード」、「受付時来店目的名称」、「受付時待ち外出区分」、「休憩外出フラグ」、「受付時戻り予定日」「受付時戻り予定時間」、「受付時その他ご用命」
                     notifyEntity.CdUmokuteki = plan.CdMokuteki;
                     notifyEntity.MjUmokuteki = plan.KjMokuteki;
                     notifyEntity.KbUmatigaisyutu = "";
+                    notifyEntity.FgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest;
                     notifyEntity.DdUmodori = plan.DdHkyotei;
                     notifyEntity.TmUmodori = plan.TmHkyotei;
                     notifyEntity.MjSntagyme = "";
@@ -1630,6 +1766,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sr.Close();
         }
         #endregion
+
+        /// <summary>
+        /// 担当TSの表示有無を判断
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>ture:表示 false:表示しない</returns>
+        private bool IsDispTantoTs(string cdKaisya, string cdTenpo)
+        {
+            SettingMasterModel settingData =
+                this.ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, L0Constant.TVWL003MConst.L1.CdGmBlock, L0Constant.TVWL003MConst.L1.KbDispService.CdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L1.CdGmBlock, L0Constant.TVWL003MConst.L1.KbDispService.CdSetting));
+
+                return false;
+            }
+            return L0Constant.TVWL003MConst.L1.KbDispService.On.Equals(settingData.SettingValue.Trim());
+        }
 
         #endregion
     }

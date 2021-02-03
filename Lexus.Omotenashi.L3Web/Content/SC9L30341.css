@@ -188,6 +188,15 @@ tbody.scrollBody {
     cursor:pointer;
 }
 
+.responsibleperson .tantoSC, .responsibleperson .tantoTS {
+    width: 130px;
+    font-size: 0.9em;
+    line-height: 1.2em;
+    min-height: 30px;
+    margin-top: 5px;
+    float: left;
+}
+
 .keypass input[type = "checkbox"]{
     height: 30px;
     width:  30px;

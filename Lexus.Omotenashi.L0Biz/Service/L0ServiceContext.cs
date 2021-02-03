@@ -18,6 +18,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGeneralNotificationService _generalPurposeNotificationService;
         private IGetReservationListService _getReservationListService;
         private IGetSettingMasterService _getSettingMasterService;
+
+        private IGetSystemUrlMasterService _getSystemUrlMasterService;
+
         private ICustomerDetailsService _customerDetailsService;
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
@@ -42,6 +45,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
         private IIC9L00304Service _IC9L00304Service;
+        private IIC9L00306Service _IC9L00306Service;
+		private IIC9L09901Service _IC9L09901Service;
         private IVehicleWashService _VehicleWash = null;
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
@@ -62,8 +67,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVehicleConditionService _VehicleConditionService;
         private IVehicleWashMasterService _VehicleWashMaster;
         private ISendNotifyUpdateReservationInfoService _SendNotifyUpdateReservationInfo;
-
         private ISC9L00252Service _SC9L00252Service = null;
+        private IScStaffControlService _ScStaffControlService;
+        private ISC9L09803Service _SC9L09803Service;
+        private IGetBatchTargetTenpoService _GetBatchTargetTenpoService;
+        private IRFtagInfoService _RFtagInfoService;
+
+        private ISC9L09801Service _SC9L09801;
+        private ISC9L09802Service _SC9L09802;
+        private ISC9L09804Service _SC9L09804;
+        private ISC9L09805Service _SC9L09805;
+        private ISC9L09806Service _SC9L09806;
+        private ISC9L09807Service _SC9L09807;
+        private ISC9L09813Service _SC9L09813;
+        private ISC9L09815Service _SC9L09815;
+        private ISC9L09816Service _SC9L09816;
+
+        private ISC9L00401Service _SC9L00401;
+
+        private IIC9L09902Service _IC9L09902;
+
+        private IBC9L09904Service _BC9L09904Service;
+        private IBC9L09907Service _BC9L09907Service;
+
+        private IBC9L09908Service _BC9L09908Service;
+
+        private IInformationMarkService _InformationMarkService;
+
+        // おもてなし-1004 y.abe 2019/06/04 START
+        private IStoreTypeService _StoreTypeService;
+        // おもてなし-1004 y.abe 2019/06/04 END
+
+        private ISC9L09814Service _SC9L09814;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -121,6 +156,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IGetSettingMasterService SettingMaster
         {
             get { return _getSettingMasterService ?? (_getSettingMasterService = BizProxy<IGetSettingMasterService>.Create(new GetSettingMasterService(this))); }
+        }
+
+        /// <summary>
+        /// システムURLマスタを取得
+        /// </summary>
+        public IGetSystemUrlMasterService SystemUrlMaster
+        {
+            get { return _getSystemUrlMasterService ?? (_getSystemUrlMasterService = BizProxy<IGetSystemUrlMasterService>.Create(new GetSystemUrlMasterService(this))); }
         }
 
         /// <summary>
@@ -301,6 +344,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 工程情報取得サービスを取得する
+        /// </summary>
+        public IIC9L00306Service IC9L00306Service
+        {
+            get { return _IC9L00306Service ?? (_IC9L00306Service = BizProxy<IIC9L00306Service>.Create(new IC9L00306Service((L0ServiceContext)this))); }
+        }
+
+		/// <summary>
+		/// T-Connect開通ステイタス取得サービスを取得する
+		/// </summary>
+		public IIC9L09901Service IC9L09901Service
+		{
+			get { return _IC9L09901Service ?? (_IC9L09901Service = BizProxy<IIC9L09901Service>.Create(new IC9L09901Service((L0ServiceContext)this))); }
+		}
+
+
+        /// <summary>
         /// 洗車計画および洗車待ち時間の算出をする
         /// </summary>
         public IVehicleWashService VehicleWash
@@ -459,9 +519,150 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SendNotifyUpdateReservationInfo ?? (_SendNotifyUpdateReservationInfo = BizProxy<ISendNotifyUpdateReservationInfoService>.Create(new SendNotifyUpdateReservationInfoService((L0ServiceContext)this))); }
         }
 
+        /// <summary>
+        /// RFID更新サービス取得
+        /// </summary>
+        public IRFtagInfoService RFtagInfo
+        {
+            get { return _RFtagInfoService ?? (_RFtagInfoService = BizProxy<IRFtagInfoService>.Create(new RFtagInfoService((L0ServiceContext)this))); }
+        }
+
         public ISC9L00252Service SC9L00252Service
         {
             get { return _SC9L00252Service ?? (_SC9L00252Service = BizProxy<ISC9L00252Service>.Create(new SC9L00252Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09801Service SC9L09801
+        {
+            get { return _SC9L09801 ?? (_SC9L09801 = BizProxy<ISC9L09801Service>.Create(new SC9L09801Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09802Service SC9L09802
+        {
+            get { return _SC9L09802 ?? (_SC9L09802 = BizProxy<ISC9L09802Service>.Create(new SC9L09802Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09804Service SC9L09804
+        {
+            get { return _SC9L09804 ?? (_SC9L09804 = BizProxy<ISC9L09804Service>.Create(new SC9L09804Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09805Service SC9L09805
+        {
+            get { return _SC9L09805 ?? (_SC9L09805 = BizProxy<ISC9L09805Service>.Create(new SC9L09805Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09806Service SC9L09806
+        {
+            get { return _SC9L09806 ?? (_SC9L09806 = BizProxy<ISC9L09806Service>.Create(new SC9L09806Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09807Service SC9L09807
+        {
+            get { return _SC9L09807 ?? (_SC9L09807 = BizProxy<ISC9L09807Service>.Create(new SC9L09807Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09813Service SC9L09813
+        {
+            get { return _SC9L09813 ?? (_SC9L09813 = BizProxy<ISC9L09813Service>.Create(new SC9L09813Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09815Service SC9L09815
+        {
+            get { return _SC9L09815 ?? (_SC9L09815 = BizProxy<ISC9L09815Service>.Create(new SC9L09815Service((L0ServiceContext)this))); }
+        }
+
+        public ISC9L09816Service SC9L09816
+        {
+            get { return _SC9L09816 ?? (_SC9L09816 = BizProxy<ISC9L09816Service>.Create(new SC9L09816Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// SCスタッフメンテ
+        /// </summary>
+        public IScStaffControlService ScStaffControlService
+        {
+            get { return _ScStaffControlService ?? (_ScStaffControlService = BizProxy<IScStaffControlService>.Create(new ScStaffControlService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// スタッフ行動設定
+        /// </summary>
+        public ISC9L09803Service SC9L09803Service
+        {
+            get { return _SC9L09803Service ?? (_SC9L09803Service = BizProxy<ISC9L09803Service>.Create(new SC9L09803Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタ取得
+        /// </summary>
+        public IGetBatchTargetTenpoService GetBatchTargetTenpoService
+        {
+            get { return _GetBatchTargetTenpoService ?? (_GetBatchTargetTenpoService = BizProxy<IGetBatchTargetTenpoService>.Create(new GetBatchTargetTenpoService((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 画面遷移メニュー
+        /// </summary>
+        public ISC9L00401Service SC9L00401
+        {
+            get { return _SC9L00401 ?? (_SC9L00401 = BizProxy<ISC9L00401Service>.Create(new SC9L00401Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// eケアウォーニング通知
+        /// </summary>
+        public IIC9L09902Service IC9L09902
+        {
+            get { return _IC9L09902 ?? (_IC9L09902 = BizProxy<IIC9L09902Service>.Create(new IC9L09902Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 顧客車両取込サービスを取得する
+        /// </summary>
+        public IBC9L09904Service BC9L09904
+        {
+            get { return _BC9L09904Service ?? (_BC9L09904Service = new BC9L09904Service(this)); }
+        }
+
+        /// トランザクションデータ削除サービスを取得する
+        /// </summary>
+        public IBC9L09907Service BC9L09907
+        {
+            get { return _BC9L09907Service ?? (_BC9L09907Service = new BC9L09907Service(this)); }
+        }
+
+        /// スタッフデータ削除サービスを取得する
+        /// </summary>
+        public IBC9L09908Service BC9L09908
+        {
+            get { return _BC9L09908Service ?? (_BC9L09908Service = new BC9L09908Service(this)); }
+        }
+
+        /// <summary>
+        /// インフォメーションマーク表示有無を取得する
+        /// </summary>
+        public IInformationMarkService InformationMarkService
+        {
+            get { return _InformationMarkService ?? (_InformationMarkService = BizProxy<IInformationMarkService>.Create(new InformationMarkService((L0ServiceContext)this))); }
+        }
+
+        // おもてなし-1004 y.abe 2019/06/04 START
+        /// <summary>
+        /// 店舗種類サービスを取得する
+        /// </summary>
+        public IStoreTypeService StoreTypeService
+        {
+            get { return _StoreTypeService ?? (_StoreTypeService = BizProxy<IStoreTypeService>.Create(new StoreTypeService(this))); }
+        }
+        // おもてなし-1004 y.abe 2019/06/04 END
+        
+        /// <summary>
+        /// フロアレイアウトマスメン用サービスを取得する
+        /// </summary>
+        public ISC9L09814Service SC9L09814
+        {
+            get { return _SC9L09814 ?? (_SC9L09814 = BizProxy<IInformationMarkService>.Create(new SC9L09814Service((L0ServiceContext)this))); }
         }
 
         #region テーブル

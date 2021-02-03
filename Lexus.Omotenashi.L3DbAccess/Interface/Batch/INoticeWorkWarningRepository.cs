@@ -29,6 +29,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         int UpdateNoticedTeicyaFlg(MC9L30340DTO updateData, DateTime now);
 
         /// <summary>
+        /// 初回呈茶通知フラグ更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        int UpdateNoticedFirstTeicyaFlg(MC9L30340DTO updateData, DateTime now);
+
+        /// <summary>
         /// 作業報告実績データ存在チェック
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>

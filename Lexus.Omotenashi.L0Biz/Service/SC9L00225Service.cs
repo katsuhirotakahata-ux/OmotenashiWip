@@ -9,6 +9,8 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -55,9 +57,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SC9L00225Model model = new SC9L00225Model();
 
+            // 設定値マスタよりSC役職コードを取得する
+            string scCode = GetSetteingMasterValue(kaisyaCd, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.ScYakusyokuCode.CdSetting, "04");
+
             //担当Scリスト取得
             List<SC9L00225SelectItems> ScList = new List<SC9L00225SelectItems>();
-            DataTable ScDt = this.DbContext.SC9L00225.GetSCSyainList(kaisyaCd, tenpoCd);
+            DataTable ScDt = this.DbContext.SC9L00225.GetSCSyainList(kaisyaCd, tenpoCd, scCode);
             CommonUtil.SetDTOListValueFromDataTable(ScList, ScDt);
             model.ScList = ScList;
 
@@ -136,6 +141,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     allInOne.Add(item);
                 }
+            }
+
+            foreach(var item in allInOne)
+            {
+                // 車体(色)情報を設定
+                item.Color = item.MjSyamei;
+                if (!string.IsNullOrWhiteSpace(item.MjColor))
+                {
+                    item.Color = item.Color + " ( ";
+                    if (string.IsNullOrWhiteSpace(item.KjColor))
+                    {
+                        item.Color = item.Color + item.MjColor;
+                    }
+                    else
+                    {
+                        item.Color = item.Color + item.KjColor;
+                    }
+
+                    item.Color = item.Color + " )";
+                }
+
+                // 来店予定内容を設定
+                string strTime = "-";
+                string strMokuteki = "-";
+
+                if (!string.IsNullOrWhiteSpace(item.MjMokupList))
+                {
+
+                    strTime = item.TmYotei.Insert(2, ":");
+
+                    strMokuteki = item.MjMokupList;
+
+                }
+                else if (!string.IsNullOrWhiteSpace(item.MjMokupListId))
+                {
+                    strTime = item.TmYoteiId.Insert(2, ":");
+
+                    strMokuteki = item.MjMokupListId;
+                }
+
+                item.YoteiCell = strTime + "<div class=\"Ellipsis\">" + strMokuteki + "</div>";
+            
             }
 
             return allInOne;
@@ -383,13 +430,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                      noSeiriNo, null, null, null, null, null, null, CdDcstmr);
 
             //おもてなし車両情報顧客情報取得
-            DataTable dtOmtns = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForOmtns(
-                     kaisyaCd,
-                     tenpoCd,
-                     rikusimKj,
-                     noSyasyuKb,
-                     noGyotaiCd,
-                     noSeiriNo, null, null, null, null, CdDcstmr, orgCdCstmr);
+            DataTable dtOmtns = null;
+
+            // 車番がすべて指定されている場合は、車番でおもてなし情報を検索する。
+            if (!string.IsNullOrWhiteSpace(rikusimKj) &&
+                !string.IsNullOrWhiteSpace(noSyasyuKb) &&
+                !string.IsNullOrWhiteSpace(noGyotaiCd) &&
+                !string.IsNullOrWhiteSpace(noSeiriNo))
+            {
+                dtOmtns = this.DbContext.SC9L00225.GetCarAndCustInfoForOmtns(
+                             kaisyaCd,
+                             tenpoCd,
+                             rikusimKj,
+                             noSyasyuKb,
+                             noGyotaiCd,
+                             noSeiriNo);
+            }
+
+            // 車番での検索で取得できない場合
+            // 又は、車番が指定されていない場合は、基幹の顧客IDで検索する
+            if (dtOmtns == null)
+            {
+                dtOmtns = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForOmtns(
+                             kaisyaCd,
+                             tenpoCd,
+                             rikusimKj,
+                             noSyasyuKb,
+                             noGyotaiCd,
+                             noSeiriNo, null, null, null, null, CdDcstmr, orgCdCstmr);
+            }
 
             var dbKbn = string.Empty;//1:ai21	2:J	3:NOA	4:おもてなし
 
@@ -585,7 +654,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //お客様属性取得呼び出し
             this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, OutCdCstmr.Value);
 
-            if (string.IsNullOrEmpty(mode))
+            if (string.IsNullOrEmpty(mode) || mode == L0Constant.DisplayMode.SC9L00225.MODE_11)
             {
                 return "0";
             }
@@ -747,6 +816,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 非公開関数
 
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string kaisyaCd, string tenpoCd, string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var settingData = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
+        }
         #endregion
     }
 }

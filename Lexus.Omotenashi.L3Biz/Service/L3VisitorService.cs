@@ -153,6 +153,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 area.Name = row.MjTaname;
                 area.Category = row.KbTarea;
                 area.DispCapaMode = row.KbDispCapacity;
+                area.KbTeicyaAlert = row.KbTeicyaAlert;
+                area.KbTeicyaArea = row.KbTeicyaArea;
                 yield return area;
             }
         }
@@ -233,7 +235,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
-            //ServiceContext.L3PushNotify.SendNotifyTodo(funcId, cp.ToCommonKey(), rttId);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
             return ReturnCode.SUCCESS;
@@ -278,7 +279,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 // SC応対クリア
                 Log.Trace(cp.TraceProgress("SetScOutaiCancel"));
-                ServiceContext.scStaff.SetScOutaiCancel(cp, taitenInfo.RttCd);
+                l0context.ScStaffControlService.SetScOutaiCancel(cp, taitenInfo.RttCd);
+
+                //RFID紐づけ解除処理
+                Log.Trace(cp.TraceProgress("DeleteRFIDNotSendNotify"));
+                l0context.RFtagInfo.DeleteRFIDNotSendNotify(cp.cdKaisya, cp.cdTenpo, taitenInfo.RttCd);
 
                 // 退店処理(予約)
                 Log.Trace(cp.TraceProgress("ReservationsCustomer.Leave"));

@@ -157,6 +157,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
               + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
               + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM "
+              + ", CD_SMBYOYAKU  "
+              + ", KB_TOROKMOT  "
               + "FROM TVWL101T "
               + "WHERE CD_RTT = :CD_RTT "
               + "  AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) ";
@@ -189,7 +191,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
               + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
-              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM, CD_STATUS, CD_RTT "
+              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM, CD_STATUS, CD_RTT"
+              + " ,KB_TOROKMOT, CD_SMBYOYAKU "
               + "FROM TVWL101T "
               + "WHERE CD_KAISYA = :CD_KAISYA "
             + "AND CD_TENPO = :CD_TENPO "
@@ -330,7 +333,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    CD_SKSISYA, "
               + "    CD_KSNSYA, "
               + "    CD_SKSIKINO, "
-              + "    CD_KSNKINO "
+              + "    CD_KSNKINO, "
+              + "    KB_TOROKMOT "
               + ") "
               + "SELECT "
               + "    t101.CD_YOYAKU, "
@@ -376,7 +380,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    t101.CD_SKSISYA, "
               + "    t101.CD_SKSISYA, "
               + "    t101.CD_SKSIKINO, "
-              + "    t101.CD_SKSIKINO "
+              + "    t101.CD_SKSIKINO, "
+              + "    t101.KB_TOROKMOT "
               + "FROM  "
               + "( "
               + "SELECT DISTINCT "
@@ -403,7 +408,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    '0' KB_DELETE, "
               + "    SYSDATE DT_SAKUSEI, "
               + "    :CD_SKSISYA CD_SKSISYA, "
-              + "    :CD_SKSIKINO CD_SKSIKINO "
+              + "    :CD_SKSIKINO CD_SKSIKINO, "
+              + "    :KB_TOROKMOT KB_TOROKMOT "
               + "FROM DUAL ) t101 "
               + "    LEFT JOIN TVWL010T t010 "
               + "        ON t010.CD_CSTMR = t101.CD_CSTMR "
@@ -419,6 +425,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "        AND m201.CD_TENPO = t011.CD_HANTENPO "
               + "    LEFT JOIN TVWL224V v224 "
               + "        ON v224.CD_KAISYA = t101.CD_KAISYA "
+              + "        AND v224.CD_TENPO = t101.CD_TENPO "
               + "        AND v224.CD_SYAIN = t010.CD_STAFF ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -445,6 +452,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":KB_EXTVIP", dto.KbExtvip ?? string.Empty);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
+            command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.Omotenashi);
 
             this.ExecuteNonQuery(command);
         }
@@ -630,6 +638,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "UPDATE TVWL225T SET "
               + " KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU, "
+              + " FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU,"
               + " DD_UMODORI = :DD_UMODORI, "
               + " TM_UMODORI = :TM_UMODORI, "
               + " DT_KOSIN = SYSDATE, "
@@ -640,6 +649,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":KB_UMATIGAISYUTU", dto.KbUmatigaisyutu ?? string.Empty);
+            command.Add(":FG_KYUKEIGAISYUTU", dto.FgKyukeigaisyutu);
             command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
             command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
             command.Add(":CD_KSNSYA", this.UserId);
@@ -885,6 +895,42 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return list;
+        }
+
+        /// <summary>
+        /// 洗車区分を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>洗車区分</returns>
+        public string GetSenshaKb(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+            string kbSensha = string.Empty;
+
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT KB_SENSHA ");
+            sql.Append("FROM TVWL101T ");
+            sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
+            sql.Append("  AND CD_TENPO = :CD_TENPO ");
+            sql.Append("  AND CD_RTT = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_RTT", cdRtt);
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                if (dt.Rows[0]["KB_SENSHA"] != null)
+                {
+                    kbSensha = dt.Rows[0]["KB_SENSHA"].ToString();
+                }
+            }
+            return kbSensha;
         }
     }
 }

@@ -30,7 +30,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private IIC9L20144Service _IC9L20144Service;
         private IIC9L20153Service _IC9L20153Service;
         private ISC9L20145Service _SC9L20145Service;
-        private IBC9L20140Service _BC9L20140Service;
+		private IBC9L20140Service _BC9L20140Service;
+		private IBC9L20154Service _BC9L20154Service;
         private ISC9L20218Service _SC9L20218Service;
         #endregion
 
@@ -113,6 +114,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             get { return _BC9L20140Service ?? (_BC9L20140Service = BizProxy<IBC9L20140Service>.Create(new BC9L20140Service((L2ServiceContext)this))); }
         }
+		public IBC9L20154Service BC9L20154Service
+		{
+			get { return _BC9L20154Service ?? (_BC9L20154Service = BizProxy<IBC9L20154Service>.Create(new BC9L20154Service((L2ServiceContext)this))); }
+		}
         public ISC9L20218Service SC9L20218Service
         {
             get { return _SC9L20218Service ?? (_SC9L20218Service = BizProxy<ISC9L20218Service>.Create(new SC9L20218Service((L2ServiceContext)this))); }

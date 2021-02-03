@@ -86,6 +86,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     GetNullableId(Model.CdCstmr),
                     Model.CdTenpo, "1");
 
+                //メッセージ情報取得
+                this.Model.MSG00228004 = Message[Msg.MSG00228004];
+
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
@@ -168,7 +171,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
-            model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd);
+            model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd, tenpoCd);
 
             model.TestCarList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, model.DtYoyaku);
             model.DeliveryCarRoomList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, model.DtYoyaku);
@@ -357,17 +360,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ApplicationException aex)
             {
-                Log.Error(aex);
-                Log.Error("登録失敗データ:" + jsonStr);
+                //おもてなし-972,978 a.yoneda 2018/11/22 ST
+                Log.Info(aex);
+                Log.Info("登録失敗データ:" + jsonStr);
+                //Log.Error(aex);
+                //Log.Error("登録失敗データ:" + jsonStr);
+                //おもてなし-972,978 a.yoneda 2018/11/22 ED
                 string msg = WebUtil.GetErrorMessage(1, msgKino, string.Empty);
-                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
+
+                //おもてなし-972,978 a.yoneda 2018/11/22 ST
+                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(aex.Message))
+                //if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
                     msg = Message[Msg.MSG00228001];
                 }
-                else if (ErrMsgId_SameTime.Equals(msg))
+                else if (ErrMsgId_SameTime.Equals(aex.Message))
+                //else if (ErrMsgId_SameTime.Equals(msg))
                 {
                     msg = Message[Msg.MSG00228002];
                 }
+                //おもてなし-972,978 a.yoneda 2018/11/22 ED
+
                 this.Context.Abort();
                 return Json(new { ResultCode = "NG", Message = msg });
             }
@@ -457,7 +470,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     else if ("HAITA".Equals(ret))
                     {
                         resultCode = "HAITA";
-                        Log.Error(string.Format("洗車予約キャンセル排他エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        // おもてなし-1193 sh.ka 2019/07/25 START
+                        //Log.Error(string.Format("洗車予約キャンセル排他エラー:kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        Log.Info(string.Format("洗車予約キャンセル排他制御(お出迎え中のため中断):kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+                        // おもてなし-1193 sh.ka 2019/07/25 END
                         msg = Message[Msg.MSG00228003];
                     }
                     else

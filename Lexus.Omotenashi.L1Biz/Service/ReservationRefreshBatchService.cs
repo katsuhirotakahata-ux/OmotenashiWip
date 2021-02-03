@@ -135,18 +135,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 return true;
             }
 
+            //おもてなし-UT664 DEL START
             //家族の誕生日を判定
-            if (dto.FMLBTHS == null)
-            {
-                return false;
-            }
-            foreach (var bday in dto.FMLBTHS)
-            {
-                if (InRegion(bday, dto.DDYOTEI))
-                {
-                    return true;
-                }
-            }
+            //if (dto.FMLBTHS == null)
+            //{
+            //    return false;
+            //}
+            //foreach (var bday in dto.FMLBTHS)
+            //{
+            //    if (InRegion(bday, dto.DDYOTEI))
+            //    {
+            //        return true;
+            //    }
+            //}
+            //おもてなし-UT664 DEL END
 
             return false;
         }
@@ -177,12 +179,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             //対象の生年月日を現在年で生成
-            string formatted = string.Format("{0}/{1}/{2}", dtToday.Year.ToString(), dts.Substring(4, 2), dts.Substring(6, 2));
+            string formatted = string.Format("2000/{0}/{1}", dts.Substring(4, 2), dts.Substring(6, 2));
             DateTime dtBirthday;
             if (!DateTime.TryParse(formatted, out dtBirthday))
             {
                 return false;
             }
+            DateTime dtWork = new DateTime(dtToday.Year, dtBirthday.Month, 1);
+            dtBirthday = dtWork.AddDays(dtBirthday.Day - 1);
 
             //年またぎ調整
             if (dtToday.Month == 1 && dtBirthday.Month == 12)

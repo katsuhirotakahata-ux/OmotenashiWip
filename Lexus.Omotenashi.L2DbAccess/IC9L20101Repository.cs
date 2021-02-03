@@ -170,13 +170,25 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("                 , ROW_NUMBER() OVER ( ");
             sql.AppendLine("                     PARTITION BY UT.CD_KAISYA  ");
             sql.AppendLine("                                 , UT.CD_OKYAKU  ");
+            // おもてなし-1242 2019/11/18 sh.ka START
             sql.AppendLine("                         ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_STAFFTEN THEN 0  ");
-            sql.AppendLine("                                       ELSE 0  ");
+            sql.AppendLine("                                       ELSE 1  ");
             sql.AppendLine("                                  END  ");
-            sql.AppendLine("                                , CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'  ");
-            sql.AppendLine("                                       ELSE UT.KB_TANTOBUN   ");
+            sql.AppendLine("                                 ,CASE WHEN UT.KB_TANTOBUN = '3' THEN 2 --ＤＵＯ担当");
+            sql.AppendLine("                                       WHEN UT.KB_TANTOBUN = '5' THEN 3 --レクサス担当");
+            sql.AppendLine("                                       WHEN UT.KB_TANTOBUN = '1' THEN 4 --主担当");
+            sql.AppendLine("                                       WHEN UT.KB_TANTOBUN = '4' THEN 5 --Ｕ－Ｃａｒ担当");
+            sql.AppendLine("                                       WHEN UT.KB_TANTOBUN = '2' THEN 6 --サブ担当");
+            sql.AppendLine("                                       ELSE 7  ");
             sql.AppendLine("                                  END  ");
-            sql.AppendLine("                                , UT.KB_TANTOBUN  ");
+            //sql.AppendLine("                         ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_STAFFTEN THEN 0  ");
+            //sql.AppendLine("                                       ELSE 0  ");
+            //sql.AppendLine("                                  END  ");
+            //sql.AppendLine("                                , CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'  ");
+            //sql.AppendLine("                                       ELSE UT.KB_TANTOBUN   ");
+            //sql.AppendLine("                                  END  ");
+            //sql.AppendLine("                                , UT.KB_TANTOBUN  ");
+            // おもてなし-1242 2019/11/18 sh.ka END
             sql.AppendLine("                   ) PICK ");
             sql.AppendLine("              FROM TBAZ006M@AI21J UT ");
             sql.AppendLine("             WHERE UT.CD_KAISYA = :CD_KAISYA ");
@@ -286,6 +298,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("          , T05.MJ_FRAMEKAT ");
             sql.AppendLine("          , T05.NO_FRAME ");
             sql.AppendLine("          , T05.DD_SYOTORO  ");
+            sql.AppendLine("          , T05.DT_KOSIN  ");
             sql.AppendLine("       FROM TBTEC05G@ai21j T05  /*車両管理ＤＢ*/ ");
             sql.AppendLine("      INNER JOIN TBV0213M@ai21j P044 /*陸支コードDB*/ ");
             sql.AppendLine("         ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
@@ -349,7 +362,15 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     AND VHC.NO_NOSEIRI = M018.NO_NOSEIRI ");
             sql.AppendLine("    LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("      ON M018.CD_KAISYA = M201.CD_KAISYA ");
-            sql.AppendLine("     AND M018.CD_HANTENPO = M201.CD_TENPO "); 
+            sql.AppendLine("     AND M018.CD_HANTENPO = M201.CD_TENPO ");
+
+            // i-CROP-Jの自店舗の情報を優先
+            // i-CROP-Jに自店舗の情報がなければ、一番新しい情報を表示
+            sql.AppendLine("   ORDER BY ");
+            sql.AppendLine("         CASE WHEN P008.CD_STAFFTEN = :CD_STAFFTEN  THEN 0 ");
+            sql.AppendLine("              ELSE 1 ");
+            sql.AppendLine("         END ");
+            sql.AppendLine("       , VHC.DT_KOSIN DESC ");
 
             command.CommandText = sql.ToString();
 
@@ -918,7 +939,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  WHERE V310.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND V310.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND V310.FL_GAISYUTU = '1' ");
-                sql.AppendLine("    AND T225.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("    AND TRIM(T225.KJ_RIKUSIM) = :KJ_RIKUSIM ");
                 sql.AppendLine("    AND T225.KB_NOSYASYU = :KB_NOSYASYU ");
                 sql.AppendLine("    AND T225.CD_NOGYOTAI = :CD_NOGYOTAI ");
                 sql.AppendLine("    AND T225.NO_NOSEIRI = :NO_NOSEIRI ");
@@ -928,7 +949,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                command.Add(":KJ_RIKUSIM", rikusimKj.PadRight(5, ' '));
+                command.Add(":KJ_RIKUSIM", rikusimKj);
                 command.Add(":KB_NOSYASYU", noSyasyuKb);
                 command.Add(":CD_NOGYOTAI", noGyotaiCd);
                 command.Add(":NO_NOSEIRI", noSeiriNo);

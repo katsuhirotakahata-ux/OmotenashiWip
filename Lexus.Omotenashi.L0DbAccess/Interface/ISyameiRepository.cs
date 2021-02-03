@@ -10,6 +10,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ISyameiRepository
     {
-        DataTable GetSyamei(string kaisyaCd);
+        DataTable GetSyamei(string kaisyaCd, bool isLexus);
+        TBV0201MDTO GetKyotuTenpoDb(string kaisyaCd, string tenpoCd);
     }
 }

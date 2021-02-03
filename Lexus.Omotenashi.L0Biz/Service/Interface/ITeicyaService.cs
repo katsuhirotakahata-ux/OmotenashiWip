@@ -22,6 +22,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo, bool TeicyaHuyoClear = false);
 
+
+        /// <summary>
+        /// 呈茶指示Cancel
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="sevInfo">呈茶指示データクラス</param>
+        /// <returns></returns>
+        int SetSijiCancel(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo);
+
         /// <summary>
         /// 呈茶実績登録
         /// </summary>
@@ -59,6 +69,21 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="RttCd"></param>
         /// <returns></returns>
         int DeleteJisseki(CommonParameter cp, decimal RttCd);
+
+
+        /// <summary>
+        /// 呈茶・再呈茶アラート設定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="dtNTeicya"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="flFTeicya"></param>
+        /// <param name="flNTeicya"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        bool SetTeicyaAlert(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime? dtNTeicya, string tsijiKb, string flFTeicya, string flNTeicya);
 
     }
 }

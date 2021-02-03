@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="word">検索条件</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, bool isKanji)
+        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, bool? isKanji)
         {
             return ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, target, word, null, null, isKanji);
         }
@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
         /// <param name="chipNo">チップ番号</param>
         /// <param name="isKanji">漢字フラグ</param>
         /// <returns></returns>
-        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, decimal rttId, decimal chipNo, bool isKanji)
+        public List<SC9L30341_Visitor_DTO> GetAllTenpoOutCustomer(string kaisyaCd, string tenpoCd, int target, string word, decimal rttId, decimal chipNo, bool? isKanji)
         {
             return  ExcuteTenpoOutCustomer(kaisyaCd, tenpoCd, target, word, rttId, chipNo, isKanji);
         }
@@ -99,27 +99,30 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
 
                 //検索設定
                 string condition = "";
-                switch (target)
+                if (!string.IsNullOrEmpty(word) && isKanji != null)
                 {
-                    case (int)sMode.cstmrName:
-                        //名前検索の場合
-                        if (isKanji == true)
-                        {
-                            //漢字の場合
-                            condition += "   AND L240V.KJ_OKYAKUM   LIKE :WORD   ";
-                        }
-                        else
-                        {
-                            condition += "   AND (L240V.KN_OKYAKUSE   LIKE :WORD ";
-                            condition += "   OR L240V.KN_OKYAKUME   LIKE :WORD ) ";
-                        }
-                        break;
-                    case (int)sMode.noSeiri:
-                        //車番検索の場合
-                        condition += "   AND L240V.NO_NOSEIRI    LIKE :WORD                         ";
-                        break;
-                    default:
-                        break;
+                    switch (target)
+                    {
+                        case (int)sMode.cstmrName:
+                            //名前検索の場合
+                            if (isKanji == true)
+                            {
+                                //漢字の場合
+                                condition += "   AND L240V.KJ_OKYAKUM   LIKE :WORD   ";
+                            }
+                            else
+                            {
+                                condition += "   AND (L240V.KN_OKYAKUSE   LIKE :WORD ";
+                                condition += "   OR L240V.KN_OKYAKUME   LIKE :WORD ) ";
+                            }
+                            break;
+                        case (int)sMode.noSeiri:
+                            //車番検索の場合
+                            condition += "   AND L240V.NO_NOSEIRI    LIKE :WORD                         ";
+                            break;
+                        default:
+                            break;
+                    }
                 }
 
                 if (rttId != null)
@@ -132,8 +135,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                     //チップ番号が指定されている場合
                     condition += " AND L310T.NO_RCHIP = :NO_RCHIP ";
                 }
-
-
                 cmd.CommandText =
                   @"-- 外出客リスト画面(SC9L30341)
                       SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID               
@@ -147,8 +148,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                            , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- ご本人顔画像（S）
                            , L240V.KN_OKYAKUSE AS KN_OKYAKUSE                     -- お名前（お客様カナ姓)        
                            , L240V.KN_OKYAKUME AS KN_OKYAKUME                     -- お名前（お客様カナ名)        
-                           , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)      
-                           , L240V.MJ_WTANTO   AS MJ_WTANTO                       -- 担当SC名
+                           , L240V.KJ_OKYAKUM  AS KJ_OKYAKUM                      -- お名前（お客さま名漢字)  
+                           , L240V.MJ_WTANTO   AS MJ_WTANTO                       -- 担当SC名    
+                           , L240V.KJ_MEKA     AS KJ_MEKA                         -- 担当TS名
                            , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     
                            , L240V.MJ_COLOR   AS MJ_COLOR                         -- 車色                     
                            , L240V.KJ_RIKUSIM  AS KJ_RIKUSIM                      -- 登録NO（陸支名称）        
@@ -214,7 +216,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 cmd.Add(":KB_PARENT_CHIP", L3Constant.DB.KB_RCHIP.PARENT);
                 cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
 
-                if (!string.IsNullOrEmpty(word))
+                if (!string.IsNullOrEmpty(word) && isKanji != null)
                 {
                     //検索条件を持っている場合
                     cmd.Add(":WORD", word);

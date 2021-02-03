@@ -203,8 +203,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 洗車拭上実績を登録する
         /// </summary>
         int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
-        int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
-        int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
+        int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService, string workProcess);
+        int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService, string workProcess);
 
         /// <summary>
         /// 車両ステータスを登録する
@@ -276,8 +276,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="targetDate"></param>
         /// <param name="syainCd"></param>
+        /// <param name="kbTanmatsu"></param>
+        /// <param name="kbKanryo"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWipeInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu);
+        List<WashInfoDTO> GetWipeInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu, string kbKanryo);
 
         /// <summary>
         /// 洗車予約が既にあるか確認する
@@ -287,8 +289,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdVcl"></param>
         /// <param name="cdYoyaku"></param>
         /// <param name="rttId"></param>
+        /// <param name="blnDtDisable"></param>     //おもてなし-1232対応
         /// <returns></returns>
-        int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
+        int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, bool blnDtDisable);
 
         /// <summary>
         /// 洗車待ちリスト取得
@@ -298,7 +301,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="targetDate"></param>
         /// <param name="syainCd"></param>
         /// <returns></returns>
-        List<WashInfoDTO> GetWashInfoListAW(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu);
+        List<WashInfoDTO> GetWashInfoListAW(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string kbTanmatsu, string kbKanryo);
 
         /// <summary>
         /// 洗車一覧リスト取得
@@ -348,5 +351,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         VisitorInfoDTO GetVisitorInfo(decimal rttId);
+
+        /// <summary>
+        /// PIM/Watch用洗車待ち時間取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>IC9L30919_PIM/Watch用洗車待ち時間取得モデルDTOリスト</returns>
+        List<WashInfoDTO> GetWaitWashList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// SMB実績ステータス一覧取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washInfoList"></param>
+        /// <returns></returns>
+        List<SMBINFODTO> GetVehicleSMBStatusList(string kaisyaCd, string tenpoCd, List<WashInfoDTO> washInfoList);
     }
 }

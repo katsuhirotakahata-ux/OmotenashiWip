@@ -271,7 +271,34 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
-        #region 設定値マスタ(TVWL010T) 定数値
+        #region システムURLマスタ取得API(TVWL037M) 定数値
+        /// <summary>
+        /// システムURLマスタ取得APIクラス
+        /// </summary>
+        public static class TVWL037MConst
+        {
+            /// <summary>
+            /// 店舗共通
+            /// </summary>
+            public static readonly string CommonTenpoCode = "   ";
+
+            /// <summary>
+            /// URL区分
+            /// </summary>
+            public static class KB_URL
+            {
+                /// <summary>
+                /// 入庫連携
+                /// </summary>
+                public static readonly string NyuukoRenkei = "01";
+            }
+        }
+
+
+        #endregion
+
+
+        #region 設定値マスタ(TVWL003M) 定数値
 
         /// <summary>
         /// 設定値マスタクラス
@@ -362,6 +389,178 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0007";
                 }
+
+                /// <summary>
+                /// ご用命固定選択項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfGoyoumei
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0021";
+                }
+
+                /// <summary>
+                /// メモ固定選択項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfMemo
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0022";
+                }
+
+                /// <summary>
+                /// 留意事項固定選択項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfRyui
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0023";
+                }
+
+                /// <summary>
+                /// 洗車管理有無区分
+                /// </summary>
+                public static class WashManageKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0024";
+                    /// <summary>
+                    /// 洗車管理有
+                    /// </summary>
+                    public static readonly string ON = "1";
+                    /// <summary>
+                    /// 洗車管理無
+                    /// </summary>
+                    public static readonly string OFF = "0";
+                    /// <summary>
+                    /// セルフ洗車
+                    /// </summary>
+                    public static readonly string SELF = "2";
+                }
+
+                /// <summary>
+                /// 作業進捗管理有無区分
+                /// </summary>
+                public static class WorkProgressManageKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0025";
+                    /// <summary>
+                    /// 作業進捗管理有
+                    /// </summary>
+                    public static readonly string On = "1";
+                    /// <summary>
+                    /// 作業進捗管理無
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 作業進捗管理有無区分の取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// 来店通知リコール情報送信区分
+                /// </summary>
+                public static class EnableRecallInfoVisitNoticeKbn
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0026";
+
+                    /// <summary>
+                    /// 送信する
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 送信しない
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 来店通知リコール情報送信区分の取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// eケアWNG通知送信有無フラグ
+                /// </summary>
+                public static class ECareWarningNotificationFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0027";
+
+                    /// <summary>
+                    /// 送信する
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 送信しない
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// ケアWNG通知送信有無フラグの取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// eケアWNG通知再通知時間
+                /// </summary>
+                public static class ECareWarningNotificationReTryTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0028";
+                }
+
+                /// <summary>
+                /// その他目的項目最大件数
+                /// </summary>
+                public static class MaximumNumberOfSonotaMokuteki
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0029";
+                }
             }
 
             /// <summary>
@@ -373,6 +572,38 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 業務ブロックコード
                 /// </summary>
                 public static readonly string CdGmBlock = "L01";
+
+                /// <summary>
+                /// サービス表示区分
+                /// </summary>
+                public static class KbDispService
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0001";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
 
                 /// <summary>
                 /// グラフ開始時間
@@ -558,6 +789,38 @@ namespace Lexus.Omotenashi.Common.Constant
                     }
                 }
 
+                /// <summary>
+                /// HurryUp!表示までの時間(単位:秒)
+                /// </summary>
+                public static class HurryUpDisplayTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0014";
+                }
+            }
+
+            /// <summary>
+            /// L3関連設定値
+            /// </summary>
+            public static class L3
+            {
+                /// <summary>
+                /// 業務ブロックコード
+                /// </summary>
+                public static readonly string CdGmBlock = "L03";
+
+                /// <summary>
+                /// 受付表示アンドン対象人掛数
+                /// </summary>
+                public static class AndonSheetNumbers
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0015";
+                }
             }
         }
 
@@ -689,6 +952,32 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region バッチ処理対象店舗マスタ(TVWL034M) 定数値
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタクラス
+        /// </summary>
+        public static class TVWL034MConst
+        {
+            /// <summary>
+            /// 有効フラグ
+            /// </summary>
+            public static class FL_ENABLE
+            {
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static readonly string DISABLE = "0";
+
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static readonly string ENABLE = "1";
+            }
+        }
+
+        #endregion
+
         #region 画面表示エラーメッセージ 定数値
 
         /// <summary>
@@ -714,6 +1003,211 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 削除エラー
                 /// </summary>
                 public static readonly string DELETE = "の削除が失敗しました。システム管理会社にお問い合せ下さい。";
+            }
+        }
+
+        #endregion
+
+        #region メニューマスタ(TVWL035M) 定数値
+
+        /// <summary>
+        /// メニューマスタクラス
+        /// </summary>
+        public static class TVWL035MConst
+        {
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYO
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
+
+        #region ai21運用情報(TVWL041T) 定数値
+
+        /// <summary>
+        /// ai21運用情報クラス
+        /// </summary>
+        public static class TVWL041TConst
+        {
+            /// <summary>
+            /// オンライン稼働異常フラグ
+            /// </summary>
+            public static class FL_ONLN_FAIL
+            {
+                /// <summary>
+                /// オンライン稼働異常なし(0)
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// オンライン稼働異常あり(1)
+                /// </summary>
+                public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// オンライン終日停止フラグ
+            /// </summary>
+            public static class FL_ONLN_STOP
+            {
+                /// <summary>
+                /// オンライン終日停止なし(0)
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// オンライン終日停止あり(1)
+                /// </summary>
+                public static readonly string On = "1";
+            }
+        }
+
+        #endregion
+
+        #region 画面表示エラーメッセージ 定数値
+
+        /// <summary>
+        /// 画面表示モード
+        /// </summary>
+        public static class DisplayMode
+        {
+            /// <summary>
+            /// お客様検索画面
+            /// </summary>
+            public static class SC9L00225
+            {
+                /// <summary>
+                /// お客様情報編集
+                /// </summary>
+                public static readonly string MODE_11 = "11";
+            }
+        }
+
+        #endregion
+
+        #region その他目的入力補助マスタ(TVWL232M) 定数値
+
+        /// <summary>
+        /// その他目的入力補助マスタクラス
+        /// </summary>
+        public static class TVWL232MConst
+        {
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYOU
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
+
+        #region サービスカテゴリマスタDB(TBSA006M) 定数値
+
+        /// <summary>
+        /// 店舗整備マスタDBクラス
+        /// </summary>
+        public static class TBSA006MConst
+        {
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_YOYKRNKE
+            {
+                /// <summary>
+                /// 連携しない
+                /// </summary>
+                public static readonly string NotLink = "0";
+                /// <summary>
+                /// 連携する
+                /// </summary>
+                public static readonly string Link = "1";
+            }
+
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_SAKUJYO
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string NotDelete = "0";
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+        }
+
+        #endregion
+
+        #region 共通整備マスタDB(TBSA014M) 定数値
+
+        /// <summary>
+        /// 共通整備マスタDBクラス
+        /// </summary>
+        public static class TBSA014MConst
+        {
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_SAKUJYO
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string NotDelete = "0";
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+        }
+
+        #endregion
+
+        #region 店舗整備マスタDB(TBSA015M) 定数値
+
+        /// <summary>
+        /// 店舗整備マスタDBクラス
+        /// </summary>
+        public static class TBSA015MConst
+        {
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class MJ_SAKUJYO
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string NotDelete = "0";
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
             }
         }
 

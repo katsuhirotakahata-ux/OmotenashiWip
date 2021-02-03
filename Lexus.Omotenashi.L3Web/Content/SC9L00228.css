@@ -226,11 +226,11 @@ body {
     }
 
     .detailsbox-info table td {
-      width: 652px;
+      width: 679px;
       font-size: 50px;
       font-weight: bold;
       color: #ffffff;
-      padding: 8px 10px 10px 20px;
+      padding: 8px 10px 10px 16px;
     }
 .detailsbox-info .tab {
 	margin: 11px auto 0;
@@ -340,7 +340,7 @@ body {
   display: none;
   position: absolute;
   top: 25px;
-  left: 33px;
+  left: 24px;
   scrollbar-base-color:#000;
   scrollbar-face-color:#4a4a4a;
   scrollbar-track-color:#303030;
@@ -438,12 +438,14 @@ body {
 .mati-gaisyutu table td {
   text-align: center;
   width: 420px;
+  vertical-align: middle;
 }
 
 .mati-gaisyutu-button {
   cursor: pointer;
   font-size: 32px;
   width: 300px;
+  margin: 20px;
 }
 
   .mati-gaisyutu-button.active {
@@ -544,14 +546,14 @@ body {
 
 /* その他 */
 .other-panel{
-  width: 884px;
+  width: 893px;
   height: 520px;
   overflow: hidden;
   overflow-y: auto;
 }
 
 .other-buttons {
-  width: 832px;
+  width: 852px;
 }
 
 .other-button {
@@ -567,9 +569,11 @@ body {
   font-weight: bold;
   text-align: center;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  width: 200px;
+  width: 207px;
   height: 60px;
   margin: 3px 6px 3px 0px;
+  float:left;
+  word-break:break-all;
 }
 
 /* ご用命 */
@@ -637,19 +641,19 @@ body {
 
 .confirm-cancel-button {
   color: #fff;
-  background-color: #f33;
+  background-color: #33f;
   width: 200px;
   height: 60px;
 }
 
   .confirm-cancel-button:hover {
     color: #fff;
-  background-color: #f66;
+  background-color: #66f;
   }
 
   .confirm-cancel-button:focus {
     color: #fff;
-  background-color: #f66;
+  background-color: #66f;
   }
 
 .confirm-ok-button {

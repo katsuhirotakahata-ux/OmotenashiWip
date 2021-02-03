@@ -243,11 +243,13 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("NU_SOUKOUKM")]
         public string NuSokoukm { get; set; }
 
+        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
         /// <summary>
         /// メモ
         /// </summary>
         [Column("MJ_MEM")]
         public string MjMem { get; set; }
+        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
         /// <summary>
         /// 使用者
@@ -403,5 +405,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("DT_SYUKOYT")]
         public DateTime DtSyukoyt { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
+
+        /// <summary>
+        /// 登録元区分
+        /// </summary>
+        [Column("KB_TOROKMOT")]
+        public string KbTorokmot { get; set; }
     }
 }

@@ -43,12 +43,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("FG_NEW")]
         public string NewFlg { get; set; }
-        
+
         /// <summary>
         /// 担当SC名
         /// </summary>
         [Column("KJ_TANSCMEI")]
         public string TantoSCMei { get; set; }
+
+        /// <summary>
+        /// 担当SCコード
+        /// </summary>
+        [Column("CD_STAFF")]
+        public string TantoSCCd { get; set; }
+
+        /// <summary>
+        /// 担当TS名追加
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string TantoTSMei { get; set; }
 
         /// <summary>
         /// 担当SCペア名
@@ -177,6 +189,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string Mokuteki { get; set; }
 
         /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string ddSgyostart { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string tmSgyostart { get; set; }
+
+        /// <summary>
         /// 作業完了年月日
         /// </summary>
         [Column("DD_SGYOED")]
@@ -193,6 +217,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("KB_UMATIGAISYUTU")]
         public string kbUmatigaisyutu { get; set; }
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 休憩外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgKyukeigaisyutu { get; set; }
+        // おもてなし-1278 add end
 
         /// <summary>
         /// 戻り予定年月日
@@ -241,6 +273,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("MJ_SNTAGYME")]
         public string MjGoyomei { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbyoyaku { get; set; }
+
+        /// <summary>
+        /// 洗車リスト削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtWashDisabled { get; set; }
 
         /// <summary>
         /// 呈茶実績

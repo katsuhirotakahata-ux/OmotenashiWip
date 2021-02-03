@@ -8,6 +8,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -256,7 +257,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL011T Update Error", ex);
+                // おもてなし-1203 sh.ka 2019/08/28 START
+                //throw new ApplicationException("TVWL011T Update Error", ex);
+                throw new ApplicationException("TVWL011T Update Error " + string.Format("<CdKaisya:{0},CdVcl:{1},CD_CSTMR:{2},CdNorikusi:{3},KjRikusim:{4},KbNosyasyu:{5},CdNogyotai:{6},CdNogyotaid:{7},\r\n NoNoseiri:{8},MjSyamei:{9},MjColor:{10},DdSyotoro:{11},CdHankaisy:{12},CdHantenpo:{13},NoFrame:{14},MjFramekat:{15},KbSyutoku:{16},KbSyryskbt:{17}>"
+                    , dto.CdKaisya, dto.CdVcl, dto.CdCstmr, dto.CdNorikusi, dto.KjRikusim, dto.KbNosyasyu, dto.CdNogyotai, dto.CdNogyotaid, dto.NoNoseiri, dto.MjSyamei, dto.MjColor, dto.DdSyotoro, dto.CdHankaisy, dto.CdHantenpo, dto.NoFrame, dto.MjFramekat, dto.KbSyutoku, dto.KbSyryskbt), ex);
+                // おもてなし-1203 sh.ka 2019/08/28 END
             }
 
             return ret;
@@ -371,7 +376,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     J001.CD_KAISYA = J002.CD_KAISYA ");
                 sql.AppendLine(" AND J001.NO_SEIRI  = J002.NO_SEIRI ");
                 sql.AppendLine(" AND J001.NO_SEIRI <> J002.NO_KARISEI    --仮整理NOでないこと ");
-                sql.AppendLine(" AND J002.KB_REKUSASU = 'L'              --レクサスであること ");
+                //sql.AppendLine(" AND J002.KB_REKUSASU = 'L'              --レクサスであること ");
                 sql.AppendLine(" AND J002.DD_RECALLST <= SYSDATE         --リコール開始していること ");
                 sql.AppendLine(" AND J002.DD_RECALLDT <= SYSDATE         --削除されていない事 ");
                 sql.AppendLine(" LEFT JOIN ");
@@ -386,6 +391,70 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("     T011.CD_VCL = :CD_VCL ");
                 sql.AppendLine(" AND T011.CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine(" AND T011.KB_SYUTOKU = '1'               --基幹取得車両であること ");
+
+                command.CommandText = sql.ToString();
+
+                // 実行
+                DataTable dt = new DataTable();
+                command.Add(":CD_VCL", CdVcl);
+                command.Add(":CD_CSTMR", CdCstmr);
+
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cnt = (decimal)dt.Rows[0]["RSCCNT"];
+                    }
+                    catch (Exception e)
+                    {
+                        cnt = 0;
+                    }
+                }
+            }
+
+            if (cnt > 0)
+            {
+                ret = true;
+            }
+
+            return ret;
+
+        }
+
+        /// <summary>
+        /// リコールを取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public bool GetRecall(decimal CdVcl, decimal CdCstmr)
+        {
+            bool ret = false;
+            decimal cnt = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT COUNT(T3.NO_SEIRI) RSCCNT ");
+                sql.AppendLine("   FROM TVWL011T T1 ");
+                sql.AppendLine("  INNER JOIN ");
+                sql.AppendLine("        TBFJ001G@AI21J T2 ");
+                sql.AppendLine("     ON T2.MJ_FRAMEKAT = SUBSTR(T1.MJ_FRAMEKAT, 1, 6) ");
+                sql.AppendLine("    AND T2.NO_FRAME = SUBSTR(T1.NO_FRAME, 3) ");
+                sql.AppendLine("    AND T2.KB_MASSYO = '0' --登録 ");
+                sql.AppendLine("    AND T2.KB_JISSI = '0'  --未実施 ");
+                sql.AppendLine("  INNER JOIN ");
+                sql.AppendLine("        TBFY205M@AI21J T3 ");
+                sql.AppendLine("     ON T3.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("    AND T3.NO_SEIRI = T2.NO_SEIRI ");
+                sql.AppendLine("    AND T3.MJ_FRAMEKAT = T2.MJ_FRAMEKAT ");
+                sql.AppendLine("    AND T3.DD_WARNINGS <= SYSDATE ");
+                sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.KB_SYUTOKU = '1' ");
 
                 command.CommandText = sql.ToString();
 

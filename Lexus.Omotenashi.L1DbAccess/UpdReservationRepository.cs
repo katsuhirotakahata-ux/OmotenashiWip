@@ -125,6 +125,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :CD_NOGYOTAI AS CD_NOGYOTAI,");
                         sb.AppendLine(" :CD_NOGYOTAID AS CD_NOGYOTAID,");
                         sb.AppendLine(" :NO_NOSEIRI AS NO_NOSEIRI,");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
+                        sb.AppendLine(" :MJ_MEM AS MJ_MEM,");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
                         // 代車
                         sb.AppendLine(" :CD_DNORIKUSI AS CD_DNORIKUSI,");
@@ -171,7 +174,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :DD_SGYOST AS DD_SGYOST,");
                         sb.AppendLine(" :TM_SGYOST AS TM_SGYOST,");
                         sb.AppendLine(" :CD_JISEKIST AS CD_JISEKIST,");
-                        sb.AppendLine(" :DT_SYUKOYT AS DT_SYUKOYT");
+                        sb.AppendLine(" :DT_SYUKOYT AS DT_SYUKOYT,");
+                        sb.AppendLine(" :KB_SENSHA AS KB_SENSHA,");
+                        sb.AppendLine(" :KB_TOROKMOT AS KB_TOROKMOT");
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
@@ -223,6 +228,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KB_DELETE= '0',");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
                         sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO,");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
+                        sb.AppendLine("  TVWL101T.MJ_MEM = SMB.MJ_MEM,");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
                         // 代車
                         sb.AppendLine("  TVWL101T.CD_DNORIKUSI = SMB.CD_DNORIKUSI,");
@@ -242,7 +250,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("          END ");
                         sb.AppendLine("  ), ");
                         sb.AppendLine("  TVWL101T.CD_JISEKIST = SMB.CD_JISEKIST,");
-                        sb.AppendLine("  TVWL101T.DT_SYUKOYT = SMB.DT_SYUKOYT ");
+                        sb.AppendLine("  TVWL101T.DT_SYUKOYT = SMB.DT_SYUKOYT, ");
+                        sb.AppendLine("  TVWL101T.KB_SENSHA = SMB.KB_SENSHA ");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
@@ -262,6 +271,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" CD_NOGYOTAI,");
                         sb.AppendLine(" CD_NOGYOTAID,");
                         sb.AppendLine(" NO_NOSEIRI,");
+
                         sb.AppendLine(" MJ_SYAMEI,");
                         sb.AppendLine(" KJ_COLOR,");
                         sb.AppendLine(" CD_COLOR,");
@@ -297,6 +307,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIKINO,");
                         sb.AppendLine(" CD_KSNKINO, ");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
+                        sb.AppendLine(" MJ_MEM, ");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
                         // 代車
                         sb.AppendLine(" CD_DNORIKUSI, ");
@@ -310,7 +323,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" TM_SGYOST,  ");
                         sb.AppendLine(" CD_JISEKIST_PREV,  ");
                         sb.AppendLine(" CD_JISEKIST, ");
-                        sb.AppendLine(" DT_SYUKOYT ) ");
+                        sb.AppendLine(" DT_SYUKOYT, ");
+                        sb.AppendLine(" KB_SENSHA, ");
+                        sb.AppendLine(" KB_TOROKMOT ) ");
                         sb.AppendLine("  VALUES");
                         sb.AppendLine(" (SMB.CD_KAISYA,");
                         sb.AppendLine(" SMB.CD_TENPO,");
@@ -364,6 +379,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIKINO,");
                         sb.AppendLine(" SMB.CD_KSNKINO, ");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
+                        sb.AppendLine(" SMB.MJ_MEM, ");
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
+
                         // 代車
                         sb.AppendLine(" SMB.CD_DNORIKUSI, ");
                         sb.AppendLine(" SMB.KJ_DRIKUSIM, ");
@@ -376,7 +395,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.TM_SGYOST, ");
                         sb.AppendLine(" NULL, ");
                         sb.AppendLine(" SMB.CD_JISEKIST, ");
-                        sb.AppendLine(" SMB.DT_SYUKOYT ) ");
+                        sb.AppendLine(" SMB.DT_SYUKOYT, ");
+                        sb.AppendLine(" SMB.KB_SENSHA, ");
+                        sb.AppendLine(" SMB.KB_TOROKMOT ) ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
@@ -385,7 +406,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_OKYAKU", dto.CdOkyaku ?? string.Empty);
                         command.Add(":DT_YOYAKU", dto.DtYoyaku ?? "99999999");
                         command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
-                        command.Add(":TM_YOTEI", dto.TmYotei ?? "0000");
+
+                        if (string.IsNullOrWhiteSpace(dto.TmYotei))
+                        {
+                            command.Add(":TM_YOTEI", "0000");
+                        }
+                        else
+                        {
+                            command.Add(":TM_YOTEI", dto.TmYotei);
+                        }
+
                         command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
                         command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
                         command.Add(":KJ_OKYAKUM1", dto.KjOkyakum1 ?? string.Empty);
@@ -396,6 +426,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_NOGYOTAI", dto.CdNogyotai ?? string.Empty);
                         command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
                         command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
+
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
+                        command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+                        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
                         // 代車
                         command.Add(":CD_DNORIKUSI", dto.CdDNorikusi ?? string.Empty);
@@ -443,6 +477,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":TM_SGYOST", dto.TmSgyost ?? string.Empty);
                         command.Add(":CD_JISEKIST", dto.CdJisekiSt ?? string.Empty);
                         command.Add(":DT_SYUKOYT", dto.DtSyukoyt);
+                        command.Add(":KB_SENSHA", dto.KbSensha ?? string.Empty);
+                        command.Add(":KB_TOROKMOT", dto.KbTorokmot ?? string.Empty);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -491,6 +527,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" ,TVWL101T.KB_EXTVIP = :KB_EXTVIP");
                         sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
                         sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+
                         sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
                         command.CommandText = sb.ToString();
 

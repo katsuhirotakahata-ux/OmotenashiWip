@@ -284,6 +284,43 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// TantoCodeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outTantoCode;
+
+            /// <summary>
+            /// TantoCodeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "TantoCode", IsNullable = false)]
+            public string TantoCode
+            {
+                get { return outTantoCode; }
+                set { outTantoCode = value; }
+            }
+            /// <summary>
+            /// TantoTSタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outTantoTS;
+
+            /// <summary>
+            /// TantoTSタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "TantoTS", IsNullable = false)]
+            public string TantoTS
+            {
+                get { return outTantoTS; }
+                set { outTantoTS = value; }
+            }
+
+            /// <summary>
             /// Pairタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -662,6 +699,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// WorkCompletionBeforeTimeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outWorkCompletionBeforeTime;
+
+            /// <summary>
+            /// WorkCompletionBeforeTimeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "WorkCompletionBeforeTime", IsNullable = false)]
+            public string WorkCompletionBeforeTime
+            {
+                get { return outWorkCompletionBeforeTime; }
+                set { outWorkCompletionBeforeTime = value; }
+            }
+
+            /// <summary>
             /// WorkCompletionTimeタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -716,6 +772,44 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outParkingArea; }
                 set { outParkingArea = value; }
+            }
+
+            /// <summary>
+            /// CarLocationタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outCarLocation;
+
+            /// <summary>
+            /// CarLocationタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "CarLocation", IsNullable = false)]
+            public string CarLocation
+            {
+                get { return outCarLocation; }
+                set { outCarLocation = value; }
+            }
+
+            /// <summary>
+            /// SelfCarWashFlgタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            private string outSelfCarWashFlg;
+
+            /// <summary>
+            /// SelfCarWashFlgタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [XmlElementAttribute(ElementName = "SelfCarWashFlg", IsNullable = false)]
+            public string SelfCarWashFlg
+            {
+                get { return outSelfCarWashFlg; }
+                set { outSelfCarWashFlg = value; }
             }
         }
 

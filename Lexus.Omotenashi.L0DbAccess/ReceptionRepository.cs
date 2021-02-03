@@ -119,6 +119,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
                 sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
                 sql.AppendLine("      , TM_UMODORI = :TM_MODORI ");
+                sql.AppendLine("      , FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU ");
                 sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -131,11 +132,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                     sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
                     sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                    sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
+                    sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                     command.Add(":CD_CSTMR", dto.MeiKokyakuId);
                     command.Add(":CD_VCL", dto.SyaryoId);
                     command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
                     command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                     command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                    command.Add(":CD_KAISYA", dto.KaisyaCd ?? string.Empty);
+                    command.Add(":CD_TENPO", dto.TenpoCd ?? string.Empty);
                 }
                 else
                 {
@@ -151,8 +156,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
                 command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
                 command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn ?? string.Empty);
-                command.Add(":DD_MODORI", dto.ModoriDate);
-                command.Add(":TM_MODORI", dto.ModoriTime);
+                command.Add(":DD_MODORI", dto.ModoriDate ?? string.Empty);
+                command.Add(":TM_MODORI", dto.ModoriTime ?? string.Empty);
+                command.Add(":FG_KYUKEIGAISYUTU", dto.KyukeiGaisyutuFlg ?? string.Empty);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -260,8 +266,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <param name="kbWashMoto">洗車予約取得元区分</param>
+        /// <param name="cdKaisya">会社コード（規定値null）</param>
+        /// <param name="cdTenpo">店舗コード（規定値null）</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto)
+        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto, string cdKaisya = null, string cdTenpo = null)
         {
             int ret = 0;
 
@@ -283,12 +291,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
                     sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
                     sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
-                    sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') "); 
+                    sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                    sql.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA ");
+                    sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_VCL", cdVcl);
                     command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
                     command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                     command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                    command.Add(":CD_KAISYA", cdKaisya ?? string.Empty);
+                    command.Add(":CD_TENPO", cdTenpo ?? string.Empty);
                 }
                 else
                 {
@@ -396,6 +408,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" UPDATE TVWL225T T1 ");
                 sql.AppendLine("    SET T1.KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , T1.FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU ");
                 sql.AppendLine("      , T1.DD_UMODORI = :DD_UMODORI ");
                 sql.AppendLine("      , T1.TM_UMODORI = :TM_UMODORI ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
@@ -407,6 +420,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // パラメータ構築
                 command.Add(":KB_UMATIGAISYUTU", DBNull.Value);
+                command.Add(":FG_KYUKEIGAISYUTU", DBNull.Value);
                 command.Add(":DD_UMODORI", DBNull.Value);
                 command.Add(":TM_UMODORI", DBNull.Value);
                 command.Add(":CD_KSNSYA", this.UserId);
@@ -423,8 +437,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl)
+        public DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl, string cdKaisya, string cdTenpo)
         {
             var dt = new DataTable();
             using (var command = this.Connection.CreateCommand())
@@ -437,6 +453,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
                 sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("    AND CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
                 
                 command.CommandText = sql.ToString();
 
@@ -446,6 +464,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
                 command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                 command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_KAISYA", cdKaisya ?? string.Empty);
+                command.Add(":CD_TENPO", cdTenpo ?? string.Empty);
 
                 this.Fill(dt, command);
             }
@@ -755,6 +775,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.KB_UMATIGAISYUTU = CASE WHEN T1.KB_UMATIGAISYUTU IS NULL THEN :KB_UMATIGAISYUTU ");
                 sql.AppendLine("                                   ELSE T1.KB_UMATIGAISYUTU ");
                 sql.AppendLine("                              END ");
+                sql.AppendLine("      , T1.FG_KYUKEIGAISYUTU = CASE WHEN T1.FG_KYUKEIGAISYUTU IS NULL THEN :FG_KYUKEIGAISYUTU ");
+                sql.AppendLine("                                   ELSE T1.FG_KYUKEIGAISYUTU ");
+                sql.AppendLine("                              END ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE  ");
                 sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA  ");
                 sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
@@ -768,6 +791,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":KB_UMATIGAISYUTU", L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait);
+                command.Add(":FG_KYUKEIGAISYUTU", L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest);
                 command.Add(":CD_RTT", dto.RaitenTutiId);
 
                 ret = this.ExecuteNonQuery(command);

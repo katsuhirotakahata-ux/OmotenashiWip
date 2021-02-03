@@ -418,7 +418,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         else
                         {
-                            kbType = "13";
+                            // おもてなし-1242 2019/11/15 sh.ka START
+                            if (CdStaffTenpo == CdTenpo)
+                            {
+                                kbType = "20";
+                            }
+                            else
+                            {
+                                kbType = "13";
+                            }
+                            // おもてなし-1242 2019/11/15 sh.ka END
                         }
                     }
                     else
@@ -457,7 +466,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (!string.IsNullOrEmpty(Kokyaku.CdDcstmr) && Kokyaku.CdDcstmr != "0")
                 {
                     //おもてなし_顧客基本の検索
-                    Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr(Kokyaku.CdDcstmr);
+                    Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr(Kokyaku.CdDcstmr, Kokyaku.CdKaisya);
 
                     if (Kokyaku.CdCstmr != 0)
                     {

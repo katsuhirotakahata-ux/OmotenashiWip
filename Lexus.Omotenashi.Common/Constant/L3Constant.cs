@@ -19,6 +19,11 @@ namespace Lexus.Omotenashi.Common.Constant
         public const string L00 = "L00";
 
         /// <summary>
+        /// 予約
+        /// </summary>
+        public const string L01 = "L01";
+
+        /// <summary>
         /// 人・車管理システム
         /// </summary>
         public const string L03 = "L03";
@@ -76,6 +81,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 2:作業遅延通知
                 /// </summary>
                 public const string WORK_DELAY = "2";
+
+                /// <summary>
+                /// 3:作業完了前通知
+                /// </summary>
+                public const string WORK_COMPBFR = "3";
             }
 
             /// <summary>
@@ -229,6 +239,43 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string TAITEN = "退店";
             }
+
+            /// <summary>
+            /// 洗車作業区分
+            /// </summary>
+            public static class KB_WASH
+            {
+                /// <summary>
+                /// 1:サービス洗車
+                /// </summary>
+                public const string SERVICE_WASH = "1";
+
+                /// <summary>
+                /// 2:セルフ洗車
+                /// </summary>
+                public const string SELF_WASH = "2";
+            }
+
+            /// <summary>
+            /// 洗車実績区分
+            /// </summary>
+            public static class KB_WASH_WORK
+            {
+                /// <summary>
+                /// 10:洗車開始
+                /// </summary>
+                public const string WASH_START = "10";
+
+                /// <summary>
+                /// 20:洗車終了
+                /// </summary>
+                public const string WASH_END = "20";
+
+                /// <summary>
+                /// 30:洗車無し
+                /// </summary>
+                public const string WASH_NONE = "30";
+            }
         }
         #endregion
 
@@ -243,6 +290,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0001:次回呈茶予定の間隔
             /// </summary>
             public const string NEXT_TEICYA_TIME = "0001";
+            
+            /// <summary>
+            /// 0001:サービス表示区分（L01）
+            /// </summary>
+            public const string KB_SERVICE_DISP = "0001";
 
             /// <summary>
             /// 0002:時間経過による呈茶必要/不要区分
@@ -278,11 +330,6 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0013:SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
-
-            /// <summary>
-            /// 0014:SCスタッフの表示エリアの対象役職コード
-            /// </summary>
-            public const string SCAREA_DISP_KB = "0014";
             
             /// <summary>
             /// 0014:洗車開始時間
@@ -353,6 +400,46 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 0026:外出戻り客移動先店内エリアコード
             /// </summary>
             public const string RETURN_VISITOR_AREA = "0026";
+
+            /// <summary>
+            /// 0027:洗車工程区分
+            /// </summary>
+            public const string WORK_PROCESS = "0027";
+
+            /// <summary>
+            /// 0028:初回呈茶経過時間(経過後に呈茶アラート表示)
+            /// </summary>
+            public const string FIRST_TEA_WARNING = "0028";
+
+            /// <summary>
+            /// 0029:作業完了通知有無区分
+            /// </summary>
+            public const string WORK_COMP_NOICE = "0029";
+
+            /// <summary>
+            /// 0030:作業遅延通知有無区分
+            /// </summary>
+            public const string WORK_DELAY_NOTICE = "0030";
+
+            /// <summary>
+            /// 0031:SCスタッフ表示区分
+            /// </summary>
+            public const string SC_STAFF_SHOW = "0031";
+
+            /// <summary>
+            /// 0032:カルテレスロケ情報取得区分
+            /// </summary>
+            public const string KARTELESS_LOCATION = "0032";
+
+            /// <summary>
+            /// 0033:作業完了前通知有無区分
+            /// </summary>
+            public const string WORK_COMPBFR_NOTICE = "0033";
+
+            /// <summary>
+            /// 0034:作業完了前通知するN分前時間
+            /// </summary>
+            public const string WORK_COMPBFR_NOTICE_TIME = "0034";
         }
 
 
@@ -438,6 +525,29 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string HIKIWATASHI_AZUKARI = "24";
             }
+
+            // おもてなし-1300 add start
+            /// <summary>
+            /// 洗車区分
+            /// </summary>
+            public static class KB_SENSHA
+            {
+                /// <summary>
+                /// 洗車なし
+                /// </summary>
+                public const string SENSHA_NONE = "0";
+
+                /// <summary>
+                /// 洗車あり
+                /// </summary>
+                public const string SENSHA_NECESSARY = "1";
+
+                /// <summary>
+                /// エンジニア洗車
+                /// </summary>
+                public const string SENSHA_ENGINEER = "2";
+            }
+            // おもてなし-1300 mod start
         }
 
         public static class DB_L2
@@ -522,6 +632,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string OUT = "2";
             }
+
+            // おもてなし-1278 add start
+            /// <summary>
+            /// 休憩外出フラグ
+            /// </summary>
+            public static class FG_KYUKEIGAISYUTU
+            {
+                /// <summary>
+                /// 休憩外出する
+                /// </summary>
+                public static readonly string ON = "1";
+
+                /// <summary>
+                /// 休憩外出しない
+                /// </summary>
+                public static readonly string OFF = "0";
+            }
+            // おもてなし-1278 add end
 
             /// <summary>
             /// 洗車予約取得元区分
@@ -737,6 +865,42 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 呈茶指示フラグ 2：応対済
                 /// </summary>
                 public const string CHECKED = "2";
+            }
+            #endregion
+
+            #region 呈茶/再呈茶アラート指示フラグ
+            /// <summary>
+            /// 呈茶/再呈茶アラート指示フラグ
+            /// </summary>
+            public static class FL_NTEICHA
+            {
+                /// <summary>
+                /// 呈茶/再呈茶アラート指示フラグ 0：非表示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 呈茶/再呈茶アラート指示フラグ 1：表示
+                /// </summary>
+                public const string DISP = "1";
+            }
+            #endregion
+
+            #region 初回呈茶指示フラグ
+            /// <summary>
+            /// 初回呈茶指示フラグ
+            /// </summary>
+            public static class FL_FTEICHA
+            {
+                /// <summary>
+                /// 初回呈茶指示フラグ 0：初回呈茶未指示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 初回呈茶指示フラグ 1：初回呈茶指示済
+                /// </summary>
+                public const string COMP = "1";
             }
             #endregion
 
@@ -1262,7 +1426,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WAIT = "01";
 
                 /// <summary>
-                /// 02:作業中
+                /// 10:作業中
                 /// </summary>
                 public const string WORKING = "10";
 
@@ -1383,6 +1547,21 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 受付行先表示フラグ
+            public static class FL_RECPDEST
+            {
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string SHOW = "1";
+
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+            }
+            #endregion
+
             #region 受付アンドン表示区分
             public static class FL_RANDON
             {
@@ -1496,6 +1675,129 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 復元
                 /// </summary>
                 public const string RESTORE = "1";
+            }
+            #endregion
+
+            #region 洗車区分
+            public static class KB_WPROCESS
+            {
+
+                /// <summary>
+                /// 規定値（2工程管理）
+                /// </summary>
+                public const string DEFAULT = "0";
+
+                /// <summary>
+                /// 1工程管理
+                /// </summary>
+                public const string SINGLE = "1";
+            }
+            #endregion
+
+            #region 作業完了通知区分
+            public static class KB_WORK_COMP_NOTICE
+            {
+                /// <summary>
+                /// 通知有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region 作業遅延通知区分
+            public static class KB_WORK_DELAY_NOTICE
+            {
+                /// <summary>
+                /// 通知有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region 作業完了前通知区分
+            public static class KB_WORK_COMPBFR_NOTICE
+            {
+                /// <summary>
+                /// 通知有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 通知無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region SCスタッフ表示有無区分
+            public static class KB_SC_STAFF_SHOW
+            {
+                /// <summary>
+                /// 表示有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 表示無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region カルテレスロケ情報取得区分
+            public static class KB_KARTELESS_LOCATION
+            {
+                /// <summary>
+                /// 取得有
+                /// </summary>
+                public const string ON = "1";
+
+                /// <summary>
+                /// 取得無し
+                /// </summary>
+                public const string OFF = "0";
+            }
+            #endregion
+
+            #region "RFID有効フラグ"
+            public static class KB_RFID_ENABLE
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static string ENABLE = "1";
+
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static string DISABLE = "0";
+
+            }
+            #endregion
+
+            #region RFID利用時（洗車モード　1：サービス洗車、2：セルフ洗車）の洗車チップの区分
+            public static class KB_RFID_CHIP_WASH_MODE
+            {
+                /// <summary>
+                /// サービス洗車
+                /// </summary>
+                public static string SERVICE_WASH = "1";
+
+                /// <summary>
+                /// セルフ洗車
+                /// </summary>
+                public static string SELF_WASH = "2";
+
             }
             #endregion
         }

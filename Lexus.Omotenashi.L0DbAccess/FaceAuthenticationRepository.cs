@@ -818,6 +818,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   FROM TVWL241V T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL301T T3 ");
                 sql.AppendLine("     ON T1.CD_CSTMR = T3.CD_CSTMR ");
+                sql.AppendLine("    AND T1.CD_KAISYA = T3.CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = T3.CD_TENPO ");
                 sql.AppendLine("    AND T3.DD_RAITEN = TO_CHAR(SYSDATE, 'yyyy-mm-dd') ");
                 sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
                 sql.AppendLine("  ORDER BY ");
@@ -917,7 +919,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL226T Update Error", ex);
+                // おもてなし-1204 sh.ka 2019/08/28 START
+                //throw new ApplicationException("TVWL226T Update Error", ex);
+                throw new ApplicationException("TVWL226T Update Error " + string.Format("<cdKaotuti:{0},cdGroup:{1}>", cdKaotuti, cdGroup), ex);
+                // おもてなし-1204 sh.ka 2019/08/28 END
             }
             return ret;
         }

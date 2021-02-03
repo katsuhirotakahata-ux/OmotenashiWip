@@ -61,9 +61,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.TenpoCd = tenpoCd;
             Model.KnOkyakuseum = knOkyakuseum;
             Model.NoSeiriNo = noSeiriNo;
-            Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
-            Model.CarWashWaitTime = GetCarWashWaitTime();
-            Model.WorkerNumber = GetWorkerNumber(kaisyaCd, tenpoCd);
+            // おもてなし-1219 2019/11/26 sh.ka START
+            //Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
+            //Model.CarWashWaitTime = GetCarWashWaitTime();
+            //Model.WorkerNumber = GetWorkerNumber(kaisyaCd, tenpoCd);
+            // おもてなし-1219 2019/11/26 sh.ka END
             Model.Details = Context.SC9L20218Service.GetWashCarList(kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -217,116 +219,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 Log.Error(ex);
                 Log.Error(string.Format("洗車一覧特急失敗: kaisyaCd:{0}, tenpoCd:{1}, cdVcl:{2}, rttId:{3} ", kaisyaCd, tenpoCd, cdVcl, rttId));
-                message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
-                l0Context.Abort();
-            }
-
-            return message;
-        }
-
-        /// <summary>
-        /// 洗車なしボタン押下
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="washplan">洗車計画</param>
-        /// <param name="washNo">洗車No</param>
-        /// <param name="rttId">来店通知ID</param>
-        /// <returns>処理結果</returns>
-        public string Cancel(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
-        {
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
-                kaisyaCd, tenpoCd, washplan, washNo));
-            var watch = Stopwatch.StartNew();
-
-            string message = "OK";
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
-
-            try
-            {
-                l0Context.Start();
-                if (string.IsNullOrEmpty(washplan))
-                {
-                    washplan = DateTime.Now.ToString("yyyyMMdd");
-                }
-                var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), true);
-                if (re != 1)
-                {
-                    Log.Error(string.Format("SetReservWashDisable Result: {0}", re));
-                    Log.Error(string.Format("洗車一覧洗車なし失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
-                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
-                    l0Context.Abort();
-                }
-                else
-                {
-                    Dictionary<string, string> parameters = new Dictionary<string, string>();
-                    parameters["kaisyaCd"] = kaisyaCd;
-                    parameters["tenpoCd"] = tenpoCd;
-                    parameters["rttCd"] = rttId.ToString();
-                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
-                    l0Context.Success();
-                }
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex);
-                Log.Error(string.Format("洗車一覧洗車なし失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
-                message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
-                l0Context.Abort();
-            }
-
-            return message;
-        }
-
-        /// <summary>
-        /// 復元ボタン押下
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="washplan"></param>
-        /// <param name="washNo"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        public string Reset(string kaisyaCd, string tenpoCd, string washplan, string washNo, decimal rttId)
-        {
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}",
-                kaisyaCd, tenpoCd, washplan, washNo));
-            var watch = Stopwatch.StartNew();
-
-            string message = "OK";
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
-
-            try
-            {
-                l0Context.Start();
-                if (string.IsNullOrEmpty(washplan))
-                {
-                    washplan = DateTime.Now.ToString("yyyyMMdd");
-                }
-                var re = l0Context.VehicleWash.SetReservWashDisable(kaisyaCd, tenpoCd, washplan, int.Parse(washNo), false);
-                if (re != 1)
-                {
-                    Log.Error(string.Format("SetReservWashDisable Result: {0}", re));
-                    Log.Error(string.Format("洗車一覧復元失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
-                    message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
-                    l0Context.Abort();
-                }
-                else
-                {
-                    Dictionary<string, string> parameters = new Dictionary<string, string>();
-                    parameters["kaisyaCd"] = kaisyaCd;
-                    parameters["tenpoCd"] = tenpoCd;
-                    parameters["rttCd"] = rttId.ToString();
-                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
-                    l0Context.Success();
-                }
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex);
-                Log.Error(string.Format("洗車一覧復元失敗: kaisyaCd:{0}, tenpoCd:{1}, washplan:{2}, washNo:{3}, rttId:{4} ", kaisyaCd, tenpoCd, washplan, washNo, rttId));
                 message = WebUtil.GetErrorMessage(2, "洗車情報", string.Empty);
                 l0Context.Abort();
             }

@@ -393,5 +393,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("NO_DNOSEIRI")]
         public string NoDnoseiri { get; set; }
+
+        /// <summary>
+        /// 登録元区分
+        /// </summary>
+        [Column("KB_TOROKMOT")]
+        public string KbTorokmot { get; set; }
     }
 }

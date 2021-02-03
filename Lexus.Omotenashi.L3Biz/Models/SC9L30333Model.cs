@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -19,6 +20,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public int TeaWarning { get; set; }
         public int DelayWarning { get; set; }
         public int CompleteWarning { get; set; }
+        
+        /// <summary>
+        /// 洗車管理機能有無区分
+        /// </summary>
+        public string WashManage { get; set; }
+
+        /// <summary>
+        /// SCスタッフ表示区分
+        /// </summary>
+        public string KbShowSC { get; set; }
 
         /// <summary>
         /// 選択タブ用モデル
@@ -120,6 +131,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string Id { get; set; }
             public string Name { get; set; }
             public string Category { get; set; }
+
+            //呈茶アラート表示区分  0:アラート無し　1：アラート有り
+            public string KbTeicyaAlert { get; set; }
+
+            //呈茶同一エリア区分  
+            public string KbTeicyaArea { get; set; }
 
             /// <summary>
             /// 表示区画情報
@@ -298,5 +315,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
         }
         #endregion
+
+
     }
 }

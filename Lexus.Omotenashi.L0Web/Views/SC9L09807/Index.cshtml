@@ -1,0 +1,65 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09807Model
+@{
+  ViewBag.Title = "留意事項設定";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09807.css?201801101100">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09807.js?201802231500"></script>
+  <script>
+    // URL設定
+    SC9L09807.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+    
+    // メッセージ設定
+    SC9L09807.MESSAGE.MSG09807001 = '@ViewBag.errMsg1';
+    SC9L09807.MESSAGE.MSG09807002 = '@ViewBag.errMsg2';
+    SC9L09807.MESSAGE.MSG09807003 = '@ViewBag.errMsg3';
+    SC9L09807.MESSAGE.MSG09807004 = '@ViewBag.errMsg4';
+
+    // アクション設定
+    SC9L09807.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09807.ACTIONS.INPUT_CHECK = '@Url.Action("InputCheck")';
+    SC9L09807.ACTIONS.REGISTRATION = '@Url.Action("Registration")';
+
+    // 定数
+    SC9L09807.CONST.MAX_NUMBER = @Model.MaximumNumber;
+  </script>
+}
+
+<!-- Loading -->
+<div id="SC9L09807-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- body部 -->
+<div class="SC9L09807-main">
+  <div class="SC9L09807-contents-area">
+    <div class="SC9L09807-list-area">
+      <div class="SC9L09807-list-header">
+        <div class="SC9L09807-list-header-inner">
+          <div class="SC9L09807-list-header-input-area">
+            <input class="SC9L09807-list-header-add-text" placeholder="新規追加" type="text" maxlength="20"/>
+            <input class="SC9L09807-list-header-add-btn" type="button" value="＋">
+          </div>
+          <div class="SC9L09807-list-header-description">※ @Model.MaximumNumber 個まで登録可能</div>
+        </div>
+      </div>
+      <div class="SC9L09807-list-body">
+
+      </div>
+    </div>
+  </div>
+  <div class="SC9L09807-button-area">
+    <div id="SC9L09807-cancel-button" class="SC9L09807-button">キャンセル</div>
+    <div id="SC9L09807-regist-button" class="SC9L09807-button">登録</div>
+  </div>
+</div>
+<!-- body部 -->

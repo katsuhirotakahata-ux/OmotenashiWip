@@ -64,6 +64,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         public string Tanto { get; set; }
         /// <summary>
+        /// 担当TS
+        /// </summary>
+        public string TantoTS { get; set; }
+        /// <summary>
         /// 来店日時
         /// </summary>
         public DateTime Raiten { get; set; }

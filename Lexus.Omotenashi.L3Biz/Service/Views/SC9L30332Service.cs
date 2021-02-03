@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="param"></param>
         /// <returns></returns>
-        public SC9L30332Model GetInitParameter(CommonParameter param)
+        public SC9L30332Model GetInitParameter(CommonParameter param, string washManage)
         {
             SC9L30332Model model = new SC9L30332Model();
 
@@ -88,12 +88,24 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 店内エリア情報取得
             List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
             for (int i = 0; i < tAreaDto.Count; i++)
+            {
                 model.setTAreaInfo(tAreaDto[i]);
-
+                for (int j = 0; j < tFloorDto.Count; j++)
+                {
+                    if (tAreaDto[i].cdTArea == tFloorDto[j].cdTArea)
+                    {
+                        model.tAreaSelect.Add(tAreaDto[i].cdTFloor, tAreaDto[i].kbTArea);
+                        break;
+                    }
+                }
+            }
             // 外出エリアデータを取得
             List<TAREA> tOutArea = model.tArea.Where(o => o.kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT).ToList();
             if (tOutArea.Count > 0)
                 model.OutArea = tOutArea[0];
+
+            //洗車管理機能有無情報をセット
+            model.WashManage = washManage;
 
             return model;
         }
@@ -167,12 +179,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
         {
 
-            CommonKey ck = new CommonKey();
-            ck.KaisyaCd = cp.cdKaisya;
-            ck.TenpoCd = cp.cdTenpo;
+            //2018-02-19 del
+            //CommonKey ck = new CommonKey();
+            //ck.KaisyaCd = cp.cdKaisya;
+            //ck.TenpoCd = cp.cdTenpo;
 
             cp.TraceProgress("MoveVisitorSet");
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
             return ret;
         }
@@ -259,6 +272,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int CancelWash(CommonParameter cp, decimal rttId)
         {
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+
+            // おもてなし-1138対応
+            if (dto == null)
+            {
+                // 退店確認ダイアログ表示中に、別の処理で対象レコードが変更され対象レコードが取得出来なくても、更新成功とみなし OK を返却する
+                return (int)VehicleWashService.ReservErr.OK;
+            }
+
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }

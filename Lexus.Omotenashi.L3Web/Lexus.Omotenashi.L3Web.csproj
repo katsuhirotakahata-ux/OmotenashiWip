@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L3Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -173,6 +173,7 @@
     <Compile Include="Controllers\SC9L30334Controller.cs" />
     <Compile Include="Controllers\SC9L30336Controller.cs" />
     <Compile Include="Controllers\SC9L30341Controller.cs" />
+    <Compile Include="Controllers\SC9L30918Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -569,6 +570,7 @@
     </Content>
     <Content Include="Content\SC9L30337_Small.css" />
     <Content Include="Content\SC9L30342.css" />
+    <Content Include="Content\SC9L30918.css" />
     <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
@@ -681,6 +683,7 @@
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
+    <Content Include="Image\channel_e-crb_logo.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
     <Content Include="Image\DownArrow2.png" />
     <Content Include="Image\icon_step_status01.png" />
@@ -706,6 +709,7 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30333\UketsukeCounter1.png" />
     <Content Include="Image\SC9L30334\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30336\btn_blue.png" />
     <Content Include="Image\SC9L30336\btn_yellow.png" />
     <Content Include="Image\SC9L30336\button_black1.png" />
     <Content Include="Image\SC9L30336\close1.png" />
@@ -713,6 +717,7 @@
     <Content Include="Image\SC9L30336\human1.png" />
     <Content Include="Image\SC9L30336\memo1.png" />
     <Content Include="Image\SC9L30336\Search1.png" />
+    <Content Include="Image\SC9L30336\sensya1.png" />
     <Content Include="Image\SC9L30336\vehicle1.png" />
     <Content Include="Image\SC9L30337\drink_btn.png" />
     <Content Include="Image\SC9L30337\tag1.png" />
@@ -738,6 +743,7 @@
     <Content Include="Scripts\SC9L30339.js" />
     <Content Include="Scripts\SC9L30341.js" />
     <Content Include="Scripts\SC9L30342.js" />
+    <Content Include="Scripts\SC9L30918.js" />
     <Content Include="WebService\WebServices.asmx" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00242\Index.cshtml">
       <Link>Views\SC9L00242\Index.cshtml</Link>
@@ -781,6 +787,7 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00248\Index.cshtml">
       <Link>Views\SC9L00248\Index.cshtml</Link>
     </Content>
+    <None Include="Properties\PublishProfiles\L3.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
@@ -856,6 +863,7 @@
     <Content Include="Views\SC9L30336\Tab.cshtml" />
     <Content Include="Views\Shared\_SC9L30342.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_Small.cshtml" />
+    <Content Include="Views\Shared\_SC9L30918.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
@@ -906,9 +914,9 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>62245</DevelopmentServerPort>
+          <DevelopmentServerPort>60309</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:54388/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

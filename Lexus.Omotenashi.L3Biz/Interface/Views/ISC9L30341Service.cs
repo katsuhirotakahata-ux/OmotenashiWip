@@ -18,7 +18,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo);
+        //SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo);
+        SC9L30341Model GetViewInfo(CommonParameter cp, string washManage);
 
         /// <summary>
         /// 外出客リスト取得(検索)
@@ -28,7 +29,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="target">検索対象</param>
         /// <param name="word">検索条件</param>
         /// <returns></returns>
-        SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word);
+        //SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word);
+        SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word);
 
         /// <summary>
         /// 外出客リスト取得(お客様指定)
@@ -40,7 +42,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
         /// <returns></returns>
-        SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo);
+        //SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo);
+        SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 外出戻り客　エリア移動

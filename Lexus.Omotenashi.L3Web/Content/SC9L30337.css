@@ -256,7 +256,7 @@
 /* 警告 */
 .L30337-divWarning {
     position: absolute;
-    top: 0px;
+    top: 66%;
     bottom: 0px;
     left: 0px;
     width: 92px;
@@ -422,6 +422,7 @@ td[colspan="1"] div.L30337-chip-wrap .L30337-tag {
 
 .L30337-spnCompleted,
 .L30337-spnDelayed,
+.L30337-spnTeaTimeFirst,
 .L30337-spnTeaTime {
     flex: 0 0 auto;
 }

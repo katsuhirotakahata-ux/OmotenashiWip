@@ -9,6 +9,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IGeneralNotificationRepository
     {
-        List<NotificationDestinationDTO> GetNotificationDestination(string kaisyaCd, string tenpoCd, string tutiCd);
+        //おもてなし-979 p.sandymyat 2019/01/07 upd start
+        List<NotificationDestinationDTO> GetNotificationDestination(string kaisyaCd, string tenpoCd, string tutiCd, string subKbn);
+        //おもてなし-979 p.sandymyat 2019/01/07 upd end
     }
 }

@@ -1,4 +1,5 @@
 ﻿@* お客様チップ画面(相席用縮小チップ) *@
+@using Lexus.Omotenashi.Common.Constant;
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
 
 @{
@@ -7,17 +8,21 @@
 
     // 警告判定
     var warningType = 0;
-    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now) && (Model.NoticeCompletedKb.Equals("1")))
     {
         warningType = 1;
     }
-    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now) && (Model.NoticeDelayKb.Equals("1")))
     {
         warningType = 2;
     }
-    else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if (Model.NTeicyaFlg.Equals("1") && Model.FTeicyaFlg.Equals("0") && Model.ChipType.Equals("1") && Model.ElapseTimeTea.HasValue && Model.ElapseTimeTea < DateTime.Now)
     {
         warningType = 3;
+    }
+    else if (Model.NTeicyaFlg.Equals("1") && Model.FTeicyaFlg.Equals("1") && (Model.NextTeaTime.HasValue) && Model.ElapseTimeTea < DateTime.Now)
+    {
+        warningType = 4;
     }
 
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
@@ -34,8 +39,14 @@
          @* チップNo             *@ data-chip-no="@Model.ChipNo" 
          @* チップ区分           *@ data-chip-type="@Model.ChipType"
          @* フロアコード         *@ data-floor-code="@Model.FloorCode" 
+         @* フロア区分           *@ data-floor-kb="@Model.FloorKb" 
          @* エリアコード         *@ data-area-code="@Model.AreaCode" 
+         @* エリア区分           *@ data-area-kb="@Model.AreaKb" 
          @* テーブルNo           *@ data-table-no="@Model.TableNo"
+         @* 呈茶アラート区分     *@ data-teicyaalert-kb="@Model.TeicyaAlertKb"
+         @* 呈茶同一エリア区分   *@ data-teicyaarea-kb="@Model.TeicyaAreaKb"
+         @* 呈茶/再呈茶アラート表示フラグ*@ data-nteicya-flg="@Model.NTeicyaFlg"
+         @* 初回呈茶指示フラグ   *@ data-fteicya-flg="@Model.FTeicyaFlg"
          @* 作業完了フラグ       *@ data-completed="@Model.IsCompleted" 
          @* 受付時間             *@ data-in-time="@inTime" 
          @* 検知時間             *@ data-kenti-time="@Model.KentiTime" 
@@ -55,6 +66,15 @@
          @* 再呈茶指示経過時間   *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
          @* 作業遅延経過時間     *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
          @* 作業完了経過時間     *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+         @* アラート状態     　　*@ data-warningtype="@warningType"
+         @* 洗車管理有無区分     *@ data-washmanagementkb="@Model.WashManagementKb"
+         @* 作業完了通知区分     *@ data-noticecompletedkb="@Model.NoticeCompletedKb"
+         @* 作業遅延通知区分     *@ data-noticedelaykb="@Model.NoticeDelayKb"
+         @* 来店目的コード *@ data-purposecode="@Model.PurposeCode"
+         @* 来店目的コード(洗車) *@ data-const-purposecode-wash="@L3Constant.DB_L2.CD_MOKUTEKI.WASH"
+         @* RFIDタグ情報         *@             data-rfid-id ="@Model.MjTagInfo"
+         @* RFIDの紐づけ日時     *@  data-rfid-liked-datetime ="@Model.DtRfidLink"
+
          style="width:117px;">
         <div class="L30337-divChipSub-small">
             <div class="L30337-tdName-small">
@@ -75,10 +95,11 @@
                     <span>同伴者</span>
                 </div>
                 @*警告*@
-                <div class="L30337-divWarning L30337-divWarning-small@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
+                <div class="L30337-divWarning L30337-divWarning-small@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3)  || (warningType == 4)? "" : " L30337-hidden")">
                     <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">完了</p>
                     <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">遅延</p>
-                    <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
+                    <p class="L30337-spnTeaTimeFirst@((warningType == 3 && Model.ChipType == "1") ? "" : " L30337-hidden")">呈茶</p>
+                    <p class="L30337-spnTeaTime@((warningType == 4) ? "" : " L30337-hidden")">再呈茶</p>
                 </div>
                 <img class="L30337-imgCheck L30337-imgCheck-small@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
             </div>
@@ -94,8 +115,6 @@
         <div class="L30337-tag L30337-tag-small" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
             style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>
             <p class="L30337-tag-small-body L30337-tag-small-body-normalheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
-@*            <div class="L30337-tag-small-notice">通知禁止</div>
-            <p class="L30337-tag-small-body L30337-tag-small-body-noticeheight" data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>*@
         </div>
         }
         else

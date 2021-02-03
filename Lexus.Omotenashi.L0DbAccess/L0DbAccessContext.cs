@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Data;
 using System.Data.Common;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.Common.MVCUtil;
 
@@ -20,6 +23,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
+
+        private IGetSystemUrlMasterRepository _SystemUrlMaster;
+        
         private IChangeUtilityRepository _ChangeUtility;
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
@@ -45,6 +51,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
         private IIC9L00303Repository _IC9L00303Repository;
         private IIC9L00304Repository _IC9L00304Repository;
+        private IIC9L00306Repository _IC9L00306Repository;
         private IVehicleWashRepository _VehicleWash;
         private IReceptionRepository _ReceptionRepository;
         private ICreateReservationRepository _CreateReservation;
@@ -65,10 +72,38 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IFacilityReservationRepository _FacilityReservation;
         private IKeyTagLabelRepository _KeyTagLabel;
         private IVehicleConditionRepository _VehicleCondition;
+        private IScStaffControlRepository _ScStaffControlRepository;
+        private ISC9L09803Repository _SC9L09803Repository;
+        private IGetBatchTargetTenpoRepository _GetBatchTargetTenpoRepository;
+        //UT895_インフォメーションマーク表示判定 ADD ↓
+        private IInformationMarkRepostory _InformationMarkRepository;
+        //UT895_インフォメーションマーク表示判定 ADD ↑
 
         private IVehicleWashMasterRepository _VehicleWashMaster;
 
+        private ISC9L09801Repository _ISC9L09801;
+        private ISC9L09802Repository _ISC9L09802;
+        private ISC9L09804Repository _ISC9L09804;
+        private ISC9L09805Repository _ISC9L09805;
+        private ISC9L09806Repository _ISC9L09806;
+        private ISC9L09807Repository _ISC9L09807;
+        private ISC9L09813Repository _ISC9L09813;
+        private ISC9L09815Repository _ISC9L09815;
+        private ISC9L09816Repository _ISC9L09816;
+
+        private ISC9L00401Repository _ISC9L00401;
+
+        private IIC9L09902Repository _IC9L09902;
+        private IRFtagInfoRepository _RFtagInfo;
+
+        private IBC9L09904Repository _BC9L09904Repository;
+        private IBC9L09907Repository _BC9L09907Repository;
+        private IBC9L09908Repository _BC9L09908Repository;
+
+        private ISC9L09814Repository _ISC9L09814;
+
         #region テーブル
+        private ITVWL101TRepository _TVWL101T;
         private ITVWL301TRepository _TVWL301T;
         private ITVWL303TRepository _TVWL303T;
         private ITVWL306TRepository _TVWL306T;
@@ -124,6 +159,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _SettingMaster ?? (_SettingMaster = DbProxy<IGetSettingMasterRepository>.Create(new GetSettingMasterRepository(this))); }
         }
+
+        public IGetSystemUrlMasterRepository GetSystemUrlMaster
+        {
+            get { return _SystemUrlMaster ?? (_SystemUrlMaster = DbProxy<IGetSystemUrlMasterRepository>.Create(new GetSystemUrlMasterRepository(this))); }
+        }
+
         public IChangeUtilityRepository ChangeUtility
         {
             get { return _ChangeUtility ?? (_ChangeUtility = DbProxy<IChangeUtilityRepository>.Create(new ChangeUtilityRepository(this))); }
@@ -220,6 +261,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _IC9L00304Repository ?? (_IC9L00304Repository = DbProxy<IIC9L00304Repository>.Create(new IC9L00304Repository(this))); }
         }
+        public IIC9L00306Repository IC9L00306Repository
+        {
+            get { return _IC9L00306Repository ?? (_IC9L00306Repository = DbProxy<IIC9L00306Repository>.Create(new IC9L00306Repository(this))); }
+        }
         public IVehicleWashRepository VehicleWash
         {
             get { return _VehicleWash ?? (_VehicleWash = DbProxy<IVehicleWashRepository>.Create(new VehicleWashRepository(this))); }
@@ -296,6 +341,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _FacilityReservation ?? (_FacilityReservation = DbProxy<IFacilityReservationRepository>.Create(new FacilityReservationRepository(this))); }
         }
+        /* UT895_インフォメーションマーク表示判定 */
+        public IInformationMarkRepostory GetInformationMarkRepository
+        {
+            get { return _InformationMarkRepository ?? (_InformationMarkRepository = DbProxy<IInformationMarkRepostory>.Create(new InformationMarkRepository(this))); }
+        }
         public IKeyTagLabelRepository KeyTagLabel
         {
             get { return _KeyTagLabel ?? (_KeyTagLabel = DbProxy<IKeyTagLabelRepository>.Create(new KeyTagLabelRepository(this))); }
@@ -305,7 +355,18 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _VehicleCondition ?? (_VehicleCondition = DbProxy<IVehicleConditionRepository>.Create(new VehicleConditionRepository(this))); }
         }
-
+        public IScStaffControlRepository ScStaffControlRepository
+        {
+            get { return _ScStaffControlRepository ?? (_ScStaffControlRepository = DbProxy<IScStaffControlRepository>.Create(new ScStaffControlRepository(this))); }
+        }
+        public ISC9L09803Repository SC9L09803Repository
+        {
+            get { return _SC9L09803Repository ?? (_SC9L09803Repository = DbProxy<ISC9L09803Repository>.Create(new SC9L09803Repository(this))); }
+        }
+        public IGetBatchTargetTenpoRepository GetBatchTargetTenpoRepository
+        {
+            get { return _GetBatchTargetTenpoRepository ?? (_GetBatchTargetTenpoRepository = DbProxy<IGetBatchTargetTenpoRepository>.Create(new GetBatchTargetTenpoRepository(this))); }
+        }
 
         /* 来店者/同伴者ステータス  */
         public IVehicleWashMasterRepository VehicleWashMaster
@@ -313,7 +374,87 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _VehicleWashMaster ?? (_VehicleWashMaster = DbProxy<IVehicleWashMasterRepository>.Create(new VehicleWashMasterRepository(this))); }
         }
 
+        public ISC9L09801Repository SC9L09801
+        {
+            get { return _ISC9L09801 ?? (_ISC9L09801 = DbProxy<ISC9L09801Repository>.Create(new SC9L09801Repository(this))); }
+        }
+        public ISC9L09802Repository SC9L09802
+        {
+            get { return _ISC9L09802 ?? (_ISC9L09802 = DbProxy<ISC9L09802Repository>.Create(new SC9L09802Repository(this))); }
+        }
+        public ISC9L09804Repository SC9L09804
+        {
+            get { return _ISC9L09804 ?? (_ISC9L09804 = DbProxy<ISC9L09804Repository>.Create(new SC9L09804Repository(this))); }
+        }
+        public ISC9L09805Repository SC9L09805
+        {
+            get { return _ISC9L09805 ?? (_ISC9L09805 = DbProxy<ISC9L09805Repository>.Create(new SC9L09805Repository(this))); }
+        }
+        public ISC9L09806Repository SC9L09806
+        {
+            get { return _ISC9L09806 ?? (_ISC9L09806 = DbProxy<ISC9L09806Repository>.Create(new SC9L09806Repository(this))); }
+        }
+        public ISC9L09807Repository SC9L09807
+        {
+            get { return _ISC9L09807 ?? (_ISC9L09807 = DbProxy<ISC9L09807Repository>.Create(new SC9L09807Repository(this))); }
+        }
+        public ISC9L09813Repository SC9L09813
+        {
+            get { return _ISC9L09813 ?? (_ISC9L09813 = DbProxy<ISC9L09813Repository>.Create(new SC9L09813Repository(this))); }
+        }
+
+        public ISC9L09815Repository SC9L09815
+        {
+            get { return _ISC9L09815 ?? (_ISC9L09815 = DbProxy<ISC9L09815Repository>.Create(new SC9L09815Repository(this))); }
+        }
+
+        public ISC9L09816Repository SC9L09816
+        {
+            get { return _ISC9L09816 ?? (_ISC9L09816 = DbProxy<ISC9L09816Repository>.Create(new SC9L09816Repository(this))); }
+        }
+
+        public ISC9L00401Repository SC9L00401
+        {
+            get { return _ISC9L00401 ?? (_ISC9L00401 = DbProxy<ISC9L00401Repository>.Create(new SC9L00401Repository(this))); }
+        }
+
+        public IIC9L09902Repository IC9L09902
+        {
+            get { return _IC9L09902 ?? (_IC9L09902 = DbProxy<IIC9L09902Repository>.Create(new IC9L09902Repository(this))); }
+        }
+        
+        public IRFtagInfoRepository RFtagInfo
+        {
+            get { return _RFtagInfo ?? (_RFtagInfo = DbProxy<IRFtagInfoRepository>.Create(new RFtagInfoRepository(this))); }
+        }
+
+        public IBC9L09904Repository BC9L09904
+        {
+            get { return _BC9L09904Repository ?? (_BC9L09904Repository = new BC9L09904Repository(this)); }
+        }
+
+        public ISC9L09814Repository SC9L09814
+        {
+            get { return _ISC9L09814 ?? (_ISC9L09814 = DbProxy<ISC9L09814Repository>.Create(new SC9L09814Repository(this))); }
+        }
+
+        public IBC9L09907Repository BC9L09907
+        {
+            get { return _BC9L09907Repository ?? (_BC9L09907Repository = new BC9L09907Repository(this)); }
+        }
+
+        public IBC9L09908Repository BC9L09908
+        {
+            get { return _BC9L09908Repository ?? (_BC9L09908Repository = new BC9L09908Repository(this)); }
+        }
+
         #region テーブルアクセス
+        /* 来店予定リストDB */
+        public ITVWL101TRepository TVWL101T
+        {
+            get { return _TVWL101T ?? (_TVWL101T = DbProxy<ITVWL101TRepository>.Create(new TVWL101TRepository(this))); }
+        }
+
         /* 来店者/同伴者ステータス  */
         public ITVWL301TRepository TVWL301T
         {
@@ -398,7 +539,342 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _TVWL321M ?? (_TVWL321M = DbProxy<ITVWL321MRepository>.Create(new TVWL321MRepository(this))); }
         }
         #endregion
+
         #endregion
+
+        #endregion
+
+        #region 共通処理
+
+        /// <summary>
+        /// 件数取得
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="dto"></param>
+        /// <param name="isNeedOpen"></param>
+        /// <param name="txn"></param>
+        /// <returns></returns>
+        public int CountRow<T>(T dto, bool isNeedOpen = false, DbTransaction txn = null) where T : CommonDTO
+        {
+            // DBカラムに対応するプロパティを取得
+            IEnumerable<PropertyInfo> props = dto.GetType().GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public)
+                .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null &&
+                            p.GetValue(dto) != null);
+
+            // プロパティからカラム名と値を取得する共通処理
+            var selector = new Func<PropertyInfo, dynamic>(p =>
+            {
+                var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                return new { Name = attr.ColumnName, Value = p.GetValue(dto) };
+            });
+
+            var columns = props.Select(selector);
+
+            // 主キーカラムを取得
+            var primaryKeys = props
+                .Where(p => p.IsPrimaryKey())
+                .Select(selector);
+
+            var sb = new StringBuilder();
+            sb.AppendFormat("SELECT COUNT(*)");
+            sb.AppendFormat(" FROM {0}", dto.TableName);
+            sb.AppendFormat(" WHERE {0}",
+                String.Join(" AND ",
+                    primaryKeys.Select(c => c.Name + " = :" + c.Name)));
+
+            var cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            if (txn != null)
+                cmd.Transaction = txn;
+
+            foreach (var c in primaryKeys)
+            {
+                var param = cmd.CreateParameter();
+                param.ParameterName = ":" + c.Name;
+                param.SourceColumn = c.Name;
+                param.SourceVersion = DataRowVersion.Current;
+                param.Direction = ParameterDirection.Input;
+                param.Value = c.Value;
+                cmd.Parameters.Add(param);
+            }
+
+            if (isNeedOpen && this.Connection.State != ConnectionState.Open)
+                this.Connection.Open();
+
+            var count = Decimal.ToInt32((decimal)cmd.ExecuteScalar());
+
+            if (isNeedOpen)
+                this.Connection.Close();
+
+            return count;
+        }
+
+        /// <summary>
+        /// DTOからカラム名を抽出
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        private IEnumerable<string> GetColumnNames<T>() where T : CommonDTO
+        {
+            var dtoType = typeof(T);
+            // DBカラムに対応するプロパティを取得
+            IEnumerable<PropertyInfo> props = dtoType.GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public)
+            .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null);
+            // プロパティの対応カラム名を取得
+            var insColumns = props
+                .Where(p => p.GetCustomAttribute(typeof(CommonSequenceAttribute), true) == null)
+                .Select(p =>
+                {
+                    var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                    return attr.ColumnName;
+                });
+            return insColumns;
+        }
+
+        /// <summary>
+        /// DTOからカラム名と値を抽出
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        private IEnumerable<dynamic> GetColumnValues<T>(T dto) where T : CommonDTO
+        {
+            var dtoType = dto.GetType();
+
+            // DBカラムに対応するプロパティを取得
+            IEnumerable<PropertyInfo> props = dtoType.GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public)
+            .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null);
+            // プロパティの対応カラム名を取得
+            var insColumns = props
+            .Where(p => p.GetCustomAttribute(typeof(CommonSequenceAttribute), true) == null)
+            .Select(p =>
+            {
+                var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                return new { Name = attr.ColumnName, Value = p.GetValue(dto) };
+            });
+            return insColumns;
+        }
+
+        /// <summary>
+        /// DTOからSEQUENCE対象カラムを抽出
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        private IEnumerable<dynamic> GetSequences<T>() where T : CommonDTO
+        {
+            var dtoType = typeof(T);
+            // DBカラムに対応するプロパティを取得
+            IEnumerable<PropertyInfo> props = dtoType.GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public)
+            .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null);
+            // SEQUENCEカラムを取得
+            var seqColumns = props
+            .Where(p => p.GetCustomAttribute(typeof(CommonSequenceAttribute), true) != null)
+            .Select(p =>
+            {
+                var col = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                var seq = p.GetCustomAttribute(typeof(CommonSequenceAttribute), true) as CommonSequenceAttribute;
+                return new { Name = col.ColumnName, Value = seq.SequenceName };
+            });
+            return seqColumns;
+        }
+
+        /// <summary>
+        /// インサート処理(複数件)
+        /// </summary>
+        /// <typeparam name="T">DTOクラス</typeparam>
+        /// <param name="dtoList">インサートデータ</param>
+        /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
+        public int Insert<T>(IEnumerable<T> dtoList, bool isNeedOpen = false, DbTransaction txn = null) where T : CommonDTO
+        {
+            if (dtoList.Count() <= 0)
+                return -1;
+
+            var columnNames = GetColumnNames<T>();
+            var seqColumns = GetSequences<T>();
+
+            var sb = new StringBuilder();
+            sb.Append("INSERT INTO ");
+            sb.Append(dtoList.First().TableName);
+            sb.AppendFormat(" ({0}) ",
+                String.Join(", ",
+                    columnNames.Select(c => c).Concat(seqColumns.Select(c => c.Name))));
+            sb.Append(" VALUES ");
+
+            sb.Append(string.Join(",",
+                dtoList
+                .Select((d, i) => new { DTO = d, Index = i })
+                .Select(set => sb.AppendFormat("({0})",
+                        columnNames
+                        .Select(c => ":" + c + set.Index)
+                        .Concat(seqColumns.Select(s => s.Value + ".NEXTVAL"))))));
+
+            var cmd = this.Connection.CreateCommand();
+
+            cmd.CommandText = sb.ToString();
+            if (txn != null)
+                cmd.Transaction = txn;
+
+            foreach (var dto in dtoList.Select((d, i) => new { DTO = d, Index = i }))
+            {
+                var values = GetColumnValues<T>(dto.DTO);
+                foreach (var c in values.Select((v, i) => new { Name = v.Name, Value = v.Value, Index = i }))
+                {
+                    var param = cmd.CreateParameter();
+                    param.ParameterName = ":" + c.Name + c.Index;
+                    param.SourceColumn = c.Name;
+                    param.SourceVersion = DataRowVersion.Current;
+                    param.Direction = ParameterDirection.Input;
+                    param.Value = c.Value;
+                    cmd.Parameters.Add(param);
+                }
+            }
+
+            if (isNeedOpen && this.Connection.State != ConnectionState.Open)
+                this.Connection.Open();
+
+            var count = cmd.ExecuteNonQuery();
+
+            if (isNeedOpen)
+                this.Connection.Close();
+
+            return count;
+        }
+
+        /// <summary>
+        /// インサート処理
+        /// </summary>
+        /// <typeparam name="T">DTOクラス</typeparam>
+        /// <param name="dto">インサートデータ</param>
+        /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
+        public int Insert<T>(T dto, bool isNeedOpen = false, DbTransaction txn = null) where T : CommonDTO
+        {
+            // DBカラムに対応するプロパティを取得
+            IEnumerable<PropertyInfo> props = dto.GetType().GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public)
+                .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null);
+            // プロパティの対応カラム名を取得
+            var insColumns = props
+            .Where(p => p.GetCustomAttribute(typeof(CommonSequenceAttribute), true) == null)
+            .Select(p =>
+            {
+                var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                return new { Name = attr.ColumnName, Value = p.GetValue(dto) };
+            });
+            // SEQUENCEカラムを取得
+            var seqColumns = GetSequences<T>();
+
+            var sb = new StringBuilder();
+            sb.Append("INSERT INTO ");
+            sb.Append(dto.TableName);
+            sb.AppendFormat(" ({0}) ",
+                String.Join(", ",
+                    insColumns.Select(c => c.Name).Concat(seqColumns.Select(c => c.Name))));
+            sb.Append(" VALUES ");
+            sb.AppendFormat("({0})",
+                String.Join(", ",
+                    insColumns.Select(c => ":" + c.Name).Concat(seqColumns.Select(s => s.Value + ".NEXTVAL"))));
+
+            var cmd = this.Connection.CreateCommand();
+
+            cmd.CommandText = sb.ToString();
+            if (txn != null)
+                cmd.Transaction = txn;
+
+            foreach (var c in insColumns)
+            {
+                var param = cmd.CreateParameter();
+                param.ParameterName = ":" + c.Name;
+                param.SourceColumn = c.Name;
+                param.SourceVersion = DataRowVersion.Current;
+                param.Direction = ParameterDirection.Input;
+                param.Value = c.Value == null ? DBNull.Value : c.Value;
+                cmd.Parameters.Add(param);
+            }
+
+            if (isNeedOpen && this.Connection.State != ConnectionState.Open)
+                this.Connection.Open();
+
+            var count = cmd.ExecuteNonQuery();
+
+            if (isNeedOpen)
+                this.Connection.Close();
+
+            return count;
+        }
+
+        /// <summary>
+        /// アップデート処理
+        /// </summary>
+        /// <typeparam name="T">DTOクラス</typeparam>
+        /// <param name="dto">アップデートデータ</param>
+        /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
+        /// <param name="txn">トランザクション</param>
+        /// <returns>更新件数</returns>
+        public int Update<T>(T dto, bool isNeedOpen = false, DbTransaction txn = null) where T : CommonDTO
+        {
+            // DBカラムに対応するプロパティを取得
+            IEnumerable<PropertyInfo> props = dto.GetType()
+                .GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
+                .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null &&
+                            p.GetValue(dto) != null);
+
+            // プロパティからカラム名と値を取得する共通処理
+            var selector = new Func<PropertyInfo, dynamic>(p =>
+            {
+                var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                return new { Name = attr.ColumnName, Value = p.GetValue(dto) };
+            });
+
+            // 更新対象カラム名を取得
+            var updateColumns = props
+                .Where(p => !p.IsPrimaryKey())
+                .Select(selector)
+                .Where(d => d.Name != CommonDTO.CD_SKSIKINO &&
+                            d.Name != CommonDTO.CD_SKSISYA &&
+                            d.Name != CommonDTO.DT_SAKUSEI); // 作成者・作成機能・作成日時は更新しない
+            // 主キーカラムを取得
+            var primaryKeys = props
+                .Where(p => p.IsPrimaryKey())
+                .Select(selector);
+
+            // UPDATE文を生成
+            var sb = new StringBuilder();
+            sb.AppendFormat("UPDATE {0} SET", dto.TableName);
+            sb.AppendFormat(" {0} ",
+                String.Join(", ",
+                    updateColumns.Select(c => string.Format("{0} = :{0}", c.Name))));
+            sb.AppendFormat("WHERE {0}",
+                String.Join(" AND ",
+                    primaryKeys.Select(k => string.Format("{0} = :{0}", k.Name))));
+
+            var cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            if (txn != null)
+                cmd.Transaction = txn;
+
+            // パラメータ情報を生成
+            var parameters = updateColumns.Concat(primaryKeys);
+            foreach (var t in parameters)
+            {
+                var param = cmd.CreateParameter();
+                param.ParameterName = string.Format(":{0}", t.Name);
+                param.SourceColumn = t.Name;
+                param.SourceVersion = DataRowVersion.Current;
+                param.Direction = ParameterDirection.Input;
+                param.Value = t.Value;
+                cmd.Parameters.Add(param);
+            }
+
+            // コマンド実行
+            if (isNeedOpen && this.Connection.State != ConnectionState.Open)
+                this.Connection.Open();
+
+            int count = cmd.ExecuteNonQuery();
+
+            if (isNeedOpen)
+                this.Connection.Close();
+
+            return count;
+        }
         #endregion
     }
 }

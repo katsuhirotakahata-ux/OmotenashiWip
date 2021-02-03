@@ -51,9 +51,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string FloorCode { get; set; }
 
         /// <summary>
+        /// フロア区分
+        /// </summary>
+        public string FloorKb { get; set; }
+
+        /// <summary>
         /// 店内エリアコード
         /// </summary>
         public string AreaCode { get; set; }
+
+        /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string AreaKb { get; set; }
 
         /// <summary>
         /// テーブルNo
@@ -198,7 +208,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 呈茶チェックフラグ
         /// </summary>
-        public bool IsCheckTeaTime { get; set; }
+        public string IsCheckTeaTime { get; set; }
 
         /// <summary>
         /// 再呈茶遅延通知フラグ
@@ -304,6 +314,52 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 通知禁止フラグ
         /// </summary>
         public int IsNotice { get; set; }
+
+        /// <summary>
+        /// 呈茶アラート表示区分
+        /// </summary>
+        public string TeicyaAlertKb { get; set; }
+
+        /// <summary>
+        /// 呈茶同一エリア区分
+        /// </summary>
+        public string TeicyaAreaKb { get; set; }
+
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ
+        /// </summary>
+        public string NTeicyaFlg { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        public string FTeicyaFlg { get; set; }
+
+        /// <summary>
+        /// 洗車管理有無区分  0:洗車なし 1:洗車あり
+        /// </summary>
+        public string WashManagementKb { get; set; }
+
+        /// <summary>
+        /// 完了通知区分(対象:PC&Watch) 0:通知しない 1:通知する
+        /// </summary>
+        public string NoticeCompletedKb { get; set; }
+
+        /// <summary>
+        /// 遅延通知区分(対象:PC&Watch) 0:通知しない 1:通知する
+        /// </summary>
+        public string NoticeDelayKb { get; set; }
+
+        /// <summary>
+        /// 洗車RFIDタグ情報
+        /// </summary>
+        public string MjTagInfo { get; set; }
+
+        /// <summary>
+        /// セルフ洗車紐づけ日時
+        /// </summary>
+        public string DtRfidLink { get; set; }
+
 
         /// <summary>
         /// コンストラクタ

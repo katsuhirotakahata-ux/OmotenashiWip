@@ -152,6 +152,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <returns></returns>
         PushResult SendNotifyMemoModified(string funcId, CommonParameter cp, decimal rtt);
         
+        /// <summary>
+        /// RFID変更通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifyRFIDUpdate(string funcId, CommonParameter cp, decimal rtt);
+
         #endregion
 
         #region 統合管理

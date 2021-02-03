@@ -2,6 +2,28 @@
  * @fileoverview 画面遷移メニューで利用するJavaScript
  */
 
+SC9L00401 = function () {
+};
+
+/**
+ * ACTION定義
+ */
+SC9L00401.ACTIONS = {
+  LOAD: "Load",
+};
+
+/**
+ * CONST定義
+ */
+SC9L00401.CONST = {
+  // 処理結果コード
+  RESULT_CODE: {
+    SUCCESS: "0",
+    INPUT_ERROR: "1001",
+    SYSYEM_ERROR: "9999"
+  },
+};
+
 /**
  * 基本メニューであることを示すクラス名
  * @const {string}
@@ -42,11 +64,55 @@ function setHeaderMenuZIndex(zIndex) {
   $('#header-setting li ul').css('z-index', zIndex);
 }
 
+/**
+ * 画面遷移メニューの情報を生成する
+ * @param {string} postUrl - 画面遷移メニューとロゴ情報取得処理を行うPOST先URL
+ * @param {string} lexusLogo - レクサス店ロゴのファイルのフルパス
+ * @param {string} channelLogo - チャネル店ロゴのファイルのフルパス
+ * @param {string} displayMenuList - 画面遷移メニューリスト表示 "0"(非表示) "1"(表示)
+ */
+SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuList) {
+  $.ajax({
+    type: 'POST',
+    url: postUrl,
+    data: null,
+    success: function (data) {
+        if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.SUCCESS) {
+            if (displayMenuList == "1") {
+                SC9L00401.CreateMenu(data);
+            }
+            if (data.IsLexus) {
+                $('#header-logo').attr({ 'src': lexusLogo, 'alt': 'LEXUS' });
+            } else {
+                $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
+            }
+        }
+    },
+    error: function (data) {}
+  });
+}
+
+/**
+ * 画面遷移メニューを生成する
+ */
+SC9L00401.CreateMenu = function (data) {
+    for (var i = 0; i < data.MenuInformationList.length; i++) {
+        var item = data.MenuInformationList[i];
+        var html = '<li class="basic-menu"><a href="' + item.MjUtl + '">' + item.KjMnitem + '</a></li>';
+        $('#header-menu-list').append(html);
+    }
+}
+
 $(function() {
   $('#header-menu li').click(function() {
     if ($('#header-menu-overlay')[0]) {
       return;
     }
+
+    if ($(this).find('.basic-menu').length == 0) {
+      return;
+    }
+
     var overlay = $('<div id="header-menu-overlay"></div>');
     overlay.click(function() {
       $('#header-menu li').children('ul').hide();

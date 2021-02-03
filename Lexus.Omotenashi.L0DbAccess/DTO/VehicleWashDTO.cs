@@ -221,6 +221,20 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_JISEKIST")]
         public string cdJisekiSt { get; set; }
 
+        //おもてなし-1232対応
+        /// <summary>
+        /// 削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtDisable { get; set; }
+
+        /// <summary>
+        /// 復元フラグ
+        /// </summary>
+        [Column("FL_RESTORE")]
+        public string FlRestore { get; set; }
+        //-------------------
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]
@@ -233,6 +247,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdSksiKino { get; set; }
         [Column("CD_KSNKINO")]
         public string CdKsnKino { get; set; }
+
+        // おもてなし-1300 add start
+        /// <summary>
+        /// 洗車フラグ
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
+        // おもてなし-1300 add end
     }
 
     /// <summary>
@@ -415,6 +437,48 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("FL_RESTORE")]
         public string FlRestore { get; set; }
+
+        /// <summary>
+        /// セルフ洗車紐づけ日時
+        /// </summary>
+        [Column("DT_RFIDLINK")]
+        public string DtRfidLink { get; set; }
+
+        /// <summary>
+        /// 洗車RFタグ情報
+        /// </summary>
+        [Column("MJ_TAGINFO")]
+        public string MjTagInfo { get; set; }
+
+        /// <summary>
+        /// 入出庫区分名称
+        /// </summary>
+        [Column("MJ_NYUSYUKKO")]
+        public string mjNyusyukko { get; set; }
+
+        /// <summary>
+        /// SMB引渡年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHkyoTei { get; set; }
+
+        /// <summary>
+        /// SMB引渡時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHkyoTei { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdSmbJiseKiST { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbYoYaKu { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -675,8 +739,57 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_WASHST")]
         public DateTime? washStartTime { get; set; }
 
+        /// <summary>
+        /// 入庫状態フラグ 0:未入庫 1:入庫済
+        /// </summary>
+        [Column("FG_NYUKO")]
+        public string fgNyuko { get; set; }
+
+        /// <summary>
+        /// 整備洗車フラグ 0:洗車 1:入整備洗車
+        /// </summary>
+        [Column("FG_SEIBI")]
+        public string fgSeibi { get; set; }
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 受付時休憩外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgKyukeigaisyutsu { get; set; }
+        // おもてなし-1278 add end
+
     }
 
+    /// <summary>
+    /// SMB情報DTO
+    /// </summary>
+    public class SMBINFODTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaiSha { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenPo { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("NO_YOYAKUID")]
+        public string CdSmbYoYaKu { get; set; }
+
+        /// <summary>
+        /// SMB実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdSmbJiseKiST { get; set; }
+    }
 
     /// <summary>
     /// アンドン情報
@@ -1140,6 +1253,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_LINK")]
         public string kblink { get; set; }
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgkyukeigaisyutu { get; set; }
+        // おもてなし-1278 add end
     }
 }
 

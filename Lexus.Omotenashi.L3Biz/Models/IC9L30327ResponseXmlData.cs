@@ -395,6 +395,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "MousiFlag", IsNullable = false)]
             private string outMousiFlag;
 
+            /// <summary>
+            /// InformationMarkFlagタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "InformationMarkFlag", IsNullable = false)]
+            private string outInformationMarkFlag;
+
             #endregion
 
             #region プロパティ
@@ -486,6 +492,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outMousiFlag; }
                 set { outMousiFlag = value; }
+            }
+
+            /// <summary>
+            /// InformationMarkFlagタグ用のプロパティ 
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "InformationMarkFlag", IsNullable = false)]
+            public string InformationMarkFlag
+            {
+                get { return outInformationMarkFlag; }
+                set { outInformationMarkFlag = value; }
             }
 
             #endregion

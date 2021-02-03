@@ -1,0 +1,100 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09804Model
+@{
+  ViewBag.Title = "スタッフ登録";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09804.css?201801101100">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09804.js?201802231500"></script>
+  <script>
+    // URL設定
+    SC9L09804.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+
+    // メッセージ設定
+    SC9L09804.MESSAGE.MSG09804001 = '@ViewBag.errMsg1';
+    SC9L09804.MESSAGE.MSG09804002 = '@ViewBag.errMsg2';
+    SC9L09804.MESSAGE.MSG09804003 = '@ViewBag.errMsg3';
+    SC9L09804.MESSAGE.MSG09804004 = '@ViewBag.errMsg4';
+    SC9L09804.MESSAGE.MSG09804005 = '@ViewBag.errMsg5';
+    SC9L09804.MESSAGE.MSG09804006 = '@ViewBag.errMsg6';
+    SC9L09804.MESSAGE.MSG09804007 = '@ViewBag.errMsg7';
+
+    // アクション設定
+    SC9L09804.ACTIONS.LOAD = '@Url.Action("Load")';
+    SC9L09804.ACTIONS.SEARCH = '@Url.Action("Search")';
+    SC9L09804.ACTIONS.REGISTRATION = '@Url.Action("Registration")';
+    SC9L09804.ACTIONS.INPUT_CHECK = '@Url.Action("InputCheck")';
+  </script>
+}
+
+<!-- Loading -->
+<div id="SC9L09804-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+<!-- End Loading -->
+
+<!-- Overlay -->
+<div id="SC9L09804-Overlay" class="common-overlay"></div>
+<!-- End Overlay -->
+
+<!-- body部 -->
+<div class="SC9L09804-main">
+  <div class="SC9L09804-contents-area">
+    <div class="SC9L09804-list-area">
+      <div class="SC9L09804-list-header">
+        <div class="SC9L09804-list-no">No</div>
+        <div class="SC9L09804-list-syainno">社員番号</div>
+        <div class="SC9L09804-list-syainname">社員名</div>
+        <div class="SC9L09804-list-position">役職</div>
+        <div class="SC9L09804-list-mail">メールアドレス</div>
+        <div class="SC9L09804-list-group">グループ分け</div>
+        <div class="SC9L09804-list-order">表示順</div>
+        <div class="SC9L09804-list-delete">削除</div>
+      </div>
+      <div class="SC9L09804-list-search">
+        <div class="SC9L09804-list-search-area">
+          <div class="SC9L09804-list-no SC9L09804-list-search-text"></div>
+          <div class="SC9L09804-list-syainno SC9L09804-list-search-text">
+            <input class="SC9L09804-list-search-syainno" placeholder="社員番号" type="text" maxlength="6" pattern="^[0-9A-Za-z]+$"/>
+          </div>
+          <div class="SC9L09804-list-syainname SC9L09804-list-search-text">
+            <input class="SC9L09804-list-search-syainname" placeholder="社員名" type="text" maxlength="30"/>
+          </div>
+          <div class="SC9L09804-list-position SC9L09804-list-search-text">
+            <input class="SC9L09804-list-search-position" type="text" />
+            <select class="SC9L09804-list-search-position" >
+            </select>
+          </div>
+          <div class="SC9L09804-list-mail SC9L09804-list-search-text">
+            <input class="SC9L09804-list-search-mail" placeholder="メールアドレス" type="text" maxlength="200" pattern="^[0-9A-Za-z]+$"/>
+          </div>
+          <div class="SC9L09804-list-group SC9L09804-list-search-text">
+            <input class="SC9L09804-list-search-btn" type="button" value="検索">
+            <input class="SC9L09804-list-search-group" placeholder="グループ" type="text" maxlength="4" value="1" pattern="^[0-9]+$"/>
+          </div>
+          <div class="SC9L09804-list-order SC9L09804-list-search-text">
+            <input class="SC9L09804-list-add-btn" type="button" value="追加">
+          </div>
+          <div class="SC9L09804-list-delete SC9L09804-list-search-text">
+            <input class="SC9L09804-list-clear-btn" type="button" value="クリア">
+          </div>
+        </div>
+      </div>
+      <div class="SC9L09804-list-body">
+        
+      </div>
+    </div>
+  </div>
+  <div class="SC9L09804-button-area">
+    <div id="SC9L09804-cancel-button" class="SC9L09804-button">キャンセル</div>
+    <div id="SC9L09804-regist-button" class="SC9L09804-button">登録</div>
+  </div>
+</div>
+<!-- body部 -->

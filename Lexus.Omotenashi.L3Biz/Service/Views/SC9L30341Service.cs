@@ -1,8 +1,11 @@
 ﻿using System;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -57,27 +60,29 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo)
+        public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
+            if (string.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
             }
             // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
+            if (string.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+
+            ResultData.setParameter(customerList, washManage);
+            ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -92,23 +97,28 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="target">検索対象</param>
         /// <param name="word">検索条件</param>
         /// <returns></returns>
-        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word)
+        public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
+            if (string.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
             }
             // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
+            if (string.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
 
             //検索条件漢字チェック
-            bool isKanji = IsKanji(word);
+            bool? isKanji = null;
+
+            if (!string.IsNullOrEmpty(word))
+            {
+                isKanji = IsKanji(word);
+            }
 
             if (isKanji == false)
             {
@@ -121,10 +131,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word, isKanji);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.setParameter(customerList, washManage);
+            ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -141,23 +152,29 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="rttId">来店通知ID</param>
         /// <param name="chipNo">チップ番号</param>
         /// <returns></returns>
-        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo)
+        //public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word, decimal rttId, decimal chipNo)
+        public SC9L30341Model GetViewInfo(CommonParameter cp, string washManage, int target, string word, decimal rttId, decimal chipNo)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
+            if (string.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
             }
             // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
+            if (string.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
 
             //検索条件漢字チェック
-            bool isKanji = IsKanji(word);
+            bool? isKanji = null;
+
+            if (!string.IsNullOrEmpty(word))
+            {
+                isKanji = IsKanji(word);
+            }
 
             if (isKanji == false)
             {
@@ -170,10 +187,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word, rttId, chipNo, isKanji);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, rttId, chipNo, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.setParameter(customerList, washManage);
+            ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -189,13 +207,52 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>洗車Noリスト</returns>
         public List<decimal> GetFreeWash(CommonParameter cp, List<TaitenCustomer> tList)
         {
-            List<decimal> rttList = new List<decimal>();
+            // L0サービス取得
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
-            foreach (TaitenCustomer item in tList)
+            //洗車管理有無区分の取得
+            var washManageSetting = l0context.SettingMaster.GetSettingMaster(cp.cdKaisya, cp.cdTenpo, L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+            var washManage = washManageSetting.SettingValue;
+
+            //セルフ洗車モードの場合
+            if (L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage))
             {
-                rttList.Add(item.CdRtt);
+                // 来店目的「洗車」を除く、洗車を実施する来店目的のリスト
+                var carWashPurposeExceptSelfCarWash = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Except(
+                    new string[] { L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash, L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit }
+                    );
+
+                // 来店通知IDに紐づく来店目的をチェックする
+                var isServiceCarWash = tList.Exists(item =>
+                {
+                    // 来店通知ID
+                    var rttId = item.CdRtt;
+
+                    // 来店通知情報の取得
+                    var notifyVisit = l0context.ReceptionService.GetRaitenTuti(rttId);
+
+                    // 来店通知が前日の場合
+                    if (notifyVisit.DtKenti.CompareTo(DateTime.Now.Date) < 0)
+                    {
+                        // 前日の来店目的は取得できないので、「洗車を伴う目的」があるとみなして既存処理を走らせる
+                        return true;
+                    }
+
+                    // 来店目的取得
+                    var purposeList = l0context.PurposeService.GetPurposeList(notifyVisit.CdYoyaku, (decimal)rttId);
+
+                    // 来店目的にセルフ洗車以外の「洗車を伴う目的」がある場合
+                    return purposeList.Exists(purpose => carWashPurposeExceptSelfCarWash.Contains(purpose.CdMokuteki));
+                });
+
+                // 来店目的に「洗車」以外の洗車が1件も含まれない場合
+                if (!isServiceCarWash)
+                {
+                    return new List<decimal>();
+                }
             }
 
+            var rttList = new List<decimal>(tList.Select(item => item.CdRtt));
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttList);
 
             List<decimal> ret = new List<decimal>();
@@ -225,6 +282,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             foreach (TaitenCustomer item in tList)
             {
                 var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
+                // おもてなし-1142対応
+                if (dto == null)
+                {
+                    // 退店確認ダイアログ表示中に、別の処理で対象レコードが変更され対象レコードが取得出来なくても、更新成功とみなし OK を返却する
+                    return (int)VehicleWashService.ReservErr.OK;
+                }
 
                 var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
                 result = l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
@@ -247,10 +310,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>処理結果</returns>
         public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
         {
-            CommonKey ck = cp.ToCommonKey();
-
             cp.TraceProgress("MoveVisitorSet");
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
             return ret;
         }

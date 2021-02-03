@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
     public static class ConvUtil
     {
         private static Dictionary<Tuple<string, string, Boolean>, string> _msgDict = null;
-        private static Dictionary<Tuple<string, string, string, string>, string> _msgDictWatch = null;
+        private static Dictionary<Tuple<string, string, string, string, bool>, string> _msgDictWatch = null;
         private static Dictionary<Tuple<string, string, string, string>, string> _msgDictJisseki = null;
 
         /// <summary>
@@ -98,48 +98,49 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <summary>
         /// メッセージテーブル(AppleWatch表示用)
         /// </summary>
-        public static Dictionary<Tuple<string, string, string, string>, string> MsgDictWatch
+        public static Dictionary<Tuple<string, string, string, string, bool>, string> MsgDictWatch
         {
             get
             {
                 if (_msgDictWatch == null)
                 {
-                    _msgDictWatch = new Dictionary<Tuple<string, string, string, string>, string>();
+                    _msgDictWatch = new Dictionary<Tuple<string, string, string, string, bool>, string>();
                     #region サービス
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, "", "", ""), "整備待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "整備待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "整備待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "整備中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "拭上完了");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "洗車待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "完了");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, "", "", "", false), "整備待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT, false), "整備待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT, false), "洗車中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT, false), "拭上待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING, false), "拭上中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE, false), "整備待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT, false), "整備中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT, false), "洗車中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT, false), "拭上待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING, false), "拭上中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.WORKING, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE, false), "拭上完了");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT, true), "完了");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT, false), "洗車待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT, false), "洗車中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT, false), "拭上待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING, false), "拭上中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_MAINTSTAT.COMPLETE, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE, false), "完了");
                     #endregion
 
                     #region 洗車
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, "", "", ""), "洗車待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "洗車待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "完了");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, "", "", "", false), "洗車待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT, false), "洗車待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT, false), "洗車中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT, false), "拭上待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING, false), "拭上中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE, false), "完了");
                     #endregion
 
                     #region サービス飛込み
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, "", "", ""), "整備待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT), "整備待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT), "洗車中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT), "拭上待ち");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING), "拭上中");
-                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE), "完了");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, "", "", "", false), "整備待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WAIT, CD_WIPESTAT.WAIT, false), "整備待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.WORKING, CD_WIPESTAT.WAIT, false), "洗車中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WAIT, false), "拭上待ち");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.WORKING, false), "拭上中");
+                    _msgDictWatch.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_MAINTSTAT.WAIT, CD_WASHSTAT.COMPLETE, CD_WIPESTAT.COMPLETE, false), "完了");
                     #endregion
                 }
                 return _msgDictWatch;
@@ -154,8 +155,9 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <param name="serviceStatusCode"></param>
         /// <param name="washStatusCode"></param>
         /// <param name="wipeStatusCode"></param>
+        /// <param name="isWashDisabled"></param>
         /// <returns></returns>
-        public static string GetWorkStatusText(string purposeCode, string serviceStatusCode, string washStatusCode, string wipeStatusCode)
+        public static string GetWorkStatusText(string purposeCode, string serviceStatusCode, string washStatusCode, string wipeStatusCode, bool isWashDisabled)
         {
             if (String.IsNullOrEmpty(serviceStatusCode))
             {
@@ -173,7 +175,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 wipeStatusCode = "";
             }
 
-            var key = Tuple.Create(purposeCode, serviceStatusCode, washStatusCode, wipeStatusCode);
+            var key = Tuple.Create(purposeCode, serviceStatusCode, washStatusCode, wipeStatusCode, isWashDisabled);
             if (MsgDictWatch.ContainsKey(key))
             {
                 return MsgDictWatch[key];
@@ -261,17 +263,20 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// 作業完了チェック処理
         /// </summary>
         /// <returns></returns>
-        public static bool IsWorkComplete(string cdMokuteki, string cdMaintStatus, string cdWashStatus, string cdWipeStatus, bool IsWashCancel)
+        public static bool IsWorkComplete(string cdMokuteki, string cdMaintStatus, string cdWashStatus, string cdWipeStatus, bool IsWashCancel, string WashManageKb)
         {
             bool IsWorkComp = false;
 
             switch (cdMokuteki)
             {
+
+                // サービス
                 case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
-                    // サービス
-                    if (IsWashCancel)
+                    // サービス+洗車ありモード
+                    if (IsWashCancel && (WashManageKb.Equals(L0Constant.TVWL003MConst.L0.WashManageKbn.ON)
+                        || WashManageKb.Equals(L0Constant.TVWL003MConst.L0.WashManageKbn.SELF)))
                     {
-                        // 洗車あり　整備/洗車/拭上の完了をチェック
+                        // 洗車あり・洗車セルフ　整備/洗車/拭上の完了をチェック
                         if (cdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE &&
                             cdWashStatus == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
                             cdWipeStatus == L3Constant.DB.CD_WIPESTAT.COMPLETE)

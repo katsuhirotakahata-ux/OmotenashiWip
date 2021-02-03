@@ -33,8 +33,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// 来店通知情報を取得する
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>
+        /// <param name="haitaFlg">排他フラグ</param>
         /// <returns>来店通知情報</returns>
-        TVW240VDTO GetNotifyVisitInfo(string notifyVisitId);
+        TVW240VDTO GetNotifyVisitInfo(string notifyVisitId, ref bool haitaFlg);
         
         /// <summary>
         /// 応対中かどうか判定する

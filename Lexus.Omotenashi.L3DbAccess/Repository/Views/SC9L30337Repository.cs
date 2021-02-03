@@ -230,12 +230,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("     , L313T.CD_WASHSTAT  AS CD_WASHSTAT   -- 洗車ステータス                                    ");
                 sql.AppendLine("     , L313T.CD_WIPESTAT  AS CD_WIPESTAT   -- 拭上ステータス                                    ");
                 sql.AppendLine("     , L315T.DT_DISABLED  AS DT_WASHCANCEL -- 洗車キャンセル日時                                ");
-                sql.AppendLine("     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')    ");
-                sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  =  '30' AND L313T.CD_WIPESTAT =  '30') THEN 2             -- 作業完了   ");
-                sql.AppendLine("            WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT <> '01' AND L313T.CD_WASHSTAT <> '01' AND L313T.CD_WIPESTAT <> '01')    ");
-                sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  <> '01' AND L313T.CD_WIPESTAT <> '01') THEN 1             -- 作業中     ");
-                sql.AppendLine("            ELSE 0                      -- 待ち                                         ");
-                sql.AppendLine("            END AS WORK_STATUS          -- 作業完了フラグ                               ");
+                sql.AppendLine("     , L315T.MJ_TAGINFO  AS MJ_TAGINFO -- 洗車RFIDタグ情報                                ");
+                sql.AppendLine("     , L315T.DT_RFIDLINK  AS DT_RFIDLINK -- セルフ洗車紐付け日時                                ");
+                // 不要 2018-03-22 
+                //sql.AppendLine("     , CASE WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT =  '30' AND L313T.CD_WASHSTAT =  '30' AND L313T.CD_WIPESTAT =  '30')    ");
+                //sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  =  '30' AND L313T.CD_WIPESTAT =  '30') THEN 2             -- 作業完了   ");
+                //sql.AppendLine("            WHEN (L240V.CD_UMOKUTEKI = '10' AND L313T.CD_MAINTSTAT <> '01' AND L313T.CD_WASHSTAT <> '01' AND L313T.CD_WIPESTAT <> '01')    ");
+                //sql.AppendLine("              OR (L240V.CD_UMOKUTEKI = '20' AND L313T.CD_WASHSTAT  <> '01' AND L313T.CD_WIPESTAT <> '01') THEN 1             -- 作業中     ");
+                //sql.AppendLine("            ELSE 0                      -- 待ち                                         ");
+                //sql.AppendLine("            END AS WORK_STATUS          -- 作業完了フラグ                               ");
+
                 sql.AppendLine("     , CASE WHEN L240V.FG_RYUUI = '1' OR L240V.FG_TANJYOBI = '1' OR L240V.FG_EKEA = '1' OR  ");
                 sql.AppendLine("                 ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR             ");
                 sql.AppendLine("                 L240V.MJ_SNTAGYME IS NOT NULL THEN '1'                                 ");
@@ -250,7 +254,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("     , L310T.DT_NTEICYA  AS DT_NTEICYA                      -- 次回呈茶時間             ");
                 sql.AppendLine("     , L301M.CD_TFLOOR   AS CD_TFLOOR                       -- フロアコード             ");
                 sql.AppendLine("     , L310T.CD_TAREA    AS CD_TAREA                        -- エリアコード             ");
+                sql.AppendLine("     , L301M.KB_TAREA    AS KB_TAREA                        -- エリア区分               ");
                 sql.AppendLine("     , L310T.CD_TABLENO  AS CD_TABLENO                      -- テーブルNo               ");
+                sql.AppendLine("     , L301M.KB_TEICYAALERT AS KB_TEICYAALERT               -- 呈茶アラート表示区分     ");
+                sql.AppendLine("     , L301M.KB_TEICYAAREA  AS KB_TEICYAAREA                -- 呈茶同一エリア区分       ");
+                sql.AppendLine("     , L310T.FL_NTEICYA  AS FL_NTEICYA                      -- 再呈茶アラート表示フラグ ");
+                sql.AppendLine("     , L310T.FL_FTEICYA  AS FL_FTEICYA                      -- 初回呈茶指示フラグ       ");
                 sql.AppendLine("     , CASE WHEN COMPANION.CNT IS NULL THEN 0                                           ");
                 sql.AppendLine("            ELSE COMPANION.CNT END COMPANION_CNT            -- 同伴者人数               ");
                 sql.AppendLine("     , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          ");
@@ -304,6 +313,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                 sql.AppendLine("              FROM TVWL241V L241V                                                       ");
                 sql.AppendLine("         LEFT JOIN TVWL301T L301T                                                       ");
                 sql.AppendLine("                ON L241V.CD_CSTMR = L301T.CD_CSTMR                                      ");
+                sql.AppendLine("                AND L241V.CD_TENPO = L301T.CD_TENPO                                     ");
+                sql.AppendLine("                AND L241V.CD_KAISYA = L301T.CD_KAISYA                                   ");
                 sql.AppendLine("               AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN                   ");
                 sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN                       ");
                 sql.AppendLine("          GROUP BY L241V.CD_RTT  ) COMPANION                                            ");

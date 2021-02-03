@@ -50,6 +50,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string TantoSCMei { get; set; }
 
         /// <summary>
+        /// 担当TS名
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string TantoTSMei { get; set; }
+
+        /// <summary>
+        /// 担当SCコード
+        /// </summary>
+        [Column("CD_STAFF")]
+        public string TantoSCCd { get; set; }
+
+        /// <summary>
         /// 担当SCペア名
         /// </summary>
         [Column("KJ_TANSCPMEI")]
@@ -177,6 +189,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Mokuteki { get; set; }
 
         /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string ddSgyostart { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string tmSgyostart { get; set; }
+
+        /// <summary>
         /// 作業完了年月日
         /// </summary>
         [Column("DD_SGYOED")]
@@ -193,6 +217,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("KB_UMATIGAISYUTU")]
         public string kbUmatigaisyutu { get; set; }
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 休憩外出区分
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string fgKyukeigaisyutu { get; set; }
+        // おもてなし-1278 add end
 
         /// <summary>
         /// 戻り予定年月日
@@ -243,6 +275,29 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjGoyomei { get; set; }
 
         /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbyoyaku { get; set; }
+
+        /// <summary>
+        /// 洗車リスト削除指定日時
+        /// </summary>
+        [Column("DT_DISABLED")]
+        public DateTime? DtWashDisabled { get; set; }
+
+        /// <summary>
+        /// 作業完了前通知年月日(YYYYMMDDHHMM)
+        /// </summary>
+        public string WorkCompletionBeforeTime { get; set; }
+
+        /// <summary>
         /// 呈茶情報リスト
         /// </summary>
         public List<IC9L30329DrinkCustomerInfo> DrinkCustomerInfo { get; set; }
@@ -252,23 +307,31 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }
 
-        ///// <summary>
-        ///// 予約情報
-        ///// </summary>
-        //public List<ReservationModel> Reservation { get; set; }
+        /// <summary>
+        /// サービス表示区分(設定値マスタ)
+        /// </summary>
+        public string KbServiceDisp { get; set; }
 
-        public IC9L30329CustomerInfoData() 
+        public IC9L30329CustomerInfoData()
         {
             DrinkCustomerInfo = new List<IC9L30329DrinkCustomerInfo>();
-            //this.Reservation = new List<ReservationModel>();
         }
 
+        /// <summary>
+        /// ロケーション
+        /// </summary>
+        public string CarLocation { get; set; }
+
+        /// <summary>
+        /// セルフ洗車フラグ
+        /// </summary>
+        public string SelfCarWashFlg { get; set; }
     }
 
     /// <summary>
     /// 呈茶情報リスト
     /// </summary>
-    public class IC9L30329DrinkCustomerInfo 
+    public class IC9L30329DrinkCustomerInfo
     {
         /// <summary>
         /// 顧客ID
@@ -305,7 +368,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("KB_ZOKUGARA")]
         public string KbZokugara { get; set; }
-        
+
         /// <summary>
         /// 呈茶実績
         /// </summary>

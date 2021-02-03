@@ -379,7 +379,7 @@ andon */
   top: 10px;
   width: 150px;
   height: 150px;
-  /*cursor: default;*/
+  cursor: default;
 }
 
 #MngBtnNofSet{
@@ -699,6 +699,10 @@ visitNotifyList */
     line-height: 45px;
     text-indent: 2px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+#hurryUp {
+  display: none;
 }
 
 #answering{
@@ -1024,11 +1028,57 @@ visitNotifyList */
 }
 
 .resvContents {
-    width: 230px;
+    width: 180px;
     height: 50px;
     line-height: 50px;
     font-size: 35px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.resvStates{
+    width: 100px;
+    height: 50px;
+    font-size: 20px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    text-align: center;
+    vertical-align: middle;
+    display: table-cell;
+}
+
+.resvStates .row{
+    width: 100%;
+    height: 50%;
+    display: table;
+    table-layout: fixed;
+}
+
+.resvStates .col{
+    width: 50%;
+    height: 100%;
+    font-size: 20px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    text-align: center;
+    vertical-align: middle;
+    display: table-cell;
+    color: rgb(127,127,121);
+}
+.resvStates .col.active {
+    color: white;
+}
+
+.resvStates .col2{
+    width: 25%;
+    height: 100%;
+    font-size: 17px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    text-align: center;
+    vertical-align: middle;
+    display: table-cell;
+    color: rgb(127,127,121);
+}
+
+.resvStates .col2.active {
+    color: white;
 }
 
 .resvState{
@@ -1571,12 +1621,15 @@ andon */
     position: absolute;
     bottom: 0px;
     right: 0px;
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     background-image:url("../Image/Common/featuresListIcon.png");
     background-size:40px 40px;
     z-index: 500;
     cursor:pointer;
+    background-repeat: no-repeat;
+    background-position-x: 20px;
+    background-position-y: 20px;
 }
 
 .faceChipResetImg{

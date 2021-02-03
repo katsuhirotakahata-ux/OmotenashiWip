@@ -22,6 +22,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         void NoticeTeitya(CommonParameter commonParam, MC9L30340Model warningInfoModel);
 
         /// <summary>
+        /// 初回呈茶警告通知
+        /// </summary>
+        void NoticeFirstTeitya(CommonParameter commonParam, MC9L30340Model warningInfoModel);
+
+        /// <summary>
         /// 作業完了通知
         /// </summary>
         void NoticeWorkComp(CommonParameter commonParam, MC9L30340Model warningInfoModel);
@@ -30,6 +35,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// 作業遅延通知
         /// </summary>
         void NoticeWorkTien(CommonParameter commonParam, MC9L30340Model warningInfoModel);
+
+        /// <summary>
+        /// 作業完了前通知
+        /// </summary>
+        void NoticeWorkCompbfr(CommonParameter commonParam, MC9L30340Model compbfrInfoModel);
 
         #endregion
     }

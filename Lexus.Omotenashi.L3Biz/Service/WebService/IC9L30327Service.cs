@@ -154,6 +154,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 customer.ImageUrl = data.ImageUrl;
                 customer.RyuuiFlag = data.RyuuiFlag;
                 customer.MousiFlag = data.MousiFlag;
+                customer.InformationMarkFlag = GetInformationMarkFlag(kaisyaCd, tenpoCd, customer.CdRtt, customer.RyuuiFlag, customer.MousiFlag);
 
                 if (saveAreaCd.Trim().Length == 0)
                 {
@@ -290,6 +291,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                 customerinfo.ImageUrl = customer.ImageUrl != null ? System.IO.Path.Combine(strFacePath, customer.ImageUrl.Replace(@"\", "/")) : "";
                                 customerinfo.RyuuiFlag = customer.RyuuiFlag != null ? customer.RyuuiFlag : "";
                                 customerinfo.MousiFlag = customer.MousiFlag != null ? customer.MousiFlag : "";
+                                customerinfo.InformationMarkFlag = customer.InformationMarkFlag;
                                 tableinfo.CustomerInfo.Add(customerinfo);
                             }
                             arealist.TableListInfo.Add(tableinfo);
@@ -346,6 +348,41 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             ////要求数
             //WebServiceUtil.CheckItemValue(xmlData.Detail.Size, ItemID.Size, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Size, WebServiceUtil.ValueType.NUMERIC);
+        }
+
+        /// <summary>
+        /// インフォメーションマークフラグの取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <param name="ryuuiFlag"></param>
+        /// <param name="mousiFlag"></param>
+        /// <returns></returns>
+        private string GetInformationMarkFlag(string cdKaisya, string cdTenpo, string cdRtt, string ryuuiFlag, string mousiFlag)
+        {
+            const string HIHYOUJI = "0";
+            const string HYOUJI = "1";
+            string result = HIHYOUJI;
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+            // インフォメーションマークフラグの取得用パラメータのセット(利用している値のみセットする)
+            var infMarkParam = new InformationMarkDisplayJudgeInfo()
+            {
+                Key = cdRtt,
+                Ryuui = (ryuuiFlag == "1") ? ryuuiFlag : null,
+                Memo = (mousiFlag == "1") ? mousiFlag : null
+            };
+
+            // インフォメーションマークフラグの取得
+            var infMarkRet = l0ServiceContext.InformationMarkService.CheckInformationMarkDisplay(cdKaisya, cdTenpo, infMarkParam);
+            if (infMarkRet != null && infMarkRet.Result == true)
+            {
+                result = HYOUJI;
+            }
+
+            return result;
         }
 
         #endregion

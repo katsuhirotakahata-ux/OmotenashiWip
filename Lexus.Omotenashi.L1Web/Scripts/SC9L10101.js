@@ -24,6 +24,7 @@ SC9L10101.mokutekiFilter = new Array();
 SC9L10101.katudoFilter = new Array();
 SC9L10101.tantoFilter = new Array();
 SC9L10101.serviceFilter = new Array();
+SC9L10101.KbWashManage = '';
 
 SC9L10101.kensakuFlag = 0;
 SC9L10101.Flag = 0;
@@ -215,6 +216,7 @@ SC9L10101.load = function (date, isPushReload) {
         SC9L10101.tenpoCd = data.CdTenpo;
         SC9L10101.kosinDt = data.DtKosin;
         SC9L10101.LatestUpdateDate = data.DtKosin;
+        SC9L10101.KbWashManage = data.KbWashManage;
         SC9L10101.setReservationList(data);
         SC9L10101.reservationList = data.reservationList;
         SC9L10101.setFilter(data);
@@ -247,6 +249,10 @@ SC9L10101.load = function (date, isPushReload) {
  */
 SC9L10101.setReservationList = function(data) {
   $('#chip-list').find('div').remove();
+
+  ///////////////////////////////////////////////////////////////////
+  // アンドン情報表示
+  ///////////////////////////////////////////////////////////////////
   $('#yotei-num').text(data.totalReservation);
   $('#sensya-num').text(data.totalSensya);
   if (data.totalSensya >= 100) {
@@ -272,6 +278,10 @@ SC9L10101.setReservationList = function(data) {
   } else {
     $('#sonota-num').removeClass('schedule-threeDigit-numbar');
   }
+
+  ///////////////////////////////////////////////////////////////////
+  // チップリスト表示
+  ///////////////////////////////////////////////////////////////////
   var today = new Date();
   var todayStr = today.getFullYear() + '/' + ('0' + (today.getMonth() + 1)).substr(-2) + '/' + ('0' + today.getDate()).substr(-2);
   var todayFlag = $('#SC9L10101-datepicker').val() == todayStr;
@@ -378,9 +388,10 @@ SC9L10101.setReservationList = function(data) {
     okyaku += '</div></div></div>';
     chipMain.append(okyaku);
 
-      // ご用命情報
+    // ご用命情報
     if (item.MjGyme) {
-      var gyme = '<div class="chip-gyme">' + escapeHTML(item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
+      var gymeRep = item.MjGyme.replace(/,/g, "\/");
+      var gyme = '<div class="chip-gyme">' + escapeHTML(gymeRep.replace(/&#44;/g, "\,") || '') + '</div>';
         chipMain.append(gyme);
     }
 

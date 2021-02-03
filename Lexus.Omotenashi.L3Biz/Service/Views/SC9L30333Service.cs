@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -260,6 +261,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
         }
 
+        /// <summary>
+        /// SCスタッフ表示区分取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>0: 表示無し, 1: 表示あり</returns>
+        public string GetKbShowSc(CommonParameter cp)
+        {
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, ServiceContext));
+            return cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_SHOW);
+        }
+
         #endregion 取得系
 
         #region API呼び出し
@@ -267,13 +281,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 店内お客様位置登録API呼び出し
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="va"></param>
+        /// <param name="prevTAreaCd">移動前エリアコード</param>
+        /// <param name="prevTAreaKb">移動前エリア区分</param>
         /// <returns></returns>
-        public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
+        public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd, string prevTAreaKb)
         {
             Log.Trace(cp.TraceStart("MoveArea"));
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
 
             return ret;
@@ -282,18 +298,46 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 店内お客様位置登録API呼び出し
         /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="va"></param>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsijiKb"></param>
+        /// <param name="warningtype"></param>
+        /// <param name="fteicyaflg"></param>
+        /// <param name="floor"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromAreaKb"></param>
+        /// <param name="fromTable"></param>
+        /// <param name="fromTeicyaAlertKb"></param>
+        /// <param name="fromTeicyaAreaKb"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toAreaKb"></param>
+        /// <param name="toTable"></param>
+        /// <param name="toTeicyaAlertKb"></param>
+        /// <param name="toTeicyaAreaKb"></param>
         /// <returns></returns>
-        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable)
+        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string tsijiKb, string warningtype, string fteicyaflg, string floor, 
+                             string fromArea, string fromAreaKb, string fromTable, string fromTeicyaAlertKb, string fromTeicyaAreaKb,
+                             string toArea, string toAreaKb, string toTable, string toTeicyaAlertKb, string toTeicyaAreaKb)
         {
             Log.Trace(cp.TraceProgress("MoveTable"));
             var va = new VisitorAreaInfo();
             va.RttCd = rttId;
             va.ChipNo = chipNo;
+            va.KbTsiji = tsijiKb;
+            va.WarningType = warningtype;
+            va.FTeicyaFlg = fteicyaflg;
             va.TAreaCd = toArea;
+            va.TAreaKb = toAreaKb;
+            va.PrevTAreaCd = fromArea;
+            va.PrevTAreaKb = fromAreaKb;
+            va.TeicyaAlertKb = toTeicyaAlertKb;
+            va.TeicyaAreaKb = toTeicyaAreaKb;
+            va.PrevTeicyaAlertKb = fromTeicyaAlertKb;
+            va.PrevTeicyaAreaKb = fromTeicyaAreaKb;
+
             va.TSijiFlag = false;
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp, va);
 
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
             l0Context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, toArea, toTable);
@@ -404,6 +448,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int CancelWash(CommonParameter cp, decimal rttId)
         {
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            // おもてなし-1068対応
+            if (dto == null)
+            {
+                // 退店確認ダイアログ表示中に、別の処理で対象レコードが変更され対象レコードが取得出来なくても、更新成功とみなし OK を返却する
+                return (int)VehicleWashService.ReservErr.OK;
+            }
+            
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }

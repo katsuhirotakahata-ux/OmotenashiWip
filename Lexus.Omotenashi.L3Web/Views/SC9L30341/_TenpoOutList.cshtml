@@ -26,6 +26,9 @@
     {
         if (@Model.taitenCustomers != null)
         {
+            <script>
+                L30341Model.WashManage = "@Model.WashManage";
+            </script>
             foreach (var item in @Model.taitenCustomers)
             {
                 <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr" vclCd ="@item.CdVcl">
@@ -38,7 +41,17 @@
                         <img class="customerPictureDetail" onerror="this.src='Image/Common/FaceNoImage.jpg'" src='@Url.Content((@item.MjSkaoImg != null) ? @item.MjSkaoImg + "?<?=date(“YmdHis”)?>" : "~/Image/Common/FaceNoImage.jpg")' style="margin-top:10px; width: 90px; height: 105px;"  unselectable="on" />
                     </td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
-                    <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.MjWtanto</td>
+                    <td class="responsibleperson">
+                        <span class="tantoSC Ellipsis Ellipsis_responsibleperson">@item.MjWtanto</span>
+                        @if (Model.KbServiceDisp != "0" && string.IsNullOrEmpty(item.MjTStanto) != true)
+                        {
+                            <span class="tantoTS Ellipsis Ellipsis_responsibleperson">@item.MjTStanto</span>
+                        }
+                        else
+                        {
+                            <span class="tantoTS Ellipsis Ellipsis_responsibleperson"></span>
+                        }
+                    </td>
                     <td class="model Ellipsis Ellipsis_model">@item.MJSyasyu</td>
                     @*<td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>*@
                     <td class="number Ellipsis Ellipsis_number">
@@ -65,6 +78,7 @@
                         @{
                             if (string.IsNullOrEmpty(item.MjBiko) != true){
                                 item.MjBiko = item.MjBiko.Replace(",", "、");
+                                item.MjBiko = item.MjBiko.Replace("\\", "\\\\");
                                 item.MjBiko = @Util.cnvMemo(item.MjBiko);
                             }
                         };

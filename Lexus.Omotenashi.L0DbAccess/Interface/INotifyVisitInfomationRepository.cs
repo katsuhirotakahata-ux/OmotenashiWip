@@ -139,14 +139,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdUmodori , string TmUmodori, string DdSgyoed, string TmSgyoed);
 
         /// <summary>
-        /// 来店通知テーブルの「待ち外出区分」「受付時戻り日・時刻」を更新する
+        /// 来店通知テーブルの「待ち外出区分」「受付時戻り日・時刻」「休憩外出フラグ」を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="KbMatiGaisyutu">待ち外出区分（１：待ち、２：外出）</param>
         /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
         /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="FgKyukeiGaisyutu">休憩外出フラグ（０：休憩外出でない、１：休憩外出である）</param>
         /// <returns>処理結果コード</returns>
-        int UpdateMatiGaisyutu(decimal NotifyVisitID, string KbMatiGaisyutu , string DdUmodori, string TmUmodori);
+        int UpdateMatiGaisyutu(decimal NotifyVisitID, string KbMatiGaisyutu, string DdUmodori, string TmUmodori, string FgKyukeiGaisyutu);
 
         /// <summary>
         /// 来店通知テーブルの洗車予約情報をキャンセルする
@@ -168,8 +169,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="StatusCD">ステータス</param>
+        /// <param name="GoyoumeiId">来店通知ID</param>
         /// <returns>処理結果コード</returns>
-        int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD);
+        int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD, string GoyoumeiId);
 
         /// <summary>
         /// 申し送りリストテーブルにステータスを更新する
@@ -209,5 +211,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="DtGmodori">外出戻り日時</param>
         /// <returns>処理結果コード</returns>
         int UpdateGaisyutuModoriDt(decimal NotifyVisitID, DateTime? DtGmodori);
+        
+        /// <summary>
+        /// 受付完了時に更新対象となるご用命情報を取得する。
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>受付完了時に更新対象となるご用命情報を</returns>
+        DataTable GetUpdateTargetGoyomeiIdReceptionCompletion(decimal NotifyVisitID);
     }
 }

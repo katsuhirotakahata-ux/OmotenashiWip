@@ -6,16 +6,15 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
-using System.Diagnostics;
+using System.Diagnostics;                                         
 using System.Reflection;
 using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -68,7 +67,6 @@ namespace Lexus.Omotenashi.L0Web.WebService
 
         #endregion
 
-
         #region メソッド
 
         [WebMethod]
@@ -87,9 +85,10 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 Dictionary<string, string> parameters;
                 resultCode = ParseOC9L00301Request(paraXml, out kaisyaCd, out tenpoCd, out tutiCd, out parameters);
                 if (resultCode == NO_ERROR_CODE)
-                {
+                {                    
                     var serviceContext = new L0ServiceContext("OC9L00301");
                     serviceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiCd, parameters);
+                   
                 }
             }
             catch (Exception ex)
@@ -107,7 +106,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             tenpoCd = null;
             tutiCd = null;
             parameters = new Dictionary<string, string>();
-
+            
             try
             {
                 XmlDocument xml = new XmlDocument();
@@ -130,7 +129,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 {
                     return FIELD_REQUIRED_ERROR + FIELD_TUTI_CD_INDEX;
                 }
-                
+                                                
                 var para = xml.GetElementsByTagName(FIELD_PARAMETERS_NAME);
                 if (para != null && para.Count > 0)
                 {
@@ -403,6 +402,282 @@ namespace Lexus.Omotenashi.L0Web.WebService
             }
 
             Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
+        /// 設定値情報取得
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L00306ResponseXmlData IC9L00306(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            const string FUNC_ID = "IC9L00306";
+
+            // RequestXml
+            IC9L00306RequestXmlData xmlData = null;
+            
+            // ResponseXml
+            IC9L00306ResponseXmlData resData = null;
+
+            // 受信時間
+            System.DateTime rcvTime = System.DateTime.Now;
+
+            var Common = new IC9L00306ResponseXmlData.DetailCommon()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+			IC9L00306Model watchSettings = new IC9L00306Model();
+
+            //　エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+            try
+            {
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L00306RequestXmlData));
+                    xmlData = (IC9L00306RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // 入力チェック
+                l0ServiceContext.IC9L00306Service.CheckXmlData(xmlData);
+
+				//ウォッチ設定値情報取得
+				watchSettings = l0ServiceContext.IC9L00306Service.GetWatchSettings(xmlData);
+
+            }
+            catch (WebServiceException wex)
+            {
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+				resData = l0ServiceContext.IC9L00306Service.CreateResponseXml(Common, watchSettings, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L00306ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+
+		/// <summary>
+		/// T-Connect開通ステイタス取得API
+		/// </summary>
+		/// <param name="paraXml"></param>
+		/// <returns></returns>
+		[WebMethod]
+		[ValidateInput(false)]
+		public IC9L09901ResponseXmlData IC9L09901(string paraXml)
+		{
+			var watch = Stopwatch.StartNew();
+			Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+			const string FUNC_ID = "IC9L09901";
+
+			// RequestXml
+			IC9L09901RequestXmlData xmlData = null;
+
+			// ResponseXml
+			IC9L09901ResponseXmlData resData = null;
+
+			// 受信時間
+			System.DateTime rcvTime = System.DateTime.Now;
+
+			var Common = new IC9L09901ResponseXmlData.DetailCommon()
+			{
+				ResultCode = WebServiceUtil.Succeed,
+				Message = string.Empty
+			};
+
+			//　エビデンス出力
+			WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+			// サービスコンテキスト
+			var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+			
+			try
+			{
+				//xml解析
+				using (StringReader reader = new StringReader(paraXml))
+				{
+					XmlSerializer inXml = new XmlSerializer(typeof(IC9L09901RequestXmlData));
+					xmlData = (IC9L09901RequestXmlData)inXml.Deserialize(reader);
+				}
+				
+				// 入力チェック
+				l0ServiceContext.IC9L09901Service.CheckXmlData(xmlData);
+				
+				//T-Connect開通状況取得
+				resData = l0ServiceContext.IC9L09901Service.GetTConnectStatus( paraXml);
+
+
+			}
+			catch (WebServiceException wex)
+			{
+				Common.ResultCode = wex.ResultCode;
+				Common.Message = wex.Message;
+
+			}
+			catch (InvalidOperationException xmlEx)
+			{
+				Common.ResultCode = WebServiceUtil.XmlError;
+				Common.Message = xmlEx.Message;
+				Log.Error(xmlEx.Message);
+			}
+			catch (Exception ex)
+			{
+				Common.ResultCode = WebServiceUtil.SystemError;
+				Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+				Log.Error(ex.Message);
+				Log.Error(ex.StackTrace);
+			}
+			finally
+			{
+
+				using (StringWriter writer = new StringWriter())
+				{
+					XmlSerializer outXml = new XmlSerializer(typeof(IC9L09901ResponseXmlData));
+					outXml.Serialize(writer, resData);
+
+					// エビデンス出力
+					WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+
+					Log.Info(writer.ToString());
+				}
+			}
+
+			Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+			return resData;
+		}
+
+        /// <summary>
+        /// eケアウォーニング通知IF
+        /// </summary>
+        /// <param name="paraXml">RequestXML</param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L09902ResponseXmlData IC9L09902(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            string methodName = MethodBase.GetCurrentMethod().Name;
+            Log.Info(string.Format("{0} WebService Begin. RequestXML={1}", methodName, paraXml));
+
+            const string FunctionId = "IC9L09902";
+
+            // RequestXml
+            IC9L09902RequestXmlData xmlData = null;
+
+            // ResponseXml
+            IC9L09902ResponseXmlData resData = null;
+
+            // 受信時間
+            System.DateTime rcvTime = System.DateTime.Now;
+
+            //　エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FunctionId);
+
+            // リクエストデータの項目チェック結果を保持
+            List<IC9L09902ResponseXmlData.RootResultInformation> resultList = new List<IC9L09902ResponseXmlData.RootResultInformation>();
+
+            IC9L09902ResponseXmlData.RootResultInformation commonResult = new IC9L09902ResponseXmlData.RootResultInformation();
+
+            try
+            {
+                // XML解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L09902RequestXmlData));
+                    xmlData = (IC9L09902RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // 入力チェック及び通知処理
+                resultList = l0ServiceContext.IC9L09902.CheckAndSendAppleWatch(xmlData);
+            }
+            catch (WebServiceException wex)
+            {
+                commonResult.ResultCode = wex.ResultCode;
+                commonResult.Message = wex.Message;
+                resultList.Add(commonResult);
+                Log.Info(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                commonResult.ResultCode = WebServiceUtil.XmlError;
+                commonResult.Message = xmlEx.Message;
+                resultList.Add(commonResult);
+                Log.Error(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                commonResult.ResultCode = WebServiceUtil.SystemError;
+                commonResult.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                resultList.Add(commonResult);
+                Log.Error(string.Format("{0} WebService An Exception Occurred. RequestXML={1}", methodName, paraXml));
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l0ServiceContext.IC9L09902.CreateResponseXml(resultList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L09902ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", methodName, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
         #endregion

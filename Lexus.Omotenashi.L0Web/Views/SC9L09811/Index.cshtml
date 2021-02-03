@@ -1,0 +1,27 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00225Model
+@{
+  ViewBag.Title = "お客様情報編集";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+  <!-- css -->
+  <link rel="stylesheet" type="text/css" href="~/Content/SC9L09811.css?201901210001">
+}
+
+@section scripts{
+  <!-- script -->
+  <script type="text/javascript" src="~/Scripts/SC9L09811.js?201901210001"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L09812Popup.js?201901210001")"></script>
+  <script>
+    // URL設定
+      SC9L09811.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+  </script>
+}
+
+<div>
+@Html.Partial("../SC9L00225/Index", Model)
+</div>
+<div id="detailsbox-btn">
+      <div class="SC9L09811-cancel">キャンセル</div>
+</div>

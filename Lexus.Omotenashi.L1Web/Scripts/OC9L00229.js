@@ -37,8 +37,10 @@ OC9L00229.updateBirthdayMark = function (date) {
 
     if (OC9L00229.isBirthdayWithinOneWeek(date)) {
         $('#birthdayIcon').css('display', '');
+        $('.reservation-information-Birthdays').css('display', '');
     } else {
         $('#birthdayIcon').css('display', 'none');
+        $('.reservation-information-Birthdays').css('display', 'none');
     }
 };
 
@@ -68,7 +70,10 @@ OC9L00229.isWithinOneWeek = function (date, birthday) {
     // 判定する日付
     var nd = new Date(date.substr(0, 4), parseInt(date.substr(4, 2), 10) - 1, date.substr(6, 2));
     // 誕生日（年は判定する日付の年）
-    var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, birthday.substr(6, 2));
+    var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, 1);
+    bd.setDate(bd.getDate() + (parseInt(birthday.substr(6, 2), 10) - 1));
+    //var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, birthday.substr(6, 2));
+
     if (nd.getMonth() == 0 && bd.getMonth() == 11) {
         bd.setFullYear(bd.getFullYear() - 1);
     }

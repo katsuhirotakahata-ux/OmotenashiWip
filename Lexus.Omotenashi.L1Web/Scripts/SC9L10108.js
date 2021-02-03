@@ -402,6 +402,7 @@ SC9L10108.createGraphData = function (data) {
   var barChartData = {}
   barChartData.labels = data.GraphData.Labels;
 
+  // 洗車機能が有効であろうと無効であろうと、アンドン「洗車」を表示
   if (data.GraphData.Plan != null && data.GraphData.Actual != null) {
     barChartData.datasets = [
       { label: SC9L10108.CONST.LB_NAME.PLN_SW, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_SW, data: data.GraphData.Plan.CarWash },
@@ -428,7 +429,6 @@ SC9L10108.createGraphData = function (data) {
       { label: SC9L10108.CONST.LB_NAME.PLN_TH, stack: SC9L10108.CONST.STACK_TYPE.PLN, backgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, hoverBackgroundColor: SC9L10108.CONST.BG_COLOR.PLN_TH, data: data.GraphData.Plan.Other }
     ];
   }
-
   return barChartData;
 }
 

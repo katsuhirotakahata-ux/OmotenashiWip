@@ -79,6 +79,8 @@
 .L30336-content {
     background: #1E1E1E;
     height: 919px;
+    position: relative;
+    overflow: hidden;
 }
 
 /* バッジ */
@@ -140,14 +142,44 @@
     background-size: auto 100%;
 }
 
+/* RFID */
+.L30336-rfid {
+    flex: 0 0 63px;
+    height: 63px;
+    display: flex;
+    flex-direction: column;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    margin: 4px 0 4px 0;
+    padding: 6px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.L30336-rfid > div {
+    color: white;
+    flex: 0 0 auto;
+    height: auto;
+    vertical-align: middle;
+    margin: 4px;
+}
+
+.L30336-rfid > img {
+    flex: 0 0 auto;
+    height: 100%;
+    background-size: auto 100%;
+}
+
 /* 検索 */
 .L30336-search {
     height: 63px;
     flex-direction: column;
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    margin: 4px;
-    padding: 6px;
+    margin: 4px 4px 4px 0;
+    padding: 6px 6px 6px 0;
     text-align: center;
     align-items: center;
     justify-content: center;
@@ -196,7 +228,7 @@
 
 .L30336-search-text > input{
     height:40px;
-    width:180px;
+    width:170px;
     padding:0px;
     border-style: solid;
     border-width: 1px;
@@ -224,3 +256,33 @@
     height:16px;
 }
 
+
+/* RFID */
+.L30336-RFID {
+    flex: 0 0 63px;
+    height: 63px;
+    display: flex;
+    flex-direction: column;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    margin: 4px;
+    padding: 6px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.L30336-RFID > div {
+    color: white;
+    flex: 0 0 auto;
+    height: auto;
+    vertical-align: middle;
+    margin: 4px;
+}
+
+.L30336-RFID > img {
+    flex: 0 0 auto;
+    height: 100%;
+    background-size: auto 100%;
+}

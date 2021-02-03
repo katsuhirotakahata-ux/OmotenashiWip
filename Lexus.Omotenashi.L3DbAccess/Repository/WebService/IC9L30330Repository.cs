@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("  L240V.KN_OKYAKUSE SEI,                                                                    ");
             sb.AppendLine("  L240V.KN_OKYAKUME MEI,                                                                    ");
             sb.AppendLine("  L240V.KJ_OKYAKUM  SEIMEI,                                                                 ");
-            sb.AppendLine("  NVL(L226T.MJ_SSKAOIMG, '')　MJ_SSKAOIMG,                                                  ");
+            sb.AppendLine("  NVL(L241V.MJ_SSKAOIMG, '')　MJ_SSKAOIMG,                                                  ");
             sb.AppendLine("  L240V.FG_RYUUI                                                                            ");
             sb.AppendLine("FROM                                                                                        ");
             sb.AppendLine("  TVWL310T L310T                                                                            ");
@@ -62,11 +62,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("       AND L310T.CD_TAREA  = L301M.CD_TAREA                                                 ");
             sb.AppendLine("LEFT JOIN TVWL240V L240V                                                                    ");
             sb.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT                                                       ");
-            sb.AppendLine("LEFT JOIN TVWL227T L227T                                                                    ");
-            sb.AppendLine("       ON L240V.CD_RTT   = L227T.CD_RTT                                                     ");
-            sb.AppendLine("      AND L310T.CD_CSTMR = L227T.CD_CSTMR                                                   ");
-            sb.AppendLine("LEFT JOIN TVWL226T L226T                                                                    ");
-            sb.AppendLine("       ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI                                               ");
+            sb.AppendLine("LEFT JOIN TVWL241V L241V                                                                    ");
+            sb.AppendLine("       ON L240V.CD_RTT   = L241V.CD_RTT                                                     ");
+            sb.AppendLine("      AND L310T.CD_CSTMR = L241V.CD_CSTMR                                                   ");
             sb.AppendLine("WHERE                                                                                       ");
             sb.AppendLine("      L310T.CD_KAISYA = :CD_KAISYA                                                          ");
             sb.AppendLine("  AND L310T.CD_TENPO  = :CD_TENPO                                                           ");

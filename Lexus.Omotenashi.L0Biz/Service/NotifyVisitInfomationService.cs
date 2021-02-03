@@ -426,10 +426,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="KbMatiGaisyutu">待ち外出区分（１：待ち、２：外出）</param>
         /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
         /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="FgKyukeiGaisyutu">休憩外出フラグ（0：休憩外出でない、1：休憩外出である）</param>
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
-        public string UpdateMatiGaisyutu(decimal NotifyVisitID, string KbMatiGaisyutu, string DdUmodori, string TmUmodori)
+        public string UpdateMatiGaisyutu(decimal NotifyVisitID, string KbMatiGaisyutu, string DdUmodori, string TmUmodori, string FgKyukeiGaisyutu = "0")
         {
             // 来店通知ID
             if (NotifyVisitID == 0)
@@ -441,7 +442,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Invalid value of argument [KbMatiGaisyutu]");
             }
-            if (KbMatiGaisyutu.Equals("1"))
+            if (KbMatiGaisyutu.Equals(L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait) && FgKyukeiGaisyutu.Equals(L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest))
             {
                 //待ちの時は戻り時間をＮＵＬＬにする
                 DdUmodori = null;
@@ -449,7 +450,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 対象の来店通知を検索する、取得した来店通知を更新する
-            this.DbContext.NotifyVisitInfomation.UpdateMatiGaisyutu(NotifyVisitID,KbMatiGaisyutu, DdUmodori, TmUmodori);
+            this.DbContext.NotifyVisitInfomation.UpdateMatiGaisyutu(NotifyVisitID, KbMatiGaisyutu, DdUmodori, TmUmodori, FgKyukeiGaisyutu);
 
             return ResultCode.Success;
         }
@@ -537,6 +538,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 申し送りリストテーブルにステータスを更新する
                 this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCDLeave(NotifyVisitID, true);
             }
+            this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(NotifyVisitID);
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
@@ -558,7 +560,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // ご用命リストテーブルに来店通知IDを更新する
-            this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetUpdateTargetGoyomeiIdReceptionCompletion(NotifyVisitID);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    string id = row["CD_GYMELIST"].ToString();
+
+                    if (!string.IsNullOrWhiteSpace(id))
+                    {
+                        this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, L0Constant.TVWL021TConst.CD_STATUS.Effectiveness, id);
+                    }
+                }
+                this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(NotifyVisitID);
+            }
+            
             // 申し送りリストテーブルに来店通知IDを更新する
             this.DbContext.NotifyVisitInfomation.UpdateTVWL022TCdRtuke(NotifyVisitID);
 

@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -63,6 +64,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            public static readonly string ExclusiveError = "7000";
+
+        }
+
+        #endregion
+
         #region 公開関数
 
         public ActionResult Index()
@@ -104,6 +121,19 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt);
+
+                // 設定値マスタから洗車管理区分取得
+                this.Model.Reservation.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+                
+                // 設定値マスタから作業進捗管理区分取得
+                this.Model.Reservation.KbWorkProgressManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.Off);
+
+                DeleteCarWashFromWorkSequence();
+
                 this.Model.Reservation.ModeM = this.Model.ModeM;
 
                 // 来店者情報取得
@@ -160,6 +190,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 this.Model.InitJsonData = JsonConvert.SerializeObject(jsonData);
+
+                var msgMSG00243002 = Message[Msg.MSG00243002];
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
@@ -232,7 +264,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 来店者情報登録
                 faceData.FaceChipList = faceChipDataList;
-                l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                string ret = l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+                if (ret.Equals(ResultCode.ExclusiveError))
+                {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+                    resultCode = ResultCode.ExclusiveError;
+
+                    // 排他エラー(顔排他エラー)
+                    message = Message[Msg.MSG00243002];
+
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+                // おもてなし-1094 sh.ka 2019/08/22 END
 
                 // 呈茶情報
                 List<CustomerTeicyaInfo> customerTeicyaInfoList = new List<CustomerTeicyaInfo>();
@@ -321,8 +366,28 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 resultCode = "OK";
                 message = string.Empty;
             }
+            catch (ApplicationException aex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                resultCode = "9999";
+
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                //if (aex.Message == "7000")
+                //{
+                //    // 排他エラー(顔排他エラー)
+                //    message = Message[Msg.MSG00243002];
+                //}
+                //else
+                //{
+                message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                //}
+                // おもてなし-1094 sh.ka 2019/08/22 END
+            }
             catch (Exception ex)
             {
+                // トランザクション終了[ロールバック]
                 this.Context.Abort();
 
                 Log.Error(ex);
@@ -332,7 +397,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             return Json(new { ResultCode = resultCode, Message = message });
-
         }
 
         /// <summary>
@@ -352,6 +416,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
+
+                // 設定値マスタから洗車管理区分取得
+                this.Model.Reservation.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+
+                // 設定値マスタから作業進捗管理区分取得
+                this.Model.Reservation.KbWorkProgressManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.CdSetting,
+                    L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.Off);
+
+                DeleteCarWashFromWorkSequence();
 
                 // 目的動作モード:編集モード
                 this.Model.Reservation.ModeM = MODE_EDIT;
@@ -540,6 +616,62 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 return l0Context.OmotenashiKokyakuService.GetCdCstmr();
             }
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(FUNC_ID);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
+        }
+
+        /// <summary>
+        /// 作業進捗状況から洗車関連情報を削除する
+        /// </summary>
+        private void DeleteCarWashFromWorkSequence()
+        {
+            if (this.Model.Reservation == null || this.Model.Reservation.WorkSequence == null)
+            {
+                return;
+            }
+
+            if (L0Constant.TVWL003MConst.L0.WashManageKbn.ON.Equals(this.Model.Reservation.KbWashManage))
+            {
+                return;
+            }
+
+            // 洗車管理を実施しない場合は、「洗車」又は「拭上」工程を除外する
+            foreach (var item in this.Model.Reservation.WorkSequence.workSequenceInfoList.ToArray())
+            {
+                // 工程名が「洗車無し」の場合は、無視する
+                if (item.workSeqName == "洗車なし")
+                {
+                    continue;
+                }
+
+                if (item.workSeqName.IndexOf("洗車") >= 0 || item.workSeqName.IndexOf("拭上") >= 0)
+                {
+                    this.Model.Reservation.WorkSequence.workSequenceInfoList.Remove(item);
+                }
+            }
+
+            return;
         }
 
         #endregion

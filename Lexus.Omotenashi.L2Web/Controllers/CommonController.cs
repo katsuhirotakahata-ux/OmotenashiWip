@@ -27,6 +27,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 Lexus.Omotenashi.Common.Util.Log.Error(message);
             }
+            else if (level == 3)
+            {
+                Lexus.Omotenashi.Common.Util.Log.Warn(message);
+            }
             else
             {
                 statusCode = 400;

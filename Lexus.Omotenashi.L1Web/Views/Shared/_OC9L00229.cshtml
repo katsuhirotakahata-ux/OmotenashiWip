@@ -51,9 +51,27 @@
                     {
                         <span class="single-keisyo" >様</span>
                     }
+                    @{
+                        string styleBirthdays = "display: none";
+                        if (@Model.FgTanjyobi == "1")
+                        {
+                            styleBirthdays = string.Empty;
+                        }
+                    }
                     @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                     {
-                        <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+                        <div class="reservation-information-car-position">
+                            <!--文言"誕生日"を追加-->
+                            <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
+                            <!--顧客予備区分の高さを指定-->
+                            <div class="reservation-information-Kyayobi">@Model.KjKyayobi</div>
+                        </div>
+                    }else
+                    {
+                        <div class="reservation-information-car-position">
+                            <!--文言"誕生日"を追加-->
+                            <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
+                        </div>
                     }
                 </div>
             }
@@ -107,9 +125,28 @@
                     <div id="kyakuKjViewDoubleMeigi" class="reservation-information-shimei-val">@Model.KjOkyakuMeigi</div>
                     <span class="double-keisyo">様</span>
                 </div>
+                @{
+                    string styleBirthdays = "display: none";
+                    if (@Model.FgTanjyobi == "1")
+                    {
+                        styleBirthdays = string.Empty;
+                    }
+                }
                 @if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
                 {
-                    <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+                    <div class="reservation-information-car-position">
+                        <!--文言"誕生日"を追加-->
+                        <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
+                        <!--顧客予備区分の高さを指定-->
+                        <div class="reservation-information-Kyayobi">@Model.KjKyayobi</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="reservation-information-car-position">
+                        <!--文言"誕生日"を追加-->
+                        <div class="reservation-information-Birthdays" style="@styleBirthdays">誕生日<br />@Model.Birthday</div>
+                    </div>
                 }
             </div>
             <div class="reservation-information-okyakusama-name">

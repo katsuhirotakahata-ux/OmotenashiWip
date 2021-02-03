@@ -61,11 +61,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="ddHYotei"></param>
         /// <param name="tmHYotei"></param>
         /// <param name="cdJisekiSt"></param>
+        /// <param name="dtDisable"></param>
+        /// <param name="flRestore"></param>
+        /// <param name="kbSensha"></param>
         /// <returns></returns>
+        // おもてなし-1300 add start 項目追加
+        //int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
+        //                     DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
+        //                     string CdJisekiSt, DateTime? dtDisable, string flRestore);
         int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId,
-                             DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
-                             string CdJisekiSt);
-
+                     DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp, string ddHYotei, string tmHYotei,
+                     string CdJisekiSt, DateTime? dtDisable, string flRestore, string kbSensha);
+        // おもてなし-1300 add end 項目追加
         /// <summary>
         /// サービス洗車予約(預り用)
         /// </summary>
@@ -159,14 +166,20 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo);
 
+        
         /// <summary>
         /// 洗車待ち車両リスト
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
+        /// <param name="kbTanmatsh"></param>
+        /// <param name="kbKanryo"></param>
         /// <returns></returns>
-        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
+        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0");
+        //List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
+
+
 
         /// <summary>
         /// 拭き上げ待ち車両リスト
@@ -175,7 +188,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
         /// <returns></returns>
-        List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
+        List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0", string kbKanryo = "0");
+        //List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
 
         /// <summary>
         /// 洗車待ち車両リスト
@@ -200,6 +214,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
         
+        /// <summary>
+        /// 洗車拭上実績登録呼び出し・通知送信
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdStatus"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        int SendResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
+
         /// <summary>
         /// 洗車開始時間と拭上開始時間を算出する
         /// </summary>
@@ -242,6 +268,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetReservWashDisable(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable);
 
         /// <summary>
+        /// 洗車有無切替
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washplan"></param>
+        /// <param name="washNo"></param>
+        /// <param name="disable"></param>
+        /// <returns>更新件数</returns>
+        /// <remarks>SetReservWashDisableの改造版。洗車有無を切り替えない場合にエラーとしない点と発生例外を分けている点が異なる。</remarks>
+        int SwitchReservWash(string cdKaisya, string cdTenpo, string washplan, int washNo, bool disable);
+
+        /// <summary>
         /// 現在枠の洗車計画を取得する
         /// </summary>
         /// <param name="cdKaisya"></param>
@@ -249,5 +287,22 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         NowWashPlanInfo GetNowWashPlanInfo(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 洗車計画をdecimalにコンバート
+        /// </summary>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        decimal ecodeWashPlan(ConvertWashPlan data);
+
+        /// <summary>
+        /// セルフ洗車/サービス洗車一覧取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washTime"></param>
+        /// <returns></returns>
+        WashWaitList GetSelfAndServiceVechileWashInfoList(string cdKaisya, string cdTenpo, int washTime);
     }
 }

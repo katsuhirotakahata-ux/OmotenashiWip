@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models.VehicleCondition
@@ -100,6 +101,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleCondition
         public string CdWipeStatus { get; set; }
 
         /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        public string CdMaintStatus { get; set; }
+
+        /// <summary>
         /// DB取得情報
         /// </summary>
         public WorkSequence_DTO DbData { get; set; }
@@ -118,7 +124,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleCondition
         /// コンストラクタ
         /// </summary>
         /// <param name="dto"></param>
-        public VehicleConditionInfo(decimal rttId, string cdMokuteki, WorkSequence_DTO dto)
+        public VehicleConditionInfo(decimal rttId, string cdMokuteki, WorkSequence_DTO dto, string kbWashMng)
         {
             this.WashStart = new WorkTime();
             this.WipeStart = new WorkTime();
@@ -131,10 +137,39 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleCondition
 
             this.WashStart.ResultTime = dto.DtWashStart;  // 洗車開始時間
             this.WipeStart.ResultTime = dto.DtWipeStart;  // 拭上開始時間
-            this.WorkComp.ResultTime = dto.DtWipeEnd;     // 作業完了時間
+
+            // 洗車管理区分によって、作業完了時間を分ける
+            if (kbWashMng == L0Constant.TVWL003MConst.L0.WashManageKbn.ON)
+            {
+                if (cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+                {
+                // 来店目的：　サービスの時
+                    if ((dto.DtWipeEnd != null && dto.DtMaintEnd != null))
+                    {
+                        // 整備・拭上ともに完了している場合、整備・拭上完了時間どちらか大きい値を完了時間とする
+                        this.WorkComp.ResultTime = (dto.DtWipeEnd > dto.DtMaintEnd) ? dto.DtWipeEnd : dto.DtMaintEnd;   // 作業完了時間
+                    }
+                    else
+                    {
+                        // 整備・拭上どちらかが未完了の場合は作業完了時間をnullとする
+                        this.WorkComp.ResultTime = null;        // 作業完了時間
+                    }
+                }
+                else if (cdMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+                {
+                // 来店目的： 洗車の時
+                    // 拭上完了時間を格納する（拭上未完了の場合、Nullとなる）
+                    this.WorkComp.ResultTime = dto.DtWipeEnd;   // 作業完了時間
+                }
+            }
+            else
+            {
+                this.WorkComp.ResultTime = dto.DtMaintEnd;     // 作業完了時間
+            }
 
             this.CdWashStatus = dto.CdWashStatus;         // 洗車ステータス
             this.CdWipeStatus = dto.CdWipeStatus;         // 拭上ステータス
+            this.CdMaintStatus = dto.CdMaintStatus;       // 整備ステータス
         }
     }
 

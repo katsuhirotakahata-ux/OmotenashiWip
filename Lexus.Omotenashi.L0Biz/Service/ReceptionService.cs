@@ -140,11 +140,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="matiazukariKbn">待ち預り区分</param>
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
+        /// <param name="kyukeiGaisyutuFlg">休憩外出フラグ（0:休憩外出でない、1:休憩外出である）</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <returns></returns>
         public string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
-            , string matiazukariKbn, string modoriDate, string modoriTime, decimal cdCstmr = 0, decimal cdVcl = 0)
+            , string matiazukariKbn, string modoriDate, string modoriTime, string kyukeiGaisyutuFlg, decimal cdCstmr = 0, decimal cdVcl = 0)
         {
             // 排他チェック
             string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
@@ -166,6 +167,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 MatiazukariKbn = matiazukariKbn,
                 ModoriDate = modoriDate,
                 ModoriTime = modoriTime,
+                KyukeiGaisyutuFlg = kyukeiGaisyutuFlg,
                 SyaryoId = cdVcl,
                 MeiKokyakuId = cdCstmr
             };
@@ -218,7 +220,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 || notifyData.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete)
             {
                 // 取得した顧客ID、取得した車両IDで洗車情報を更新
-                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(0, notifyData.CdCstmr, notifyData.CdVcl, noWash, ddSgyoed, tmSgyoed, kbWashMoto);
+                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(0, notifyData.CdCstmr, notifyData.CdVcl, noWash, ddSgyoed, tmSgyoed, kbWashMoto, notifyData.CdKaisya, notifyData.CdTenpo);
             }
             else
             {
@@ -316,7 +318,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
 
             foreach (var item in douituRttList.Where(p => p.CdRtt != raitenTutiDto.CdRtt))
             {
@@ -336,12 +338,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (washWaitInfo == null)
             {
-                // 洗車予約が未取得の場合洗車予約を作成する
-                washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+                // 洗車区分判定
+                SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
+                if (sModel.Result)
+                {
+                    // 洗車予約が未取得の場合洗車予約を作成する
+                    washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+                }
             }
 
             // 取得した値で来店通知テーブルの洗車予約情報を更新
-            this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), KbWashMoto);
+            this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), KbWashMoto, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
 
             Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -382,6 +389,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            // SMB予約の洗車の場合、NoWashは未設定
+            // returnするため、洗車区分の判定も不要
             // 洗車予約が取得済みか判断
             if (raitenTutiDto.NoWash == null || raitenTutiDto.NoWash == 0)
             {
@@ -391,7 +400,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
 
             // 洗車予約の強制キャンセル 又は 削除対象の来店通知情報以外に同一顧客車両の来店通知情報が存在しない場合
             if (isForced || douituRttList.Count() == 1)
@@ -400,7 +409,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
 
                 // 同一顧客車両の来店通知テーブルの洗車予約情報をクリアする
-                this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty);
+                this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
             }
             
             // 対象の来店通知テーブルの洗車予約情報をクリアする
@@ -511,22 +520,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else
             {
                 // 来店目的が洗車/サービスの場合
-                // 外出かつ戻り予定日、戻り予定時間が共に設定されている場合
+                // 外出/休憩外出かつ戻り予定日、戻り予定時間が共に設定されている場合
                 if (!string.IsNullOrWhiteSpace(raitenTutiDto.DdUmodori) &&
                     !string.IsNullOrWhiteSpace(raitenTutiDto.TmUmodori) &&
-                    L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu))
+                    (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu) ||
+                    L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(raitenTutiDto.FgKyukeigaisyutu)))
                 {
-                    // 洗車枠の取り直しを実施
-                    DateTime mDate;
-                    DateTime mTime;
-                    DateTime.TryParseExact(raitenTutiDto.DdUmodori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
-                    DateTime.TryParseExact(raitenTutiDto.TmUmodori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+                    // 洗車区分判定
+                    SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
+                    if (sModel.Result)
+                    {
+                        // 洗車枠の取り直しを実施
+                        DateTime mDate;
+                        DateTime mTime;
+                        DateTime.TryParseExact(raitenTutiDto.DdUmodori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                        DateTime.TryParseExact(raitenTutiDto.TmUmodori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
-                    DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
-                    WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetReservWashKeep(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiDto.CdRtt, WashCompTime);
-                    
-                    // 取得した値で来店通知テーブルの洗車予約情報を更新
-                    this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                        DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+                        WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetReservWashKeep(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiDto.CdRtt, WashCompTime);
+
+                        // 取得した値で来店通知テーブルの洗車予約情報を更新
+                        this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                    }
                 }
             }
 
@@ -576,12 +591,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>来店通知情報</returns>
-        public List<NotifyVisitModel> GetRaitenTutiInfoToSameCustVcl(decimal cdCstmr, decimal cdVcl)
+        public List<NotifyVisitModel> GetRaitenTutiInfoToSameCustVcl(decimal cdCstmr, decimal cdVcl, string cdKaisya, string cdTenpo)
         {
             var raitenDataList = new List<NotifyVisitModel>();
             // 来店通知情報の取得
-            var dtRaitenTuti = DbContext.ReceptionRepository.GetRaitenTutiData(cdCstmr, cdVcl);
+            var dtRaitenTuti = DbContext.ReceptionRepository.GetRaitenTutiData(cdCstmr, cdVcl, cdKaisya, cdTenpo);
             if (dtRaitenTuti.Rows.Count == 0)
             {
                 return raitenDataList;
@@ -613,7 +630,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var raitenTutiDto = this.GetRaitenTuti(cdRtt);
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, raitenTutiDto.CdKaisya, raitenTutiDto.CdTenpo);
 
             // 復活対象の来店通知情報以外で同一顧客車両の来店通知情報が存在する場合
             if (douituRttList.Count(p => p.CdRtt != raitenTutiDto.CdRtt) < 1)
@@ -638,7 +655,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, rttData.NoWash.ToString(), rttData.DdSgyoed, rttData.TmSgyoed, rttData.KbWashMoto);
 
             // 来店目的情報を引き継ぐ
-            this.ReceptionTemporarilyRegister(rttData.CdKaisya, rttData.CdTenpo, cdRtt, rttData.CdUmokuteki, rttData.MjUmokuteki, rttData.KbUmatigaisyutu, rttData.DdUmodori, rttData.TmUmodori);
+            this.ReceptionTemporarilyRegister(rttData.CdKaisya, rttData.CdTenpo, cdRtt, rttData.CdUmokuteki, rttData.MjUmokuteki, rttData.KbUmatigaisyutu, rttData.DdUmodori, rttData.TmUmodori, rttData.FgKyukeigaisyutu);
         }
 
         /// <summary>

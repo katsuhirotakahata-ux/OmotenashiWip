@@ -18,6 +18,7 @@
         <input type="hidden" id="YoyokuFlg" value="@item.FgYotei"/>
         <input type="hidden" id="NoWash" value="@item.NoWash"/>
         <input type="hidden" id="ControlKbn" value="@item.KbCtl"/>
+        <input type="hidden" id="KentiDate" value="@Model.GetDisplayValueOfDateTimeYMD(item.DtKenti)"/>
 
         <!-- 左ボタンエリア -->
         @if (Model.dispAreaType == "00")
@@ -315,7 +316,7 @@
                   default:
 
                   resvContents = item.MjUmokuteki;
-                  resvState = item.MjKatudo;
+                  resvState = item.CdNyusyukko;
 
                   string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
                   if (cdMokutekiList != null && cdMokutekiList.Length > 0)
@@ -338,9 +339,13 @@
               {
                   resvMatiGaishutu = "外出";
               }
-              else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+              else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu) && L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest.Equals(item.FgKyukeigaisyutu))
               {
                   resvMatiGaishutu = "待ち";
+              }
+              else if (L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(item.FgKyukeigaisyutu))
+              {
+                  resvMatiGaishutu = "後外";
               }
               else
               {
@@ -368,7 +373,77 @@
               {
                 <div class="resvContents Ellipsis @resvContentsCss">@resvContents</div>
               }
-              <div class="resvState">@resvState</div>
+              @*<div class="resvState">@resvState</div>*@
+              
+              @{
+                // 入庫出庫 
+                string nyukoClass = "";
+                string syukkoClass = "";
+                
+                // 入出庫区分
+                string hikitoriClass = "";
+                string nousyaClass = "";
+                string matiClass = "";
+                string azukariClass = "";
+
+                if (!string.IsNullOrWhiteSpace(resvState))
+                {
+                  string nyushukoKbn = resvState.Substring(0, 1);
+
+                  if (nyushukoKbn == "1")
+                  {
+                    nyukoClass = "active";
+                  }
+                  else if (nyushukoKbn == "2")
+                  {
+                    syukkoClass = "active";
+                  }
+
+                  if (resvState.Length == 2)
+                  {
+                    string nousyaKbn = resvState.Substring(1, 1);
+                    switch (nousyaKbn)
+                    {
+                      case "0":
+                        // 納車区分「0:待ち」
+                        matiClass = "active";
+                        break;
+                      case "1":
+                        // 納車区分「1:引取納車」
+                        hikitoriClass = "active";
+                        nousyaClass = "active";
+                        break;
+                      case "2":
+                        // 納車区分「2:納車」
+                        nousyaClass = "active";
+                        break;
+                      case "3":
+                        // 納車区分「3:引取」
+                        hikitoriClass = "active";
+                        break;
+                      case "4":
+                        // 納車区分「4:預り」
+                        azukariClass = "active"; 
+                        break;
+                      default:
+                        // 納車区分「5:商品車整備」「9:その他作業」
+                        break;
+                    }
+                  }
+                }
+              }
+              <div class="resvStates">
+                <div class="row">
+                    <div class="col @nyukoClass">入庫</div>
+                    <div class="col @syukkoClass">引渡</div>
+                </div>
+                <div class="row">
+                    <div class="col2 @hikitoriClass">引</div>
+                    <div class="col2 @nousyaClass">納</div>
+                    <div class="col2 @matiClass">待</div>
+                    <div class="col2 @azukariClass">預</div>
+                </div>
+              </div>
             </li>
             <li>
               <div class="orderInfo Ellipsis">@Model.GetGoyoumei(@item.MjSntaGyme)</div>
@@ -389,6 +464,7 @@
               {
                 <div class="resvMatiGaisyutu Ellipsis">@resvMatiGaishutu</div>
               }
+
             </li>
           }
         </ul>
@@ -437,8 +513,8 @@
         <!-- 右ボタンエリア -->
         @if (Model.dispAreaType == "00")
         {
-            if ((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
-            {
+          if ((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
+          {
             <div class="chip-reaction-blue visitChipCompArea">
               <div class="chip-reaction-blue-box01">
                 <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_blue.png")">
@@ -448,13 +524,13 @@
                 </div>
               </div>
             </div>
-            }
-            else
-            {
+          }
+          else
+          {
             @*<div class="chip-reaction-left">
               <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_gray.png")">
             </div>*@
-            }
+          }
         }
         <!-- 右ボタンエリア -->
       </div>

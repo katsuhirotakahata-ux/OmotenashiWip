@@ -14,8 +14,6 @@ namespace Lexus.Omotenashi.L1DbAccess
 {
     class UpdLastestUpdateRepository : BaseRepository, IUpdLastestUpdateRepository
     {
-        // プログラムID定数
-        const string strProgramId = "BC9L10104";
         #region コンストラクタ
         public UpdLastestUpdateRepository(BaseDbAccessContext context)
             : base(context)
@@ -55,7 +53,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // パラメータ構築
                         command.Add(":DT_LASTUPDATE_FROM", DateTime.Parse(dto.DtLastUpdatefrom));
                         command.Add(":DT_KOSIN", strNow);
-                        command.Add(":CD_KSNKINO", strProgramId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":CD_KAISYA", dto.CdKaisya);
                         command.Add(":CD_TENPO", dto.CdTenpo);
                         command.Add(":CD_SRCSYS", dto.CdSrcsys);

@@ -195,6 +195,19 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00252Controller.cs" />
+    <Compile Include="Controllers\SC9L09801Controller.cs" />
+    <Compile Include="Controllers\SC9L09802Controller.cs" />
+    <Compile Include="Controllers\SC9L09804Controller.cs" />
+    <Compile Include="Controllers\SC9L09805Controller.cs" />
+    <Compile Include="Controllers\SC9L09806Controller.cs" />
+    <Compile Include="Controllers\SC9L09807Controller.cs" />
+    <Compile Include="Controllers\SC9L09803Controller.cs" />
+    <Compile Include="Controllers\SC9L09811Controller.cs" />
+    <Compile Include="Controllers\SC9L09812Controller.cs" />
+    <Compile Include="Controllers\SC9L09814Controller.cs" />
+    <Compile Include="Controllers\SC9L09813Controller.cs" />
+    <Compile Include="Controllers\SC9L09815Controller.cs" />
+    <Compile Include="Controllers\SC9L09816Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -236,6 +249,19 @@
     <Content Include="Content\SC9L00252.css" />
     <Content Include="Content\SC9L00253.css" />
     <Content Include="Content\SC9L00253_ipad.css" />
+    <Content Include="Content\SC9L09801.css" />
+    <Content Include="Content\SC9L09802.css" />
+    <Content Include="Content\SC9L09804.css" />
+    <Content Include="Content\SC9L09805.css" />
+    <Content Include="Content\SC9L09806.css" />
+    <Content Include="Content\SC9L09807.css" />
+    <Content Include="Content\SC9L09803.css" />
+    <Content Include="Content\SC9L09811.css" />
+    <Content Include="Content\SC9L09812.css" />
+    <Content Include="Content\SC9L09814.css" />
+    <Content Include="Content\SC9L09813.css" />
+    <Content Include="Content\SC9L09815.css" />
+    <Content Include="Content\SC9L09816.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
@@ -323,6 +349,7 @@
     <Content Include="Image\calendarNextButton.png" />
     <Content Include="Image\calendarNextButton2.png" />
     <Content Include="Image\caution.png" />
+    <Content Include="Image\channel_e-crb_logo.png" />
     <Content Include="Image\checkboxoff.png" />
     <Content Include="Image\checkboxon.png" />
     <Content Include="Image\close.png" />
@@ -370,6 +397,8 @@
     <Content Include="Image\Common\featuresListPhoto004.jpg" />
     <Content Include="Image\Common\featuresListPhoto005.jpg" />
     <Content Include="Image\Common\greenButton.png" />
+    <Content Include="Image\Common\LoadingIcon.png" />
+    <Content Include="Image\Common\ms_header_tit.png" />
     <Content Include="Image\Common\pop_button.png" />
     <Content Include="Image\Common\pop_m2.png" />
     <Content Include="Image\Common\pop_m3.png" />
@@ -449,7 +478,10 @@
     <Content Include="Image\SC9L00252\pop_header1.png" />
     <Content Include="Image\SC9L00252\pop_header2.png" />
     <Content Include="Image\SC9L00252\pop_header3.png" />
+    <Content Include="Image\SC9L09814\button_blue1.png" />
+    <Content Include="Image\SC9L09814\Taiten1.png" />
     <Content Include="Image\setting.png" />
+    <Content Include="Image\tabHeader.png" />
     <Content Include="Image\tab_btn01_off.png" />
     <Content Include="Image\tab_btn01_on.png" />
     <Content Include="Image\tab_btn02_off.png" />
@@ -460,6 +492,7 @@
     <Content Include="Image\timeline.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Image\verticalline1.png" />
     <Content Include="Image\visitdate_select.png" />
     <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Image\OC9L00231_pop_tit.png" />
@@ -497,6 +530,7 @@
     <Content Include="Scripts\SC9L00251.js" />
     <Content Include="Scripts\SC9L00253.js" />
     <Content Include="Scripts\SC9L00401.js" />
+    <None Include="Properties\PublishProfiles\L0.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
@@ -514,7 +548,21 @@
     <Content Include="Scripts\SC9L00248PopUp.js" />
     <Content Include="Scripts\SC9L00248.js" />
     <Content Include="Scripts\SC9L00252.js" />
+    <Content Include="Scripts\SC9L09801.js" />
+    <Content Include="Scripts\SC9L09802.js" />
+    <Content Include="Scripts\SC9L09804.js" />
+    <Content Include="Scripts\SC9L09805.js" />
+    <Content Include="Scripts\SC9L09806.js" />
+    <Content Include="Scripts\SC9L09807.js" />
+    <Content Include="Scripts\SC9L09803.js" />
+    <Content Include="Scripts\SC9L09813.js" />
     <Content Include="Scripts\SessionStorage.js" />
+    <Content Include="Scripts\SC9L09811.js" />
+    <Content Include="Scripts\SC9L09812PopUp.js" />
+    <Content Include="Scripts\SC9L09812.js" />
+    <Content Include="Scripts\SC9L09814.js" />
+    <Content Include="Scripts\SC9L09815.js" />
+    <Content Include="Scripts\SC9L09816.js" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
@@ -530,7 +578,9 @@
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -593,6 +643,21 @@
     <Content Include="Views\SC9L00251\Index.cshtml" />
     <Content Include="Views\SC9L00251\TimeSetting.cshtml" />
     <Content Include="Views\Shared\_SC9L00253.cshtml" />
+    <Content Include="Views\SC9L09801\Index.cshtml" />
+    <Content Include="Views\SC9L09802\Index.cshtml" />
+    <Content Include="Views\SC9L09804\Index.cshtml" />
+    <Content Include="Views\SC9L09805\Index.cshtml" />
+    <Content Include="Views\SC9L09806\Index.cshtml" />
+    <Content Include="Views\SC9L09807\Index.cshtml" />
+    <Content Include="Views\SC9L09803\Index.cshtml" />
+    <Content Include="Views\SC9L09811\Index.cshtml" />
+    <Content Include="Views\SC9L09812\Index.cshtml" />
+    <Content Include="Views\SC9L09814\Index.cshtml" />
+    <Content Include="Views\SC9L09814\_Tab.cshtml" />
+    <Content Include="Views\SC9L09814\_Area.cshtml" />
+    <Content Include="Views\SC9L09813\Index.cshtml" />
+    <Content Include="Views\SC9L09815\Index.cshtml" />
+    <Content Include="Views\SC9L09816\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -628,12 +693,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>63466</DevelopmentServerPort>
+          <DevelopmentServerPort>60254</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>
-          </IISUrl>
+          <IISUrl>http://localhost:60254/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

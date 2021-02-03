@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{133BB039-8022-4E16-9528-6C163D6DC4B1}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Lexus.Omotenashi.L0Batch.BC9L09906</RootNamespace>
+    <AssemblyName>Lexus.Omotenashi.BC9L09906</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BatchRunJudgmentBatch.cs" />
+    <Compile Include="Biz\BC9L09906ServiceContext.cs" />
+    <Compile Include="Biz\Interface\IBC9L09906Service.cs" />
+    <Compile Include="Biz\Model\BC9L09906Model.cs" />
+    <Compile Include="Biz\Service\BC9L09906Service.cs" />
+    <Compile Include="Common\Constant\L0Constant.cs" />
+    <Compile Include="Common\DbUtil\Attribute\ColumnAttribute.cs" />
+    <Compile Include="Common\DbUtil\Attribute\CommonPrimaryKeyAttribute.cs" />
+    <Compile Include="Common\DbUtil\Attribute\CommonSequenceAttribute.cs" />
+    <Compile Include="Common\DbUtil\BaseDbAccessContext.cs" />
+    <Compile Include="Common\DbUtil\BaseRepository.cs" />
+    <Compile Include="Common\DbUtil\CommonUtil.cs" />
+    <Compile Include="Common\DbUtil\TransactionHolder.cs" />
+    <Compile Include="Common\MVCUtil\BaseService.cs" />
+    <Compile Include="Common\MVCUtil\BaseServiceContext.cs" />
+    <Compile Include="Common\MVCUtil\BizProxy.cs" />
+    <Compile Include="Common\MVCUtil\DbProxy.cs" />
+    <Compile Include="Common\Util\Log.cs" />
+    <Compile Include="Common\Util\LoggerProvider.cs" />
+    <Compile Include="DBAccess\BC9L09906BaseRepository.cs" />
+    <Compile Include="DBAccess\BC9L09906DbAccessContext.cs" />
+    <Compile Include="DBAccess\DTO\BC9L09906_DTO.cs" />
+    <Compile Include="DBAccess\Interface\IBC9L09906BaseRepository.cs" />
+    <Compile Include="DBAccess\Interface\IBC9L09906Repository.cs" />
+    <Compile Include="DBAccess\Repository\BC9L09906Repository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

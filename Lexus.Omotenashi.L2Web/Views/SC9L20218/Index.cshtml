@@ -1,6 +1,15 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 @{
   Layout = null;
+  
+  // レクサス店ロゴのパス
+  string lexusLogo = Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png");
+  
+  // チャネル店ロゴのパス
+  string channelLogo = Url.Content(WebUtil.PathPrefix + "/Image/channel_e-crb_logo.png");
+
+  // メニューリスト表示 "0"(非表示) "1"(表示)
+  string displayMenuList = "1";
 }
 
 <!DOCTYPE html>
@@ -17,13 +26,16 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201706271400")"></script>
-  <script type="text/javascript" src="~/Scripts/SC9L20218.js?2017009081430"></script>
+  <script type="text/javascript" src="~/Scripts/SC9L20218.js?201712151100"></script>
 
   <script>
     $(function() {
-      SC9L20218.controllerPath = "@Url.Content("~/SC9L20218")";
-      SC9L20218.kaisyaCd = "@Model.KaisyaCd";
-      SC9L20218.tenpoCd = "@Model.TenpoCd";
+        SC9L20218.controllerPath = "@Url.Content("~/SC9L20218")";
+        SC9L20218.kaisyaCd = "@Model.KaisyaCd";
+        SC9L20218.tenpoCd = "@Model.TenpoCd";
+        // おもてなし-1219 2019/11/25 sh.ka START
+        SC9L20218.reloadAndon();
+        // おもてなし-1219 2019/11/25 sh.ka END
     });
   </script>
 
@@ -42,13 +54,14 @@
     <!-- Header -->
     <div class="page-header">
       <div class="page-header-title">
-        <ul class="SC9L20218-menu">
+        <ul id="header-menu-list" class="SC9L20218-menu">
           <script type="text/javascript">
-            writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
+              SC9L00401.GetMenuList('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/Load")', '@lexusLogo', '@channelLogo', '@displayMenuList');
           </script>
         </ul>
           <div class="title">Car Washing Board</div>
-        <img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
+          @*<img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">*@
+          <img id="header-logo" class="page-header-title-logo" src="" alt="" />
       </div>
 
 
@@ -148,16 +161,6 @@
     <div class="pop-express-button-frame">
       <button class="pop-express-button pop-express-cancel">キャンセル</button>
       <button class="pop-express-button pop-express-ok">OK</button>
-    </div>
-  </div>
-  <!-- 洗車キャンセル確認画面 -->
-  <div id="pop-cancel">
-    <div class="pop-express-close pop-express-cancel"></div>
-    <div class="pop-express-title">洗車キャンセル確認</div>
-    <div class="pop-express-message">未完了の洗車予約が存在します。<br>予約をキャンセルしますか？</div>
-    <div class="pop-express-button-frame">
-      <button class="pop-express-button pop-express-cancel">キャンセル</button>
-      <button class="pop-express-button pop-cancel-ok">OK</button>
     </div>
   </div>
 </body>

@@ -1,4 +1,4 @@
-﻿//
+//
 // Lexus おもてなし管理
 //
 // SRC_VERSION=00.01.00
@@ -238,7 +238,11 @@ var app = {
             /**
              * リフレッシュタイマー(本体)
              */
-            _autoRefreshTimer: null
+            _autoRefreshTimer: null,
+            /**
+             * 洗車管理有無区分: セルフ洗車
+             */
+            selfWash: ''
 
         },
 
@@ -326,8 +330,7 @@ var app = {
         /** 更新処理中フラグ
          * @type {string, string}
          */
-        ProcessingFlg: '',
-
+        ProcessingFlg: ''
 
     },
 
@@ -434,6 +437,11 @@ var app = {
                 L30341Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('外出客リスト取得失敗');
+
+                // おもてなし-1117 対応
+                var errorObj = L3Common.createResponseLogObject("1117", sInfo, response);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
                 //初期化
                 L30341Biz.clearSearchInfo();        //検索情報
@@ -510,7 +518,7 @@ var app = {
 
                     }
                     else {
-                        Common.errorLog("GetPAreaMaster 失敗");
+                        Common.infoLog("GetPAreaMaster 取得失敗");
                         dfd.reject();
                     }
 
@@ -946,7 +954,6 @@ var app = {
                 }
                 else {
                     // 更新処理が行われている時
-                    Common.errorLog('更新処理中');
                     L3Common.ErrDailog("更新処理中です。");
 
                     // 成功・失敗時に
@@ -1033,7 +1040,6 @@ var app = {
             }
             else {
                 // 更新処理が行われている時
-                Common.errorLog('更新処理中');
                 L3Common.ErrDailog("更新処理中です。");
 
                 // 処理中パネル非表示 
@@ -1114,7 +1120,6 @@ var app = {
             }
             else {
                 // 更新処理が行われている時
-                Common.errorLog('更新処理中');
                 L3Common.ErrDailog("更新処理中です。");
 
                 // 処理中パネル非表示 
@@ -1138,7 +1143,6 @@ var app = {
             }
             else {
                 // 更新処理が行われている時
-                Common.errorLog('更新処理中');
                 L3Common.ErrDailog("更新処理中です。");
             }
         },
@@ -1173,6 +1177,14 @@ var app = {
             //選択客のデータをキャッシュ
             var selectVisitor = L30341Model.SelectVisitors[0];
 
+            // おもてなし-1127 対応
+            var paramObj = {
+                rttid: selectVisitor.cdRtt,
+                chipNo: selectVisitor.chipNo,
+                orgTFloor: L30341Model.Setting.CdOutTenpoFloor,
+                orgTArea: L30341Model.Setting.CdOutTenpoArea
+            };
+
             var d = L30341Biz.SetMoveVisitor(selectVisitor.cdRtt,
                                              selectVisitor.chipNo,
                                              L30341Model.Setting.CdOutTenpoFloor,
@@ -1181,6 +1193,11 @@ var app = {
                 if (ret != "0") {
                     // エラー処理
                     Common.errorLog('外出戻処理API失敗');
+
+                    // おもてなし-1127 対応
+                    var errorObj = L3Common.createResponseLogObject("1127", paramObj, ret);
+                    Common.errorLog(JSON.stringify(errorObj));
+
                     L3Common.ErrDailog(Common.getDispErrorMsg(2, "店内エリア", "来店通知ID：" + selectVisitor.cdRtt + "\n" +
                                                                       "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + "\n" +
                                                                       "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + "\n" +
@@ -1202,6 +1219,10 @@ var app = {
                                                                   "フロアコード：" + L30341Model.Setting.CdOutTenpoFloor + "\n" +
                                                                   "エリアコード：" + L30341Model.Setting.CdOutTenpoArea + "\n" +
                                                                   "処理結果：" + "店内移動処理の呼出失敗"));
+ 
+                // おもてなし-1127 対応
+                var errorObj = L3Common.createResponseLogObject("1127", paramObj, response);
+                Common.errorLog(JSON.stringify(errorObj));
 
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
@@ -1317,7 +1338,7 @@ var app = {
          * @param {array} selectData - 選択顧客情報配列
          */
         CheckFreeWash: function (selectData) {
-            
+
             var d = L30341Biz.getFreeWash(selectData);
 
             d.done(function (ret) {
@@ -1331,7 +1352,7 @@ var app = {
                     // 処理中パネル非表示
                     L3Common.LoadComplete();
 
-                } else if (ret.length == 0) {   
+                } else if (ret.length == 0 || L30341Model.WashManage == '0') {
                     /* 退店登録処理 */
                     L30341Biz.RegistCustomerOutside(selectData);
 
@@ -1356,6 +1377,11 @@ var app = {
             }).fail(function (response) {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
+
+                // おもてなし-1116 対応
+                var errorObj = L3Common.createResponseLogObject("1116(2)", {tList: selectData}, response);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
 
                 // 処理中パネル非表示 
@@ -1377,14 +1403,17 @@ var app = {
             // 画面用データからサーバー用データへ変換
             L30341Biz.Convert(cancelData, ret);
 
-            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
-                {
-                    tList: cancelData
-                });
+            var param = {tList: cancelData};
+            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash, param);
             cancel.done(function (ret) {
                 if (ret != "0") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
+
+                    // おもてなし-1116 対応
+                    var errorObj = L3Common.createResponseLogObject("1116(1)", param, ret);
+                    Common.errorLog(JSON.stringify(errorObj));
+
                     L3Common.ErrDailog(Common.getDispErrorMsg(3, "洗車枠", "処理結果：" + ret));
 
                     // 処理中パネル非表示 
@@ -1406,12 +1435,17 @@ var app = {
                 if (ret == "-1") {
                     // エラー処理
                     Common.errorLog('退店処理API失敗');
+
+                    // おもてなし-1116 対応
+                    var errorObj = L3Common.createResponseLogObject("1116(3)", {tList: selectData}, ret);
+                    Common.errorLog(JSON.stringify(errorObj));
+
                     L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + ret));
 
                 } else if (ret == "-2") {
 
                     // エラー処理
-                    Common.errorLog('受付未完了');
+                    Common.infoLog('受付未完了');
                     L3Common.ErrDailog(L30341Model.ErrMsg[6]);
 
                 } else {
@@ -1429,6 +1463,11 @@ var app = {
             q.fail(function (ret) {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
+
+                // おもてなし-1116 対応
+                var errorObj = L3Common.createResponseLogObject("1116(4)", {tList: selectData}, ret);
+                Common.errorLog(JSON.stringify(errorObj));
+
                 L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + "退店登録処理失敗"));
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();

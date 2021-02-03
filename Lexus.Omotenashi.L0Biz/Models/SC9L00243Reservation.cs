@@ -43,6 +43,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KbUmatigaisyutu { get; set; }
 
         /// <summary>
+        /// 休憩外出フラグ（0:休憩外出でない、1:休憩外出である）
+        /// </summary>
+        public string FgKyukeigaisyutu { get; set; }
+
+        /// <summary>
         /// 受付時戻り予定日時
         /// </summary>
         public string DtUmodori { get; set; }
@@ -88,6 +93,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <returns>true/false</returns>
         public bool IsViewWorkSequence()
         {
+            // 作業進捗管理を実施しない場合
+            if (L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.Off.Equals(KbWorkProgressManage))
+            {
+                return false;
+            }
+
             bool result = false;
             foreach (SC9L00243ReservationDetail detail in Detail)
             {
@@ -131,5 +142,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
             return result;
         }
+        
+        /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string KbWashManage { get; set; }
+
+        /// <summary>
+        /// 作業進捗管理有無区分
+        /// </summary>
+        public string KbWorkProgressManage { get; set; }
     }
 }

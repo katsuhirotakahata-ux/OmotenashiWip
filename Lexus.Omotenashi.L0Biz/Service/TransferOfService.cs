@@ -136,9 +136,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     if (model.CdMsoklist == 0 && model.KbSelect == 1)
                     {
+                        // 申し送り入力マスタを取得
+                        string code = null;
+                        TransferOfMasterDTO mstData =
+                            this.DbContext.TransferOfMaster.GetTransferOfMaster(modelList.CdKaisya, modelList.CdTenpo, model.CdMousi);
+                        if (mstData != null)
+                        {
+                            // マスタに存在する場合は、該当の申し送りコードにて作成
+                            code = model.CdMousi;
+                        }
 
                         // 申し送りリストIDが0、選択フラグが1の場合は作成
-                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, model.CdMousi, cdRtt, cdStatus);
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, code, cdRtt, cdStatus);
                     }
                     else if (model.CdMsoklist != 0 && model.KbSelect == 0)
                     {

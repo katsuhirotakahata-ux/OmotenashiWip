@@ -49,6 +49,8 @@
     <Compile Include="DTO\IC9L30328_DTO.cs" />
     <Compile Include="DTO\IC9L30330_DTO.cs" />
     <Compile Include="DTO\IC9L30907_DTO.cs" />
+    <Compile Include="DTO\IC9L30919_DTO.cs" />
+    <Compile Include="DTO\IC9L30920_DTO.cs" />
     <Compile Include="DTO\Matser\ButtonM_DTO.cs" />
     <Compile Include="DTO\Matser\FloorM_DTO.cs" />
     <Compile Include="DTO\Matser\StaffActionM_DTO.cs" />
@@ -68,6 +70,7 @@
     <Compile Include="DTO\SC9L30333_DTO.cs" />
     <Compile Include="DTO\SC9L30334_DTO.cs" />
     <Compile Include="DTO\SC9L30341_DTO.cs" />
+    <Compile Include="DTO\SC9L30918_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />
     <Compile Include="DTO\Transaction\StaffScheduleT_DTO.cs" />
     <Compile Include="DTO\Transaction\TeicyaActualHistoryT_DTO.cs" />
@@ -80,6 +83,7 @@
     <Compile Include="DTO\Transaction\StaffSchedule2T_DTO.cs" />
     <Compile Include="DTO\SC9L30342_DTO.cs" />
     <Compile Include="DTO\SC9L30337_DTO.cs" />
+    <Compile Include="DTO\IC9L30917_DTO.cs" />
     <Compile Include="Interface\Api\IScStaffServiceRepository.cs" />
     <Compile Include="Interface\Batch\ISMBCarWashReservationRepository.cs" />
     <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />
@@ -96,6 +100,7 @@
     <Compile Include="Interface\Views\ISC9L30341Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30342Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30337Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30918Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Repository.cs" />
@@ -103,6 +108,9 @@
     <Compile Include="Interface\WebService\IIC9L30505Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30919Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30917Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30920Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -120,6 +128,7 @@
     <Compile Include="Repository\Views\SC9L30341Repository.cs" />
     <Compile Include="Repository\Views\SC9L30342Repository.cs" />
     <Compile Include="Repository\Views\SC9L30337Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30918Repository.cs" />
     <Compile Include="Repository\VisitorRepository.cs" />
     <Compile Include="Repository\WebService\IC9L30326Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30327Repository.cs" />
@@ -132,11 +141,18 @@
     <Compile Include="Repository\WebService\IC9L30909Repository.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Repository\WebService\IC9L30919Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30917Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30920Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

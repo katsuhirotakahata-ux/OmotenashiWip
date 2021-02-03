@@ -187,7 +187,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("MJ_RTMOKUTEKI")]
         public string MjRtmokuteki { get; set; }
-        
+
         /// <summary>
         /// 活動
         /// </summary>
@@ -307,6 +307,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("KB_UMATIGAISYUTU")]
         public string KbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 休憩外出フラグ（0:休憩外出でない、1:休憩外出である）
+        /// </summary>
+        [Column("FG_KYUKEIGAISYUTU")]
+        public string FgKyukeigaisyutu { get; set; }
 
         /// <summary>
         /// 受付時戻り予定日
@@ -457,6 +463,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("DT_SYUKOYT")]
         public DateTime? DtSyukoyt { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
         #endregion
     }
 }

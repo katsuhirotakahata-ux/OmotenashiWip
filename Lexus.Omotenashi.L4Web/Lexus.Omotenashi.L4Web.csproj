@@ -370,12 +370,15 @@
     <Content Include="Image\bg_chip_num.png" />
     <Content Include="Image\bg_chip_yellow.png" />
     <Content Include="Image\btn_pop_close.png" />
+    <Content Include="Image\channel_e-crb_logo.png" />
     <Content Include="Image\pop_button.png" />
     <Content Include="Image\pop_button_blue.png" />
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />
+    <Content Include="Image\selectScheduleBox.png" />
     <Content Include="Image\ttl_pop.png" />
     <Content Include="Image\ttl_pop_red.png" />
+    <Content Include="Image\washWaitBox.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -395,7 +398,9 @@
     <Content Include="Scripts\SC9L40101.js" />
     <Content Include="Scripts\SC9L40102.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -448,11 +453,12 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>54676</DevelopmentServerPort>
+          <DevelopmentServerPort>64496</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54519/</IISUrl>
+          <IISUrl>
+          </IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

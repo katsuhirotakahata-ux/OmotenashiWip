@@ -48,37 +48,74 @@ SC9L20218.filterCheck = new Array();
 /**
  * CSVファイルを出力します。
  */
-SC9L20218.csv = function() {
+SC9L20218.csv = function () {
+
+  var okyakumei = "";
+  var seiriNo = "";
+
+  if ($('#resultSearchClear').is(':visible')) {
+    okyakumei = SC9L20218.knOkyakuseum
+    seiriNo = SC9L20218.noSeiriNo;
+  }
+
   window.open(SC9L20218.controllerPath + '/Csv' +
     '?kaisyaCd=' + SC9L20218.kaisyaCd +
     '&tenpoCd=' + SC9L20218.tenpoCd +
-    '&knOkyakuseum=' + SC9L20218.knOkyakuseum +
-    '&noSeiriNo=' + SC9L20218.noSeiriNo);
+    '&knOkyakuseum=' + okyakumei +
+    '&noSeiriNo=' + seiriNo);
 };
 
 /***
  * 更新します。
  */
-SC9L20218.reload = function() {
-  SC9L20218.showLoading();
-  $.when(
-    SC9L20218.reloadAndon(),
-    SC9L20218.reloadList())
-  .done(function() {
-    SC9L20218.hideLoading();
-  })
-  .fail(function(msg) {
-    alert(msg);
-    SC9L20218.hideLoading();
-  });
+// おもてなし-1219 2019/11/21 sh.ka START
+//SC9L20218.reload = function() {
+//    SC9L20218.showLoading();
+//    $.when(
+//      SC9L20218.reloadAndon(),
+//      SC9L20218.reloadList())
+//    .done(function() {
+//        SC9L20218.hideLoading();
+//    })
+//    .fail(function(msg) {
+//        alert(msg);
+//        SC9L20218.hideLoading();
+//    });
+//};
+SC9L20218.reload = function () {
+    // 洗車一覧のリロード処理
+    SC9L20218.reloadList();
 };
 
 /**
  * アンドンを更新します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-SC9L20218.reloadAndon = function() {
-  var dfd = new jQuery.Deferred();
+//SC9L20218.reloadAndon = function () {
+//    var dfd = new jQuery.Deferred();
+//    $.ajax({
+//        type: 'POST',
+//        url: SC9L20218.controllerPath + '/ReloadAndon',
+//        data: {
+//            'kaisyaCd': SC9L20218.kaisyaCd,
+//            'tenpoCd': SC9L20218.tenpoCd,
+//            'knOkyakuseum': SC9L20218.knOkyakuseum,
+//            'noSeiriNo': SC9L20218.noSeiriNo
+//        },
+//        success: function (data) {
+//            $('#andon').html(data);
+//            dfd.resolve();
+//        },
+//        error: function (XMLHttpRequest, textStatus, errorThrown) {
+//            console.error(XMLHttpRequest);
+//            dfd.reject(Common.getDispErrorMsg(2, 'アンドン', ''));
+//        }
+//    });
+//    return dfd.promise();
+//};
+
+SC9L20218.reloadAndon = function () {
+    SC9L20218.showAndonLoading();
   $.ajax({
     type: 'POST',
     url: SC9L20218.controllerPath + '/ReloadAndon',
@@ -90,22 +127,28 @@ SC9L20218.reloadAndon = function() {
     },
     success: function(data) {
       $('#andon').html(data);
-      dfd.resolve();
+      SC9L20218.hideAndonLoading();
+      //dfd.resolve();
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject(Common.getDispErrorMsg(2, 'アンドン', ''));
+      alert(Common.getDispErrorMsg(2, 'アンドン', ''));
+      SC9L20218.hideAndonLoading();
     }
   });
-  return dfd.promise();
 };
+// おもてなし-1219 2019/11/21 sh.ka END
 
 /**
  * リストを更新します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 SC9L20218.reloadList = function() {
-  var dfd = new jQuery.Deferred();
+    // おもてなし-1219 2019/11/21 sh.ka START
+    //var dfd = new jQuery.Deferred();
+    SC9L20218.showListLoading();
+    SC9L20218.showAndonLoading();
+    // おもてなし-1219 2019/11/21 sh.ka END
   $.ajax({
     type: 'POST',
     url: SC9L20218.controllerPath + '/ReloadList',
@@ -117,23 +160,37 @@ SC9L20218.reloadList = function() {
     },
     success: function(data) {
       $('#Detail').html(data);
-      if ($(data).find('.resultDetail').length == 0) {
-        $('#popupCsv').hide();
-      } else {
-        $('#popupCsv').show();
-      }
+
+      // おもてなし-1219 2019/11/25 sh.ka START
+      //if ($(data).find('.resultDetail').length == 0) {
+      //  $('#popupCsv').hide();
+      //} else {
+      //  $('#popupCsv').show();
+      //}
+      // おもてなし-1219 2019/11/25 sh.ka END
+
       // フィルター更新
       SC9L20218.reloadFilter('.resultMokuteki');
       SC9L20218.reloadFilter('.resultMatigaisyutsu');
-
-      dfd.resolve();
+      // おもてなし-1219 2019/11/21 sh.ka START
+      // アンドンのリロード処理
+      SC9L20218.reloadAndon();
+      SC9L20218.hideListLoading();
+      //dfd.resolve();
+      // おもてなし-1219 2019/11/21 sh.ka END
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject(Common.getDispErrorMsg(2, '一覧', ''));
+      // おもてなし-1219 2019/11/21 sh.ka START
+      alert(Common.getDispErrorMsg(2, '一覧', ''));
+      SC9L20218.hideListLoading();
+      //dfd.reject(Common.getDispErrorMsg(2, '一覧', ''));
+      // おもてなし-1219 2019/11/21 sh.ka END
     }
   });
-  return dfd.promise();
+  // おもてなし-1219 2019/11/21 sh.ka START
+  //return dfd.promise();
+  // おもてなし-1219 2019/11/21 sh.ka END
 };
 
 /**
@@ -157,16 +214,58 @@ setHeaderDateTime = function() {
 /**
  * ローディングアイコン表示
  */
-SC9L20218.showLoading = function() {
-  $('#divLoadingIcon').show();
+// おもてなし-1219 2019/11/21 sh.ka START
+SC9L20218.showLoading = function () {
+    // 全体
+    $('#divLoadingIcon').show();
+    // アンドン
+    SC9L20218.showAndonLoading();
+    
 };
+
+SC9L20218.showListLoading = function () {
+    // 全体
+    $('#divLoadingIcon').show();
+};
+
+SC9L20218.showAndonLoading = function () {
+    // 洗車待ち時間
+    $('#AndonCarWashLoadingIcon').show();
+    // 洗車待ち
+    $('#AndonVehicleWashWaitLoadingIcon').show();
+    // 完了台数
+    $('#AndonVehicleWashCompLoadingIcon').show();
+    // 作業人数
+    $('#AndonWorkerLoadingIcon').show();
+};
+
 
 /**
  * ローディングアイコン非表示
  */
-SC9L20218.hideLoading = function() {
-  $('#divLoadingIcon').hide();
+SC9L20218.hideLoading = function () {
+    // 全体
+    $('#divLoadingIcon').hide();
+    // アンドン
+    SC9L20218.hideAndonLoading();
 };
+
+SC9L20218.hideListLoading = function () {
+    // 全体
+    $('#divLoadingIcon').hide();
+};
+
+SC9L20218.hideAndonLoading = function () {
+    // 洗車待ち時間
+    $('#AndonCarWashLoadingIcon').hide();
+    // 洗車待ち
+    $('#AndonVehicleWashWaitLoadingIcon').hide();
+    // 完了台数
+    $('#AndonVehicleWashCompLoadingIcon').hide();
+    // 作業人数
+    $('#AndonWorkerLoadingIcon').hide();
+};
+// おもてなし-1219 2019/11/21 sh.ka END
 
 /**
  * 選択された行の留意事項・ご用命を表示します。
@@ -383,7 +482,6 @@ SC9L20218.popupExpressCancel = function() {
   SC9L20218.selectedRow = null;
   $('#overlay').hide();
   $('#pop-express').hide();
-  $('#pop-cancel').hide();
 };
 
 /**
@@ -420,92 +518,6 @@ SC9L20218.popupExpressOk = function() {
       SC9L20218.hideLoading();
     }
   });
-};
-
-/**
- * 洗車なし確認画面でOK
- */
-SC9L20218.popupCandelOk = function () {
-    $('#overlay').hide();
-    $('#pop-cancel').hide();
-    SC9L20218.showLoading();
-    var washNo = SC9L20218.selectedRow.find('#resultNoWash').val();
-    var washplan = SC9L20218.selectedRow.find('#resultWashPlanDate').val();
-    var rttId = SC9L20218.selectedRow.find('.resultRttId').text();
-    $.ajax({
-        type: 'POST',
-        url: SC9L20218.controllerPath + '/Cancel',
-        data: {
-            'kaisyaCd': SC9L20218.kaisyaCd,
-            'tenpoCd': SC9L20218.tenpoCd,
-            'washNo': washNo,
-            'washplan': washplan,
-            'rttId': rttId
-        },
-        success: function (msg) {
-            if (msg == 'OK') {
-                SC9L20218.hideLoading();
-                SC9L20218.reload();
-            } else {
-                console.error(msg);
-                alert(msg);
-                SC9L20218.hideLoading();
-            }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.error(XMLHttpRequest);
-            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
-            SC9L20218.hideLoading();
-        }
-    });
-};
-
-/**
- * 復元ﾎﾞﾀﾝ押下
- */
-SC9L20218.ResetBtnClick = function (row) {
-    $('#overlay').hide();
-    $('#pop-cancel').hide();
-    SC9L20218.showLoading();
-    var washNo = row.find('#resultNoWash').val();
-    var washplan = row.find('#resultWashPlanDate').val();
-    var rttId = row.find('.resultRttId').text();
-    $.ajax({
-        type: 'POST',
-        url: SC9L20218.controllerPath + '/Reset',
-        data: {
-            'kaisyaCd': SC9L20218.kaisyaCd,
-            'tenpoCd': SC9L20218.tenpoCd,
-            'washNo': washNo,
-            'washplan': washplan,
-            'rttId': rttId
-        },
-        success: function (msg) {
-            if (msg == 'OK') {
-                SC9L20218.hideLoading();
-                SC9L20218.reload();
-            } else {
-                console.error(msg);
-                alert(msg);
-                SC9L20218.hideLoading();
-            }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.error(XMLHttpRequest);
-            alert(Common.getDispErrorMsg(2, '洗車情報', ''));
-            SC9L20218.hideLoading();
-        }
-    });
-};
-
-/**
- * 洗車なし確認画面を表示します。
- * @param {Element} row - 選択された行
- */
-SC9L20218.popupCancel = function (row) {
-    SC9L20218.selectedRow = row;
-    $('#overlay').show();
-    $('#pop-cancel').show();
 };
 
 $(function() {
@@ -668,22 +680,6 @@ $(function() {
     return false;
   });
 
-    // 洗車なし
-  $('#Detail').on('click', '.cancelBtn', function () {
-      // 完了している場合は処理を行わない
-      if ($(this).parent().parent().hasClass('status-complete')) {
-          return;
-      }
-      SC9L20218.popupCancel($(this).parents('.resultDetail'));
-      return false;
-  });
-    // 復元
-  $('#Detail').on('click', '.resetBtn', function () {
-
-      SC9L20218.ResetBtnClick($(this).parents('.resultDetail'));
-      return false;
-  });
-
   // 特急確認画面でキャンセル
   $('.pop-express-cancel').click(function() {
     SC9L20218.popupExpressCancel();
@@ -692,17 +688,12 @@ $(function() {
   $('.pop-express-ok').click(function() {
     SC9L20218.popupExpressOk();
   });
-    // 洗車なし確認画面でOK
-  $('.pop-cancel-ok').click(function () {
-      SC9L20218.popupCandelOk();
-  });
 
   // オーバーレイ
   $('#overlay').click(function() {
     $('.resultFilter').hide();
     $('#popup').hide();
     $('#pop-express').hide();
-    $('#pop-cancel').hide();
     $('#overlay').hide();
     SC9L20218.loadFilterCheck();
   });

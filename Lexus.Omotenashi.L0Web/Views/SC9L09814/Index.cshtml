@@ -1,0 +1,60 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L09814Model
+@{
+    ViewBag.Title = "フロアレイアウト設定";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=1536, maximum-scale=1, user-scalable=0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L00401.css")
+    @Html.Css(WebUtil.PathPrefix + "/Content/SC9L09814.css")
+
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")
+    @Html.Js(WebUtil.PathPrefix + "/Scripts/SC9L09814.js")
+
+    <script>
+        L09814.cdKaisya = '@Model.CdKaisya'
+        L09814.cdTenpo = '@Model.CdTenpo'
+        L09814.Action.GetLayout = '@Url.Action("GetLayout")'
+        L09814.Action.Commit = '@Url.Action("Commit")'
+        L09814.backUrl = '@Url.Action("", "SC9L09801")'
+        L09814.Image.Tabheader = encodeURIComponent('@Url.Content("~/Image/tabheader.png")')
+
+    </script>
+</head>
+<body>
+    @Html.Partial("SC9L00401")
+    <div id="L09814-root">
+        
+        <!-- タブエリア -->
+        @Html.Partial("_Tab", Model)
+
+        <!-- レイアウトエリア -->
+        <div id="L09814-layout">
+        </div>
+
+        <!-- ボタンエリア -->
+        <div id="L09814-bottom">
+            <div class="L09814-btn" id="L09814-cancel-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>キャンセル</div>
+            <div class="L09814-btn" id="L09814-clear-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>クリア</div>
+            <div class="L09814-btn" id="L09814-regist-btn" style='background-image: url(@Url.Content("~/Image/button_blue.png"));'>登録</div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon" style="display:none">
+        <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+    </div>
+</body>
+</html>

@@ -137,6 +137,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string BirthdayList { get; set; }
 
         /// <summary>
+        /// 誕生日本人
+        /// </summary>
+        public string Birthday { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         public decimal CdRtt { get; set; }

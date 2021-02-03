@@ -96,6 +96,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
+        /// 初回呈茶フラグ更新
+        /// </summary>
+        public void NoticeFirstTeitya(CommonParameter commonParam, MC9L30340Model warningInfoModel)
+        {
+            // Model ⇒ DTO変換
+            MC9L30340DTO warningInfoDTO = new MC9L30340DTO();
+            DbUtil.SetDTOValueFromDTO<MC9L30340DTO, MC9L30340Model>(warningInfoDTO, warningInfoModel);
+
+            DbContext.NoticeWorkWarning.UpdateNoticedFirstTeicyaFlg(warningInfoDTO, DateTime.Now);
+            this.OutputLog("*** 初回呈茶フラグ更新 ***  UPDATE ", warningInfoDTO);
+        }
+
+        /// <summary>
         /// 作業完了通知
         /// </summary>
         public void NoticeWorkComp(CommonParameter commonParam, MC9L30340Model warningInfoModel)
@@ -156,6 +169,34 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
         #endregion
 
+        #region 作業完了前通知
+        public void NoticeWorkCompbfr(CommonParameter commonParam, MC9L30340Model compbfrInfoModel)
+        {
+            // Model ⇒ DTO変換
+            MC9L30340DTO compbfrInfoDTO = new MC9L30340DTO();
+            DbUtil.SetDTOValueFromDTO<MC9L30340DTO, MC9L30340Model>(compbfrInfoDTO, compbfrInfoModel);
+
+            // 作業報告実績のデータ存在チェック
+            if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(compbfrInfoModel.CdKaisya, compbfrInfoModel.CdTenpo, compbfrInfoModel.CdRtt.ToString()))
+            {
+                // 作業報告実績を更新する
+                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(compbfrInfoDTO, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMPBFR);
+
+                this.OutputLog("*** 作業完了前フラグ更新 ***  UPDATE ", compbfrInfoDTO);
+            }
+            else
+            {
+                // 作業報告実績を作成する
+                DbContext.NoticeWorkWarning.InsertWorkHoukoku(compbfrInfoDTO, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMPBFR);
+
+                this.OutputLog("*** 作業完了前フラグ更新 ***  INSERT ", compbfrInfoDTO);
+            }
+
+            // 作業完了前通知
+            this.SendWorkCompbfrWatch(commonParam, compbfrInfoModel);
+        }
+        #endregion
+
         #endregion
 
         #region 非公開メソッド
@@ -210,17 +251,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Parameter["IRO"] = data.MjColor;
             // 登録番号
             Parameter["SYABAN"] = data.NoNoSeiri;
-            Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+            if (!string.IsNullOrEmpty(Parameter["SYABAN"]))
+            {
+                Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+            }
             //担当SCまたは店舗
             Parameter["TANTO"] = data.MjWTanto;
             //担当SCコード
             Parameter["TANTOCODE"] = data.CdStaff;
+            //サービス表示区分が非表示でない場合、担当TS名を格納
+            Parameter["TANTOTS"] = data.KbServiceDisp != "0" ? data.KjTStanto : "";
             //自店舗客フラグ
             Parameter["FGOWN"] = (data.CdStaffTen == data.CdTenpo ? "1" : "0");
             //来店目的
             Parameter["MOKUTEKI"] = data.MjUMokuteki;
             //来店目的コード
-            Parameter["MOKUTEKICODE"] = data.CdMokutekiAll.Replace(',', '/');
+            if (!string.IsNullOrEmpty(data.CdMokutekiAll))
+            {
+                Parameter["MOKUTEKICODE"] = data.CdMokutekiAll.Replace(',', '/');
+            }
             //作業完了時間
             Parameter["KANRYO"] = data.DdSagyoEnd + data.TmSagyoEnd;
             //店内エリアコード
@@ -247,6 +296,76 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
             SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);
             Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
+
+            return;
+        }
+
+        /// <summary>
+        /// 作業完了前通知送信
+        /// </summary>
+        /// <param name="commonParam">共通クラス</param>
+        /// <param name="data">送信データ</param>
+        private void SendWorkCompbfrWatch(CommonParameter commonParam, MC9L30340Model data)
+        {
+            // パラメータ配列
+            Dictionary<string, string> Parameter = new Dictionary<string, string>();
+
+            //サービスコンテキスト生成
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+            // 来店通知ID
+            Parameter["TUTI"] = data.CdRtt.ToString();
+            // 顧客ID
+            Parameter["CUSTOMERID"] = data.CdCstmr.ToString();
+            // チップNo
+            Parameter["CHIPNO"] = data.NoRChip.ToString();
+            // 顧客表示名称(ｶﾅ)
+            Parameter["KANAMEI"] = data.KnSiyoSei + data.KnSiyoMei;
+            // 顧客表示名称(漢字)
+            Parameter["KANJIMEI"] = data.KjSiyoM;
+            // 様不要フラグ
+            Parameter["FGSAMA"] = data.FlgNew;
+            // 車種
+            Parameter["SYASYU"] = data.MjSyasyu;
+            // 車色
+            Parameter["IRO"] = data.MjColor;
+            // 登録番号
+            Parameter["SYABAN"] = data.NoNoSeiri;
+            if (!string.IsNullOrEmpty(Parameter["SYABAN"]))
+            {
+                Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+            }
+            //担当SCまたは店舗
+            Parameter["TANTO"] = data.MjWTanto;
+            //担当SCコード
+            Parameter["TANTOCODE"] = data.CdStaff;
+            //サービス表示区分が非表示でない場合、担当TS名を格納
+            Parameter["TANTOTS"] = data.KbServiceDisp != "0" ? data.KjTStanto : "";
+            //自店舗客フラグ
+            Parameter["FGOWN"] = (data.CdStaffTen == data.CdTenpo ? "1" : "0");
+            //来店目的
+            Parameter["MOKUTEKI"] = data.MjUMokuteki;
+            //来店目的コード
+            if (!string.IsNullOrEmpty(data.CdMokutekiAll))
+            {
+                Parameter["MOKUTEKICODE"] = data.CdMokutekiAll.Replace(',', '/');
+            }
+            // 引渡時間
+            Parameter["HIKIWATASHI"] = data.DdHYotei + data.TmHYotei;
+            //店内エリアコード
+            Parameter["AREA"] = data.CdTArea;
+            //テーブルNO
+            Parameter["TABLE"] = data.CdTableNo;
+            //テーブル名称
+            Parameter["TABLENAME"] = data.MjTableNo;
+            // 画像URL
+            if (!string.IsNullOrEmpty(data.MjSKaoImg))
+                Parameter["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + data.MjSKaoImg;
+
+            //3-1.	iPhone（AS用)へ通知する
+            Log.Info(" iPhone（AppleWatch用)へ作業完了前通知 開始");
+            SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4410", Parameter);
+            Log.Info(" iPhone（AppleWatch用)へ作業完了前通知 終了");
 
             return;
         }

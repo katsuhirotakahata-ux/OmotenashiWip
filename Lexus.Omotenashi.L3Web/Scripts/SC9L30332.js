@@ -77,7 +77,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030, 2040, 2330,
                   3460,
-                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4280, 4360],
+                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4280, 4360, 4390],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -185,6 +185,9 @@ var L30332Const;
 
         /* 外出エリア有フラグ */
         IsOutArea: "",
+
+        /* 洗車管理機能有無区分 */
+        washManage: '',
 
     },
 
@@ -521,14 +524,11 @@ var L30332Const;
                         var orgTFloor = elm.para.movePrevTenpoFloor;
                         var dstTFloor = elm.para.moveNextTenpoFloor;
 
-                        if (orgTFloor != dstTFloor) {
+                        // 呈茶アラート表示対応の為、同一フロアでも更新する
+                        L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
+                        // 移動先フロアを更新
+                        L30332Biz.GetTFloorCstmrInfo(dstTFloor);
 
-                            //L30332Biz.GetTFloorCstmrInfo(orgTFloor);
-                            L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
-
-                            // 移動先フロアを更新
-                            L30332Biz.GetTFloorCstmrInfo(dstTFloor);
-                        }
                         L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', orgTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
                         L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', dstTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
 
@@ -543,7 +543,6 @@ var L30332Const;
                             var targetTFloor = [];
                             $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                                //var attr = L30337.getChipCustomAttributes(this);
                                 var target = this.getAttribute('data-floor-code');
 
                                 if ($.inArray(target, targetTFloor) == -1) {
@@ -620,6 +619,7 @@ var L30332Const;
                     case 4240:  // 受付詳細情報変更通知
                     case 4280:  // 新規お客様名変更操作
                     case 4360:  // メモ更新通知
+                    case 4390:  // RFID更新通知
 
                         var rtt = elm.para.rttCd;
                         var targetTFloor = [];
@@ -678,7 +678,7 @@ var L30332Const;
                                 });
                                 break;
                             case 2:  // 再呈茶指示
-                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 1);
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 2);
                                 break;
                         }
                         break;
@@ -770,11 +770,19 @@ var L30332Const;
 
                     // ドラッグ開始時にデータを記憶する
                     L30332.memChipDragStart(event.target);
+
+                    //RFIDを持っている場合はアイコンをゴミ箱にする
+                    if (L30337.getChipCustomAttributes($(event.target)).RFID) {
+                        L30336.toDustBoxRFID()
+                    }
                 },
                 stop: function (event, ui) {
 
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
+
+                    //RFIDアイコンをもとに戻す
+                    L30336.toLabelRFID()
                 },
             });
 
@@ -812,6 +820,11 @@ var L30332Const;
                 case L30337Const.WARNING_TYPE.C_DELAYED:
                     // 作業遅延報告
                     L30332Biz.SetWorkStatus(id, "1", "0", chipno);
+                    break;
+
+                case L30337Const.WARNING_TYPE.C_TEA_TIME_FIRST:
+                    //呈茶
+                    //何もしない
                     break;
 
                 case L30337Const.WARNING_TYPE.C_TEA_TIME:
@@ -925,15 +938,8 @@ var L30332Const;
 
                     // PUSH通知キュー監視停止
                     gPushQueue.StopMonitor();
-
-                    // SCの社員コードを取得保持
-                    //L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
                 },
                 stop: function (event, ui) {
-
-                    // SCの選択状態を解除
-                    // L30332.scSelectClear();
-
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
                 },
@@ -1037,20 +1043,26 @@ var L30332Const;
                             : "0";
                 time = scChip.find('[id^=ScOutTime] option:selected').val();
             }
+            var paramObj = {
+                syainCd: syainCd,
+                actionKb: actionKb,
+                ScModoriKb: modori,
+                retTIme: time
+            };
 
             L3Common.post(L30332Model.Setting.Action.SetScStatus,
-                          {
-                              syainCd: syainCd,
-                              actionKb: actionKb,
-                              ScModoriKb: modori,
-                              retTIme: time
-                          },
+                          paramObj,
                           function (data, textStatus, xhr) {
                               if (data != "0") {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[10]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+
+                              // おもてなし-1115 対応
+                              var errorObj = L3Common.createResponseLogObject("1115", paramObj, XMLHttpRequest);
+                              Common.errorLog(JSON.stringify(errorObj));
+
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[10], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1083,7 +1095,7 @@ var L30332Const;
          */
         setChipDroppable: function (selector) {
             selector.droppable({
-                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-memo, .divScName',
+                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-rfid, .L30336-memo, .divScName',
                 greeedy: false,
                 tolerance: 'pointer',
                 drop: function (event, ui) {
@@ -1112,6 +1124,66 @@ var L30332Const;
                         else {
                             return
                         }
+                    }
+
+                    //RFIDタグ割り付けポップアップ
+                    if (ui.helper.hasClass('L30336-rfid')) {
+
+                        var attr = L30337.getChipCustomAttributes($(event.target))
+
+                        //対象のお客様チップがRFID割り当て済みであれば何もしない
+                        //洗車目的ではない場合は何もしない
+                        if (attr.RFID || (attr.const_PurposeCode_Wash != attr.PurposeCode)) {
+                            return;
+                        }
+
+                        $.when(
+                            // 
+                            L30332Biz.ShowRFID(attr.id)
+
+                        ).done(function (data) {
+
+                            if (data == 1) {
+                                //割り当て可能タグなし
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[16]);
+                                return;
+                            } else if (data == -1) {
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[17]);
+                                return;
+                            }
+                            else if (data == -2)
+                            {
+                                L30332Biz.aJaxErrData(L30332Model.ErrMsg[18]);
+                                return;
+                            }
+
+                            $("body").append(data);
+
+                            L30918.openRFIDDialog(
+                                "RFタグ割り付け",
+                                function (mjTagInfo) {
+                                    //RFID登録処理
+                                    var ret = L3Common.post(L30332Model.Setting.Action.UPDATE_RFID,
+                                    {
+                                        cdRtt: attr.id,
+                                        mjTagInfo: mjTagInfo
+                                    });
+                                    ret.done(function (data) {
+                                        if (data == -1) {
+                                            //エラー
+                                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[14]);
+                                        }
+                                    })
+
+                                },
+                                function () {
+                                    L30918Biz.closeRFIDDlg();
+
+                                }
+                            );
+                        })
+
+                        return;
                     }
 
                     // お客様チップにドロップされた時の処理
@@ -1143,12 +1215,13 @@ var L30332Const;
                 var wId = L30337Model.draggingData.rttId;                         // 来店通知
                 var wNo = L30337Model.draggingData.chipNo;                        // チップNo
                 var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード
+                var wOrgTFloorKb = L30337Model.draggingData.floorKb;              // 移動前フロア区分
                 var wOrgTArea = L30337Model.draggingData.areaCd;                  // 移動前エリアコード
 
                 // 一時保存
                 L30332Model.DragChipData = {
                     id: wId, no: wNo,
-                    orgTFloor: wOrgTFloor, orgTArea: wOrgTArea,
+                    orgTFloor: wOrgTFloor, orgTFloorKb: wOrgTFloorKb, orgTArea: wOrgTArea,
                     dstTFloor: attr.floorCode, dstTArea: attr.areaCode,
                 }
 
@@ -1173,9 +1246,13 @@ var L30332Const;
                                     L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
                                                              L30332Model.DragChipData.no,
                                                              L30332Model.DragChipData.orgTFloor,
+                                                             L30332Model.DragChipData.orgTFloorKb,
                                                              L30332Model.DragChipData.orgTArea,
+                                                             L30332Model.DragChipData.orgTAreaKb,
                                                              L30332Model.DragChipData.dstTFloor,
+                                                             L30332Model.DragChipData.dstTFloorKb,
                                                              L30332Model.DragChipData.dstTArea,
+                                                             L30332Model.DragChipData.dstTAreaKb,
                                                              "0", null, null);
                                 }
                                 $(this).dialog('close');
@@ -1207,11 +1284,16 @@ var L30332Const;
             L30337Model.draggingData.rttId = L30332.GetChipParameter(target, 'data-id');
             L30337Model.draggingData.chipNo = L30332.GetChipParameter(target, 'data-chip-no');
             L30337Model.draggingData.floorCd = L30332.GetChipParameter(target, 'data-floor-code');
+            L30337Model.draggingData.floorKb = L30332.GetChipParameter(target, 'data-floor-kb');
             L30337Model.draggingData.areaCd = L30332.GetChipParameter(target, 'data-area-code');
+            L30337Model.draggingData.areaKb = L30332.GetChipParameter(target, 'data-area-kb');
             L30337Model.draggingData.cstmrId = L30332.GetChipParameter(target, 'data-customer-no');
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
             L30337Model.draggingData.mCustomerNo = L30332.GetChipParameter(target, 'data-mcustomer-no');
             L30337Model.draggingData.vehicleId = L30332.GetChipParameter(target, 'data-vehicle-id');
+            L30337Model.draggingData.RFIDlink = L30332.GetChipParameter(target,  'data-rfid-liked-datetime');
+            L30337Model.draggingData.PurposeCode = L30332.GetChipParameter(target,  'data-purposecode');
+            L30337Model.draggingData.workcomp = L30332.GetChipParameter(target,  'data-workcomp');
 
             // コピーチップ表示を消す
             L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
@@ -1232,7 +1314,6 @@ var L30332Const;
                 // SCエリアを閉じる
                 $("#scArea").animate({ "right": "-240px" }, "fast",
                     function () {
-                        //L30332.changeDisp("ScTitle", false);
                         L30332.changeDisp("#ScAreaList", false);
                         L30332.changeDisp(".ScScrollUp", false);
                         L30332.changeDisp(".ScScrollDown", false);
@@ -1243,8 +1324,6 @@ var L30332Const;
                 $("#scArea").animate({ "right": "0px" }, "fast");
                 L30332.changeDisp("#ScTitle", true);
                 L30332.changeDisp("#ScAreaList", true);
-                //L30332.changeDisp(".ScScrollUp", true);
-                //L30332.changeDisp(".ScScrollDown", true);
                 L30332.dispScroll($("#ScAreaList")[0], '.ScScrollUp', '.ScScrollDown');
 
             }
@@ -1445,8 +1524,46 @@ var L30332Const;
                                 : ((aS + aH) > (position + cH)) ? aS : position;
             //スクロール実行
             $chipArea.scrollTop(scrollParam);
-        }
+        },
+        /**
+         * RFIDへのドロップ処理
+         */
+        onRFIDDrop: function (event) {
 
+           
+            //チップにRFIDが付与されていない場合は処理を行わない
+            var attr = L30337.getCustomAttributes(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo)
+
+
+            if (!attr.RFID) {
+                return;
+            }
+
+
+            L3Common.openDialog(
+                'RFID紐づけ解除確認',
+                'RFIDの紐づけを解除します。<br>よろしいですか？',
+                function () {
+                    var ret = L3Common.post(L30332Model.Setting.Action.DELETE_RFID,
+                        {
+                            cdRtt: L30337Model.draggingData.rttId
+                        });
+
+                    ret.done(function (data) {
+
+                        if (data == -1) {
+                            //エラー
+                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[15]);
+                        }
+
+                    });
+                    
+                },
+                function (data) {
+                }
+            )
+
+        }
     };
 
     /**
@@ -1576,15 +1693,34 @@ var L30332Const;
         },
 
         /* お客様位置を登録する */
-        SetMoveVisitor: function (aRttid, aChipNo, aOrgTFloor, aOrgTArea, aDstTFloor, aDstTArea, aFlgTaiten, aDtOutTime, aTmOutTime, aChipType) {
+        SetMoveVisitor: function (aRttid, aChipNo, aOrgTFloor, aOrgTFloorKb, aOrgTArea, aOrgTAreaKb, aDstTFloor, aDstTFloorKb, aDstTArea, aDstTAreaKb, aFlgTaiten, aDtOutTime, aTmOutTime, aChipType) {
+
+            //おもてなし-1134対応
+            var paramObj = {
+                rttid: aRttid,
+                chipNo: aChipNo,
+                orgTFloor: aOrgTFloor,
+                orgTFloorKb: aOrgTFloorKb,
+                orgTArea: aOrgTArea,
+                orgTAreaKb: aOrgTAreaKb,
+                dstTFloor: aDstTFloor,
+                dstTFloorKb: aDstTFloorKb,
+                dstTArea: aDstTArea,
+                dstTAreaKb: aDstTAreaKb,
+                flgGaisyutu: aFlgTaiten,
+                dtOutTime: aDtOutTime,
+                tmOutTime: aTmOutTime,
+                chipType: aChipType
+            };
+
 
             L3Common.post(L30332Model.Setting.Action.SetVisitorMove,
                           {
                               data:{
                               rttid: aRttid,
                               chipNo: aChipNo,
-                                  orgTFloor: aOrgTFloor, orgTArea: aOrgTArea,
-                                  dstTFloor: aDstTFloor, dstTArea: aDstTArea,
+                                  orgTFloor: aOrgTFloor, orgTFloorKb: aOrgTFloorKb, orgTArea: aOrgTArea, orgTAreaKb: aOrgTAreaKb,
+                                  dstTFloor: aDstTFloor, dstTFloorKb: aDstTFloorKb, dstTArea: aDstTArea, dstTAreaKb: aDstTAreaKb,
                                   flgGaisyutu: aFlgTaiten,
                                   dtOutTime: aDtOutTime, tmOutTime: aTmOutTime,
                               chipType: aChipType
@@ -1596,6 +1732,11 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+
+                              // おもてなし-1134 対応
+                              var errorObj = L3Common.createResponseLogObject("1134", paramObj, XMLHttpRequest);
+                              Common.errorLog(JSON.stringify(errorObj));
+
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[2], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1627,7 +1768,8 @@ var L30332Const;
             }
 
             // メインチップのみ洗車枠の解放処理をする
-            if (aChipKb == "1") {
+            if (aChipKb == "1" )
+            {
                 var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
                     {
                         rttId: aRttid
@@ -1639,7 +1781,11 @@ var L30332Const;
                         L30332Biz.aJaxErrDataNoLog(L30332Model.ErrMsg[13]);
                     }
                     // 洗車枠なし
-                    else if (washNo < 0) {
+                    else if (washNo < 0 || L30332Model.washManage == "0"
+                            || (L30332Model.washManage == "2" && L30337Model.draggingData.PurposeCode == "20")) {
+                        // 洗車無し
+                        // 洗車管理有無区分が0: なしの時
+                        // 洗車管理有無区分が2: セルフ且つ、来店目的コードが20: 洗車の時
                         postFunc()
                     }
                     else {
@@ -1824,8 +1970,6 @@ var L30332Const;
                                               url: data.url
                                           };
                                           L30332.searchSelect(aMode, aKeyWord, obj);
-
-                                          //L30333.highlightChip();
                                       },
                                       function () {
                                           // 検索状態解除
@@ -1925,6 +2069,38 @@ var L30332Const;
         },
 
         /**
+         * RFID画面取得
+         */
+        ShowRFID: function (cd_rtt) {
+            var p = L3Common.getPartialView(L30332Model.Setting.Action.SHOW_RFID,
+                {
+                    rttId:cd_rtt
+                });
+            return p;
+        },
+
+        /**
+         * RFID削除
+         */
+        DeleteRFID: function (cd_rtt) {
+
+            var ret = L3Common.post(L30332Model.Setting.Action.DELETE_RFID,
+                {
+                    cdRtt: cd_rtt
+                });
+
+            ret.done(function (data) {
+
+                if (data == -1) {
+                    //エラー
+                    L30332Biz.aJaxErrData(L30332Model.ErrMsg['MSG30333016']);
+                }
+
+            });
+
+        },
+
+        /**
          * 検索遷移失敗処理
          */
         FailSearchTrans: function () {
@@ -1994,6 +2170,7 @@ $(function () {
             var dstTFloor = event.target.getAttribute('data-tFloor');
             var dstKbTFloor = event.target.getAttribute('data-kbtFloor');
             var dstTArea = event.target.getAttribute('data-tarea');
+            var dstTAreaKb = event.target.getAttribute('data-tAreaKb');
 
             if (ui.helper.hasClass('L30337-divChip')) {
 
@@ -2007,8 +2184,8 @@ $(function () {
                     var p = L30332.openReturnTimeInputDlg(L30332Model.drgData.dtretTime, L30332Model.drgData.tmretTime);
                         p.done(function () {
                         L30332Biz.SetMoveVisitor(L30332Model.drgData.id, L30332Model.drgData.chipNo,
-                                                 L30332Model.drgData.floorCode, L30332Model.drgData.areaCode, /* 移動前 */
-                                                 dstTFloor, dstTArea,                                         /* 移動後 */
+                                                 L30332Model.drgData.floorCode, L30332Model.drgData.floorKb, L30332Model.drgData.areaCode, L30332Model.drgData.areaKb, /* 移動前 */
+                                                 dstTFloor, dstKbTFloor, dstTArea, dstTAreaKb,                                                         /* 移動後 */
                                                      "1",
                                                  L30332Model.outTime.dt, L30332Model.outTime.tm,              /* 戻り時間 */
                                                  L30332Model.drgData.chipType);
@@ -2017,8 +2194,8 @@ $(function () {
                     } else {
                         // お客様移動処理
                     L30332Biz.SetMoveVisitor(L30332Model.drgData.id, L30332Model.drgData.chipNo,
-                                             L30332Model.drgData.floorCode, L30332Model.drgData.areaCode,     /* 移動前 */
-                                             dstTFloor, dstTArea,                                             /* 移動後 */
+                                             L30332Model.drgData.floorCode, L30332Model.drgData.floorKb, L30332Model.drgData.areaCode, L30332Model.drgData.areaKb,     /* 移動前 */
+                                             dstTFloor, dstKbTFloor, dstTArea, dstTAreaKb,                                                            /* 移動後 */
                                              "0",
                                              L30332Model.outTime.dt, L30332Model.outTime.tm,                  /* 戻り時間 */
                                              L30332Model.drgData.chipType);
@@ -2085,13 +2262,23 @@ $(function () {
                 L30332Biz.SetMoveVisitor(L30332Model.drgData.id,
                                          L30332Model.drgData.chipNo,
                                          L30332Model.drgData.floorCode,
+                                         L30332Model.drgData.floorKb,
                                          L30332Model.drgData.areaCode,
+                                         L30332Model.drgData.areaCodeKb,
                                          event.target.getAttribute('data-tFloor'),
+                                         event.target.getAttribute('data-tFloorKb'),
                                          event.target.getAttribute('data-tarea'),
+                                         event.target.getAttribute('data-tareaKb'),
                                          "1",
                                          L30332Model.outTime.dt,
                                          L30332Model.outTime.tm,
                                          L30332Model.drgData.chipType);
+
+                //RFID紐づけ解除処理
+                if (L30337.getCustomAttributes(L30332Model.drgData.id, L30332Model.drgData.chipNo).RFID) {
+                    L30332Biz.DeleteRFID(L30332Model.drgData.id);
+                }
+
                 // 初期化
                 L30332Model.drgData = [];
 
@@ -2120,6 +2307,15 @@ $(function () {
             event.stopPropagation();
         }
     });
+
+    // RFIDチップへのドロップ
+    $('.L30336-rfid').droppable({
+        accept: L3Common.formatString('.L30337-divChip, img.L30337-imgCompanionIcon'),
+        tolerance: "pointer",
+        drop: function (event, ui) {
+            L30332.onRFIDDrop(event);
+        }
+    })
 
     /* スクロールバー移動 */
     $(".scrollArrowUp").on("click", function () {

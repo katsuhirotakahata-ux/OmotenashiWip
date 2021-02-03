@@ -7,7 +7,10 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess.DTO
 {
-    public class GetReservationBatchDTO
+    /// <summary>
+    /// 来店予定取得バッチ機能の取り込みデータ情報のDTOクラス
+    /// </summary>
+    public class GetReservationBatchDTO : ReservationBatchBaseDTO
     {
         /// <summary>
         /// 入庫予定年月日
@@ -278,6 +281,14 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NU_SOUKOUKM")]
         public string NUSOUKOUKM { get; set; }
+
+        // 2018/08/30 おもてなし-969対応 ken.takeuchi START
+        /// <summary>
+        /// メモ
+        /// </summary>
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
+        // 2018/08/30 おもてなし-969対応 ken.takeuchi END
 
         /// <summary>
         /// 店舗名
@@ -764,6 +775,18 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NO_STALL")]
         public int NO_STALL { get; set; }
+
+        /// <summary>
+        /// DUO区分
+        /// </summary>
+        [Column("KB_DUO")]
+        public string KBDUO { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KBSENSHA { get; set; }
 
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {

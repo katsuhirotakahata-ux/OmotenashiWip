@@ -562,6 +562,35 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt.Rows.Count > 0;
         }
 
+        /// <summary>
+        /// 顔認証非通知設定を更新する
+        /// </summary>
+        /// <param name="kaotutiid">顔通知ID</param>
+        /// <param name="kaohitutiid">顔認証非通知ID</param>
+        public void UpdateNonNotifFaceInfo(decimal kaotutiid, decimal kaohitutiid)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("UPDATE TVWL229T ");
+                sb.AppendLine("   SET CD_KAOTUTI = :CD_KAOTUTI ");
+                sb.AppendLine("     , DT_KOSIN = SYSDATE ");
+                sb.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
+                sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
+                sb.AppendLine(" WHERE CD_KAOHTT = :CD_KAOHTT ");
+
+                command.CommandText = sb.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAOTUTI", kaotutiid);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_KAOHTT", kaohitutiid);
+
+                this.ExecuteNonQuery(command);
+            }
+        }
         #endregion
     }
 }

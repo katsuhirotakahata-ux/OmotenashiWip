@@ -102,6 +102,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjWTanto { get; set; }
 
         /// <summary>
+        /// 担当TS名
+        /// </summary>
+        [Column("KJ_MEKA")]
+        public string KjTStanto { get; set; }
+
+        /// <summary>
         /// 来店目的コード
         /// </summary>
         [Column("CD_UMOKUTEKI")]
@@ -112,6 +118,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("MJ_UMOKUTEKI")]
         public string MjUMokuteki { get; set; }
+
+        /// <summary>
+        /// 作業開始予定年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string DdSagyoStart { get; set; }
+
+        /// <summary>
+        /// 作業開始予定時分
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string TmSagyoStart { get; set; }
 
         /// <summary>
         /// 作業完了予定年月日
@@ -221,6 +239,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("FL_WCOMPPH")]
         public string FlgWCompph { get; set; }
 
+        /// <summary>
+        /// 作業完了前報告通知フラグ
+        /// </summary>
+        [Column("FL_WCOMPBFRPH")]
+        public string FlgWCompbfrph { get; set; }
+
         ///// <summary>
         ///// お客様顔写真
         ///// </summary>
@@ -263,7 +287,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("CD_UMOKUTEKI_ALL")]
         public string CdMokutekiAll { get; set; }
-
+        
 
         /// <summary>
         /// 通知禁止フラグ
@@ -271,8 +295,34 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("FG_TUTIKINSI")]
         public int IS_NOTICE { get; set; }
 
+        /// <summary>
+        /// サービス表示区分
+        /// </summary>
+        public string KbServiceDisp { get; set; }
 
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ
+        /// </summary>
+        [Column("FL_NTEICYA")]
+        public string FlNTeicha { get; set; }
 
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        [Column("FL_FTEICYA")]
+        public string FlFTeicha { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbyoyaku { get; set; }
         #endregion
 
         #region メソッド

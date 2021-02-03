@@ -48,11 +48,22 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// フロア情報
         /// </summary>
         public List<TFLOOR> tFloor { get; set; }
-
+                       
         /// <summary>
         /// エリア情報
         /// </summary>
         public List<TAREA> tArea { get; set; }
+
+        /// <summary>
+        /// エリア情報(統合管理保持分)
+        /// </summary>
+        public Dictionary<string, string> tAreaSelect { get; set; }
+
+        /// <summary>
+        /// 洗車管理有無区分
+        /// </summary>
+        public string WashManage { get; set; }
+
 
         /// <summary>
         /// コンストラクタ
@@ -62,6 +73,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             Layout = new List<LAYOUT>();
             tFloor = new List<TFLOOR>();
             tArea = new List<TAREA>();
+            tAreaSelect = new Dictionary<string, string>();
         }
 
         /// <summary>
@@ -204,36 +216,6 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         }
     }
 
-    /// <summary>
-    /// スタッフリスト
-    /// </summary>
-    public class StaffList
-    {
-        /// <summary>
-        /// スタッフ情報
-        /// </summary>
-        public List<ScStaffModel> staff { get; set; }
-
-        /// <summary>
-        /// スタッフステータス一覧
-        /// </summary>
-        public List<StaffActionModel> actionList { get; set; }
-
-        /// <summary>
-        /// 外出時戻り時間一覧
-        /// </summary>
-        public OutTimeScheduleModel outTimeList { get; set; }
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public StaffList()
-        {
-            staff = new List<ScStaffModel>();
-            actionList = new List<StaffActionModel>();
-            outTimeList = new OutTimeScheduleModel();
-        }
-    }
 
     /// <summary>
     /// スタッフ社員情報
@@ -345,21 +327,41 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// 移動前フロアコード
         /// </summary>
         public string orgTFloor { get; set; }
-        
+
+        /// <summary>
+        /// 移動前フロア区分
+        /// </summary>
+        public string orgTFloorKb { get; set; }
+
         /// <summary>
         /// 移動前エリアコード
         /// </summary>
         public string orgTArea { get; set; }
-        
+
+        /// <summary>
+        /// 移動前エリア区分
+        /// </summary>
+        public string orgTAreaKb { get; set; }
+
         /// <summary>
         /// 移動後フロアコード
         /// </summary>
         public string dstTFloor { get; set; }
 
         /// <summary>
+        /// 移動後フロア区分
+        /// </summary>
+        public string dstTFloorKb { get; set; }
+
+        /// <summary>
         /// 移動後エリアコード
         /// </summary>
         public string dstTArea { get; set; }
+
+        /// <summary>
+        /// 移動後エリア区分
+        /// </summary>
+        public string dstTAreaKb { get; set; }
 
         /// <summary>
         /// 外出フラグ

@@ -214,6 +214,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
             double dcomp = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.COMPLETE_WARNING));
 
+
+            string washManage = cp.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);//洗車管理有無区分の取得
+            string noticeComp = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.WORK_COMP_NOICE);      //作業完了通知区分の取得
+            string noticeDelay = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.WORK_DELAY_NOTICE);   //作業遅延通知区分の取得
+
             ret.Id = cstmr.rttId;                                                 // 来店通知ID
             ret.ChipType = cstmr.kbChip;                                          // チップ区分
             ret.ChipNo = cstmr.noChip;                                            // チップNo
@@ -224,6 +229,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                                                                 
             ret.FloorCode = cstmr.cdTFloor;                                       // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                         // エリアコード
+            ret.AreaKb = cstmr.kbTArea;                                           // エリア区分
             ret.TableNo = cstmr.cdTableNo;                                        // テーブルNo
             ret.ImagePath = Util.GetImagePath(cstmr.mjKaoImage);                  // 顔イメージ
             ret.Name = cstmr.mjOkyaku;                                            // お客様名称
@@ -237,7 +243,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
 
-            ret.VisitingTime = cstmr.dtGmodori == null ? cstmr.dtKenti : cstmr.dtGmodori; // 入店時間
+            ret.VisitingTime = cstmr.dtKenti;                                     // 入店時間
 
             ret.KentiTime = cstmr.dtKenti;                                        // 検知日時
             ret.InTime = cstmr.dtUketuke;                                         // 受付時間
@@ -264,15 +270,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             ret.WorkComp = ConvUtil.IsWorkComplete(cstmr.cdUMokuteki,             // 各ステータスを判断して完了か確認
                                                    cstmr.cdMainteStatus, cstmr.cdWashStatus, cstmr.cdWipeStatus,
-                                                   (cstmr.dtWashCancel == null ? true : false) ); 
+                                                   (cstmr.dtWashCancel == null ? true : false), washManage ); 
 
             ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);    // お客様文字色
             ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
             ret.IsCheckCompleted = (cstmr.kbWorkComp != "0" ? true : false);      // 作業完了チェックフラグ（1：画面から更新→true、2：ウォッチから更新→true）
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);       // 作業遅延チェックフラグ
-            ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);           // 呈茶チェックフラグ
-
+            //ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);           // 呈茶チェックフラグ
+            ret.IsCheckTeaTime = cstmr.kbTSiji;                                   // 呈茶チェックフラグ
+            ret.TeicyaAlertKb = cstmr.kbTeicyaAlert;                              // 呈茶アラート表示区分
+            ret.TeicyaAreaKb = cstmr.kbTeicyaArea;                                // 呈茶同一エリア区分
+            ret.FTeicyaFlg = cstmr.flFTeicya;                                     // 初回呈茶指示フラグ
+            ret.NTeicyaFlg = cstmr.flNTeicya;                                     // 呈茶/再呈茶アラート表示フラグ
             ret.IsCheckTeaTimeInfo = (cstmr.flTSiji == "1" ? true : false);       // 再呈茶遅延通知フラグ
             ret.IsCheckDelayedInfo = (cstmr.flWDelayPh == "1" ? true : false);    // 作業遅延報告通知フラグ
             ret.IsCheckCompletedInfo = (cstmr.flWCompPh == "1" ? true : false);   // 作業完了報告通知フラグ
@@ -281,6 +291,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             //ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
             ret.MaintEndTime = cstmr.dtMaintEd;                                   // 整備終了実績日時
             ret.WipeEndTime = cstmr.dtWipeEd;                                     // 拭き上げ終了実績日時
+            ret.WashManagementKb = washManage;                                    // 洗車管理有無区分(0:洗車なし 1:洗車あり)
+            ret.NoticeCompletedKb = noticeComp;                                   // 作業完了通知区分(0:通知なし 1:通知あり)
+            ret.NoticeDelayKb = noticeDelay;                                      // 作業完了通知区分(0:通知なし 1:通知あり)
+            ret.MjTagInfo = cstmr.MjTagInfo;                                      // RFIDタグ情報
+            ret.DtRfidLink = cstmr.DtRfidLink;                                    // セルフ洗車紐づけ日時
 
             ret.ElapseTimeTea = (ret.NextTeaTime.HasValue ? ret.NextTeaTime.Value.AddMinutes(dtea) : ret.ElapseTimeTea);
             ret.ElapseTimeDelay = (ret.OutTime.HasValue ? ret.OutTime.Value.AddMinutes(ddelay) : ret.OutTime);

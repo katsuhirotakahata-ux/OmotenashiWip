@@ -119,6 +119,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DD_MIRAIYOTEI");
             sb.AppendLine("  , TM_MIRAIYOTEI");
             sb.AppendLine("  , MJ_MIRAIYOTEI");
+            sb.AppendLine("  , FG_KYUKEIGAISYUTU");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -188,6 +189,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :DD_MIRAIYOTEI");
             sb.AppendLine("  , :TM_MIRAIYOTEI");
             sb.AppendLine("  , :MJ_MIRAIYOTEI");
+            sb.AppendLine("  , :FG_KYUKEIGAISYUTU");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -246,6 +248,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_UMOKUTEKI", ChangeNulltoDBNull(dto.CdUmokuteki));// 受付時来店目的コード
             command.Add(":MJ_UMOKUTEKI", ChangeNulltoDBNull(dto.MjUmokuteki));// 受付時来店目的名称
             command.Add(":KB_UMATIGAISYUTU", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 受付時待ち外出区分
+            command.Add(":FG_KYUKEIGAISYUTU", ChangeNulltoDBNull(dto.FgKyukeigaisyutu));// 休憩外出フラグ
             command.Add(":DD_UMODORI", ChangeNulltoDBNull(dto.DdUmodori));// 受付時戻り予定日
             command.Add(":TM_UMODORI", ChangeNulltoDBNull(dto.TmUmodori));// 受付時戻り予定時間
             command.Add(":NO_WASH", ChangeNulltoDBNull(dto.NoWash));// 洗車No
@@ -297,6 +300,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine("  , CD_DCSTMR = :CD_DCSTMR");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT");
             sb.AppendLine("(");
@@ -419,6 +423,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
             sb.AppendLine("  , KB_SYRYSKBT = :KB_SYRYSKBT");
+            sb.AppendLine("  , CD_NORIKUSI = :CD_NORIKUSI");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
             sb.AppendLine("  CD_VCL");
@@ -790,22 +795,22 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , T2.DD_SEINEN ");
             sb.AppendLine("   FROM  ");
             sb.AppendLine(" ( ");
-            sb.AppendLine("     SELECT T1.CD_KAISYA ");
-            sb.AppendLine("          , T1.DD_SEINEN ");
-            sb.AppendLine("       FROM TBAZ016M@AI21J T1 ");
-            sb.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("        AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
-            sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
-            sb.AppendLine("     UNION ALL ");
-            sb.AppendLine("     SELECT T1.CD_KAISYA ");
-            sb.AppendLine("          , T1.DD_SEINEN ");
-            sb.AppendLine("       FROM TBTEC10G@AI21J T1 ");
-            sb.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("        AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
-            sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
-            sb.AppendLine("     UNION ALL ");
+            //sb.AppendLine("     SELECT T1.CD_KAISYA ");
+            //sb.AppendLine("          , T1.DD_SEINEN ");
+            //sb.AppendLine("       FROM TBAZ016M@AI21J T1 ");
+            //sb.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
+            //sb.AppendLine("        AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            //sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
+            //sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
+            //sb.AppendLine("     UNION ALL ");
+            //sb.AppendLine("     SELECT T1.CD_KAISYA ");
+            //sb.AppendLine("          , T1.DD_SEINEN ");
+            //sb.AppendLine("       FROM TBTEC10G@AI21J T1 ");
+            //sb.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
+            //sb.AppendLine("        AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            //sb.AppendLine("        AND TRIM(T1.DD_SEINEN) IS NOT NULL ");
+            //sb.AppendLine("        AND T1.DD_SEINEN != '00000000' ");
+            //sb.AppendLine("     UNION ALL ");
             sb.AppendLine("     SELECT T1.CD_KAISYA ");
             sb.AppendLine("          , T1.DD_SEINEN ");
             sb.AppendLine("       FROM TBAZ001M@AI21J T1 ");
@@ -1382,6 +1387,49 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
 
             return dt.Rows.Count;
+        }
+
+        /// <summary>
+        /// 陸支名称DBの陸支コードの取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns></returns>
+        public string GetRikush(string kaisyaCd, string rikush, DbTransaction tx)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+            command.Transaction = tx;
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT CD_RIKUSI");
+            sql.AppendLine("  FROM TBV0213M@AI21J");
+            sql.AppendLine(" WHERE RTRIM(KJ_RIKUSIM,' 　') = RTRIM(:KJ_RIKUSIM,' 　')");
+            sql.AppendLine("  AND CD_KAISYA = :CD_KAISYA ");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":KJ_RIKUSIM", rikush);
+            command.Add(":CD_KAISYA", kaisyaCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            string cdRukusi = "";
+            if (dt.Rows.Count > 0) 
+            {
+                try
+                {
+                    cdRukusi = dt.Rows[0]["CD_RIKUSI"].ToString().Trim();
+                }
+                catch (Exception)
+                {                    
+                    cdRukusi = "";
+                }
+            }
+
+            return cdRukusi;
         }
 
         /// <summary>

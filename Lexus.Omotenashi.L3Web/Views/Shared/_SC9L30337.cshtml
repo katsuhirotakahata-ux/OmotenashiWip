@@ -12,23 +12,15 @@
     // 引渡時間表示データ
     string oTime = "";
     
-    // 整備/サービス飛び込み/洗車時
-    if (Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
-        Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
+    // サービス飛び込み/洗車時
+    if (Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
         Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT)
     {
-        if (Model.WashCancel)
-        {
-            oTime = GetDispDate(Model.OutTime);
-        }
-        else
-        {
-            oTime = GetDispDate(Model.dtWorkComp);
-        }
+        oTime = GetDispDate(Model.dtWorkComp);
     }
     else
     {
-        // 整備/サービス飛び込み/洗車以外の目的
+        // サービス飛び込み/洗車以外の目的
         oTime = GetDispDate(Model.OutTime);
     }
 
@@ -37,17 +29,21 @@
     
     // 警告判定.
     var warningType = 0;
-    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now) && (Model.NoticeCompletedKb.Equals("1")))
     {
         warningType = 1;
     }
-    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now) && (Model.NoticeDelayKb.Equals("1")))
     {
         warningType = 2;
     }
-    else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if (Model.NTeicyaFlg.Equals("1") && Model.FTeicyaFlg.Equals("0") && Model.ChipType.Equals("1") && Model.ElapseTimeTea.HasValue && Model.ElapseTimeTea < DateTime.Now)
     {
         warningType = 3;
+    }
+    else if (Model.NTeicyaFlg.Equals("1") && Model.FTeicyaFlg.Equals("1") && (Model.NextTeaTime.HasValue) && Model.ElapseTimeTea < DateTime.Now)
+    {
+        warningType = 4;
     }
 
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
@@ -120,8 +116,14 @@
          @* チップNo         *@ data-chip-no="@Model.ChipNo" 
          @* チップ区分       *@ data-chip-type="@Model.ChipType"
          @* フロアコード     *@ data-floor-code="@Model.FloorCode" 
+         @* フロア区分       *@ data-floor-kb="@Model.FloorKb" 
          @* エリアコード     *@ data-area-code="@Model.AreaCode" 
+         @* エリア区分       *@ data-area-kb="@Model.AreaKb" 
          @* テーブルNo       *@ data-table-no="@Model.TableNo"
+         @* 呈茶アラート区分 *@ data-teicyaalert-kb="@Model.TeicyaAlertKb"
+         @* 呈茶同一エリア区分*@ data-teicyaarea-kb="@Model.TeicyaAreaKb"
+         @* 呈茶/再呈茶アラート表示フラグ*@ data-nteicya-flg="@Model.NTeicyaFlg"
+         @* 初回呈茶指示フラグ*@ data-fteicya-flg="@Model.FTeicyaFlg"
          @*                  *@ data-completed="@Model.IsCompleted" 
          @* 受付時間         *@ data-in-time="@inTime" 
          @* 検知時間         *@ data-kenti-time="@Model.KentiTime" 
@@ -141,6 +143,14 @@
          @*                  *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
          @*                  *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
          @*                  *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+         @* アラート状態     *@ data-warningtype="@warningType"
+         @* 洗車管理有無区分 *@ data-washmanagementkb="@Model.WashManagementKb"
+         @* 作業完了通知区分 *@ data-noticecompletedkb="@Model.NoticeCompletedKb"
+         @* 作業遅延通知区分 *@ data-noticedelaykb="@Model.NoticeDelayKb"
+         @* 来店目的コード *@ data-purposecode="@Model.PurposeCode"
+         @* 来店目的コード(洗車) *@ data-const-purposecode-wash="@L3Constant.DB_L2.CD_MOKUTEKI.WASH"
+         @* RFIDタグ情報     *@             data-rfid-id ="@Model.MjTagInfo"
+         @* RFIDの紐づけ日時 *@  data-rfid-liked-datetime ="@Model.DtRfidLink"
          >
         <div class="L30337-divChipSub">
             <table class="L30337-tblChip">
@@ -186,7 +196,15 @@
                 </tr>
                 <tr>
                     <td class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                        <p>@Model.MjPurpose</p>
+                        @if (string.IsNullOrEmpty(@Model.MjTagInfo) || (@Model.PurposeCode != L3Constant.DB_L2.CD_MOKUTEKI.WASH))
+                        {
+                            <p>@Model.MjPurpose</p>
+                        }
+                        else 
+                        {
+                            <p>@Model.MjPurpose@Model.MjTagInfo.Substring(@Model.MjTagInfo.Length - 2, 2)</p> 
+                        }
+                        
                     </td>
                     @*<td><p>渡</p></td>*@
                     <td colspan="2" class="L30337-tdEndDateTime">
@@ -202,14 +220,13 @@
             </div>
         </div>
         <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-        <div class="L30337-divWarning@(warningType == 3 ? "" : " L30337-hidden")">
+        <div class="L30337-divWarning@(warningType == 4 ? "" : " L30337-hidden")">
             <div style="display: flex; height: 100%; flex-direction: column; justify-content: flex-start;">
-                <div style="flex: 0 0 66%;">
-                </div>
-                <div style="flex: 0 0 34%; background-color: rgba(255, 0, 0, 0.3); text-align: center; vertical-align: middle; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div style="flex: 0 0 100%; background-color: rgba(255, 0, 0, 0.3); text-align: center; vertical-align: middle; display: flex; flex-direction: column; justify-content: center; align-items: center;">
                     <p class="L30337-spnCompleted L30337-hidden">完了</p>
                     <p class="L30337-spnDelayed L30337-hidden">遅延</p>
-                    <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
+                    <p class="L30337-spnTeaTimeFirst@((warningType == 3 && Model.ChipType == "1") ? "" : " L30337-hidden")">呈茶</p>
+                    <p class="L30337-spnTeaTime@((warningType == 4) ? "" : " L30337-hidden")">再呈茶</p>
                 </div>
             </div>
         </div>

@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// グループID
             /// </summary>
-            public static readonly int GroupId = 10;
+            public static readonly int GroupId = 12;
         }
 
         /// <summary>
@@ -467,7 +467,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             try
                             {
+                                TVWL229TDTO dto = new TVWL229TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(dto, dtKaoHtt);
                                 CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, GroupId);
+                                this.DbContext.IC9L20130Repository.UpdateNonNotifFaceInfo(kaotutiCd, dto.CdKaohtt);
                             }
                             catch (Exception ex)
                             {
@@ -718,8 +721,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     //項目チェックエラー
                     result.resultCode = wex.ResultCode;
                     result.resultMessage = wex.Message;
-                    resultList.Add(result);
-                    Log.Error(wex.Message);
+                    resultList.Add(result);                    
+                    // おもてなし-1183 sh.ka 2019/07/29 START
+                    //Log.Error(wex.Message);
+                    Log.Error(wex.ToString());
+                    // おもてなし-1183 sh.ka 2019/07/29 END
                     continue;
                 }
                 catch (Exception ex)

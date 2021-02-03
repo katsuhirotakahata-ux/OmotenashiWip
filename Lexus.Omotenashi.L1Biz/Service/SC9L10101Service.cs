@@ -363,7 +363,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     else
                     {
-                        return dto.KjTanto + "SC";
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                        //return dto.KjTanto + "SC";
+                        return dto.KjTanto;
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                     }
 
                 case "03":
@@ -387,7 +390,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         }
                         else
                         {
-                            return dto.KjTanto + "SC";
+                            // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                            //return dto.KjTanto + "SC";
+                            return dto.KjTanto;
+                            // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                         }
                     }
                     else
@@ -399,11 +405,18 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 case "18":
                 case "19":
                     return string.Empty;
+                // おもてなし-1242 2019/11/15 sh.ka START
+                case "20":
+                    return dto.KjTanto;
+                // おもてなし-1242 2019/11/15 sh.ka END
 
                 default:
                     if (!string.IsNullOrEmpty(dto.KjTanto))
                     {
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ST
+                        //return dto.KjTanto + "SC";
                         return dto.KjTanto + "SC";
+                        // おもてなし-926 対応 役職名をSC固定ではなく役職マスタより取得 ED
                     }
                     else
                     {
@@ -464,6 +477,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             new CsvItem(){Column = "NoTel", Name="電話番号"},
             new CsvItem(){Column = "DdHkyotei", Name="引渡年月日"},
             new CsvItem(){Column = "TmHkyotei", Name="引渡時間"},
+            //来店予定リストCSV出力対応 Tsubaki 2018/11/22 START
+            new CsvItem(){Column = "MjGyme", Name="ご用命"},
+            new CsvItem(){Column = "MjTransfer", Name="メモ"},
+            new CsvItem(){Column = "MjRyui", Name="留意事項"},
+            //来店予定リストCSV出力対応 Tsubaki 2018/11/22 END
         };
 
         /// <summary>
@@ -518,22 +536,30 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private string GetCsvValue(CsvItem item, SC9L10101DTO dto, string yoyskuDt)
         {
-            if (item.Property != null &&
-                item.Property.GetValue(dto) != null)
-            {
-                return item.Property.GetValue(dto).ToString();
-            }
-            switch (item.Column)
-            {
-                case "DtYoyaku":
-                    return yoyskuDt.Replace("/", "");
 
-                case "StatusName":
-                    return GetStatusName(dto.CdStatus);
-
-                default:
-                    return string.Empty;
-            }
+			//おもてなし-1021 Tsubaki 2018/11/26 START
+			if (item.Property != null && item.Property.GetValue(dto) != null)
+			{
+				switch (item.Column)
+				{
+					case "DtYoyaku":
+						return yoyskuDt.Replace("/", "");
+					case "MjGyme":
+						return dto.MjGyme.Replace(",", "/").Replace("\"", "”").Replace("&#44;", "，");
+					case "MjTransfer":
+						return dto.MjTransfer.Replace("\"", "”").Replace(",", "，");
+					case "MjRyui":
+						return dto.MjRyui.Replace("\"", "”").Replace(",", "，");
+					default:
+						return item.Property.GetValue(dto).ToString();
+				}
+			}
+			if (item.Column == "StatusName")
+			{
+				return GetStatusName(dto.CdStatus);
+			}
+			return string.Empty;
+			//おもてなし-1021 Tsubaki 2018/11/26 END
         }
 
         /// <summary>
@@ -605,9 +631,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 削除出来なかった場合はエラーを返します
             if (del101tCount == 0)
             {
-                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi START
+                Log.Info(string.Format("削除済 削除不可 yoyakuCd:{0}", yoyakuCd));
+                return -1;
+                //throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi END
             }
-
 
             return 0;
         }
@@ -640,13 +669,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                   , L1Constant.TVWL101TConst.CD_STATUS.Delete
                   , L1Constant.TVWL101TConst.CD_STATUS.NonVisit);
 
-            // 復元出来なかった場合はエラーを返します
-            if (del101tCount == 0)
-            {
-                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
-            }
-
-            return 0;
+            return del101tCount;
         }
 
         /// <summary>

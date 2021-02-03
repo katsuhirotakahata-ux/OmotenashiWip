@@ -57,7 +57,7 @@
 }
 .reservation-information-shimei {
     width: 350px;
-	height: 70px;
+	height: 65px;
 	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
@@ -74,7 +74,7 @@
 
 .reservation-information-shimei-val {
     max-width: 254px;
-	height: 70px;
+	height: 65px;
 	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
@@ -98,7 +98,8 @@
 	color: #daba24;
 	line-height: 1.2;
     overflow: hidden;
-    padding: 10px 0px 0px 5px;
+    /*文言"誕生日"上の名義人 (または、使用者)の名前の位置に合わせる*/
+    /* padding: 10px 0px 0px 5px; */
 }
 .reservation-information-store {
 	float: left;
@@ -297,4 +298,18 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.reservation-information-Birthdays {
+    float:left!important;
+    /*幅*/
+    width:80px!important;
+    /*色*/
+    color: #ff66ff;
+    /*フォントサイズ*/
+    font-size: 18px;
+}
+
+.reservation-information-Kyayobi {
+    padding-top: 5px;
 }

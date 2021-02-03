@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Linq;
+using System.Linq.Expressions;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -185,7 +187,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 来店者/店内情報テーブルの更新
                 cp.GetSettingMaster(L3Constant.L03, l0context);
                 var tAreaCd = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.LEAVE_CANCEL_AREA);
-                count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, registOutside.ChipNo, tAreaCd);
+
+                // Netz東埼玉で発生した障害事象の確認ログ
+                var tenpoAreaTables = this.DbContext.Visitor.GetAreaTableMaster(string.Empty, visitor.CdKaisya, visitor.CdTenpo);
+                var areaTables = tenpoAreaTables.Where(a=>tAreaCd.Equals(a.CdTarea));
+
+                var tTableNo = string.Empty;
+                if (0 < areaTables.Count())
+                {
+                    var l0dbcontext = (L0DbAccess.L0DbAccessContext)l0context.DbContext;
+                    var tvwl310t = l0dbcontext.TVWL310T.Select(visitor.CdKaisya, visitor.CdTenpo, visitor.CdRtt, registOutside.ChipNo);
+                    var areaTable = areaTables.FirstOrDefault(a => tvwl310t.CdTableNo != null && tvwl310t.CdTableNo.Equals(a.NoTable));
+                    if (areaTable  != null)
+                    {
+                        tTableNo = areaTable.NoTable;
+                    }
+                }
+
+                count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, registOutside.ChipNo, tAreaCd, tTableNo);
                 if (count == 0)
                 {
                     throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaitenToRC "
@@ -281,6 +300,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 return TAITEN_CODE_API.RECEP_COMP_ERR;
             }
+
+
+
+            // 呈茶指示登録キャンセルAPI実行
+            if (kentiDate.Value.Date == DateTime.Now.Date)
+            {
+                var si = new ServingInstructInfo();
+                si.rttCd = ro.RttCd;
+                si.chipNo = ro.ChipNo;
+                int intret = 0;
+                si.instructKbn = L3Constant.DB.KB_TSIJIOPR.CANCEL;
+                intret = l0context.TeicyaService.SetSijiCancel(cp.cdKaisya, cp.cdTenpo, new[] { si });
+                if (intret != ReturnCode.SUCCESS)
+                {
+                    //return ret;
+                }
+            }
+
+
 
             // 来店者/同伴者ステータスの生成、情報設定
             var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId) { 

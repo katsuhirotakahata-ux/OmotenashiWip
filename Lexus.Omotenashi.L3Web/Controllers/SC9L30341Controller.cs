@@ -96,7 +96,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
-                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
+                //洗車管理機能有無の情報取得
+                CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
+                string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+                ret = this.Context.SC9L30341.GetViewInfo(CommonParam, washManage);
+                ret.KbServiceDisp = this.GetKbServiceDispVal(CommonParam.cdKaisya, CommonParam.cdTenpo);
                 return PartialView("_TenpoOutList", ret);
             }
             catch (Exception ex)
@@ -123,7 +127,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
-                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word);
+                //洗車管理機能の取得
+                CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
+                string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+                ret = this.Context.SC9L30341.GetViewInfo(CommonParam, washManage, target, word);
+                ret.KbServiceDisp = this.GetKbServiceDispVal(CommonParam.cdKaisya, CommonParam.cdTenpo);
+                ret.WashManage = washManage;
                 return PartialView("_TenpoOutList", ret);
             }
             catch (Exception ex)
@@ -150,7 +159,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
-                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word, rttId, chipNo);
+                //洗車管理機能の取得
+                CommonParam.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
+                string washManage = CommonParam.GetDbSettingVal(L3Constant.L00, L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting);
+
+                ret = this.Context.SC9L30341.GetViewInfo(CommonParam, washManage, target, word, rttId, chipNo);
                 return PartialView("_TenpoOutList", ret);
             }
             catch (Exception ex)
@@ -263,6 +276,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 this.Context.Start();
 
+                // おもてなし-1278 add start 戻り時間変更判定
+                var result = l0context.VisitorChipService.JudgeChangeReturnDate(CommonParam.cdKaisya, CommonParam.cdTenpo, rttId, returnDate.Replace("/", ""), System.Text.RegularExpressions.Regex.Replace(returnTime, ":|-", ""));
+                // おもてなし-1278 add end
+
                 // 戻時間を更新する
                 var ret = l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", returnDate, returnTime);
 
@@ -276,8 +293,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                     if (isValidDate && !string.IsNullOrEmpty(returnTime))
                     {
-                        // 外出時洗車枠取り直し
-                        washInfo = l0context.VehicleWash.SetReservWashRetake(CommonParam, rttId, cnvOutTime);
+                        // おもてなし-1278 add start 戻り時間変更判定
+                        if (result)
+                        {
+                        // おもてなし-1278 add end 戻り時間変更判定
+                            // 外出時洗車枠取り直し
+                            washInfo = l0context.VehicleWash.SetReservWashRetake(CommonParam, rttId, cnvOutTime);
+                        // おもてなし-1278 add start 戻り時間変更判定
+                        }
+                        // おもてなし-1278 add end 戻り時間変更判定
                     }
 
                     if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
@@ -573,13 +597,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                // トランザクション処理の開始
-                //this.Context.Start();
-
                 pAreaMaster = Context.SC9L30341.GetPAreaMaster(CommonParam);
-
-                // コミット
-                //this.Context.Success();
             }
             catch (ArgumentException ex)
             {
@@ -628,7 +646,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
                         if (ret <= 0)
                         {
-                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                            throw new Exception("UpdateVehicleData DbUpdate Err (SC9L30341:UpdateVehicleData UpdateFail)" 
+                                + " kaisya=" + CommonParam.cdKaisya 
+                                + " tenpo=" + CommonParam.cdTenpo
+                                + " rttId=" + rttId.ToString()
+                                + " updateClm=" + updateClm.ToString()
+                                + " param=" + param
+                                );
                         }
                     }
                     else    // 受付が完了していない場合
@@ -637,7 +661,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var ret = Context.SC9L30341.ResetVehicleData(CommonParam, vclCd, rttId, updateClm, param);
                         if (ret <= 0)
                         {
-                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                            throw new Exception("ResetVehicleData DbUpdate Err (SC9L30341:UpdateVehicleData UpdateFail)"
+                                + " kaisya=" + CommonParam.cdKaisya 
+                                + " tenpo=" + CommonParam.cdTenpo
+                                + " vclCd=" + vclCd.ToString()
+                                + " rttId=" + rttId.ToString()
+                                + " updateClm=" + updateClm.ToString()
+                                + " param=" + param
+                                );
                         }
                     }
                 }
@@ -647,7 +678,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                     if (ret <= 0)
                     {
-                        throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                        throw new Exception("InsertVehicleData DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)"
+                                + " kaisya=" + CommonParam.cdKaisya
+                                + " tenpo=" + CommonParam.cdTenpo
+                                + " vclCd=" + vclCd.ToString()
+                                + " rttId=" + rttId.ToString()
+                                + " updateClm=" + updateClm.ToString()
+                                + " param=" + param
+                                );
                     }
                 }
 
@@ -677,6 +715,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
         
+        #endregion
+
+
+        #region サービス表示区分取得処理
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        private string GetKbServiceDispVal(string CdKaisya, string CdTenpo)
+        {
+            var l0context = new L0ServiceContext(FUNC_ID);
+            SettingMasterModel KbServiceDisp = l0context.SettingMaster.GetSettingMaster(CdKaisya, CdTenpo, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
+
+            return KbServiceDisp.SettingValue;
+        }
+
         #endregion
     }
 }

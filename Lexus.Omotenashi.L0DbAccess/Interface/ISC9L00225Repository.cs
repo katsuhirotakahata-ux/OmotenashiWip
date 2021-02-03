@@ -86,6 +86,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
         DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr,string CdCstmr);
+        
+        /// <summary>
+        /// 顧客車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        DataTable GetCarAndCustInfoForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
 
         /// <summary>
         /// ゲートカメラマスタ情報を取得する
@@ -110,8 +122,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="scCode">SC役職コード</param>
         /// <returns>スタッフ情報</returns>
-        DataTable GetSCSyainList(string kaisyaCd, string tenpoCd);
+        DataTable GetSCSyainList(string kaisyaCd, string tenpoCd, string scCode);
 
         /// <summary>
         /// 陸支名称リストを取得

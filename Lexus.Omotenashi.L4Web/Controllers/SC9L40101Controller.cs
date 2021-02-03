@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L4Web.Controllers
 {
+    [System.Web.Mvc.SessionState(System.Web.SessionState.SessionStateBehavior.ReadOnly)]
     public class SC9L40101Controller : BaseController<SC9L40101Model>
     {
         //
@@ -36,6 +37,11 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// 端末区分：iPad用
         /// </summary>
         private const string KB_TANMATSH = "1";
+
+        /// <summary>
+        /// 取得リスト区分：洗車拭き上げ完了リスト用
+        /// </summary>
+        private const string KB_KANRYO = "1";
 
         /// <summary>
         /// 機能ID
@@ -99,6 +105,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
 
+            this.Model.IsLexus = new L0ServiceContext(FuncId).StoreTypeService.IsLexus(cdKaisya, cdTenpo);
             this.Model.PushUserId = FuncId + "@" + cdKaisya + cdTenpo;
             this.Model.CdKaisya = cdKaisya;
             this.Model.CdTenpo = cdTenpo;
@@ -115,21 +122,70 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// <param name="cdSyain">社員コード</param>
         /// <returns>車両リスト</returns>
         [HttpPost]
-        public ActionResult Load(string cdKaisya, string cdTenpo, string cdSyain)
+        public ActionResult LoadVehicleList(string cdKaisya, string cdTenpo, string cdSyain)
         {
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            Log.Trace(string.Format("LoadVehicleList  Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            var watch = Stopwatch.StartNew();
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            var model = new SC9L40101Model();
+            
+            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
+            CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("LoadVehicleList  End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+
+        /// <summary>
+        /// あんどん情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>あんどん情報</returns>
+        [HttpPost]
+        public ActionResult LoadAndon(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            Log.Trace(string.Format("LoadAndon  Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
             var watch = Stopwatch.StartNew();
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
             var model = new SC9L40101Model();
             
             model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(cdKaisya, cdTenpo);
-            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(cdKaisya, cdTenpo);
             CommonParameter cp = new CommonParameter(FuncId, cdKaisya, cdTenpo);
             var washNum = l0Context.VehicleWashMaster.GetVehicleWashWorkerCount(cp, DateTime.Now);
             model.WorkerNumber = washNum.noWPeople;
             model.WashNumberPerHour = washNum.noHourSpec;
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("LoadAndon  End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+
+        /// <summary>
+        /// 完了車両リスト取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>車両リスト</returns>
+        [HttpPost]
+        public ActionResult GetFinishList(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}", cdKaisya, cdTenpo, cdSyain));
+            var watch = Stopwatch.StartNew();
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+            var model = new SC9L40101Model();
+
+            model.WashWaitVehicleList = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, cdSyain, KB_TANMATSH, KB_KANRYO);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -158,7 +214,10 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             try
             {
                 l0Context.Start();
-                int code = l0Context.VehicleWash.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+                int code = l0Context.VehicleWash.SendResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+                if (code == 1101) {
+                    msg = "1101";
+                }
                 l0Context.Success();
             }
             catch (Exception ex)
@@ -166,43 +225,6 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 l0Context.Abort();
                 Log.Error(ex);
                 msg = WebUtil.GetErrorMessage(FuncDivision, FuncName, FuncId);
-            }
-
-            // 通知送信
-            if (msg == SUCCESS_MESSAGE)
-            {
-                // 通知IDの判定
-                string tutiCd = "0";
-                switch (cdStatus)
-                {
-                    case "20":
-                        tutiCd = CARWASH_WAIT;
-                        break;
-                    case "21":
-                        tutiCd = CARWASH_START;
-                        break;
-                    case "22":
-                        tutiCd = CARWASH_COMPLETE;
-                        break;
-                    default:
-                        break;
-                }
-
-                // 通知の内容を作成
-                Dictionary<string, string> parameters = new Dictionary<string, string>();
-                parameters[KAISYA_CD] = cdKaisya;
-                parameters[TENPO_CD] = cdTenpo;
-                if (rttId.HasValue)
-                {
-                    parameters[RTT_CD] = rttId.Value.ToString();
-                }
-
-                Log.Trace("通知送信 開始");
-                // 通知送信
-                // 一度SuccessするとDB接続が切断されるので、インスタンスを再生成
-                l0Context = new L0ServiceContext(FuncId);
-                l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, tutiCd, parameters);
-                Log.Trace("通知送信 終了");
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

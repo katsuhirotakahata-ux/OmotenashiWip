@@ -678,6 +678,47 @@ namespace Lexus.Omotenashi.L0DbAccess
             int count = this.ExecuteNonQuery(cmd);
             return count;
         }
+
+        // おもてなし-1278 add start
+        /// <summary>
+        /// 戻り時間変更判定
+        /// </summary>
+        /// <param name="cdKkaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns>判定結果(false:変更あり true:変更なし)</returns>
+        public VisitorReturnDateDTO JudgeChangeReturnDate(string cdKkaisya, string cdTenpo, decimal? rttId)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+
+                sb.AppendLine("-- 戻り時間の取得");
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  L240V.DD_UMODORI,");
+                sb.AppendLine("  L240V.TM_UMODORI");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL240V L240V");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("      L240V.CD_KAISYA    = :CD_KAISYA");
+                sb.AppendLine("  AND L240V.CD_TENPO     = :CD_TENPO");
+                sb.AppendLine("  AND L240V.CD_RTT       = :CD_RTT");
+
+                cmd.Add(":CD_KAISYA", cdKkaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_RTT", rttId);
+                cmd.CommandText = sb.ToString();
+                Fill(dt, cmd);
+
+                VisitorReturnDateDTO dto = new VisitorReturnDateDTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
+        // おもてなし-1278 add end
+
         #endregion
     }
 }

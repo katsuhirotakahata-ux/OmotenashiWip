@@ -664,6 +664,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             L0ServiceContext l0ServiceContext = new L0ServiceContext(this.ProgramId);
 
+            // おもてなし-1155 y.abe 2019/06/28 START
+            L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+            var dto = l0DbAccessContext.KeyTagLabel.GetKagiTag(rttCd);
+            if (dto == null)
+            {
+                Log.Error(string.Format("来店リストViewが取得できませんでした。 <rttCd:{0}>", rttCd));
+            }
+
+            DataTable dt = l0DbAccessContext.NotifyVisitInfomation.GetNotifyVisitInfoOrg(rttCd);
+            if (dt.Rows.Count == 0)
+            {
+                Log.Error(string.Format("来店通知テーブルが取得できませんでした。 <rttCd:{0}>", rttCd));
+            }
+            // おもてなし-1155 y.abe 2019/06/28 END
+
             Log.Trace(" 鍵タグラベルの印刷 開始");
             l0ServiceContext.KeyTagLabelService.Print(
                                                     kaisyaCd,
@@ -887,6 +902,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 陸支名称DB情報を取得
             int ct = this.DbContext.IC9L20101Repository.GetRikush(rikush);
             return ct;
+        }
+
+        /// <summary>
+        /// 業態コードに"？"または"?"が含まれているかチェック
+        /// </summary>
+        /// <param name="nogyotai">業態コード</param>
+        /// <returns>業態コードに？の有無</returns>
+        /// <remarks>true:有り, false:無し</remarks>
+        public bool CheckContainQuestionMark(string nogyotai)
+        {
+            if (nogyotai.Contains("？") || nogyotai.Contains("?"))
+            {
+                return true;
+            }
+            
+            return false;
         }
         #endregion
     }

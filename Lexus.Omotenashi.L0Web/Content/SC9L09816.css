@@ -1,0 +1,189 @@
+/* 
+================================
+SC9L09816 来店目的(SMB)表示設定
+================================ 
+*/
+
+.SC9L09816-main {
+    width: 1920px;
+    height: 1009px;
+    background: url('../Image/background1.png') no-repeat;
+}
+
+/*  コンテンツエリア
+------------------------*/
+.SC9L09816-contents-area {
+    width: 1920px;
+    height: 944px;
+    padding: 20px 20px 0px 20px;
+}
+
+/*  リストエリア
+------------------------*/
+.SC9L09816-list-area {
+    width: 100%;
+    height: 100%;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+}
+
+/*  リストエリアヘッダー
+------------------------*/
+.SC9L09816-list-header {
+    width: 100%;
+    height: auto;
+    padding: 0px 20px 0px 10px;
+    background: url('../Image/Common/ms_header_tit.png') no-repeat;
+    background-size: 100% 150%;
+}
+
+.SC9L09816-list-column{
+    height: 100px;
+    line-height: 30px;
+    text-align: left;
+    vertical-align:middle;
+    font-size: 25px;
+    padding: 5px 10px 5px 10px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    border-right: 1px solid gray;
+    display: table-cell;
+    word-break: break-all;
+}
+
+.SC9L09816-list-column.hd{
+    text-align: center;
+}
+
+
+.SC9L09816-list-column.pc-name.hd,
+.SC9L09816-list-column.applewatch-name.hd{
+    text-align: left;
+}
+
+.SC9L09816-list-column.pc-name.hd > p,
+.SC9L09816-list-column.applewatch-name.hd > p{
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.SC9L09816-list-column.applewatch-name{
+    border-right: none;
+}
+
+.SC9L09816-list-column.svcategory-cd,
+.SC9L09816-list-column.svcategory-nm,
+.SC9L09816-list-column.smb-item-no,
+.SC9L09816-list-column.maintenance-cd{
+    width:135px;
+    min-width:135px;
+}
+
+.SC9L09816-list-column.duo-type {
+    width:130px;
+    min-width:130px;
+}
+
+.SC9L09816-list-column.smb-item-name,
+.SC9L09816-list-column.maintenance-name {
+    width:310px;
+}
+
+.SC9L09816-list-column.pc-name{
+    width:340px;
+}
+
+.SC9L09816-list-column.applewatch-name{
+    width:220px;
+}
+
+.SC9L09816-list-order {
+    width:120px;
+}
+
+.SC9L09816-list-delete {
+    width:120px;
+}
+
+/*  リストエリアボディ
+------------------------*/
+.SC9L09816-list-body {
+    width: 100%;
+    height: 820px;
+    overflow: auto;
+    scrollbar-base-color: #000;
+    scrollbar-face-color: #4a4a4a;
+    scrollbar-track-color: #303030;
+    scrollbar-arrow-color: #c2c2c2;
+    scrollbar-highlight-color: #767676;
+    scrollbar-shadow-color: #767676;
+    scrollbar-3dlight-color: #767676;
+    scrollbar-darkshadow-color: #1c1c1c;
+    overflow-y: scroll;
+}
+
+
+.SC9L09816-list-low {
+    width: 100%;
+    height: 100px;
+    max-height: 150px;
+    padding: 0px 0px 0px 10px;
+    background-size: 100%;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+}
+
+.SC9L09816-list-column.pc-name:not(.hd),
+.SC9L09816-list-column.applewatch-name:not(.hd){
+    vertical-align:middle;
+    font-size: 25px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    padding: 0px 0px 0px 0px;
+}
+
+.SC9L09816-list-column.svcategory-cd:not(.hd),
+.SC9L09816-list-column.smb-item-no:not(.hd)
+{
+    text-align: right;
+}
+
+.SC9L09816-list-column.pc-name:not(.hd) > input,
+.SC9L09816-list-column.applewatch-name:not(.hd) > input{
+    height: 100px;
+    width:340px;
+    font-size:25px;
+}
+
+.SC9L09816-list-column.applewatch-name:not(.hd) > input{
+    width:220px;
+}
+
+input[type="text"]::-ms-clear {
+    height:40px;
+}
+
+/*  ボタンエリア
+------------------------*/
+.SC9L09816-button-area {
+width: 1920px;
+height: 65px;
+display: flex;
+justify-content: center;
+}
+
+.SC9L09816-button {
+width: 402px;
+height: 46px;
+line-height: 46px;
+float: left;
+background: url('../Image/Common/pop_button.png') no-repeat;
+text-align: center;
+cursor: pointer;
+margin: 10px 100px 10px 10px;
+background-size: 400px 46px;
+}

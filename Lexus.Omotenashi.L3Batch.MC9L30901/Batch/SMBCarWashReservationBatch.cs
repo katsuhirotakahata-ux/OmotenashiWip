@@ -1,5 +1,4 @@
-﻿//using Lexus.Omotenashi.L3Biz.Service;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -9,6 +8,7 @@ using System.Data.Common;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 
@@ -23,6 +23,12 @@ namespace Lexus.Omotenashi.L3Batch
         //サービスコンテキスト生成
         static L3ServiceContext L3ServiceContext;
 
+        private const string FUNC_ID = "MC9L30901";
+
+        static private List<string> m_UpdateRttList;
+
+        static private int m_UpdateYoyakuIdCnt;
+
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -31,13 +37,42 @@ namespace Lexus.Omotenashi.L3Batch
             //バッチ処理開始時間をログ出力
             Log.Info(string.Format("SMBCarWashReservationBatchStart. "));
 
-            //サービスコンテキスト生成
-            L3ServiceContext = new L3ServiceContext("MC9L30901");
+            try
+            {
+                //L0コンテキスト取得
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
 
-            //configから設定値を取得
-            string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-            string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
+                List<BatchTargetTenpoModel> tList = l0ServiceContext.GetBatchTargetTenpoService.GetBatchTargetTenpo(FUNC_ID);
 
+                //サービスコンテキスト生成
+                L3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                // 対象店舗分処理を繰り返す
+                for (int i = 0; i < tList.Count; i++)
+                {
+                    m_UpdateRttList = new List<string>();
+
+                    m_UpdateYoyakuIdCnt = 0;
+
+                    GetCarWashReservProcess(tList[i].CdKaisya, tList[i].CdTenpo);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+
+            //バッチ処理終了メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30901", DateTime.Now);
+
+            //バッチ処理終了時間をログ出力
+            Log.Info(string.Format("SMBCarWashReservationBatchEnd. "));
+        }
+
+        static void GetCarWashReservProcess(string kaisyaCode, string tenpoCode)
+        {
             //設定値をログ出力
             Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode));
 
@@ -46,9 +81,14 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
-                CommonKey commonKey = new CommonKey() {
-                    KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
+                CommonKey commonKey = new CommonKey()
+                {
+                    KaisyaCd = kaisyaCode,
+                    TenpoCd = tenpoCode
                 };
+
+                // SMBCarWashReservation内で使用する会社コード、店舗コード単位のデータ作成
+                SetSMBCarWashReservationCommonData(commonKey);
 
                 // 洗車予約削除対象取得
                 List<MC9L30901Model> delList = GetCancelCarWashReserv(commonKey);
@@ -77,28 +117,41 @@ namespace Lexus.Omotenashi.L3Batch
                     MakeCarWashReserv(commonKey, makeList);
                 }
 
-                // 更新された通知IDを取得する
-                List<string> rttIdList = L3ServiceContext.SMBCarWashReservation.GetUpdateCdRttList();
-
                 // 通知対象有無判定を行う
-                if (0 < rttIdList.Count)
+                if (0 < m_UpdateRttList.Count || 0 < m_UpdateYoyakuIdCnt)
                 {   // 通知対象が有る場合
                     // 作業状況通知を行う
-                    L3ServiceContext.L3PushNotify.SendNotifySMBCarWashReservation(L3ServiceContext.UserId, commonKey);
+                    L3ServiceContext.L3PushNotify.SendNotifySMBCarWashReservation(L3ServiceContext.ProgramId, commonKey);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
-
-            //バッチ処理終了メッセージ、コンソール出力
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30901", DateTime.Now);
-
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("SMBCarWashReservationBatchEnd. "));
         }
+
+        #region 共通データの作成
+        /// <summary>
+        /// 共通データの作成
+        /// </summary>
+        /// <param name="commonKey">共通キークラス</param>
+        /// <returns></returns>
+        static void SetSMBCarWashReservationCommonData(CommonKey commonKey)
+        {
+            try
+            {
+                L3ServiceContext.SMBCarWashReservation.SetCommonKeyData(commonKey.KaisyaCd, commonKey.TenpoCd);
+            }
+            catch (Exception ex)
+            {
+                // エラーログ出力
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                Log.Error(string.Format(" *** SetSMBCarWashReservationService 失敗 *** "));
+            }
+        }
+        #endregion
 
         #region 洗車予約削除
         /// <summary>
@@ -228,11 +281,14 @@ namespace Lexus.Omotenashi.L3Batch
 
             try
             {
+                //洗車管理区分の取得
+                string washmanagekbn = L3ServiceContext.SMBCarWashReservation.GetWashManageKbn();
+
                 // トランザクション
                 cont.Start();
 
                 // 洗車予約削除処理
-                cont.SMBCarWashReservation.UpdateCdJisekiStatus(changeJisekiStInfo);
+                cont.SMBCarWashReservation.UpdateCdJisekiStatus(changeJisekiStInfo, washmanagekbn);
 
                 // コミット
                 cont.Success();
@@ -314,6 +370,12 @@ namespace Lexus.Omotenashi.L3Batch
 
                 //0.1秒間（100ミリ秒）停止する
                 System.Threading.Thread.Sleep(100);
+
+                // おもてなし-1152 cont(L3ServiceContext) が本メソッドのスコープ内のみに存在するため
+                //   更新対象の来店通知IDを m_UpdateRttList に足し込む
+                m_UpdateRttList.AddRange(cont.SMBCarWashReservation.GetUpdateCdRttList());
+
+                m_UpdateYoyakuIdCnt += cont.SMBCarWashReservation.GetUpdateYoyakuIdCnt();
             }
             catch (Exception ex)
             {

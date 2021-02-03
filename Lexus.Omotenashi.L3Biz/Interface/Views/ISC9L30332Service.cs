@@ -17,7 +17,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="param"></param>
         /// <returns></returns>
-        SC9L30332Model GetInitParameter(CommonParameter cp);
+        SC9L30332Model GetInitParameter(CommonParameter cp, string washManage);
 
 
         /// <summary>

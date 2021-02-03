@@ -97,6 +97,20 @@ namespace Lexus.Omotenashi.L2Biz.Models
         }
 
         /// <summary>
+        /// DateTime型を画面表示用に「yyyy/MM/dd HH:mm:ss」形式に変換します。
+        /// </summary>
+        /// <param name="target">変換対象のDateTime</param>
+        /// <returns>返還後の文字列(mm/dd hh:mm)</returns>
+        public string GetDisplayValueOfDateTimeYMD(DateTime? target)
+        {
+            if (target == null)
+            {
+                return string.Empty;
+            }
+            return target.Value.ToString("yyyy/MM/dd HH:mm:ss");
+        }
+
+        /// <summary>
         /// 登録ＮＯ整理番号を画面表示用に0埋め形式に変換します。
         /// </summary>
         /// <param name="target">登録ＮＯ整理番号</param>
@@ -178,7 +192,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns>表示用のスタッフ名</returns>
         public string GetGoyoumei(string goyoumei)
         {
-            return string.IsNullOrWhiteSpace(goyoumei) ? string.Empty : goyoumei.Replace(',', '/');
+            if (string.IsNullOrWhiteSpace(goyoumei))
+            {
+                return string.Empty;
+            }
+
+            string ret = goyoumei.Replace(',', '/');
+            return System.Web.HttpUtility.HtmlDecode(ret);
         }
         #endregion
 

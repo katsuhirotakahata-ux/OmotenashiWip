@@ -221,10 +221,40 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string cdTArea { get; set; }
 
         /// <summary>
+        /// エリア区分
+        /// </summary>
+        [Column("KB_TAREA")]
+        public string kbTArea { get; set; }
+
+        /// <summary>
         /// テーブルNo
         /// </summary>
         [Column("CD_TABLENO")]
         public string cdTableNo { get; set; }
+
+        /// <summary>
+        /// 呈茶アラート表示区分
+        /// </summary>
+        [Column("KB_TEICYAALERT")]
+        public string kbTeicyaAlert { get; set; }
+
+        /// <summary>
+        /// 呈茶同一エリア区分
+        /// </summary>
+        [Column("KB_TEICYAAREA")]
+        public string kbTeicyaArea { get; set; }
+
+        /// <summary>
+        /// 呈茶/再呈茶アラート表示フラグ 
+        /// </summary>
+        [Column("FL_NTEICYA")]
+        public string flNTeicya { get; set; }
+
+        /// <summary>
+        /// 初回呈茶指示フラグ
+        /// </summary>
+        [Column("FL_FTEICYA")]
+        public string flFTeicya { get; set; }
 
         /// <summary>
         /// 同伴者
@@ -346,6 +376,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("FG_TUTIKINSI")]
         public int IsNotice { get; set; }
+
+        /// <summary>
+        /// 洗車RFIDタグ情報
+        /// </summary>
+        [Column("MJ_TAGINFO")]
+        public string MjTagInfo { get; set; }
+
+        /// <summary>
+        /// セルフ洗車紐づけ日時
+        /// </summary>
+        [Column("DT_RFIDLINK")]
+        public string DtRfidLink { get; set; }
 
 
         /// <summary>

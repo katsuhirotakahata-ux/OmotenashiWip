@@ -263,6 +263,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20101RequestXmlData(reqXml);
 
+                //業態コードに"？"または"?"が含まれているかチェック
+                if(l2ServiceContext.IC9L20101Service.CheckContainQuestionMark(xmlData.NoGyotai))
+                {
+                    // 終了コードとメッセージを登録
+                    resultCode = WebServiceUtil.ErrorType.Check + IC9L20101RequestXmlData.ItemID.NoGyotai;
+                    message = WebServiceUtil.ErrorTypeMessage.Check;
+                    resXml = l2ServiceContext.IC9L20101Service.CreateResponseXml(resultCode, message, startDt);
+                    Log.Info(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", xmlData.NoGyotai, IC9L20101RequestXmlData.ItemID.NoGyotai, WebServiceUtil.ValueType.OTHER));
+                    return resXml;
+                }
+
                 //陸支コードDB存在チェック
                 int rikushCount = l2ServiceContext.IC9L20101Service.CheckRikush(xmlData.NoRikush);
 
@@ -277,7 +288,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 var CdKaisya = xmlData.CdKaisya;
                 var CdTenpo = xmlData.CdTenpo;
                 var NoRikush = xmlData.NoRikush;
-                var NoSyasyu = xmlData.NoSyasyu;
+                var NoSyasyu = xmlData.NoSyasyu.PadRight(3, ' ');
                 var NoGyotai = xmlData.NoGyotai;
                 var NoSeiri = xmlData.NoSeiri;
                 var CdKamera = xmlData.CdKamera;
@@ -290,6 +301,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(NoGyotai,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
                             Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                // 登録NO業態コード(全角変換)
+                string UpperNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(NoGyotai,
+                            Microsoft.VisualBasic.VbStrConv.Hiragana |
+                            Microsoft.VisualBasic.VbStrConv.Wide,
                             0x411);
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
@@ -320,7 +336,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             DdKenchi,
                             NoRikush,
                             NoSyasyu,
-                            NoGyotai,
+                            UpperNoGyotaiCd,
                             keyNoSeiriNo,
                             CdGeto,
                             KbSyasyu,
@@ -370,7 +386,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 DdKenchi,
                                 NoRikush,
                                 NoSyasyu,
-                                NoGyotai,
+                                UpperNoGyotaiCd,
                                 keyNoSeiriNo,
                                 CdGeto,
                                 KbSyasyu,
@@ -399,7 +415,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             DtKenti = DateTime.Parse(DdKenchi),
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
-                            CdNogyotai = NoGyotai,
+                            CdNogyotai = UpperNoGyotaiCd,
                             NoNoseiri = keyNoSeiriNo,
                             CdGcamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
@@ -460,7 +476,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     DdKenchi,
                                     NoRikush,
                                     NoSyasyu,
-                                    NoGyotai,
+                                    UpperNoGyotaiCd,
                                     keyNoSeiriNo,
                                     CdGeto,
                                     KbSyasyu,
@@ -582,7 +598,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             DdKenchi,
                                             NoRikush,
                                             NoSyasyu,
-                                            NoGyotai,
+                                            UpperNoGyotaiCd,
                                             keyNoSeiriNo,
                                             CdGeto,
                                             KbSyasyu,
@@ -632,7 +648,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      CdTenpo,
                                      NoRikush,
                                      NoSyasyu,
-                                     NoGyotai,
+                                     UpperNoGyotaiCd,
                                      keyNoSeiriNo);
 
                             //i-CROP-J車両情報顧客情報取得
@@ -641,7 +657,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      CdTenpo,
                                      NoRikush,
                                      NoSyasyu,
-                                     NoGyotai,
+                                     UpperNoGyotaiCd,
                                      keyNoSeiriNo);
 
                             //おもてなし車両情報顧客情報取得
@@ -650,7 +666,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdTenpo,
                                     NoRikush,
                                     NoSyasyu,
-                                    NoGyotai,
+                                    UpperNoGyotaiCd,
                                     keyNoSeiriNo);
 
                             if (dtOmtns == null)
@@ -752,7 +768,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdKaisya = CdKaisya;
                                     carEntity.CdCstmr = customerEntity.CdCstmr;
                                     carEntity.KjRikusim = NoRikush;
-                                    carEntity.CdNogyotaid = NoGyotai;
+                                    carEntity.CdNogyotaid = UpperNoGyotaiCd;
                                     carEntity.MjColor = ChangeUtility.ChangeColorName(CdKaisya, carEntity.MjColor);
                                     //車両情報を保持
                                     carEntity.DtSakusei = DateTime.Now;
@@ -793,7 +809,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdNogyotai = NoGyotai;
                                     carEntity.CdNorikusi = string.Empty;
                                     carEntity.KbNosyasyu = NoSyasyu;
-                                    carEntity.CdNogyotaid = NoGyotai;
+                                    carEntity.CdNogyotaid = UpperNoGyotaiCd;
                                     carEntity.CdNogyotai = keyNoGyotaiCd;
                                     carEntity.NoNoseiri = keyNoSeiriNo;
                                     carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns;
@@ -898,7 +914,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 DdKenchi,
                                                 NoRikush,
                                                 NoSyasyu,
-                                                NoGyotai,
+                                                UpperNoGyotaiCd,
                                                 keyNoSeiriNo,
                                                 CdGeto,
                                                 KbSyasyu,
@@ -968,6 +984,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             }
 
                                             customerEntity.KbSex = customerEntityAi21j.KbSex;
+                                            customerEntity.CdDcstmr = customerEntityAi21j.CdDcstmr;
                                             customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakuse));
                                             customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakume));
                                             customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
@@ -1068,6 +1085,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         }
 
                                         customerEntity.KbSex = customerEntityAi21j.KbSex;
+                                        customerEntity.CdDcstmr = customerEntityAi21j.CdDcstmr;
                                         customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakuse));
                                         customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakume));
                                         customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
@@ -1140,6 +1158,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlException)
             {
@@ -1289,7 +1310,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     result.resultCode = wex.ResultCode;
                     result.resultMessage = wex.Message;
                     resultList.Add(result);
-                    Log.Error(wex.Message);
+                    // おもてなし-1183 sh.ka 2019/07/19 START
+                    //Log.Error(wex.Message);
+                    Log.Error(wex.ToString());
+                    // おもてなし-1183 sh.ka 2019/07/19 END
                 }
                 catch (XmlException xmlEx)
                 {
@@ -1372,6 +1396,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1454,10 +1481,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xmlData = new IC9L20134RequestXmlData(reqXml);
 
                 //来店通知情報を取得する
-                L2DbAccess.DTO.TVW240VDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
+                // 排他フラグ
+                bool haitaFlg = false;
+                L2DbAccess.DTO.TVW240VDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId, ref haitaFlg);
                 if (dto == null)
                 {
-                    resultCode = ResultCode_DataRequired;
+                    if (haitaFlg)
+                    {
+                        resultCode = "5001";
+                        message = "排他エラー";
+                        Log.Info("同タイミングでお出迎え回答受信IFを行ったことによる排他エラー発生。先に処理された方にてお出迎え受信処理は済んでいるため、後に処理された方(排他エラーが発生した方)は、処理中断で問題なし。");
+                    }
+                    else
+                    {
+                        resultCode = ResultCode_DataRequired;
+                    }
                 }
                 else
                 {
@@ -1545,6 +1583,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 resultCode = wex.ResultCode;
                 message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1655,6 +1696,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1754,6 +1798,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     ResultCode = wex.ResultCode,
                     Message = wex.Message
                 });
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -1807,6 +1854,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+            Log.Info(paraXml);
 
             // RequestXML
             IC9L20141RequestXmlData xmlData = null;
@@ -1831,6 +1879,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
             L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, l2ServiceContext);
 
+            //リクエストデータの項目チェック結果を保持
+            List<IC9L20141ResultData> resultList = new List<IC9L20141ResultData>();
+
             // トランザクション開始
             l2ServiceContext.Start();
 
@@ -1849,7 +1900,29 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
 
                     // リクエストデータの項目チェックを実施
-                    l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+                    resultList = l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+                    if (resultList.Count != 0 && !resultList[0].resultCode.Equals(WebServiceUtil.Succeed))
+                    {
+                        // トランザクション終了[ロールバック]
+                        l2ServiceContext.Abort();
+
+                        // ResponseXML生成
+                        resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultList[0].resultCode, resultList[0].resultMessage, rcvTime);
+
+                        using (StringWriter writer = new StringWriter())
+                        {
+                            XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
+                            outXml.Serialize(writer, resData);
+
+                            // エビデンス出力
+                            WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
+
+                            Log.Info(writer.ToString());
+                        }
+
+                        Log.Info(string.Format("{0} WebService End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        return resData;
+                    }
                     // リクエストデータのモジュール固有チェックを実施
                     l2ServiceContext.IC9L20141Service.CheckModuleInput(xmlData);
 
@@ -1863,7 +1936,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty, true);
 
                         // 同一顧客車両の来店通知情報を全て削除する
-                        var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl);
+                        var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl, dto.CdKaisya, dto.CdTenpo);
                         List<decimal> delRttId = new List<decimal>();
                         foreach (var item in raitenTutiList.Where(p => L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(p.CdUkest) ||
                             L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(p.CdUkest) || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(p.CdUkest)))
@@ -1981,6 +2054,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     l2ServiceContext.Abort();
                     resultCode = wex.ResultCode;
                     message = wex.Message;
+                    Log.Info(string.Format("WebServiceException Occurred. ResultCode:{0} Message:{1}", resultCode, message));
+                    // おもてなし-1183 sh.ka 2019/07/19 START
+                    Log.Error(wex.ToString());
+                    // おもてなし-1183 sh.ka 2019/07/19 END
                 }
                 catch (XmlException xmlEx)
                 {
@@ -1999,22 +2076,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     Log.Error(message);
                     Log.Error(ex.StackTrace);
                 }
-                finally
+
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultCode, message, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
                 {
-                    // ResponseXML生成
-                    resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultCode, message, rcvTime);
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
+                    outXml.Serialize(writer, resData);
 
-                    using (StringWriter writer = new StringWriter())
-                    {
-                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
-                        outXml.Serialize(writer, resData);
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
 
-                        // エビデンス出力
-                        WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
-
-                        Log.Info(writer.ToString());
-                    }
-                }
+                    Log.Info(writer.ToString());
+                }                
 
                 Log.Info(string.Format("{0} WebService End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return resData;
@@ -2092,6 +2167,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -2202,6 +2280,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
             }
             catch (XmlException xmlEx)
             {
@@ -2288,8 +2369,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // サービスコンテキスト
             var l0ServiceContext = new L0ServiceContext(FUNC_ID_GET_WELCOME_LIST);
 
-            // トランザクション開始
-            l0ServiceContext.Start();
 
             try
             {
@@ -2306,28 +2385,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // お出迎え指示リスト取得
                 list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
-                // トランザクション終了[コミット]
-                l0ServiceContext.Success();
             }
             catch (WebServiceException wex)
             {
-                // トランザクション終了[ロールバック]
-                l0ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
             }
             catch (InvalidOperationException xmlEx)
             {
-                // トランザクション終了[ロールバック]
-                l0ServiceContext.Abort();
                 Common.ResultCode = WebServiceUtil.XmlError;
                 Common.Message = xmlEx.Message;
                 Log.Error(xmlEx.Message);
             }
             catch (Exception ex)
             {
-                // トランザクション終了[ロールバック]
-                l0ServiceContext.Abort();
                 Common.ResultCode = WebServiceUtil.SystemError;
                 Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
                 Log.Error(ex.Message);

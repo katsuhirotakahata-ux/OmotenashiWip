@@ -24,9 +24,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdMokuteki">来店目的分類</param>
         /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>施設予約リスト</returns>
-        List<FacilityReservationModel> GetFacilityReservationList(string cdMokuteki, decimal cdYoyaku, decimal cdRtt = 0);
+        List<FacilityReservationModel> GetFacilityReservationList(string cdMokuteki, decimal cdYoyaku, string cdKaisya, string cdTenpo, decimal cdRtt = 0);
 
         /// <summary>
         /// 指定された予約ID以外の施設予約リストを取得します。

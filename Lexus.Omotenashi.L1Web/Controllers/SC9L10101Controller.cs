@@ -16,6 +16,8 @@ using System.Text;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L1Biz.Service;
+using System.Reflection;
+using Lexus.Omotenashi.Common.Constant;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -38,6 +40,17 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
         #endregion
 
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FuncId = "SC9L10101";
+
+        #endregion
+
+        #region 公開関数
+        
         /// <summary>
         ///  初期表示
         /// </summary>
@@ -49,6 +62,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 // プッシュID
                 this.Model.PushUserId = "SC9L10101@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                // 設定値マスタから洗車管理区分取得
+                this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                                                                 L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                                                                 L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
             }
 
             return View(this.Model);
@@ -77,7 +94,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. date:{0},displayMode:[1],searchFlag:[2],searchText:[3]", date, displayMode, searchFlag, searchText));
 
-            var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
+            SC9L10101Model todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
+
+            // 設定値マスタから洗車管理区分取得
+            todoList.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                                                           L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
+                                                           L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+            
             var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -185,6 +208,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 var cdyoyakus = yoyakuCd.Split(',');
 
+
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi START
+                int delete = 0;
+
                 foreach (var cdyoyaku in cdyoyakus)
                 {
                     // 来店中か判断
@@ -195,7 +222,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         break;
                     }
 
-                    this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                    delete = this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+
+                    if (delete != 0)
+                    {
+                        result = "8000";
+                        break;
+                    }
+                // 2018/08/24 おもてなし-920対応 ken.takeuchi END
                 }
 
                 // 正常終了時
@@ -311,19 +345,32 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 var cdyoyakus = yoyakuCd.Split(',');
 
+                bool deleteFlg = true;
                 foreach (var cdyoyaku in cdyoyakus)
                 {
-                    this.Context.SC9L10101Service.DeleteCancelReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                    int ret = this.Context.SC9L10101Service.DeleteCancelReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                    if (ret == 0) {
+                        deleteFlg = false;
+                        break;
+                    }
                 }
+                if (deleteFlg)
+                {
+                    // コミット
+                    this.Context.Success();
 
-                // コミット
-                this.Context.Success();
+                    // ReservationBoardへのPush
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
+                    l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
 
-                // ReservationBoardへのPush
-                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L10101");
-                l0ServiceContext.SendNotifyUpdateReservationInfo.Update(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                    Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                }
+                else {
+                    this.Context.Abort();
+                    Log.Info(string.Format("復元処理失敗(既に別端末にて復元済み) yoyakuCd:{0}", yoyakuCd));
+                    result = "7000";
+                    message = "既に別端末にて、復元済みです。";
+                }
             }
             catch (Exception ex)
             {
@@ -337,5 +384,33 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             return Json(new { ResultCode = result, Message = message });
         }
 
+        #endregion
+
+        #region 非公開関数
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(FuncId);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
+        }
+
+        #endregion
     }
 }

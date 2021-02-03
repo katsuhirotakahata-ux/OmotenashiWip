@@ -68,11 +68,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 待ち外出区分
             reservation.KbUmatigaisyutu = GetTableData(notifyVisitData, "KB_UMATIGAISYUTU");
 
+            // 休憩外出フラグ
+            reservation.FgKyukeigaisyutu = GetTableData(notifyVisitData, "FG_KYUKEIGAISYUTU");
+
             // 来店目的名称
             reservation.MjUmokuteki = GetTableData(notifyVisitData, "MJ_UMOKUTEKI");
 
-            // 待ち外出処理
-            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(reservation.KbUmatigaisyutu))
+            // 待ち外出処理("外出"または"休憩外出"の場合)
+            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(reservation.KbUmatigaisyutu) || L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(reservation.FgKyukeigaisyutu))
             {
                 // 外出の場合、戻り時間取得
                 string ddUmodori = GetTableData(notifyVisitData, "DD_UMODORI");
@@ -267,7 +270,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
                     {
                         detail.FacilityReservationList = this.ServiceContext.FacilityReservationService
-                            .GetFacilityReservationList(detail.CdUmokuteki, GetTableRowDataDecimal(row, "CD_YOYAKU"), rttCd);
+                            .GetFacilityReservationList(detail.CdUmokuteki, GetTableRowDataDecimal(row, "CD_YOYAKU"), kaisyaCd, tenpoCd, rttCd);
 
                     }
                     detailList.Add(detail);

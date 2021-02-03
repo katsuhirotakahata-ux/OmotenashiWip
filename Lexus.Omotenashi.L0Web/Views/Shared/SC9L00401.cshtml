@@ -1,4 +1,14 @@
-﻿<div id="headerArea" class="header">
+﻿@{
+    // レクサス店ロゴのパス
+    string lexusLogo = Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png");
+
+    // チャネル店ロゴのパス
+    string channelLogo = Url.Content(WebUtil.PathPrefix + "/Image/channel_e-crb_logo.png");
+
+    // メニューリスト表示 "0"(非表示) "1"(表示)
+    string displayMenuList = ViewData.ContainsKey("DisplayType") ? "0" : "1";
+}
+<div id="headerArea" class="header">
   <div class="title">@ViewBag.Title</div>
   <div class="setting">
     <ul id="header-setting">
@@ -13,11 +23,11 @@
   </div>
   <div class="log">
       <ul id="header-menu">
-        <li><img id="header-logo" class="header-logo" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")" alt="LEXUS" />
+        <li><img id="header-logo" class="header-logo" src="" alt="" />
+        <script type="text/javascript">
+            SC9L00401.GetMenuList('@Url.Content(WebUtil.PathPrefix + "/SC9L00401/Load")', '@lexusLogo', '@channelLogo', '@displayMenuList');
+        </script>
           <ul id="header-menu-list">
-            <script type="text/javascript">
-                writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
-            </script>
           </ul>
         </li>
       </ul>

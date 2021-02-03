@@ -1,42 +1,66 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 
-@if (Model.VehicleWashNumber != null) 
+@if (Model.VehicleWashNumber != null)
 {
+
       <div class="schedule-number">
-        <div class="schedule-number-name">洗車待ち時間</div>
-        <div class="schedule-number-num" id="wait-num">@Model.CarWashWaitTime</div>
-        <div class="MngChipTitle CarWashTxt2">分</div>
+          <div id="AndonCarWashLoadingIcon">
+              <img id="AndonCarWashimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+          </div>
+          <div class="schedule-number-name">洗車待ち時間</div>
+          <div class="schedule-number-num" id="wait-num">@Model.CarWashWaitTime</div>
+          <div class="MngChipTitle CarWashTxt2">分</div>
       </div>
-      <div class="schedule-number">
+      <div class="schedule-number">          
+        <div id="AndonVehicleWashWaitLoadingIcon">
+            <img id="AndonVehicleWashWaitimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+        </div>
         <div class="schedule-number-name">洗車待ち</div>
         <div class="schedule-number-num" id="wait-num">@Model.VehicleWashNumber.wait.TotalNumber</div>
       </div>
       <div class="schedule-number">
+        <div id="AndonVehicleWashCompLoadingIcon">
+            <img id="AndonVehicleWashCompimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+        </div>
         <div class="schedule-number-name">完了台数</div>
         <div class="schedule-number-num" id="finish-num">@Model.VehicleWashNumber.comp.TotalNumber</div>
       </div>
       <div class="schedule-number">
-        <div class="schedule-number-name">作業人数</div>
-        <div class="schedule-number-num" id="sonota-num">@Model.WorkerNumber</div>
-      </div>
-    
+          <div id="AndonWorkerLoadingIcon">
+              <img id="AndonWorkerimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+          </div>
+              <div class="schedule-number-name">作業人数</div>
+              <div class="schedule-number-num" id="sonota-num">@Model.WorkerNumber</div>    
+      </div>    
 }
 else
 {
       <div class="schedule-number">
-        <div class="schedule-number-name">洗車待ち時間</div>
-        <div class="schedule-number-num" id="wait-num"></div>
+          <div id="AndonCarWashLoadingIcon">
+              <img id="AndonCarWashimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+          </div>
+          <div class="schedule-number-name">洗車待ち時間</div>
+          <div class="schedule-number-num" id="wait-num"></div>
       </div>
-      <div class="schedule-number">
+      <div class="schedule-number">          
+        <div id="AndonVehicleWashWaitLoadingIcon">
+            <img id="AndonVehicleWashWaitimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+        </div>
         <div class="schedule-number-name">洗車待ち</div>
         <div class="schedule-number-num" id="wait-num"></div>
       </div>
       <div class="schedule-number">
+        <div id="AndonVehicleWashCompLoadingIcon">
+            <img id="AndonVehicleWashCompimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+        </div>
         <div class="schedule-number-name">完了台数</div>
         <div class="schedule-number-num" id="finish-num"></div>
       </div>
       <div class="schedule-number">
-        <div class="schedule-number-name">作業人数</div>
-        <div class="schedule-number-num" id="sonota-num"></div>
+          <div id="AndonWorkerLoadingIcon">
+              <img id="AndonWorkerimgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+          </div>
+              <div class="schedule-number-name">作業人数</div>
+              <div class="schedule-number-num" id="sonota-num"></div>
       </div>
 }
