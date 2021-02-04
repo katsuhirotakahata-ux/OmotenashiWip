@@ -168,6 +168,7 @@
     <Compile Include="Models\SC9L09803Model.cs" />
     <Compile Include="Models\SC9L09814Model.cs" />
     <Compile Include="Models\SC9L09813Model.cs" />
+    <Compile Include="Models\SC9L09912Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\SystemUrlMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
