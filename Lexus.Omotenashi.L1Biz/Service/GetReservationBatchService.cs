@@ -185,6 +185,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// ストール表示区分:エンジニア単位
         /// </summary>
         const string ENGINEER_UNIT = "1";
+
+        /// <summary>
+        /// OracleExceptionエラーコード
+        /// </summary>
+        const string OracleException_00001 = "ORA-00001";
         #endregion
 
         /// <summary>
@@ -238,13 +243,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId);
                     //ご用命集約情報更新(予約ID)
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
                 }
                 if (omotenashiShukkoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId);
                     //ご用命集約情報更新(予約ID)
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
                 }
             }
 
@@ -912,7 +917,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
+                UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
             }
 
             // サービス飛び込みとの紐付け
@@ -940,7 +945,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                     // 予約に紐づくご用命の来店通知IDを更新する
                     l0Context.GoyomeiService.UpdateCdRtuke(decimal.Parse(update.CdYoyaku), decimal.Parse(update.CdRtt));
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Parse(update.CdRtt) });
+                    UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Parse(update.CdRtt) });
                 }
             }
 
@@ -1016,7 +1021,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
+                    UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
                 }
             }
         }
@@ -1509,6 +1514,87 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 this.DbContext.Updreservation.UpdReservation(dto);
             }
+        }
+
+        /// <summary>
+        /// ご用命登録
+        /// </summary>
+        /// <param name="cdkaisya"></param>
+        /// <param name="cdtenpo"></param>
+        /// <param name="cdyoyaku"></param>
+        private void UpdateGoyomeiAggregation(string cdkaisya, string cdtenpo, decimal cdyoyaku)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            try
+            {
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(cdkaisya, cdtenpo, cdyoyaku);
+            }
+            catch (Exception ex)
+            {
+                if (IsUniqueConstraintException(ex))
+                {
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", cdkaisya, cdtenpo, cdyoyaku));
+                }
+                else
+                {
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// ご用命登録
+        /// </summary>
+        /// <param name="cdkaisya"></param>
+        /// <param name="cdtenpo"></param>
+        /// <param name="cdyoyaku"></param>
+        private void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyoumeiagg)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            try
+            {
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = goyoumeiagg.CdKaisya, CdTenpo = goyoumeiagg.CdTenpo, CdCstmr = goyoumeiagg.CdCstmr, CdVcl = goyoumeiagg.CdVcl, CdRtuke = goyoumeiagg.CdRtuke });
+            }
+            catch (Exception ex)
+            {
+                if (IsUniqueConstraintException(ex))
+                {
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdRtuke:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
+                }
+                else
+                {
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 例外が一意制約違反かチェックする
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <return>チェック結果(true:一意制約違反である)</return>
+        private bool IsUniqueConstraintException(Exception ex)
+        {
+            //引数チェック
+            if(ex == null)
+            {
+                return false;
+            }
+
+            if(ex.Message != null && ex.Message.Contains(OracleException_00001))
+            {
+                return true;
+            }
+
+            var innerEx = ex.InnerException;
+
+            if (innerEx != null)
+            {
+                //Exceptionを格納している場合は再帰的にチェック
+                return IsUniqueConstraintException(innerEx);
+            }
+
+            return false;
         }
     }
 }
