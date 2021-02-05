@@ -1,11 +1,15 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Caching;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -23,14 +27,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private static Ai21OutsideHoursJudgementService Instance = null;
 
         /// <summary>
-        /// インスタンス生成用ロックオブジェクト
+        /// ロックオブジェクト
         /// </summary>
-        private static Object InstanceLockObject = new Object();
+        private static Object LockObject = new Object();
 
         /// <summary>
-        /// キャッシュ更新用ロックオブジェクト
+        /// ai21運用情報用キャッシュ
         /// </summary>
-        private static Object CacheLockObject = new Object();
+        private Cache Ai21Cache = null;
+
+        #endregion
+
+        #region 非公開定数
+
+        /// <summary>
+        /// キャッシュキー:ai21接続結果
+        /// </summary>
+        private string CACHE_KEY_CONNECTION_STATUS = "connectionStatus";
+
+        /// <summary>
+        /// キャッシュキー:結果更新時間
+        /// </summary>
+        private string CACHE_KEY_UPDATE_DATETIME = "updateDatetime";
+
+        /// <summary>
+        /// 設定値マスタ取得用会社コード
+        /// </summary>
+        private string AI21_KAISYA_CD = "**";
+
+        /// <summary>
+        /// 設定値マスタ取得用会社コード
+        /// </summary>
+        private string AI21_TENPO_CD = "***";
+
+        /// <summary>
+        /// ai21稼働判定-閾値(分) デフォルト値
+        /// </summary>
+        private int AI21_OPERATING_DECISION_THRESHOLD_DEFAULT = 0;
 
         #endregion
 
@@ -56,8 +89,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>ai21時間外判定共通クラスのインスタンス</returns>
         public static Ai21OutsideHoursJudgementService GetInstance(L0ServiceContext serviceContext) {
 
-            // 多重生成されないように排他ロックをかける
-            lock (InstanceLockObject)
+            // 排他ロック
+            lock (LockObject)
             {
                 if (Instance == null)
                 {
@@ -77,18 +110,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 入力チェック
             if (connectionStatus == null) {
-                throw new ArgumentException("必須エラー：引数:connectionStatus");
+                throw new ArgumentException("必須エラー：引数:connectionStatusがNullです");
             }
 
             if (updateDatetime == null)
             {
-                throw new ArgumentException("必須エラー：引数:updateDatetime");
+                throw new ArgumentException("必須エラー：引数:updateDatetimeがNullです");
             }
             
-            // 多重更新がされないように排他ロック
-            lock (CacheLockObject)
+            // 排他ロック
+            lock (LockObject)
             {
-                // TODO 実装する
+                // キャッシュがない場合は生成
+                if (Ai21Cache == null)
+                {
+                    Ai21Cache = new Cache();
+                }
+
+                // ai21運用情報を登録(または上書き)
+                // 補足：キャッシュの有効期限はサーバがシステムメモリを解放する時まで
+                Ai21Cache.Insert(CACHE_KEY_CONNECTION_STATUS, connectionStatus);
+                Ai21Cache.Insert(CACHE_KEY_UPDATE_DATETIME, updateDatetime);
             }
         }
 
@@ -99,8 +141,90 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>ai21接続可否 ture:ai21利用可能 false:ai21利用不可</returns>
         public bool IsAi21Usable() 
         {
-            // TODO 実装する
-            return true;
+            // ai21接続結果
+            var connectionStatus = default(string);
+            // 結果更新時間(yyyyMMddHHmmss)
+            var updateDatetime = default(string);
+
+            // 現在時刻
+            var currentDatetime = DateTime.Now;
+
+            // キャッシュがある場合
+            if (Ai21Cache != null)
+            {
+                // キャッシュからai21運用情報を取得
+                connectionStatus = (string) Ai21Cache.Get(CACHE_KEY_CONNECTION_STATUS);
+                updateDatetime = (string) Ai21Cache.Get(CACHE_KEY_UPDATE_DATETIME);
+
+                // キャッシュ内の情報をデバッグログ出力
+                Log.Trace("ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
+
+                // ai21接続結果が接続可である場合
+                if (connectionStatus == L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off)
+                {
+                    return true;
+                }
+
+                // ■■■以降はai21接続結果が接続不可である場合の処理■■■
+                // 設定値マスタからai21稼働判定-閾値(分)を取得
+                var setting = ServiceContext.SettingMaster.GetSettingMaster(
+                    AI21_KAISYA_CD,
+                    AI21_TENPO_CD, 
+                    L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    L0Constant.TVWL003MConst.L0.Ai21OperatingDecisionThreshold.CdSetting);
+
+                // 閾値
+                var threshold = default(int);
+
+                // ai21稼働判定-閾値(分)の設定値が存在しない場合または、
+                // 設定値が不正値である場合はデフォルト値を設定
+                if (setting == null || !Int32.TryParse(setting.SettingValue, out threshold))
+                {
+                    threshold = AI21_OPERATING_DECISION_THRESHOLD_DEFAULT;
+                }
+
+                // 現在時刻 - 結果更新時間が閾値以上であれば利用可とする
+                var elapsedTime = currentDatetime - DateTime.ParseExact(updateDatetime, "yyyyMMddHHmmss", null);
+                if (elapsedTime.Minutes >= threshold) 
+                {
+                    return true;
+                }
+
+                // 閾値未満であれば利用不可とする
+                return false;
+            }
+
+            // ■■■以降はキャッシュがない場合の処理■■■
+            // ai21運用情報を取得
+            var dto = DbContext.OC9L09910.GetAi21OperationInfo();
+
+            // 結果が取得できなかった場合、デフォルト設定をする
+            if (dto == null || dto.ConnectionStatus == null
+                || dto.ConnectionStatus == String.Empty)
+            {
+                Log.Info("ai21運用情報を取得できませんでした。デフォルト設定で処理を継続します");
+                connectionStatus = L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off;
+                updateDatetime = currentDatetime.ToString("yyyyMMddHHmmss");
+            }
+            else
+            {
+                connectionStatus = dto.ConnectionStatus;
+                updateDatetime = dto.UpdateDateTime.ToString("yyyyMMddHHmmss");
+            }
+
+            // キャッシュ設定
+            UpdateAi21OperationInfo(connectionStatus, updateDatetime);
+
+            // 取得したai21運用情報をデバッグログ出力
+            Log.Trace("ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
+
+            // ai21接続結果が接続可である場合
+            if (connectionStatus == L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off) {
+                return true;
+            }
+
+            // ai21接続結果が接続不可である場合
+            return false;
         }
 
         #endregion
