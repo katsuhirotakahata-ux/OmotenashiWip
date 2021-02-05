@@ -211,6 +211,7 @@
     <Compile Include="Models\GoyomeiAggregationModel.cs" />
     <Compile Include="Models\SC9L09816Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\Ai21OutsideHoursJudgementService.cs" />
     <Compile Include="Service\BC9L09904Service.cs" />
     <Compile Include="Service\BC9L09908Service.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
@@ -223,6 +224,7 @@
     <Compile Include="Service\IC9L00306Service.cs" />
     <Compile Include="Service\IC9L09902Service.cs" />
     <Compile Include="Service\InformationMarkService.cs" />
+    <Compile Include="Service\Interface\IAi21OutsideHoursJudgementService.cs" />
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
     <Compile Include="Service\Interface\IBC9L09908Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
