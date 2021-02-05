@@ -67,6 +67,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion プロパティ
 
+        #region 定数
+        /// <summary>
+        /// エラーコード(戻り値)
+        /// </summary>
+        private const int RET_ERROR = -1;
+
+        /// <summary>
+        /// エラーコード(一意制約エラー)
+        /// </summary>
+        private const int DB_DUPLICATE = -2;
+        #endregion
+
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
@@ -932,10 +944,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
 
+            var ret = RET_ERROR;
+
             try
             {
                 Context.Start();
-                var ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, chipNo, delayCheck, compCheck);
+                
+                // 作業完了報告登録
+                ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, chipNo, delayCheck, compCheck);
+                
                 Context.Success();
 
                 string kbn = null;
@@ -967,9 +984,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                // 一意制約違反でcatchされた場合はデータ重複エラーのエラーコードをセットする
+                if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint))
+                {
+                    ret = DB_DUPLICATE;
+                }
+
+                switch (ret)
+                {
+                    case DB_DUPLICATE:    // ORA-00001:一意制約違反
+                        Log.Info(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        break;
+                    default:
+                        Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        break;
+                }
+
+                this.Context.Abort();
+
+                return Json(ret);
             }
             finally
             {

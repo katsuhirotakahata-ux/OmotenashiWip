@@ -44,7 +44,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// エラーコード
         /// </summary>
-        private const int DB_DUPLICATE = -2;
+        private const int OTHER_ERROR = -1;     //その他エラー
+        private const int DB_DUPLICATE = -2;    //データ重複エラー
         
         /// <summary>
         /// 外出エリア移動かの区分
@@ -737,14 +738,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                this.Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
 
                 // 一意制約違反でcatchされた場合はデータ重複エラーのエラーコードをセットする
                 if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint)) {
                     ret = DB_DUPLICATE;
                 }
 
+                // 一意制約違反の場合はInfoログに出力する
+                switch(ret){
+                    case DB_DUPLICATE:
+                        Log.Info(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        break;
+                    default:
+                        ret = OTHER_ERROR;
+                        Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        break;
+                }
+
+                this.Context.Abort();
             }
 
             Log.Trace(cp.TraceEnd());
