@@ -25,14 +25,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         #endregion
 
-        #region 公開定数
-
-        #endregion
-
-        #region 非公開定数
-
-        #endregion
-
         #region 公開関数
 
         /// <summary>
@@ -43,10 +35,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             return View();
         }
-
-        #endregion
-
-        #region 非公開関数
 
         #endregion
     }
