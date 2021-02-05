@@ -1559,7 +1559,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 if (IsUniqueConstraintException(ex))
                 {
-                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdVcl:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdRtuke:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
                 }
                 else
                 {
