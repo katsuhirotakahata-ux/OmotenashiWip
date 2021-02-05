@@ -1134,6 +1134,15 @@ var L30333Const
         },
 
         /**
+         * aJaxエラー時の処理(チップ移動情報登録失敗時)
+         */
+        aJaxErrChipMoveFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+            var logLevel = L3Const2.MESSAGE.ERR;
+            var dialogMsg = L30333Model.ErrMsg['MSG30333003'];
+            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
+        },
+
+        /**
          * aJaxエラー時の処理(再呈茶警告ラベル押下時)
          */
         aJaxErrCheckTsijiFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
@@ -2234,30 +2243,39 @@ var L30333Const
         moveTable: function (rttId, chipNo, tsijiKb, warningtype, fteicyaflg,
                                                       areaCd, areaKb, tableNo, teicyaalertKb, teicyaareaKb,
                                                       fromArea, fromAreaKb, fromTable, fromTeicyaAlertKb, fromTeicyaAreaKb) {
-            var p = L3Common.post(L30333Model.Setting.Action.MOVE_TABLE,
-                {
-                    rttId: rttId,
-                    chipNo: chipNo,
-                    tsijiKb: tsijiKb,
-                    warningtype: warningtype,
-                    fteicyaflg: fteicyaflg,
-                    toArea: areaCd,
-                    toAreaKb: areaKb,
-                    toTable: tableNo,
-                    toTeicyaAlertKb: teicyaalertKb,
-                    toTeicyaAreaKb: teicyaareaKb,
-                    fromArea: fromArea,
-                    fromAreaKb: fromAreaKb,
-                    fromTable: fromTable,
-                    fromTeicyaAlertKb: fromTeicyaAlertKb,
-                    fromTeicyaAreaKb: fromTeicyaAreaKb
-                })
-            p.done(function (data) {
-                if (data == -1) {
-                    L30333.errorDialog(2, '店内顧客位置', L3Common.formatString('来店通知ID:{0},チップNo:{1},移動先店内エリア:{2},移動先テーブル:{3}', rttId, chipNo, areaCd, tableNo));
+
+            var logMsg = L30333Model.ErrMsg['MSG30333003'];
+
+            // お客様チップのテーブル移動登録
+            var url = L30333Model.Setting.Action.MOVE_TABLE;
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+                tsijiKb: tsijiKb,
+                warningtype: warningtype,
+                fteicyaflg: fteicyaflg,
+                toArea: areaCd,
+                toAreaKb: areaKb,
+                toTable: tableNo,
+                toTeicyaAlertKb: teicyaalertKb,
+                toTeicyaAreaKb: teicyaareaKb,
+                fromArea: fromArea,
+                fromAreaKb: fromAreaKb,
+                fromTable: fromTable,
+                fromTeicyaAlertKb: fromTeicyaAlertKb,
+                fromTeicyaAreaKb: fromTeicyaAreaKb
+            };
+
+            var p = L3Common.post(url, param);
+            p.done(function (data, textStatus, xhr) {
+                if (data != 0) {
+                    // エラーダイアログとログ出力
+                    L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, logMsg);
                 }
             });
-            p.fail(L30333.aJaxErr('moveTable'))
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                L30333.aJaxErrChipMoveFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param)
+            });
         },
 
         /**
