@@ -52,7 +52,14 @@ var L30332Const;
 
         CHIP_SIZE: 92,
 
-        DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
+        DRAG_DISTANCE: 30,                        // ドラッグ開始と判定するまでの移動量
+
+        ERROR_TYPE: {
+            TIMEOUT: 'timeout',                 // ajax通信時のtextStatusの値でエラー判別する際に使用
+        },
+        RESULT_CODE: {
+            DB_DUPLICATE: -2,                 // ajax通信時の返却値の判別に使用
+        },
 
 
     },
@@ -1608,7 +1615,8 @@ var L30332Const;
                              if ($.isFunction(callback)) {
                                  callback();
                              }
-                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown);
+                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown,
+                                 L30332Model.Setting.Action.GetAllCstmr, "");
                              dfd.reject();
                          });
             return dfd.promise();
@@ -1631,11 +1639,12 @@ var L30332Const;
                           },
 
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown,
+                                  L30332Model.Setting.Action.GetTFloorCstmr, "cdTFloor=" + aTFloor);
                           });
         },
 
-        /* 来店単位の顧客情報を取得する */
+        /* (不到達メソッド)来店単位の顧客情報を取得する */
         GetRttCstmrInfo: function (aRtt) {
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmr, { rttId: rtt },
@@ -1647,7 +1656,7 @@ var L30332Const;
                           });
         },
 
-        /* 来店単位の顧客情報を取得する */
+        /* (不到達メソッド)来店単位の顧客情報を取得する */
         GetRttCstmrPic: function (aRtt) {
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmrFloor, { rttId: aRtt },
@@ -1667,7 +1676,7 @@ var L30332Const;
                           });
         },
 
-        /* チップ単位の顧客情報を取得する */
+        /* (不到達メソッド)チップ単位の顧客情報を取得する */
         GetChipCstmrInfo: function (aRtt, aNoChip) {
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetChipCstmr, { rttId: rtt, noChip: aNoChip },
@@ -1688,7 +1697,13 @@ var L30332Const;
                               L30332.setScChipStatusEvent($(L30332Const.SC_STATUS));
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown);
+                              if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
+                                  L30332Biz.aJaxErr2(L30332Model.ErrMsg[19], L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
+                                     L30332Model.Setting.Action.GetSc, {}, L3Const2.MESSAGE.INFO);
+                              } else {
+                                  L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown,
+                                     L30332Model.Setting.Action.GetSc, "");
+                              }
                           });
         },
 
@@ -1847,16 +1862,32 @@ var L30332Const;
         /* 作業報告登録 */
         SetWorkStatus: function (arttId, adelay, acomp, achipno) {
 
-            L3Common.post(L30332Model.Setting.Action.SetWorkStatus,
-                          {
-                              rttId: arttId,
-                              delay: adelay,
-                              comp: acomp,
-                              chipno: achipno
-                          },
+            var url = L30332Model.Setting.Action.SetWorkStatus;
+            var param = {
+                rttId: arttId,
+                delay: adelay,
+                comp: acomp,
+                chipno: achipno
+            };
+
+            L3Common.post(url,
+                          param,
                           function (data, textStatus, xhr) {
                               if (data != "0") {
-                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[6]);
+                                  var dialogMsg = '';
+                                  var logMsg =  L30332Model.ErrMsg[6];
+                                  var logLevel = 0;
+
+                                  if (data == L30332Const.RESULT_CODE.DB_DUPLICATE.toString()) {
+                                      dialogMsg = L30332Model.ErrMsg[20];
+                                      logLevel = L3Const2.MESSAGE.INFO;
+                                  } else {
+                                      dialogMsg = L30332Model.ErrMsg[6];
+                                      logLevel = L3Const2.MESSAGE.ERR;
+                                  }
+
+                                  // 共通エラー処理の呼び出し
+                                  L30332Biz.aJaxRetunCodeErr(dialogMsg, logMsg, data, xhr, textStatus, url, param, logLevel);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1910,18 +1941,34 @@ var L30332Const;
         /* 再呈茶 */
         SetTeicyaResponce: function (rttId, chipNo) {
 
-            L3Common.post(L30332Model.Setting.Action.SetTeicyaResponce,
-                          {
-                              rttId: rttId,
-                              chipNo: chipNo,
-                          },
+            var url = L30332Model.Setting.Action.SetTeicyaResponce;
+            var param = {
+                rttId: rttId,
+                chipNo: chipNo,
+            };
+
+            L3Common.post(url,
+                          param,
                           function (data, textStatus, xhr) {
                               if (data != "0") {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[9]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
+                              var dialogMsg = "";
+                              var logLevel = 0;
+
+                              if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
+                                  dialogMsg = L30332Model.ErrMsg[19];
+                                  logLevel = L3Const2.MESSAGE.INFO;
+                              } else {
+                                  dialogMsg = L30332Model.ErrMsg[9];
+                                  logLevel = L3Const2.MESSAGE.ERR;
+
+                              }
+
+                              // 共通エラー処理の呼び出し
+                              L30332Biz.aJaxErr2(dialogMsg, L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown, url, param, logLevel);
                           });
         },
 
@@ -2109,14 +2156,23 @@ var L30332Const;
         },
 
         /* aJaxエラー時の処理 */
-        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
-            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-            if (msg != undefined && msg != "") {
-                msg = msg + ":";
-            }
-            console.error(msg + err);
+        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown, url, param) {
             L3Common.LoadComplete();
-            Common.errorLog(msg + err); // サーバーにエラーlog送信
+
+            // ログ出力する文字列を生成
+            var detailLog = msg;
+            detailLog += L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, param);
+
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            // サーバーにlog送信
+            if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
+                // タイムアウトはインフォログに出力
+                Common.infoLog(detailLog);
+            } else {
+                Common.errorLog(detailLog);
+            }
         },
 
         /* aJaxエラー時の処理 */
@@ -2144,7 +2200,65 @@ var L30332Const;
             L3Common.ErrDailog(msg + err);
             L3Common.LoadComplete();
             Common.errorLog(msg + err); // サーバーにエラーlog送信
-        }
+        },
+
+        /*
+         * aJaxエラー時の処理
+         * 対応No:不具合-120
+         * aJaxErr()との違い：
+         * 　①ログ出力形式
+         * 　　→引数の数が異なる
+         * 　②タイムアウト時はInfoログで出力
+         * 　③ダイアログ出力とログ出力でメッセージが異なる
+         */
+        aJaxErr2: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param,logLevel) {
+            L3Common.ErrDailog(dialogMsg);
+            L3Common.LoadComplete();
+
+            // ログ出力する文字列を生成
+            var detailLog = logMsg;
+            detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
+
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            // サーバーにlog送信
+            switch (logLevel) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                default:
+                    Common.errorLog(detailLog);
+                    break;
+            }
+        },
+
+
+        /*
+         * ajaxのリターンコードがエラー時の処理
+         * 対応No:不具合-115
+         */
+        aJaxRetunCodeErr: function (dialogMsg, logMsg, resultCode, XMLHttpRequest, textStatus, url, param, logLevel) {
+            L3Common.ErrDailog(dialogMsg);
+            L3Common.LoadComplete();
+
+            // ログ出力する文字列を生成
+            var detailLog = logMsg;
+            detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, resultCode, url, JSON.stringify(param));
+
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            // サーバーにlog送信
+            switch (logLevel) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                default:
+                    Common.errorLog(detailLog);
+                    break;
+            }
+        },
     };
 
 })();
