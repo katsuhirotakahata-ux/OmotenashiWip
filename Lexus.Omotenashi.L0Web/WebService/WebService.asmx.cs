@@ -680,6 +680,36 @@ namespace Lexus.Omotenashi.L0Web.WebService
             Log.Info(string.Format("{0} WebService End. elapsed:{1}", methodName, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
+
+        /// <summary>
+        /// ai21情報連携登録IF
+        /// </summary>
+        /// <param name="paraXml">RequestXML</param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L09911ResponseXmlData IC9L09911(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            // RequestXML
+            IC9L09911RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L09911ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var Detail = new IC9L09911ResponseXmlData.RootDetail()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+            return resData;
+        }
         #endregion
     }
 }
