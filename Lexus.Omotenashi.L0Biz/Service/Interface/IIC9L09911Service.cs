@@ -22,6 +22,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="msg">メッセージ</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L09911ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate);
+        IC9L09911ResponseXmlData CreateResponseXml(IC9L09911ResponseXmlData.RootDetail detail, DateTime rcvDate);
     }
 }

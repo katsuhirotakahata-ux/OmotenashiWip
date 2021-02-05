@@ -15,6 +15,7 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using System.Configuration;
+using System.Xml.Linq;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -693,6 +694,8 @@ namespace Lexus.Omotenashi.L0Web.WebService
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
+            const string FunctionId = "IC9L09911";
+
             // RequestXML
             IC9L09911RequestXmlData xmlData = null;
 
@@ -708,6 +711,60 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 ResultCode = WebServiceUtil.Succeed,
                 Message = string.Empty
             };
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FunctionId);
+
+            try
+            {
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L09911RequestXmlData(reqXml);
+
+                //キャッシュ更新処理呼び出し
+                //l0ServiceContext.Ai21OutsideHoursJudgementService.UpdateAi21OperationInfo(xmlData.ConnectionStatus, xmlData.UpdateDate);
+            }
+            catch (WebServiceException wex)
+            {
+                Detail.ResultCode = wex.ResultCode;
+                Detail.Message = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                Detail.ResultCode = WebServiceUtil.XmlError;
+                Detail.Message = xmlEx.Message;
+                Log.Info(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                Detail.ResultCode = "9001";
+                Detail.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Info(ex.Message);
+                Log.Info(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l0ServiceContext.IC9L09911Service.CreateResponseXml(Detail, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L09911ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+            //レスポンスXMLを返却
             return resData;
         }
         #endregion
