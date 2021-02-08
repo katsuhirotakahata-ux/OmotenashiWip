@@ -1,27 +1,16 @@
 ﻿using System;
-using System.Linq;
-using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using Lexus.Omotenashi.BC9L09906Common.Util;
 using Lexus.Omotenashi.BC9L09906Biz;
 using Lexus.Omotenashi.BC9L09906Biz.Models;
+using L0Constant = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09906
 {
     public class BatchRunJudgmentBatch
     {
         private const string FUNC_ID = "BC9L09906";
-
-        /// <summary>
-        /// 最大のバッチの同期対象日数
-        /// </summary>
-        private const int MAX_SYNC_DAYS = 30;
-
-        /// <summary>
-        /// 最大のリトライカウント
-        /// </summary>
-        public const int MAX_RETRY_CNT = 10;
 
         /// <summary>
         /// システムの終了コード
@@ -39,14 +28,20 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             public static readonly Int32 ConfigNone = 2000;
 
             /// <summary>
-            /// 設定値不正: 3000
-            /// </summary>
-            public static readonly Int32 ConfigInvalid = 3000;
-
-            /// <summary>
             /// システムエラー: 9999
             /// </summary>
             public static readonly Int32 SystemError = 9999;
+        }
+
+        /// <summary>
+        /// エラー項目Id
+        /// </summary>
+        private enum ERROR_ITEM_ID
+        {
+            /// <summary>
+            /// ログ出力しないエラーメッセージ
+            /// </summary>
+            NoLogErrMsg = 1,
         }
 
         /// <summary>
@@ -57,7 +52,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L09906", DateTime.Now);
 
-            Log.Info(string.Format("ai21非稼働状態制御(取込) Start. "));
+            Log.Info(L0Constant.LOG_PREFIX + "Start. ");
 
             BC9L09906Model model = new BC9L09906Model();
 
@@ -65,10 +60,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             Int32 code = ValidateConfig(model);
             if (code != EXIT_CODE.Success)
             {
-                Environment.Exit(code);
+                FinishWithFail(code);
             }
-
-            Log.Info(string.Format("ai21非稼働状態制御(取込) 設定値/パラメータ取得成功"));
 
             //サービスコンテキスト生成
             BC9L09906ServiceContext context = new BC9L09906ServiceContext(FUNC_ID);
@@ -77,49 +70,27 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             {
                 context.Start();
 
-                // 該当会社コードのくり返し
-                foreach (string cdkaisya in model.CdKaisyaAry)
-                {
-                    Log.Info(string.Format("ai21非稼働状態制御(取込) 該当会社コードのくり返し開始 cdkaisya:{0}", cdkaisya));
+                // ai21疎通確認
+                context.BC9L09906Service.TryConnectToAi21(model);
 
-                    // ai21スケジュールを利用して、おもてなしスケジュールを更新する
-                    context.BC9L09906Service.SyncOmtnsSchedules(cdkaisya, model);
-                }
-
-                // 該当会社コードの複数指定の場合
-                if (model.CdKaisyaIsMultiple == true)
-                {
-                    Log.Info(string.Format("ai21非稼働状態制御(取込) 該当会社コードの集約開始"));
-
-                    // おもてなしスケジュールを設定値「代表会社コード」と同一のレコードに集約する
-                    context.BC9L09906Service.SummarizeOmtnsSchedules(model);
-                }
+                // ai21疎通結果登録
+                context.BC9L09906Service.SaveConnectionResult(model);
 
                 context.Success();
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Log.Error(e.Message);
-                Log.Error(e.StackTrace);
+                Log.Error(string.Format("ErrMsg:{0}, StackTrace:{1}", ex.Message, ex.StackTrace));
                 context.Abort();
 
-                Int32 exitCode = EXIT_CODE.SystemError;
-                foreach (DictionaryEntry de in e.Data)
-                {
-                    if (de.Key.ToString() == "ExitCode")
-                    {
-                        exitCode = Convert.ToInt32(de.Value);
-                    }
-                }
-                Log.Info(string.Format("ai21非稼働状態制御(取込) End.(例外時) code:{0}", exitCode));
-                Environment.Exit(exitCode);
+                FinishWithFail(EXIT_CODE.SystemError);
             }
 
             //バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09906", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("ai21非稼働状態制御(取込) End. code:{0}", EXIT_CODE.Success));
+            Log.Info(string.Format(L0Constant.LOG_PREFIX + "End. code:{0}", EXIT_CODE.Success));
 
             Environment.Exit(EXIT_CODE.Success);
         }
@@ -131,124 +102,38 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         /// <returns></returns>
         static Int32 ValidateConfig(BC9L09906Model model)
         {
-            // 代表会社コードが空の場合
-            string KaisyaCodeTop = ConfigurationManager.AppSettings["KaisyaCodeTop"];
-            if (string.IsNullOrEmpty(KaisyaCodeTop))
-            {
-                Log.Error(string.Format("設定値が不足しています。 KaisyaCodeTop:"));
-                return EXIT_CODE.ConfigNone;
-            }
-            // モデルに正常値をセット
-            model.CdKaisyaTop = KaisyaCodeTop;
+            // ログ出力しないエラーメッセージ取得
+            string NoLogErrMsg = ConfigurationManager.AppSettings["NoLogErrMsg"];
 
-            // 該当会社コードが空の場合
-            string KaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
-            if (string.IsNullOrEmpty(KaisyaCode))
+            // 項目自体がないときエラー
+            if (NoLogErrMsg == null)
             {
-                Log.Error(string.Format("設定値が不足しています。 KaisyaCode:"));
-                return EXIT_CODE.ConfigNone;
+                Log.Error(L0Constant.LOG_PREFIX + "設定値が不足しています。 NoLogErrMsg:<null>");
+                return EXIT_CODE.ConfigNone + (int)ERROR_ITEM_ID.NoLogErrMsg;
             }
 
-            // 該当会社コードが空でない場合はリストに変換し、以降のチェックは配列に対して行う
-            List<string> KaisyaCodeList = new List<string>(KaisyaCode.Split(','));
-
-            // 該当会社コードに代表会社コードが含まれない場合
-            if (!KaisyaCodeList.Contains(KaisyaCodeTop))
+            // チェックOKならモデルに設定
+            if (NoLogErrMsg == "")
             {
-                Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが含まれない) KaisyaCode:{0}", KaisyaCode));
-                return EXIT_CODE.ConfigInvalid;
-            }
-
-            // 該当会社コードに代表会社コードが複数含まれる場合
-            if (KaisyaCodeList.Count(value => value == KaisyaCodeTop) > 1)
-            {
-                Log.Error(string.Format("設定値が不正です。(該当会社コードに代表会社コードが複数含まれる) KaisyaCode:{0},KaisyaCodeTop:{1}", KaisyaCode,KaisyaCodeTop));
-                return EXIT_CODE.ConfigInvalid;
-            }
-
-            if (KaisyaCodeList.Count > 1)
-            {
-                // 該当会社コードの複数指定の場合(モデルに正常値をセット)
-                model.CdKaisyaAry = KaisyaCodeList.ToArray();
-                foreach (string cdKaisyaBuff in model.CdKaisyaAry)
-                {
-                    // 複数指定の中に空の会社コードが存在した場合
-                    if (cdKaisyaBuff == "")
-                    {
-                        Log.Error(string.Format("設定値が不正です。(空の該当会社コードが存在する) KaisyaCode:{0}", KaisyaCode));
-                        return EXIT_CODE.ConfigInvalid;
-                    }
-                }
-                model.CdKaisyaIsMultiple = true;
+                model.NoLogErrMsgList = new List<string>();
             }
             else
             {
-                // 該当会社コードの単数指定の場合(モデルに正常値をセット)
-                model.CdKaisyaAry = new string[1] {KaisyaCode};
-                model.CdKaisyaIsMultiple = false;
+                model.NoLogErrMsgList = new List<string>(NoLogErrMsg.Split(','));
             }
 
-            // バッチの同期対象日数が空の場合
-            string BatchSyncDaysStr = ConfigurationManager.AppSettings["BatchSyncDays"];
-            if (string.IsNullOrEmpty(BatchSyncDaysStr))
-            {
-                Log.Error(string.Format("設定値が不足しています。 BatchSyncDays:"));
-                return EXIT_CODE.ConfigNone;
-            }
-
-            // バッチの同期対象日数が数値以外の場合
-            int BatchSyncDays;
-            if (!int.TryParse(BatchSyncDaysStr, out BatchSyncDays))
-            {
-                Log.Error(string.Format("設定値が不正です。 BatchSyncDays:{0}", BatchSyncDaysStr));
-                return EXIT_CODE.ConfigInvalid;
-            }
-
-            // バッチの同期対象日数が範囲外の場合
-            if (BatchSyncDays < 0 || MAX_SYNC_DAYS < BatchSyncDays)
-            {
-                Log.Error(string.Format("設定値が不正(範囲外)です。 BatchSyncDays:{0}", BatchSyncDays));
-                return EXIT_CODE.ConfigInvalid;
-            }
-            // モデルに正常値をセット
-            model.BatchSyncDays = BatchSyncDays;
-
-            // リトライカウントが空の場合
-            string RetryCountStr = ConfigurationManager.AppSettings["RetryCount"];
-            if (string.IsNullOrEmpty(RetryCountStr))
-            {
-                Log.Error(string.Format("設定値が不足しています。 RetryCount:"));
-                return EXIT_CODE.ConfigNone;
-            }
-
-            // リトライカウントが数値以外の場合
-            int RetryCount;
-            if (!int.TryParse(RetryCountStr, out RetryCount))
-            {
-                Log.Error(string.Format("設定値が不正です。 RetryCount:{0}", RetryCountStr));
-                return EXIT_CODE.ConfigInvalid;
-            }
-
-            // リトライカウントが範囲外の場合
-            if (RetryCount < 0 || MAX_RETRY_CNT < RetryCount)
-            {
-                Log.Error(string.Format("設定値が不正(範囲外)です。 RetryCount:{0}", RetryCount));
-                return EXIT_CODE.ConfigInvalid;
-            }
-            // モデルに正常値をセット
-            model.RetryCount = RetryCount;
-
-            // TNSリスナーエラーコードが空の場合
-            string TnsLstnrErrCode = ConfigurationManager.AppSettings["TnsLstnrErrCode"];
-            if (string.IsNullOrEmpty(TnsLstnrErrCode))
-            {
-                Log.Error(string.Format("設定値が不足しています。 TnsLstnrErrCode:"));
-                return EXIT_CODE.ConfigNone;
-            }
-            // モデルに正常値をセット
-            model.TnsLstnrErrCode = TnsLstnrErrCode;
-
+            Log.Info(L0Constant.LOG_PREFIX + " 設定値/パラメータ取得成功");
             return EXIT_CODE.Success;
+        }
+
+        /// <summary>
+        /// 異常終了させる
+        /// </summary>
+        /// <param name="exitCode"></param>
+        private static void FinishWithFail(Int32 exitCode)
+        {
+            Log.Info(string.Format(L0Constant.LOG_PREFIX + "End.(例外時) code:{0}", exitCode));
+            Environment.Exit(exitCode);
         }
     }
 }

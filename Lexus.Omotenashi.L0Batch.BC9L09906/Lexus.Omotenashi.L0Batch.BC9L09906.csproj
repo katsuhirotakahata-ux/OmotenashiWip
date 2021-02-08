@@ -71,7 +71,6 @@
     <Compile Include="Common\Util\LoggerProvider.cs" />
     <Compile Include="DBAccess\BC9L09906BaseRepository.cs" />
     <Compile Include="DBAccess\BC9L09906DbAccessContext.cs" />
-    <Compile Include="DBAccess\DTO\BC9L09906_DTO.cs" />
     <Compile Include="DBAccess\Interface\IBC9L09906BaseRepository.cs" />
     <Compile Include="DBAccess\Interface\IBC9L09906Repository.cs" />
     <Compile Include="DBAccess\Repository\BC9L09906Repository.cs" />

@@ -15,40 +15,34 @@ namespace Lexus.Omotenashi.BC9L09906Common.Constant
         #region ai21運用情報(TVWL041T) 定数値
 
         /// <summary>
+        /// ログの頭に付ける
+        /// </summary>
+        public static readonly string LOG_PREFIX = "ai21非稼働状態制御(取込) ";
+
+        /// <summary>
         /// ai21運用情報クラス
         /// </summary>
         public static class TVWL041TConst
         {
+            /// <summary>
+            /// システム区分ai21
+            /// </summary>
+            public static readonly string KB_SYSTEM_AI21 = "01";
+
             /// <summary>
             /// オンライン稼働異常フラグ
             /// </summary>
             public static class FL_ONLN_FAIL
             {
                 /// <summary>
-                /// オンライン稼働異常なし(0)
+                /// ai21疎通OK(0)
                 /// </summary>
-                public static readonly string Off = "0";
+                public static readonly string OK = "0";
 
                 /// <summary>
-                /// オンライン稼働異常あり(1)
+                /// ai21疎通NG(1)
                 /// </summary>
-                public static readonly string On = "1";
-            }
-
-            /// <summary>
-            /// オンライン終日停止フラグ
-            /// </summary>
-            public static class FL_ONLN_STOP
-            {
-                /// <summary>
-                /// オンライン終日停止なし(0)
-                /// </summary>
-                public static readonly string Off = "0";
-
-                /// <summary>
-                /// オンライン終日停止あり(1)
-                /// </summary>
-                public static readonly string On = "1";
+                public static readonly string NG = "1";
             }
         }
 
