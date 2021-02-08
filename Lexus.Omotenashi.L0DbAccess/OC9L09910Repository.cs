@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     FL_ONLN_FAIL ");
             sql.AppendLine("     ,DT_KEKKA_KOSIN ");
             sql.AppendLine(" FROM ");
-            sql.AppendLine("     TVWL041T_INAGAKI ");
+            sql.AppendLine("     TVWL041T ");
             sql.AppendLine(" WHERE ");
             sql.AppendLine("     KB_SYSTEM = :KB_SYSTEM ");
 
