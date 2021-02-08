@@ -1126,7 +1126,8 @@ var L30333Const
         /**
          * aJaxエラー時の処理(チップデータ取得失敗時)
          */
-        aJaxErrChipDataFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+        aJaxErrChipDataFail: function (XMLHttpRequest, textStatus, errorThrown, memo, url, param) {
+            var logMsg = L30333Model.ErrMsg['MSG30333001'] + "(" + memo + ")";
             var level = (textStatus === L30333Const.ERROR_TYPE.TIMEOUT)
                 ? L3Const2.MESSAGE.INFO
                 : L3Const2.MESSAGE.ERR;
