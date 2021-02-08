@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -135,7 +136,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00401", this.Context);
 
-                Ai21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
 
                 //ai21稼働時間外チェック
                 bool ai21Usable = ai21Service.IsAi21Usable();

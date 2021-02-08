@@ -16,6 +16,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.Configuration;
 using System.Xml.Linq;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -719,7 +720,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             var l0ServiceContext = new L0ServiceContext(FunctionId);
 
             //ai21時間外判定共通部品のインスタンス生成
-            Ai21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
 
             try
             {
