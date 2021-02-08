@@ -68,20 +68,17 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
 
             try
             {
-                context.Start();
-
                 // ai21疎通確認
                 context.BC9L09906Service.TryConnectToAi21(model);
 
                 // ai21疎通結果登録
                 context.BC9L09906Service.SaveConnectionResult(model);
 
-                context.Success();
+                // WebAPI呼び出し(IC9L30326)
             }
             catch (Exception ex)
             {
                 Log.Error(string.Format("ErrMsg:{0}, StackTrace:{1}", ex.Message, ex.StackTrace));
-                context.Abort();
 
                 FinishWithFail(EXIT_CODE.SystemError);
             }
@@ -122,7 +119,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 model.NoLogErrMsgList = new List<string>(NoLogErrMsg.Split(','));
             }
 
-            Log.Info(L0Constant.LOG_PREFIX + " 設定値/パラメータ取得成功");
+            Log.Info(L0Constant.LOG_PREFIX + "設定値/パラメータ取得成功");
             return EXIT_CODE.Success;
         }
 
