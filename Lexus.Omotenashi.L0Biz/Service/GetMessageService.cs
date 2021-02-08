@@ -39,10 +39,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    var currentMethod = MethodBase.GetCurrentMethod();
                     var sb = new StringBuilder();
-                    sb.Append(this.GetType().FullName + ".");
-                    sb.Append(currentMethod.Name + ": ");
                     sb.Append("メッセージ情報は取得済みであるため、データ取得処理をスキップします");
                     sb.Append("(message:").Append(message.ToString());
                     sb.Append(", cdKaisya:").Append(cdKaisya);
