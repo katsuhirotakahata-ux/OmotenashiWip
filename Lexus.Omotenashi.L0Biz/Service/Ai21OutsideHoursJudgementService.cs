@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// ai21時間外判定共通インスタンス
         /// </summary>
         /// <remarks>本クラスのインスタンスを生成できるのは1つのみ(シングルトンパターン)</remarks>
-        private static Ai21OutsideHoursJudgementService Instance = null;
+        private static IAi21OutsideHoursJudgementService Instance = null;
 
         /// <summary>
         /// ロックオブジェクト
@@ -88,14 +88,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="serviceContext">サービスコンテキスト</param>
         /// <returns>ai21時間外判定共通クラスのインスタンス</returns>
-        public static Ai21OutsideHoursJudgementService GetInstance(L0ServiceContext serviceContext) {
+        public static IAi21OutsideHoursJudgementService GetInstance(L0ServiceContext serviceContext) {
 
             // 排他ロック
             lock (LockObject)
             {
                 if (Instance == null)
                 {
-                    Instance = new Ai21OutsideHoursJudgementService(serviceContext);
+                    Instance = BizProxy<IAi21OutsideHoursJudgementService>.Create(new Ai21OutsideHoursJudgementService(serviceContext));
                 }
             }
 
