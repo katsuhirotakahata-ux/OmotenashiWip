@@ -135,8 +135,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00401", this.Context);
 
+                Ai21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
                 //ai21稼働時間外チェック
-                bool ai21Usable = false; //l0Context.Ai21OutsideHoursJudgementService.IsAi21Usable();
+                bool ai21Usable = ai21Service.IsAi21Usable();
 
                 //ai21稼働時間外の場合
                 if (!ai21Usable)

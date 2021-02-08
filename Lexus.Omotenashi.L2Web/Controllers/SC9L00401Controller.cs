@@ -134,6 +134,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00401", this.Context);
+
+                Ai21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+                //ai21稼働時間外チェック
+                bool ai21Usable = ai21Service.IsAi21Usable();
+
+                //ai21稼働時間外の場合
+                if (!ai21Usable)
+                {
+                    return RedirectToAction("Index", "SC9L09912");
+                }
+
                 data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 data.ResultCode = ResultCode.Success;

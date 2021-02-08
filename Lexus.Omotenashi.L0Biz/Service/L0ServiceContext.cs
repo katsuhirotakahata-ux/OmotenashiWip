@@ -101,7 +101,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09814Service _SC9L09814;
 
         private IIC9L09911Service _IC9L09911Service;
-        private IAi21OutsideHoursJudgementService _Ai21OutsideHoursJudgementService;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -675,11 +674,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _IC9L09911Service ?? (_IC9L09911Service = BizProxy<IIC9L09911Service>.Create(new IC9L09911Service((L0ServiceContext)this))); }
         }
-
-        //public IAi21OutsideHoursJudgementService Ai21OutsideHoursJudgementService
-        //{
-        //    get { return _Ai21OutsideHoursJudgementService ?? (_Ai21OutsideHoursJudgementService = BizProxy<IAi21OutsideHoursJudgementService>.Create(new Ai21OutsideHoursJudgementService((L0ServiceContext)this))); }
-        //}
 
         #region テーブル
         public ITVWL310TService TVWL310TService

@@ -718,6 +718,9 @@ namespace Lexus.Omotenashi.L0Web.WebService
             // サービスコンテキスト
             var l0ServiceContext = new L0ServiceContext(FunctionId);
 
+            //ai21時間外判定共通部品のインスタンス生成
+            Ai21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
+
             try
             {
                 // XML項目の取得とともに値の検査を行う
@@ -725,7 +728,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
                 xmlData = new IC9L09911RequestXmlData(reqXml);
 
                 //キャッシュ更新処理呼び出し
-                //l0ServiceContext.Ai21OutsideHoursJudgementService.UpdateAi21OperationInfo(xmlData.ConnectionStatus, xmlData.UpdateDate);
+                ai21Service.UpdateAi21OperationInfo(xmlData.ConnectionStatus, xmlData.UpdateDate);
             }
             catch (WebServiceException wex)
             {
