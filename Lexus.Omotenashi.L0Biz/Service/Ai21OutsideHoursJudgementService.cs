@@ -7,6 +7,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Caching;
@@ -149,6 +150,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 現在時刻
             var currentDatetime = DateTime.Now;
 
+            // ログ出力用プレフィックス
+            var logPrefix =
+                this.GetType().FullName + "." + MethodBase.GetCurrentMethod().Name + ": ";
+
             // キャッシュがある場合
             if (Ai21Cache != null)
             {
@@ -157,7 +162,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 updateDatetime = (string) Ai21Cache.Get(CACHE_KEY_UPDATE_DATETIME);
 
                 // キャッシュ内の情報をデバッグログ出力
-                Log.Trace("ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
+                Log.Trace(logPrefix + "ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
 
                 // ai21接続結果が接続可である場合
                 if (connectionStatus == L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off)
@@ -205,7 +210,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 connectionStatus = L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off;
                 updateDatetime = currentDatetime.ToString("yyyyMMddHHmmss");
 
-                Log.Info("ai21運用情報を取得できませんでした。ai21接続結果=" + connectionStatus
+                Log.Info(logPrefix + "ai21運用情報を取得できませんでした。ai21接続結果=" + connectionStatus
                     + ", 結果更新時間=" + updateDatetime + "で処理を継続します");
             }
             else
@@ -218,7 +223,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             UpdateAi21OperationInfo(connectionStatus, updateDatetime);
 
             // 取得したai21運用情報をデバッグログ出力
-            Log.Trace("ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
+            Log.Trace(logPrefix + "ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
 
             // ai21接続結果が接続可である場合
             if (connectionStatus == L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off) {
