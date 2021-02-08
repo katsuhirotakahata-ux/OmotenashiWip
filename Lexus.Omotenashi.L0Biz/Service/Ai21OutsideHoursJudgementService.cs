@@ -202,9 +202,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (dto == null || dto.ConnectionStatus == null
                 || dto.ConnectionStatus == String.Empty)
             {
-                Log.Info("ai21運用情報を取得できませんでした。デフォルト設定で処理を継続します");
                 connectionStatus = L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off;
                 updateDatetime = currentDatetime.ToString("yyyyMMddHHmmss");
+
+                Log.Info("ai21運用情報を取得できませんでした。ai21接続結果=" + connectionStatus
+                    + ", 結果更新時間=" + updateDatetime + "で処理を継続します");
             }
             else
             {
