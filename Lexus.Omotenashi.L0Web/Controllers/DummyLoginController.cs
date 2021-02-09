@@ -8,6 +8,8 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
 using System.Net;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -68,6 +70,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         public ActionResult Login(string loginId, string password, string returnUrl)
         {
             Log.Info(string.Format("Login start:id..{0}, password..{1}", loginId, password));
+
+            L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            // ai21稼働時間外チェック
+            bool ai21Usable = ai21Service.IsAi21Usable();
+
+            // ai21稼働時間外の場合、ai21稼働時間外エラー画面へ遷移する
+            if (!ai21Usable)
+            {
+                Log.Info("Login end(Ai21 unavailable)");
+                return Redirect("~/SC9L09912");
+            }
 
             if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
             {
