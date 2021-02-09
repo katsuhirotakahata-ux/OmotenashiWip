@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // ai21稼働時間外の場合、システムエラーとして処理を終了する
                 if (!ai21Usable)
                 {
-                    throw new WebServiceException(ResultCode_SystemError, "ai21稼働時間外です");
+                    throw new WebServiceException(ResultCode_SystemError, "ai21稼働時間外エラー");
                 }
 
                 // 受信データをエビデンスフォルダに出力
