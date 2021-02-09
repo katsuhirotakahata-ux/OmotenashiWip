@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// ai21稼働時間外エラー画面-URL
         /// </summary>
-        private const string Ai21UnavailablePageUrl = "~/SC9L09912";
+        private const string Ai21UnavailablePageUrl = "/L0/SC9L09912";
 
         /// <summary>
         /// ログイン種別の設定ファイルでのキー名
