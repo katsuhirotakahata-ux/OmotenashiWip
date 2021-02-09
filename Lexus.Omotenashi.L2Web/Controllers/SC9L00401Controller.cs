@@ -19,7 +19,7 @@ using System.Web.Mvc;
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
     /// <summary>
-    /// メニュー項目情報を保持Bするクラス
+    /// メニュー項目情報を保持するクラス
     /// </summary>
     public class HeaderMenuItem
     {
@@ -71,6 +71,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// 必須入力エラー
             /// </summary>
             public static readonly string InputError = "1001";
+
+            /// <summary>
+            /// ai21稼働時間外エラー
+            /// </summary>
+            public static readonly string Ai21Unavailable = "9998";
 
             /// <summary>
             /// システムエラー
@@ -141,19 +146,21 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //ai21稼働時間外チェック
                 bool ai21Usable = ai21Service.IsAi21Usable();
 
-                //ai21稼働時間外の場合
+                //ai21稼働時間外の場合、ai21稼働時間外エラーとして結果を返す
                 if (!ai21Usable)
                 {
-                    return RedirectToAction("Index", "SC9L09912");
+                    data.ResultCode = ResultCode.Ai21Unavailable;
                 }
+                else
+                {
+                    data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
-                data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                    data.ResultCode = ResultCode.Success;
 
-                data.ResultCode = ResultCode.Success;
-
-                // おもてなし-1004 y.abe 2019/06/04 START
-                data.IsLexus = UserInfo.IsLexus;
-                // おもてなし-1004 y.abe 2019/06/04 END
+                    // おもてなし-1004 y.abe 2019/06/04 START
+                    data.IsLexus = UserInfo.IsLexus;
+                    // おもてなし-1004 y.abe 2019/06/04 END
+                }
             }
             catch (Exception e)
             {
@@ -169,7 +176,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             return ret;
         }
-
         #endregion
     }
 }

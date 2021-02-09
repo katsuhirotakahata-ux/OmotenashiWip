@@ -20,8 +20,16 @@ SC9L00401.CONST = {
   RESULT_CODE: {
     SUCCESS: "0",
     INPUT_ERROR: "1001",
+    AI21_UNAVAILABLE: "9998",
     SYSYEM_ERROR: "9999"
   },
+};
+
+/**
+ * URL定義
+ */
+SC9L00401.URL = {
+    AI21_UNAVAILABLE: "/L0/SC9L09912"
 };
 
 /**
@@ -86,6 +94,8 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
             } else {
                 $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
             }
+        } else if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.AI21_UNAVAILABLE) {
+            location.href = SC9L00401.URL.AI21_UNAVAILABLE;
         }
     },
     error: function (data) {}
