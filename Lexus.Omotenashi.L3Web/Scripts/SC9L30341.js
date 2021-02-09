@@ -186,8 +186,12 @@ var app = {
         /**
          * 更新対象区分
          */
-        UPDATE_KEY:     0,      //鍵区分
-        UPDATE_PAERA:   1     //駐車エリア
+        UPDATE_KEY:   0,      //鍵区分
+        UPDATE_PAERA: 1,      //駐車エリア
+        
+        ERROR_TYPE: {
+            SESSION_TIMEOUT: 'parsererror',                 // ajax通信時のtextStatusの値でエラー判別する際に使用
+        },
     },
 
     /////////
@@ -358,6 +362,13 @@ var app = {
                     : L30341Biz.getSearchVisitorData(sInfo)
                     : L30341Biz.getVisitorData();
 
+            // 通信時のURL
+            var url = (sInfo.status)
+                    ? (sInfo.rttId)
+                    ? L30341Model.Setting.Action.GetAssignVisitorData
+                    : L30341Model.Setting.Action.GetSearchVisitorData
+                    : L30341Model.Setting.Action.GetVisitorData;
+
             //通信完了時
             p.done(function (response) {
                 //検索結果表示
@@ -432,15 +443,27 @@ var app = {
 
             });
             //通信失敗時
-            p.fail(function (response) {
+            p.fail(function (response, textStatus, errorThrown) {
                 // リスト選択色解除
                 L30341Biz.tr_default("#resultTblDetail");
                 // エラー処理
-                Common.errorLog('外出客リスト取得失敗');
+                var detailLog = "";
+                detailLog += "外出客リスト取得失敗";
+                detailLog += ",XMLHttpRequest.status=" + response.status;
+                detailLog += ",XMLHttpRequest.statusText=" + response.statusText;
+                detailLog += ",XMLHttpRequest.readyState=" + response.readyState;
+                detailLog += ",textStatus=" + textStatus;
+                detailLog += ",errorThrown=" + errorThrown;
+                detailLog += ",url=" + url;
+                detailLog += ",param=[";
+                detailLog += "status=" + sInfo.status;
+                detailLog += ",target=" + sInfo.target;
+                detailLog += ",word=" + sInfo.word;
+                detailLog += ",rttId=" + sInfo.rttId;
+                detailLog += ",chipNo=" + sInfo.chipNo;
+                detailLog += "]";
 
-                // おもてなし-1117 対応
-                var errorObj = L3Common.createResponseLogObject("1117", sInfo, response);
-                Common.errorLog(JSON.stringify(errorObj));
+                Common.errorLog(detailLog);
 
                 L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
                 //初期化
@@ -1374,20 +1397,10 @@ var app = {
                         true
                     );
                 }
-            }).fail(function (response) {
-                // エラー処理
-                Common.errorLog('退店処理API失敗');
-
-                // おもてなし-1116 対応
-                var errorObj = L3Common.createResponseLogObject("1116(2)", {tList: selectData}, response);
-                Common.errorLog(JSON.stringify(errorObj));
-
-                L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
-
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
+            }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 退店登録エラー処理の呼び出し
+                L30341Biz.registOutsideAJaxErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.GetFreeWash, selectData);
             });
-
         },
 
         /**
@@ -1422,6 +1435,9 @@ var app = {
                     //退店処理
                     L30341Biz.RegistCustomerOutside(selectData);
                 }
+            }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 退店登録エラー処理の呼び出し
+                L30341Biz.registOutsideAJaxErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.CancelWash, param);
             });
         },
 
@@ -1460,17 +1476,9 @@ var app = {
                 L3Common.LoadComplete();
             });
 
-            q.fail(function (ret) {
-                // エラー処理
-                Common.errorLog('退店処理API失敗');
-
-                // おもてなし-1116 対応
-                var errorObj = L3Common.createResponseLogObject("1116(4)", {tList: selectData}, ret);
-                Common.errorLog(JSON.stringify(errorObj));
-
-                L3Common.ErrDailog(Common.getDispErrorMsg(2, "退店登録", "処理結果：" + "退店登録処理失敗"));
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
+            q.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 退店登録エラー処理の呼び出し
+                L30341Biz.registOutsideAJaxErr(XMLHttpRequest, textStatus, errorThrown, L30341Model.Setting.Action.RegistOutSide, selectData);
             });
         },
 
@@ -1770,15 +1778,49 @@ var app = {
         },
 
         /**
-         * aJaxエラー時の処理
-         * 
-         * @Param {string} エラーログ用メッセージ
+         * 退店処理中のaJaxエラー時の処理
          */
-        aJaxErr: function (msg) {
-            console.error(msg);
-            Common.errorLog(msg); // サーバーにエラーlog送信
-            L3Common.ErrDailog(msg);
-        }
+        registOutsideAJaxErr: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
+            // エラー処理
+            var dialogMsg = "";
+            var logLevel = 0;
+
+            if (textStatus == L30341Const.ERROR_TYPE.SESSION_TIMEOUT) {
+                // セッションタイムアウト
+                dialogMsg = L30341Model.ErrMsg[7];
+                logLevel = L3Const2.MESSAGE.INFO;
+            } else {
+                dialogMsg = L30341Model.ErrMsg[1];
+                logLevel = L3Const2.MESSAGE.ERR;
+            }
+
+            L30341Biz.aJaxErr(dialogMsg, "退店処理API失敗", XMLHttpRequest, textStatus, errorThrown, url, param, logLevel);
+        },
+
+        /**
+         * aJaxエラー時の処理
+         */
+        aJaxErr: function (dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param, logLevel) {
+            L3Common.ErrDailog(dialogMsg);
+            L3Common.LoadComplete();
+
+            // ログ出力する文字列を生成
+            var detailLog = logMsg;
+            detailLog += "," + L3Common.getAjaxErrorMessageDetail(XMLHttpRequest, textStatus, errorThrown, url, JSON.stringify(param));
+
+            // 調査用にコンソール出力
+            console.error(detailLog);
+
+            // サーバーにlog送信
+            switch (logLevel) {
+                case L3Const2.MESSAGE.INFO:
+                    Common.infoLog(detailLog);
+                    break;
+                default:
+                    Common.errorLog(detailLog);
+                    break;
+            }
+        },
     }
 })();
 

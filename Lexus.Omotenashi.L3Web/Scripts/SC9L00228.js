@@ -2297,10 +2297,10 @@ SC9L00228.getPurposeDataCarwash = function() {
                   )
             {
                 data.CdMokuteki = SC9L00228.CARWASH_CD;
+                data.KbTorokmot = SC9L00228.KB_TOROKUMOT_SMB;
             }
         }
     }
-
 
   data.MjMokua = SC9L00228.getPurposeName(data.CdMokuteki);
   data.MjMokup = SC9L00228.getPurposeName(data.CdMokuteki);

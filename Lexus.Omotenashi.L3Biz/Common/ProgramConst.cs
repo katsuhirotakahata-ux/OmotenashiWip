@@ -188,5 +188,18 @@ namespace Lexus.Omotenashi.L3Biz.Common
             public const string Tab = "Tab";
         }
         #endregion
+
+        #region ORACLEエラーコード
+        /// <summary>
+        /// ORACLEエラーコード
+        /// </summary>
+        public static class OracleErrCode
+        {
+            /// <summary>
+            /// 一意制約違反
+            /// </summary>
+            public const string UniqueConstraint = "ORA-00001";
+        }
+        #endregion
     }
 }

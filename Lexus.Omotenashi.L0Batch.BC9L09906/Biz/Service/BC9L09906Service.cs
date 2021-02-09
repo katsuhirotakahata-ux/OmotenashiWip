@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             Log.Info(string.Format("ai21非稼働状態制御(取込) 本社日中運用パターン情報DB(ai21)取得開始 cdKaisya:{0}", cdKaisya));
 
             // ai21の本社日中運用パターン情報DBを取得
-            List<BC9L09906TBWP001MDTO> TBWP001MDTOList = this.DbContext.BC9L09906Repository.SelectTBWP001M(cdKaisya, model.TnsLstnrErrCode, ref retryCnt);
+            List<BC9L09906TBWP001MDTO> TBWP001MDTOList = this.DbContext.BC9L09906Repository.SelectTBWP001M(cdKaisya, model.TnsLstnrErrCode, retryCnt);
             if (TBWP001MDTOList.Count == 0)
             {
                 if (model.CdKaisyaIsMultiple == false)
@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             {
                 Log.Info(string.Format("ai21非稼働状態制御(取込) 本社自動運転情報DB(ai21)取得開始 cdKaisya:{0}, year:{1}, month:{2}", cdKaisya, startDt.Year, startDt.Month));
 
-                TBZS001MDTO = this.DbContext.BC9L09906Repository.SelectTBZS001M(cdKaisya, startDt.Year, startDt.Month, model.TnsLstnrErrCode, ref retryCnt);
+                TBZS001MDTO = this.DbContext.BC9L09906Repository.SelectTBZS001M(cdKaisya, startDt.Year, startDt.Month, model.TnsLstnrErrCode, retryCnt);
 
                 // 対象のレコードが取得出来なかった場合
                 if (TBZS001MDTO == null)
