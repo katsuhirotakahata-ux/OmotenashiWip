@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
 {
@@ -55,7 +56,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 var watch = Stopwatch.StartNew();
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);              
                 this.Model = l0SvcContext.SC9L00225Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
                 // プッシュID登録
@@ -86,6 +87,20 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 throw;
             }
         }
+
+        /// <summary>
+        /// ai21稼働時間外判定
+        /// </summary>
+        /// <returns>ai21接続可否</returns>
+        public ActionResult IsAi21Usable()
+        {
+            L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0SvcContext);
+
+            bool ai21Usable = ai21Service.IsAi21Usable();
+
+            return Content(JsonConvert.SerializeObject(new { IsAi21Usable = ai21Usable }), "application/json");
+        } 
 
         /// <summary>
         /// 検索

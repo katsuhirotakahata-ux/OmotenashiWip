@@ -6,6 +6,13 @@ SC9L00225 = function () {
 }
 
 /**
+ * URL定義
+ */
+SC9L00225.URL = {
+    AI21_UNAVAILABLE: "/L0/SC9L09912"
+};
+
+/**
  * 顧客車両情報検索を管理するコントローラへのパスを設定します。
  */
 SC9L00225.setControllerPath = function (path) {
@@ -39,31 +46,42 @@ var frame = null;
  */
 SC9L00225.Show = function (displayMode, callBackLoadComplete, callBackSelectCustomer, callBackCancel) {
 
-    // callback関数を保持
-    SC9L00225.CallBackSelectCustomer = callBackSelectCustomer;
-    SC9L00225.CallBackCancel = callBackCancel;
+    $.ajax({
+        type: 'POST',
+        url: "../SC9L00225/IsAi21Usable",
+        data: null,
+        success: function (data) {
+            if (data.IsAi21Usable) {
+                // callback関数を保持
+                SC9L00225.CallBackSelectCustomer = callBackSelectCustomer;
+                SC9L00225.CallBackCancel = callBackCancel;
 
-    // 表示除外カメラコードリストを取得する
-    var camera = null;
+                // 表示除外カメラコードリストを取得する
+                var camera = null;
 
-    if (displayMode == "1")
-    {
-        camera = $.cookie("EXCLUDED_GATE_CAMERA_LIST");
-    }
+                if (displayMode == "1") {
+                    camera = $.cookie("EXCLUDED_GATE_CAMERA_LIST");
+                }
 
-    // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L00225" class="popup" src="' + SC9L00225.controllerPath + '/Index?displayMode=' + displayMode + '&CameraList=' + camera + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+                // iFrame生成
+                frame = $('<iframe id="POPUP_SC9L00225" class="popup" src="' + SC9L00225.controllerPath + '/Index?displayMode=' + displayMode + '&CameraList=' + camera + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
-    // Css設定
-    SC9L00225.SetCss();
+                // Css設定
+                SC9L00225.SetCss();
 
-    $("body").append(frame);
+                $("body").append(frame);
 
-    frame.load(function () {
-        $(this).show();
-        if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
-            callBackLoadComplete();
-        }
+                frame.load(function () {
+                    $(this).show();
+                    if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
+                        callBackLoadComplete();
+                    }
+                });
+            } else {
+                location.href = SC9L00225.URL.AI21_UNAVAILABLE;
+            }
+        },
+        error: function (data) { }
     });
 }
 
