@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 var watch = Stopwatch.StartNew();
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);              
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);
                 this.Model = l0SvcContext.SC9L00225Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
                 // プッシュID登録
