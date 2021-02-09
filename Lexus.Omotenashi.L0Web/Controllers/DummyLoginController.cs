@@ -25,6 +25,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         private const string TopPageUrl = "/L2/SC9L20115/";
 
         /// <summary>
+        /// ai21稼働時間外エラー画面-URL
+        /// </summary>
+        private const string Ai21UnavailablePageUrl = "~/SC9L09912";
+
+        /// <summary>
         /// ログイン種別の設定ファイルでのキー名
         /// </summary>
         private const string LOGIN_TYPE_KEY = "LoginType";
@@ -81,7 +86,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             if (!ai21Usable)
             {
                 Log.Info("Login end(Ai21 unavailable)");
-                return Redirect("~/SC9L09912");
+                return Redirect(Ai21UnavailablePageUrl);
             }
 
             if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
