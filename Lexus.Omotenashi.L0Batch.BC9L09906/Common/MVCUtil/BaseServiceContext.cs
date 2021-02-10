@@ -76,7 +76,10 @@ namespace Lexus.Omotenashi.BC9L09906Common.MVCUtil
 
         public void Abort()
         {
-            this._context.Rollback();
+            if (this._context.CurrentTransaction != null)
+            {
+                this._context.Rollback();
+            }
         }
     }
 }

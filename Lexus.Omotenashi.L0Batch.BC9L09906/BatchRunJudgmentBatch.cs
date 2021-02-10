@@ -68,6 +68,8 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
 
             try
             {
+                context.Start();
+
                 // ai21疎通確認
                 context.BC9L09906Service.TryConnectToAi21(model);
 
@@ -75,11 +77,14 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 context.BC9L09906Service.SaveConnectionResult(model);
 
                 // WebAPI呼び出し(IC9L30326)
+
+                context.Success();
             }
             catch (Exception ex)
             {
-                Log.Error(string.Format("ErrMsg:{0}, StackTrace:{1}", ex.Message, ex.StackTrace));
+                context.Abort();
 
+                Log.Error(string.Format("ErrMsg:{0}, StackTrace:{1}", ex.Message, ex.StackTrace));
                 FinishWithFail(EXIT_CODE.SystemError);
             }
 
