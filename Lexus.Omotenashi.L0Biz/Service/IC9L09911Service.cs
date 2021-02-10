@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
+    /// <summary>
+    /// ai21運用情報連携登録サービスクラス
+    /// </summary>
     public class IC9L09911Service : BaseService<L0ServiceContext, L0DbAccessContext>, IIC9L09911Service
     {
         #region 定数
@@ -17,7 +20,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// プログラムID定数
         /// </summary>
-        private const string strProgramId = "IC9L09911";
+        private const string StrProgramId = "IC9L09911";
         #endregion
 
         #region コンストラクタ
@@ -36,9 +39,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
-        /// <param name="retCode">終了コード</param>
-        /// <param name="msg">メッセージ</param>
-        /// <param name="rcvDate">受信日時</param>
+        /// <param name="detail">Detailクラス</param>
+        /// <param name="rcvDate">受信時間</param>
         /// <returns>ResponseXMLオブジェクト</returns>
         public IC9L09911ResponseXmlData CreateResponseXml(IC9L09911ResponseXmlData.RootDetail detail, DateTime rcvDate)
         {
@@ -52,16 +54,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
             };
 
-            // Detailクラス生成
-            IC9L09911ResponseXmlData.RootDetail createRespDetail = new IC9L09911ResponseXmlData.RootDetail()
-            {
-                ResultCode = detail.ResultCode,
-                Message = detail.Message
-            };
-
             //Header,Detailにセットした値をResponseに反映
             createResponse.Head = createRespHead;
-            createResponse.Detail = createRespDetail;
+            createResponse.Detail = detail;
 
             //生成したResponseオブジェクトを返却
             return createResponse;

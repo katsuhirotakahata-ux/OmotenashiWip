@@ -707,7 +707,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             DateTime rcvTime = DateTime.Now;
 
             // 終了コード
-            var Detail = new IC9L09911ResponseXmlData.RootDetail()
+            var detail = new IC9L09911ResponseXmlData.RootDetail()
             {
                 ResultCode = WebServiceUtil.Succeed,
                 Message = string.Empty
@@ -719,40 +719,40 @@ namespace Lexus.Omotenashi.L0Web.WebService
             // サービスコンテキスト
             var l0ServiceContext = new L0ServiceContext(FunctionId);
 
-            //ai21時間外判定共通部品のインスタンス生成
-            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
-
             try
             {
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L09911RequestXmlData(reqXml);
 
+                //ai21時間外判定共通部品のインスタンス生成
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
+
                 //キャッシュ更新処理呼び出し
                 ai21Service.UpdateAi21OperationInfo(xmlData.ConnectionStatus, xmlData.UpdateDate);
             }
             catch (WebServiceException wex)
             {
-                Detail.ResultCode = wex.ResultCode;
-                Detail.Message = wex.Message;
+                detail.ResultCode = wex.ResultCode;
+                detail.Message = wex.Message;
             }
             catch (XmlException xmlEx)
             {
-                Detail.ResultCode = WebServiceUtil.XmlError;
-                Detail.Message = xmlEx.Message;
+                detail.ResultCode = WebServiceUtil.XmlError;
+                detail.Message = xmlEx.Message;
                 Log.Info(xmlEx.Message);
             }
             catch (Exception ex)
             {
-                Detail.ResultCode = "9001";
-                Detail.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                detail.ResultCode = "9001";
+                detail.Message = ex.Message.Replace("\r", "").Replace("\n", "");
                 Log.Info(ex.Message);
                 Log.Info(ex.StackTrace);
             }
             finally
             {
                 // ResponseXML生成
-                resData = l0ServiceContext.IC9L09911Service.CreateResponseXml(Detail, rcvTime);
+                resData = l0ServiceContext.IC9L09911Service.CreateResponseXml(detail, rcvTime);
 
                 using (StringWriter writer = new StringWriter())
                 {

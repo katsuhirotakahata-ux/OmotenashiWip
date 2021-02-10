@@ -1,6 +1,8 @@
-﻿using Lexus.Omotenashi.L0Biz.Util;
+﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,6 +13,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// IC9L09911_ai21運用情報連携登録IFの要求用XMLのIFクラス
     /// </summary>
+    [System.Xml.Serialization.XmlRoot("Request")]
     public class IC9L09911RequestXmlData
     {
         #region 公開プロパティ
@@ -41,6 +44,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             LoadData(xmlDocument);
             CheckData();
+            CheckConnectionStatusAndUpdateDate();
         }
         #endregion
 
@@ -89,6 +93,25 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
         #endregion
 
+        #region 非公開定数
+
+        /// <summary>
+        /// 結果更新日時日付フォーマット
+        /// </summary>
+        private static readonly string DTFormatUpdateDate = "yyyy/mm/dd hh24:mi:ss";
+
+        /// <summary>
+        /// 接続状態　疎通OK
+        /// </summary>
+        private static readonly string ConnectionStatusIsOK = "0";
+
+        /// <summary>
+        /// 接続状態　疎通NG
+        /// </summary>
+        private static readonly string ConnectionStatusIsNG = "1";
+
+        #endregion
+
         #region 非公開関数
 
         /// <summary>
@@ -122,6 +145,31 @@ namespace Lexus.Omotenashi.L0Biz.Models
             // 結果更新時間
             WebServiceUtil.CheckItemValue(UpdateDate, ItemID.UpdateDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.UpdateDate, WebServiceUtil.ValueType.DATETIME);
         }
+
+        /// <summary>
+        /// 接続状態と結果更新時間の値チェック
+        /// </summary>
+        private void CheckConnectionStatusAndUpdateDate()
+        {
+            //接続状態 値チェック
+            if (!IC9L09911RequestXmlData.ConnectionStatusIsOK.Equals(ConnectionStatus) && !IC9L09911RequestXmlData.ConnectionStatusIsNG.Equals(ConnectionStatus))
+            {
+                Log.Error(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", ConnectionStatus,ItemID.ConnectionStatus,WebServiceUtil.ValueType.OTHER));
+                throw new WebServiceException(WebServiceUtil.ErrorType.Check + ItemID.ConnectionStatus, WebServiceUtil.ErrorTypeMessage.Check);
+            }
+
+            //結果更新時間 値チェック
+            DateTime date;
+            bool result = DateTime.TryParseExact(UpdateDate, IC9L09911RequestXmlData.DTFormatUpdateDate, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
+
+            if (!result)
+            {
+                Log.Error(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", UpdateDate, ItemID.UpdateDate, WebServiceUtil.ValueType.DATETIME));
+                throw new WebServiceException(WebServiceUtil.ErrorType.Check + ItemID.UpdateDate, WebServiceUtil.ErrorTypeMessage.Check);
+            }
+
+        }
+
         #endregion
     }
 }
