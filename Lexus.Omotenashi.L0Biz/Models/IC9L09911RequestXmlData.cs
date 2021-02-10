@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// IC9L09911_ai21運用情報連携登録IFの要求用XMLのIFクラス
     /// </summary>
-    [System.Xml.Serialization.XmlRoot("Request")]
+    [System.Xml.Serialization.XmlRoot("Request", Namespace = "http://tempuri.org/IC9L09911Request.xsd")]
     public class IC9L09911RequestXmlData
     {
         #region 公開プロパティ
@@ -44,7 +44,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             LoadData(xmlDocument);
             CheckData();
-            CheckConnectionStatus();
         }
         #endregion
 
@@ -91,21 +90,36 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// </summary>
             public static readonly int UpdateDate = 19;
         }
-        #endregion
-
-        #region 非公開定数
 
         /// <summary>
-        /// 接続状態　疎通OK
+        /// 接続状態区分
         /// </summary>
-        private static readonly string ConnectionStatusIsOK = "0";
+        public static class ConnectionStatusKbn
+        {
+            /// <summary>
+            /// 接続状態　疎通OK
+            /// </summary>
+            public static readonly string Connect = "0";
 
-        /// <summary>
-        /// 接続状態　疎通NG
-        /// </summary>
-        private static readonly string ConnectionStatusIsNG = "1";
+            /// <summary>
+            /// 接続状態　疎通NG
+            /// </summary>
+            public static readonly string UnConnect = "1";
+
+            /// <summary>
+            /// 接続状態区分の取りうる値の範囲
+            /// </summary>
+            public static string[] Range
+            {
+                get
+                {
+                    return new string[] { Connect, UnConnect };
+                }
+            }
+        }
 
         #endregion
+
 
         #region 非公開関数
 
@@ -135,24 +149,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
             WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
             // 接続状態
-            WebServiceUtil.CheckItemValue(ConnectionStatus, ItemID.ConnectionStatus, WebServiceUtil.ItemType.MANDATORY, ItemSize.ConnectionStatus, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(ConnectionStatus, ItemID.ConnectionStatus, WebServiceUtil.ItemType.MANDATORY, ItemSize.ConnectionStatus, WebServiceUtil.ValueType.RANGE, ConnectionStatusKbn.Range);
 
             // 結果更新時間
             WebServiceUtil.CheckItemValue(UpdateDate, ItemID.UpdateDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.UpdateDate, WebServiceUtil.ValueType.DATETIME);
-        }
-
-        /// <summary>
-        /// 接続状態と結果更新時間の値チェック
-        /// </summary>
-        private void CheckConnectionStatus()
-        {
-            //接続状態 値チェック
-            if (!IC9L09911RequestXmlData.ConnectionStatusIsOK.Equals(ConnectionStatus) && !IC9L09911RequestXmlData.ConnectionStatusIsNG.Equals(ConnectionStatus))
-            {
-                Log.Error(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", ConnectionStatus,ItemID.ConnectionStatus,WebServiceUtil.ValueType.OTHER));
-                throw new WebServiceException(WebServiceUtil.ErrorType.Check + ItemID.ConnectionStatus, WebServiceUtil.ErrorTypeMessage.Check);
-            }
-
         }
 
         #endregion
