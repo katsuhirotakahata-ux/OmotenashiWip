@@ -262,7 +262,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
                 l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
 
                 IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
@@ -275,6 +274,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 {
                     throw new WebServiceException(ResultCode_SystemError, "ai21稼働時間外エラー");
                 }
+
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
