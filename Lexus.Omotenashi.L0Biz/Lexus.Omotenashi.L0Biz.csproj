@@ -382,6 +382,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="WebServiceAi21Exception.cs" />
     <Compile Include="WebServiceException.cs" />
   </ItemGroup>
   <ItemGroup>
