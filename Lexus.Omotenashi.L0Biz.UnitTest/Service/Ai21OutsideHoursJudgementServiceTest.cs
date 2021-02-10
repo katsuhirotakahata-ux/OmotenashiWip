@@ -376,7 +376,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.IsTrue(ret);
         }
 
-                [TestMethod]
+        [TestMethod]
         public void IsAi21Usable09()
         {
             // 設定値マスタの設定値をNULLに
@@ -396,5 +396,100 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.IsFalse(ret);
         }
 
+        [TestMethod]
+        public void IsAi21Usable10()
+        {
+            // ai21運用情報を更新
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            Assert.IsTrue(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable11()
+        {
+            // ai21運用情報を更新
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            Assert.IsFalse(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable12()
+        {
+            // ai21運用情報のレコードを削除
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            Assert.IsTrue(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable13()
+        {
+            // ai21運用情報を更新
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            Assert.IsTrue(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable14()
+        {
+            // ai21運用情報を更新
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            Assert.IsTrue(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable15()
+        {
+            // ai21運用情報を更新
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            Assert.IsFalse(ret);
+        }
     }
 }
