@@ -1,18 +1,18 @@
 //お客様情報編集画面用の定数
 var MODE_11 = "11";
 
+/**
+ * URL定義 ※本スクリプトの呼出元で設定すること
+ */
+var URL = {
+    /* 想定値 = Url.Content(WebUtil.PathPrefix + "/SC9L09912") */
+    AI21_UNAVAILABLE: null
+}
+
 $(function () {
 
     // 匿名関数内で閉じた名前空間を作る
-    var SC9L00225 = {
-    
-        /**
-         * URL定義
-         */
-        URL: {
-            AI21_UNAVAILABLE: "/L0/SC9L09912"
-        }
-    };
+    var SC9L00225 = { };
 
     /**
      * エラートラップ用の関数を定義する
@@ -167,6 +167,7 @@ $(function () {
 
             var IsSuccess = false;
 
+            // ai21稼働判定(稼働中の時のみ検索を実行)
             SC9L00225.tryAjax({
                 type: "POST",
                 cache: false,
@@ -205,7 +206,7 @@ $(function () {
                         }, CloseLoading);
                     } else {
                         CloseLoading();
-                        parent.location.href = SC9L00225.URL.AI21_UNAVAILABLE;
+                        parent.location.href = URL.AI21_UNAVAILABLE;
                     }
                 }
             }, function () {
@@ -242,6 +243,7 @@ $(function () {
 
         var IsSuccess = false;
 
+        // ai21稼働判定(稼働中の時のみ検索を実行)
         SC9L00225.tryAjax({
             type: "POST",
             cache: false,
@@ -280,7 +282,7 @@ $(function () {
                     }, CloseLoading);
                 } else {
                     CloseLoading();
-                    parent.location.href = SC9L00225.URL.AI21_UNAVAILABLE;
+                    parent.location.href = URL.AI21_UNAVAILABLE;
                 }
             }
         }, function () {

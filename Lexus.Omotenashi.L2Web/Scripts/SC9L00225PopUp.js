@@ -6,10 +6,11 @@ SC9L00225 = function () {
 }
 
 /**
- * URL定義
+ * URL定義 ※本スクリプトの呼出元で設定すること
  */
 SC9L00225.URL = {
-    AI21_UNAVAILABLE: "/L0/SC9L09912"
+    /* 想定値 = Url.Content(WebUtil.PathPrefix + "/SC9L09912") */
+    AI21_UNAVAILABLE: null
 };
 
 /**
@@ -46,6 +47,7 @@ var frame = null;
  */
 SC9L00225.Show = function (displayMode, callBackLoadComplete, callBackSelectCustomer, callBackCancel) {
 
+    // ai21稼働判定(稼働中の時のみPOP表示を実行)
     $.ajax({
         type: 'POST',
         url: "../SC9L00225/IsAi21Usable",
