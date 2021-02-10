@@ -26,10 +26,11 @@ SC9L00401.CONST = {
 };
 
 /**
- * URL定義
+ * URL定義 ※本スクリプトの呼出元で設定すること
  */
 SC9L00401.URL = {
-    AI21_UNAVAILABLE: "/L0/SC9L09912"
+    /* 想定値 = Url.Content(WebUtil.PathPrefix + "/SC9L09912") */
+    AI21_UNAVAILABLE: null
 };
 
 /**

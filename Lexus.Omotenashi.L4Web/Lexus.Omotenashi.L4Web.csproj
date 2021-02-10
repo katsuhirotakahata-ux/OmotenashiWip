@@ -143,6 +143,7 @@
     <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\SC9L00251Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Controllers\SC9L40101Controller.cs" />
     <Compile Include="Controllers\SC9L40102Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -361,6 +362,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_SC9L00253.cshtml">
       <Link>Views\Shared\_SC9L00253.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L09912\Index.cshtml">
+      <Link>Views\SC9L09912\Index.cshtml</Link>
     </Content>
     <None Include="Properties\PublishProfiles\L4.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />

@@ -192,6 +192,7 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
+    <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
     <Compile Include="Controllers\SC9L20116Controller.cs" />
     <Compile Include="Controllers\SC9L20121Controller.cs" />
@@ -1059,6 +1060,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml">
       <Link>Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L09912\Index.cshtml">
+      <Link>Views\SC9L09912\Index.cshtml</Link>
     </Content>
     <None Include="Properties\PublishProfiles\L2.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
