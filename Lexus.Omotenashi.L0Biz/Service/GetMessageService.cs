@@ -37,16 +37,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     GetAllMessages(this.DbContext);
                 }
-                else
-                {
-                    var sb = new StringBuilder();
-                    sb.Append("メッセージ情報は取得済みであるため、データ取得処理をスキップします");
-                    sb.Append("(message:").Append(message.ToString());
-                    sb.Append(", cdKaisya:").Append(cdKaisya);
-                    sb.Append(", cdTenpo:").Append(cdTenpo).Append(")");
-
-                    Log.Info(sb.ToString());
-                }
             }
 
             string msgstr = message.ToString();
