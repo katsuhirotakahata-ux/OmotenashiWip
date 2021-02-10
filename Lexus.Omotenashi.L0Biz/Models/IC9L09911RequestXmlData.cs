@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             LoadData(xmlDocument);
             CheckData();
-            CheckConnectionStatusAndUpdateDate();
+            CheckConnectionStatus();
         }
         #endregion
 
@@ -96,11 +96,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         #region 非公開定数
 
         /// <summary>
-        /// 結果更新日時日付フォーマット
-        /// </summary>
-        private static readonly string DTFormatUpdateDate = "yyyy/mm/dd hh24:mi:ss";
-
-        /// <summary>
         /// 接続状態　疎通OK
         /// </summary>
         private static readonly string ConnectionStatusIsOK = "0";
@@ -149,23 +144,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 接続状態と結果更新時間の値チェック
         /// </summary>
-        private void CheckConnectionStatusAndUpdateDate()
+        private void CheckConnectionStatus()
         {
             //接続状態 値チェック
             if (!IC9L09911RequestXmlData.ConnectionStatusIsOK.Equals(ConnectionStatus) && !IC9L09911RequestXmlData.ConnectionStatusIsNG.Equals(ConnectionStatus))
             {
                 Log.Error(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", ConnectionStatus,ItemID.ConnectionStatus,WebServiceUtil.ValueType.OTHER));
                 throw new WebServiceException(WebServiceUtil.ErrorType.Check + ItemID.ConnectionStatus, WebServiceUtil.ErrorTypeMessage.Check);
-            }
-
-            //結果更新時間 値チェック
-            DateTime date;
-            bool result = DateTime.TryParseExact(UpdateDate, IC9L09911RequestXmlData.DTFormatUpdateDate, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
-
-            if (!result)
-            {
-                Log.Error(string.Format(WebServiceUtil.ErrorTypeMessage.Check + "<Target:{0}, ItemCode:{1}, ValueType:{2}>", UpdateDate, ItemID.UpdateDate, WebServiceUtil.ValueType.DATETIME));
-                throw new WebServiceException(WebServiceUtil.ErrorType.Check + ItemID.UpdateDate, WebServiceUtil.ErrorTypeMessage.Check);
             }
 
         }
