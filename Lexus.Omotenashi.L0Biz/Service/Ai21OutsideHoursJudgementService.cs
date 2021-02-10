@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException(string.Format("エラー：引数:connectionStatusの値が不正です {0}", connectionStatus));
             }
 
-            DateTime checkDateTime = DateTime.Now;
+            DateTime checkDateTime;
             if (string.IsNullOrEmpty(updateDatetime))
             {
                 throw new ArgumentException("必須エラー：引数:updateDatetimeが空です");
