@@ -740,7 +740,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             {
                 detail.ResultCode = WebServiceUtil.XmlError;
                 detail.Message = xmlEx.Message;
-                Log.Info(xmlEx.Message);
+                Log.Error(xmlEx.Message);
             }
             catch (Exception ex)
             {
