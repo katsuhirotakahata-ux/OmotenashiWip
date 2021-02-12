@@ -38,7 +38,7 @@
             entry = new Area();
             
             StringBuilder errStr = new StringBuilder();
-            errStr.Append(string.Format("入店・来店エリアが設定されていません。フロアコード：{0}、店内エリア情報: ", Util.StringToLogFormat(Model.FloorCd)));
+            errStr.Append("入店・来店エリアが設定されていません。店内エリア情報: ");
             foreach (var area in Model.Areas)
             {
                 errStr.AppendFormat("[店内エリアID: {0}, 店内エリア名: {1}, 店内エリア区分: {2}],", area.Id, area.Name, area.Category);
