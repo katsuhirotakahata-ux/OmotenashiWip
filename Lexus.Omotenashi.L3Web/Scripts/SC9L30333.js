@@ -1321,14 +1321,20 @@ var L30333Const
                 url,
                 param,
                 function (data) {
-                    L30333.PrivateRoomReserv = data;
-                    var tableList = L30333.changePrivateRoomReserv();
-                    $(L30333Const.PRIVATE_ROOM_RESERV).remove();
-                    $.each(tableList, function (i, table) {
-                        // 個室予約HTMLを生成
-                        var element = L30333Biz.createPrivateRoomReserv(table);
-                        L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
-                    });
+                    if (data != "-1") {
+                        L30333.PrivateRoomReserv = data;
+                        var tableList = L30333.changePrivateRoomReserv();
+                        $(L30333Const.PRIVATE_ROOM_RESERV).remove();
+                        $.each(tableList, function (i, table) {
+                            // 個室予約HTMLを生成
+                            var element = L30333Biz.createPrivateRoomReserv(table);
+                            L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
+                        });
+                    } else {
+
+                        // 他メソッドから参照されるオブジェクトである為、縮退処理として空配列をセットする
+                        L30333.PrivateRoomReserv = [];
+                    }
                     p.resolve();
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
