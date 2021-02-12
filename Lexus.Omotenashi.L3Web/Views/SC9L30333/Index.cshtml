@@ -1,5 +1,6 @@
 ﻿@using System.Text
 @using Lexus.Omotenashi.Common.Constant
+@using Lexus.Omotenashi.L3Biz.Common
 @using Lexus.Omotenashi.L3Biz.Common.Enums
 @using Lexus.Omotenashi.L3Biz.Models.SC9L30333
 
@@ -17,14 +18,27 @@
     Area entry = null;
     try
     {
+        // 入店エリアまたは来店エリアがあるかチェックする
         entry = Model.Areas.SingleOrDefault(a => a.Category != null &&
             (a.Category == L3Constant.DB.KB_TAREA.RAITEN || a.Category == L3Constant.DB.KB_TAREA.ENTRANCE)) as Area;
-        if (entry == null)
+        
+        /*-------------------------------------------*/
+        // フロアコードが不正な値が指定された場合
+        //（フロアが正しく設定されていれば、少なくとも入店エリア、来店エリアが存在する）
+        /*-------------------------------------------*/
+        if (Model.Areas == null || Model.Areas.Count == 0)
+        {
+            Log.Info(string.Format("存在しないフロアコードが設定されています。フロアコード：{0}", Util.StringToLogFormat(Model.FloorCd)));
+        }
+        /*-------------------------------------------*/
+        // 入店エリアまたは来店エリアがない
+        /*-------------------------------------------*/
+        else if (entry == null)
         {
             entry = new Area();
             
             StringBuilder errStr = new StringBuilder();
-            errStr.Append("入店・来店エリアが設定されていません。店内エリア情報: ");
+            errStr.Append(string.Format("入店・来店エリアが設定されていません。フロアコード：{0}、店内エリア情報: ", Util.StringToLogFormat(Model.FloorCd)));
             foreach (var area in Model.Areas)
             {
                 errStr.AppendFormat("[店内エリアID: {0}, 店内エリア名: {1}, 店内エリア区分: {2}],", area.Id, area.Name, area.Category);
@@ -184,6 +198,7 @@
     <div class="@mainClass">
 
     <div class="left">
+
         @Html.Partial("Area", entry)
 
         @foreach (var btn in Model.Buttons)

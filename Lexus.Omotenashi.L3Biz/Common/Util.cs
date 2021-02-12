@@ -20,6 +20,21 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         /// <summary>
+        /// 文字列をログ出力用に変換する
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <returns></returns>
+        public static string StringToLogFormat(string str)
+        {
+            if (str == null)
+                return "<null>";
+            else if (str.Equals(string.Empty))
+                return "<empty>";
+            else
+                return str;
+        }
+
+        /// <summary>
         /// Null、空文字チェック
         /// </summary>
         /// <param name="str">対象文字列</param>
