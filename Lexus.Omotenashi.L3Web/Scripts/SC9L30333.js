@@ -1193,6 +1193,15 @@ var L30333Const
 
             L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
         },
+        
+        /**
+         * aJaxエラー時の処理(個室予約情報登録失敗時)
+         */
+        aJaxErrPrivateRoomReserveFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+            var logLevel = L3Const2.MESSAGE.ERR;
+            var dialogMsg = L30333Model.ErrMsg['MSG30333022'];
+            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
+        },
 
         /**
          * エラーダイアログ表示
@@ -1305,9 +1314,12 @@ var L30333Const
          * 個室予約情報取得
          */
         getPrivateRoomReserv: function () {
+            var url = L30333Model.Setting.Action.GET_ALL_PRIVATE_ROOM_RESERV;
+            var param = null;
             var p = new $.Deferred();
-
-            L3Common.post(L30333Model.Setting.Action.GET_ALL_PRIVATE_ROOM_RESERV, null,
+            L3Common.post(
+                url,
+                param,
                 function (data) {
                     L30333.PrivateRoomReserv = data;
                     var tableList = L30333.changePrivateRoomReserv();
@@ -1319,10 +1331,8 @@ var L30333Const
                     });
                     p.resolve();
                 },
-                function (response) {
-                    // おもてなし-1120 対応
-                    var errorObj = L3Common.createResponseLogObject("1120", null, response);
-                    Common.errorLog(JSON.stringify(errorObj));
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30333.aJaxErrPrivateRoomReserveFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333022'], url, param);
                 });
             return p;
         },
