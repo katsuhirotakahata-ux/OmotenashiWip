@@ -745,7 +745,7 @@ namespace Lexus.Omotenashi.L0Web.WebService
             catch (Exception ex)
             {
                 detail.ResultCode = "9001";
-                detail.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                detail.Message = "キャッシュ更新失敗エラー：" + ex.Message.Replace("\r", "").Replace("\n", "");
                 Log.Info(ex.Message);
                 Log.Info(ex.StackTrace);
             }
