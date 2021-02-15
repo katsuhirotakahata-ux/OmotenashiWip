@@ -15,6 +15,6 @@ namespace Lexus.Omotenashi.BC9L09909DBAccess.Interface
         /// <param name="cdKaisya"></param>
         /// <param name="dtOnlnEd"></param>
         /// <returns></returns>
-        BC9L09909TVWL041TDTO SelectTVWL041T(string cdKaisya, string dtOnlnEd);
+        BC9L09909TVWL041TDTO SelectTVWL041T();
     }
 }
