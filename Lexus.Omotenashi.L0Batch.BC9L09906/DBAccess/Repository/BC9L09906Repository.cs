@@ -1,11 +1,11 @@
-﻿using Lexus.Omotenashi.BC9L09906Common.Util;
-using System.Data;
-using System.Data.Common;
-using Lexus.Omotenashi.BC9L09906Common.DbUtil;
+﻿using Lexus.Omotenashi.BC9L09906Common.DbUtil;
+using Lexus.Omotenashi.BC9L09906Common.Util;
+using Lexus.Omotenashi.BC9L09906DBAccess.DTO;
 using Lexus.Omotenashi.BC9L09906DBAccess.Interface;
 using Lexus.Omotenashi.BC9L09906DBAccess.Repository;
+using System.Data;
+using System.Data.Common;
 using TVWL041TConst = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant.TVWL041TConst;
-using L0Constant = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant;
 
 namespace Lexus.Omotenashi.BC9L09906DBAccess
 {
@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// </summary>
         public void SelectKaisyaCodeDB()
         {
-            Log.Info(L0Constant.LOG_PREFIX + "会社コードDB取得開始");
+            LogUtil.InfoOutProcessStart("会社コードDB取得");
 
             string sql =
                 @"-- ai21会社コードDB取得
@@ -54,16 +54,18 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         }
 
         /// <summary>
-        /// オンライン稼働異常フラグ取得
+        /// ai21運用情報データ取得
         /// </summary>
         /// <returns></returns>
-        public string GetOnlineFailFlg()
+        public BC9L09906TVWL041TDTO GetAi21Unyo()
         {
-            Log.Info(L0Constant.LOG_PREFIX + "オンライン稼働異常フラグ取得開始");
+            LogUtil.InfoOutProcessStart("ai21運用情報データ取得");
 
             string sql =
-                @"-- オンライン稼働異常フラグ取得
-                SELECT FL_ONLN_FAIL
+                @"-- ai21運用情報データ取得
+                SELECT
+                      FL_ONLN_FAIL
+                    , DT_KEKKA_KOSIN
                 FROM TVWL041T
                 WHERE KB_SYSTEM = :KB_SYSTEM
             ";
@@ -82,10 +84,9 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
             {
                 return null;
             }
-            else
-            {
-                return dt.Rows[0][0].ToString();
-            }
+            BC9L09906TVWL041TDTO dto = new BC9L09906TVWL041TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
         }
 
         /// <summary>
@@ -94,7 +95,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="flOnlnFail"></param>
         public void UpdateAi21Unyo(string flOnlnFail)
         {
-            Log.Info(L0Constant.LOG_PREFIX + "ai21運用情報データ更新開始");
+            LogUtil.InfoOutProcessStart("ai21運用情報データ更新");
 
             string sql =
                 @"-- おもてなしai21運用情報データ更新
@@ -124,7 +125,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="flOnlnFail"></param>
         public void InsertAi21Unyo(string flOnlnFail)
         {
-            Log.Info(L0Constant.LOG_PREFIX + "ai21運用情報データ追加開始");
+            LogUtil.InfoOutProcessStart("ai21運用情報データ追加");
 
             string sql =
                 @"-- おもてなしai21運用情報データ追加

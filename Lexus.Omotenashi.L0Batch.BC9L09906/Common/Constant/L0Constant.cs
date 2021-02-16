@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Lexus.Omotenashi.BC9L09906Common.Constant
+﻿namespace Lexus.Omotenashi.BC9L09906Common.Constant
 {
     /// <summary>
     /// L0定数クラス
@@ -13,11 +7,6 @@ namespace Lexus.Omotenashi.BC9L09906Common.Constant
     {
 
         #region ai21運用情報(TVWL041T) 定数値
-
-        /// <summary>
-        /// ログの頭に付ける
-        /// </summary>
-        public static readonly string LOG_PREFIX = "ai21非稼働状態制御(取込) ";
 
         /// <summary>
         /// ai21運用情報クラス

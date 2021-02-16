@@ -50,10 +50,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Api\WebServiceCaller.cs" />
     <Compile Include="BatchRunJudgmentBatch.cs" />
     <Compile Include="Biz\BC9L09906ServiceContext.cs" />
     <Compile Include="Biz\Interface\IBC9L09906Service.cs" />
     <Compile Include="Biz\Model\BC9L09906Model.cs" />
+    <Compile Include="Biz\Model\IC9L09911RequestXml.cs" />
+    <Compile Include="Biz\Model\IC9L09911ResponseXml.cs" />
     <Compile Include="Biz\Service\BC9L09906Service.cs" />
     <Compile Include="Common\Constant\L0Constant.cs" />
     <Compile Include="Common\DbUtil\Attribute\ColumnAttribute.cs" />
@@ -69,8 +72,11 @@
     <Compile Include="Common\MVCUtil\DbProxy.cs" />
     <Compile Include="Common\Util\Log.cs" />
     <Compile Include="Common\Util\LoggerProvider.cs" />
+    <Compile Include="Common\Util\LogUtil.cs" />
+    <Compile Include="Common\Util\WebServiceUtil.cs" />
     <Compile Include="DBAccess\BC9L09906BaseRepository.cs" />
     <Compile Include="DBAccess\BC9L09906DbAccessContext.cs" />
+    <Compile Include="DBAccess\DTO\BC9L09906_DTO.cs" />
     <Compile Include="DBAccess\Interface\IBC9L09906BaseRepository.cs" />
     <Compile Include="DBAccess\Interface\IBC9L09906Repository.cs" />
     <Compile Include="DBAccess\Repository\BC9L09906Repository.cs" />
@@ -85,6 +91,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="WebServiceException.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
