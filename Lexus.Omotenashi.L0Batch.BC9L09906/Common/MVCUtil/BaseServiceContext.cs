@@ -76,7 +76,9 @@ namespace Lexus.Omotenashi.BC9L09906Common.MVCUtil
 
         public void Abort()
         {
-            if (this._context.CurrentTransaction != null)
+            if (this._context != null
+                && this._context.Connection != null
+                && this._context.CurrentTransaction != null)
             {
                 this._context.Rollback();
             }
