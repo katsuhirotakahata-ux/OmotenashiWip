@@ -70,11 +70,11 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
 
             try
             {
-                // トランザクション開始
-                context.Start();
-
                 // ai21疎通確認
                 context.BC9L09906Service.TryConnectToAi21(model);
+
+                // トランザクション開始
+                context.Start();
 
                 // ai21疎通結果登録
                 context.BC9L09906Service.SaveConnectionResult(model);
