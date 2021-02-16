@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Lexus.Omotenashi.BC9L09906Common.Constant
+﻿namespace Lexus.Omotenashi.BC9L09906Common.Constant
 {
     /// <summary>
     /// L0定数クラス

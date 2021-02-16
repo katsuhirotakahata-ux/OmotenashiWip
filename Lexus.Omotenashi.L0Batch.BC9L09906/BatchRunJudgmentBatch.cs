@@ -1,9 +1,9 @@
-﻿using System;
+﻿using Lexus.Omotenashi.BC9L09906Biz;
+using Lexus.Omotenashi.BC9L09906Biz.Models;
+using Lexus.Omotenashi.BC9L09906Common.Util;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
-using Lexus.Omotenashi.BC9L09906Common.Util;
-using Lexus.Omotenashi.BC9L09906Biz;
-using Lexus.Omotenashi.BC9L09906Biz.Models;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09906
 {

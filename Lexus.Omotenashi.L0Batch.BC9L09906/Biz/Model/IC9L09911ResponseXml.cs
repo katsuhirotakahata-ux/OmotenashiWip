@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Lexus.Omotenashi.BC9L09906Biz.Models
+﻿namespace Lexus.Omotenashi.BC9L09906Biz.Models
 {
     /// <summary>
     /// IC9L09911_ai21運用情報連携登録IFのXMLのIFクラス

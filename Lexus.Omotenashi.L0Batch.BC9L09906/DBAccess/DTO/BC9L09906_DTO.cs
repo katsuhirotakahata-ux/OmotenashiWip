@@ -1,5 +1,5 @@
-﻿using System;
-using Lexus.Omotenashi.BC9L09906Common.DbUtil.Attribute;
+﻿using Lexus.Omotenashi.BC9L09906Common.DbUtil.Attribute;
+using System;
 
 namespace Lexus.Omotenashi.BC9L09906DBAccess.DTO
 {
