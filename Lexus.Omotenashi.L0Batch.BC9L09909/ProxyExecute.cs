@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
         static void Main(string[] args)
         {
             // ログ出力
-            Log.Info(string.Format("Start. [{0:yyyy/MM/dd HH:mm:ss}]", DateTime.Now));
+            Log.Info(string.Format("Start."));
 
             // パラメータ
             Int32 code = Constant.EXIT_CODE.SYSTEM_ERR;
@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
                     proc.StartInfo.FileName = model.BatchAbsolutePath;
                     proc.Start();
                     proc.WaitForExit();
-                    Log.Info(string.Format("外部バッチの実行が終了しました。バッチ名：{0}、終了コード：{1}", model.BatchAbsolutePath, proc.ExitCode.ToString()));
+                    Log.Info(string.Format("外部バッチの実行が終了しました。バッチ名：{0}、終了コード：{1}", model.BatchRelativePath, proc.ExitCode.ToString()));
                 }
                 else 
                 {
@@ -116,7 +116,6 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             sb.Append(string.Format("End. ExitCode:{0} " , code.ToString()));
             if (!errMessage.Equals(string.Empty))
                 sb.Append(errMessage + " ");
-            sb.Append("[" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") + "]");
 
             Log.Info(sb.ToString());
             Environment.Exit(code);
