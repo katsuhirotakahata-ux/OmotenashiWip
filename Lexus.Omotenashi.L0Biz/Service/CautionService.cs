@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -146,7 +147,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             catch (Exception ex)
             {
-                Log.Error(ex);
+                // トランザクションのロックによるタイムアウトである場合、
+                // ログ出力をINFOレベルにする
+                if (DBUtil.IsTransactionTimeoutException(ex))
+                {
+                    Log.Info(ex);
+                }
+                else
+                {
+                    Log.Error(ex);
+                }
+
                 return ex.Message;
             }
         }

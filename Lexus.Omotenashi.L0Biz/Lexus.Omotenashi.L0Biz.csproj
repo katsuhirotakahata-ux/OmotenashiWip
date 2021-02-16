@@ -369,6 +369,7 @@
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
+    <Compile Include="Util\DBUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
     <Compile Include="Web References\SMB\Reference.cs">
       <AutoGen>True</AutoGen>

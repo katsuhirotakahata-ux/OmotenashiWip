@@ -3,6 +3,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Util;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -61,11 +62,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 削除フラグ
         /// </summary>
         private const string DEL_FLG = "1";
-
-        /// <summary>
-        /// トランザクションのロックによるタイムアウトで発生するエラーコード
-        /// </summary>
-        private const string ERR_CD_TRANSACTION_TIMEOUT = "ORA-02049";
 
         #endregion
 
@@ -341,10 +337,53 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     data.GoyomeiList.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(data.GoyomeiList.CdYoyaku);
                     data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
                 }
-                l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+                string goyomeiResult = l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+
+                // ご用命リストの登録に失敗した場合、処理を中断
+                if ("OK" != goyomeiResult)
+                {
+                    this.Context.Abort();
+                    resultCode = "9999";
+
+                    // タイムアウトエラーが発生した場合とそれ以外とで
+                    // ログレベルとメッセージを変える
+                    if (DBUtil.IsTransactionTimeoutException(goyomeiResult))
+                    {
+                        Log.Info("来店詳細更新失敗データ:" + jsonStr);
+                        message = Message[Msg.MSG00243003];
+                    }
+                    else
+                    {
+                        Log.Error("来店詳細更新失敗データ:" + jsonStr);
+                        message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                    }
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+
                 data.TransferOfList.CdRtt = data.Json.RttId;
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
-                l0Context.CautionService.CommitCautionList(data.CautionList);
+                string cautionResult = l0Context.CautionService.CommitCautionList(data.CautionList);
+
+                // 留意事項の登録に失敗した場合、処理を中断
+                if ("OK" != cautionResult)
+                {
+                    this.Context.Abort();
+                    resultCode = "9999";
+
+                    // タイムアウトエラーが発生した場合とそれ以外とで
+                    // ログレベルとメッセージを変える
+                    if (DBUtil.IsTransactionTimeoutException(cautionResult))
+                    {
+                        Log.Info("来店詳細更新失敗データ:" + jsonStr);
+                        message = Message[Msg.MSG00243003];
+                    }
+                    else
+                    {
+                        Log.Error("来店詳細更新失敗データ:" + jsonStr);
+                        message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                    }
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
 
                 this.Context.Success();
 
@@ -378,7 +417,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // トランザクションのロックによるタイムアウトである場合、
                 // ログ出力をINFOレベルにして専用のメッセージを設定する
-                if (IsTransactionTimeoutException(ex))
+                if (DBUtil.IsTransactionTimeoutException(ex))
                 {
                     Log.Info(ex);
                     Log.Info("来店詳細更新失敗データ:" + jsonStr);
@@ -670,36 +709,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             return;
-        }
-
-        /// <summary>
-        /// 例外がトランザクションのロックによるタイムアウトであるかをチェックする
-        /// </summary>
-        /// <param name="ex">チェック対象の例外</param>
-        /// <returns>チェック結果(true：トランザクションのロックによるタイムアウトである)</returns>
-        /// <remarks>Exceptionメッセージに"ORA-02049"が含まれているかでチェックする</remarks>
-        private bool IsTransactionTimeoutException(Exception ex)
-        {
-            // 引数チェック
-            if (ex == null)
-            {
-                return false;
-            }
-
-            if (ex.Message != null && ex.Message.Contains(ERR_CD_TRANSACTION_TIMEOUT))
-            {
-                return true;
-            }
-
-            var innerEx = ex.InnerException;
-
-            if (innerEx != null)
-            {
-                // Exceptionを格納している場合は再帰的にチェック
-                return IsTransactionTimeoutException(innerEx);
-            }
-
-            return false;
         }
 
         #endregion
