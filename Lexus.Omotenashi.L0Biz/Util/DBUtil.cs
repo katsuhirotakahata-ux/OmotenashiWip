@@ -46,15 +46,33 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <remarks>Exceptionメッセージに"ORA-02049"が含まれているかでチェックする</remarks>
         public static bool IsTransactionTimeoutException(Exception ex)
         {
+            string exMessage;
+            return IsTransactionTimeoutException(ex, out exMessage);
+        }
+
+        /// <summary>
+        /// 例外がトランザクションのロックによるタイムアウトであるかをチェックする
+        /// </summary>
+        /// <param name="ex">チェック対象の例外</param>
+        /// <param name="exMessage">
+        ///     戻り値がtrueである場合：トランザクションのロックによるタイムアウトのエラーメッセージ
+        ///     戻り値がfalseである場合：null
+        /// </param>
+        /// <returns>チェック結果(true：トランザクションのロックによるタイムアウトである)</returns>
+        /// <remarks>Exceptionメッセージに"ORA-02049"が含まれているかでチェックする</remarks>
+        public static bool IsTransactionTimeoutException(Exception ex, out string exMessage)
+        {
             // 引数チェック
             if (ex == null)
             {
+                exMessage = null;
                 return false;
             }
 
             // Exceptionメッセージのチェック
             if (IsTransactionTimeoutException(ex.Message))
             {
+                exMessage = ex.Message;
                 return true;
             }
 
@@ -63,9 +81,10 @@ namespace Lexus.Omotenashi.L0Biz.Util
             if (innerEx != null)
             {
                 // Exceptionを格納している場合は再帰的にチェック
-                return IsTransactionTimeoutException(innerEx);
+                return IsTransactionTimeoutException(innerEx, out exMessage);
             }
 
+            exMessage = null;
             return false;
         }
 

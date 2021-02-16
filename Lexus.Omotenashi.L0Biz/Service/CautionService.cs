@@ -149,9 +149,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // トランザクションのロックによるタイムアウトである場合、
                 // ログ出力をINFOレベルにする
-                if (DBUtil.IsTransactionTimeoutException(ex))
+                string exMessage;
+                if (DBUtil.IsTransactionTimeoutException(ex, out exMessage))
                 {
                     Log.Info(ex);
+
+                    // タイムアウトエラーがexの中のException(InnerException)にある場合、
+                    // ex.Messageではタイムアウトエラーの判断ができなくなるため、
+                    // DBUtil.IsTransactionTimeoutException()のexMessageを返す
+                    return exMessage;
                 }
                 else
                 {
