@@ -50,6 +50,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Api\WebServiceCaller.cs" />
     <Compile Include="BatchRunJudgmentBatch.cs" />
     <Compile Include="Biz\BC9L09906ServiceContext.cs" />
     <Compile Include="Biz\Interface\IBC9L09906Service.cs" />
@@ -70,6 +71,7 @@
     <Compile Include="Common\Util\Log.cs" />
     <Compile Include="Common\Util\LoggerProvider.cs" />
     <Compile Include="Common\Util\LogUtil.cs" />
+    <Compile Include="Common\Util\WebServiceUtil.cs" />
     <Compile Include="DBAccess\BC9L09906BaseRepository.cs" />
     <Compile Include="DBAccess\BC9L09906DbAccessContext.cs" />
     <Compile Include="DBAccess\DTO\BC9L09906_DTO.cs" />
@@ -87,6 +89,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="WebServiceException.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
