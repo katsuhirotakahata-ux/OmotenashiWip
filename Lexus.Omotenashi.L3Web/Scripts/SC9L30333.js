@@ -1214,7 +1214,7 @@ var L30333Const
                 dialogMsg = L30333Model.ErrMsg['MSG30333020'];
                 logLevel = L3Const2.MESSAGE.INFO;
             } else {
-                dialogMsg = L30333Model.ErrMsg['MSG30333023'];
+                dialogMsg = L30333Model.ErrMsg['MSG30333004'];
                 logLevel = L3Const2.MESSAGE.ERR;
             }
 
@@ -2503,7 +2503,7 @@ var L30333Const
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
-                var logMsg = L30333Model.ErrMsg['MSG30333023'];
+                var logMsg = L30333Model.ErrMsg['MSG30333004'];
                 // エラー処理の呼び出し
                 L30333.aJaxErrRegistOutsideFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param);
             });
