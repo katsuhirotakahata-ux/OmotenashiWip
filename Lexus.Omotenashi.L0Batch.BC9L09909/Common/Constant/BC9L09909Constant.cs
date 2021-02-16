@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.Constant
         public static class ERR_DETAIL
         {
             /// <summary>
-            /// 正常終了: 0
+            /// パラメータ：外部バッチの相対パス
             /// </summary>
             public static readonly Int32 RELATIVE_BATCH_PATH = 1;
         }

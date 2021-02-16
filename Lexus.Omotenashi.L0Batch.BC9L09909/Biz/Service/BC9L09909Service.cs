@@ -76,7 +76,8 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
         /// <summary>
         /// ai21非稼働バッチの起動パラメータのチェック
         /// </summary>
-        /// <param name="cdKaisya"></param>
+        /// <param name="args"></param>
+        /// <param name="model"></param>
         /// <returns></returns>
         private BC9L09909Model ChkArgumentParameter(string[] args, BC9L09909Model model)
         {
@@ -96,7 +97,7 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
         /// <summary>
         /// ai21非稼働バッチの設定パラメータのチェック
         /// </summary>
-        /// <param name="cdKaisya"></param>
+        /// <param name="model"></param>
         /// <returns></returns>
         private BC9L09909Model ChkSettingParameter(BC9L09909Model model)
         {

@@ -55,7 +55,6 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
                     proc.Start();
                     proc.WaitForExit();
                     Log.Info(string.Format("外部バッチの実行が終了しました。バッチ名：{0}、終了コード：{1}", model.BatchAbsolutePath, proc.ExitCode.ToString()));
-
                 }
                 else 
                 {
@@ -68,27 +67,42 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             }
             catch (ParameterException ex)
             {
-                Log.Error(ex.Message, ex.StackTrace, "ExitCode:" + ex.ExitCode.ToString());
                 code = ex.ExitCode;
                 errMessage = ex.Message;
+                Log.Error(exceptionMessage(code, ex.Message, ex.StackTrace));
             }
             catch (OmtnsScheduleException ex)
             {
-                Log.Error(ex.Message, ex.StackTrace, "ExitCode:" + ex.ExitCode.ToString());
                 code = ex.ExitCode;
                 errMessage = ex.Message;
+                Log.Error(exceptionMessage(code, ex.Message, ex.StackTrace));
             }
             catch (Exception ex)
             {
-                Log.Error(ex.Message, ex.StackTrace);
                 code = Constant.EXIT_CODE.SYSTEM_ERR;
                 errMessage = ex.Message;
+                Log.Error(exceptionMessage(code, ex.Message, ex.StackTrace));
             }
             finally
             {
                 // プロセスの正常な終了処理を行う
                 ProcessEnd(code, errMessage);
             }
+        }
+
+        /// <summary>
+        /// 例外発生時のメッセージ生成
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="msg"></param>
+        /// <param name="stacktrace"></param>
+        /// <returns></returns>
+        static string exceptionMessage(Int32 code, string msg, string stacktrace)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(FUNC_ID + " ExitCode:" + code.ToString() + " " + msg);
+            sb.AppendLine(stacktrace);
+            return sb.ToString();
         }
 
         /// <summary>
