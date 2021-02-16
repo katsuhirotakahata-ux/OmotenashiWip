@@ -1,10 +1,18 @@
 //お客様情報編集画面用の定数
 var MODE_11 = "11";
 
+/**
+ * URL定義 ※本スクリプトの呼出元で設定すること
+ */
+var URL = {
+    /* 想定値 = Url.Content(WebUtil.PathPrefix + "/SC9L09912") */
+    AI21_UNAVAILABLE: null
+}
+
 $(function () {
 
     // 匿名関数内で閉じた名前空間を作る
-    var SC9L00225 = {};
+    var SC9L00225 = { };
 
     /**
      * エラートラップ用の関数を定義する
@@ -157,32 +165,57 @@ $(function () {
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
 
+            var IsSuccess = false;
+
+            // ai21稼働判定(稼働中の時のみ検索を実行)
             SC9L00225.tryAjax({
                 type: "POST",
                 cache: false,
-                url: "../SC9L00225/Search",
-                data: {
-                    rikusimKj: rikusimKj,
-                    noSyasyuKb: noSyasyuKb,
-                    noGyotaiCd: noGyotaiCd,
-                    noSeiriNo: noSeiriNo,
-                    KnOkyakuse: KnOkyakuse,
-                    KnOkyakume: KnOkyakume,
-                    KjOkyakum: KjOkyakum,
-                    NoTel: NoTel,
-                    NoSaysyu: NoSaysyu,
-                    CdTantoSc: CdTantoSc,
-                    AllStoreFlg: '0'
-                },
+                url: "../SC9L00225/IsAi21Usable",
+                data: { },
                 success: function (data) {
-                    // ローディングアイコン非表示
-                    CloseLoading();
+                    IsSuccess = true;
 
-                    $('.searchResultDetail').html(data);
-                    $('.resultTblDetail').show();
-                    BindRowCliceEvent();
+                    if (data.IsAi21Usable) {
+
+                        SC9L00225.tryAjax({
+                            type: "POST",
+                            cache: false,
+                            url: "../SC9L00225/Search",
+                            data: {
+                                rikusimKj: rikusimKj,
+                                noSyasyuKb: noSyasyuKb,
+                                noGyotaiCd: noGyotaiCd,
+                                noSeiriNo: noSeiriNo,
+                                KnOkyakuse: KnOkyakuse,
+                                KnOkyakume: KnOkyakume,
+                                KjOkyakum: KjOkyakum,
+                                NoTel: NoTel,
+                                NoSaysyu: NoSaysyu,
+                                CdTantoSc: CdTantoSc,
+                                AllStoreFlg: '0'
+                            },
+                            success: function (data) {
+                                // ローディングアイコン非表示
+                                CloseLoading();
+
+                                $('.searchResultDetail').html(data);
+                                $('.resultTblDetail').show();
+                                BindRowCliceEvent();
+                            }
+                        }, CloseLoading);
+                    } else {
+                        CloseLoading();
+                        parent.location.href = URL.AI21_UNAVAILABLE;
+                    }
                 }
-            }, CloseLoading);
+            }, function () {
+                // 通信エラーである場合、ローディングアイコンをここでクローズ
+                // 通信成功である場合はsuccess関数内でローディングアイコンのクローズを制御
+                if (!IsSuccess) {
+                    CloseLoading();
+                }
+            });
         };
 
         var error = CloseLoading;
@@ -208,32 +241,57 @@ $(function () {
         var NoSaysyu = $("#NoSaysyu").val();
         var CdTantoSc = $("#CdTantoSc").val();
 
-        SC9L00225.tryAjax({
-          type: "POST",
-          cache: false,
-          url: "../SC9L00225/Search",
-          data: {
-            rikusimKj: rikusimKj,
-            noSyasyuKb: noSyasyuKb,
-            noGyotaiCd: noGyotaiCd,
-            noSeiriNo: noSeiriNo,
-            KnOkyakuse: KnOkyakuse,
-            KnOkyakume: KnOkyakume,
-            KjOkyakum: KjOkyakum,
-            NoTel: NoTel,
-            NoSaysyu: NoSaysyu,
-            CdTantoSc: CdTantoSc,
-            AllStoreFlg: '1'
-          },
-          success: function (data) {
-            // ローディングアイコン非表示
-            CloseLoading();
+        var IsSuccess = false;
 
-            $('.searchResultDetail').html(data);
-            $('.resultTblDetail').show();
-            BindRowCliceEvent();
-          }
-        }, CloseLoading);
+        // ai21稼働判定(稼働中の時のみ検索を実行)
+        SC9L00225.tryAjax({
+            type: "POST",
+            cache: false,
+            url: "../SC9L00225/IsAi21Usable",
+            data: {},
+            success: function (data) {
+                IsSuccess = true;
+
+                if (data.IsAi21Usable) {
+
+                    SC9L00225.tryAjax({
+                        type: "POST",
+                        cache: false,
+                        url: "../SC9L00225/Search",
+                        data: {
+                            rikusimKj: rikusimKj,
+                            noSyasyuKb: noSyasyuKb,
+                            noGyotaiCd: noGyotaiCd,
+                            noSeiriNo: noSeiriNo,
+                            KnOkyakuse: KnOkyakuse,
+                            KnOkyakume: KnOkyakume,
+                            KjOkyakum: KjOkyakum,
+                            NoTel: NoTel,
+                            NoSaysyu: NoSaysyu,
+                            CdTantoSc: CdTantoSc,
+                            AllStoreFlg: '1'
+                        },
+                        success: function (data) {
+                            // ローディングアイコン非表示
+                            CloseLoading();
+
+                            $('.searchResultDetail').html(data);
+                            $('.resultTblDetail').show();
+                            BindRowCliceEvent();
+                        }
+                    }, CloseLoading);
+                } else {
+                    CloseLoading();
+                    parent.location.href = URL.AI21_UNAVAILABLE;
+                }
+            }
+        }, function () {
+            // 通信エラーである場合、ローディングアイコンをここでクローズ
+            // 通信成功である場合はsuccess関数内でローディングアイコンのクローズを制御
+            if (!IsSuccess) {
+                CloseLoading();
+            }
+        });
       };
 
       var error = CloseLoading;

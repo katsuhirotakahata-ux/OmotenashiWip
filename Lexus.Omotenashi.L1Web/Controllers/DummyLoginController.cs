@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -21,6 +22,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         private const string DummyPassWord = "omotenashi";
 
         private const string TopPageUrl = "~/SC9L10101/";
+
+        /// <summary>
+        /// ai21稼働時間外エラー画面-URL
+        /// </summary>
+        private const string Ai21UnavailablePageUrl = "/SC9L09912";
 
         /// <summary>
         /// ログイン種別の設定ファイルでのキー名
@@ -61,13 +67,25 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         {
             Log.Info(string.Format("Login start:id..{0}, password..{1}", loginId, password));
 
+            L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            // ai21稼働時間外チェック
+            bool ai21Usable = ai21Service.IsAi21Usable();
+
+            // ai21稼働時間外の場合、ai21稼働時間外エラー画面へ遷移する
+            if (!ai21Usable)
+            {
+                Log.Info("Login end(Ai21 unavailable)");
+                return Redirect(Url.Content(WebUtil.PathPrefix + Ai21UnavailablePageUrl));
+            }
+
             if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
             {
                 Log.Info("Login end.(Error loginType)");
                 return View("Error");
             }
 
-            L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
             UserInfo userInfo = l0Context.Login.Authenticate(loginId, password);
             if (userInfo == null)
             {

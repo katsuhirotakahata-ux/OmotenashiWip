@@ -127,6 +127,8 @@
     <Compile Include="Models\IC9L00306ResponseXmlData.cs" />
     <Compile Include="Models\IC9L09902RequestXmlData.cs" />
     <Compile Include="Models\IC9L09902ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L09911RequestXmlData.cs" />
+    <Compile Include="Models\IC9L09911ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20101RequestXml.cs" />
     <Compile Include="Models\IC9L20101ResponseXml.cs" />
     <Compile Include="Models\InformationMarkModel.cs" />
@@ -168,6 +170,7 @@
     <Compile Include="Models\SC9L09803Model.cs" />
     <Compile Include="Models\SC9L09814Model.cs" />
     <Compile Include="Models\SC9L09813Model.cs" />
+    <Compile Include="Models\SC9L09912Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\SystemUrlMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
@@ -210,6 +213,7 @@
     <Compile Include="Models\GoyomeiAggregationModel.cs" />
     <Compile Include="Models\SC9L09816Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\Ai21OutsideHoursJudgementService.cs" />
     <Compile Include="Service\BC9L09904Service.cs" />
     <Compile Include="Service\BC9L09908Service.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
@@ -221,7 +225,9 @@
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\IC9L00306Service.cs" />
     <Compile Include="Service\IC9L09902Service.cs" />
+    <Compile Include="Service\IC9L09911Service.cs" />
     <Compile Include="Service\InformationMarkService.cs" />
+    <Compile Include="Service\Interface\IAi21OutsideHoursJudgementService.cs" />
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
     <Compile Include="Service\Interface\IBC9L09908Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
@@ -231,6 +237,7 @@
     <Compile Include="Service\Interface\IGetSystemUrlMasterService.cs" />
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />
     <Compile Include="Service\Interface\IIC9L09902Service.cs" />
+    <Compile Include="Service\Interface\IIC9L09911Service.cs" />
     <Compile Include="Service\Interface\IInformationMarkService.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />
@@ -376,6 +383,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="WebServiceAi21Exception.cs" />
     <Compile Include="WebServiceException.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -15,6 +15,8 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using System.Configuration;
+using System.Xml.Linq;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -678,6 +680,95 @@ namespace Lexus.Omotenashi.L0Web.WebService
             }
 
             Log.Info(string.Format("{0} WebService End. elapsed:{1}", methodName, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
+        /// ai21情報連携登録IF
+        /// </summary>
+        /// <param name="paraXml">RequestXML</param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L09911ResponseXmlData IC9L09911(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            const string FunctionId = "IC9L09911";
+
+            // RequestXML
+            IC9L09911RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L09911ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var detail = new IC9L09911ResponseXmlData.RootDetail()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FunctionId);
+
+            try
+            {
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L09911RequestXmlData(reqXml);
+
+                //ai21時間外判定共通部品のインスタンス生成
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
+
+                //キャッシュ更新処理呼び出し
+                ai21Service.UpdateAi21OperationInfo(xmlData.ConnectionStatus, xmlData.UpdateDate);
+            }
+            catch (WebServiceException wex)
+            {
+                detail.ResultCode = wex.ResultCode;
+                detail.Message = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                detail.ResultCode = WebServiceUtil.XmlError;
+                detail.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                detail.ResultCode = "9001";
+                detail.Message = "キャッシュ更新失敗エラー：" + ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Info(ex.Message);
+                Log.Info(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l0ServiceContext.IC9L09911Service.CreateResponseXml(detail, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L09911ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+            //レスポンスXMLを返却
             return resData;
         }
         #endregion

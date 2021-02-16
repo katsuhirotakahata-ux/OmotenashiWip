@@ -26,6 +26,7 @@ using System.Diagnostics;
 using System.Linq;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -111,6 +112,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 終了コード：データ必須チェック：来店通知テーブル
         /// </summary>
         private const string ResultCode_DataRequired = "1101";
+
+        /// <summary>
+        /// 終了コード：システムエラー
+        /// </summary>
+        private const string ResultCode_SystemError = "9999";
 
         /// <summary>
         /// 受付ｽﾃｰﾀｽ「00：未処理」
@@ -256,8 +262,19 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
                 l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
+
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
+
+                // ai21稼働時間外チェック
+                bool ai21Usable = ai21Service.IsAi21Usable();
+
+                // ai21稼働時間外の場合、システムエラーとして処理を終了する
+                if (!ai21Usable)
+                {
+                    throw new WebServiceAi21Exception(ResultCode_SystemError, "ai21稼働時間外エラー");
+                }
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
@@ -1153,6 +1170,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     #endregion
                 }
+            }
+            catch (WebServiceAi21Exception wex)
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+
+                // ai21稼働時間外エラーである場合はエラーログを出力しない
+                Log.Trace(wex.ToString());
             }
             catch (WebServiceException wex)
             {

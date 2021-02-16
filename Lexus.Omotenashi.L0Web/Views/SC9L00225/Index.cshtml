@@ -44,8 +44,7 @@
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00225.js?201901291000"></script>
-	
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202102102001"></script>
 </head>
 <body>
     @Html.HiddenFor(model => model.displayMode)
@@ -269,5 +268,7 @@
         // 半角カナの入力制御
         Common.setKanabox($('.cstinfoTxt2'), 30);
         //Common.setEisuKanabox($('#NoSaysyu'), 20);
+
+        URL.AI21_UNAVAILABLE = '@Url.Content(WebUtil.PathPrefix + "/SC9L09912")';
     });
 </script>
