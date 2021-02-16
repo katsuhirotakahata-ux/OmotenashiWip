@@ -5,7 +5,6 @@ using Lexus.Omotenashi.BC9L09906Common.DbUtil;
 using Lexus.Omotenashi.BC9L09906DBAccess.Interface;
 using Lexus.Omotenashi.BC9L09906DBAccess.Repository;
 using TVWL041TConst = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant.TVWL041TConst;
-using L0Constant = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant;
 
 namespace Lexus.Omotenashi.BC9L09906DBAccess
 {
@@ -37,7 +36,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// </summary>
         public void SelectKaisyaCodeDB()
         {
-            Log.Info(L0Constant.LOG_PREFIX + "会社コードDB取得開始");
+            LogUtil.InfoOutProcessStart("会社コードDB取得");
 
             string sql =
                 @"-- ai21会社コードDB取得
@@ -59,7 +58,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <returns></returns>
         public string GetOnlineFailFlg()
         {
-            Log.Info(L0Constant.LOG_PREFIX + "オンライン稼働異常フラグ取得開始");
+            LogUtil.InfoOutProcessStart("オンライン稼働異常フラグ取得");
 
             string sql =
                 @"-- オンライン稼働異常フラグ取得
@@ -94,7 +93,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="flOnlnFail"></param>
         public void UpdateAi21Unyo(string flOnlnFail)
         {
-            Log.Info(L0Constant.LOG_PREFIX + "ai21運用情報データ更新開始");
+            LogUtil.InfoOutProcessStart("ai21運用情報データ更新");
 
             string sql =
                 @"-- おもてなしai21運用情報データ更新
@@ -124,7 +123,7 @@ namespace Lexus.Omotenashi.BC9L09906DBAccess.Repository
         /// <param name="flOnlnFail"></param>
         public void InsertAi21Unyo(string flOnlnFail)
         {
-            Log.Info(L0Constant.LOG_PREFIX + "ai21運用情報データ追加開始");
+            LogUtil.InfoOutProcessStart("ai21運用情報データ追加");
 
             string sql =
                 @"-- おもてなしai21運用情報データ追加

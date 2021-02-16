@@ -4,7 +4,6 @@ using System.Configuration;
 using Lexus.Omotenashi.BC9L09906Common.Util;
 using Lexus.Omotenashi.BC9L09906Biz;
 using Lexus.Omotenashi.BC9L09906Biz.Models;
-using L0Constant = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09906
 {
@@ -50,9 +49,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         /// <param name="args"></param>
         static void Main(string[] args)
         {
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L09906", DateTime.Now);
-
-            Log.Info(L0Constant.LOG_PREFIX + "Start. ");
+            LogUtil.BatchStartInfo();
 
             BC9L09906Model model = new BC9L09906Model();
 
@@ -60,7 +57,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             Int32 code = ValidateConfig(model);
             if (code != EXIT_CODE.Success)
             {
-                FinishWithFail(code);
+                BatchExit(code);
             }
 
             //サービスコンテキスト生成
@@ -68,6 +65,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
 
             try
             {
+                // トランザクション開始
                 context.Start();
 
                 // ai21疎通確認
@@ -82,19 +80,15 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             }
             catch (Exception ex)
             {
+                // ロールバック、トランザクション閉じる
                 context.Abort();
 
-                Log.Error(string.Format("ErrMsg:{0}, StackTrace:{1}", ex.Message, ex.StackTrace));
-                FinishWithFail(EXIT_CODE.SystemError);
+                LogUtil.ErrorOutException(ex);
+                BatchExit(EXIT_CODE.SystemError);
             }
 
-            //バッチ処理終了メッセージ、コンソール出力
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09906", DateTime.Now);
-
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format(L0Constant.LOG_PREFIX + "End. code:{0}", EXIT_CODE.Success));
-
-            Environment.Exit(EXIT_CODE.Success);
+            // バッチ処理終了
+            BatchExit(EXIT_CODE.Success);
         }
 
         /// <summary>
@@ -110,7 +104,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             // 項目自体がないときエラー
             if (NoLogErrMsg == null)
             {
-                Log.Error(L0Constant.LOG_PREFIX + "設定値が不足しています。 NoLogErrMsg:<null>");
+                LogUtil.ErrorOutConfigNone("NoLogErrMsg", null);
                 return EXIT_CODE.ConfigNone + (int)ERROR_ITEM_ID.NoLogErrMsg;
             }
 
@@ -124,17 +118,17 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 model.NoLogErrMsgList = new List<string>(NoLogErrMsg.Split(','));
             }
 
-            Log.Info(L0Constant.LOG_PREFIX + "設定値/パラメータ取得成功");
+            LogUtil.InfoOutValidateSuccess();
             return EXIT_CODE.Success;
         }
 
         /// <summary>
-        /// 異常終了させる
+        /// バッチ終了させる
         /// </summary>
         /// <param name="exitCode"></param>
-        private static void FinishWithFail(Int32 exitCode)
+        private static void BatchExit(Int32 exitCode)
         {
-            Log.Info(string.Format(L0Constant.LOG_PREFIX + "End.(例外時) code:{0}", exitCode));
+            LogUtil.InfoOutBatchEnd(exitCode, exitCode == EXIT_CODE.Success);
             Environment.Exit(exitCode);
         }
     }

@@ -15,11 +15,6 @@ namespace Lexus.Omotenashi.BC9L09906Common.Constant
         #region ai21運用情報(TVWL041T) 定数値
 
         /// <summary>
-        /// ログの頭に付ける
-        /// </summary>
-        public static readonly string LOG_PREFIX = "ai21非稼働状態制御(取込) ";
-
-        /// <summary>
         /// ai21運用情報クラス
         /// </summary>
         public static class TVWL041TConst

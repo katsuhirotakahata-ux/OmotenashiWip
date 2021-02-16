@@ -7,7 +7,6 @@ using Lexus.Omotenashi.BC9L09906Biz.Service;
 using Lexus.Omotenashi.BC9L09906DBAccess;
 
 using FL_ONLN_FAIL = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant.TVWL041TConst.FL_ONLN_FAIL;
-using L0Constant = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant;
 
 namespace Lexus.Omotenashi.BC9L09906Biz
 {
@@ -43,7 +42,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         /// <param name="model"></param>
         public void TryConnectToAi21(BC9L09906Model model)
         {
-            Log.Info(L0Constant.LOG_PREFIX + "ai21疎通確認開始");
+            LogUtil.InfoOutProcessStart("ai21疎通確認");
 
             try
             {
@@ -78,7 +77,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         /// <param name="OmtnsScheduleModelList"></param>
         public void SaveConnectionResult(BC9L09906Model model)
         {
-            Log.Info(L0Constant.LOG_PREFIX + "ai21疎通結果登録開始");
+            LogUtil.InfoOutProcessStart("ai21疎通結果登録");
 
             // オンライン稼働異常フラグの登録前後の値取得
             var before = this.DbContext.BC9L09906Repository.GetOnlineFailFlg();
@@ -97,16 +96,9 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             }
 
             // ai21疎通結果が変わったらログを出す
-            if (before != after)
+            if (before != null && before != after)
             {
-                if (before == FL_ONLN_FAIL.OK && after == FL_ONLN_FAIL.NG)
-                {
-                    Log.Info(L0Constant.LOG_PREFIX + "疎通結果がOKからNGに変わりました。");
-                }
-                else if (before == FL_ONLN_FAIL.NG && after == FL_ONLN_FAIL.OK)
-                {
-                    Log.Info(L0Constant.LOG_PREFIX + "疎通結果がNGからOKに変わりました。");
-                }
+                LogUtil.InfoOutChangeConnectionStatus(before, after);
             }
         }
     }

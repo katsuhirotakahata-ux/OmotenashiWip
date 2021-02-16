@@ -69,6 +69,7 @@
     <Compile Include="Common\MVCUtil\DbProxy.cs" />
     <Compile Include="Common\Util\Log.cs" />
     <Compile Include="Common\Util\LoggerProvider.cs" />
+    <Compile Include="Common\Util\LogUtil.cs" />
     <Compile Include="DBAccess\BC9L09906BaseRepository.cs" />
     <Compile Include="DBAccess\BC9L09906DbAccessContext.cs" />
     <Compile Include="DBAccess\Interface\IBC9L09906BaseRepository.cs" />
