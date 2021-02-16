@@ -1204,6 +1204,24 @@ var L30333Const
         },
 
         /**
+         * aJaxエラー時の処理(退店登録失敗時)
+         */
+        aJaxErrRegistOutsideFail: function (XMLHttpRequest, textStatus, errorThrown, logMsg, url, param) {
+            var logLevel = L3Const2.MESSAGE.ERR;
+            var dialogMsg;
+
+            if (textStatus === L30333Const.ERROR_TYPE.TIMEOUT) {
+                dialogMsg = L30333Model.ErrMsg['MSG30333020'];
+                logLevel = L3Const2.MESSAGE.INFO;
+            } else {
+                dialogMsg = L30333Model.ErrMsg['MSG30333023'];
+                logLevel = L3Const2.MESSAGE.ERR;
+            }
+
+            L30333.aJaxErrLogLevel(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param, logLevel, dialogMsg);
+        },
+
+        /**
          * エラーダイアログ表示
          * @param {number} kb - メッセージ区分
          * @param {string} funcName - 機能名
@@ -2470,19 +2488,25 @@ var L30333Const
          * @param {string} chipType - チップ種別
          */
         registOutside: function (id, no, cstmr, chipType) {
-            var p = L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
-                {
-                    rttId: id,
-                    chipNo: no,
-                    cstmrId: cstmr,
-                    chipType: chipType
-                })
+            var url = L30333Model.Setting.Action.REGIST_OUTSIDE;
+            var param = {
+                rttId: id,
+                chipNo: no,
+                cstmrId: cstmr,
+                chipType: chipType
+            };
+
+            var p = L3Common.post(url, param);
             p.done(function (data) {
                 if (data == -1) {
                     L30333.errorDialog(1, '退店', L3Common.formatString('来店通知ID:{0},チップNo:{1},顧客ID:{2}', id, no, cstmr));
                 }
             });
-            p.fail(L30333.aJaxErr('registOutside'))
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                var logMsg = L30333Model.ErrMsg['MSG30333023'];
+                // エラー処理の呼び出し
+                L30333.aJaxErrRegistOutsideFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param);
+            });
             return p;
         },
 
