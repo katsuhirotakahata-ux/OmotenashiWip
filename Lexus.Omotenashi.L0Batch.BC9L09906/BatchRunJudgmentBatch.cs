@@ -41,6 +41,11 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             /// ログ出力しないエラーメッセージ
             /// </summary>
             NoLogErrMsg = 1,
+
+            /// <summary>
+            /// ai21運用情報連携登録IFのURL
+            /// </summary>
+            WebApiUrlAi21UnyoRenkei,
         }
 
         /// <summary>
@@ -81,7 +86,11 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 context.Success();
 
                 // WebAPI呼び出し(IC9L09911)
-                context.BC9L09906Service.CallWebApiAi21UnyoRenkei(model);
+                var response = context.BC9L09906Service.CallWebApiAi21UnyoRenkei(model);
+                if (response.Detail.ResultCode != EXIT_CODE.Success.ToString())
+                {
+                    LogUtil.ErrorOutNotSuccess(response.Detail.ResultCode, response.Detail.Message);
+                }
             }
             catch (Exception ex)
             {
@@ -103,14 +112,43 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         /// <returns></returns>
         static Int32 ValidateConfig(BC9L09906Model model)
         {
+            // 設定値が不適切な場合に設定する
+            string errVal = "";
+
+            // ログ出力しないエラーメッセージ取得
+            if (!ValidateNoLogErrMsg(model, ref errVal))
+            {
+                LogUtil.ErrorOutConfigNone("NoLogErrMsg", errVal);
+                return EXIT_CODE.ConfigNone + (int)ERROR_ITEM_ID.NoLogErrMsg;
+            }
+
+            // ai21運用情報連携登録IFのURL取得
+            if (!ValidateWebApiUrlAi21UnyoRenkei(model, ref errVal))
+            {
+                LogUtil.ErrorOutConfigNone("WebApiUrlAi21UnyoRenkei", errVal);
+                return EXIT_CODE.ConfigNone + (int)ERROR_ITEM_ID.WebApiUrlAi21UnyoRenkei;
+            }
+
+            LogUtil.InfoOutValidateSuccess();
+            return EXIT_CODE.Success;
+        }
+
+        /// <summary>
+        /// 設定値「ログ出力しないエラーメッセージ」のチェックおよび取得を行う
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        private static bool ValidateNoLogErrMsg(BC9L09906Model model, ref string errVal)
+        {
             // ログ出力しないエラーメッセージ取得
             string NoLogErrMsg = ConfigurationManager.AppSettings["NoLogErrMsg"];
 
             // 項目自体がないときエラー
             if (NoLogErrMsg == null)
             {
-                LogUtil.ErrorOutConfigNone("NoLogErrMsg", null);
-                return EXIT_CODE.ConfigNone + (int)ERROR_ITEM_ID.NoLogErrMsg;
+                errVal = null;
+                return false;
             }
 
             // チェックOKならモデルに設定
@@ -123,8 +161,37 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 model.NoLogErrMsgList = new List<string>(NoLogErrMsg.Split(','));
             }
 
-            LogUtil.InfoOutValidateSuccess();
-            return EXIT_CODE.Success;
+            return true;
+        }
+
+        /// <summary>
+        /// 設定値「ai21運用情報連携登録IFのURL」のチェックおよび取得を行う
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        private static bool ValidateWebApiUrlAi21UnyoRenkei(BC9L09906Model model, ref string errVal)
+        {
+            // ai21運用情報連携登録IFのURL取得
+            string WebApiUrlAi21UnyoRenkei = ConfigurationManager.AppSettings["IC9L09911URL"];
+
+            // 項目自体がないときエラー
+            if (WebApiUrlAi21UnyoRenkei == null)
+            {
+                errVal = null;
+                return false;
+            }
+            // 設定値が空のときエラー
+            if (WebApiUrlAi21UnyoRenkei == "")
+            {
+                errVal = "";
+                return false;
+            }
+
+            // チェックOKならモデルに設定
+            model.WebApiUrlAi21UnyoRenkei = WebApiUrlAi21UnyoRenkei;
+
+            return true;
         }
 
         /// <summary>

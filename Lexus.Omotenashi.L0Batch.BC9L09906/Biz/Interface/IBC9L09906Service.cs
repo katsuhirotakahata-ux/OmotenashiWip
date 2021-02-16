@@ -26,6 +26,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Interface
         /// WebAPI「ai21運用情報連携登録IF」を呼び出す
         /// </summary>
         /// <param name="model"></param>
-        void CallWebApiAi21UnyoRenkei(BC9L09906Model model);
+        /// <returns></returns>
+        IC9L09911ResponseXml CallWebApiAi21UnyoRenkei(BC9L09906Model model);
     }
 }

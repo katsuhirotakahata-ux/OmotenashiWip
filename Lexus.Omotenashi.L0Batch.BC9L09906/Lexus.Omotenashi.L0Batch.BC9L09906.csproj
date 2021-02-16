@@ -55,6 +55,8 @@
     <Compile Include="Biz\BC9L09906ServiceContext.cs" />
     <Compile Include="Biz\Interface\IBC9L09906Service.cs" />
     <Compile Include="Biz\Model\BC9L09906Model.cs" />
+    <Compile Include="Biz\Model\IC9L09911RequestXml.cs" />
+    <Compile Include="Biz\Model\IC9L09911ResponseXml.cs" />
     <Compile Include="Biz\Service\BC9L09906Service.cs" />
     <Compile Include="Common\Constant\L0Constant.cs" />
     <Compile Include="Common\DbUtil\Attribute\ColumnAttribute.cs" />

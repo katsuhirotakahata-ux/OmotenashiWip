@@ -13,6 +13,11 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Models
         public List<string> NoLogErrMsgList { get; set; }
 
         /// <summary>
+        /// ai21運用情報連携登録IFのURL
+        /// </summary>
+        public string WebApiUrlAi21UnyoRenkei { get; set; }
+
+        /// <summary>
         /// ai21への接続結果(true:成功/false:失敗)
         /// </summary>
         public bool ConnectionResult { get; set; }

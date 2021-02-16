@@ -7,6 +7,7 @@ using Lexus.Omotenashi.BC9L09906Biz.Service;
 using Lexus.Omotenashi.BC9L09906DBAccess;
 
 using FL_ONLN_FAIL = Lexus.Omotenashi.BC9L09906Common.Constant.L0Constant.TVWL041TConst.FL_ONLN_FAIL;
+using Lexus.Omotenashi.BC9L09906Api;
 
 namespace Lexus.Omotenashi.BC9L09906Biz
 {
@@ -124,9 +125,29 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        public void CallWebApiAi21UnyoRenkei(BC9L09906Model model)
+        public IC9L09911ResponseXml CallWebApiAi21UnyoRenkei(BC9L09906Model model)
         {
             LogUtil.InfoOutProcessStart("WebAPI「ai21運用情報連携登録IF」呼び出し");
+
+            // WebAPIの実行
+            var caller = new WebServiceCaller<IC9L09911RequestXml, IC9L09911ResponseXml>();
+            var request = new IC9L09911RequestXml();
+
+            // Headerクラスに値をセット
+            request.Head = new IC9L09911RequestXml.RootHead()
+            {
+                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            // Detailクラス生成
+            request.Detail = new IC9L09911RequestXml.RootDetail()
+            {
+                ConnectionStatus = model.ai21UnyoRenkei.ConnectionStatus,
+                UpdateDate = model.ai21UnyoRenkei.UpdateDate.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            var response = caller.Send("BC9L09906", model.WebApiUrlAi21UnyoRenkei, request);
+            return response;
         }
     }
 }
