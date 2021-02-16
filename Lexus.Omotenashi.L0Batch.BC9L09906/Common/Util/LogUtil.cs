@@ -17,7 +17,7 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         /// バッチ開始のログを出力
         /// </summary>
         /// <param name="args"></param>
-        public static void BatchStartInfo()
+        public static void InfoOutBatchStart()
         {
             var log = PREFIX + "Start batch BC9L09906";
             LogInfo(log);

@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
         /// <param name="args"></param>
         static void Main(string[] args)
         {
-            LogUtil.BatchStartInfo();
+            LogUtil.InfoOutBatchStart();
 
             BC9L09906Model model = new BC9L09906Model();
 
