@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         /// <param name="log"></param>
         private static void LogInfo(string log)
         {
-            ConsoleLog(log);
+            ConsoleLog(log, "INFO ");
             Log.Info(log);
         }
 
@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         /// <param name="log"></param>
         private static void LogError(string log)
         {
-            ConsoleLog(log);
+            ConsoleLog(log, "ERROR");
             Log.Error(log);
         }
 
@@ -133,9 +133,9 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         /// コンソールログ出力
         /// </summary>
         /// <param name="log"></param>
-        private static void ConsoleLog(string log)
+        private static void ConsoleLog(string log, string level)
         {
-            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:" + log, DateTime.Now);
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}," + level + ":" + log, DateTime.Now);
         }
     }
 }
