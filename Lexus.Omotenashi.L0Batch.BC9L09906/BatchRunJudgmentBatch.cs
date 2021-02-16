@@ -74,9 +74,14 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
                 // ai21疎通結果登録
                 context.BC9L09906Service.SaveConnectionResult(model);
 
-                // WebAPI呼び出し(IC9L30326)
+                // WebAPI呼び出し用データ取得
+                context.BC9L09906Service.SetAi21UnyoRenkeiData(model);
 
+                // コミット、トランザクション閉じる
                 context.Success();
+
+                // WebAPI呼び出し(IC9L09911)
+                context.BC9L09906Service.CallWebApiAi21UnyoRenkei(model);
             }
             catch (Exception ex)
             {

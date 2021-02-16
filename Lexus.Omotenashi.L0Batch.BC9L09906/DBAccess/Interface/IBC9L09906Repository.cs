@@ -1,4 +1,5 @@
-﻿namespace Lexus.Omotenashi.BC9L09906DBAccess.Interface
+﻿using Lexus.Omotenashi.BC9L09906DBAccess.DTO;
+namespace Lexus.Omotenashi.BC9L09906DBAccess.Interface
 {
     public interface IBC9L09906Repository
     {
@@ -8,10 +9,10 @@
         void SelectKaisyaCodeDB();
 
         /// <summary>
-        /// オンライン稼働異常フラグ取得
+        /// ai21運用情報データ取得
         /// </summary>
         /// <returns></returns>
-        string GetOnlineFailFlg();
+        BC9L09906TVWL041TDTO GetAi21Unyo();
 
         /// <summary>
         /// ai21運用情報データ更新

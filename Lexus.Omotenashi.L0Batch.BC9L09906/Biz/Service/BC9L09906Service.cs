@@ -38,7 +38,6 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         /// <summary>
         /// ai21疎通確認
         /// </summary>
-        /// <param name="cdKaisya"></param>
         /// <param name="model"></param>
         public void TryConnectToAi21(BC9L09906Model model)
         {
@@ -73,33 +72,61 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
         /// <summary>
         /// ai21疎通結果登録
         /// </summary>
-        /// <param name="Ai21ScheduleModelList"></param>
-        /// <param name="OmtnsScheduleModelList"></param>
+        /// <param name="model"></param>
         public void SaveConnectionResult(BC9L09906Model model)
         {
             LogUtil.InfoOutProcessStart("ai21疎通結果登録");
 
             // オンライン稼働異常フラグの登録前後の値取得
-            var before = this.DbContext.BC9L09906Repository.GetOnlineFailFlg();
-            var after = model.ConnectionResult ? FL_ONLN_FAIL.OK : FL_ONLN_FAIL.NG;
+            var before = this.DbContext.BC9L09906Repository.GetAi21Unyo();
+            var afterFlOnlnFail = model.ConnectionResult ? FL_ONLN_FAIL.OK : FL_ONLN_FAIL.NG;
 
             // 登録
             if (before == null)
             {
                 // レコードなしなら追加
-                this.DbContext.BC9L09906Repository.InsertAi21Unyo(after);
+                this.DbContext.BC9L09906Repository.InsertAi21Unyo(afterFlOnlnFail);
             }
             else
             {
                 // レコードありなら更新
-                this.DbContext.BC9L09906Repository.UpdateAi21Unyo(after);
+                this.DbContext.BC9L09906Repository.UpdateAi21Unyo(afterFlOnlnFail);
             }
 
             // ai21疎通結果が変わったらログを出す
-            if (before != null && before != after)
+            if (before != null && before.FlOnlnFail != afterFlOnlnFail)
             {
-                LogUtil.InfoOutChangeConnectionStatus(before, after);
+                LogUtil.InfoOutChangeConnectionStatus(before.FlOnlnFail, afterFlOnlnFail);
             }
+        }
+
+        /// <summary>
+        /// WebAPI「ai21運用情報連携登録IF」呼び出しデータを取得
+        /// </summary>
+        /// <param name="model"></param>
+        public void SetAi21UnyoRenkeiData(BC9L09906Model model)
+        {
+            LogUtil.InfoOutProcessStart("WebAPI「ai21運用情報連携登録IF」呼び出しデータを取得");
+
+            // 連携データを取得
+            var req = this.DbContext.BC9L09906Repository.GetAi21Unyo();
+
+            // 連携データをモデル設定
+            model.ai21UnyoRenkei = new Ai21UnyoRenkeiModel()
+            {
+                ConnectionStatus = req.FlOnlnFail,
+                UpdateDate = req.DtKekkaKosin,
+            };
+        }
+
+        /// <summary>
+        /// WebAPI「ai21運用情報連携登録IF」を呼び出す
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        public void CallWebApiAi21UnyoRenkei(BC9L09906Model model)
+        {
+            LogUtil.InfoOutProcessStart("WebAPI「ai21運用情報連携登録IF」呼び出し");
         }
     }
 }

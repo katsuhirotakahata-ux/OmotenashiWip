@@ -7,15 +7,25 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Interface
         /// <summary>
         /// ai21疎通確認
         /// </summary>
-        /// <param name="cdKaisya"></param>
         /// <param name="model"></param>
         void TryConnectToAi21(BC9L09906Model model);
 
         /// <summary>
         /// ai21疎通結果登録
         /// </summary>
-        /// <param name="Ai21ScheduleModelList"></param>
-        /// <param name="OmtnsScheduleModelList"></param>
+        /// <param name="model"></param>
         void SaveConnectionResult(BC9L09906Model model);
+
+        /// <summary>
+        /// WebAPI「ai21運用情報連携登録IF」呼び出しデータを取得
+        /// </summary>
+        /// <param name="model"></param>
+        void SetAi21UnyoRenkeiData(BC9L09906Model model);
+
+        /// <summary>
+        /// WebAPI「ai21運用情報連携登録IF」を呼び出す
+        /// </summary>
+        /// <param name="model"></param>
+        void CallWebApiAi21UnyoRenkei(BC9L09906Model model);
     }
 }
