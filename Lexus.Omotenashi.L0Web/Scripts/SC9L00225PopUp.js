@@ -50,7 +50,7 @@ SC9L00225.Show = function (displayMode, callBackLoadComplete, callBackSelectCust
     // ai21稼働判定(稼働中の時のみPOP表示を実行)
     $.ajax({
         type: 'POST',
-        url: "../SC9L00225/IsAi21Usable",
+        url: SC9L00225.controllerPath + "/IsAi21Usable",
         data: null,
         success: function (data) {
             if (data.IsAi21Usable) {
