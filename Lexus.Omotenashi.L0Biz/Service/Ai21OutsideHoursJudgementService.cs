@@ -89,16 +89,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>ai21時間外判定共通クラスのインスタンス</returns>
         public static IAi21OutsideHoursJudgementService GetInstance(L0ServiceContext serviceContext)
         {
-
+            Log.Info("調査用：GetInstance() Start.");
+            Log.Info("調査用：GetInstance() LockObject=" + LockObject);
             // 排他ロック
             lock (LockObject)
             {
+                Log.Info("調査用：GetInstance() LockObject locked.");
                 if (Instance == null)
                 {
+                    Log.Info("調査用：GetInstance() Instance create.");
                     Instance = BizProxy<IAi21OutsideHoursJudgementService>.Create(new Ai21OutsideHoursJudgementService(serviceContext));
+                    Log.Info("調査用：GetInstance() Instance create end.");
                 }
+                Log.Info("調査用：GetInstance() LockObject locked end.");
             }
-
+            Log.Info("調査用：GetInstance() End.");
             return Instance;
         }
 
@@ -109,6 +114,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="updateDatetime">結果更新時間(yyyy/MM/dd HH:mm;ss)</param>
         public void UpdateAi21OperationInfo(string connectionStatus, string updateDatetime)
         {
+            Log.Info("調査用：UpdateAi21OperationInfo() Start.");
+            Log.Info("調査用：UpdateAi21OperationInfo() connectionStatus=" + connectionStatus);
+
             // 入力チェック
             if (string.IsNullOrEmpty(connectionStatus))
             {
@@ -120,6 +128,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException(string.Format("エラー：引数:connectionStatusの値が不正です {0}", connectionStatus));
             }
 
+            Log.Info("調査用：UpdateAi21OperationInfo() updateDatetime=" + updateDatetime);
+
             DateTime checkDateTime;
             if (string.IsNullOrEmpty(updateDatetime))
             {
@@ -130,20 +140,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException(string.Format("フォーマットエラー：引数:updateDatetimeのフォーマットが誤っています {0}", updateDatetime));
             }
 
+            Log.Info("調査用：UpdateAi21OperationInfo() LockObject=" + LockObject);
             // 排他ロック
             lock (LockObject)
             {
+                Log.Info("調査用：UpdateAi21OperationInfo() LockObject locked.");
+                Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache=" + Ai21Cache);
+
                 // キャッシュがない場合は生成
                 if (Ai21Cache == null)
                 {
+                    Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache create.");
                     Ai21Cache = new Cache();
+                    Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache create end.");
                 }
+
+                Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache insert.");
+                Log.Info("調査用：UpdateAi21OperationInfo() CACHE_KEY_CONNECTION_STATUS=" + CACHE_KEY_CONNECTION_STATUS);
+                Log.Info("調査用：UpdateAi21OperationInfo() CACHE_KEY_UPDATE_DATETIME=" + CACHE_KEY_UPDATE_DATETIME);
 
                 // ai21運用情報を登録(または上書き)
                 // 補足：キャッシュの有効期限はサーバがシステムメモリを解放する時まで
                 Ai21Cache.Insert(CACHE_KEY_CONNECTION_STATUS, connectionStatus);
                 Ai21Cache.Insert(CACHE_KEY_UPDATE_DATETIME, updateDatetime);
+
+                Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache insert end.");
+                Log.Info("調査用：UpdateAi21OperationInfo() LockObject locked end.");
             }
+
+            Log.Info("調査用：UpdateAi21OperationInfo() End.");
         }
 
         /// <summary>
@@ -153,6 +178,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>ai21接続可否 ture:ai21利用可能 false:ai21利用不可</returns>
         public bool IsAi21Usable()
         {
+            Log.Info("調査用：IsAi21Usable() Start.");
             // ai21接続結果
             var connectionStatus = default(string);
             // 結果更新時間(yyyy/MM/dd HH:mm;ss)
@@ -161,11 +187,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 現在時刻
             var currentDatetime = DateTime.Now;
 
+            Log.Info("調査用：IsAi21Usable() currentDatetime=" + currentDatetime);
+            Log.Info("調査用：IsAi21Usable() Ai21Cache=" + Ai21Cache);
+
             // キャッシュがない場合
             if (Ai21Cache == null)
             {
+                Log.Info("調査用：IsAi21Usable() dto get.");
                 // ai21運用情報を取得
                 var dto = DbContext.OC9L09910.GetAi21OperationInfo();
+                Log.Info("調査用：IsAi21Usable() dto get end.");
 
                 // 結果が取得できなかった場合、デフォルト設定をする
                 if (dto == null || string.IsNullOrEmpty(dto.ConnectionStatus))
@@ -182,9 +213,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     updateDatetime = dto.UpdateDateTime.ToString(DATE_FORMAT);
                 }
 
+                Log.Info("調査用：IsAi21Usable() UpdateAi21OperationInfo start.");
                 // キャッシュ設定
                 UpdateAi21OperationInfo(connectionStatus, updateDatetime);
-
+                Log.Info("調査用：IsAi21Usable() UpdateAi21OperationInfo end.");
             }
 
             // キャッシュからai21運用情報を取得
@@ -197,8 +229,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // ai21接続結果が接続可である場合
             if (connectionStatus == L0Constant.TVWL041TConst.FL_ONLN_FAIL.Off)
             {
+                Log.Info("調査用：IsAi21Usable() End.");
                 return true;
             }
+
+            Log.Info("調査用：IsAi21Usable() setting get.");
 
             // ■■■以降はai21接続結果が接続不可である場合の処理■■■
             // 設定値マスタからai21稼働判定-閾値(分)を取得
@@ -208,6 +243,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 L0Constant.TVWL003MConst.L0.CdGmBlock,
                 L0Constant.TVWL003MConst.L0.Ai21OperatingDecisionThreshold.CdSetting);
 
+            Log.Info("調査用：IsAi21Usable() setting get end.");
+
             // 閾値
             var threshold = default(int);
 
@@ -216,15 +253,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (setting == null || !Int32.TryParse(setting.SettingValue, out threshold))
             {
                 threshold = AI21_OPERATING_DECISION_THRESHOLD_DEFAULT;
+                Log.Info("調査用：IsAi21Usable() threshold default use.");
             }
+
+            Log.Info("調査用：IsAi21Usable() threshold=" + threshold);
 
             // 現在時刻 - 結果更新時間が閾値以上であれば利用可とする
             var elapsedTime = currentDatetime - DateTime.ParseExact(updateDatetime, DATE_FORMAT, null);
+
+            Log.Info("調査用：IsAi21Usable() elapsedTime=" + elapsedTime);
+
             if (elapsedTime.Minutes >= threshold)
             {
+                Log.Info("調査用：IsAi21Usable() elapsedTime.Minutes >= threshold End.");
                 return true;
             }
 
+            Log.Info("調査用：IsAi21Usable() End.");
             // 閾値未満であれば利用不可とする
             return false;
 
