@@ -4,7 +4,6 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using System;
-using System.Collections.Generic;
 using System.Runtime.Caching;
 
 namespace Lexus.Omotenashi.L0Biz.Service
