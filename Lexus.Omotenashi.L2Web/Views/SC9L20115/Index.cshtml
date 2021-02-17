@@ -29,7 +29,7 @@
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?20210120000000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201705100001")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202102102001")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201705100001")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201705100001")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243PopUp.js?201705100001")"></script>
@@ -86,6 +86,8 @@
 
       // HurryUp!表示までの時間
       SC9L20115.CONST.HURRY_UP_DISPLAY_TIME = @Model.HurryUpDisplayTime;
+
+      SC9L00225.URL.AI21_UNAVAILABLE = '@Url.Content(WebUtil.PathPrefix + "/SC9L09912")';
     </script>
 }
     @Html.HiddenFor(model => model.ModoriTimeInterval)

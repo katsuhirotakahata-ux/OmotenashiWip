@@ -561,6 +561,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0029";
                 }
+
+                /// <summary>
+                /// ai21稼働判定-閾値(分)
+                /// </summary>
+                public static class Ai21OperatingDecisionThreshold
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0047";
+                }
             }
 
             /// <summary>
@@ -1071,6 +1082,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// オンライン終日停止あり(1)
                 /// </summary>
                 public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// システム区分
+            /// </summary>
+            public static class KB_SYSTEM
+            {
+                /// <summary>
+                /// ai21
+                /// </summary>
+                public static readonly string Ai21 = "01";
             }
         }
 
