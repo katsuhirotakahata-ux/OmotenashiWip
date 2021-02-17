@@ -44,6 +44,16 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         }
 
         /// <summary>
+        /// 例外発生時のインフォログを出力
+        /// </summary>
+        /// <param name="errVal"></param>
+        public static void InfoOutException(Exception ex)
+        {
+            var log = string.Format("{0} を検知しました。", ex.Message);
+            LogInfo(log);
+        }
+
+        /// <summary>
         /// 疎通結果変更ログを出力
         /// </summary>
         /// <param name="name"></param>
@@ -90,7 +100,7 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         }
 
         /// <summary>
-        /// 例外発生時のログを出力
+        /// 例外発生時のエラーログを出力
         /// </summary>
         /// <param name="errVal"></param>
         public static void ErrorOutException(Exception ex)

@@ -58,6 +58,9 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
                     {
                         isThrow = false;
                         model.ConnectionResult = false;
+
+                        // エラーを出力しておく
+                        LogUtil.InfoOutException(ex);
                         break;
                     }
                 }

@@ -43,79 +43,17 @@ namespace Lexus.Omotenashi.BC9L09906Api
         }
 
         /// <summary>
-        /// WebServiceにリクエストを送信し、レスポンスを受け取る
-        /// </summary>
-        /// <param name="appId">プログラムID</param>
-        /// <param name="url">WebServiceのURL</param>
-        /// <param name="request">リクエストオブジェクト</param>
-        /// <param name="postParamName">ポストパラメータの名称</param>
-        /// <param name="addXmlns">名前空間の付加有無</param>
-        /// <returns>レスポンスオブジェクト</returns>
-        public ResponseT Send(string appId, string url, RequestT request, string postParamName, bool addXmlns = true)
-        {
-            string xmlString = string.Empty;
-
-            using (Utf8StringWriter writer = new Utf8StringWriter())
-            {
-                XmlSerializer outXml = new XmlSerializer(request.GetType());
-                if (addXmlns)
-                {
-                    outXml.Serialize(writer, request);
-                }
-                else
-                {
-                    XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
-                    ns.Add(String.Empty, String.Empty);
-                    outXml.Serialize(writer, request, ns);
-                }
-                xmlString = writer.ToString();
-            }
-            return CallWebService<ResponseT>(appId, xmlString, url, postParamName);
-        }
-
-        /// <summary>
         /// WebServiceを呼び出す
         /// </summary>
         /// <typeparam name="ResponseT">WebServiceに対応したレスポンスオブジェクト</typeparam>
         /// <param name="postData">送信データ</param>
         /// <param name="webServiceUrl">WebServiceのURL</param>
-        /// <param name="postParamName"></param>
         /// <returns></returns>
-        private static ResponseT CallWebService<ResponseT>(string appId, string postData, string webServiceUrl, string postParamName = "paraXml")
+        private static ResponseT CallWebService<ResponseT>(string appId, string postData, string webServiceUrl)
         {
             ResponseT response = default(ResponseT);
-            string keyword = string.Empty;
-            string contentType = "application/x-www-form-urlencoded;";
-
-            string postXml = "";
-
-            if (!string.IsNullOrEmpty(postParamName))
-            {
-                keyword = postParamName + "=";
-                postXml = WebUtility.UrlEncode(postData);
-            }
-            else
-            {
-                contentType = "text/xml";
-                postXml = postData;
-            }
-            postXml = keyword + postXml + "";
-
-            Encoding enc = new UTF8Encoding(false);
-
-            byte[] postDataBytes;
-
-            // 既存処理への影響を抑えるため
-            // postParamNameがない場合のみ処理を変える
-            if (!string.IsNullOrEmpty(postParamName))
-            {
-                postDataBytes = Encoding.ASCII.GetBytes(postXml);
-            }
-            else
-            {
-                postDataBytes = enc.GetBytes(postXml);
-            }
-
+            string postXml = "paraXml=" + WebUtility.UrlEncode(postData) + "";
+            byte[] postDataBytes = Encoding.ASCII.GetBytes(postXml);
 
             try
             {
@@ -134,7 +72,7 @@ namespace Lexus.Omotenashi.BC9L09906Api
                 WebServiceUtil.OutputEvidencdLog(appId, rcvDate, true, sb.ToString());
 
                 req.Method = "POST";
-                req.ContentType = contentType;
+                req.ContentType = "application/x-www-form-urlencoded;";
                 req.ContentLength = postDataBytes.Length;
                 using (Stream reqStream = req.GetRequestStream())
                 {
@@ -143,7 +81,7 @@ namespace Lexus.Omotenashi.BC9L09906Api
 
                 using (WebResponse res = req.GetResponse())
                 using (Stream resStream = res.GetResponseStream())
-                using (StreamReader sr = new StreamReader(resStream, enc))
+                using (StreamReader sr = new StreamReader(resStream, new UTF8Encoding(false)))
                 {
                     string stringResponse = sr.ReadToEnd();
 
@@ -156,9 +94,9 @@ namespace Lexus.Omotenashi.BC9L09906Api
                     }
                 }
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                throw;
+                throw ex;
             }
 
             return response;

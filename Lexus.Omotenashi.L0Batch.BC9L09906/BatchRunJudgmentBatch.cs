@@ -94,10 +94,11 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
             }
             catch (Exception ex)
             {
+                LogUtil.ErrorOutException(ex);
+
                 // ロールバック、トランザクション閉じる
                 context.Abort();
 
-                LogUtil.ErrorOutException(ex);
                 BatchExit(EXIT_CODE.SystemError);
             }
 
