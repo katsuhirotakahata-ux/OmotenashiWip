@@ -145,7 +145,7 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
                 UpdateDate = model.ai21UnyoRenkei.UpdateDate.ToString("yyyy/MM/dd HH:mm:ss")
             };
 
-            var response = caller.Send("BC9L09906", model.WebApiUrlAi21UnyoRenkei, request);
+            var response = caller.Send("IC9L09911", model.WebApiUrlAi21UnyoRenkei, request);
             return response;
         }
     }
