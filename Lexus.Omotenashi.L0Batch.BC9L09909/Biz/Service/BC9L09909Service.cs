@@ -149,7 +149,6 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
         /// <summary>
         /// 当日のおもてなしのスケジュールを確認する
         /// </summary>
-        /// <param name="cdKaisya"></param>
         /// <returns></returns>
         public bool ChkOnOmtnsSchedule()
         {
