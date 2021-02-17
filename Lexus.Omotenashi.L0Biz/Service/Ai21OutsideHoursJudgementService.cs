@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using System;
 using System.Collections.Generic;
+using System.Runtime.Caching;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -29,7 +30,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// ai21運用情報用キャッシュ
         /// </summary>
-        private Dictionary<string, string> Ai21Cache = null;
+        private MemoryCache Ai21Cache = null;
 
         #endregion
 
@@ -151,7 +152,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (Ai21Cache == null)
                 {
                     Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache create.");
-                    Ai21Cache = new Dictionary<string, string>();
+                    Ai21Cache = MemoryCache.Default;
                     Log.Info("調査用：UpdateAi21OperationInfo() Ai21Cache create end.");
                 }
 
@@ -220,8 +221,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // キャッシュからai21運用情報を取得
-            connectionStatus = Ai21Cache[CACHE_KEY_CONNECTION_STATUS];
-            updateDatetime = Ai21Cache[CACHE_KEY_UPDATE_DATETIME];
+            connectionStatus = (string) Ai21Cache[CACHE_KEY_CONNECTION_STATUS];
+            updateDatetime = (string) Ai21Cache[CACHE_KEY_UPDATE_DATETIME];
 
             // キャッシュ内の情報をデバッグログ出力
             Log.Trace("ai21接続結果=" + connectionStatus + ", 結果更新時間=" + updateDatetime);
