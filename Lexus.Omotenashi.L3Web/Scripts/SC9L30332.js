@@ -1710,50 +1710,32 @@ var L30332Const;
         /* お客様位置を登録する */
         SetMoveVisitor: function (aRttid, aChipNo, aOrgTFloor, aOrgTFloorKb, aOrgTArea, aOrgTAreaKb, aDstTFloor, aDstTFloorKb, aDstTArea, aDstTAreaKb, aFlgTaiten, aDtOutTime, aTmOutTime, aChipType) {
 
+            var msg = L30332Model.ErrMsg[2];                      // お客様位置情報の登録に失敗しました
+            var url = L30332Model.Setting.Action.SetVisitorMove;
             //おもてなし-1134対応
-            var paramObj = {
-                rttid: aRttid,
-                chipNo: aChipNo,
-                orgTFloor: aOrgTFloor,
-                orgTFloorKb: aOrgTFloorKb,
-                orgTArea: aOrgTArea,
-                orgTAreaKb: aOrgTAreaKb,
-                dstTFloor: aDstTFloor,
-                dstTFloorKb: aDstTFloorKb,
-                dstTArea: aDstTArea,
-                dstTAreaKb: aDstTAreaKb,
-                flgGaisyutu: aFlgTaiten,
-                dtOutTime: aDtOutTime,
-                tmOutTime: aTmOutTime,
-                chipType: aChipType
+            var param = {
+                data:{
+                    rttid: aRttid,
+                    chipNo: aChipNo,
+                    orgTFloor: aOrgTFloor, orgTFloorKb: aOrgTFloorKb, orgTArea: aOrgTArea, orgTAreaKb: aOrgTAreaKb,
+                    dstTFloor: aDstTFloor, dstTFloorKb: aDstTFloorKb, dstTArea: aDstTArea, dstTAreaKb: aDstTAreaKb,
+                    flgGaisyutu: aFlgTaiten,
+                    dtOutTime: aDtOutTime, tmOutTime: aTmOutTime,
+                    chipType: aChipType
+                }
             };
 
+            L3Common.post(url, param,
+                function (data, textStatus, xhr) {
+                    // 共通エラー処理の呼び出し
+                    if (data != "0") {
+                        L30332Biz.aJaxReturnCodeErr(msg, msg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR);
+                    }
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
 
-            L3Common.post(L30332Model.Setting.Action.SetVisitorMove,
-                          {
-                              data:{
-                              rttid: aRttid,
-                              chipNo: aChipNo,
-                                  orgTFloor: aOrgTFloor, orgTFloorKb: aOrgTFloorKb, orgTArea: aOrgTArea, orgTAreaKb: aOrgTAreaKb,
-                                  dstTFloor: aDstTFloor, dstTFloorKb: aDstTFloorKb, dstTArea: aDstTArea, dstTAreaKb: aDstTAreaKb,
-                                  flgGaisyutu: aFlgTaiten,
-                                  dtOutTime: aDtOutTime, tmOutTime: aTmOutTime,
-                              chipType: aChipType
-                              }
-                          },
-                          function (data, textStatus, xhr) {
-                              if (data != "0") {
-                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[2]);
-                              }
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-
-                              // おもてなし-1134 対応
-                              var errorObj = L3Common.createResponseLogObject("1134", paramObj, XMLHttpRequest);
-                              Common.errorLog(JSON.stringify(errorObj));
-
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[2], XMLHttpRequest, textStatus, errorThrown);
-                          });
+                    L30332Biz.aJaxErr2(msg, msg, XMLHttpRequest, textStatus, errorThrown, url, param, L3Const2.MESSAGE.ERR);
+                });
         },
 
         /* お客様を退店登録する */
