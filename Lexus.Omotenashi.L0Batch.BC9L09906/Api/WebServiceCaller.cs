@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.BC9L09906Api
         private static ResponseT CallWebService<ResponseT>(string appId, string postData, string webServiceUrl)
         {
             ResponseT response = default(ResponseT);
-            string postXml = "paraXml=" + WebUtility.UrlEncode(postData) + "";
+            string postXml = "paraXml=" + WebUtility.UrlEncode(postData);
             byte[] postDataBytes = Encoding.ASCII.GetBytes(postXml);
 
             try

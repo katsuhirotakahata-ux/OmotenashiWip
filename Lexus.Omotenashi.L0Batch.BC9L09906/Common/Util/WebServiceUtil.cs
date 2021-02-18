@@ -72,10 +72,9 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
                     evidence.Write(content);
                 }
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Log.Error(e.Message);
-                Log.Error(e.StackTrace);
+                Log.Error(string.Format("メッセージ:{0}, スタックトレース:{1}", ex.Message, ex.StackTrace));
             }
         }
         
