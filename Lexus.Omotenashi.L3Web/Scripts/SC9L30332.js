@@ -1740,14 +1740,15 @@ var L30332Const;
 
         /* お客様を退店登録する */
         SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
+            var url = L30332Model.Setting.Action.SetVisitorTaiten;
+            var param = {
+                rttid: aRttid,
+                chipNo: aChipNo,
+                chipkb: aChipKb,
+                cstmrId: aCstmrId
+            };
             var postFunc = function () {
-                L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
-                    {
-                        rttid: aRttid,
-                        chipNo: aChipNo,
-                        chipkb: aChipKb,
-                        cstmrId: aCstmrId
-                    },
+                L3Common.post(url,param,
                     function (data, textStatus, xhr) {
 
                         switch (data) {
@@ -1760,7 +1761,10 @@ var L30332Const;
                         }
                     },
                     function (XMLHttpRequest, textStatus, errorThrown) {
-                        L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
+                        var logMsg = L30332Model.ErrMsg[3];
+                        var dialogMsg = (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) ? L30332Model.ErrMsg[19] : L30332Model.ErrMsg[3];
+                        var logLevel = (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) ? L3Const2.MESSAGE.INFO : L3Const2.MESSAGE.ERR;
+                        L30332Biz.aJaxErr2(dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param, logLevel);
                     });
             }
 
