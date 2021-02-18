@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             if (!ai21Usable)
             {
                 Log.Info("Login end(Ai21 unavailable)");
-                return Redirect(Url.Content(WebUtil.PathPrefix + Ai21UnavailablePageUrl));
+                return Redirect(Url.Content(WebUtil.PathPrefix + Ai21UnavailablePageUrl + "/index"));
             }
 
             if (ConfigurationManager.AppSettings[LOGIN_TYPE_KEY] != LOGIN_TYPE_DUMMY)
