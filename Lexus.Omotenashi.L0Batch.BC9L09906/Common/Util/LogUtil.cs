@@ -54,6 +54,20 @@ namespace Lexus.Omotenashi.BC9L09906Common.Util
         }
 
         /// <summary>
+        /// 疎通結果登録ログを出力
+        /// </summary>
+        /// <param name="name"></param>
+        public static void InfoOutAddConnectionStatus(string after)
+        {
+            var log = PREFIX + "ai21疎通結果をOKで登録しました。";
+            if (after == FL_ONLN_FAIL.NG)
+            {
+                log = PREFIX + "ai21疎通結果をNGで登録しました。";
+            }
+            LogInfo(log);
+        }
+
+        /// <summary>
         /// 疎通結果変更ログを出力
         /// </summary>
         /// <param name="name"></param>

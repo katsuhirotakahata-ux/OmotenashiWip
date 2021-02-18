@@ -89,6 +89,8 @@ namespace Lexus.Omotenashi.BC9L09906Biz.Service
             {
                 // レコードなしなら追加
                 this.DbContext.BC9L09906Repository.InsertAi21Unyo(afterFlOnlnFail);
+                // ai21疎通結果登録のログを出す
+                LogUtil.InfoOutAddConnectionStatus(afterFlOnlnFail);
             }
             else
             {
