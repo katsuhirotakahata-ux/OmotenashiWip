@@ -67,25 +67,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private static void GetAllMessages(L0DbAccessContext dbContext)
         {
-            messages = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
-
-            List<MessageDTO> messageList = dbContext.GetMessage.GetAllMessages();
-
-            foreach (MessageDTO dto in messageList)
+            try
             {
-                Dictionary<string, Dictionary<string, string>> node;
-                if (!messages.TryGetValue(dto.CdMessage, out node))
+                messages = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
+
+                List<MessageDTO> messageList = dbContext.GetMessage.GetAllMessages();
+
+                foreach (MessageDTO dto in messageList)
                 {
-                    node = new Dictionary<string, Dictionary<string, string>>();
-                    messages.Add(dto.CdMessage, node);
+                    Dictionary<string, Dictionary<string, string>> node;
+                    if (!messages.TryGetValue(dto.CdMessage, out node))
+                    {
+                        node = new Dictionary<string, Dictionary<string, string>>();
+                        messages.Add(dto.CdMessage, node);
+                    }
+                    Dictionary<string, string> kaisyaNode;
+                    if (!node.TryGetValue(dto.CdKaisya, out kaisyaNode))
+                    {
+                        kaisyaNode = new Dictionary<string, string>();
+                        node.Add(dto.CdKaisya, kaisyaNode);
+                    }
+                    kaisyaNode.Add(dto.CdTenpo, dto.MjMessage);
                 }
-                Dictionary<string, string> kaisyaNode;
-                if (!node.TryGetValue(dto.CdKaisya, out kaisyaNode))
-                {
-                    kaisyaNode = new  Dictionary<string, string>();
-                    node.Add(dto.CdKaisya, kaisyaNode);
-                }
-                kaisyaNode.Add(dto.CdTenpo, dto.MjMessage);
+            }
+            catch
+            {
+                // 例外が発生した場合、不正なmessagesを削除する
+                messages = null;
+                throw;
             }
         }
     }
