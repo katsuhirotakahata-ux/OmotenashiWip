@@ -1762,8 +1762,13 @@ var L30332Const;
                     },
                     function (XMLHttpRequest, textStatus, errorThrown) {
                         var logMsg = L30332Model.ErrMsg[3];
-                        var dialogMsg = (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) ? L30332Model.ErrMsg[19] : L30332Model.ErrMsg[3];
-                        var logLevel = (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) ? L3Const2.MESSAGE.INFO : L3Const2.MESSAGE.ERR;
+                        var dialogMsg = L30332Model.ErrMsg[3];
+                        var logLevel = L3Const2.MESSAGE.ERR;
+                        if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT)
+                        {
+                            dialogMsg = L30332Model.ErrMsg[19];
+                            logLevel = L3Const2.MESSAGE.INFO;
+                        }
                         L30332Biz.aJaxErr2(dialogMsg, logMsg, XMLHttpRequest, textStatus, errorThrown, url, param, logLevel);
                     });
             }
