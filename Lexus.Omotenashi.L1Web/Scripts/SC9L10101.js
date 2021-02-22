@@ -1587,7 +1587,7 @@ SC9L10101.raiten = function (yoyakuCd) {
         console.error(XMLHttpRequest);
         alert('来店処理に失敗しました');
       }
-    }, null, hideLoading);
+    }, hideLoading);
   };
 
   var error = hideLoading;

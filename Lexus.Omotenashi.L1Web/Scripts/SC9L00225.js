@@ -206,7 +206,7 @@ $(function () {
                         }, CloseLoading);
                     } else {
                         CloseLoading();
-                        parent.location.href = URL.AI21_UNAVAILABLE;
+                        parent.location.href = URL.AI21_UNAVAILABLE + '/index';
                     }
                 }
             }, function () {
@@ -282,7 +282,7 @@ $(function () {
                     }, CloseLoading);
                 } else {
                     CloseLoading();
-                    parent.location.href = URL.AI21_UNAVAILABLE;
+                    parent.location.href = URL.AI21_UNAVAILABLE + '/index';
                 }
             }
         }, function () {

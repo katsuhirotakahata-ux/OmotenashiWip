@@ -80,7 +80,7 @@ SC9L00225.Show = function (displayMode, callBackLoadComplete, callBackSelectCust
                     }
                 });
             } else {
-                location.href = SC9L00225.URL.AI21_UNAVAILABLE;
+                location.href = SC9L00225.URL.AI21_UNAVAILABLE + '/index';
             }
         },
         error: function (data) { }
