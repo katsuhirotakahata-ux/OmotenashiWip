@@ -96,7 +96,7 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
                 $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
             }
         } else if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.AI21_UNAVAILABLE) {
-            location.href = SC9L00401.URL.AI21_UNAVAILABLE;
+            location.href = SC9L00401.URL.AI21_UNAVAILABLE + '/index';
         }
     },
     error: function (data) {}

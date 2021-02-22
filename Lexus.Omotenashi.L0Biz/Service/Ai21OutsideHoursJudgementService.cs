@@ -218,7 +218,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 現在時刻 - 結果更新時間が閾値以上であれば利用可とする
             var elapsedTime = currentDatetime - DateTime.ParseExact(updateDatetime, DATE_FORMAT, null);
 
-            if (elapsedTime.Minutes >= threshold)
+            if (elapsedTime.TotalMinutes >= threshold)
             {
                 return true;
             }

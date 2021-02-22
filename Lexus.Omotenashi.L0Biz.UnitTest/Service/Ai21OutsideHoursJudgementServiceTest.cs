@@ -491,5 +491,63 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             Assert.IsFalse(ret);
         }
+
+
+        [TestMethod]
+        public void IsAi21Usable001()
+        {
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            // キャッシュ設定
+            string connectionStatus = "1";
+            string updateDatetime = DateTime.Now.AddSeconds(-1).ToString(DateFormat);
+            ai21Service.UpdateAi21OperationInfo(connectionStatus, updateDatetime);
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            Assert.IsFalse(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable002()
+        {
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            // キャッシュ設定
+            string connectionStatus = "1";
+            string updateDatetime = DateTime.Now.AddSeconds(-120).ToString(DateFormat);
+            ai21Service.UpdateAi21OperationInfo(connectionStatus, updateDatetime);
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            Assert.IsTrue(ret);
+        }
+
+        [TestMethod]
+        public void IsAi21Usable003()
+        {
+            // 設定値マスタの値を10に変更
+
+            // サービスコンテキスト作成
+            L0ServiceContext l0Context = new L0ServiceContext(MethodBase.GetCurrentMethod().Name);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+            // キャッシュ設定
+            string connectionStatus = "1";
+            string updateDatetime = DateTime.Now.AddSeconds(-3660).ToString(DateFormat);
+            ai21Service.UpdateAi21OperationInfo(connectionStatus, updateDatetime);
+            System.Diagnostics.Debug.WriteLine("Cacheデータ確認用ブレイクポイント");
+
+            bool ret = ai21Service.IsAi21Usable();
+
+            Assert.IsTrue(ret);
+        }
+
     }
 }
