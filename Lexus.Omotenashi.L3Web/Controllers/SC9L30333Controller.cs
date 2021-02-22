@@ -581,9 +581,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(RET_ERROR);
             }
             finally
             {
@@ -646,9 +646,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(RET_ERROR);
             }
             finally
             {
@@ -776,9 +776,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(RET_ERROR);
             }
             finally
             {

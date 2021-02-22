@@ -22,6 +22,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         private const string FUNC_ID = "SC9L30332";
 
+        #region 定数
+        /// <summary>
+        /// エラーコード(戻り値)
+        /// </summary>
+        private const int RET_ERROR = -1;
+        #endregion
+
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
@@ -410,7 +417,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(cp.TraceStart());
 
-            int ret = -ReturnCode.ERR_MODULE;
+            int ret = RET_ERROR;
 
             var l0context = new L0ServiceContext(FUNC_ID, Context);
 
@@ -484,32 +491,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+                ret = RET_ERROR;
             }
 
-            if (ret == ReturnCode.SUCCESS)
+            try
             {
-                // 人エリア移動通知
-                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, data.orgTFloor, data.orgTArea, data.dstTFloor, data.dstTArea, "");
-
-                if (MainOut) 
+                if (ret == ReturnCode.SUCCESS)
                 {
-                    // SC在店設定変更通知
-                    Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    // 人エリア移動通知
+                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, data.orgTFloor, data.orgTArea, data.dstTFloor, data.dstTArea, "");
 
-                    // 洗車ボード：3300
-                    // パラメータ作成
-                    if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
+                    if (MainOut)
                     {
-                        Dictionary<string, string> param = new Dictionary<string, string>();
-                        param.Add("TUTI", data.rttid);
-                        l0context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
-                    }
-                }
+                        // SC在店設定変更通知
+                        Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
 
-                // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(data.rttid), decimal.Parse(data.chipNo), data.orgTArea, "");
+                        // 洗車ボード：3300
+                        // パラメータ作成
+                        if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
+                        {
+                            Dictionary<string, string> param = new Dictionary<string, string>();
+                            param.Add("TUTI", data.rttid);
+                            l0context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
+                        }
+                    }
+
+                    // 顧客情報更新通知
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(data.rttid), decimal.Parse(data.chipNo), data.orgTArea, "");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ret = RET_ERROR;
             }
 
             Log.Trace(cp.TraceEnd());
