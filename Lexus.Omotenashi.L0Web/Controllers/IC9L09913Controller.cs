@@ -40,25 +40,26 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
             try
             {
-                L0ServiceContext l0SvcContext = new L0ServiceContext("IC9L09913", this.Context);
-                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0SvcContext);
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(this.Context);
 
                 // ai21稼働時間外チェック
                 bool ai21Usable = ai21Service.IsAi21Usable();
 
                 if (ai21Usable)
                 {
+                    Log.Trace("IC9L09913 IsAi21Usable() 戻り値=" + L0Constant.IC9L09913Const.AI21_AVAILABLE);
                     return Content(L0Constant.IC9L09913Const.AI21_AVAILABLE);
                 }
                 else
                 {
+                    Log.Trace("IC9L09913 IsAi21Usable() 戻り値=" + L0Constant.IC9L09913Const.AI21_UNAVAILABLE);
                     return Content(L0Constant.IC9L09913Const.AI21_UNAVAILABLE);
                 }
             }
             catch (Exception e)
             {
-                Log.Info(e.Message);
-                Log.Info(e.StackTrace);
+                Log.Trace(e.Message);
+                Log.Trace(e.StackTrace);
                 return Content(L0Constant.IC9L09913Const.AI21_AVAILABLE);
             }
         }
