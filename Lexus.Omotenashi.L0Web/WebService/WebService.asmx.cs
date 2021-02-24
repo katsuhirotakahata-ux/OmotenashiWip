@@ -66,6 +66,15 @@ namespace Lexus.Omotenashi.L0Web.WebService
 
         private const string FIELD_VALUE_NAME = "value";
 
+        /// <summary>
+        /// ai21運用情報連携取得IF-ai21接続可否-ai21利用可
+        /// </summary>
+        private const string IC9L09913_AI21_AVAILABLE = "0";
+
+        /// <summary>
+        /// ai21運用情報連携取得IF-ai21接続可否-ai21利用不可
+        /// </summary>
+        private const string IC9L09913_AI21_UNAVAILABLE = "1";
 
         #endregion
 
@@ -771,6 +780,67 @@ namespace Lexus.Omotenashi.L0Web.WebService
             //レスポンスXMLを返却
             return resData;
         }
+
+        /// <summary>
+        /// ai21運用情報連携取得IF
+        /// </summary>
+        /// <returns>ai21接続可否(0:ai21利用可能 1:ai21利用不可)</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public string IC9L09913()
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            const string FunctionId = "IC9L09913";
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, true, string.Empty);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FunctionId);
+
+            // 戻り値
+            string returnValue = null;
+
+            try
+            {
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0ServiceContext);
+
+                // ai21稼働時間外チェック
+                bool ai21Usable = ai21Service.IsAi21Usable();
+
+                // 戻り値(ai21接続可否)の設定
+                if (ai21Usable)
+                {
+                    returnValue = IC9L09913_AI21_AVAILABLE;
+                }
+                else 
+                {
+                    returnValue = IC9L09913_AI21_UNAVAILABLE;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Info(ex.Message);
+                Log.Info(ex.StackTrace);
+                returnValue = IC9L09913_AI21_AVAILABLE;
+            }
+            finally
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FunctionId, rcvTime, false, returnValue);
+                Log.Info(returnValue);
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+            return returnValue;
+        }
+
         #endregion
     }
 }
