@@ -1238,7 +1238,7 @@ namespace Lexus.Omotenashi.Common.Constant
         #region ai21運用情報連携取得IF 定数値
 
         /// <summary>
-        /// 店舗整備マスタDBクラス
+        /// ai21運用情報連携取得IFクラス
         /// </summary>
         public static class IC9L09913Const
         {
