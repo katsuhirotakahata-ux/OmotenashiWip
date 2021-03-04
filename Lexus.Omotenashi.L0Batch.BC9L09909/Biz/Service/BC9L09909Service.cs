@@ -15,6 +15,7 @@ using Lexus.Omotenashi.BC9L09909Biz.Interface;
 using Lexus.Omotenashi.BC9L09909Biz.Service;
 using Lexus.Omotenashi.BC9L09909DBAccess;
 using Lexus.Omotenashi.BC9L09909DBAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.BC9L09909Biz
 {
@@ -163,26 +164,73 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
                                                 , "ai21運用情報(TVWL041T)が取得できませんでした");
             }
 
-            // ai21の疎通OK
-            bool result = false;
-            if (TVWL041TDTO.FlOnlnFail == Constant.TVWL041TConst.FL_ONLN_FAIL.OK)
+            // 結果更新時間の有効時間の閾値を取得する
+            int ai21RunsThreshold = 2;
+            SettingMasterModel setting = GetSettingMaster(Constant.TVWL003MConst.COMMON_CD_KAISYA,
+                                                          Constant.TVWL003MConst.COMMON_CD_TENPO,
+                                                          Constant.TVWL003MConst.CD_GMBLOCK_L0,
+                                                          Constant.TVWL003MConst.CD_SETTING.AI21_RUNS_THRESHOLD);
+
+            // 設定値が取得できたら値を反映させる
+            if (setting != null )
             {
-                result = true;
+                // intに変換できたらai21RunsThresholdに設定される
+                int.TryParse(setting.SettingValue, out ai21RunsThreshold);
             }
+
+            // 結果更新日付を
+            DateTime kekka = DateTime.Now;
+            if (DateTime.TryParse(TVWL041TDTO.dtKekkaKosin, out kekka))
+            {
+                //  現在時刻 > 結果更新日付を + 2分たってたら
+                if (DateTime.Now >= kekka.AddMinutes(ai21RunsThreshold))
+                {
+                    return true;
+                }
+            }
+
             // ai21の疎通NG
-            else if (TVWL041TDTO.FlOnlnFail == Constant.TVWL041TConst.FL_ONLN_FAIL.NG)
+            bool result = false;
+            if (TVWL041TDTO.FlOnlnFail == Constant.TVWL041TConst.FL_ONLN_FAIL.NG)
             {
                 result = false;
             }
-            // ai21のデータに不正な値が入っている
-            else 
+            // ai21の疎通OK
+            else
             {
-                throw new OmtnsScheduleException(Constant.EXIT_CODE.Ai21_PING_VALUE_ERR
-                                               , string.Format("ai21運用情報(TVWL041T)に登録されている値が不正です。値:{0}", Util.stringToLogFormat(TVWL041TDTO.FlOnlnFail)));
+                result = true;
             }
 
             return result;
         }
+
+        /// <sammary>
+        /// 設定値マスタより一意の設定値情報を取得する。
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="gmblockCd">業務ブロックコード</param>
+        /// <param name="settingCd">設定値コード</param>
+        /// </sammary>
+        public SettingMasterModel GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd)
+        {
+            // DBアクセス層の呼び出し
+            var dto = this.DbContext.BC9L09909Repository.GetSettingMaster(kaisyaCd, tenpoCd, gmblockCd, settingCd);
+
+            // 検索結果がない場合はnullを返す
+            if (dto == null)
+            {
+                return null;
+            }
+            SettingMasterModel settingMaster = new SettingMasterModel
+            {
+                SettingCode = dto.SettingCode,
+                SettingKey = dto.SettingKey,
+                SettingValue = dto.SettingValue
+            };
+
+            return settingMaster;
+        }
+
         #endregion
     }
 }
