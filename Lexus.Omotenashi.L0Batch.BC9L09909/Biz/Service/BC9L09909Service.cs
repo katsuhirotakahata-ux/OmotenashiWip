@@ -165,7 +165,7 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Service
             }
 
             // 結果更新時間の有効時間の閾値を取得する
-            int ai21RunsThreshold = 2;
+            int ai21RunsThreshold = 0;
             SettingMasterModel setting = GetSettingMaster(Constant.TVWL003MConst.COMMON_CD_KAISYA,
                                                           Constant.TVWL003MConst.COMMON_CD_TENPO,
                                                           Constant.TVWL003MConst.CD_GMBLOCK_L0,
