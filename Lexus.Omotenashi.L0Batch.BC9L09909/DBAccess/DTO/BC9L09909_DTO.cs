@@ -10,5 +10,11 @@ namespace Lexus.Omotenashi.BC9L09909DBAccess.DTO
         /// </summary>
         [Column("FL_ONLN_FAIL")]
         public string FlOnlnFail { get; set; }
+        
+        /// <summary>
+        /// 結果更新日時
+        /// </summary>
+        [Column("DT_KEKKA_KOSIN")]
+        public string dtKekkaKosin { get; set; }
     }
 }

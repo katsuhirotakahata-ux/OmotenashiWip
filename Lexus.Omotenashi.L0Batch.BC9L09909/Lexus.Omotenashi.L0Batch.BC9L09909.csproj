@@ -52,6 +52,7 @@
   <ItemGroup>
     <Compile Include="Biz\Interface\IBC9L09909Service.cs" />
     <Compile Include="Biz\Model\BC9L09909Model.cs" />
+    <Compile Include="Biz\Model\SettingMasterModel.cs" />
     <Compile Include="Biz\Service\BC9L09909Service.cs" />
     <Compile Include="Biz\BC9L09909ServiceContext.cs" />
     <Compile Include="Common\Constant\BC9L09909Constant.cs" />
@@ -72,6 +73,7 @@
     <Compile Include="Common\Util\Util.cs" />
     <Compile Include="DBAccess\BC9L09909DbAccessContext.cs" />
     <Compile Include="DBAccess\DTO\BC9L09909_DTO.cs" />
+    <Compile Include="DBAccess\DTO\SettingMasterDTO.cs" />
     <Compile Include="DBAccess\Interface\IBC9L09909Repository.cs" />
     <Compile Include="DBAccess\Repository\BC9L09909Repository.cs" />
     <Compile Include="ProxyExecute.cs" />
@@ -89,7 +91,9 @@
     <Compile Include="Common\DbUtil\TransactionHolder.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -94,5 +94,37 @@ namespace Lexus.Omotenashi.BC9L09909Common.Constant
             }
         }
 
+        /// <summary>
+        /// 設定値マスタ
+        /// </summary>
+        public static class TVWL003MConst
+        {
+
+            /// <summary>
+            /// 共通設定：会社コード：**
+            /// </summary>
+            public const string COMMON_CD_KAISYA = "**";
+
+            /// <summary>
+            /// 共通設定：店舗コード：***
+            /// </summary>
+            public const string COMMON_CD_TENPO = "***";
+
+            /// <summary>
+            /// 業務ブロック:S0
+            /// </summary>
+            public const string CD_GMBLOCK_L0 = "L00";
+
+            /// <summary>
+            /// 設定値コード
+            /// </summary>
+            public static class CD_SETTING
+            {
+                /// <summary>
+                /// ai21稼働判定-閾値(分)
+                /// </summary>
+                public const string AI21_RUNS_THRESHOLD = "0047";
+            }
+        }
     }
 }
