@@ -1235,5 +1235,24 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region ai21運用情報連携取得IF 定数値
+
+        /// <summary>
+        /// ai21運用情報連携取得IFクラス
+        /// </summary>
+        public static class IC9L09913Const
+        {
+            /// <summary>
+            /// ai21接続可否-ai21利用可
+            /// </summary>
+            public const string AI21_AVAILABLE = "0";
+
+            /// <summary>
+            /// ai21接続可否-ai21利用不可
+            /// </summary>
+            public const string AI21_UNAVAILABLE = "1";
+        }
+
+        #endregion
     }
 }
