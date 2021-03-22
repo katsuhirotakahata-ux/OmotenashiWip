@@ -390,9 +390,6 @@ SC9L09816.inputLimit = function () {
 SC9L09816.convertHiraKataAlphabetNumber = function (text) {
     var s = $(text).val();
 
-    // 漢字かなカナ英数字以外・/_()を削除
-    s = s.replace(/[^ぁ-んァ-ヶ｡-ﾟa-zA-Z0-9ａ-ｚＡ-Ｚ０-９)・/／_＿()（）\u4E00-\u9FFF]/g, '');
-
     if ($(text).val() != s) {
         var cp = text.selectionStart;
         $(text).val(s);
