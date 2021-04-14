@@ -541,6 +541,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                     ) PICK   ");
             sql.AppendLine("                FROM TBAZ006M@AI21J UT   ");
             sql.AppendLine("               WHERE UT.CD_KAISYA = :CD_KAISYA  ");
+            
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("               AND UT.CD_STAFFTEN = :CD_TENPO");
+            }
+
             sql.AppendLine("             ) T   ");
             sql.AppendLine("            WHERE T.PICK = 1   ");
             sql.AppendLine("         )  P008 /* 顧客担当DB */ ");
@@ -833,6 +839,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("                           ) PICK   ");
             sql.AppendLine("                      FROM TBAZ006M@AI21J UT   ");
             sql.AppendLine("                     WHERE UT.CD_KAISYA = :CD_KAISYA  ");
+
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("                     AND UT.CD_STAFFTEN = :CD_TENPO ");   
+            }
+
             sql.AppendLine("                   ) T   ");
             sql.AppendLine("        LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */  ");
             sql.AppendLine("          ON T.CD_KAISYA = M201.CD_KAISYA  ");
