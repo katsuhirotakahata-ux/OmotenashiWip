@@ -98,25 +98,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
 
-            //ai21を検索する	
-            DataTable ai21Dt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, CdDealer, AllStoreFlg);
-            CommonUtil.SetDTOListValueFromDataTable(allInOne, ai21Dt);
+            //ai21/i-CROP-Jを検索する
+            DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
 
-            List<SC9L00225Detail> icj = new List<SC9L00225Detail>();
-            //i-CROP-Jを検索する	
-            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
-            CommonUtil.SetDTOListValueFromDataTable(icj, icjDt);
-            foreach (var item in icj)
-            {
-                if (!allInOne.Exists(
-                    t => t.KjRikusim == item.KjRikusim
-                    && t.CdNogyotai == item.CdNogyotai
-                    && t.KbNosyasyu == item.KbNosyasyu
-                    && t.NoNoseiri == item.NoNoseiri))
-                {
-                    allInOne.Add(item);
-                }
-            }
+            CommonUtil.SetDTOListValueFromDataTable(allInOne, ai21IcjDt);
 
             var omtns = new List<SC9L00225Detail>();
             DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);

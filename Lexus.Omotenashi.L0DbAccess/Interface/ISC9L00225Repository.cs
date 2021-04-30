@@ -59,6 +59,25 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
 
         /// <summary>
+        /// ai21・i-CROP-Jの顧客車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="KnOkyakuse">お客姓カナ</param>
+        /// <param name="KnOkyakume">お客名カナ</param>
+        /// <param name="KjOkyakum">お客名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="NoSaysyu">車種</param>
+        /// <param name="CdTantoSc">担当SC</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <param name="allStoreFlg">全店舗フラグ</param>
+        /// <returns>顧客車両情報</returns>
+        DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
+
+        /// <summary>
         /// 基幹、おもてなしSysの顧客・車両を検索する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
