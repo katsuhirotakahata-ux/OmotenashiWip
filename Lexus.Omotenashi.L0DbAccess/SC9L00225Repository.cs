@@ -1129,7 +1129,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("           WHERE EXISTS ( ");
             sql.AppendLine("               SELECT 1 ");
             sql.AppendLine("               FROM ");
-            sql.AppendLine("                   TBTEC04G@AI21J T04 /* 顧客基本ＤＢ */ ");
+            sql.AppendLine("                   TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */ ");
             sql.AppendLine("               WHERE ");
             sql.AppendLine("                   T04.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("                   AND T04.CD_KAISYA = UT.CD_KAISYA ");
@@ -1144,29 +1144,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-姓カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("                   AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%') ");
-                string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                 Microsoft.VisualBasic.VbStrConv.Wide,
-                 0x411);
-                command.Add(":KN_OKYAKUSE", KnOkyakuse_zen);
-                string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                            Microsoft.VisualBasic.VbStrConv.Narrow,
-                            0x411);
-                command.Add(":KN_OKYAKUSE_HAN", KnOkyakuse_han);
+                sql.AppendLine("                   AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%') ");
+                command.Add(":KN_OKYAKUSE", KnOkyakuse);
             }
 
             // お客様名-名カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("                   AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%') ");
-                string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                             Microsoft.VisualBasic.VbStrConv.Wide,
-                             0x411);
-                command.Add(":KN_OKYAKUME", KnOkyakume_zen);
-                string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                            Microsoft.VisualBasic.VbStrConv.Narrow,
-                            0x411);
-                command.Add(":KN_OKYAKUME_HAN", KnOkyakume_han);
+                sql.AppendLine("                   AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%') ");
+                command.Add(":KN_OKYAKUME", KnOkyakume);
             }
 
             // 電話番号下4桁の絞込
@@ -1193,7 +1179,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("            , T08.CD_JTTENPO ");
             sql.AppendLine("            , NULL    ");
             sql.AppendLine("            , NULL ");
-            sql.AppendLine("          FROM  TBTEC04G@AI21J T04 /* 顧客基本ＤＢ */ ");
+            sql.AppendLine("          FROM  TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */ ");
             sql.AppendLine("          INNER JOIN TBTEC08G@AI21J T08 /* Ｊ顧客付加ＤＢ */ ");
             sql.AppendLine("              ON T04.CD_OKYAKU = T08.CD_OKYAKU   ");
             sql.AppendLine("              AND T04.CD_KAISYA = T08.CD_KAISYA  ");
@@ -1209,29 +1195,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-姓カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("              AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%') ");
-                string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                 Microsoft.VisualBasic.VbStrConv.Wide,
-                 0x411);
-                command.Add(":KN_OKYAKUSE", KnOkyakuse_zen);
-                string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                            Microsoft.VisualBasic.VbStrConv.Narrow,
-                            0x411);
-                command.Add(":KN_OKYAKUSE_HAN", KnOkyakuse_han);
+                sql.AppendLine("              AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%') ");
+                command.Add(":KN_OKYAKUSE", KnOkyakuse);
             }
 
             // お客様名-名カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%') ");
-                string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                             Microsoft.VisualBasic.VbStrConv.Wide,
-                             0x411);
-                command.Add(":KN_OKYAKUME", KnOkyakume_zen);
-                string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                            Microsoft.VisualBasic.VbStrConv.Narrow,
-                            0x411);
-                command.Add(":KN_OKYAKUME_HAN", KnOkyakume_han);
+                sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%') ");
+                command.Add(":KN_OKYAKUME", KnOkyakume);
             }
 
             // 電話番号下4桁の絞込
@@ -1242,7 +1214,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             sql.AppendLine("      )  P008 /* 顧客担当DB */ ");
-            sql.AppendLine("      LEFT JOIN TBTEC04G@AI21J T04 /* 顧客基本ＤＢ */ ");
+            sql.AppendLine("      LEFT JOIN TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */ ");
             sql.AppendLine("          ON P008.CD_KAISYA = T04.CD_KAISYA ");
             sql.AppendLine("          AND P008.CD_OKYAKU = T04.CD_OKYAKU ");
             sql.AppendLine("      LEFT JOIN TBTEC05G@AI21J T05 /*車両管理ＤＢ*/ ");
@@ -1270,9 +1242,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */  ");
             sql.AppendLine("          ON T08.CD_KAISYA = M201J.CD_KAISYA  ");
             sql.AppendLine("          AND T08.CD_JTTENPO = M201J.CD_TENPO  ");
-            sql.AppendLine("      /* カラー情報結合 */");
-            sql.AppendLine("      LEFT JOIN TBBG075M@AI21J T075");
-            sql.AppendLine("          ON T075.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("      LEFT JOIN TBBG075M@AI21J T075 /* 車体色DB */");
+            sql.AppendLine("          ON T075.CD_KAISYA = T05.CD_KAISYA");
             sql.AppendLine("          AND T075.CD_SYATAISK = T05.CD_COLOR");
             sql.AppendLine("     WHERE ");
             sql.AppendLine("       T05.CD_KAISYA = :CD_KAISYA ");
