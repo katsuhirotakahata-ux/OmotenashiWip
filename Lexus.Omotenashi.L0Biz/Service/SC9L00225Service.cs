@@ -97,11 +97,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg)
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
+            List<SC9L00225Detail> ai21Icj = new List<SC9L00225Detail>();
 
             //ai21/i-CROP-Jを検索する
             DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
 
-            CommonUtil.SetDTOListValueFromDataTable(allInOne, ai21IcjDt);
+            CommonUtil.SetDTOListValueFromDataTable(ai21Icj, ai21IcjDt);
+
+            foreach (var item in ai21Icj)
+            {
+                if (!allInOne.Exists(
+                     t => t.KjRikusim == item.KjRikusim
+                     && t.CdNogyotai == item.CdNogyotai
+                     && t.KbNosyasyu == item.KbNosyasyu
+                     && t.NoNoseiri == item.NoNoseiri))
+                {
+                    allInOne.Add(item);
+                }
+            }
 
             var omtns = new List<SC9L00225Detail>();
             DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);

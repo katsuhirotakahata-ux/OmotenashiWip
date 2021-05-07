@@ -1101,6 +1101,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , NVL(P008.KJ_TENTANMS, M201J.KJ_TENTANMS) AS KJ_TENPOMEI  ");
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
+            sql.AppendLine("        , T05.DT_KOSIN");
             sql.AppendLine("      FROM  ");
             sql.AppendLine("      (   ");
             sql.AppendLine("        SELECT T.CD_KAISYA    ");
@@ -1363,6 +1364,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    AND T101.KB_NOSYASYU = Ai21ICJ.KB_NOSYASYU");
             sql.AppendLine("    AND T101.CD_NOGYOTAI = Ai21ICJ.CD_NOGYOTAI");
             sql.AppendLine("    AND T101.NO_NOSEIRI = Ai21ICJ.NO_NOSEIRI");
+            sql.AppendLine(" ORDER BY DECODE(SUBSTR(Ai21ICJ.CD_DCSTMR,1 , 1), 'J', 2, 1), ");
+            sql.AppendLine("    Ai21ICJ.DT_KOSIN DESC ");
 
             command.CommandText = sql.ToString();
 
