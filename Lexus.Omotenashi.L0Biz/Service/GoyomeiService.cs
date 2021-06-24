@@ -259,12 +259,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kbGoyomei">ご用命区分</param>
         public void MergeGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string kbGoyomei)
         {
-            // 内容がなければ処理をしない
+            // 内容がなければご用命を削除する
             if (string.IsNullOrEmpty(mjValue))
             {
-                return;
+                this.DbContext.Goyomei.DeleteGoyomei(cdKaisya, cdTenpo, cdYoyaku, kbGoyomei);
             }
-            this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
+            else
+            {
+                this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
+            }
         }
 
         /// <summary>

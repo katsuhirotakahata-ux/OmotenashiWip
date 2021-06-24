@@ -515,5 +515,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                 throw new ApplicationException("TVWL021T Update Error", ex);
             }
         }
+
+        /// <summary>
+        /// 指定された区分のご用命を削除します(SMB)
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="kbGoyomei">ご用命区分</param>
+        public void DeleteGoyomei(string cdKaisya, string cdTenpo, decimal cdYoyaku, string kbGoyomei)
+        {
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("DELETE FROM TVWL021T");
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sql.AppendLine("   AND CD_YOYAKU = :CD_YOYAKU");
+            sql.AppendLine("   AND KB_GOYOMEI = :KB_GOYOMEI");
+
+            // パラメータ構築
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_YOYAKU", cdYoyaku);
+            command.Add(":KB_GOYOMEI", kbGoyomei);
+
+            this.ExecuteNonQuery(command);
+        }
     }
 }
