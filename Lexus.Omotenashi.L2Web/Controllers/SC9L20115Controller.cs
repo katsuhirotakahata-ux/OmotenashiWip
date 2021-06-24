@@ -990,6 +990,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     message = Message[Msg.MSG20115001];
                 }
             }
+            catch (ApplicationException appEx)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                //SMBから連携された予約客の来店後に車両の所有者を変更した場合
+                if (appEx.Message.StartsWith("Get In YoyakuId & CdRtt Error Code:4"))
+                {
+                    Log.Info(appEx.Message + RaitenTutiId.ToString());
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115017];
+                }
+                else
+                {
+                    Log.Error(appEx.Message);
+                    Log.Error(appEx.StackTrace);
+
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115004];
+                }
+            }
             catch (Exception e)
             {
                 // トランザクション終了[ロールバック]
