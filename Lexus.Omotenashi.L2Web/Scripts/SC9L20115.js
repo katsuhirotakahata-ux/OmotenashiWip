@@ -1204,10 +1204,7 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound, rtt) {
         L2Common.executePost(
             SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
             param
-        ).done(action).fail(function ()
-        {
-
-        }).always(hideLoading);
+        ).done(action).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     }
@@ -1238,9 +1235,7 @@ function ReloadDeleteList(loadType) {
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_DELETE_LIST,
             param
-        ).done(action).fail(function () {
-
-        }).always(hideLoading);
+        ).done(action).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(loadType);
     }
@@ -1272,9 +1267,7 @@ function ReloadVisitHistoryList(loadType) {
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST,
             param
-        ).done(action).fail(function () {
-
-        }).always(hideLoading);
+        ).done(action).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(loadType);
     }
