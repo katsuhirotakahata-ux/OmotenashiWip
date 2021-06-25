@@ -705,7 +705,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 予約の取得
             var yoyakuList = DbContext.PurposeRepository.GetPurposeFromReservation(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
 
-            if (yoyakuList.Count() > 0)
+            if (yoyakuList == null)
+            {
+                result = "MSG00227004";
+            }
+            else if (yoyakuList.Count() > 0)
             {
                 if (L1Constant.TVWL101TConst.CD_STATUS.NonVisit.Equals(yoyakuList[0].CdStatus)) // 未来店
                 {
