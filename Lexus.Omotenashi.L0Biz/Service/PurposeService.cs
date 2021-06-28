@@ -709,7 +709,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 result = "MSG00227004";
             }
-            else if (yoyakuList.Count() > 0)
+            else
             {
                 if (L1Constant.TVWL101TConst.CD_STATUS.NonVisit.Equals(yoyakuList[0].CdStatus)) // 未来店
                 {
