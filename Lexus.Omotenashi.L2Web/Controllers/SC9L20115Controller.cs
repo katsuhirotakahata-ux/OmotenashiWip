@@ -998,7 +998,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //SMBから連携された予約客の来店後に車両の所有者を変更した場合
                 if (appEx.Message.StartsWith("Get In YoyakuId & CdRtt Error Code:4"))
                 {
-                    Log.Info(appEx.Message + RaitenTutiId.ToString());
+                    Log.Info(appEx.Message + "," + RaitenTutiId.ToString());
                     resultCode = "9999";
                     message = Message[Msg.MSG20115017];
                 }
