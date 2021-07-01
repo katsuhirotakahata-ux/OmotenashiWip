@@ -36,96 +36,34 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>その他目的情報リスト</returns>
-        public List<VisitPurposeInfoDTO> GetRaitenMokutekiInfoList(string cdKaisya, string cdTenpo)
+        public List<VisitPurposeInfoDTO> GetRaitenMokutekiInfoList(string cdKaisya, string cdTenpo, bool isLexus)
         {
             List<VisitPurposeInfoDTO> data = new List<VisitPurposeInfoDTO>();
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT ");
-                sql.AppendLine("      SMB_VISIT.CD_KAISYA ");
-                sql.AppendLine("     ,SMB_VISIT.CD_TENPO ");
-                sql.AppendLine("     ,SMB_VISIT.CD_SVKATEGR ");
-                sql.AppendLine("     ,SMB_VISIT.MJ_KATEGRME ");
-                sql.AppendLine("     ,SMB_VISIT.NO_SYOHIN ");
-                sql.AppendLine("     ,SMB_VISIT.KJ_SYOHINM ");
-                sql.AppendLine("     ,SMB_VISIT.KJ_SEIBIMEI ");
-                sql.AppendLine("     ,SMB_VISIT.CD_TEITENSB ");
-                sql.AppendLine("     ,SMB_VISIT.KB_DUO ");
-                sql.AppendLine("     ,VISIT_CV.MJ_MOKUP ");
-                sql.AppendLine("     ,VISIT_CV.MJ_MOKUA ");
-                sql.AppendLine("FROM ");
-                sql.AppendLine(" (SELECT ");
-                sql.AppendLine("        SH.CD_KAISYA ");
-                sql.AppendLine("       ,SH.CD_TENPO ");
-                sql.AppendLine("       ,SH.CD_SVKATEGR ");
-                sql.AppendLine("       ,SC.MJ_KATEGRME ");
-                sql.AppendLine("       ,SH.NO_SYOHIN ");
-                sql.AppendLine("       ,SH.KJ_SYOHINM ");
-                sql.AppendLine("       ,SH.CD_TEITENSB ");
-                sql.AppendLine("       ,SH.KB_DUO ");
-                sql.AppendLine("       ,SO.KJ_SEIBIMEI ");
-                sql.AppendLine("   FROM TBSA015M@AI21J SH ");
-                sql.AppendLine("   LEFT JOIN TBSA006M@AI21J SC ");
-                sql.AppendLine("     ON SC.CD_KAISYA = SH.CD_KAISYA ");
-                sql.AppendLine("    AND SC.CD_SVKATEGR = SH.CD_SVKATEGR ");
-                sql.AppendLine("   LEFT JOIN TBFY222M@AI21J SO ");
-                sql.AppendLine("     ON SO.CD_KAISYA = SH.CD_KAISYA ");
-                sql.AppendLine("    AND SO.CD_TEITENSB = SH.CD_TEITENSB ");
-                sql.AppendLine("    AND SO.KB_DUO = SH.KB_DUO ");
-                sql.AppendLine("  WHERE SH.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND SH.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine("    AND SH.MJ_SAKUJYO = :MJ_SAKUJYO_015M ");
-                sql.AppendLine("    AND SC.MJ_YOYKRNKE = :MJ_YOYKRNKE_006M ");
-                sql.AppendLine("    AND SC.MJ_SAKUJYO = :MJ_SAKUJYO_006M ");
-                sql.AppendLine("  UNION ");
-                sql.AppendLine("  SELECT ");
-                sql.AppendLine("        SH.CD_KAISYA ");
-                sql.AppendLine("       ,:CD_TENPO CD_TENPO ");
-                sql.AppendLine("       ,SH.CD_SVKATEGR ");
-                sql.AppendLine("       ,SC.MJ_KATEGRME ");
-                sql.AppendLine("       ,0 NO_SYOHIN ");
-                sql.AppendLine("       ,'' KJ_SYOHINM ");
-                sql.AppendLine("       ,SH.CD_TEITENSB ");
-                sql.AppendLine("       ,SH.KB_DUO ");
-                sql.AppendLine("       ,SO.KJ_SEIBIMEI ");
-                sql.AppendLine("   FROM TBSA014M@AI21J SH ");
-                sql.AppendLine("   LEFT JOIN TBSA006M@AI21J SC ");
-                sql.AppendLine("     ON SC.CD_KAISYA = SH.CD_KAISYA ");
-                sql.AppendLine("    AND SC.CD_SVKATEGR = SH.CD_SVKATEGR ");
-                sql.AppendLine("   LEFT JOIN TBFY222M@AI21J SO ");
-                sql.AppendLine("     ON SO.CD_KAISYA = SH.CD_KAISYA ");
-                sql.AppendLine("    AND SO.CD_TEITENSB = SH.CD_TEITENSB ");
-                sql.AppendLine("    AND SO.KB_DUO = SH.KB_DUO ");
-                sql.AppendLine("  WHERE SH.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND SH.MJ_SAKUJYO = :MJ_SAKUJYO_014M ");
-                sql.AppendLine("    AND SC.MJ_YOYKRNKE = :MJ_YOYKRNKE_006M ");
-                sql.AppendLine("    AND SC.MJ_SAKUJYO = :MJ_SAKUJYO_006M ");
-                sql.AppendLine(" ) SMB_VISIT ");
-                sql.AppendLine("   LEFT JOIN TVWL103M VISIT_CV ");
-                sql.AppendLine("     ON VISIT_CV.CD_KAISYA = SMB_VISIT.CD_KAISYA ");
-                sql.AppendLine("    AND VISIT_CV.CD_TENPO = SMB_VISIT.CD_TENPO ");
-                sql.AppendLine("    AND VISIT_CV.NO_SYOHIN = SMB_VISIT.NO_SYOHIN ");
-                sql.AppendLine("    AND VISIT_CV.CD_TEITENSB = SMB_VISIT.CD_TEITENSB ");
-                sql.AppendLine("    AND VISIT_CV.KB_DUO = SMB_VISIT.KB_DUO ");
-                sql.AppendLine("ORDER BY ");
-                sql.AppendLine("      SMB_VISIT.CD_SVKATEGR ");
-                sql.AppendLine("     ,SMB_VISIT.NO_SYOHIN ");
-                sql.AppendLine("     ,SMB_VISIT.CD_TEITENSB ");
-                sql.AppendLine("     ,SMB_VISIT.KB_DUO ");
-
-                command.CommandText = sql.ToString();
+                if (isLexus)
+                {
+                    command.CommandText = GetRaitenMokutekiInfoListLexusSQL(cdKaisya, cdTenpo);
+                }
+                else
+                {
+                    command.CommandText = GetRaitenMokutekiInfoListSQL(cdKaisya, cdTenpo);
+                }
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
-                command.Add(":MJ_SAKUJYO_014M", L0Constant.TBSA014MConst.MJ_SAKUJYO.NotDelete);
-                command.Add(":MJ_SAKUJYO_015M", L0Constant.TBSA015MConst.MJ_SAKUJYO.NotDelete);
-                command.Add(":MJ_YOYKRNKE_006M", L0Constant.TBSA006MConst.MJ_YOYKRNKE.Link);
-                command.Add(":MJ_SAKUJYO_006M", L0Constant.TBSA006MConst.MJ_SAKUJYO.NotDelete);
+                command.Add(":CD_TEITENSB_NOT_SET", L1Constant.TVWL103MConst.CD_TEITENSB.NotSet);
+                command.Add(":KB_DUO_NOT_SET", L1Constant.TVWL103MConst.KB_DUO.NotSet);
+
+                if (!isLexus)
+                {
+                    command.Add(":NO_SYOHIN_NOT_SET", L1Constant.TVWL103MConst.NO_SYOHIN.NotSet);
+                }
 
                 // 実行
                 using (DataTable dt = new DataTable())
@@ -256,7 +194,106 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region 非公開関数
+        /// <summary>
+        /// レクサス店向けの来店目的情報取得SQLを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>レクサス店向けの来店目的情報取得SQL</returns>
+        private string GetRaitenMokutekiInfoListLexusSQL(string cdKaisya, string cdTenpo)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT ");
+            sql.AppendLine("     M015.CD_KAISYA ");
+            sql.AppendLine("    ,M015.CD_TENPO ");
+            sql.AppendLine("    ,M015.CD_SVKATEGR ");
+            sql.AppendLine("    ,M006.MJ_KATEGRME ");
+            sql.AppendLine("    ,M015.NO_SYOHIN ");
+            sql.AppendLine("    ,M015.KJ_SYOHINM ");
+            sql.AppendLine("    ,'' KJ_SEIBIMEI ");
+            sql.AppendLine("    ,:CD_TEITENSB_NOT_SET CD_TEITENSB ");
+            sql.AppendLine("    ,:KB_DUO_NOT_SET KB_DUO ");
+            sql.AppendLine("    ,M103.MJ_MOKUP ");
+            sql.AppendLine("    ,M103.MJ_MOKUA ");
+            sql.AppendLine(" FROM TBSA015M@AI21J M015 ");
+            sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
+            sql.AppendLine("     ON M015.CD_KAISYA = M006.CD_KAISYA ");
+            sql.AppendLine("     AND M015.CD_SVKATEGR = M006.CD_SVKATEGR ");
+            sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
+            sql.AppendLine("     ON M015.CD_KAISYA = M103.CD_KAISYA ");
+            sql.AppendLine("     AND M015.CD_TENPO = M103.CD_TENPO ");
+            sql.AppendLine("     AND M015.NO_SYOHIN = M103.NO_SYOHIN ");
+            sql.AppendLine(" WHERE M015.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("     AND M015.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine(" ORDER BY M015.CD_SVKATEGR, M015.NO_SYOHIN ");
 
+            return sql.ToString();
+        }
+
+        /// <summary>
+        /// レクサス店以外向けの来店目的情報取得SQLを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>レクサス店向けの来店目的情報取得SQL</returns>
+        private string GetRaitenMokutekiInfoListSQL(string cdKaisya, string cdTenpo)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT ");
+            sql.AppendLine("     M014.CD_KAISYA ");
+            sql.AppendLine("    ,:CD_TENPO CD_TENPO ");
+            sql.AppendLine("    ,M014.CD_SVKATEGR ");
+            sql.AppendLine("    ,M006.MJ_KATEGRME ");
+            sql.AppendLine("    ,:NO_SYOHIN_NOT_SET NO_SYOHIN ");
+            sql.AppendLine("    ,'' KJ_SYOHINM ");
+            sql.AppendLine("    ,M222.KJ_SEIBIMEI ");
+            sql.AppendLine("    ,M014.CD_TEITENSB ");
+            sql.AppendLine("    ,M014.KB_DUO ");
+            sql.AppendLine("    ,M103.MJ_MOKUP ");
+            sql.AppendLine("    ,M103.MJ_MOKUA ");
+            sql.AppendLine(" FROM TBSA014M@AI21J M014 ");
+            sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
+            sql.AppendLine("     ON M014.CD_KAISYA = M006.CD_KAISYA ");
+            sql.AppendLine("     AND M014.CD_SVKATEGR = M006.CD_SVKATEGR ");
+            sql.AppendLine(" LEFT JOIN TBFY222M@AI21J M222  ");
+            sql.AppendLine("     ON M014.CD_KAISYA = M222.CD_KAISYA  ");
+            sql.AppendLine("     AND M014.CD_TEITENSB = M222.CD_TEITENSB  ");
+            sql.AppendLine("     AND M014.KB_DUO = M222.KB_DUO  ");
+            sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
+            sql.AppendLine("     ON M014.CD_KAISYA = M103.CD_KAISYA ");
+            sql.AppendLine("     AND M014.CD_TEITENSB = M103.CD_TEITENSB ");
+            sql.AppendLine("     AND M014.KB_DUO = M103.KB_DUO ");
+            sql.AppendLine(" WHERE M014.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("     AND M103.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine("     AND M014.CD_TEITENSB <> :CD_TEITENSB_NOT_SET ");
+            sql.AppendLine(" UNION ALL ");
+            sql.AppendLine(" SELECT ");
+            sql.AppendLine("     M015.CD_KAISYA ");
+            sql.AppendLine("    ,M015.CD_TENPO ");
+            sql.AppendLine("    ,M015.CD_SVKATEGR ");
+            sql.AppendLine("    ,M006.MJ_KATEGRME ");
+            sql.AppendLine("    ,M015.NO_SYOHIN ");
+            sql.AppendLine("    ,M015.KJ_SYOHINM ");
+            sql.AppendLine("    ,'' KJ_SEIBIMEI ");
+            sql.AppendLine("    ,M015.CD_TEITENSB ");
+            sql.AppendLine("    ,:KB_DUO_NOT_SET KB_DUO ");
+            sql.AppendLine("    ,M103.MJ_MOKUP ");
+            sql.AppendLine("    ,M103.MJ_MOKUA ");
+            sql.AppendLine(" FROM TBSA015M@AI21J M015 ");
+            sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
+            sql.AppendLine("     ON M015.CD_KAISYA = M006.CD_KAISYA ");
+            sql.AppendLine("     AND M015.CD_SVKATEGR = M006.CD_SVKATEGR ");
+            sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
+            sql.AppendLine("     ON M015.CD_KAISYA = M103.CD_KAISYA ");
+            sql.AppendLine("     AND M015.CD_TENPO = M103.CD_TENPO ");
+            sql.AppendLine("     AND M015.NO_SYOHIN = M103.NO_SYOHIN ");
+            sql.AppendLine(" WHERE M015.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("     AND M015.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine("     AND M015.CD_TEITENSB = :CD_TEITENSB_NOT_SET ");
+            sql.AppendLine(" ORDER BY CD_SVKATEGR, NO_SYOHIN, CD_TEITENSB, KB_DUO ");
+
+            return sql.ToString();
+        }
         #endregion
 
     }

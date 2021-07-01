@@ -83,15 +83,16 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="lstUpdateLatest">最新更新日リスト</param>
+        /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>SMBから取得した予約データのリスト</returns>
-        public List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest)
+        public List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, bool isLexus)
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
             var listSmb = new List<GetReservationBatchDTO>();
 
             //SMBストール予約DBから取得
             LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == SMB_CODE).First();
-            listSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
+            listSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto, isLexus);
 
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(CD_Kaisya, listSmb);
@@ -588,8 +589,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="DD_LastupdateFrom">最新更新日自</param>
         /// <param name="DD_LastupdateTo">最新更新日至</param>
+        /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>検索したSMBデータのリスト</returns>
-        private List<GetReservationBatchDTO> GetReservationBatchFromSmb(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        private List<GetReservationBatchDTO> GetReservationBatchFromSmb(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo, bool isLexus)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -653,8 +655,25 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S3.CD_JISEKIST N_CD_JISEKIST");                                 //ストール予約明細ＤＢ.納車実績ステータス
             sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD') W_DATE");                      //ストール予約DB.出庫予定日
             sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'HH24MI') W_TIME");                        //ストール予約DB.出庫予定時間
-            sb.AppendLine(",NVL(TSA.CD_SVKATEGR,TSA2.CD_SVKATEGR) CD_SVKATEGR");            //サービスカテゴリマスタＤＢ.カテゴリコード
-            sb.AppendLine(",NVL(TSA.MJ_KATEGRME,TSA2.MJ_KATEGRME) MJ_KATEGRME");            //サービスカテゴリマスタＤＢ.カテゴリ名称
+
+            // サービスカテゴリマスタＤＢのカテゴリコード、カテゴリ名称の取り方はSMB側に合わせる
+            if (isLexus)
+            {
+                sb.AppendLine(",TSA.CD_SVKATEGR");                                           //サービスカテゴリマスタＤＢ.カテゴリコード
+                sb.AppendLine(",TSA.MJ_KATEGRME");                                           //サービスカテゴリマスタＤＢ.カテゴリ名称
+            }
+            else
+            {
+                sb.AppendLine(",CASE SR.CD_TEITENSB");
+                sb.AppendLine("     WHEN :CD_TEITENSB_NOT_SET THEN TSA.CD_SVKATEGR");
+                sb.AppendLine("     ELSE TSA2.CD_SVKATEGR");
+                sb.AppendLine(" END CD_SVKATEGR");                                           //サービスカテゴリマスタＤＢ.カテゴリコード
+                sb.AppendLine(",CASE SR.CD_TEITENSB");
+                sb.AppendLine("     WHEN :CD_TEITENSB_NOT_SET THEN TSA.MJ_KATEGRME");
+                sb.AppendLine("     ELSE TSA2.MJ_KATEGRME");
+                sb.AppendLine(" END MJ_KATEGRME");                                           //サービスカテゴリマスタＤＢ.カテゴリ名称
+            }
+
             sb.AppendLine(",S.DT_KOSIN");                                                   //ストール予約DB.更新年月日
             sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
             sb.AppendLine(",S4.DT_SIYOED");                                                 //ストール予約明細DB.予約時メモ
@@ -696,10 +715,23 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R ON R.CD_KAISYA=S.CD_KAISYA AND R.CD_TENPO=S.CD_TENPO AND R.NO_YOYAKUID=S.NO_YOYAKUID AND R.KB_SNYUUKO <> '9'");
             sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R2 ON R2.CD_KAISYA=S.CD_KAISYA AND R2.CD_TENPO=S.CD_TENPO AND R2.NO_YOYAKUID=S.NO_YOYAKUID AND R2.KB_SNYUUKO <> '9' AND R2.CD_KATUMOKU='14'");
             sb.AppendLine(" LEFT JOIN TBV0231M@ai21j CM ON CM.CD_KAISYA=S.CD_KAISYA AND CM.MJ_KUBUNID='0030' AND CM.MJ_BLOCKID='09' AND CM.CD_KUBUN=S.KB_NOUSYA");
-            sb.AppendLine(" LEFT JOIN TBSA015M@ai21j TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN");
-            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR AND TSA.MJ_YOYKRNKE='1'");
-            sb.AppendLine(" LEFT JOIN TBSA014M@ai21j KSM ON KSM.CD_KAISYA=SR.CD_KAISYA AND KSM.CD_TEITENSB=SR.CD_TEITENSB AND KSM.KB_DUO=SR.KB_DUO");
-            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA2 ON TSA2.CD_KAISYA=KSM.CD_KAISYA AND TSA2.CD_SVKATEGR=KSM.CD_SVKATEGR AND TSA2.MJ_YOYKRNKE='1'");
+
+            // レクサス店である場合、店舗整備マスタＤＢからのみサービスカテゴリマスタDBを参照する
+            // (レクサス店は共通整備マスタＤＢの設定がないため)
+            if (isLexus)
+            {
+                sb.AppendLine(" LEFT JOIN TBSA015M@ai21j TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN");
+                sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR");
+            }
+            // レクサス店以外である場合、店舗整備マスタＤＢと共通整備マスタＤＢからサービスカテゴリマスタDBを参照する
+            else
+            {
+                sb.AppendLine(" LEFT JOIN TBSA015M@ai21j TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN AND SR.CD_TEITENSB=:CD_TEITENSB_NOT_SET");
+                sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR");
+                sb.AppendLine(" LEFT JOIN TBSA014M@ai21j KSM ON KSM.CD_KAISYA=SR.CD_KAISYA AND KSM.CD_TEITENSB=SR.CD_TEITENSB AND KSM.KB_DUO=SR.KB_DUO AND SR.CD_TEITENSB<>:CD_TEITENSB_NOT_SET");
+                sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA2 ON TSA2.CD_KAISYA=KSM.CD_KAISYA AND TSA2.CD_SVKATEGR=KSM.CD_SVKATEGR");
+            }
+            
             sb.AppendLine(" LEFT JOIN TBFY222M@ai21j TSB ON TSB.CD_KAISYA=SR.CD_KAISYA AND TSB.CD_TEITENSB=SR.CD_TEITENSB AND TSB.KB_DUO='6'");
             sb.AppendLine(" LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=SD.CD_KAISYA AND D.CD_SYUTENPO=SD.CD_TENPO AND D.NO_DAIYOYAK=SD.CD_DASYYOYK ");
             sb.AppendLine(" LEFT JOIN TBTPK01M@ai21j DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
@@ -735,6 +767,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);
 
+            if (!isLexus)
+            {
+                command.Add(":CD_TEITENSB_NOT_SET", L1Constant.TVWL103MConst.CD_TEITENSB.NotSet);
+            }
+            
             DataTable dt = new DataTable();
             this.Fill(dt, command);
             var list = new List<GetReservationBatchDTO>();

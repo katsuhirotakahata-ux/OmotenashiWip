@@ -253,11 +253,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
+            // レクサス店フラグ (SMB来店予定取得バッチのみ利用)
+            bool isLexus = false;
+
             List<GetReservationBatchDTO> Getlist = new List<GetReservationBatchDTO>();
             if (SMB_CODE.Equals(param.kbCaller))
             {
+                // レクサス店フラグの取得
+                isLexus = new L0ServiceContext(this.ProgramId).StoreTypeService.IsLexus(
+                    param.strKaisya, param.strTenpo);
+
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
-                Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(param.strKaisya, param.strTenpo, param.strCurrentDate, lstUpdateLatest);
+                Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(
+                    param.strKaisya, param.strTenpo, param.strCurrentDate, lstUpdateLatest, isLexus);
 
                 // 抽出件数をコンソール出力
                 Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
@@ -306,7 +314,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in Getlist)
             {
-                EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList);
+                EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList, isLexus);
             }
             Console.WriteLine("GetReservationBatch. write count:{0} ", Getlist.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
@@ -435,7 +443,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         /// <param name="displayServiceShain">サービス担当をセットするかどうか</param>
         /// <param name="stallNoList">取込対象外ストールNoリスト</param>
-        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain, List<int> stallNoList)
+        /// <param name="isLexus">レクサス店フラグ</param>
+        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain, List<int> stallNoList, bool isLexus)
         {
             // ストールNoチェック
             if (stallNoList.Contains(dto.NO_STALL))
@@ -792,7 +801,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (dto.CDSRCSYS == SMB_CODE)
             {
                 // SMB目的名称
-                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN, dto.CDTEITENSB, dto.KBDUO);
+                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN, dto.CDTEITENSB, dto.KBDUO, isLexus);
                 if (GetRaitenmokuteki != null)
                 {
                     update.MjMokua = GetRaitenmokuteki.MjMokua ?? string.Empty;
