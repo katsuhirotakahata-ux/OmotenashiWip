@@ -45,6 +45,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var carEntity = DbContext.ReservationRepository.GetVehicleInfo(reservation.CdVcl, reservation.CdCstmr);
             var customerEntity = DbContext.ReservationRepository.GetCustomerInfo(reservation.CdCstmr);
 
+            decimal? noWash = null;
+
+            //予約情報にSMB予約IDがある かつ 洗車区分が「洗車あり」または「エンジニア洗車」 かつ 登録元区分が「SMB」の場合
+            if (!string.IsNullOrEmpty(reservation.CdSmbyoyaku) && 
+                (reservation.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri || reservation.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
+                reservation.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+            {
+                //洗車Noの取得
+                noWash = DbContext.ReservationRepository.GetNoWash(yoyakuCd);
+            }
+
             TVWL225TDTO notifyEntity = new TVWL225TDTO()
             {
                 CdKaisya = reservation.CdKaisya,
@@ -58,7 +69,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbSyasyu = null,
                 MjVclpicnm = null,
                 KbInout = null,
-                KbRtt = "0"
+                KbRtt = "0",
+                NoWash = noWash
             };
 
             NotifyVisitInfo info = new NotifyVisitInfo()

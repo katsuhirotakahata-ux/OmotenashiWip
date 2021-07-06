@@ -366,6 +366,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("TM_SGYOED")]
         public string TmSgyoed { get; set; }
 
+        /// <summary>
+        /// ôÔ‹æ•ª
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
+
+        /// <summary>
+        /// “o˜^Œ³‹æ•ª
+        /// </summary>
+        [Column("KB_TOROKMOT")]
+        public string KbTorokumot { get; set; }
+
         public int CompareTo(TVWL101TDTO other)
         {
             if (this.CdMokuteki.CompareTo(other.CdMokuteki) > 0) {

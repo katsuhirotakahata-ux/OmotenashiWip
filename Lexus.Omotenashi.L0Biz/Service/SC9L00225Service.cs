@@ -780,13 +780,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         TmHkyotei = item.TmHkyotei,
                         MjSntagyme = item.MjSntagyme,
                         DdSgyoed = item.DdSgyoed,
-                        TmSgyoed = item.TmSgyoed
+                        TmSgyoed = item.TmSgyoed,
+                        KbSensha = item.KbSensha,
+                        KbTorokumot = item.KbTorokumot,
+                        CdSmbyoyaku = item.CdSmbyoyaku
                     });
                 }
                 //}
 
+                //予約情報にSMB予約IDがある かつ 洗車区分が「洗車あり」または「エンジニア洗車」 かつ 登録元区分が「SMB」の場合
+                if (!string.IsNullOrEmpty(reservationEntityList[0].CdSmbyoyaku) &&
+                (reservationEntityList[0].KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri || 
+                    reservationEntityList[0].KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
+                reservationEntityList[0].KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+                {
+                    notifyEntity.NoWash = DbContext.ReservationRepository.GetNoWash(reservationEntityList[0].CdYoyaku);
+                }
             }
-
             var resultCode = "0";
             try
             {
