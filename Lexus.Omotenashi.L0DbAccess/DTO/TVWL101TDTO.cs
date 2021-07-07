@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,282 +8,286 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     /// <summary> 
-    /// —ˆ“X—\’èƒŠƒXƒgDTO
+    /// æ¥åº—äºˆå®šãƒªã‚¹ãƒˆDTO
     /// </summary> 
     public class TVWL101TDTO : IComparable<TVWL101TDTO>
     {
         /// <summary>
-        /// —\–ñID
+        /// äºˆç´„ID
         /// </summary>
         [Column("CD_YOYAKU")]
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
-        /// ‰ïĞƒR[ƒh
+        /// ä¼šç¤¾ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_KAISYA")]
         public string CdKaisya { get; set; }
 
         /// <summary>
-        /// “X•ÜƒR[ƒh
+        /// åº—èˆ—ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_TENPO")]
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// ‚¨‹q—lƒR[ƒh
+        /// ãŠå®¢æ§˜ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_OKYAKU")]
         public string CdOkyaku { get; set; }
 
         /// <summary>
-        /// —\–ñ”NŒ“ú
+        /// äºˆç´„å¹´æœˆæ—¥
         /// </summary>
         [Column("DT_YOYAKU")]
         public string DtYoyaku { get; set; }
 
         /// <summary>
-        /// SMB—\–ñID
+        /// SMBäºˆç´„ID
         /// </summary>
         [Column("CD_SMBYOYAKU")]
         public string CdSmbyoyaku { get; set; }
 
         /// <summary>
-        /// —\–ñŠÔ
+        /// äºˆç´„æ™‚é–“
         /// </summary>
         [Column("TM_YOTEI")]
         public string TmYotei { get; set; }
 
         /// <summary>
-        /// ‚¨‹q—lƒJƒi©
+        /// ãŠå®¢æ§˜ã‚«ãƒŠå§“
         /// </summary>
         [Column("KN_OKYAKUSE")]
         public string KnOkyakuse { get; set; }
 
         /// <summary>
-        /// ‚¨‹q—lƒJƒi–¼
+        /// ãŠå®¢æ§˜ã‚«ãƒŠå
         /// </summary>
         [Column("KN_OKYAKUME")]
         public string KnOkyakume { get; set; }
 
         /// <summary>
-        /// ‚¨‹q‚³‚Ü–¼Š¿š‚P
+        /// ãŠå®¢ã•ã¾åæ¼¢å­—ï¼‘
         /// </summary>
         [Column("KJ_OKYAKUM1")]
         public string KjOkyakum1 { get; set; }
 
         /// <summary>
-        /// ‚¨‹q‚³‚Ü–¼Š¿š‚Q
+        /// ãŠå®¢ã•ã¾åæ¼¢å­—ï¼’
         /// </summary>
         [Column("KJ_OKYAKUM2")]
         public string KjOkyakum2 { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n—¤xƒR[ƒh
+        /// ç™»éŒ²ï¼®ï¼¯é™¸æ”¯ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_NORIKUSI")]
         public string CdNorikusi { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n—¤x–¼Ì
+        /// ç™»éŒ²ï¼®ï¼¯é™¸æ”¯åç§°
         /// </summary>
         [Column("KJ_RIKUSIM")]
         public string KjRikusim { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚nÔí‹æ•ª
+        /// ç™»éŒ²ï¼®ï¼¯è»Šç¨®åŒºåˆ†
         /// </summary>
         [Column("KB_NOSYASYU")]
         public string KbNosyasyu { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n‹Æ‘ÔƒR[ƒh
+        /// ç™»éŒ²ï¼®ï¼¯æ¥­æ…‹ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_NOGYOTAI")]
         public string CdNogyotai { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n‹Æ‘ÔƒR[ƒh(•\¦)
+        /// ç™»éŒ²ï¼®ï¼¯æ¥­æ…‹ã‚³ãƒ¼ãƒ‰(è¡¨ç¤º)
         /// </summary>
         [Column("CD_NOGYOTAID")]
         public string CdNogyotaid { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n®—”Ô†
+        /// ç™»éŒ²ï¼®ï¼¯æ•´ç†ç•ªå·
         /// </summary>
         [Column("NO_NOSEIRI")]
         public string NoNoseiri { get; set; }
 
         /// <summary>
-        /// Ô–¼
+        /// è»Šå
         /// </summary>
         [Column("MJ_SYAMEI")]
         public string MjSyamei { get; set; }
 
         /// <summary>
-        /// ƒJƒ‰[
+        /// ã‚«ãƒ©ãƒ¼
         /// </summary>
         [Column("KJ_COLOR")]
         public string KjColor { get; set; }
 
         /// <summary>
-        /// ƒJƒ‰[ƒR[ƒh
+        /// ã‚«ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_COLOR")]
         public string CdColor { get; set; }
 
         /// <summary>
-        /// Ô—¼ˆÊ’u
+        /// è»Šä¸¡ä½ç½®
         /// </summary>
         [Column("KJ_SYARYOPOINT")]
         public string KjSyaryopoint { get; set; }
 
         /// <summary>
-        /// —ˆ“X–Ú“IƒR[ƒh
+        /// æ¥åº—ç›®çš„ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_MOKUTEKI")]
         public string CdMokuteki { get; set; }
 
         /// <summary>
-        /// —ˆ“X–Ú“I–¼Ì
+        /// æ¥åº—ç›®çš„åç§°
         /// </summary>
         [Column("KJ_MOKUTEKI")]
         public string KjMokuteki { get; set; }
 
         /// <summary>
-        /// ’Ê’m—p—ˆ“X–Ú“I–¼Ì
+        /// é€šçŸ¥ç”¨æ¥åº—ç›®çš„åç§°
         /// </summary>
         [Column("KJ_TUTIMOKU")]
         public string KjTutimoku { get; set; }
 
         /// <summary>
-        /// “üoŒÉ‹æ•ª
+        /// å…¥å‡ºåº«åŒºåˆ†
         /// </summary>
         [Column("CD_NYUSYUKKO")]
         public string CdNyusyukko { get; set; }
 
         /// <summary>
-        /// ‘ãÔÔ–¼
+        /// ä»£è»Šè»Šå
         /// </summary>
         [Column("MJ_DAISYAME")]
         public string MjDaisyame { get; set; }
 
         /// <summary>
-        /// ‘ãÔ“o˜^‚m‚n—¤xƒR[ƒh
+        /// ä»£è»Šç™»éŒ²ï¼®ï¼¯é™¸æ”¯ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_DNORIKUSI")]
         public string CdDnorikusi { get; set; }
 
         /// <summary>
-        /// ‘ãÔ“o˜^‚m‚n—¤x–¼Ì
+        /// ä»£è»Šç™»éŒ²ï¼®ï¼¯é™¸æ”¯åç§°
         /// </summary>
         [Column("KJ_DRIKUSIM")]
         public string KjDrikusim { get; set; }
 
         /// <summary>
-        /// ‘ãÔ“o˜^‚m‚nÔí‹æ•ª
+        /// ä»£è»Šç™»éŒ²ï¼®ï¼¯è»Šç¨®åŒºåˆ†
         /// </summary>
         [Column("KB_DNOSYASYU")]
         public string KbDnosyasyu { get; set; }
 
         /// <summary>
-        /// ‘ãÔ“o˜^‚m‚n‹Æ‘ÔƒR[ƒh
+        /// ä»£è»Šç™»éŒ²ï¼®ï¼¯æ¥­æ…‹ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_DNOGYOTAI")]
         public string CdDnogyotai { get; set; }
 
         /// <summary>
-        /// ‘ãÔ“o˜^‚m‚n®—”Ô†
+        /// ä»£è»Šç™»éŒ²ï¼®ï¼¯æ•´ç†ç•ªå·
         /// </summary>
         [Column("NO_DNOSEIRI")]
         public string NoDnoseiri { get; set; }
 
         /// <summary>
-        /// ŒÚ‹q•ª—Ş
+        /// é¡§å®¢åˆ†é¡
         /// </summary>
         [Column("KJ_BUNRUI")]
         public string KjBunrui { get; set; }
 
         /// <summary>
-        /// w“ü“X•Ü
+        /// è³¼å…¥åº—èˆ—
         /// </summary>
         [Column("KJ_HANTENPO")]
         public string KjHantenpo { get; set; }
 
         /// <summary>
-        /// ’S“–SC
+        /// æ‹…å½“SC
         /// </summary>
         [Column("KJ_TANTO")]
         public string KjTanto { get; set; }
 
         /// <summary>
-        /// “–“úƒƒJ
+        /// å½“æ—¥ãƒ¡ã‚«
         /// </summary>
         [Column("KJ_MEKA")]
         public string KjMeka { get; set; }
 
         /// <summary>
-        /// ƒƒCƒ„ƒŠƒeƒBiŒq‚ª‚è“xj
+        /// ãƒ­ã‚¤ãƒ¤ãƒªãƒ†ã‚£ï¼ˆç¹‹ãŒã‚Šåº¦ï¼‰
         /// </summary>
         [Column("KB_ROYAL")]
         public string KbRoyal { get; set; }
 
         /// <summary>
-        /// ƒtƒŠ[ƒ`ƒFƒbƒN
+        /// ãƒ•ãƒªãƒ¼ãƒã‚§ãƒƒã‚¯
         /// </summary>
         [Column("KB_FREECHK")]
         public string KbFreechk { get; set; }
 
         /// <summary>
-        /// ÔŒŸ–—¹“ú
+        /// è»Šæ¤œæº€äº†æ—¥
         /// </summary>
         [Column("DD_SYKNMANR")]
         public DateTime DdSyknmanr { get; set; }
 
         /// <summary>
-        /// ‰“x“o˜^“ú
+        /// åˆåº¦ç™»éŒ²æ—¥
         /// </summary>
         [Column("DD_SYODOTOR")]
         public DateTime DdSyodotor { get; set; }
 
         /// <summary>
-        /// ‘–sƒLƒ
+        /// èµ°è¡Œã‚­ãƒ­
         /// </summary>
         [Column("NU_SOUKOUKM")]
         public decimal NuSoukoukm { get; set; }
 
         /// <summary>
-        /// ƒƒ‚
+        /// ãƒ¡ãƒ¢
         /// </summary>
         [Column("MJ_MEM")]
         public string MjMem { get; set; }
 
         /// <summary>
-        /// SMB‚»‚Ì‘¼‚²—p–½
+
+        /// SMBãã®ä»–ã”ç”¨å‘½
+
         /// </summary>
+
         [Column("MJ_SNTAGYME")]
+
         public string MjSntagyme { get; set; }
 
         /// <summary>
-        /// g—pÒ–¼
+        /// ä½¿ç”¨è€…å
         /// </summary>
         [Column("MJ_SIYOSYA")]
         public string MjSiyosya { get; set; }
 
         /// <summary>
-        /// ƒXƒe[ƒ^ƒXƒR[ƒh
+        /// ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_STATUS")]
         public string CdStatus { get; set; }
 
         /// <summary>
-        /// Ô—¼ID
+        /// è»Šä¸¡ID
         /// </summary>
         [Column("CD_VCL")]
         public decimal CdVcl { get; set; }
 
         /// <summary>
-        /// ŒÚ‹qID
+        /// é¡§å®¢ID
         /// </summary>
         [Column("CD_CSTMR")]
         public decimal CdCstmr { get; set; }
@@ -295,87 +299,111 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal CdTodoid { get; set; }
 
         /// <summary>
-        /// ’S“–SCĞˆõƒR[ƒh
+        /// æ‹…å½“SCç¤¾å“¡ã‚³ãƒ¼ãƒ‰
         /// </summary>
         [Column("CD_TNTSC")]
         public string CdTntsc { get; set; }
 
         /// <summary>
-        /// “d˜b”Ô†
+        /// é›»è©±ç•ªå·
         /// </summary>
         [Column("NO_TEL")]
         public string NoTel { get; set; }
 
         /// <summary>
-        /// ˆø“n”NŒ“ú
+        /// å¼•æ¸¡å¹´æœˆæ—¥
         /// </summary>
         [Column("DD_HKYOTEI")]
         public string DdHkyotei { get; set; }
 
         /// <summary>
-        /// ˆø“nŠÔ
+        /// å¼•æ¸¡æ™‚é–“
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
 
         /// <summary>
-        /// ƒf[ƒ^ì¬“ú
+        /// ãƒ‡ãƒ¼ã‚¿ä½œæˆæ—¥æ™‚
         /// </summary>
         [Column("DT_SAKUSEI")]
         public DateTime DtSakusei { get; set; }
 
         /// <summary>
-        /// ƒf[ƒ^XV“ú
+        /// ãƒ‡ãƒ¼ã‚¿æ›´æ–°æ—¥æ™‚
         /// </summary>
         [Column("DT_KOSIN")]
         public DateTime DtKosin { get; set; }
 
         /// <summary>
-        /// ì¬ƒ†[ƒU‚h‚c
+        /// ä½œæˆãƒ¦ãƒ¼ã‚¶ï¼©ï¼¤
         /// </summary>
         [Column("CD_SKSISYA")]
         public string CdSksisya { get; set; }
 
         /// <summary>
-        /// XVƒ†[ƒU‚h‚c
+        /// æ›´æ–°ãƒ¦ãƒ¼ã‚¶ï¼©ï¼¤
         /// </summary>
         [Column("CD_KSNSYA")]
         public string CdKsnsya { get; set; }
 
         /// <summary>
-        /// ì¬ƒAƒvƒŠ‚h‚c
+        /// ä½œæˆã‚¢ãƒ—ãƒªï¼©ï¼¤
         /// </summary>
         [Column("CD_SKSIKINO")]
         public string CdSksikino { get; set; }
 
         /// <summary>
-        /// XVƒAƒvƒŠ‚h‚c
+        /// æ›´æ–°ã‚¢ãƒ—ãƒªï¼©ï¼¤
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
 
+
+
         /// <summary>
-        /// ì‹ÆI—¹”NŒ“ú
+
+        /// ä½œæ¥­çµ‚äº†å¹´æœˆæ—¥
+
         /// </summary>
+
         [Column("DD_SGYOED")]
+
         public string DdSgyoed { get; set; }
 
+
+
         /// <summary>
-        /// ì‹ÆI—¹ŠÔ
+
+        /// ä½œæ¥­çµ‚äº†æ™‚é–“
+
         /// </summary>
+
         [Column("TM_SGYOED")]
+
         public string TmSgyoed { get; set; }
 
-        /// <summary>
-        /// ôÔ‹æ•ª
-        /// </summary>
-        [Column("KB_SENSHA")]
-        public string KbSensha { get; set; }
+
 
         /// <summary>
-        /// “o˜^Œ³‹æ•ª
+
+        /// æ´—è»ŠåŒºåˆ†
+
         /// </summary>
+
+        [Column("KB_SENSHA")]
+
+        public string KbSensha { get; set; }
+
+
+
+        /// <summary>
+
+        /// ç™»éŒ²å…ƒåŒºåˆ†
+
+        /// </summary>
+
         [Column("KB_TOROKMOT")]
+
         public string KbTorokumot { get; set; }
 
         public int CompareTo(TVWL101TDTO other)
