@@ -399,5 +399,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_TOROKMOT")]
         public string KbTorokmot { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        [Column("KB_SENSHA")]
+        public string KbSensha { get; set; }
     }
 }

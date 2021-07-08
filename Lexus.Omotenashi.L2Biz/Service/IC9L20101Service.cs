@@ -687,6 +687,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
             Log.Trace(" 鍵タグラベルの印刷 終了");
         }
 
+        /// <summary>
+        /// 予約に紐づく洗車Noを取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        public decimal? GetNoWash(string yoyakuCd)
+        {
+            L0DbAccessContext l0DbAccessContext = new L0DbAccessContext(this.ProgramId);
+            decimal? noWash = l0DbAccessContext.ReservationRepository.GetNoWash(decimal.Parse(yoyakuCd));
+            return noWash;
+        }
+
         #endregion
 
         #region 非公開関数

@@ -559,6 +559,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             decimal CdVcl = string.IsNullOrWhiteSpace(firstRow.CdVcl) ? 0 : decimal.Parse(firstRow.CdVcl);
                             carEntity = l2ServiceContext.IC9L20101Service.GetCarInfo(CdVcl, CdCstmr);
 
+                            //予約情報にSMB予約IDがある かつ 洗車区分が「洗車あり」または「エンジニア洗車」 かつ 登録元区分が「SMB」の場合
+                            if (!string.IsNullOrEmpty(firstRow.CdSmbyoyaku) &&
+                            (firstRow.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri ||
+                                firstRow.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
+                            firstRow.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+                            {
+                                notifyEntity.NoWash = l2ServiceContext.IC9L20101Service.GetNoWash(firstRow.CdYoyaku);
+                            }
+
                             // 来店目的の数、予約リストテーブルを生成
                             foreach (ReservationModel item in resModelList)
                             {
