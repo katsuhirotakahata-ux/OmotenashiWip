@@ -707,6 +707,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 入庫の予約IDまたは来店通知IDに有効値が入っていない場合
             if (cdYoyakuIn == null || cdRttIn == null || cdYoyakuIn == 0 || cdRttIn == 0)
             {
+                //不具合-092にて下記メッセージを利用しているため、変更する場合は受付完了処理の修正も必要
                 throw new ApplicationException(string.Format("Get In YoyakuId & CdRtt Error Code:{0} param=(cdRttOut:{1},cdSmbyoyakuIdIn:{2},cdYoyakuIn:{3},cdRttIn:{4})", 4, cdRttOut, cdSmbyoyakuIdIn, cdYoyakuIn, cdRttIn));
             }
 
