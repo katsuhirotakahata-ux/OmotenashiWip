@@ -19,8 +19,9 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="lastupdates">最新更新日リスト</param>
+        /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>SMBから取得した予約データのリスト</returns>
-        List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates);
+        List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates, bool isLexus);
 
         /// <summary>
         /// 現行i-CROP-Jから予約情報を抽出する。

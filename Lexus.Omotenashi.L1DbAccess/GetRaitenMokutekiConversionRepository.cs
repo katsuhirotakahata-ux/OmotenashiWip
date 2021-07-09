@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.DbUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
 using System;
@@ -29,8 +30,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="NO_SYOHIN">SMB商品番号</param>
         /// <param name="CD_Teitensb">定点整備コード</param>
         /// <param name="KB_Duo">DUO区分</param>
+        /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>通知用来店目的名称</returns>
-        public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string NO_SYOHIN, string CD_Teitensb, string KB_Duo)
+        public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string NO_SYOHIN, string CD_Teitensb, string KB_Duo, bool isLexus)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -42,18 +44,32 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" FROM TVWL103M ");
             sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
             sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
-            sb.AppendLine(" AND NO_SYOHIN=:NO_SYOHIN");
-            sb.AppendLine(" AND (NO_SYOHIN<>0");
-            sb.AppendLine("   OR (NO_SYOHIN=0");
-            sb.AppendLine("   AND CD_TEITENSB=:CD_TEITENSB");
-            sb.AppendLine("   AND KB_DUO=:KB_DUO))");
+
+            // 表示用の来店目的名称の取り方はサービスカテゴリマスタＤＢのカテゴリ名称の取り方と同じにする
+            if (isLexus || (!isLexus && CD_Teitensb == L1Constant.TVWL103MConst.CD_TEITENSB.NotSet))
+            {
+                sb.AppendLine(" AND NO_SYOHIN=:NO_SYOHIN");
+            }
+            else
+            {
+                sb.AppendLine(" AND CD_TEITENSB=:CD_TEITENSB");
+                sb.AppendLine(" AND KB_DUO=:KB_DUO");
+            }
+
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
-            command.Add(":NO_SYOHIN", NO_SYOHIN);
-            command.Add(":CD_TEITENSB", CD_Teitensb ?? string.Empty);
-            command.Add(":KB_DUO", KB_Duo ?? string.Empty);
+            
+            if (isLexus || (!isLexus && CD_Teitensb == L1Constant.TVWL103MConst.CD_TEITENSB.NotSet))
+            {
+                command.Add(":NO_SYOHIN", NO_SYOHIN);
+            }
+            else
+            {
+                command.Add(":CD_TEITENSB", CD_Teitensb ?? string.Empty);
+                command.Add(":KB_DUO", KB_Duo ?? string.Empty);
+            }
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
