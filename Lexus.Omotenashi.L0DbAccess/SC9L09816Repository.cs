@@ -57,12 +57,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTenpo);
-                command.Add(":CD_TEITENSB_NOT_SET", L1Constant.TVWL103MConst.CD_TEITENSB.NotSet);
-                command.Add(":KB_DUO_NOT_SET", L1Constant.TVWL103MConst.KB_DUO.NotSet);
 
                 if (!isLexus)
                 {
                     command.Add(":NO_SYOHIN_NOT_SET", L1Constant.TVWL103MConst.NO_SYOHIN.NotSet);
+                    command.Add(":CD_TEITENSB_NOT_SET", L1Constant.TVWL103MConst.CD_TEITENSB.NotSet);
+                    command.Add(":KB_DUO_NOT_SET", L1Constant.TVWL103MConst.KB_DUO.NotSet);
                 }
 
                 // 実行
@@ -210,15 +210,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ,M006.MJ_KATEGRME ");
             sql.AppendLine("    ,M015.NO_SYOHIN ");
             sql.AppendLine("    ,M015.KJ_SYOHINM ");
-            sql.AppendLine("    ,'' KJ_SEIBIMEI ");
-            sql.AppendLine("    ,:CD_TEITENSB_NOT_SET CD_TEITENSB ");
-            sql.AppendLine("    ,:KB_DUO_NOT_SET KB_DUO ");
+            sql.AppendLine("    ,M222.KJ_SEIBIMEI ");
+            sql.AppendLine("    ,M015.CD_TEITENSB ");
+            sql.AppendLine("    ,M015.KB_DUO ");
             sql.AppendLine("    ,M103.MJ_MOKUP ");
             sql.AppendLine("    ,M103.MJ_MOKUA ");
             sql.AppendLine(" FROM TBSA015M@AI21J M015 ");
             sql.AppendLine(" LEFT JOIN TBSA006M@AI21J M006 ");
             sql.AppendLine("     ON M015.CD_KAISYA = M006.CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_SVKATEGR = M006.CD_SVKATEGR ");
+            sql.AppendLine(" LEFT JOIN TBFY222M@AI21J M222  ");
+            sql.AppendLine("     ON M015.CD_KAISYA = M222.CD_KAISYA  ");
+            sql.AppendLine("     AND M015.CD_TEITENSB = M222.CD_TEITENSB  ");
+            sql.AppendLine("     AND M015.KB_DUO = M222.KB_DUO  ");
             sql.AppendLine(" LEFT JOIN TVWL103M M103 ");
             sql.AppendLine("     ON M015.CD_KAISYA = M103.CD_KAISYA ");
             sql.AppendLine("     AND M015.CD_TENPO = M103.CD_TENPO ");
@@ -263,8 +267,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     ON M014.CD_KAISYA = M103.CD_KAISYA ");
             sql.AppendLine("     AND M014.CD_TEITENSB = M103.CD_TEITENSB ");
             sql.AppendLine("     AND M014.KB_DUO = M103.KB_DUO ");
-            sql.AppendLine(" WHERE M014.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("     AND M103.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine(" WHERE M014.CD_KAISYA = :CD_KAISYA ");
             sql.AppendLine("     AND M014.CD_TEITENSB <> :CD_TEITENSB_NOT_SET ");
             sql.AppendLine(" UNION ALL ");
             sql.AppendLine(" SELECT ");
