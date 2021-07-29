@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 //洗車Noの取得
                 noWash = DbContext.ReservationRepository.GetNoWash(yoyakuCd);
+                //残課題対応_21PRJ00165　配信後の不具合対応のため追加
                 noWash = null;
             }
 
