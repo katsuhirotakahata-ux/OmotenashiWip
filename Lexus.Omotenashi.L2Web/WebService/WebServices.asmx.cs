@@ -566,6 +566,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             firstRow.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
                             {
                                 notifyEntity.NoWash = l2ServiceContext.IC9L20101Service.GetNoWash(firstRow.CdYoyaku);
+                                notifyEntity.NoWash = null;
                             }
 
                             // 来店目的の数、予約リストテーブルを生成

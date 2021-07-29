@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 //洗車Noの取得
                 noWash = DbContext.ReservationRepository.GetNoWash(yoyakuCd);
+                noWash = null;
             }
 
             TVWL225TDTO notifyEntity = new TVWL225TDTO()
