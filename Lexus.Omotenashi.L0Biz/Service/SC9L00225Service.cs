@@ -43,6 +43,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly string NOA = "3";
             public static readonly string OMTNS = "4";
         }
+
+        /// <summary>
+        /// お客様名カナ(姓)の変換クラス
+        /// </summary>
+        private static class Henkan
+        {
+            /// <summary>
+            /// 変換前文字列
+            /// </summary>
+            public static readonly string[] BeforeArray = { "ｧ", "ｨ", "ｩ", "ｪ", "ｫ", "ｯ", "ｬ", "ｭ", "ｮ" };
+
+            /// <summary>
+            /// 変換後文字列
+            /// </summary>
+            public static readonly string[] AfterArray = { "ｱ", "ｲ", "ｳ", "ｴ", "ｵ", "ﾂ", "ﾔ", "ﾕ", "ﾖ" };
+
+            /// <summary>
+            /// 濁点
+            /// </summary>
+            public static readonly string Dakuten = "ﾞ";
+
+            /// <summary>
+            /// 半濁点
+            /// </summary>
+            public static readonly string HanDakuten = "ﾟ";
+
+            /// <summary>
+            /// 長音
+            /// </summary>
+            public static readonly string ChoOn = "ｰ";
+        }
+
         #endregion
 
         #region 公開関数
@@ -94,13 +126,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="AllStoreFlg">全店舗検索フラグ</param>
         /// <returns>検索結果</returns>
         public List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg)
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg, string searchPattern)
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
             List<SC9L00225Detail> ai21Icj = new List<SC9L00225Detail>();
 
+            string rikushiCd = null;
+            string henkanKnOkyakuse = KnOkyakuse;
+
+            //陸支名称が条件指定されている場合
+            if (!string.IsNullOrWhiteSpace(rikusimKj))
+            {
+                rikushiCd = this.DbContext.SC9L00225.GetRikushiCd(kaisyaCd, rikusimKj);
+            }
+
+            //お客様名カナ(姓)が条件指定されている かつ 検索方式が「前方一致」である場合
+            if (!string.IsNullOrWhiteSpace(KnOkyakuse))
+            {
+                //お客様名カナ(姓)を変換
+                henkanKnOkyakuse = ChangeKanaOkyakuSei(KnOkyakuse);
+            }
+
             //ai21/i-CROP-Jを検索する
-            DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+            DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, searchPattern, AllStoreFlg);
 
             CommonUtil.SetDTOListValueFromDataTable(ai21Icj, ai21IcjDt);
 
@@ -183,7 +231,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             
             }
 
-            return allInOne;
+            //検索結果のソート(当日予約があるお客様、お客様名(漢字))
+            var sortList = allInOne.OrderBy(list =>
+                {
+                    int todayReserve = 1;
+
+                    if (!string.IsNullOrEmpty(list.TmYotei))
+                    {
+                        todayReserve = 0;
+                    }
+
+                    return todayReserve;
+                })
+                .ThenBy(list => list.KjOkyakum);
+
+            return sortList.ToList();
         }
 
         /// <summary>
@@ -848,6 +910,53 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return settingData.SettingValue.Trim();
+        }
+
+        /// <summary>
+        /// お客様名カナ(姓)を変換する
+        /// </summary>
+        /// <param name="knOkyakuse">お客様名カナ(姓)</param>
+        /// <returns>変換後のお客様名カナ(姓)</returns>
+        private string ChangeKanaOkyakuSei(string knOkyakuse)
+        {
+            #region 促音、拗音の大文字変換
+
+            for (int i = 0; Henkan.BeforeArray.Length > i; i++)
+            {
+                //お客様名カナ(姓)に促音、拗音が含まれる場合
+                if (knOkyakuse.Contains(Henkan.BeforeArray[i]))
+                {
+                    //大文字に変換
+                    knOkyakuse = knOkyakuse.Replace(Henkan.BeforeArray[i], Henkan.AfterArray[i]);
+                }
+            }
+            #endregion
+
+            #region 濁点、半濁点の除去
+            if (knOkyakuse.Contains(Henkan.Dakuten))
+            {
+                //濁点の削除
+                knOkyakuse = knOkyakuse.Replace(Henkan.Dakuten, "");
+            }
+            if (knOkyakuse.Contains(Henkan.HanDakuten))
+            {
+                //半濁点の削除
+                knOkyakuse = knOkyakuse.Replace(Henkan.HanDakuten, "");
+            }
+            #endregion
+
+            #region 母音(o)、長音(-)の直後の母音(u)は ｳ → ｵ に変換
+            //ToDo：TMC様に課題確認中
+            #endregion
+
+            #region 長音の除去
+            if (knOkyakuse.Contains(Henkan.ChoOn))
+            {
+                knOkyakuse = knOkyakuse.Replace(Henkan.ChoOn, "");
+            }
+            #endregion
+
+            return knOkyakuse;
         }
         #endregion
     }

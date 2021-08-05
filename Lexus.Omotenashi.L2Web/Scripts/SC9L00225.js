@@ -164,6 +164,7 @@ $(function () {
             var NoTel = $("#NoTel").val();
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
+            var searchPattern = $("input[name='searchPattern']:checked").val();
 
             var IsSuccess = false;
 
@@ -193,7 +194,8 @@ $(function () {
                                 NoTel: NoTel,
                                 NoSaysyu: NoSaysyu,
                                 CdTantoSc: CdTantoSc,
-                                AllStoreFlg: '0'
+                                AllStoreFlg: '0',
+                                searchPattern: searchPattern
                             },
                             success: function (data) {
                                 // ローディングアイコン非表示
@@ -240,6 +242,7 @@ $(function () {
         var NoTel = $("#NoTel").val();
         var NoSaysyu = $("#NoSaysyu").val();
         var CdTantoSc = $("#CdTantoSc").val();
+        var searchPattern = $("input[name='searchPattern']:checked").val();
 
         var IsSuccess = false;
 
@@ -269,7 +272,8 @@ $(function () {
                             NoTel: NoTel,
                             NoSaysyu: NoSaysyu,
                             CdTantoSc: CdTantoSc,
-                            AllStoreFlg: '1'
+                            AllStoreFlg: '1',
+                            searchPattern: searchPattern
                         },
                         success: function (data) {
                             // ローディングアイコン非表示
@@ -406,7 +410,8 @@ $(function () {
     });
 
     $('#KjOkyakum').bind('input change', function () {
-      ChangeButtonActive();
+        ChangeButtonActive();
+        ChangeRadioActive();
     });
 
     $('#NoTel').bind('input change', function () {
@@ -458,6 +463,22 @@ function ChangeButtonActive() {
         $('#searchCstVclMyStore').addClass("graybutton");
         $('#searchCstVclAllStore').addClass("graybutton");
       }
+}
+
+//検索方式ラジオボタンの活性/非活性切り替え
+function ChangeRadioActive() {
+    var flgForWard = document.getElementById('flgForWard');
+    var flgPartial = document.getElementById('flgPartial');
+    var kjOkyakum = $("#KjOkyakum").val();
+
+    if (kjOkyakum != "") {
+        flgForWard.disabled = false;
+        flgPartial.disabled = false;
+    } else {
+        flgForWard.disabled = true;
+        flgPartial.disabled = true;
+    }
+
 }
 
 function BindRowCliceEvent() {

@@ -116,9 +116,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="NoSaysyu">車種名</param>
         /// <param name="CdTantoSc">担当SCコード</param>
         /// <param name="AllStoreFlg">全店舗検索フラグ</param>
+        /// <param name="searchPattern">検索方式</param>
         /// <returns>検索結果</returns>
         public ActionResult Search(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume,
-            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc, string AllStoreFlg)
+            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc, string AllStoreFlg, string searchPattern)
         {
             try
             {
@@ -129,7 +130,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 L0ServiceContext l0SvcContext = new L0ServiceContext(FUNC_ID, this.Context);
                 Model.Detail = l0SvcContext.SC9L00225Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '),
-                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg);
+                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg, searchPattern);
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return PartialView("_Detail", Model);
             }
