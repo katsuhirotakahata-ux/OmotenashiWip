@@ -132,10 +132,10 @@ SC9L00225.SetCss = function () {
     frame.css("position", "absolute");
     frame.css("z-index", "501");
     frame.css("width", "1300px");
-    frame.css("height", "985px");
+    frame.css("height", "1035px");
     frame.css("top", "50%");
     frame.css("left", "50%");
-    frame.css("margin", "-490px 0 0 -650px");
+    frame.css("margin", "-510px 0 0 -650px");
     //frame.css("border-radius", "20px");
     frame.css("display", "none");
 }

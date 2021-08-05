@@ -50,14 +50,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private static class Henkan
         {
             /// <summary>
-            /// 変換前文字列
+            /// 濁点文字変換前文字列
             /// </summary>
-            public static readonly string[] BeforeArray = { "ｧ", "ｨ", "ｩ", "ｪ", "ｫ", "ｯ", "ｬ", "ｭ", "ｮ" };
+            public static readonly string[] BeforeDakutenArray = { "ﾁﾞ", "ﾂﾞ" };
 
             /// <summary>
-            /// 変換後文字列
+            /// 濁点変換後文字列
             /// </summary>
-            public static readonly string[] AfterArray = { "ｱ", "ｲ", "ｳ", "ｴ", "ｵ", "ﾂ", "ﾔ", "ﾕ", "ﾖ" };
+            public static readonly string[] AfterDakutenArray = { "ｼﾞ", "ｽﾞ" };
+
+            /// <summary>
+            /// 小文字変換前文字列
+            /// </summary>
+            public static readonly string[] BeforeKomojiArray = { "ｧ", "ｨ", "ｩ", "ｪ", "ｫ", "ｯ", "ｬ", "ｭ", "ｮ" };
+
+            /// <summary>
+            /// 小文字変換後文字列
+            /// </summary>
+            public static readonly string[] AfterKomojiArray = { "ｱ", "ｲ", "ｳ", "ｴ", "ｵ", "ﾂ", "ﾔ", "ﾕ", "ﾖ" };
 
             /// <summary>
             /// 濁点
@@ -68,6 +78,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// 半濁点
             /// </summary>
             public static readonly string HanDakuten = "ﾟ";
+
+            /// <summary>
+            /// オ行音変換前文字列
+            /// </summary>
+            public static readonly string[] BeforeOgyouArray = { "ｵｳ", "ｵｰ", "ｺｳ", "ｺｰ", "ｿｳ", "ｿｰ", "ﾄｳ", "ﾄｰ", "ﾉｳ", "ﾉｰ", "ﾎｳ", "ﾎｰ", "ﾓｳ", "ﾓｰ", "ﾖｳ", "ﾖｰ", "ﾛｳ", "ﾛｰ", "ｦｳ", "ｦｰ" };
+
+            /// <summary>
+            /// オ行音変換後文字列
+            /// </summary>
+            public static readonly string[] AfterOgyouArray = { "ｵｵ", "ｵｵ", "ｺｵ", "ｺｵ", "ｿｵ", "ｿｵ", "ﾄｵ", "ﾄｵ", "ﾉｵ", "ﾉｵ", "ﾎｵ", "ﾎｵ", "ﾓｵ", "ﾓｵ", "ﾖｵ", "ﾖｵ", "ﾛｵ", "ﾛｵ", "ｦｵ", "ｦｵ" };
 
             /// <summary>
             /// 長音
@@ -919,15 +939,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>変換後のお客様名カナ(姓)</returns>
         private string ChangeKanaOkyakuSei(string knOkyakuse)
         {
-            #region 促音、拗音の大文字変換
+            #region 濁点文字の変換
 
-            for (int i = 0; Henkan.BeforeArray.Length > i; i++)
+            for (int i = 0; Henkan.BeforeDakutenArray.Length > i; i++)
             {
                 //お客様名カナ(姓)に促音、拗音が含まれる場合
-                if (knOkyakuse.Contains(Henkan.BeforeArray[i]))
+                if (knOkyakuse.Contains(Henkan.BeforeDakutenArray[i]))
                 {
                     //大文字に変換
-                    knOkyakuse = knOkyakuse.Replace(Henkan.BeforeArray[i], Henkan.AfterArray[i]);
+                    knOkyakuse = knOkyakuse.Replace(Henkan.BeforeDakutenArray[i], Henkan.AfterDakutenArray[i]);
+                }
+            }
+            #endregion
+
+            #region 促音、拗音の大文字変換
+
+            for (int i = 0; Henkan.BeforeKomojiArray.Length > i; i++)
+            {
+                //お客様名カナ(姓)に促音、拗音が含まれる場合
+                if (knOkyakuse.Contains(Henkan.BeforeKomojiArray[i]))
+                {
+                    //大文字に変換
+                    knOkyakuse = knOkyakuse.Replace(Henkan.BeforeKomojiArray[i], Henkan.AfterKomojiArray[i]);
                 }
             }
             #endregion
@@ -945,8 +978,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             #endregion
 
-            #region 母音(o)、長音(-)の直後の母音(u)は ｳ → ｵ に変換
-            //ToDo：TMC様に課題確認中
+            #region オ行音文字の変換
+
+            for (int i = 0; Henkan.BeforeOgyouArray.Length > i; i++)
+            {
+                //お客様名カナ(姓)にオ行音文字に続く「ｳ」「ｰ」がある場合
+                if (knOkyakuse.Contains(Henkan.BeforeOgyouArray[i]))
+                {
+                    //「ｳ」「ｰ」を「ｵ」に変換
+                    knOkyakuse = knOkyakuse.Replace(Henkan.BeforeOgyouArray[i], Henkan.AfterOgyouArray[i]);
+                }
+            }
             #endregion
 
             #region 長音の除去

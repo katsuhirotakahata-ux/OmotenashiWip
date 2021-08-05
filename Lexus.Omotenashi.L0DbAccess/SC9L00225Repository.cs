@@ -1136,9 +1136,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-姓カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("                   AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%') ");
-                //お客様名カナ(姓)の変換が決まり次第以下の内容に変更
-                //sql.AppendLine("                   AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
+                sql.AppendLine("                   AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
                 command.Add(":KN_OKYAKUSE", KnOkyakuse);
             }
 
@@ -1189,9 +1187,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-姓カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("              AND (T04.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%') ");
-                //お客様名カナ(姓)の変換が決まり次第以下の内容に変更
-                //sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
+                sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
                 command.Add(":KN_OKYAKUSE", KnOkyakuse);
             }
 
