@@ -943,10 +943,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             for (int i = 0; Henkan.BeforeDakutenArray.Length > i; i++)
             {
-                //お客様名カナ(姓)に促音、拗音が含まれる場合
+                //お客様名カナ(姓)に変換対象の濁点文字が含まれる場合
                 if (knOkyakuse.Contains(Henkan.BeforeDakutenArray[i]))
                 {
-                    //大文字に変換
                     knOkyakuse = knOkyakuse.Replace(Henkan.BeforeDakutenArray[i], Henkan.AfterDakutenArray[i]);
                 }
             }
