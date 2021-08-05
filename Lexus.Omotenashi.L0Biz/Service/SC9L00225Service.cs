@@ -857,6 +857,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 reservationEntityList[0].KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
                 {
                     notifyEntity.NoWash = DbContext.ReservationRepository.GetNoWash(reservationEntityList[0].CdYoyaku);
+                    //残課題対応_21PRJ00165　配信後の不具合対応のため追加
+                    notifyEntity.NoWash = null;
                 }
             }
             var resultCode = "0";
