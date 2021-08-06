@@ -85,11 +85,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly string[] BeforeOgyouArray = { "ｵｳ", "ｵｰ", "ｺｳ", "ｺｰ", "ｿｳ", "ｿｰ", "ﾄｳ", "ﾄｰ", "ﾉｳ", "ﾉｰ", "ﾎｳ", "ﾎｰ", "ﾓｳ", "ﾓｰ", "ﾖｳ", "ﾖｰ", "ﾛｳ", "ﾛｰ", "ｦｳ", "ｦｰ" };
 
             /// <summary>
-            /// オ行音変換後文字列
-            /// </summary>
-            public static readonly string[] AfterOgyouArray = { "ｵｵ", "ｵｵ", "ｺｵ", "ｺｵ", "ｿｵ", "ｿｵ", "ﾄｵ", "ﾄｵ", "ﾉｵ", "ﾉｵ", "ﾎｵ", "ﾎｵ", "ﾓｵ", "ﾓｵ", "ﾖｵ", "ﾖｵ", "ﾛｵ", "ﾛｵ", "ｦｵ", "ｦｵ" };
-
-            /// <summary>
             /// 長音
             /// </summary>
             public static readonly string ChoOn = "ｰ";
@@ -161,7 +156,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 rikushiCd = this.DbContext.SC9L00225.GetRikushiCd(kaisyaCd, rikusimKj);
             }
 
-            //お客様名カナ(姓)が条件指定されている かつ 検索方式が「前方一致」である場合
+            //お客様名カナ(姓)が条件指定されている場合
             if (!string.IsNullOrWhiteSpace(KnOkyakuse))
             {
                 //お客様名カナ(姓)を変換
@@ -980,22 +975,41 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             #region オ行音文字の変換
 
+            List<int> henkanIndexList = new List<int>(); 
+
             for (int i = 0; Henkan.BeforeOgyouArray.Length > i; i++)
             {
-                //お客様名カナ(姓)にオ行音文字に続く「ｳ」「ｰ」がある場合
-                if (knOkyakuse.Contains(Henkan.BeforeOgyouArray[i]))
+                for (int henkanIndex = 0; knOkyakuse.Length > henkanIndex; )
                 {
-                    //「ｳ」「ｰ」を「ｵ」に変換
-                    knOkyakuse = knOkyakuse.Replace(Henkan.BeforeOgyouArray[i], Henkan.AfterOgyouArray[i]);
+                    //お客様名カナ(姓)にオ行音文字に続く「ｳ」「ｰ」がある場合
+                    if (knOkyakuse.IndexOf(Henkan.BeforeOgyouArray[i], henkanIndex) != -1)
+                    {
+                        //次回検索開始箇所を指定
+                        henkanIndex = knOkyakuse.IndexOf(Henkan.BeforeOgyouArray[i],henkanIndex) + 1;
+                        //変換が必要な箇所をリストに追加
+                        henkanIndexList.Add(henkanIndex);
+                    }
+                    else
+                    {
+                        break;
+                    }
                 }
             }
+
+            for (int i = 0; henkanIndexList.Count > i; i++)
+            {
+                //お客様名カナ(姓)にオ行音文字に続く７「ｳ」「ｰ」を削除して「ｵ」を挿入
+                knOkyakuse = knOkyakuse.Remove(henkanIndexList[i], 1);
+                knOkyakuse = knOkyakuse.Insert(henkanIndexList[i], "ｵ");
+            }
+
             #endregion
 
-            #region 長音の除去
-            if (knOkyakuse.Contains(Henkan.ChoOn))
-            {
-                knOkyakuse = knOkyakuse.Replace(Henkan.ChoOn, "");
-            }
+                #region 長音の除去
+                if (knOkyakuse.Contains(Henkan.ChoOn))
+                {
+                    knOkyakuse = knOkyakuse.Replace(Henkan.ChoOn, "");
+                }
             #endregion
 
             return knOkyakuse;

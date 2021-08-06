@@ -1996,7 +1996,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("SELECT CD_RIKUSI");
             sql.AppendLine("  FROM TBV0213M@AI21J");
             sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("   AND RTRIM(KJ_RIKUSIM,' 　') = RTRIM(:KJ_RIKUSIM,' 　')");
+            sql.AppendLine("   AND RTRIM(KJ_RIKUSIM,'　') = :KJ_RIKUSIM");
 
             command.CommandText = sql.ToString();
 
