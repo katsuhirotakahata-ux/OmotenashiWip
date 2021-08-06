@@ -144,6 +144,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdTantoSc">担当SCコード</param>
         /// <param name="CdDealer">ディーラーコード</param>
         /// <param name="AllStoreFlg">全店舗検索フラグ</param>
+        /// <param name="searchPattern">検索方式</param>
         /// <returns>検索結果</returns>
         public List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg, string searchPattern)
