@@ -986,7 +986,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         //次回検索開始箇所を指定
                         henkanIndex = knOkyakuse.IndexOf(Henkan.BeforeOgyouArray[i],henkanIndex) + 1;
-                        //変換が必要な箇所をリストに追加
+                        //変換箇所をリストに追加
                         henkanIndexList.Add(henkanIndex);
                     }
                     else
@@ -1005,11 +1005,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             #endregion
 
-                #region 長音の除去
-                if (knOkyakuse.Contains(Henkan.ChoOn))
-                {
-                    knOkyakuse = knOkyakuse.Replace(Henkan.ChoOn, "");
-                }
+            #region 長音の除去
+            if (knOkyakuse.Contains(Henkan.ChoOn))
+            {
+                knOkyakuse = knOkyakuse.Replace(Henkan.ChoOn, "");
+            }
             #endregion
 
             return knOkyakuse;
