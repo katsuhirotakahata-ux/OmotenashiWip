@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //ai21/i-CROP-Jを検索する
-            DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, searchPattern, AllStoreFlg);
+            DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, searchPattern, AllStoreFlg);
 
             CommonUtil.SetDTOListValueFromDataTable(ai21Icj, ai21IcjDt);
 
@@ -998,7 +998,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             for (int i = 0; henkanIndexList.Count > i; i++)
             {
-                //お客様名カナ(姓)にオ行音文字に続く７「ｳ」「ｰ」を削除して「ｵ」を挿入
+                //お客様名カナ(姓)にオ行音文字に続く「ｳ」「ｰ」を削除して「ｵ」を挿入
                 knOkyakuse = knOkyakuse.Remove(henkanIndexList[i], 1);
                 knOkyakuse = knOkyakuse.Insert(henkanIndexList[i], "ｵ");
             }

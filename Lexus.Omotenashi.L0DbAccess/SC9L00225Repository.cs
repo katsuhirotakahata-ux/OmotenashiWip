@@ -1039,6 +1039,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
         /// <param name="rikushiCd">登録NO陸支コード</param>
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
@@ -1052,7 +1053,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="searchPattern">検索方式</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
         /// <returns>顧客車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd,
+        public DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd,string rikusimKj,
             string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
             string NoSaysyu, string CdTantoSc, string CdDcstmr, string searchPattern, string allStoreFlg = "1")
@@ -1238,7 +1239,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       T05.CD_KAISYA = :CD_KAISYA ");
 
             // 登録NO陸支コードの絞込
-            if (!string.IsNullOrEmpty(rikushiCd))
+            if (!string.IsNullOrEmpty(rikusimKj))
             {
                 sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
                 command.Add(":CD_NORIKUSI", rikushiCd.PadRight(5));
@@ -2008,7 +2009,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt.Rows[0]["CD_RIKUSI"].ToString();
+            //データが0件の場合、空文字を返却
+            if (dt.Rows.Count == 0)
+            {
+                return string.Empty;
+            }
+            else
+            {
+                return dt.Rows[0]["CD_RIKUSI"].ToString();
+            }
         }
 
         #endregion

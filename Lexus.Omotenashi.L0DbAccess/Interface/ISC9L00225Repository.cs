@@ -63,6 +63,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
         /// <param name="rikushiCd">登録NO陸支コード</param>
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
@@ -76,7 +77,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="searchPattern">検索方式</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
         /// <returns>顧客車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd, string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string searchPattern, string allStoreFlg = "1");
+        DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string searchPattern, string allStoreFlg = "1");
 
         /// <summary>
         /// 基幹、おもてなしSysの顧客・車両を検索する
