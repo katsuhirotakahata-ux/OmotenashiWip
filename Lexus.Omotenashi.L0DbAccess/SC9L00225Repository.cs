@@ -1293,7 +1293,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     sql.AppendLine("       AND T04.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
                 }
-                sql.AppendLine("       OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%') ");
+                sql.AppendLine("       OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
 
