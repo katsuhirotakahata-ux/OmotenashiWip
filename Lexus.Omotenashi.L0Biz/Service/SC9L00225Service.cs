@@ -247,7 +247,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             
             }
 
-            //検索結果のソート(当日予約があるお客様、お客様名(漢字))
+            //検索結果のソート(当日予約があるお客様、お客様カナ姓、お客様カナ名)
             var sortList = allInOne.OrderBy(list =>
                 {
                     int todayReserve = 1;
@@ -259,7 +259,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     return todayReserve;
                 })
-                .ThenBy(list => list.KjOkyakum);
+                .ThenBy(list => list.KnOkyakuse)
+                .ThenBy(list => list.KnOkyakume);
 
             return sortList.ToList();
         }
