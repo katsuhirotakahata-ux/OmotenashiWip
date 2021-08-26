@@ -44,7 +44,7 @@
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202108160900"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202108261700"></script>
 </head>
 <body>
     @Html.HiddenFor(model => model.displayMode)
@@ -121,6 +121,9 @@
                   </li>
                   }
                 </ul>
+                @*レスポンス対応Step3_20PRJ02039
+                前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止*@
+                @*検索方式
                 <ul class="inputRow">
                   <li>
                   </li>
@@ -128,7 +131,7 @@
                       <input type="radio" id="flgForWard" name="searchPattern" value="0" checked disabled/><label for="flgForWard">前方一致</label>
                       <input type="radio" id="flgPartial" name="searchPattern" value="1" disabled/><label for="flgPartial">部分一致</label>
                   </li>
-                </ul>
+                </ul>*@
                 <ul class="inputRow">
                   <li>
                       <div class="inputTitle">TEL(下4桁）</div>

@@ -164,7 +164,9 @@ $(function () {
             var NoTel = $("#NoTel").val();
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
-            var searchPattern = $("input[name='searchPattern']:checked").val();
+            //レスポンス対応Step3_20PRJ02039
+            // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止(部分一致で固定)
+            //var searchPattern = $("input[name='searchPattern']:checked").val();
 
             var IsSuccess = false;
 
@@ -195,7 +197,7 @@ $(function () {
                                 NoSaysyu: NoSaysyu,
                                 CdTantoSc: CdTantoSc,
                                 AllStoreFlg: '0',
-                                searchPattern: searchPattern
+                                searchPattern: '1'
                             },
                             success: function (data) {
                                 // ローディングアイコン非表示
@@ -242,7 +244,9 @@ $(function () {
         var NoTel = $("#NoTel").val();
         var NoSaysyu = $("#NoSaysyu").val();
         var CdTantoSc = $("#CdTantoSc").val();
-        var searchPattern = $("input[name='searchPattern']:checked").val();
+        //レスポンス対応Step3_20PRJ02039
+        // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
+        //var searchPattern = $("input[name='searchPattern']:checked").val();
 
         var IsSuccess = false;
 
@@ -273,7 +277,7 @@ $(function () {
                             NoSaysyu: NoSaysyu,
                             CdTantoSc: CdTantoSc,
                             AllStoreFlg: '1',
-                            searchPattern: searchPattern
+                            searchPattern: '1'
                         },
                         success: function (data) {
                             // ローディングアイコン非表示
@@ -411,7 +415,7 @@ $(function () {
 
     $('#KjOkyakum').bind('input change', function () {
         ChangeButtonActive();
-        ChangeRadioActive();
+        //ChangeRadioActive();
     });
 
     $('#NoTel').bind('input change', function () {
@@ -465,21 +469,22 @@ function ChangeButtonActive() {
       }
 }
 
-//検索方式ラジオボタンの活性/非活性切り替え
-function ChangeRadioActive() {
-    var flgForWard = document.getElementById('flgForWard');
-    var flgPartial = document.getElementById('flgPartial');
-    var kjOkyakum = $("#KjOkyakum").val();
+// レスポンス対応Step3_20PRJ02039
+// 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
+// 検索方式ラジオボタンの活性/非活性切り替え
+//function ChangeRadioActive() {
+//    var flgForWard = document.getElementById('flgForWard');
+//    var flgPartial = document.getElementById('flgPartial');
+//    var kjOkyakum = $("#KjOkyakum").val();
 
-    if (kjOkyakum != "") {
-        flgForWard.disabled = false;
-        flgPartial.disabled = false;
-    } else {
-        flgForWard.disabled = true;
-        flgPartial.disabled = true;
-    }
-
-}
+//    if (kjOkyakum != "") {
+//        flgForWard.disabled = false;
+//        flgPartial.disabled = false;
+//    } else {
+//        flgForWard.disabled = true;
+//        flgPartial.disabled = true;
+//    }
+//}
 
 function BindRowCliceEvent() {
 
