@@ -165,7 +165,7 @@ $(function () {
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
             //レスポンス対応Step3_20PRJ02039
-            // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止(部分一致で固定)
+            // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
             //var searchPattern = $("input[name='searchPattern']:checked").val();
 
             var IsSuccess = false;
