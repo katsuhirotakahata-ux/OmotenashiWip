@@ -233,10 +233,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知情報
                     // ゲートカメラ非通知情報を取得
                     string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
-                    var visitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
+                    var tempVisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
 
                     // 入出庫区分の編集
-                    foreach (SC9L20115VisitChipData visitChip in visitAreaData.VisitChipList)
+                    foreach (SC9L20115VisitChipData visitChip in tempVisitAreaData.VisitChipList)
                     {
                         // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
                         // 入出庫区分と名称を空固定に変更する
@@ -248,7 +248,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         }
                     }
 
-                    this.Model.VisitAreaData = visitAreaData;
+                    this.Model.VisitAreaData = tempVisitAreaData;
                     this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
                         GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
