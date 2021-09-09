@@ -470,6 +470,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("CD_NYUSYUKKO")]
         public string CdNyusyukko { get; set; }
 
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("KB_TOROKMOT")]
+        public string KbTorokmot { get; set; }
         #endregion
     }
 }
