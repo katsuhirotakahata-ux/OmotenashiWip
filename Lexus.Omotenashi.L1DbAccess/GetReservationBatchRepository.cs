@@ -385,9 +385,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             dto.CdSrcsys = NEXT_ICJ_CODE;
-            //次期J予約は納車区分を空文字固定
-            dto.KbNousya = "";
-            dto.MjNousya = "";
+            dto.KbNousya = "0";
+            dto.MjNousya = "待ち";
 
             return dto;
         }
@@ -1004,9 +1003,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             //来店情報に各種項目を埋める
             foreach (var r in list)
             {
-                //現J予約は納車区分を空文字固定
-                r.KBNOUSYA = "";
-                r.MJNOUSYA = "";
+                r.KBNOUSYA = "0";
+                r.MJNOUSYA = "待ち";
             }
 
             return list;
