@@ -317,7 +317,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL101TG.NO_DNOSEIRI --代車_整理番号 ");
 				// ご用命内容を取得
                 sql.AppendLine("      , CASE WHEN TVWL101T.CD_STATUS = '01' THEN TVWL242V.MJ_VALUE ");
-                sql.AppendLine("             WHEN TVWL101T.CD_STATUS = '04' THEN TVWL242V.MJ_VALUE ");
+                sql.AppendLine("             WHEN TVWL101T.CD_STATUS = '04' THEN T021DELRESERVE.MJ_VALUE ");
                 sql.AppendLine("             WHEN TVWL101T.CD_STATUS IN('02', '03') THEN V242RTT.MJ_VALUE ");
                 sql.AppendLine("        END AS MJ_GYME ");
 
