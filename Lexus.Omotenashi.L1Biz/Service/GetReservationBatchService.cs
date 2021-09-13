@@ -911,6 +911,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbTorokmot = L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ;
             }
 
+            // 顧客・車両・予約日時が同じ別の予約がすでに存在しているかチェック
+            bool sameReserveFlg = l0Context.PurposeService.CheckAlive(update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), update.DtYoyaku, update.TmYotei);
+
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             UpdReservation(update);
 
@@ -926,6 +929,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
+                //同日同時刻に別予約が存在する場合
+                if (sameReserveFlg == true)
+                {
+                    //ご用命の重複削除
+                    l0Context.GoyomeiService.DeleteOverlappingGoyomei(update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), update.DtYoyaku, update.TmYotei);
+                }
                 UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
             }
 

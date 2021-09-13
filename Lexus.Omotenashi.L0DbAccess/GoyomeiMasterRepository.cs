@@ -337,6 +337,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  AND T.CD_RTUKE IS NULL -- 受付完了していないもの      ");
                     sql.AppendLine("  AND T.CD_STATUS = '00'      ");
                     sql.AppendLine("  AND T.CD_YOYAKU > 0      ");
+                    sql.AppendLine("  AND T.KB_DELRESERVE = :KB_DELRESERVE      ");
                     // おもてなし-1219 不具合修正 2019/12/04 sh.ka START
                     sql.AppendLine("  AND T.DT_YOYAKU IS NOT NULL      ");
                     sql.AppendLine("  AND T.TM_YOTEI IS NOT NULL      ");
@@ -353,6 +354,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_TENPO", cdTenpo.PadRight(3, ' '));
                     command.Add(":CD_CSTMR", cdCstmr);
                     command.Add(":CD_VCL", cdVcl);
+                    command.Add(":KB_DELRESERVE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
 
                     if (this.UserId != "unknown")
                     {

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,5 +21,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="checkType">判断タイプ(1:来店 2:削除)</param>
         bool IsVisit(decimal yoyakuCd, string checkType);
+
+        /// <summary>
+        /// 予約時顧客情報を取得する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>来店予定情報</returns>
+        ReservationCustomerDTO GetReservationCustomerInfo(decimal yoyakuCd);
     }
 }

@@ -24,5 +24,29 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="kbGoyomei">ご用命区分</param>
         void DeleteGoyomei(string cdKaisya, string cdTenpo, decimal cdYoyaku, string kbGoyomei);
+
+        /// <summary>
+        /// 指定された顧客・車両・予約時間のご用命を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>ご用命リスト</returns>
+        List<GoyomeiDTO> GetGoyomeiList(string cdKaisya, string cdTenpo,decimal cdCstmr,decimal cdVcl,string dtYoyaku,string tmYotei);
+
+        /// <summary>
+        /// 予約削除区分を更新する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <param name="deleteOrRestoreFlg">削除/復元フラグ(0:復元　1:削除)</param>
+        void UpdateKbDelReserve(string cdKaisya, string cdTenpo, decimal Cstmr, decimal cdVcl, string dtYoyaku, string tmYotei, string deleteOrRestoreFlg);
     }
 }

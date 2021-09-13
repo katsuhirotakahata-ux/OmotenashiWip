@@ -201,6 +201,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND DT_YOYAKU = :DT_YOYAKU "
             + "AND TM_YOTEI = :TM_YOTEI "
             + "AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) "
+            + "AND CD_STATUS <> :CD_STATUS "
             + "ORDER BY CD_MOKUTEKI ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -212,6 +213,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DT_YOYAKU", DtYoyaku ?? string.Empty);
             command.Add(":TM_YOTEI", TmYotei ?? string.Empty);
             command.Add(":KB_DELETE", "0");
+            command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.Delete);
 
             var dt = new DataTable();
             this.Fill(dt, command);
@@ -872,6 +874,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.Append("  AND CD_VCL = :CD_VCL ");
             sql.Append("  AND CD_CSTMR = :CD_CSTMR ");
             sql.Append("  AND KB_DELETE = :KB_DELETE ");
+            sql.Append("  AND CD_STATUS <> :CD_STATUS ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
@@ -882,6 +885,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
+            command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.Delete);
 
             var dt = new DataTable();
             this.Fill(dt, command);

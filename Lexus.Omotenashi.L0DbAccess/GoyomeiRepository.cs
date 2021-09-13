@@ -179,6 +179,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 予約画面
                 sql.AppendLine("   AND ((DT_YOYAKU = :DT_YOYAKU AND TM_YOTEI = :TM_YOTEI)");
                 sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)))");
+                sql.AppendLine("   AND KB_DELRESERVE = :KB_DELRESERVE");
             }
             else if (cdYoyaku == 0 && cdRtt != 0)
             {
@@ -190,6 +191,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 予約の有る来店
                 sql.AppendLine("   AND ((DT_YOYAKU = :DT_YOYAKU AND TM_YOTEI = :TM_YOTEI)");
                 sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)))");
+                sql.AppendLine("   AND KB_DELRESERVE = :KB_DELRESERVE");
             }
             sql.AppendLine("ORDER BY KB_GOYOMEI, CD_GYMELIST");
 
@@ -206,9 +208,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             else if (cdYoyaku != 0 && cdRtt == 0)
             {
-                // 予約画面
+                // 予約画面(未削除予約に限る)
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":TM_YOTEI", yoteiTm);
+                command.Add(":KB_DELRESERVE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
             }
             else if (cdYoyaku == 0 && cdRtt != 0)
             {
@@ -216,9 +219,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             else
             {
-                // 予約の有る来店
+                // 予約の有る来店(未削除予約に限る)
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":TM_YOTEI", yoteiTm);
+                command.Add(":KB_DELRESERVE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
             }
 
             var dt = new DataTable();
@@ -540,6 +544,112 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_YOYAKU", cdYoyaku);
             command.Add(":KB_GOYOMEI", kbGoyomei);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 指定された顧客・車両・予約時間のご用命を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>ご用命リスト</returns>
+        public List<GoyomeiDTO> GetGoyomeiList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei)
+        {
+            //SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT CD_GYMELIST");
+            sql.AppendLine("     , CD_KAISYA");
+            sql.AppendLine("     , CD_TENPO");
+            sql.AppendLine("     , CD_CSTMR");
+            sql.AppendLine("     , CD_VCL");
+            sql.AppendLine("     , CD_GOYOMEI");
+            sql.AppendLine("     , MJ_VALUE");
+            sql.AppendLine("     , DT_YOYAKU");
+            sql.AppendLine("     , TM_YOTEI");
+            sql.AppendLine("     , KB_GOYOMEI");
+            sql.AppendLine("FROM TVWL021T");
+            sql.AppendLine("WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND CD_TENPO = :CD_TENPO");
+            sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
+            sql.AppendLine("  AND CD_VCL = :CD_VCL");
+            sql.AppendLine("  AND DT_YOYAKU = :DT_YOYAKU");
+            sql.AppendLine("  AND TM_YOTEI = :TM_YOTEI");
+            sql.AppendLine("  AND KB_DELRESERVE = :KB_DELRESERVE");
+            sql.AppendLine("ORDER BY CD_GYMELIST");
+
+            // パラメータ構築
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":DT_YOYAKU", dtYoyaku);
+            command.Add(":TM_YOTEI", tmYotei);
+            command.Add(":KB_DELRESERVE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<GoyomeiDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// 予約削除区分を更新する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <param name="deleteOrRestoreFlg">削除/復元フラグ(0:復元　1:削除)</param>
+        public void UpdateKbDelReserve(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei, string deleteOrRestoreFlg)
+        {
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL021T ");
+            sql.AppendLine("    SET KB_DELRESERVE = :KB_DELRESERVE_AFTER ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("    AND CD_TENPO = :CD_TENPO");
+            sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR");
+            sql.AppendLine("    AND CD_VCL = :CD_VCL");
+            sql.AppendLine("    AND DT_YOYAKU = :DT_YOYAKU");
+            sql.AppendLine("    AND TM_YOTEI = :TM_YOTEI");
+            sql.AppendLine("    AND KB_DELRESERVE = :KB_DELRESERVE_BEFORE ");
+
+            // パラメータ構築
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":DT_YOYAKU", dtYoyaku);
+            command.Add(":TM_YOTEI", tmYotei);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+
+            if (deleteOrRestoreFlg.Equals(L0Constant.TVWL021TConst.KB_DELRESERVE.Alive))
+            {
+                command.Add(":KB_DELRESERVE_AFTER", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
+                command.Add(":KB_DELRESERVE_BEFORE", L0Constant.TVWL021TConst.KB_DELRESERVE.Delete);
+            }
+            else if (deleteOrRestoreFlg.Equals(L0Constant.TVWL021TConst.KB_DELRESERVE.Delete))
+            {
+                command.Add(":KB_DELRESERVE_AFTER", L0Constant.TVWL021TConst.KB_DELRESERVE.Delete);
+                command.Add(":KB_DELRESERVE_BEFORE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
+            }
 
             this.ExecuteNonQuery(command);
         }

@@ -210,6 +210,28 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Comstore = "4";
             }
+
+            /// <summary>
+            /// 予約削除区分
+            /// </summary>
+            public static class KB_DELRESERVE
+            {
+                /// <summary>
+                /// 未削除:0
+                /// </summary>
+                public static readonly string Alive = "0";
+
+                /// <summary>
+                /// 削除済:1
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+
+            public static class CD_GOYOMEI
+            {
+                public static readonly string Flee = "0";
+            }
+
         }
 
         #endregion

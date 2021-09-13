@@ -634,8 +634,26 @@ SC9L10101.setReservationList = function(data) {
 
   // 復元ボタンボタンを押した時の処理
   $('.deleteCancel').on('click', function () {
-    SC9L10101.deleteCancelReservation($(this).parent().parent().parent().data('cdyoyakus'));
-    return false;
+
+      var yoyakuCd = $(this).parent().parent().parent().data('cdyoyakus');
+
+      SC9L10101.tryAjax({
+          type: "POST",
+          cache: false,
+          url: "../SC9L10101/CheckAlive",
+          data: {'yoyakuCd':yoyakuCd},
+          success: function (data) {
+
+              if (data.AliveSameReserveFlg) {
+                  SC9L10101.confirmDialog("同時刻に同車両の予約情報があります", data.Message,
+                      function () { SC9L10101.deleteCancelReservation(yoyakuCd, data.AliveSameReserveFlg) }, function () { })
+              }
+              else {
+                  SC9L10101.deleteCancelReservation(yoyakuCd,data.AliveSameReserveFlg);
+                  return false;
+              }
+          }
+      });
   });
 }
 
@@ -1515,7 +1533,7 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
  * 来店予定リストを復元します
  * @param {string} yoyakuCd - 予約ID
  */
-SC9L10101.deleteCancelReservation = function (yoyakuCd) {
+SC9L10101.deleteCancelReservation = function (yoyakuCd,aliveSameReserveFlg) {
 
   SC9L10101.isOperation = true;
 
@@ -1523,7 +1541,8 @@ SC9L10101.deleteCancelReservation = function (yoyakuCd) {
     type: 'POST',
     url: SC9L10101.controllerPath + '/DeleteCancelReservation',
     data: {
-      'yoyakuCd': yoyakuCd,
+        'yoyakuCd': yoyakuCd,
+        'aliveSameReserveFlg': aliveSameReserveFlg
     },
     success: function (data) {
       if (data.ResultCode == "9999") {
@@ -1961,3 +1980,60 @@ SC9L10101.isInOperation = function () {
 
   return false;
 }
+
+
+// 確認ダイアログを作成する
+SC9L10101.confirmDialog = function (title, message, okResponse, cancelResponse) {
+    var dlg = $('<div>' + message + '</div>');
+    var buttons;
+
+    if (okResponse && cancelResponse) {
+        buttons = [
+          {
+              text: 'キャンセル',
+              class: 'confirm-cancel-button',
+              click: function () {
+                  $(this).dialog('close');
+                  if (cancelResponse) {
+                      cancelResponse();
+                  }
+              }
+          },
+          {
+              text: 'O K',
+              class: 'confirm-ok-button',
+              click: function () {
+                  $(this).dialog('close');
+                  if (okResponse) {
+                      okResponse();
+                  }
+              }
+          }
+        ];
+    } else {
+        buttons = [
+          {
+              text: 'O K',
+              class: 'confirm-ok-button',
+              click: function () {
+                  $(this).dialog('close');
+                  if (okResponse) {
+                      okResponse();
+                  }
+              }
+          }
+        ];
+    }
+
+    dlg.dialog({
+        modal: true,
+        overlay: { backgroundColor: '#000', opacity: '0.7' },
+        draggable: true,
+        title: title,
+        closeText: '',
+        height: 330,
+        width: 620,
+        buttons: buttons,
+        open: function (event, ui) { $('.ui-dialog-titlebar-close').hide(); }
+    });
+};

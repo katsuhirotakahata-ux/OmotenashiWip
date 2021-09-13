@@ -117,5 +117,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return true;
         }
+
+        /// <summary>
+        /// 予約時顧客情報を取得する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>来店予定情報</returns>
+        public ReservationCustomerDTO GetReservationCustomerInfo(decimal yoyakuCd)
+        {
+            //予約情報を取得
+            TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+
+            //予約時顧客情報を作成
+            ReservationCustomerDTO reservationCustomerInfo = new ReservationCustomerDTO();
+            reservationCustomerInfo.CdKaisya = dto.CdKaisya;
+            reservationCustomerInfo.CdTenpo = dto.CdTenpo;
+            reservationCustomerInfo.CdCstmr = dto.CdCstmr;
+            reservationCustomerInfo.CdVcl = dto.CdVcl;
+            reservationCustomerInfo.DtYoyaku = dto.DtYoyaku;
+            reservationCustomerInfo.TmYotei = dto.TmYotei;
+
+            return reservationCustomerInfo;
+        }
     }
 }
