@@ -462,7 +462,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 for (int checkIndex = i + 1; checkIndex < dtoList.Count; checkIndex++)
                 {
                     //ご用命コードが 0 又は null、空文字の場合ご用命の内容で比較
-                    if (dtoList[i].CdGoyomei.Trim() == L0Constant.TVWL021TConst.CD_GOYOMEI.Flee || string.IsNullOrEmpty(dtoList[i].CdGoyomei))
+                    if (dtoList[i].CdGoyomei == L0Constant.TVWL021TConst.CD_GOYOMEI.Flee || string.IsNullOrEmpty(dtoList[i].CdGoyomei))
                     {
                         //内容が一致した場合
                         if (dtoList[i].MjValue == dtoList[checkIndex].MjValue)
@@ -492,13 +492,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 this.DbContext.Goyomei.DeleteGoyomeiList(dtoList[checkIndex].CdGymelist);
                             }
-                            //2件ともご用命区分がおもてなし('3'または'4')以外の場合削除せず重複チェックに戻る
+                            //2件ともご用命区分がおもてなし('3'または'4')の場合
+                            //ご用命リストIDが小さい1件を削除対象とする
                             else if ((dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
                                 dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore) &&
                                 (dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
                                 dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore))
                             {
-                                //ご用命リストIDが小さい1件を削除
                                 this.DbContext.Goyomei.DeleteGoyomeiList(dtoList[i].CdGymelist);
                             }
                         }
