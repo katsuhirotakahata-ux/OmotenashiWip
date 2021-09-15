@@ -3156,7 +3156,7 @@ $(function() {
                       SC9L00228.confirmDialog('登録に失敗', msg.Message);
                   }
                   else if (msg.ResultCode == "SAME") {
-                      SC9L00228.confirmDialog("同時刻に同車両の予約情報があります", msg.Message,
+                      SC9L00228.confirmDialog("同時刻に同車両の予約情報が存在します", msg.Message,
                        function () { SC9L00228.commitAll() }, function () { })
                   }
                   else {
