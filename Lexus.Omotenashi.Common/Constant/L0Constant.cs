@@ -227,9 +227,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string Delete = "1";
             }
 
+            /// <summary>
+            /// ご用命コード
+            /// </summary>
             public static class CD_GOYOMEI
             {
-                public static readonly string Flee = "0";
+                public static readonly string Flee = "0  ";
             }
 
         }
