@@ -1311,6 +1311,39 @@ namespace Lexus.Omotenashi.L1DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 登録元区分を取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>登録元区分</returns>
+        public string GetKbTorokmot(string cdYoyaku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT KB_TOROKMOT");
+                sql.AppendLine("  FROM TVWL101T ");
+                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            if (dt.Rows.Count > 0 && !dt.Rows[0].IsNull(0))
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return string.Empty;
+        }
+
         #endregion
     }
 }

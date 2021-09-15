@@ -97,6 +97,22 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             SC9L10101Model todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
 
+            // 入出庫区分の編集
+            foreach (SC9L10101DTO reservation in todoList.reservationList)
+            {
+                // 登録元区分を取得する
+                string kbTorokmot = this.Context.SC9L10101Service.GetKbTorokmot(reservation.CdYoyaku);
+
+                // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
+                // 入出庫区分と名称を空固定に変更する
+                if (kbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ
+                    || kbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ)
+                {
+                    reservation.CdNyusyukko = string.Empty;
+                    reservation.MjNyusyukko = string.Empty;
+                }
+            }
+
             // 設定値マスタから洗車管理区分取得
             todoList.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                            L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
