@@ -479,7 +479,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            //データが0件の場合、空文字を返却
+            //データが0件の場合、nullを返却
             if (dt.Rows.Count == 0)
             {
                 return null;
@@ -494,7 +494,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// 1文字を以下のルールに従って変換する
         /// ・数字     ⇒ 全て半角数字
         /// ・カナ     ⇒ 全て半角ｶﾅ
-        /// ・ローマ字 ⇒ 全て半角ﾛｰﾏ字 + 大文字
+        /// ・ローマ字 ⇒ 全て半角ﾛｰﾏ字(大文字)
         /// ※ただし、変換不要な文字は変換しない
         /// </summary>
         /// <param name="oneChar">1文字</param>
