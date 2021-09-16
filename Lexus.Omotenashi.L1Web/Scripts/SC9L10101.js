@@ -645,7 +645,7 @@ SC9L10101.setReservationList = function(data) {
           success: function (data) {
 
               if (data.AliveSameReserveFlg) {
-                  SC9L10101.confirmDialog("同時刻に同車両の予約情報があります", data.Message,
+                  SC9L10101.confirmDialog("同時刻に同車両の予約情報が存在します", data.Message,
                       function () { SC9L10101.deleteCancelReservation(yoyakuCd, data.AliveSameReserveFlg) }, function () { })
               }
               else {
