@@ -5,6 +5,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
 using Lexus.Omotenashi.L1DbAccess.SfApi;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,6 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.ServiceModel;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
 
@@ -250,6 +252,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND LastModifiedDate <= " + dtLastUpdateto + @"
                                AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate;
 
+            // 納期CS引取車抽出SQL
+            string soql3 = @"SELECT 
+                             tcrm__TorokuNo__r.name
+                             ,tcrm__TorokuNo__r.tcrm__TorokuNoRikushiMeisho__r.Name
+                              FROM tcrm__T_T_TJSateiJoho__c
+                             WHERE tcrm__Okyakusama__r.tcrm__OkyakusamaCode__c = ':OkyakusamaCode'
+                               AND (tcrm__SateiGaku__c != null
+                                    OR tcrm__ShitadoriTenyuryokuSharyoMei__c != null
+                                    OR tcrm__ShitadoriSharyoNenshiki__c != null)
+                             ORDER BY tcrm__DataSakuseiNichiji__c DESC Limit 1";
 
             List<GetJikiICJReservationBatchDTO> dtoList = new List<GetJikiICJReservationBatchDTO>();
 
@@ -293,10 +305,22 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // 実行成功の場合
                 if (result.size > 0)
                 {
+                    // 納期CS引取車抽出用の結果セットを用意
+                    QueryResult resultTradeInVehicle = null;
+
                     foreach (var item in result.records)
                     {
                         // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
                         GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
+
+                        // 納期CS引取車の取得
+                        resultTradeInVehicle = new QueryResult();
+                        sc.query(sh, null, null, null, null
+                            , soql3.Replace(":OkyakusamaCode", dto.OkyakusamaCode), out resultTradeInVehicle);
+
+                        // 納期CS引取車の適用
+                        ReplaceTradeInVehicle(CD_Kaisya, resultTradeInVehicle, ref dto);
+
                         dtoList.Add(dto);
                     }
                 }
@@ -316,6 +340,191 @@ namespace Lexus.Omotenashi.L1DbAccess
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
             return listJikiIcropj;
+        }
+
+        /// <summary>
+        /// 次期i-CROP-J来店予定情報に格納されている車両情報を納期CS引取車の情報に置き換える
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="resultTradeInVehicle">納期CS引取車の取得結果</param>
+        /// <param name="dto">次期i-CROP-J来店予定情報</param>
+        private void ReplaceTradeInVehicle(string cdKaisya, QueryResult resultTradeInVehicle, ref GetJikiICJReservationBatchDTO dto)
+        {
+            // 納期CS引取車の取得結果のチェック
+            // 取得結果がNGである場合はログを出力して置換処理を中断
+            if (!resultTradeInVehicle.done)
+            {
+                Log.Warn("納期CS引取車の取得に失敗しました (お客様コード=" + dto.OkyakusamaCode + ")");
+                return;
+            }
+            // 取得件数が0件である場合も引取車なしとして中断
+            else if (resultTradeInVehicle.size == 0)
+            {
+                return;
+            }
+
+            // 納期CS引取車の抽出項目の取得
+            XmlElement[] xml = resultTradeInVehicle.records[0].Any;
+            IEnumerable<XmlElement> xmlItem = xml.Where(x => x.LocalName == "tcrm__TorokuNo__r");
+            XmlNodeList nodeList = xmlItem.First().ChildNodes;
+            XmlNodeList nodeList2 = nodeList.Cast<XmlNode>().Where(x => x.LocalName == "tcrm__TorokuNoRikushiMeisho__r").First().ChildNodes;
+
+            // 納期CS引取車.登録No
+            string torokuNo = nodeList.Cast<XmlNode>().Where(x => x.LocalName == "Name").First().InnerText;
+            // 納期CS引取車.陸支名称
+            string rikushiName = nodeList2.Cast<XmlNode>().Where(x => x.LocalName == "Name").First().InnerText;
+
+            // 登録ＮＯ車種区分、登録ＮＯ業態コード、登録ＮＯ整理番号の取得処理
+            string torokuNoShashuKubun = null;  // 登録ＮＯ車種区分
+            string torokuNoGyotaiCode = null;   // 登録ＮＯ業態コード
+            string torokuNoSeiriBango = null;   // 登録ＮＯ整理番号
+
+            // 納期CS引取車.登録Noを1文字ずつ抽出して登録ＮＯ車種区分、登録ＮＯ業態コード、登録ＮＯ整理番号を組み立てる
+            for (int index = torokuNo.Length - 1; index >= 0; index--)
+            {
+                string oneChar = torokuNo.Substring(index, 1);
+
+                // 登録ＮＯ業態コードが未設定かつ、対象が半角数字、全角数字である場合
+                if (torokuNoGyotaiCode == null && Regex.IsMatch(oneChar, @"[0-9０-９]")) 
+                {
+                    // 半角数字に統一して登録ＮＯ整理番号に設定
+                    torokuNoSeiriBango = ConvertOneChar(oneChar) + torokuNoSeiriBango;
+                }
+                // 登録ＮＯ整理番号が設定済かつ、登録ＮＯ業態コードが未設定かつ、
+                // 対象がかな、全角カナ、半角ｶﾅ、全角ローマ字、半角ﾛｰﾏ字である場合
+                else if (torokuNoSeiriBango != null && torokuNoGyotaiCode == null
+                    && Regex.IsMatch(oneChar, @"[あ-んア-ンｱ-ﾝａ-ｚＡ-Ｚa-zA-Z]"))
+                {
+                    // 半角文字に統一して登録ＮＯ業態コードに設定
+                    torokuNoGyotaiCode = ConvertOneChar(oneChar);
+                }
+                // 登録ＮＯ業態コードが設定済かつ、
+                // 対象文字が半角数字、全角数字、全角ローマ字、半角ﾛｰﾏ字である場合
+                else if (torokuNoGyotaiCode != null
+                    && Regex.IsMatch(oneChar, @"[0-9０-９ａ-ｚＡ-Ｚa-zA-Z]"))
+                {
+                    // 半角文字に統一して登録ＮＯ車種区分に設定
+                    torokuNoShashuKubun = ConvertOneChar(oneChar) + torokuNoShashuKubun;
+                }
+            }
+
+            // 抽出値のチェック
+            // 該当する場合は中断
+            if (
+                // 登録ＮＯ車種区分のチェック
+                (string.IsNullOrEmpty(torokuNoShashuKubun) 
+                    || !(torokuNoShashuKubun.Length == 2 || torokuNoShashuKubun.Length == 3))
+                // 登録ＮＯ業態コードのチェック
+                || (string.IsNullOrEmpty(torokuNoGyotaiCode)
+                    || torokuNoGyotaiCode.Length != 1)
+                // 登録ＮＯ整理番号のチェック
+                || (string.IsNullOrEmpty(torokuNoSeiriBango)
+                    || torokuNoSeiriBango.Length != 4)
+                // 陸支名称のチェック
+                || string.IsNullOrEmpty(rikushiName))
+            {
+                Log.Warn("引取車の登録Noの抽出に失敗しました (お客様コード=" + dto.OkyakusamaCode
+                            + ", 登録No=" + torokuNo
+                            + ", 陸支名称=" + rikushiName + ")");
+                return;
+            }
+
+            // 陸支コードの取得
+            // 納期CS引取車.陸支名称から空白を除去
+            string rikushiNameRemovedSpace = rikushiName.Trim();
+            string cdRikusi = GetCdRikusi(cdKaisya, rikushiNameRemovedSpace);
+
+            // 陸支コードを取得できなかった場合は中断
+            if (cdRikusi == null)
+            {
+                Log.Warn("陸支コードの取得に失敗しました (会社コード=" + cdKaisya
+                            + ", 陸支名称=" + rikushiName
+                            + ", お客様コード=" + dto.OkyakusamaCode + ")");
+                return;
+            }
+
+            // 車両情報の置換
+            dto.TorokuNoShashuKubun2 = torokuNoShashuKubun;
+            dto.TorokuNoGyotaiCode2 = torokuNoGyotaiCode;
+            dto.TorokuNoSeiriBango2 = torokuNoSeiriBango;
+            dto.RikushiName2 = rikushiNameRemovedSpace;
+            dto.RikushiCode2 = cdRikusi;
+        }
+
+        /// <summary>
+        /// 陸支名称から陸支コードを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="kjRikusim">陸支名称</param>
+        /// <returns>陸支コード ※取得できない場合はnull</returns>
+        private string GetCdRikusi(string cdKaisya, string kjRikusim)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT CD_RIKUSI");
+            sql.AppendLine("  FROM TBV0213M@AI21J");
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND RTRIM(KJ_RIKUSIM,'　') = :KJ_RIKUSIM");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":KJ_RIKUSIM", kjRikusim);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            //データが0件の場合、空文字を返却
+            if (dt.Rows.Count == 0)
+            {
+                return null;
+            }
+            else
+            {
+                return dt.Rows[0]["CD_RIKUSI"].ToString();
+            }
+        }
+
+        /// <summary>
+        /// 1文字を以下のルールに従って変換する
+        /// ・数字     ⇒ 全て半角数字
+        /// ・カナ     ⇒ 全て半角ｶﾅ
+        /// ・ローマ字 ⇒ 全て半角ﾛｰﾏ字 + 大文字
+        /// ※ただし、変換不要な文字は変換しない
+        /// </summary>
+        /// <param name="oneChar">1文字</param>
+        /// <returns>変換後の文字</returns>
+        private string ConvertOneChar(string oneChar)
+        {
+            // 全角数字 ⇒ 半角数字
+            // 全角カナ ⇒ 半角ｶﾅ
+            // 全角ローマ字(大文字) ⇒ 半角ﾛｰﾏ字(大文字)
+            if (Regex.IsMatch(oneChar, @"[０-９ア-ンＡ-Ｚ]"))
+            {
+                return Strings.StrConv(oneChar, VbStrConv.Narrow, 0x411);
+            }
+            // かな ⇒ 半角ｶﾅ
+            else if (Regex.IsMatch(oneChar, @"[あ-ん]"))
+            {
+                return Strings.StrConv(oneChar, VbStrConv.Narrow | VbStrConv.Katakana, 0x411);
+            }
+            // 全角ローマ字(小文字) ⇒ 半角ﾛｰﾏ字(大文字)
+            else if (Regex.IsMatch(oneChar, @"[ａ-ｚ]"))
+            {
+                return Strings.StrConv(oneChar, VbStrConv.Narrow | VbStrConv.Uppercase, 0x411);
+            }
+            // 半角ﾛｰﾏ字(小文字) ⇒ 半角ﾛｰﾏ字(大文字)
+            else if (Regex.IsMatch(oneChar, @"[a-z]"))
+            {
+                return Strings.StrConv(oneChar, VbStrConv.Uppercase, 0x411);
+            }
+
+            return oneChar;
         }
 
         /// <summary>
