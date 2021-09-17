@@ -313,13 +313,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
                         GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
 
-                        // 納期CS引取車の取得
-                        resultTradeInVehicle = new QueryResult();
-                        sc.query(sh, null, null, null, null
-                            , soql3.Replace(":OkyakusamaCode", dto.OkyakusamaCode), out resultTradeInVehicle);
+                        // 納期CS引取車の取得(お客様コードを取得できた場合のみ)
+                        if (!string.IsNullOrEmpty(dto.OkyakusamaCode))
+                        {
+                            resultTradeInVehicle = new QueryResult();
+                            sc.query(sh, null, null, null, null
+                                , soql3.Replace(":OkyakusamaCode", dto.OkyakusamaCode), out resultTradeInVehicle);
 
-                        // 納期CS引取車の適用
-                        ReplaceTradeInVehicle(CD_Kaisya, resultTradeInVehicle, ref dto);
+                            // 納期CS引取車の適用
+                            ReplaceTradeInVehicle(CD_Kaisya, resultTradeInVehicle, ref dto);
+                        }
 
                         dtoList.Add(dto);
                     }
