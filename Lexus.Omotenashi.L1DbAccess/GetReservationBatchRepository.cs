@@ -416,13 +416,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             if (
                 // 登録ＮＯ車種区分のチェック
                 (string.IsNullOrEmpty(torokuNoShashuKubun) 
-                    || !(torokuNoShashuKubun.Length == 2 || torokuNoShashuKubun.Length == 3))
+                    || !(torokuNoShashuKubun.Length >= 1 && torokuNoShashuKubun.Length <= 3))
                 // 登録ＮＯ業態コードのチェック
                 || (string.IsNullOrEmpty(torokuNoGyotaiCode)
                     || torokuNoGyotaiCode.Length != 1)
                 // 登録ＮＯ整理番号のチェック
                 || (string.IsNullOrEmpty(torokuNoSeiriBango)
-                    || torokuNoSeiriBango.Length != 4)
+                    || !(torokuNoSeiriBango.Length >= 1 && torokuNoSeiriBango.Length <= 4))
                 // 陸支名称のチェック
                 || string.IsNullOrEmpty(rikushiName))
             {
