@@ -640,7 +640,7 @@ SC9L10101.setReservationList = function(data) {
       SC9L10101.tryAjax({
           type: "POST",
           cache: false,
-          url: "../SC9L10101/CheckAlive",
+          url: SC9L10101.controllerPath + '/CheckAlive',
           data: {'yoyakuCd':yoyakuCd},
           success: function (data) {
 
