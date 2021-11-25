@@ -3,6 +3,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Util;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -336,10 +337,53 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     data.GoyomeiList.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(data.GoyomeiList.CdYoyaku);
                     data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
                 }
-                l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+                string goyomeiResult = l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+
+                // ご用命リストの登録に失敗した場合、処理を中断
+                if ("OK" != goyomeiResult)
+                {
+                    this.Context.Abort();
+                    resultCode = "9999";
+
+                    // タイムアウトエラーが発生した場合とそれ以外とで
+                    // ログレベルとメッセージを変える
+                    if (DBUtil.IsTransactionTimeoutException(goyomeiResult))
+                    {
+                        Log.Info("来店詳細更新失敗データ:" + jsonStr);
+                        message = Message[Msg.MSG00243003];
+                    }
+                    else
+                    {
+                        Log.Error("来店詳細更新失敗データ:" + jsonStr);
+                        message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                    }
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+
                 data.TransferOfList.CdRtt = data.Json.RttId;
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
-                l0Context.CautionService.CommitCautionList(data.CautionList);
+                string cautionResult = l0Context.CautionService.CommitCautionList(data.CautionList);
+
+                // 留意事項の登録に失敗した場合、処理を中断
+                if ("OK" != cautionResult)
+                {
+                    this.Context.Abort();
+                    resultCode = "9999";
+
+                    // タイムアウトエラーが発生した場合とそれ以外とで
+                    // ログレベルとメッセージを変える
+                    if (DBUtil.IsTransactionTimeoutException(cautionResult))
+                    {
+                        Log.Info("来店詳細更新失敗データ:" + jsonStr);
+                        message = Message[Msg.MSG00243003];
+                    }
+                    else
+                    {
+                        Log.Error("来店詳細更新失敗データ:" + jsonStr);
+                        message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                    }
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
 
                 this.Context.Success();
 
@@ -366,33 +410,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 resultCode = "OK";
                 message = string.Empty;
             }
-            catch (ApplicationException aex)
+            catch (Exception ex)
             {
                 // トランザクション終了[ロールバック]
                 this.Context.Abort();
 
-                resultCode = "9999";
+                // トランザクションのロックによるタイムアウトである場合、
+                // ログ出力をINFOレベルにして専用のメッセージを設定する
+                if (DBUtil.IsTransactionTimeoutException(ex))
+                {
+                    Log.Info(ex);
+                    Log.Info("来店詳細更新失敗データ:" + jsonStr);
+                    message = Message[Msg.MSG00243003];
+                }
+                else
+                {
+                    Log.Error(ex);
+                    Log.Error("来店詳細更新失敗データ:" + jsonStr);
+                    message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
+                }
 
-                // おもてなし-1094 sh.ka 2019/08/22 START
-                //if (aex.Message == "7000")
-                //{
-                //    // 排他エラー(顔排他エラー)
-                //    message = Message[Msg.MSG00243002];
-                //}
-                //else
-                //{
-                message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
-                //}
-                // おもてなし-1094 sh.ka 2019/08/22 END
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-
-                Log.Error(ex);
-                Log.Error("来店詳細更新失敗データ:" + jsonStr);
                 resultCode = "9999";
-                message = WebUtil.GetErrorMessage(2, "来店情報", string.Empty);
             }
 
             return Json(new { ResultCode = resultCode, Message = message });

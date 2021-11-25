@@ -3143,9 +3143,28 @@ $(function() {
 
   // 登録
   $('.SC9L00228-commit').click(function() {
-    if (SC9L00228.checkInputData()) {
-      SC9L00228.commitAll();
-    }
+      if (SC9L00228.checkInputData()) {
+          var data = SC9L00228.getData();
+          var result = SC9L00228.tryAjax({
+              type: 'POST',
+              url: SC9L00228.controllerPath + '/CheckAlive',
+              data: JSON.stringify(data),
+              success: function (msg) {
+                  if (msg.ResultCode == "NG" || msg.ResultCode == "NEW") {
+                      // エラーが発生
+                      console.error(msg);
+                      SC9L00228.confirmDialog('登録に失敗', msg.Message);
+                  }
+                  else if (msg.ResultCode == "SAME") {
+                      SC9L00228.confirmDialog("同時刻に同車両の予約情報が存在します", msg.Message,
+                       function () { SC9L00228.commitAll() }, function () { })
+                  }
+                  else {
+                      SC9L00228.commitAll();
+                  }
+              }
+          });
+      }
   });
 
   // キャンセル

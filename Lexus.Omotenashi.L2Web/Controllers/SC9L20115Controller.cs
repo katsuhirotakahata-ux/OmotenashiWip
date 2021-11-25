@@ -825,6 +825,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 来店通知情報の取得(目的確定用 兼 洗車来店対応用)
                 var raitenTutiPurpose = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
 
+                // 当日以外の来店通知IDが指定されていた場合(来店通知情報取得の戻り値.来店通知IDが0)
+                if(raitenTutiPurpose.CdRtt == 0)
+                {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
+                    // インフォログを出力し、画面にエラーメッセージを表示する
+                    Log.Info(string.Format("当日の来店ではない来店通知IDです。来店通知ID：{0}", RaitenTutiId));
+                    resultCode = "9999"; 
+                    message = Message[Msg.MSG20115016];
+
+                    return Json(new { ResultCode = resultCode, Message = message });
+                }
+
                 // 来店目的取得
                 List<VisitPurposeModel> visitPurposes = l0SvcCon.VisitPurposeInfo.GetVisitPurposeDataFromView(
                                                                                     raitenTutiPurpose.CdKaisya,
@@ -974,6 +988,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 排他エラー
                     message = Message[Msg.MSG20115001];
+                }
+            }
+            catch (ApplicationException appEx)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                //SMBから連携された予約客の来店後に車両の所有者を変更した場合
+                if (appEx.Message.StartsWith("Get In YoyakuId & CdRtt Error Code:4"))
+                {
+                    Log.Info(appEx.Message + "," + RaitenTutiId.ToString());
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115017];
+                }
+                else
+                {
+                    Log.Error(appEx.Message);
+                    Log.Error(appEx.StackTrace);
+
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115004];
                 }
             }
             catch (Exception e)

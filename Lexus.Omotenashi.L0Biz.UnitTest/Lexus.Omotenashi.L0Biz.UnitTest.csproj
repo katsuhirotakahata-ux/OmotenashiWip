@@ -59,9 +59,12 @@
     <Compile Include="Models\ReservationModelUnitTest.cs" />
     <Compile Include="Models\UserInfoUnitTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\Ai21OutsideHoursJudgementServiceTest.cs" />
+    <Compile Include="Service\BC9L10104UnitTest.cs" />
     <Compile Include="Service\CreateReservationServiceUnitTest.cs" />
     <Compile Include="Service\FaceAuthenticationServiceUnitTest.cs" />
     <Compile Include="Service\GetSystemUrlMasterServiceUnitTest.cs" />
+    <Compile Include="Service\IC9L20141UnitTest.cs" />
     <Compile Include="Service\NotifyVisitInfomationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\OmotenashiKokyakuServiceUnitTest.cs" />
@@ -131,6 +134,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

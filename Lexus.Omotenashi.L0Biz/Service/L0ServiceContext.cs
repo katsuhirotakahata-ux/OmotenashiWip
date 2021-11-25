@@ -100,6 +100,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private ISC9L09814Service _SC9L09814;
 
+        private IIC9L09911Service _IC9L09911Service;
+
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
         private ITVWL303MService _TVWL303MService = null;
@@ -663,6 +665,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L09814Service SC9L09814
         {
             get { return _SC9L09814 ?? (_SC9L09814 = BizProxy<IInformationMarkService>.Create(new SC9L09814Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// ai21情報連携登録サービスを取得する
+        /// </summary>
+        public IIC9L09911Service IC9L09911Service
+        {
+            get { return _IC9L09911Service ?? (_IC9L09911Service = BizProxy<IIC9L09911Service>.Create(new IC9L09911Service((L0ServiceContext)this))); }
         }
 
         #region テーブル

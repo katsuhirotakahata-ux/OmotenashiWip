@@ -1245,9 +1245,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("               T.CD_KAISYA, T.CD_TENPO, T.CD_VCL, T.CD_CSTMR, T.DT_YOYAKU, T.TM_YOTEI, T.CD_GYMELIST ");
                 sql.AppendLine("          FROM TVWL021T T  ");
                 sql.AppendLine("         WHERE T.CD_YOYAKU IS NOT NULL ");
-                sql.AppendLine("           AND T.CD_RTUKE  IS NULL  -- 受付完了していないもの ");
                 sql.AppendLine("           AND T.CD_STATUS = '00'  ");
-                sql.AppendLine("           AND T.CD_YOYAKU > 0 ");
+                sql.AppendLine("           AND T.KB_DELRESERVE = :KB_DELRESERVE ");
                 sql.AppendLine("      ) T21Y ");
                 sql.AppendLine("     ON  T21Y.CD_KAISYA  = T01.CD_KAISYA ");
                 sql.AppendLine("     AND T21Y.CD_TENPO   = T01.CD_TENPO ");
@@ -1280,6 +1279,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 command.CommandText = sql.ToString();
                 command.Add(":CD_RTT", NotifyVisitID);
+                command.Add(":KB_DELRESERVE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
 
                 this.Fill(dt, command);
             }

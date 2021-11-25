@@ -50,5 +50,12 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="aftStatusCd">変更後ステータス</param>
         /// <returns>処理結果</returns>
         int UpdateReservStatus(string yoyakuCd, string befStatusCd, string aftStatusCd);
+
+        /// <summary>
+        /// 登録元区分を取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>登録元区分</returns>
+        string GetKbTorokmot(string cdYoyaku);
     }
 }

@@ -41,5 +41,12 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// <param name="yoyakuCd">予約ID</param>
         /// <returns></returns>
         int DeleteCancelReservation(string kaisyaCd, string tenpoCd, string yoyakuCd);
+
+        /// <summary>
+        /// 登録元区分を取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>登録元区分</returns>
+        string GetKbTorokmot(string cdYoyaku);
     }
 }

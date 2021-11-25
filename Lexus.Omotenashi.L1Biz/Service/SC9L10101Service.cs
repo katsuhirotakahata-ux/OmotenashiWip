@@ -696,5 +696,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             return settingData.SettingValue.Trim();
         }
+
+        /// <summary>
+        /// 登録元区分を取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>登録元区分</returns>
+        public string GetKbTorokmot(string cdYoyaku)
+        {
+            return this.DbContext.SC9L10101Repository.GetKbTorokmot(cdYoyaku);
+        }
     }
 }

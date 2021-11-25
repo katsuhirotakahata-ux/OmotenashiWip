@@ -230,6 +230,14 @@ L3Common = {
         return ret;
     },
 
+    /// <summary>
+    /// 文字列のNULL判定
+    /// <summary>
+    /// <param name="str" type="string">判定対象</param>
+    isNullOrEmptyString: function (str) {
+        return !(str != null && str != "");
+    },
+
     /**
      * 日付フォーマット処理
      * @param {Date} date - 対象
@@ -374,6 +382,27 @@ L3Common = {
         if (XMLHttpRequest.statusText) {
             return XMLHttpRequest.statusText;
         }
+    },
+
+    /**
+     * Ajax の通信で発生したエラーメッセージを取得します。
+     * @param {Object} XMLHttpRequest - 
+     * @param {string} textStatus - 
+     * @param {string} errorThrown - 
+     * @param {string} url - 通信時URL
+     * @param {string} param - 通信時のパラメータ
+     */
+    getAjaxErrorMessageDetail: function (XMLHttpRequest, textStatus, errorThrown, url, param) {
+        var detailLog = "";
+        detailLog += "XMLHttpRequest.status=" + XMLHttpRequest.status;
+        detailLog += ",XMLHttpRequest.statusText=" + XMLHttpRequest.statusText;
+        detailLog += ",XMLHttpRequest.readyState=" + XMLHttpRequest.readyState;
+        detailLog += ",textStatus=" + textStatus;
+        detailLog += ",errorThrown=" + errorThrown;
+        detailLog += ",url=" + url;
+        detailLog += ",param=[" + param + "]";
+
+        return detailLog;
     },
 
     /**

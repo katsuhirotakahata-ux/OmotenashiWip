@@ -185,6 +185,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// ストール表示区分:エンジニア単位
         /// </summary>
         const string ENGINEER_UNIT = "1";
+
+        /// <summary>
+        /// OracleExceptionエラーコード
+        /// </summary>
+        const string OracleException_00001 = "ORA-00001";
         #endregion
 
         /// <summary>
@@ -238,21 +243,29 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiNyuukoId);
                     //ご用命集約情報更新(予約ID)
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiNyuukoId));
                 }
                 if (omotenashiShukkoId != null)
                 {
                     this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, omotenashiShukkoId);
                     //ご用命集約情報更新(予約ID)
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(omotenashiShukkoId));
                 }
             }
+
+            // レクサス店フラグ (SMB来店予定取得バッチのみ利用)
+            bool isLexus = false;
 
             List<GetReservationBatchDTO> Getlist = new List<GetReservationBatchDTO>();
             if (SMB_CODE.Equals(param.kbCaller))
             {
+                // レクサス店フラグの取得
+                isLexus = new L0ServiceContext(this.ProgramId).StoreTypeService.IsLexus(
+                    param.strKaisya, param.strTenpo);
+
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
-                Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(param.strKaisya, param.strTenpo, param.strCurrentDate, lstUpdateLatest);
+                Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(
+                    param.strKaisya, param.strTenpo, param.strCurrentDate, lstUpdateLatest, isLexus);
 
                 // 抽出件数をコンソール出力
                 Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
@@ -301,7 +314,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in Getlist)
             {
-                EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList);
+                EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList, isLexus);
             }
             Console.WriteLine("GetReservationBatch. write count:{0} ", Getlist.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
@@ -430,7 +443,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         /// <param name="displayServiceShain">サービス担当をセットするかどうか</param>
         /// <param name="stallNoList">取込対象外ストールNoリスト</param>
-        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain, List<int> stallNoList)
+        /// <param name="isLexus">レクサス店フラグ</param>
+        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain, List<int> stallNoList, bool isLexus)
         {
             // ストールNoチェック
             if (stallNoList.Contains(dto.NO_STALL))
@@ -787,7 +801,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (dto.CDSRCSYS == SMB_CODE)
             {
                 // SMB目的名称
-                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN, dto.CDTEITENSB, dto.KBDUO);
+                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN, dto.CDTEITENSB, dto.KBDUO, isLexus);
                 if (GetRaitenmokuteki != null)
                 {
                     update.MjMokua = GetRaitenmokuteki.MjMokua ?? string.Empty;
@@ -897,6 +911,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbTorokmot = L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ;
             }
 
+            // 顧客・車両・予約日時が同じ別の予約がすでに存在しているかチェック
+            bool sameReserveFlg = l0Context.PurposeService.CheckAlive(update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), update.DtYoyaku, update.TmYotei);
+
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             UpdReservation(update);
 
@@ -912,7 +929,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                 l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
+                //同日同時刻に別予約が存在する場合
+                if (sameReserveFlg == true)
+                {
+                    //ご用命の重複削除
+                    l0Context.GoyomeiService.DeleteOverlappingGoyomei(update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), update.DtYoyaku, update.TmYotei);
+                }
+                UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
             }
 
             // サービス飛び込みとの紐付け
@@ -940,7 +963,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                     // 予約に紐づくご用命の来店通知IDを更新する
                     l0Context.GoyomeiService.UpdateCdRtuke(decimal.Parse(update.CdYoyaku), decimal.Parse(update.CdRtt));
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Parse(update.CdRtt) });
+                    UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = update.CdKaisya, CdTenpo = update.CdTenpo, CdCstmr = decimal.Parse(update.CdCstmr), CdVcl = decimal.Parse(update.CdVcl), CdRtuke = decimal.Parse(update.CdRtt) });
                 }
             }
 
@@ -1016,7 +1039,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
-                    l0Context.GoyomeiService.UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
+                    UpdateGoyomeiAggregation(update.CdKaisya, update.CdTenpo, Convert.ToDecimal(update.CdYoyaku));
                 }
             }
         }
@@ -1509,6 +1532,87 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 this.DbContext.Updreservation.UpdReservation(dto);
             }
+        }
+
+        /// <summary>
+        /// ご用命登録
+        /// </summary>
+        /// <param name="cdkaisya"></param>
+        /// <param name="cdtenpo"></param>
+        /// <param name="cdyoyaku"></param>
+        private void UpdateGoyomeiAggregation(string cdkaisya, string cdtenpo, decimal cdyoyaku)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            try
+            {
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(cdkaisya, cdtenpo, cdyoyaku);
+            }
+            catch (Exception ex)
+            {
+                if (IsUniqueConstraintException(ex))
+                {
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdYoyaku:{2}>", cdkaisya, cdtenpo, cdyoyaku));
+                }
+                else
+                {
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// ご用命登録
+        /// </summary>
+        /// <param name="cdkaisya"></param>
+        /// <param name="cdtenpo"></param>
+        /// <param name="cdyoyaku"></param>
+        private void UpdateGoyomeiAggregation(GoyomeiAggregationModel goyoumeiagg)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            try
+            {
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(new GoyomeiAggregationModel { CdKaisya = goyoumeiagg.CdKaisya, CdTenpo = goyoumeiagg.CdTenpo, CdCstmr = goyoumeiagg.CdCstmr, CdVcl = goyoumeiagg.CdVcl, CdRtuke = goyoumeiagg.CdRtuke });
+            }
+            catch (Exception ex)
+            {
+                if (IsUniqueConstraintException(ex))
+                {
+                    Log.Info(string.Format(ex.Message.ToString() + "<CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, CdRtuke:{4}>", goyoumeiagg.CdKaisya, goyoumeiagg.CdTenpo, goyoumeiagg.CdCstmr, goyoumeiagg.CdVcl, goyoumeiagg.CdRtuke));
+                }
+                else
+                {
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 例外が一意制約違反かチェックする
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <return>チェック結果(true:一意制約違反である)</return>
+        private bool IsUniqueConstraintException(Exception ex)
+        {
+            //引数チェック
+            if(ex == null)
+            {
+                return false;
+            }
+
+            if(ex.Message != null && ex.Message.Contains(OracleException_00001))
+            {
+                return true;
+            }
+
+            var innerEx = ex.InnerException;
+
+            if (innerEx != null)
+            {
+                //Exceptionを格納している場合は再帰的にチェック
+                return IsUniqueConstraintException(innerEx);
+            }
+
+            return false;
         }
     }
 }

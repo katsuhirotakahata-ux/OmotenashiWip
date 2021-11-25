@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.BC9L09909Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.BC9L09909DBAccess.DTO
+namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     public class SettingMasterDTO
     {

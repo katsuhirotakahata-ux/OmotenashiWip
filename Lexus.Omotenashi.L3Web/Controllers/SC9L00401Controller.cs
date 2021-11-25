@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ using System.Web.Mvc;
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
     /// <summary>
-    /// メニュー項目情報を保持Bするクラス
+    /// メニュー項目情報を保持するクラス
     /// </summary>
     public class HeaderMenuItem
     {
@@ -70,6 +71,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             /// 必須入力エラー
             /// </summary>
             public static readonly string InputError = "1001";
+
+            /// <summary>
+            /// ai21稼働時間外エラー
+            /// </summary>
+            public static readonly string Ai21Unavailable = "9998";
 
             /// <summary>
             /// システムエラー
@@ -134,9 +140,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00401", this.Context);
-                data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
-                data.ResultCode = ResultCode.Success;
+                IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0Context);
+
+                //ai21稼働時間外チェック
+                bool ai21Usable = ai21Service.IsAi21Usable();
+
+                //ai21稼働時間外の場合、ai21稼働時間外エラーとして結果を返す
+                if (!ai21Usable)
+                {
+                    data.ResultCode = ResultCode.Ai21Unavailable;
+                }
+                else
+                {
+                    data.MenuInformationList = l0Context.SC9L00401.GetMenuInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                    data.ResultCode = ResultCode.Success;
+                }
             }
             catch (Exception e)
             {
@@ -152,7 +172,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             return ret;
         }
-
         #endregion
     }
 }

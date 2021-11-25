@@ -44,9 +44,11 @@
     <Compile Include="BC9L09904Repository.cs" />
     <Compile Include="BC9L09908Repository.cs" />
     <Compile Include="CautionRepository.cs" />
+    <Compile Include="DTO\Ai21OperationInfoDto.cs" />
     <Compile Include="DTO\BatchTargetTenpoDTO.cs" />
     <Compile Include="DTO\BC9L09904OmotenashiDTO.cs" />
     <Compile Include="DTO\BC9L09908DTO.cs" />
+    <Compile Include="DTO\ReservationCustomerDTO.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\DeleteStaffDTO.cs" />
     <Compile Include="DTO\FacilityDTO.cs" />
@@ -108,6 +110,7 @@
     <Compile Include="Interface\IInformationMarkRepostory.cs" />
     <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
+    <Compile Include="Interface\IOC9L09910Repository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
@@ -142,6 +145,7 @@
     <Compile Include="Interface\IBC9L09907Repository.cs" />
     <Compile Include="Interface\ISC9L09816Repository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
+    <Compile Include="OC9L09910Repository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="RFtagInfoRepository.cs" />
