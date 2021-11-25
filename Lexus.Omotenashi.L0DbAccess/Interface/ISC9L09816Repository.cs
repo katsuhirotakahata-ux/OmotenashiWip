@@ -15,8 +15,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>その他目的情報リスト</returns>
-        List<VisitPurposeInfoDTO> GetRaitenMokutekiInfoList(string cdKaisya, string cdTenpo);
+        List<VisitPurposeInfoDTO> GetRaitenMokutekiInfoList(string cdKaisya, string cdTenpo, bool isLexus);
 
         #endregion
 

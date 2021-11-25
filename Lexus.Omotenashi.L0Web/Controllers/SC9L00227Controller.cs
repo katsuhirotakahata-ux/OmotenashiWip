@@ -245,6 +245,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     result = Message[Msg.MSG00227003];
                 }
+                else if ("MSG00227004".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227004];
+                    Log.Info(string.Format("{0}Parameters：会社コード：{1},店舗コード：{2},顧客ID：{3},車両ID：{4},予約年月日：{5},予約時刻：{6}"
+                        , result.Replace("<br>", ""), kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm));
+                }
             }
             catch (Exception e)
             {

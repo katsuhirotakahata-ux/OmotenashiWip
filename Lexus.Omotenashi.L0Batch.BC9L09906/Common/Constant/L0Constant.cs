@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Lexus.Omotenashi.BC9L09906Common.Constant
+﻿namespace Lexus.Omotenashi.BC9L09906Common.Constant
 {
     /// <summary>
     /// L0定数クラス
@@ -20,35 +14,24 @@ namespace Lexus.Omotenashi.BC9L09906Common.Constant
         public static class TVWL041TConst
         {
             /// <summary>
+            /// システム区分ai21
+            /// </summary>
+            public static readonly string KB_SYSTEM_AI21 = "01";
+
+            /// <summary>
             /// オンライン稼働異常フラグ
             /// </summary>
             public static class FL_ONLN_FAIL
             {
                 /// <summary>
-                /// オンライン稼働異常なし(0)
+                /// ai21疎通OK(0)
                 /// </summary>
-                public static readonly string Off = "0";
+                public static readonly string OK = "0";
 
                 /// <summary>
-                /// オンライン稼働異常あり(1)
+                /// ai21疎通NG(1)
                 /// </summary>
-                public static readonly string On = "1";
-            }
-
-            /// <summary>
-            /// オンライン終日停止フラグ
-            /// </summary>
-            public static class FL_ONLN_STOP
-            {
-                /// <summary>
-                /// オンライン終日停止なし(0)
-                /// </summary>
-                public static readonly string Off = "0";
-
-                /// <summary>
-                /// オンライン終日停止あり(1)
-                /// </summary>
-                public static readonly string On = "1";
+                public static readonly string NG = "1";
             }
         }
 

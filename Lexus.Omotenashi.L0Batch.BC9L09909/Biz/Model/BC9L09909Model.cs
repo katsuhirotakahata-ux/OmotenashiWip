@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
+using System.Reflection;
+using Lexus.Omotenashi.BC9L09909Common.Util;
 using Lexus.Omotenashi.BC9L09909Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.BC9L09909Biz.Models
@@ -11,16 +14,6 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Models
     public class BC9L09909Model
     {
         /// <summary>
-        /// 代表会社コード
-        /// </summary>
-        public string CdKaisyaTop { get; set; }
-
-        /// <summary>
-        /// ai21稼働開始時間
-        /// </summary>
-        public string Ai21StartTime { get; set; }
-
-        /// <summary>
         /// バッチPG名
         /// </summary>
         public string BatchName { get; set; }
@@ -28,6 +21,30 @@ namespace Lexus.Omotenashi.BC9L09909Biz.Models
         /// <summary>
         /// バッチPGの相対パス
         /// </summary>
-        public string BatchPath { get; set; }
+        public string BatchRelativePath { get; set; }
+
+        /// <summary>
+        /// バッチPGの絶対パス
+        /// </summary>
+        public string BatchAbsolutePath { get; set; }
+
+        /// <summary>
+        /// ログ用の文字列出力
+        /// </summary>
+        /// <returns></returns>
+        public string ToString()
+        {
+            // クラス内の変数を全て取得
+            IEnumerable<PropertyInfo> properties
+                = this.GetType().GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public);
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append("parameters:");
+            foreach (PropertyInfo p in properties)
+            {
+                sb.Append(string.Format("[{0}:{1}]", p.Name, Util.objectToLogFormat(p.GetValue(this))));
+            }
+            return sb.ToString();
+        }
     }
 }

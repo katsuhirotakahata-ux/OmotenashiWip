@@ -8,6 +8,10 @@
     // メニューリスト表示 "0"(非表示) "1"(表示)
     string displayMenuList = ViewData.ContainsKey("DisplayType") ? "0" : "1";
 }
+<script type="text/javascript">
+    // URLベースの設定
+    SC9L00401.URL.AI21_UNAVAILABLE = '@Url.Content(WebUtil.PathPrefix + "/SC9L09912")';
+</script>
 <div id="headerArea" class="header">
   <div class="title">@ViewBag.Title</div>
   <div class="setting">

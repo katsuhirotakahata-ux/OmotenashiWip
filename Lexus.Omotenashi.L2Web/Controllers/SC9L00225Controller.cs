@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -88,6 +89,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// ai21稼働時間外判定
+        /// </summary>
+        /// <returns>ai21接続可否</returns>
+        public ActionResult IsAi21Usable()
+        {
+            L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);
+            IAi21OutsideHoursJudgementService ai21Service = Ai21OutsideHoursJudgementService.GetInstance(l0SvcContext);
+
+            bool ai21Usable = ai21Service.IsAi21Usable();
+
+            return Content(JsonConvert.SerializeObject(new { IsAi21Usable = ai21Usable }), "application/json");
+        } 
+
+        /// <summary>
         /// 検索
         /// </summary>
         /// <param name="rikusimKj">陸支名称</param>
@@ -101,9 +116,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="NoSaysyu">車種名</param>
         /// <param name="CdTantoSc">担当SCコード</param>
         /// <param name="AllStoreFlg">全店舗検索フラグ</param>
+        /// <param name="searchPattern">検索方式</param>
         /// <returns>検索結果</returns>
         public ActionResult Search(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume,
-            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc, string AllStoreFlg)
+            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc, string AllStoreFlg, string searchPattern)
         {
             try
             {
@@ -114,7 +130,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 L0ServiceContext l0SvcContext = new L0ServiceContext(FUNC_ID, this.Context);
                 Model.Detail = l0SvcContext.SC9L00225Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '),
-                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg);
+                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg, searchPattern);
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return PartialView("_Detail", Model);
             }

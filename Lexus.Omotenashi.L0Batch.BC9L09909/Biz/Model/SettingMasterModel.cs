@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Lexus.Omotenashi.BC9L09909Biz.Models
+namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class SettingMasterModel
     {

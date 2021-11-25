@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Util;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -22,12 +23,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private static Dictionary<string, Dictionary<string, Dictionary<string, string>>> messages = null;
 
+        /// <summary>
+        /// ロック用オブジェクト
+        /// </summary>
+        private static Object lockObject = new Object();
+
         public string GetMessage(Msg message, string cdKaisya, string cdTenpo)
         {
-            if (messages == null)
+            // GetAllMessages(L0DbAccessContext)を複数呼び出さないようにロックをかける
+            lock (lockObject)
             {
-                GetAllMessages(this.DbContext);
+                if (messages == null)
+                {
+                    GetAllMessages(this.DbContext);
+                }
             }
+
             string msgstr = message.ToString();
             Dictionary<string, Dictionary<string, string>> messageNode;
             if (!messages.TryGetValue(message.ToString(), out messageNode))
@@ -56,25 +67,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private static void GetAllMessages(L0DbAccessContext dbContext)
         {
-            messages = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
-
-            List<MessageDTO> messageList = dbContext.GetMessage.GetAllMessages();
-
-            foreach (MessageDTO dto in messageList)
+            try
             {
-                Dictionary<string, Dictionary<string, string>> node;
-                if (!messages.TryGetValue(dto.CdMessage, out node))
+                messages = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
+
+                List<MessageDTO> messageList = dbContext.GetMessage.GetAllMessages();
+
+                foreach (MessageDTO dto in messageList)
                 {
-                    node = new Dictionary<string, Dictionary<string, string>>();
-                    messages.Add(dto.CdMessage, node);
+                    Dictionary<string, Dictionary<string, string>> node;
+                    if (!messages.TryGetValue(dto.CdMessage, out node))
+                    {
+                        node = new Dictionary<string, Dictionary<string, string>>();
+                        messages.Add(dto.CdMessage, node);
+                    }
+                    Dictionary<string, string> kaisyaNode;
+                    if (!node.TryGetValue(dto.CdKaisya, out kaisyaNode))
+                    {
+                        kaisyaNode = new Dictionary<string, string>();
+                        node.Add(dto.CdKaisya, kaisyaNode);
+                    }
+                    kaisyaNode.Add(dto.CdTenpo, dto.MjMessage);
                 }
-                Dictionary<string, string> kaisyaNode;
-                if (!node.TryGetValue(dto.CdKaisya, out kaisyaNode))
-                {
-                    kaisyaNode = new  Dictionary<string, string>();
-                    node.Add(dto.CdKaisya, kaisyaNode);
-                }
-                kaisyaNode.Add(dto.CdTenpo, dto.MjMessage);
+            }
+            catch
+            {
+                // 例外が発生した場合、不正なmessagesを削除する
+                messages = null;
+                throw;
             }
         }
     }

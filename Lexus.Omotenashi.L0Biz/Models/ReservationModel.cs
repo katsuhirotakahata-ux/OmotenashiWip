@@ -69,6 +69,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdDnogyotai = dto.CdDnogyotai;
             CdDnogyotaid = dto.CdDnogyotaid;
             NoDnoseiri = dto.NoDnoseiri;
+            KbSensha = dto.KbSensha;
+            KbTorokumot = dto.KbTorokmot;
         }
         #endregion
 
@@ -371,5 +373,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 更新アプリ
         /// </summary>
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
+        public string KbSensha { get; set; }
+
+        /// <summary>
+        /// 登録元区分
+        /// </summary>
+        public string KbTorokumot { get; set; }
     }
 }

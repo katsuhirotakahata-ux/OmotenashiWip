@@ -217,36 +217,38 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     msgKino = "来店目的";
                 }
 
-                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
-                {
-                    return Json(new { ResultCode = "NG", Message = Message[Msg.MSG00243001] });
-                }
+                //チェックを外出ししたため、不要
+                //if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
+                //{
+                //    return Json(new { ResultCode = "NG", Message = Message[Msg.MSG00243001] });
+                //}
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 this.Context.Start();
 
-                // 入力チェック
-                Boolean newFlg = true;
-                foreach (PurposeModel purpose in model.PurposeList)
-                {
-                    if (purpose.CdYoyaku != 0)
-                    {
-                        // 予約IDが振られていたら更新
-                        newFlg = false;
-                    }
-                }
+                //チェックを外出ししたため、不要
+                //// 入力チェック
+                //Boolean newFlg = true;
+                //foreach (PurposeModel purpose in model.PurposeList)
+                //{
+                //    if (purpose.CdYoyaku != 0)
+                //    {
+                //        // 予約IDが振られていたら更新
+                //        newFlg = false;
+                //    }
+                //}
 
-                if (newFlg)
-                {
-                    // 新設のみ
-                    bool alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
-                        model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
-                    if (alive)
-                    {
-                        throw new ApplicationException(ErrMsgId_SameTime);
-                    }
-                }
+                //if (newFlg)
+                //{
+                //    // 新設のみ
+                //    bool alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
+                //        model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                //    if (alive)
+                //    {
+                //        throw new ApplicationException(ErrMsgId_SameTime);
+                //    }
+                //}
 
                 // 排他チェック
                 if (model.CdRtt != 0)
@@ -277,6 +279,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     model.GoyomeiList.CdYoyaku = 0;
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
+                l0Context.GoyomeiService.DeleteOverlappingGoyomei(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(model.PurposeList[0].CdKaisya, model.PurposeList[0].CdTenpo, model.CdYoyaku);
                 model.TransferOfList.CdRtt = model.CdRtt;
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
@@ -596,6 +600,88 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(ex);
                 return ex.Message;
             }
+        }
+
+        /// <summary>
+        /// 同日同時刻に同一顧客車両の予約が存在するかチェック
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>同日同時刻の同一顧客予約有無</returns>
+        public ActionResult CheckAlive()
+        {
+            string jsonStr = string.Empty;
+            string msgKino = string.Empty;
+            string resultCode = "OK";
+
+            var watch = Stopwatch.StartNew();
+            jsonStr = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+            var model = JsonConvert.DeserializeObject<SC9L00228Model>(jsonStr);
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
+                model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
+
+            // エラーメッセージに表示する機能名を判定
+            if (model.CdRtt == 0)
+            {
+                msgKino = "予約情報";
+            }
+            else
+            {
+                msgKino = "来店目的";
+            }
+            string msg = WebUtil.GetErrorMessage(1, msgKino, string.Empty);
+
+            if (Encoding.GetEncoding("Shift_JIS").GetByteCount(model.Okonomi) > 250)
+            {
+                return Json(new { ResultCode = "NG", Message = Message[Msg.MSG00243001] });
+            }
+            // サービスコンテキスト
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+            this.Context.Start();
+
+            // 入力チェック
+            Boolean newFlg = true;
+            foreach (PurposeModel purpose in model.PurposeList)
+            {
+                if (purpose.CdYoyaku != 0)
+                {
+                    // 予約IDが振られていたら更新
+                    newFlg = false;
+                }
+            }
+
+            bool alive = false;
+
+            if (newFlg)
+            {
+                alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
+                    model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                if (alive)
+                {
+                    resultCode = "NEW";
+                    msg = Message[Msg.MSG00228002];
+                }
+            }
+            else
+            {
+                string dtYoyaku = l0Context.PurposeService.GetDtYoyaku(model.CdYoyaku);
+                string tmYotei = l0Context.PurposeService.GetTmYotei(model.CdYoyaku);
+
+                //予約時間の変更があるかどうかチェック
+                if (dtYoyaku != model.PurposeList[0].DdRaiten || tmYotei != model.PurposeList[0].TmRaiten)
+                {
+                    alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
+                    model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+
+                    if (alive)
+                    {
+                        resultCode = "SAME";
+                        msg = Message[Msg.MSG00228005];
+                    }
+                }
+            }
+
+            return Content(JsonConvert.SerializeObject(new { AliveSameReserveFlg = alive, ResultCode = resultCode, Message = msg }), "application/json");
         }
         #endregion
     }

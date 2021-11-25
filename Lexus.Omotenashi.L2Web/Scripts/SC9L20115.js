@@ -1194,25 +1194,17 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound, rtt) {
         var action = L2Common.createTryAction(function (data) {
 
             $("#VisitListArea").html(data);
-            if (isSound) {
-                Common.warnLog('3.来店リストエリア更新成功:' + rtt);
-            }
 
             if (isSound) {
                 execSound(rtt);
             }
-        }, function () {
-            Common.warnLog('2.来店予定リストエリア更新失敗:' + rtt);
-        }, hideLoading);
+        }, null, hideLoading);
 
         // 来店通知リスト取得
         L2Common.executePost(
             SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
             param
-        ).done(action).fail(function ()
-        {
-            Common.warnLog('1.来店リスト取得失敗:' + rtt);
-        }).always(hideLoading);
+        ).done(action).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     }
@@ -1243,9 +1235,7 @@ function ReloadDeleteList(loadType) {
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_DELETE_LIST,
             param
-        ).done(action).fail(function () {
-
-        }).always(hideLoading);
+        ).done(action).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(loadType);
     }
@@ -1277,9 +1267,7 @@ function ReloadVisitHistoryList(loadType) {
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST,
             param
-        ).done(action).fail(function () {
-
-        }).always(hideLoading);
+        ).done(action).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(loadType);
     }
@@ -1555,11 +1543,36 @@ function PushReload(tutiId, cameraCode, rtt) {
 
 // 鳴音
 function execSound(rtt) {
-    Common.warnLog('4.通知音再生処理開始:' + rtt);
+    //通知音ファイルの取得
     var sound = new Audio(SC9L20115.PushSoundFilePath);
-    sound.play();
-    Common.warnLog('5.通知音再生処理終了:' + rtt);
 
+    var id = 0;
+    var count = 0;
+
+    sound.addEventListener('ended', function (event) {
+        
+        //再生が完了した場合
+        if (sound.ended) {
+            //タイマー停止
+            clearInterval(id);
+        }
+    });
+
+    //タイマー開始。100m秒間隔で通知音ファイルを再生する
+    id = setInterval(function () {
+        count++;
+
+        //通知音ファイル再生
+        sound.play();
+
+        //50回(5秒)以上再生が完了しなかった場合は、再生を諦める
+        if (count >= 50)
+        {
+            Common.warnLog('通知音再生処理失敗:' + rtt);
+            //タイマー停止
+            clearInterval(id);
+        }
+    }, 100);
 }
 
 /////////////////////////////////////////////////////////////////////////

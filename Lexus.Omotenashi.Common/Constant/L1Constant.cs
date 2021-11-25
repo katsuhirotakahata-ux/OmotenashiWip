@@ -224,5 +224,45 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region 来店目的名称変換マスタDB(TVWL103M) 定数値
+        /// <summary>
+        /// 来店目的名称変換マスタDB定数クラス
+        /// </summary>
+        public static class TVWL103MConst
+        {
+            /// <summary>
+            /// 定点整備コード
+            /// </summary>
+            public static class CD_TEITENSB
+            {
+                /// <summary>
+                /// 未設定
+                /// </summary>
+                public static readonly string NotSet = "-    ";
+            }
+
+            /// <summary>
+            /// ＤＵＯ区分
+            /// </summary>
+            public static class KB_DUO
+            {
+                /// <summary>
+                /// 未設定
+                /// </summary>
+                public static readonly string NotSet = "-";
+            }
+
+            /// <summary>
+            /// ＳＭＢ商品番号
+            /// </summary>
+            public static class NO_SYOHIN
+            {
+                /// <summary>
+                /// 未設定
+                /// </summary>
+                public static readonly int NotSet = 0;
+            }
+        }
+        #endregion
     }
 }

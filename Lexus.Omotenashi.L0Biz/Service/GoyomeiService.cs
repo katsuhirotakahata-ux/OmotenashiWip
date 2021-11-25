@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Data;
+using Lexus.Omotenashi.L0Biz.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -222,7 +223,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             catch (Exception ex)
             {
-                Log.Error(ex);
+                // トランザクションのロックによるタイムアウトである場合、
+                // ログ出力をINFOレベルにする
+                string exMessage;
+                if (DBUtil.IsTransactionTimeoutException(ex, out exMessage))
+                {
+                    Log.Info(ex);
+
+                    // タイムアウトエラーがexの中のException(InnerException)にある場合、
+                    // ex.Messageではタイムアウトエラーの判断ができなくなるため、
+                    // DBUtil.IsTransactionTimeoutException()のexMessageを返す
+                    return exMessage;
+                }
+                else
+                {
+                    Log.Error(ex);
+                }
+                
                 return ex.Message;
             }
         }
@@ -242,12 +259,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kbGoyomei">ご用命区分</param>
         public void MergeGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string kbGoyomei)
         {
-            // 内容がなければ処理をしない
+            // 内容がなければご用命を削除する
             if (string.IsNullOrEmpty(mjValue))
             {
-                return;
+                this.DbContext.Goyomei.DeleteGoyomei(cdKaisya, cdTenpo, cdYoyaku, kbGoyomei);
             }
-            this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
+            else
+            {
+                this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
+            }
         }
 
         /// <summary>
@@ -415,6 +435,100 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // ご用命集約情報更新
                 UpdateGoyomeiAggregation(goyomeiAgg);
             }
+        }
+
+        /// <summary>
+        /// 重複しているご用命を削除する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        public void DeleteOverlappingGoyomei(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei)
+        {
+            //対象顧客のご用命を取得
+            List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdKaisya, cdTenpo, cdCstmr, cdVcl, dtYoyaku, tmYotei);
+
+            if (dtoList.Count <= 1)
+            {
+                return;
+            }
+
+            //重複チェック
+            for (int i = 0; i + 1 < dtoList.Count; i++)
+            {
+                for (int checkIndex = i + 1; checkIndex < dtoList.Count; checkIndex++)
+                {
+                    //ご用命コードが 0 又は null、空文字の場合ご用命の内容で比較
+                    if (dtoList[i].CdGoyomei == L0Constant.TVWL021TConst.CD_GOYOMEI.Flee || string.IsNullOrEmpty(dtoList[i].CdGoyomei))
+                    {
+                        //内容が一致した場合
+                        if (dtoList[i].MjValue == dtoList[checkIndex].MjValue)
+                        {
+                            //削除対象の確定処理
+                            //2件ともご用命区分がおもてなし('3'または'4')以外の場合削除せず重複チェックに戻る
+                            if (!(dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore) &&
+                                !(dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore))
+                            {
+                                continue;
+                            }
+                            //比較した2件のうち、片方のご用命区分がおもてなし('3'または'4')以外、もう片方のご用命区分がおもてなし('3'または'4')の場合
+                            //ご用命区分がおもてなしのご用命を削除対象とする
+                            else if ((dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore) &&
+                                !(dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore))
+                            {
+                                this.DbContext.Goyomei.DeleteGoyomeiList(dtoList[i].CdGymelist);
+                            }
+                            else if (!(dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore) &&
+                                (dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore))
+                            {
+                                this.DbContext.Goyomei.DeleteGoyomeiList(dtoList[checkIndex].CdGymelist);
+                            }
+                            //2件ともご用命区分がおもてなし('3'または'4')の場合
+                            //ご用命リストIDが小さい1件を削除対象とする
+                            else if ((dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[i].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore) &&
+                                (dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation ||
+                                dtoList[checkIndex].KbGoyomei == L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore))
+                            {
+                                this.DbContext.Goyomei.DeleteGoyomeiList(dtoList[i].CdGymelist);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        //内容が一致した場合
+                        if (dtoList[i].CdGoyomei == dtoList[checkIndex].CdGoyomei)
+                        {
+                            //ご用命リストIDが小さい1件を削除
+                            this.DbContext.Goyomei.DeleteGoyomeiList(dtoList[i].CdGymelist);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 予約削除区分を更新する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="Cstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <param name="deleteOrRestoreFlg">削除/復元フラグ(0:復元　1:削除)</param>
+        public void UpdateKbDelReserve(string cdKaisya, string cdTenpo, decimal Cstmr, decimal cdVcl, string dtYoyaku, string tmYotei, string deleteOrRestoreFlg)
+        {
+            this.DbContext.Goyomei.UpdateKbDelReserve(cdKaisya, cdTenpo, Cstmr, cdVcl, dtYoyaku, tmYotei, deleteOrRestoreFlg);
         }
     }
 }
