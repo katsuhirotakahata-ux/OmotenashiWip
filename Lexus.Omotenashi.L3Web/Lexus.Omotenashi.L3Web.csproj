@@ -167,6 +167,7 @@
     <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Controllers\SC9L30332Controller.cs" />
     <Compile Include="Controllers\SC9L30333Controller.cs" />
@@ -786,6 +787,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00248\Index.cshtml">
       <Link>Views\SC9L00248\Index.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L09912\Index.cshtml">
+      <Link>Views\SC9L09912\Index.cshtml</Link>
     </Content>
     <None Include="Properties\PublishProfiles\L3.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />

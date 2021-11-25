@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "DD_SYKNMANR, DD_SYODOTOR, NU_SOUKOUKM, MJ_MEM, MJ_SIYOSYA, CD_STATUS, "
               + "CD_VCL, CD_CSTMR, CD_RTT, CD_TODOID, CD_TNTSC, NO_TEL, DD_HKYOTEI, TM_HKYOTEI, "
               + "DD_SGYOED, TM_SGYOED, KB_EXTBIRTH, KB_EXTECARE, KB_EXTVIP, KB_LYOYAKU, "
-              + "MJ_SNTAGYME, KB_DELETE  "
+              + "MJ_SNTAGYME, KB_DELETE, KB_SENSHA, KB_TOROKMOT  "
               + "FROM TVWL101T "
               + "WHERE CD_YOYAKU = :CD_YOYAKU ";
 
@@ -197,6 +197,39 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.Fill(dt, command);
             }
             return dt;
+        }
+
+        /// <summary>
+        /// 予約に紐づく洗車Noを取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        public decimal? GetNoWash(decimal yoyakuCd)
+        {
+            decimal? Nowash = null;
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT NO_WASH ");
+                sql.AppendLine("   FROM TVWL315T ");
+                sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");   
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", yoyakuCd);
+
+                // 実行
+                this.Fill(dt, command);
+
+                //実行結果を格納
+                var dto = new TVWL315T_DTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                Nowash = dto.NoWash == 0 ? null : (decimal?)dto.NoWash;
+            }
+            return Nowash;
         }
     }
 }

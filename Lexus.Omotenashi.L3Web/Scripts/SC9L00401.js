@@ -20,8 +20,17 @@ SC9L00401.CONST = {
   RESULT_CODE: {
     SUCCESS: "0",
     INPUT_ERROR: "1001",
+    AI21_UNAVAILABLE: "9998",
     SYSYEM_ERROR: "9999"
   },
+};
+
+/**
+ * URL定義 ※本スクリプトの呼出元で設定すること
+ */
+SC9L00401.URL = {
+    /* 想定値 = Url.Content(WebUtil.PathPrefix + "/SC9L09912") */
+    AI21_UNAVAILABLE: null
 };
 
 /**
@@ -86,6 +95,8 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
             } else {
                 $('#header-logo').attr({ 'src': channelLogo, 'alt': 'CHANNEL' });
             }
+        } else if (data.ResultCode == SC9L00401.CONST.RESULT_CODE.AI21_UNAVAILABLE) {
+            location.href = SC9L00401.URL.AI21_UNAVAILABLE + '/index';
         }
     },
     error: function (data) {}

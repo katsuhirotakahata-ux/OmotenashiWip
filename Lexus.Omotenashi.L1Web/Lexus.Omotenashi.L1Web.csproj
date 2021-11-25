@@ -148,6 +148,7 @@
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
+    <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Controllers\SC9L10101Controller.cs" />
     <Compile Include="Controllers\SC9L10108Controller.cs" />
     <Compile Include="Controllers\SC9L10109Controller.cs" />
@@ -541,6 +542,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00230.cshtml">
       <Link>Views\Shared\_OC9L00230.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L09912\Index.cshtml">
+      <Link>Views\SC9L09912\Index.cshtml</Link>
+    </Content>
     <None Include="Properties\PublishProfiles\L1.pubxml" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -553,8 +557,10 @@
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\chipList_active.jpg" />
     <Content Include="Image\Common\button_black1.png" />
+    <Content Include="Image\Common\button_blue.png" />
     <Content Include="Image\Common\close1.png" />
     <Content Include="Image\Common\close_button2.png" />
+    <Content Include="Image\Common\dropdown2.png" />
     <Content Include="Image\Common\human1.png" />
     <Content Include="Image\Common\Search1.png" />
     <Content Include="Image\Common\vehicle1.png" />
@@ -638,6 +644,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
       <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
       <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L1Biz\Lexus.Omotenashi.L1Biz.csproj">
       <Project>{8859c59d-a5d9-48a1-adb1-b74547854d48}</Project>

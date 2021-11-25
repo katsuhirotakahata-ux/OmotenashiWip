@@ -22,6 +22,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.Util
             string message = BuildMessage(args);
 
             LoggerProvider.GetTraceLogger().Debug(message);
+            Console.WriteLine(message);
         }
 
         public static void Info(params object[] args)
@@ -29,6 +30,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.Util
             string message = BuildMessage(args);
 
             LoggerProvider.GetTraceLogger().Info(message);
+            Console.WriteLine(message);
         }
 
         public static void Warn(params object[] args)
@@ -36,6 +38,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.Util
             string message = BuildMessage(args);
 
             LoggerProvider.GetTraceLogger().Warn(message);
+            Console.Error.WriteLine(message);
         }
 
         public static void Error(params object[] args)
@@ -43,6 +46,7 @@ namespace Lexus.Omotenashi.BC9L09909Common.Util
             string message = BuildMessage(args);
 
             LoggerProvider.GetTraceLogger().Error(message);
+            Console.Error.WriteLine(message);
         }
 
         public static void Fatal(params object[] args)
@@ -50,8 +54,8 @@ namespace Lexus.Omotenashi.BC9L09909Common.Util
             string message = BuildMessage(args);
 
             LoggerProvider.GetTraceLogger().Fatal(message);
+            Console.Error.WriteLine(message);
         }
-
 
         public static void TraceSQL(params object[] args)
         {

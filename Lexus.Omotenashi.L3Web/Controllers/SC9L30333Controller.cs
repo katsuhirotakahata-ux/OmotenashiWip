@@ -67,6 +67,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion プロパティ
 
+        #region 定数
+        /// <summary>
+        /// エラーコード(戻り値)
+        /// </summary>
+        private const int RET_ERROR = -1;
+
+        /// <summary>
+        /// エラーコード(一意制約エラー)
+        /// </summary>
+        private const int DB_DUPLICATE = -2;
+        #endregion
+
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
@@ -300,14 +312,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
                     if (model.Id == 0)
-                        throw new ArgumentException(string.Format("来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}", rttId, chipNo));
+                    {
+                        // 再検索
+                        var dto2 = dbService.GetTable(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+                        if (dto2.kbDelete == "0" && !dto2.ddTaiten.HasValue)
+                        {
+                            var forLogCdTableNo = dto.cdTableNo == null ? "<null>" : dto.cdTableNo;
+                            var forLogCdTableNo2 = dto2.cdTableNo == null ? "<null>" : dto2.cdTableNo;
+
+                            // 1度消えて復活した場合※ほぼ発生しないと思われるが退店→復元のタイミングが合えば発生する？
+                            throw new ArgumentException(string.Format(
+                                "来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}, 店内エリアコード=[{2} -> {3}], テーブルNo=[{4} -> {5}]"
+                                , rttId, chipNo
+                                , dto.cdTArea, dto2.cdTArea
+                                , forLogCdTableNo, forLogCdTableNo2));
+                        }
+                        else
+                        {
+                            return new EmptyResult();
+                        }
+                    }
 
                     return PartialView("_SC9L30337", model);
                 }
                 catch (Exception ex)
                 {
                     Log.Error(cp.TraceProgress(ex.ToString()));
-                    return new EmptyResult();
+                    return Json(-1);
                 }
                 finally
                 {
@@ -550,9 +581,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(RET_ERROR);
             }
             finally
             {
@@ -615,9 +646,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(RET_ERROR);
             }
             finally
             {
@@ -745,9 +776,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(RET_ERROR);
             }
             finally
             {
@@ -913,10 +944,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
 
+            var ret = RET_ERROR;
+
             try
             {
                 Context.Start();
-                var ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, chipNo, delayCheck, compCheck);
+                
+                // 作業完了報告登録
+                ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, chipNo, delayCheck, compCheck);
+                
                 Context.Success();
 
                 string kbn = null;
@@ -948,9 +984,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                // 一意制約違反でcatchされた場合はデータ重複エラーのエラーコードをセットする
+                if (ex.Message.Contains(PgConst.OracleErrCode.UniqueConstraint))
+                {
+                    ret = DB_DUPLICATE;
+                }
+
+                switch (ret)
+                {
+                    case DB_DUPLICATE:    // ORA-00001:一意制約違反
+                        Log.Info(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        break;
+                    default:
+                        Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                        break;
+                }
+
+                this.Context.Abort();
+
+                return Json(ret);
             }
             finally
             {

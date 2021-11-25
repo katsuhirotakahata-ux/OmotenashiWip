@@ -1125,3 +1125,38 @@
     white-space: pre-line;
     background-color: transparent;
 }
+
+/* 確認ダイアログ関連 */
+.confirm-cancel-button {
+  color: #fff;
+  background-color: #33f;
+  width: 200px;
+  height: 60px;
+}
+
+  .confirm-cancel-button:hover {
+    color: #fff;
+  background-color: #66f;
+  }
+
+  .confirm-cancel-button:focus {
+    color: #fff;
+  background-color: #66f;
+  }
+
+.confirm-ok-button {
+  color: #fff;
+  background-color: #33f;
+  width: 200px;
+  height: 60px;
+}
+
+  .confirm-ok-button:hover {
+  color: #fff;
+  background-color: #66f;
+  }
+
+  .confirm-ok-button:focus {
+  color: #fff;
+  background-color: #66f;
+  }

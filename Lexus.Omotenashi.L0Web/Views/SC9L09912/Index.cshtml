@@ -1,0 +1,168 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L09912Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <title>ai21稼働時間外エラー画面</title>
+
+    <meta name="Author" content="" />
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="~/Content/Common.css">
+    <style type="text/css">
+        html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+        abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+        small, strong, sub, sup, var, b, i,
+        dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+        table, caption, tbody, tfoot, thead, tr, th, td,
+        article, aside, canvas, details, figcaption, figure, 
+        footer, header, hgroup, menu, nav, section, summary,
+        time, mark, audio, video {
+            margin:0;
+            padding:0;
+            border:0;
+            outline:0;
+            font-size:100%;
+            vertical-align:baseline;
+            background:transparent;
+        }
+
+        html {
+            overflow:hidden;
+            -ms-touch-action: manipulation; 
+            -moz-user-select: none; /* Firefox */
+            -ms-user-select: none; /* Internet Explorer */
+            -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+            -webkit-user-select: none; /* Chrome, Safari, and Opera */
+            -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+        }
+
+        html,body {
+	        scrollbar-base-color:#000;
+	        scrollbar-face-color:#4a4a4a;
+	        scrollbar-track-color:#303030;
+	        scrollbar-arrow-color:#c2c2c2;
+	        scrollbar-highlight-color:#767676;
+	        scrollbar-shadow-color:#767676;
+	        scrollbar-3dlight-color:#767676;
+	        scrollbar-darkshadow-color:#1c1c1c;
+            height: 100%;
+        }
+
+        article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
+            display:block;
+        }
+
+        ul {
+            list-style:none;
+        }
+
+        *, *::after, *::before {
+            -webkit-box-sizing: border-box;
+               -moz-box-sizing: border-box;
+                 -o-box-sizing: border-box;
+                -ms-box-sizing: border-box;
+                    box-sizing: border-box;
+        }
+
+        body {
+	        background: #595959;
+	        font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	        font-size:25px;
+	        color: #dee1e3;
+            overflow:hidden;
+        }
+
+        .header{
+	        height: 71px;
+            background: #000;
+	        position:relative;
+        }
+        .log{
+            position: absolute;
+            top: 0px;
+            left: 10px;
+	        text-align:center;
+	        padding-top:12px;
+	        font-weight:bold;
+	        margin:0;
+        }
+        .title{
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+	        text-align:center;
+	        font-weight:400;
+	        font-size:50px;
+	        margin:0;
+            text-shadow: 0px 0px 0px #696969;
+            height:71px;
+            line-height:71px;
+            font-family: Nobel;
+        }
+        #errorArea
+        {
+            width:100%; 
+            height:100%; 
+            vertical-align: middle;
+            background: url('../Image/background1.png') no-repeat;
+            position: relative;
+        }
+        .closeBtn {
+            width:225px; 
+            height:50px; 
+            text-align: center; 
+            color: #ffffff;
+            font-size: 20px;
+            background-image: url("../Image/button_blue.png");
+            background-size: 102% 102%;
+            background-repeat: no-repeat;
+            border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-right: -50%;
+            transform: translate(-50%, -50%);
+        }
+        .errorTitle {
+            font-size: 40px;
+            font-weight: bold;
+            padding-top: 75px;
+            padding-left: 50px;
+        }
+        .errorContents {
+            padding-left: 75px;
+        }
+    </style>
+    <script type="text/javascript">
+        // ブラウザを閉じる関数
+        function closeWindow() {
+            // ブラウザを閉じる時に、IE特有の「ウィンドウは表示中のWebページにより
+            // 閉じられようとしています。このウィンドウを閉じますか？」のPOPが
+            // 表示されないように制御
+            window.open('about:blank', '_self').close();
+        }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <div id="headerArea" class="header">
+        <div class="log"></div>
+        <div class="title"></div>
+    </div>
+    <!-- End Header -->
+
+    <div id="errorArea">
+        <p class="errorTitle">稼働時間外</p>
+        <p class="errorContents">ai21稼働時間外です。</p>
+        <button class="closeBtn" onclick="closeWindow();">閉じる</button>
+    </div>
+</body>
+</html>

@@ -12,6 +12,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Text;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -95,6 +96,22 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             Log.Trace(string.Format("Begin. date:{0},displayMode:[1],searchFlag:[2],searchText:[3]", date, displayMode, searchFlag, searchText));
 
             SC9L10101Model todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date, displayMode, searchFlag, searchText);
+
+            // 入出庫区分の編集
+            foreach (SC9L10101DTO reservation in todoList.reservationList)
+            {
+                // 登録元区分を取得する
+                string kbTorokmot = this.Context.SC9L10101Service.GetKbTorokmot(reservation.CdYoyaku);
+
+                // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
+                // 入出庫区分と名称を空固定に変更する
+                if (kbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ
+                    || kbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ)
+                {
+                    reservation.CdNyusyukko = string.Empty;
+                    reservation.MjNyusyukko = string.Empty;
+                }
+            }
 
             // 設定値マスタから洗車管理区分取得
             todoList.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
@@ -207,29 +224,38 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Context.Start();
 
                 var cdyoyakus = yoyakuCd.Split(',');
+                //代表予約ID
+                decimal repCdYoyaku = decimal.Parse(cdyoyakus[0]);
 
+                var dto = l0Context.ReservationService.GetReservationCustomerInfo(repCdYoyaku);
 
-                // 2018/08/24 おもてなし-920対応 ken.takeuchi START
                 int delete = 0;
 
-                foreach (var cdyoyaku in cdyoyakus)
+                // 来店中か判断
+                if (l0Context.ReservationService.IsVisit(repCdYoyaku, "2"))
                 {
-                    // 来店中か判断
-                    if (l0Context.ReservationService.IsVisit(decimal.Parse(cdyoyaku), "2"))
+                    result = "7000";
+                    message = Message[Msg.MSG10101002];
+                }
+                else
+                {
+                    foreach (var cdyoyaku in cdyoyakus)
                     {
-                        result = "7000";
-                        message = Message[Msg.MSG10101002];
-                        break;
+
+                        delete = this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+
+                        if (delete != 0)
+                        {
+                            result = "8000";
+                            break;
+                        }
                     }
-
-                    delete = this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
-
-                    if (delete != 0)
+                    if (delete == 0)
                     {
-                        result = "8000";
-                        break;
+                        //ご用命情報の更新
+                        l0Context.GoyomeiService.UpdateKbDelReserve(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei, L0Constant.TVWL021TConst.KB_DELRESERVE.Delete);
+                        l0Context.GoyomeiService.UpdateGoyomeiAggregation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, repCdYoyaku);
                     }
-                // 2018/08/24 おもてなし-920対応 ken.takeuchi END
                 }
 
                 // 正常終了時
@@ -327,9 +353,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// 予約チップの復元処理
         /// </summary>
         /// <param name="yoyakuCd">復元対象の予約ID(複数の場合は[,]区切り)</param>
+        /// <param name="aliveSameReserveFlg">同日同時刻の同一顧客予約有無</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult DeleteCancelReservation(string yoyakuCd)
+        public ActionResult DeleteCancelReservation(string yoyakuCd, bool aliveSameReserveFlg)
         {
             string message = string.Empty;
             string result = "0";
@@ -344,6 +371,10 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Context.Start();
 
                 var cdyoyakus = yoyakuCd.Split(',');
+                //代表予約ID
+                decimal repCdYoyaku = decimal.Parse(cdyoyakus[0]);
+
+                ReservationCustomerDTO dto = l0Context.ReservationService.GetReservationCustomerInfo(repCdYoyaku);
 
                 bool deleteFlg = true;
                 foreach (var cdyoyaku in cdyoyakus)
@@ -354,6 +385,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         break;
                     }
                 }
+                //ご用命情報の更新
+                l0Context.GoyomeiService.UpdateKbDelReserve(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei, L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
+                if (aliveSameReserveFlg == true)
+                {
+                    l0Context.GoyomeiService.DeleteOverlappingGoyomei(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
+                }
+                l0Context.GoyomeiService.UpdateGoyomeiAggregation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, repCdYoyaku);
+
                 if (deleteFlg)
                 {
                     // コミット
@@ -382,6 +421,30 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             }
 
             return Json(new { ResultCode = result, Message = message });
+        }
+        
+        /// <summary>
+        /// 同日同時刻に同一顧客車両の予約が存在するかチェック
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>同日同時刻の同一顧客予約有無</returns>
+        public ActionResult CheckAlive(string yoyakuCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
+
+            string message = string.Empty;
+
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
+            ReservationCustomerDTO dto = l0Context.ReservationService.GetReservationCustomerInfo(decimal.Parse(yoyakuCd));
+
+            bool aliveSameReserveFlg = l0Context.PurposeService.CheckAlive(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
+
+            if(aliveSameReserveFlg){
+                message = Message[Msg.MSG10101003];
+            }
+
+            return Content(JsonConvert.SerializeObject(new { AliveSameReserveFlg = aliveSameReserveFlg,Message = message }), "application/json");
         }
 
         #endregion

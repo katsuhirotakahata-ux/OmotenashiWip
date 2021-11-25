@@ -172,6 +172,7 @@
     <Compile Include="Controllers\CommonController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\IC9L09913Controller.cs" />
     <Compile Include="Controllers\OC9L00102Controller.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
@@ -208,6 +209,7 @@
     <Compile Include="Controllers\SC9L09813Controller.cs" />
     <Compile Include="Controllers\SC9L09815Controller.cs" />
     <Compile Include="Controllers\SC9L09816Controller.cs" />
+    <Compile Include="Controllers\SC9L09912Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -658,6 +660,7 @@
     <Content Include="Views\SC9L09813\Index.cshtml" />
     <Content Include="Views\SC9L09815\Index.cshtml" />
     <Content Include="Views\SC9L09816\Index.cshtml" />
+    <Content Include="Views\SC9L09912\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

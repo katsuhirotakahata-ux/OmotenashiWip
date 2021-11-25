@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.BC9L09906Common.DbUtil;
+﻿using Lexus.Omotenashi.BC9L09906Common.DbUtil;
 using Lexus.Omotenashi.BC9L09906Common.Util;
+using System;
 
 namespace Lexus.Omotenashi.BC9L09906Common.MVCUtil
 {
@@ -76,7 +72,12 @@ namespace Lexus.Omotenashi.BC9L09906Common.MVCUtil
 
         public void Abort()
         {
-            this._context.Rollback();
+            if (this._context != null
+                && this._context.Connection != null
+                && this._context.CurrentTransaction != null)
+            {
+                this._context.Rollback();
+            }
         }
     }
 }

@@ -210,6 +210,31 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Comstore = "4";
             }
+
+            /// <summary>
+            /// 予約削除区分
+            /// </summary>
+            public static class KB_DELRESERVE
+            {
+                /// <summary>
+                /// 未削除:0
+                /// </summary>
+                public static readonly string Alive = "0";
+
+                /// <summary>
+                /// 削除済:1
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
+
+            /// <summary>
+            /// ご用命コード
+            /// </summary>
+            public static class CD_GOYOMEI
+            {
+                public static readonly string Flee = "0  ";
+            }
+
         }
 
         #endregion
@@ -560,6 +585,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// 設定値コード
                     /// </summary>
                     public static readonly string CdSetting = "0029";
+                }
+
+                /// <summary>
+                /// ai21稼働判定-閾値(分)
+                /// </summary>
+                public static class Ai21OperatingDecisionThreshold
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0047";
                 }
             }
 
@@ -1072,6 +1108,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string On = "1";
             }
+
+            /// <summary>
+            /// システム区分
+            /// </summary>
+            public static class KB_SYSTEM
+            {
+                /// <summary>
+                /// ai21
+                /// </summary>
+                public static readonly string Ai21 = "01";
+            }
         }
 
         #endregion
@@ -1213,5 +1260,24 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region ai21運用情報連携取得IF 定数値
+
+        /// <summary>
+        /// ai21運用情報連携取得IFクラス
+        /// </summary>
+        public static class IC9L09913Const
+        {
+            /// <summary>
+            /// ai21接続可否-ai21利用可
+            /// </summary>
+            public const string AI21_AVAILABLE = "0";
+
+            /// <summary>
+            /// ai21接続可否-ai21利用不可
+            /// </summary>
+            public const string AI21_UNAVAILABLE = "1";
+        }
+
+        #endregion
     }
 }

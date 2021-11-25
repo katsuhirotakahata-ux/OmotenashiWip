@@ -45,8 +45,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var dataList = new List<SC9L09816SmbRaitenMokuteki>();
 
+            // レクサス店フラグの取得
+            bool isLexus = ServiceContext.StoreTypeService.IsLexus(cdKaisya, cdTenpo);
+
             // 来店目的(SMB)情報取得
-            List<VisitPurposeInfoDTO> raitenMokutekiDto = this.DbContext.SC9L09816.GetRaitenMokutekiInfoList(cdKaisya, cdTenpo);
+            List<VisitPurposeInfoDTO> raitenMokutekiDto = this.DbContext.SC9L09816.GetRaitenMokutekiInfoList(cdKaisya, cdTenpo, isLexus);
 
             dataList = setSmbRaitenMokutekiList(raitenMokutekiDto);
 

@@ -241,5 +241,11 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="NoGyotai">業態コード</param>
         bool CheckContainQuestionMark(string NoGyotai);
+
+        /// <summary>
+        /// 予約に紐づく洗車Noを取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        decimal? GetNoWash(string yoyakuCd);
     }
 }

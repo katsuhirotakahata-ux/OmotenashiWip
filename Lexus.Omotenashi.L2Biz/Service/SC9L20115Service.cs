@@ -78,7 +78,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
             ret.dispAreaType = type;
             ret.kaisyaCode = kaisyaCd;
             ret.tenpoCode = tenpoCd;
-            ret.VisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, type, cameraCd);
+
+            var tempVisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, type, cameraCd);
+
+            // 入出庫区分の編集
+            foreach (SC9L20115VisitChipData visitChip in tempVisitChipList)
+            {
+                // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
+                // 入出庫区分と名称を空固定に変更する
+                if (visitChip.KbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ
+                    || visitChip.KbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.NextICJ)
+                {
+                    visitChip.CdNyusyukko = string.Empty;
+                    visitChip.MjKatudo = string.Empty;
+                }
+            }
+            ret.VisitChipList = tempVisitChipList;
             return ret;
         }
 

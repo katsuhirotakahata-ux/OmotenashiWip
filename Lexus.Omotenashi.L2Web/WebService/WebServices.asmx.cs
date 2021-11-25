@@ -26,6 +26,11 @@ using System.Diagnostics;
 using System.Linq;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Api;
+using System.Net;
+using System.Collections.Specialized;
+using System.Web;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -113,6 +118,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string ResultCode_DataRequired = "1101";
 
         /// <summary>
+        /// 終了コード：システムエラー
+        /// </summary>
+        private const string ResultCode_SystemError = "9999";
+
+        /// <summary>
         /// 受付ｽﾃｰﾀｽ「00：未処理」
         /// </summary>
         private const string CONST_UKETSUKECODE_00 = "00";
@@ -185,6 +195,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
         #endregion
 
+        /// <summary>
+        /// ai21運用情報連携取得IF-URL取得キー
+        /// </summary>
+        private const string IC9L09913_URL_KEY = "URL_IC9L09913";
+
         #endregion
 
         #region プロパティ
@@ -256,8 +271,39 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
                 l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
+
+                try
+                {
+                    // ai21稼働時間外チェック
+                    // ai21運用情報連携取得IFにPOST送信して結果を得る
+                    string url = ConfigurationManager.AppSettings[IC9L09913_URL_KEY];
+                    byte[] responseData = null;
+                    using (WebClient webClient = new WebClient())
+                    {
+                        responseData = webClient.UploadValues(url, new NameValueCollection());
+                    }
+
+                    string isAi21Usable = Encoding.UTF8.GetString(responseData);
+
+                    // ai21稼働時間外の場合、システムエラーとして処理を終了する
+                    if (L0Constant.IC9L09913Const.AI21_UNAVAILABLE == isAi21Usable)
+                    {
+                        throw new WebServiceAi21Exception(ResultCode_SystemError, "ai21稼働時間外エラー");
+                    }
+                }
+                catch (WebServiceAi21Exception)
+                {
+                    // ai21稼働時間外エラーの場合は例外をそのままスローし、大元のcatch文で処理する
+                    throw;
+                }
+                catch (Exception e)
+                {
+                    // 通信エラーなど、例外が発生した場合は処理継続
+                    Log.Info(e.Message);
+                    Log.Info(e.StackTrace);
+                }
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
@@ -512,6 +558,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 予定情報よりおもてなし車両Entityを生成
                             decimal CdVcl = string.IsNullOrWhiteSpace(firstRow.CdVcl) ? 0 : decimal.Parse(firstRow.CdVcl);
                             carEntity = l2ServiceContext.IC9L20101Service.GetCarInfo(CdVcl, CdCstmr);
+
+                            //予約情報にSMB予約IDがある かつ 洗車区分が「洗車あり」または「エンジニア洗車」 かつ 登録元区分が「SMB」の場合
+                            if (!string.IsNullOrEmpty(firstRow.CdSmbyoyaku) &&
+                            (firstRow.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri ||
+                                firstRow.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
+                            firstRow.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+                            {
+                                notifyEntity.NoWash = l2ServiceContext.IC9L20101Service.GetNoWash(firstRow.CdYoyaku);
+                                //残課題対応_21PRJ00165　配信後の不具合対応のため追加
+                                notifyEntity.NoWash = null;
+                            }
 
                             // 来店目的の数、予約リストテーブルを生成
                             foreach (ReservationModel item in resModelList)
@@ -1153,6 +1210,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     #endregion
                 }
+            }
+            catch (WebServiceAi21Exception wex)
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+
+                // ai21稼働時間外エラーである場合はエラーログを出力しない
+                Log.Trace(wex.ToString());
             }
             catch (WebServiceException wex)
             {
