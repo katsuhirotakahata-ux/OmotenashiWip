@@ -340,23 +340,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 洗車区分判定
                 SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
-                bool isSmbYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(raitenTutiDto.CdRtt);
-
-
                 if (sModel.Result)
                 {
+                    bool isSmbYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(raitenTutiDto.CdRtt);
                     if (isSmbYoyaku)
                     {
                         // 引渡予定日時を取得する。
-                        // 洗車待ち時間.洗車終了予定時間 = 来店予定リストDB.引渡年月日
                         DataTable hikiwatashiDateTable = this.DbContext.ReceptionRepository.GetHikiwatashiYoteiDate(raitenTutiDto.CdRtt);
+                        washWaitInfo = new WashWaitInfo();
+                        
                         if (hikiwatashiDateTable.Rows.Count > 0)
                         {
-                            string hikiwatashiDate = hikiwatashiDateTable.Rows[0]["DD_HKYOTEI"].ToString() + hikiwatashiDateTable.Rows[0]["TM_HKYOTEI"].ToString();
-                            washWaitInfo = new WashWaitInfo();
-                            washWaitInfo.WashEndTime = DateTime.Parse(hikiwatashiDate);
+                            // 洗車待ち時間.洗車終了予定時間 = 来店予定リストDB.引渡年月日
+                            DateTime mDate;
+                            DateTime mTime;
+                            DateTime.TryParseExact(hikiwatashiDateTable.Rows[0]["DD_HKYOTEI"].ToString(), "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                            DateTime.TryParseExact(hikiwatashiDateTable.Rows[0]["TM_HKYOTEI"].ToString(), "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+                            DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+
+                            washWaitInfo.WashEndTime = WashCompTime;
                         }
-                        
                         return washWaitInfo;
                     }
                     else

@@ -547,17 +547,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             kbSensha = sModel.KbSensha;
                             if (sModel.Result)
                             {
-                                // 洗車枠の取り直しを実施
-                                DateTime mDate;
-                                DateTime mTime;
-                                DateTime.TryParseExact(ddModori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
-                                DateTime.TryParseExact(tmModori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
-
-                                DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
                                 // SMB予約であるか
-                                bool sYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(purpose.CdRtt);
-                                if (sYoyaku == false)
+                                bool isYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(purpose.CdRtt);
+                                if (isYoyaku == false)
                                 {
+                                    // 洗車枠の取り直しを実施
+                                    DateTime mDate;
+                                    DateTime mTime;
+                                    DateTime.TryParseExact(ddModori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                                    DateTime.TryParseExact(tmModori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+                                    DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+
                                     var washWaitInfo = this.ServiceContext.VehicleWash.SetReservWashKeep(cdKaisya, cdTenpo, "2", purpose.CdVcl, null, purpose.CdRtt, WashCompTime);
 
                                     // 取得した値で来店通知テーブルの洗車予約情報を更新

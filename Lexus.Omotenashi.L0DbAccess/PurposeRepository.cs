@@ -945,16 +945,16 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
          
             StringBuilder sql = new StringBuilder();
+            DbCommand command = this.Connection.CreateCommand();
             sql.Append("SELECT t101.CD_SMBYOYAKU, t101.KB_TOROKMOT ");
             sql.Append("FROM TVWL225T t225");
             sql.Append("  INNER JOIN TVWL101T t101");
             sql.Append("  ON t225.CD_YOYAKU = t101.CD_YOYAKU ");
             sql.Append("WHERE t225.CD_RTT = :CD_RTT ");
 
-            DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
             command.Add(":CD_RTT", cdRtt);
-            var dt = new DataTable();
+            DataTable dt = new DataTable();
             this.Fill(dt, command);
             // 1件も取得できない場合はfalse
             if (dt.Rows.Count > 0)

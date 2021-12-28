@@ -769,7 +769,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.Append("WHERE t225.CD_RTT = :CD_RTT ");
 
             command.CommandText = sql.ToString();
-            command.Add(":CD_RTT", 09999999);
+            command.Add(":CD_RTT", cdRtt);
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
