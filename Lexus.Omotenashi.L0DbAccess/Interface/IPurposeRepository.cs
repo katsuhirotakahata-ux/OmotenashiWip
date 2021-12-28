@@ -184,5 +184,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>洗車区分</returns>
         string GetSenshaKb(string cdKaisya, string cdTenpo, decimal cdRtt);
+
+        /// <summary>
+        /// SMB予約か判定します。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True/False</returns>
+        bool IsSmbReservation(decimal cdRtt);
     }
 }

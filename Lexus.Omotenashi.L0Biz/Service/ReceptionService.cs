@@ -340,11 +340,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 洗車区分判定
                 SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
+                bool isSmbYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(raitenTutiDto.CdRtt);
+
+
                 if (sModel.Result)
                 {
-                    // 洗車予約が未取得の場合洗車予約を作成する
-                    washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+                    if (isSmbYoyaku)
+                    {
+                        // 引渡予定日時を取得する。
+                        // 洗車待ち時間.洗車終了予定時間 = 来店予定リストDB.引渡年月日
+                        DataTable hikiwatashiDateTable = this.DbContext.ReceptionRepository.GetHikiwatashiYoteiDate(raitenTutiDto.CdRtt);
+                        if (hikiwatashiDateTable.Rows.Count > 0)
+                        {
+                            string hikiwatashiDate = hikiwatashiDateTable.Rows[0]["DD_HKYOTEI"].ToString() + hikiwatashiDateTable.Rows[0]["TM_HKYOTEI"].ToString();
+                            washWaitInfo = new WashWaitInfo();
+                            washWaitInfo.WashEndTime = DateTime.Parse(hikiwatashiDate);
+                        }
+                        
+                        return washWaitInfo;
+                    }
+                    else
+                    {
+                        // 洗車予約が未取得の場合洗車予約を作成する
+                        washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+                    }
                 }
+                
             }
 
             // 取得した値で来店通知テーブルの洗車予約情報を更新

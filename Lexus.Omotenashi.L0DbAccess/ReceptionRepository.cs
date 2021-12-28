@@ -750,6 +750,31 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
+
+        /// <summary>
+        /// 引渡予定日時を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>引渡予定日時</returns>
+        public DataTable GetHikiwatashiYoteiDate(decimal cdRtt)
+        {
+
+            StringBuilder sql = new StringBuilder();
+            DbCommand command = this.Connection.CreateCommand();
+
+            sql.Append("SELECT t101.DD_HKYOTEI, t101.TM_HKYOTEI ");
+            sql.Append("FROM TVWL225T t225");
+            sql.Append("  INNER JOIN TVWL101T t101");
+            sql.Append("  ON t225.CD_YOYAKU = t101.CD_YOYAKU ");
+            sql.Append("WHERE t225.CD_RTT = :CD_RTT ");
+
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", 09999999);
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
         
         #endregion
 

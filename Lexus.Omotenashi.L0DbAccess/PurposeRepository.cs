@@ -936,5 +936,38 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return kbSensha;
         }
+        /// <summary>
+        /// SMB予約であるかを判定する。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True/False</returns>
+        public bool IsSmbReservation(decimal cdRtt)
+        {
+         
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT t101.CD_SMBYOYAKU, t101.KB_TOROKMOT ");
+            sql.Append("FROM TVWL225T t225");
+            sql.Append("  INNER JOIN TVWL101T t101");
+            sql.Append("  ON t225.CD_YOYAKU = t101.CD_YOYAKU ");
+            sql.Append("WHERE t225.CD_RTT = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", cdRtt);
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            // 1件も取得できない場合はfalse
+            if (dt.Rows.Count > 0)
+            {
+                if (dt.Rows[0]["KB_TOROKMOT"].ToString() == "01")
+                {
+                    return true;
+                }
+                return false;
+            }
+
+            // 上記に当てはまらない場合
+            return false;
+        }
     }
 }
