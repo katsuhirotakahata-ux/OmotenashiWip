@@ -356,9 +356,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             DateTime mTime;
                             DateTime.TryParseExact(hikiwatashiDateTable.Rows[0]["DD_HKYOTEI"].ToString(), "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
                             DateTime.TryParseExact(hikiwatashiDateTable.Rows[0]["TM_HKYOTEI"].ToString(), "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
-
                             DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
-
                             washWaitInfo.WashEndTime = WashCompTime;
                         }
                         return washWaitInfo;

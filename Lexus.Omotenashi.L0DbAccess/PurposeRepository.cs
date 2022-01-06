@@ -959,7 +959,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 1件も取得できない場合はfalse
             if (dt.Rows.Count > 0)
             {
-                if (dt.Rows[0]["KB_TOROKMOT"].ToString() == "01")
+                if (dt.Rows[0]["KB_TOROKMOT"].ToString() == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
                 {
                     return true;
                 }
