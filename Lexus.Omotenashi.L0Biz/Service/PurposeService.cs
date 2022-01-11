@@ -525,9 +525,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
 
-                // 受付完了以降で洗車が伴う目的が追加された場合、洗車実施（実績の紐づけ）
+                // 受付完了以降で目的コードが('20'(洗車)か'40' (サービス飛込))の場合、洗車実施（実績の紐づけ）
+                // 受付完了しているか
                 if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
                 {
+                    // 洗車
                     if (IsCarWashReservation(purposeList))
                     {
                         if (noWash == null || noWash == 0)
@@ -538,7 +540,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 洗車枠の確保と実施（実績の紐づけ）を行う
                             this.ServiceContext.PurposeService.UpdateCarWashInfo(cdKaisya, cdTenpo, purpose.CdRtt);
                         }
-
+                        // 休憩外出か外出で時間が入力されているか。
                         if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) || 
                             L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(fgKyukeigaisyutu)) && !string.IsNullOrEmpty(tmModori))
                         {
