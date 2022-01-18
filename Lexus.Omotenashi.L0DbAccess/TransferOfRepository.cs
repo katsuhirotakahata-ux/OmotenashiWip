@@ -26,14 +26,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 申し送りリストを取得します
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="cdVcl">車両ID</param>
         /// <param name="ddTutied">通知終了日</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdRtuke">完了来店受付ID</param>
         /// <returns>申し送りリスト</returns>
-        public List<TransferOfDTO> GetTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, decimal cdRtuke = 0)
+        public List<TransferOfDTO> GetTransferOfList(string ddTutied, decimal cdYoyaku, decimal cdRtt, decimal cdRtuke = 0)
         {
             StringBuilder sql = new StringBuilder();
             DbCommand command = this.Connection.CreateCommand();
@@ -47,19 +45,24 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , CD_RTUKE");
             sql.AppendLine("     , CD_MOUSI");
             sql.AppendLine("  FROM TVWL022T");
-            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
-            sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
-            sql.AppendLine("   AND CD_VCL = :CD_VCL");
+            if (cdRtt != 0)
+            {
+                // 来店通知IDが存在する場合、来店通知IDを検索条件とする
+                sql.AppendLine(" WHERE CD_RTT = :CD_RTT");
+                command.Add(":CD_RTT", cdRtt);
+            }
+            else
+            {
+                // 来店通知IDが存在しない場合、予約IDを検索条件とする
+                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
+                command.Add(":CD_YOYAKU", cdYoyaku);
+            }
+
             sql.AppendLine("   AND ( CD_STATUS = :CD_STATUS1 OR CD_STATUS = :CD_STATUS2 )");
             sql.AppendLine("   AND (");
             sql.AppendLine("          ((KB_TUTI = :KB_THIS_TIME OR KB_TUTI = :KB_EVERY_TIME) AND CD_STATUS = :CD_STATUS)");
             sql.AppendLine("       OR (KB_TUTI = :KB_PERIOD_DESIGNATION AND (DD_TUTIED IS NULL OR DD_TUTIED >= :DD_TUTIED))");
 
-            command.Add(":CD_KAISYA", cdKaisya);
-            command.Add(":CD_TENPO", cdTenpo);
-            command.Add(":CD_CSTMR", cdCstmr);
-            command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_STATUS1", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
             command.Add(":CD_STATUS2", L0Constant.TVWL022TConst.CD_STATUS.Complete);
             command.Add(":KB_THIS_TIME", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
@@ -99,7 +102,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdMousi">申し送り事項コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdStatus">ステータス</param>
-        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtt, string cdStatus)
+        /// <param name="cdYoyaku">予約ID</param>
+        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtt, string cdStatus, decimal cdYoyaku)
         {
             string sql =
                 "INSERT INTO TVWL022T( "
@@ -120,6 +124,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_SKSIKINO "
               + "     , CD_KSNKINO "
               + "     , CD_MOUSI "
+              + "     , CD_YOYAKU "
+              + "     , CD_RTT "
               + ") "
               + "VALUES ( "
               + "       TVWL022S.NEXTVAL "
@@ -138,14 +144,17 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :CD_KSNSYA "
               + "     , :CD_SKSIKINO "
               + "     , :CD_KSNKINO ";
-              if (string.IsNullOrEmpty(cdMousi))
+            if (string.IsNullOrEmpty(cdMousi))
             {
-                sql = sql + " , null) ";
+                sql = sql + " , null ";
             }
             else
             {
-                sql = sql + " , :CD_MOUSI) ";
+                sql = sql + " , :CD_MOUSI ";
             }
+
+            sql = sql + "     , :CD_YOYAKU "
+            + "     , :CD_RTT) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -162,6 +171,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_YOYAKU", cdYoyaku == 0 ? DBNull.Value : (object)cdYoyaku);
+            command.Add(":CD_RTT", cdRtt == 0 ? DBNull.Value : (object)cdRtt);
             if (!string.IsNullOrEmpty(cdMousi))
             {
                 command.Add(":CD_MOUSI", cdMousi);
@@ -254,5 +265,275 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return date;
         }
+
+        /// <summary>
+        /// 申し送りリストIDを取得します
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        public DataTable GetCdMSOKList(decimal cdYoyaku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                var sql = @"
+                            SELECT
+                                CD_MSOKLIST 
+                            FROM
+                                TVWL022T 
+                            WHERE
+                                CD_YOYAKU = :CD_YOYAKU
+                            ";
+
+                command.CommandText = sql;
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知IDを更新します
+        /// </summary>
+        /// <param name="cdRtt">代表予約ID</param>
+        /// <param name="CdMSOKLists">予約IDリスト(予約IDのカンマ区切りリスト)</param>
+        public void UpdateCdRtt(decimal cdRtt, List<decimal> CdMSOKLists)
+        {
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    var sql = @"
+                                UPDATE TVWL022T 
+                                SET
+                                    CD_RTT = :CD_RTT
+                                    , DT_KOSIN = SYSDATE
+                                    , CD_KSNSYA = :CD_KSNSYA
+                                    , CD_KSNKINO = :CD_KSNKINO 
+                                WHERE
+                                    CD_MSOKLIST IN (
+                                ";
+
+                    StringBuilder sb = new StringBuilder();
+
+                    for (var i = 0; i < CdMSOKLists.Count(); i++)
+                    {
+                        var param = ":CD_MSOKLIST" + i.ToString();
+                        sb.AppendLine(param);
+                        if (i < CdMSOKLists.Count() - 1)
+                        {
+                            sb.AppendLine(",");
+                        }
+                        command.Add(param, CdMSOKLists[i]);
+                    }
+
+                    sql = sql + sb.ToString() + ")";
+
+                    command.CommandText = sql;
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", cdRtt);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL022T Update Error", ex);
+            }
+        }
+
+        /// <summary>
+        /// 予約IDの更新をします
+        /// </summary>
+        /// <param name="cdYoyakuOld">旧代表予約ID</param>
+        /// <param name="cdYoyakuNew">新代表予約ID</param>
+        public void UpdateCdYoyaku(decimal cdYoyakuOld, decimal cdYoyakuNew)
+        {
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    var sql = @"
+                                UPDATE TVWL022T 
+                                SET
+                                    CD_YOYAKU = :CD_YOYAKU_NEW
+                                    , DT_KOSIN = SYSDATE
+                                    , CD_KSNSYA = :CD_KSNSYA
+                                    , CD_KSNKINO = :CD_KSNKINO 
+                                WHERE
+                                    CD_YOYAKU = :CD_YOYAKU_OLD
+                                ";
+
+                    command.CommandText = sql;
+
+                    // パラメータ構築
+                    command.Add(":CD_YOYAKU_OLD", cdYoyakuOld);
+                    command.Add(":CD_YOYAKU_NEW", cdYoyakuNew);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL022T Update Error", ex);
+            }
+        }
+
+        /// <summary>
+        /// 申し送り情報を複製します
+        /// </summary>
+        /// <param name="cdYoyakuSource">コピー元予約ID</param>
+        /// <param name="cdYoyakuTarget">コピー先予約ID</param>
+        public void CopyTransferOfList(decimal cdYoyakuSource, string cdYoyakuTarget)
+        {
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    var sql = @"
+                                INSERT 
+                                INTO TVWL022T( 
+                                    CD_MSOKLIST
+                                    , CD_KAISYA
+                                    , CD_TENPO
+                                    , CD_CSTMR
+                                    , CD_VCL
+                                    , MJ_VALUE
+                                    , KB_TUTI
+                                    , DD_TUTIED
+                                    , CD_STATUS
+                                    , CD_RTUKE
+                                    , DT_SAKUSEI
+                                    , DT_KOSIN
+                                    , CD_SKSISYA
+                                    , CD_KSNSYA
+                                    , CD_SKSIKINO
+                                    , CD_KSNKINO
+                                    , CD_MOUSI
+                                    , CD_YOYAKU
+                                    , CD_RTT
+                                ) 
+                                SELECT
+                                    TVWL022S.NEXTVAL
+                                    , CD_KAISYA
+                                    , CD_TENPO
+                                    , CD_CSTMR
+                                    , CD_VCL
+                                    , MJ_VALUE
+                                    , KB_TUTI
+                                    , DD_TUTIED
+                                    , CD_STATUS
+                                    , CD_RTUKE
+                                    , SYSDATE
+                                    , SYSDATE
+                                    , :CD_SKSISYA
+                                    , :CD_KSNSYA
+                                    , :CD_SKSIKINO
+                                    , :CD_KSNKINO
+                                    , CD_MOUSI
+                                    , :CD_YOYAKU_TARGET
+                                    , CD_RTT 
+                                FROM
+                                    TVWL022T 
+                                WHERE
+                                    CD_YOYAKU = :CD_YOYAKU_SOURCE                                ";
+
+                    command.CommandText = sql;
+
+                    // パラメータ構築
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_YOYAKU_TARGET", cdYoyakuTarget);
+                    command.Add(":CD_YOYAKU_SOURCE", cdYoyakuSource);
+
+                    this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL022T Insert Error", ex);
+            }
+        }
+
+        /// <summary>
+        /// 重複している申し送り情報を取得します
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        public DataTable GetOverlappingTransferOfList(decimal cdYoyaku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                var sql = @"
+                            SELECT
+                                CD_MSOKLIST
+                                , MJ_VALUE
+                                , CD_MOUSI 
+                            FROM
+                                TVWL022T 
+                            WHERE
+                                CD_YOYAKU = :CD_YOYAKU 
+                            ORDER BY
+                                CD_MOUSI
+                                , MJ_VALUE
+                                , CD_MSOKLIST
+                            ";
+
+                command.CommandText = sql;
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 重複申し送りの削除をします
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void DeleteOverlappingTransferOfList(string cdMSOKLists)
+        {
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    var sql = @"
+                                DELETE 
+                                FROM
+                                    TVWL022T 
+                                WHERE
+                                    CD_MSOKLIST IN (:CD_MSOKLISTS)                                ";
+
+                    command.CommandText = sql;
+
+                    // パラメータ構築
+                    command.Add(":CdMSOKList", cdMSOKLists);
+
+                    this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL022T Delete Error", ex);
+            }
+        }
+
+
     }
 }

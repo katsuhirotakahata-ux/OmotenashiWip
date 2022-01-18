@@ -168,9 +168,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <param name="vclCd"></param>
-        /// <param name="yoyakuId"></param>
+        /// <param name="yoyakuDt"></param>
+        /// <param name="yoteiTm"></param>
+        /// <param name="yoyakuCd">予約ID</param>
         /// <returns></returns>
-        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm, decimal yoyakuCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
@@ -197,7 +199,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 cdRtuke = model.PurposeList[0].CdRtt;
             }
-            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0, cdYoyaku: yoyakuCd);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
             // お好み取得

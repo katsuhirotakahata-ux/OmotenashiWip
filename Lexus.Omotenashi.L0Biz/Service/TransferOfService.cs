@@ -33,8 +33,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ddTutied">通知終了日</param>
         /// <param name="cdRtuke">完了来店受付ID</param>
         /// <param name="editMode">編集モード(0:編集不可, 1:編集可)</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <returns>申し送りリスト</returns>
-        public TransferOfListModel LoadTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, decimal cdRtuke, int editMode)
+        public TransferOfListModel LoadTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, decimal cdRtuke, int editMode, decimal cdYoyaku, decimal cdRtt)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdCstmr:{2}, cdVcl:{3}, ddTutied:{4}, cdRtuke:{5}, editMode:{6}", cdKaisya, cdTenpo, cdCstmr, cdVcl, ddTutied, cdRtuke, editMode));
@@ -70,7 +72,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             DateTime dtTaiten = this.DbContext.TransferOf.GetLeaveDate(cdRtuke);
-            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(cdKaisya, cdTenpo, cdCstmr, cdVcl, ddTutied, cdRtuke);
+
+            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(ddTutied, cdYoyaku, cdRtt, cdRtuke);
 
             foreach (TransferOfDTO dto in dtoList)
             {
@@ -147,7 +150,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
 
                         // 申し送りリストIDが0、選択フラグが1の場合は作成
-                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, code, cdRtt, cdStatus);
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, code, cdRtt, cdStatus, modelList.CdYoyaku);
                     }
                     else if (model.CdMsoklist != 0 && model.KbSelect == 0)
                     {
@@ -170,7 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else if (model.CdMsoklist == 0 && model.KbDelete == 0)
                     {
                         // 申し送りリストIDが0、削除フラグが0の場合は作成
-                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus);
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus, modelList.CdYoyaku);
                     }
                     else if (model.CdMsoklist != 0 && model.KbDelete == 1)
                     {
@@ -216,6 +219,136 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return masterDtoList;
+        }
+
+        /// <summary>
+        /// 来店通知IDを更新します。
+        /// </summary>
+        /// <param name="cdYoyaku">代表予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public void UpdateCdRtt(decimal cdYoyaku, decimal cdRtt)
+        {
+            // 引数.代表予約IDが0でない場合、申し送り情報を取得
+            if (cdYoyaku == 0)
+            {
+                return;
+            }
+
+            var CdMSOKLists = new List<decimal>();
+
+            //申し送りリストIDを取得
+            DataTable dt = this.DbContext.TransferOf.GetCdMSOKList(cdYoyaku);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    CdMSOKLists.Add((decimal)row["CD_MSOKLIST"]);
+                }
+            }
+            else
+            {
+                return;
+            }
+
+            //申し送りリストIDが取得できた場合、来店通知IDを更新
+            this.DbContext.TransferOf.UpdateCdRtt(cdRtt, CdMSOKLists);
+
+        }
+
+        /// <summary>
+        /// 予約IDを更新し、重複している申し送りが存在すれば、重複分を削除します。
+        /// </summary>
+        /// <param name="cdYoyakuOld">旧代表予約ID</param>
+        /// <param name="cdYoyakuNew">新代表予約ID</param>
+        /// <returns></returns>
+        public void UpdateCdYoyaku(decimal cdYoyakuOld, decimal cdYoyakuNew)
+        {
+            // 予約IDの更新
+            this.DbContext.TransferOf.UpdateCdYoyaku(cdYoyakuOld, cdYoyakuNew);
+
+            // 重複している申し送りの削除
+            DeleteOverlappingTransferOfList(cdYoyakuNew);
+        }
+
+        /// <summary>
+        /// 引数.代表予約IDに紐づく申し送りに対し、引数.予約IDリスト分データを複製します。
+        /// </summary>
+        /// <param name="cdYoyaku">代表予約ID</param>
+        /// <param name="cdYoyakuList">予約IDリスト(予約IDのカンマ区切りリスト)</param>
+        /// <returns></returns>
+        public void CopyTransferOfList(decimal cdYoyaku, string cdYoyakuList)
+        {
+            // 予約IDリストをカンマ区切りで分割する
+            var cdYoyakus = cdYoyakuList.Split(',');
+
+            if (cdYoyakus.Count() == 1)
+            {
+                //予約IDリストの件数が1件の場合、複製の必要がないため処理を終了
+                return;
+            }
+
+            // 代表予約IDを除いた予約IDリストを作成
+            var copyCdYoyakus = cdYoyakus.Where(x => x != cdYoyaku.ToString());
+
+            foreach (var item in copyCdYoyakus)
+            {
+                // 申し送り情報を複製
+                this.DbContext.TransferOf.CopyTransferOfList(cdYoyaku, item);
+            }
+        }
+
+        /// <summary>
+        /// 重複している申し送りを削除します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns></returns>
+        public void DeleteOverlappingTransferOfList(decimal cdYoyaku)
+        {
+            // 重複している申し送り情報の取得
+            var dt = this.DbContext.TransferOf.GetOverlappingTransferOfList(cdYoyaku);
+
+            if (dt == null || dt.Rows.Count <= 1)
+            {
+                // 重複している申し送り情報が1件以下の場合は処理を終了する
+                return;
+            }
+
+            // 削除対象リスト
+            var deleteList = new List<string>();
+
+            for (var i = 1; i < dt.Rows.Count; i++)
+            {
+                // 対象の申し送りコード
+                var cdMousi = dt.Rows[i].Field<string>("CD_MOUSI");
+
+                if (dt.Rows[i - 1]["CD_MOUSI"] == cdMousi)
+                {
+                    // i-1件目の内部変数.申し送りリスト.申し送りコードとi件目の内部変数.申し送りリスト.申し送りコードが同じ場合
+                    if (cdMousi != null)
+                    {
+                        // 申し送りコードがNULLでない場合
+                        deleteList.Add(dt.Rows[i].Field<string>("CD_MSOKLIST"));
+                    }
+                    else
+                    {
+                        // 申し送りコードがNULLの場合
+                        if (dt.Rows[i - 1].Field<string>("MJ_VALUE") != dt.Rows[i].Field<string>("MJ_VALUE"))
+                        {
+                            // i-1件目の内部変数.申し送りリスト.内容とi件目の内部変数.申し送りリスト.内容が同じ場合
+                            deleteList.Add(dt.Rows[i].Field<string>("CD_MSOKLIST"));
+                        }
+                    }
+                }
+            }
+
+            if (deleteList.Count > 0)
+            {
+                // 申し送りリストの削除対象が存在する場合、重複申し送りの削除
+                this.DbContext.TransferOf.DeleteOverlappingTransferOfList(string.Join(",", deleteList));
+            }
+
         }
 
         /// <summary>

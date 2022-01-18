@@ -149,5 +149,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string UpdateGaisyutuModoriDataTime(decimal NotifyVisitID, DateTime? DtGmodori);
+
+        /// <summary>
+        /// 来店通知IDから予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns></returns>
+        decimal GetYoyakuCd(decimal CdRtt);
     }
 }

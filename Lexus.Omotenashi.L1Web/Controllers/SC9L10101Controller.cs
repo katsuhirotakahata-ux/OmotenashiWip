@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         #endregion
 
         #region 公開関数
-        
+
         /// <summary>
         ///  初期表示
         /// </summary>
@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             todoList.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                            L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
                                                            L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
-            
+
             var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -255,6 +255,9 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                         //ご用命情報の更新
                         l0Context.GoyomeiService.UpdateKbDelReserve(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei, L0Constant.TVWL021TConst.KB_DELRESERVE.Delete);
                         l0Context.GoyomeiService.UpdateGoyomeiAggregation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, repCdYoyaku);
+
+                        // メモ内容を来店目的件数分複製する
+                        l0Context.TransferOfService.CopyTransferOfList(repCdYoyaku, yoyakuCd);
                     }
                 }
 
@@ -376,11 +379,15 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 ReservationCustomerDTO dto = l0Context.ReservationService.GetReservationCustomerInfo(repCdYoyaku);
 
+                // 復元前の代表予約IDを取得する
+                var beforeRepCdYoyaku = l0Context.ReservationService.GetRepresentYoyakuId(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr, dto.DtYoyaku, dto.TmYotei);
+
                 bool deleteFlg = true;
                 foreach (var cdyoyaku in cdyoyakus)
                 {
                     int ret = this.Context.SC9L10101Service.DeleteCancelReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
-                    if (ret == 0) {
+                    if (ret == 0)
+                    {
                         deleteFlg = false;
                         break;
                     }
@@ -393,6 +400,12 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 }
                 l0Context.GoyomeiService.UpdateGoyomeiAggregation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, repCdYoyaku);
 
+                // 復元後の代表予約IDを取得する
+                var afterRepCdYoyaku = l0Context.ReservationService.GetRepresentYoyakuId(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr, dto.DtYoyaku, dto.TmYotei);
+
+                //申し送りリスト(TVWL022T)の予約IDを巻き替える 
+                l0Context.TransferOfService.UpdateCdYoyaku(beforeRepCdYoyaku, afterRepCdYoyaku);
+
                 if (deleteFlg)
                 {
                     // コミット
@@ -404,7 +417,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                     Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 }
-                else {
+                else
+                {
                     this.Context.Abort();
                     Log.Info(string.Format("復元処理失敗(既に別端末にて復元済み) yoyakuCd:{0}", yoyakuCd));
                     result = "7000";
@@ -422,7 +436,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             return Json(new { ResultCode = result, Message = message });
         }
-        
+
         /// <summary>
         /// 同日同時刻に同一顧客車両の予約が存在するかチェック
         /// </summary>
@@ -440,11 +454,12 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             bool aliveSameReserveFlg = l0Context.PurposeService.CheckAlive(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
 
-            if(aliveSameReserveFlg){
+            if (aliveSameReserveFlg)
+            {
                 message = Message[Msg.MSG10101003];
             }
 
-            return Content(JsonConvert.SerializeObject(new { AliveSameReserveFlg = aliveSameReserveFlg,Message = message }), "application/json");
+            return Content(JsonConvert.SerializeObject(new { AliveSameReserveFlg = aliveSameReserveFlg, Message = message }), "application/json");
         }
 
         #endregion

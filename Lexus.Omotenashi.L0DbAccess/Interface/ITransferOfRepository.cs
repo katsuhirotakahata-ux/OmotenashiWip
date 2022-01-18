@@ -4,15 +4,22 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ITransferOfRepository
     {
-        List<TransferOfDTO> GetTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, decimal cdRtuke);
-        void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtt, string cdStatus);
+        List<TransferOfDTO> GetTransferOfList(string ddTutied, decimal cdYoyaku, decimal cdRtt, decimal cdRtuke);
+        void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtt, string cdStatus, decimal cdYoyaku);
         void UpdateTransferOfList(string kbTuti, string ddTutied, decimal cdRtuke, decimal cdMsoklist);
         void DeleteTransferOfList(decimal cdMsoklist);
         DateTime GetLeaveDate(decimal cdRtt);
+        DataTable GetCdMSOKList(decimal cdYoyaku);
+        void UpdateCdRtt(decimal cdRtt, List<decimal> CdMSOKLists);
+        void UpdateCdYoyaku(decimal cdYoyakuOld, decimal cdYoyakuNew);
+        void CopyTransferOfList(decimal cdYoyakuSource, string cdYoyakuTarget);
+        DataTable GetOverlappingTransferOfList(decimal cdYoyaku);
+        void DeleteOverlappingTransferOfList(string cdMSOKLists);
     }
 }

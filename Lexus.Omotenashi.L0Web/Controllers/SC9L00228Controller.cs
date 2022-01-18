@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.PurposeList = l0Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
-            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1, cdYoyaku: yoyakuId, cdRtt: rttCd);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
             model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd, tenpoCd);
 
@@ -283,6 +283,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 l0Context.GoyomeiService.DeleteOverlappingGoyomei(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
                 l0Context.GoyomeiService.UpdateGoyomeiAggregation(model.PurposeList[0].CdKaisya, model.PurposeList[0].CdTenpo, model.CdYoyaku);
                 model.TransferOfList.CdRtt = model.CdRtt;
+                model.TransferOfList.CdYoyaku = model.CdYoyaku;
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 

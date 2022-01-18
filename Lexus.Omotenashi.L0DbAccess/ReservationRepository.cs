@@ -200,6 +200,60 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>代表予約ID</returns>
+        public DataTable GetRepresentYoyakuId(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                var sql = @"
+                            SELECT
+                                MIN(TVWL101T.CD_YOYAKU) KEEP( 
+                                    DENSE_RANK FIRST 
+                                    ORDER BY
+                                        NVL(TVWL101T.CD_MOKUTEKI, :CD_MOKUTEKI_OTHER)
+                                ) CD_YOYAKU 
+                            FROM
+                                TVWL101T 
+                            WHERE
+                                CD_KAISYA = :CD_KAISYA 
+                                AND CD_TENPO = :CD_TENPO 
+                                AND CD_VCL = :CD_VCL 
+                                AND CD_CSTMR = :CD_CSTMR 
+                                AND DT_YOYAKU = :DT_YOYAKU 
+                                AND TM_YOTEI = :TM_YOTEI 
+                                AND CD_STATUS <> :CD_STATUS_DELETE 
+                                AND KB_DELETE <> :KB_DELETE_DELETE
+                            ";
+
+                command.CommandText = sql;
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":DT_YOYAKU", dtYoyaku);
+                command.Add(":TM_YOTEI", tmYotei);
+                command.Add(":CD_STATUS_DELETE", L1Constant.TVWL101TConst.CD_STATUS.Delete);
+                command.Add(":KB_DELETE_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+                command.Add(":CD_MOKUTEKI_OTHER", L2Constant.TVWL221MConst.CD_MOKUTEKI.Other);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+
+        }
+
+        /// <summary>
         /// 予約に紐づく洗車Noを取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>

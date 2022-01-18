@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         void CreateNotifyVisit(decimal yoyakuCd);
-        
+
         /// <summary>
         /// 予約情報を元に既に来店済みか判断
         /// </summary>
@@ -28,5 +28,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="yoyakuCd">予約ID</param>
         /// <returns>来店予定情報</returns>
         ReservationCustomerDTO GetReservationCustomerInfo(decimal yoyakuCd);
+
+        /// <summary>
+        /// 代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>代表予約ID</returns>
+        decimal GetRepresentYoyakuId(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei);
     }
 }
