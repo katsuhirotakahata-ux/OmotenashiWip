@@ -486,6 +486,7 @@ $(function () {
     $('.OC9L00230-pop .tit').addClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').removeClass('infoIconShin');
     $('.OC9L00230-pop .tit').removeClass('infoIcon');
+    $('.OC9L00230-pop .edit-text').attr('maxlength', '60');
     $('.OC9L00230-pop .period').hide();
     // 追加ボタン
     $('.next').unbind('click');
@@ -569,6 +570,7 @@ $(function () {
     $('.OC9L00230-pop .tit').removeClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').addClass('infoIconShin');
     $('.OC9L00230-pop .tit').removeClass('infoIcon');
+    $('.OC9L00230-pop .edit-text').attr('maxlength', '20');
     $('.OC9L00230-pop .period').show();
     OC9L00230.setUpCalendar();
     // 追加ボタン
@@ -629,6 +631,7 @@ $(function () {
     $('.OC9L00230-pop .tit').removeClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').removeClass('infoIconShin');
     $('.OC9L00230-pop .tit').addClass('infoIcon');
+    $('.OC9L00230-pop .edit-text').attr('maxlength', '20');
     $('.OC9L00230-pop .period').hide();
     // 追加ボタン
     $('.next').unbind('click');
