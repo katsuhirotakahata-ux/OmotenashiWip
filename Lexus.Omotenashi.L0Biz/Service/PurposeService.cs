@@ -327,6 +327,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string fgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest; // 休憩外出でない
             string ddModori = string.Empty;
             string tmModori = string.Empty;
+            string oldDtYoyaku = string.Empty;
+            string oldTmYotei = string.Empty;
+            decimal oldRepYoyakuId = 0;
+            decimal newRepYoyakuId = 0;
+
+            if (purposeList.Count > 0)
+            {
+                // 旧来店日(更新前来店日)の取得
+                oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
+                // 旧来店時間(更新前来店時間)の取得
+                oldTmYotei = GetTmYotei(purposeList[0].CdYoyaku);
+            }
+
+            //旧代表予約IDの取得
+            oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
 
             // 新規予約ID
             decimal newYoyakuCd = 0;
@@ -468,7 +483,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         UpdateFacilityReservation(purpose.FacilityReservationList, yoyakuCd);
                     }
                 }
+                // 新代表予約IDの取得
+                //newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId = (purpose.CdKaisya,purpose.CdTenpo,purpose.CdCstmr);
             }
+
+            if (purposeList.Count > 0)
+            {
+                // 新代表予約IDの取得
+                newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+                // 旧来店日(更新前来店日)の取得
+                oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
+                // 旧来店時間(更新前来店時間)の取得
+                oldTmYotei = GetTmYotei(purposeList[0].CdYoyaku);
+            }
+
+            // メモの予約IDを更新
+            ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
 
             // 来店通知が存在した場合
             if (cdRtt != 0)
@@ -539,7 +569,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             this.ServiceContext.PurposeService.UpdateCarWashInfo(cdKaisya, cdTenpo, purpose.CdRtt);
                         }
 
-                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) || 
+                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) ||
                             L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(fgKyukeigaisyutu)) && !string.IsNullOrEmpty(tmModori))
                         {
                             // 洗車区分判定
@@ -580,7 +610,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 dto.IsPushPurposeChange = true;
             }
-
             return dto;
         }
 

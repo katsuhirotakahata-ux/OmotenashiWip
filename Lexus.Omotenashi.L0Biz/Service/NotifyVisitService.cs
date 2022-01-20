@@ -263,7 +263,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var vehicleEntity = info.VehicleInfo;
 
             // 来店通知時のステータス初期化処理
-            SetInitStatusResult result = ServiceContext.VisitorService.SetInitStatus(info.Notification.CdKaisya, info.Notification.CdTenpo, info.Notification.CdRtt, vehicleEntity.CdCstmr.Value, vehicleEntity.CdVcl.Value); 
+            SetInitStatusResult result = ServiceContext.VisitorService.SetInitStatus(info.Notification.CdKaisya, info.Notification.CdTenpo, info.Notification.CdRtt, vehicleEntity.CdCstmr.Value, vehicleEntity.CdVcl.Value);
 
             // 各種端末に通知
             #region AppleWatchへの通知処理
@@ -313,7 +313,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
                     mousi = registRow["MJ_MOUSI"].ToString();
                     ryui = registRow["MJ_RYUUI"].ToString();
-                    
+
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
                     kjOkyakumei = registRow["KJ_OKYAKUM"].ToString().Trim();        //お客様名漢字
@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 // リコール情報取得
-                if (this.IsRecall(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdCstmr, notifyEntity.CdVcl)) 
+                if (this.IsRecall(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdCstmr, notifyEntity.CdVcl))
                 {
                     recall = "リコールあり";
                 }
@@ -672,7 +672,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //smbService.Url = ConfigurationManager.AppSettings["URL_SMB_UpdateNyuko"];
 
                     // システムURLマスタ取得
-                    SystemUrlMasterModel url = this.ServiceContext.SystemUrlMaster.GetSystemUrlMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo,L0Constant.TVWL037MConst.KB_URL.NyuukoRenkei);
+                    SystemUrlMasterModel url = this.ServiceContext.SystemUrlMaster.GetSystemUrlMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, L0Constant.TVWL037MConst.KB_URL.NyuukoRenkei);
 
                     //システムURLマスタがNULLでない　かつ　システムURLがNULLor空文字でなければ
                     //システムURL設定
@@ -689,7 +689,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //システムURL設定なし　ログ出力
                     else
                     {
-                        Log.Info(string.Format("SMB入庫連携なし"));                        
+                        Log.Info(string.Format("SMB入庫連携なし"));
                     }
                     // 2018/09/14 おもてなし-1008対応 ken.takeuchi END
 
@@ -846,11 +846,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdCstmr">顧客ID</param>
         /// <param name="CdVcl">車両ID</param>
         /// <returns></returns>
-        public bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl) 
+        public bool IsRecall(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl)
         {
             bool recall = false;
 
-            if (CdCstmr != 0 && CdVcl != 0) 
+            if (CdCstmr != 0 && CdVcl != 0)
             {
                 // 設定値マスタより「来店通知リコール情報送信区分」を取得する
                 var settingData =
@@ -1003,7 +1003,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             catch (Exception)
             {
                 Log.Error(string.Format("NotifyVisitService.GetCustomersYobiKbn IsError LogicRoot:{0}", logictype));
-                
+
                 throw;
             }
         }
@@ -1027,7 +1027,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     try
                     {
                         // 陸支コードの存在チェック
-                        if (string.IsNullOrEmpty(carEntity.CdNorikusi) && !string.IsNullOrEmpty(carEntity.KjRikusim)) 
+                        if (string.IsNullOrEmpty(carEntity.CdNorikusi) && !string.IsNullOrEmpty(carEntity.KjRikusim))
                         {
                             // 陸支コードの取得
                             carEntity.CdNorikusi = this.DbContext.NotifyVisitRepository.GetRikush(carEntity.CdKaisya, carEntity.KjRikusim, transaction);
@@ -1526,6 +1526,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     return ResultCodeNotificationDbUpdate;
                 }
+
+                // 申し送りリストの更新
+                ServiceContext.TransferOfService.UpdateCdRtt(notifyEntity.CdYoyaku, notifyEntity.CdRtt);
             }
             catch (Exception)
             {

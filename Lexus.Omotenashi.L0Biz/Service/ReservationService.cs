@@ -156,13 +156,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var dt = DbContext.ReservationRepository.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtYoyaku, tmYotei);
 
-            if (dt == null || dt.Rows.Count <= 1)
+            if (dt == null || dt.Rows.Count == 0)
             {
                 // 代表予約IDが取得できなかった場合は処理を終了する
                 return representYoyakuId;
             }
 
-            representYoyakuId = dt.Rows[0].Field<decimal>("CD_YOYAKU");
+            //decimal? test = dt.Rows[0].Field<decimal>("CD_YOYAKU");
+
+            representYoyakuId = dt.Rows[0].Field<decimal?>("CD_YOYAKU") ?? 0;
 
             return representYoyakuId; 
         }
