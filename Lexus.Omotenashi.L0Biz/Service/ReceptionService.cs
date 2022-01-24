@@ -342,9 +342,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SenshaKbModel sModel = this.ServiceContext.PurposeService.CheckKbSensha(cdKaisya, cdTenpo, raitenTutiDto.CdRtt);
                 if (sModel.Result)
                 {
-                    // 洗車予約が未取得の場合洗車予約を作成する
-                    washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+                    bool isSmbYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(raitenTutiDto.CdRtt);
+                    if (isSmbYoyaku)
+                    {
+                        // 引渡予定日時を取得する。
+                        DataTable hikiwatashiDateTable = this.DbContext.ReceptionRepository.GetHikiwatashiYoteiDate(raitenTutiDto.CdRtt);
+                        washWaitInfo = new WashWaitInfo();
+                        
+                        if (hikiwatashiDateTable.Rows.Count > 0)
+                        {
+                            // 洗車待ち時間.洗車終了予定時間 = 来店予定リストDB.引渡年月日
+                            DateTime mDate;
+                            DateTime mTime;
+                            DateTime.TryParseExact(hikiwatashiDateTable.Rows[0]["DD_HKYOTEI"].ToString(), "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                            DateTime.TryParseExact(hikiwatashiDateTable.Rows[0]["TM_HKYOTEI"].ToString(), "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+                            DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+                            washWaitInfo.WashEndTime = WashCompTime;
+                        }
+                        return washWaitInfo;
+                    }
+                    else
+                    {
+                        // 洗車予約が未取得の場合洗車予約を作成する
+                        washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+                    }
                 }
+                
             }
 
             // 取得した値で来店通知テーブルの洗車予約情報を更新
