@@ -40,5 +40,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tmYotei">予約時間</param>
         /// <returns>代表予約ID</returns>
         decimal GetRepresentYoyakuId(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei);
+
+        /// <summary>
+        /// 予約IDから代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>代表予約ID</returns>
+        decimal GetRepresentYoyakuIdFromCdYoyaku(decimal cdYoyaku);
     }
 }

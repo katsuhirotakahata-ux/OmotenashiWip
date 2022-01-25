@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 }
 
                 // データ登録
-                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.PurposeList);
+                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.CdYoyaku, model.PurposeList);
 
                 if (model.PurposeList != null)
                 {
@@ -283,7 +283,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 l0Context.GoyomeiService.DeleteOverlappingGoyomei(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
                 l0Context.GoyomeiService.UpdateGoyomeiAggregation(model.PurposeList[0].CdKaisya, model.PurposeList[0].CdTenpo, model.CdYoyaku);
                 model.TransferOfList.CdRtt = model.CdRtt;
-                model.TransferOfList.CdYoyaku = l0Context.ReservationService.GetRepresentYoyakuId(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdVcl, model.CdCstmr, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                if (model.CdYoyaku == 0)
+                {
+                    // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+                    model.TransferOfList.CdYoyaku = l0Context.ReservationService.GetRepresentYoyakuId(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdVcl, model.CdCstmr, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                }
+                else
+                {
+                    // 予約IDがある場合、引数の予約IDから代表予約IDを取得(新規予約作成時)
+                    model.TransferOfList.CdYoyaku = l0Context.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(model.CdYoyaku);
+                }
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
