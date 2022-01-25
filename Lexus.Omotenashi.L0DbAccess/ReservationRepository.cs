@@ -252,6 +252,63 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
 
         }
+        
+        /// <summary>
+        /// 代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>代表予約ID</returns>
+        public DataTable GetRepresentYoyakuIdFromCdYoyaku(decimal cdYoyaku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                var sql = @"
+                            SELECT
+                                MIN(T1.CD_YOYAKU) KEEP( 
+                                    DENSE_RANK FIRST 
+                                    ORDER BY
+                                        NVL(T1.CD_MOKUTEKI, :CD_MOKUTEKI_OTHER)
+                                ) CD_YOYAKU 
+                            FROM
+                                TVWL101T T1 
+                                INNER JOIN ( 
+                                    SELECT
+                                        CD_KAISYA
+                                        , CD_TENPO
+                                        , CD_VCL
+                                        , CD_CSTMR
+                                        , DT_YOYAKU
+                                        , TM_YOTEI 
+                                    FROM
+                                        TVWL101T 
+                                    WHERE
+                                        CD_YOYAKU = :CD_YOYAKU
+                                ) T2 
+                                    ON T2.CD_KAISYA = T1.CD_KAISYA 
+                                    AND T2.CD_TENPO = T1.CD_TENPO 
+                                    AND T2.CD_VCL = T1.CD_VCL 
+                                    AND T2.CD_CSTMR = T1.CD_CSTMR 
+                                    AND T2.DT_YOYAKU = T1.DT_YOYAKU 
+                                    AND T2.TM_YOTEI = T1.TM_YOTEI 
+                            WHERE
+                                T1.CD_STATUS <> :CD_STATUS_DELETE 
+                                AND T1.KB_DELETE <> :KB_DELETE_DELETE
+                            ";
+
+                command.CommandText = sql;
+                command.Add(":CD_YOYAKU", cdYoyaku);
+                command.Add(":CD_STATUS_DELETE", L1Constant.TVWL101TConst.CD_STATUS.Delete);
+                command.Add(":KB_DELETE_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+                command.Add(":CD_MOKUTEKI_OTHER", L2Constant.TVWL221MConst.CD_MOKUTEKI.Other);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+
+        }
 
         /// <summary>
         /// 予約に紐づく洗車Noを取得します。

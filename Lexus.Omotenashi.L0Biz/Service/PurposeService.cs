@@ -316,9 +316,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdYoyaku">予約ID</param>
         /// <param name="purposeList">来店目的リスト</param>
         /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
-        public SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, decimal cdRtt, List<PurposeModel> purposeList)
+        public SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, decimal cdRtt, decimal cdYoyaku, List<PurposeModel> purposeList)
         {
             SC9L00228ReturnModel dto = new SC9L00228ReturnModel();
 
@@ -341,7 +342,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //旧代表予約IDの取得
-            oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+            if (cdYoyaku == 0)
+            {
+                // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+                oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+            }
+            else
+            {
+                // 予約IDがある場合、引数の予約IDから代表予約IDを取得(新規予約作成時)
+                oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+            }
 
             // 新規予約ID
             decimal newYoyakuCd = 0;
@@ -483,14 +493,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         UpdateFacilityReservation(purpose.FacilityReservationList, yoyakuCd);
                     }
                 }
-                // 新代表予約IDの取得
-                //newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId = (purpose.CdKaisya,purpose.CdTenpo,purpose.CdCstmr);
             }
 
             if (purposeList.Count > 0)
             {
                 // 新代表予約IDの取得
-                newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+                if (cdYoyaku == 0)
+                {
+                    // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+                    newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+                }
+                else
+                {
+                    // 予約IDがある場合、引数の予約IDから代表予約IDを取得(新規予約作成時)
+                    newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+                }
                 // 旧来店日(更新前来店日)の取得
                 oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
                 // 旧来店時間(更新前来店時間)の取得

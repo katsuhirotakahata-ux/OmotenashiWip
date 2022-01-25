@@ -73,7 +73,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             DateTime dtTaiten = this.DbContext.TransferOf.GetLeaveDate(cdRtuke);
 
-            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(ddTutied, cdYoyaku, cdRtt, cdRtuke);
+            var rsepresentYoyakuId = cdYoyaku;
+
+            if (cdYoyaku != 0)
+            {
+                // 予約IDが存在する場合、代表予約IDを取得
+                rsepresentYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+            }
+
+            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(ddTutied, rsepresentYoyakuId, cdRtt, cdRtuke);
 
             foreach (TransferOfDTO dto in dtoList)
             {
@@ -150,7 +158,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
 
                         // 申し送りリストIDが0、選択フラグが1の場合は作成
-                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, code, cdRtt, cdStatus, modelList.CdYoyaku);
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, code, cdRtt, cdStatus, modelList.CdYoyaku, modelList.CdRtt);
                     }
                     else if (model.CdMsoklist != 0 && model.KbSelect == 0)
                     {
@@ -173,7 +181,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else if (model.CdMsoklist == 0 && model.KbDelete == 0)
                     {
                         // 申し送りリストIDが0、削除フラグが0の場合は作成
-                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus, modelList.CdYoyaku);
+                        this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied, null, cdRtt, cdStatus, modelList.CdYoyaku, modelList.CdRtt);
                     }
                     else if (model.CdMsoklist != 0 && model.KbDelete == 1)
                     {
