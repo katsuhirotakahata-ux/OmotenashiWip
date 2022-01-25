@@ -176,8 +176,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             if (!string.IsNullOrEmpty(tareaCd))
                 sb.AppendLine("        CD_TAREA = :CD_TAREA,           ");
             sb.AppendLine("        KB_RCHIP = :KB_RCHIP,               ");
-            sb.AppendLine("        DT_NTEICYA = NULL,                  ");
-            sb.AppendLine("        DD_TAITEN  = NULL                   ");
+            sb.AppendLine("        DD_TAITEN  = NULL,                  ");
+            sb.AppendLine("        DT_KOSIN = :DT_KOSIN,               ");
+            sb.AppendLine("        CD_KSNSYA = :CD_KSNSYA,             ");
+            sb.AppendLine("        CD_KSNKINO = :CD_KSNKINO            ");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA              ");
             sb.AppendLine("    AND CD_TENPO = :CD_TENPO                ");
             sb.AppendLine("    AND CD_RTT   = :CD_RTT                  ");
@@ -197,6 +199,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                cmd.Add(":DT_KOSIN", DateTime.Now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
                 return ExecuteNonQuery(cmd);
             }
