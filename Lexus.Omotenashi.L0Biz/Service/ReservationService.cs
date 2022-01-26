@@ -167,8 +167,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return representYoyakuId;
             }
 
-            //decimal? test = dt.Rows[0].Field<decimal>("CD_YOYAKU");
-
             representYoyakuId = dt.Rows[0].Field<decimal?>("CD_YOYAKU") ?? 0;
 
             return representYoyakuId;
@@ -178,11 +176,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 予約IDから代表予約IDを取得する
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="dtYoyaku">予約年月日</param>
-        /// <param name="tmYotei">予約時間</param>
         /// <returns>代表予約ID</returns>
         public decimal GetRepresentYoyakuIdFromCdYoyaku(decimal cdYoyaku)
         {
@@ -195,8 +188,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 代表予約IDが取得できなかった場合は処理を終了する
                 return representYoyakuId;
             }
-
-            //decimal? test = dt.Rows[0].Field<decimal>("CD_YOYAKU");
 
             representYoyakuId = dt.Rows[0].Field<decimal?>("CD_YOYAKU") ?? 0;
 
