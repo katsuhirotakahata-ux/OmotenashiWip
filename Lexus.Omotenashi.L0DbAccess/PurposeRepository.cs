@@ -956,10 +956,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_RTT", cdRtt);
             DataTable dt = new DataTable();
             this.Fill(dt, command);
-            
-            if (dt.Rows[0]["KB_TOROKMOT"].ToString() == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+
+            if (dt.Rows.Count > 0)
             {
-                return true;
+                if (dt.Rows[0]["KB_TOROKMOT"].ToString() == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+                {
+                    return true;
+                }
             }
             
             return false;
