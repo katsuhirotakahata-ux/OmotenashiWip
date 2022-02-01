@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
                 date.ToString("yyyy/MM/dd"), SC9L10101Service.MinTime, date.ToString("yyyy/MM/dd"), SC9L10101Service.MaxTime, displayMode, searchFlag, searchText);
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
-            return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
+            return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店予定.csv");
         }
 
         /// <summary>
@@ -404,7 +404,16 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 var afterRepCdYoyaku = l0Context.ReservationService.GetRepresentYoyakuId(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr, dto.DtYoyaku, dto.TmYotei);
 
                 //申し送りリスト(TVWL022T)の予約IDを巻き替える 
-                l0Context.TransferOfService.UpdateCdYoyaku(beforeRepCdYoyaku, afterRepCdYoyaku);
+                if (beforeRepCdYoyaku == afterRepCdYoyaku)
+                {
+                    // 復元前の代表予約IDと復元後の代表予約IDが同じ場合
+                    l0Context.TransferOfService.UpdateCdYoyaku(repCdYoyaku, afterRepCdYoyaku);
+                }
+                else
+                {
+                    // 復元前の代表予約IDと復元後の代表予約IDが違う場合
+                    l0Context.TransferOfService.UpdateCdYoyaku(beforeRepCdYoyaku, afterRepCdYoyaku);
+                }
 
                 if (deleteFlg)
                 {

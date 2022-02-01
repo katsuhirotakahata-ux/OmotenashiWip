@@ -324,28 +324,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 削除対象リスト
-            var deleteList = new List<string>();
+            var deleteList = new List<decimal>();
 
             for (var i = 1; i < dt.Rows.Count; i++)
             {
                 // 対象の申し送りコード
                 var cdMousi = dt.Rows[i].Field<string>("CD_MOUSI");
 
-                if (dt.Rows[i - 1]["CD_MOUSI"] == cdMousi)
+                if (dt.Rows[i - 1].Field<string>("CD_MOUSI") == cdMousi)
                 {
                     // i-1件目の内部変数.申し送りリスト.申し送りコードとi件目の内部変数.申し送りリスト.申し送りコードが同じ場合
                     if (cdMousi != null)
                     {
                         // 申し送りコードがNULLでない場合
-                        deleteList.Add(dt.Rows[i].Field<string>("CD_MSOKLIST"));
+                        deleteList.Add(dt.Rows[i].Field<decimal>("CD_MSOKLIST"));
                     }
                     else
                     {
                         // 申し送りコードがNULLの場合
-                        if (dt.Rows[i - 1].Field<string>("MJ_VALUE") != dt.Rows[i].Field<string>("MJ_VALUE"))
+                        if (dt.Rows[i - 1].Field<string>("MJ_VALUE") == dt.Rows[i].Field<string>("MJ_VALUE"))
                         {
                             // i-1件目の内部変数.申し送りリスト.内容とi件目の内部変数.申し送りリスト.内容が同じ場合
-                            deleteList.Add(dt.Rows[i].Field<string>("CD_MSOKLIST"));
+                            deleteList.Add(dt.Rows[i].Field<decimal>("CD_MSOKLIST"));
                         }
                     }
                 }
@@ -354,7 +354,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (deleteList.Count > 0)
             {
                 // 申し送りリストの削除対象が存在する場合、重複申し送りの削除
-                this.DbContext.TransferOf.DeleteOverlappingTransferOfList(string.Join(",", deleteList));
+                this.DbContext.TransferOf.DeleteOverlappingTransferOfList(deleteList);
             }
 
         }

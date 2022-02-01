@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdStatus">ステータス</param>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="cdRtt">来店通知ID</param>
-        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtuke, string cdStatus, decimal cdYoyaku,decimal cdRtt)
+        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi, decimal cdRtuke, string cdStatus, decimal cdYoyaku, decimal cdRtt)
         {
             string sql =
                 "INSERT INTO TVWL022T( "
@@ -507,7 +507,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 重複申し送りの削除をします
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
-        public void DeleteOverlappingTransferOfList(string cdMSOKLists)
+        public void DeleteOverlappingTransferOfList(List<decimal> deleteList)
         {
             try
             {
@@ -519,12 +519,24 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 FROM
                                     TVWL022T 
                                 WHERE
-                                    CD_MSOKLIST IN (:CD_MSOKLISTS)                                ";
+                                    CD_MSOKLIST IN (                                ";
+
+                    for (var i = 0; i < deleteList.Count; i++)
+                    {
+                        if (i < deleteList.Count - 1)
+                        {
+                            sql += ":CdMSOKList" + i.ToString() + ",";
+                        }
+                        else
+                        {
+                            sql += ":CdMSOKList" + i.ToString() + ")";
+                        }
+
+                        // パラメータ構築
+                        command.Add(":CdMSOKList" + i.ToString(), deleteList[i]);
+                    }
 
                     command.CommandText = sql;
-
-                    // パラメータ構築
-                    command.Add(":CdMSOKList", cdMSOKLists);
 
                     this.ExecuteNonQuery(command);
                 }

@@ -20,6 +20,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateCdYoyaku(decimal cdYoyakuOld, decimal cdYoyakuNew);
         void CopyTransferOfList(decimal cdYoyakuSource, string cdYoyakuTarget);
         DataTable GetOverlappingTransferOfList(decimal cdYoyaku);
-        void DeleteOverlappingTransferOfList(string cdMSOKLists);
+        void DeleteOverlappingTransferOfList(List<decimal> deleteList);
     }
 }
