@@ -497,25 +497,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (purposeList.Count > 0)
             {
-                // 新代表予約IDの取得
-                if (cdYoyaku == 0)
-                {
-                    // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
-                    newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
-                }
-                else
-                {
-                    // 予約IDがある場合、引数の予約IDから代表予約IDを取得(新規予約作成時)
-                    newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
-                }
-                // 旧来店日(更新前来店日)の取得
-                oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
-                // 旧来店時間(更新前来店時間)の取得
-                oldTmYotei = GetTmYotei(purposeList[0].CdYoyaku);
+                // 車両、顧客、予約時間から新代表予約IDを取得
+                newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
             }
 
             // メモの予約IDを更新
-            ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
+            if (newRepYoyakuId != 0)
+            {
+                ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
+            }
 
             // 来店通知が存在した場合
             if (cdRtt != 0)

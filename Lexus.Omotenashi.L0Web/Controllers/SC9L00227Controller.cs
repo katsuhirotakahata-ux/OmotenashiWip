@@ -199,6 +199,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 cdRtuke = model.PurposeList[0].CdRtt;
             }
+            // 車両、顧客、予約時間から新代表予約IDを取得
+            decimal newRepYoyakuId = 0;
+            if (model.PurposeList.Count > 0)
+            {
+                newRepYoyakuId = l0Context.ReservationService.GetRepresentYoyakuId(kaisyaCd, tenpoCd, vclCd, cstmrCd, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+            }
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0, cdYoyaku: yoyakuCd);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
