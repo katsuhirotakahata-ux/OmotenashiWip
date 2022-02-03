@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.L0Biz.Models;
 using System;
+using System.Data;
 namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
@@ -37,5 +38,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaotutiCd">顔通知ID</param>
         /// <returns>顧客ID</returns>
         decimal GetCstmrCd(decimal rttCd, decimal kaotutiCd);
+
+        /// <summary>
+        /// 来店者情報を取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <returns>来店者情報</returns>
+        DataTable GetVisitorInformation(decimal rttCd, string kaisyaCd, string tenpoCd);
     }
 }

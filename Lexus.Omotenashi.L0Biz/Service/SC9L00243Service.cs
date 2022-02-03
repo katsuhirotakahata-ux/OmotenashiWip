@@ -384,5 +384,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             return this.DbContext.SC9L00243Repository.GetCstmrCd(rttCd, kaotutiCd);
         }
+
+        /// <summary>
+        /// 来店者情報を取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <returns>来店者情報</returns>
+        public DataTable GetVisitorInformation(decimal rttCd, string kaisyaCd, string tenpoCd)
+        {
+            return this.DbContext.SC9L00243Repository.GetVisitorInformation(rttCd, kaisyaCd, tenpoCd);
+        }
+
     }
 }
