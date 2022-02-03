@@ -1283,7 +1283,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 var sql = @"                            SELECT
-                                CD_YOYAKU 
+                                NVL(CD_YOYAKU, 0) AS CD_YOYAKU 
                             FROM
                                 TVWL225T 
                             WHERE

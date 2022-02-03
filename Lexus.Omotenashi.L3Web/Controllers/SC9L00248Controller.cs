@@ -128,7 +128,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 data.TransferOfList.CdRtt = data.CdRtt;
-                data.TransferOfList.CdYoyaku = l0Context.NotifyVisitInfomationService.GetYoyakuCd(data.CdRtt);
+                // 来店通知IDから新代表予約IDを取得
+                data.TransferOfList.CdYoyaku = l0Context.NotifyVisitInfomationService.GetRepresentYoyakuCdFromRttCd(data.CdRtt);
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
 
                 this.Context.Success();

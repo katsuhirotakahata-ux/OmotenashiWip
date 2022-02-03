@@ -156,5 +156,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CdRtt">来店通知ID</param>
         /// <returns></returns>
         decimal GetYoyakuCd(decimal CdRtt);
+
+        /// <summary>
+        /// 来店通知IDから代表予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns></returns>
+        decimal GetRepresentYoyakuCdFromRttCd(decimal CdRtt);
     }
 }

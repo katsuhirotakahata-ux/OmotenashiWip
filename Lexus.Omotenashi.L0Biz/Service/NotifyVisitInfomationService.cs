@@ -631,12 +631,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (dt != null && dt.Rows.Count != 0)
             {
-                
-
                 CdYoyaku = dt.Rows[0].Field<decimal>("CD_YOYAKU");
             }
 
             return CdYoyaku;
+        }
+
+        /// <summary>
+        /// 来店通知IDから代表予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public decimal GetRepresentYoyakuCdFromRttCd(decimal CdRtt)
+        {
+            decimal repYoyakuCd = 0;
+
+            // 予約IDを取得する
+            var yoyakuCd = GetYoyakuCd(CdRtt);
+
+            if (yoyakuCd > 0)
+            {
+                // 代表予約IDを取得する
+                repYoyakuCd = this.ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(yoyakuCd);
+            }
+            
+            return repYoyakuCd;
         }
 
         #endregion
