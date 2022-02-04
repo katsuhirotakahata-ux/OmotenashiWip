@@ -303,6 +303,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     }
                 }
 
+                // 再呈茶通知実施フラグの作成
+                bool IsAlert = IsRePresentationAlertFlag(customerTeicyaInfoList.Count, data.CdRtt, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 // 呈茶実績削除
                 CommonParameter cp = new CommonParameter(FUNC_ID)
                 {
@@ -388,9 +391,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 this.Context.Success();
-              
-                // 再呈茶アラートフラグの作成
-                bool IsAlert = IsRePresentationAlertFlag(data.CdRtt, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
                 
                 // PUSH送信
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
@@ -410,7 +410,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (IsAlert == true)
                 {
                      pushParams.Add("TUTI", data.CdRtt.ToString());
-                     pushParams.Add("OTAIKBN", "3");
+                     pushParams.Add("OTAIKBN", Common.Constant.L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH);
                      pushParams.Add("CHIPNO", data.ChipNo.ToString());
 
                      SendNotify("4330", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
@@ -598,11 +598,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 再呈茶アラートフラグを作成する
         /// </summary>
+        /// <param name="count">呈茶登録カウント</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="kaisyaCd">会社ID</param>
         /// <param name="tenpoCd">店舗ID</param>
         /// <returns>True/False</returns>
-        public bool IsRePresentationAlertFlag(decimal rttCd, string kaisyaCd, string tenpoCd)
+        public bool IsRePresentationAlertFlag(decimal count, decimal rttCd, string kaisyaCd, string tenpoCd)
         {
             // データ取得
             L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
@@ -610,14 +611,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             DataTable visitorInformation = l0Context.SC9L00243Service.GetVisitorInformation(rttCd, kaisyaCd, tenpoCd);
             // 再呈茶アラートフラグ(isAlert)
             bool isAlert = false;
+
+            // 呈茶登録をしているか
+            if (count <= 0)
+            {
+                // 処理終了
+                return isAlert;
+            }
+
             if (visitorInformation.Rows.Count > 0)
             {
                 // 以下条件を満たす際にのみ再呈茶アラートフラグを作成する。
-                if (visitorInformation.Rows[0]["FL_NTEICYA"].ToString() == "1" &&
-                    visitorInformation.Rows[0]["FL_FTEICYA"].ToString() == "1" &&
-                    visitorInformation.Rows[0]["KB_RCHIP"].ToString()   == "1" &&
-                    visitorInformation.Rows[0]["KB_TSIJI"].ToString()   == "0" &&
-                    visitorInformation.Rows[0]["TeaFlag"].ToString()    == "1")
+                if (visitorInformation.Rows[0]["TeaFlag"].ToString()    == Common.Constant.L3Constant.DB.KB_THUYO.UN_NECESSARY &&
+                    visitorInformation.Rows[0]["FL_NTEICYA"].ToString() == Common.Constant.L3Constant.DB.FL_NTEICHA.DISP &&
+                    visitorInformation.Rows[0]["FL_FTEICYA"].ToString() == Common.Constant.L3Constant.DB.FL_FTEICHA.COMP &&
+                    visitorInformation.Rows[0]["KB_RCHIP"].ToString()   == Common.Constant.L3Constant.DB.KB_RCHIP.PARENT &&
+                    visitorInformation.Rows[0]["KB_TSIJI"].ToString()   == Common.Constant.L3Constant.DB.KB_TSIJI.NONE)
+                   
                 {
                     isAlert = true;
                 }else
