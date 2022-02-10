@@ -946,7 +946,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
                     customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
                 }
-                else if (syakyaKbn1.SettingValue == "2")
+                else if (syakyaKbn1.SettingValue == "2" 
+                            && !string.IsNullOrEmpty(CdNorikusi)
+                            && !string.IsNullOrEmpty(KbNosyasyu)
+                            && !string.IsNullOrEmpty(CdNogyotai)
+                            && !string.IsNullOrEmpty(NoNoseiri))
                 {
                     logictype = "002";
                     //車両予備区分のタイトルと値名称の取得  i-CROP-J
@@ -980,7 +984,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
                     customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
                 }
-                else if (syakyaKbn2.SettingValue == "2")
+                else if (syakyaKbn2.SettingValue == "2"
+                            && !string.IsNullOrEmpty(CdNorikusi)
+                            && !string.IsNullOrEmpty(KbNosyasyu)
+                            && !string.IsNullOrEmpty(CdNogyotai)
+                            && !string.IsNullOrEmpty(NoNoseiri))
                 {
                     logictype = "005";
                     //車両予備区分のタイトルと値名称の取得  i-CROP-J
