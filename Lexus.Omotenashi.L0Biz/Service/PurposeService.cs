@@ -316,9 +316,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdYoyaku">予約ID</param>
         /// <param name="purposeList">来店目的リスト</param>
         /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
-        public SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, decimal cdRtt, List<PurposeModel> purposeList)
+        public SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, decimal cdRtt, decimal cdYoyaku, List<PurposeModel> purposeList)
         {
             SC9L00228ReturnModel dto = new SC9L00228ReturnModel();
 
@@ -327,6 +328,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string fgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest; // 休憩外出でない
             string ddModori = string.Empty;
             string tmModori = string.Empty;
+            string oldDtYoyaku = string.Empty;
+            string oldTmYotei = string.Empty;
+            decimal oldRepYoyakuId = 0;
+            decimal newRepYoyakuId = 0;
+
+            if (purposeList.Count > 0)
+            {
+                // 旧来店日(更新前来店日)の取得
+                oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
+                // 旧来店時間(更新前来店時間)の取得
+                oldTmYotei = GetTmYotei(purposeList[0].CdYoyaku);
+            }
+
+            //旧代表予約IDの取得
+            if (cdYoyaku == 0)
+            {
+                // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+                oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+            }
+            else
+            {
+                // 予約IDがある場合、引数の予約IDから代表予約IDを取得(新規予約作成時)
+                oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+            }
 
             // 新規予約ID
             decimal newYoyakuCd = 0;
@@ -470,6 +495,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            if (purposeList.Count > 0)
+            {
+                // 車両、顧客、予約時間から新代表予約IDを取得
+                newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+            }
+
+            // メモの予約IDを更新
+            if (newRepYoyakuId != 0)
+            {
+                ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
+            }
+
             // 来店通知が存在した場合
             if (cdRtt != 0)
             {
@@ -541,7 +578,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             this.ServiceContext.PurposeService.UpdateCarWashInfo(cdKaisya, cdTenpo, purpose.CdRtt);
                         }
                         // 休憩外出か外出で時間が入力されているか。
-                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) || 
+                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) ||
                             L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(fgKyukeigaisyutu)) && !string.IsNullOrEmpty(tmModori))
                         {
                             // 洗車区分判定
@@ -588,7 +625,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 dto.IsPushPurposeChange = true;
             }
-
             return dto;
         }
 

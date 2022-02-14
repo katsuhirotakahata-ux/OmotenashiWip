@@ -88,6 +88,7 @@
     <Compile Include="Service\VehicleConditionSerivceTest.cs" />
     <Compile Include="Service\VehicleWashServiceUnitTest.cs" />
     <Compile Include="Service\VisitorServiceUnitTest.cs" />
+    <Compile Include="Service\ReservationServiceUnitTest.cs" />
     <Compile Include="Util\ConvUtilTest.cs" />
     <Compile Include="Util\UnitTest_895.cs" />
     <Compile Include="Util\UnitTest_979Push.cs" />

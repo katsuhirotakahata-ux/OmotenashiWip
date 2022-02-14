@@ -169,7 +169,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             model.PurposeList = l0Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
-            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1, cdYoyaku: yoyakuId, cdRtt: rttCd);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
             model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd, tenpoCd);
 
@@ -261,7 +261,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 }
 
                 // データ登録
-                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.PurposeList);
+                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.CdYoyaku, model.PurposeList);
 
                 if (model.PurposeList != null)
                 {
@@ -282,6 +282,20 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 l0Context.GoyomeiService.DeleteOverlappingGoyomei(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
                 l0Context.GoyomeiService.UpdateGoyomeiAggregation(model.PurposeList[0].CdKaisya, model.PurposeList[0].CdTenpo, model.CdYoyaku);
                 model.TransferOfList.CdRtt = model.CdRtt;
+
+                if (model.CdRtt == 0)
+                {
+                    // 来店通知ID=0の場合(予約確認画面からの呼び出し) 
+                    // 車両、顧客、予約時間から新代表予約IDを取得
+                    model.TransferOfList.CdYoyaku = l0Context.ReservationService.GetRepresentYoyakuId(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdVcl, model.CdCstmr, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                }
+                else
+                {
+                    // 来店通知ID<>0の場合(予約確認画面以外からの呼び出し)
+                    // 来店通知IDから新代表予約IDを取得
+                    model.TransferOfList.CdYoyaku = l0Context.NotifyVisitInfomationService.GetRepresentYoyakuCdFromRttCd(model.CdRtt);
+                }
+
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 

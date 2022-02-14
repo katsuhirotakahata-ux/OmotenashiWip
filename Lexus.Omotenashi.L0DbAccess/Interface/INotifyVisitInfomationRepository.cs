@@ -218,5 +218,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>受付完了時に更新対象となるご用命情報を</returns>
         DataTable GetUpdateTargetGoyomeiIdReceptionCompletion(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 来店通知IDから予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        DataTable GetYoyakuCd(decimal CdRtt);
     }
 }

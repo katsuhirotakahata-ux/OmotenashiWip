@@ -800,8 +800,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
                 //{
 
-                // AF対応：未来店で予約時間(昇順)、目的(昇順）を予約とする
-                var resInfoListSorted = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki);
+                // AF対応：未来店で予約時間(昇順)、目的(昇順）、予約ID(昇順）を予約とする
+                var resInfoListSorted = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).ThenBy(a => a.CdYoyaku);
 
                 // 先頭の予約データを取り出し
                 var firstItem = resInfoListSorted.First();

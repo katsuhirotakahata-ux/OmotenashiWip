@@ -130,10 +130,10 @@
     <Content Include="SQL\490_NSK_TVWL101T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\510_NSK_TVWL021T.sql">
+    <Content Include="SQL\386_NSK_TVWL021T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="SQL\515_NSK_TVWL022T.sql">
+    <Content Include="SQL\387_NSK_TVWL022T.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="SQL\516_SKFC_TVWL020T.sql">

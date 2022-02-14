@@ -46,6 +46,11 @@ SC9L00227.yoyakuDt = '';
 SC9L00227.yoteiTm = '';
 
 /**
+ * 対象データの予約ID
+ */
+SC9L00227.yoyakuCd = '';
+
+/**
  * 洗車待ち時間
  */
 SC9L00227.washWaitTime = 0;
@@ -190,8 +195,9 @@ SC9L00227.washWaitTime = 0;
  * @param {number} vclCd - 車両ID
  * @param {string} yoyakuDt - 予約年月日
  * @param {string} yoteiTm - 予定時間
+ * @param {string} yoyakuCd - 予約ID
  */
-SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm) {
+SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm, yoyakuCd) {
 
   var action = function () {
 
@@ -203,6 +209,7 @@ SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yotei
     SC9L00227.vclCd = vclCd;
     SC9L00227.yoyakuDt = yoyakuDt;
     SC9L00227.yoteiTm = yoteiTm;
+    SC9L00227.yoyakuCd = yoyakuCd;
 
     // 一括で読み込み
     SC9L00227.tryAjax({
@@ -215,6 +222,7 @@ SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yotei
         'vclCd': vclCd,
         'yoyakuDt': yoyakuDt,
         'yoteiTm': yoteiTm,
+        'yoyakuCd': yoyakuCd,
       },
       success: function (data) {
         // 全データの読み込みが完了
@@ -305,7 +313,8 @@ SC9L00227.callBackSC9L00228Regist = function() {
     SC9L00227.cstmrCd,
     SC9L00227.vclCd,
     SC9L00227.yoyakuDt,
-    SC9L00227.yoteiTm
+    SC9L00227.yoteiTm,
+    SC9L00227.yoyakuCd
     );
   SC9L00227.reloadHeader(SC9L00227.yoyakuId, SC9L00227.vclCd, SC9L00227.cstmrCd);
 

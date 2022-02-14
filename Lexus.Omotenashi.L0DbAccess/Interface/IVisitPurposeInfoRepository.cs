@@ -145,5 +145,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="carWashCdYoyaku">洗車予約ID</param>
         /// <returns>更新件数</returns>
         int UpdateCarWashVisitFromCarWash(decimal carWashVisitCdYoyaku, decimal carWashCdYoyaku);
+
+        /// <summary>
+        /// 予約IDに紐づく来店予定リストDBの情報を取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>検索結果</returns>
+        DataTable GetReservation(decimal cdYoyaku);
     }
 }
