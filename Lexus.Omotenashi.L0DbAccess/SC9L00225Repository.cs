@@ -710,7 +710,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("          AND T075.CD_SYATAISK = T05.CD_COLOR");
             sql.AppendLine("     WHERE ");
             sql.AppendLine("       T04.CD_KAISYA = :CD_KAISYA ");
-            sql.AppendLine("       AND T05.CD_KAISYA = :CD_KAISYA ");
+
+            //登録ナンバー(陸支名)、登録ナンバー(車種区分)、登録NO整理番号、登録NO業態コードのいずれかに条件指定がある場合のみ
+            if (!string.IsNullOrEmpty(rikusimKj) 
+                || !string.IsNullOrEmpty(noSyasyuKb) 
+                || !string.IsNullOrEmpty(noSeiriNo) 
+                || !string.IsNullOrEmpty(noGyotaiCd))
+            {
+                sql.AppendLine("       AND T05.CD_KAISYA = :CD_KAISYA ");
+            }
 
             // 登録NO陸支コードの絞込
             if (!string.IsNullOrEmpty(rikusimKj))
