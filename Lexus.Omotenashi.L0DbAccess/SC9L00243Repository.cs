@@ -343,10 +343,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.Append("  t310.KB_RCHIP,");
             sql.Append("  t310.DT_NTEICYA,");
             sql.Append("  t310.KB_TSIJI,");
-            sql.Append("  CASE WHEN raitenSub.teaHissu IS NULL OR raitenSub.teaHissu > 0 THEN 1 ELSE 0 END as teaFlag ");
+            sql.Append("  CASE WHEN raitenSub.teaHissu > 0 THEN 1 ELSE 0 END as teaFlag ");
             sql.Append(" FROM TVWL310T t310");
             sql.Append(" LEFT JOIN  (  ");
-            sql.Append(" SELECT t241.CD_RTT ,SUM(CASE WHEN t301.KB_THUYO = '0' THEN 1 ELSE 0 END) as teaHissu  ");
+            sql.Append(" SELECT t241.CD_RTT ,SUM(CASE WHEN NVL(t301.KB_THUYO,'0') = '0' THEN 1 ELSE 0 END) as teaHissu  ");
             sql.Append(" FROM TVWL241V t241");
             sql.Append(" LEFT JOIN TVWL301T t301 ");
             sql.Append(" ON t241.CD_CSTMR = t301.CD_CSTMR ");
