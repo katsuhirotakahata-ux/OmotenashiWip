@@ -330,7 +330,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string tmModori = string.Empty;
             string oldDtYoyaku = string.Empty;
             string oldTmYotei = string.Empty;
-            decimal oldRepYoyakuId = 0;
+            decimal oldRepYoyakuIdOldTime = 0;
+            decimal oldRepYoyakuIdNewTime = 0;
+            List<decimal> oldRepYoyakuIds = new List<decimal>();
             decimal newRepYoyakuId = 0;
 
             if (purposeList.Count > 0)
@@ -339,18 +341,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
                 // 旧来店時間(更新前来店時間)の取得
                 oldTmYotei = GetTmYotei(purposeList[0].CdYoyaku);
+                if (cdRtt == 0)
+                {
+                    // 来店通知IDがない場合(未来店)、新しい予約時刻で代表予約IDを取得する
+                    oldRepYoyakuIdNewTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+                }
             }
 
             //旧代表予約IDの取得
             if (cdYoyaku == 0)
             {
                 // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
-                oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+                oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
             }
             else
             {
-                // 予約IDがある場合、引数の予約IDから代表予約IDを取得(新規予約作成時)
-                oldRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+                // 予約IDがある場合、引数の予約IDから代表予約IDを取得
+                oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+            }
+
+            if (oldRepYoyakuIdNewTime != 0)
+            {
+                // 旧代表予約IDリストに追加
+                oldRepYoyakuIds.Add(oldRepYoyakuIdNewTime);
+            }
+
+            if (oldRepYoyakuIdOldTime != 0 && oldRepYoyakuIdOldTime != oldRepYoyakuIdNewTime)
+            {
+                oldRepYoyakuIds.Add(oldRepYoyakuIdOldTime);
             }
 
             // 新規予約ID
@@ -502,9 +520,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // メモの予約IDを更新
-            if (newRepYoyakuId != 0)
+            foreach (var oldRepYoyakuId in oldRepYoyakuIds)
             {
-                ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
+                if (newRepYoyakuId != oldRepYoyakuId && newRepYoyakuId != 0)
+                {
+                    ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
+                }
             }
 
             // 来店通知が存在した場合
