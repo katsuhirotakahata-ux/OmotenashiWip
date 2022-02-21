@@ -54,5 +54,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客ID</returns>
         decimal GetCstmrCd(decimal rttCd, decimal kaotutiCd);
 
+        /// <summary>
+        /// 来店者情報を取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <returns>来店者情報</returns>
+        DataTable GetVisitorInformation(decimal rttCd, string kaisyaCd, string tenpoCd);
     }
 }

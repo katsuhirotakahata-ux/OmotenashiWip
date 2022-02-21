@@ -324,6 +324,52 @@ namespace Lexus.Omotenashi.L0DbAccess
             return (decimal)dt.Rows[0][0];
         }
 
+
+        /// <summary>
+        /// 来店者情報を取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <returns>来店者情報</returns>
+        public DataTable GetVisitorInformation(decimal rttCd, string kaisyaCd, string tenpoCd)
+        {
+
+            StringBuilder sql = new StringBuilder();
+            DbCommand command = this.Connection.CreateCommand();
+            sql.Append("SELECT");
+            sql.Append("  t310.FL_NTEICYA,");
+            sql.Append("  t310.FL_FTEICYA,");
+            sql.Append("  t310.KB_RCHIP,");
+            sql.Append("  t310.DT_NTEICYA,");
+            sql.Append("  t310.KB_TSIJI,");
+            sql.Append("  CASE WHEN raitenSub.teaHissu IS NULL OR raitenSub.teaHissu > 0 THEN 1 ELSE 0 END as teaFlag ");
+            sql.Append(" FROM TVWL310T t310");
+            sql.Append(" LEFT JOIN  (  ");
+            sql.Append(" SELECT t241.CD_RTT ,SUM(CASE WHEN t301.KB_THUYO = '0' THEN 1 ELSE 0 END) as teaHissu  ");
+            sql.Append(" FROM TVWL241V t241");
+            sql.Append(" LEFT JOIN TVWL301T t301 ");
+            sql.Append(" ON t241.CD_CSTMR = t301.CD_CSTMR ");
+            sql.Append(" AND t241.CD_KAISYA = t301.CD_KAISYA ");
+            sql.Append(" AND t241.CD_TENPO = t301.CD_TENPO ");
+            sql.Append(" AND TO_CHAR(t241.DT_SAKUSEI,'YYYY-MM-DD') = t301.DD_RAITEN  ");
+            sql.Append(" AND TO_CHAR( SYSTIMESTAMP,'YYYY-MM-DD') = t301.DD_RAITEN  ");
+            sql.Append("group by CD_RTT ) raitenSub ");
+            sql.Append("  ON t310.CD_RTT = raitenSub.CD_RTT ");
+            sql.Append(" WHERE t310.CD_KAISYA = :CD_KAISYA ");
+            sql.Append(" AND t310.CD_TENPO = :CD_TENPO ");
+            sql.Append(" AND t310.CD_RTT = :CD_RTT ");
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+
+        }
+
         #endregion
     }
 }
