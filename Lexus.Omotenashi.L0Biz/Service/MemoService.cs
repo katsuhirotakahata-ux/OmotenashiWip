@@ -34,31 +34,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// Customer Info Boardでメモを削除
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="vclCd">車両ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
-        public int Remove(string kaisyaCd, string tenpoCd, decimal vclCd, decimal cstmrCd)
+        public int Remove(decimal rttId)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Remove Begin. kaisyaCd:{0}, tenpoCd:{1}, vclCd:{2}, cstmrCd:{3}"
-                                    , kaisyaCd, tenpoCd, vclCd, cstmrCd));
+            Log.Trace(string.Format("Remove Begin. rttId:{0}"
+                                    , rttId));
             // 必須項目チェック
-            if (String.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (kaisyaCd)");
-
-            if (String.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (tenpoCd)");
-
-            if (vclCd == 0)
-                throw new ArgumentException("Argment Err (vclCd)");
-
-            if (cstmrCd == 0)
-                throw new ArgumentException("Argment Err (cstmrCd)");
+            if (rttId == 0)
+                throw new ArgumentException("Argment Err (rttId)");
 
             // 申し送りリストの更新
-            int ret = this.DbContext.MemoRepository.Remove(kaisyaCd, tenpoCd, vclCd, cstmrCd);
+            int ret = this.DbContext.MemoRepository.Remove(rttId);
 
             Log.Trace(string.Format("Remove End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;

@@ -89,5 +89,16 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         }
 
         #endregion
+
+
+        [TestMethod]
+        public void GetRepresentYoyakuCdFromRttCd_Test001()
+        {
+            L0ServiceContext context = new L0ServiceContext("AC9L20102");
+            decimal cdRtt = 23656;
+            var result = context.NotifyVisitInfomationService.GetRepresentYoyakuCdFromRttCd(cdRtt);
+
+            //Assert.AreEqual(result, "0");
+        }
     }
 }

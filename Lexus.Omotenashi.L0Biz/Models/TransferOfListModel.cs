@@ -40,6 +40,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public int EditMode { get; set; }
 
         /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
         /// 申し送り入力マスタリスト
         /// </summary>
         public List<TransferOfMasterModel> TransferOfMasterList { get; set; }

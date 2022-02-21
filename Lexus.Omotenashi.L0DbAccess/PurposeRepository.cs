@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND TM_YOTEI = :TM_YOTEI "
             + "AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) "
             + "AND CD_STATUS <> :CD_STATUS "
-            + "ORDER BY CD_MOKUTEKI ";
+            + "ORDER BY CD_MOKUTEKI,CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;

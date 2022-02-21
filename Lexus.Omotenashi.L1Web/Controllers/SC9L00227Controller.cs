@@ -168,9 +168,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <param name="vclCd"></param>
-        /// <param name="yoyakuId"></param>
+        /// <param name="yoyakuDt"></param>
+        /// <param name="yoteiTm"></param>
+        /// <param name="yoyakuCd">予約ID</param>
         /// <returns></returns>
-        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm, decimal yoyakuCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
@@ -197,7 +199,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 cdRtuke = model.PurposeList[0].CdRtt;
             }
-            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0);
+            // 車両、顧客、予約時間から新代表予約IDを取得
+            decimal newRepYoyakuId = 0;
+            if (model.PurposeList.Count > 0)
+            {
+                newRepYoyakuId = l0Context.ReservationService.GetRepresentYoyakuId(kaisyaCd, tenpoCd, vclCd, cstmrCd, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+            }
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, cdRtuke, 0, cdYoyaku: newRepYoyakuId);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
             // お好み取得

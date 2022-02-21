@@ -328,7 +328,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void GetReservationListUnitTest032()
         {
-            var context = new L0ServiceContext("AC9L10102"); 
+            var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("01", "77", "20161205", "名古屋", "352", "ﾋ", "0810");
             Assert.AreEqual(1, models.Count);
             ReservationModel model = models[0];
@@ -513,6 +513,30 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("0", model.KbExtbirth);
             Assert.AreEqual("0", model.KbExtecare);
             Assert.AreEqual("0", model.KbExtvip);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest038()
+        {
+            string kaisyaCd = "02";
+            string tenpoCd = "108";
+            string yoyakuDt = "20220203";
+            string rikusiMe = "";
+            string syasyuKb = "359";
+            string gyotaiCd = "ｱ  ";
+            string seiriNo = "1111";
+            int mode = 0;
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationListForUke(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo, mode);
+            ReservationModel model = models[0];
+            //Assert.AreEqual("02", model.CdKaisya);
+            //Assert.AreEqual("108", model.CdTenpo);
+            //Assert.AreEqual("20220202", model.DtYoyaku);
+            //Assert.AreEqual("名古屋  ", model.KjRikusim);
+            //Assert.AreEqual("359", model.KbNosyasyu);
+            //Assert.AreEqual("ｱ  ", model.CdNogyotai);
+            //Assert.AreEqual("1111", model.NoNoseiri);
+
         }
 
         [TestMethod]

@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
 
-            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1,  cdRtt: rttCd);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -128,6 +128,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Context.Start();
 
                 data.TransferOfList.CdRtt = data.CdRtt;
+                // 来店通知IDから新代表予約IDを取得
+                data.TransferOfList.CdYoyaku = l0Context.NotifyVisitInfomationService.GetRepresentYoyakuCdFromRttCd(data.CdRtt);
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
 
                 this.Context.Success();

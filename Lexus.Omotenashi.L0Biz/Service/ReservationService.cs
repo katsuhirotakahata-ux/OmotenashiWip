@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             decimal? noWash = null;
 
             //予約情報にSMB予約IDがある かつ 洗車区分が「洗車あり」または「エンジニア洗車」 かつ 登録元区分が「SMB」の場合
-            if (!string.IsNullOrEmpty(reservation.CdSmbyoyaku) && 
+            if (!string.IsNullOrEmpty(reservation.CdSmbyoyaku) &&
                 (reservation.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri || reservation.KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
                 reservation.KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
             {
@@ -138,6 +138,60 @@ namespace Lexus.Omotenashi.L0Biz.Service
             reservationCustomerInfo.TmYotei = dto.TmYotei;
 
             return reservationCustomerInfo;
+        }
+
+        /// <summary>
+        /// 代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>代表予約ID</returns>
+        public decimal GetRepresentYoyakuId(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei)
+        {
+            decimal representYoyakuId = 0;
+
+            if (string.IsNullOrEmpty(dtYoyaku) || string.IsNullOrEmpty(tmYotei))
+            {
+                return representYoyakuId;
+            }
+
+            var dt = DbContext.ReservationRepository.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtYoyaku, tmYotei);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                // 代表予約IDが取得できなかった場合は処理を終了する
+                return representYoyakuId;
+            }
+
+            representYoyakuId = dt.Rows[0].Field<decimal?>("CD_YOYAKU") ?? 0;
+
+            return representYoyakuId;
+        }
+
+        /// <summary>
+        /// 予約IDから代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>代表予約ID</returns>
+        public decimal GetRepresentYoyakuIdFromCdYoyaku(decimal cdYoyaku)
+        {
+            decimal representYoyakuId = 0;
+
+            var dt = DbContext.ReservationRepository.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                // 代表予約IDが取得できなかった場合は処理を終了する
+                return representYoyakuId;
+            }
+
+            representYoyakuId = dt.Rows[0].Field<decimal?>("CD_YOYAKU") ?? 0;
+
+            return representYoyakuId;
         }
     }
 }

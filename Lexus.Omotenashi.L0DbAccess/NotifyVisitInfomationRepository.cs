@@ -1061,39 +1061,23 @@ namespace Lexus.Omotenashi.L0DbAccess
                 using (DbCommand command = this.Connection.CreateCommand())
                 {
                     // SQL構築
-                    StringBuilder sql = new StringBuilder();
-                    command.CommandText = sql.ToString();
-                    sql.AppendLine("     MERGE INTO TVWL022T T1 ");
-                    sql.AppendLine("      USING TVWL225T T2 ");
-                    sql.AppendLine("      ON ( ");
-                    sql.AppendLine("        T1.CD_KAISYA = T2.CD_KAISYA ");
-                    sql.AppendLine("        AND T1.CD_TENPO = T2.CD_TENPO ");
-                    sql.AppendLine("        AND T1.CD_CSTMR = T2.CD_CSTMR ");
-                    sql.AppendLine("        AND T1.CD_VCL = T2.CD_VCL ");
-                    sql.AppendLine("        AND ((T1.CD_STATUS IN (:CD_STATUS_00, :CD_STATUS_10) ");
-                    sql.AppendLine("              AND T1.KB_TUTI = :KB_TUTI_10) ");
-                    sql.AppendLine("            OR (T1.CD_STATUS IN (:CD_STATUS_00, :CD_STATUS_10) ");
-                    sql.AppendLine("                AND T1.KB_TUTI = :KB_TUTI_20 ");
-                    sql.AppendLine("                AND T1.DD_TUTIED <= TO_CHAR(SYSDATE,'yyyyMMdd'))) ");
-                    sql.AppendLine("        AND T2.CD_RTT = :CD_RTT ");
-                    sql.AppendLine("      ) ");
-                    sql.AppendLine("      WHEN MATCHED THEN UPDATE ");
-                    sql.AppendLine("      SET ");
-                    sql.AppendLine("        T1.CD_RTUKE = :CD_RTT ");
-                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
-                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
-                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                    var sql = @"
+                                UPDATE TVWL022T 
+                                SET
+                                    CD_RTUKE = :CD_RTT
+                                    , DT_KOSIN = SYSDATE
+                                    , CD_KSNSYA = :CD_KSNSYA
+                                    , CD_KSNKINO = :CD_KSNKINO 
+                                WHERE
+                                    CD_RTT = :CD_RTT                                ";
 
-                    command.CommandText = sql.ToString();
+                    
+                    command.CommandText = sql;
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
-                    command.Add(":CD_STATUS_00", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
-                    command.Add(":CD_STATUS_10", L0Constant.TVWL022TConst.CD_STATUS.Done);
-                    command.Add(":KB_TUTI_10", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
-                    command.Add(":KB_TUTI_20", L0Constant.TVWL022TConst.KB_TUTI.PeriodDesignation);
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -1280,6 +1264,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
                 command.Add(":CD_RTT", NotifyVisitID);
                 command.Add(":KB_DELRESERVE", L0Constant.TVWL021TConst.KB_DELRESERVE.Alive);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知IDから予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetYoyakuCd(decimal CdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                var sql = @"                            SELECT
+                                NVL(CD_YOYAKU, 0) AS CD_YOYAKU 
+                            FROM
+                                TVWL225T 
+                            WHERE
+                                CD_RTT = :CD_RTT                            ";
+
+                command.CommandText = sql;
+                command.Add(":CD_RTT", CdRtt);
 
                 this.Fill(dt, command);
             }

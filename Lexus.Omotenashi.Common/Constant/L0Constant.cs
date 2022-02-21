@@ -292,6 +292,14 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string DoneComplete = "91";
             }
+
+            /// <summary>
+            /// ご用命コード
+            /// </summary>
+            public static class CD_MOUSI
+            {
+                public static readonly string Flee = "0  ";
+            }
         }
 
         #endregion
