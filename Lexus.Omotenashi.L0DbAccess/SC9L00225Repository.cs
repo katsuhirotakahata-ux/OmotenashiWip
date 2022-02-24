@@ -536,8 +536,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
                 sql.AppendLine("               LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */ ");
-                sql.AppendLine("                   ON T05.CD_KAISYA = M018.CD_KAISYA ");
-                sql.AppendLine("                   AND T05.CD_OKYAKU = M018.CD_OKYAKU ");
+                sql.AppendLine("                   ON T04.CD_KAISYA = M018.CD_KAISYA ");
+                sql.AppendLine("                   AND T04.CD_OKYAKU = M018.CD_OKYAKU ");
             }
 
             sql.AppendLine("               WHERE ");
