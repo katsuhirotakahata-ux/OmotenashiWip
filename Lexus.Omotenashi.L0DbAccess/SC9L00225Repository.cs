@@ -480,9 +480,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("        /*+ ORDERED */ ");
             }
 
-            sql.AppendLine("        T05.CD_KAISYA  ");
+            sql.AppendLine("        T04.CD_KAISYA  ");
             sql.AppendLine("           , :CD_TENPO AS CD_TENPO ");
-            sql.AppendLine("        , T05.CD_OKYAKU AS CD_DCSTMR  ");
+            sql.AppendLine("        , T04.CD_OKYAKU AS CD_DCSTMR  ");
             sql.AppendLine("        , T05.CD_NORIKUSI  ");
             sql.AppendLine("        , P044.KJ_RIKUSIM  ");
             sql.AppendLine("        , T05.KB_NOSYASYU  ");
@@ -501,7 +501,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , NVL(P008.KJ_TENTANMS, M201J.KJ_TENTANMS) AS KJ_TENPOMEI  ");
             sql.AppendLine("        /* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
-            sql.AppendLine("        , T05.DT_KOSIN");
+            sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
             sql.AppendLine("      FROM  ");
             sql.AppendLine("      (   ");
             sql.AppendLine("        SELECT T.CD_KAISYA    ");
@@ -928,9 +928,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("(");
             sql.AppendLine("-- ai21/ICJの顧客情報をベースに付帯情報を結合、かつ車両の条件がある場合はこのサブクエリで絞り込み");
             sql.AppendLine("    SELECT");
-            sql.AppendLine("        T05.CD_KAISYA");
+            sql.AppendLine("        T04.CD_KAISYA");
             sql.AppendLine("        , :CD_TENPO AS CD_TENPO");
-            sql.AppendLine("        , T05.CD_OKYAKU AS CD_DCSTMR");
+            sql.AppendLine("        , T04.CD_OKYAKU AS CD_DCSTMR");
             sql.AppendLine("        , T05.CD_NORIKUSI");
             sql.AppendLine("        , P044.KJ_RIKUSIM");
             sql.AppendLine("        , T05.KB_NOSYASYU");
@@ -949,7 +949,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , M201J.KJ_TENTANMS AS KJ_TENPOMEI");
             sql.AppendLine("/* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
-            sql.AppendLine("        , T05.DT_KOSIN");
+            sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
             sql.AppendLine("    FROM");
             sql.AppendLine("        TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */ ");
             sql.AppendLine("    LEFT JOIN");
@@ -1005,7 +1005,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sql.AppendLine("    WHERE");
             sql.AppendLine("        T04.CD_KAISYA = :CD_KAISYA");
-
+            sql.AppendLine("        AND T04.CD_OKYAKU = :CD_DCSTMR");
 
             //登録NO陸支コードの絞込
             if (!string.IsNullOrEmpty(rikusimKj))
@@ -1034,7 +1034,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 //登録No 整理番号を左に4桁まで0埋め
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
-            }
+            }           
 
             sql.AppendLine("    ) Ai21ICJ");
             sql.AppendLine("/* 来店予定情報結合 */");
@@ -1092,8 +1092,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             //登録Noの値がない場合のみ
             else
             {
-                sql.AppendLine("                    AND T04.CD_OKYAKU = :CD_DCSTMR");
-                command.Add(":CD_DCSTMR", CdDcstmr);
+                sql.AppendLine("                    AND CD_OKYAKU = :CD_DCSTMR");
             }
 
             sql.AppendLine("                GROUP BY");
@@ -1109,6 +1108,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_DCSTMR", CdDcstmr);
 
             // 実行
             DataTable dt = new DataTable();

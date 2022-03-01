@@ -170,10 +170,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in ai21Icj)
             {
-                if ((item.KjRikusim == ""
-                     && item.CdNogyotai == ""
-                     && item.KbNosyasyu == ""
-                     && item.NoNoseiri == "")
+                if ((string.IsNullOrEmpty(item.KjRikusim) 
+                     && string.IsNullOrEmpty(item.CdNogyotai)
+                     && string.IsNullOrEmpty(item.KbNosyasyu)
+                     && string.IsNullOrEmpty(item.NoNoseiri))
                     ||
                     !allInOne.Exists(
                         t => (t.KjRikusim == item.KjRikusim
@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ||
                     !allInOne.Exists(
                     t => t.KjRikusim == item.KjRikusim
-                    && t.CdNogyotai == item.CdNogyotai
+                    && t.CdNogyotai ==  item.CdNogyotai.Trim()
                     && t.KbNosyasyu == item.KbNosyasyu
                     && t.NoNoseiri == item.NoNoseiri)
                     )
