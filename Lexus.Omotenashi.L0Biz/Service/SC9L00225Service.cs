@@ -170,11 +170,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in ai21Icj)
             {
-                if (!allInOne.Exists(
-                     t => t.KjRikusim == item.KjRikusim
-                     && t.CdNogyotai == item.CdNogyotai
-                     && t.KbNosyasyu == item.KbNosyasyu
-                     && t.NoNoseiri == item.NoNoseiri))
+                if ((string.IsNullOrEmpty(item.KjRikusim) 
+                     && string.IsNullOrEmpty(item.CdNogyotai)
+                     && string.IsNullOrEmpty(item.KbNosyasyu)
+                     && string.IsNullOrEmpty(item.NoNoseiri))
+                    ||
+                    !allInOne.Exists(
+                        t => (t.KjRikusim == item.KjRikusim
+                        && t.CdNogyotai == item.CdNogyotai
+                        && t.KbNosyasyu == item.KbNosyasyu
+                        && t.NoNoseiri == item.NoNoseiri)))
+                     
                 {
                     allInOne.Add(item);
                 }
@@ -196,7 +202,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ||
                     !allInOne.Exists(
                     t => t.KjRikusim == item.KjRikusim
-                    && t.CdNogyotai == item.CdNogyotai
+                    && t.CdNogyotai ==  item.CdNogyotai.Trim()
                     && t.KbNosyasyu == item.KbNosyasyu
                     && t.NoNoseiri == item.NoNoseiri)
                     )
@@ -488,23 +494,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL011TDTO carEntity = null;
             TVWL013TDTO renkeiEntity = null;
 
-            //AI21車両情報顧客情報取得
-            DataTable dtAi21j = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21(
-                     kaisyaCd,
-                     tenpoCd,
-                     rikusimKj,
-                     noSyasyuKb,
-                     noGyotaiCd,
-                     noSeiriNo, null, null, null, null, null, null, CdDcstmr);
-
-            //i-CROP-J車両情報顧客情報取得
-            DataTable dtIcj = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(
-                     kaisyaCd,
-                     tenpoCd,
-                     rikusimKj,
-                     noSyasyuKb,
-                     noGyotaiCd,
-                     noSeiriNo, null, null, null, null, null, null, CdDcstmr);
+            //ai21・i-CROP-Jの顧客車両情報を取得
+            DataTable dtAi21Icj = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(
+                    kaisyaCd,
+                    tenpoCd,
+                    rikusimKj,
+                    noSyasyuKb,
+                    noGyotaiCd,
+                    noSeiriNo,
+                    CdDcstmr
+                );
 
             //おもてなし車両情報顧客情報取得
             DataTable dtOmtns = null;
@@ -539,27 +538,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var dbKbn = string.Empty;//1:ai21	2:J	3:NOA	4:おもてなし
 
-            if ((dtAi21j != null && dtAi21j.Rows.Count != 0)
-                || (dtIcj != null && dtIcj.Rows.Count != 0))
+            if ((dtAi21Icj != null && dtAi21Icj.Rows.Count != 0))
             {
                 // 顧客情報を保持
                 customerEntity = new TVWL010TDTO();
                 carEntity = new TVWL011TDTO();
-                if (dtAi21j != null && dtAi21j.Rows.Count != 0)
+
+                //おもてなしデータの作成
+                CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21Icj);
+                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21Icj);
+
+                if (customerEntity.CdDcstmr.Substring(0, 1) != "J")
                 {
-                    // ai21Jのデータからおもてなしデータを作成する
-                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
-                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
+                    //基幹顧客IDの1桁目が'J'以外の場合の取得元設定
                     dbKbn = DB_KBN.AI21;
 
                     //顧客予備区分のタイトルと値名称の取得  ai21J
                     this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
                 }
-                else if (dtIcj != null && dtIcj.Rows.Count != 0)
+                else if (customerEntity.CdDcstmr.Substring(0, 1) == "J")
                 {
-                    // i-CROP-Jのデータからおもてなしデータを作成する
-                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
-                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
+                    //基幹顧客IDの1桁目が'J'の場合の取得元設定
                     dbKbn = DB_KBN.ICJ;
 
                     //顧客予備区分のタイトルと値名称の取得  i-CROP-J
@@ -712,7 +711,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //使用者登録
-            if (dtAi21j != null && !string.IsNullOrEmpty(customerEntity.CdDcstmr))
+            if (dtAi21Icj != null && dtAi21Icj.Rows.Count != 0 && customerEntity.CdDcstmr.Substring(0, 1) != "J")
             {
                 var result = this.ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(
                     carEntity.CdKaisya
