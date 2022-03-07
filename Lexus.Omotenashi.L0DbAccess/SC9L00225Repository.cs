@@ -874,17 +874,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("ON ");
             sql.AppendLine("    T101.CD_KAISYA = Ai21ICJ.CD_KAISYA");
             sql.AppendLine("    AND T101.CD_TENPO = Ai21ICJ.CD_TENPO");
-            sql.AppendLine("    AND(");
-            sql.AppendLine("            (    T101.CD_NORIKUSI = Ai21ICJ.CD_NORIKUSI");
-            sql.AppendLine("             AND T101.KB_NOSYASYU = Ai21ICJ.KB_NOSYASYU");
-            sql.AppendLine("             AND T101.CD_NOGYOTAI = Ai21ICJ.CD_NOGYOTAI");
-            sql.AppendLine("             AND T101.NO_NOSEIRI = Ai21ICJ.NO_NOSEIRI");
-            sql.AppendLine("            )");
-            sql.AppendLine("          OR(    Ai21ICJ.CD_NORIKUSI IS NULL");
-            sql.AppendLine("             AND T101.CD_NORIKUSI IS NULL");
-            sql.AppendLine("             AND T101.CD_OKYAKU = Ai21ICJ.CD_DCSTMR");
-            sql.AppendLine("            )");
-            sql.AppendLine("       )");
+            sql.AppendLine("    AND NVL(T101.CD_NORIKUSI, T101.CD_OKYAKU) = NVL(Ai21ICJ.CD_NORIKUSI,Ai21ICJ.CD_DCSTMR)");
+            sql.AppendLine("    AND NVL(T101.KB_NOSYASYU,'0') = NVL(Ai21ICJ.KB_NOSYASYU,'0')");
+            sql.AppendLine("    AND NVL(TRIM(T101.CD_NOGYOTAI),'0') = NVL(Ai21ICJ.CD_NOGYOTAI,'0')");
+            sql.AppendLine("    AND NVL(T101.NO_NOSEIRI,'0') = NVL(Ai21ICJ.NO_NOSEIRI,'0')");
             sql.AppendLine(" ORDER BY DECODE(SUBSTR(Ai21ICJ.CD_DCSTMR,1 , 1), 'J', 2, 1), ");
             sql.AppendLine("    Ai21ICJ.DT_KOSIN DESC ");
 
