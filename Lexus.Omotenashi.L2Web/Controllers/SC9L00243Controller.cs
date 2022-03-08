@@ -11,6 +11,8 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Text;
 using System.Web.Mvc;
+using System.Data;
+using System.Data.Common;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -127,7 +129,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Model.Reservation.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                     L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
                     L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
-                
+
                 // 設定値マスタから作業進捗管理区分取得
                 this.Model.Reservation.KbWorkProgressManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                     L0Constant.TVWL003MConst.L0.WorkProgressManageKbn.CdSetting,
@@ -301,6 +303,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                 }
 
+                // 再呈茶通知実施フラグの作成
+                bool IsAlert = IsRePresentationAlertFlag(customerTeicyaInfoList.Count, data.CdRtt, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 // 呈茶実績削除
                 CommonParameter cp = new CommonParameter(FUNC_ID)
                 {
@@ -336,7 +341,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     data.GoyomeiList.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(data.GoyomeiList.CdYoyaku);
                     data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
-                }                
+                }
                 string goyomeiResult = l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
 
                 // ご用命リストの登録に失敗した場合、処理を中断
@@ -402,6 +407,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
                 l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
+
+                // 再呈茶実績完了
+                if (IsAlert == true)
+                {
+                    pushParams.Add("TUTI", data.CdRtt.ToString());
+                    pushParams.Add("OTAIKBN", Common.Constant.L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH);
+                    pushParams.Add("CHIPNO", data.ChipNo.ToString());
+
+                    SendNotify("4330", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+                }
 
                 // ReservationBoardへのPush
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
@@ -581,6 +596,67 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             return content;
         }
+
+        /// <summary>
+        /// 再呈茶アラートフラグを作成する
+        /// </summary>
+        /// <param name="count">呈茶登録カウント</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <returns>True/False</returns>
+        public bool IsRePresentationAlertFlag(decimal count, decimal rttCd, string kaisyaCd, string tenpoCd)
+        {
+            // データ取得
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+            // 来店者情報取得
+            DataTable visitorInformation = l0Context.SC9L00243Service.GetVisitorInformation(rttCd, kaisyaCd, tenpoCd);
+            // 再呈茶アラートフラグ(isAlert)
+            bool isAlert = false;
+
+            // 呈茶登録をしているか
+            if (count <= 0)
+            {
+                // 処理終了
+                return isAlert;
+            }
+
+            if (visitorInformation.Rows.Count > 0)
+            {
+                // 以下条件を満たす際にのみ再呈茶アラートフラグを作成する。
+                if (visitorInformation.Rows[0]["TeaFlag"].ToString() == Common.Constant.L3Constant.DB.KB_THUYO.UN_NECESSARY &&
+                    visitorInformation.Rows[0]["FL_NTEICYA"].ToString() == Common.Constant.L3Constant.DB.FL_NTEICHA.DISP &&
+                    visitorInformation.Rows[0]["FL_FTEICYA"].ToString() == Common.Constant.L3Constant.DB.FL_FTEICHA.COMP &&
+                    visitorInformation.Rows[0]["KB_RCHIP"].ToString() == Common.Constant.L3Constant.DB.KB_RCHIP.PARENT &&
+                    visitorInformation.Rows[0]["KB_TSIJI"].ToString() == Common.Constant.L3Constant.DB.KB_TSIJI.NONE)
+                {
+                    isAlert = true;
+                }
+                else
+                {
+                    // 処理終了
+                    return isAlert;
+                }
+            }
+
+            // 再呈茶アラートフラグの値設定
+            string dtNteicya = visitorInformation.Rows[0]["DT_NTEICYA"].ToString();
+            SettingMasterModel settingData = l0Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L03", "0016");
+            if (visitorInformation.Rows.Count > 0 && dtNteicya != "" && settingData != null)
+            {
+                if (DateTime.Now > DateTime.Parse(dtNteicya).AddMinutes(int.Parse(settingData.SettingValue)))
+                {
+                    isAlert = true;
+                }
+                else
+                {
+                    // 「以下条件...」の際にisAlert = trueになっている可能性があるため。
+                    isAlert = false;
+                }
+            }
+            return isAlert;
+        }
+
         #endregion
 
         #region 非公開関数
