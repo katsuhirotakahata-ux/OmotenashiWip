@@ -863,7 +863,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // おもてなし-953 sh.ka 2019/08/01 START
                 // 来店目的の確定処理
-                int ret = l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
+                int ret = l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId, raitenTutiPurpose.CdYoyaku);
                 if (ret != 0) 
                 {
                     // トランザクション終了[ロールバック]
@@ -923,7 +923,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                             // 予約情報の来店通知IDを更新
                             this.Context.SC9L20115Service.UpdateRaitenTutiId(nyuukoRaitenYoyaku.CdYoyaku, newRaitenTuutiId);
-                    
+
+                            // 申し送りリストの来店通知IDを更新
+                            l0SvcCon.TransferOfService.UpdateCdRtt(nyuukoRaitenYoyaku.CdYoyaku, newRaitenTuutiId);
                         }
                     }
 

@@ -124,6 +124,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
+                // 不具合-187の保守調査の結果、不到達コード
                 //既存のメインチップを更新
                 UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipCreateArea);
             }

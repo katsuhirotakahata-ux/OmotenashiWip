@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND TM_YOTEI = :TM_YOTEI "
             + "AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) "
             + "AND CD_STATUS <> :CD_STATUS "
-            + "ORDER BY CD_MOKUTEKI ";
+            + "ORDER BY CD_MOKUTEKI,CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -935,6 +935,37 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
             return kbSensha;
+        }
+        /// <summary>
+        /// SMB予約であるかを判定する。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>True/False</returns>
+        public bool IsSmbReservation(decimal cdRtt)
+        {
+         
+            StringBuilder sql = new StringBuilder();
+            DbCommand command = this.Connection.CreateCommand();
+            sql.Append("SELECT t101.CD_SMBYOYAKU, t101.KB_TOROKMOT ");
+            sql.Append("FROM TVWL225T t225");
+            sql.Append("  INNER JOIN TVWL101T t101");
+            sql.Append("  ON t225.CD_YOYAKU = t101.CD_YOYAKU ");
+            sql.Append("WHERE t225.CD_RTT = :CD_RTT ");
+
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", cdRtt);
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                if (dt.Rows[0]["KB_TOROKMOT"].ToString() == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
+                {
+                    return true;
+                }
+            }
+            
+            return false;
         }
     }
 }

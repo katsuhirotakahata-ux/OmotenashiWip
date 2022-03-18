@@ -86,7 +86,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             NotifyVisitModel model = GetRaitenTuti(NotifyVisitID);
 
             // 来店通知の応答SCコードを更新
-            this.DbContext.NotifyVisitInfomation.UpdateOutaiSC(new TVWL225TDTO() {
+            this.DbContext.NotifyVisitInfomation.UpdateOutaiSC(new TVWL225TDTO()
+            {
                 CdRtt = NotifyVisitID,
                 CdOutaisc = OutaiSc
             });
@@ -124,7 +125,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DataTable dtStaff = this.DbContext.NotifyVisitInfomation.GetStaffMaster(model.CdKaisya, model.CdTenpo, Kokyaku.CdStaff);
 
             // 更新用DTO作成(名義人情報で初期化)
-            TVWL225TDTO dto = new TVWL225TDTO() 
+            TVWL225TDTO dto = new TVWL225TDTO()
             {
                 CdRtt = model.CdRtt,
                 CdCstmr = Kokyaku.CdCstmr,
@@ -319,9 +320,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //引数.Yotei　を　来店目的コード、予約日時の昇順でソートする
             var sortYotei = Yotei.OrderBy(t => t.CdMokuteki).ThenBy(t => t.DtYoyaku).ThenBy(t => t.TmYotei);
 
-            string yoyakuCd = string.Empty; 
-            string yoyakuFg = string.Empty; 
-            string rtmokutekiMj = string.Empty; 
+            string yoyakuCd = string.Empty;
+            string yoyakuFg = string.Empty;
+            string rtmokutekiMj = string.Empty;
             string mokutekiCd = string.Empty;
             string mokutekiMj = string.Empty;
             string todoId = string.Empty;
@@ -414,7 +415,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //}
 
             // 対象の来店通知を検索する、取得した来店通知を更新する
-            this.DbContext.NotifyVisitInfomation.UpdateWorkEndDateTimeInfo(NotifyVisitID,DdUmodori , TmUmodori, DdSgyoed, TmSgyoed);
+            this.DbContext.NotifyVisitInfomation.UpdateWorkEndDateTimeInfo(NotifyVisitID, DdUmodori, TmUmodori, DdSgyoed, TmSgyoed);
 
             return ResultCode.Success;
         }
@@ -454,7 +455,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return ResultCode.Success;
         }
-        
+
         /// <summary>
         /// 来店通知テーブルの洗車予約情報をキャンセルする
         /// </summary>
@@ -499,7 +500,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Invalid value of argument [CancelFlag]");
             }
-            else {
+            else
+            {
                 // 退店日時
                 if (CancelFlag == "0" && LeaveTime == null)
                 {
@@ -515,7 +517,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 来店通知の取得
                 var model = GetRaitenTutiOrg(NotifyVisitID);
                 // 洗車枠の確認
-                if(model.NoWash != null && model.NoWash.Value != 0) {
+                if (model.NoWash != null && model.NoWash.Value != 0)
+                {
                     var washList = this.ServiceContext.VehicleWash.GetWashPlanInfo(model.CdKaisya, model.CdTenpo, model.CdVcl, null, NotifyVisitID);
                     // 洗車枠がなければ、来店通知の洗車枠情報をクリア
                     // ※すでに洗車が完了している場合など、洗車枠が残っている場合は、クリアしない
@@ -575,7 +578,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 this.ServiceContext.GoyomeiService.UpdateGoyomeiAggregation(NotifyVisitID);
             }
-            
+
             // 申し送りリストテーブルに来店通知IDを更新する
             this.DbContext.NotifyVisitInfomation.UpdateTVWL022TCdRtuke(NotifyVisitID);
 
@@ -607,12 +610,54 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 更新されていない場合
             if (result == 0)
             {
-                throw new ApplicationException("Invalid value of TVWL225T Data.");                
+                throw new ApplicationException("Invalid value of TVWL225T Data.");
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
         }
+
+        /// <summary>
+        /// 来店通知IDから予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public decimal GetYoyakuCd(decimal CdRtt)
+        {
+            decimal CdYoyaku = 0;
+
+            // ご用命リストテーブルに来店通知IDを更新する
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetYoyakuCd(CdRtt);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                CdYoyaku = dt.Rows[0].Field<decimal>("CD_YOYAKU");
+            }
+
+            return CdYoyaku;
+        }
+
+        /// <summary>
+        /// 来店通知IDから代表予約IDを取得する
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public decimal GetRepresentYoyakuCdFromRttCd(decimal CdRtt)
+        {
+            decimal repYoyakuCd = 0;
+
+            // 予約IDを取得する
+            var yoyakuCd = GetYoyakuCd(CdRtt);
+
+            if (yoyakuCd > 0)
+            {
+                // 代表予約IDを取得する
+                repYoyakuCd = this.ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(yoyakuCd);
+            }
+            
+            return repYoyakuCd;
+        }
+
         #endregion
 
         #region 非公開メソッド
@@ -623,11 +668,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>来店通知情報</returns>
         private NotifyVisitModel GetRaitenTuti(decimal NotifyVisitID)
-        {   
+        {
             DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(NotifyVisitID);
-        
+
             // 該当データがない場合は例外創出
-            if(dt.Rows.Count == 0)
+            if (dt.Rows.Count == 0)
             {
                 throw new ApplicationException("TVWL225T does not exist");
             }

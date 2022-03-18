@@ -45,6 +45,25 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         DataTable GetRaitenTutiToReserv(decimal yoyakuCd);
 
         /// <summary>
+        /// 代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時間</param>
+        /// <returns>代表予約ID</returns>
+        DataTable GetRepresentYoyakuId(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei);
+
+        /// <summary>
+        /// 予約IDから代表予約IDを取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>代表予約ID</returns>
+        DataTable GetRepresentYoyakuIdFromCdYoyaku(decimal cdYoyaku);
+
+        /// <summary>
         /// 予約に紐づく洗車Noを取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>

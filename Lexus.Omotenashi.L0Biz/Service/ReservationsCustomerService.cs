@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (raitenTuti.CdUkest == cdUkest)
                 {
                     // 来店目的の確定処理
-                    ServiceContext.VisitPurposeInfo.ReflectVistPurposeInReservation(raitenTuti.CdKaisya, raitenTuti.CdTenpo, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), rttCd);
+                    ServiceContext.VisitPurposeInfo.ReflectVistPurposeInReservation(raitenTuti.CdKaisya, raitenTuti.CdTenpo, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), rttCd, raitenTuti.CdYoyaku);
                     break;
                 }
             }

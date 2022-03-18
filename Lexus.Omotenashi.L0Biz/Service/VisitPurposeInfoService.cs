@@ -207,9 +207,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="dtRaiten">来店日</param>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdYoyaku">予約ID</param>
         /// <returns>処理結果</returns>
         /// <remarks>本メソッドは受付完了前のみ使用可能です。受付完了後に実施すると、対象予約が直近ではなく、予約当日の別時刻の予約（次の予約）になりデータに矛盾が生じます。</remarks>
-        public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
+        public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt, decimal cdYoyaku)
         {
             // おもてなし-953 sh.ka 2019/11/12 START
             // 来店目的ワークから、来店予定リストにマージ（削除以外）
@@ -228,6 +229,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // ワークテーブルの削除
             DbContext.VisitPurposeInfo.DeleteVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr);
+
+            // 申し送りリストの更新
+            if (cdYoyaku > 0)
+            {
+                // 会社コード、店舗コード、車両ID、顧客ID、予約年月日、予約時間を取得
+                DataTable dt = DbContext.VisitPurposeInfo.GetReservation(cdYoyaku);
+
+                // 新代表予約ID取得
+                var representYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(dt.Rows[0].Field<string>("CD_KAISYA")
+                    , dt.Rows[0].Field<string>("CD_TENPO")
+                    , dt.Rows[0].Field<decimal>("CD_VCL")
+                    , dt.Rows[0].Field<decimal>("CD_CSTMR")
+                    , dt.Rows[0].Field<string>("DT_YOYAKU")
+                    , dt.Rows[0].Field<string>("TM_YOTEI"));
+
+                // 更新前予約IDと更新後予約IDが異なる場合
+                if(cdYoyaku != representYoyakuId){
+                    // 予約IDの更新
+                    ServiceContext.TransferOfService.UpdateCdYoyaku(cdYoyaku, representYoyakuId);
+                }
+            }
 
             return 0;
         }
