@@ -1088,6 +1088,39 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 重複している申し送り情報を取得します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        public DataTable GetReservation(decimal cdYoyaku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                var sql = @"
+                            SELECT
+                                CD_KAISYA
+                                , CD_TENPO
+                                , CD_VCL
+                                , CD_CSTMR
+                                , DT_YOYAKU
+                                , TM_YOTEI 
+                            FROM
+                                TVWL101T 
+                            WHERE
+                                CD_YOYAKU = :CD_YOYAKU
+                            ";
+
+                command.CommandText = sql;
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
         #endregion
 
         #region 非公開関数

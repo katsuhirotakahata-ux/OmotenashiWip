@@ -153,5 +153,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         TVWL225TDTO GetRaitenTutiReal(decimal rttId);
+
+        /// <summary>
+        /// 引渡予定日時を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        DataTable GetHikiwatashiYoteiDate(decimal cdRtt);
     }
 }

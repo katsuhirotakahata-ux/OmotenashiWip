@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // メモ削除API呼び出し
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.MemoService.Remove(CommonParam.cdKaisya, CommonParam.cdTenpo, vclId, cstmrId);
+                l0context.MemoService.Remove(rttId);
 
                 Context.L3PushNotify.SendNotifyMemoModified(FUNC_ID, CommonParam, rttId);
 

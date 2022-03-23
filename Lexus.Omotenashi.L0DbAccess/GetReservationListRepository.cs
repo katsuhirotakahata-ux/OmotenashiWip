@@ -272,6 +272,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
                 sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",CD_YOYAKU");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -297,6 +298,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" TM_YOTEI");
                 sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",CD_YOYAKU");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);

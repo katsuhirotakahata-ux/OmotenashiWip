@@ -316,9 +316,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdYoyaku">予約ID</param>
         /// <param name="purposeList">来店目的リスト</param>
         /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
-        public SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, decimal cdRtt, List<PurposeModel> purposeList)
+        public SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, decimal cdRtt, decimal cdYoyaku, List<PurposeModel> purposeList)
         {
             SC9L00228ReturnModel dto = new SC9L00228ReturnModel();
 
@@ -327,6 +328,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string fgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest; // 休憩外出でない
             string ddModori = string.Empty;
             string tmModori = string.Empty;
+            string oldDtYoyaku = string.Empty;
+            string oldTmYotei = string.Empty;
+            decimal oldRepYoyakuIdOldTime = 0;
+            decimal oldRepYoyakuIdNewTime = 0;
+            List<decimal> oldRepYoyakuIds = new List<decimal>();
+            decimal newRepYoyakuId = 0;
+
+            if (purposeList.Count > 0)
+            {
+                // 旧来店日(更新前来店日)の取得
+                oldDtYoyaku = GetDtYoyaku(purposeList[0].CdYoyaku);
+                // 旧来店時間(更新前来店時間)の取得
+                oldTmYotei = GetTmYotei(purposeList[0].CdYoyaku);
+                if (cdRtt == 0)
+                {
+                    // 来店通知IDがない場合(未来店)、新しい予約時刻で代表予約IDを取得する
+                    oldRepYoyakuIdNewTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+                }
+            }
+
+            //旧代表予約IDの取得
+            if (cdYoyaku == 0)
+            {
+                // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+                oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+            }
+            else
+            {
+                // 予約IDがある場合、引数の予約IDから代表予約IDを取得
+                oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuIdFromCdYoyaku(cdYoyaku);
+            }
+
+            if (oldRepYoyakuIdNewTime != 0)
+            {
+                // 旧代表予約IDリストに追加
+                oldRepYoyakuIds.Add(oldRepYoyakuIdNewTime);
+            }
+
+            if (oldRepYoyakuIdOldTime != 0 && oldRepYoyakuIdOldTime != oldRepYoyakuIdNewTime)
+            {
+                oldRepYoyakuIds.Add(oldRepYoyakuIdOldTime);
+            }
 
             // 新規予約ID
             decimal newYoyakuCd = 0;
@@ -470,6 +513,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            if (purposeList.Count > 0)
+            {
+                // 車両、顧客、予約時間から新代表予約IDを取得
+                newRepYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, purposeList[0].DdRaiten, purposeList[0].TmRaiten);
+            }
+
+            // メモの予約IDを更新
+            foreach (var oldRepYoyakuId in oldRepYoyakuIds)
+            {
+                if (newRepYoyakuId != oldRepYoyakuId && newRepYoyakuId != 0)
+                {
+                    ServiceContext.TransferOfService.UpdateCdYoyaku(oldRepYoyakuId, newRepYoyakuId);
+                }
+            }
+
             // 来店通知が存在した場合
             if (cdRtt != 0)
             {
@@ -525,9 +583,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
 
-                // 受付完了以降で洗車が伴う目的が追加された場合、洗車実施（実績の紐づけ）
+                // 受付完了以降で目的コードが('20'(洗車)か'40' (サービス飛込))の場合、洗車実施（実績の紐づけ）
+                // 受付完了しているか
                 if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
                 {
+                    // 洗車
                     if (IsCarWashReservation(purposeList))
                     {
                         if (noWash == null || noWash == 0)
@@ -538,8 +598,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 洗車枠の確保と実施（実績の紐づけ）を行う
                             this.ServiceContext.PurposeService.UpdateCarWashInfo(cdKaisya, cdTenpo, purpose.CdRtt);
                         }
-
-                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) || 
+                        // 休憩外出か外出で時間が入力されているか。
+                        if ((L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(kbMatigaisyutu) ||
                             L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.RestGoOut.Equals(fgKyukeigaisyutu)) && !string.IsNullOrEmpty(tmModori))
                         {
                             // 洗車区分判定
@@ -547,18 +607,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             kbSensha = sModel.KbSensha;
                             if (sModel.Result)
                             {
-                                // 洗車枠の取り直しを実施
-                                DateTime mDate;
-                                DateTime mTime;
-                                DateTime.TryParseExact(ddModori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
-                                DateTime.TryParseExact(tmModori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+                                // SMB予約であるか
+                                bool isYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(purpose.CdRtt);
+                                if (isYoyaku == false)
+                                {
+                                    // 洗車枠の取り直しを実施
+                                    DateTime mDate;
+                                    DateTime mTime;
+                                    DateTime.TryParseExact(ddModori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                                    DateTime.TryParseExact(tmModori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
-                                DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
-                                var washWaitInfo = this.ServiceContext.VehicleWash.SetReservWashKeep(cdKaisya, cdTenpo, "2", purpose.CdVcl, null, purpose.CdRtt, WashCompTime);
+                                    DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
 
-                                // 取得した値で来店通知テーブルの洗車予約情報を更新
-                                this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
-                                    washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                                    var washWaitInfo = this.ServiceContext.VehicleWash.SetReservWashKeep(cdKaisya, cdTenpo, "2", purpose.CdVcl, null, purpose.CdRtt, WashCompTime);
+
+                                    // 取得した値で来店通知テーブルの洗車予約情報を更新
+                                    this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
+                                        washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                                }
                             }
                         }
 
@@ -580,7 +646,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 dto.IsPushPurposeChange = true;
             }
-
             return dto;
         }
 
@@ -811,7 +876,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return model;
         }
-
         #endregion
 
         #region 非公開関数
@@ -1459,6 +1523,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // returnするため、洗車区分の判定も不要
             // 洗車予約が取得済みであれば処理を抜ける
             if (model.NoWash != null && model.NoWash != 0)
+            {
+                return;
+            }
+            // SMB予約であるか
+            bool smbYoyaku = this.DbContext.PurposeRepository.IsSmbReservation(model.CdRtt);
+            if (smbYoyaku == true)
             {
                 return;
             }

@@ -11,6 +11,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IMemoService
     {
-        int Remove(string kaisyaCd, string tenpoCd, decimal vclCd, decimal cstmrCd);
+        int Remove(decimal rttId);
     }
 }
