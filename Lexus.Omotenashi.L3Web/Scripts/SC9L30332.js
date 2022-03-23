@@ -56,11 +56,14 @@ var L30332Const;
 
         ERROR_TYPE: {
             TIMEOUT: 'timeout',                 // ajax通信時のtextStatusの値でエラー判別する際に使用
+            AUTH_TIMEOUT: 'parsererror',     // ajax通信時のtextStatusの値でエラー判別する際に使用
         },
         RESULT_CODE: {
             DB_DUPLICATE: -2,                 // ajax通信時の返却値の判別に使用
         },
 
+        // AJAXのレスポンスがログイン画面HTMLかチェックする際に用いるセレクター
+        LOGIN_HTML_CHK_SLCTR: '#loginInputArea',
 
     },
 
@@ -723,6 +726,13 @@ var L30332Const;
                     chipNo: obj.chipNo
                 },
                 function (response) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30332Biz.isLoginHTML(response)) {
+                        alert(L30332Model.ErrMsg[21]);
+                        L30332Biz.transitionToLogin();
+                        return;
+                    }
                     if (/L30337-imgCompanion/.test(response)) {
                         var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
@@ -753,7 +763,8 @@ var L30332Const;
                     }
                     p.resolve();
                 },
-                function () {
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30332Biz.aJaxErrData(L30332Model.ErrMsg[26]);
                     p.reject();
                 });
             return p
@@ -1066,6 +1077,12 @@ var L30332Const;
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
 
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
+
                               // おもてなし-1115 対応
                               var errorObj = L3Common.createResponseLogObject("1115", paramObj, XMLHttpRequest);
                               Common.errorLog(JSON.stringify(errorObj));
@@ -1150,6 +1167,14 @@ var L30332Const;
 
                         ).done(function (data) {
 
+                            // ajaxレスポンスがログイン画面の場合は
+                            // ダイアログ表示してログイン画面へ遷移させる
+                            if (L30332Biz.isLoginHTML(data)) {
+                                alert(L30332Model.ErrMsg[21]);
+                                L30332Biz.transitionToLogin();
+                                return;
+                            }
+
                             if (data == 1) {
                                 //割り当て可能タグなし
                                 L30332Biz.aJaxErrData(L30332Model.ErrMsg[16]);
@@ -1180,6 +1205,13 @@ var L30332Const;
                                             //エラー
                                             L30332Biz.aJaxErrData(L30332Model.ErrMsg[14]);
                                         }
+                                    }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                                        // 不具合174_フォーム認証切れ検知除外対応
+                                        if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                            L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                            return;
+                                        }
+                                        L30332Biz.aJaxErr(L30332Model.ErrMsg[25], XMLHttpRequest, textStatus, errorThrown);
                                     })
 
                                 },
@@ -1188,6 +1220,8 @@ var L30332Const;
 
                                 }
                             );
+                        }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                            L30332Biz.aJaxErr(L30332Model.ErrMsg[24], XMLHttpRequest, textStatus, errorThrown);
                         })
 
                         return;
@@ -1563,7 +1597,15 @@ var L30332Const;
                             L30332Biz.aJaxErrData(L30332Model.ErrMsg[15]);
                         }
 
+                    }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                        // 不具合174_フォーム認証切れ検知除外対応
+                        if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                            L30332Biz.aJaxErrAuthTimeout(textStatus);
+                            return;
+                        }
+                        L30332Biz.aJaxErr(L30332Model.ErrMsg[27], XMLHttpRequest, textStatus, errorThrown);
                     });
+
                     
                 },
                 function (data) {
@@ -1596,6 +1638,13 @@ var L30332Const;
             L3Common.getPartialView(L30332Model.Setting.Action.GetAllCstmr, {},
                          function (data, textStatus, xhr) {
                              try {
+                                 // ajaxレスポンスがログイン画面の場合は
+                                 // ダイアログ表示してログイン画面へ遷移させる
+                                 if (L30332Biz.isLoginHTML(data)) {
+                                     alert(L30332Model.ErrMsg[21]);
+                                     L30332Biz.transitionToLogin();
+                                     return;
+                                 }
                                  var xml = $.parseHTML(data.trim());
                                  if (xml != null) {
                                      $(xml).find(".TFloorChipArea").each(function (index, elm) {
@@ -1628,6 +1677,13 @@ var L30332Const;
             L3Common.getPartialView(L30332Model.Setting.Action.GetTFloorCstmr, { cdTFloor: aTFloor },
                           function (data, textStatus, xhr) {
                               try {
+                                  // ajaxレスポンスがログイン画面の場合は
+                                  // ダイアログ表示してログイン画面へ遷移させる
+                                  if (L30332Biz.isLoginHTML(data)) {
+                                      alert(L30332Model.ErrMsg[21]);
+                                      L30332Biz.transitionToLogin();
+                                      return;
+                                  }
                                   var xml = $.parseHTML(data.trim());
                                   if (xml != null) {
                                       $(xml).find(".TFloorChipArea").each(function (index, elm) {
@@ -1692,6 +1748,13 @@ var L30332Const;
 
             return L3Common.getPartialView(L30332Model.Setting.Action.GetSc, {},
                           function (data, textStatus, xhr) {
+                              // ajaxレスポンスがログイン画面の場合は
+                              // ダイアログ表示してログイン画面へ遷移させる
+                              if (L30332Biz.isLoginHTML(data)) {
+                                  alert(L30332Model.ErrMsg[21]);
+                                  L30332Biz.transitionToLogin();
+                                  return;
+                              }
                               L30332.SCRefresh(data);
                               L30332.setScChipDraggable($(L30332Const.SC_CHIP));
                               L30332.setScChipStatusEvent($(L30332Const.SC_STATUS));
@@ -1733,7 +1796,11 @@ var L30332Const;
                     }
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
-
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30332Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
                     L30332Biz.aJaxErr2(msg, msg, XMLHttpRequest, textStatus, errorThrown, url, param, L3Const2.MESSAGE.ERR);
                 });
         },
@@ -1764,6 +1831,11 @@ var L30332Const;
                         var logMsg = L30332Model.ErrMsg[3];
                         var dialogMsg = L30332Model.ErrMsg[3];
                         var logLevel = L3Const2.MESSAGE.ERR;
+                        // 不具合174_フォーム認証切れ検知除外対応
+                        if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                            L30332Biz.aJaxErrAuthTimeout(textStatus);
+                            return;
+                        }
                         if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT)
                         {
                             dialogMsg = L30332Model.ErrMsg[19];
@@ -1803,12 +1875,27 @@ var L30332Const;
                                     },
                                     function () {
                                         postFunc()
+                                    },
+                                    function (XMLHttpRequest, textStatus, errorThrown) {
+                                        // 不具合174_フォーム認証切れ検知除外対応
+                                        if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                            L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                            return;
+                                        }
+                                        L30332Biz.aJaxErr(L30332Model.ErrMsg[23], XMLHttpRequest, textStatus, errorThrown);
                                     })
                             },
                             function () {
                             },
                             true)
                     }
+                }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30332Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
+                    L30332Biz.aJaxErr(L30332Model.ErrMsg[22], XMLHttpRequest, textStatus, errorThrown);
                 })
             } else {
                 postFunc()
@@ -1829,6 +1916,11 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[4], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1846,6 +1938,11 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[5], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1882,6 +1979,11 @@ var L30332Const;
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[6], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1899,11 +2001,16 @@ var L30332Const;
                               tableNo: tableNo
                           },
                           function (data, textStatus, xhr) {
-                              if (data != "0") {
+                              if (data == -1) {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[7]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[7], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1920,11 +2027,16 @@ var L30332Const;
                               areaCd: areaCd
                           },
                           function (data, textStatus, xhr) {
-                              if (data != "0") {
+                              if (data == -1) {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[8]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[8], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -1941,13 +2053,19 @@ var L30332Const;
             L3Common.post(url,
                           param,
                           function (data, textStatus, xhr) {
-                              if (data != "0") {
+                              if (data == -1) {
                                   L30332Biz.aJaxErrData(L30332Model.ErrMsg[9]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               var dialogMsg = "";
                               var logLevel = 0;
+
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30332Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
 
                               if (textStatus === L30332Const.ERROR_TYPE.TIMEOUT) {
                                   dialogMsg = L30332Model.ErrMsg[19];
@@ -1973,10 +2091,16 @@ var L30332Const;
                               keyWord: aKeyWord,
                           },
                           function (data, textStatus, xhr) {
-
+                              // ajaxレスポンスがログイン画面の場合は
+                              // ダイアログ表示してログイン画面へ遷移させる
+                              if (L30332Biz.isLoginHTML(data)) {
+                                  alert(L30332Model.ErrMsg[21]);
+                                  L30332Biz.transitionToLogin();
+                                  return;
+                              }
                               // データが0件の時
                               if (data == -1) {
-                                  L3Common.ErrDailog("検索に失敗しました");
+                                  L3Common.ErrDailog("お客様検索に失敗しました");
                                   // 検索キャンセル
                                   L30336.setSearchClear();
                               } else if (data == 0) {
@@ -2114,6 +2238,7 @@ var L30332Const;
                 {
                     rttId:cd_rtt
                 });
+                
             return p;
         },
 
@@ -2134,6 +2259,14 @@ var L30332Const;
                     L30332Biz.aJaxErrData(L30332Model.ErrMsg['MSG30333016']);
                 }
 
+            });
+            ret.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30332Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30332Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
+                L30332Biz.aJaxErr(L30332Model.ErrMsg[27], XMLHttpRequest, textStatus, errorThrown);
             });
 
         },
@@ -2224,6 +2357,50 @@ var L30332Const;
             }
         },
 
+        /*
+         * ajaxのレスポンスがログイン画面のHTMLか判定する処理
+         * 対応No:不具合-174
+         */
+        isLoginHTML: function (data) {
+            try {
+                var target = $($.parseHTML(data)).find(L30332Const.LOGIN_HTML_CHK_SLCTR);
+                return (target.length > 0);
+            } catch (e) {
+                return false;
+            }
+        },
+
+        /*
+         * ログイン画面への遷移処理
+         * 対応No:不具合-174
+         */
+        transitionToLogin: function () {
+            //遷移先をログイン画面としてログイン画面へ飛ばされる為、
+            //リロードすることで現在の画面を遷移先として
+            //基盤にログイン画面へ遷移処理をさせる
+            location.reload();
+            return true;
+        },
+
+        /*
+         * aJaxエラー時の処理
+         * 対応No:不具合-174
+         * aJaxErr()との違い：
+         * 　①ログ出力しない点
+         * 　②ダイアログ表示後ログイン画面に遷移
+         *   ③フォーム認証切れ判定を返却して
+         *     リダイレクトが行われるまでの間に
+         *     呼出元で後続処理を行わないように処理を終了させる
+         */
+        aJaxErrAuthTimeout: function (textStatus) {
+            // ダイアログ表示
+            L3Common.ErrDailog(L30332Model.ErrMsg[21]);
+
+            //ログイン画面へ遷移
+            L30332Biz.transitionToLogin();
+
+            return true;
+        },
 
         /*
          * ajaxのリターンコードがエラー時の処理

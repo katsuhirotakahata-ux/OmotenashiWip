@@ -61,6 +61,7 @@ var L30333Const
         // ajax通信時のtextStatusの値でエラー判別する際に使用
         ERROR_TYPE: {
             TIMEOUT: 'timeout',
+            AUTH_TIMEOUT: 'parsererror',
         },
 
         // ajax通信時の返却値の判別に使用
@@ -68,6 +69,8 @@ var L30333Const
             DB_DUPLICATE: -2,                   // 一意制約違反(ORA-00001)発生時
         },
 
+        // AJAXのレスポンスがログイン画面HTMLかチェックする際に用いるセレクター
+        LOGIN_HTML_CHK_SLCTR: '#loginInputArea',
     }
 
     //
@@ -465,6 +468,13 @@ var L30333Const
                     chipNo: no
                 },
                 function (response) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(response)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
                     var elm = $($.parseHTML($.trim(response)))
                     if (elm.hasClass('L30337-divCompanionList')) {
                         var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
@@ -501,6 +511,10 @@ var L30333Const
                             L30337.resetChipEvent()
                         }
                     }
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333029'], XMLHttpRequest, textStatus, errorThrown);
+                    return;
                 })
             return p
         },
@@ -518,6 +532,13 @@ var L30333Const
             // 部分ビュー取得
             L3Common.getPartialView(url, param,
                 function (data) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(data)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
                     var chips = $($.parseHTML(data.trim())).filter('.L30337-chip-wrap')
                     // 各チップを表示エリアに振り分け
                     $.each(chips, function (index, element) {
@@ -557,6 +578,7 @@ var L30333Const
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
                     L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'loadAllVisitor', url, param);
+                    p.reject();
                 })
             return p
         },
@@ -579,6 +601,13 @@ var L30333Const
             // 部分ビュー取得
             L3Common.getPartialView(url, param,
                 function (data) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(data)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
                     var chips = $($.parseHTML(data)).filter('.L30337-chip-wrap')
                     // 各チップを更新
                     $.each(chips, function (index, element) {
@@ -617,6 +646,7 @@ var L30333Const
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
                     L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'loadVisitorGroup', url, param);
+                    p.reject();
                 })
             return p
         },
@@ -641,6 +671,14 @@ var L30333Const
             // 部分ビュー取得
             var p = L3Common.getPartialView(url, param,
                 function (data) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(data)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
+
                     var chips = $($.parseHTML(data)).find('.L30337-chip-wrap')
                     var table = $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
 
@@ -787,6 +825,13 @@ var L30333Const
 
                 ).done(function (data) {
 
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(data)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
                     if (data == 1)
                     {
                         //割り当て可能タグなし
@@ -818,6 +863,13 @@ var L30333Const
                                     //エラー
                                     L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333015']);
                                 }
+                            }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                                // 不具合174_フォーム認証切れ検知除外対応
+                                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                    return;
+                                }
+                                L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333027'], XMLHttpRequest, textStatus, errorThrown);
                             })
 
                         },
@@ -826,6 +878,8 @@ var L30333Const
 
                         }
                     );
+                }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333026'], XMLHttpRequest, textStatus, errorThrown);
                 })
 
                 return;
@@ -1036,6 +1090,14 @@ var L30333Const
                             L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333016']);
                         }
 
+                    });
+                    ret.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                        // 不具合174_フォーム認証切れ検知除外対応
+                        if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                            L30333Biz.aJaxErrAuthTimeout(textStatus);
+                            return;
+                        }
+                        L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333028'], XMLHttpRequest, textStatus, errorThrown);
                     });
                 },
                 function (data) {
@@ -1356,7 +1418,13 @@ var L30333Const
                     p.resolve();
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
                     L30333.aJaxErrPrivateRoomReserveFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333022'], url, param);
+                    p.reject();
                 });
             return p;
         },
@@ -1405,7 +1473,15 @@ var L30333Const
                     });
                     p.resolve();
                 },
-                L30333.aJaxErr('getChangedPrivateRoomReserv'));
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333030'], XMLHttpRequest, textStatus, errorThrown);
+                    p.reject();
+                });
 
             return p;
         },
@@ -1490,79 +1566,86 @@ var L30333Const
                 // 検索処理
                 L30333Biz.GetSearchCustomerData()
             ).done(function (data) {
+                // ajaxレスポンスがログイン画面の場合は
+                // ダイアログ表示してログイン画面へ遷移させる
+                if (L30333Biz.isLoginHTML(data)) {
+                    alert(L30333Model.ErrMsg['MSG30333023']);
+                    L30333Biz.transitionToLogin();
+                    return;
+                }
 
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete();
 
                 if (data == -1) {
                     L3Common.ErrDailog(L3Common.formatString("{0}:{1}", L30333Const.ERR_MSG, data));
-                }
-
-                // 検索結果に応じて処理を分岐する
-                var element = $(data).find('.L30342-listRow');
-
-                // 検索件数が1件の場合
-                if (element.length == 1) {
-                    L30333Biz.SetSearchCustomerInfo(
-                        element.attr('data-rttid'),
-                        element.attr('data-chipno'),
-                        element.attr('data-floorcd'),
-                        element.attr('data-url'));
-
-                    //検索状態をタブに保存
-                    L30336.setSearch(word);
-
-                    // 検索結果をタブに保存
-                    L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
-
-                    // 対象のチップを強調表示する
-                    L30333.highlightChip();
-
-                    // 検索件数が2件以上の場合
-                } else if (element.children().length >= 2) {
-
-                    $("body").append(data);
-
-                    L30342.openSearchDialog(
-                        "お客様エリア検索",
-                        function (cInfo) {
-
-                            L30333Biz.SetSearchCustomerInfo(
-                                cInfo.rttid,
-                                cInfo.chipNo,
-                                cInfo.floorCd,
-                                cInfo.url);
-
-                            //検索状態をタブに保存
-                            L30336.setSearch(word);
-
-                            // 検索結果をタブに保存
-                            L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
-
-                            // 対象のチップを強調表示する
-                            L30333.highlightChip();
-
-                        },
-                        function () {
-                            L30342Biz.closeSearchDlg();
-                            // 検索キャンセル
-                            if ($.isFunction(L30336Model.SearchClearCallBack)) {
-                                L30336Model.SearchClearCallBack();
-                            }
-                        });
-
-
-                    // 検索件数が0件、もしくはundefined
                 } else {
-                    L3Common.ErrDailog(L30333Const.NO_DATA);
-                    // 検索キャンセル
-                    if ($.isFunction(L30336Model.SearchClearCallBack)) {
-                        L30336Model.SearchClearCallBack();
+
+                    // 検索結果に応じて処理を分岐する
+                    var element = $(data).find('.L30342-listRow');
+
+                    // 検索件数が1件の場合
+                    if (element.length == 1) {
+                        L30333Biz.SetSearchCustomerInfo(
+                            element.attr('data-rttid'),
+                            element.attr('data-chipno'),
+                            element.attr('data-floorcd'),
+                            element.attr('data-url'));
+
+                        //検索状態をタブに保存
+                        L30336.setSearch(word);
+
+                        // 検索結果をタブに保存
+                        L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                        // 対象のチップを強調表示する
+                        L30333.highlightChip();
+
+                        // 検索件数が2件以上の場合
+                    } else if (element.children().length >= 2) {
+
+                        $("body").append(data);
+
+                        L30342.openSearchDialog(
+                            "お客様エリア検索",
+                            function (cInfo) {
+
+                                L30333Biz.SetSearchCustomerInfo(
+                                    cInfo.rttid,
+                                    cInfo.chipNo,
+                                    cInfo.floorCd,
+                                    cInfo.url);
+
+                                //検索状態をタブに保存
+                                L30336.setSearch(word);
+
+                                // 検索結果をタブに保存
+                                L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                                // 対象のチップを強調表示する
+                                L30333.highlightChip();
+
+                            },
+                            function () {
+                                L30342Biz.closeSearchDlg();
+                                // 検索キャンセル
+                                if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                                    L30336Model.SearchClearCallBack();
+                                }
+                            });
+
+
+                        // 検索件数が0件、もしくはundefined
+                    } else {
+                        L3Common.ErrDailog(L30333Const.NO_DATA);
+                        // 検索キャンセル
+                        if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                            L30336Model.SearchClearCallBack();
+                        }
                     }
                 }
 
-            }).fail(function () {
-
+            }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
                 L3Common.ErrDailog(L30333Const.ERR_MSG);
                 //検索状態解除をタブに保存
                 L30336.setSearchClear();
@@ -1833,6 +1916,11 @@ var L30333Const
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333012'], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -2052,6 +2140,13 @@ var L30333Const
             };
             var p = L3Common.getPartialView(url, param,
                 function (ret) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(ret)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
                     if (ret === -1) {
                         L3Common.ErrDailog("お客様情報の取得に失敗しました。\n画面を更新してください。");
                         return;
@@ -2104,6 +2199,13 @@ var L30333Const
             };
             var p = L3Common.getPartialView(url, param);
             p.done(function (ret) {
+                // ajaxレスポンスがログイン画面の場合は
+                // ダイアログ表示してログイン画面へ遷移させる
+                if (L30333Biz.isLoginHTML(ret)) {
+                    alert(L30333Model.ErrMsg['MSG30333023']);
+                    L30333Biz.transitionToLogin();
+                    return;
+                }
                 if (ret === -1) {
                     L3Common.ErrDailog("お客様情報の取得に失敗しました。\n画面を更新してください。");
                     return;
@@ -2210,12 +2312,17 @@ var L30333Const
 
             var p = L3Common.post(url, param);
             p.done(function (data, textStatus, xhr) {
-                if (data != 0) {
+                if (data != "0") {
                     // エラーダイアログとログ出力
                     L30333.aJaxReturnCodeErr(logMsg, data, xhr, textStatus, url, param, L3Const2.MESSAGE.ERR, logMsg);
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
                 L30333.aJaxErrChipMoveFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param)
             });
         },
@@ -2267,6 +2374,11 @@ var L30333Const
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
                 L30333.aJaxErrChipMoveFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param)
             });
         },
@@ -2323,6 +2435,11 @@ var L30333Const
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
                 L30333.aJaxErrChipMoveFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param)
             });
         },
@@ -2345,10 +2462,17 @@ var L30333Const
                 })
             p.done(function (data) {
                 if (data == -1) {
-                    L30333.errorDialog(1, 'チップコピー', L3Common.formatString('来店通知ID:{0},チップNo:{1},移動先店内エリア:{2},移動先テーブル:{3}', rttId, chipNo, areaCd, tableNo));
+                    L30333.aJaxErrData(L30333Model.ErrMsg['MSG30333006']);
                 }
             });
-            p.fail(L30333.aJaxErr('copyChip'))
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
+                L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333006'], XMLHttpRequest, textStatus, errorThrown);
+            })
             return p
         },
 
@@ -2369,10 +2493,17 @@ var L30333Const
                 })
             p.done(function (data) {
                 if (data == -1) {
-                    L30333.errorDialog(1, 'チップ統合', L3Common.formatString('来店通知ID:{0},チップNo:{1}', rttId, chipNo));
+                    L30333.aJaxErrData(L30333Model.ErrMsg['MSG30333007']);
                 }
             });
-            p.fail(L30333.aJaxErr('mergeChip'))
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
+                L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333007'], XMLHttpRequest, textStatus, errorThrown);
+            })
             return p
         },
 
@@ -2416,6 +2547,11 @@ var L30333Const
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
 
                 // エラー処理の呼び出し
                 L30333.aJaxErrWorkStatusFail(XMLHttpRequest, textStatus, errorThrown, L30333Model.ErrMsg['MSG30333005'], url, param)
@@ -2442,6 +2578,11 @@ var L30333Const
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
                 var logMsg = L30333Model.ErrMsg['MSG30333008'];
                 // エラー処理の呼び出し
                 L30333.aJaxErrCheckTsijiFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param);
@@ -2458,11 +2599,11 @@ var L30333Const
                 {
                     rttId: id
                 })
-            p.fail(L30333.aJaxErr('getFreeWash'))
             return p
         },
 
         /**
+         * (※不到達コード)
          * 洗車キャンセル
          * @param {number} washNo - 洗車No
          */
@@ -2476,7 +2617,6 @@ var L30333Const
                     L30333.errorDialog(1, '洗車キャンセル', L3Common.formatString('洗車No:{0}', washNo));
                 }
             });
-            p.fail(L30333.aJaxErr('cancelWash'))
             return p
         },
 
@@ -2503,6 +2643,11 @@ var L30333Const
                 }
             });
             p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
                 var logMsg = L30333Model.ErrMsg['MSG30333004'];
                 // エラー処理の呼び出し
                 L30333.aJaxErrRegistOutsideFail(XMLHttpRequest, textStatus, errorThrown, logMsg, url, param);
@@ -2516,6 +2661,13 @@ var L30333Const
 
             return L3Common.getPartialView(url, {},
                           function (data, textStatus, xhr) {
+                              // ajaxレスポンスがログイン画面の場合は
+                              // ダイアログ表示してログイン画面へ遷移させる
+                              if (L30333Biz.isLoginHTML(data)) {
+                                  alert(L30333Model.ErrMsg['MSG30333023']);
+                                  L30333Biz.transitionToLogin();
+                                  return;
+                              }
                               L30333.SCRefresh(data);
                               L30333.setScChipDraggable($(L30333Const.SC_CHIP));
                               L30333.setScChipStatusEvent($(L30333Const.SC_STATUS));
@@ -2539,6 +2691,11 @@ var L30333Const
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333013'], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -2556,6 +2713,11 @@ var L30333Const
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
+                              // 不具合174_フォーム認証切れ検知除外対応
+                              if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                  L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                  return;
+                              }
                               L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333014'], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
@@ -2663,7 +2825,9 @@ var L30333Const
                     target: L30333Model.SearchInfo.target,
                     word: L30333Model.SearchInfo.word
                 });
-            p.fail(L30333.aJaxErr('GetSearchCustomerData'));
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                L30333.aJaxErr('GetSearchCustomerData');
+            });
             return p;
         },
 
@@ -2793,6 +2957,51 @@ var L30333Const
             Common.errorLog(msg + err); // サーバーにエラーlog送信
         },
 
+        /*
+         * ajaxのレスポンスがログイン画面のHTMLか判定する処理
+         * 対応No:不具合-174
+         */
+        isLoginHTML: function (data) {
+            try {
+                var target = $($.parseHTML(data)).find(L30333Const.LOGIN_HTML_CHK_SLCTR);
+                return (target.length > 0);
+            } catch (e) {
+                return false;
+            }
+        },
+
+        /*
+         * ログイン画面への遷移処理
+         * 対応No:不具合-174
+         */
+        transitionToLogin: function () {
+            //遷移先をログイン画面としてログイン画面へ飛ばされる為、
+            //リロードすることで現在の画面を遷移先として
+            //基盤にログイン画面へ遷移処理をさせる
+            location.reload();
+            return true;
+        },
+
+        /*
+         * aJaxエラー時の処理
+         * 対応No:不具合-174
+         * aJaxErr()との違い：
+         * 　①ログ出力しない点
+         * 　②ダイアログ表示後ログイン画面に遷移
+         *   ③フォーム認証切れ判定を返却して
+         *     リダイレクトが行われるまでの間に
+         *     呼出元で後続処理を行わないように処理を終了させる
+         */
+        aJaxErrAuthTimeout: function (textStatus) {
+            // ダイアログ表示
+            L3Common.ErrDailog(L30333Model.ErrMsg['MSG30333023']);
+
+            //ログイン画面へ遷移
+            L30333Biz.transitionToLogin();
+
+            return true;
+        },
+
         /**
          * RFID画面取得
          */
@@ -2801,6 +3010,9 @@ var L30333Const
                 {
                     rttId: cd_rtt
                 });
+            p.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                return;
+            });
             return p;
         },
 
@@ -2821,6 +3033,13 @@ var L30333Const
                     L30333Biz.aJaxErrData(L30333Model.ErrMsg['MSG30333016']);
                 }
 
+            });
+            ret.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                // 不具合174_フォーム認証切れ検知除外対応
+                if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                    L30333Biz.aJaxErrAuthTimeout(textStatus);
+                    return;
+                }
             });
 
         },
@@ -2875,6 +3094,11 @@ $(function () {
                             L30333.closePopup(model.AreaCode)
                         },
                         function (XMLHttpRequest, textStatus, errorThrown) {
+                            // 不具合174_フォーム認証切れ検知除外対応
+                            if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                return;
+                            }
                             L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'push 2030', url, param);
                         });
 
@@ -2897,6 +3121,11 @@ $(function () {
                             }
                         },
                         function (XMLHttpRequest, textStatus, errorThrown) {
+                            // 不具合174_フォーム認証切れ検知除外対応
+                            if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                return;
+                            }
                             L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'push 2330', url, param);
                         });
 
@@ -2991,6 +3220,11 @@ $(function () {
                                     L30333.closePopup(model.AreaCode)
                                 },
                                 function (XMLHttpRequest, textStatus, errorThrown) {
+                                    // 不具合174_フォーム認証切れ検知除外対応
+                                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                        return;
+                                    }
                                     L30333.aJaxErrChipDataFail(XMLHttpRequest, textStatus, errorThrown, 'push 4120', url, param);
                                 })
                         }
@@ -3383,12 +3617,26 @@ $(function () {
                                 cancel.done(function () {
                                     outProc();
                                 })
-                                cancel.fail(L30333.aJaxErr('cancelWash'));
+                                cancel.fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                                    // 不具合174_フォーム認証切れ検知除外対応
+                                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                                        return;
+                                    }
+                                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333025'], XMLHttpRequest, textStatus, errorThrown);
+                                });
                             },
                             function (data) {
                             }
                         )
                     }
+                }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    // 不具合174_フォーム認証切れ検知除外対応
+                    if (textStatus === L30333Const.ERROR_TYPE.AUTH_TIMEOUT) {
+                        L30333Biz.aJaxErrAuthTimeout(textStatus);
+                        return;
+                    }
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333024'], XMLHttpRequest, textStatus, errorThrown);
                 })
             }
 
