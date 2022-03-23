@@ -1220,7 +1220,7 @@ var L30332Const;
 
                                 }
                             );
-                        }).fail(function () {
+                        }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
                             L30332Biz.aJaxErr(L30332Model.ErrMsg[24], XMLHttpRequest, textStatus, errorThrown);
                         })
 
@@ -2100,7 +2100,7 @@ var L30332Const;
                               }
                               // データが0件の時
                               if (data == -1) {
-                                  L3Common.ErrDailog("検索に失敗しました");
+                                  L3Common.ErrDailog("お客様検索に失敗しました");
                                   // 検索キャンセル
                                   L30336.setSearchClear();
                               } else if (data == 0) {

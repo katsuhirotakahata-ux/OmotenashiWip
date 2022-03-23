@@ -657,13 +657,6 @@ var L30333Const
          * @param {string} tableNo - テーブルNo
          */
         loadVisitorTable: function (areaCd, tableNo) {
-            // ajaxレスポンスがログイン画面の場合は
-            // ダイアログ表示してログイン画面へ遷移させる
-            if (L30333Biz.isLoginHTML(data)) {
-                alert(L30333Model.ErrMsg['MSG30333023']);
-                L30333Biz.transitionToLogin();
-                return;
-            }
             if (L3Common.isNullOrEmpty(areaCd) || L3Common.isNullOrEmpty(tableNo)) {
                 var p = new $.Deferred()
                 p.resolve()
@@ -678,6 +671,14 @@ var L30333Const
             // 部分ビュー取得
             var p = L3Common.getPartialView(url, param,
                 function (data) {
+                    // ajaxレスポンスがログイン画面の場合は
+                    // ダイアログ表示してログイン画面へ遷移させる
+                    if (L30333Biz.isLoginHTML(data)) {
+                        alert(L30333Model.ErrMsg['MSG30333023']);
+                        L30333Biz.transitionToLogin();
+                        return;
+                    }
+
                     var chips = $($.parseHTML(data)).find('.L30337-chip-wrap')
                     var table = $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
 
@@ -877,7 +878,7 @@ var L30333Const
 
                         }
                     );
-                }).fail(function () {
+                }).fail(function (XMLHttpRequest, textStatus, errorThrown) {
                     L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333026'], XMLHttpRequest, textStatus, errorThrown);
                 })
 
@@ -1478,7 +1479,7 @@ var L30333Const
                         L30333Biz.aJaxErrAuthTimeout(textStatus);
                         return;
                     }
-                    L30333.aJaxErr(L30333Model.ErrMsg['MSG30333030']);
+                    L30333Biz.aJaxErr(L30333Model.ErrMsg['MSG30333030'], XMLHttpRequest, textStatus, errorThrown);
                     p.reject();
                 });
 
@@ -2598,11 +2599,11 @@ var L30333Const
                 {
                     rttId: id
                 })
-            p.fail(L30333.aJaxErr('getFreeWash'))
             return p
         },
 
         /**
+         * (※不到達コード)
          * 洗車キャンセル
          * @param {number} washNo - 洗車No
          */
@@ -2616,7 +2617,6 @@ var L30333Const
                     L30333.errorDialog(1, '洗車キャンセル', L3Common.formatString('洗車No:{0}', washNo));
                 }
             });
-            p.fail(L30333.aJaxErr('cancelWash'))
             return p
         },
 
