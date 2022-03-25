@@ -929,20 +929,29 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , T05.KB_NOSYASYU");
             sql.AppendLine("        , T05.CD_NOGYOTAI");
             sql.AppendLine("        , T05.NO_NOSEIRI");
+            sql.AppendLine("        , T05.DD_SYODOTOR AS DD_SYOTORO ");
             sql.AppendLine("        , T05.MJ_SYAMEI");
+            sql.AppendLine("        , T05.MJ_FRAMEKAT");
+            sql.AppendLine("        , T05.NO_FRAME");
             sql.AppendLine("        , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("        , NVL(UT1.CD_STAFF, T08.CD_JTSTAFF) AS CD_STAFF");
             sql.AppendLine("        , M2141J.KJ_SYAINMEI AS KJ_TNTSC");
             sql.AppendLine("        , NVL(UT1.CD_STAFFTEN, T08.CD_JTTENPO) AS CD_STAFFTEN");
             sql.AppendLine("        , T04.NO_TEL");
+            sql.AppendLine("        , NVL(T008.NO_KEITAI, T08.NO_KEITAI) AS NO_KEITAI");
+            sql.AppendLine("        , NVL(T008.KB_SEIBETU, T08.KB_SEIBETU) AS KB_SEX");
             sql.AppendLine("        , LTRIM(RTRIM(T04.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(T04.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM");
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE");
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
+            sql.AppendLine("        , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1");
+            sql.AppendLine("        , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2");
+            sql.AppendLine("        ,CASE WHEN T08 IS NOT NULL THEN NULL ELSE M018.CD_HANKAISY END AS CD_HANKAISY");
+            sql.AppendLine("        , M018.CD_HANTENPO AS CD_HANTENPO");
+            sql.AppendLine("        ,CASE WHEN T08 IS NOT NULL THEN NULL ELSE M018.KB_SYRYSKBT END AS KB_SYRYSKBT");
             sql.AppendLine("        , NULL MJ_SIYOSYA ");
             sql.AppendLine("        , M201J.KJ_TENTANMS AS KJ_TENPOMEI");
             sql.AppendLine("/* カラー情報取得 */");
             sql.AppendLine("        , Trim(T075.MJ_SYATAISK) AS KJ_COLOR");
-            sql.AppendLine("        , NVL(T05.DT_KOSIN, T04.DT_KOSIN) AS DT_KOSIN");
             sql.AppendLine("    FROM");
             sql.AppendLine("        TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */ ");
             sql.AppendLine("    LEFT JOIN");
@@ -973,6 +982,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    LEFT JOIN TBV0213M@AI21J P044 /*陸支コードDB*/");
             sql.AppendLine("    ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
             sql.AppendLine("    AND P044.CD_KAISYA = T05.CD_KAISYA");
+            sql.AppendLine("    LEFT JOIN TBAZ001M@AI21J T008 /* 顧客付加ＤＢ */");
+            sql.AppendLine("    ON T04.CD_OKYAKU = T008.CD_OKYAKU");
+            sql.AppendLine("    AND T04.CD_KAISYA = T008.CD_KAISYA  ");
             sql.AppendLine("    LEFT JOIN TBTEC08G@AI21J T08 /* Ｊ顧客付加ＤＢ */");
             sql.AppendLine("    ON T04.CD_OKYAKU = T08.CD_OKYAKU");
             sql.AppendLine("    AND T04.CD_KAISYA = T08.CD_KAISYA");
@@ -1027,7 +1039,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 //登録No 整理番号を左に4桁まで0埋め
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
-            }           
+            }
 
             sql.AppendLine("    ) Ai21ICJ");
             sql.AppendLine("/* 来店予定情報結合 */");
