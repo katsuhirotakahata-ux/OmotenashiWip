@@ -929,7 +929,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , T05.KB_NOSYASYU");
             sql.AppendLine("        , T05.CD_NOGYOTAI");
             sql.AppendLine("        , T05.NO_NOSEIRI");
-            sql.AppendLine("        , T05.DD_SYOTORO AS DD_SYOTORO ");
+            sql.AppendLine("                , DECODE(TRIM(T05.DD_SYOTORO), NULL,NULL,TO_DATE(T05.DD_SYOTORO,'YYYYMMDD')) AS DD_SYOTORO");
             sql.AppendLine("        , T05.MJ_SYAMEI");
             sql.AppendLine("        , T05.MJ_FRAMEKAT");
             sql.AppendLine("        , T05.NO_FRAME");
@@ -945,9 +945,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("        , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1");
             sql.AppendLine("        , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2");
-            sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NOT NULL THEN NULL ELSE M018.CD_HANKAISY END AS CD_HANKAISY");
+            sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NULL THEN NULL ELSE M018.CD_HANKAISY END AS CD_HANKAISY ");
             sql.AppendLine("        , M018.CD_HANTENPO AS CD_HANTENPO");
-            sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NOT NULL THEN NULL ELSE M018.KB_SYRYSKBT END AS KB_SYRYSKBT");
+            sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NULL THEN NULL ELSE M018.KB_SYRYSKBT END AS KB_SYRYSKBT ");
             sql.AppendLine("        , NULL MJ_SIYOSYA ");
             sql.AppendLine("        , M201J.KJ_TENTANMS AS KJ_TENPOMEI");
             sql.AppendLine("/* カラー情報取得 */");
