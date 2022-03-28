@@ -150,7 +150,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("         AND P008.CD_STAFFTEN = M201.CD_TENPO ");
             sql.AppendLine("     WHERE ");
             sql.AppendLine("       T05.CD_KAISYA = :CD_KAISYA ");
-            sql.AppendLine("       AND T05.KB_SYAMASSY <> '1' "); 
+            sql.AppendLine("       AND T05.KB_SYAMASSY <> '1' ");
 
             if (!string.IsNullOrEmpty(rikusimKj))
             {
@@ -279,7 +279,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T08.CD_JTTENPO = M201J.CD_TENPO  ");
             sql.AppendLine("  WHERE  ");
             sql.AppendLine("    T05.CD_KAISYA = :CD_KAISYA  ");
-            sql.AppendLine("       AND T05.KB_SYAMASSY <> '1' "); 
+            sql.AppendLine("       AND T05.KB_SYAMASSY <> '1' ");
 
             if (!string.IsNullOrEmpty(rikusimKj))
             {
@@ -454,7 +454,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="searchPattern">検索方式</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
         /// <returns>顧客車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd,string rikusimKj,
+        public DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd, string rikusimKj,
             string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
             string NoSaysyu, string CdTantoSc, string CdDcstmr, string searchPattern, string allStoreFlg = "1")
@@ -712,9 +712,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       T04.CD_KAISYA = :CD_KAISYA ");
 
             //登録ナンバー(陸支名)、登録ナンバー(車種区分)、登録NO整理番号、登録NO業態コードのいずれかに条件指定がある場合のみ
-            if (!string.IsNullOrEmpty(rikusimKj) 
-                || !string.IsNullOrEmpty(noSyasyuKb) 
-                || !string.IsNullOrEmpty(noSeiriNo) 
+            if (!string.IsNullOrEmpty(rikusimKj)
+                || !string.IsNullOrEmpty(noSyasyuKb)
+                || !string.IsNullOrEmpty(noSeiriNo)
                 || !string.IsNullOrEmpty(noGyotaiCd))
             {
                 sql.AppendLine("       AND T05.CD_KAISYA = :CD_KAISYA ");
@@ -929,7 +929,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , T05.KB_NOSYASYU");
             sql.AppendLine("        , T05.CD_NOGYOTAI");
             sql.AppendLine("        , T05.NO_NOSEIRI");
-            sql.AppendLine("                , DECODE(TRIM(T05.DD_SYOTORO), NULL,NULL,TO_DATE(T05.DD_SYOTORO,'YYYYMMDD')) AS DD_SYOTORO");
+            sql.AppendLine("        , CASE WHEN TRIM(T05.DD_SYOTORO) IS NULL THEN NULL ELSE TO_DATE(T05.DD_SYOTORO,'YYYYMMDD') END AS DD_SYOTORO  ");
             sql.AppendLine("        , T05.MJ_SYAMEI");
             sql.AppendLine("        , T05.MJ_FRAMEKAT");
             sql.AppendLine("        , T05.NO_FRAME");
@@ -945,7 +945,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("        , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1");
             sql.AppendLine("        , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2");
-            sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NULL THEN NULL ELSE M018.CD_HANKAISY END AS CD_HANKAISY ");
+            sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NULL THEN M018.CD_HANKAISY ELSE NULL END AS CD_HANKAISY ");
             sql.AppendLine("        , M018.CD_HANTENPO AS CD_HANTENPO");
             sql.AppendLine("        ,CASE WHEN T08.CD_OKYAKU IS NULL THEN NULL ELSE M018.KB_SYRYSKBT END AS KB_SYRYSKBT ");
             sql.AppendLine("        , NULL MJ_SIYOSYA ");
