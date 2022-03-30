@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in ai21Icj)
             {
-                if ((string.IsNullOrEmpty(item.KjRikusim) 
+                if ((string.IsNullOrEmpty(item.KjRikusim)
                      && string.IsNullOrEmpty(item.CdNogyotai)
                      && string.IsNullOrEmpty(item.KbNosyasyu)
                      && string.IsNullOrEmpty(item.NoNoseiri))
@@ -180,7 +180,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         && t.CdNogyotai == item.CdNogyotai
                         && t.KbNosyasyu == item.KbNosyasyu
                         && t.NoNoseiri == item.NoNoseiri)))
-                     
                 {
                     allInOne.Add(item);
                 }
@@ -202,7 +201,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ||
                     !allInOne.Exists(
                     t => t.KjRikusim == item.KjRikusim
-                    && t.CdNogyotai ==  item.CdNogyotai.Trim()
+                    && t.CdNogyotai == item.CdNogyotai.Trim()
                     && t.KbNosyasyu == item.KbNosyasyu
                     && t.NoNoseiri == item.NoNoseiri)
                     )
@@ -211,7 +210,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            foreach(var item in allInOne)
+            foreach (var item in allInOne)
             {
                 // 車体(色)情報を設定
                 item.Color = item.MjSyamei;
@@ -250,7 +249,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 item.YoteiCell = strTime + "<div class=\"Ellipsis\">" + strMokuteki + "</div>";
-            
+
             }
 
             //検索結果のソート(当日予約があるお客様、お客様カナ姓、お客様カナ名)
@@ -494,16 +493,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL011TDTO carEntity = null;
             TVWL013TDTO renkeiEntity = null;
 
-            //ai21・i-CROP-Jの顧客車両情報を取得
-            DataTable dtAi21Icj = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(
-                    kaisyaCd,
-                    tenpoCd,
-                    rikusimKj,
-                    noSyasyuKb,
-                    noGyotaiCd,
-                    noSeiriNo,
-                    CdDcstmr
-                );
+            DataTable dtAi21j = null;
+            DataTable dtIcj = null;
+            if (!string.IsNullOrWhiteSpace(rikusimKj) &&
+                !string.IsNullOrWhiteSpace(noSyasyuKb) &&
+                !string.IsNullOrWhiteSpace(noGyotaiCd) &&
+                !string.IsNullOrWhiteSpace(noSeiriNo))
+            {
+                // 車番がすべて指定されている場合(車両あり)
+                //AI21車両情報顧客情報取得
+                dtAi21j = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21(
+                         kaisyaCd,
+                         tenpoCd,
+                         rikusimKj,
+                         noSyasyuKb,
+                         noGyotaiCd,
+                         noSeiriNo, null, null, null, null, null, null, CdDcstmr);
+
+                //i-CROP-J車両情報顧客情報取得
+                dtIcj = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(
+                         kaisyaCd,
+                         tenpoCd,
+                         rikusimKj,
+                         noSyasyuKb,
+                         noGyotaiCd,
+                         noSeiriNo, null, null, null, null, null, null, CdDcstmr);
+
+            }
+            else
+            {
+                // 車番がすべて指定されている場合(車両なし) 
+                dtAi21j = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21NoCar(
+                         kaisyaCd,
+                         tenpoCd,
+                         CdDcstmr);
+
+                //i-CROP-J車両情報顧客情報取得
+                dtIcj = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJNoCar(
+                         kaisyaCd,
+                         tenpoCd,
+                         CdDcstmr);
+            }
 
             //おもてなし車両情報顧客情報取得
             DataTable dtOmtns = null;
@@ -538,27 +568,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var dbKbn = string.Empty;//1:ai21	2:J	3:NOA	4:おもてなし
 
-            if ((dtAi21Icj != null && dtAi21Icj.Rows.Count != 0))
+            if ((dtAi21j != null && dtAi21j.Rows.Count != 0)
+                || (dtIcj != null && dtIcj.Rows.Count != 0))
             {
                 // 顧客情報を保持
                 customerEntity = new TVWL010TDTO();
                 carEntity = new TVWL011TDTO();
-
-                //おもてなしデータの作成
-                CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21Icj);
-                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21Icj);
-
-                if (customerEntity.CdDcstmr.Substring(0, 1) != "J")
+                if (dtAi21j != null && dtAi21j.Rows.Count != 0)
                 {
-                    //基幹顧客IDの1桁目が'J'以外の場合の取得元設定
+                    // ai21Jのデータからおもてなしデータを作成する
+                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
+                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
                     dbKbn = DB_KBN.AI21;
 
                     //顧客予備区分のタイトルと値名称の取得  ai21J
                     this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, ref customerEntity);
                 }
-                else if (customerEntity.CdDcstmr.Substring(0, 1) == "J")
+                else if (dtIcj != null && dtIcj.Rows.Count != 0)
                 {
-                    //基幹顧客IDの1桁目が'J'の場合の取得元設定
+                    // i-CROP-Jのデータからおもてなしデータを作成する
+                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
+                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
                     dbKbn = DB_KBN.ICJ;
 
                     //顧客予備区分のタイトルと値名称の取得  i-CROP-J
@@ -711,7 +741,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //使用者登録
-            if (dtAi21Icj != null && dtAi21Icj.Rows.Count != 0 && customerEntity.CdDcstmr.Substring(0, 1) != "J")
+            if (dtAi21j != null && !string.IsNullOrEmpty(customerEntity.CdDcstmr))
             {
                 var result = this.ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(
                     carEntity.CdKaisya
@@ -868,7 +898,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 //予約情報にSMB予約IDがある かつ 洗車区分が「洗車あり」または「エンジニア洗車」 かつ 登録元区分が「SMB」の場合
                 if (!string.IsNullOrEmpty(reservationEntityList[0].CdSmbyoyaku) &&
-                (reservationEntityList[0].KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri || 
+                (reservationEntityList[0].KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri ||
                     reservationEntityList[0].KbSensha == Common.Constant.L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha) &&
                 reservationEntityList[0].KbTorokumot == Common.Constant.L1Constant.TVWL101TConst.KB_TOROKMOT.SMB)
                 {
@@ -975,7 +1005,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             #region オ行音文字の変換
 
-            List<int> henkanIndexList = new List<int>(); 
+            List<int> henkanIndexList = new List<int>();
 
             for (int i = 0; Henkan.BeforeOgyouArray.Length > i; i++)
             {
@@ -985,7 +1015,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (knOkyakuse.IndexOf(Henkan.BeforeOgyouArray[i], henkanIndex) != -1)
                     {
                         //次回検索開始箇所を指定
-                        henkanIndex = knOkyakuse.IndexOf(Henkan.BeforeOgyouArray[i],henkanIndex) + 1;
+                        henkanIndex = knOkyakuse.IndexOf(Henkan.BeforeOgyouArray[i], henkanIndex) + 1;
                         //変換箇所をリストに追加
                         henkanIndexList.Add(henkanIndex);
                     }
