@@ -129,6 +129,7 @@ body {
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
     background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
     text-align: center;
 }
 
@@ -137,6 +138,7 @@ body {
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
     background-image: -ms-linear-gradient( -90deg, rgb(6,204,0) 0%, rgb(6,132,0) 12%, rgb(03,102,0) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(6,204,0) 0%, rgb(6,132,0) 12%, rgb(03,102,0) 100%);
     text-align: center;
 }
 
