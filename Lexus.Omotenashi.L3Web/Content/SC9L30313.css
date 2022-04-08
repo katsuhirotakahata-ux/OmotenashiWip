@@ -34,6 +34,7 @@
 
 .L30313-menu-btn {
     background:-ms-linear-gradient(top, #a9a9a9 0%, #f0ffff 51%, #a9a9a9 100%);
+    background:-webkit-linear-gradient(top, #a9a9a9 0%, #f0ffff 51%, #a9a9a9 100%);
     box-shadow:0px 2px 6px 1px #0f0f0f;
     height:180px;
     width:180px;
