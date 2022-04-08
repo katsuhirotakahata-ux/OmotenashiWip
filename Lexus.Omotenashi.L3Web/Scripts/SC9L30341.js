@@ -1189,9 +1189,9 @@ var app = {
         SetReturnVisitor: function () {
 
             // ボタン非活性(画像切替)
-            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
-            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+            $("#kyuukei").addClass('btn-box-disable').removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#taiten").addClass('btn-box-disable').removeClass('btn-box-center_active').addClass('btn-box-center');
+            $("#shosai").addClass('btn-box-disable').removeClass('btn-box-right_active').addClass('btn-box-right');
 
 
             /* 処理中パネル表示 */
@@ -1560,29 +1560,29 @@ var app = {
             //選択数によってボタンの活性・非活性を切り替え
             switch (L30341Model.SelectVisitors.length) {
                 case 0:
-                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-                    $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
-                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    $("#kyuukei").addClass('btn-box-disable').removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#taiten").addClass('btn-box-disable').removeClass('btn-box-center_active').addClass('btn-box-center');
+                    $("#shosai").addClass('btn-box-disable').removeClass('btn-box-right_active').addClass('btn-box-right');
                     break;
 
                 case 1:
                     if (L30341Biz.isPastData(L30341Model.SelectVisitors[0].cdRtt)) {
                         //選択データが過去日のものだった場合
-                        $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-                        $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-                        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                        $("#kyuukei").addClass('btn-box-disable').removeClass('btn-box-left_active').addClass('btn-box-left');
+                        $("#taiten").removeClass('btn-box-disable').removeClass('btn-box-center').addClass('btn-box-center_active');
+                        $("#shosai").addClass('btn-box-disable').removeClass('btn-box-right_active').addClass('btn-box-right');
                     } else {
                         //選択データが当日ののものだった場合
-                        $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-                        $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-                        $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                        $("#kyuukei").removeClass('btn-box-disable').removeClass('btn-box-left').addClass('btn-box-left_active');
+                        $("#taiten").removeClass('btn-box-disable').removeClass('btn-box-center').addClass('btn-box-center_active');
+                        $("#shosai").removeClass('btn-box-disable').removeClass('btn-box-right').addClass('btn-box-right_active');
                     }
                     break;
 
                 default:
-                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    $("#kyuukei").addClass('btn-box-disable').removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#taiten").removeClass('btn-box-disable').removeClass('btn-box-center').addClass('btn-box-center_active');
+                    $("#shosai").addClass('btn-box-disable').removeClass('btn-box-right_active').addClass('btn-box-right');
                     break;
 
             }
@@ -1930,6 +1930,9 @@ $(function () {
         //休憩ボタン
         //------------------------------
         $('#kyuukei').on("click", function () {
+            if ($(this).hasClass('btn-box-disable')) {
+                return;
+            }
             L30341Biz.SetReturnVisitor();
         });
 
@@ -1937,6 +1940,9 @@ $(function () {
         //退店ボタン
         //------------------------------
         $('#taiten').on("click", function () {
+            if ($(this).hasClass('btn-box-disable')) {
+                return;
+            }
             L30341Biz.CustomerCancel();
         });
 
@@ -1944,16 +1950,19 @@ $(function () {
         //詳細ボタン
         //------------------------------
         $('#shosai').on("click", function () {
+            if ($(this).hasClass('btn-box-disable')) {
+                return;
+            }
             L30341Biz.dispVisitorDetail(L30341Model.Setting.CdKaisya,
-                                        L30341Model.Setting.CdTenpo,
-                                        L30341Model.SelectVisitors[0].cdRtt,
-                                        L30341Model.SelectVisitors[0].chipNo);
+                                            L30341Model.Setting.CdTenpo,
+                                            L30341Model.SelectVisitors[0].cdRtt,
+                                            L30341Model.SelectVisitors[0].chipNo);
         });
 
         // ボタン非活性
-        $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-        $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
-        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+        $("#kyuukei").addClass('btn-box-disable').removeClass('btn-box-left_active').addClass('btn-box-left');
+        $("#taiten").addClass('btn-box-disable').removeClass('btn-box-center_active').addClass('btn-box-center');
+        $("#shosai").addClass('btn-box-disable').removeClass('btn-box-right_active').addClass('btn-box-right');
     });
 
     //自動リフレッシュ処理
