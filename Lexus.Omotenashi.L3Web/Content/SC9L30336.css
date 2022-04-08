@@ -224,7 +224,20 @@
 
 .L30336-search-text {
     display: inline-block;
+}   
+
+input[type="search"] {
+  -webkit-appearance: searchfield;
+  padding-left:2px;
 }
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: searchfield-cancel-button;
+}
+
+    input[type="search"]:focus {
+        background-color:#00ffff;
+    }
 
 .L30336-search-text > input{
     height:40px;
@@ -239,6 +252,7 @@
     font-size: 18px;
     vertical-align : middle;
     padding-top:2px;
+    padding-left:4px;
 }
 
 .L30336-search-btn {
