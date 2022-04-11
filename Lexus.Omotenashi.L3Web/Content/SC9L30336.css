@@ -231,9 +231,18 @@ input[type="search"] {
   padding-left:2px;
 }
 
-input[type="search"]::-webkit-search-cancel-button {
-  -webkit-appearance: searchfield-cancel-button;
+input[type="search"]::-webkit-search-cancel-button {   
+   height: 22px;   /* キャンセルボタンのサイズ */
+   width: 22px;    /*  キャンセルボタンのサイズ */
+  -webkit-appearance: none;
+  cursor:pointer;
+  background-image: url(../Image/SC9L30336/text_clear_button.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-right: 0px;
+  margin-right:8px;
 }
+
 
     input[type="search"]:focus {
         background-color:#00ffff;
