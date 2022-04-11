@@ -1,180 +1,265 @@
-/*!
- * jQuery UI Touch Punch 0.2.3
+/*！
+ * RWAPソフトウェアによって変更されたjQueryUITouch Punch 1.0.8
+ * 2014年以降更新されていないオリジナルのtouchpunchv0.2.3に基づいています
  *
- * Copyright 2011–2014, Dave Furfero
- * Dual licensed under the MIT or GPL Version 2 licenses.
+ * 元のコードの問題に関するさまざまな提案された変更を考慮したRWAPソフトウェアによる更新
  *
- * Depends:
- *  jquery.ui.widget.js
- *  jquery.ui.mouse.js
+ * オリジナル：https：//github.com/furf/jquery-ui-touch-punch
+ * Copyright 2011–2014、Dave Furfero
+ * MITまたはGPLバージョン2ライセンスの下でデュアルライセンスされています。
+ *
+ * フォーク：https：//github.com/RWAP/jquery-ui-touch-punch
+ *
+ * 依存：
+ * jquery.ui.widget.js
+ * jquery.ui.mouse.js
  */
-(function ($) {
 
-  // Detect touch support
-  $.support.touch = 'ontouchend' in document;
+(function (factory) {
+    if (typeof define === "function" && define.amd) {
 
-  // Ignore browsers without touch support
-  if (!$.support.touch) {
-    return;
-  }
+        // AMD. 匿名モジュールとして登録する
+        define(["jquery", "jquery.ui"], factory);
+    } else {
 
-  var mouseProto = $.ui.mouse.prototype,
-      _mouseInit = mouseProto._mouseInit,
-      _mouseDestroy = mouseProto._mouseDestroy,
-      touchHandled;
-
-  /**
-   * Simulate a mouse event based on a corresponding touch event
-   * @param {Object} event A touch event
-   * @param {String} simulatedType The corresponding mouse event
-   */
-  function simulateMouseEvent (event, simulatedType) {
-
-    // Ignore multi-touch events
-    if (event.originalEvent.touches.length > 1) {
-      return;
+        // グローバルブラウザ
+        factory(jQuery);
     }
+}(function ($) {
 
-    event.preventDefault();
-
-    var touch = event.originalEvent.changedTouches[0],
-        simulatedEvent = document.createEvent('MouseEvents');
-    
-    // Initialize the simulated mouse event using the touch event's coordinates
-    simulatedEvent.initMouseEvent(
-      simulatedType,    // type
-      true,             // bubbles                    
-      true,             // cancelable                 
-      window,           // view                       
-      1,                // detail                     
-      touch.screenX,    // screenX                    
-      touch.screenY,    // screenY                    
-      touch.clientX,    // clientX                    
-      touch.clientY,    // clientY                    
-      false,            // ctrlKey                    
-      false,            // altKey                     
-      false,            // shiftKey                   
-      false,            // metaKey                    
-      0,                // button                     
-      null              // relatedTarget              
+    // タッチサポートの検出-WindowsSurfaceデバイスおよびその他のタッチデバイス
+    $.support.mspointer = window.navigator.msPointerEnabled;
+    $.support.touch = ('ontouchstart' in document
+    || 'ontouchstart' in window
+    || window.TouchEvent
+    || (window.DocumentTouch && document instanceof DocumentTouch)
+    || navigator.maxTouchPoints > 0
+    || navigator.msMaxTouchPoints > 0
     );
 
-    // Dispatch the simulated event to the target element
-    event.target.dispatchEvent(simulatedEvent);
-  }
-
-  /**
-   * Handle the jQuery UI widget's touchstart events
-   * @param {Object} event The widget element's touchstart event
-   */
-  mouseProto._touchStart = function (event) {
-
-    var self = this;
-
-    // Ignore the event if another widget is already being handled
-    if (touchHandled || !self._mouseCapture(event.originalEvent.changedTouches[0])) {
-      return;
+    // タッチまたはマウスをサポートしていないブラウザを無視する
+    if ((!$.support.touch && !$.support.mspointer) || !$.ui.mouse) {
+        return;
     }
 
-    // Set the flag to prevent other widgets from inheriting the touch event
-    touchHandled = true;
+    var mouseProto = $.ui.mouse.prototype,
+    _mouseInit = mouseProto._mouseInit,
+    _mouseDestroy = mouseProto._mouseDestroy,
+    touchHandled;
 
-    // Track movement to determine if interaction was a click
-    self._touchMoved = false;
-
-    // Simulate the mouseover event
-    simulateMouseEvent(event, 'mouseover');
-
-    // Simulate the mousemove event
-    simulateMouseEvent(event, 'mousemove');
-
-    // Simulate the mousedown event
-    simulateMouseEvent(event, 'mousedown');
-  };
-
-  /**
-   * Handle the jQuery UI widget's touchmove events
-   * @param {Object} event The document's touchmove event
-   */
-  mouseProto._touchMove = function (event) {
-
-    // Ignore event if not handled
-    if (!touchHandled) {
-      return;
+    /**
+    * タッチイベントのx、y位置を取得する
+    * @param {Object} event タッチイベント
+    */
+    function getTouchCoords(event) {
+        return {
+            x: event.originalEvent.changedTouches[0].pageX,
+            y: event.originalEvent.changedTouches[0].pageY
+        };
     }
 
-    // Interaction was not a click
-    this._touchMoved = true;
+    /**
+    * 対応するタッチイベントに基づいてマウスイベントをシミュレートする
+    * @param {Object} event タッチイベント
+    * @param {String} simulatedType 対応するマウスイベント
+    */
+    function simulateMouseEvent(event, simulatedType) {
 
-    // Simulate the mousemove event
-    simulateMouseEvent(event, 'mousemove');
-  };
+        // マルチタッチイベントを無視する
+        if (event.originalEvent.touches.length > 1) {
+            return;
+        }
 
-  /**
-   * Handle the jQuery UI widget's touchend events
-   * @param {Object} event The document's touchend event
-   */
-  mouseProto._touchEnd = function (event) {
+        // touchmoveイベントのデフォルト動作がキャンセルされないエラーの対応
+        if (event.cancelable) {
+            event.preventDefault();
+        }
 
-    // Ignore event if not handled
-    if (!touchHandled) {
-      return;
+        var touch = event.originalEvent.changedTouches[0],
+        simulatedEvent = document.createEvent('MouseEvents');
+
+        /*
+        * タッチイベントの座標を使用して、マウスイベントを初期化してシミュレートする
+        * initMouseEventメソッド    作成されたマウスイベントの値を初期化する。
+        * ＜引数＞
+        * type	        設定するイベントのtypeの文字列を指定する。 マウスイベントの指定可能なタイプ：click、mousedown、mouseup、 mouseover、mousemove、mouseout
+        * canBubble	    イベントがバブリング出来るか否かを指定する。 event.bubblesの値を設定する。
+        * cancelable	イベントのデフォルトの動作をキャンセルさせることが出来るか否かを指定する。 event.cancelableの値を設定する。
+        * view	        イベントのAbstractViewを指定する。 これにはwindowを渡す必要があります。 event.viewの値を設定する。
+        * detail	    イベントのマウスのクリック回数です。 event.detailの値を設定する。
+        * screenX	    イベントのスクリーンのx座標です。 event.screenXの値を設定する。
+        * screenY	    イベントのスクリーンのy座標です。 event.screenYの値を設定する。
+        * clientX	    イベントのクライアントのx座標です。 event.clientXの値を設定する。
+        * clientY	    イベントのクライアントのy座標です。 event.clientYの値を設定する。
+        * ctrlKey	    イベント中にCtrlキーが押されていたか否かを指定する。 event.ctrlKeyの値が設定されます。
+        * altKey	    イベント中にAltキーが押されていたか否かを指定する。 event.altKeyの値が設定されます。
+        * shiftKey	    イベント中にShiftキーが押されていたか否かを指定する。 event.shiftKeyの値が設定されます。
+        * metaKey	    イベント中にMetaキーが押されていたか否かを指定する。 event.metaKeyの値が設定されます。
+        * button	    イベントのマウスのevent.buttonです。
+        * relatedTarget	イベントに関連するイベントターゲットです。 特定のイベントのタイプでのみ使用されます。(例えば、mouseover、mouseout) また、nullを渡すことも出来ます。
+        */
+        simulatedEvent.initMouseEvent(
+        simulatedType, // type
+        true, // bubbles
+        true, // cancelable
+        window, // view
+        1, // detail
+        touch.screenX, // screenX
+        touch.screenY, // screenY
+        touch.clientX, // clientX
+        touch.clientY, // clientY
+        false, // ctrlKey
+        false, // altKey
+        false, // shiftKey
+        false, // metaKey
+        0, // button
+        null // relatedTarget
+        );
+
+        // シミュレートされたイベントをターゲット要素にディスパッチする
+        event.target.dispatchEvent(simulatedEvent);
     }
 
-    // Simulate the mouseup event
-    simulateMouseEvent(event, 'mouseup');
+    /**
+    * jQueryUIウィジェットのtouchstartイベントを処理する
+    * @param {Object} event ウィジェット要素のタッチスタートイベント
+    */
+    mouseProto._touchStart = function (event) {
 
-    // Simulate the mouseout event
-    simulateMouseEvent(event, 'mouseout');
+        var self = this;
 
-    // If the touch interaction did not move, it should trigger a click
-    if (!this._touchMoved) {
+        // タッチ開始のタイムスタンプを設定する
+        this._startedMove = event.timeStamp;
 
-      // Simulate the click event
-      simulateMouseEvent(event, 'click');
-    }
+        // タッチ開始時のx、y位置を取得する
+        self._startPos = getTouchCoords(event);
 
-    // Unset the flag to allow other widgets to inherit the touch event
-    touchHandled = false;
-  };
+        // 別のウィジェットがすでに処理されている場合は、イベントを無視する
+        if (touchHandled || !self._mouseCapture(event.originalEvent.changedTouches[0])) {
+            return;
+        }
 
-  /**
-   * A duck punch of the $.ui.mouse _mouseInit method to support touch events.
-   * This method extends the widget with bound touch event handlers that
-   * translate touch events to mouse events and pass them to the widget's
-   * original mouse event handling methods.
-   */
-  mouseProto._mouseInit = function () {
-    
-    var self = this;
+        // 他のウィジェットがタッチイベントを継承しないようにフラグを設定する
+        touchHandled = true;
 
-    // Delegate the touch handlers to the widget's element
-    self.element.bind({
-      touchstart: $.proxy(self, '_touchStart'),
-      touchmove: $.proxy(self, '_touchMove'),
-      touchend: $.proxy(self, '_touchEnd')
-    });
+        // タッチ操作時点ではtouchmoveと判定しないようにフラグを設定する
+        self._touchMoved = false;
 
-    // Call the original $.ui.mouse init method
-    _mouseInit.call(self);
-  };
+        // mouseoverイベントをシミュレートする
+        simulateMouseEvent(event, 'mouseover');
 
-  /**
-   * Remove the touch event handlers
-   */
-  mouseProto._mouseDestroy = function () {
-    
-    var self = this;
+        // mousemoveイベントをシミュレートする
+        simulateMouseEvent(event, 'mousemove');
 
-    // Delegate the touch handlers to the widget's element
-    self.element.unbind({
-      touchstart: $.proxy(self, '_touchStart'),
-      touchmove: $.proxy(self, '_touchMove'),
-      touchend: $.proxy(self, '_touchEnd')
-    });
+        // mousedownイベントをシミュレートする
+        simulateMouseEvent(event, 'mousedown');
+    };
 
-    // Call the original $.ui.mouse destroy method
-    _mouseDestroy.call(self);
-  };
+    /**
+    * jQueryUIウィジェットのtouchmoveイベントを処理する
+    * @param {Object} event ドキュメントのtouchmoveイベント
+    */
+    mouseProto._touchMove = function (event) {
 
-})(jQuery);
+        // 処理されない場合はイベントを無視する
+        if (!touchHandled) {
+            return;
+        }
+
+        // touchmoveと判定
+        this._touchMoved = true;
+
+        // mousemoveイベントをシミュレートする
+        simulateMouseEvent(event, 'mousemove');
+    };
+
+    /**
+    * jQueryUIウィジェットのtouchendイベントを処理する
+    * @param {Object} event ドキュメントのtouchendイベント
+    */
+    mouseProto._touchEnd = function (event) {
+
+        // 処理されない場合はイベントを無視する
+        if (!touchHandled) {
+            return;
+        }
+
+        // mouseupイベントをシミュレートする
+        simulateMouseEvent(event, 'mouseup');
+
+        // mouseoutイベントをシミュレートする
+        simulateMouseEvent(event, 'mouseout');
+
+        // タッチ開始後に動かなかった場合はクリック扱いとする
+        // これをシミュレーションの時間の長さと移動距離で判定する
+        // AppleStylus(タッチペン)も使用できるようにする
+        var timeMoving = event.timeStamp - this._startedMove;
+        
+        if (!this._touchMoved || timeMoving < 500) {
+            // クリックイベントをシミュレートする
+            simulateMouseEvent(event, 'click');
+        } else {
+            // タッチ終了時のx、y位置を取得する
+            var endPos = getTouchCoords(event);
+            if ((Math.abs(endPos.x - this._startPos.x) < 10) && (Math.abs(endPos.y - this._startPos.y) < 10)) {
+
+                // タッチ開始後に動かなかった場合はクリック扱いとする
+                if (!this._touchMoved || event.originalEvent.changedTouches[0].touchType === 'stylus') {
+                    // クリックイベントをシミュレートする
+                    simulateMouseEvent(event, 'click');
+                }
+            }
+        }
+
+        // touchmove中のフラグ設定を解除する
+        this._touchMoved = false;
+
+        // 他のウィジェットがタッチイベントを継承できるようにフラグ設定を解除する
+        touchHandled = false;
+    };
+
+    /**
+    * タッチイベントをサポートするための$.ui.mouse_mouseInitメソッドのダック・タイピング。
+    * バインドされたタッチイベントハンドラーでウィジェットを拡張する為に
+    * タッチイベントをマウスイベントに変換してウィジェットに渡すオリジナルの
+    * マウスイベント処理メソッド。
+    */
+    mouseProto._mouseInit = function () {
+
+        var self = this;
+
+        // Microsoft Surface Support　(元のタッチアクションを削除)
+        if ($.support.mspointer) {
+            self.element[0].style.msTouchAction = 'none';
+        }
+
+        // タッチハンドラーをウィジェットの要素に委任する
+        self.element.on({
+            touchstart: $.proxy(self, '_touchStart'),
+            touchmove: $.proxy(self, '_touchMove'),
+            touchend: $.proxy(self, '_touchEnd')
+        });
+
+        // 元の$.ui.mouseinitメソッドを呼び出す
+        _mouseInit.call(self);
+    };
+
+    /**
+    * タッチイベントハンドラーを削除する
+    */
+    mouseProto._mouseDestroy = function () {
+
+        var self = this;
+
+        // タッチハンドラーをウィジェットの要素に委任する
+        self.element.off({
+            touchstart: $.proxy(self, '_touchStart'),
+            touchmove: $.proxy(self, '_touchMove'),
+            touchend: $.proxy(self, '_touchEnd')
+        });
+
+        // 元の$.ui.mousedestroyメソッドを呼び出す
+        _mouseDestroy.call(self);
+    };
+
+}));
