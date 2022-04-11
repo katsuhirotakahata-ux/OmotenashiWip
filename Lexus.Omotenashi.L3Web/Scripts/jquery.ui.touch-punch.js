@@ -190,14 +190,29 @@
         // mouseoutイベントをシミュレートする
         simulateMouseEvent(event, 'mouseout');
 
+        // ダブルタップ判定フラグ
+        var isDblTap = false;
+        if (this._endedTouch != null) {
+            // 前回タップ終了時の時刻～現在の時刻の差分を取得
+            var timeFromPrevTouchEnd = event.timeStamp - this._endedTouch;
+
+            // 250ms より小さい場合はダブルタップ（true）と判定 
+            isDblTap = timeFromPrevTouchEnd < 250;
+        }
+
         // タッチ開始後に動かなかった場合はクリック扱いとする
         // これをシミュレーションの時間の長さと移動距離で判定する
         // AppleStylus(タッチペン)も使用できるようにする
         var timeMoving = event.timeStamp - this._startedMove;
         
         if (!this._touchMoved || timeMoving < 500) {
-            // クリックイベントをシミュレートする
-            simulateMouseEvent(event, 'click');
+            if (isDblTap) {
+                // ダブルクリックイベントをシミュレートする
+                simulateMouseEvent(event, 'dblclick');
+            } else {
+                // クリックイベントをシミュレートする
+                simulateMouseEvent(event, 'click');
+            }
         } else {
             // タッチ終了時のx、y位置を取得する
             var endPos = getTouchCoords(event);
@@ -205,11 +220,19 @@
 
                 // タッチ開始後に動かなかった場合はクリック扱いとする
                 if (!this._touchMoved || event.originalEvent.changedTouches[0].touchType === 'stylus') {
-                    // クリックイベントをシミュレートする
-                    simulateMouseEvent(event, 'click');
+                    if (isDblTap) {
+                        // ダブルクリックイベントをシミュレートする
+                        simulateMouseEvent(event, 'dblclick');
+                    } else {
+                        // クリックイベントをシミュレートする
+                        simulateMouseEvent(event, 'click');
+                    }
                 }
             }
         }
+
+        // タッチ終了時のタイムスタンプを前回タップ終了時刻として設定する
+        this._endedTouch = event.timeStamp;
 
         // touchmove中のフラグ設定を解除する
         this._touchMoved = false;
