@@ -671,7 +671,6 @@ td[rowspan="1"] .table .L30337-chip-wrap {
     float: left;
     margin-top: 5px;
     /*スクロール対応*/
-    overflow: hidden;
     position: relative;
 }
 
