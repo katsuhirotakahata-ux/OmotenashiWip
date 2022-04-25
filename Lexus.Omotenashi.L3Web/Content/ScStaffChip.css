@@ -163,3 +163,7 @@ select[id^="ScStatusList-"] > option:not(:checked),
 select[id^="ScOutTime-"] > option:not(:checked) {
     color: black;
 }
+
+select option[selected] {
+background-color:#26a0da;
+}
