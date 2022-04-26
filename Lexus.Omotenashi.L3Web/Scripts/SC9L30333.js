@@ -925,7 +925,7 @@ var L30333Const
                         var fromAreaKb = L30337Model.draggingData.areaKb
                         var fromTable = L30337Model.draggingData.tableNo
                         var fromTeicyaAreaKb = L30337Model.draggingData.teicyaAreaKb
-                        var fromTeicyaAlertKb = L30337Mode.draggingData.teicyaAlertKb
+                        var fromTeicyaAlertKb = L30337Model.draggingData.teicyaAlertKb
                         var toArea = L30333.getAreaCd(target.parents('.area'))
                         var toAreaKb = L30333.getAreaKb(target.parents('.area'))
                         var toTeicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
