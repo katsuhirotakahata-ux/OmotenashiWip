@@ -152,7 +152,7 @@ body {
 }
 
 .table {
-    align-content: space-around; /* 複数行 */
+    align-content: flex-start; /* 複数行 */
     align-items: flex-start;/* 単一行 */
     display: flex;
     justify-content: flex-start;
