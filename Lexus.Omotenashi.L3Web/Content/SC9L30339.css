@@ -115,3 +115,7 @@
     background-color:rgba(0,0,0,0.7); 
     opacity:1;
 }
+
+.dlgContent {
+    overflow: hidden !important;
+}
