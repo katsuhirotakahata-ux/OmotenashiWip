@@ -235,6 +235,10 @@ select::-ms-expand {
     display: none;
 }
 
+select {
+    -webkit-appearance: none;
+}
+
 .L09814-select {
     border: none;
     border-radius: 2px;

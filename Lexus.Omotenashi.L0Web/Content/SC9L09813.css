@@ -258,6 +258,10 @@ select::-ms-expand {
     display: none;
 }
 
+select{
+    -webkit-appearance: none;
+}
+
 .SC9L09813-select {
     border: none;
     border-radius: 2px;

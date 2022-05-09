@@ -1,7 +1,7 @@
 ﻿.divScChip {
     width: auto;
     height: 39.5px;
-    width:222px;
+    width:224px;
     margin: 5px;
     padding: 5px 1px 5px 2px;
     justify-content: flex-start;
@@ -59,13 +59,16 @@
 
 .divScName > p {
     font-size:90%;
-    width: 100px;
+    width: 55px;
     overflow: hidden;
     /*text-overflow: ellipsis;*/
     white-space: nowrap;
 }
 
 div[class*="divScStatus"] {
+   background-image: url(../Image/Common/select_arrow.png);
+   background-position: right 5px center;
+   background-repeat: no-repeat;
    align-items: center;
    border-left: rgba(255, 255, 255, 0.4) solid 1px;
    display: flex;
@@ -90,6 +93,12 @@ div[class*="divScStatus"] > img {
     height:15px;width:25px;
 }
 
+.divScRetTimeDisp {
+   background-image: url(../Image/Common/select_arrow.png);
+   background-position: right 5px center;
+   background-repeat: no-repeat;
+}
+
 .divScRetTime {
    font-size:90%;
    align-items: center;
@@ -101,7 +110,7 @@ div[class*="divScStatus"] > img {
    padding-left: 1%;
    text-align: center;
    vertical-align: middle;
-   width: 90px;
+   width: 100px;
    text-align:center;
 }
 
@@ -133,11 +142,12 @@ div[class*="divScStatus"] > img {
 }
 
 select[id^="ScStatusList-"] {
-    width: 150px;
+    width: 70px;
     color: white;
     border: none;
     cursor:pointer;
     background: rgba(0,0,0,0);
+    -webkit-appearance: none;
 }
 
 select[id^="ScOutTime-"] {
@@ -146,9 +156,14 @@ select[id^="ScOutTime-"] {
     border: none;
     cursor:pointer;
     background: rgba(0,0,0,0);
+    -webkit-appearance: none;
 }
 
 select[id^="ScStatusList-"] > option:not(:checked),
 select[id^="ScOutTime-"] > option:not(:checked) {
     color: black;
+}
+
+select option[selected] {
+background-color:#26a0da;
 }
