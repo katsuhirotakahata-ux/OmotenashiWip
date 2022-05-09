@@ -2,6 +2,7 @@
  * @fileoverview 日付け時刻ドラムロールで利用するJavaScript
  */
 
+var isNextDrumrollDblClick = false;
 /**
  * 日付け時刻ドラムロールを初期化します。
  * @param {string} id - 日付け時刻ドラムロールのID
@@ -97,28 +98,70 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
   $('#' + id + ' ul.min').css({ 'top': dr_cen - (dr_ans_h * (frs_min - 1)) + 'px' });
 
 
-  var isTouch = ('ontouchstart' in window);
-  var _ua = (function() {
-    return {
-      Touch: typeof document.ontouchstart != "undefined",
-      Pointer: window.navigator.pointerEnabled,
-      MSPoniter: window.navigator.msPointerEnabled
-    }
-  })();
-  var _start = _ua.Pointer ? 'pointerdown' : _ua.MSPointer ? 'MSPointerDown' : _ua.Touch ? 'touchstart' : 'mousedown';
-  var _move = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
-  var _end = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
+  var isTouch = ('ontouchstart' in document || window.TouchEvent);
+  var isPointer = (window.navigator.pointerEnabled || window.PointerEvent != "undefined");
+
+
+  var touchStBindTargetEvent = 'mousedown';
+  var touchMvBindTargetEvent = 'mousemove';
+  var touchEdBindTargetEvent = 'mouseup';
+
+  if (isTouch) {
+      touchStBindTargetEvent = 'touchstart mousedown';
+      touchMvBindTargetEvent = 'touchmove mousemove';
+      touchEdBindTargetEvent = 'touchend mouseup';
+  } else if (isPointer) {
+      touchStBindTargetEvent = 'pointerdown';
+      touchMvBindTargetEvent = 'pointermove';
+      touchEdBindTargetEvent = 'pointerup';
+  }
 
   var tD, Du, sY, sT, mY, Fs, Ft, At;
-
+  
   if (!readOnly) {
-    $('#' + id + ' ul').off(_start);
-    $('#' + id + ' ul').on(_start, function(e) {
+    $('#' + id + ' ul').off(touchStBindTargetEvent);
+    $('#' + id + ' ul').on(touchStBindTargetEvent, function (e) {
+      // touchstart後にmousedownが走らないようにする
+      if (e.type == 'touchstart') {
+        e.preventDefault();
+      }
+
+        // ダブルクリック判定フラグが立っている場合はダブルタップ処理
+      if (isNextDrumrollDblClick) {
+          console.log('isNextDrumrollDblClick(true_1):', isNextDrumrollDblClick);
+
+          console.log($(e.target).html());
+          // ダブルクリック処理を実行
+          $(e.target).trigger("dblclick");
+
+          // 次回のダブルクリック判定フラグを折る
+          isNextDrumrollDblClick = false;
+          console.log('isNextDrumrollDblClick(true_2):', isNextDrumrollDblClick);
+
+      } else {
+          console.log('isNextDrumrollDblClick(false_1):', isNextDrumrollDblClick);
+
+          // 次回のダブルクリック判定フラグを立てる
+          isNextDrumrollDblClick = true;
+
+          console.log('isNextDrumrollDblClick(false_2):', isNextDrumrollDblClick);
+
+          // 250ミリ秒後に
+          // 次回のダブルクリック判定フラグを折り、
+          // ダブルクリックイベントの定義を削除する
+          setTimeout(function () {
+              console.log('isNextDrumrollDblClick(false_3):', isNextDrumrollDblClick);
+              isNextDrumrollDblClick = false;
+              console.log('isNextDrumrollDblClick(false_4):', isNextDrumrollDblClick);
+          }, 350);
+      }
+
+      console.log("タッチスタート",e.type);
       tD = $(this).closest('.drumroll');
       Du = $(this);
       if (Du.is(':animated')) return false;
       if (!tD.hasClass('on')) {
-        sY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
+        sY = (e.type == "touchstart" ? event.changedTouches[0].pageY : e.pageY);
         sT = Du.position().top;
         //時間のループ
         if(Du.hasClass('hour')){
@@ -138,16 +181,19 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
         }, 100);
       }
 
-      Du.on(_move, function(e) {
+
+      Du.on(touchMvBindTargetEvent, function (e) {
+          console.log("タッチムーブ", e.type);
         if (tD.hasClass('on')) {
           e.preventDefault();
-          mY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
+          mY = (e.type == "touchmove" ? event.changedTouches[0].pageY : e.pageY);
           m_top = sT + (mY - sY);
           Du.css({ 'top': m_top + 'px' });
         }
       });
 
-      $(document).on(_end, function() {
+      $(document).on(touchEdBindTargetEvent, function (e) {
+          console.log("タッチエンド", e.type);
         if (tD.hasClass('on')) {
           mT = Du.position().top;
           pP = Math.round((sT - mT) / dr_ans_h);
@@ -211,15 +257,16 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
           });
           tD.removeClass('on');
 
-          Du.off(_move);
-          $(document).off(_end);
+          Du.off(touchMvBindTargetEvent);
+          $(document).off(touchEdBindTargetEvent);
 
         }
       });
 
     });
-      
+
     $('#' + id + ' ul li').on("dblclick", function (e) {
+        console.log("ダブルタップ", e.type);
         Du = $(this).parent();
         mT = $(this).position().top;
         mT = 0 - mT + 103;
@@ -229,6 +276,7 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
             resultCalc(tD);
         });
     });
+      
   }
 
   //結果計算
@@ -478,33 +526,71 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
     // 分のロール位置を調整
     $('#' + id + ' ul.min').css({ 'top': dr_cen - (dr_ans_h * (frs_min - 1)) + 'px' });
 
-    // タッチイベントの有無
-    var isTouch = ('ontouchstart' in window);
-    // ユーザーアクションのイベント有無
-    var _ua = (function () {
-        return {
-            Touch: typeof document.ontouchstart != "undefined",
-            Pointer: window.navigator.pointerEnabled,
-            MSPoniter: window.navigator.msPointerEnabled
-        }
-    })();
+    var isTouch = ('ontouchstart' in document || window.TouchEvent);
+    var isPointer = (window.navigator.pointerEnabled || window.PointerEvent != "undefined");
 
-    // 存在するイベントごとにイベントハンドラの調整
-    var _start = _ua.Pointer ? 'pointerdown' : _ua.MSPointer ? 'MSPointerDown' : _ua.Touch ? 'touchstart' : 'mousedown';
-    var _move = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
-    var _end = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
+
+    var touchStBindTargetEvent = 'mousedown';
+    var touchMvBindTargetEvent = 'mousemove';
+    var touchEdBindTargetEvent = 'mouseup';
+
+    if (isTouch) {
+        touchStBindTargetEvent = 'touchstart mousedown';
+        touchMvBindTargetEvent = 'touchmove mousemove';
+        touchEdBindTargetEvent = 'touchend mouseup';
+    } else if (isPointer) {
+        touchStBindTargetEvent = 'pointerdown';
+        touchMvBindTargetEvent = 'pointermove';
+        touchEdBindTargetEvent = 'pointerup';
+    }
 
     var tD, Du, sY, sT, mY, Fs, Ft, At;
 
     // 変更可能な場合
     if (!readOnly) {
-        $('#' + id + ' ul').off(_start);
-        $('#' + id + ' ul').on(_start, function (e) {
+        $('#' + id + ' ul').off(touchStBindTargetEvent);
+        $('#' + id + ' ul').on(touchStBindTargetEvent, function (e) {
+            // touchstart後にmousedownが走らないようにする
+            if (e.type == 'touchstart') {
+                e.preventDefault();
+            }
+
+            // ダブルクリック判定フラグが立っている場合はダブルタップ処理
+            if (isNextDrumrollDblClick) {
+                console.log('isNextDrumrollDblClick(true_1):', isNextDrumrollDblClick);
+
+                console.log($(e.target).html());
+                // ダブルクリック処理を実行
+                $(e.target).trigger("dblclick");
+
+                // 次回のダブルクリック判定フラグを折る
+                isNextDrumrollDblClick = false;
+                console.log('isNextDrumrollDblClick(true_2):', isNextDrumrollDblClick);
+
+            } else {
+                console.log('isNextDrumrollDblClick(false_1):', isNextDrumrollDblClick);
+
+                // 次回のダブルクリック判定フラグを立てる
+                isNextDrumrollDblClick = true;
+
+                console.log('isNextDrumrollDblClick(false_2):', isNextDrumrollDblClick);
+
+                // 250ミリ秒後に
+                // 次回のダブルクリック判定フラグを折り、
+                // ダブルクリックイベントの定義を削除する
+                setTimeout(function () {
+                    console.log('isNextDrumrollDblClick(false_3):', isNextDrumrollDblClick);
+                    isNextDrumrollDblClick = false;
+                    console.log('isNextDrumrollDblClick(false_4):', isNextDrumrollDblClick);
+                }, 350);
+            }
+
+            console.log("タッチスタート", e.type);
             tD = $(this).closest('.drumroll');
             Du = $(this);
             if (Du.is(':animated')) return false;
             if (!tD.hasClass('on')) {
-                sY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
+                sY = (e.type == "touchstart" ? event.changedTouches[0].pageY : e.pageY);
                 sT = Du.position().top;
                 //時間のループ
                 if (Du.hasClass('hour')) {
@@ -524,16 +610,18 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
                 }, 100);
             }
 
-            Du.on(_move, function (e) {
+            Du.on(touchMvBindTargetEvent, function (e) {
+                console.log("タッチムーブ", e.type);
                 if (tD.hasClass('on')) {
                     e.preventDefault();
-                    mY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
+                    mY = (e.type == "touchmove" ? event.changedTouches[0].pageY : e.pageY);
                     m_top = sT + (mY - sY);
                     Du.css({ 'top': m_top + 'px' });
                 }
             });
 
-            $(document).on(_end, function () {
+            $(document).on(touchEdBindTargetEvent, function (e) {
+                console.log("タッチエンド", e.type);
                 if (tD.hasClass('on')) {
                     mT = Du.position().top;
                     pP = Math.round((sT - mT) / dr_ans_h);
@@ -623,14 +711,15 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
                     });
                     tD.removeClass('on');
 
-                    Du.off(_move);
-                    $(document).off(_end);
+                    Du.off(touchMvBindTargetEvent);
+                    $(document).off(touchEdBindTargetEvent);
 
                 }
             });
         });
 
         $('#' + id + ' ul li').on("dblclick", function (e) {
+            console.log("ダブルタップ", e.type);
             Du = $(this).parent();
             mT = $(this).position().top;
             mT = 0 - mT + 103;
@@ -665,7 +754,7 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
             });
         });
     } else {
-        $('#' + id + ' ul').off(_start);
+        $('#' + id + ' ul').off(touchStBindTargetEvent);
     }
 
     // ドラムロールの表示位置から、時刻の時を取得(指定なしの場合は --)

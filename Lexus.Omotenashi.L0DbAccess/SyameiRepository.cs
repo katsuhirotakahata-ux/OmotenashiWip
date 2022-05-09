@@ -30,7 +30,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" KJ_SYAMEKNJ, KN_MEISYOU, KN_HINMEI, MIN(SU_HYOJIJUN)");
+            sb.AppendLine(" replace(KJ_SYAMEKNJ,'　',null) AS KJ_SYAMEKNJ, ");
+            sb.AppendLine(" replace(KN_MEISYOU,'　',null) AS KN_MEISYOU, ");
+            sb.AppendLine(" replace(KN_HINMEI,'　',null) AS KN_HINMEI, ");
+            sb.AppendLine(" MIN(SU_HYOJIJUN)");
             sb.AppendLine(" FROM TVWL245C");
             sb.AppendLine(" WHERE");
             sb.AppendLine(" Trim(CD_KAISYA) = :CD_KAISYA");
