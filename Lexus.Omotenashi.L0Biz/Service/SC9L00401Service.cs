@@ -53,6 +53,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return list;
         }
 
+        /// <summary>
+        /// ポータルメニュー情報リスト取得
+        /// </summary>
+        /// <returns>ポータルメニュー情報リスト</returns>
+        public List<SC9L00401PotalMenuInformation> GetPotalMenuInformationList()
+        {
+            // ご用命情報取得
+            DataTable menuInfo = this.DbContext.SC9L00401.GetPotalMenuInfoList();
+
+            List<SC9L00401PotalMenuInformation> list = new List<SC9L00401PotalMenuInformation>();
+
+            if (menuInfo.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, menuInfo);
+            }
+
+            return list;
+        }
+
         #endregion
     }
 }

@@ -19,5 +19,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>メニュー情報リスト</returns>
         List<SC9L00401MenuInformation> GetMenuInformationList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// ポータルメニュー情報リスト取得
+        /// </summary>
+        /// <returns>ポータルメニュー情報リスト</returns>
+        List<SC9L00401PotalMenuInformation> GetPotalMenuInformationList();
     }
 }
