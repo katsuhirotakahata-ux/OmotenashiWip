@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <returns>ポータルメニュー情報リスト</returns>
+        /// <returns>外部サイトメニュー情報リスト</returns>
         public DataTable GetExternalMenuInformationList(string cdKaisya, string cdTenpo)
         {
             DataTable dt = new DataTable();

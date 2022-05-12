@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <returns>ポータルメニュー情報リスト</returns>
+        /// <returns>外部サイトメニュー追加情報リスト</returns>
         public List<SC9L00401ExternalMenuInformation> GetExternalMenuInformationList(string cdKaisya, string cdTenpo)
         {
             // ご用命情報取得

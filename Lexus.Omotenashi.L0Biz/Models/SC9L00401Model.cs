@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public List<SC9L00401MenuInformation> MenuInformationList { get; set; }
 
         /// <summary>
-        /// ポータルメニュー情報リスト
+        /// 外部サイト追加メニュー情報リスト
         /// </summary>
         public List<SC9L00401ExternalMenuInformation> ExternalMenuInformationList { get; set; }
 
@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjUtl { get; set; }
 
         /// <summary>
-        /// 遷移先URL(ポータルサイト)
+        /// 遷移先URL(外部サイト)
         /// </summary>
         [Column("POTAL_URL")]
         public string PotalUrl { get; set; }
