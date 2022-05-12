@@ -22,9 +22,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
 
         /// <summary>
-        /// メニューマスタとシステムマスタよりポータルサイトURLを取得
+        /// メニューマスタとシステムマスタよりサイトURLを取得
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>ポータルメニュー情報リスト</returns>
-        DataTable GetPotalMenuInfoList();
+        DataTable GetExternalMenuInformationList(string cdKaisya, string cdTenpo);
     }
 }

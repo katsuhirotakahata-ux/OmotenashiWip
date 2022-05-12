@@ -112,9 +112,9 @@ SC9L00401.CreateMenu = function (data) {
          var html = '<li class="basic-menu"><a href="' + item.MjUtl + '">' + item.KjMnitem + '</a></li>'; 
         $('#header-menu-list').append(html);
     }
-    if (data.PotalMenuInformationList) {
-        for (var i = 0; i < data.PotalMenuInformationList.length; i++) {
-            var item = data.PotalMenuInformationList[i];
+    if (data.ExternalMenuInformationList) {
+        for (var i = 0; i < data.ExternalMenuInformationList.length; i++) {
+            var item = data.ExternalMenuInformationList[i];
             var html = '<li class="basic-menu"><a onClick=openWindow("' + item.PotalUrl + '")>' + item.KjMnitem + '</a></li>';
             $('#header-menu-list').append(html);
         }

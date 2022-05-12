@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// ポータルメニュー情報リスト
         /// </summary>
-        public List<SC9L00401PotalMenuInformation> PotalMenuInformationList { get; set; }
+        public List<SC9L00401ExternalMenuInformation> ExternalMenuInformationList { get; set; }
 
         // おもてなし-1004 y.abe 2019/06/04 START
         /// <summary>
@@ -60,9 +60,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
     }
 
     /// <summary>
-    /// ポータルメニュー情報モデル
+    /// 外部メニュー情報モデル
     /// </summary>
-    public class SC9L00401PotalMenuInformation
+    public class SC9L00401ExternalMenuInformation
     {
         /// <summary>
         /// メニュー項目コード
