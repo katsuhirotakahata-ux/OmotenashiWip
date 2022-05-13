@@ -128,35 +128,23 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
 
         // ダブルクリック判定フラグが立っている場合はダブルタップ処理
       if (isNextDrumrollDblClick) {
-          console.log('isNextDrumrollDblClick(true_1):', isNextDrumrollDblClick);
-
-          console.log($(e.target).html());
           // ダブルクリック処理を実行
           $(e.target).trigger("dblclick");
 
           // 次回のダブルクリック判定フラグを折る
           isNextDrumrollDblClick = false;
-          console.log('isNextDrumrollDblClick(true_2):', isNextDrumrollDblClick);
-
       } else {
-          console.log('isNextDrumrollDblClick(false_1):', isNextDrumrollDblClick);
-
           // 次回のダブルクリック判定フラグを立てる
           isNextDrumrollDblClick = true;
-
-          console.log('isNextDrumrollDblClick(false_2):', isNextDrumrollDblClick);
 
           // 250ミリ秒後に
           // 次回のダブルクリック判定フラグを折り、
           // ダブルクリックイベントの定義を削除する
           setTimeout(function () {
-              console.log('isNextDrumrollDblClick(false_3):', isNextDrumrollDblClick);
               isNextDrumrollDblClick = false;
-              console.log('isNextDrumrollDblClick(false_4):', isNextDrumrollDblClick);
           }, 350);
       }
 
-      console.log("タッチスタート",e.type);
       tD = $(this).closest('.drumroll');
       Du = $(this);
       if (Du.is(':animated')) return false;
@@ -183,7 +171,6 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
 
 
       Du.on(touchMvBindTargetEvent, function (e) {
-          console.log("タッチムーブ", e.type);
         if (tD.hasClass('on')) {
           e.preventDefault();
           mY = (e.type == "touchmove" ? event.changedTouches[0].pageY : e.pageY);
@@ -193,7 +180,6 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
       });
 
       $(document).on(touchEdBindTargetEvent, function (e) {
-          console.log("タッチエンド", e.type);
         if (tD.hasClass('on')) {
           mT = Du.position().top;
           pP = Math.round((sT - mT) / dr_ans_h);
@@ -266,7 +252,6 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
     });
 
     $('#' + id + ' ul li').on("dblclick", function (e) {
-        console.log("ダブルタップ", e.type);
         Du = $(this).parent();
         mT = $(this).position().top;
         mT = 0 - mT + 103;
@@ -557,35 +542,23 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
 
             // ダブルクリック判定フラグが立っている場合はダブルタップ処理
             if (isNextDrumrollDblClick) {
-                console.log('isNextDrumrollDblClick(true_1):', isNextDrumrollDblClick);
-
-                console.log($(e.target).html());
                 // ダブルクリック処理を実行
                 $(e.target).trigger("dblclick");
 
                 // 次回のダブルクリック判定フラグを折る
                 isNextDrumrollDblClick = false;
-                console.log('isNextDrumrollDblClick(true_2):', isNextDrumrollDblClick);
-
             } else {
-                console.log('isNextDrumrollDblClick(false_1):', isNextDrumrollDblClick);
-
                 // 次回のダブルクリック判定フラグを立てる
                 isNextDrumrollDblClick = true;
-
-                console.log('isNextDrumrollDblClick(false_2):', isNextDrumrollDblClick);
 
                 // 250ミリ秒後に
                 // 次回のダブルクリック判定フラグを折り、
                 // ダブルクリックイベントの定義を削除する
                 setTimeout(function () {
-                    console.log('isNextDrumrollDblClick(false_3):', isNextDrumrollDblClick);
                     isNextDrumrollDblClick = false;
-                    console.log('isNextDrumrollDblClick(false_4):', isNextDrumrollDblClick);
                 }, 350);
             }
 
-            console.log("タッチスタート", e.type);
             tD = $(this).closest('.drumroll');
             Du = $(this);
             if (Du.is(':animated')) return false;
@@ -611,7 +584,6 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
             }
 
             Du.on(touchMvBindTargetEvent, function (e) {
-                console.log("タッチムーブ", e.type);
                 if (tD.hasClass('on')) {
                     e.preventDefault();
                     mY = (e.type == "touchmove" ? event.changedTouches[0].pageY : e.pageY);
@@ -621,7 +593,6 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
             });
 
             $(document).on(touchEdBindTargetEvent, function (e) {
-                console.log("タッチエンド", e.type);
                 if (tD.hasClass('on')) {
                     mT = Du.position().top;
                     pP = Math.round((sT - mT) / dr_ans_h);
@@ -719,7 +690,6 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         });
 
         $('#' + id + ' ul li').on("dblclick", function (e) {
-            console.log("ダブルタップ", e.type);
             Du = $(this).parent();
             mT = $(this).position().top;
             mT = 0 - mT + 103;
