@@ -635,8 +635,8 @@ var app = {
             }
 
             // ボタン非活性
-            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+            $("#hukki").addClass('btn-box-disabled').removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#shosai").addClass('btn-box-disabled').removeClass('btn-box-right_active').addClass('btn-box-right');
         },
 
         /**
@@ -883,12 +883,12 @@ var app = {
 
             switch (bStat) {
                 case STATUS.ACTIVE:
-                    $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-                    $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                    $("#hukki").removeClass('btn-box-disabled').removeClass('btn-box-left').addClass('btn-box-left_active');
+                    $("#shosai").removeClass('btn-box-disabled').removeClass('btn-box-right').addClass('btn-box-right_active');
                     break;
                 case STATUS.NON_ACTIVE:
-                    $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    $("#hukki").addClass('btn-box-disabled').removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#shosai").addClass('btn-box-disabled').removeClass('btn-box-right_active').addClass('btn-box-right');
                     break;
                 default:
                     break;
@@ -978,6 +978,9 @@ $(function () {
         //復帰ボタン
         //------------------------------
         $('#hukki').on("click", function () {
+            if ($(this).hasClass('btn-box-disabled')) {
+                return;
+            }
             L30334Biz.CustomerCancel();
         });
 
@@ -985,6 +988,9 @@ $(function () {
         //詳細ボタン
         //------------------------------
         $('#shosai').on("click", function () {
+            if ($(this).hasClass('btn-box-disabled')) {
+                return;
+            }
             L30334Biz.dispVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo);
         });
 

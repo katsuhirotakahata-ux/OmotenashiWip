@@ -925,7 +925,7 @@ var L30333Const
                         var fromAreaKb = L30337Model.draggingData.areaKb
                         var fromTable = L30337Model.draggingData.tableNo
                         var fromTeicyaAreaKb = L30337Model.draggingData.teicyaAreaKb
-                        var fromTeicyaAlertKb = L30337Mode.draggingData.teicyaAlertKb
+                        var fromTeicyaAlertKb = L30337Model.draggingData.teicyaAlertKb
                         var toArea = L30333.getAreaCd(target.parents('.area'))
                         var toAreaKb = L30333.getAreaKb(target.parents('.area'))
                         var toTeicyaAreaKb = L30333.getTeicyaAreaKb(target.parents('.area'))
@@ -1939,15 +1939,15 @@ var L30333Const
                     // ミニマム表示に設定
                     $scArea.find('.ScScrollUp').width('74px');
                     $scArea.find('.ScScrollDown').width('74px');
-                    $scArea.animate({ right: '-166px' }, 150);
+                    $scArea.animate({ right: '-180px' }, 150);
                     L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.MIN;
                     break;
                 case L30333Const.SC_AREA_STATUS.MIN:
                     // SCスタッフエリアが閉じている場合
 
                     // ミニマム表示に設定
-                    $scArea.find('.ScScrollUp').animate({ width: '240px' }, 300);
-                    $scArea.find('.ScScrollDown').animate({ width: '240px' }, 300);
+                    $scArea.find('.ScScrollUp').animate({ width: '260px' }, 300);
+                    $scArea.find('.ScScrollDown').animate({ width: '260px' }, 300);
                     $scArea.animate({ right: '0' }, 300);
                     L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.FULL;
                     break;
@@ -1955,7 +1955,7 @@ var L30333Const
                     // SCスタッフエリアが閉じている場合
 
                     // ミニマム表示に設定
-                    $scArea.animate({ right: '-240px' }, 200);
+                    $scArea.animate({ right: '-260px' }, 200);
                     L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.CLOSE;
                     break;
             }

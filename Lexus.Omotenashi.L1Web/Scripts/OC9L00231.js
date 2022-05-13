@@ -130,32 +130,36 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
   });
 
   //タッチ関係初期設定
-  var isTouch = ('ontouchstart' in window);
-  var _ua = (function() {
-    return {
-      Touch: typeof document.ontouchstart != "undefined",
-      Pointer: window.navigator.pointerEnabled,
-      MSPoniter: window.navigator.msPointerEnabled
-    }
-  })();
-  var _start = _ua.Pointer ? 'pointerdown' : _ua.MSPointer ? 'MSPointerDown' : _ua.Touch ? 'touchstart' : 'mousedown';
-  var _move = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
-  var _end = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
+  var isTouch = ('ontouchstart' in document || window.TouchEvent);
+  var isPointer = (window.navigator.pointerEnabled || window.PointerEvent != "undefined");
+
+  var touchStBindTargetEvent = 'mousedown';
+  var touchMvBindTargetEvent = 'mousemove';
+  var touchEdBindTargetEvent = 'mouseup';
+
+  if (isTouch) {
+      touchStBindTargetEvent = 'touchstart mousedown';
+      touchMvBindTargetEvent = 'touchmove mousemove';
+      touchEdBindTargetEvent = 'touchend mouseup';
+  } else if (isPointer) {
+      touchStBindTargetEvent = 'pointerdown';
+      touchMvBindTargetEvent = 'pointermove';
+      touchEdBindTargetEvent = 'pointerup';
+  }
 
   var
     sX, sY, sT, sL, Ft, mX, mY, eT, eL;
 
-
   //タッチアクション
-  rDg.off(_start);
-  rDg.on(_start, function(e) {
-    var
+  rDg.off(touchStBindTargetEvent);
+  rDg.on(touchStBindTargetEvent, function (e) {
+      var
       rDg_t = rDg.offset().top + 122,
       rDl_h = (targetEle.find('.resDr_list dt').length * 100 - 522) * -1;
 
     if (!rDg.hasClass('on')) {
-      sX = (isTouch ? event.changedTouches[0].pageX : e.pageX);
-      sY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
+      sX = (e.type == "touchstart" ? event.changedTouches[0].pageX : e.pageX);
+      sY = (e.type == "touchstart" ? event.changedTouches[0].pageY : e.pageY);
       sT = parseInt(rDl.css('margin-top').replace('px', ''));
       sL = parseInt(rDtu.css('margin-left').replace('px', ''));
       rDg.addClass('on');
@@ -165,11 +169,11 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
       }, 200);
     }
 
-    rDg.on(_move, function(e) {
-      if (rDg.hasClass('on')) {
+    rDg.on(touchMvBindTargetEvent, function (e) {
+        if (rDg.hasClass('on')) {
         e.preventDefault();
-        mX = (isTouch ? event.changedTouches[0].pageX : e.pageX);
-        mY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
+        mX = (e.type == "touchmove" ? event.changedTouches[0].pageX : e.pageX);
+        mY = (e.type == "touchmove" ? event.changedTouches[0].pageY : e.pageY);
 
         if (rowCount > 5) {
           eT = sT + (mY - sY);
@@ -188,8 +192,8 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
       }
     });
 
-    $(document).on(_end, function() {
-      if (rDg.hasClass('on')) {
+    $(document).on(touchEdBindTargetEvent, function () {
+        if (rDg.hasClass('on')) {
 
         mT = parseInt(rDl.css('margin-top').replace('px', ''));
         mL = parseInt(rDtu.css('margin-left').replace('px', ''));
@@ -252,8 +256,9 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
 
         //終了
         rDg.removeClass('on');
-        rDg.off(_move);
-        $(document).off(_end);
+        rDg.off(touchMvBindTargetEvent);
+        $(document).off(touchEdBindTargetEvent);
+
       }
     });
 

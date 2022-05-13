@@ -685,6 +685,7 @@
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\channel_e-crb_logo.png" />
+    <Content Include="Image\Common\select_arrow.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
     <Content Include="Image\DownArrow2.png" />
     <Content Include="Image\icon_step_status01.png" />
@@ -719,6 +720,7 @@
     <Content Include="Image\SC9L30336\memo1.png" />
     <Content Include="Image\SC9L30336\Search1.png" />
     <Content Include="Image\SC9L30336\sensya1.png" />
+    <Content Include="Image\SC9L30336\text_clear_button.png" />
     <Content Include="Image\SC9L30336\vehicle1.png" />
     <Content Include="Image\SC9L30337\drink_btn.png" />
     <Content Include="Image\SC9L30337\tag1.png" />

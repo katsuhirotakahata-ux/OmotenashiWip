@@ -3,18 +3,23 @@
     visibility: hidden;
     display: none;
 }
+
 .L30337-displayNone {
     display: none;
 }
+
 .L30337-top {
     top: -2px;
 }
+
 .L30337-right {
     right: -2px;
 }
+
 .L30337-bottom {
     bottom: -2px;
 }
+
 .L30337-left {
     left: -2px;
 }
@@ -33,8 +38,18 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
-    cursor:pointer;
+    cursor: pointer;
 }
+
+.L30337-tdImg,
+.L30337-tdName,
+.L30337-tdModel,
+.L30337-tdNumber,
+.L30337-tdMrMs,
+.L30337-tdNote {
+    position: absolute;
+}
+
 
 .L30337-divChip-search {
     background: -prefix-linear-gradient(top right, #717171, #717171);
@@ -44,6 +59,7 @@
 .L30337-divChip td {
     /*padding: 0px;*/
 }
+
 .L30337-divChipSub {
     position: absolute;
     top: -2px;
@@ -51,52 +67,85 @@
     bottom: 4px;
     left: 4px;
 }
+
 .L30337-tblChip {
     height: 100%;
     width: 100%;
 }
-.L30337-tblChip tr:first-child {
-    height: 24px;
-}
-.L30337-tblChip tr {
-    height: 19px;
-}
+
+    .L30337-tblChip tr:first-child {
+        height: 24px;
+    }
+
+    .L30337-tblChip tr {
+        height: 19px;
+        position: absolute;
+    }
 
 .L30337-tdImg {
     height: 100px;
     width: 83px;
+    top: 0px;
+    left: -1px;
 }
+
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
 }
+
 .L30337-tdNumber {
     text-align: right;
+    top: 29px;
+    left: 183px;
 }
+
 .L30337-tdStartDateTime,
 .L30337-tdEndDateTime {
     display: flex;
     position: absolute;
     left: 185px;
 }
+
+.L30337-tdEndDateTime {
+    top: 79px;
+}
+
+
 .L30337-tdStartDateTime {
     bottom: 15px;
+    top: 62px;
 }
+
 .L30337-tdDateTIme {
     text-align: center;
     width: 52px;
 }
+
 .L30337-tdName {
     font-size: 19px;
     vertical-align: bottom;
+    top: 3px;
+    left: 85px;
 }
+
 .L30337-tdMrMs {
     vertical-align: bottom;
     width: 42px;
+    top: 10px;
+    left: 208px;
 }
+
+.L30337-tdModel {
+    top: 29px;
+    left: 85px;
+}
+
+
 .L30337-tdNote {
     color: #DABA24;
     padding-bottom: 10px;
 }
+
 .L30337-tdEndTitle {
     width: 38px;
 }
@@ -111,21 +160,23 @@
     background-color: black;
     text-align: center;
 }
+
 .L30337-imgUserIcon {
     height: 100px;
     width: 83px;
 }
+
 .L30337-imgCompanionIcon {
     height: auto;
     width: 83px;
-    cursor:pointer;
+    cursor: pointer;
 }
 
 /* 同伴者 */
 .L30337-imgCompanionBtn {
     position: absolute;
     left: -4px;
-    top: 2px;
+    top: 0px;
     height: 30px;
     width: 30px;
     cursor: pointer;
@@ -153,11 +204,13 @@
 
 .L30337-divPorpaseWrapNomal {
     background-color: #404040;
+    top: 73px;
 }
 
 .L30337-divPorpaseWrapUnNone {
-    color : #000;
+    color: #000;
     background-color: rgba(253, 208, 0, 1);
+    top: 71px;
 }
 
 .L30337-divPorpaseWrap > p {
@@ -176,13 +229,14 @@
     height: 100%;
     width: 120%;
 }
-.L30337-divModelWrap p {
-    width: 95px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size:90%;
-}
+
+    .L30337-divModelWrap p {
+        width: 95px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 90%;
+    }
 
 /* 番号 */
 .L30337-tdNumber p {
@@ -212,12 +266,14 @@
 .L30337-detailed .L30337-tdName, .L30337-detailed .L30337-tdMrMs {
     color: #20B715;
 }
+
 .L30337-tdName p {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     width: 100px;
 }
+
 .L30337-tdMrMs p {
     width: 18px;
 }
@@ -235,10 +291,12 @@
     width: 156px;
     text-align: center;
 }
-.L30337-divCopyChip span {
-    height: 60px;
-    line-height: 60px;
-}
+
+    .L30337-divCopyChip span {
+        height: 60px;
+        line-height: 60px;
+    }
+
 .L30337-imgCopyIcon {
     width: 20px;
     height: 20px;
@@ -261,15 +319,16 @@
     left: 0px;
     width: 92px;
 }
-.L30337-divWarning > p {
-    position: absolute;
-    height: 100px;
-    width: 100%;
-    line-height: 100px;
-    text-align: center;
-    font-size: 145%;
-    font-weight: bold;
-}
+
+    .L30337-divWarning > p {
+        position: absolute;
+        height: 100px;
+        width: 100%;
+        line-height: 100px;
+        text-align: center;
+        font-size: 145%;
+        font-weight: bold;
+    }
 
 /* 同伴者リスト */
 .L30337-divCompanionList {
@@ -285,15 +344,18 @@
     background: linear-gradient(to bottom left, #444444, #252525);
     z-index: 30;
 }
+
 .L30337-divSubCompanionList {
     flex: 0 1 auto;
     overflow-x: auto;
     overflow-y: hidden;
 }
+
 .L30337-tdCompanionClose {
     flex: 0 0 auto;
     vertical-align: top;
 }
+
 .L30337-imgClose {
     width: 20px;
     height: 20px;
@@ -306,30 +368,39 @@
 .L30337-copy .L30337-divCopyChip {
     visibility: visible;
 }
+
 .L30337-copy .L30337-divPorpaseWrap {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-divModelWrap {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-tdNumber {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-tdNote {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-tdEndTitle {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-tdStartDateTime {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-tdEndDateTime {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-divCheckWrap {
     visibility: hidden;
 }
+
 .L30337-copy .L30337-imgCheck {
     visibility: hidden;
 }
@@ -368,6 +439,7 @@ td[rowspan="1"] div.L30337-chip-wrap {
     text-align: left;
     flex: 0 0 auto;
 }
+
 .L30337-tag-body {
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -405,6 +477,7 @@ td[rowspan="1"] div.L30337-chip-wrap {
     display: flex;
     flex-direction: column;
 }
+
 div.left div.L30337-chip-wrap .L30337-tag,
 div.table .L30337-tag,
 td[colspan="1"] div.L30337-chip-wrap .L30337-tag {
@@ -412,6 +485,7 @@ td[colspan="1"] div.L30337-chip-wrap .L30337-tag {
     margin-left: 4px;
     width: 260px;
 }
+
 .L30337-tag p {
     overflow: auto;
     font-size: 22px;

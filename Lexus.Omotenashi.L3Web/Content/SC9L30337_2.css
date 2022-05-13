@@ -1,6 +1,7 @@
 ﻿/* 共通 */
 .L30337-hidden {
     visibility: hidden;
+    display:none;
 }
 .L30337-displayNone {
     display: none;
@@ -69,6 +70,16 @@
     margin-top:8px;
 }
 
+.L30337-tdImg ,
+.L30337-tdName,
+.L30337-tdModel,
+.L30337-tdNumber,
+.L30337-tdMrMs,
+.L30337-tdNote {
+     position: absolute;
+}
+
+
 .L30337-divChip-search {
     background: -prefix-linear-gradient(top right, #717171, #717171);
     background: linear-gradient(to bottom left, #717171, #717171);
@@ -91,12 +102,28 @@
 }
 .L30337-tblChip tr {
     height: 14px;
+    position:absolute;
 }
 
 .L30337-tdImg {
     height: 80px;
     width: 66px;
+    top:-2px;
+    left:5px;
 }
+
+.L30337-tdModel {
+    top:29px;
+    left:71px;
+}
+
+.L30337-tdNumber {
+    top: 29px;
+    left:169px;
+}
+
+
+
 .L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
 }
@@ -111,7 +138,13 @@
 }
 .L30337-tdStartDateTime {
     bottom: 12px;
+    top: 48px;
 }
+
+.L30337-tdEndDateTime {
+    top: 62px;
+}
+
 .L30337-tdDateTIme {
     text-align: center;
     width: 38px;
@@ -119,11 +152,16 @@
 .L30337-tdName {
     font-size: 15px;
     vertical-align: bottom;
+    top:6px;
+    left:75px;
 }
 .L30337-tdMrMs {
     vertical-align: bottom;
     width: 12px;
+    top:10px;
+    left:189px;
 }
+
 .L30337-tdNote {
     color: #DABA24;
 }
@@ -182,10 +220,12 @@
 
 .L30337-divPorpaseWrapNomal {
     background-color: #404040;
+    top: 58px;
 }
 
 .L30337-divPorpaseWrapUnNone {
     background-color: rgba(253, 208, 0, 1);
+    top: 58px;
 }
 
 .L30337-divPorpaseWrap > p {
