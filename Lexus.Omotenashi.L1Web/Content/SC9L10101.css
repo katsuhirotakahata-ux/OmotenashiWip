@@ -314,6 +314,12 @@
     margin-top: 10px;
 }
 
+#resultSearchText:disabled {
+    cursor: default;
+    background-color: rgb(240, 240, 240);
+    color: rgb(109, 109, 109);
+}
+
 #resultSearchEnter {
     width: 42px;
     height: 42px;

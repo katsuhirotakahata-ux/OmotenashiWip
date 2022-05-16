@@ -1,16 +1,22 @@
 ﻿// タッチデバイスの判定用
-var _ua = (function () {
-    return {
-        Touch: typeof document.ontouchstart != "undefined",
-        Pointer: window.navigator.pointerEnabled,
-        MSPoniter: window.navigator.msPointerEnabled
-    }
-})();
+var isNextDrumrollDblClick = false;
+var isTouch = ('ontouchstart' in document || window.TouchEvent);
+var isPointer = (window.navigator.pointerEnabled || window.PointerEvent != "undefined");
 
 // タッチ系イベント名
-var C_TOUCH_START = _ua.Pointer ? 'pointerdown' : _ua.MSPointer ? 'MSPointerDown' : _ua.Touch ? 'touchstart' : 'mousedown';
-var C_TOUCH_MOVE = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
-var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
+var C_TOUCH_START = 'mousedown';
+var C_TOUCH_MOVE  = 'mousemove';
+var C_TOUCH_END   = 'mouseup';
+
+if (isTouch) {
+    C_TOUCH_START = 'touchstart mousedown';
+    C_TOUCH_MOVE  = 'touchmove mousemove';
+    C_TOUCH_END   = 'touchend mouseup';
+} else if (isPointer) {
+    C_TOUCH_START = 'pointerdown';
+    C_TOUCH_MOVE  = 'pointermove';
+    C_TOUCH_END   = 'pointerup';
+}
 
 // プラグイン定義
 (function ($) {

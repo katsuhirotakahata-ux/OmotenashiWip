@@ -70,6 +70,51 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// メニューマスタとシステムマスタよサイトURLを取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>外部サイトメニュー情報リスト</returns>
+        public DataTable GetExternalMenuInformationList(string cdKaisya, string cdTenpo)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.CD_KAISYA ");
+                sql.AppendLine("      , T1.CD_TENPO ");
+                sql.AppendLine("      , T1.CD_MNITEM ");
+                sql.AppendLine("      , T1.KJ_MNITEM ");
+                sql.AppendLine("      , T1.MJ_URL ");
+                sql.AppendLine("      , T2.KB_URL ");
+                sql.AppendLine("      , T2.MJ_URL POTAL_URL ");
+                sql.AppendLine("   FROM TVWL035M T1 ");
+                sql.AppendLine("   INNER JOIN TVWL037M T2 ");
+                sql.AppendLine("   ON T1.CD_MNITEM = T2.KB_URL ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.MJ_URL is null ");
+                sql.AppendLine("    AND T1.MJ_SIYO = :MJ_SIYO ");
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.NO_DISPODR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":MJ_SIYO", L0Constant.TVWL035MConst.MJ_SIYO.Use);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
         #endregion
 
     }

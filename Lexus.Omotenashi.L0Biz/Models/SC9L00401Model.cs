@@ -22,6 +22,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public List<SC9L00401MenuInformation> MenuInformationList { get; set; }
 
+        /// <summary>
+        /// 外部サイト追加メニュー情報リスト
+        /// </summary>
+        public List<SC9L00401ExternalMenuInformation> ExternalMenuInformationList { get; set; }
+
         // おもてなし-1004 y.abe 2019/06/04 START
         /// <summary>
         /// レクサス店
@@ -52,5 +57,35 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("MJ_URL")]
         public string MjUtl { get; set; }
+    }
+
+    /// <summary>
+    /// 外部メニュー情報モデル
+    /// </summary>
+    public class SC9L00401ExternalMenuInformation
+    {
+        /// <summary>
+        /// メニュー項目コード
+        /// </summary>
+        [Column("CD_MNITEM")]
+        public string CdMnitem { get; set; }
+
+        /// <summary>
+        /// メニュー項目名称
+        /// </summary>
+        [Column("KJ_MNITEM")]
+        public string KjMnitem { get; set; }
+
+        /// <summary>
+        /// 遷移先URL
+        /// </summary>
+        [Column("MJ_URL")]
+        public string MjUtl { get; set; }
+
+        /// <summary>
+        /// 遷移先URL(外部サイト)
+        /// </summary>
+        [Column("POTAL_URL")]
+        public string PotalUrl { get; set; }
     }
 }

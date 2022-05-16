@@ -109,10 +109,28 @@ SC9L00401.GetMenuList = function (postUrl, lexusLogo, channelLogo, displayMenuLi
 SC9L00401.CreateMenu = function (data) {
     for (var i = 0; i < data.MenuInformationList.length; i++) {
         var item = data.MenuInformationList[i];
-        var html = '<li class="basic-menu"><a href="' + item.MjUtl + '">' + item.KjMnitem + '</a></li>';
+         var html = '<li class="basic-menu"><a href="' + item.MjUtl + '">' + item.KjMnitem + '</a></li>'; 
         $('#header-menu-list').append(html);
     }
+    if (data.ExternalMenuInformationList) {
+        for (var i = 0; i < data.ExternalMenuInformationList.length; i++) {
+            var item = data.ExternalMenuInformationList[i];
+            var html = '<li class="basic-menu"><a onClick=openWindow("' + item.PotalUrl + '")>' + item.KjMnitem + '</a></li>';
+            $('#header-menu-list').append(html);
+        }
+    }
+
 }
+
+// 新しいウィンドウで開く
+function openWindow(url) {
+    window.open(
+        url,
+        "_blank",
+        "width=1920, height=1080"
+    );
+}
+
 
 $(function() {
   $('#header-menu li').click(function() {

@@ -30,6 +30,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 公開定数
+        /// <summary>
+        /// 共通コード
+        /// </summary>
+        public static class CommonCode
+        {
+            /// <summary>
+            /// 会社コード(全会社共通)
+            /// </summary>
+            public static readonly string KaisyaCode = "  ";
+
+            /// <summary>
+            /// 店舗コード(全店舗共通)
+            /// </summary>
+            public static readonly string TenpoCode = "   ";
+
+        }
+        #endregion
+
+
         #region 公開関数
 
         /// <summary>
@@ -44,6 +64,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DataTable menuInfo = this.DbContext.SC9L00401.GetMenuInfoList(cdKaisya, cdTenpo);
 
             List<SC9L00401MenuInformation> list = new List<SC9L00401MenuInformation>();
+
+            if (menuInfo.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, menuInfo);
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// 外部メニュー情報リスト取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>外部サイトメニュー追加情報リスト</returns>
+        public List<SC9L00401ExternalMenuInformation> GetExternalMenuInformationList(string cdKaisya, string cdTenpo)
+        {
+            // ご用命情報取得
+            DataTable menuInfo = this.DbContext.SC9L00401.GetExternalMenuInformationList(cdKaisya, cdTenpo);
+
+            List<SC9L00401ExternalMenuInformation> list = new List<SC9L00401ExternalMenuInformation>();
 
             if (menuInfo.Rows.Count > 0)
             {
