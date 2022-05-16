@@ -153,7 +153,7 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
   //タッチアクション
   rDg.off(touchStBindTargetEvent);
   rDg.on(touchStBindTargetEvent, function (e) {
-      var
+    var
       rDg_t = rDg.offset().top + 122,
       rDl_h = (targetEle.find('.resDr_list dt').length * 100 - 522) * -1;
 
@@ -170,7 +170,7 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
     }
 
     rDg.on(touchMvBindTargetEvent, function (e) {
-        if (rDg.hasClass('on')) {
+      if (rDg.hasClass('on')) {
         e.preventDefault();
         mX = (e.type == "touchmove" ? event.changedTouches[0].pageX : e.pageX);
         mY = (e.type == "touchmove" ? event.changedTouches[0].pageY : e.pageY);
@@ -193,7 +193,7 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
     });
 
     $(document).on(touchEdBindTargetEvent, function () {
-        if (rDg.hasClass('on')) {
+      if (rDg.hasClass('on')) {
 
         mT = parseInt(rDl.css('margin-top').replace('px', ''));
         mL = parseInt(rDtu.css('margin-left').replace('px', ''));
@@ -258,7 +258,6 @@ var initFacilityReservationBox = function(id, reservationDate, facilityList, res
         rDg.removeClass('on');
         rDg.off(touchMvBindTargetEvent);
         $(document).off(touchEdBindTargetEvent);
-
       }
     });
 
