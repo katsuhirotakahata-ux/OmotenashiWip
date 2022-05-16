@@ -1325,7 +1325,7 @@ var L30333Const
             else
                 $elm.find(".scrollArrowUp").hide()
 
-            if ((isY + limitHgt) < selfHgt)
+            if ((isY + limitHgt) < selfHgt - 1) //EdgeでscrollHeightの取得値が変わった為に補正で-1
                 $elm.find(".scrollArrowDown").show()
             else
                 $elm.find(".scrollArrowDown").hide()
