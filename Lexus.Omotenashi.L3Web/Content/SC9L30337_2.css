@@ -113,12 +113,12 @@
 }
 
 .L30337-tdModel {
-    top:29px;
-    left:71px;
+    top:22px;
+    left:73px;
 }
 
 .L30337-tdNumber {
-    top: 29px;
+    top: 22px;
     left:169px;
 }
 
@@ -152,18 +152,20 @@
 .L30337-tdName {
     font-size: 15px;
     vertical-align: bottom;
-    top:6px;
-    left:75px;
+    top:-1px;
+    left:74px;
 }
 .L30337-tdMrMs {
     vertical-align: bottom;
     width: 12px;
-    top:10px;
+    top:4px;
     left:189px;
 }
 
 .L30337-tdNote {
     color: #DABA24;
+    top:38px;
+    left:71px;
 }
 .L30337-tdEndTitle {
     width: 24px;
