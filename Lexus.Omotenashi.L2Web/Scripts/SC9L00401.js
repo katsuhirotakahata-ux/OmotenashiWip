@@ -115,7 +115,7 @@ SC9L00401.CreateMenu = function (data) {
     if (data.ExternalMenuInformationList) {
         for (var i = 0; i < data.ExternalMenuInformationList.length; i++) {
             var item = data.ExternalMenuInformationList[i];
-            var html = '<li class="basic-menu"><a onClick=openWindow("' + item.PotalUrl + '")>' + item.KjMnitem + '<img src="../Image/Common/potal_icon.png" class="icon" wifth="50" height="50" style="float:right;"></a></li>';
+            var html = '<li class="basic-menu"><a onClick=openWindow("' + item.PotalUrl + '")>' + item.KjMnitem + '<img src="/L0/Image/Common/potal_icon.png" class="header-icon-image" alt=""></a></li>';
             $('#header-menu-list').append(html);
         }
     }
