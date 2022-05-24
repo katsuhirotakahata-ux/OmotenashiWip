@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         void UpdateReservationFlags(ReservationDTO dto);
         void UpdateReservationTBAZ006M(ReservationCheckTantoDTO dto);
         void UpdateReservationMeka(ReservationCheckMekaDTO dto);
-        void DeleteReservation(string kaisya, string tenpo, string smbyoyaku);
+        void DeleteReservation(string kaisya, string tenpo, string smbyoyaku,string dtyoyaku);
         /// <summary>
         /// ご用命を削除します。
         /// </summary>
