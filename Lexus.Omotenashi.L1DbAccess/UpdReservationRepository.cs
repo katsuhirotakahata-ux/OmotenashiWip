@@ -180,8 +180,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
-                        //納車区分が「0:待ち」の場合、MERGE条件に予約年月日を追加
-                        if ("0".Equals(dto.CdNyushukko.Substring(1)))
+                        //入出庫区分が「10:待ち」の場合、MERGE条件に予約年月日を追加
+                        if ("10".Equals(dto.CdNyushukko))
                         {
                             sb.AppendLine("  and TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU ");
                         }
@@ -192,8 +192,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  WHEN MATCHED THEN");
                         sb.AppendLine("  UPDATE SET");
                         sb.AppendLine("  TVWL101T.CD_OKYAKU = SMB.CD_OKYAKU,");
-                        //納車区分が「0:待ち」ではない場合、予約年月日を更新
-                        if (!"0".Equals(dto.CdNyushukko.Substring(1)))
+                        //入出庫区分が「10:待ち」ではない場合、予約年月日を更新
+                        if (!"10".Equals(dto.CdNyushukko))
                         {
                             sb.AppendLine("  TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU,");
                         }
@@ -724,6 +724,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="tenpo">店舗コード</param>
         /// <param name="smbyoyaku">SMB予約ID</param>
         /// <param name="dtyoyaku">予約日</param>
+        /// <returns></returns>
         public void DeleteReservation(string kaisya, string tenpo, string smbyoyaku,string dtyoyaku)
         {
             if (string.IsNullOrEmpty(kaisya) || string.IsNullOrEmpty(tenpo) || string.IsNullOrEmpty(smbyoyaku))
@@ -752,14 +753,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  SET TVWL101T.KB_DELETE = '1' ");
                         sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                         sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
-                        if (string.IsNullOrEmpty(dtyoyaku))
+                        sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause + ")");
+                        if (!string.IsNullOrEmpty(dtyoyaku))
                         {
-                            sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause + ")");
-                        }
-                        else
-                        {
-                            sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU = '" + yoyakuid1 + "'");
-                            sb.AppendLine("  AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
+                            sb.AppendLine("  AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
+                            sb.AppendLine("  AND TVWL101T.TM_YOTEI = :TM_YOTEI ");
                         }
                         command.CommandText = sb.ToString();
 
@@ -767,8 +765,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_KAISYA", kaisya);
                         command.Add(":CD_TENPO", tenpo);
                         if (!string.IsNullOrEmpty(dtyoyaku))
-                        {
-                            command.Add(":DT_YOYAKU", dtyoyaku);
+                        {                            
+                            command.Add(":DT_YOYAKU", dtyoyaku.Split(' ')[0]);
+                            command.Add(":TM_YOTEI", dtyoyaku.Split(' ')[1]);
                         }
 
                         // SQL発行
