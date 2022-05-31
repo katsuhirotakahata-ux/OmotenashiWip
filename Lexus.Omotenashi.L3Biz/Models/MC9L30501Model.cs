@@ -152,6 +152,48 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string DtChudan { get; set; }
     }
 
+
+    /// <summary>
+    /// ステータス判定後の作業実績
+    /// </summary>
+    public class JudgedWorkStatusModel
+    {
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        public string noYoyakuID { get; set; }
+
+        /// <summary>
+        /// 来店予定日
+        /// </summary>
+        public string DtRaitenYotei { get; set; }
+
+        /// <summary>
+        /// おもてなし登録用作業ステータス
+        /// </summary>
+        public string CdSttsWork { get; set; }
+
+        /// <summary>
+        /// おもてなし登録用整備ステータス
+        /// </summary>
+        public string CdMaintStat { get; set; }
+
+        /// <summary>
+        /// 実績開始日時
+        /// </summary>
+        public DateTime DtJisekiSt { get; set; }
+
+        /// <summary>
+        /// 実績終了日時
+        /// </summary>
+        public DateTime? DtJisekiEnd { get; set; }
+
+        /// <summary>
+        /// 更新日時
+        /// </summary>
+        public DateTime DtKosin { get; set; }
+    }
+
     /// <summary>
     /// 作業実績
     /// </summary>
@@ -170,34 +212,60 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdVcl { get; set; }
 
         /// <summary>
-        /// おもてなし作業ｽﾃｰﾀｽ
+        /// 作業ステータス
         /// </summary>
         [Column("CD_STTSWORK")]
-        public string CdWorkStatus { get; set; }
+        public string CdSttsWorkUpd { get; set; }
 
         /// <summary>
-        /// SMB工程区分
+        /// 作業ステータス(更新前)
         /// </summary>
-        [Column("KB_KOUTEI")]
-        public string KbKoutei { get; set; }
+        public string CdSttsWorkCurrent { get; set; }
 
         /// <summary>
-        /// SMB作業実績
+        /// 登録用整備ステータス
         /// </summary>
-        [Column("CD_JISEKIST")]
-        public string CdJissekiStatus { get; set; }
+        [Column("CD_MAINTSTAT")]
+        public string CdMaintStatUpd { get; set; }
+
+        /// <summary>
+        /// 整備ステータス(更新前)
+        /// </summary>
+        public string CdMaintStatCurrent { get; set; }
+        
+        /// <summary>
+        /// 登録用整備開始実績日時
+        /// </summary>
+        [Column("DT_MAINTST")]
+        public DateTime DtJisekiStUpd { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時(更新前)
+        /// </summary>
+        public DateTime DtJisekiStCurrent { get; set; }
+
+        /// <summary>
+        /// 登録用整備終了実績日時
+        /// </summary>
+        [Column("DT_MAINTED")]
+        public DateTime? DtJisekiEndUpd { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時(更新前)
+        /// </summary>
+        public DateTime? DtJisekiEndCurrent { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        [Column("DT_UKETSIKE")]
+        public DateTime DtUketsike { get; set; }
 
         /// <summary>
         /// 更新日時
         /// </summary>
         [Column("DT_KOSIN")]
         public DateTime DtKosin { get; set; }
-
-        /// <summary>
-        /// 中断日時
-        /// </summary>
-        [Column("DT_CHUDAN")]
-        public string DtChudan { get; set; }
     }
 
     /// <summary>

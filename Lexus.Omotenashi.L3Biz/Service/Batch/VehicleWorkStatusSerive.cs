@@ -214,20 +214,48 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 #endif
                 if (workEndDateTime != null)
                 {
+                    // 取得した更新対象情報の内、納車区分が「待ち」の情報は
+                    // 来店予定日の中で最大の作業完了予定時間を持つ情報に絞込み、
+                    // 完了予定更新対象情報として取得する
+                    List<ChangedWorkEndDateDTO> filterdWorkEndDateTime = new List<ChangedWorkEndDateDTO>();
+                    var groupedDTO = workEndDateTime.GroupBy((smb => new { smb.noYoyakuID, smb.KbNousya, smb.DtRaitenYotei }));
+
+                    foreach (var group in groupedDTO)
+                    {
+                        if (group.Key.KbNousya == L3Constant.DB_SMB.KBN_NOUSYA.WAIT)
+                        {
+                            // 納車区分が「待ち」なら完了予定時間が最も大きいレコードを抽出してリストに追加
+                            ChangedWorkEndDateDTO lastWork = group.OrderByDescending(item => item.TmWorkEnd).FirstOrDefault();
+                            filterdWorkEndDateTime.Add(lastWork);
+                        }
+                        else
+                        {
+                            // 納車区分が「待ち」以外なら最終作業のデータを絞込み後のリストに追加
+                            foreach (ChangedWorkEndDateDTO item in group)
+                            {
+                                if (item.KbKoutei == L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO)
+                                {
+                                    filterdWorkEndDateTime.Add(item);
+
+                                }
+                            }
+                        }
+                    }
+
                     // コレクションを結合する
                     List<WorkEndDateModel> workEndModel
-                                           = (List<WorkEndDateModel>)workEndDateTime.Join(m_WorkStatusOmotenashiList,
-                                                                                          smb => smb.noYoyakuID,
-                                                                                          omotenashi => omotenashi.CdSMBYoyaku,
+                                           = (List<WorkEndDateModel>)filterdWorkEndDateTime.Join(m_WorkStatusOmotenashiList,
+                                                                                          smb => new { CdSmbYoyaku = smb.noYoyakuID, DtRaitenYotei = smb.DtRaitenYotei },
+                                                                                          omotenashi => new { CdSmbYoyaku = omotenashi.CdSMBYoyaku, DtRaitenYotei = omotenashi.DtYoyaku },
                                                                                           (smb, omotenashi) => new WorkEndDateModel()
                                                                                           {
-                                                                                              CdRtt        = omotenashi.CdRtt,
-                                                                                              DdWorkEnd    = omotenashi.DdSagyoEnd,
-                                                                                              TmWorkEnd    = omotenashi.TmSagyoEnd,
+                                                                                              CdRtt = omotenashi.CdRtt,
+                                                                                              DdWorkEnd = omotenashi.DdSagyoEnd,
+                                                                                              TmWorkEnd = omotenashi.TmSagyoEnd,
                                                                                               DdWorkEndSMB = smb.DdWorkEnd,
                                                                                               TmWorkEndSMB = smb.TmWorkEnd,
-                                                                                              DtKosin      = smb.DtKosin,
-                                                                                              DtUketsike   = omotenashi.DtUketsike,
+                                                                                              DtKosin = smb.DtKosin,
+                                                                                              DtUketsike = omotenashi.DtUketsike,
                                                                                           }).Where(x => m_DtLastUpdate <= x.DtUketsike || m_DtLastUpdate <= x.DtKosin).ToList();
                     // 作業完了年月日・時間に差分が有る車両を取得する
                     changedWorkEndModel = workEndModel.Where(data => data.DdWorkEnd != data.DdWorkEndSMB ||
@@ -320,27 +348,30 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         m_DtLastUpdateSMB = workStatusSMBList.Select(s => s.DtKosin).Max();
                     }
 
+                    // SMB予約コード、来店予定でグループ化
+                    List<JudgedWorkStatusModel> judgedWorkStatusList = convertJudgedWorkStatusList(workStatusSMBList);
+
                     // コレクションを結合する
-                    List<WorkStatusDTO> workStatusDTOlList = (List<WorkStatusDTO>)workStatusSMBList.Join(m_WorkStatusOmotenashiList,
-                                                                                      smb => smb.noYoyakuID,
-                                                                                      omotenashi => omotenashi.CdSMBYoyaku,
-                                                                                      (smb, omotenashi) => new WorkStatusDTO()
+                    workStatusModelList = (List<WorkStatusModel>)judgedWorkStatusList.Join(m_WorkStatusOmotenashiList,
+                                                                                      judged => new { noYoyakuID = judged.noYoyakuID, dtRaitenyoti = judged.DtRaitenYotei },
+                                                                                      omotenashi => new { noYoyakuID = omotenashi.CdSMBYoyaku, dtRaitenyoti = omotenashi.DtYoyaku },
+                                                                                      (judged, omotenashi) => new WorkStatusModel()
                                                                                       {
-                                                                                          CdJissekiStatus = smb.CdJissekiStatus,
-                                                                                          CdWorkStatus = omotenashi.CdSttsWork,
-                                                                                          DtChudan = smb.DtChudan,
-                                                                                          DtKosin = smb.DtKosin,
-                                                                                          KbKoutei = smb.KbKoutei,
                                                                                           CdRtt = omotenashi.CdRtt,
                                                                                           CdVcl = omotenashi.CdVcl,
-                                                                                          DtUketsike = omotenashi.DtUketsike
+                                                                                          CdSttsWorkUpd = judged.CdSttsWork,
+                                                                                          CdSttsWorkCurrent = omotenashi.CdSttsWork,
+                                                                                          CdMaintStatUpd = judged.CdMaintStat,
+                                                                                          CdMaintStatCurrent = omotenashi.CdMaintStat,
+                                                                                          DtJisekiStUpd = judged.DtJisekiSt,
+                                                                                          DtJisekiStCurrent = omotenashi.DtMaintSt,
+                                                                                          DtJisekiEndUpd = judged.DtJisekiEnd,
+                                                                                          DtJisekiEndCurrent = omotenashi.DtMaintEd,
+                                                                                          DtUketsike = omotenashi.DtUketsike,
+                                                                                          DtKosin = judged.DtKosin
 
                                                                                       }).Where(x => m_DtLastUpdate <= x.DtUketsike || m_DtLastUpdate <= x.DtKosin).ToList();
-
-                    // 変換
-                    workStatusModelList = new List<WorkStatusModel>();
-                    DbUtil.SetDTOListValueFromDTOList<WorkStatusModel, WorkStatusDTO>(workStatusModelList, workStatusDTOlList);
-
+                    
                     // 更新件数を出力する
                     Log.Trace(string.Format("*** 作業実績登録 更新件数 *** COUNT={0}", workStatusModelList.Count()));
                 }
@@ -368,98 +399,147 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public void UpdeteWorkJiSeki(CommonKey ck, WorkStatusModel info)
         {
-            WorkStatusDTO workStatusDTO = new WorkStatusDTO();
-
-            // 変換
-            DbUtil.SetDTOValueFromDTO<WorkStatusDTO, WorkStatusModel>(workStatusDTO, info);
-
             // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
-            string workStatus = string.Empty;
-            if (this.CheckChangedWorkStatus(workStatusDTO, ref workStatus) == true)
-            {   // 差異が有る場合
+            bool isUpdate = CheckChangedWorkStatus(info);
 
+            string workStatus = string.Empty;
+            if (isUpdate)
+            {   
                 // 作業実績テーブルへの更新を行う
-                DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus, info.DtKosin);
+                DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl,info.DtJisekiStUpd,info.DtJisekiEndUpd,info.CdMaintStatUpd,info.CdSttsWorkUpd);
                 m_UpdateCdRttList.Add(info.CdRtt);
             }
         }
 
+        
+        /// <summary>
+        /// 更新対象の作業実績情報(SMB)を登録用作業実績情報に変換
+        /// </summary>
+        /// <param name="workStatusSMBList"></param>
+        /// <return></return>
+        private List<JudgedWorkStatusModel> convertJudgedWorkStatusList(List<WorkStatusSMBDTO> workStatusSMBList){
+            
+            List<JudgedWorkStatusModel> judgedWorkStatusList = new List<JudgedWorkStatusModel>();
+
+            // 来店予定日単位のSMB予約となるようにグループ化する
+            var groupedDTO = workStatusSMBList.GroupBy((smb => new { noYoyakuID = smb.noYoyakuID, DtRaitenYotei = smb.DtRaitenYotei }));
+                   
+            // グループ毎に登録用情報を作成
+            foreach (var group in groupedDTO)
+            {
+                // 登録用情報DTO
+                JudgedWorkStatusModel judgedStatus = new JudgedWorkStatusModel();
+
+                // グループ内の作業実績ステータスを全て取得する
+                var cdStatusList = group.Select(item => item.CdJissekiStatus).Distinct();
+
+                // おもてなし登録用の作業ステータスを判定する為のフラグ
+                bool isWaiting = false;
+                bool isWorking = false;
+                bool isStop = false;
+                bool isComplete = false;
+
+                // 作業実績ステータスに応じた作業状況を判定する
+                foreach(string cdStatus in cdStatusList){
+
+                    switch (cdStatus) {
+                        case L3Constant.DB_SMB.CD_JISEKIST.MINYUUKO:
+                        case L3Constant.DB_SMB.CD_JISEKIST.MIRAITEN:
+                        case L3Constant.DB_SMB.CD_JISEKIST.KARIOKI:
+                        case L3Constant.DB_SMB.CD_JISEKIST.IKAN:
+                        case L3Constant.DB_SMB.CD_JISEKIST.GAICHU:
+                        case L3Constant.DB_SMB.CD_JISEKIST.HIKITORICHU:
+                        case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:
+                            isWaiting = true;
+                            break;
+                        case L3Constant.DB_SMB.CD_JISEKIST.SAGYOCHU:
+                            isWorking = true;
+                            break;
+                        case L3Constant.DB_SMB.CD_JISEKIST.CHUDAN:
+                            isStop = true;
+                            break;
+                        case L3Constant.DB_SMB.CD_JISEKIST.SENSYAMACHI:
+                        case L3Constant.DB_SMB.CD_JISEKIST.SENSYACHU:
+                        case L3Constant.DB_SMB.CD_JISEKIST.SEISANMACHI:
+                        case L3Constant.DB_SMB.CD_JISEKIST.NOUSYAMACHI:
+                        case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:
+                        case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:
+                            isComplete = true;
+                            break;
+
+                    }
+                }
+
+                // おもてなし登録用整備ステータスの判定とセット
+                if (isWaiting && !isWorking && !isStop && !isComplete)
+                {
+                    // 全て作業待ちの場合
+                    judgedStatus.CdSttsWork = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
+                }else if (!isWaiting && !isWorking && !isStop && isComplete)
+                {
+                    // 全て作業完了の場合
+                    judgedStatus.CdSttsWork = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
+                }else{
+                    // 混在している場合
+                    judgedStatus.CdSttsWork = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
+                }
+
+                // おもてなし登録用作業ステータスの判定とセット
+                switch (judgedStatus.CdSttsWork)
+                {
+                    case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                        judgedStatus.CdMaintStat = L3Constant.DB.CD_MAINTSTAT.WAIT;
+                        break;
+                    case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                        judgedStatus.CdMaintStat = L3Constant.DB.CD_MAINTSTAT.WORKING;
+                        break;
+                    case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
+                        judgedStatus.CdMaintStat = L3Constant.DB.CD_MAINTSTAT.COMPLETE;
+                        break;
+                }
+
+                // 開始実績が最も小さいレコードを抽出してセット
+                WorkStatusSMBDTO minDtJisekiStDto = group.OrderBy(item => item.DtJisekiSt).FirstOrDefault();
+                judgedStatus.DtJisekiSt = minDtJisekiStDto.DtJisekiSt;
+                            
+                // 終了実績が最も大きいレコードを抽出
+                WorkStatusSMBDTO maxDtJisekiEnDto = group.OrderByDescending(item => item.DtJisekiEnd).FirstOrDefault();
+                judgedStatus.DtJisekiEnd = maxDtJisekiEnDto.DtJisekiEnd;
+                
+                // その他の基本項目を抽出してセット
+                judgedStatus.noYoyakuID = group.Key.noYoyakuID;
+                judgedStatus.DtRaitenYotei = group.Key.DtRaitenYotei;
+                judgedStatus.DtKosin = group.Select(item => item.DtKosin).Max();
+
+                // 返却リストに格納
+                judgedWorkStatusList.Add(judgedStatus);
+
+            }
+
+            return judgedWorkStatusList;
+        }
+
 
         /// <summary>
-        /// 作業実績変更ﾁｪｯｸ
+        /// 作業実績変更チェック
         /// </summary>
-        /// <param name="checkDTO"></param>
+        /// <param name="workStatus"></param>
         /// <return> true：変更有 false：変更無 </return>
-        private bool CheckChangedWorkStatus(WorkStatusDTO checkDTO, ref string workStatus)
+        private bool CheckChangedWorkStatus(WorkStatusModel workStatus)
         {
             bool checkResult = false;
 
-            // SMB作業実績を基におもてなしのｽﾃｰﾀｽと変更比較
-            switch (checkDTO.CdJissekiStatus)
+            if (workStatus.CdSttsWorkUpd != workStatus.CdSttsWorkCurrent
+               || workStatus.CdMaintStatUpd != workStatus.CdMaintStatCurrent
+               || workStatus.DtJisekiStUpd != workStatus.DtJisekiStCurrent
+               || workStatus.DtJisekiEndUpd != workStatus.DtJisekiEndCurrent)
             {
-                case L3Constant.DB_SMB.CD_JISEKIST.MINYUUKO:    // 未入庫
-                case L3Constant.DB_SMB.CD_JISEKIST.MIRAITEN:    // 未入庫（未来店）
-                case L3Constant.DB_SMB.CD_JISEKIST.KARIOKI:     // 仮置き
-                case L3Constant.DB_SMB.CD_JISEKIST.IKAN:        // 移管
-                case L3Constant.DB_SMB.CD_JISEKIST.GAICHU:      // 外注
-                case L3Constant.DB_SMB.CD_JISEKIST.HIKITORICHU: // 引取中
-
-                    // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
-                    checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
-                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
-                    break;
-
-                case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:  // 作業待ち
-                    if (String.IsNullOrEmpty(checkDTO.DtChudan))
-                    {   // 中断の実績無しの場合
-
-                        // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
-                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
-                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
-                    }
-                    else
-                    {   // 中断による作業待ちの場合
-                        // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
-                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
-                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
-                    }
-                    break;
-
-                case L3Constant.DB_SMB.CD_JISEKIST.SAGYOCHU:    // 作業中
-                case L3Constant.DB_SMB.CD_JISEKIST.CHUDAN:      // 中断中
-
-                    // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
-                    checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
-                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
-                    break;
-
-                case L3Constant.DB_SMB.CD_JISEKIST.SENSYAMACHI: // 洗車待ち
-                case L3Constant.DB_SMB.CD_JISEKIST.SENSYACHU:   // 洗車中
-                case L3Constant.DB_SMB.CD_JISEKIST.SEISANMACHI: // 精算待ち
-                case L3Constant.DB_SMB.CD_JISEKIST.NOUSYAMACHI: // 納車待ち
-                case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:   // 納車中
-                case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:      // 完了
-
-                    if (checkDTO.KbKoutei == L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO)
-                    {   // 工程区分が最終作業の場合
-                        // おもてなしのｽﾃｰﾀｽが整備完了以外の場合、変更有とする
-                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE ? true : false;
-                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
-                    }
-                    else if (checkDTO.KbKoutei == L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO)
-                    {   // 工程区分が通常作業の場合 
-                        // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
-                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
-                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
-                    }
-                    break;
-
-                default:
-                    break;
+                checkResult  =  true;
             }
 
+            
             // チェック結果を出力する
-            Log.Trace(string.Format("CheckChangedWorkStatus End. checkResult:{0}, workStatus:{1}", checkResult.ToString() , workStatus));
+            Log.Trace(string.Format("CheckChangedWorkStatus End. checkResult:{0}", checkResult.ToString()));
 
             return checkResult;
         }

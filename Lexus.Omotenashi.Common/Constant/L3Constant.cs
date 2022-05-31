@@ -1406,7 +1406,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WAIT = "01";
 
                 /// <summary>
-                /// 02:作業中
+                /// 10:作業中
                 /// </summary>
                 public const string WORKING = "10";
 
@@ -1931,6 +1931,18 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string KANRYO = "14";
             }
+
+            /// <summary>
+            /// 納車区分
+            /// </summary>
+            public static class KBN_NOUSYA
+            {
+                /// <summary>
+                /// 待ち
+                /// </summary>
+                public const string WAIT = "0";
+            }
+
         }
 
         #endregion

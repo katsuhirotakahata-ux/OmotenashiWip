@@ -56,14 +56,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("    SELECT TBSA001G.NO_YOYAKUID,");
                 sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD'), NULL) DD_WORK_END,");
                 sb.AppendLine("           NVL(TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI')  , NULL) TM_WORK_END,");
-                sb.AppendLine("           TBSA005G.DT_KOSIN");
+                sb.AppendLine("           TBSA005G.DT_KOSIN, ");
+                sb.AppendLine("           TBSA001G.KB_NOUSYA, ");
+                sb.AppendLine("           CASE TBSA001G.KB_NOUSYA ");
+                sb.AppendLine("              WHEN '0' THEN TO_CHAR(TBSA005G.DT_SIYOST, 'YYYYMMDD') ");
+                sb.AppendLine("              ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
+                sb.AppendLine("           END DT_RAITEN_YOTEI,");
+                sb.AppendLine("           TBSA005G.KB_KOUTEI");
                 sb.AppendLine("      FROM TBSA001G@ai21j TBSA001G");
                 sb.AppendLine("     INNER JOIN TBSA005G@ai21j TBSA005G");
                 sb.AppendLine("        ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
                 sb.AppendLine("       AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA");
                 sb.AppendLine("       AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO");
                 sb.AppendLine("       AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
-                sb.AppendLine("       AND TBSA005G.KB_KOUTEI = :LAST_SAGYO");
+                sb.AppendLine("       AND TBSA005G.KB_KOUTEI IN(:LAST_SAGYO,:NORMAL_SAGYO)	");
                 sb.AppendLine("     WHERE (");
                 var list = new List<string>(cdSMBYoyakuList);
                 var lines = new List<string>();
@@ -86,6 +92,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
+                cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -123,9 +130,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       SELECT L101T.CD_KAISYA,
                              L101T.CD_TENPO,
                              TO_NUMBER(SUBSTR(L101T.CD_SMBYOYAKU,2)) CD_SMBYOYAKU,
+                             L101T.DT_YOYAKU,
                              L225T.CD_RTT,
                              L101T.CD_VCL,
                              L313T.CD_STTSWORK,
+                             L313T.DT_MAINTST,
+                             L313T.DT_MAINTED,
+                             L313T.CD_MAINTSTAT,
                              L225T.DD_SGYOED,
                              L225T.TM_SGYOED,
                              L225T.DT_UKETSIKE
@@ -190,10 +201,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 var sb = new StringBuilder();
                 sb.AppendLine("-- 車両ステータス（車両：店内/来店目的：サービス）");
                 sb.AppendLine("  SELECT TBSA001G.NO_YOYAKUID,");
-                sb.AppendLine("         TBSA005G.KB_KOUTEI,");
                 sb.AppendLine("         TBSA005G.CD_JISEKIST,");
                 sb.AppendLine("         TBSA005G.DT_KOSIN,");
-                sb.AppendLine("         TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN");
+                sb.AppendLine("         TBSA009G.DT_JISEKIST, ");
+                sb.AppendLine("         TBSA009G.DT_JISEKIEN, ");
+                sb.AppendLine("         CASE TBSA001G.KB_NOUSYA ");
+                sb.AppendLine("            WHEN '0' THEN TO_CHAR(TBSA005G.DT_SIYOST, 'YYYYMMDD') ");
+                sb.AppendLine("            ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
+                sb.AppendLine("         END DT_RAITEN_YOTEI ");
                 sb.AppendLine("    FROM TBSA001G@ai21j TBSA001G");
                 sb.AppendLine("   INNER JOIN TBSA005G@ai21j TBSA005G");
                 sb.AppendLine("      ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID");
@@ -202,12 +217,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
                 sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
-                sb.AppendLine("    LEFT JOIN TBSA010G@ai21j TBSA010G");
-                sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA");
-                sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA010G.CD_TENPO");
-                sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID");
-                sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI");
-                sb.AppendLine("     AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE");
+                sb.AppendLine("   INNER JOIN TBSA009G@ai21j TBSA009G ");
+                sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA009G.CD_KAISYA ");
+                sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA009G.CD_TENPO ");
+                sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA009G.NO_YOYAKUID ");
+                sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA009G.CD_YOYKMSAI ");
+                sb.AppendLine("     AND TBSA009G.MJ_SAKUJYO = :NOT_DELETE ");
                 sb.AppendLine("   WHERE (");
                 var list = new List<string>(cdSMBYoyakuList);
                 var lines = new List<string>();
@@ -223,7 +238,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("     AND TBSA001G.CD_KAISYA  = :CD_KAISYA");
                 sb.AppendLine("     AND TBSA001G.CD_TENPO   = :CD_TENPO");
                 sb.AppendLine("     AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE");
-                sb.AppendLine("   GROUP BY TBSA001G.NO_YOYAKUID, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN");
                 sb.AppendLine("   ORDER BY TBSA005G.DT_KOSIN");
                 cmd.CommandText = sb.ToString();
 
@@ -256,9 +270,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="workStatus"></param>
-        /// <returns></returns>
-        public void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki, DateTime dtKosin)
+        /// <param name="vclCd"></param>
+        /// <param name="maintStDt"></param>
+        /// <param name="maintEndDt"></param>
+        /// <param name="maintStatCd"></param>
+        /// <param name="sttsWorkCd"></param>
+        /// <returns></returns>maintEndDt
+        public void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, DateTime maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -272,24 +290,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                   L313T.DT_MAINTST M_DT_MAINTST,
                                   L313T.DT_MAINTED M_DT_MAINTED,
                                   L313T.CD_MAINTSTAT M_CD_MAINTSTAT,
-                                   -- 作業開始日時の更新
-                                   CASE :WORK_JISEKI
-                                      WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
-                                      WHEN :JISEKI_MAINTENANCE_IN       THEN TO_CHAR(:DT_KOSIN, 'yyyy/mm/dd hh24:mi:ss')
-                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN TO_CHAR(L313T.DT_MAINTST, 'yyyy/mm/dd hh24:mi:ss')
-                                      END  N_DT_MAINTST,
-                                   -- 作業終了日時の更新
-                                   CASE :WORK_JISEKI 
-                                      WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
-                                      WHEN :JISEKI_MAINTENANCE_IN       THEN NULL
-                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN :DT_KOSIN
-                                      END N_DT_MAINTED ,
-                                   -- ステータスの更新
-                                   CASE :WORK_JISEKI
-                                      WHEN :JISEKI_MAINTENANCE_WAIT     THEN :MAINTENANCE_WAIT
-                                      WHEN :JISEKI_MAINTENANCE_IN       THEN :MAINTENANCE_WORKING
-                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN :MAINTENANCE_COMPLETE
-                                      END N_CD_MAINTSTAT ,
                                   L313T.CD_STTSWORK M_CD_STTSWORK,
                                   L313T.DT_KOSIN M_DT_KOSIN,
                                   L313T.CD_KSNSYA M_CD_KSNSYA,
@@ -303,10 +303,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                              AND L313T.CD_KAISYA = :CD_KAISYA
                              AND L313T.CD_VCL = :CD_VCL
                         )
-                           SET M_DT_MAINTST = N_DT_MAINTST,
-                               M_DT_MAINTED = N_DT_MAINTED,
-                               M_CD_MAINTSTAT = N_CD_MAINTSTAT,
-                               M_CD_STTSWORK = :WORK_JISEKI,
+                           SET M_DT_MAINTST = :DT_MAINTST,
+                               M_DT_MAINTED = :DT_MAINTED,
+                               M_CD_MAINTSTAT = :CD_MAINTSTAT,
+                               M_CD_STTSWORK = :CD_STTSWORK,
                                M_DT_KOSIN = SYSDATE,
                                M_CD_KSNSYA = :CD_KSNSYA,
                                M_CD_KSNKINO = :CD_KSNKINO
@@ -318,18 +318,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
-                cmd.Add(":WORK_JISEKI", workJiseki);
-                cmd.Add(":DT_KOSIN", dtKosin);
+                cmd.Add(":DT_MAINTST", maintStDt);
+                cmd.Add(":DT_MAINTED", maintEndDt == null ? DBNull.Value : (object)maintEndDt);
+                cmd.Add(":CD_MAINTSTAT", maintStatCd);
+                cmd.Add(":CD_STTSWORK", sttsWorkCd);
                 cmd.Add(":CD_KSNSYA", this.UserId);
                 cmd.Add(":CD_KSNKINO", this.ProgramId);
-
-                cmd.Add(":JISEKI_MAINTENANCE_WAIT", L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
-                cmd.Add(":JISEKI_MAINTENANCE_IN", L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN);
-                cmd.Add(":JISEKI_MAINTENANCE_COMPLETE", L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE);
-
-                cmd.Add(":MAINTENANCE_WAIT", L3Constant.DB.CD_MNTSTAT.WAIT);
-                cmd.Add(":MAINTENANCE_WORKING", L3Constant.DB.CD_MNTSTAT.WORKING);
-                cmd.Add(":MAINTENANCE_COMPLETE", L3Constant.DB.CD_MNTSTAT.COMPLETE);
 
                 // コマンド実行
                 var dt = new DataTable();
