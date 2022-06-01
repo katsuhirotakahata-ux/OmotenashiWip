@@ -59,6 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("           TBSA005G.DT_KOSIN, ");
                 sb.AppendLine("           TBSA001G.KB_NOUSYA, ");
                 sb.AppendLine("           CASE TBSA001G.KB_NOUSYA ");
+                sb.AppendLine("              WHEN '3' THEN TO_CHAR(TBSA001G.DT_SYUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("              WHEN '0' THEN TO_CHAR(TBSA005G.DT_SIYOST, 'YYYYMMDD') ");
                 sb.AppendLine("              ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("           END DT_RAITEN_YOTEI,");
@@ -206,6 +207,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("         TBSA009G.DT_JISEKIST, ");
                 sb.AppendLine("         TBSA009G.DT_JISEKIEN, ");
                 sb.AppendLine("         CASE TBSA001G.KB_NOUSYA ");
+                sb.AppendLine("            WHEN '3' THEN TO_CHAR(TBSA001G.DT_SYUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("            WHEN '0' THEN TO_CHAR(TBSA005G.DT_SIYOST, 'YYYYMMDD') ");
                 sb.AppendLine("            ELSE          TO_CHAR(TBSA001G.DT_NYUUKOYT, 'YYYYMMDD') ");
                 sb.AppendLine("         END DT_RAITEN_YOTEI ");
