@@ -2093,7 +2093,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" G001.NO_YOYAKUID");
             sb.AppendLine(",G001.CD_KAISYA");
             sb.AppendLine(",G001.CD_TENPO");
-            sb.AppendLine(",LISTAGG(TO_CHAR(G005.DT_SIYOST,'YYYYMMDD HH24MI'),',') WITHIN GROUP (ORDER BY G005.DT_SIYOST) DT_SIYOST_LIST");
+            sb.AppendLine(",CASE G001.KB_NOUSYA WHEN '0' THEN LISTAGG(TO_CHAR(G005.DT_SIYOST,'YYYYMMDD HH24MI'),',') WITHIN GROUP (ORDER BY G005.DT_SIYOST) ");
+            sb.AppendLine("      ELSE MIN(TO_CHAR(TO_DATE(T101.DT_YOYAKU || T101.TM_YOTEI,'YYYY/MM/DD HH24:MI:SS'),'YYYYMMDD HH24MI')) END DT_SIYOST_LIST ");
             sb.AppendLine(",LISTAGG(TO_CHAR(TO_DATE(T101.DT_YOYAKU || T101.TM_YOTEI,'YYYY/MM/DD HH24:MI:SS'),'YYYYMMDD HH24MI'),',') WITHIN GROUP (ORDER BY T101.DT_YOYAKU) DT_YOYAKU_LIST");
 
             sb.AppendLine(" FROM TBSA001G@ai21j G001 ");
@@ -2118,7 +2119,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" AND (G001.DT_NYUUKOYT >= TO_DATE(:DD_CurrentDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine("      OR G001.DT_SYUKOYT >= TO_DATE(:DD_CurrentDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine("      OR T101.DT_YOYAKU >= TO_DATE(:DD_CurrentDate || '00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
-            sb.AppendLine(" GROUP BY G001.CD_KAISYA,G001.CD_TENPO,G001.NO_YOYAKUID ");
+            sb.AppendLine(" GROUP BY G001.CD_KAISYA,G001.CD_TENPO,G001.NO_YOYAKUID,G001.KB_NOUSYA ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -2152,12 +2153,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
+            sb.AppendLine("   AND KB_DELETE = :KB_DELETE");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             command.Add(":CD_SMBYOYAKU", CD_Smbyoyaku);
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
             var dt = new DataTable();
             this.Fill(dt, command);
@@ -2184,6 +2187,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
             sb.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
+            sb.AppendLine("   AND KB_DELETE = :KB_DELETE");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -2191,6 +2195,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":CD_TENPO", CD_Tenpo);
             command.Add(":CD_SMBYOYAKU", CD_Smbyoyaku);
             command.Add(":DT_YOYAKU", DT_Yoyaku);
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
             var dt = new DataTable();
             this.Fill(dt, command);

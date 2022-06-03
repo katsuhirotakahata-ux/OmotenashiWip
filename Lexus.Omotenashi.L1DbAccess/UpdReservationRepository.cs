@@ -264,6 +264,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.CD_JISEKIST = SMB.CD_JISEKIST,");
                         sb.AppendLine("  TVWL101T.DT_SYUKOYT = SMB.DT_SYUKOYT, ");
                         sb.AppendLine("  TVWL101T.KB_SENSHA = SMB.KB_SENSHA ");
+                        // 納車区分が「0：待ち」からほかに変更する場合
+                        if (!"10".Equals(dto.CdNyushukko))
+                        {
+                            sb.AppendLine("  WHERE TVWL101T.KB_DELETE = CASE WHEN TVWL101T.CD_NYUSYUKKO = '10' THEN '0' ELSE TVWL101T.KB_DELETE END ");
+                        }
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
