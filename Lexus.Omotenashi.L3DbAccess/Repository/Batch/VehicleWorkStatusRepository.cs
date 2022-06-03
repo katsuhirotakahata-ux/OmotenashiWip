@@ -271,14 +271,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// 作業実績更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
         /// <param name="vclCd"></param>
         /// <param name="maintStDt"></param>
         /// <param name="maintEndDt"></param>
         /// <param name="maintStatCd"></param>
         /// <param name="sttsWorkCd"></param>
         /// <returns></returns>maintEndDt
-        public void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, DateTime maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd)
+        public void UpdeteWorkJiSeki(string kaisyaCd, string vclCd, DateTime maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -329,7 +328,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 // コマンド実行
                 var dt = new DataTable();
-                this.Fill(dt, cmd);
+                int cnt = this.Fill(dt, cmd);
 
                 return;
             }

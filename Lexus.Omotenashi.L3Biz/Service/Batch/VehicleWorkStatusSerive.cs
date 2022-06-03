@@ -406,7 +406,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (isUpdate)
             {   
                 // 作業実績テーブルへの更新を行う
-                DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl,info.DtJisekiStUpd,info.DtJisekiEndUpd,info.CdMaintStatUpd,info.CdSttsWorkUpd);
+                DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, info.CdVcl,info.DtJisekiStUpd,info.DtJisekiEndUpd,info.CdMaintStatUpd,info.CdSttsWorkUpd);
                 m_UpdateCdRttList.Add(info.CdRtt);
             }
         }
@@ -433,70 +433,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // グループ内の作業実績ステータスを全て取得する
                 var cdStatusList = group.Select(item => item.CdJissekiStatus).Distinct();
 
-                // おもてなし登録用の作業ステータスを判定する為のフラグ
-                bool isWaiting = false;
-                bool isWorking = false;
-                bool isStop = false;
-                bool isComplete = false;
-
-                // 作業実績ステータスに応じた作業状況を判定する
-                foreach(string cdStatus in cdStatusList){
-
-                    switch (cdStatus) {
-                        case L3Constant.DB_SMB.CD_JISEKIST.MINYUUKO:
-                        case L3Constant.DB_SMB.CD_JISEKIST.MIRAITEN:
-                        case L3Constant.DB_SMB.CD_JISEKIST.KARIOKI:
-                        case L3Constant.DB_SMB.CD_JISEKIST.IKAN:
-                        case L3Constant.DB_SMB.CD_JISEKIST.GAICHU:
-                        case L3Constant.DB_SMB.CD_JISEKIST.HIKITORICHU:
-                        case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:
-                            isWaiting = true;
-                            break;
-                        case L3Constant.DB_SMB.CD_JISEKIST.SAGYOCHU:
-                            isWorking = true;
-                            break;
-                        case L3Constant.DB_SMB.CD_JISEKIST.CHUDAN:
-                            isStop = true;
-                            break;
-                        case L3Constant.DB_SMB.CD_JISEKIST.SENSYAMACHI:
-                        case L3Constant.DB_SMB.CD_JISEKIST.SENSYACHU:
-                        case L3Constant.DB_SMB.CD_JISEKIST.SEISANMACHI:
-                        case L3Constant.DB_SMB.CD_JISEKIST.NOUSYAMACHI:
-                        case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:
-                        case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:
-                            isComplete = true;
-                            break;
-
-                    }
-                }
+                // おもてなし登録用作業ステータスの判定
+                judgedStatus.CdSttsWork = judgeWorkStatus(cdStatusList);
 
                 // おもてなし登録用整備ステータスの判定とセット
-                if (isWaiting && !isWorking && !isStop && !isComplete)
-                {
-                    // 全て作業待ちの場合
-                    judgedStatus.CdSttsWork = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
-                }else if (!isWaiting && !isWorking && !isStop && isComplete)
-                {
-                    // 全て作業完了の場合
-                    judgedStatus.CdSttsWork = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
-                }else{
-                    // 混在している場合
-                    judgedStatus.CdSttsWork = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
-                }
-
-                // おもてなし登録用作業ステータスの判定とセット
-                switch (judgedStatus.CdSttsWork)
-                {
-                    case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
-                        judgedStatus.CdMaintStat = L3Constant.DB.CD_MAINTSTAT.WAIT;
-                        break;
-                    case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
-                        judgedStatus.CdMaintStat = L3Constant.DB.CD_MAINTSTAT.WORKING;
-                        break;
-                    case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
-                        judgedStatus.CdMaintStat = L3Constant.DB.CD_MAINTSTAT.COMPLETE;
-                        break;
-                }
+                judgedStatus.CdMaintStat = judgeMaintenanceStatus(judgedStatus.CdSttsWork);
 
                 // 開始実績が最も小さいレコードを抽出してセット
                 WorkStatusSMBDTO minDtJisekiStDto = group.OrderBy(item => item.DtJisekiSt).FirstOrDefault();
@@ -517,6 +458,100 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
 
             return judgedWorkStatusList;
+        }
+        
+        /// <summary>
+        /// おもてなし登録様作業ステータスの判定
+        /// </summary>
+        /// <param name="cdStatusList"></param>
+        /// <return>作業ステータスコード</return>
+        private string judgeWorkStatus(IEnumerable<string> cdStatusList)
+        {
+            string workStatus = "";
+
+            // おもてなし登録用の作業ステータスを判定する為のフラグ
+            bool isWaiting = false;
+            bool isWorking = false;
+            bool isStop = false;
+            bool isComplete = false;
+
+            // 作業実績ステータスに応じた作業状況を判定する
+            foreach (string cdStatus in cdStatusList)
+            {
+
+                switch (cdStatus)
+                {
+                    case L3Constant.DB_SMB.CD_JISEKIST.MINYUUKO:
+                    case L3Constant.DB_SMB.CD_JISEKIST.MIRAITEN:
+                    case L3Constant.DB_SMB.CD_JISEKIST.KARIOKI:
+                    case L3Constant.DB_SMB.CD_JISEKIST.IKAN:
+                    case L3Constant.DB_SMB.CD_JISEKIST.GAICHU:
+                    case L3Constant.DB_SMB.CD_JISEKIST.HIKITORICHU:
+                    case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:
+                        isWaiting = true;
+                        break;
+                    case L3Constant.DB_SMB.CD_JISEKIST.SAGYOCHU:
+                        isWorking = true;
+                        break;
+                    case L3Constant.DB_SMB.CD_JISEKIST.CHUDAN:
+                        isStop = true;
+                        break;
+                    case L3Constant.DB_SMB.CD_JISEKIST.SENSYAMACHI:
+                    case L3Constant.DB_SMB.CD_JISEKIST.SENSYACHU:
+                    case L3Constant.DB_SMB.CD_JISEKIST.SEISANMACHI:
+                    case L3Constant.DB_SMB.CD_JISEKIST.NOUSYAMACHI:
+                    case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:
+                    case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:
+                        isComplete = true;
+                        break;
+
+                }
+            }
+
+            // おもてなし登録用整備ステータスの判定とセット
+            if (isWaiting && !isWorking && !isStop && !isComplete)
+            {
+                // 全て作業待ちの場合
+                workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
+            }
+            else if (!isWaiting && !isWorking && !isStop && isComplete)
+            {
+                // 全て作業完了の場合
+                workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
+            }
+            else
+            {
+                // 混在している場合
+                workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
+            }
+
+            return workStatus;
+        }
+        
+        /// <summary>
+        /// おもてなし登録用整備ステータスの判定
+        /// </summary>
+        /// <param name="cdSttsWork"></param>
+        /// <return>整備ステータスコード</return>
+        private string judgeMaintenanceStatus(string cdSttsWork)
+        {
+            string maintStatus = L3Constant.DB.CD_MAINTSTAT.WAIT;
+
+            // おもてなし登録用整備ステータスの判定とセット
+            switch (cdSttsWork)
+            {
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                    maintStatus = L3Constant.DB.CD_MAINTSTAT.WAIT;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                    maintStatus = L3Constant.DB.CD_MAINTSTAT.WORKING;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
+                    maintStatus = L3Constant.DB.CD_MAINTSTAT.COMPLETE;
+                    break;
+            }
+
+            return maintStatus;
         }
 
 
