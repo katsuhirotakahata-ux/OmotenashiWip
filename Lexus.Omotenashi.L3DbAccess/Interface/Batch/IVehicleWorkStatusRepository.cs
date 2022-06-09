@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="maintStatCd"></param>
         /// <param name="sttsWorkCd"></param>
         /// <returns></returns>maintEndDt
-        void UpdeteWorkJiSeki(string kaisyaCd, string vclCd, DateTime maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd);
+        void UpdeteWorkJiSeki(string kaisyaCd, string vclCd, DateTime? maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd);
 
         /// <summary>
         /// 他シス連携最新更新日時取得

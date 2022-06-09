@@ -440,12 +440,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 judgedStatus.CdMaintStat = judgeMaintenanceStatus(judgedStatus.CdSttsWork);
 
                 // 開始実績が最も小さいレコードを抽出してセット
-                WorkStatusSMBDTO minDtJisekiStDto = group.OrderBy(item => item.DtJisekiSt).FirstOrDefault();
+                WorkStatusSMBDTO minDtJisekiStDto = group.OrderBy(item => !item.DtJisekiSt.HasValue)
+                                                         .ThenBy(item => item.DtJisekiSt)
+                                                         .FirstOrDefault();
                 judgedStatus.DtJisekiSt = minDtJisekiStDto.DtJisekiSt;
-                            
-                // 終了実績が最も大きいレコードを抽出
-                WorkStatusSMBDTO maxDtJisekiEnDto = group.OrderByDescending(item => item.DtJisekiEnd).FirstOrDefault();
-                judgedStatus.DtJisekiEnd = maxDtJisekiEnDto.DtJisekiEnd;
+                
+                // 同日内で全て完了している場合のみ整備終了の実績日時を登録する為、
+                // 事前にNULLの終了実績をもっているかチェックする
+                var hasNullDtJisekiEnDto = group.Where(item => item.DtJisekiEnd == null);
+                if (hasNullDtJisekiEnDto.Count() > 0)
+                {
+                    judgedStatus.DtJisekiEnd = null;
+                }
+                else
+                {
+                    // 終了実績が最も大きいレコードを抽出
+                    WorkStatusSMBDTO maxDtJisekiEnDto = group.OrderByDescending(item => item.DtJisekiEnd).FirstOrDefault();
+                    judgedStatus.DtJisekiEnd = maxDtJisekiEnDto.DtJisekiEnd;
+                }
+
                 
                 // その他の基本項目を抽出してセット
                 judgedStatus.noYoyakuID = group.Key.noYoyakuID;

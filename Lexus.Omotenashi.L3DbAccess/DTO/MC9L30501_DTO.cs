@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 実績開始日時
         /// </summary>
         [Column("DT_JISEKIST")]
-        public DateTime DtJisekiSt { get; set; }
+        public DateTime? DtJisekiSt { get; set; }
 
         /// <summary>
         /// 実績終了日時

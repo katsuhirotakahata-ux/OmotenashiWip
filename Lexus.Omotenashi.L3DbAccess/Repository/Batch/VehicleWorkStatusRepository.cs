@@ -219,7 +219,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
                 sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
-                sb.AppendLine("   INNER JOIN TBSA009G@ai21j TBSA009G ");
+                sb.AppendLine("   LEFT JOIN TBSA009G@ai21j TBSA009G ");
                 sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA009G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA009G.CD_TENPO ");
                 sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA009G.NO_YOYAKUID ");
@@ -277,7 +277,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="maintStatCd"></param>
         /// <param name="sttsWorkCd"></param>
         /// <returns></returns>maintEndDt
-        public void UpdeteWorkJiSeki(string kaisyaCd, string vclCd, DateTime maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd)
+        public void UpdeteWorkJiSeki(string kaisyaCd, string vclCd, DateTime? maintStDt, DateTime? maintEndDt, string maintStatCd, string sttsWorkCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -319,7 +319,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
-                cmd.Add(":DT_MAINTST", maintStDt);
+                cmd.Add(":DT_MAINTST", maintStDt == null ? DBNull.Value : (object)maintStDt);
                 cmd.Add(":DT_MAINTED", maintEndDt == null ? DBNull.Value : (object)maintEndDt);
                 cmd.Add(":CD_MAINTSTAT", maintStatCd);
                 cmd.Add(":CD_STTSWORK", sttsWorkCd);

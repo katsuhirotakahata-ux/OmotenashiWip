@@ -181,7 +181,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 実績開始日時
         /// </summary>
-        public DateTime DtJisekiSt { get; set; }
+        public DateTime? DtJisekiSt { get; set; }
 
         /// <summary>
         /// 実績終了日時
@@ -237,12 +237,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 登録用整備開始実績日時
         /// </summary>
         [Column("DT_MAINTST")]
-        public DateTime DtJisekiStUpd { get; set; }
+        public DateTime? DtJisekiStUpd { get; set; }
 
         /// <summary>
         /// 整備開始実績日時(更新前)
         /// </summary>
-        public DateTime DtJisekiStCurrent { get; set; }
+        public DateTime? DtJisekiStCurrent { get; set; }
 
         /// <summary>
         /// 登録用整備終了実績日時
