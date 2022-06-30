@@ -1432,7 +1432,7 @@ andon */
 }
 
 .faceList::-webkit-scrollbar{
-    width:auto;
+    width:17px;
     height:auto;
 }
 .faceList::-webkit-scrollbar-button{

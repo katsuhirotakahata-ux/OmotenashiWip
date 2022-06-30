@@ -26,6 +26,57 @@ SC9L09801 マスタメンテメニュー
   scrollbar-darkshadow-color: #1c1c1c;
   overflow: auto;
 }
+.SC9L09801-menu-list::-webkit-scrollbar{
+    width:17px;
+    height:auto;
+}
+.SC9L09801-menu-list::-webkit-scrollbar-button{
+    background:#3d3d3d; 
+    border-right:#1c1c1c 1px solid;
+    border-bottom:#1c1c1c 1px solid;
+    -webkit-box-shadow:inset 1px 1px 0px rgba(255, 255, 255, 0.3);
+}
+.SC9L09801-menu-list::-webkit-scrollbar-track{
+    background:#303030;
+}
+.SC9L09801-menu-list::-webkit-scrollbar-track-piece{
+    background:#303030;
+}
+.SC9L09801-menu-list::-webkit-scrollbar-track:horizontal,
+.SC9L09801-menu-list::-webkit-scrollbar-track-piece:horizontal{
+    -webkit-box-shadow:inset 0 1px 0 #252525, inset 3px 6px 6px rgba(0, 0, 0, 0.4), inset 0 -1px 0 #4a4a4a;
+}
+.SC9L09801-menu-list::-webkit-scrollbar-track:vertical,
+.SC9L09801-menu-list::-webkit-scrollbar-track-piece:vertical{
+    -webkit-box-shadow:inset 1px 0 0 #252525, inset 3px 6px 6px rgba(0, 0, 0, 0.4), inset -1px 0 0 #4a4a4a;
+}
+.SC9L09801-menu-list::-webkit-scrollbar-thumb{
+    background:#3d3d3d;
+    border-right:#1c1c1c 1px solid;
+    border-bottom:#1c1c1c 1px solid;
+    -webkit-box-shadow:inset 1px 1px 0px rgba(255, 255, 255, 0.3);
+}
+.SC9L09801-menu-list::-webkit-scrollbar-corner{
+    position:relative;
+    background:#3f3f3f;
+    -webkit-box-shadow:inset 3px 6px 6px rgba(0, 0, 0, 0.7);
+    background-image:-webkit-gradient(linear, 0 100%,100% 0, color-stop(0.25, #1f1f1f),
+                                                     color-stop(0.25, transparent),
+                                                     color-stop(0.75, transparent),
+                                                     color-stop(0.75, #1f1f1f),
+                                                     to(#111)),
+                     -webkit-gradient(linear, 100% 0, 0 100%, color-stop(0.25, #1f1f1f),
+                                                     color-stop(0.25, transparent),
+                                                     color-stop(0.75, transparent),
+                                                     color-stop(0.75, #1f1f1f),
+                                                     to(#000));
+    background-size:2px 2px;
+    background-position:0 0, 1px 1px;
+}
+.SC9L09801-menu-list::-webkit-resizer{
+    -webkit-box-shadow:inset 6px 6px 6px rgba(34, 34, 34, 1);
+    background:#1f1f1f;
+}
 
 .SC9L09801-menu-item {
   width: 920px;
