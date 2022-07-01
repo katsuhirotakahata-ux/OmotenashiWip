@@ -67,6 +67,10 @@
       <Project>{286933e8-5448-4c02-8938-5ab3d3744fcf}</Project>
       <Name>Lexus.Omotenashi.L3Biz</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L3DbAccess\Lexus.Omotenashi.L3DbAccess.csproj">
+      <Project>{fc5592e4-325c-496f-93b9-006b413facc5}</Project>
+      <Name>Lexus.Omotenashi.L3DbAccess</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
