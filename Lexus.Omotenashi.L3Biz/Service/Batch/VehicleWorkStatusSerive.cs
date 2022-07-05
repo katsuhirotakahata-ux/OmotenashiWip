@@ -449,7 +449,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 事前にNULLの終了実績をもっているかチェックする
                 var maxJisekiDtoList = group.GroupBy(
                     (smb => smb.CdYoykMsai),
-                    (k,v) => v.OrderByDescending(o => o.NoJisek).FirstOrDefault()
+                    (k,v) => v.OrderByDescending(o => o.NoJiseki).FirstOrDefault()
                 );
                 var hasNullDtJisekiEnDto = maxJisekiDtoList.Where(item => item.DtJisekiEnd == null);
                 if (hasNullDtJisekiEnDto.Count() > 0)
