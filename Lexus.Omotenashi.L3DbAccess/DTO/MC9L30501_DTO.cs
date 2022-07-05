@@ -148,6 +148,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string noYoyakuID { get; set; }
 
         /// <summary>
+        /// 予約明細ID
+        /// </summary>
+        [Column("CD_YOYKMSAI")]
+        public int CdYoykMsai { get; set; }
+
+        /// <summary>
         /// SMB作業実績
         /// </summary>
         [Column("CD_JISEKIST")]
@@ -172,10 +178,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public DateTime? DtJisekiEnd { get; set; }
 
         /// <summary>
+        /// 実績番号
+        /// </summary>
+        [Column("NO_JISEKI")]
+        public int? NoJisek { get; set; }
+
+        /// <summary>
         /// 来店予定日
         /// </summary>
         [Column("DT_RAITEN_YOTEI")]
         public string DtRaitenYotei { get; set; }
+
+        /// <summary>
+        /// 中断日時(ストール中断補足情報DBのデータ作成日時)
+        /// </summary>
+        [Column("DT_CHUDAN")]
+        public DateTime? DtChudan { get; set; }
     }
 
     /// <summary>

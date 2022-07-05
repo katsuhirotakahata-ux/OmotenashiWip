@@ -447,18 +447,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 
                 // 同日内で全て完了している場合のみ整備終了の実績日時を登録する為、
                 // 事前にNULLの終了実績をもっているかチェックする
-                var hasNullDtJisekiEnDto = group.Where(item => item.DtJisekiEnd == null);
+                var maxJisekiDtoList = group.GroupBy(
+                    (smb => smb.CdYoykMsai),
+                    (k,v) => v.OrderByDescending(o => o.NoJisek).FirstOrDefault()
+                );
+                var hasNullDtJisekiEnDto = maxJisekiDtoList.Where(item => item.DtJisekiEnd == null);
                 if (hasNullDtJisekiEnDto.Count() > 0)
                 {
                     judgedStatus.DtJisekiEnd = null;
                 }
                 else
                 {
-                    // 終了実績が最も大きいレコードを抽出
-                    WorkStatusSMBDTO maxDtJisekiEnDto = group.OrderByDescending(item => item.DtJisekiEnd).FirstOrDefault();
-                    judgedStatus.DtJisekiEnd = maxDtJisekiEnDto.DtJisekiEnd;
+                    var hasChudanDto = maxJisekiDtoList.Where(item => item.DtChudan != null);
+                    if (hasChudanDto.Count() > 0)
+                    {
+                        judgedStatus.DtJisekiEnd = null;
+                    }
+                    else
+                    {
+                        // 終了実績が最も大きいレコードを抽出
+                        WorkStatusSMBDTO maxDtJisekiEnDto = maxJisekiDtoList.OrderByDescending(item => item.DtJisekiEnd).FirstOrDefault();
+                        judgedStatus.DtJisekiEnd = maxDtJisekiEnDto.DtJisekiEnd;
+                    }
                 }
-
                 
                 // その他の基本項目を抽出してセット
                 judgedStatus.noYoyakuID = group.Key.noYoyakuID;
