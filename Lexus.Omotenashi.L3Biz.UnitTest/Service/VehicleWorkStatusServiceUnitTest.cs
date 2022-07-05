@@ -14,7 +14,6 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
     [TestClass]
     public class VehicleWorkStatusServiceUnitTest
     {
-
         #region convertJudgedWorkStatusListメソッドの単体テストケース
 
         [TestMethod]
@@ -28,11 +27,14 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             List<WorkStatusSMBDTO> testData = new List<WorkStatusSMBDTO>();
             testData.Add(new WorkStatusSMBDTO() {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022,2,1),
+                NoJiseki = null,
                 DtJisekiSt = null,
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             }); 
 
             // チェック用のデータ
@@ -78,11 +80,14 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -109,12 +114,6 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
             Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
         }
 
         [TestMethod]
@@ -129,11 +128,14 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -159,13 +161,6 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
             Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
             Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
         }
 
 
@@ -181,20 +176,26 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = null,
                 DtJisekiSt = null,
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = null,
                 DtJisekiSt = null,
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -211,24 +212,16 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             });
 
             List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
-            foreach (JudgedWorkStatusModel i in checkData)
-            {
-                Assert.AreEqual(checkData.Count, result.Count);
-                Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
-                Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
-                Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
-                Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
-                Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
-                Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
-                Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-            }
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
+            Assert.AreEqual(checkData.Count, result.Count);
+            Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
+            Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
+            Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
+            Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
+            Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
+            Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
+            Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
+
         }
 
         [TestMethod]
@@ -243,20 +236,26 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -273,24 +272,16 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             });
 
             List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
-            foreach (JudgedWorkStatusModel i in checkData)
-            {
-                Assert.AreEqual(checkData.Count, result.Count);
-                Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
-                Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
-                Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
-                Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
-                Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
-                Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
-                Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-            }
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
+            Assert.AreEqual(checkData.Count, result.Count);
+            Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
+            Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
+            Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
+            Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
+            Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
+            Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
+            Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
+
         }
 
         [TestMethod]
@@ -305,20 +296,26 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -335,24 +332,16 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             });
 
             List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
-            foreach (JudgedWorkStatusModel i in checkData)
-            {
-                Assert.AreEqual(checkData.Count, result.Count);
-                Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
-                Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
-                Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
-                Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
-                Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
-                Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
-                Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-            }
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
+            Assert.AreEqual(checkData.Count, result.Count);
+            Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
+            Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
+            Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
+            Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
+            Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
+            Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
+            Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
+
         }
 
         [TestMethod]
@@ -367,20 +356,26 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = null,
                 DtJisekiSt = null,
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = null,
                 DtJisekiSt = null,
                 DtJisekiEnd = null,
-                DtRaitenYotei = "20220201"
+                DtRaitenYotei = "20220201",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -407,24 +402,18 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             });
 
             List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
-            foreach (JudgedWorkStatusModel i in checkData)
-            {
-                Assert.AreEqual(checkData.Count, result.Count);
-                Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
-                Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
-                Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
-                Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
-                Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
-                Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
-                Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-            }
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
+            Assert.AreEqual(checkData.Count, result.Count);
+            for (int i = 0; i < checkData.Count; i++ )
+            {
+                Assert.AreEqual(checkData[i].noYoyakuID, result[i].noYoyakuID);
+                Assert.AreEqual(checkData[i].DtRaitenYotei, result[i].DtRaitenYotei);
+                Assert.AreEqual(checkData[i].CdSttsWork, result[i].CdSttsWork);
+                Assert.AreEqual(checkData[i].CdMaintStat, result[i].CdMaintStat);
+                Assert.AreEqual(checkData[i].DtJisekiSt, result[i].DtJisekiSt);
+                Assert.AreEqual(checkData[i].DtJisekiEnd, result[i].DtJisekiEnd);
+                Assert.AreEqual(checkData[i].DtKosin, result[i].DtKosin);
+            }
         }
 
         [TestMethod]
@@ -439,20 +428,26 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220201"
+                DtRaitenYotei = "20220201",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -479,24 +474,18 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             });
 
             List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
-            foreach (JudgedWorkStatusModel i in checkData)
-            {
-                Assert.AreEqual(checkData.Count, result.Count);
-                Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
-                Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
-                Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
-                Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
-                Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
-                Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
-                Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-            }
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
+            Assert.AreEqual(checkData.Count, result.Count);
+            for (int i = 0; i < checkData.Count; i++)
+            {
+                Assert.AreEqual(checkData[i].noYoyakuID, result[i].noYoyakuID);
+                Assert.AreEqual(checkData[i].DtRaitenYotei, result[i].DtRaitenYotei);
+                Assert.AreEqual(checkData[i].CdSttsWork, result[i].CdSttsWork);
+                Assert.AreEqual(checkData[i].CdMaintStat, result[i].CdMaintStat);
+                Assert.AreEqual(checkData[i].DtJisekiSt, result[i].DtJisekiSt);
+                Assert.AreEqual(checkData[i].DtJisekiEnd, result[i].DtJisekiEnd);
+                Assert.AreEqual(checkData[i].DtKosin, result[i].DtKosin);
+            }
         }
 
         [TestMethod]
@@ -511,29 +500,38 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220101"
+                DtRaitenYotei = "20220101",
+                DtChudan = null
             });
             testData.Add(new WorkStatusSMBDTO()
             {
                 noYoyakuID = "12345",
+                CdYoykMsai = 3,
                 CdJissekiStatus = "07",
                 DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
-                DtRaitenYotei = "20220201"
+                DtRaitenYotei = "20220201",
+                DtChudan = null
             });
 
             // チェック用のデータ
@@ -560,26 +558,295 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             });
 
             List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
-            foreach (JudgedWorkStatusModel i in checkData)
-            {
-                Assert.AreEqual(checkData.Count, result.Count);
-                Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
-                Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
-                Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
-                Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
-                Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
-                Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
-                Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
-            }
 
-            //TODO:ほんとはオブジェクト同士を比較する仕組みを入れたい
-            //Assert.IsTrue(Object.Equals(checkData[0], checkData[0]));
-            //Assert.IsTrue(result[0].Equals(checkData[0]));
-            //Assert.IsTrue(Object.Equals(checkData[0], result[0]));
-            //Assert.AreEqual(checkData[0], result[0]);
-            //CollectionAssert.AreEqual(checkData, result);
+            Assert.AreEqual(checkData.Count, result.Count);
+            for (int i = 0; i < checkData.Count; i++)
+            {
+                Assert.AreEqual(checkData[i].noYoyakuID, result[i].noYoyakuID);
+                Assert.AreEqual(checkData[i].DtRaitenYotei, result[i].DtRaitenYotei);
+                Assert.AreEqual(checkData[i].CdSttsWork, result[i].CdSttsWork);
+                Assert.AreEqual(checkData[i].CdMaintStat, result[i].CdMaintStat);
+                Assert.AreEqual(checkData[i].DtJisekiSt, result[i].DtJisekiSt);
+                Assert.AreEqual(checkData[i].DtJisekiEnd, result[i].DtJisekiEnd);
+                Assert.AreEqual(checkData[i].DtKosin, result[i].DtKosin);
+            }
         }
 
+        [TestMethod]
+        public void ConvertJudgedWorkStatusListUnitTest010()
+        {
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            //テストデータ
+            List<WorkStatusSMBDTO> testData = new List<WorkStatusSMBDTO>();
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 1,
+                CdJissekiStatus = "08",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 2, 1),
+                DtJisekiEnd = new DateTime(2022, 2, 1),
+                DtRaitenYotei = "20220101",
+                DtChudan = new DateTime(2022, 2, 1)
+            });
+
+            // チェック用のデータ
+            List<JudgedWorkStatusModel> checkData = new List<JudgedWorkStatusModel>();
+            checkData.Add(new JudgedWorkStatusModel()
+            {
+                noYoyakuID = "12345",
+                DtRaitenYotei = "20220101",
+                CdSttsWork = "11",
+                CdMaintStat = "10",
+                DtJisekiSt = new DateTime(2022, 2, 1),
+                DtJisekiEnd = null,
+                DtKosin = new DateTime(2022, 2, 1)
+            });
+
+            List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
+
+            Assert.AreEqual(checkData.Count, result.Count);
+            Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
+            Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
+            Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
+            Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
+            Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
+            Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
+            Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
+
+        }
+
+        [TestMethod]
+        public void ConvertJudgedWorkStatusListUnitTest011()
+        {
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            //テストデータ
+            List<WorkStatusSMBDTO> testData = new List<WorkStatusSMBDTO>();
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 1,
+                CdJissekiStatus = "03",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220101",
+                DtChudan = null
+            });
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 2,
+                CdJissekiStatus = "08",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 3, 6),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220101",
+                DtChudan = new DateTime(2022, 4, 1)
+            });
+
+            // チェック用のデータ
+            List<JudgedWorkStatusModel> checkData = new List<JudgedWorkStatusModel>();
+            checkData.Add(new JudgedWorkStatusModel()
+            {
+                noYoyakuID = "12345",
+                DtRaitenYotei = "20220101",
+                CdSttsWork = "11",
+                CdMaintStat = "10",
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = null,
+                DtKosin = new DateTime(2022, 2, 1)
+            });
+
+            List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
+
+            Assert.AreEqual(checkData.Count, result.Count);
+            Assert.AreEqual(checkData[0].noYoyakuID, result[0].noYoyakuID);
+            Assert.AreEqual(checkData[0].DtRaitenYotei, result[0].DtRaitenYotei);
+            Assert.AreEqual(checkData[0].CdSttsWork, result[0].CdSttsWork);
+            Assert.AreEqual(checkData[0].CdMaintStat, result[0].CdMaintStat);
+            Assert.AreEqual(checkData[0].DtJisekiSt, result[0].DtJisekiSt);
+            Assert.AreEqual(checkData[0].DtJisekiEnd, result[0].DtJisekiEnd);
+            Assert.AreEqual(checkData[0].DtKosin, result[0].DtKosin);
+
+        }
+
+        [TestMethod]
+        public void ConvertJudgedWorkStatusListUnitTest012()
+        {
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            //テストデータ
+            List<WorkStatusSMBDTO> testData = new List<WorkStatusSMBDTO>();
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 1,
+                CdJissekiStatus = "08",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = new DateTime(2022, 4, 5),
+                DtRaitenYotei = "20220101",
+                DtChudan = new DateTime(2022, 4, 5)
+            });
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 2,
+                CdJissekiStatus = "08",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 3, 5),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220201",
+                DtChudan = new DateTime(2022, 4, 1)
+            });
+
+            // チェック用のデータ
+            List<JudgedWorkStatusModel> checkData = new List<JudgedWorkStatusModel>();
+            checkData.Add(new JudgedWorkStatusModel()
+            {
+                noYoyakuID = "12345",
+                DtRaitenYotei = "20220101",
+                CdSttsWork = "11",
+                CdMaintStat = "10",
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = null,
+                DtKosin = new DateTime(2022, 2, 1)
+            });
+            checkData.Add(new JudgedWorkStatusModel()
+            {
+                noYoyakuID = "12345",
+                DtRaitenYotei = "20220201",
+                CdSttsWork = "11",
+                CdMaintStat = "10",
+                DtJisekiSt = new DateTime(2022, 3, 5),
+                DtJisekiEnd = null,
+                DtKosin = new DateTime(2022, 2, 1)
+            });
+
+            List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
+
+            Assert.AreEqual(checkData.Count, result.Count);
+            for (int i = 0; i < checkData.Count; i++)
+            {
+                Assert.AreEqual(checkData[i].noYoyakuID, result[i].noYoyakuID);
+                Assert.AreEqual(checkData[i].DtRaitenYotei, result[i].DtRaitenYotei);
+                Assert.AreEqual(checkData[i].CdSttsWork, result[i].CdSttsWork);
+                Assert.AreEqual(checkData[i].CdMaintStat, result[i].CdMaintStat);
+                Assert.AreEqual(checkData[i].DtJisekiSt, result[i].DtJisekiSt);
+                Assert.AreEqual(checkData[i].DtJisekiEnd, result[i].DtJisekiEnd);
+                Assert.AreEqual(checkData[i].DtKosin, result[i].DtKosin);
+            }
+        }
+
+        [TestMethod]
+        public void ConvertJudgedWorkStatusListUnitTest013()
+        {
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            //テストデータ
+            List<WorkStatusSMBDTO> testData = new List<WorkStatusSMBDTO>();
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 1,
+                CdJissekiStatus = "03",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 3, 10),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220101",
+                DtChudan = new DateTime(2022, 4, 1)
+            });
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 2,
+                CdJissekiStatus = "09",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 6,
+                DtJisekiSt = new DateTime(2022, 1, 30),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220101",
+                DtChudan = null
+            });
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 2,
+                CdJissekiStatus = "09",
+                DtKosin = new DateTime(2022, 4, 1),
+                NoJiseki = 2,
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220101",
+                DtChudan = null
+            });
+            testData.Add(new WorkStatusSMBDTO()
+            {
+                noYoyakuID = "12345",
+                CdYoykMsai = 3,
+                CdJissekiStatus = "07",
+                DtKosin = new DateTime(2022, 2, 1),
+                NoJiseki = 1,
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtRaitenYotei = "20220201",
+                DtChudan = null
+            });
+
+            // チェック用のデータ
+            List<JudgedWorkStatusModel> checkData = new List<JudgedWorkStatusModel>();
+            checkData.Add(new JudgedWorkStatusModel()
+            {
+                noYoyakuID = "12345",
+                DtRaitenYotei = "20220101",
+                CdSttsWork = "11",
+                CdMaintStat = "10",
+                DtJisekiSt = new DateTime(2022, 1, 30),
+                DtJisekiEnd = null,
+                DtKosin = new DateTime(2022, 4, 1)
+            });
+            checkData.Add(new JudgedWorkStatusModel()
+            {
+                noYoyakuID = "12345",
+                DtRaitenYotei = "20220201",
+                CdSttsWork = "11",
+                CdMaintStat = "10",
+                DtJisekiSt = new DateTime(2022, 3, 1),
+                DtJisekiEnd = new DateTime(2022, 4, 1),
+                DtKosin = new DateTime(2022, 2, 1)
+            });
+
+            List<JudgedWorkStatusModel> result = (List<JudgedWorkStatusModel>)privateObject.Invoke("convertJudgedWorkStatusList", testData);
+
+            Assert.AreEqual(checkData.Count, result.Count);
+            for (int i = 0; i < checkData.Count; i++)
+            {
+                Assert.AreEqual(checkData[i].noYoyakuID, result[i].noYoyakuID);
+                Assert.AreEqual(checkData[i].DtRaitenYotei, result[i].DtRaitenYotei);
+                Assert.AreEqual(checkData[i].CdSttsWork, result[i].CdSttsWork);
+                Assert.AreEqual(checkData[i].CdMaintStat, result[i].CdMaintStat);
+                Assert.AreEqual(checkData[i].DtJisekiSt, result[i].DtJisekiSt);
+                Assert.AreEqual(checkData[i].DtJisekiEnd, result[i].DtJisekiEnd);
+                Assert.AreEqual(checkData[i].DtKosin, result[i].DtKosin);
+            }
+        }
         #endregion
 
 
