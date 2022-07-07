@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using System.Linq;
@@ -14,6 +15,44 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
     [TestClass]
     public class VehicleWorkStatusServiceUnitTest
     {
+
+        #region GetInStoreVehicleメソッドの単体テストケース
+
+        [TestMethod]
+        public void GetInStoreVehicleUnitTest001_016()
+        {
+
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+            CommonKey ck = new CommonKey() { 
+                KaisyaCd = "UT",
+                TenpoCd = "U01"
+            };
+            targetClass.SetFromDate("20220407");
+            targetClass.GetInStoreVehicle(ck);
+
+            Assert.IsTrue(true);
+
+        }
+
+        [TestMethod]
+        public void GetInStoreVehicleUnitTest_0Cnt()
+        {
+
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+            CommonKey ck = new CommonKey()
+            {
+                KaisyaCd = "UT",
+                TenpoCd = "U99"
+            };
+            targetClass.SetFromDate("20990707");
+            targetClass.GetInStoreVehicle(ck);
+
+            Assert.IsTrue(true);
+
+        }
+        #endregion
 
         #region convertJudgedWorkStatusListメソッドの単体テストケース
 
