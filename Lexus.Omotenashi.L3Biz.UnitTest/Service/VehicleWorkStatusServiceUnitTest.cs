@@ -1141,6 +1141,175 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
             Assert.AreEqual("01", value);
         }
 
+
+
+        #endregion
+
+
+
+        #region CheckChangedWorkStatus
+
+        [TestMethod]
+        public void CheckChangedWorkStatus185()
+        {
+            // PrivateObjectを作成して、AddValueメソッドを呼び出す
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            WorkStatusModel tesinput = new WorkStatusModel()
+            {
+                CdSttsWorkUpd = "11",
+                CdSttsWorkCurrent = "11",
+                CdMaintStatUpd = "30",
+                CdMaintStatCurrent = "30",
+                DtJisekiStUpd = DateTime.Parse("2022-01-01"),
+                DtJisekiStCurrent = DateTime.Parse("2022-01-01"),
+                DtJisekiEndUpd = DateTime.Parse("2022-06-01"),
+                DtJisekiEndCurrent = DateTime.Parse("2022-06-01")
+
+            };
+            bool isUpdate = (bool)privateObject.Invoke("CheckChangedWorkStatus", tesinput);
+
+                Assert.IsFalse(isUpdate);
+
+
+        }
+
+        [TestMethod]
+        public void CheckChangedWorkStatus186()
+        {
+            // PrivateObjectを作成して、AddValueメソッドを呼び出す
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            WorkStatusModel tesinput = new WorkStatusModel()
+            {
+                CdSttsWorkUpd = "11",
+                CdSttsWorkCurrent = "11",
+                CdMaintStatUpd = "30",
+                CdMaintStatCurrent = "30",
+                DtJisekiStUpd = DateTime.Parse("2022-01-01"),
+                DtJisekiStCurrent = DateTime.Parse("2022-01-01"),
+                DtJisekiEndUpd = null,
+                DtJisekiEndCurrent = null
+
+            };
+            bool isUpdate = (bool)privateObject.Invoke("CheckChangedWorkStatus", tesinput);
+
+            Assert.IsFalse(isUpdate);
+
+        }
+
+        [TestMethod]
+        public void CheckChangedWorkStatus187()
+        {
+            // PrivateObjectを作成して、AddValueメソッドを呼び出す
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            WorkStatusModel tesinput = new WorkStatusModel()
+            {
+                CdSttsWorkUpd = "11",
+                CdSttsWorkCurrent = "12",
+                CdMaintStatUpd = "30",
+                CdMaintStatCurrent = "30",
+                DtJisekiStUpd = DateTime.Parse("2022-01-01"),
+                DtJisekiStCurrent = DateTime.Parse("2022-01-01"),
+                DtJisekiEndUpd = DateTime.Parse("2022-06-01"),
+                DtJisekiEndCurrent = DateTime.Parse("2022-06-01")
+
+            };
+            bool isUpdate = (bool)privateObject.Invoke("CheckChangedWorkStatus", tesinput);
+
+
+            Assert.IsTrue(isUpdate);
+
+        }
+
+        [TestMethod]
+        public void CheckChangedWorkStatus188()
+        {
+            // PrivateObjectを作成して、AddValueメソッドを呼び出す
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            WorkStatusModel tesinput = new WorkStatusModel()
+            {
+                CdSttsWorkUpd = "11",
+                CdSttsWorkCurrent = "11",
+                CdMaintStatUpd = "10",
+                CdMaintStatCurrent = "30",
+                DtJisekiStUpd = DateTime.Parse("2022-01-01"),
+                DtJisekiStCurrent = DateTime.Parse("2022-01-01"),
+                DtJisekiEndUpd = DateTime.Parse("2022-06-01"),
+                DtJisekiEndCurrent = DateTime.Parse("2022-06-01")
+
+            };
+            bool isUpdate = (bool)privateObject.Invoke("CheckChangedWorkStatus", tesinput);
+
+
+            Assert.IsTrue(isUpdate);
+
+        }
+
+        [TestMethod]
+        public void CheckChangedWorkStatus189()
+        {
+            // PrivateObjectを作成して、AddValueメソッドを呼び出す
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            WorkStatusModel tesinput = new WorkStatusModel()
+            {
+                CdSttsWorkUpd = "11",
+                CdSttsWorkCurrent = "11",
+                CdMaintStatUpd = "30",
+                CdMaintStatCurrent = "30",
+                DtJisekiStUpd = DateTime.Parse("2022-02-01"),
+                DtJisekiStCurrent = DateTime.Parse("2022-01-01"),
+                DtJisekiEndUpd = DateTime.Parse("2022-06-01"),
+                DtJisekiEndCurrent = DateTime.Parse("2022-06-01")
+
+            };
+            bool isUpdate = (bool)privateObject.Invoke("CheckChangedWorkStatus", tesinput);
+
+
+            Assert.IsTrue(isUpdate);
+
+        }
+
+        [TestMethod]
+        public void CheckChangedWorkStatus190()
+        {
+            // PrivateObjectを作成して、AddValueメソッドを呼び出す
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+
+            var privateObject = new PrivateObject(targetClass);
+            WorkStatusModel tesinput = new WorkStatusModel()
+            {
+                CdSttsWorkUpd = "11",
+                CdSttsWorkCurrent = "11",
+                CdMaintStatUpd = "30",
+                CdMaintStatCurrent = "30",
+                DtJisekiStUpd = DateTime.Parse("2022-01-01"),
+                DtJisekiStCurrent = DateTime.Parse("2022-01-01"),
+                DtJisekiEndUpd = DateTime.Parse("2022-07-01"),
+                DtJisekiEndCurrent = DateTime.Parse("2022-06-01")
+
+            };
+            bool isUpdate = (bool)privateObject.Invoke("CheckChangedWorkStatus", tesinput);
+
+
+            Assert.IsTrue(isUpdate);
+
+        }
+
         #endregion
     }
 }
