@@ -54,6 +54,30 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
         }
         #endregion
 
+
+        #region GetChangedWorkStatusメソッドの単体テストケース
+
+        [TestMethod]
+        public void GetChangedWorkStatusUnitTest152_156()
+        {
+
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+            CommonKey ck = new CommonKey()
+            {
+                KaisyaCd = "UT",
+                TenpoCd = "U05"
+            };
+            targetClass.SetFromDate("20220407");
+            targetClass.GetInStoreVehicle(ck);
+            targetClass.SetLastUpdateDate(DateTime.Parse("2022-07-07 08:00:00"));
+            List<WorkStatusModel> result = targetClass.GetChangedWorkStatus(ck);
+
+            Assert.AreEqual( 4,result.Count);
+
+        }
+        #endregion
+
         #region convertJudgedWorkStatusListメソッドの単体テストケース
 
         [TestMethod]
@@ -123,7 +147,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -171,7 +195,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = null,
                 DtRaitenYotei = "20220101",
@@ -279,7 +303,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -291,7 +315,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -339,7 +363,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = null,
                 DtRaitenYotei = "20220101",
@@ -351,7 +375,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = null,
                 DtRaitenYotei = "20220101",
@@ -471,7 +495,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -483,7 +507,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220201",
@@ -543,7 +567,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -555,7 +579,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -567,7 +591,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 3,
                 CdJissekiStatus = "07",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220201",
@@ -627,7 +651,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "08",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 2, 1),
                 DtJisekiEnd = new DateTime(2022, 2, 1),
                 DtRaitenYotei = "20220101",
@@ -675,7 +699,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -687,7 +711,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "08",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 6),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -735,7 +759,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "08",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 5),
                 DtRaitenYotei = "20220101",
@@ -747,7 +771,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "08",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 5),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220201",
@@ -807,7 +831,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 1,
                 CdJissekiStatus = "03",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 10),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -819,7 +843,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 6,
+                NoJiseki = (6).ToString(),
                 DtJisekiSt = new DateTime(2022, 1, 30),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -831,7 +855,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 2,
                 CdJissekiStatus = "09",
                 DtKosin = new DateTime(2022, 4, 1),
-                NoJiseki = 2,
+                NoJiseki = (2).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220101",
@@ -843,7 +867,7 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
                 CdYoykMsai = 3,
                 CdJissekiStatus = "07",
                 DtKosin = new DateTime(2022, 2, 1),
-                NoJiseki = 1,
+                NoJiseki = (1).ToString(),
                 DtJisekiSt = new DateTime(2022, 3, 1),
                 DtJisekiEnd = new DateTime(2022, 4, 1),
                 DtRaitenYotei = "20220201",
