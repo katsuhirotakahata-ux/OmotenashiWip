@@ -181,7 +181,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 実績番号
         /// </summary>
         [Column("NO_JISEKI")]
-        public int? NoJiseki { get; set; }
+        public string NoJiseki { get; set; }
 
         /// <summary>
         /// 来店予定日
