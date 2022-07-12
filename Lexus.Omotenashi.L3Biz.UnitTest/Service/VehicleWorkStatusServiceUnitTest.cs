@@ -54,6 +54,28 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
         }
         #endregion
 
+        #region GetChangedWorkEndメソッドの単体テストケース
+
+        [TestMethod]
+        public void GetChangedWorkEnd_061_090()
+        {
+
+            L3ServiceContext l3Context = new L3ServiceContext("TEST01");
+            VehicleWorkStatusSerive targetClass = new Lexus.Omotenashi.L3Biz.Service.Api.VehicleWorkStatusSerive(l3Context);
+            CommonKey ck = new CommonKey()
+            {
+                KaisyaCd = "UT",
+                TenpoCd = "U03"
+            };
+            targetClass.SetFromDate("20220407");
+            targetClass.GetInStoreVehicle(ck);
+            targetClass.SetLastUpdateDate(DateTime.Parse("2022-07-07 08:00:00"));
+            List<WorkEndDateModel> result = targetClass.GetChangedWorkEnd(ck);
+
+            Assert.AreEqual(4, result.Count);
+
+        }
+        #endregion
 
         #region GetChangedWorkStatusメソッドの単体テストケース
 
