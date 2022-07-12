@@ -353,105 +353,114 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="dto">次期i-CROP-J来店予定情報</param>
         private void ReplaceTradeInVehicle(string cdKaisya, QueryResult resultTradeInVehicle, ref GetJikiICJReservationBatchDTO dto)
         {
-            // 納期CS引取車の取得結果のチェック
-            // 取得結果がNGである場合はログを出力して置換処理を中断
-            if (!resultTradeInVehicle.done)
+            try
             {
-                Log.Warn("納期CS引取車の取得に失敗しました (お客様コード=" + dto.OkyakusamaCode + ")");
-                return;
-            }
-            // 取得件数が0件である場合も引取車なしとして中断
-            else if (resultTradeInVehicle.size == 0)
-            {
-                return;
-            }
-
-            // 納期CS引取車の抽出項目の取得
-            XmlElement[] xml = resultTradeInVehicle.records[0].Any;
-            IEnumerable<XmlElement> xmlItem = xml.Where(x => x.LocalName == "tcrm__TorokuNo__r");
-            XmlNodeList nodeList = xmlItem.First().ChildNodes;
-            XmlNodeList nodeList2 = nodeList.Cast<XmlNode>().Where(x => x.LocalName == "tcrm__TorokuNoRikushiMeisho__r").First().ChildNodes;
-
-            // 納期CS引取車.登録No
-            string torokuNo = nodeList.Cast<XmlNode>().Where(x => x.LocalName == "Name").First().InnerText;
-            // 納期CS引取車.陸支名称
-            string rikushiName = nodeList2.Cast<XmlNode>().Where(x => x.LocalName == "Name").First().InnerText;
-
-            // 登録ＮＯ車種区分、登録ＮＯ業態コード、登録ＮＯ整理番号の取得処理
-            string torokuNoShashuKubun = null;  // 登録ＮＯ車種区分
-            string torokuNoGyotaiCode = null;   // 登録ＮＯ業態コード
-            string torokuNoSeiriBango = null;   // 登録ＮＯ整理番号
-
-            // 納期CS引取車.登録Noを1文字ずつ抽出して登録ＮＯ車種区分、登録ＮＯ業態コード、登録ＮＯ整理番号を組み立てる
-            for (int index = torokuNo.Length - 1; index >= 0; index--)
-            {
-                string oneChar = torokuNo.Substring(index, 1);
-
-                // 登録ＮＯ業態コードが未設定かつ、対象が半角数字、全角数字である場合
-                if (torokuNoGyotaiCode == null && Regex.IsMatch(oneChar, @"[0-9０-９]")) 
+                // 納期CS引取車の取得結果のチェック
+                // 取得結果がNGである場合はログを出力して置換処理を中断
+                if (!resultTradeInVehicle.done)
                 {
-                    // 半角数字に統一して登録ＮＯ整理番号に設定
-                    torokuNoSeiriBango = ConvertOneChar(oneChar) + torokuNoSeiriBango;
+                    Log.Warn("納期CS引取車の取得に失敗しました (お客様コード=" + dto.OkyakusamaCode + ")");
+                    return;
                 }
-                // 登録ＮＯ整理番号が設定済かつ、登録ＮＯ業態コードが未設定かつ、
-                // 対象がかな、全角カナ、半角ｶﾅ、全角ローマ字、半角ﾛｰﾏ字である場合
-                else if (torokuNoSeiriBango != null && torokuNoGyotaiCode == null
-                    && Regex.IsMatch(oneChar, @"[あ-んア-ンｱ-ﾝａ-ｚＡ-Ｚa-zA-Z]"))
+                // 取得件数が0件である場合も引取車なしとして中断
+                else if (resultTradeInVehicle.size == 0)
                 {
-                    // 半角文字に統一して登録ＮＯ業態コードに設定
-                    torokuNoGyotaiCode = ConvertOneChar(oneChar);
+                    return;
                 }
-                // 登録ＮＯ業態コードが設定済かつ、
-                // 対象文字が半角数字、全角数字、全角ローマ字、半角ﾛｰﾏ字である場合
-                else if (torokuNoGyotaiCode != null
-                    && Regex.IsMatch(oneChar, @"[0-9０-９ａ-ｚＡ-Ｚa-zA-Z]"))
-                {
-                    // 半角文字に統一して登録ＮＯ車種区分に設定
-                    torokuNoShashuKubun = ConvertOneChar(oneChar) + torokuNoShashuKubun;
-                }
-            }
 
-            // 抽出値のチェック
-            // 該当する場合は中断
-            if (
-                // 登録ＮＯ車種区分のチェック
-                (string.IsNullOrEmpty(torokuNoShashuKubun) 
-                    || !(torokuNoShashuKubun.Length >= 1 && torokuNoShashuKubun.Length <= 3))
-                // 登録ＮＯ業態コードのチェック
-                || (string.IsNullOrEmpty(torokuNoGyotaiCode)
-                    || torokuNoGyotaiCode.Length != 1)
-                // 登録ＮＯ整理番号のチェック
-                || (string.IsNullOrEmpty(torokuNoSeiriBango)
-                    || !(torokuNoSeiriBango.Length >= 1 && torokuNoSeiriBango.Length <= 4))
-                // 陸支名称のチェック
-                || string.IsNullOrEmpty(rikushiName))
+                // 納期CS引取車の抽出項目の取得
+                XmlElement[] xml = resultTradeInVehicle.records[0].Any;
+                IEnumerable<XmlElement> xmlItem = xml.Where(x => x.LocalName == "tcrm__TorokuNo__r");
+                XmlNodeList nodeList = xmlItem.First().ChildNodes;
+                XmlNodeList nodeList2 = nodeList.Cast<XmlNode>().Where(x => x.LocalName == "tcrm__TorokuNoRikushiMeisho__r").First().ChildNodes;
+
+                // 納期CS引取車.登録No
+                string torokuNo = nodeList.Cast<XmlNode>().Where(x => x.LocalName == "Name").First().InnerText;
+                // 納期CS引取車.陸支名称
+                string rikushiName = nodeList2.Cast<XmlNode>().Where(x => x.LocalName == "Name").First().InnerText;
+
+                // 登録ＮＯ車種区分、登録ＮＯ業態コード、登録ＮＯ整理番号の取得処理
+                string torokuNoShashuKubun = null;  // 登録ＮＯ車種区分
+                string torokuNoGyotaiCode = null;   // 登録ＮＯ業態コード
+                string torokuNoSeiriBango = null;   // 登録ＮＯ整理番号
+
+                // 納期CS引取車.登録Noを1文字ずつ抽出して登録ＮＯ車種区分、登録ＮＯ業態コード、登録ＮＯ整理番号を組み立てる
+                for (int index = torokuNo.Length - 1; index >= 0; index--)
+                {
+                    string oneChar = torokuNo.Substring(index, 1);
+
+                    // 登録ＮＯ業態コードが未設定かつ、対象が半角数字、全角数字である場合
+                    if (torokuNoGyotaiCode == null && Regex.IsMatch(oneChar, @"[0-9０-９]"))
+                    {
+                        // 半角数字に統一して登録ＮＯ整理番号に設定
+                        torokuNoSeiriBango = ConvertOneChar(oneChar) + torokuNoSeiriBango;
+                    }
+                    // 登録ＮＯ整理番号が設定済かつ、登録ＮＯ業態コードが未設定かつ、
+                    // 対象がかな、全角カナ、半角ｶﾅ、全角ローマ字、半角ﾛｰﾏ字である場合
+                    else if (torokuNoSeiriBango != null && torokuNoGyotaiCode == null
+                        && Regex.IsMatch(oneChar, @"[あ-んア-ンｱ-ﾝａ-ｚＡ-Ｚa-zA-Z]"))
+                    {
+                        // 半角文字に統一して登録ＮＯ業態コードに設定
+                        torokuNoGyotaiCode = ConvertOneChar(oneChar);
+                    }
+                    // 登録ＮＯ業態コードが設定済かつ、
+                    // 対象文字が半角数字、全角数字、全角ローマ字、半角ﾛｰﾏ字である場合
+                    else if (torokuNoGyotaiCode != null
+                        && Regex.IsMatch(oneChar, @"[0-9０-９ａ-ｚＡ-Ｚa-zA-Z]"))
+                    {
+                        // 半角文字に統一して登録ＮＯ車種区分に設定
+                        torokuNoShashuKubun = ConvertOneChar(oneChar) + torokuNoShashuKubun;
+                    }
+                }
+
+                // 抽出値のチェック
+                // 該当する場合は中断
+                if (
+                    // 登録ＮＯ車種区分のチェック
+                    (string.IsNullOrEmpty(torokuNoShashuKubun)
+                        || !(torokuNoShashuKubun.Length >= 1 && torokuNoShashuKubun.Length <= 3))
+                    // 登録ＮＯ業態コードのチェック
+                    || (string.IsNullOrEmpty(torokuNoGyotaiCode)
+                        || torokuNoGyotaiCode.Length != 1)
+                    // 登録ＮＯ整理番号のチェック
+                    || (string.IsNullOrEmpty(torokuNoSeiriBango)
+                        || !(torokuNoSeiriBango.Length >= 1 && torokuNoSeiriBango.Length <= 4))
+                    // 陸支名称のチェック
+                    || string.IsNullOrEmpty(rikushiName))
+                {
+                    Log.Warn("引取車の登録Noの抽出に失敗しました (お客様コード=" + dto.OkyakusamaCode
+                                + ", 登録No=" + torokuNo
+                                + ", 陸支名称=" + rikushiName + ")");
+                    return;
+                }
+
+                // 陸支コードの取得
+                // 納期CS引取車.陸支名称から空白を除去
+                string rikushiNameRemovedSpace = rikushiName.Trim();
+                string cdRikusi = GetCdRikusi(cdKaisya, rikushiNameRemovedSpace);
+
+                // 陸支コードを取得できなかった場合は中断
+                if (cdRikusi == null)
+                {
+                    Log.Warn("陸支コードの取得に失敗しました (会社コード=" + cdKaisya
+                                + ", 陸支名称=" + rikushiName
+                                + ", お客様コード=" + dto.OkyakusamaCode + ")");
+                    return;
+                }
+
+                // 車両情報の置換
+                dto.TorokuNoShashuKubun2 = torokuNoShashuKubun;
+                dto.TorokuNoGyotaiCode2 = torokuNoGyotaiCode;
+                dto.TorokuNoSeiriBango2 = torokuNoSeiriBango;
+                dto.RikushiName2 = rikushiNameRemovedSpace;
+                dto.RikushiCode2 = cdRikusi;
+            }
+            catch (Exception ex)
             {
-                Log.Warn("引取車の登録Noの抽出に失敗しました (お客様コード=" + dto.OkyakusamaCode
-                            + ", 登録No=" + torokuNo
-                            + ", 陸支名称=" + rikushiName + ")");
+                Log.Warn("納期CS引取車の取得で問題が発生しました。エラー内容は次のログをご確認ください (お客様コード=" + dto.OkyakusamaCode + ")");
+                Log.Warn(ex.Message);
                 return;
             }
-
-            // 陸支コードの取得
-            // 納期CS引取車.陸支名称から空白を除去
-            string rikushiNameRemovedSpace = rikushiName.Trim();
-            string cdRikusi = GetCdRikusi(cdKaisya, rikushiNameRemovedSpace);
-
-            // 陸支コードを取得できなかった場合は中断
-            if (cdRikusi == null)
-            {
-                Log.Warn("陸支コードの取得に失敗しました (会社コード=" + cdKaisya
-                            + ", 陸支名称=" + rikushiName
-                            + ", お客様コード=" + dto.OkyakusamaCode + ")");
-                return;
-            }
-
-            // 車両情報の置換
-            dto.TorokuNoShashuKubun2 = torokuNoShashuKubun;
-            dto.TorokuNoGyotaiCode2 = torokuNoGyotaiCode;
-            dto.TorokuNoSeiriBango2 = torokuNoSeiriBango;
-            dto.RikushiName2 = rikushiNameRemovedSpace;
-            dto.RikushiCode2 = cdRikusi;
         }
 
         /// <summary>
