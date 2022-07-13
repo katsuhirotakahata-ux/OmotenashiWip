@@ -222,13 +222,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sb.AppendLine("     AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE");
                 sb.AppendLine("     AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)");
                 sb.AppendLine("     AND TBSA005G.DT_KOSIN < SYSDATE");
-                sb.AppendLine("   LEFT JOIN TBSA009G@ai21j TBSA009G ");
+                sb.AppendLine("   INNER JOIN TBSA009G@ai21j TBSA009G ");
                 sb.AppendLine("      ON TBSA005G.CD_KAISYA = TBSA009G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA005G.CD_TENPO = TBSA009G.CD_TENPO ");
                 sb.AppendLine("     AND TBSA005G.NO_YOYAKUID = TBSA009G.NO_YOYAKUID ");
                 sb.AppendLine("     AND TBSA005G.CD_YOYKMSAI = TBSA009G.CD_YOYKMSAI ");
-                sb.AppendLine("     AND TBSA005G.NO_GENJSEKI = TBSA009G.NO_JISEKI ");
                 sb.AppendLine("     AND TBSA009G.MJ_SAKUJYO = :NOT_DELETE ");
+                sb.AppendLine("     AND TBSA009G.KB_JISEKI = :SAGYO ");
                 sb.AppendLine("   LEFT JOIN TBSA010G@ai21j TBSA010G ");
                 sb.AppendLine("      ON TBSA009G.CD_KAISYA = TBSA010G.CD_KAISYA ");
                 sb.AppendLine("     AND TBSA009G.CD_TENPO = TBSA010G.CD_TENPO ");
@@ -260,6 +260,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
                 cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
                 cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
+                cmd.Add(":SAGYO", L3Constant.DB_SMB.KBN_JISEKI.SAGYO);
 
                 // コマンド実行
                 var dt = new DataTable();

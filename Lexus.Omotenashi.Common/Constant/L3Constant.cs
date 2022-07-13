@@ -1943,6 +1943,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WAIT = "0";
             }
 
+            /// <summary>
+            /// 実績区分
+            /// </summary>
+            public static class KBN_JISEKI
+            {
+                /// <summary>
+                /// 1:作業
+                /// </summary>
+                public const string SAGYO = "1";
+            }
+
         }
 
         #endregion
