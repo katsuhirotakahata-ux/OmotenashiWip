@@ -491,7 +491,7 @@ L3Common = {
         var elm = $(sel)
         if (elm.length > 0) {
             var str = elm.text()
-            while (str.length > 0 && elm[0].scrollHeight != elm.height()) {
+            while (str.length > 0 && elm[0].scrollHeight > elm.height()) {
                 str = str.substr(0, str.length - 1)
                 elm.text(str + '…')
             }
