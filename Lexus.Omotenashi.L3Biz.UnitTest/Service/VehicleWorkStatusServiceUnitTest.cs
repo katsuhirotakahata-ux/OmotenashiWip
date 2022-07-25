@@ -6,9 +6,12 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.Repository;
+using Lexus.Omotenashi.L3DbAccess;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using Lexus.Omotenashi.L3DbAccess.Repository.Api;
 
 namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
 {
@@ -33,6 +36,43 @@ namespace Lexus.Omotenashi.L3Biz.UnitTest.Service
 
             Assert.IsTrue(true);
 
+        }
+
+        [TestMethod]
+        public void GetWorkEndDateTime017_060()
+        {
+            L3DbAccessContext L3DbContext = new L3DbAccessContext("TEST01");
+            VehicleWorkStatusRepository targetRepository = new VehicleWorkStatusRepository(L3DbContext);
+            List<string> yoyakuIdList = new List<string>();
+            yoyakuIdList.Add("2207081017");
+            yoyakuIdList.Add("2207081018");
+            yoyakuIdList.Add("2207081019");
+            yoyakuIdList.Add("2207081020");
+            yoyakuIdList.Add("2207081022");
+            yoyakuIdList.Add("2207081024");
+            yoyakuIdList.Add("2207081027");
+            yoyakuIdList.Add("2207081030");
+            yoyakuIdList.Add("2207081032");
+            yoyakuIdList.Add("2207081034");
+            yoyakuIdList.Add("2207081036");
+            yoyakuIdList.Add("2207081038");
+            yoyakuIdList.Add("2207081040");
+            yoyakuIdList.Add("2207081042");
+            yoyakuIdList.Add("2207081044");
+            yoyakuIdList.Add("2207081046");
+            yoyakuIdList.Add("2207081047");
+            yoyakuIdList.Add("2207081049");
+            yoyakuIdList.Add("2207081051");
+            yoyakuIdList.Add("2207081052");
+            yoyakuIdList.Add("2207081054");
+            yoyakuIdList.Add("2207081056");
+            yoyakuIdList.Add("2207081057");
+            yoyakuIdList.Add("2207081059");
+
+            List<ChangedWorkEndDateDTO> result = L3DbContext.VehicleWorkStatus.GetWorkEndDateTime("UT", "U02", yoyakuIdList);
+
+            //Assert.AreEqual(22, result.Count);
+            Assert.AreEqual(39, result.Count);
         }
 
         [TestMethod]
