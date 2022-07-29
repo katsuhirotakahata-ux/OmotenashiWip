@@ -455,6 +455,7 @@
     <Content Include="Image\pop_bg011.png" />
     <Content Include="Image\pop_bg_info.png" />
     <Content Include="Image\pop_bg_purpose.png" />
+    <Content Include="Image\Common\potal_icon.png" />
     <Content Include="Image\purpose_button_bg01.png" />
     <Content Include="Image\purpose_button_bg02.png" />
     <Content Include="Image\reservation_select.png" />

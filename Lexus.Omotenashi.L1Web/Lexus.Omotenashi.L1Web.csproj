@@ -562,6 +562,7 @@
     <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\Common\dropdown2.png" />
     <Content Include="Image\Common\human1.png" />
+    <Content Include="Image\Common\potal_icon.png" />
     <Content Include="Image\Common\Search1.png" />
     <Content Include="Image\Common\vehicle1.png" />
     <Content Include="Image\data.png" />

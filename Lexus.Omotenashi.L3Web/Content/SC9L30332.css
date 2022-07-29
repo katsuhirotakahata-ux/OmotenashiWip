@@ -60,6 +60,13 @@
     width: calc(100% + 25px);
 }
 
+/* Edge対応後課題No.4にて追加
+   端末の解像度/デスクトップ拡大率/ブラウザ拡大率の組合せで
+   各フロア要素にスクロールバーが表示されないように
+   スクロールバーを非表示にする。 */
+.TFloorChipArea::-webkit-scrollbar{
+    display: none;
+}
 
 .scrollArrowUp {
     float: left;
@@ -217,6 +224,14 @@
     /*スクロール対応*/
     overflow-y: auto;
     width: calc(100% + 25px);
+}
+
+/* Edge対応後課題No.4にて追加
+   端末の解像度/デスクトップ拡大率/ブラウザ拡大率の組合せで
+   SCエリアにスクロールバーが表示されないように
+   スクロールバーを非表示にする。 */
+.SCChipArea::-webkit-scrollbar {
+    display: none;
 }
 
 /* 応対SC */
