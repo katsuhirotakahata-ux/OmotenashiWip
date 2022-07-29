@@ -32,6 +32,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("DT_KOSIN")]
         public DateTime DtKosin { get; set; }
+
+        /// <summary>
+        /// 納車区分
+        /// </summary>
+        [Column("KB_NOUSYA")]
+        public string KbNousya { get; set; }
+
+        /// <summary>
+        /// 来店予定日
+        /// </summary>
+        [Column("DT_RAITEN_YOTEI")]
+        public string DtRaitenYotei { get; set; }
+
+        /// <summary>
+        /// 工程区分
+        /// </summary>
+        [Column("KB_KOUTEI")]
+        public string KbKoutei { get; set; }
     }
 
     /// <summary>
@@ -58,6 +76,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdSMBYoyaku { get; set; }
 
         /// <summary>
+        /// 予定年月日
+        /// </summary>
+        [Column("DT_YOYAKU")]
+        public string DtYoyaku { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
@@ -74,6 +98,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_STTSWORK")]
         public string CdSttsWork { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時
+        /// </summary>
+        [Column("DT_MAINTST")]
+        public DateTime DtMaintSt { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        [Column("DT_MAINTED")]
+        public DateTime DtMaintEd { get; set; }
+
+        /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        [Column("CD_MAINTSTAT")]
+        public string CdMaintStat { get; set; }
 
         /// <summary>
         /// 作業完了予定年月日
@@ -106,10 +148,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string noYoyakuID { get; set; }
 
         /// <summary>
-        /// SMB工程区分
+        /// 予約明細ID
         /// </summary>
-        [Column("KB_KOUTEI")]
-        public string KbKoutei { get; set; }
+        [Column("CD_YOYKMSAI")]
+        public int CdYoykMsai { get; set; }
 
         /// <summary>
         /// SMB作業実績
@@ -124,64 +166,34 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public DateTime DtKosin { get; set; }
 
         /// <summary>
-        /// 中断日時
+        /// 実績開始日時
+        /// </summary>
+        [Column("DT_JISEKIST")]
+        public DateTime? DtJisekiSt { get; set; }
+
+        /// <summary>
+        /// 実績終了日時
+        /// </summary>
+        [Column("DT_JISEKIEN")]
+        public DateTime? DtJisekiEnd { get; set; }
+
+        /// <summary>
+        /// 実績番号
+        /// </summary>
+        [Column("NO_JISEKI")]
+        public string NoJiseki { get; set; }
+
+        /// <summary>
+        /// 来店予定日
+        /// </summary>
+        [Column("DT_RAITEN_YOTEI")]
+        public string DtRaitenYotei { get; set; }
+
+        /// <summary>
+        /// 中断日時(ストール中断補足情報DBのデータ作成日時)
         /// </summary>
         [Column("DT_CHUDAN")]
-        public string DtChudan { get; set; }
-    }
-
-    /// <summary>
-    /// 作業実績
-    /// </summary>
-    public class WorkStatusDTO
-    {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public string CdRtt { get; set; }
-
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public string CdVcl { get; set; }
-
-        /// <summary>
-        /// おもてなし作業ｽﾃｰﾀｽ
-        /// </summary>
-        [Column("CD_STTSWORK")]
-        public string CdWorkStatus { get; set; }
-
-        /// <summary>
-        /// SMB工程区分
-        /// </summary>
-        [Column("KB_KOUTEI")]
-        public string KbKoutei { get; set; }
-        
-        /// <summary>
-        /// SMB作業実績
-        /// </summary>
-        [Column("CD_JISEKIST")]
-        public string CdJissekiStatus { get; set; }
-
-        /// <summary>
-        /// 更新日時
-        /// </summary>
-        [Column("DT_KOSIN")]
-        public DateTime DtKosin { get; set; }
-
-        /// <summary>
-        /// 中断日時
-        /// </summary>
-        [Column("DT_CHUDAN")]
-        public string DtChudan { get; set; }
-
-        /// <summary>
-        /// 受付日時
-        /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        public DateTime? DtChudan { get; set; }
     }
 
     /// <summary>

@@ -686,6 +686,14 @@ td[rowspan="1"] .table .L30337-chip-wrap {
     width: calc(100% + 25px);
 }
 
+/* Edge対応後課題No.1にて追加
+   端末の解像度/デスクトップ拡大率/ブラウザ拡大率の組合せで
+   SCエリアのレイアウトが崩れないように
+   スクロールバーを非表示にする。 */
+.SCChipArea::-webkit-scrollbar {
+    display: none;
+}
+
 /* 応対SC */
 .divScWrap {
     position: absolute;

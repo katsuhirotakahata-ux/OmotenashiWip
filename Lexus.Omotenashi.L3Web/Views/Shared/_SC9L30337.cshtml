@@ -174,7 +174,14 @@
                 <tr>
                     <td colspan="2" class="L30337-tdModel">
                         <div class="L30337-divModelWrap">
-                            <p>@Model.Vehicle</p>
+                            @if (string.IsNullOrEmpty(Model.Vehicle))
+                            {
+                                // 応対SC紐付時にabsolute要素の高さが親要素に反映されず
+                                // 背景色が表示できない事象回避の為に全角スペース文字をセット
+                                <p>　</p>
+                            }else{
+                                <p>@Model.Vehicle</p>
+                            }
                             <div id="L30337_TagName_@Model.Id" class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
                                 <p id="L30337_ScName_@Model.Id">@Model.ScName</p>
                             </div>

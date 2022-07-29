@@ -364,8 +364,8 @@ namespace Lexus.Omotenashi.L3Batch
                 // エラーログ出力
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                Log.Error(string.Format(" *** UpdateChangedWorkEnd 失敗 *** CdRtt:{0} CdJisseki:{1} CdVcl:{2} CdWorkStatus:{3} DtChudan:{4} DtKosin:{5}"
-                                        , info.CdRtt, info.CdJissekiStatus, info.CdVcl, info.CdWorkStatus, info.DtChudan, info.DtKosin));
+                Log.Error(string.Format(" *** UpdateWorkStatus 失敗 *** CdRtt:{0} CdVcl:{1} CdSttsWorkUpd:{2} CdMaintStatUpd:{3} DtJisekiStUpd:{4} DtJisekiEndUpd:{5} DtKosin:{6}"
+                                        , info.CdRtt, info.CdVcl, info.CdSttsWorkUpd, info.CdMaintStatUpd, info.DtJisekiStUpd, info.DtJisekiEndUpd,info.DtKosin));
 
                 // ロールバック
                 cont.Abort();
