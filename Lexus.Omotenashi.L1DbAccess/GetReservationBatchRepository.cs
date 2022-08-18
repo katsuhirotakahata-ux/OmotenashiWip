@@ -2092,10 +2092,8 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="DD_CurrentDate">処理当日</param>
-        /// <param name="DD_LastupdateFrom">最新更新日自</param>
-        /// <param name="DD_LastupdateTo">最新更新日至</param>
         /// <returns></returns>
-        public List<ReservationDeleteCheckDTO> GetReservationModifiedYoyakuDt(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        public List<ReservationDeleteCheckDTO> GetReservationModifiedYoyakuDt(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -2119,9 +2117,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE G001.CD_KAISYA=:CD_Kaisya AND G001.CD_TENPO=:CD_Tenpo ");
             sb.AppendLine(" AND (G001.KB_NOUSYA = '0'  ");        //納車区分が「待ち」
             sb.AppendLine("      OR T101.CD_NYUSYUKKO = '10')  "); //または変更前が「待ち」
-            sb.AppendLine(" AND GREATEST( NVL(G001.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
-            sb.AppendLine("          ,NVL(G005.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')))  ");
-            sb.AppendLine(" BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND G001.MJ_SAKUJYO='0' ");
             sb.AppendLine(" AND G005.MJ_SAKUJYO='0' ");
             sb.AppendLine(" AND T101.KB_DELETE = '0' ");
@@ -2134,8 +2129,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
-            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);
 
             DataTable dt = new DataTable();

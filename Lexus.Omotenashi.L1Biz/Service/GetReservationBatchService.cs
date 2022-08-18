@@ -229,7 +229,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // 来店予定日が変更された予約削除
             //来店予定日が変更された予約情報取得
-            List<ReservationDeleteCheckDTO> dtYoyakuModifiedList = this.DbContext.GetReservationBatch.GetReservationModifiedYoyakuDt(param.strKaisya, param.strTenpo, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
+            List<ReservationDeleteCheckDTO> dtYoyakuModifiedList = this.DbContext.GetReservationBatch.GetReservationModifiedYoyakuDt(param.strKaisya, param.strTenpo, param.strCurrentDate);
 
             //来店予定日変更されたかどうかを判定
             foreach (ReservationDeleteCheckDTO dto in dtYoyakuModifiedList)
