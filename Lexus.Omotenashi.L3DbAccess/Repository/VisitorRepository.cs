@@ -601,17 +601,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                          SELECT L310T.CD_RTT
                               , L310T.CD_TAREA
                               , L310T.CD_CSTMR
-                           FROM TVWL240V L240V
+                           FROM TVWL225T L225T
                      INNER JOIN TVWL310T L310T
-                             ON L240V.CD_KAISYA = L310T.CD_KAISYA
-                            AND L240V.CD_TENPO  = L310T.CD_TENPO
-                            AND L240V.CD_RTT    = L310T.CD_RTT
+                             ON L225T.CD_KAISYA = L310T.CD_KAISYA
+                            AND L225T.CD_TENPO  = L310T.CD_TENPO
+                            AND L225T.CD_RTT    = L310T.CD_RTT
                       LEFT JOIN TVWL301M L301M
                              ON L310T.CD_KAISYA = L301M.CD_KAISYA
                             AND L310T.CD_TENPO  = L301M.CD_TENPO
                             AND L310T.CD_TAREA  = L301M.CD_TAREA
-                          WHERE L240V.CD_KAISYA = :kaisya
-                            AND L240V.CD_TENPO  = :tenpo
+                          WHERE L225T.CD_KAISYA = :kaisya
+                            AND L225T.CD_TENPO  = :tenpo
+                            AND L225T.DT_KENTI  >= TRUNC(SYSDATE-90)
                             AND L310T.KB_DELETE = :noDel
                             AND L310T.DD_TAITEN is NULL
                             AND L301M.CD_TFLOOR = :floor
