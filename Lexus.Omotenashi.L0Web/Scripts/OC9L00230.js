@@ -91,7 +91,7 @@ OC9L00230.setData = function (data) {
  */
 OC9L00230.createGoyomei = function () {
   var text = $.trim($('.edit-text').val());
-  if (text && text.length <= 60) {
+  if (text && text.length <= 1000) {
     var model = new Object();
     var index = $('.OC9L00230-pop #OC9L00230-pop-free-ul li').length;
     var text = $('.edit-text').val();
@@ -486,7 +486,7 @@ $(function () {
     $('.OC9L00230-pop .tit').addClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').removeClass('infoIconShin');
     $('.OC9L00230-pop .tit').removeClass('infoIcon');
-    $('.OC9L00230-pop .edit-text').attr('maxlength', '60');
+    $('.OC9L00230-pop .edit-text').attr('maxlength', '1000');
     $('.OC9L00230-pop .period').hide();
     // 追加ボタン
     $('.next').unbind('click');
