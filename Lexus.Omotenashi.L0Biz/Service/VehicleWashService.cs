@@ -2894,7 +2894,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 洗車実績を更新
                             cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo,
-                                cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
+                                cdVcl, dto315.CdRtt.Value, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB, workProcess.SettingValue);
                             if (cnt == 0)
                             {
                                 errStr = string.Format("おもてなし-1072(1) rtt convert Err param: cdKaisya:{0} cdTenpo:{1} cdVcl:{2} rtt:{3} cdStatusDB:{4} cdSyain:{5} statusFlg:{6} cdStatus:{7} dto315.KbLink:{8} workProcess.SettingValue:{9}", cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink, workProcess.SettingValue);
