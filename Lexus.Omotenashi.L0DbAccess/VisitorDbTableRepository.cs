@@ -98,6 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
+            sb.AppendLine("   AND CD_RTT IS NOT NULL");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
