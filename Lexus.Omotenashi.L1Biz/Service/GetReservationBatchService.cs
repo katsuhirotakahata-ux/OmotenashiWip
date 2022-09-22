@@ -227,28 +227,33 @@ namespace Lexus.Omotenashi.L1Biz.Service
             //ストール予約DBの削除フラグから削除
             var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(param.strKaisya, param.strTenpo, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
 
+
             // 来店予定日が変更された予約削除
-            //来店予定日が変更された予約情報取得
-            List<ReservationDeleteCheckDTO> dtYoyakuModifiedList = this.DbContext.GetReservationBatch.GetReservationModifiedYoyakuDt(param.strKaisya, param.strTenpo, param.strCurrentDate);
-
-            //来店予定日変更されたかどうかを判定
-            foreach (ReservationDeleteCheckDTO dto in dtYoyakuModifiedList)
+            if (SMB_CODE.Equals(param.kbCaller))
             {
-                // ストール予約DBからの来店予約日リスト情報
-                IEnumerable<string> dtYoyakuList1 = dto.DtSiyostlist.Split(',').ToList().Distinct();
-                // 来店予定DBからの来店予約日リスト情報
-                IEnumerable<string> dtYoyakuList2 = dto.DtYoyakuList.Split(',').ToList().Distinct();
-                // 差分を取得
-                IEnumerable<ReservationDeleteCheckDTO> delSmbYoyakuList = dtYoyakuList2.Except(dtYoyakuList1)
-                                                    .Select(item => new ReservationDeleteCheckDTO (){
-                                                        CdKaisya = dto.CdKaisya,
-                                                        CdTenpo = dto.CdTenpo,
-                                                        CdYoyaku = dto.CdYoyaku,
-                                                        DtYoyaku = item
-                                                    });
+                //来店予定日が変更された予約情報取得
+                List<ReservationDeleteCheckDTO> dtYoyakuModifiedList = this.DbContext.GetReservationBatch.GetReservationModifiedYoyakuDt(param.strKaisya, param.strTenpo, param.strCurrentDate);
 
-                // 削除リストに追加
-                delList.AddRange(delSmbYoyakuList);
+                //来店予定日変更されたかどうかを判定
+                foreach (ReservationDeleteCheckDTO dto in dtYoyakuModifiedList)
+                {
+                    // ストール予約DBからの来店予約日リスト情報
+                    IEnumerable<string> dtYoyakuList1 = dto.DtSiyostlist.Split(',').ToList().Distinct();
+                    // 来店予定DBからの来店予約日リスト情報
+                    IEnumerable<string> dtYoyakuList2 = dto.DtYoyakuList.Split(',').ToList().Distinct();
+                    // 差分を取得
+                    IEnumerable<ReservationDeleteCheckDTO> delSmbYoyakuList = dtYoyakuList2.Except(dtYoyakuList1)
+                                                        .Select(item => new ReservationDeleteCheckDTO()
+                                                        {
+                                                            CdKaisya = dto.CdKaisya,
+                                                            CdTenpo = dto.CdTenpo,
+                                                            CdYoyaku = dto.CdYoyaku,
+                                                            DtYoyaku = item
+                                                        });
+
+                    // 削除リストに追加
+                    delList.AddRange(delSmbYoyakuList);
+                }
             }
 
             foreach (var dto in delList)
