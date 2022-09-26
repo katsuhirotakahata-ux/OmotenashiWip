@@ -99,6 +99,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
             sb.AppendLine("   AND CD_RTT IS NOT NULL");
+            sb.AppendLine(" ORDER BY KB_DELETE ASC");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -108,7 +109,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             var dt = new DataTable();
             this.Fill(dt, command);
-            if (dt.Rows.Count != 1)
+            if (dt.Rows.Count == 0)
             {
                 return null;
             }
