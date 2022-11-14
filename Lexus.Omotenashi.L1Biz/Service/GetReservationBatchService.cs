@@ -345,6 +345,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             foreach (GetReservationBatchDTO dto in Getlist)
             {
                 EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList, isLexus);
+                
+
+                if (NEXT_ICJ_CODE.Equals(param.kbCaller))
+                {
+                    // 次期Jの場合
+                    // 来店予定削除の作成処理
+                    int iret = this.DbContext.Updreservation.InsertTVWL117T(dto);
+                }
             }
             Console.WriteLine("GetReservationBatch. write count:{0} ", Getlist.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", Getlist.Count));
@@ -430,6 +438,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 最新更新日マスタを更新
                 this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+
+                if (NEXT_ICJ_CODE.Equals(param.kbCaller))
+                {
+                    // 次期Jの場合
+                    // 来店予定リストDBの論理削除の実行
+                    this.DbContext.Updreservation.DeleteReservationByLatestData();
+                    // 来店予定削除DBテーブルの全件削除
+                    this.DbContext.Updreservation.DeleteTVWL117T();
+                }
 
                 // 最新更新日をコンソール、ログ出力
                 Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);

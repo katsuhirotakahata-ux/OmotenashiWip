@@ -646,16 +646,19 @@ namespace Lexus.Omotenashi.L1DbAccess
                 GetReservationBatchDTO dto = new GetReservationBatchDTO();
 
                 //活動開始時間
-                if (item.ShujitsuFlg)
+                dto.TMYOTEI = "0000";
+                if (!string.IsNullOrEmpty(item.KatsudoKaishiJikan))
                 {
-                    dto.TMYOTEI = "0000";
-                }
-                else {
-                    if (!string.IsNullOrEmpty(item.KatsudoKaishiJikan))
+                    try
                     {
                         DateTime formatTime = DateTime.Parse(item.KatsudoKaishiJikan, null, System.Globalization.DateTimeStyles.RoundtripKind);
                         formatTime = formatTime.AddHours(UtcTimeDiffFromSys);
                         dto.TMYOTEI = formatTime.ToString("HHmm");
+                    }
+                    catch (Exception ex)
+                    {
+                        // 変換エラー時は"0000"
+                        dto.TMYOTEI = "0000";
                     }
                 }
                 //活動開始日
@@ -1509,7 +1512,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",C1.CD_OKYAKU");                 //顧客管理DB.お客コード
             sb.AppendLine(",C1.KN_OKYAKUSE");               //顧客管理DB.お客様カナ姓
             sb.AppendLine(",C1.KN_OKYAKUME");               //顧客管理DB.お客様カナ名
-            sb.AppendLine(",C1.KJ_OKYAKUM1");               //顧客管理DB.お客さま名漢字1
+            // 漢字姓名が共に全角ブランクの場合、短縮名を設定
+            sb.AppendLine(",CASE WHEN TRIM(BOTH '　' FROM TRIM(C1.KJ_OKYAKUM1)) IS NULL");  //顧客管理DB.お客さま名漢字1
+            sb.AppendLine("      AND  TRIM(BOTH '　' FROM TRIM(C1.KJ_OKYAKUM2)) IS NULL");
+            sb.AppendLine("THEN C1.MJ_TANSYUKU");
+            sb.AppendLine("ELSE C1.KJ_OKYAKUM1");
+            sb.AppendLine("END");
+            sb.AppendLine("AS KJ_OKYAKUM1");               
             sb.AppendLine(",C1.KJ_OKYAKUM2");               //顧客管理DB.お客さま名漢字2
             sb.AppendLine(",C1.NO_TEL");                    //顧客管理DB.電話番号
             sb.AppendLine(",C1.KB_KYAMASYO");               //顧客管理DB.顧客抹消区分
@@ -1723,7 +1732,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S1.CD_NOGYOTAI");                                       //車両管理DB.登録ＮＯ業態コード
             sb.AppendLine(",S1.NO_NOSEIRI");                                        //車両管理DB.登録ＮＯ整理番号
             sb.AppendLine(",RKD.KJ_RIKUSIM");                                       //陸支コードDB.登録NO陸支名称
-            sb.AppendLine(",S1.MJ_SYAMEI");                                         //車両管理DB.車名
+            //--車名空白の場合はTBV0232Mより取得
+            sb.AppendLine(",CASE WHEN TRIM(BOTH '　' FROM TRIM(S1.MJ_SYAMEI)) IS NULL ");  //車両管理DB.車名
+            sb.AppendLine("     THEN SRSC.MJ_SYAMEI");
+            sb.AppendLine("     ELSE S1.MJ_SYAMEI END");
+            sb.AppendLine(" as MJ_SYAMEI");
             sb.AppendLine(",S1.CD_COLOR");                                          //車両管理DB.カラーコード
             sb.AppendLine(",S1.KB_SINCYU");                                         //車両管理DB.顧客分類（新中区分）
             sb.AppendLine(",S1.DD_SYOTORO DD_SYODOTOR");                            //車両管理DB.初度登録年月日
@@ -1753,6 +1766,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("                               AND S1.KB_NOSYASYU = SRMM.KB_NOSYASYU");
             sb.AppendLine("                               AND S1.CD_NOGYOTAI = SRMM.CD_NOGYOTAI");
             sb.AppendLine("                               AND S1.NO_NOSEIRI = SRMM.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN TBV0232M@ai21j SRSC ON S1.CD_KAISYA = SRSC.CD_KAISYA");
+            sb.AppendLine("                               AND S1.CD_21SYAMEI = SRSC.CD_SYAMEI");
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   S1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND S1.CD_OKYAKU = :CD_OKYAKU");

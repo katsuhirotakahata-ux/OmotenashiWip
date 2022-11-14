@@ -48,5 +48,24 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="dto"></param>
         /// <returns></returns>
         string GetStatus(ReservationDTO dto);
+
+        /// <summary>
+        /// 来店予定削除の作成処理
+        /// </summary>
+        /// <param name="dto">おもてなし_来店予定削除DTO</param>
+        /// <returns>処理結果</returns>
+        int InsertTVWL117T(GetReservationBatchDTO dto);
+
+        /// <summary>
+        /// 来店予定リストDBから、最新状況に合わせるため、指定された来店目的を削除します。
+        /// </summary>
+        void DeleteReservationByLatestData();
+
+        /// <summary>
+        /// 来店予定削除DBテーブルの全件削除
+        /// </summary>
+        void DeleteTVWL117T();
+
+
     }
 }
