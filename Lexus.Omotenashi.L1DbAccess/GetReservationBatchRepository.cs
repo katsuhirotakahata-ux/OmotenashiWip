@@ -1897,7 +1897,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             sb.AppendLine(" FROM TVWL101T S ");
             sb.AppendLine(" JOIN TBAZ006M@ai21j KTD ON KTD.CD_KAISYA=S.CD_KAISYA AND KTD.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=KTD.CD_KAISYA AND SYND.CD_SYAIN=KTD.CD_STAFF");
+            //sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=KTD.CD_KAISYA AND SYND.CD_SYAIN=KTD.CD_STAFF");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
