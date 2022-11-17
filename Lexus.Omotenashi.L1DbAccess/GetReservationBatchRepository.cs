@@ -1895,14 +1895,14 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             sb.AppendLine(",KTD.DT_KOSIN DT_KOSIN_SMB");                                        //
 
-            sb.AppendLine(" FROM TVWL101T S ");
-            sb.AppendLine(" JOIN TBAZ006M@ai21j KTD ON KTD.CD_KAISYA=S.CD_KAISYA AND KTD.CD_OKYAKU=S.CD_OKYAKU");
-            //sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=KTD.CD_KAISYA AND SYND.CD_SYAIN=KTD.CD_STAFF");
+            sb.AppendLine(" FROM (SELECT CD_KAISYA,CD_OKYAKU,DT_KOSIN DT_KOSIN FROM TBAZ006M@ai21j WHERE CD_KAISYA=:CD_Kaisya AND DT_KOSIN");
+            sb.AppendLine("     BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS')) KTD");
+            sb.AppendLine(" JOIN TVWL101T S");
+            sb.AppendLine(" ON  KTD.CD_KAISYA=S.CD_KAISYA    AND KTD.CD_OKYAKU=S.CD_OKYAKU");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
-            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_CurrentDate ");
-            sb.AppendLine(" AND KTD.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_CurrentDate");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
