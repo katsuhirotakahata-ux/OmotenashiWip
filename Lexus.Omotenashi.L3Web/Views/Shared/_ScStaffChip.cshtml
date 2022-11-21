@@ -78,9 +78,14 @@
                 <div class="@arrow"> 
                     @{ string disp = (Model.staff[i].kbDetail2 == "1") ? "" : "none";}
                     @{ bool isExist = Model.staff[i].KbScModori == "1" && Model.staff[i].dtScModori <= DateTime.Now ? true : false;}
+                    @{ bool isPastToday = Model.staff[i].KbScModori == "0" && string.Compare(Model.staff[i].dtScModori.Value.ToString("HHmm"),DateTime.Now.ToString("HHmm")) == -1 ? true : false;}
                     <select id="ScOutTime-@i" style="display:@disp">
                         <option value=""></option>
                         <!-- 時間リスト -->
+                        @if (isPastToday == true)
+                        { 
+                            <option value="@Model.staff[i].mjScModori" modori="@Model.staff[i].KbScModori" selected>@Model.staff[i].mjScModori</option>
+                        }
                         @foreach (var outTime in Model.outTimeList.OutTimeModelHour)
                         {
                             if (Model.staff[i].mjScModori == outTime.ModoriTime)
