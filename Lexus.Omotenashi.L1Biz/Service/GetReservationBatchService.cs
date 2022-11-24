@@ -365,6 +365,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
                 Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
                 string maxDate = tantoList.Max(a => a.DT_KOSIN_SMB);
+                maxDate = GetLastUpdatefrom(tantoLastUpdate, maxDate);
                 UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 4).First(), maxDate, "tanto");
             }
 
@@ -401,6 +402,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
                     Log.Info(string.Format("  meka modified. count:{0} ", mekaDic.Count()));
                     string maxDate = mekaList.Max(a => a.DT_KOSIN_SMB);
+                    maxDate = GetLastUpdatefrom(mekaLastUpdate, maxDate);
                     UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5).First(), maxDate, "meka");
                 }
             }
@@ -443,6 +445,33 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // ReservationBoardへのPush
                 l0ServiceContext.SendNotifyUpdateReservationInfo.Update(param.strKaisya, param.strTenpo);
             }
+        }
+
+        /// <summary>
+        /// 最終更新日時取得(1秒加算する)
+        /// </summary>
+        /// <param name="sysLatest">最新更新日マスタの更新日時</param>
+        /// <param name="maxDate">SMB予約の更新日時</param>
+        /// <param name="title"></param>
+        private string GetLastUpdatefrom(LastestUpdateDTO sysLatest, string maxDate)
+        {
+            if (string.IsNullOrEmpty(maxDate))
+            {
+                maxDate = DateTime.Now.ToString();
+            }
+
+            DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
+            DateTime? thisTime = ParseAsDateTime(maxDate);
+            
+            // 前回更新日時が今回更新日時と同じ場合
+            if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
+            {
+                // 今回更新日時を1秒インクリメントする
+                thisTime = thisTime.Value.AddSeconds(1);
+                maxDate = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
+            }
+
+            return maxDate;
         }
 
         /// <summary>

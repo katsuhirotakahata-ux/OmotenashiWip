@@ -2025,7 +2025,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("     WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo ");
             sb.AppendLine("     AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL) ");
             sb.AppendLine("     AND S.DT_YOYAKU >= :DD_CurrentDate ");
-
+            sb.AppendLine("     AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine("    GROUP BY S.CD_YOYAKU, S.CD_KAISYA, S.CD_TENPO, S.DT_YOYAKU, S.CD_SMBYOYAKU, S.DT_KOSIN ");
             sb.AppendLine(") S ");
 
@@ -2037,6 +2037,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);
+            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
