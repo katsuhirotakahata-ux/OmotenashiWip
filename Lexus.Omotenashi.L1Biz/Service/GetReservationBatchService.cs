@@ -441,14 +441,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 最新更新日マスタを更新
                 this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
 
-                if (NEXT_ICJ_CODE.Equals(param.kbCaller))
-                {
-                    // 次期Jの場合
-                    // 来店予定リストDBの論理削除の実行
-                    this.DbContext.Updreservation.DeleteReservationByLatestData();
-                    // 来店予定削除DBテーブルの全件削除
-                    this.DbContext.Updreservation.DeleteTVWL117T();
-                }
 
                 // 最新更新日をコンソール、ログ出力
                 Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
@@ -461,6 +453,27 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // ReservationBoardへのPush
                 l0ServiceContext.SendNotifyUpdateReservationInfo.Update(param.strKaisya, param.strTenpo);
+            }
+        }
+
+        /// <summary>
+        ///  次期J予約の来店予定リストDB削除
+        /// </summary>
+        /// <returns></returns>
+        public bool DeleteReservationJikiJ()
+        {
+            try
+            {
+                // 来店予定リストDBの論理削除の実行
+                this.DbContext.Updreservation.DeleteReservationByLatestData();
+                // 来店予定削除DBテーブルの全件削除
+                this.DbContext.Updreservation.DeleteTVWL117T();
+                return true;
+            }
+            catch(Exception ex)
+            {
+                Log.Error(string.Format("GetReservationBatch. Next i-crop-j delete error", ex.Message));
+                return false;
             }
         }
 

@@ -181,6 +181,13 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10109
                     }
                 });
 
+
+                // 次期J予約削除
+                L1ServiceContext cont2 = new L1ServiceContext(FUNC_ID);
+                bool isSuccess = cont2.GetReservationBatch.DeleteReservationJikiJ();
+
+
+
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10109", DateTime.Now);
                 // バッチ処理終了時間をログ出力
