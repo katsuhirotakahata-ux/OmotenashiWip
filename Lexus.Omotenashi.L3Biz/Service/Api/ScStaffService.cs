@@ -81,6 +81,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     {
                         item.mjScModori = ((DateTime)item.dtScModori).ToString("MM/dd");
                     }
+                    else
+                    {
+                        Log.Warn(string.Format("想定外区分の時間指定データ CdSyain:{0}, dtScModori:{1}, cdTenpo:{2}", item.CdSyain, item.dtScModori, cp.cdTenpo));
+                    }
+                }
+                else
+                {
+                    if (item.KbScModori == L3Constant.DB.KB_SCMODORI.TODAY)
+                    {
+                        Log.Warn(string.Format("時間指定の無い当日データ CdSyain:{0}, KbScModori:{1}, cdTenpo:{2}", item.CdSyain, item.KbScModori, cp.cdTenpo));
+                    }
+                    else if (item.KbScModori == L3Constant.DB.KB_SCMODORI.OVER)
+                    {
+                        Log.Warn(string.Format("時間指定の無い翌日以降データ CdSyain:{0}, KbScModori:{1}, cdTenpo:{2}", item.CdSyain, item.KbScModori, cp.cdTenpo));
+                    }
                 }
             }
             Log.Trace(cp.TraceEnd());

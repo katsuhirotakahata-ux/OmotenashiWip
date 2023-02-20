@@ -78,7 +78,13 @@
                 <div class="@arrow"> 
                     @{ string disp = (Model.staff[i].kbDetail2 == "1") ? "" : "none";}
                     @{ bool isExist = Model.staff[i].KbScModori == "1" && Model.staff[i].dtScModori <= DateTime.Now ? true : false;}
-                    @{ bool isPastToday = Model.staff[i].KbScModori == "0" && string.Compare(Model.staff[i].dtScModori.Value.ToString("HHmm"),DateTime.Now.ToString("HHmm")) == -1 ? true : false;}
+                    @{ bool isPastToday = false;
+                       try
+                       {
+                       isPastToday = Model.staff[i].KbScModori == "0" && Model.staff[i].dtScModori != null && string.Compare(Model.staff[i].dtScModori.Value.ToString("HHmm"), DateTime.Now.ToString("HHmm")) == -1 ? true : false;
+                       }catch (Exception e){
+                           Log.Error("戻り時間表示失敗" + e.Message);
+                       }}
                     <select id="ScOutTime-@i" style="display:@disp">
                         <option value=""></option>
                         <!-- 時間リスト -->
