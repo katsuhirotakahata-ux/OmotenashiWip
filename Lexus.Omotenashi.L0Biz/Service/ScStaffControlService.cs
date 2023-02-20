@@ -193,6 +193,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
+                if (dto.kbScModori == null || dto.dtScModori == null)
+                {
+                    dto.kbScModori = null;
+                    dto.dtScModori = null;
+                }
                 dto.setInsertDate();
                 cnt = this.DbContext.Insert<STAFF_SCHEDULE2T_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
