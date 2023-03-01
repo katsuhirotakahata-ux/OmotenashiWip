@@ -169,6 +169,14 @@ SC9L09801.init = function () {
                 if (data.ResultCode == SC9L09801.CONST.RESULT_CODE.SUCCESS) {
                     // マスタメンテメニュー設定
                     SC9L09801.setMasterList(data);
+                    //クッキー情報設定
+                    document.cookie = 'kaisyaCd=' + data.KaisyaCd;
+                    document.cookie = 'syainCd=' + data.SyainCd;
+                    document.cookie = 'passwordMj=karteless';
+                    document.cookie = 'port=' + location.port;
+                    document.cookie = 'kaisyaCD=' + data.KaisyaCd;
+                    document.cookie = 'loginTenpoCd=' + data.TenpoCd;
+                    document.cookie = 'kengenFlg=0';
                 }
             }
         },
@@ -189,10 +197,28 @@ SC9L09801.setMasterList = function (data) {
 
     if (data.MasterMaintMenu != null) {
         for (var i = 0; i < data.MasterMaintMenu.length; i++) {
-            $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
-              .html($('<a>')
-              .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem))
-              .attr('href', data.MasterMaintMenu[i].MjUrl)));
+            if (data.MasterMaintMenu[i].MjUrl == "A0/ContentsMaster" || data.MasterMaintMenu[i].MjUrl == "A0/SC9A09805") {
+                $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
+               .html($('<a onclick=SC9L09801.openWelcomeBoardSetting("' + data.MasterMaintMenu[i].MjUrl + '")>')
+               .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem))));
+            } else {
+                $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
+                .html($('<a>')
+                .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem))
+                .attr('href', data.MasterMaintMenu[i].MjUrl)));
+            }
+        }
+    }
+}
+
+// ウェルカムボード設定画面を開く処理
+SC9L09801.wbsWindow;
+SC9L09801.openWelcomeBoardSetting = function (url) {
+    if (url) {
+        if (!SC9L09801.wbsWindow || SC9L09801.wbsWindow.closed) {
+            SC9L09801.wbsWindow = window.open(url, 'popupWelcomeBoardSetting', 'width=1366, height=768, menubar=no, toolbar=no, scrollbars=yes');
+        } else {
+            SC9L09801.wbsWindow.focus();
         }
     }
 }

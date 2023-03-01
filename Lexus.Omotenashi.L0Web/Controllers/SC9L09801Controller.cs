@@ -76,6 +76,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
+                //ログインユーザー情報
+                data.KaisyaCd = UserInfo.CdKaisya;
+                data.TenpoCd = UserInfo.CdSyozoTen;
+                data.SyainCd = UserInfo.CdSyain;
+
                 // マスタメンテメニュー取得
                 data.MasterMaintMenu = this.Context.SC9L09801.GetMasterMaintMenu(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 

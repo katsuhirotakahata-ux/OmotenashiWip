@@ -18,6 +18,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string ResultCode { get; set; }
 
         /// <summary>
+        /// ログインユーザの会社コード
+        /// </summary>
+        public string KaisyaCd { get; set; }
+
+        /// <summary>
+        /// ログインユーザの店舗コード
+        /// </summary>
+        public string TenpoCd { get; set; }
+
+        /// <summary>
+        /// ログインユーザの社員ID
+        /// </summary>
+        public string SyainCd { get; set; }
+
+        /// <summary>
         /// マスタメンテメニューリスト
         /// </summary>
         public List<SC9L09801MasterMaintMenu> MasterMaintMenu { get; set; }

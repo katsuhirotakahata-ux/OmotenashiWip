@@ -194,6 +194,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string TUTI_ID_RAITEN_SC9L20128_KEIBI = "2091";
 
         /// <summary>
+        /// 通知ID(来店通知 IC9L20101:ナンバー受信→WelcomeBoard)
+        /// </summary>
+        private const string TUTI_ID_WELCOM_BOARD = "2092";
+
+        /// <summary>
         /// 来店通知メール送信　タイトル
         /// </summary>
         private const string NOTIFY_MAIL_SUBJECT = "NotifyMailSubject";
@@ -832,6 +837,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 false);
             Log.Trace(string.Format("{0} CustomerInfoBoardに更新Push通知を送信 終了 elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, sendPushCustBoard.Elapsed));
             sendPushCustBoard.Stop();
+            #endregion
+
+            #region WelcomBoardへの通知処理
+
+            var sendPushWelcomBoard = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} WelcomeBoardに更新Push通知を送信 開始", MethodBase.GetCurrentMethod().Name));
+
+            if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_WELCOM_BOARD))
+            {
+                // Push通知
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_WELCOM_BOARD);
+            }
+
+            Log.Trace(string.Format("{0} WelcomeBoardに更新Push通知を送信 終了 elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, sendPushWelcomBoard.Elapsed));
+            sendPushWelcomBoard.Stop();
+
             #endregion
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, methodWatch.Elapsed));
