@@ -44,11 +44,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string APPLICATION_ID = "PushServiceApplicationId";
 
         /// <summary>
-        /// ウェルカムボードへPUSH送信先の設定ファイルでのキー名
-        /// </summary>
-        private const string WELCOM_BOARD_PUSH_USER_ID = "WelcomeBoardPushUserId";
-
-        /// <summary>
         /// 通知する会社コードのキー名
         /// </summary>
         private const string KAISYA_KEY = "KAISYACD";
@@ -78,11 +73,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 作業通知区分
         /// </summary>
         private const string TSUCHI_KBN_4310 = "4310";
-
-        /// <summary>
-        /// 通知ID(来店通知 IC9L20101:ナンバー受信→WelcomeBoard)
-        /// </summary>
-        private const string TUTI_ID_WELCOM_BOARD = "2092";
 
         /// <summary>
         /// 通知する作業報告区分のキー名
@@ -156,22 +146,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd, _subKbn));
 
-            var destList = new List<NotificationDestinationDTO>(){ };
-            //WelcomBoardへPush送信先を設定
-            if (tutiCd == TUTI_ID_WELCOM_BOARD)
-            {
-                var dest = new NotificationDestinationDTO(){};
-                dest.CdKaisya = kaisyaCd;
-                dest.CdTenpo = tenpoCd;
-                dest.CdTuti = tutiCd;
-                dest.CdProgram = ConfigurationManager.AppSettings[WELCOM_BOARD_PUSH_USER_ID];
-                destList.Add(dest);
-            }
-            else
-            {
-                //WelcomBoard以外のPush送信先取得
-                destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd, _subKbn);
-            }
+            var destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd, _subKbn);
             //おもてなし-979 p.sandymyat 2019/01/07 upd end
             foreach (var dest in destList)
             {

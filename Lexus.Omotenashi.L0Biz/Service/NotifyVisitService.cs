@@ -844,7 +844,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sendPushWelcomBoard = Stopwatch.StartNew();
             Log.Trace(string.Format("{0} WelcomeBoardに更新Push通知を送信 開始", MethodBase.GetCurrentMethod().Name));
 
-            if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_WELCOM_BOARD))
+            //設定マスタからウェルカムボード利用フラグを取得する
+            var welcomeBoardFlg = this.ServiceContext.SettingMaster.GetSettingMaster(
+                                        notifyEntity.CdKaisya, 
+                                        notifyEntity.CdTenpo, 
+                                        L0Constant.TVWL003MConst.L2.CdGmBlock, 
+                                        L0Constant.TVWL003MConst.L2.EnableWelcomeBoardFlg.CdSetting);
+            //ウェルカムボード利用フラグが有効な場合、ウェブサイトへPUSH送信する
+            if (welcomeBoardFlg != null && welcomeBoardFlg.SettingValue == L0Constant.TVWL003MConst.L2.EnableWelcomeBoardFlg.On)
             {
                 // Push通知
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_WELCOM_BOARD);
