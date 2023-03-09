@@ -169,14 +169,16 @@ SC9L09801.init = function () {
                 if (data.ResultCode == SC9L09801.CONST.RESULT_CODE.SUCCESS) {
                     // マスタメンテメニュー設定
                     SC9L09801.setMasterList(data);
-                    //クッキー情報設定
-                    document.cookie = 'kaisyaCd=' + data.KaisyaCd;
-                    document.cookie = 'syainCd=' + data.SyainCd;
-                    document.cookie = 'passwordMj=karteless';
-                    document.cookie = 'port=' + location.port;
-                    document.cookie = 'kaisyaCD=' + data.KaisyaCd;
-                    document.cookie = 'loginTenpoCd=' + data.TenpoCd;
-                    document.cookie = 'kengenFlg=0';
+                    if (data.WelComeBoardUrl != null) {
+                        //クッキー情報設定
+                        document.cookie = 'kaisyaCd=' + data.UserInfo.CdKaisya + ';path=' + data.WelComeBoardUrl;
+                        document.cookie = 'syainCd=' + data.UserInfo.CdSyain + ';path=' + data.WelComeBoardUrl;
+                        document.cookie = 'passwordMj=' + data.UserInfo.MjPassword + ';path=' + data.WelComeBoardUrl;
+                        document.cookie = 'port=' + data.WelComeBoardUrl.split('/')[2].split(':')[1] + ';path=' + data.WelComeBoardUrl;
+                        document.cookie = 'kaisyaCD=' + data.UserInfo.CdKaisya + ';path=' + data.WelComeBoardUrl;
+                        document.cookie = 'loginTenpoCd=' + data.UserInfo.CdSyozoTen + ';path=' + data.WelComeBoardUrl;
+                        document.cookie = 'kengenFlg=0;path=' + data.WelComeBoardUrl;
+                    }
                 }
             }
         },
@@ -197,10 +199,12 @@ SC9L09801.setMasterList = function (data) {
 
     if (data.MasterMaintMenu != null) {
         for (var i = 0; i < data.MasterMaintMenu.length; i++) {
-            if (data.MasterMaintMenu[i].MjUrl == "A0/ContentsMaster" || data.MasterMaintMenu[i].MjUrl == "A0/SC9A09805") {
-                $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
-               .html($('<a onclick=SC9L09801.openWelcomeBoardSetting("' + data.MasterMaintMenu[i].MjUrl + '")>')
-               .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem))));
+            if (data.MasterMaintMenu[i].MjUrl == "ContentsMaster" || data.MasterMaintMenu[i].MjUrl == "SC9A09805") {
+                if (data.WelComeBoardUrl != null) {
+                    $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
+                   .html($('<a onclick=SC9L09801.openWelcomeBoardSetting("' + data.WelComeBoardUrl + data.MasterMaintMenu[i].MjUrl + '")>')
+                   .html(SC9L09801.escapeHTML(data.MasterMaintMenu[i].KjMnitem))));
+                }
             } else {
                 $('div.SC9L09801-menu-list').append($('<div class="SC9L09801-menu-item">')
                 .html($('<a>')

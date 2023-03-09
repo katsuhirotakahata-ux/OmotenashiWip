@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -49,6 +50,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             public static readonly string SystemError = "9999";
         }
 
+        /// <summary>
+        /// welcomBoardマスメンURL
+        /// </summary>
+        public static readonly string WELCOM_BOARD_URL = "WelcomeBoardMasterMaintenanceUrl";
+
         #endregion
 
         #region 公開関数
@@ -77,9 +83,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 //ログインユーザー情報
-                data.KaisyaCd = UserInfo.CdKaisya;
-                data.TenpoCd = UserInfo.CdSyozoTen;
-                data.SyainCd = UserInfo.CdSyain;
+                data.UserInfo = UserInfo;
+                data.WelComeBoardUrl = ConfigurationManager.AppSettings[WELCOM_BOARD_URL];
 
                 // マスタメンテメニュー取得
                 data.MasterMaintMenu = this.Context.SC9L09801.GetMasterMaintMenu(UserInfo.CdKaisya, UserInfo.CdSyozoTen);

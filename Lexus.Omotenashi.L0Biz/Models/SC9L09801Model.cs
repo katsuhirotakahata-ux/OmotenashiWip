@@ -18,19 +18,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string ResultCode { get; set; }
 
         /// <summary>
-        /// ログインユーザの会社コード
+        /// ログインユーザの情報クラス
         /// </summary>
-        public string KaisyaCd { get; set; }
+        public UserInfo UserInfo { get; set; }
 
         /// <summary>
-        /// ログインユーザの店舗コード
+        /// welcomBoardマスメンURL
         /// </summary>
-        public string TenpoCd { get; set; }
-
-        /// <summary>
-        /// ログインユーザの社員ID
-        /// </summary>
-        public string SyainCd { get; set; }
+        public string WelComeBoardUrl { get; set; }
 
         /// <summary>
         /// マスタメンテメニューリスト
