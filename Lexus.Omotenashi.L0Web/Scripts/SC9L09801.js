@@ -170,14 +170,17 @@ SC9L09801.init = function () {
                     // マスタメンテメニュー設定
                     SC9L09801.setMasterList(data);
                     if (data.WelComeBoardUrl != null) {
+                        var port = data.WelComeBoardUrl.split(':')[2].split('/')[0];
+                        var path = data.WelComeBoardUrl.split(':')[2].replace(port, "").slice(0, -1);
+                        var password = data.UserInfo.MjPassword == null ? 'omotenashi' : data.UserInfo.MjPassword;
                         //クッキー情報設定
-                        document.cookie = 'kaisyaCd=' + data.UserInfo.CdKaisya + ';path=' + data.WelComeBoardUrl;
-                        document.cookie = 'syainCd=' + data.UserInfo.CdSyain + ';path=' + data.WelComeBoardUrl;
-                        document.cookie = 'passwordMj=' + data.UserInfo.MjPassword + ';path=' + data.WelComeBoardUrl;
-                        document.cookie = 'port=' + data.WelComeBoardUrl.split('/')[2].split(':')[1] + ';path=' + data.WelComeBoardUrl;
-                        document.cookie = 'kaisyaCD=' + data.UserInfo.CdKaisya + ';path=' + data.WelComeBoardUrl;
-                        document.cookie = 'loginTenpoCd=' + data.UserInfo.CdSyozoTen + ';path=' + data.WelComeBoardUrl;
-                        document.cookie = 'kengenFlg=0;path=' + data.WelComeBoardUrl;
+                        document.cookie = 'kaisyaCd=' + data.UserInfo.CdKaisya + ';path=' + path;
+                        document.cookie = 'syainCd=' + data.UserInfo.CdSyain + ';path=' + path;
+                        document.cookie = 'passwordMj=' + password + ';path=' + path;
+                        document.cookie = 'port=' + port + ';path=' + path;
+                        document.cookie = 'kaisyaCD=' + data.UserInfo.CdKaisya + ';path=' + path;
+                        document.cookie = 'loginTenpoCd=' + escape(data.UserInfo.CdSyozoTen) + ';path=' + path;
+                        document.cookie = 'kengenFlg=0;path=' + path;
                     }
                 }
             }
