@@ -332,6 +332,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.MjRaitenDate = dto.DtKenti.ToString("M/d");
                 model.MjRaitenTime = dto.DtKenti.ToString("H:mm");
             }
+          
+            //お客様名字(ｶﾅ)のビット数を取得
+            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
+            int num = sjisEnc.GetByteCount(dto.KnOkyakuse);
+
+            //QRCodeのサイズを設定する(5:車両整理番号とコンマのビット数、4:QRCodeの1モジュールを4pxで表示すること)
+            int barCodeSize = (num + 5) * 4;
+
+            //QRコード設定
+            var qrCodeWriter = new ZXing.BarcodeWriter
+            {
+                Format = ZXing.BarcodeFormat.QR_CODE,
+                //QRコードオプション設定
+                Options = new ZXing.QrCode.QrCodeEncodingOptions
+                {
+                    Height = barCodeSize,
+                    Width = barCodeSize,
+                    CharacterSet = "Shift_JIS",
+                    Margin = 0,
+                    NoPadding = true
+                }
+            };
+
+            //「車両整理番号,お客様名字ｶﾅ」をQRコードに書き込む            
+            using (Bitmap bmp = new Bitmap(qrCodeWriter.Write(dto.NoSeiri + "," + dto.KnOkyakuse)))
+            {
+                ImageConverter imgCon = new ImageConverter();
+                model.QRCode = (byte[])imgCon.ConvertTo(bmp, typeof(byte[]));
+            }           
 
             return new ReportDataSource("KeyTagLabel", list);
         }
@@ -499,7 +528,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                   @"<DeviceInfo>
                         <OutputFormat>EMF</OutputFormat>
                         <PageWidth>53mm</PageWidth>
-                        <PageHeight>40mm</PageHeight>
+                        <PageHeight>70mm</PageHeight>
                         <MarginTop>0mm</MarginTop>
                         <MarginLeft>2.5mm</MarginLeft>
                         <MarginRight>2.5mm</MarginRight>

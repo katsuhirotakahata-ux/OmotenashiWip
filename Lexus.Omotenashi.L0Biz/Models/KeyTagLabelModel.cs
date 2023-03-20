@@ -44,5 +44,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 来店時間
         /// </summary>
         public string MjRaitenTime { get; set; }
+
+        /// <summary>
+        /// QRCode
+        /// </summary>
+        public byte[] QRCode { get; set; }
     }
 }

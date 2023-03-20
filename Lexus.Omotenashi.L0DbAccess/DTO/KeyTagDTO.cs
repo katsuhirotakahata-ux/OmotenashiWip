@@ -55,6 +55,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KjOkyakum { get; set; }
 
         /// <summary>
+        /// お客様名字ｶﾅ
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
+
+        /// <summary>
         /// 使用者名
         /// </summary>
         [Column("KJ_SIYOM")]
