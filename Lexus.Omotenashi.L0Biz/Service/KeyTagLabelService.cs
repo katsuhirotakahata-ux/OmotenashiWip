@@ -332,13 +332,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.MjRaitenDate = dto.DtKenti.ToString("M/d");
                 model.MjRaitenTime = dto.DtKenti.ToString("H:mm");
             }
-          
-            //お客様名字(ｶﾅ)のビット数を取得
-            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
-            int num = sjisEnc.GetByteCount(dto.KnOkyakuse);
 
-            //QRCodeのサイズを設定する(5:車両整理番号とコンマのビット数、4:QRCodeの1モジュールを4pxで表示すること)
-            int barCodeSize = (num + 5) * 4;
+            //QRCodeのサイズを設定する(25:車両整理番号、コンマとお客様名字ｶﾅのビット数、4:QRCodeの1モジュールを4pxで表示すること)
+            int barCodeSize = 25 * 4;
 
             //QRコード設定
             var qrCodeWriter = new ZXing.BarcodeWriter
