@@ -11,7 +11,7 @@
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>5.5cm</Height>
+              <Height>4cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -383,25 +383,6 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <Image Name="Image1">
-                          <Source>Database</Source>
-                          <Value>=Fields!QRCode.Value</Value>
-                          <MIMEType>image/bmp</MIMEType>
-                          <Sizing>FitProportional</Sizing>
-                          <Top>3cm</Top>
-                          <Left>1.3cm</Left>
-                          <Height>2.5cm</Height>
-                          <Width>2.5cm</Width>
-                          <ZIndex>11</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Image>
                       </ReportItems>
                       <KeepTogether>true</KeepTogether>
                       <Style>
@@ -429,7 +410,7 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>KeyTagLabel</DataSetName>
-        <Height>5.5cm</Height>
+        <Height>4cm</Height>
         <Width>4.8cm</Width>
         <Style>
           <Border>
@@ -438,7 +419,7 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>55mm</Height>
+    <Height>40mm</Height>
     <Style />
   </Body>
   <Width>48mm</Width>
@@ -494,10 +475,6 @@
         <Field Name="NoSeiri">
           <DataField>NoSeiri</DataField>
           <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="QRCode">
-          <DataField>QRCode</DataField>
-          <rd:TypeName>System.byte[]</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>

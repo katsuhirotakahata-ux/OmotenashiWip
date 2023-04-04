@@ -438,6 +438,7 @@
     </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\KeyTagLabelQRCodeReport.rdlc" />
     <EmbeddedResource Include="Reports\KeyTagLabelReport.rdlc" />
   </ItemGroup>
   <ItemGroup>

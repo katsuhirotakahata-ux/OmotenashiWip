@@ -111,13 +111,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             try
             {
                 LocalReport report = new LocalReport();
-                report.ReportEmbeddedResource = "Lexus.Omotenashi.L0Biz.Reports.KeyTagLabelReport.rdlc";
-                report.DataSources.Add(CreateReportDataSource(dto));
+                //QRCode印刷フラグ
+                bool isQRCodePrint = IsQRCodePrint(kaisyaCd, tenpoCd);
+                report.ReportEmbeddedResource = null;
+                if (isQRCodePrint)
+                {                                        
+                    report.ReportEmbeddedResource = "Lexus.Omotenashi.L0Biz.Reports.KeyTagLabelQRCodeReport.rdlc";
+                }
+                else
+                {
+                    report.ReportEmbeddedResource = "Lexus.Omotenashi.L0Biz.Reports.KeyTagLabelReport.rdlc";
+                }
+                report.DataSources.Add(CreateReportDataSource(dto, isQRCodePrint));
 
                 using (PrintWorker pw = new PrintWorker())
                 {
                     pw.PrinterName = printerName;
-                    pw.Export(report);
+                    pw.Export(report, isQRCodePrint);
                     pw.Print();
                 }
             }
@@ -127,6 +137,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+        }
+
+        /// <summary>
+        /// 鍵タグラベルにQRコードの印刷を行うか判定します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        private bool IsQRCodePrint(string kaisyaCd, string tenpoCd)
+        {
+            SettingMasterModel sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0048");
+            if (sm != null && sm.SettingValue == "1")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         /// <summary>
@@ -298,7 +327,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        private ReportDataSource CreateReportDataSource(KeyTagDTO dto)
+        private ReportDataSource CreateReportDataSource(KeyTagDTO dto, bool isQRCodePrint)
         {
             List<KeyTagLabelModel> list = new List<KeyTagLabelModel>();
             KeyTagLabelModel model = new KeyTagLabelModel();
@@ -333,30 +362,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.MjRaitenTime = dto.DtKenti.ToString("H:mm");
             }
 
-            //QRCodeのサイズを設定する(25:車両整理番号、コンマとお客様名字ｶﾅのビット数、4:QRCodeの1モジュールを4pxで表示すること)
-            int barCodeSize = 25 * 4;
-
-            //QRコード設定
-            var qrCodeWriter = new ZXing.BarcodeWriter
+            //QRCode印刷する場合、QRCode情報を埋め込む
+            if (isQRCodePrint)
             {
-                Format = ZXing.BarcodeFormat.QR_CODE,
-                //QRコードオプション設定
-                Options = new ZXing.QrCode.QrCodeEncodingOptions
+                //QRCodeのサイズを設定する(25:車両整理番号、コンマとお客様名字ｶﾅのビット数、4:QRCodeの1モジュールを4pxで表示すること)
+                int barCodeSize = 25 * 4;
+
+                //QRコード設定
+                var qrCodeWriter = new ZXing.BarcodeWriter
                 {
-                    Height = barCodeSize,
-                    Width = barCodeSize,
-                    CharacterSet = "Shift_JIS",
-                    Margin = 0,
-                    NoPadding = true
-                }
-            };
+                    Format = ZXing.BarcodeFormat.QR_CODE,
+                    //QRコードオプション設定
+                    Options = new ZXing.QrCode.QrCodeEncodingOptions
+                    {
+                        Height = barCodeSize,
+                        Width = barCodeSize,
+                        CharacterSet = "Shift_JIS",
+                        Margin = 0,
+                        NoPadding = true
+                    }
+                };
 
-            //「車両整理番号,お客様名字ｶﾅ」をQRコードに書き込む            
-            using (Bitmap bmp = new Bitmap(qrCodeWriter.Write(dto.NoSeiri + "," + dto.KnOkyakuse)))
-            {
-                ImageConverter imgCon = new ImageConverter();
-                model.QRCode = (byte[])imgCon.ConvertTo(bmp, typeof(byte[]));
-            }           
+                //「車両整理番号,お客様名字ｶﾅ」をQRコードに書き込む            
+                using (Bitmap bmp = new Bitmap(qrCodeWriter.Write(dto.NoSeiri + "," + dto.KnOkyakuse)))
+                {
+                    ImageConverter imgCon = new ImageConverter();
+                    model.QRCode = (byte[])imgCon.ConvertTo(bmp, typeof(byte[]));
+                }
+            }
 
             return new ReportDataSource("KeyTagLabel", list);
         }
@@ -518,9 +551,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// EMF（拡張メタファイル）としてエクスポートします。
             /// </summary>
             /// <param name="report"></param>
-            public void Export(LocalReport report)
+            public void Export(LocalReport report, bool isQRCodePrint)
             {
-                string deviceInfo =
+                string deviceInfo = string.Empty;
+
+                if (isQRCodePrint)
+                {
+                    deviceInfo =
                   @"<DeviceInfo>
                         <OutputFormat>EMF</OutputFormat>
                         <PageWidth>53mm</PageWidth>
@@ -530,6 +567,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         <MarginRight>2.5mm</MarginRight>
                         <MarginBottom>0mm</MarginBottom>
                     </DeviceInfo>";
+                }
+                else
+                {
+                    deviceInfo =
+                     @"<DeviceInfo>
+                        <OutputFormat>EMF</OutputFormat>
+                        <PageWidth>53mm</PageWidth>
+                        <PageHeight>40mm</PageHeight>
+                        <MarginTop>0mm</MarginTop>
+                        <MarginLeft>2.5mm</MarginLeft>
+                        <MarginRight>2.5mm</MarginRight>
+                        <MarginBottom>0mm</MarginBottom>
+                    </DeviceInfo>";
+                }
 
                 Warning[] warnings;
                 m_streams = new List<Stream>();
