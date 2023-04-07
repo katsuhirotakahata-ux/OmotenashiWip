@@ -383,8 +383,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 };
 
+                // base64 エンコード
+                Encoding utfEnc = Encoding.GetEncoding("UTF-8");
+                string QRCodeInfo = Convert.ToBase64String(utfEnc.GetBytes(dto.NoSeiri + "," + dto.KnOkyakuse));
+
                 //「車両整理番号,お客様名字ｶﾅ」をQRコードに書き込む            
-                using (Bitmap bmp = new Bitmap(qrCodeWriter.Write(dto.NoSeiri + "," + dto.KnOkyakuse)))
+                using (Bitmap bmp = new Bitmap(qrCodeWriter.Write(QRCodeInfo)))
                 {
                     ImageConverter imgCon = new ImageConverter();
                     model.QRCode = (byte[])imgCon.ConvertTo(bmp, typeof(byte[]));
