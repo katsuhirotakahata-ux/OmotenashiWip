@@ -36,7 +36,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",DT_LASTUPDATE_TO");
             sb.AppendLine(" FROM TVWL102T ");
             sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
-            sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" AND CD_TENPO IN (");
+            sb.AppendLine("     SELECT regexp_substr(:CD_Tenpo, '[^,]+', 1, LEVEL)");
+            sb.AppendLine("       FROM dual");
+            sb.AppendLine("       CONNECT BY regexp_substr(:CD_Tenpo, '[^,]+', 1, LEVEL) IS NOT NULL");
+            sb.AppendLine("     )");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
