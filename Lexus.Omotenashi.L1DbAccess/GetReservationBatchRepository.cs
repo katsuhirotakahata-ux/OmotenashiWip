@@ -2048,7 +2048,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" S.NO_YOYAKUID");
+            sb.AppendLine(" distinct S.NO_YOYAKUID");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
             sb.AppendLine(",S.DT_KOSIN");
