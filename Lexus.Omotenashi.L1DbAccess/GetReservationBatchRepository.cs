@@ -78,9 +78,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         public const double UtcTimeDiffFromSys = 9;
 
         /// <summary>
-        /// 共通設定：店舗コード：*
+        /// 共通設定：会社コード、店舗コード：*
         /// </summary>
-        public const string COMMON_CD_TENPO = "*";
+        public const string COMMON_CD_KAISYA_TENPO = "*";
 
         #endregion
 
@@ -92,17 +92,17 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="lstUpdateLatest">最新更新日リスト</param>
         /// <returns>SMBから取得した予約データのリスト</returns>
-        public List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest)
+        public List<GetReservationBatchDTO> GetSMBReservationBatch(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest)
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
             var listSmb = new List<GetReservationBatchDTO>();
 
             //SMBストール予約DBから取得
-            LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == SMB_CODE && a.CdTenpo == COMMON_CD_TENPO.PadRight(3)).First();
-            listSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
+            LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == SMB_CODE && a.CdKaisya == COMMON_CD_KAISYA_TENPO.PadRight(2) && a.CdTenpo == COMMON_CD_KAISYA_TENPO.PadRight(3)).First();
+            listSmb = GetReservationBatchFromSmb(CD_Kaisya_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
 
             //ai,icjから顧客車両情報を取得
-            GetCustomerAndCarInfo(CD_Kaisya, listSmb);
+            GetCustomerAndCarInfo(listSmb);
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             listGenkouIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
 
             //ai,icjから顧客車両情報を取得
-            GetCustomerAndCarInfo(CD_Kaisya, listGenkouIcropj);
+            GetCustomerAndCarInfo(listGenkouIcropj);
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
@@ -343,7 +343,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             FillReservationList(listJikiIcropj, dtoList);
 
             //ai,icjから顧客車両情報を取得
-            GetCustomerAndCarInfo(CD_Kaisya, listJikiIcropj);
+            GetCustomerAndCarInfo(listJikiIcropj);
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
@@ -810,13 +810,12 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// 　　　　　ストール予約テーブルの入庫、出庫予定日が処理当日以降のもの
         /// 整列条件：SMB更新日時の昇順（一番新しい更新日時を最新更新日マスタに登録するため）
         /// </summary>
-        /// <param name="CD_Kaisya">会社コード</param>
-        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Kaisya_Tenpo">会社コードと店舗コードの組み合わせ</param>
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="DD_LastupdateFrom">最新更新日自</param>
         /// <param name="DD_LastupdateTo">最新更新日至</param>
         /// <returns>検索したSMBデータのリスト</returns>
-        private List<GetReservationBatchDTO> GetReservationBatchFromSmb(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        private List<GetReservationBatchDTO> GetReservationBatchFromSmb(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -973,11 +972,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R2 ON R2.CD_KAISYA=S.CD_KAISYA AND R2.CD_TENPO=S.CD_TENPO AND R2.NO_YOYAKUID=S.NO_YOYAKUID AND R2.KB_SNYUUKO <> '9' AND R2.CD_KATUMOKU='14'");
             sb.AppendLine(" LEFT JOIN TBV0231M@ai21j CM ON CM.CD_KAISYA=S.CD_KAISYA AND CM.MJ_KUBUNID='0030' AND CM.MJ_BLOCKID='09' AND CM.CD_KUBUN=S.KB_NOUSYA");
             sb.AppendLine(" LEFT JOIN TBSA015M@ai21j TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN");
-            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_TENPO=TSM.CD_TENPO AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR");          
+            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR");
             sb.AppendLine(" LEFT JOIN TBSA015M@ai21j TSM1 ON TSM1.CD_KAISYA=SR.CD_KAISYA AND TSM1.CD_TENPO=SR.CD_TENPO AND TSM1.NO_SYOHIN=SR.NO_SYOHIN AND SR.CD_TEITENSB=:CD_TEITENSB_NOT_SET");
-            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA1 ON TSA1.CD_KAISYA=TSM.CD_KAISYA AND TSA1.CD_TENPO=TSM1.CD_TENPO AND TSA1.CD_SVKATEGR=TSM.CD_SVKATEGR");
+            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA1 ON TSA1.CD_KAISYA=TSM.CD_KAISYA AND TSA1.CD_SVKATEGR=TSM.CD_SVKATEGR");
             sb.AppendLine(" LEFT JOIN TBSA014M@ai21j KSM ON KSM.CD_KAISYA=SR.CD_KAISYA AND KSM.CD_TEITENSB=SR.CD_TEITENSB AND KSM.KB_DUO=SR.KB_DUO AND SR.CD_TEITENSB<>:CD_TEITENSB_NOT_SET");
-            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA2 ON TSA2.CD_KAISYA=KSM.CD_KAISYA AND TSA2.CD_SVKATEGR=KSM.CD_SVKATEGR");            
+            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA2 ON TSA2.CD_KAISYA=KSM.CD_KAISYA AND TSA2.CD_SVKATEGR=KSM.CD_SVKATEGR");
             sb.AppendLine(" LEFT JOIN TBFY222M@ai21j TSB ON TSB.CD_KAISYA=SR.CD_KAISYA AND TSB.CD_TEITENSB=SR.CD_TEITENSB AND TSB.KB_DUO='6'");
             sb.AppendLine(" LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=SD.CD_KAISYA AND D.CD_SYUTENPO=SD.CD_TENPO AND D.NO_DAIYOYAK=SD.CD_DASYYOYK ");
             sb.AppendLine(" LEFT JOIN TBTPK01M@ai21j DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
@@ -990,11 +989,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S.CD_KAISYA AND RKD.CD_RIKUSI=S.CD_NORIKUSI");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD2 ON RKD2.CD_KAISYA=DM.CD_KAISYA AND RKD2.CD_RIKUSI=DM.CD_NORIKUSI");
-            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO IN ( ");
-            sb.AppendLine("     SELECT regexp_substr(:CD_Tenpo, '[^,]+', 1, LEVEL)");
-            sb.AppendLine("       FROM dual");
-            sb.AppendLine("       CONNECT BY regexp_substr(:CD_Tenpo, '[^,]+', 1, LEVEL) IS NOT NULL");
-            sb.AppendLine("     )");
+            sb.AppendLine(" WHERE (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
             sb.AppendLine(" AND GREATEST( ");
             sb.AppendLine("       NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
             sb.AppendLine("     , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
@@ -1010,8 +1005,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" ORDER BY S.DT_KOSIN");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
-            command.Add(":CD_Kaisya", CD_Kaisya);
-            command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
             command.Add(":DD_CurrentDate", DD_CurrentDate);
@@ -1259,19 +1252,18 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <summary>
         /// 顧客情報・車両情報を取得する 
         /// ai21, icjの順で顧客情報を検索し、見つかったシステムの車両情報を取得する
-        /// </summary>
-        /// <param name="CD_Kaisya">会社コード</param>
+        /// </summary>        
         /// <param name="reservations">来店予定DTO</param>
-        private void GetCustomerAndCarInfo(string CD_Kaisya, IEnumerable<GetReservationBatchDTO> reservations)
+        private void GetCustomerAndCarInfo(IEnumerable<GetReservationBatchDTO> reservations)
         {
             foreach (var rsv in reservations.Where(a => !string.IsNullOrEmpty(a.CDOKYAKU)))
             {
                 BatchCustomerDTO customer = null;
                 BatchCarInfoDTO carinfo = null;
-                customer = GetCustomerFromAi21(CD_Kaisya, rsv.CDOKYAKU, rsv.CDTENPO);
+                customer = GetCustomerFromAi21(rsv.CdKaisya, rsv.CDOKYAKU, rsv.CDTENPO);
                 if (customer == null)
                 {
-                    customer = GetCustomerFromIcj(CD_Kaisya, rsv.CDOKYAKU);
+                    customer = GetCustomerFromIcj(rsv.CdKaisya, rsv.CDOKYAKU);
                     if (customer == null)
                     {
                         // TODO NOAから顧客情報を取得する
@@ -2039,12 +2031,12 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <summary>
         /// 対象期間内変更されたSMB予約により来店予定DBから削除対象を検出
         /// </summary>
-        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Kaisya_Tenpo">会社コードと店舗コードの組み合わせ</param>
         /// <param name="DD_CurrentDate">処理当日</param>
         /// <param name="DD_LastupdateFrom">最新更新日自</param>
         /// <param name="DD_LastupdateTo">最新更新日至</param>
         /// <returns></returns>
-        public List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        public List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -2058,20 +2050,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" ON S.CD_KAISYA = S5.CD_KAISYA ");
             sb.AppendLine(" AND S.CD_TENPO = S5.CD_TENPO ");
             sb.AppendLine(" AND S.NO_YOYAKUID = S5.NO_YOYAKUID ");
-
-            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO IN ( ");
-            sb.AppendLine("     SELECT regexp_substr(:CD_Tenpo, '[^,]+', 1, LEVEL)");
-            sb.AppendLine("       FROM dual");
-            sb.AppendLine("       CONNECT BY regexp_substr(:CD_Tenpo, '[^,]+', 1, LEVEL) IS NOT NULL");
-            sb.AppendLine("     )");
+            sb.AppendLine(" WHERE (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
             sb.AppendLine(" AND GREATEST(NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
             sb.AppendLine("            ,NVL(S5.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS'))) ");
             sb.AppendLine("    BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
-            command.Add(":CD_Kaisya", CD_Kaisya);
-            command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 

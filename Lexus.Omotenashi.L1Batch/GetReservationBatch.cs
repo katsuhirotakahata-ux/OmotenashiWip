@@ -62,8 +62,14 @@ namespace Lexus.Omotenashi.L1Batch
                     return;
                 }
 
-                string CdKaisya = batchTargetList.FirstOrDefault().CdKaisya;
+                string CdKaisya = string.Join(",", batchTargetList.Select(s => s.CdKaisya));
                 string CdTenpoList = string.Join(",", batchTargetList.Select(s => s.CdTenpo));
+                List<KaisyaAndTenpo> ListKaisyaAndTenpo = batchTargetList.Select(s => new KaisyaAndTenpo()
+                {
+                    strKaisya = s.CdKaisya,
+                    strTenpo = s.CdTenpo,
+                    strSearchCondition = "('" + s.CdKaisya + "','" + string.Join("'),('" + s.CdKaisya + "','", s.CdTenpo.Split(',')) + "')"
+                }).ToList();
 
                 try
                 {
@@ -72,8 +78,9 @@ namespace Lexus.Omotenashi.L1Batch
                         , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
 
                     GetReservationBatchParamModel param = new GetReservationBatchParamModel();
-                    param.strKaisya = CdKaisya;
-                    param.strTenpo = CdTenpoList;
+                    param.strKaisya = GetReservationBatchService.COMMON_CD_KAISYA_TENPO.PadRight(2);
+                    param.strTenpo = GetReservationBatchService.COMMON_CD_KAISYA_TENPO.PadRight(3);
+                    param.listKaisyaAndTenpo = ListKaisyaAndTenpo;
                     param.kbCaller = GetReservationBatchService.SMB_CODE;
                     param.strCurrentDate = strCurrentDate;
 
