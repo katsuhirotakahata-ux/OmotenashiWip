@@ -182,7 +182,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");                     
                         sb.AppendLine("  and TVWL101T.CD_SMBYOYAKU = SMB.CD_SMBYOYAKU ");
-                        sb.AppendLine("  and TVWL101T.CD_YOYKMSAI = SMB.CD_YOYKMSAI ");
+                        //SMBの場合、SMB予約明細Noもマージキーに含める
+                        if (L1Constant.TVWL101TConst.KB_TOROKMOT.SMB.Equals(dto.KbTorokmot))
+                        {
+                            sb.AppendLine("  and TVWL101T.CD_YOYKMSAI = SMB.CD_YOYKMSAI ");
+                        }
                         sb.AppendLine("  ) ");
                         sb.AppendLine("  WHEN MATCHED THEN");
                         sb.AppendLine("  UPDATE SET");

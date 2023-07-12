@@ -993,7 +993,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.KB_DCSTMR, dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
 
             //おもてなしに取り込み済みのSMB予約を取得
-            ReservationDTO omotenashiYoyaku = this.DbContext.GetReservationBatch.GetYoyaku(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku, update.CdSmbyoyakuMsai);
+            ReservationDTO omotenashiYoyaku = this.DbContext.GetReservationBatch.GetYoyaku(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku, update.DtYoyaku);
 
             //その他ご用命登録
             update.CdYoyaku = omotenashiYoyaku == null ? null : omotenashiYoyaku.CdYoyaku;

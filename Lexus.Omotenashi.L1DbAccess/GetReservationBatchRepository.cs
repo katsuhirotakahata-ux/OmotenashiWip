@@ -2107,9 +2107,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="CD_Smbyoyaku">SMB予約ID</param>
-        /// <param name="CD_SmbyoyakuMsai">SMB予約明細ID</param>
+        /// <param name="DT_Yoyaku">予約年月日</param>
         /// <returns>予約情報</returns>
-        public ReservationDTO GetYoyaku(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku, string CD_SmbyoyakuMsai)
+        public ReservationDTO GetYoyaku(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku, string DT_Yoyaku)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT *");
@@ -2117,7 +2117,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
-            sb.AppendLine("   AND CD_YOYKMSAI = :CD_YOYKMSAI");
+            sb.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
             sb.AppendLine("   AND KB_DELETE = :KB_DELETE");
 
             DbCommand command = this.Connection.CreateCommand();
@@ -2125,7 +2125,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             command.Add(":CD_SMBYOYAKU", CD_Smbyoyaku);
-            command.Add(":CD_YOYKMSAI", CD_SmbyoyakuMsai);
+            command.Add(":DT_YOYAKU", DT_Yoyaku);
             command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
             var dt = new DataTable();
