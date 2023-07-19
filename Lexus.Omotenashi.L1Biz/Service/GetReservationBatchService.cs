@@ -1110,7 +1110,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (newYoyaku)
             {
                 //その他ご用命登録
-                update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku).FirstOrDefault();
+                update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyaku(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku, update.DtYoyaku).CdYoyaku;
                 if (!string.IsNullOrEmpty(update.CdYoyaku))
                 {
                     l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);

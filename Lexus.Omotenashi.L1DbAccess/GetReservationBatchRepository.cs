@@ -879,14 +879,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S3.CD_JISEKIST N_CD_JISEKIST");                                 //ストール予約明細ＤＢ.納車実績ステータス
             sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD') W_DATE");                      //ストール予約DB.出庫予定日
             sb.AppendLine(",TO_CHAR(S.DT_SYUKOYT,'HH24MI') W_TIME");                        //ストール予約DB.出庫予定時間
-            sb.AppendLine(",CASE WHEN TM.CD_LEXHAN is not null and TM.KB_DUOTENPO='6'");
+            sb.AppendLine(",CASE WHEN TRIM(TM.CD_LEXHAN) is not null and TM.KB_DUOTENPO='6'");
             sb.AppendLine("     THEN TSA.CD_SVKATEGR");
             sb.AppendLine("     ELSE CASE SR.CD_TEITENSB");
             sb.AppendLine("          WHEN :CD_TEITENSB_NOT_SET THEN TSA1.CD_SVKATEGR");
             sb.AppendLine("          ELSE TSA2.CD_SVKATEGR");
             sb.AppendLine("          END");
             sb.AppendLine(" END CD_SVKATEGR");                                              //サービスカテゴリマスタＤＢ.カテゴリコード
-            sb.AppendLine(",CASE WHEN TM.CD_LEXHAN is not null and TM.KB_DUOTENPO='6'");
+            sb.AppendLine(",CASE WHEN TRIM(TM.CD_LEXHAN) is not null and TM.KB_DUOTENPO='6'");
             sb.AppendLine("     THEN TSA.MJ_KATEGRME");
             sb.AppendLine("     ELSE CASE SR.CD_TEITENSB");
             sb.AppendLine("          WHEN :CD_TEITENSB_NOT_SET THEN TSA1.MJ_KATEGRME");
@@ -2084,14 +2084,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
-            sb.AppendLine("   AND KB_DELETE = :KB_DELETE");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             command.Add(":CD_SMBYOYAKU", CD_Smbyoyaku);
-            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
             var dt = new DataTable();
             this.Fill(dt, command);

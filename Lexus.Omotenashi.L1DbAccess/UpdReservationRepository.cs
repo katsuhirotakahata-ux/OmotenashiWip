@@ -955,14 +955,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("  WHERE TVWL101T.CD_SMBYOYAKU = :CD_SMBYOYAKU");
             sb.AppendLine("  AND TVWL101T.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO");
-            sb.AppendLine("  AND TVWL101T.CD_YOYKMSAI = :CD_YOYKMSAI");
+            sb.AppendLine("  AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
             sb.AppendLine("  AND TVWL101T.KB_DELETE = :KB_DELETE ");
 
             //パラメータ構築
             command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
             command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
             command.Add(":CD_TENPO", dto.CdTenpo ?? string.Empty);
-            command.Add(":CD_YOYKMSAI", dto.CdSmbyoyakuMsai ?? string.Empty);
+            command.Add(":DT_YOYAKU", dto.DtYoyaku ?? string.Empty);
             command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
             command.CommandText = sb.ToString();
