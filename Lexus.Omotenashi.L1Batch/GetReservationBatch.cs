@@ -28,6 +28,11 @@ namespace Lexus.Omotenashi.L1Batch
         /// </summary>
         private const string FUNC_ID = "BC9L10104";
 
+        /// <summary>
+        /// 共通設定：会社コード、店舗コード：*
+        /// </summary>
+        private const string COMMON_CD_KAISYA_TENPO = "*";
+
         #endregion
 
         #region 公開関数
@@ -78,8 +83,8 @@ namespace Lexus.Omotenashi.L1Batch
                         , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
 
                     GetReservationBatchParamModel param = new GetReservationBatchParamModel();
-                    param.strKaisya = GetReservationBatchService.COMMON_CD_KAISYA_TENPO.PadRight(2);
-                    param.strTenpo = GetReservationBatchService.COMMON_CD_KAISYA_TENPO.PadRight(3);
+                    param.strKaisya = COMMON_CD_KAISYA_TENPO.PadRight(2);
+                    param.strTenpo = COMMON_CD_KAISYA_TENPO.PadRight(3);
                     param.listKaisyaAndTenpo = ListKaisyaAndTenpo;
                     param.kbCaller = GetReservationBatchService.SMB_CODE;
                     param.strCurrentDate = strCurrentDate;
