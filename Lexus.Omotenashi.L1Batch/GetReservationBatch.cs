@@ -28,6 +28,11 @@ namespace Lexus.Omotenashi.L1Batch
         /// </summary>
         private const string FUNC_ID = "BC9L10104";
 
+        /// <summary>
+        /// 共通設定：会社コード、店舗コード：*
+        /// </summary>
+        private const string COMMON_CD_KAISYA_TENPO = "*";
+
         #endregion
 
         #region 公開関数
@@ -62,36 +67,44 @@ namespace Lexus.Omotenashi.L1Batch
                     return;
                 }
 
-                Parallel.ForEach(batchTargetList, item =>
+                string CdKaisya = string.Join(",", batchTargetList.Select(s => s.CdKaisya));
+                string CdTenpoList = string.Join(",", batchTargetList.Select(s => s.CdTenpo));
+                List<KaisyaAndTenpo> ListKaisyaAndTenpo = batchTargetList.Select(s => new KaisyaAndTenpo()
                 {
-                    try
-                    {
-                        L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
-                        Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
-                            , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
+                    strKaisya = s.CdKaisya,
+                    strTenpo = s.CdTenpo,
+                    strSearchCondition = "('" + s.CdKaisya + "','" + string.Join("'),('" + s.CdKaisya + "','", s.CdTenpo.Split(',')) + "')"
+                }).ToList();
 
-                        GetReservationBatchParamModel param = new GetReservationBatchParamModel();
-                        param.strKaisya = item.CdKaisya;
-                        param.strTenpo = item.CdTenpo;
-                        param.kbCaller = GetReservationBatchService.SMB_CODE;
-                        param.strCurrentDate = strCurrentDate;
+                try
+                {
+                    L1ServiceContext cont = new L1ServiceContext(FUNC_ID);
+                    Log.Info(string.Format("GetReservationBatch Start {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                        , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
 
-                        cont.GetReservationBatch.GetReservationBatch(param);
+                    GetReservationBatchParamModel param = new GetReservationBatchParamModel();
+                    param.strKaisya = COMMON_CD_KAISYA_TENPO.PadRight(2);
+                    param.strTenpo = COMMON_CD_KAISYA_TENPO.PadRight(3);
+                    param.listKaisyaAndTenpo = ListKaisyaAndTenpo;
+                    param.kbCaller = GetReservationBatchService.SMB_CODE;
+                    param.strCurrentDate = strCurrentDate;
 
-                        Log.Info(string.Format("GetReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
-                            , DateTime.Now, item.CdKaisya, item.CdTenpo, strCurrentDate));
-                    }
-                    catch (Exception e)
-                    {
-                        // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
-                        Log.Error(string.Format("GetReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", item.CdKaisya, item.CdTenpo, strCurrentDate));
-                        // おもてなし-1203 sh.ka 2019/08/28 START
-                        //Log.Error(e.Message);
-                        //Log.Error(e.StackTrace);
-                        Log.Error(e.ToString());
-                        // おもてなし-1203 sh.ka 2019/08/28 END
-                    }
-                });
+                    cont.GetReservationBatch.GetReservationBatch(param);
+
+                    Log.Info(string.Format("GetReservationBatch End {0:yyyy/MM/dd HH:mm:ss} <KaisyaCode:{1}, TenpoCode:{2}, CurrentDate:{3}>"
+                        , DateTime.Now, CdKaisya, CdTenpoList, strCurrentDate));
+                }
+                catch (Exception e)
+                {
+                    // 店舗単位でエラーが起こったとしても別店舗の実行を止めない為に例外はログ出力した上で握りつぶす
+                    Log.Error(string.Format("GetReservationBatch End Error <KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}>", CdKaisya, CdTenpoList, strCurrentDate));
+                    // おもてなし-1203 sh.ka 2019/08/28 START
+                    //Log.Error(e.Message);
+                    //Log.Error(e.StackTrace);
+                    Log.Error(e.ToString());
+                    // おもてなし-1203 sh.ka 2019/08/28 END
+                    Environment.Exit(e.HResult);
+                }
 
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10104", DateTime.Now);

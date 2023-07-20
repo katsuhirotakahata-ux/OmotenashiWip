@@ -33,15 +33,29 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<BatchTargetTenpoDTO> GetBatchTargetTenpo(string cdProgram)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("SELECT");
-            sb.AppendLine(" CD_KAISYA,");
-            sb.AppendLine(" CD_TENPO,");
-            sb.AppendLine(" CD_PROGRAM,");
-            sb.AppendLine(" KB_ENABLE");
-            sb.AppendLine(" FROM TVWL034M");
-            sb.AppendLine(" WHERE");
-            sb.AppendLine(" CD_PROGRAM = :CD_PROGRAM");
-            sb.AppendLine(" AND KB_ENABLE = :KB_ENABLE");
+            if ("BC9L10104".Equals(cdProgram))
+            {
+                sb.AppendLine("SELECT");
+                sb.AppendLine(" CD_KAISYA,");
+                sb.AppendLine(" LISTAGG(CD_TENPO, ',') WITHIN GROUP(ORDER BY CD_TENPO) CD_TENPO");
+                sb.AppendLine(" FROM TVWL034M");
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" CD_PROGRAM = :CD_PROGRAM");
+                sb.AppendLine(" AND KB_ENABLE = :KB_ENABLE");
+                sb.AppendLine(" GROUP BY CD_KAISYA");
+            }
+            else
+            {
+                sb.AppendLine("SELECT");
+                sb.AppendLine(" CD_KAISYA,");
+                sb.AppendLine(" CD_TENPO,");
+                sb.AppendLine(" CD_PROGRAM,");
+                sb.AppendLine(" KB_ENABLE");
+                sb.AppendLine(" FROM TVWL034M");
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" CD_PROGRAM = :CD_PROGRAM");
+                sb.AppendLine(" AND KB_ENABLE = :KB_ENABLE");
+            }
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
