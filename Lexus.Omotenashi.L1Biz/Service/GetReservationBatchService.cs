@@ -329,7 +329,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     bool displayServiceShain = IsDisplayServiceShain(tempKaisya, tempTenpo);
 
                     // 対象店舗の予約を1件づつ処理を行う
-                    var getTargetList = Getlist.Where(x => x.CdKaisya == tempKaisya && x.CDTENPO == tempTenpo);
+                    var getTargetList = Getlist.Where(x => x.CdKaisya == tempKaisya && x.CDTENPO.PadRight(tenpoItemLength) == tempTenpo);
 
                     if (getTargetList.Any())
                     {
