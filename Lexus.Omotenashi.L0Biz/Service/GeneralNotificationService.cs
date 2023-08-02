@@ -7,13 +7,12 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security;
 using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -22,6 +21,288 @@ namespace Lexus.Omotenashi.L0Biz.Service
     /// </summary>
     public class GeneralNotificationService : BaseService<L0ServiceContext, L0DbAccessContext>, IGeneralNotificationService
     {
+        /// <summary>
+        /// APNsプッシュ対象の通知コード
+        /// </summary>
+        private enum PushAPNsTargetTutiCds
+        {
+
+            /// <summary>
+            /// APNs/WebSoketの疎通確認成功
+            /// </summary>
+            //LineConfirm = 1000,
+
+            /// <summary>
+            /// ネットリクスト通知
+            /// </summary>
+            //NetRequest = 1001,
+
+            /// <summary>
+            /// ＳＮＳ通知
+            /// </summary>
+            //SNS = 1002,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            WelcomeInsert = 2090,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeInsert2 = 2091,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeUpdate = 2200,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeHidden = 2040,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeDelete1 = 2080,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeDelete2 = 2120,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            SendOffInsert = 3200,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            //SendOffUpdate1 = 3230,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            //SendOffUpdate2 = 3240,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            //SendOffDelete = 3210,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            //SendOffComplete = 3220,
+
+            /// <summary>
+            /// 店内移動通知
+            /// </summary>
+            //CustomerUpdate = 4260,
+
+            /// <summary>
+            /// 作業通知
+            /// </summary>
+            WorkInsert = 4310,
+
+            /// <summary>
+            /// 作業通知
+            /// </summary>
+            //WorkDelete = 4330,
+
+            /// <summary>
+            /// 作業完了前通知
+            /// </summary>
+            BeforeCompleteNotify = 4410,
+
+            /// <summary>
+            /// スタッフ呼び出し通知
+            /// </summary>
+            //CallStaff = 9010,
+
+            /// <summary>
+            /// ワーニング通知
+            /// </summary>
+            //eCareWarning = 9020,
+        }
+
+        /// <summary>
+        /// APNs通知タイプ
+        /// </summary>
+        private enum PushAPNsNotificationTypes
+        {
+            /// <summary>
+            /// なし
+            /// </summary>
+            None = -1,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            WelcomeInsert = 0,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeUpdate = 1,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeHidden = 2,
+
+            /// <summary>
+            /// お出迎え通知
+            /// </summary>
+            //WelcomeDelete = 3,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            SendOffInsert = 4,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            //SendOffUpdate = 5,
+
+            /// <summary>
+            /// お見送り通知
+            /// </summary>
+            //SendOffDelete = 6,
+
+            /// <summary>
+            /// 店内移動通知
+            /// </summary>
+            //CustomerUpdate = 7,
+
+            /// <summary>
+            /// 作業通知
+            /// </summary>
+            WorkInsert = 8,
+
+            /// <summary>
+            /// 作業通知
+            /// </summary>
+            //WorkDelete = 9,
+
+            /// <summary>
+            /// APNs/WebSoketの疎通確認成功
+            /// </summary>
+            //LineConfirm = 10,
+
+            /// <summary>
+            /// ＳＮＳ通知
+            /// </summary>
+            //SNS = 11,
+
+            /// <summary>
+            /// ネットリクスト通知
+            /// </summary>
+            //NetRequest = 12,
+
+            /// <summary>
+            /// スタッフ呼び出し通知
+            /// </summary>
+            //CallStaff = 13,
+
+            /// <summary>
+            /// ワーニング通知
+            /// </summary>
+            //eCareWarning = 14,
+
+            /// <summary>
+            /// 作業完了前通知
+            /// </summary>
+            BeforeCompleteNotify = 15,
+        }
+
+        /// <summary>
+        /// 作業通知コード
+        /// </summary>
+        private enum WorkNoticeCodes
+        {
+            /// <summary>
+            /// 作業完了
+            /// </summary>
+            Complete = 1,
+
+            /// <summary>
+            /// 作業遅延
+            /// </summary>
+            Delayed = 2,
+
+            /// <summary>
+            /// 再呈茶
+            /// </summary>
+            PresentingTea = 3,
+
+            /// <summary>
+            /// 作業完了前
+            /// </summary>
+            BeforeComplete = 4
+        }
+
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        private enum WelcomeNew
+        {
+            /// <summary>
+            /// チップ選択可能
+            /// </summary>
+            Selectable = 0,
+
+            /// <summary>
+            /// チップ選択不可能
+            /// </summary>
+            Unselectable = 1,
+        }
+
+        /// <summary>
+        /// お見送りステータス
+        /// </summary>
+        private enum SendOffStatus
+        {
+            /// <summary>
+            /// 生成
+            /// </summary>
+            Create = 0,
+
+            /// <summary>
+            /// 更新
+            /// </summary>
+            Update = 1,
+
+            /// <summary>
+            /// キャンセル
+            /// </summary>
+            Cancel = 2,
+
+            /// <summary>
+            /// 削除
+            /// </summary>
+            Delete = 3
+        }
+
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        private static class KB_UMATIGAISYUTU
+        {
+            /// <summary>
+            /// 待ち
+            /// </summary>
+            public const string Wait = "1";
+
+            /// <summary>
+            /// 外出
+            /// </summary>
+            public const string GoOut = "2";
+        }
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -96,7 +377,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private string _subKbn = "0";
         //おもてなし-979 p.sandymyat 2019/01/07 add end
-       
+
         /// <summary>
         /// Pushサービスで通知します。
         /// </summary>
@@ -134,7 +415,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             //おもてなし-979 p.sandymyat 2019/01/07 upd start
 
-            if (tutiCd == TSUCHI_KBN_4310 && parameters.ContainsKey(OTAIKBN_KEY) )
+            if (tutiCd == TSUCHI_KBN_4310 && parameters.ContainsKey(OTAIKBN_KEY))
             {
                 _subKbn = (string)parameters[OTAIKBN_KEY];
             }
@@ -216,7 +497,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             xml.AppendLine("    </Destination>");
             xml.AppendLine("    <TransferOptions>");
             xml.AppendLine("      <APNsText />");
-            xml.AppendFormat("      <APNsPayload>{0}</APNsPayload>\r\n", CreateAPNsPayload(dest, tutiCd, parameters, transDate));
+            xml.AppendFormat("      <APNsPayload>{0}</APNsPayload>\r\n", CreateAPNsPayload(dest.CdKaisya, dest.CdTenpo, tutiCd, parameters));
             xml.AppendLine("      <IsTransmit />");
             xml.AppendLine("      <Root>server</Root>");
             xml.AppendLine("    </TransferOptions>");
@@ -230,30 +511,307 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 通知のAPNsPayloadを作成します。
+        /// Pushサービスで通知します。
         /// </summary>
         /// <param name="dest">通知先</param>
         /// <param name="tutiCd">通知ID</param>
         /// <param name="parameters">パラメータ</param>
-        /// <param name="transDate">送信日時</param>
-        /// <returns>通知のAPNsPayload</returns>
-        private string CreateAPNsPayload(NotificationDestinationDTO dest, string tutiCd, Dictionary<string, string> parameters, DateTime transDate)
+        private string CreateAPNsPayload(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters)
         {
+            if (parameters == null)
+            {
+                return "";
+            }
+
+            PushAPNsNotificationTypes pushAPNsNotificationType = ConvertPushAPNsNotificationType(tutiCd, parameters);
+            if (pushAPNsNotificationType == PushAPNsNotificationTypes.None)
+            {
+                return "";
+            }
+
+            return CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters)) ?? "";
+        }
+
+        /// <summary>
+        /// 通知IDをAPNs通知タイプに変換します。
+        /// </summary>
+        /// <param name="tutiCd">通知コード</param>
+        /// <param name="parameters">パラメータ</param>
+        /// <returns>結果</returns>
+        private PushAPNsNotificationTypes ConvertPushAPNsNotificationType(string tutiCdString, Dictionary<string, string> parameters)
+        {
+            if (!(Enum.TryParse(tutiCdString, out PushAPNsTargetTutiCds tutiCd) && Enum.IsDefined(typeof(PushAPNsTargetTutiCds), tutiCd)))
+            {
+                return PushAPNsNotificationTypes.None;
+            }
+
+            switch (tutiCd)
+            {
+                case PushAPNsTargetTutiCds.WelcomeInsert:
+                    return PushAPNsNotificationTypes.WelcomeInsert;
+                case PushAPNsTargetTutiCds.SendOffInsert:
+                    return PushAPNsNotificationTypes.SendOffInsert;
+                case PushAPNsTargetTutiCds.WorkInsert:
+
+                    // 本日かどうか
+                    if (!(DateTime.TryParseExact(parameters["KEIKOKUJIKOKU"], "yyyy/MM/dd HH:mm:ss.fff", CultureInfo.CurrentCulture, DateTimeStyles.None, out DateTime keikokuJikoku) && keikokuJikoku.Date == DateTime.Now.Date))
+                    {
+                        return PushAPNsNotificationTypes.None;
+                    }
+
+                    return PushAPNsNotificationTypes.WorkInsert;
+                case PushAPNsTargetTutiCds.BeforeCompleteNotify:
+                    return PushAPNsNotificationTypes.BeforeCompleteNotify;
+                default:
+                    return PushAPNsNotificationTypes.None;
+            }
+        }
+
+        /// <summary>
+        /// APNs通知のパラメータを作成します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notificationType">通知ID</param>
+        /// <param name="originalParameters">パラメータ</param>
+        /// <returns>通知のAPNsPayload</returns>
+        private Dictionary<string, string> CreateAPNsPushParameters(string kaisyaCd, string tenpoCd, PushAPNsNotificationTypes notificationType, Dictionary<string, string> originalParameters)
+        {
+            Dictionary<string, string> parameters;
+            DateTime transDate = DateTime.Now;
+
+            switch (notificationType)
+            {
+                case PushAPNsNotificationTypes.WelcomeInsert:
+                    parameters = new Dictionary<string, string>(originalParameters)
+                    {
+                        { "DATE", transDate.ToString(DATE_FORMAT)},
+                        { "TIPSTATUS", ((int)(originalParameters.ContainsKey("OTAICODE") ? WelcomeNew.Unselectable : WelcomeNew.Selectable)).ToString()},
+                        { "RECP_STATUS", "RECP_INCOMPLETE"}
+                    };
+
+                    return parameters;
+                case PushAPNsNotificationTypes.SendOffInsert:
+                    parameters = new Dictionary<string, string>(originalParameters)
+                    {
+                        { "DATE", transDate.ToString(DATE_FORMAT)},
+                        { "TIPSTATUS", SendOffStatus.Create.ToString()}
+                    };
+
+                    return parameters;
+                case PushAPNsNotificationTypes.WorkInsert:
+                    parameters = new Dictionary<string, string>(originalParameters)
+                    {
+                        { "DATE", transDate.ToString(DATE_FORMAT)},
+                        { "AREANAME", DbContext.GeneralPurposeNotification.GetBoothName(kaisyaCd, tenpoCd, originalParameters["AREA"]) }
+                    };
+
+                    return parameters;
+                case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                    parameters = new Dictionary<string, string>(originalParameters)
+                    {
+                        { "DATE", transDate.ToString(DATE_FORMAT)},
+                    };
+                    return parameters;
+                case PushAPNsNotificationTypes.None:
+                    return null;
+                default:
+                    return null;
+            }
+        }
+
+        /// <summary>
+        /// 通知のAPNsPayloadを作成します。
+        /// </summary>
+        /// <param name="notificationType">通知ID</param>
+        /// <param name="parameters">パラメータ</param>
+        /// <returns>通知のAPNsPayload</returns>
+        private string CreateAPNsPayload(PushAPNsNotificationTypes notificationType, Dictionary<string, string> parameters)
+        {
+            string title;
+            string body;
+            string subtitle;
+            string category;
+            string order;
+            string carNumber;
+
+            switch (notificationType)
+            {
+                case PushAPNsNotificationTypes.WelcomeInsert:
+                    category = "welcome";
+                    title = "お出迎え";
+
+                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
+                    {
+                        subtitle = "新規お客様";
+                    }
+
+                    if (!TryGetText(parameters, "MOKUTEKI", out order))
+                    {
+                        order = "予約なし";
+                    }
+                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\\n{carNumber}" : order;
+                    break;
+                case PushAPNsNotificationTypes.SendOffInsert:
+                    category = "sendoff";
+                    title = "お見送り";
+
+                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
+                    {
+                        subtitle = "新規お客様";
+                    }
+
+                    if (!TryGetText(parameters, "SYABAN", out body))
+                    {
+                        body = " ";
+                    }
+                    break;
+                case PushAPNsNotificationTypes.WorkInsert:
+
+                    if (!(parameters.ContainsKey("OTAIKBN") && TryParse(parameters["OTAIKBN"], out WorkNoticeCodes workOtaiKbn) && new WorkNoticeCodes[] { WorkNoticeCodes.Complete, WorkNoticeCodes.Delayed, WorkNoticeCodes.PresentingTea }.Any(x => x == workOtaiKbn)))
+                    {
+                        return "";
+                    }
+
+                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
+                    {
+                        subtitle = "新規お客様";
+                    }
+
+                    if (!TryGetText(parameters, "MOKUTEKI", out order))
+                    {
+                        order = "予約なし";
+                    }
+                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\\n{carNumber}" : order;
+
+                    switch (workOtaiKbn)
+                    {
+                        case WorkNoticeCodes.Complete:
+                            category = "workComplate";
+                            title = "作業完了";
+                            break;
+                        case WorkNoticeCodes.Delayed:
+                            category = "workDelay";
+                            title = "作業遅延";
+                            break;
+                        case WorkNoticeCodes.PresentingTea:
+                            category = "workTea";
+                            title = "再呈茶";
+                            break;
+                        default:
+                            return "";
+                    }
+
+                    break;
+                case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                    category = "beforeNotifyComplete";
+                    title = "作業完了前通知";
+
+                    if (!TryGetText(parameters, "KANJIMEI", out subtitle))
+                    {
+                        subtitle = "新規お客様";
+                    }
+
+                    if (GetText(parameters, "FGSAMA") != "1")
+                    {
+                        subtitle += " 様";
+                    }
+
+                    body = $"{GetText(parameters, "KANJIMEI")}\\n車番：{GetText(parameters, "SYABAN")}\\n引渡：{GetScheduleTime(GetText(parameters, "HIKIWATASHI"))}";
+                    break;
+                case PushAPNsNotificationTypes.None:
+                    return "";
+                default:
+                    return "";
+            }
+
             StringBuilder sb = new StringBuilder();
 
-            sb.Append("{\"aps\":{\"content-available\":1}, \"HEADERS\":[{");
-            sb.AppendFormat("\"{0}\":\"{1}\"", KAISYA_KEY, dest.CdKaisya);
-            sb.AppendFormat(", \"{0}\":\"{1}\"", TENPO_KEY, dest.CdTenpo);
-            sb.AppendFormat(", \"{0}\":\"{1}\"", TUTI_KEY, tutiCd);
-            sb.AppendFormat(", \"{0}\":\"{1}\"", DATE_KEY, transDate.ToString(DATE_FORMAT));
-            sb.Append("}], \"DATAS\":[{");
-            sb.Append(string.Join(", ", parameters.Keys.Select(key =>
-                string.Format("\"{0}\":\"{1}\"",
-                SecurityElement.Escape(key),
-                SecurityElement.Escape(parameters[key])))));
-            sb.Append("}]}");
+            sb.Append("{\"aps\":{");
+            sb.Append("\"alert\":{");
+            sb.AppendFormat("\"title\":\"{0}\",", SecurityElement.Escape(title));
+
+            if (!string.IsNullOrEmpty(subtitle))
+            {
+                sb.AppendFormat("\"subtitle\":\"{0}\",", SecurityElement.Escape(subtitle));
+            }
+
+            sb.AppendFormat("\"body\":\"{0}\"", SecurityElement.Escape(body));
+            sb.Append("},");
+            sb.AppendFormat("\"category\":\"{0}\",", SecurityElement.Escape(category));
+            sb.Append("\"sound\":\"default\",");
+            sb.Append("\"interruption-level\":\"active\"");
+            sb.Append("},");
+            sb.AppendFormat("\"execute\":\"{0}\",", (int)notificationType);
+            sb.Append("\"userInfo\":{");
+
+            foreach (string key in parameters.Keys)
+            {
+                sb.AppendFormat("\"{0}\":\"{1}\",", SecurityElement.Escape(key), SecurityElement.Escape(parameters[key]));
+            }
+
+            sb.Append("\"DISPLAYFLG\":\"33554431\"");
+            sb.Append("}}");
 
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// 予定日時を生成する。
+        /// </summary>
+        /// <param name="time">yyyyMMdd または、yyyyMMddHHmm</param>
+        /// <returns>結果</returns>
+        private string GetScheduleTime(string time)
+        {
+            if (time == null || time.Length < 8)
+            {
+                return "";
+            }
+
+            if (DateTime.Now.ToString("yyyyMMdd") != time.Substring(0, 6))
+            {
+                return $"{time.Substring(4, 2)}/{time.Substring(6, 2)}";
+            }
+
+            if (time.Length < 12)
+            {
+                return "";
+            }
+
+            return $"{time.Substring(8, 2)}:{time.Substring(10, 2)}";
+        }
+
+        /// <summary>
+        /// 値を取得します。
+        /// </summary>
+        /// <param name="parameters">パラメータ</param>
+        /// <param name="key">キー</param>
+        /// <param name="text">取得したテキスト</param>
+        /// <returns>結果</returns>
+        private bool TryGetText(Dictionary<string, string> parameters, string key, out string text)
+        {
+            if (parameters.ContainsKey(key) && !string.IsNullOrEmpty(parameters[key]))
+            {
+                text = parameters[key];
+                return true;
+            }
+            else
+            {
+                text = null;
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 値を取得します。
+        /// </summary>
+        /// <param name="parameters">パラメータ</param>
+        /// <param name="key">キー</param>
+        /// <param name="text">取得したテキスト</param>
+        /// <returns>結果</returns>
+        private string GetText(Dictionary<string, string> parameters, string key)
+        {
+            return parameters.ContainsKey(key) ? parameters[key] : null;
         }
 
         /// <summary>
@@ -287,6 +845,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sb.AppendLine("    </Request>");
 
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// 指定されたenumに変換します。
+        /// </summary>
+        /// <typeparam name="EnumT">変換値</typeparam>
+        /// <param name="value">値</param>
+        /// <param name="result">結果</param>
+        /// <returns>成否</returns>
+        /// <exception cref="Exception">enum以外を指定された場合</exception>
+        private bool TryParse<EnumT>(string value, out EnumT result) where EnumT : struct
+        {
+            Type type = typeof(EnumT);
+            if (!type.IsEnum)
+            {
+                throw new Exception();
+            }
+
+            return Enum.TryParse(value, out result) && Enum.IsDefined(type, result);
         }
     }
 }

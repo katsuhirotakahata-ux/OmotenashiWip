@@ -48,6 +48,7 @@
     <Compile Include="DTO\BatchTargetTenpoDTO.cs" />
     <Compile Include="DTO\BC9L09904OmotenashiDTO.cs" />
     <Compile Include="DTO\BC9L09908DTO.cs" />
+    <Compile Include="DTO\BoothInfoDTO.cs" />
     <Compile Include="DTO\ReservationCustomerDTO.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\DeleteStaffDTO.cs" />

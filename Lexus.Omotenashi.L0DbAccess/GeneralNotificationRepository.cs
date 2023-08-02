@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.DbUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
@@ -53,5 +54,39 @@ namespace Lexus.Omotenashi.L0DbAccess
             return list;
         }
         #endregion
+
+        /// <summary>
+        /// エリア名を取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="areaCd">エリアコード</param>
+        /// <returns>エリア名</returns>
+        public string GetBoothName(string kaisyaCd, string tenpoCd, string areaCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT L301M.MJ_TANAMEA                 ");
+                sql.AppendLine("   FROM TVWL301M L301M                   ");
+                sql.AppendLine("  WHERE L301M.CD_KAISYA     = :CD_KAISYA ");
+                sql.AppendLine("    AND L301M.CD_TENPO      = :CD_TENPO  ");
+                sql.AppendLine("    AND L301M.CD_TAREA      = :CD_TAREA  ");
+
+                command.CommandText = sql.ToString();
+
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_TAREA", areaCd);
+
+                Fill(dt, command);
+            }
+
+            List<BoothInfoDTO> list = new List<BoothInfoDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list.Select(x => x.MjTanamea).FirstOrDefault();
+        }
     }
 }
