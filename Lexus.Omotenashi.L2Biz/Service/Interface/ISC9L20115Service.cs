@@ -92,6 +92,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         decimal GetRaitentuutiId();
 
         /// <summary>
+        /// 来店通知IDをCdVcl,CdCstmrから取得
+        /// </summary>
+        decimal GetCdRttFromCdVclCdCstmr(string CdKaisya, string TempoCd, decimal? OutCdVcl, decimal? OutCdCstmr);
+
+
+        /// <summary>
         /// 来店通知を作成
         /// </summary>
         /// <param name="id">新規来店通知ID</param>

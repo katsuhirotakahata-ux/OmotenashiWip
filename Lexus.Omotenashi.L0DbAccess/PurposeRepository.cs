@@ -35,13 +35,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<MokutekiDTO> GetMokutekiMasterList(string cdKaisya, string cdTenpo)
         {
             string sql =
-                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
+                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI, NO_DISPODR "
               + "FROM TVWL221M "
               + "WHERE CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "
               + "  AND MJ_SRSIYO = '1' "
               + "  AND MJ_SIYO = '1' "
-              + "ORDER BY CD_MOKUTEKI ";
+              + "ORDER BY NO_DISPODR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;

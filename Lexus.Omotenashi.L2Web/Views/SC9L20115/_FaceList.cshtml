@@ -67,7 +67,9 @@
 
     //顧客チップdraggableイベント
     $("div.faceDragChip, div.AvatarDragChip, div.purposeChip").draggable({
+      appendTo:"body",
       containment: "document",
+      scroll:false,
       delay: 100,
       scroll: false,
       helper: function(event, ui) {
