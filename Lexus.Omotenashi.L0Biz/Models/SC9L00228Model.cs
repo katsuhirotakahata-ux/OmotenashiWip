@@ -169,5 +169,42 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// SMBで作成された洗車です。<br>編集する場合は、SMBを変更してください。
         /// </summary>
         public string MSG00228004 { get; set; }
+
+        #region 公開関数
+
+        /// <summary>
+        /// サービス飛び込みに改行コードを付けて変換
+        /// </summary>
+        /// <param name="MjMokuteki">目的名（サービス飛び込み）</param>
+        /// <returns>画面表示用文字</returns>
+        public string GetWaikInService(string MjMokuteki)
+        {
+            string service = MjMokuteki.Substring(0, 5) + "<br />" + MjMokuteki.Substring(5, 2);
+            return service;
+        }
+
+        /// <summary>
+        /// Miraieｶﾌｪに改行コードを付けて変換
+        /// </summary>
+        /// <param name="MjMokuteki">目的名（Miraieｶﾌｪ）</param>
+        /// <returns>画面表示用文字</returns>
+        public string GetMiraieCafe(string MjMokuteki)
+        {
+            string service = MjMokuteki.Substring(0, 6) + "<br />" + MjMokuteki.Substring(6, 3);
+            return service;
+        }
+
+        /// <summary>
+        /// Miraieｲﾍﾞに改行コードを付けて変換
+        /// </summary>
+        /// <param name="MjMokuteki">目的名（Miraieｲﾍﾞ）</param>
+        /// <returns>画面表示用文字</returns>
+        public string GetMiraieEvent(string MjMokuteki)
+        {
+            string service = MjMokuteki.Substring(0, 6) + "<br />" + MjMokuteki.Substring(6, 3);
+            return service;
+        }
+
+        #endregion
     }
 }

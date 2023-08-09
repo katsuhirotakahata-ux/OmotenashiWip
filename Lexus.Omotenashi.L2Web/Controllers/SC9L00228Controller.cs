@@ -86,6 +86,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     GetNullableId(Model.CdCstmr),
                     Model.CdTenpo, "1");
 
+                // 来店目的
+                this.Model.MokutekiMasterList =
+                    l0Context.PurposeService.GetMokutekiMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 //メッセージ情報取得
                 this.Model.MSG00228004 = Message[Msg.MSG00228004];
 

@@ -493,6 +493,43 @@ SC9L00227.SERVICE_CD = '40';
 SC9L00227.SERVICE_CLASS = 'service';
 
 /**
+ * Miraieｶﾌｪの来店目的コード
+ * @const {string}
+ */
+SC9L00227.MIRAIECAFE_CD = '51';
+
+/**
+ * Miraieｶﾌｪのクラス名
+ * @const {string}
+ */
+SC9L00227.MIRAIECAFE_CLASS = 'cafe';
+
+/**
+ * Miraieｲﾍﾞの来店目的コード
+ * @const {string}
+ */
+SC9L00227.MIRAIEEVENT_CD = '52';
+
+/**
+ * Miraieｲﾍﾞのクラス名
+ * @const {string}
+ */
+SC9L00227.MIRAIEEVENT_CLASS = 'event';
+
+/**
+ * keeperの来店目的コード
+ * @const {string}
+ */
+SC9L00227.KEEPER_CD = '53';
+
+/**
+ * keeperのクラス名
+ * @const {string}
+ */
+SC9L00227.KEEPER_CLASS = 'keeper';
+
+
+/**
  * 来店目的のクラスを取得します。
  * @param {string} mokutekiCd - 来店目的コード
  * @return {string} クラス
@@ -526,6 +563,15 @@ SC9L00227.getPurposeClass = function(mokutekiCd) {
 
     case SC9L00227.SERVICE_CD:
       return SC9L00227.SERVICE_CLASS;
+
+    case SC9L00227.MIRAIECAFE_CD:
+      return SC9L00227.MIRAIECAFE_CLASS
+
+    case SC9L00227.MIRAIEEVENT_CD:
+      return SC9L00227.MIRAIEEVENT_CLASS
+
+    case SC9L00227.KEEPER_CD:
+      return SC9L00227.KEEPER_CLASS
 
     default:
       return '';
@@ -643,6 +689,18 @@ SC9L00227.setPurposeDataTo = function (purposeClass, purposeData, length) {
 
     case SC9L00227.OTHER_CLASS:
       SC9L00227.setPurposeDataOther(purposeData);
+      break;
+
+    case SC9L00227.MIRAIECAFE_CLASS:
+      SC9L00227.setPurposeDataMiraieCafe(purposeData);
+      break;
+
+    case SC9L00227.MIRAIEEVENT_CLASS:
+      SC9L00227.setPurposeDataMiraieEvent(purposeData);
+      break;
+
+    case SC9L00227.KEEPER_CLASS:
+      SC9L00227.setPurposeDataKeeper(purposeData);
       break;
   }
 };
@@ -871,6 +929,36 @@ SC9L00227.setPurposeDataOther = function(data) {
     SC9L00227.addInfoRow(table, 'その他', data.MjMem);
     $('.SC9L00227-info-box').append(table);
   }
+};
+
+/**
+ * Miraieｶﾌｪのデータを設定します。
+ * @param {Object} data - その他データ
+ */
+SC9L00227.setPurposeDataMiraieCafe = function (data) {
+    var table = SC9L00227.createInfoTable();
+    $('.SC9L00227-info-box').append(table);
+};
+
+/**
+ * Miraieｲﾍﾞのデータを設定します。
+ * @param {Object} data - その他データ
+ */
+SC9L00227.setPurposeDataMiraieEvent= function (data) {
+    var table = SC9L00227.createInfoTable();
+    $('.SC9L00227-info-box').append(table);
+};
+
+/**
+ * Keeperのデータを設定します。
+ * @param {Object} data - その他データ
+ */
+SC9L00227.setPurposeDataOther = function (data) {
+    if (data.MjMem) {
+        var table = SC9L00227.createInfoTable();
+        SC9L00227.addInfoRow(table, 'Keeper', data.MjMem);
+        $('.SC9L00227-info-box').append(table);
+    }
 };
 
 /**

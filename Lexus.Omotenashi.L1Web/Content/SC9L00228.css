@@ -122,6 +122,11 @@ body {
   background-repeat: no-repeat;
 }
 
+.PurposeList {
+    overflow:auto;
+    height: 370px;
+}
+
   .detailsbox-purpose .inner {
     line-height: 1.4;
     padding: 60px 25px 0 25px;
@@ -139,7 +144,7 @@ body {
 
   .detailsbox-purpose02 .inner {
     line-height: 1.4;
-    padding: 18px 18px 14px 19px;
+    padding: 14px 18px 14px 19px;
   }
 
   .detailsbox-purpose02 ul {
@@ -166,6 +171,7 @@ body {
   }
 
 .purpose-button {
+    vertical-align: top;
   display: none;
   background: none;
   background-image: url(../Image/purpose_button_bg02.png);
@@ -175,13 +181,13 @@ body {
   color: #fff;
   cursor: pointer;
   letter-spacing: 4px;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: bold;
   text-align: center;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  width: 205px;
-  height: 77px;
-  margin: 6px 4px;
+  width: 192px;
+  height: 75px;
+  margin: 6px 3px;
 }
 
 .purpose-button.active {
@@ -449,6 +455,17 @@ body {
 }
 
   .mati-gaisyutu-button.active {
+    background-color: #39f;
+  }
+
+  .keeper-mati-gaisyutu-button {
+  cursor: pointer;
+  font-size: 32px;
+  width: 300px;
+  margin: 20px;
+}
+
+  .keeper-mati-gaisyutu-button.active {
     background-color: #39f;
   }
 
