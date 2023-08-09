@@ -657,6 +657,7 @@
         $("#VisitListArea").droppable("enable");
         isDropOperation = false;
     },
+    greedy: true,
     drop: function (event, ui) {
         isDropOperation = true;
         $("#VisitListArea").droppable("disable");
