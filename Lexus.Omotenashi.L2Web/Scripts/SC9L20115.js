@@ -943,7 +943,6 @@ function DragVisitChip(raitenTutiId, cameraCode) {
             };
 
             var action = L2Common.createTryAction(function (data) {
-                console.log("drop:" + data);
                 var isRefresh = false;
                 if (data.ResultCode == "0") {
                     isRefresh = true;
