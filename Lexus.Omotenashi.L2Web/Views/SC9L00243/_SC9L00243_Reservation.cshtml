@@ -180,6 +180,13 @@
                     <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
                     }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseKeeper)
+                    {   // Keeper
+                <tr>
+                    <td class="column-box">Keeper：</td>
+                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
+                </tr>
+                    }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
                     {   // その他
                 <tr>
