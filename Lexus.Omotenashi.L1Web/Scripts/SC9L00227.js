@@ -953,7 +953,7 @@ SC9L00227.setPurposeDataMiraieEvent= function (data) {
  * Keeperのデータを設定します。
  * @param {Object} data - その他データ
  */
-SC9L00227.setPurposeDataOther = function (data) {
+SC9L00227.setPurposeDataKeeper = function (data) {
     if (data.MjMem) {
         var table = SC9L00227.createInfoTable();
         SC9L00227.addInfoRow(table, 'Keeper', data.MjMem);
