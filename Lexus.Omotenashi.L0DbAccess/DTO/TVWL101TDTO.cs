@@ -145,6 +145,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdMokuteki { get; set; }
 
         /// <summary>
+        /// 通知用来店目的名称(AppleWatch)
+        /// </summary>
+        [Column("MJ_MOKUA")]
+        public string MjMokua { get; set; }
+
+        /// <summary>
+        /// 通知用来店目的名称(PCモニタ)
+        /// </summary>
+        [Column("MJ_MOKUP")]
+        public string MjMokup { get; set; }
+
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         [Column("KJ_MOKUTEKI")]
@@ -429,6 +441,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
                 }
             }
         }
+
+        /// <summary>
+        /// 複製元予約ID
+        /// </summary>
+        [Column("CD_ORIGYOYAKU")]
+        public string CdOrigyoyaku { get; set; }
+
+        /// <summary>
+        /// 複製フラグ
+        /// </summary>
+        [Column("KB_COPY")]
+        public string KbCopy { get; set; }
     }
 }
 

@@ -101,6 +101,7 @@
     <Compile Include="Models\CautionModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
     <Compile Include="Models\CommonParameter.cs" />
+    <Compile Include="Models\CopyBatchTargetTenpoModel.cs" />
     <Compile Include="Models\CustomerDetailsCarModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionListModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionModel.cs" />
@@ -224,10 +225,12 @@
     <Compile Include="Service\Ai21OutsideHoursJudgementService.cs" />
     <Compile Include="Service\BC9L09904Service.cs" />
     <Compile Include="Service\BC9L09908Service.cs" />
+    <Compile Include="Service\CreateCopyReservationService.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
     <Compile Include="Service\FacilityReservationService.cs" />
     <Compile Include="Service\GetBatchTargetTenpoService.cs" />
+    <Compile Include="Service\GetCopyBatchTargetTenpoService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GetSystemUrlMasterService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />
@@ -239,8 +242,10 @@
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
     <Compile Include="Service\Interface\IBC9L09908Service.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
+    <Compile Include="Service\Interface\ICreateCopyReservationService.cs" />
     <Compile Include="Service\Interface\IFacilityReservationService.cs" />
     <Compile Include="Service\Interface\IGetBatchTargetTenpoService.cs" />
+    <Compile Include="Service\Interface\IGetCopyBatchTargetTenpoService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IGetSystemUrlMasterService.cs" />
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />

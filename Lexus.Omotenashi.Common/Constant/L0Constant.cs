@@ -112,6 +112,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string KYOTSU = "5";
             }
 
+            /// <summary>
+            /// 複製フラグ
+            /// </summary>
+            public static class KB_COPY
+            {
+                /// <summary>
+                /// 複製元
+                /// </summary>
+                public static readonly string ORIG = "0";
+
+                /// <summary>
+                /// 複製データ
+                /// </summary>
+                public static readonly string COPY = "1";
+            }
+
         }
 
         #endregion
@@ -1319,5 +1335,71 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        /// <summary>
+        /// バッチ処理対象店舗マスタクラス
+        /// </summary>
+        public static class TVWL120MConst
+        {
+            /// <summary>
+            /// 有効フラグ
+            /// </summary>
+            public static class FL_ENABLE
+            {
+                /// <summary>
+                /// 無効
+                /// </summary>
+                public static readonly string DISABLE = "0";
+
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static readonly string ENABLE = "1";
+            }
+        }
+
+        /// <summary>
+        /// 来店予定リストDBクラス
+        /// </summary>
+        public static class TVWL101TConst
+        {
+            /// <summary>
+            /// 複製フラグ
+            /// </summary>
+            public static class KB_COPY
+            {
+                /// <summary>
+                /// 複製元
+                /// </summary>
+                public static readonly string ORIG = "0";
+
+                /// <summary>
+                /// 複製データ
+                /// </summary>
+                public static readonly string COPY = "1";
+            }
+        }
+
+        /// <summary>
+        /// 商談_検討車種クラス
+        /// </summary>
+        public static class TVWL108TConst
+        {
+            /// <summary>
+            /// 複製フラグ
+            /// </summary>
+            public static class KB_COPY
+            {
+                /// <summary>
+                /// 複製元
+                /// </summary>
+                public static readonly string ORIG = "0";
+
+                /// <summary>
+                /// 複製データ
+                /// </summary>
+                public static readonly string COPY = "1";
+            }
+        }
     }
 }
