@@ -755,7 +755,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 //会社コード
                 dto.CdKaisya = item.KaishaCode;
                 //店舗コード
-                dto.CDTENPO = item.TenpoCode;
+                dto.CDTENPO = item.TenpoCode.PadRight(3);
                 //予約来店ID
                 dto.CDRAITENID = GetCdSmbyoyaku(dto.CdKaisya, dto.CDTENPO, item.Id);
                 //最終更新日

@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="CD_Smbyoyaku">SMB予約ID</param>
-        /// <param name="CD_SmbyoyakuMsai">予約年月日</param>
+        /// <param name="DT_Yoyaku">予約年月日</param>
         /// <returns>予約情報</returns>
         Lexus.Omotenashi.L1DbAccess.DTO.ReservationDTO GetYoyaku(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku, string DT_Yoyaku);
         List<string> GetYoyakuId(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku);
