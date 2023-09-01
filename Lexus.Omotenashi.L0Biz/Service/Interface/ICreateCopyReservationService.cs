@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CdToTenpo">複製先店舗コード</param>
         /// <param name="MjMokuPrefix">来店目的プレフィックス</param>
         /// <param name="DtLastUpdate">前回起動日時</param>
-        bool CreateCopyReservation(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate);
-     
+        bool CreateCopyReservation(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate, DateTime newDtLastUpdate);
+
     }
 }

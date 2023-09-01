@@ -10,179 +10,220 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ICreateCopyReservationRepository
     {
+
         /// <summary>
         /// 来店予定リストDBの複製元取得
         /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
         List<TVWL101TDTO> GetOrigTVWL101T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// 来店予定リストDBの複製先取得
+        /// 来店予定リストDBのマージ
         /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT101"></param>
-        /// <returns></returns>
-        int GetCopyTVWL101T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL101TDTO origT101);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT101"></param>
-        /// <returns></returns>
-        int UpdateCopyTVWL101T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL101TDTO origT101, string mjMokuPrefix);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT101"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL101T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL101TDTO origT101);
-
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="mjMokuPrefix">来店目的プレフィックス</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL101T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate);
 
         /// <summary>
         /// 商談_検討車種の複製元取得
         /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
         List<TVWL108TDTO> GetOrigTVWL108T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// 商談_検討車種の複製先取得
+        /// 商談_検討車種のマージ
         /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT108"></param>
-        /// <returns></returns>
-        int GetCopyTVWL108T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL108TDTO origT108);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL108T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// 商談_検討車種の複製先更新
+        /// 商談_検討車種の複製データ削除
         /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT108"></param>
-        /// <returns></returns>
-        int UpdateCopyTVWL108T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL108TDTO origT108);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        int DeleteCopyTVWL108T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
         /// <summary>
-        /// 商談_検討車種の複製先作成
+        /// 施設予約の複製元取得
         /// </summary>
-        /// <param name="tx"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT012"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL108T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL108TDTO origT108);
-
-
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        List<TVWL111TDTO> GetOrigTVWL111T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// 施設予約の予約複製
+        /// 施設予約のマージ
         /// </summary>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL111T(string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL111T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
+
+        /// <summary>
+        /// 施設予約の複製データ削除
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        int DeleteCopyTVWL111T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
+
+        /// <summary>
+        /// 申し送りリストDBの複製元取得
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        List<TVWL022TDTO> GetOrigTVWL022T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
+
+        /// <summary>
+        /// 申し送りリストDBのマージ
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL022T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
+
+        /// <summary>
+        /// 申し送りリストDBの複製データ削除
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        int DeleteCopyTVWL022T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
         /// <summary>
         /// おもてなし_留意事項の複製元取得
         /// </summary>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
         List<TVWL012TDTO> GetOrigTVWL012T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// おもてなし_留意事項の複製先取得
+        /// おもてなし_留意事項のマージ
         /// </summary>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
-        int GetCopyTVWL012T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL012TDTO origT012);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL012T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// おもてなし_留意事項の複製先更新
+        /// おもてなし_留意事項の複製データ削除
         /// </summary>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT012"></param>
-        /// <returns></returns>
-        int UpdateCopyTVWL012T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL012TDTO origT012);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        int DeleteCopyTVWL012T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
         /// <summary>
-        /// おもてなし_留意事項の複製先作成
+        /// ご用命リストの複製元取得
         /// </summary>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="origT012"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL012T(DbTransaction tx, string cdToKaisya, string cdToTenpo, TVWL012TDTO origT012);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        List<TVWL021TDTO> GetOrigTVWL021T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// おもてなし_留意事項の複製先削除
+        /// ご用命リストのマージ
         /// </summary>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdToTenpo"></param>
-        int DeleteCopyTVWL012T(DbTransaction tx);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL021T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// 申し送りリストの予約複製
+        /// ご用命リスト_予約時の複製元取得
         /// </summary>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL022T(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
-
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        List<TVWL042TDTO> GetOrigTVWL042T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// ご用命リストの予約複製
+        /// ご用命リスト_予約時のマージ
         /// </summary>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL021T(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
-
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="dtLastUpdate">最終更新日</param>
+        /// <returns>処理件数</returns>
+        int ReservationMergeTVWL042T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
 
         /// <summary>
-        /// ご用命リスト_予約時の予約複製
+        /// ご用命リスト_予約時DB複製データ削除
         /// </summary>
-        /// <param name="cdFromKaisya"></param>
-        /// <param name="cdToKaisya"></param>
-        /// <param name="cdFromTenpo"></param>
-        /// <param name="cdToTenpo"></param>
-        /// <param name="dtLastUpdate"></param>
-        /// <returns></returns>
-        int CreateCopyTVWL042T(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        int DeleteCopyTVWL042T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
+        /// <summary>
+        /// 予約複製バッチ(BC9L10112)最終動作時刻を更新
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdFromKaisya">複製元会社コード</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdFromTenpo">複製元店舗コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <param name="newDtLastUpdate">今回バッチ起動時刻</param>
+        /// <returns>処理件数</returns>
+        int UpdateDtLastUpdateTVWL120M(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime newDtLastUpdate);
     }
 }

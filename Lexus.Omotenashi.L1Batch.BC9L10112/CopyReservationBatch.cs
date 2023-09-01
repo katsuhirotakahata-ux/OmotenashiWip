@@ -43,16 +43,20 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10112
         {
             // バッチ開始メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L10112", DateTime.Now);
+            
             // バッチ処理開始時間をログ出力
             Log.Info(string.Format("CopyReservationBatchStart. "));
+
+            //今回バッチ起動日時として、現在日時を取得
+            DateTime newDtLastUpdate = DateTime.Now;
+
+            //予約複製処理結果
+            bool ResultCopyReservation = false;
 
             try
             {
                 // サービスコンテキスト生成
                 L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
-
-                // configから設定値を取得
-                //string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
 
                 //処理対象の会社コード、店舗コードのリストを取得
                 List<CopyBatchTargetTenpoModel> copyTargetList = l0ServiceContext.GetCopyBatchTargetTenpoService.GetCopyBatchTargetTenpo(FUNC_ID);
@@ -65,17 +69,11 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10112
                     return;
                 }
 
-                //今回バッチ起動日時として、現在日時を取得
-                //DateTime now = 
-
                 foreach (var target in copyTargetList)
                 {
                     //予約の複製データを作成
-                    bool a = l0ServiceContext.CreateCopyReservationService.CreateCopyReservation(target.CdFromKaisya, target.CdToKaisya, target.CdFromTenpo, target.CdToTenpo, target.MjMokuPrefix, target.DtLastUpdate);
-
+                    ResultCopyReservation = l0ServiceContext.CreateCopyReservationService.CreateCopyReservation(target.CdFromKaisya, target.CdToKaisya, target.CdFromTenpo, target.CdToTenpo, target.MjMokuPrefix, target.DtLastUpdate, newDtLastUpdate);
                 }
-
-
 
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10112", DateTime.Now);
