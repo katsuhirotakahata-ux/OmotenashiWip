@@ -51,4 +51,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_ENABLE")]
         public string kbEnable { get; set; }
     }
+
+    public class CopyBatchStartDatetime
+    {
+        /// <summary>
+        /// SYSDATE
+        /// </summary>
+        [Column("SYSDATE")]
+        public DateTime sysDate { get; set; }
+
+    }
 }

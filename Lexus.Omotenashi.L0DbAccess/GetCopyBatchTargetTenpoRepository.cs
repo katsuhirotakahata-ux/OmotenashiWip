@@ -23,21 +23,44 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// SYSDATE取得
+        /// </summary>
+        public List<CopyBatchStartDatetime> GetSysDate()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT");
+            sb.AppendLine("    SYSDATE");
+            sb.AppendLine("FROM");
+            sb.AppendLine("    DUAL");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            List<CopyBatchStartDatetime> list = new List<CopyBatchStartDatetime>();
+            CommonUtil.SetDTOListValueFromDataTable<CopyBatchStartDatetime>(list, dt);
+            return list;
+        }
+
+
+        /// <summary>
         /// 複製バッチ処理対象店舗取得
         /// </summary>
         public List<CopyBatchTargetTenpoDTO> GetCopyBatchTargetTenpo()
         {
             StringBuilder sb = new StringBuilder();
-                sb.AppendLine("SELECT");
-                sb.AppendLine("  CD_FROMKAISYA");
-                sb.AppendLine(" ,CD_TOKAISYA");
-                sb.AppendLine(" ,CD_FROMTENPO");
-                sb.AppendLine(" ,CD_TOTENPO");
-                sb.AppendLine(" ,MJ_MOKUPREFIX");
-                sb.AppendLine(" ,DT_LASTUPDATE");
-                sb.AppendLine(" FROM TVWL120M");
-                sb.AppendLine(" WHERE");
-                sb.AppendLine(" KB_ENABLE = :KB_ENABLE");
+            sb.AppendLine("SELECT");
+            sb.AppendLine("    CD_FROMKAISYA");
+            sb.AppendLine("    , CD_TOKAISYA");
+            sb.AppendLine("    , CD_FROMTENPO");
+            sb.AppendLine("    , CD_TOTENPO");
+            sb.AppendLine("    , MJ_MOKUPREFIX");
+            sb.AppendLine("    , DT_LASTUPDATE");
+            sb.AppendLine("FROM");
+            sb.AppendLine("    TVWL120M ");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("    KB_ENABLE = :KB_ENABLE");
           
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();

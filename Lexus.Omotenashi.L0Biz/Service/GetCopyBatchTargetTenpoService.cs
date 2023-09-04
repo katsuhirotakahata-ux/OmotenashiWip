@@ -27,6 +27,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 公開関数
+        /// <summary>
+        /// バッチ起動時刻取得
+        /// </summary>
+        /// <param name="cdProgram">プログラムID</param>
+        public DateTime GetSysDate()
+        {
+            List<CopyBatchStartDatetime> list = this.DbContext.GetCopyBatchTargetTenpoRepository.GetSysDate();
+            return list[0].sysDate;
+        }
+
 
         /// <summary>
         /// バッチ処理対象店舗取得
@@ -61,7 +71,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// DTOをモデルにキャスト
         /// </summary>
         /// <param name="dto">対象店舗データ</param>
-        public List<CopyBatchTargetTenpoModel> CastDtoToModel(List<CopyBatchTargetTenpoDTO> dto)
+        private List<CopyBatchTargetTenpoModel> CastDtoToModel(List<CopyBatchTargetTenpoDTO> dto)
         {
             List<CopyBatchTargetTenpoModel> ret = new List<CopyBatchTargetTenpoModel>();
 

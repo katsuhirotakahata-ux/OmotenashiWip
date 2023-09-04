@@ -14,6 +14,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     public interface IGetCopyBatchTargetTenpoService
     {
         /// <summary>
+        /// SYSDATE取得
+        /// </summary>
+        /// <returns>バッチ起動時刻</returns>
+        DateTime GetSysDate();
+
+        /// <summary>
         /// 複製バッチ処理対象店舗取得
         /// </summary>
         /// <param name="cdProgram">プログラムID</param>

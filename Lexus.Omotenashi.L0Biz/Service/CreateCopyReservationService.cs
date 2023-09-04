@@ -40,10 +40,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="dtLastUpdate">最終更新日</param>
         /// <param name="newDtLastUpdate">今回バッチ起動時刻</param>
         /// <returns></returns>
-        public bool CreateCopyReservation(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate, DateTime newDtLastUpdate)
+        public void CreateCopyReservation(string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate, DateTime newDtLastUpdate)
         {
-            //複製結果
-            bool ResultCopyReservation = false;
 
             try
             {
@@ -58,68 +56,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     try
                     {
-                        //来店予定リストDB(TVWL101T)の複製元データを取得
-                        List<TVWL101TDTO> origT101list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL101T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
+                        //来店予定リストDB(TVWL101T)のマージ
+                        int mergeTvwl101tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL101T(tx,cdFromKaisya,cdToKaisya,cdFromTenpo,cdToTenpo,mjMokuPrefix,dtLastUpdate);
 
-                        if (origT101list.Count > 0)
-                        {
-                            //来店予定リストDB(TVWL101T)のマージ
-                            int mergeTvwl101tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL101T(tx,cdFromKaisya,cdToKaisya,cdFromTenpo,cdToTenpo,mjMokuPrefix,dtLastUpdate);
-                        }
+                        //商談_検討車種(TVWL108T)のマージ
+                        int mergeTvwl108tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL108T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
-                        //商談_検討車種(TVWL108T)の複製元データを取得
-                        List<TVWL108TDTO> origT108list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL108T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
+                        //施設予約(TVWL111T)のマージ
+                        int mergeTvwl111tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL111T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
-                        if (origT108list.Count > 0)
-                        {
-                            //商談_検討車種(TVWL108T)のマージ
-                            int mergeTvwl108tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL108T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
-                        }
+                        //申し送りリスト(TVWL022T)のマージ
+                        int mergeTvwl022tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL022T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
-                        //施設予約(TVWL111T)の複製元データを取得
-                        List<TVWL111TDTO> origT111list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL111T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
+                        //おもてなし_留意事項(TVWL012T)のマージ
+                        int mergeTvwl012tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL012T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
-                        if (origT111list.Count > 0)
-                        {
-                            //施設予約(TVWL111T)のマージ
-                            int mergeTvwl111tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL111T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
-                        }
+                        //ご用命リスト(TVWL021T)のマージ
+                        int mergeTvwl021tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL021T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
-                        //申し送りリスト(TVWL022T)の複製元データを取得
-                        List<TVWL022TDTO> origT022list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL022T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
-
-                        if (origT022list.Count > 0)
-                        {
-                            //申し送りリスト(TVWL022T)のマージ
-                            int mergeTvwl022tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL022T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
-                        }
-
-                        //おもてなし_留意事項(TVWL012T)の複製元取得
-                        List<TVWL012TDTO> origT012list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL012T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
-
-                        if (origT012list.Count > 0)
-                        {
-                            //おもてなし_留意事項(TVWL012T)のマージ
-                            int mergeTvwl012tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL012T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
-                        }
-
-                        //ご用命リスト(TVWL021T)の複製元取得
-                        List<TVWL021TDTO> origT021list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL021T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
-
-                        if (origT021list.Count > 0)
-                        {
-                            //ご用命リスト(TVWL021T)のマージ
-                            int mergeTvwl021tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL021T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
-                        }
-
-                        //ご用命リスト_予約時(TVWL042T)の複製元取得
-                        List<TVWL042TDTO> origT042list = this.DbContext.CreateCopyReservationRepository.GetOrigTVWL042T(tx, cdFromKaisya, cdFromTenpo, dtLastUpdate);
-
-                        if (origT042list.Count > 0)
-                        {
-                            //ご用命リスト_予約時(TVWL042T)のマージ
-                            int mergeTvwl042tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL042T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
-                        }
+                        //ご用命リスト_予約時(TVWL042T)のマージ
+                        int mergeTvwl042tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL042T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
                         //商談_検討車種DB(TVWL108T)物理削除処理
                         int deleteCountTVWL108T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL108T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);
@@ -142,9 +98,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //コミット
                         tx.Commit();
 
-                        ResultCopyReservation = true;
-
-                        return ResultCopyReservation;
                     }
                     catch (Exception ex)
                     {

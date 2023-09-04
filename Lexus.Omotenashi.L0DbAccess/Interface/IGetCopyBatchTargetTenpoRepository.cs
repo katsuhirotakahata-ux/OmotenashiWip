@@ -13,5 +13,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 複製バッチ処理対象店舗取得
         /// </summary>
         List<CopyBatchTargetTenpoDTO> GetCopyBatchTargetTenpo();
+
+        /// <summary>
+        /// SYSDATE取得
+        /// </summary>
+        /// <returns>バッチ起動時刻</returns>
+        List<CopyBatchStartDatetime> GetSysDate();
     }
 }

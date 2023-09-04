@@ -12,15 +12,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     {
 
         /// <summary>
-        /// 来店予定リストDBの複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL101TDTO> GetOrigTVWL101T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
-
-        /// <summary>
         /// 来店予定リストDBのマージ
         /// </summary>
         /// <param name="tx">トランザクション</param>
@@ -32,15 +23,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dtLastUpdate">最終更新日</param>
         /// <returns>処理件数</returns>
         int ReservationMergeTVWL101T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate);
-
-        /// <summary>
-        /// 商談_検討車種の複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL108TDTO> GetOrigTVWL108T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
         /// 商談_検討車種のマージ
@@ -66,15 +48,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int DeleteCopyTVWL108T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
         /// <summary>
-        /// 施設予約の複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL111TDTO> GetOrigTVWL111T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
-
-        /// <summary>
         /// 施設予約のマージ
         /// </summary>
         /// <param name="tx">トランザクション</param>
@@ -96,15 +69,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
         int DeleteCopyTVWL111T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
-
-        /// <summary>
-        /// 申し送りリストDBの複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL022TDTO> GetOrigTVWL022T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
         /// 申し送りリストDBのマージ
@@ -130,15 +94,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int DeleteCopyTVWL022T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
         /// <summary>
-        /// おもてなし_留意事項の複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL012TDTO> GetOrigTVWL012T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
-
-        /// <summary>
         /// おもてなし_留意事項のマージ
         /// </summary>
         /// <param name="tx">トランザクション</param>
@@ -162,15 +117,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int DeleteCopyTVWL012T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
 
         /// <summary>
-        /// ご用命リストの複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL021TDTO> GetOrigTVWL021T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
-
-        /// <summary>
         /// ご用命リストのマージ
         /// </summary>
         /// <param name="tx">トランザクション</param>
@@ -181,15 +127,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dtLastUpdate">最終更新日</param>
         /// <returns>処理件数</returns>
         int ReservationMergeTVWL021T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
-
-        /// <summary>
-        /// ご用命リスト_予約時の複製元取得
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
-        /// <param name="dtLastUpdate">最終更新日</param>
-        List<TVWL042TDTO> GetOrigTVWL042T(DbTransaction tx, string cdFromKaisya, string cdFromTenpo, DateTime dtLastUpdate);
 
         /// <summary>
         /// ご用命リスト_予約時のマージ
