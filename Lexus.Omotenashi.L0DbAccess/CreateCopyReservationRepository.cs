@@ -317,6 +317,69 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店予定リストの複製データ削除
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        public int DeleteCopyTVWL101T(DbTransaction tx, string cdToKaisya, string cdToTenpo)
+        {
+            try
+            {
+                //処理件数
+                int ret;
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    StringBuilder sb = new StringBuilder();
+
+                    //削除対象(複製先のみが存在するデータ)を取得
+                    sb.AppendLine("DELETE ");
+                    sb.AppendLine("FROM");
+                    sb.AppendLine("    TVWL101T T1 ");
+                    sb.AppendLine("WHERE");
+                    sb.AppendLine("    KB_COPY = :COPY ");
+                    sb.AppendLine("    AND EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL101T T2 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T2.CD_YOYAKU = T1.CD_YOYAKU ");
+                    sb.AppendLine("            AND T2.CD_KAISYA = :CD_TOKAISYA ");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO ");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
+                    sb.AppendLine("    ) ");
+                    sb.AppendLine("    AND NOT EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL101T T3 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T3.CD_YOYAKU = T1.CD_ORIGYOYAKU");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
+                    sb.AppendLine("    )");
+
+                    command.CommandText = sb.ToString();
+                    command.Add(":CD_TOKAISYA", cdToKaisya);
+                    command.Add(":CD_TOTENPO", cdToTenpo);
+                    command.Add(":ORIG", L0Constant.TVWL101TConst.KB_COPY.ORIG);
+                    command.Add(":COPY", L0Constant.TVWL101TConst.KB_COPY.COPY);
+
+                    command.Transaction = tx;
+                    ret = this.ExecuteNonQuery(command);
+                    return ret;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL101T Delete Error", ex);
+
+            }
+        }
+
+        /// <summary>
         /// 商談_検討車種のマージ
         /// </summary>
         /// <param name="tx">トランザクション</param>
@@ -357,31 +420,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("            , T4.CD_YOYAKU AS CD_YOYAKU_COPY ");
                     sb.AppendLine("        FROM");
                     sb.AppendLine("            TVWL108T T2 ");
-                    sb.AppendLine("            INNER JOIN ( ");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    CD_YOYAKU");
-                    sb.AppendLine("                    , CD_KAISYA");
-                    sb.AppendLine("                    , CD_TENPO");
-                    sb.AppendLine("                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , KB_COPY ");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL101T");
-                    sb.AppendLine("            ) T3 ");
+                    sb.AppendLine("            INNER JOIN TVWL101T T3 ");
                     sb.AppendLine("                ON ( ");
                     sb.AppendLine("                    T2.CD_YOYAKU = T3.CD_YOYAKU ");
                     sb.AppendLine("                    AND T3.CD_KAISYA = :CD_FROMKAISYA ");
                     sb.AppendLine("                    AND T3.CD_TENPO = :CD_FROMTENPO");
                     sb.AppendLine("                ) ");
-                    sb.AppendLine("            LEFT JOIN ( ");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    CD_YOYAKU");
-                    sb.AppendLine("                    , CD_KAISYA");
-                    sb.AppendLine("                    , CD_TENPO");
-                    sb.AppendLine("                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , KB_COPY ");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL101T");
-                    sb.AppendLine("            ) T4 ");
+                    sb.AppendLine("            INNER JOIN TVWL101T T4 ");
                     sb.AppendLine("                ON ( ");
                     sb.AppendLine("                    T4.CD_KAISYA = :CD_TOKAISYA ");
                     sb.AppendLine("                    AND T4.CD_TENPO = :CD_TOTENPO ");
@@ -466,12 +511,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 商談_検討車種の複製データ削除
         /// </summary>
         /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
         /// <param name="cdToKaisya">複製先会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        public int DeleteCopyTVWL108T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo)
+        public int DeleteCopyTVWL108T(DbTransaction tx, string cdToKaisya, string cdToTenpo)
         {
             try
             {
@@ -486,133 +529,30 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("FROM");
                     sb.AppendLine("    TVWL108T T1");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("    EXISTS (");
+                    sb.AppendLine("    KB_COPY = :COPY");
+                    sb.AppendLine("    AND EXISTS (");
                     sb.AppendLine("        SELECT");
-                    sb.AppendLine("            CD_YOYAKU");
-                    sb.AppendLine("            , NO_SEQ");
+                    sb.AppendLine("1");
                     sb.AppendLine("        FROM");
-                    sb.AppendLine("            (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    T6.T2_CD_YOYAKU");
-                    sb.AppendLine("                    , T6.T2_NO_SEQ");
-                    sb.AppendLine("                    , T6.T2_MJ_SYAMEI");
-                    sb.AppendLine("                    , T6.T2_KN_MEISYOU");
-                    sb.AppendLine("                    , T6.T2_KN_HINMEI");
-                    sb.AppendLine("                    , T6.T2_DT_SAKUSEI");
-                    sb.AppendLine("                    , T6.T2_DT_KOSIN");
-                    sb.AppendLine("                    , T6.T2_CD_SKSISYA");
-                    sb.AppendLine("                    , T6.T2_CD_KSNSYA");
-                    sb.AppendLine("                    , T6.T2_CD_SKSIKINO");
-                    sb.AppendLine("                    , T6.T2_CD_KSNKINO");
-                    sb.AppendLine("                    , T6.T2_CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , T6.T2_KB_COPY");
-                    sb.AppendLine("                    , T6.T3_CD_YOYAKU");
-                    sb.AppendLine("                    , T6.T3_CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , T7.T4_CD_YOYAKU");
-                    sb.AppendLine("                    , T7.T4_NO_SEQ");
-                    sb.AppendLine("                    , T7.T4_MJ_SYAMEI");
-                    sb.AppendLine("                    , T7.T4_KN_MEISYOU");
-                    sb.AppendLine("                    , T7.T4_KN_HINMEI");
-                    sb.AppendLine("                    , T7.T4_DT_SAKUSEI");
-                    sb.AppendLine("                    , T7.T4_DT_KOSIN");
-                    sb.AppendLine("                    , T7.T4_CD_SKSISYA");
-                    sb.AppendLine("                    , T7.T4_CD_KSNSYA");
-                    sb.AppendLine("                    , T7.T4_CD_SKSIKINO");
-                    sb.AppendLine("                    , T7.T4_CD_KSNKINO");
-                    sb.AppendLine("                    , T7.T4_CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , T7.T4_KB_COPY");
-                    sb.AppendLine("                    , T7.T5_CD_YOYAKU");
-                    sb.AppendLine("                    , T7.T5_CD_ORIGYOYAKU");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    (");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            T2.CD_YOYAKU AS T2_CD_YOYAKU");
-                    sb.AppendLine("                            , T2.NO_SEQ AS T2_NO_SEQ");
-                    sb.AppendLine("                            , T2.MJ_SYAMEI AS T2_MJ_SYAMEI");
-                    sb.AppendLine("                            , T2.KN_MEISYOU AS T2_KN_MEISYOU");
-                    sb.AppendLine("                            , T2.KN_HINMEI AS T2_KN_HINMEI");
-                    sb.AppendLine("                            , T2.DT_SAKUSEI AS T2_DT_SAKUSEI");
-                    sb.AppendLine("                            , T2.DT_KOSIN AS T2_DT_KOSIN");
-                    sb.AppendLine("                            , T2.CD_SKSISYA AS T2_CD_SKSISYA");
-                    sb.AppendLine("                            , T2.CD_KSNSYA AS T2_CD_KSNSYA");
-                    sb.AppendLine("                            , T2.CD_SKSIKINO AS T2_CD_SKSIKINO");
-                    sb.AppendLine("                            , T2.CD_KSNKINO AS T2_CD_KSNKINO");
-                    sb.AppendLine("                            , T2.CD_ORIGYOYAKU AS T2_CD_ORIGYOYAKU");
-                    sb.AppendLine("                            , T2.KB_COPY AS T2_KB_COPY");
-                    sb.AppendLine("                            , T3.CD_YOYAKU AS T3_CD_YOYAKU");
-                    sb.AppendLine("                            , T3.CD_ORIGYOYAKU AS T3_CD_ORIGYOYAKU");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL108T T2");
-                    sb.AppendLine("                            INNER JOIN (");
-                    sb.AppendLine("                                SELECT");
-                    sb.AppendLine("                                    CD_YOYAKU");
-                    sb.AppendLine("                                    , CD_KAISYA");
-                    sb.AppendLine("                                    , CD_TENPO");
-                    sb.AppendLine("                                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                                    , KB_COPY");
-                    sb.AppendLine("                                FROM");
-                    sb.AppendLine("                                    TVWL101T");
-                    sb.AppendLine("                                WHERE");
-                    sb.AppendLine("                                    KB_COPY = :COPY");
-                    sb.AppendLine("                                    AND CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("                                    AND CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("                            ) T3 ");
-                    sb.AppendLine("                                ON (T2.CD_YOYAKU = T3.CD_YOYAKU)");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            T2.KB_COPY = :COPY");
-                    sb.AppendLine("                    ) T6 ");
-                    sb.AppendLine("                    LEFT JOIN ( ");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            T4.CD_YOYAKU AS T4_CD_YOYAKU");
-                    sb.AppendLine("                            , T4.NO_SEQ AS T4_NO_SEQ");
-                    sb.AppendLine("                            , T4.MJ_SYAMEI AS T4_MJ_SYAMEI");
-                    sb.AppendLine("                            , T4.KN_MEISYOU AS T4_KN_MEISYOU");
-                    sb.AppendLine("                            , T4.KN_HINMEI AS T4_KN_HINMEI");
-                    sb.AppendLine("                            , T4.DT_SAKUSEI AS T4_DT_SAKUSEI");
-                    sb.AppendLine("                            , T4.DT_KOSIN AS T4_DT_KOSIN");
-                    sb.AppendLine("                            , T4.CD_SKSISYA AS T4_CD_SKSISYA");
-                    sb.AppendLine("                            , T4.CD_KSNSYA AS T4_CD_KSNSYA");
-                    sb.AppendLine("                            , T4.CD_SKSIKINO AS T4_CD_SKSIKINO");
-                    sb.AppendLine("                            , T4.CD_KSNKINO AS T4_CD_KSNKINO");
-                    sb.AppendLine("                            , T4.CD_ORIGYOYAKU AS T4_CD_ORIGYOYAKU");
-                    sb.AppendLine("                            , T4.KB_COPY AS T4_KB_COPY");
-                    sb.AppendLine("                            , T5.CD_YOYAKU AS T5_CD_YOYAKU");
-                    sb.AppendLine("                            , T5.CD_ORIGYOYAKU AS T5_CD_ORIGYOYAKU");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL108T T4");
-                    sb.AppendLine("                            INNER JOIN (");
-                    sb.AppendLine("                                SELECT");
-                    sb.AppendLine("                                    CD_YOYAKU");
-                    sb.AppendLine("                                    , CD_KAISYA");
-                    sb.AppendLine("                                    , CD_TENPO");
-                    sb.AppendLine("                                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                                    , KB_COPY");
-                    sb.AppendLine("                                FROM");
-                    sb.AppendLine("                                    TVWL101T");
-                    sb.AppendLine("                                WHERE");
-                    sb.AppendLine("                                    KB_COPY = :ORIG");
-                    sb.AppendLine("                                    AND CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("                                    AND CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("                            ) T5 ");
-                    sb.AppendLine("                                ON (T4.CD_YOYAKU = T5.CD_YOYAKU)");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            T4.KB_COPY = :ORIG");
-                    sb.AppendLine("                    ) T7");
-                    sb.AppendLine("                        ON (");
-                    sb.AppendLine("                            T6.T2_CD_ORIGYOYAKU = T7.T4_CD_YOYAKU");
-                    sb.AppendLine("                            AND T6.T2_NO_SEQ = T7.T4_NO_SEQ");
-                    sb.AppendLine("                        )");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    T7.T4_CD_YOYAKU IS NULL");
-                    sb.AppendLine("            ) T8");
+                    sb.AppendLine("            TVWL101T T2");
                     sb.AppendLine("        WHERE");
-                    sb.AppendLine("            T1.CD_YOYAKU = T8.T2_CD_YOYAKU");
-                    sb.AppendLine("            AND T1.NO_SEQ = T8.T2_NO_SEQ");
+                    sb.AppendLine("            T2.CD_YOYAKU = T1.CD_YOYAKU");
+                    sb.AppendLine("            AND T2.CD_KAISYA = :CD_TOKAISYA");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
                     sb.AppendLine("    )");
+                    sb.AppendLine("    AND NOT EXISTS(     ");
+                    sb.AppendLine("            SELECT ");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM ");
+                    sb.AppendLine("            TVWL108T T3");
+                    sb.AppendLine("        WHERE ");
+                    sb.AppendLine("            T3.CD_YOYAKU = T1.CD_ORIGYOYAKU");
+                    sb.AppendLine("            AND T3.NO_SEQ = T1.NO_SEQ");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
+                    sb.AppendLine("    )   ");
 
                     command.CommandText = sb.ToString();
-                    command.Add(":CD_FROMKAISYA", cdFromKaisya);
-                    command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
                     command.Add(":CD_TOTENPO", cdToTenpo);
                     command.Add(":ORIG", L0Constant.TVWL101TConst.KB_COPY.ORIG);
@@ -673,195 +613,30 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("            , T4.CD_YOYAKU AS CD_YOYAKU_COPY");
                     sb.AppendLine("        FROM");
                     sb.AppendLine("            TVWL111T T2");
-                    sb.AppendLine("            LEFT JOIN (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    CD_YOYAKU");
-                    sb.AppendLine("                    , CD_KAISYA");
-                    sb.AppendLine("                    , CD_TENPO");
-                    sb.AppendLine("                    , CD_OKYAKU");
-                    sb.AppendLine("                    , DT_YOYAKU");
-                    sb.AppendLine("                    , CD_SMBYOYAKU");
-                    sb.AppendLine("                    , TM_YOTEI");
-                    sb.AppendLine("                    , KN_OKYAKUSE");
-                    sb.AppendLine("                    , KN_OKYAKUME");
-                    sb.AppendLine("                    , KJ_OKYAKUM1");
-                    sb.AppendLine("                    , KJ_OKYAKUM2");
-                    sb.AppendLine("                    , CD_NORIKUSI");
-                    sb.AppendLine("                    , KJ_RIKUSIM");
-                    sb.AppendLine("                    , KB_NOSYASYU");
-                    sb.AppendLine("                    , CD_NOGYOTAI");
-                    sb.AppendLine("                    , CD_NOGYOTAID");
-                    sb.AppendLine("                    , NO_NOSEIRI");
-                    sb.AppendLine("                    , MJ_SYAMEI");
-                    sb.AppendLine("                    , KJ_COLOR");
-                    sb.AppendLine("                    , CD_COLOR");
-                    sb.AppendLine("                    , KJ_SYARYOPOINT");
-                    sb.AppendLine("                    , CD_MOKUTEKI");
-                    sb.AppendLine("                    , MJ_MOKUA");
-                    sb.AppendLine("                    , MJ_MOKUP");
-                    sb.AppendLine("                    , CD_NYUSYUKKO");
-                    sb.AppendLine("                    , MJ_DAISYAME");
-                    sb.AppendLine("                    , KJ_BUNRUI");
-                    sb.AppendLine("                    , KJ_HANTENPO");
-                    sb.AppendLine("                    , KJ_TANTO");
-                    sb.AppendLine("                    , KJ_MEKA");
-                    sb.AppendLine("                    , DD_SYKNMANR");
-                    sb.AppendLine("                    , DD_SYODOTOR");
-                    sb.AppendLine("                    , NU_SOUKOUKM");
-                    sb.AppendLine("                    , MJ_SIYOSYA");
-                    sb.AppendLine("                    , CD_STATUS");
-                    sb.AppendLine("                    , CD_VCL");
-                    sb.AppendLine("                    , CD_CSTMR");
-                    sb.AppendLine("                    , CD_RTT");
-                    sb.AppendLine("                    , CD_TODOID");
-                    sb.AppendLine("                    , CD_TNTSC");
-                    sb.AppendLine("                    , NO_TEL");
-                    sb.AppendLine("                    , DD_HKYOTEI");
-                    sb.AppendLine("                    , TM_HKYOTEI");
-                    sb.AppendLine("                    , KB_EXTBIRTH");
-                    sb.AppendLine("                    , KB_EXTECARE");
-                    sb.AppendLine("                    , KB_EXTVIP");
-                    sb.AppendLine("                    , KB_LYOYAKU");
-                    sb.AppendLine("                    , MJ_SNTAGYME");
-                    sb.AppendLine("                    , DT_SAKUSEI");
-                    sb.AppendLine("                    , DT_KOSIN");
-                    sb.AppendLine("                    , CD_SKSISYA");
-                    sb.AppendLine("                    , CD_KSNSYA");
-                    sb.AppendLine("                    , CD_SKSIKINO");
-                    sb.AppendLine("                    , CD_KSNKINO");
-                    sb.AppendLine("                    , MJ_MEM");
-                    sb.AppendLine("                    , DD_SGYOED");
-                    sb.AppendLine("                    , TM_SGYOED");
-                    sb.AppendLine("                    , KB_DELETE");
-                    sb.AppendLine("                    , CD_DNORIKUSI");
-                    sb.AppendLine("                    , KJ_DRIKUSIM");
-                    sb.AppendLine("                    , KB_DNOSYASYU");
-                    sb.AppendLine("                    , CD_DNOGYOTAI");
-                    sb.AppendLine("                    , CD_DNOGYOTAID");
-                    sb.AppendLine("                    , NO_DNOSEIRI");
-                    sb.AppendLine("                    , DD_SGYOST");
-                    sb.AppendLine("                    , TM_SGYOST");
-                    sb.AppendLine("                    , CD_JISEKIST_PREV");
-                    sb.AppendLine("                    , CD_JISEKIST");
-                    sb.AppendLine("                    , DT_SYUKOYT");
-                    sb.AppendLine("                    , KB_SENSHA");
-                    sb.AppendLine("                    , KB_TOROKMOT");
-                    sb.AppendLine("                    , CD_TNTTOJI");
-                    sb.AppendLine("                    , DT_CKARTE");
-                    sb.AppendLine("                    , CD_YOYKMSAI");
-                    sb.AppendLine("                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , KB_COPY");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL101T");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    KB_COPY = :ORIG");
-                    sb.AppendLine("                    AND CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("                    AND CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("                    AND DT_KOSIN >= :DT_LASTUPDATE");
-                    sb.AppendLine("            ) T3");
-                    sb.AppendLine("                ON (T2.CD_YOYAKU = T3.CD_YOYAKU)");
-                    sb.AppendLine("            LEFT JOIN (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    CD_YOYAKU");
-                    sb.AppendLine("                    , CD_KAISYA");
-                    sb.AppendLine("                    , CD_TENPO");
-                    sb.AppendLine("                    , CD_OKYAKU");
-                    sb.AppendLine("                    , DT_YOYAKU");
-                    sb.AppendLine("                    , CD_SMBYOYAKU");
-                    sb.AppendLine("                    , TM_YOTEI");
-                    sb.AppendLine("                    , KN_OKYAKUSE");
-                    sb.AppendLine("                    , KN_OKYAKUME");
-                    sb.AppendLine("                    , KJ_OKYAKUM1");
-                    sb.AppendLine("                    , KJ_OKYAKUM2");
-                    sb.AppendLine("                    , CD_NORIKUSI");
-                    sb.AppendLine("                    , KJ_RIKUSIM");
-                    sb.AppendLine("                    , KB_NOSYASYU");
-                    sb.AppendLine("                    , CD_NOGYOTAI");
-                    sb.AppendLine("                    , CD_NOGYOTAID");
-                    sb.AppendLine("                    , NO_NOSEIRI");
-                    sb.AppendLine("                    , MJ_SYAMEI");
-                    sb.AppendLine("                    , KJ_COLOR");
-                    sb.AppendLine("                    , CD_COLOR");
-                    sb.AppendLine("                    , KJ_SYARYOPOINT");
-                    sb.AppendLine("                    , CD_MOKUTEKI");
-                    sb.AppendLine("                    , MJ_MOKUA");
-                    sb.AppendLine("                    , MJ_MOKUP");
-                    sb.AppendLine("                    , CD_NYUSYUKKO");
-                    sb.AppendLine("                    , MJ_DAISYAME");
-                    sb.AppendLine("                    , KJ_BUNRUI");
-                    sb.AppendLine("                    , KJ_HANTENPO");
-                    sb.AppendLine("                    , KJ_TANTO");
-                    sb.AppendLine("                    , KJ_MEKA");
-                    sb.AppendLine("                    , DD_SYKNMANR");
-                    sb.AppendLine("                    , DD_SYODOTOR");
-                    sb.AppendLine("                    , NU_SOUKOUKM");
-                    sb.AppendLine("                    , MJ_SIYOSYA");
-                    sb.AppendLine("                    , CD_STATUS");
-                    sb.AppendLine("                    , CD_VCL");
-                    sb.AppendLine("                    , CD_CSTMR");
-                    sb.AppendLine("                    , CD_RTT");
-                    sb.AppendLine("                    , CD_TODOID");
-                    sb.AppendLine("                    , CD_TNTSC");
-                    sb.AppendLine("                    , NO_TEL");
-                    sb.AppendLine("                    , DD_HKYOTEI");
-                    sb.AppendLine("                    , TM_HKYOTEI");
-                    sb.AppendLine("                    , KB_EXTBIRTH");
-                    sb.AppendLine("                    , KB_EXTECARE");
-                    sb.AppendLine("                    , KB_EXTVIP");
-                    sb.AppendLine("                    , KB_LYOYAKU");
-                    sb.AppendLine("                    , MJ_SNTAGYME");
-                    sb.AppendLine("                    , DT_SAKUSEI");
-                    sb.AppendLine("                    , DT_KOSIN");
-                    sb.AppendLine("                    , CD_SKSISYA");
-                    sb.AppendLine("                    , CD_KSNSYA");
-                    sb.AppendLine("                    , CD_SKSIKINO");
-                    sb.AppendLine("                    , CD_KSNKINO");
-                    sb.AppendLine("                    , MJ_MEM");
-                    sb.AppendLine("                    , DD_SGYOED");
-                    sb.AppendLine("                    , TM_SGYOED");
-                    sb.AppendLine("                    , KB_DELETE");
-                    sb.AppendLine("                    , CD_DNORIKUSI");
-                    sb.AppendLine("                    , KJ_DRIKUSIM");
-                    sb.AppendLine("                    , KB_DNOSYASYU");
-                    sb.AppendLine("                    , CD_DNOGYOTAI");
-                    sb.AppendLine("                    , CD_DNOGYOTAID");
-                    sb.AppendLine("                    , NO_DNOSEIRI");
-                    sb.AppendLine("                    , DD_SGYOST");
-                    sb.AppendLine("                    , TM_SGYOST");
-                    sb.AppendLine("                    , CD_JISEKIST_PREV");
-                    sb.AppendLine("                    , CD_JISEKIST");
-                    sb.AppendLine("                    , DT_SYUKOYT");
-                    sb.AppendLine("                    , KB_SENSHA");
-                    sb.AppendLine("                    , KB_TOROKMOT");
-                    sb.AppendLine("                    , CD_TNTTOJI");
-                    sb.AppendLine("                    , DT_CKARTE");
-                    sb.AppendLine("                    , CD_YOYKMSAI");
-                    sb.AppendLine("                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , KB_COPY");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL101T");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    KB_COPY = :COPY");
-                    sb.AppendLine("                    AND CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("                    AND CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("            ) T4");
-                    sb.AppendLine("                ON (T4.CD_ORIGYOYAKU = T3.CD_YOYAKU)");
+                    sb.AppendLine("            INNER JOIN TVWL101T T3");
+                    sb.AppendLine("                ON ( ");
+                    sb.AppendLine("                    T2.CD_YOYAKU = T3.CD_YOYAKU ");
+                    sb.AppendLine("                    AND T3.CD_KAISYA = :CD_FROMKAISYA ");
+                    sb.AppendLine("                    AND T3.CD_TENPO = :CD_FROMTENPO");
+                    sb.AppendLine("                ) ");
+                    sb.AppendLine("            INNER JOIN TVWL101T T4");
+                    sb.AppendLine("                ON ( ");
+                    sb.AppendLine("                    T4.CD_KAISYA = :CD_TOKAISYA ");
+                    sb.AppendLine("                    AND T4.CD_TENPO = :CD_TOTENPO ");
+                    sb.AppendLine("                    AND T4.KB_COPY = :COPY ");
+                    sb.AppendLine("                    AND T4.CD_ORIGYOYAKU = T3.CD_YOYAKU");
+                    sb.AppendLine("                ) ");
                     sb.AppendLine("        WHERE");
-                    sb.AppendLine("            T2.CD_ORIGYOYAKU IS NULL");
+                    sb.AppendLine("            T2.DT_KOSIN >= :DT_LASTUPDATE ");
                     sb.AppendLine("            AND T2.KB_COPY = :ORIG");
-                    sb.AppendLine("            AND T2.DT_KOSIN >= :DT_LASTUPDATE");
-                    sb.AppendLine("            AND T3.CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("            AND T3.CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
-                    sb.AppendLine("            AND T4.CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("            AND T4.CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("            AND T4.KB_COPY = :COPY");
                     sb.AppendLine("    ) T5");
-                    sb.AppendLine("        ON (");
-                    sb.AppendLine("            T1.CD_YOYAKU = T5.CD_YOYAKU_COPY");
+                    sb.AppendLine("        ON ( ");
+                    sb.AppendLine("            T1.KB_COPY = :COPY ");
                     sb.AppendLine("            AND T1.CD_SISETU = T5.T2_CD_SISETU");
-                    sb.AppendLine("            AND T1.NO_SEQ = T5.T2_NO_SEQ");
-                    sb.AppendLine("        )");
+                    sb.AppendLine("            AND T1.CD_ORIGYOYAKU = T5.T2_CD_YOYAKU ");
+                    sb.AppendLine("            AND T1.NO_SEQ = T5.T2_NO_SEQ ");
+                    sb.AppendLine("            AND T1.CD_YOYAKU = T5.CD_YOYAKU_COPY");
+                    sb.AppendLine("        ) ");
                     sb.AppendLine("WHEN MATCHED THEN UPDATE");
                     sb.AppendLine("SET");
                     sb.AppendLine("    DD_KAISI = T5.T2_DD_KAISI");
@@ -940,7 +715,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        public int DeleteCopyTVWL111T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo)
+        public int DeleteCopyTVWL111T(DbTransaction tx, string cdToKaisya, string cdToTenpo)
         {
             try
             {
@@ -954,145 +729,31 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("FROM");
                     sb.AppendLine("    TVWL111T T1");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("    EXISTS (");
+                    sb.AppendLine("    KB_COPY = :COPY");
+                    sb.AppendLine("    AND EXISTS (");
                     sb.AppendLine("        SELECT");
-                    sb.AppendLine("            CD_SISETU");
-                    sb.AppendLine("            , CD_YOYAKU");
-                    sb.AppendLine("            , NO_SEQ");
+                    sb.AppendLine("1");
                     sb.AppendLine("        FROM");
-                    sb.AppendLine("            (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    T6.T2_CD_SISETU");
-                    sb.AppendLine("                    , T6.T2_CD_YOYAKU");
-                    sb.AppendLine("                    , T6.T2_NO_SEQ");
-                    sb.AppendLine("                    , T6.T2_DD_KAISI");
-                    sb.AppendLine("                    , T6.T2_DT_KAISI");
-                    sb.AppendLine("                    , T6.T2_DD_SYURYO");
-                    sb.AppendLine("                    , T6.T2_DT_SYURYO");
-                    sb.AppendLine("                    , T6.T2_DT_SAKUSEI");
-                    sb.AppendLine("                    , T6.T2_DT_KOSIN");
-                    sb.AppendLine("                    , T6.T2_CD_SKSISYA");
-                    sb.AppendLine("                    , T6.T2_CD_KSNSYA");
-                    sb.AppendLine("                    , T6.T2_CD_SKSIKINO");
-                    sb.AppendLine("                    , T6.T2_CD_KSNKINO");
-                    sb.AppendLine("                    , T6.T2_CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , T6.T2_KB_COPY");
-                    sb.AppendLine("                    , T6.T3_CD_YOYAKU");
-                    sb.AppendLine("                    , T6.T3_CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , T7.T4_CD_SISETU");
-                    sb.AppendLine("                    , T7.T4_CD_YOYAKU");
-                    sb.AppendLine("                    , T7.T4_NO_SEQ");
-                    sb.AppendLine("                    , T7.T4_DD_KAISI");
-                    sb.AppendLine("                    , T7.T4_DT_KAISI");
-                    sb.AppendLine("                    , T7.T4_DD_SYURYO");
-                    sb.AppendLine("                    , T7.T4_DT_SYURYO");
-                    sb.AppendLine("                    , T7.T4_DT_SAKUSEI");
-                    sb.AppendLine("                    , T7.T4_DT_KOSIN");
-                    sb.AppendLine("                    , T7.T4_CD_SKSISYA");
-                    sb.AppendLine("                    , T7.T4_CD_KSNSYA");
-                    sb.AppendLine("                    , T7.T4_CD_SKSIKINO");
-                    sb.AppendLine("                    , T7.T4_CD_KSNKINO");
-                    sb.AppendLine("                    , T7.T4_CD_ORIGYOYAKU");
-                    sb.AppendLine("                    , T7.T4_KB_COPY");
-                    sb.AppendLine("                    , T7.T5_CD_YOYAKU");
-                    sb.AppendLine("                    , T7.T5_CD_ORIGYOYAKU");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    (");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            T2.CD_SISETU AS T2_CD_SISETU");
-                    sb.AppendLine("                            , T2.CD_YOYAKU AS T2_CD_YOYAKU");
-                    sb.AppendLine("                            , T2.NO_SEQ AS T2_NO_SEQ");
-                    sb.AppendLine("                            , T2.DD_KAISI AS T2_DD_KAISI");
-                    sb.AppendLine("                            , T2.DT_KAISI AS T2_DT_KAISI");
-                    sb.AppendLine("                            , T2.DD_SYURYO AS T2_DD_SYURYO");
-                    sb.AppendLine("                            , T2.DT_SYURYO AS T2_DT_SYURYO");
-                    sb.AppendLine("                            , T2.DT_SAKUSEI AS T2_DT_SAKUSEI");
-                    sb.AppendLine("                            , T2.DT_KOSIN AS T2_DT_KOSIN");
-                    sb.AppendLine("                            , T2.CD_SKSISYA AS T2_CD_SKSISYA");
-                    sb.AppendLine("                            , T2.CD_KSNSYA AS T2_CD_KSNSYA");
-                    sb.AppendLine("                            , T2.CD_SKSIKINO AS T2_CD_SKSIKINO");
-                    sb.AppendLine("                            , T2.CD_KSNKINO AS T2_CD_KSNKINO");
-                    sb.AppendLine("                            , T2.CD_ORIGYOYAKU AS T2_CD_ORIGYOYAKU");
-                    sb.AppendLine("                            , T2.KB_COPY AS T2_KB_COPY");
-                    sb.AppendLine("                            , T3.CD_YOYAKU AS T3_CD_YOYAKU");
-                    sb.AppendLine("                            , T3.CD_ORIGYOYAKU AS T3_CD_ORIGYOYAKU");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL111T T2");
-                    sb.AppendLine("                            INNER JOIN (");
-                    sb.AppendLine("                                SELECT");
-                    sb.AppendLine("                                    CD_YOYAKU");
-                    sb.AppendLine("                                    , CD_KAISYA");
-                    sb.AppendLine("                                    , CD_TENPO");
-                    sb.AppendLine("                                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                                    , KB_COPY");
-                    sb.AppendLine("                                FROM");
-                    sb.AppendLine("                                    TVWL101T");
-                    sb.AppendLine("                                WHERE");
-                    sb.AppendLine("                                    KB_COPY = :COPY");
-                    sb.AppendLine("                                    AND CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("                                    AND CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("                            ) T3");
-                    sb.AppendLine("                                ON (T2.CD_YOYAKU = T3.CD_YOYAKU)");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            T2.KB_COPY = :COPY");
-                    sb.AppendLine("                    ) T6");
-                    sb.AppendLine("                    LEFT JOIN (");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            T4.CD_SISETU AS T4_CD_SISETU");
-                    sb.AppendLine("                            , T4.CD_YOYAKU AS T4_CD_YOYAKU");
-                    sb.AppendLine("                            , T4.NO_SEQ AS T4_NO_SEQ");
-                    sb.AppendLine("                            , T4.DD_KAISI AS T4_DD_KAISI");
-                    sb.AppendLine("                            , T4.DT_KAISI AS T4_DT_KAISI");
-                    sb.AppendLine("                            , T4.DD_SYURYO AS T4_DD_SYURYO");
-                    sb.AppendLine("                            , T4.DT_SYURYO AS T4_DT_SYURYO");
-                    sb.AppendLine("                            , T4.DT_SAKUSEI AS T4_DT_SAKUSEI");
-                    sb.AppendLine("                            , T4.DT_KOSIN AS T4_DT_KOSIN");
-                    sb.AppendLine("                            , T4.CD_SKSISYA AS T4_CD_SKSISYA");
-                    sb.AppendLine("                            , T4.CD_KSNSYA AS T4_CD_KSNSYA");
-                    sb.AppendLine("                            , T4.CD_SKSIKINO AS T4_CD_SKSIKINO");
-                    sb.AppendLine("                            , T4.CD_KSNKINO AS T4_CD_KSNKINO");
-                    sb.AppendLine("                            , T4.CD_ORIGYOYAKU AS T4_CD_ORIGYOYAKU");
-                    sb.AppendLine("                            , T4.KB_COPY AS T4_KB_COPY");
-                    sb.AppendLine("                            , T5.CD_YOYAKU AS T5_CD_YOYAKU");
-                    sb.AppendLine("                            , T5.CD_ORIGYOYAKU AS T5_CD_ORIGYOYAKU");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL111T T4");
-                    sb.AppendLine("                            INNER JOIN (");
-                    sb.AppendLine("                                SELECT");
-                    sb.AppendLine("                                    CD_YOYAKU");
-                    sb.AppendLine("                                    , CD_KAISYA");
-                    sb.AppendLine("                                    , CD_TENPO");
-                    sb.AppendLine("                                    , CD_ORIGYOYAKU");
-                    sb.AppendLine("                                    , KB_COPY");
-                    sb.AppendLine("                                FROM");
-                    sb.AppendLine("                                    TVWL101T");
-                    sb.AppendLine("                                WHERE");
-                    sb.AppendLine("                                    KB_COPY = :ORIG");
-                    sb.AppendLine("                                    AND CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("                                    AND CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("                            ) T5");
-                    sb.AppendLine("                                ON (T4.CD_YOYAKU = T5.CD_YOYAKU)");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            T4.KB_COPY = :ORIG");
-                    sb.AppendLine("                    ) T7");
-                    sb.AppendLine("                        ON (");
-                    sb.AppendLine("                            T6.T2_CD_ORIGYOYAKU = T7.T4_CD_YOYAKU");
-                    sb.AppendLine("                            AND T6.T2_NO_SEQ = T7.T4_NO_SEQ");
-                    sb.AppendLine("                            AND T6.T2_CD_SISETU = T7.T4_CD_SISETU");
-                    sb.AppendLine("                        )");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    T7.T4_CD_YOYAKU IS NULL");
-                    sb.AppendLine("                    AND T7.T4_CD_SISETU IS NULL");
-                    sb.AppendLine("                    AND T7.T4_NO_SEQ IS NULL");
-                    sb.AppendLine("            ) T8");
+                    sb.AppendLine("            TVWL101T T2");
                     sb.AppendLine("        WHERE");
-                    sb.AppendLine("            T1.CD_YOYAKU = T8.T2_CD_YOYAKU");
-                    sb.AppendLine("            AND T1.NO_SEQ = T8.T2_NO_SEQ");
+                    sb.AppendLine("            T2.CD_YOYAKU = T1.CD_YOYAKU");
+                    sb.AppendLine("            AND T2.CD_KAISYA = :CD_TOKAISYA");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
                     sb.AppendLine("    )");
+                    sb.AppendLine("    AND NOT EXISTS(     ");
+                    sb.AppendLine("            SELECT ");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM ");
+                    sb.AppendLine("            TVWL111T T3");
+                    sb.AppendLine("        WHERE ");
+                    sb.AppendLine("            T3.CD_YOYAKU = T1.CD_ORIGYOYAKU");
+                    sb.AppendLine("            AND T3.CD_SISETU = T1.CD_SISETU");
+                    sb.AppendLine("            AND T3.NO_SEQ = T1.NO_SEQ");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
+                    sb.AppendLine("    )   ");
 
                     command.CommandText = sb.ToString();
-                    command.Add(":CD_FROMKAISYA", cdFromKaisya);
-                    command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
                     command.Add(":CD_TOTENPO", cdToTenpo);
                     command.Add(":ORIG", L0Constant.TVWL101TConst.KB_COPY.ORIG);
@@ -1106,7 +767,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL108T Delete Error", ex);
+                throw new ApplicationException("TVWL111T Delete Error", ex);
 
             }
         }
@@ -1155,21 +816,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("            , T2.CD_RTT");
                     sb.AppendLine("            , T2.CD_ORIGMSOKLIST");
                     sb.AppendLine("            , T2.KB_COPY");
-                    sb.AppendLine("            , T3.CD_YOYAKU AS T4_CD_YOYAKU");
                     sb.AppendLine("            , T5.CD_YOYAKU AS T5_CD_YOYAKU");
                     sb.AppendLine("        FROM");
                     sb.AppendLine("            TVWL022T T2");
-                    sb.AppendLine("            LEFT JOIN TVWL101T T3");
+                    sb.AppendLine("            INNER JOIN TVWL101T T5");
                     sb.AppendLine("                ON (");
-                    sb.AppendLine("                    T2.CD_YOYAKU = T3.CD_YOYAKU");
-                    sb.AppendLine("                    AND T2.CD_KAISYA = T3.CD_KAISYA");
-                    sb.AppendLine("                    AND T2.CD_TENPO = T3.CD_TENPO");
-                    sb.AppendLine("                )");
-                    sb.AppendLine("            LEFT JOIN TVWL101T T5");
-                    sb.AppendLine("                ON (");
-                    sb.AppendLine("                    T3.CD_YOYAKU = T5.CD_ORIGYOYAKU");
+                    sb.AppendLine("                    T2.CD_YOYAKU = T5.CD_ORIGYOYAKU");
                     sb.AppendLine("                    AND T5.CD_KAISYA = :CD_TOKAISYA");
                     sb.AppendLine("                    AND T5.CD_TENPO = :CD_TOTENPO");
+                    sb.AppendLine("                    AND T5.KB_COPY = :COPY");
                     sb.AppendLine("                )");
                     sb.AppendLine("        WHERE");
                     sb.AppendLine("            T2.CD_KAISYA = :CD_FROMKAISYA");
@@ -1277,7 +932,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        public int DeleteCopyTVWL022T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo)
+        public int DeleteCopyTVWL022T(DbTransaction tx, string cdToKaisya, string cdToTenpo)
         {
             try
             {
@@ -1287,84 +942,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sb = new StringBuilder();
 
                     //削除対象(複製先のみが存在するデータ)を取得
-                    sb.AppendLine("DELETE");
+                    sb.AppendLine("DELETE ");
                     sb.AppendLine("FROM");
-                    sb.AppendLine("    TVWL022T T4");
+                    sb.AppendLine("    TVWL022T T1 ");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("    EXISTS (");
+                    sb.AppendLine("    KB_COPY = :COPY ");
+                    sb.AppendLine("    AND EXISTS ( ");
                     sb.AppendLine("        SELECT");
-                    sb.AppendLine("            CD_MSOKLIST");
+                    sb.AppendLine("1");
                     sb.AppendLine("        FROM");
-                    sb.AppendLine("            (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    T1.CD_MSOKLIST");
-                    sb.AppendLine("                    , T1.CD_KAISYA");
-                    sb.AppendLine("                    , T1.CD_TENPO");
-                    sb.AppendLine("                    , T1.CD_CSTMR");
-                    sb.AppendLine("                    , T1.CD_VCL");
-                    sb.AppendLine("                    , T1.MJ_VALUE");
-                    sb.AppendLine("                    , T1.KB_TUTI");
-                    sb.AppendLine("                    , T1.DD_TUTIED");
-                    sb.AppendLine("                    , T1.CD_STATUS");
-                    sb.AppendLine("                    , T1.CD_RTUKE");
-                    sb.AppendLine("                    , T1.DT_SAKUSEI");
-                    sb.AppendLine("                    , T1.DT_KOSIN");
-                    sb.AppendLine("                    , T1.CD_SKSISYA");
-                    sb.AppendLine("                    , T1.CD_KSNSYA");
-                    sb.AppendLine("                    , T1.CD_SKSIKINO");
-                    sb.AppendLine("                    , T1.CD_KSNKINO");
-                    sb.AppendLine("                    , T1.CD_MOUSI");
-                    sb.AppendLine("                    , T1.CD_YOYAKU");
-                    sb.AppendLine("                    , T1.CD_RTT");
-                    sb.AppendLine("                    , T1.CD_ORIGMSOKLIST");
-                    sb.AppendLine("                    , T1.KB_COPY");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL022T T1");
-                    sb.AppendLine("                    LEFT JOIN (");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            CD_MSOKLIST");
-                    sb.AppendLine("                            , CD_KAISYA");
-                    sb.AppendLine("                            , CD_TENPO");
-                    sb.AppendLine("                            , CD_CSTMR");
-                    sb.AppendLine("                            , CD_VCL");
-                    sb.AppendLine("                            , MJ_VALUE");
-                    sb.AppendLine("                            , KB_TUTI");
-                    sb.AppendLine("                            , DD_TUTIED");
-                    sb.AppendLine("                            , CD_STATUS");
-                    sb.AppendLine("                            , CD_RTUKE");
-                    sb.AppendLine("                            , DT_SAKUSEI");
-                    sb.AppendLine("                            , DT_KOSIN");
-                    sb.AppendLine("                            , CD_SKSISYA");
-                    sb.AppendLine("                            , CD_KSNSYA");
-                    sb.AppendLine("                            , CD_SKSIKINO");
-                    sb.AppendLine("                            , CD_KSNKINO");
-                    sb.AppendLine("                            , CD_MOUSI");
-                    sb.AppendLine("                            , CD_YOYAKU");
-                    sb.AppendLine("                            , CD_RTT");
-                    sb.AppendLine("                            , CD_ORIGMSOKLIST");
-                    sb.AppendLine("                            , KB_COPY");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL022T");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            CD_ORIGMSOKLIST IS NULL");
-                    sb.AppendLine("                            AND KB_COPY = :ORIG");
-                    sb.AppendLine("                            AND CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("                            AND CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("                    ) T2");
-                    sb.AppendLine("                        ON (T1.CD_ORIGMSOKLIST = T2.CD_MSOKLIST)");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    T1.KB_COPY = :COPY");
-                    sb.AppendLine("                    AND T1.CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("                    AND T1.CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("                    AND T2.CD_MSOKLIST IS NULL");
-                    sb.AppendLine("            ) T5");
+                    sb.AppendLine("            TVWL022T T2 ");
                     sb.AppendLine("        WHERE");
-                    sb.AppendLine("            T4.CD_MSOKLIST = T5.CD_MSOKLIST");
+                    sb.AppendLine("            T2.CD_MSOKLIST = T1.CD_MSOKLIST ");
+                    sb.AppendLine("            AND T2.CD_KAISYA = :CD_TOKAISYA ");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO ");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
+                    sb.AppendLine("    ) ");
+                    sb.AppendLine("    AND NOT EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL022T T3 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T3.CD_MSOKLIST = T1.CD_ORIGMSOKLIST");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
                     sb.AppendLine("    )");
 
                     command.CommandText = sb.ToString();
-                    command.Add(":CD_FROMKAISYA", cdFromKaisya);
-                    command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
                     command.Add(":CD_TOTENPO", cdToTenpo);
                     command.Add(":ORIG", L0Constant.TVWL101TConst.KB_COPY.ORIG);
@@ -1517,7 +1121,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        public int DeleteCopyTVWL012T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo)
+        public int DeleteCopyTVWL012T(DbTransaction tx, string cdToKaisya, string cdToTenpo)
         {
             try
             {
@@ -1527,74 +1131,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sb = new StringBuilder();
 
                     //削除対象(複製先のみが存在するデータ)を取得
-                    sb.AppendLine("DELETE");
+                    sb.AppendLine("DELETE ");
                     sb.AppendLine("FROM");
-                    sb.AppendLine("    TVWL012T T4");
+                    sb.AppendLine("    TVWL012T T1 ");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("    EXISTS (");
+                    sb.AppendLine("    KB_COPY = :COPY ");
+                    sb.AppendLine("    AND EXISTS ( ");
                     sb.AppendLine("        SELECT");
-                    sb.AppendLine("            CD_RYUI");
+                    sb.AppendLine("1");
                     sb.AppendLine("        FROM");
-                    sb.AppendLine("            (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    T1.CD_RYUI");
-                    sb.AppendLine("                    , T1.CD_KAISYA");
-                    sb.AppendLine("                    , T1.CD_TENPO");
-                    sb.AppendLine("                    , T1.CD_VCL");
-                    sb.AppendLine("                    , T1.CD_CSTMR");
-                    sb.AppendLine("                    , T1.CD_KOTEI");
-                    sb.AppendLine("                    , T1.MJ_RYUUI");
-                    sb.AppendLine("                    , T1.DT_SAKUSEI");
-                    sb.AppendLine("                    , T1.DT_KOSIN");
-                    sb.AppendLine("                    , T1.CD_SKSISYA");
-                    sb.AppendLine("                    , T1.CD_KSNSYA");
-                    sb.AppendLine("                    , T1.CD_SKSIKINO");
-                    sb.AppendLine("                    , T1.CD_KSNKINO");
-                    sb.AppendLine("                    , T1.CD_RYUUI");
-                    sb.AppendLine("                    , T1.CD_ORIGRYUI");
-                    sb.AppendLine("                    , T1.KB_COPY");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL012T T1");
-                    sb.AppendLine("                    LEFT JOIN (");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            CD_RYUI");
-                    sb.AppendLine("                            , CD_KAISYA");
-                    sb.AppendLine("                            , CD_TENPO");
-                    sb.AppendLine("                            , CD_VCL");
-                    sb.AppendLine("                            , CD_CSTMR");
-                    sb.AppendLine("                            , CD_KOTEI");
-                    sb.AppendLine("                            , MJ_RYUUI");
-                    sb.AppendLine("                            , DT_SAKUSEI");
-                    sb.AppendLine("                            , DT_KOSIN");
-                    sb.AppendLine("                            , CD_SKSISYA");
-                    sb.AppendLine("                            , CD_KSNSYA");
-                    sb.AppendLine("                            , CD_SKSIKINO");
-                    sb.AppendLine("                            , CD_KSNKINO");
-                    sb.AppendLine("                            , CD_RYUUI");
-                    sb.AppendLine("                            , CD_ORIGRYUI");
-                    sb.AppendLine("                            , KB_COPY");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL012T");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            CD_ORIGRYUI IS NULL");
-                    sb.AppendLine("                            AND KB_COPY = :ORIG");
-                    sb.AppendLine("                            AND CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("                            AND CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("                    ) T2");
-                    sb.AppendLine("                        ON (T1.CD_ORIGRYUI = T2.CD_RYUI)");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    T1.KB_COPY = :COPY");
-                    sb.AppendLine("                    AND T1.CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("                    AND T1.CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("                    AND T2.CD_RYUI IS NULL");
-                    sb.AppendLine("            ) T5");
+                    sb.AppendLine("            TVWL012T T2 ");
                     sb.AppendLine("        WHERE");
-                    sb.AppendLine("            T4.CD_RYUI = T5.CD_RYUI");
+                    sb.AppendLine("            T2.CD_RYUI = T1.CD_RYUI ");
+                    sb.AppendLine("            AND T2.CD_KAISYA = :CD_TOKAISYA ");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO ");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
+                    sb.AppendLine("    ) ");
+                    sb.AppendLine("    AND NOT EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL012T T3 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T3.CD_RYUI = T1.CD_ORIGRYUI");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
                     sb.AppendLine("    )");
 
                     command.CommandText = sb.ToString();
-                    command.Add(":CD_FROMKAISYA", cdFromKaisya);
-                    command.Add(":CD_FROMTENPO", cdFromTenpo);
                     command.Add(":CD_TOKAISYA", cdToKaisya);
                     command.Add(":CD_TOTENPO", cdToTenpo);
                     command.Add(":ORIG", L0Constant.TVWL101TConst.KB_COPY.ORIG);
@@ -1657,21 +1220,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("            , T2.KB_DELRESERVE");
                     sb.AppendLine("            , T2.CD_ORIGGYMELIST");
                     sb.AppendLine("            , T2.KB_COPY");
-                    sb.AppendLine("            , T3.CD_YOYAKU AS T3_CD_YOYAKU");
                     sb.AppendLine("            , T4.CD_YOYAKU AS T4_CD_YOYAKU");
                     sb.AppendLine("        FROM");
                     sb.AppendLine("            TVWL021T T2");
-                    sb.AppendLine("            LEFT JOIN TVWL101T T3");
+                    sb.AppendLine("            INNER JOIN TVWL101T T4");
                     sb.AppendLine("                ON (");
-                    sb.AppendLine("                    T2.CD_YOYAKU = T3.CD_YOYAKU");
-                    sb.AppendLine("                    AND T2.CD_KAISYA = T3.CD_KAISYA");
-                    sb.AppendLine("                    AND T2.CD_TENPO = T3.CD_TENPO");
-                    sb.AppendLine("                )");
-                    sb.AppendLine("            LEFT JOIN TVWL101T T4");
-                    sb.AppendLine("                ON (");
-                    sb.AppendLine("                    T3.CD_YOYAKU = T4.CD_ORIGYOYAKU");
+                    sb.AppendLine("                    T2.CD_YOYAKU = T4.CD_ORIGYOYAKU");
                     sb.AppendLine("                    AND T4.CD_KAISYA = :CD_TOKAISYA");
                     sb.AppendLine("                    AND T4.CD_TENPO = :CD_TOTENPO");
+                    sb.AppendLine("                    AND T4.KB_COPY = :COPY");
                     sb.AppendLine("                )");
                     sb.AppendLine("        WHERE");
                     sb.AppendLine("            T2.CD_KAISYA = :CD_FROMKAISYA");
@@ -1685,7 +1242,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("            AND T1.CD_KAISYA = :CD_TOKAISYA");
                     sb.AppendLine("            AND T1.KB_COPY = :COPY");
                     sb.AppendLine("        ) ");
-                    sb.AppendLine("WHEN MATCHED THEN UPDATE");
+                    sb.AppendLine("WHEN MATCHED THEN ");
+                    sb.AppendLine("UPDATE");
                     sb.AppendLine("SET");
                     sb.AppendLine("    T1.CD_CSTMR = T5.CD_CSTMR");
                     sb.AppendLine("    , T1.CD_VCL = T5.CD_VCL");
@@ -1770,6 +1328,70 @@ namespace Lexus.Omotenashi.L0DbAccess
                 throw new ApplicationException("TVWL021T Merge Error", ex);
             }
         }
+
+        /// <summary>
+        /// ご用命リストの複製データ削除
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        public int DeleteCopyTVWL021T(DbTransaction tx, string cdToKaisya, string cdToTenpo)
+        {
+            try
+            {
+                //処理件数
+                int ret;
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    StringBuilder sb = new StringBuilder();
+
+                    //削除対象(複製先のみが存在するデータ)を取得
+                    sb.AppendLine("DELETE ");
+                    sb.AppendLine("FROM");
+                    sb.AppendLine("    TVWL021T T1 ");
+                    sb.AppendLine("WHERE");
+                    sb.AppendLine("    KB_COPY = :COPY ");
+                    sb.AppendLine("    AND EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("            1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL021T T2 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T2.CD_GYMELIST = T1.CD_GYMELIST ");
+                    sb.AppendLine("            AND T2.CD_KAISYA = :CD_TOKAISYA ");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO ");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
+                    sb.AppendLine("    ) ");
+                    sb.AppendLine("    AND NOT EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("            1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL021T T3 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T3.CD_GYMELIST = T1.CD_ORIGGYMELIST ");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
+                    sb.AppendLine("    )");
+
+                    command.CommandText = sb.ToString();
+                    command.Add(":CD_TOKAISYA", cdToKaisya);
+                    command.Add(":CD_TOTENPO", cdToTenpo);
+                    command.Add(":ORIG", L0Constant.TVWL101TConst.KB_COPY.ORIG);
+                    command.Add(":COPY", L0Constant.TVWL101TConst.KB_COPY.COPY);
+
+                    command.Transaction = tx;
+                    ret = this.ExecuteNonQuery(command);
+                    return ret;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL021T Delete Error", ex);
+
+            }
+        }
+
 
         /// <summary>
         /// ご用命リスト_予約時のマージ
@@ -1907,79 +1529,38 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sb = new StringBuilder();
 
                     //複製先のみが存在するデータを削除
-                    sb.AppendLine("DELETE");
+                    sb.AppendLine("DELETE ");
                     sb.AppendLine("FROM");
-                    sb.AppendLine("    TVWL042T T4");
+                    sb.AppendLine("    TVWL042T T1 ");
                     sb.AppendLine("WHERE");
-                    sb.AppendLine("    EXISTS (");
+                    sb.AppendLine("    KB_COPY = :COPY ");
+                    sb.AppendLine("    AND EXISTS ( ");
                     sb.AppendLine("        SELECT");
-                    sb.AppendLine("            CD_KAISYA");
-                    sb.AppendLine("            , CD_TENPO");
-                    sb.AppendLine("            , CD_VCL");
-                    sb.AppendLine("            , CD_CSTMR");
-                    sb.AppendLine("            , DT_YOYAKU");
-                    sb.AppendLine("            , TM_YOTEI");
+                    sb.AppendLine("1");
                     sb.AppendLine("        FROM");
-                    sb.AppendLine("            (");
-                    sb.AppendLine("                SELECT");
-                    sb.AppendLine("                    T1.CD_KAISYA");
-                    sb.AppendLine("                    , T1.CD_TENPO");
-                    sb.AppendLine("                    , T1.CD_VCL");
-                    sb.AppendLine("                    , T1.CD_CSTMR");
-                    sb.AppendLine("                    , T1.DT_YOYAKU");
-                    sb.AppendLine("                    , T1.TM_YOTEI");
-                    sb.AppendLine("                    , T1.MJ_SNTAGYME");
-                    sb.AppendLine("                    , T1.DT_SAKUSEI");
-                    sb.AppendLine("                    , T1.DT_KOSIN");
-                    sb.AppendLine("                    , T1.CD_SKSISYA");
-                    sb.AppendLine("                    , T1.CD_KSNSYA");
-                    sb.AppendLine("                    , T1.CD_SKSIKINO");
-                    sb.AppendLine("                    , T1.CD_KSNKINO");
-                    sb.AppendLine("                    , T1.KB_COPY");
-                    sb.AppendLine("                FROM");
-                    sb.AppendLine("                    TVWL042T T1");
-                    sb.AppendLine("                    LEFT JOIN (");
-                    sb.AppendLine("                        SELECT");
-                    sb.AppendLine("                            CD_KAISYA");
-                    sb.AppendLine("                            , CD_TENPO");
-                    sb.AppendLine("                            , CD_VCL");
-                    sb.AppendLine("                            , CD_CSTMR");
-                    sb.AppendLine("                            , DT_YOYAKU");
-                    sb.AppendLine("                            , TM_YOTEI");
-                    sb.AppendLine("                            , MJ_SNTAGYME");
-                    sb.AppendLine("                            , DT_SAKUSEI");
-                    sb.AppendLine("                            , DT_KOSIN");
-                    sb.AppendLine("                            , CD_SKSISYA");
-                    sb.AppendLine("                            , CD_KSNSYA");
-                    sb.AppendLine("                            , CD_SKSIKINO");
-                    sb.AppendLine("                            , CD_KSNKINO");
-                    sb.AppendLine("                            , KB_COPY");
-                    sb.AppendLine("                        FROM");
-                    sb.AppendLine("                            TVWL042T");
-                    sb.AppendLine("                        WHERE");
-                    sb.AppendLine("                            KB_COPY = :ORIG");
-                    sb.AppendLine("                            AND CD_KAISYA = :CD_FROMKAISYA");
-                    sb.AppendLine("                            AND CD_TENPO = :CD_FROMTENPO");
-                    sb.AppendLine("                    ) T2");
-                    sb.AppendLine("                        ON (");
-                    sb.AppendLine("                            T1.CD_VCL = T2.CD_VCL");
-                    sb.AppendLine("                            AND T1.CD_CSTMR = T2.CD_CSTMR");
-                    sb.AppendLine("                            AND T1.DT_YOYAKU = T2.DT_YOYAKU");
-                    sb.AppendLine("                            AND T1.TM_YOTEI = T2.TM_YOTEI");
-                    sb.AppendLine("                        )");
-                    sb.AppendLine("                WHERE");
-                    sb.AppendLine("                    T1.KB_COPY = :COPY");
-                    sb.AppendLine("                    AND T1.CD_KAISYA = :CD_TOKAISYA");
-                    sb.AppendLine("                    AND T1.CD_TENPO = :CD_TOTENPO");
-                    sb.AppendLine("                    AND T2.CD_KAISYA IS NULL");
-                    sb.AppendLine("            ) T5");
+                    sb.AppendLine("            TVWL042T T2 ");
                     sb.AppendLine("        WHERE");
-                    sb.AppendLine("            T4.CD_KAISYA = T5.CD_KAISYA");
-                    sb.AppendLine("            AND T4.CD_TENPO = T5.CD_TENPO");
-                    sb.AppendLine("            AND T4.CD_VCL = T5.CD_VCL");
-                    sb.AppendLine("            AND T4.CD_CSTMR = T5.CD_CSTMR");
-                    sb.AppendLine("            AND T4.DT_YOYAKU = T5.DT_YOYAKU");
-                    sb.AppendLine("            AND T4.TM_YOTEI = T5.TM_YOTEI");
+                    sb.AppendLine("            T2.CD_KAISYA = :CD_TOKAISYA ");
+                    sb.AppendLine("            AND T2.CD_TENPO = :CD_TOTENPO ");
+                    sb.AppendLine("            AND T2.CD_VCL = T1.CD_VCL ");
+                    sb.AppendLine("            AND T2.CD_CSTMR = T1.CD_CSTMR ");
+                    sb.AppendLine("            AND T2.DT_YOYAKU = T1.DT_YOYAKU");
+                    sb.AppendLine("            AND T2.TM_YOTEI = T1.TM_YOTEI");
+                    sb.AppendLine("            AND T2.KB_COPY = :COPY");
+                    sb.AppendLine("    ) ");
+                    sb.AppendLine("    AND NOT EXISTS ( ");
+                    sb.AppendLine("        SELECT");
+                    sb.AppendLine("1");
+                    sb.AppendLine("        FROM");
+                    sb.AppendLine("            TVWL042T T3 ");
+                    sb.AppendLine("        WHERE");
+                    sb.AppendLine("            T3.CD_KAISYA = :CD_FROMKAISYA");
+                    sb.AppendLine("            AND T3.CD_TENPO = :CD_FROMTENPO");
+                    sb.AppendLine("            AND T3.CD_VCL = T1.CD_VCL ");
+                    sb.AppendLine("            AND T3.CD_CSTMR = T1.CD_CSTMR ");
+                    sb.AppendLine("            AND T3.DT_YOYAKU = T1.DT_YOYAKU");
+                    sb.AppendLine("            AND T3.TM_YOTEI = T1.TM_YOTEI");
+                    sb.AppendLine("            AND T3.KB_COPY = :ORIG");
                     sb.AppendLine("    )");
 
                     command.CommandText = sb.ToString();

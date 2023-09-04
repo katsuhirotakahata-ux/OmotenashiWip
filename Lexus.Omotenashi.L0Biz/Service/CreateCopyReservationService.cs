@@ -77,17 +77,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //ご用命リスト_予約時(TVWL042T)のマージ
                         int mergeTvwl042tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL042T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
+                        //来店予定リストDB(TVWL101T)物理削除処理
+                        int deleteCountTVWL101T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL101T(tx, cdToKaisya, cdToTenpo);
+
                         //商談_検討車種DB(TVWL108T)物理削除処理
-                        int deleteCountTVWL108T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL108T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);
+                        int deleteCountTVWL108T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL108T(tx, cdToKaisya, cdToTenpo);
 
                         //施設予約DB(TVWL111T)物理削除処理
-                        int deleteCountTVWL111T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL111T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);
+                        int deleteCountTVWL111T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL111T(tx, cdToKaisya, cdToTenpo);
 
                         //申し送りリストDB(TVWL022T)の複製元が削除された複製レコードを物理削除
-                        int deleteCountTVWL022T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL022T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);
+                        int deleteCountTVWL022T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL022T(tx, cdToKaisya, cdToTenpo);
 
                         //おもてなし_留意事項DB(TVWL012T)の複製元が削除された複製レコードを物理削除
-                        int deleteCountTVWL012T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL012T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);
+                        int deleteCountTVWL012T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL012T(tx, cdToKaisya, cdToTenpo);
+
+                        //ご用命リスト(TVWL021T)物理削除処理
+                        int deleteCountTVWL021T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL021T(tx, cdToKaisya, cdToTenpo);
 
                         //ご用命リスト_予約時DB(TVWL042T)物理削除処理
                         int deleteCountTVWL042T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL042T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);

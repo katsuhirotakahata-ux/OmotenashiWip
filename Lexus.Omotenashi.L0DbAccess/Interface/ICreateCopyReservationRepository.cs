@@ -25,6 +25,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int ReservationMergeTVWL101T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, string mjMokuPrefix, DateTime dtLastUpdate);
 
         /// <summary>
+        /// 来店予定リストの複製データ削除
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns></returns>
+        int DeleteCopyTVWL101T(DbTransaction tx, string cdToKaisya, string cdToTenpo);
+
+        /// <summary>
         /// 商談_検討車種のマージ
         /// </summary>
         /// <param name="tx">トランザクション</param>
@@ -40,12 +49,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 商談_検討車種の複製データ削除
         /// </summary>
         /// <param name="tx">トランザクション</param>
-        /// <param name="cdFromKaisya">複製元会社コード</param>
         /// <param name="cdToKaisya">複製先会社コード</param>
-        /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        int DeleteCopyTVWL108T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
+        int DeleteCopyTVWL108T(DbTransaction tx, string cdToKaisya, string cdToTenpo);
 
         /// <summary>
         /// 施設予約のマージ
@@ -68,7 +75,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        int DeleteCopyTVWL111T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
+        int DeleteCopyTVWL111T(DbTransaction tx, string cdToKaisya, string cdToTenpo);
 
         /// <summary>
         /// 申し送りリストDBのマージ
@@ -91,7 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        int DeleteCopyTVWL022T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
+        int DeleteCopyTVWL022T(DbTransaction tx, string cdToKaisya, string cdToTenpo);
 
         /// <summary>
         /// おもてなし_留意事項のマージ
@@ -114,7 +121,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdFromTenpo">複製元店舗コード</param>
         /// <param name="cdToTenpo">複製先店舗コード</param>
         /// <returns>処理件数</returns>
-        int DeleteCopyTVWL012T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo);
+        int DeleteCopyTVWL012T(DbTransaction tx, string cdToKaisya, string cdToTenpo);
 
         /// <summary>
         /// ご用命リストのマージ
@@ -127,6 +134,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dtLastUpdate">最終更新日</param>
         /// <returns>処理件数</returns>
         int ReservationMergeTVWL021T(DbTransaction tx, string cdFromKaisya, string cdToKaisya, string cdFromTenpo, string cdToTenpo, DateTime dtLastUpdate);
+
+        /// <summary>
+        /// ご用命リストの複製データ削除
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="cdToKaisya">複製先会社コード</param>
+        /// <param name="cdToTenpo">複製先店舗コード</param>
+        /// <returns>処理件数</returns>
+        int DeleteCopyTVWL021T(DbTransaction tx, string cdToKaisya, string cdToTenpo);
 
         /// <summary>
         /// ご用命リスト_予約時のマージ
