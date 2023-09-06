@@ -77,8 +77,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //ご用命リスト_予約時(TVWL042T)のマージ
                         int mergeTvwl042tcnt = this.DbContext.CreateCopyReservationRepository.ReservationMergeTVWL042T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, dtLastUpdate);
 
-                        //来店予定リストDB(TVWL101T)物理削除処理
-                        int deleteCountTVWL101T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL101T(tx, cdToKaisya, cdToTenpo);
 
                         //商談_検討車種DB(TVWL108T)物理削除処理
                         int deleteCountTVWL108T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL108T(tx, cdToKaisya, cdToTenpo);
@@ -97,6 +95,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         //ご用命リスト_予約時DB(TVWL042T)物理削除処理
                         int deleteCountTVWL042T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL042T(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo);
+
+                        //来店予定リストDB(TVWL101T)物理削除処理
+                        int deleteCountTVWL101T = this.DbContext.CreateCopyReservationRepository.DeleteCopyTVWL101T(tx, cdToKaisya, cdToTenpo);
 
                         //来店予約複製対象マスタの最終動作時刻をUPDATE
                         int updateCountTVWL120M = this.DbContext.CreateCopyReservationRepository.UpdateDtLastUpdateTVWL120M(tx, cdFromKaisya, cdToKaisya, cdFromTenpo, cdToTenpo, newDtLastUpdate);
