@@ -46,6 +46,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdSmbyoyaku { get; set; }
 
         /// <summary>
+        /// SMB予約明細ID
+        /// </summary>
+        [Column("CD_YOYKMSAI")]
+        public string CdSmbyoyakuMsai { get; set; }
+
+        /// <summary>
         /// 予約時間
         /// </summary>
         [Column("TM_YOTEI")]

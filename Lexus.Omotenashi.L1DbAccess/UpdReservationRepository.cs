@@ -114,6 +114,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :CD_OKYAKU AS CD_OKYAKU,");
                         sb.AppendLine(" :DT_YOYAKU AS DT_YOYAKU,");
                         sb.AppendLine(" :CD_SMBYOYAKU AS CD_SMBYOYAKU,");
+                        sb.AppendLine(" :CD_YOYKMSAI AS CD_YOYKMSAI,");
                         sb.AppendLine(" :TM_YOTEI AS TM_YOTEI,");
                         sb.AppendLine(" :KN_OKYAKUSE AS KN_OKYAKUSE,");
                         sb.AppendLine(" :KN_OKYAKUME AS KN_OKYAKUME,");
@@ -179,24 +180,15 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :KB_TOROKMOT AS KB_TOROKMOT");
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
-                        sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
-                        //入出庫区分が「10:待ち」の場合、MERGE条件に予約年月日を追加
-                        if ("10".Equals(dto.CdNyushukko))
-                        {
-                            sb.AppendLine("  and TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU ");
-                        }
-                        
+                        sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");                     
                         sb.AppendLine("  and TVWL101T.CD_SMBYOYAKU = SMB.CD_SMBYOYAKU ");
-
+                        sb.AppendLine("  and TVWL101T.CD_YOYKMSAI = SMB.CD_YOYKMSAI ");
+                        sb.AppendLine("  and TVWL101T.KB_TOROKMOT = SMB.KB_TOROKMOT ");
                         sb.AppendLine("  ) ");
                         sb.AppendLine("  WHEN MATCHED THEN");
                         sb.AppendLine("  UPDATE SET");
                         sb.AppendLine("  TVWL101T.CD_OKYAKU = SMB.CD_OKYAKU,");
-                        //入出庫区分が「10:待ち」ではない場合、予約年月日を更新
-                        if (!"10".Equals(dto.CdNyushukko))
-                        {
-                            sb.AppendLine("  TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU,");
-                        }
+                        sb.AppendLine("  TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU,");
                         sb.AppendLine("  TVWL101T.TM_YOTEI = SMB.TM_YOTEI,");
                         sb.AppendLine("  TVWL101T.KN_OKYAKUSE = SMB.KN_OKYAKUSE,");
                         sb.AppendLine("  TVWL101T.KN_OKYAKUME = SMB.KN_OKYAKUME,");
@@ -264,11 +256,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.CD_JISEKIST = SMB.CD_JISEKIST,");
                         sb.AppendLine("  TVWL101T.DT_SYUKOYT = SMB.DT_SYUKOYT, ");
                         sb.AppendLine("  TVWL101T.KB_SENSHA = SMB.KB_SENSHA ");
-                        // 納車区分が「0：待ち」からほかに変更する場合
-                        if (!"10".Equals(dto.CdNyushukko))
-                        {
-                            sb.AppendLine("  WHERE TVWL101T.KB_DELETE = CASE WHEN TVWL101T.CD_NYUSYUKKO = '10' THEN '0' ELSE TVWL101T.KB_DELETE END ");
-                        }
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
@@ -277,6 +264,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" DT_YOYAKU,");
                         sb.AppendLine(" CD_YOYAKU,");
                         sb.AppendLine(" CD_SMBYOYAKU,");
+                        sb.AppendLine(" CD_YOYKMSAI,");
                         sb.AppendLine(" TM_YOTEI,");
                         sb.AppendLine(" KN_OKYAKUSE,");
                         sb.AppendLine(" KN_OKYAKUME,");
@@ -350,6 +338,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.DT_YOYAKU,");
                         sb.AppendLine(" TVWL101S.nextval,");   //主キー値はsequenceから取得
                         sb.AppendLine(" SMB.CD_SMBYOYAKU,");
+                        sb.AppendLine(" SMB.CD_YOYKMSAI,");
                         sb.AppendLine(" SMB.TM_YOTEI,");
                         sb.AppendLine(" SMB.KN_OKYAKUSE,");
                         sb.AppendLine(" SMB.KN_OKYAKUME,");
@@ -423,6 +412,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_OKYAKU", dto.CdOkyaku ?? string.Empty);
                         command.Add(":DT_YOYAKU", dto.DtYoyaku ?? "99999999");
                         command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
+                        command.Add(":CD_YOYKMSAI", dto.CdSmbyoyakuMsai ?? string.Empty);
 
                         if (string.IsNullOrWhiteSpace(dto.TmYotei))
                         {
@@ -728,9 +718,8 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisya">会社コード</param>
         /// <param name="tenpo">店舗コード</param>
         /// <param name="smbyoyaku">SMB予約ID</param>
-        /// <param name="dtyoyaku">予約日</param>
         /// <returns></returns>
-        public void DeleteReservation(string kaisya, string tenpo, string smbyoyaku,string dtyoyaku)
+        public void DeleteReservation(string kaisya, string tenpo, string smbyoyaku)
         {
             if (string.IsNullOrEmpty(kaisya) || string.IsNullOrEmpty(tenpo) || string.IsNullOrEmpty(smbyoyaku))
             {
@@ -752,28 +741,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                         StringBuilder sb = new StringBuilder();
                         DateTime strNow = DateTime.Now;
 
-                        // 
-                        // 
                         sb.AppendLine("  UPDATE TVWL101T");
                         sb.AppendLine("  SET TVWL101T.KB_DELETE = '1' ");
                         sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                         sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
                         sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause + ")");
-                        if (!string.IsNullOrEmpty(dtyoyaku))
-                        {
-                            sb.AppendLine("  AND TVWL101T.DT_YOYAKU = :DT_YOYAKU ");
-                            sb.AppendLine("  AND TVWL101T.TM_YOTEI = :TM_YOTEI ");
-                        }
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
                         command.Add(":CD_KAISYA", kaisya);
                         command.Add(":CD_TENPO", tenpo);
-                        if (!string.IsNullOrEmpty(dtyoyaku))
-                        {                            
-                            command.Add(":DT_YOYAKU", dtyoyaku.Split(' ')[0]);
-                            command.Add(":TM_YOTEI", dtyoyaku.Split(' ')[1]);
-                        }
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -823,12 +800,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  WHERE TVWL021T.CD_KAISYA = :CD_KAISYA ");
                         sb.AppendLine("  AND TVWL021T.CD_TENPO = :CD_TENPO ");
                         sb.AppendLine("  AND TVWL021T.CD_YOYAKU = :CD_YOYAKU ");
+                        sb.AppendLine("  AND TRIM(TVWL021T.CD_SKSIKINO) = :CD_KSNKINO ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
                         command.Add(":CD_KAISYA", kaisya);
                         command.Add(":CD_TENPO", tenpo);
                         command.Add(":CD_YOYAKU", yoyakuId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -976,14 +955,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("  AND TVWL101T.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO");
             sb.AppendLine("  AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
-            sb.AppendLine("  AND TVWL101T.KB_DELETE = :KB_DELETE ");
 
             //パラメータ構築
             command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
             command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
             command.Add(":CD_TENPO", dto.CdTenpo ?? string.Empty);
             command.Add(":DT_YOYAKU", dto.DtYoyaku ?? string.Empty);
-            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
             command.CommandText = sb.ToString();
 

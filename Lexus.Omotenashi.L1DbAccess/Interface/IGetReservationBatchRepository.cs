@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="lastupdates">最新更新日リスト</param>
         /// <param name="isLexus">レクサス店フラグ</param>
         /// <returns>SMBから取得した予約データのリスト</returns>
-        List<GetReservationBatchDTO> GetSMBReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates, bool isLexus);
+        List<GetReservationBatchDTO> GetSMBReservationBatch(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates);
 
         /// <summary>
         /// 現行i-CROP-Jから予約情報を抽出する。
@@ -52,18 +52,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         List<ReservationCheckMekaDTO> GetReservationModifiedTBSA012G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
         List<ReservationCheckMekaDTO> GetReservationModifiedTBSA011G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
 
-        List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
-
-        /// <summary>
-        /// ストール予約DB、来店予定DBから来店予定日情報を取得
-        /// </summary>
-        /// <param name="CD_Kaisya">会社コード</param>
-        /// <param name="CD_Tenpo">店舗コード</param>
-        /// <param name="DD_CurrentDate">処理当日</param>
-        /// <param name="DD_LastupdateFrom">最新更新日自</param>
-        /// <param name="DD_LastupdateTo">最新更新日至</param>
-        /// <returns></returns>
-        List<ReservationDeleteCheckDTO> GetReservationModifiedYoyakuDt(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate);
+        List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(List<string> CD_Kaisya_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
 
         /// <summary>
         /// バッチで作成した予約を取得する
