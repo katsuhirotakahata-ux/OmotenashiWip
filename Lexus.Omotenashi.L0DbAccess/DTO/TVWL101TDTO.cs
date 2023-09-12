@@ -145,6 +145,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdMokuteki { get; set; }
 
         /// <summary>
+        /// 通知用来店目的名称(AppleWatch)
+        /// </summary>
+        [Column("MJ_MOKUA")]
+        public string MjMokua { get; set; }
+
+        /// <summary>
+        /// 通知用来店目的名称(PCモニタ)
+        /// </summary>
+        [Column("MJ_MOKUP")]
+        public string MjMokup { get; set; }
+
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         [Column("KJ_MOKUTEKI")]
@@ -191,6 +203,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_DNOGYOTAI")]
         public string CdDnogyotai { get; set; }
+
+        /// <summary>
+        /// 代車登録ＮＯ業態コード
+        /// </summary>
+        [Column("CD_DNOGYOTAID")]
+        public string CdDnogyotaid { get; set; }
 
         /// <summary>
         /// 代車登録ＮＯ整理番号
@@ -293,6 +311,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal CdCstmr { get; set; }
 
         /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
         /// ToDoID
         /// </summary>
         [Column("CD_TODOID")]
@@ -321,6 +345,30 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        [Column("KB_EXTBIRTH")]
+        public string KbExtbirth { get; set; }
+
+        /// <summary>
+        /// eケアフラグ
+        /// </summary>
+        [Column("KB_EXTECARE")]
+        public string KbExtecare { get; set; }
+
+        /// <summary>
+        /// VIPフラグ
+        /// </summary>
+        [Column("KB_EXTVIP")]
+        public string KbExtvip { get; set; }
+
+        /// <summary>
+        /// L予約フラグ
+        /// </summary>
+        [Column("KB_LYOYAKU")]
+        public string KbLyoyaku { get; set; }
 
         /// <summary>
         /// データ作成日時
@@ -358,53 +406,96 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
 
-
-
         /// <summary>
-
         /// 作業終了年月日
-
         /// </summary>
-
         [Column("DD_SGYOED")]
-
         public string DdSgyoed { get; set; }
 
-
-
         /// <summary>
-
         /// 作業終了時間
-
         /// </summary>
-
         [Column("TM_SGYOED")]
-
         public string TmSgyoed { get; set; }
 
-
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string KbDelete { get; set; }
 
         /// <summary>
-
-        /// 洗車区分
-
+        /// 作業開始年月日
         /// </summary>
+        [Column("DD_SGYOST")]
+        public string DdSgyost { get; set; }
 
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string TmSgyost { get; set; }
+
+        /// <summary>
+        /// 洗車区分
+        /// </summary>
         [Column("KB_SENSHA")]
-
         public string KbSensha { get; set; }
 
-
+        /// <summary>
+        /// 登録元区分
+        /// </summary>
+        [Column("KB_TOROKMOT")]
+        public string KbTorokumot { get; set; }
 
         /// <summary>
-
-        /// 登録元区分
-
+        /// 実績ステータス(前回)
         /// </summary>
+        [Column("CD_JISEKIST_PREV")]
+        public string CdJisekistPrev { get; set; }
 
-        [Column("KB_TOROKMOT")]
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdJisekist { get; set; }
 
-        public string KbTorokumot { get; set; }
+        /// <summary>
+        /// 出庫予定日時
+        /// </summary>
+        [Column("DT_SYUKOYT")]
+        public DateTime DtSyukoyt { get; set; }
+
+        /// <summary>
+        /// 当日担当コード
+        /// </summary>
+        [Column("CD_TNTTOJI")]
+        public string CdTnttoji { get; set; }
+
+        /// <summary>
+        /// Cカルテ印刷日
+        /// </summary>
+        [Column("DT_CKARTE")]
+        public string DtCkarte { get; set; }
+
+        /// <summary>
+        /// SMB予約明細ID
+        /// </summary>
+        [Column("CD_YOYKMSAI")]
+        public decimal CdYoykmsai { get; set; }
+
+        /// <summary>
+        /// 複製元予約ID
+        /// </summary>
+        [Column("CD_ORIGYOYAKU")]
+        public decimal CdOrigyoyaku { get; set; }
+
+        /// <summary>
+        /// 複製フラグ
+        /// </summary>
+        [Column("KB_COPY")]
+        public string KbCopy { get; set; }
+
 
         public int CompareTo(TVWL101TDTO other)
         {
@@ -429,6 +520,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
                 }
             }
         }
+
     }
 }
 

@@ -77,5 +77,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// 複製元予約ID
+        /// </summary>
+        [Column("CD_ORIGYOYAKU")]
+        public decimal CdOrigyoyaku { get; set; }
+
+        /// <summary>
+        /// 複製フラグ
+        /// </summary>
+        [Column("KB_COPY")]
+        public string KbCopy { get; set; }
     }
 }
