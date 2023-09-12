@@ -1472,6 +1472,61 @@ namespace Lexus.Omotenashi.L0DbAccess
             return rttCd;
         }
 
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        /// <returns>来店通知ID</returns>
+        public decimal GetCdRttFromCdVclCdCstmr(string CdKaisya, string TempoCd,decimal? OutCdVcl,decimal? OutCdCstmr,DbTransaction trans = null)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+            if (trans != null)
+            {
+                command.Transaction = trans;
+            }
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT DISTINCT CD_RTT, ");
+            sql.AppendLine("  DT_KENTI ");
+            sql.AppendLine("FROM TVWL225T ");
+            sql.AppendLine("WHERE ");
+            sql.AppendLine("  CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("  and CD_TENPO = :CD_TENPO");
+            sql.AppendLine("  and CD_VCL = :CD_VCL ");
+            sql.AppendLine("  and CD_CSTMR = :CD_CSTMR");
+            sql.AppendLine("ORDER BY");
+            sql.AppendLine("  DT_KENTI DESC");
+
+            command.CommandText = sql.ToString();
+            
+            // パラメータ構築
+            command.Add(":CD_KAISYA", CdKaisya);
+            command.Add(":CD_TENPO", TempoCd);
+            command.Add(":CD_VCL", OutCdVcl);
+            command.Add(":CD_CSTMR", OutCdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            decimal rttCd = 0;
+
+            if (dt.Rows.Count > 0)
+            {
+                try
+                {
+                    rttCd = dt.Rows[0].Field<decimal>("CD_RTT");
+                }
+                catch (Exception)
+                {
+                    rttCd = 0;
+                }
+            }
+
+            return rttCd;
+        }
+
+
 
         /// <summary>
         /// ゲートカメラマスタ情報を取得する

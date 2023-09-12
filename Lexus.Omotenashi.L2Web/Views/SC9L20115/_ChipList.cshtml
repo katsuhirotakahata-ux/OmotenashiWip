@@ -539,6 +539,7 @@
 }
 
 <script type="text/javascript">
+    var isDropOperation = false;
   $(function() {
     var visitChips = $('div.vistChipSwipeArea');
     visitChips.setChipSwipeEvent({
@@ -640,6 +641,7 @@
     setTimeout(function () { e.src = p; }, 1000);
   }
 
+
   //来店チップdroppableイベント
   $(".visitChipDrop").droppable({
     accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
@@ -647,11 +649,38 @@
     classes: {
       "ui-droppable-hover": "dropTargetVisitChip"
     },
+    over: function () {
+        isDropOperation = true;
+        $("#VisitListArea").droppable("disable");
+    },
+    out: function () {
+        $("#VisitListArea").droppable("enable");
+        isDropOperation = false;
+    },
+    greedy: true,
     drop: function (event, ui) {
-      if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
-        DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
-      }
+        isDropOperation = true;
+        $("#VisitListArea").droppable("disable");
+        if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+            DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
+        };
+        $("#VisitListArea").droppable("enable");
+        isDropOperation = false;
     }
+  });
+
+  // 来店通知エリアへのdroppableイベント
+  $("#VisitListArea").droppable({
+      accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
+      tolerance: "pointer",
+      classes: {
+          "ui-droppable-hover": "dropTargetVisitChip"
+      },
+      drop: function (event, ui) {
+        if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+            DragVisitChipToVisitListArea(isDropOperation);
+        };
+      }
   });
 
   $('.hkYoteiDateActive').datepicker({

@@ -19,7 +19,6 @@ var selectFaceChipList = [];
 
 // 選択中の来店目的リスト
 var selectVisitPurposeList = [];
-
 SC9L20115 = {
     CONST: {
         // Cookieのキー名称(表示対象ゲートカメラ)
@@ -50,6 +49,9 @@ SC9L20115 = {
         HURRY_UP_DISPLAY_TIME: 10
     },
     ACTIONS: {
+        //CreateNew
+        CREATE_NEW: "",
+
         // 来店通知チップ削除取消
         DELETE_CANCEL_VISITCHIP: "",
 
@@ -103,6 +105,7 @@ SC9L20115 = {
 
         // 顔グループ優先表示設定
         SET_FACE_DISP_PRIORITY: ""
+
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -776,11 +779,143 @@ var audio = null;
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
 
+//来店通知リストへのドラッグ処理（顔写真・来店目的）
+function DragVisitChipToVisitListArea(isDropOperation) {
+    try {
+        // 目的追加の場合
+        if (selectVisitPurposeList.length > 0) {
+            var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
+            var warkIn = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_WAARK_IN);
+
+            // 洗車とサービス飛び込みが共に選択されている場合はエラーメッセージを表示
+            if (carWash >= 0 && warkIn >= 0) {
+                alert($("#MSG20115013").val());
+                return;
+            }
+        }
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        };
+
+        if (!isDropOperation) {
+            // ロードアイコン表示
+            OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            isOperation = true;
+
+            var postParam = {
+                rikusimKj: "",
+                noSyasyuKb: "",
+                noGyotaiCd: "",
+                noSeiriNo: "",
+                KnOkyakuse: "ｼﾝｷ",
+                KnOkyakume: "",
+                KjOkyakum: "新規お客様",
+                NoTel: "",
+                flgToho: "1",
+                mode: "1",
+                NoSaysyu: "",
+                CdTantoSc: ""
+            };
+
+            var action = L2Common.createTryAction(function (data) {
+                var isRefresh = false;
+                data = eval(data);
+                if (data.ResultCode == "0") {
+                    isRefresh = true;
+
+                    DropVisitChipToVisitListArea(data.CdRtt, selectFaceChipList, selectVisitPurposeList, hideLoading);
+                } else {
+                    // 異常終了時
+                    ShowMessage(data.Message);
+                }
+
+                //if (isRefresh) {
+
+                //    $(".visitChipDrop").droppable("enable");
+                //    // 顔エリア更新
+                //    ReloadFaceArea(false);
+
+                //    // 来店エリア更新
+                //    ReloadChipArea("", false, false);
+
+                //    // 洗車待ち時間更新
+                //    ReloadCarWaitTime();
+
+                //    // チップの選択状態解除
+                //    InitSelectChips();
+                //}
+
+            }, null);
+            L2Common.executePost(
+                   SC9L20115.ACTIONS.CREATE_NEW,
+                   postParam
+               ).done(action)
+                .fail(hideLoading);
+        }
+    } catch (ex) {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    }
+
+    //$(".dragChipSelected").css({ opacity: 1 });
+};
+
+//リストへドロップ時の目的・画像紐づけ
+function DropVisitChipToVisitListArea(CdRtt, selectFaceChipList, selectVisitPurposeList, hideLoading) {
+    try {
+
+        var postParam = {
+            cdRtt: CdRtt,
+            cdKaoTutiList: selectFaceChipList,
+            cdMokutekiList: selectVisitPurposeList,
+            cdCamera: ""
+        };
+        
+
+        var action = L2Common.createTryAction(function (data) {
+            if (data.ResultCode == "0") {
+                isRefresh = true;
+                // 目的追加の場合
+                if (selectVisitPurposeList.length > 0) {
+                    SC9L20115.AddPurposeAddChips(CdRtt);
+                }
+            } else {
+                // おもてなし-1094 sh.ka 2019/08/22 START
+                if (data.ResultCode == "9999" || data.ResultCode == "7000") {
+                    isRefresh = true;
+                }
+                // おもてなし-1094 sh.ka 2019/08/22 END
+
+                // 異常終了時
+                ShowMessage(data.Message);
+            }
+            // 顔エリア更新
+            ReloadFaceArea(false);
+
+            // 来店エリア更新
+            ReloadChipArea("", false, false);
+
+            // 洗車待ち時間更新
+            ReloadCarWaitTime();
+
+            // チップの選択状態解除
+            InitSelectChips();
+        }, null, hideLoading);
+
+        L2Common.executePost(
+            SC9L20115.ACTIONS.DROP_VISIT_CHIP,
+            postParam
+        ).done(action)
+        .fail();
+    } catch (ex) {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    }
+};
+
 // 来店通知チップへのドラッグ処理(顔写真・来店目的)
 function DragVisitChip(raitenTutiId, cameraCode) {
-
-    try{
-
+    try {
+        isVisitChipDropOperation = true;
+        $("#VisitListArea").droppable("disable");
         // 目的追加の場合
         if (selectVisitPurposeList.length > 0) {
             var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
@@ -803,51 +938,52 @@ function DragVisitChip(raitenTutiId, cameraCode) {
             cdMokutekiList: selectVisitPurposeList,
             cdCamera: cameraCode
         };
+            var hideLoading = function () {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            };
 
-        var hideLoading = function () {
-            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-        };
-
-        var action = L2Common.createTryAction(function (data) {
-
-            var isRefresh = false;
-            if (data.ResultCode == "0") {
-                isRefresh = true;
-                // 目的追加の場合
-                if (selectVisitPurposeList.length > 0) {
-                    SC9L20115.AddPurposeAddChips(raitenTutiId);
-                }
-            } else {
-                // おもてなし-1094 sh.ka 2019/08/22 START
-                if (data.ResultCode == "9999" || data.ResultCode == "7000") {
+            var action = L2Common.createTryAction(function (data) {
+                var isRefresh = false;
+                if (data.ResultCode == "0") {
                     isRefresh = true;
+                    // 目的追加の場合
+                    if (selectVisitPurposeList.length > 0) {
+                        SC9L20115.AddPurposeAddChips(raitenTutiId);
+                    }
+                } else {
+                    // おもてなし-1094 sh.ka 2019/08/22 START
+                    if (data.ResultCode == "9999" || data.ResultCode == "7000") {
+                        isRefresh = true;
+                    }
+                    // おもてなし-1094 sh.ka 2019/08/22 END
+
+                    // 異常終了時
+                    ShowMessage(data.Message);
+                    isDropOperation = false;
                 }
-                // おもてなし-1094 sh.ka 2019/08/22 END
 
-                // 異常終了時
-                ShowMessage(data.Message);
-            }
+                if (isRefresh) {
+                    $("#VisitListArea").droppable("enable");
+                    // 顔エリア更新
+                    ReloadFaceArea(false);
 
-            if (isRefresh) {
-                // 顔エリア更新
-                ReloadFaceArea(false);
+                    // 来店エリア更新
+                    ReloadChipArea("", false, false);
 
-                // 来店エリア更新
-                ReloadChipArea("", false, false);
+                    // 洗車待ち時間更新
+                    ReloadCarWaitTime();
 
-                // 洗車待ち時間更新
-                ReloadCarWaitTime();
+                    // チップの選択状態解除
+                    InitSelectChips();
+                    isVisitChipDropOperation = false;
+                }
+            }, null, hideLoading);
 
-                // チップの選択状態解除
-                InitSelectChips();
-            }
-        }, null, hideLoading);
-
-        L2Common.executePost(
-            SC9L20115.ACTIONS.DROP_VISIT_CHIP,
-            postParam
-        ).done(action)
-         .fail(hideLoading);
+            L2Common.executePost(
+                SC9L20115.ACTIONS.DROP_VISIT_CHIP,
+                postParam
+            ).done(action)
+             .fail(hideLoading);        
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
     }

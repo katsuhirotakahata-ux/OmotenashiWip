@@ -316,6 +316,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return id;
         }
 
+        /// <summary>
+        /// 来店通知IDをCdVcl,CdCstmrから取得
+        /// </summary>
+        public decimal GetCdRttFromCdVclCdCstmr(string CdKaisya, string TempoCd,decimal? OutCdVcl, decimal? OutCdCstmr)
+        {
+            decimal cdRtt;
+
+            L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            //cdRtt = l0DbCon.NotifyVisitRepository.GetRttCd();
+            cdRtt = l0DbCon.NotifyVisitRepository.GetCdRttFromCdVclCdCstmr(CdKaisya,TempoCd,OutCdVcl,OutCdCstmr);
+
+            return cdRtt;
+        }
+
+
 
         /// <summary>
         /// 来店通知を作成

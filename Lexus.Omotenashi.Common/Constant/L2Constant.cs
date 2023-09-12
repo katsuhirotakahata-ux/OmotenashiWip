@@ -99,6 +99,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string UseLounge = "43";
 
                 /// <summary>
+                /// Miraieｶﾌｪ利用
+                /// </summary>
+                public static readonly string MiraieCafe = "51";
+
+                /// <summary>
+                /// Miraieｲﾍﾞ利用
+                /// </summary>
+                public static readonly string MiraieEvent = "52";
+
+                /// <summary>
+                /// Keeper利用
+                /// </summary>
+                public static readonly string UseKeeper = "53";
+
+                /// <summary>
                 /// 目的未設定
                 /// </summary>
                 public static readonly string VisitPurposeNotSet = "98";

@@ -197,6 +197,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetRttCd(DbTransaction trans = null);
 
         /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        /// <returns>来店通知ID</returns>
+        decimal GetCdRttFromCdVclCdCstmr(string CdKaisya,string TempoCd, decimal? OutCdVcl, decimal? OutCdCstmr, DbTransaction trans = null);
+
+
+        /// <summary>
         /// ゲートカメラマスタ情報を取得する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

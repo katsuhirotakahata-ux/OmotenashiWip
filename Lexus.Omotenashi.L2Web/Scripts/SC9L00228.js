@@ -520,6 +520,42 @@ SC9L00228.SERVICE_CD = '40';
 SC9L00228.SERVICE_CLASS = 'service';
 
 /**
+ * Miraieｶﾌｪの来店目的コード
+ * @const {string}
+ */
+SC9L00228.MIRAIECAFE_CD = '51';
+
+/**
+ * Miraieｶﾌｪのクラス名
+ * @const {string}
+ */
+SC9L00228.MIRAIECAFE_CLASS = 'cafe';
+
+/**
+ * Miraieｲﾍﾞの来店目的コード
+ * @const {string}
+ */
+SC9L00228.MIRAIEEVENT_CD = '52';
+
+/**
+ * Miraieｲﾍﾞのクラス名
+ * @const {string}
+ */
+SC9L00228.MIRAIEEVENT_CLASS = 'event';
+
+/**
+ * keeperの来店目的コード
+ * @const {string}
+ */
+SC9L00228.KEEPER_CD = '53';
+
+/**
+ * keeperのクラス名
+ * @const {string}
+ */
+SC9L00228.KEEPER_CLASS = 'keeper';
+
+/**
 *SMB登録元区分
 */
 SC9L00228.KB_TOROKUMOT_SMB = '01';
@@ -560,6 +596,15 @@ SC9L00228.getPurposeClass = function(mokutekiCd) {
     case SC9L00228.SERVICE_CD:
       return SC9L00228.SERVICE_CLASS;
 
+    case SC9L00228.MIRAIECAFE_CD:
+      return SC9L00228.MIRAIECAFE_CLASS;
+
+    case SC9L00228.MIRAIEEVENT_CD:
+      return SC9L00228.MIRAIEEVENT_CLASS;
+
+    case SC9L00228.KEEPER_CD:
+      return SC9L00228.KEEPER_CLASS;
+
     default:
       return '';
   }
@@ -591,6 +636,9 @@ SC9L00228.purposeClassList = new Array(
   SC9L00228.PUSE_CLASS,
   SC9L00228.OTHER_CLASS,
   SC9L00228.SERVICE_CLASS,
+  SC9L00228.MIRAIECAFE_CLASS,
+  SC9L00228.MIRAIEEVENT_CLASS,
+  SC9L00228.KEEPER_CLASS,
   SC9L00228.SMB_CLASS
 );
 
@@ -817,6 +865,18 @@ SC9L00228.setPurposeDataTo = function(purposeClass, purposeData) {
     case SC9L00228.SERVICE_CLASS:
       SC9L00228.setPurposeDataService(purposeData);
       break;
+
+    case SC9L00228.MIRAIECAFE_CLASS:
+      SC9L00228.setPurposeDataMiraieCafe(purposeData);
+      break;
+
+    case SC9L00228.MIRAIEEVENT_CLASS:
+      SC9L00228.setPurposeDataMiraieEvent(purposeData);
+      break;
+
+    case SC9L00228.KEEPER_CLASS:
+      SC9L00228.setPurposeDataKeeper(purposeData);
+      break;
   }
 };
 
@@ -883,6 +943,15 @@ SC9L00228.getPurposeDataFrom = function(purposeClass) {
 
     case SC9L00228.SERVICE_CLASS:
       return SC9L00228.getPurposeDataService();
+
+    case SC9L00228.MIRAIECAFE_CLASS:
+      return SC9L00228.getPurposeDataMiraieCafe();
+
+    case SC9L00228.MIRAIEEVENT_CLASS:
+      return SC9L00228.getPurposeDataMiraieEvent();
+
+    case SC9L00228.KEEPER_CLASS:
+      return SC9L00228.getPurposeDataKeeper();
   }
   return null;
 };
@@ -1040,7 +1109,7 @@ SC9L00228.selectPurpose = function(purposeClass) {
       SC9L00228.clearPurposeData(purposeClass);
       $(".detailsbox-info ul.tab li").removeClass("active");
       $("." + purposeClass + "Tab").addClass("active");
-      if (purposeClass == SC9L00228.CARWASH_CLASS || purposeClass == SC9L00228.SERVICE_CLASS) {
+      if (purposeClass == SC9L00228.CARWASH_CLASS || purposeClass == SC9L00228.SERVICE_CLASS || purposeClass == SC9L00228.MIRAIECAFE_CLASS) {
           if (SC9L00228.matiGaisyutu != '') {
               SC9L00228.getCarWashReservation();
           }
@@ -1213,7 +1282,16 @@ SC9L00228.isInputedPurposeData = function(purposeClass) {
       return SC9L00228.isInputedPurposeDataOther();
 
     case SC9L00228.SERVICE_CLASS:
-      return SC9L00228.isInputedPurposeDataService();
+        return SC9L00228.isInputedPurposeDataService();
+
+    case SC9L00228.MIRAIECAFE_CLASS:
+        return SC9L00228.isInputedPurposeDataMiraieCafe();
+
+    case SC9L00228.MIRAIEEVENT_CLASS:
+        return SC9L00228.isInputedPurposeDataMiraieEvent();
+
+    case SC9L00228.KEEPER_CLASS:
+        return SC9L00228.isInputedPurposeDataKeeper();
   }
   return false;
 };
@@ -1272,6 +1350,18 @@ SC9L00228.clearPurposeData = function(purposeClass) {
 
     case SC9L00228.SERVICE_CLASS:
       SC9L00228.clearPurposeDataService();
+      break;
+
+    case SC9L00228.MIRAIECAFE_CLASS:
+      SC9L00228.clearPurposeDataMiraieCafe();
+      break;
+
+    case SC9L00228.MIRAIEEVENT_CLASS:
+      SC9L00228.clearPurposeDataMiraieEvent();
+      break;
+
+    case SC9L00228.KEEPER_CLASS:
+      SC9L00228.clearPurposeDataKeeper();
       break;
   }
 };
@@ -1336,7 +1426,10 @@ SC9L00228.checkInputData = function () {
         purposeClass != SC9L00228.TESTDRIVE_CLASS &&
         purposeClass != SC9L00228.LUSE_CLASS &&
         purposeClass != SC9L00228.PUSE_CLASS &&
-        purposeClass != SC9L00228.DELIVERYCAR_CLASS) {
+        purposeClass != SC9L00228.DELIVERYCAR_CLASS &&
+        purposeClass != SC9L00228.MIRAIECAFE_CLASS &&
+        purposeClass != SC9L00228.MIRAIEEVENT_CLASS &&
+        purposeClass != SC9L00228.KEEPER_CLASS) {
         if (!SC9L00228.getMatiGaisyutu(purposeClass)) {
           SC9L00228.confirmDialog('確認', '「待ち」・「休憩 ⇒ 外出」・「外出」を選択してください。');
           checkFlg = "2";
@@ -2818,6 +2911,157 @@ SC9L00228.isInputedPurposeDataService = function() {
   return false;
 };
 
+// ========================================================
+// Miraieｶﾌｪ関連処理
+// ========================================================
+
+/**
+ * Miraieｶﾌｪのデータを消去します。
+ */
+SC9L00228.clearPurposeDataMiraieCafe = function () {
+};
+
+/**
+ * Miraieｶﾌｪにデータを設定します。
+ * @param {Object} data - Miraieｶﾌｪデータ
+ */
+SC9L00228.setPurposeDataMiraieCafe = function (data) {
+};
+
+/**
+ * Miraieｶﾌｪのデータを取得します。
+ * @return {Object} Miraieｶﾌｪデータ
+ */
+SC9L00228.getPurposeDataMiraieCafe = function () {
+    var data = SC9L00228.getCommonPurposeData();
+    data.CdMokuteki = SC9L00228.MIRAIECAFE_CD;
+    data.MjMokua = SC9L00228.getPurposeName(SC9L00228.MIRAIECAFE_CD);
+    data.MjMokup = SC9L00228.getPurposeName(SC9L00228.MIRAIECAFE_CD);
+    return data;
+};
+
+/**
+ * Miraieｶﾌｪにデータが入力されているか判定します。
+ * @return {boolean} データが入力されている場合は true
+ */
+SC9L00228.isInputedPurposeDataMiraieCafe = function () {
+    return false;
+};
+
+// ========================================================
+// Miraieイベント関連処理
+// ========================================================
+
+/**
+ * Miraieイベントのデータを消去します。
+ */
+SC9L00228.clearPurposeDataMiraieEvent = function () {
+};
+
+/**
+ * Miraieイベントにデータを設定します。
+ * @param {Object} data - Miraieイベントデータ
+ */
+SC9L00228.setPurposeDataMiraieEvent = function (data) {
+};
+
+/**
+ * Miraieイベントのデータを取得します。
+ * @return {Object} Miraieイベントデータ
+ */
+SC9L00228.getPurposeDataMiraieEvent = function () {
+    var data = SC9L00228.getCommonPurposeData();
+    data.CdMokuteki = SC9L00228.MIRAIEEVENT_CD;
+    data.MjMokua = SC9L00228.getPurposeName(SC9L00228.MIRAIEEVENT_CD);
+    data.MjMokup = SC9L00228.getPurposeName(SC9L00228.MIRAIEEVENT_CD);
+    return data;
+};
+
+/**
+ * Miraieイベントにデータが入力されているか判定します。
+ * @return {boolean} データが入力されている場合は true
+ */
+SC9L00228.isInputedPurposeDataMiraieEvent = function () {
+    return false;
+};
+
+// ========================================================
+// Keeper関連処理
+// ========================================================
+
+/**
+ * Keeperのデータを消去します。
+ */
+SC9L00228.clearPurposeDataKeeper = function () {
+    $('#' + SC9L00228.KEEPER_CLASS + '-memo').val('');
+    if (SC9L00228.rttCd > 0) {
+        SC9L00228.setMatiGaisyutu(SC9L00228.KEEPER_CLASS, SC9L00228.matiGaisyutu, SC9L00228.kyukeiGaisyutu);
+        SC9L00228.setReturnDateTime(SC9L00228.KEEPER_CLASS, SC9L00228.modoriDd, SC9L00228.modoriTm);
+    }
+};
+
+/**
+ * Keeperにデータを設定します。
+ * @param {Object} data - Keeperデータ
+ */
+SC9L00228.setPurposeDataKeeper = function (data) {
+    $('#' + SC9L00228.KEEPER_CLASS + '-memo').val(data.MjMem);
+    if (SC9L00228.rttCd > 0) {
+        SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
+        SC9L00228.setMatiGaisyutu(SC9L00228.KEEPER_CLASS, data.KbMatigaisyutu, data.FgKyukeigaisyutu);
+        SC9L00228.modoriDd = data.DdModori;
+        SC9L00228.modoriTm = data.TmModori;
+        SC9L00228.setReturnDateTime(SC9L00228.KEEPER_CLASS, data.DdModori, data.TmModori);
+    } else {
+        if (SC9L00228.matiGaisyutu != '') {
+            SC9L00228.setMatiGaisyutu(SC9L00228.KEEPER_CLASS, SC9L00228.matiGaisyutu, SC9L00228.kyukeiGaisyutu);
+            if (SC9L00228.matiGaisyutu == '2' || SC9L00228.kyukeiGaisyutu == '1') {
+                if (SC9L00228.modoriDd != '' && SC9L00228.modoriTm != '') {
+                    SC9L00228.setReturnDateTime(SC9L00228.KEEPER_CLASS, SC9L00228.modoriDd, SC9L00228.modoriTm);
+                }
+            }
+        }
+    }
+};
+
+/**
+ * Keeperのデータを取得します。
+ * @return {Object} Keeperデータ
+ */
+SC9L00228.getPurposeDataKeeper = function () {
+    var data = SC9L00228.getCommonPurposeData();
+    data.CdMokuteki = SC9L00228.KEEPER_CD;
+    data.MjMem = $('#' + SC9L00228.KEEPER_CLASS + '-memo').val();
+    data.MjMokua = SC9L00228.getPurposeName(SC9L00228.KEEPER_CD);
+    data.MjMokup = SC9L00228.getPurposeName(SC9L00228.KEEPER_CD);
+    if (SC9L00228.rttCd > 0) {
+        data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.KEEPER_CLASS);
+        data.FgKyukeigaisyutu = SC9L00228.kyukeiGaisyutu;
+        if (data.KbMatigaisyutu == '2' || data.FgKyukeigaisyutu == '1') {
+            data.DdModori = SC9L00228.getReturnDate(SC9L00228.KEEPER_CLASS);
+            data.TmModori = SC9L00228.getReturnTime(SC9L00228.KEEPER_CLASS);
+        }
+    }
+    return data;
+};
+
+/**
+ * Keeperにデータが入力されているか判定します。
+ * @return {boolean} データが入力されている場合は true
+ */
+SC9L00228.isInputedPurposeDataKeeper = function () {
+    // メモ入力判定
+    if ($('#' + SC9L00228.KEEPER_CLASS + '-memo').val()) {
+        return true;
+    }
+    if (SC9L00228.rttCd > 0) {
+        if (SC9L00228.getMatiGaisyutu(SC9L00228.KEEPER_CLASS)) {
+            return true;
+        }
+    }
+    return false;
+};
+
 
 /**
  * 情報テーブルを生成します。
@@ -3064,6 +3308,22 @@ $(function() {
       }
   });
 
+
+    // Miraieカフェを選択
+  $('.' + SC9L00228.MIRAIECAFE_CLASS).click(function () {
+      SC9L00228.selectPurpose(SC9L00228.MIRAIECAFE_CLASS);
+  });
+
+    // Miraieイベントを選択
+  $('.' + SC9L00228.MIRAIEEVENT_CLASS).click(function () {
+      SC9L00228.selectPurpose(SC9L00228.MIRAIEEVENT_CLASS);
+  });
+
+    // Keeperを選択
+  $('.' + SC9L00228.KEEPER_CLASS).click(function () {
+      SC9L00228.selectPurpose(SC9L00228.KEEPER_CLASS);
+  });
+
   // SMB：待ちを選択
   $('#' + SC9L00228.SMB_CLASS + '-mati').click(function() {
     SC9L00228.clickMati(SC9L00228.SMB_CLASS);
@@ -3125,6 +3385,24 @@ $(function() {
   $('#' + SC9L00228.SERVICE_CLASS + '-kyukeigaisyutu').click(function () {
     SC9L00228.clickKyukeiGaisyutu(SC9L00228.SERVICE_CLASS);
     SC9L00228.getCarWashReservation();
+  });
+
+    // Keeper：待ちを選択
+  $('#' + SC9L00228.KEEPER_CLASS + '-mati').click(function () {
+      SC9L00228.clickMati(SC9L00228.KEEPER_CLASS);
+      SC9L00228.getCarWashReservation();
+  });
+
+    // Keeper：外出を選択
+  $('#' + SC9L00228.KEEPER_CLASS + '-gaisyutu').click(function () {
+      SC9L00228.clickGaisyutu(SC9L00228.KEEPER_CLASS);
+      SC9L00228.getCarWashReservation();
+  });
+
+    // Keeper：休憩外出を選択
+  $('#' + SC9L00228.KEEPER_CLASS + '-kyukeigaisyutu').click(function () {
+      SC9L00228.clickKyukeiGaisyutu(SC9L00228.KEEPER_CLASS);
+      SC9L00228.getCarWashReservation();
   });
 
   // 商談：追加を選択
@@ -3272,7 +3550,8 @@ SC9L00228.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown
 SC9L00228.matiGaisyutuAndKyukeiGaisyutupurposeClassList = new Array(
   SC9L00228.CARWASH_CLASS,
   SC9L00228.OTHER_CLASS,
-  SC9L00228.SERVICE_CLASS
+  SC9L00228.SERVICE_CLASS,
+  SC9L00228.KEEPER_CLASS
 );
 
 

@@ -1,6 +1,7 @@
 ﻿@*予約登録(SC9L00228)*@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00228Model
 @using Lexus.Omotenashi.L0Biz.Models;
+@using Lexus.Omotenashi.Common.Constant
 @{
   Layout = null;
 }
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css?201901251344")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00231.css?201705261700")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?202002121322")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?202308191322")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?201807111000")" />
 
   <!-- script -->
@@ -30,7 +31,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00231.js?201705261700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201902041020")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?202109151400")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?202308091400")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?202208291000")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/jquery.flickEndless-1.0.3.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js")"></script>
@@ -92,26 +93,37 @@
         <div class="detailsbox-purpose02">
           <div class="tit">来店目的</div>
           <div class="inner">
-
-            <table>
-              <tr>
-                <td><button class="purpose-button opportunity">商　談</button></td>
-                <td><button class="purpose-button luse">L利用</button></td>
-              </tr>
-              <tr>
-                <td><button class="purpose-button testdrive">試　乗</button></td>
-                <td><button class="purpose-button puse">P利用</button></td>
-              </tr>
-              <tr>
-                <td><button class="purpose-button deliverycar">納　車</button></td>
-                <td><button class="purpose-button other">その他</button></td>
-              </tr>
-              <tr>
-                <td><button class="purpose-button carwash">洗車来店</button></td>
-                <td><button class="purpose-button service">サービス<br />飛び込み</button>
-                <button class="purpose-button smb" disabled="disabled">サービス</button></td>
-              </tr>
-            </table>
+            <div class="PurposeList">
+            @if(Model.MokutekiMasterList != null && Model != null){
+                    foreach (var item in Model.MokutekiMasterList){
+                         if (L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService.Equals(item.CdMokuteki)){
+                            <button class="purpose-button service">@Html.Raw(Model.GetWaikInService(item.MjMokuteki))</button>
+                            <button class="purpose-button smb" disabled="disabled">サービス</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieCafe.Equals(item.CdMokuteki)){
+                            <button class="purpose-button cafe">@Html.Raw(Model.GetMiraieCafe(item.MjMokuteki))</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.MiraieEvent.Equals(item.CdMokuteki)){
+                            <button class="purpose-button event">@Html.Raw(Model.GetMiraieEvent(item.MjMokuteki))</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(item.CdMokuteki)){
+                            <button class="purpose-button carwash">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki)){
+                            <button class="purpose-button opportunity">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdMokuteki)){
+                            <button class="purpose-button testdrive">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki)){
+                            <button class="purpose-button luse">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdMokuteki)){
+                            <button class="purpose-button puse">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(item.CdMokuteki)){
+                            <button class="purpose-button deliverycar">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.Other.Equals(item.CdMokuteki)){
+                            <button class="purpose-button other">@item.MjMokuteki</button>
+                         }else if(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseKeeper.Equals(item.CdMokuteki)){
+                            <button class="purpose-button keeper">@item.MjMokuteki</button>
+                         }
+                    }
+                }
+              </div>
+            
           </div>
         </div>
 
@@ -130,6 +142,9 @@
           <li class ="puseTab">P利用</li>
           <li class ="otherTab">その他</li>
           <li class ="serviceTab">サービス飛び込み</li>
+          <li class ="cafeTab">Miraieカフェ</li>
+          <li class ="eventTab">Miraieイベント</li>
+          <li class ="keeperTab">Keeper</li>
           <li class ="smbTab">サービス</li>
         </ul>
           <div class="inner">
@@ -403,6 +418,51 @@
               </div>
             </div>
 
+            <!-- Miraieｶﾌｪ -->
+            <div class="purpose-info cafe-panel">
+              @*<div class="purpose-info-title">Miraieカフェ</div>*@
+            </div>
+
+            <!-- Miraieイベント -->
+            <div class="purpose-info event-panel">
+              @*<div class="purpose-info-title">Miraieイベント</div>*@
+            </div>
+
+
+            <!-- Keeper -->
+            <div class="purpose-info keeper-panel">
+              @*<div class="purpose-info-title">Keeper</div>*@
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="keeper-memo" rows="3" cols="28"></textarea>
+                  </td>
+                </tr>
+              </table>
+              <div class="mati-gaisyutu">
+                <table>
+                  <tr>
+                    <td>
+                        <button id="keeper-mati" class="mati-gaisyutu-button">待ち</button>
+                        <button id="keeper-kyukeigaisyutu" class="mati-gaisyutu-button">休憩 ⇒ 外出</button>
+                        <button id="keeper-gaisyutu" class="mati-gaisyutu-button">外出</button>
+                    </td>
+                    <td>
+                      <div class="returntime-box">
+                        <div id="keeper-returntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="keeper-returntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
 

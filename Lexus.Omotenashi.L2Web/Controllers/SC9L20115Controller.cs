@@ -13,6 +13,8 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.L2Biz.Models;
 using System.Data.Entity;
+using System.Text.RegularExpressions;
+using System.Text;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -1560,7 +1562,215 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return visitPurpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit;
         }
 
+        /// <summary>
+        /// 新規ボタン押下時の処理
+        /// </summary>
+        /// <param name="rikusimKj">陸支名称</param>
+        /// <param name="noSyasyuKb">車種区分</param>
+        /// <param name="noGyotaiCd">業態コード</param>
+        /// <param name="noSeiriNo">登録No整理番号</param>
+        /// <param name="KnOkyakuse">お客様カナ姓</param>
+        /// <param name="KnOkyakume">お客様カナ名</param>
+        /// <param name="KjOkyakum">お客さま名漢字</param>
+        /// <param name="NoTel">電話番号</param>
+        /// <param name="flgToho">徒歩フラグ</param>
+        /// <param name="mode">モード</param>
+        /// <param name="NoSaysyu">車種名</param>
+        /// <param name="CdTantoSc">担当SCコード</param>
+        /// <returns>処理結果</returns>
+        public string CreateNew(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume,
+            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc)
+        {
+            try
+            {
 
+                var watch = Stopwatch.StartNew();
+
+                string param =
+                    string.Format("(param:rikusimKj=[{0}],noSyasyuKb=[{1}],noGyotaiCd=[{2}],noSeiriNo=[{3}],KnOkyakuse=[{4}],KnOkyakume=[{5}],KjOkyakum=[{6}],NoTel=[{7}]," +
+                                  "flgToho=[{8}],mode=[{9}],NoSaysyu=[{10}],CdTantoSc=[{11}])"
+                    , rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakuse, KjOkyakum, NoTel, flgToho, mode, NoSaysyu, CdTantoSc);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);
+
+                // 新規の場合のみ入力値のチェック処理を実施する
+                // 来店通知作成時かつ徒歩でない場合のみチェックする
+                if (mode == "1" && flgToho == "0")
+                {
+                    // 車番エンジン認識陸支名称
+                    //陸支コードDB存在チェック
+                    if (!string.IsNullOrEmpty(rikusimKj))
+                    {
+                        int rikushCount = l0SvcContext.NotifyVisitService.CheckRikush(rikusimKj);
+
+                        if (rikushCount < 1)
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123001] + "\"" + "})";
+                        }
+                    }
+
+                    // 車番エンジン認識車種区分
+                    if (!string.IsNullOrEmpty(noSyasyuKb))
+                    {
+                        Regex regex = new Regex(@"^[0-9０-９a-zA-ZＡ-Ｚ]+$");
+                        if (!regex.IsMatch(noSyasyuKb))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123002] + "\"" + "})";
+                        }
+                        noSyasyuKb = Microsoft.VisualBasic.Strings.StrConv(noSyasyuKb,
+                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                    }
+
+                    // 車番エンジン認識業態コード
+                    if (!string.IsNullOrEmpty(noGyotaiCd))
+                    {
+                        Regex regex = new Regex(@"^[a-zA-Zあ-をＡ-Ｚ]+$");
+                        if (!regex.IsMatch(noGyotaiCd))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123003] + "\"" + "})";
+                        }
+                        noGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                        Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+                    }
+
+                    // 車番エンジン認識整理番号
+                    if (!string.IsNullOrEmpty(noSeiriNo))
+                    {
+                        Regex regex = new Regex(@"^[0-9０-９]+$");
+                        if (!regex.IsMatch(noSeiriNo))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123004] + "\"" + "})";
+                        }
+                        noSeiriNo = Microsoft.VisualBasic.Strings.StrConv(noSeiriNo,
+                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                    }
+                    else
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123005] + "\"" + "})";
+                    }
+                }
+                else if (mode == "1" && flgToho == "1")
+                {
+                    rikusimKj = string.Empty;
+                    noSyasyuKb = string.Empty;
+                    noGyotaiCd = string.Empty;
+                    noSeiriNo = string.Empty;
+                }
+                else
+                {
+                    // 車番エンジン認識整理番号
+                    if (!string.IsNullOrEmpty(noSeiriNo))
+                    {
+                        Regex regex = new Regex(@"^[0-9０-９]+$");
+                        if (!regex.IsMatch(noSeiriNo))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123004] + "\"" + "})";
+                        }
+                        noSeiriNo = Microsoft.VisualBasic.Strings.StrConv(noSeiriNo,
+                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                    }
+                }
+
+
+                // カナ氏名（姓）　※必須
+                if (!string.IsNullOrEmpty(KnOkyakuse))
+                {
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
+                    if (!regex.IsMatch(KnOkyakuse))
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123006] + "\"" + "})";
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakuse) > 30)
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123007] + "\"" + "})";
+                    }
+                }
+                else
+                {
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123015] + "\"" + "})";
+                }
+
+                // カナ氏名（名）
+                if (!string.IsNullOrEmpty(KnOkyakume))
+                {
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
+                    if (!regex.IsMatch(KnOkyakume))
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123008] + "\"" + "})";
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakume) > 30)
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123009] + "\"" + "})";
+                    }
+                }
+
+                //漢字氏名
+                if (!string.IsNullOrEmpty(KjOkyakum))
+                {
+                    string[] notShitJis;
+                    if (!Validator.IsShiftJIS(KjOkyakum, out notShitJis))
+                    {
+                        var str = string.Empty;
+                        foreach (var item in notShitJis)
+                        {
+                            str = str + "," + item;
+                        }
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + string.Format(Message[Msg.MSG20123010], str.Substring(1)) + "\"" + "})";
+                    }
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KjOkyakum) > 120)
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123011] + "\"" + "})";
+                    }
+                }
+
+                // 電話番号
+                if (!string.IsNullOrEmpty(NoTel))
+                {
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(NoTel) > 20)
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123012] + "\"" + "})";
+                    }
+                }
+
+                // 車種
+                if (!string.IsNullOrEmpty(NoSaysyu))
+                {
+                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(NoSaysyu) > 20)
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123016] + "\"" + "})";
+                    }
+                }
+
+                //登録したの車両番号と顧客番号
+                decimal? OutCdVcl = null;
+                decimal? OutCdCstmr = null;
+
+                var ResultCode =
+                    l0SvcContext.SC9L00225Service.CreateVclAndCustFromNew(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' ')
+                        , UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum
+                        , NoTel, flgToho, mode, NoSaysyu, CdTantoSc, ref OutCdVcl, ref OutCdCstmr);
+
+                if (ResultCode != "0")
+                {
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"通知登録に失敗しました。\"" + "})";
+                }
+                decimal? OutCdRtt = this.Context.SC9L20115Service.GetCdRttFromCdVclCdCstmr(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), OutCdVcl, OutCdCstmr);
+
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return "({" + "\"ResultCode\":\"" + "0" + "\",\"CdRtt\":\"" + OutCdRtt + "\",\"CdVcl\":\"" + OutCdVcl + "\",\"CdCstmr\":\"" + OutCdCstmr + "\"})";
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
         #endregion
     }
 }
