@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     ExecuteNotificationHistory(kaisyaCd, tenpoCd, tutiCd, transDate, tutiData);
                 }
-                catch (System.Data.OracleClient.OracleException ex)
+                catch (Oracle.ManagedDataAccess.Client.OracleException ex)
                 {
                     // 一意制約違反ならば、再度SQLを実行する。 
                     if (ex.Message.IndexOf("ORA-00001") >= 0)

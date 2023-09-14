@@ -1,15 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Data;
-using System.Data.Common;
-using Lexus.Omotenashi.Common.DbUtil;
+﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.MC9L30343.Interface;
-using Lexus.Omotenashi.Common.DbUtil.Attribute;
-using System.Reflection;
-using System.Data.OracleClient;
 
 namespace Lexus.Omotenashi.MC9L30343DbAccess
 {

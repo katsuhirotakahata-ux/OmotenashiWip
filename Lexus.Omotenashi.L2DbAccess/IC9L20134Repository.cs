@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L2DbAccess.Interface;
+using Oracle.ManagedDataAccess.Client;
+using System;
 using System.Data;
 using System.Data.Common;
-using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.L2DbAccess.DTO;
-using Lexus.Omotenashi.L2DbAccess.Interface;
-using System.Data.OracleClient;
+using System.Text;
 
 namespace Lexus.Omotenashi.L2DbAccess
 {

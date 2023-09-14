@@ -171,7 +171,16 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// <param name="val">DBから取得した値</param>
         private static void SetValue<T>(T dto, PropertyInfo p, string columnNm, object val)
         {
-            switch (p.PropertyType.FullName)
+            Type info = p.PropertyType;
+            if (info.IsGenericType)
+            {
+                if (info.GetGenericTypeDefinition() == typeof(Nullable<>))
+                {
+                    info = Nullable.GetUnderlyingType(info);
+                }
+            }
+
+            switch (info.FullName)
             {
                 case "System.String":
                     if (columnNm.StartsWith("CD_") || columnNm.StartsWith("KB_"))
@@ -186,6 +195,10 @@ namespace Lexus.Omotenashi.Common.DbUtil
                 case "System.Int32":
                     int o;
                     p.SetValue(dto, Int32.TryParse(val.ToString(), out o) ? Int32.Parse(val.ToString()) : val);
+                    break;
+                case "System.Decimal":
+                    int d;
+                    p.SetValue(dto, Int32.TryParse(val.ToString(), out d) ? Convert.ToDecimal(val.ToString()) : val);
                     break;
                 case "System.DateTime":
                     DateTime dt;

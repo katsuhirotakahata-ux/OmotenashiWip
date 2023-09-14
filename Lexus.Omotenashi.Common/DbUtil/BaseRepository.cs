@@ -104,6 +104,10 @@ namespace Lexus.Omotenashi.Common.DbUtil
                 selectCmd.Transaction = _context.CurrentTransaction;
             }
             ReplaceTableName(selectCmd);
+
+            //変数バインドオプション設定
+            selectCmd.GetType().GetProperty("BindByName").SetValue(selectCmd, true, null);
+
             this.Adapter.SelectCommand = selectCmd;
             return this.Adapter.Fill(dt);
         }
@@ -257,6 +261,10 @@ namespace Lexus.Omotenashi.Common.DbUtil
                 command.Transaction = _context.CurrentTransaction;
             }
             ReplaceTableName(command);
+
+            //変数バインドオプション設定
+            command.GetType().GetProperty("BindByName").SetValue(command, true, null);
+
             int ret = this.Execute(new Func<int>(() => command.ExecuteNonQuery()));
             return ret;
         }
@@ -286,6 +294,10 @@ namespace Lexus.Omotenashi.Common.DbUtil
         protected object ExecuteScalar(DbCommand command)
         {
             ReplaceTableName(command);
+
+            //変数バインドオプション設定
+            command.GetType().GetProperty("BindByName").SetValue(command, true, null);
+
             object ret = this.Execute(new Func<object>(() => command.ExecuteScalar()));
             return ret;
         }
