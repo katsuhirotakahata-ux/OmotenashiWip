@@ -195,7 +195,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 if (dt.Rows.Count > 0)
                 {
-                    mainCstid = (decimal)dt.Rows[0]["CD_CSTMR"];
+                    mainCstid = Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"]);
                 }
             }
             return mainCstid;

@@ -1203,7 +1203,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    cdCstmr = (decimal)dt.Rows[0]["CD_CSTMR"];
+                    cdCstmr = Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"]);
                 }
                 catch (Exception)
                 {
@@ -2100,7 +2100,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    cdCstmr = (decimal)dt.Rows[0]["CD_CSTMR"];
+                    cdCstmr = Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"]);
                 }
                 catch (Exception)
                 {
@@ -2258,7 +2258,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    cdCstmr = (decimal)dt.Rows[0]["CD_CSTMR"];
+                    cdCstmr = Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"]);
                 }
                 catch (Exception)
                 {

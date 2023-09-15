@@ -252,7 +252,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 foreach (DataRow row in dt.Rows)
                 {
-                    CdMSOKLists.Add((decimal)row["CD_MSOKLIST"]);
+                    CdMSOKLists.Add(Convert.ToDecimal(row["CD_MSOKLIST"]));
                 }
             }
             else

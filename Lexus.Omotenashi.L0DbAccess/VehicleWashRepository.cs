@@ -3304,7 +3304,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         var dto = new TVWL315T_DTO();
                         dto.DdWashPlan = dt.Rows[0]["DD_WASHPLAN"].ToString();
-                        dto.NoWash = (int)(decimal)dt.Rows[0]["NO_WASH"];
+                        dto.NoWash = Convert.ToInt32(dt.Rows[0]["NO_WASH"]);
                         dto.DtWorkComp = (DateTime)dt.Rows[0]["DT_WORKCOMP"];
                         return dto;
                     }

@@ -236,7 +236,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
-                return (decimal)dt.Rows[0][0];
+                return Convert.ToDecimal(dt.Rows[0][0]);
             }
         }
 

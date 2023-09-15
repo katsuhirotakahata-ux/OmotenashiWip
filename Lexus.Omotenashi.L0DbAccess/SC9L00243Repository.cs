@@ -321,7 +321,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.Fill(dt, command);
             }
 
-            return (decimal)dt.Rows[0][0];
+            return Convert.ToDecimal(dt.Rows[0][0]);
         }
 
 

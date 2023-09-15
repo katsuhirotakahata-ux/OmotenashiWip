@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 try
                 {
-                    htsyaryoCd = (decimal)dt.Rows[0]["CD_HTSYARYO"];
+                    htsyaryoCd = Convert.ToDecimal(dt.Rows[0]["CD_HTSYARYO"]);
                 }
                 catch (Exception)
                 {
