@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             catch (OracleException oex)
             {
-                if (oex.Code == 54)
+                if (oex.Number == 54)
                 {
                     haitaFlg = true;
                 }
