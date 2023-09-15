@@ -87,8 +87,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T101.CD_COLOR = ORIG.CD_COLOR");
                     sb.AppendLine("    , T101.KJ_SYARYOPOINT = ORIG.KJ_SYARYOPOINT");
                     sb.AppendLine("    , T101.CD_MOKUTEKI = ORIG.CD_MOKUTEKI");
-                    sb.AppendLine("    , T101.MJ_MOKUA = :MJ_MOKUPREFIX || ORIG.MJ_MOKUA");
-                    sb.AppendLine("    , T101.MJ_MOKUP = :MJ_MOKUPREFIX || ORIG.MJ_MOKUP");
+                    sb.AppendLine("    , T101.MJ_MOKUA = :MJ_MOKUPREFIX || SUBSTR(ORIG.MJ_MOKUA,1,6)");
+                    sb.AppendLine("    , T101.MJ_MOKUP = :MJ_MOKUPREFIX || SUBSTR(ORIG.MJ_MOKUP,1,6)");
                     sb.AppendLine("    , T101.CD_NYUSYUKKO = ORIG.CD_NYUSYUKKO");
                     sb.AppendLine("    , T101.MJ_DAISYAME = ORIG.MJ_DAISYAME");
                     sb.AppendLine("    , T101.KJ_BUNRUI = ORIG.KJ_BUNRUI");
@@ -239,8 +239,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , ORIG.CD_COLOR");
                     sb.AppendLine("    , ORIG.KJ_SYARYOPOINT");
                     sb.AppendLine("    , ORIG.CD_MOKUTEKI");
-                    sb.AppendLine("    , :MJ_MOKUPREFIX || ORIG.MJ_MOKUA");
-                    sb.AppendLine("    , :MJ_MOKUPREFIX || ORIG.MJ_MOKUP");
+                    sb.AppendLine("    , :MJ_MOKUPREFIX || SUBSTR(ORIG.MJ_MOKUA,1,6)");
+                    sb.AppendLine("    , :MJ_MOKUPREFIX || SUBSTR(ORIG.MJ_MOKUP,1,6)");
                     sb.AppendLine("    , ORIG.CD_NYUSYUKKO");
                     sb.AppendLine("    , ORIG.MJ_DAISYAME");
                     sb.AppendLine("    , ORIG.KJ_BUNRUI");
