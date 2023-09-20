@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
             //取得した値を取り出す
-            decimal kaotutiCd = dt.Rows[0].Field<decimal>("CD_KAOTUTI");
+            decimal kaotutiCd = Convert.ToDecimal(dt.Rows[0]["CD_KAOTUTI"]);
 
             return kaotutiCd;
         }

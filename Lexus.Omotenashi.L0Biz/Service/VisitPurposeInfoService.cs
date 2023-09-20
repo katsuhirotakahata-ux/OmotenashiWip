@@ -239,8 +239,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 新代表予約ID取得
                 var representYoyakuId = ServiceContext.ReservationService.GetRepresentYoyakuId(dt.Rows[0].Field<string>("CD_KAISYA")
                     , dt.Rows[0].Field<string>("CD_TENPO")
-                    , dt.Rows[0].Field<decimal>("CD_VCL")
-                    , dt.Rows[0].Field<decimal>("CD_CSTMR")
+                    , Convert.ToDecimal(dt.Rows[0]["CD_VCL"])
+                    , Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"])
                     , dt.Rows[0].Field<string>("DT_YOYAKU")
                     , dt.Rows[0].Field<string>("TM_YOTEI"));
 

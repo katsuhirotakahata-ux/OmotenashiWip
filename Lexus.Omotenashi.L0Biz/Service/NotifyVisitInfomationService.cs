@@ -631,7 +631,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (dt != null && dt.Rows.Count != 0)
             {
-                CdYoyaku = dt.Rows[0].Field<decimal>("CD_YOYAKU");
+                CdYoyaku = Convert.ToDecimal(dt.Rows[0]["CD_YOYAKU"]);
             }
 
             return CdYoyaku;

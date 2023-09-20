@@ -278,7 +278,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (dt.Rows.Count == 1)
             {
-                return dt.Rows[0].Field<decimal>(0);
+                return Convert.ToDecimal(dt.Rows[0][0]);
             }
 
             return 0;
@@ -769,7 +769,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             var dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt.Rows[0].Field<decimal>(0);
+            return Convert.ToDecimal(dt.Rows[0][0]);
         }
 
         /// <summary>
@@ -1155,7 +1155,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             var dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt.Rows[0].Field<decimal>(0);
+            return Convert.ToDecimal(dt.Rows[0][0]);
         }
 
         /// <summary>

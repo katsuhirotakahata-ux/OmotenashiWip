@@ -200,7 +200,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             bool result = true;
 
             //重複するレコードが1件以上存在する場合
-            if (dt.Rows[0].Field<decimal>("COUNT") > 0)
+            if (Convert.ToDecimal(dt.Rows[0]["COUNT"]) > 0)
             {
                 result = false;
             }
