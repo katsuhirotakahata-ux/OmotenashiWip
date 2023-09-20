@@ -2189,11 +2189,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
                     if (row["CD_YOYAKU"] != DBNull.Value)
                     {
-                        work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
+                        work.CdYoyaku = Convert.ToDecimal(row["CD_YOYAKU"]);
                     }
                     if (row["CD_RTT"] != DBNull.Value)
                     {
-                        work.CdRtt = (decimal?)row["CD_RTT"];
+                        work.CdRtt = Convert.ToDecimal(row["CD_RTT"]);
                     }
                     work.KbReserv = row["KB_RESERV"].ToString();
                     work.KbLink = row["KB_LINK"].ToString();
@@ -2560,11 +2560,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
                     if (row["CD_YOYAKU"] != DBNull.Value)
                     {
-                        work.CdYoyaku = (decimal?)row["CD_YOYAKU"];
+                        work.CdYoyaku = Convert.ToDecimal(row["CD_YOYAKU"]);
                     }
                     if (row["CD_RTT"] != DBNull.Value)
                     {
-                        work.CdRtt = (decimal?)row["CD_RTT"];
+                        work.CdRtt = Convert.ToDecimal(row["CD_RTT"]);
                     }
                     work.KbReserv = row["KB_RESERV"].ToString();
                     work.DtWorkComp = (DateTime)row["DT_WORKCOMP"];
@@ -2896,8 +2896,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     work.DdWashplan = row["DD_WASHPLAN"].ToString();
                     work.NoWash = int.Parse(row["NO_WASH"].ToString());
                     work.CdVcl = decimal.Parse(row["CD_VCL"].ToString());
-                    work.CdYoyaku = (decimal?)getNullable("CD_YOYAKU");
-                    work.CdRtt = (decimal?)getNullable("CD_RTT");
+                    work.CdYoyaku = Convert.ToDecimal(getNullable("CD_YOYAKU"));
+                    work.CdRtt = Convert.ToDecimal(getNullable("CD_RTT"));
                     work.KbReserv = row["KB_RESERV"].ToString();
                     work.KbLink = row["KB_LINK"].ToString();
 
@@ -2912,7 +2912,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     work.FlRestore = row["FL_RESTORE"].ToString();
 
                     var wCstmr = new WashCustomerInfo();
-                    wCstmr.CdRtt = (decimal?)getNullable("CD_RTT");
+                    wCstmr.CdRtt = Convert.ToDecimal(getNullable("CD_RTT"));
                     wCstmr.CdWashStat = row["CD_STATUS"].ToString().Substring(0, 2);
                     wCstmr.CdWipeStat = row["CD_STATUS"].ToString().Substring(2, 2);
                     switch (row["CD_STATUS"].ToString())
