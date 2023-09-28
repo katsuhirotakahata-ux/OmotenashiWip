@@ -893,7 +893,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("          ELSE TSA2.MJ_KATEGRME");
             sb.AppendLine("          END");
             sb.AppendLine(" END MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
-            sb.AppendLine(",S.DT_KOSIN");                                                   //ストール予約DB.更新年月日
+            sb.AppendLine(" ,GREATEST( ");
+            sb.AppendLine("       NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S2.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S3.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine(" ) DT_KOSIN ");                                                   //ストール予約DB.更新年月日
             sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
             sb.AppendLine(",CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOED ELSE S4.DT_SIYOED END DT_SIYOED");     //ストール予約明細DB.使用終了日時
             sb.AppendLine(",SR.NO_STALL");                                                  //ストール予約明細DB.ストール番号
@@ -1986,7 +1991,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("    ,SYNS.KJ_SYAINMEI STALL_SYAINM_NEW ");        //社員DB.ストール社員名
 
             sb.AppendLine("FROM ( ");
-            sb.AppendLine("    SELECT ");
+            sb.AppendLine("    SELECT /*+ LEADING(SSW SR S) */");
             sb.AppendLine("         S.CD_YOYAKU ");
             sb.AppendLine("        ,S.CD_KAISYA ");
             sb.AppendLine("        ,S.CD_TENPO ");
