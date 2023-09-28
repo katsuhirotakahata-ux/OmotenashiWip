@@ -133,8 +133,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T101.DT_SYUKOYT = ORIG.DT_SYUKOYT");
                     sb.AppendLine("    , T101.KB_SENSHA = ORIG.KB_SENSHA");
                     sb.AppendLine("    , T101.KB_TOROKMOT = ORIG.KB_TOROKMOT");
-                    sb.AppendLine("    , T101.CD_TNTTOJI = ORIG.CD_TNTTOJI");
-                    sb.AppendLine("    , T101.DT_CKARTE = ORIG.DT_CKARTE");
                     sb.AppendLine("    , T101.CD_YOYKMSAI = ORIG.CD_YOYKMSAI");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
@@ -210,8 +208,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , DT_SYUKOYT");
                     sb.AppendLine("    , KB_SENSHA");
                     sb.AppendLine("    , KB_TOROKMOT");
-                    sb.AppendLine("    , CD_TNTTOJI");
-                    sb.AppendLine("    , DT_CKARTE");
                     sb.AppendLine("    , CD_ORIGYOYAKU");
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
@@ -288,8 +284,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , ORIG.DT_SYUKOYT");
                     sb.AppendLine("    , ORIG.KB_SENSHA");
                     sb.AppendLine("    , ORIG.KB_TOROKMOT");
-                    sb.AppendLine("    , ORIG.CD_TNTTOJI");
-                    sb.AppendLine("    , ORIG.DT_CKARTE");
                     sb.AppendLine("    , ORIG.CD_YOYAKU");
                     sb.AppendLine("    , :COPY");
                     sb.AppendLine(")");
