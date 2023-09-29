@@ -102,7 +102,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T101.CD_STATUS = ORIG.CD_STATUS");
                     sb.AppendLine("    , T101.CD_VCL = ORIG.CD_VCL");
                     sb.AppendLine("    , T101.CD_CSTMR = ORIG.CD_CSTMR");
-                    sb.AppendLine("    , T101.CD_RTT = ORIG.CD_RTT");
                     sb.AppendLine("    , T101.CD_TODOID = ORIG.CD_TODOID");
                     sb.AppendLine("    , T101.CD_TNTSC = ORIG.CD_TNTSC");
                     sb.AppendLine("    , T101.NO_TEL = ORIG.NO_TEL");
@@ -174,7 +173,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , CD_STATUS");
                     sb.AppendLine("    , CD_VCL");
                     sb.AppendLine("    , CD_CSTMR");
-                    sb.AppendLine("    , CD_RTT");
                     sb.AppendLine("    , CD_TODOID");
                     sb.AppendLine("    , CD_TNTSC");
                     sb.AppendLine("    , NO_TEL");
@@ -250,7 +248,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , ORIG.CD_STATUS");
                     sb.AppendLine("    , ORIG.CD_VCL");
                     sb.AppendLine("    , ORIG.CD_CSTMR");
-                    sb.AppendLine("    , ORIG.CD_RTT");
                     sb.AppendLine("    , ORIG.CD_TODOID");
                     sb.AppendLine("    , ORIG.CD_TNTSC");
                     sb.AppendLine("    , ORIG.NO_TEL");
