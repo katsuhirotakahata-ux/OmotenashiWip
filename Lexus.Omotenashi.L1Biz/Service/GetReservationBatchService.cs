@@ -300,17 +300,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 設定値マスタからサービス担当表示区分を取得
                     bool displayServiceShain = IsDisplayServiceShain(tempKaisya, tempTenpo);
 
-                    // 対象店舗の予約を削除フラグを「1」にする
-                    var delTenpoList = Getlist.Where(x => x.CdKaisya == tempKaisya && x.CDTENPO == tempTenpo)
-                            .Select(item => new ReservationDeleteCheckDTO()
-                                {
-                                    CdKaisya = item.CdKaisya,
-                                    CdTenpo = item.CDTENPO,
-                                    CdYoyaku = item.NOYOYAKUID
-                                }).Distinct().ToList();
-                    if (delTenpoList.Any())
+                    if (SMB_CODE.Equals(param.kbCaller))
                     {
-                        UpdateReservationDeleteFlg(delTenpoList);
+                        // 対象店舗の予約を削除フラグを「1」にする
+                        var delTenpoList = Getlist.Where(x => x.CdKaisya == tempKaisya && x.CDTENPO == tempTenpo)
+                            .Select(item => new ReservationDeleteCheckDTO()
+                            {
+                                CdKaisya = item.CdKaisya,
+                                CdTenpo = item.CDTENPO,
+                                CdYoyaku = item.NOYOYAKUID
+                            }).Distinct().ToList();
+                        if (delTenpoList.Any())
+                        {
+                            UpdateReservationDeleteFlg(delTenpoList);
+                        }
                     }
 
                     // 対象店舗の予約を1件づつ処理を行う
