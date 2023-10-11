@@ -245,48 +245,22 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 取得対象更新日、ログ出力
             Log.Info(string.Format("TargetRange:{0} ~ {1}, CurrentDate:{2}", strLastestDatefrom, strLastestDateto, param.strCurrentDate));
 
+            // 来店予定予約削除
             if (SMB_CODE.Equals(param.kbCaller))
             {
-                //ストール予約DBの変更されたレコードを取得
+                //ストール予約DBの削除フラグから削除
                 var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(searchCondition, param.strCurrentDate, strLastestDatefrom, strLastestDateto);
-
-                foreach (var dto in delList)
-                {
-                    this.DbContext.Updreservation.DeleteReservation(dto.CdKaisya, dto.CdTenpo, dto.CdYoyaku);
-                    //入庫IDを作成し、格納
-                    string nyuukoId = dto.CdYoyaku.PadLeft(raitenIdItemLength, '0');
-                    //出庫IDを作成し、格納
-                    string shukkoId = strNewRaitenId + dto.CdYoyaku.PadLeft(newraitenIdItemLength, '0');
-                    //入庫ID、出庫IDを元におもてなし予約IDを作成し格納
-                    List<string> omotenashiNyuukoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, nyuukoId);
-                    List<string> omotenashiShukkoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, shukkoId);
-                    L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
-
-                    //削除対象の予約IDが存在する場合
-                    foreach (string temp in omotenashiNyuukoId)
-                    {
-                        this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, temp);
-                        //ご用命集約情報更新(予約ID)
-                        UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(temp));
-                    }
-                    foreach (string temp in omotenashiShukkoId)
-                    {
-                        this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, temp);
-                        //ご用命集約情報更新(予約ID)
-                        UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(temp));
-                    }
-                }
+                UpdateReservationDeleteFlg(delList);                
             }
 
             // レクサス店フラグ (SMB来店予定取得バッチのみ利用)
             bool isLexus = false;
-
             List<GetReservationBatchDTO> Getlist = new List<GetReservationBatchDTO>();
             if (SMB_CODE.Equals(param.kbCaller))
             {
                 // SMBを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
                 Getlist = this.DbContext.GetReservationBatch.GetSMBReservationBatch(searchCondition, param.strCurrentDate, lstUpdateLatest);
-
+                
                 // 抽出件数をコンソール出力
                 Console.WriteLine("GetReservationBatch. from SMB count:{0} ", Getlist.Count);
 
@@ -326,9 +300,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 設定値マスタからサービス担当表示区分を取得
                     bool displayServiceShain = IsDisplayServiceShain(tempKaisya, tempTenpo);
 
+                    if (SMB_CODE.Equals(param.kbCaller))
+                    {
+                        // 対象店舗の予約を削除フラグを「1」にする
+                        var delTenpoList = Getlist.Where(x => x.CdKaisya == tempKaisya && x.CDTENPO == tempTenpo)
+                            .Select(item => new ReservationDeleteCheckDTO()
+                            {
+                                CdKaisya = item.CdKaisya,
+                                CdTenpo = item.CDTENPO,
+                                CdYoyaku = item.NOYOYAKUID
+                            }).Distinct().ToList();
+                        if (delTenpoList.Any())
+                        {
+                            UpdateReservationDeleteFlg(delTenpoList);
+                        }
+                    }
+
                     // 対象店舗の予約を1件づつ処理を行う
                     var getTargetList = Getlist.Where(x => x.CdKaisya == tempKaisya && x.CDTENPO == tempTenpo);
-
                     if (getTargetList.Any())
                     {
                         // 設定値マスタから顧客予備区分情報を取得
@@ -431,7 +420,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 // 最新更新日を保存
                 LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == param.kbCaller && s.CdKaisya == param.strKaisya && s.CdTenpo == param.strTenpo).First();
-                var sysMaxDt = Getlist.Max(a => a.DTKOSIN);
+                var sysMaxDt = Getlist.Max(a => DateTime.Parse(a.DTKOSIN)).ToString();
                 if (string.IsNullOrEmpty(sysMaxDt))
                 {
                     sysMaxDt = DateTime.Now.ToString();
@@ -455,6 +444,40 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 Console.WriteLine("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom);
                 Log.Info(string.Format("LastUpdate write:{0} ", sysLatest.DtLastUpdatefrom));
             }       
+        }
+
+        /// <summary>
+        /// SMB予約IDより、来店予約を論理削除行う
+        /// </summary>
+        /// <param name="DeleteCheckDtoList"></param>
+        private void UpdateReservationDeleteFlg(List<ReservationDeleteCheckDTO> DeleteCheckDtoList)
+        {
+            foreach (var dto in DeleteCheckDtoList)
+            {
+                this.DbContext.Updreservation.DeleteReservation(dto.CdKaisya, dto.CdTenpo, dto.CdYoyaku);
+                //入庫IDを作成し、格納
+                string nyuukoId = dto.CdYoyaku.PadLeft(raitenIdItemLength, '0');
+                //出庫IDを作成し、格納
+                string shukkoId = strNewRaitenId + dto.CdYoyaku.PadLeft(newraitenIdItemLength, '0');
+                //入庫ID、出庫IDを元におもてなし予約IDを作成し格納
+                List<string> omotenashiNyuukoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, nyuukoId);
+                List<string> omotenashiShukkoId = this.DbContext.GetReservationBatch.GetYoyakuId(dto.CdKaisya, dto.CdTenpo, shukkoId);
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+
+                //削除対象の予約IDが存在する場合
+                foreach (string temp in omotenashiNyuukoId)
+                {
+                    this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, temp);
+                    //ご用命集約情報更新(予約ID)
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(temp));
+                }
+                foreach (string temp in omotenashiShukkoId)
+                {
+                    this.DbContext.Updreservation.DeleteGoyomei(dto.CdKaisya, dto.CdTenpo, temp);
+                    //ご用命集約情報更新(予約ID)
+                    UpdateGoyomeiAggregation(dto.CdKaisya, dto.CdTenpo, Convert.ToDecimal(temp));
+                }
+            }
         }
 
         /// <summary>

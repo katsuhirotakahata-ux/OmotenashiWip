@@ -893,7 +893,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("          ELSE TSA2.MJ_KATEGRME");
             sb.AppendLine("          END");
             sb.AppendLine(" END MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
-            sb.AppendLine(",S.DT_KOSIN");                                                   //ストール予約DB.更新年月日
+            sb.AppendLine(" ,GREATEST( ");
+            sb.AppendLine("       NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(SR.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S2.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine("     , NVL(S3.DT_KOSIN, TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
+            sb.AppendLine(" ) DT_KOSIN ");                                                   //ストール予約DB.更新年月日
             sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
             sb.AppendLine(",CASE WHEN S.KB_NOUSYA='0' THEN S5.DT_SIYOED ELSE S4.DT_SIYOED END DT_SIYOED");     //ストール予約明細DB.使用終了日時
             sb.AppendLine(",SR.NO_STALL");                                                  //ストール予約明細DB.ストール番号
@@ -1986,7 +1991,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("    ,SYNS.KJ_SYAINMEI STALL_SYAINM_NEW ");        //社員DB.ストール社員名
 
             sb.AppendLine("FROM ( ");
-            sb.AppendLine("    SELECT ");
+            sb.AppendLine("    SELECT /*+ LEADING(SSW SR S) */");
             sb.AppendLine("         S.CD_YOYAKU ");
             sb.AppendLine("        ,S.CD_KAISYA ");
             sb.AppendLine("        ,S.CD_TENPO ");
@@ -2029,7 +2034,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
-        /// 対象期間内変更されたSMB予約により来店予定DBから削除対象を検出
+        /// ストール予約DBの削除フラグより来店予定DBから削除対象を検出
         /// </summary>
         /// <param name="CD_Kaisya_Tenpo">会社コードと店舗コードの組み合わせ</param>
         /// <param name="DD_CurrentDate">処理当日</param>
@@ -2040,20 +2045,15 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" distinct S.NO_YOYAKUID");
+            sb.AppendLine(" S.NO_YOYAKUID");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
             sb.AppendLine(",S.DT_KOSIN");
 
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
-            sb.AppendLine(" LEFT JOIN TBSA005G@ai21j S5 ");
-            sb.AppendLine(" ON S.CD_KAISYA = S5.CD_KAISYA ");
-            sb.AppendLine(" AND S.CD_TENPO = S5.CD_TENPO ");
-            sb.AppendLine(" AND S.NO_YOYAKUID = S5.NO_YOYAKUID ");
             sb.AppendLine(" WHERE (S.CD_KAISYA, S.CD_TENPO) IN (" + string.Join(",", CD_Kaisya_Tenpo) + ")");
-            sb.AppendLine(" AND GREATEST(NVL(S.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS')) ");
-            sb.AppendLine("            ,NVL(S5.DT_KOSIN,  TO_DATE('1900/01/01 00:00:00','YYYY/MM/DD HH24:MI:SS'))) ");
-            sb.AppendLine("    BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.MJ_SAKUJYO='1' ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
