@@ -13,6 +13,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -21,6 +22,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
     /// </summary>
     public class GeneralNotificationService : BaseService<L0ServiceContext, L0DbAccessContext>, IGeneralNotificationService
     {
+        /// <summary>
+        /// HTTPクライアント
+        /// </summary>
+        private static HttpClient Client { get; } = new HttpClient();
+
+        /// <summary>
+        /// static初期化
+        /// </summary>
+        static GeneralNotificationService()
+        {
+            Client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml"));
+        }
+
         /// <summary>
         /// APNsプッシュ対象の通知コード
         /// </summary>
@@ -456,13 +470,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             string xml = CreateNotificationXml(dest, tutiCd, parameters);
 
-            StringContent content = new StringContent(xml, Encoding.UTF8, "application/xml");
-            HttpClient client = new HttpClient();
-            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml"));
-
             Log.Info("Notify Post. UserID:" + dest.CdProgram + "@" + dest.CdKaisya + dest.CdTenpo);
+            PushServerPostAsync(_pushUrl, xml).Wait();
+        }
 
-            HttpResponseMessage response = client.PostAsync(_pushUrl, content).Result;
+
+        /// <summary>
+        /// プッシュサーバーに非同期POSTします。
+        /// </summary>
+        /// <returns></returns>
+        /// <param name="pushUrl">プッシュURL</param>
+        /// <param name="xml">XML</param>
+        /// <returns>タスク</returns>
+        /// <exception cref="ApplicationException"></exception>
+        private async Task PushServerPostAsync(string pushUrl, string xml)
+        {
+            StringContent content = new StringContent(xml, Encoding.UTF8, "application/xml");
+            HttpResponseMessage response = await Client.PostAsync(pushUrl, content).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
                 Log.Error("PushServer response .. " + response.ToString());
@@ -768,7 +792,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
-            return SecurityElement.Escape(text).Replace("\\", "\\\\").Replace("\\\\n", "\\n");
+            return SecurityElement.Escape(text).Replace("\n", "\\n").Replace("\\", "\\\\").Replace("\\\\n", "\\n");
         }
 
         /// <summary>
