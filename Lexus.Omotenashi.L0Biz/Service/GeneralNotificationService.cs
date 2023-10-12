@@ -674,7 +674,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         order = "予約なし";
                     }
-                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\\n{carNumber}" : order;
+                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
                     break;
                 case PushAPNsNotificationTypes.SendOffInsert:
                     category = "sendoff";
@@ -706,7 +706,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         order = "予約なし";
                     }
-                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\\n{carNumber}" : order;
+                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
 
                     switch (workOtaiKbn)
                     {
@@ -741,7 +741,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         subtitle += " 様";
                     }
 
-                    body = $"{GetText(parameters, "KANJIMEI")}\\n車番：{GetText(parameters, "SYABAN")}\\n引渡：{GetScheduleTime(GetText(parameters, "HIKIWATASHI"))}";
+                    body = $"{GetText(parameters, "KANJIMEI")}\n車番：{GetText(parameters, "SYABAN")}\n引渡：{GetScheduleTime(GetText(parameters, "HIKIWATASHI"))}";
                     break;
                 case PushAPNsNotificationTypes.None:
                     return "";
@@ -792,7 +792,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
-            return SecurityElement.Escape(text).Replace("\n", "\\n").Replace("\\", "\\\\").Replace("\\\\n", "\\n");
+            return SecurityElement.Escape(text).Replace("\\", "\\\\").Replace("\r", "\\r").Replace("\n", "\\n");
         }
 
         /// <summary>
