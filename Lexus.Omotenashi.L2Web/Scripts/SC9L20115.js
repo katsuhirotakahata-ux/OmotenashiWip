@@ -110,10 +110,7 @@ SC9L20115 = {
         GET_OPTION_RESERVATION_LIST: "",
 
         //紐づけ解除処理
-        INIT_RAITENTUTI: ""
-
-        //予約候補リスト取得
-        GET_OPTION_RESERVATION_LIST: "",
+        INIT_RAITENTUTI: "",
 
         //選択した予約候補を来店チップに反映
         REFLECTION_OPTION_RESERVATION:""
