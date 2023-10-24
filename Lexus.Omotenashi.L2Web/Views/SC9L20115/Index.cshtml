@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202310281800">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202310302000">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
 
@@ -27,7 +27,7 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20210120000000")"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202310291700"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202310291900"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108160900")"></script>
@@ -74,8 +74,9 @@
       SC9L20115.ACTIONS.GET_FACE_GROUP_LIST = '@Url.Action("GetFaceGroupList")';
       SC9L20115.ACTIONS.SET_FACE_DISP_PRIORITY = '@Url.Action("SetFaceGroupDispPriority")';
       SC9L20115.ACTIONS.CREATE_NEW = '@Url.Action("CreateNew")';
-      SC9L20115.ACTIONS.GET_OPTION_RESERVATION_LIST = '@Url.Action("GetOptionReservationList")';
       SC9L20115.ACTIONS.REFLECTION_OPTION_RESERVATION = '@Url.Action("ReflectionOptionReservation")';
+      SC9L20115.ACTIONS.GET_OPTION_RESERVATION_LIST = '@Url.Action("GetOptionReservationList")';
+      SC9L20115.ACTIONS.INIT_RAITENTUTI = '@Url.Action("InitRaitenTuti")';
 
       // 来店目的
       SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH = @L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
@@ -200,18 +201,7 @@
         <div id="VisitNotifyListArea">
           <div class="section visitNotifyList">
 
-            <!-- 来店
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                リスト ローディング-->
+            <!-- 来店通知リスト ローディング-->
             <div id="visitListLoading" class="SC9L20115_Loading">
               <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
             </div>

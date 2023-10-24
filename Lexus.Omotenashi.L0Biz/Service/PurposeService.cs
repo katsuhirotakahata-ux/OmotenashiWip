@@ -1140,6 +1140,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
                 dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
             var cstmr = this.DbContext.CustomerDetails.GetCustomer(purpose.CdCstmr);
+            var vcl = this.DbContext.CustomerDetails.GetCustomerDetailsCar(purpose.CdVcl, purpose.CdCstmr);
+            string KbTemp = "0";
+            if(cstmr.KbTemp == "1" && vcl.KbTemp == "1")
+            {
+                KbTemp = "1";
+            }
             if (cstmr != null && !string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
             {
                 var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(cstmr.CdKaisya, cstmr.CdDcstmr);
@@ -1161,11 +1167,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //    }
                 //}
             }
-
+            
             dto.CdStatus = cdStatus;
             dto.KbLyoyaku = kbLyoyaku;
 
-            DbContext.PurposeRepository.InsertReservation(dto);
+            DbContext.PurposeRepository.InsertReservation(dto, KbTemp);
             return cdYoyaku;
         }
 

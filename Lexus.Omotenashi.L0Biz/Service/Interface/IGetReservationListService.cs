@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<ReservationModel> GetReservationListForInsideManagement(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd);
 
         //来店通知作成時用
-        List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode);
+        List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode, bool kohoFlg = false);
         List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd, int mode);
 
         //来店通知(候補)作成時用

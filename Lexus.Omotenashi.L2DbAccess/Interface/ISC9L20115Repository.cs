@@ -49,6 +49,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         int GetYoyakuKohoCount(string cdKaisya, string cdTenpo, string dtYoyaku, string NoNoseiri);
 
         /// <summary>
+        /// 予約の仮フラグ取得
+        /// </summary>
+        /// <param name="CdYoyaku">予約コード</param>
+        /// <returns></returns>
+        TVWL101TDTO CheckKbTempTVWL101T(decimal CdYoyaku);
+
+        /// <summary>
         /// 来店目的情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>

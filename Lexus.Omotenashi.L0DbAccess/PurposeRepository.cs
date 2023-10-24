@@ -288,7 +288,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 来店予定を新規作成します。
         /// </summary>
         /// <param name="dto"></param>
-        public void InsertReservation(ReservationDTO dto)
+        public void InsertReservation(ReservationDTO dto, string KbTemp)
         {
             string sql =
                 "INSERT INTO TVWL101T ( "
@@ -336,7 +336,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    CD_KSNSYA, "
               + "    CD_SKSIKINO, "
               + "    CD_KSNKINO, "
-              + "    KB_TOROKMOT "
+              + "    KB_TOROKMOT, "
+              + "    KB_TEMP "
               + ") "
               + "SELECT "
               + "    t101.CD_YOYAKU, "
@@ -383,7 +384,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    t101.CD_SKSISYA, "
               + "    t101.CD_SKSIKINO, "
               + "    t101.CD_SKSIKINO, "
-              + "    t101.KB_TOROKMOT "
+              + "    t101.KB_TOROKMOT, "
+              + "    t101.KB_TEMP "
               + "FROM  "
               + "( "
               + "SELECT DISTINCT "
@@ -411,7 +413,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "    SYSDATE DT_SAKUSEI, "
               + "    :CD_SKSISYA CD_SKSISYA, "
               + "    :CD_SKSIKINO CD_SKSIKINO, "
-              + "    :KB_TOROKMOT KB_TOROKMOT "
+              + "    :KB_TOROKMOT KB_TOROKMOT, "
+              + "    :KB_TEMP KB_TEMP "
               + "FROM DUAL ) t101 "
               + "    LEFT JOIN TVWL010T t010 "
               + "        ON t010.CD_CSTMR = t101.CD_CSTMR "
@@ -455,6 +458,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":KB_TOROKMOT", L1Constant.TVWL101TConst.KB_TOROKMOT.Omotenashi);
+            command.Add(":KB_TEMP", KbTemp);
 
             this.ExecuteNonQuery(command);
         }

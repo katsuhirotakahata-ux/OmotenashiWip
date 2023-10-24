@@ -736,19 +736,27 @@ visitNotifyList */
     padding-top: 10px;
 }
 
-.visCstInfoArea li{
+  .visCstInfoArea li {
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     border-right-width: 1px;
     border-color: rgba(255, 255, 255, 0.302);
     border-style: solid;
     height: 50px;
+  }
+.dispKoho {
+  line-height: 50px;
+  height: 50px;
+  width: 80px;
+  font-size: 24px;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+  color: #daba24;
 }
 
-.cstNameSel{
-    width: 300px;
-    height: 85px;
-    overflow-y:auto;
+.cstNameSel {
+  width: 300px;
+  height: 85px;
+  overflow-y: auto;
 }
 .cstNameItem{
     height: 40px;
@@ -826,14 +834,17 @@ visitNotifyList */
     font-size: 19px;
 }
 
+.BtnInitTuti{
+  z-index:11;
+}
 
 .notices {
-    width: 250px;
-    height: 50px;
-    line-height: 50px;
-    font-size: 31px;
-    color: #daba24;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+  width: 250px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 31px;
+  color: #daba24;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .scName {
@@ -1026,6 +1037,18 @@ visitNotifyList */
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     color: #daba24;
 }
+
+.kohoBtn {
+  z-index: 11;
+  width: 200px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 23px;
+  text-decoration: underline;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+  color: #fed100;
+}
+
 
 .resvContents {
     width: 180px;

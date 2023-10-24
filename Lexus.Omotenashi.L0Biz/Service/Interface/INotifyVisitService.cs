@@ -37,6 +37,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         decimal GetCstmrCd();
 
         /// <summary>
+        /// 来店通知物理削除
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns></returns>
+        int DeleteRaitentuti(decimal CdRtt);
+
+        /// <summary>
         /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

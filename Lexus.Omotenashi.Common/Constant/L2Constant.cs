@@ -552,6 +552,8 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string Nothing = "0";
 
                 public static readonly string Have = "1";
+
+                public static readonly string Multi = "2";
             }
         }
 

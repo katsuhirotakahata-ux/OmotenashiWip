@@ -93,9 +93,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     visitChip.CdNyusyukko = string.Empty;
                     visitChip.MjKatudo = string.Empty;
                 }
-                if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(visitChip.FgYotei) && visitChip.NoNoseiri != null)
+                //予約候補有無確認
+                if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(visitChip.FgYotei) && !String.IsNullOrEmpty(visitChip.NoNoseiri)  && !String.IsNullOrEmpty(visitChip.CdGCamera))
                 {
-                    visitChip.KbYoyakukoho = GetYoyakuKoho(kaisyaCd, tenpoCd, DateTime.Now.Date.ToString("yyyyMMdd"), visitChip);
+                    visitChip.KbYoyakukoho = CheckTempReservation(kaisyaCd, tenpoCd, DateTime.Now.Date.ToString("yyyyMMdd"), visitChip);
+                }
+                //予約の紐づけ先が候補か確認
+                if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(visitChip.FgYotei))
+                {
+                    visitChip.KbTemp = CheckKbTempTVWL101T(visitChip.CdYoyaku);
                 }
             }
             ret.VisitChipList = tempVisitChipList;
@@ -425,28 +431,60 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return chipList;
         }
 
-        private string GetYoyakuKoho(string cdKaisya,string cdTenpo,string dtYoyaku, SC9L20115VisitChipData visitchip)
+        /// <summary>
+        /// 予約候補有無確認
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="dtYoyaku"></param>
+        /// <param name="visitchip"></param>
+        /// <returns></returns>
+        private string CheckTempReservation(string cdKaisya,string cdTenpo,string dtYoyaku, SC9L20115VisitChipData visitchip)
         {
             string ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Nothing;
             int cnt = this.DbContext.SC9L20115Repository.GetYoyakuKohoCount(cdKaisya,cdTenpo,dtYoyaku,visitchip.NoNoseiri);
             
             if(cnt > 0)
             {
-                ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have;
+                if(cnt > 1)
+                {
+                    ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Multi;
+                }
+                else
+                {
+                    ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have;
+                }
             }
 
             return ret;
         }
 
-            #region 通知関連
-            /// <summary>
-            /// 共通通知処理
-            /// </summary>
-            /// <param name="svcCon">L0ServiceContext</param>
-            /// <param name="kaisyaCd">会社コード</param>
-            /// <param name="tenpoCd">店舗コード</param>
-            /// <param name="tutiId">通知ID</param>
-            private void SendPushCommon(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, Dictionary<string, string> param)
+        /// <summary>
+        /// 予約候補有無確認
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="dtYoyaku"></param>
+        /// <param name="visitchip"></param>
+        /// <returns></returns>
+        private string CheckKbTempTVWL101T(decimal CdYoyaku)
+        {
+            TVWL101TDTO dto = new TVWL101TDTO();
+            dto = this.DbContext.SC9L20115Repository.CheckKbTempTVWL101T(CdYoyaku);
+
+
+            return dto.KbTemp;
+        }
+
+        #region 通知関連
+        /// <summary>
+        /// 共通通知処理
+        /// </summary>
+        /// <param name="svcCon">L0ServiceContext</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        private void SendPushCommon(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, Dictionary<string, string> param)
         {
             string logParam = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], tutiId=[{2}]", kaisyaCd, tenpoCd, tutiId);
             Log.Info("SendPush " + logParam);

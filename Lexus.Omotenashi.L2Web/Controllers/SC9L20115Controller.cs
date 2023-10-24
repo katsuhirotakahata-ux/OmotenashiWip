@@ -2157,6 +2157,109 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
         }
+
+        /// <summary>
+        /// 来店通知予約紐づけ解除
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public string InitRaitenTuti(decimal CdRtt)
+        {
+            try
+            {
+
+                var watch = Stopwatch.StartNew();
+
+                string param =
+                    string.Format("(param:CdRtt=[{0}])"
+                    , CdRtt);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
+
+                NotifyVisitModel notifyVisitModel = new NotifyVisitModel();
+                notifyVisitModel = l0ServiceContext.ReceptionService.GetRaitenTutiOrg(CdRtt);
+
+                // 車番エンジン認識陸支名称
+                //陸支コードDB存在チェック
+                if (!string.IsNullOrEmpty(notifyVisitModel.KjRikusim))
+                {
+                    int rikushCount = l0ServiceContext.NotifyVisitService.CheckRikush(notifyVisitModel.KjRikusim);
+
+                    if (rikushCount < 1)
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123001] + "\"" + "})";
+                    }
+                }
+
+                // 車番エンジン認識車種区分
+                if (!string.IsNullOrEmpty(notifyVisitModel.KbNosyasyu))
+                {
+                    Regex regex = new Regex(@"^[0-9０-９a-zA-ZＡ-Ｚ]+$");
+                    if (!regex.IsMatch(notifyVisitModel.KbNosyasyu))
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123002] + "\"" + "})";
+                    }
+                    notifyVisitModel.KbNosyasyu = Microsoft.VisualBasic.Strings.StrConv(notifyVisitModel.KbNosyasyu,
+                        Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+                }
+
+                // 車番エンジン認識業態コード
+                if (!string.IsNullOrEmpty(notifyVisitModel.CdNogyotai))
+                {
+                    Regex regex = new Regex(@"^[a-zA-Zあ-をＡ-Ｚ]+$");
+                    if (!regex.IsMatch(notifyVisitModel.CdNogyotai))
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123003] + "\"" + "})";
+                    }
+                    notifyVisitModel.CdNogyotai = Microsoft.VisualBasic.Strings.StrConv(notifyVisitModel.CdNogyotai,
+                    Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Wide,
+                        0x411);
+                }
+
+                // 車番エンジン認識整理番号
+                if (!string.IsNullOrEmpty(notifyVisitModel.NoNoseiri))
+                {
+                    Regex regex = new Regex(@"^[0-9０-９]+$");
+                    if (!regex.IsMatch(notifyVisitModel.NoNoseiri))
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123004] + "\"" + "})";
+                    }
+                    notifyVisitModel.NoNoseiri = Microsoft.VisualBasic.Strings.StrConv(notifyVisitModel.NoNoseiri,
+                        Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+                }
+                else
+                {
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123005] + "\"" + "})";
+                }
+
+                //登録した車両番号と顧客番号
+                decimal? OutCdVcl = null;
+                decimal? OutCdCstmr = null;
+
+                var ResultCode =
+                    l0ServiceContext.SC9L00225Service.InitRaitenTuti(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' ')
+                        , UserInfo.CdSyain + "@" + UserInfo.CdDealer, notifyVisitModel, ref OutCdVcl, ref OutCdCstmr);
+
+                if (ResultCode != "0")
+                {
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"通知登録に失敗しました。\"" + "})";
+                }
+
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return "({" + "\"ResultCode\":\"" + "0" + "\",\"CdVcl\":\"" + OutCdVcl + "\",\"CdCstmr\":\"" + OutCdCstmr + "\"})";
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
         #endregion
     }
 }
+
+

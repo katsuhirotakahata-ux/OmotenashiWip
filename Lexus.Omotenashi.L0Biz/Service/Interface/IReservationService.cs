@@ -73,5 +73,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="TmSgyoed">作業終了時刻</param>
         /// <returns></returns>
         string UpdateOptionReservation(TVWL225TDTO updatelist);
+
+        /// <summary>
+        /// 予約候補取得
+        /// </summary>
+        /// <param name="kaisyaCode"></param>
+        /// <param name="tenpoCode"></param>
+        /// <param name="noSeiriNo"></param>
+        /// <returns></returns>
+        List<ReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo);
     }
 }

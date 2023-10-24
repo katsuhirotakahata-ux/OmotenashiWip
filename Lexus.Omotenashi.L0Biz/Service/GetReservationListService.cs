@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="gyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="seiriNo">登録ＮＯ整理番号</param>
         /// </sammary>
-        public List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
+        public List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, bool kohoFlg = false)
         {
             // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string syasyuKubun = syasyuKb.PadRight(syasyuItemLength);
 
             // DBアクセス層の呼び出し
-            var reservarionList = this.DbContext.GetReservationList.GetReservationListForUke(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKubun, gyotaiCd, seiriNo);
+            var reservarionList = this.DbContext.GetReservationList.GetReservationListForUke(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKubun, gyotaiCd, seiriNo, kohoFlg);
             List<ReservationModel> list = new List<ReservationModel>();
 
             //レコード件数分モデルに格納する
@@ -241,9 +241,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="seiriNo">登録ＮＯ整理番号</param>
         /// <param name="mode">PC：0, Watch：1</param>
         /// <returns>来店予定リスト</returns>
-        public List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode)
+        public List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode, bool kohoFlg = false)
         {
-            List<ReservationModel> list = GetReservationListForUke(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo);
+            List<ReservationModel> list = GetReservationListForUke(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo, kohoFlg);
 
             return RemoveList(list, mode);
         }

@@ -191,5 +191,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_ITIGEN")]
         public string KbItigen { get; set; }
+
+        /// <summary>
+        /// 仮フラグ
+        /// </summary>
+        [Column("KB_TEMP")]
+        public string KbTemp { get; set; }
     }
 }

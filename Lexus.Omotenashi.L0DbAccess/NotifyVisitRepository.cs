@@ -301,6 +301,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
             sb.AppendLine("  , CD_DCSTMR = :CD_DCSTMR");
+            sb.AppendLine("  , KB_TEMP = :KB_TEMP");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT");
             sb.AppendLine("(");
@@ -329,6 +330,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA");
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("  , KB_TEMP");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_CSTMR");
@@ -356,6 +358,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
+            sb.AppendLine("  , :KB_TEMP");
             sb.AppendLine(")");
 
 
@@ -388,6 +391,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));        // データ更新ユーザーID 
             command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));        // データ作成アプリＩＤ 
             command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));        // データ更新アプリＩＤ 
+            if (!string.IsNullOrEmpty(dto.KbTemp))
+            {
+                command.Add(":KB_TEMP", dto.KbTemp);        // 仮フラグ
+            }
+            else
+            {
+                command.Add(":KB_TEMP", "0");        // 仮フラグ
+
+            }
+
 
             return this.ExecuteNonQuery(command);
         }
@@ -424,6 +437,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
             sb.AppendLine("  , KB_SYRYSKBT = :KB_SYRYSKBT");
             sb.AppendLine("  , CD_NORIKUSI = :CD_NORIKUSI");
+            sb.AppendLine("  , KB_TEMP = :KB_TEMP");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
             sb.AppendLine("  CD_VCL");
@@ -450,6 +464,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine("  , KB_SYUTOKU");
             sb.AppendLine("  , KB_SYRYSKBT");
+            sb.AppendLine("  , KB_TEMP");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_VCL");
@@ -476,6 +491,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNKINO");
             sb.AppendLine("  , :KB_SYUTOKU");
             sb.AppendLine("  , :KB_SYRYSKBT");
+            sb.AppendLine("  , :KB_TEMP");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -510,6 +526,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));        // データ作成アプリＩＤ 
             command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));        // データ更新アプリＩＤ 
             command.Add(":KB_SYUTOKU", ChangeNulltoDBNull(dto.KbSyutoku));        // データ取得先区分 
+            if (!string.IsNullOrEmpty(dto.KbTemp))
+            {
+                command.Add(":KB_TEMP", dto.KbTemp);        // 仮フラグ
+            }
+            else
+            {
+                command.Add(":KB_TEMP", "0");        // 仮フラグ
+
+            }
 
             return this.ExecuteNonQuery(command);
         }
@@ -1134,6 +1159,35 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return vclCd;
+        }
+
+        /// <summary>
+        /// 来店通知物理削除
+        /// </summary>
+        /// <param name="dto">車両基本テーブルDTO</param>
+        /// <param name="tx">トランザクション</param>
+        /// <returns>処理結果</returns>
+        public int DeleteRaitenTuti(decimal CdRtt, DbTransaction tx)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+            command.Transaction = tx;
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.Append("DELETE ");
+            sb.Append("FROM ");
+            sb.Append("    TVWL225T ");
+            sb.Append("WHERE ");
+            sb.Append("    CD_RTT = :CD_RTT ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_RTT", CdRtt);        // 来店通知ID 
+
+
+            return this.ExecuteNonQuery(command);
         }
 
         /// <summary>

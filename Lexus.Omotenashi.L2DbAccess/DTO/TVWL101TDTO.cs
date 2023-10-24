@@ -360,6 +360,13 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
 
+        /// <summary>
+        /// ‰¼ƒtƒ‰ƒO
+        /// </summary>
+        [Column("KB_TEMP")]
+        public string KbTemp { get; set; }
+
+
         public int CompareTo(TVWL101TDTO other)
         {
             if (this.CdMokuteki.CompareTo(other.CdMokuteki) > 0) {

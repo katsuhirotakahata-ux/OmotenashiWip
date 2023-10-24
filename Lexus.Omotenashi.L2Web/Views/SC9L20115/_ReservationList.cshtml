@@ -5,11 +5,11 @@
     <div class="CandidateReservation">
         <div class="OptionCustomer">
             <div class="optioncustomerinfo">選択したお客様情報</div>
-            @{
+  @{ 
                 if (Model != null && Model.OptionCustomerInfo != null)
-                {
+  {
                     if (string.IsNullOrWhiteSpace(Model.OptionCustomerInfo.MjVclpicnm))
-                    {
+    {
                         <img src="@Url.Content("~/Image/SC9L20115/Car000.png")" alt="車両画像" />
                     }
                     else
@@ -31,7 +31,7 @@
                 if (Model != null && Model.ReservationList != null)
                 {
                     int i = 0;
-                    <div class="ResvChip">
+      <div class="ResvChip">
                         <table class="optiontable">
                             <tr>
                                 <th>選択</th>
@@ -84,7 +84,7 @@
                                             <input type="hidden" id="MjRtmokuteki" value="@item.MjRtmokuteki" />
                                             <input type="hidden" id="FgYoyaku" value="@item.FgYoyaku" />
                                             <input type="hidden" id="CdVcl" value="@item.CdVcl" />
-                                        </div>
+      </div>
 
                                     </td>
                                     <td>
@@ -102,15 +102,15 @@
                                 </tr>
 
                                 i++;
-                            }
+    }
                         </table>
                     </div>
                     <div id="detailsbox-btn">
                         <div class="btn-box-right SC9L00115-cancel" id="ReservationListCancelbtn">キャンセル</div>
                         <div class="btn-box-left SC9L00115-commit graybutton" id="Reflectionbtn">反映</div>
                     </div>
-                }
-              }
+  }
+  }
         
         </div>
     </div>

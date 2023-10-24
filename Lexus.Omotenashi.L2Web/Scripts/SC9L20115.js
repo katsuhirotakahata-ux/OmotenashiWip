@@ -109,6 +109,12 @@ SC9L20115 = {
         //予約候補リスト取得
         GET_OPTION_RESERVATION_LIST: "",
 
+        //紐づけ解除処理
+        INIT_RAITENTUTI: ""
+
+        //予約候補リスト取得
+        GET_OPTION_RESERVATION_LIST: "",
+
         //選択した予約候補を来店チップに反映
         REFLECTION_OPTION_RESERVATION:""
     },
@@ -589,8 +595,15 @@ $(function () {
 
         // 候補一覧Open
         OpenOptionReservationList($(this).parents(".visitChip"));
-
     });
+
+    // 紐づけ解除ボタン押下
+    $(document).on("click", ".BtnInitTuti", function () {
+
+        // 紐づけ解除処理
+        InitRaitenTuti($(this).parents(".visitChip"));
+    });
+
     // 削除ボタン押下
     $(document).on("click", ".delete", function () {
 
@@ -1384,6 +1397,48 @@ function ReceptionComplete(targetChip) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     }
 }
+
+// 紐づけ解除処理
+function InitRaitenTuti(targetChip) {
+
+    try {
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+        isOperation = true;
+
+        // パラメータ作成
+        var postParam = {
+            CdRtt: $(targetChip).find("#RaitenTutiId").val(),
+        };
+
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+        };
+
+        var action = L2Common.createTryAction(function (data) {
+            data = eval(data);
+            if (data.ResultCode != "0") {
+                // 異常終了時
+                ShowMessage(data.Message);
+            }
+
+            // 来店エリア更新
+            ReloadChipArea("", false, false);
+
+            // アンドンエリア更新
+            ReloadAndonArea();
+        }, hideLoading, null);
+
+        // 紐づけ解除処理
+        L2Common.executePost(
+            SC9L20115.ACTIONS.INIT_RAITENTUTI,
+            postParam
+        ).done(action)
+            .fail(hideLoading);
+    } catch (ex) {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    }
+}
+
 
 // 顔グループリスト表示処理
 function OpenFaceGroupList(chip) {

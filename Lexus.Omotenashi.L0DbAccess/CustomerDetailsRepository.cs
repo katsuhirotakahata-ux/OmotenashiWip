@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_STAFFTEN, CD_STAFF, NO_TEL, NO_KEITAI, KB_SEX, "
               + "KJ_KYYOBIT1, KJ_KYAYOBI1, KJ_KYYOBIT2, KJ_KYAYOBI2, "
               + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, MJ_SSKAOIMG, "
-              + "MJ_RTMEMO "
+              + "MJ_RTMEMO, KB_TEMP "
               + "FROM TVWL010T "
               + "WHERE CD_CSTMR = :CD_CSTMR ";
 
@@ -1363,6 +1363,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "      , MJ_FRAMEKAT "
               + "      , NO_FRAME "
               + "      , KB_SYUTOKU "
+              + "      , KB_TEMP "
               + "   FROM TVWL011T "
               + "  WHERE CD_VCL = :CD_VCL "
               + "    AND CD_CSTMR = :CD_CSTMR ";

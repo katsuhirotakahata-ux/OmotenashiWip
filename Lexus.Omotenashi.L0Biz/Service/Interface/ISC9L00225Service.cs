@@ -67,6 +67,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
             string mode, string NoSaysyu, string CdTantoSc, ref decimal? OutCdVcl, ref decimal? OutCdCstmr);
 
         /// <summary>
+        /// 来店通知予約紐づけ解除
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="userId">ユーザID</param>
+        /// <param name="oldNotifyVisitModel">元の来店通知</param>
+        /// <param name="OutCdVcl">登録した車両ID</param>
+        /// <param name="OutCdCstmr">登録した顧客ID</param>
+        /// <returns></returns>
+        string InitRaitenTuti(string kaisyaCd, string tenpoCd, string userId, NotifyVisitModel oldNotifyVisitModel, ref decimal? OutCdVcl, ref decimal? OutCdCstmr);
+        /// <summary>
         /// おもてなし顧客新規作成（おもてなしDB更新・追加）
         /// </summary>
         /// <param name="kaisyaCd"></param>

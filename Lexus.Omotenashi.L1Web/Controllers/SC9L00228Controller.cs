@@ -201,7 +201,6 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         {
             string jsonStr = string.Empty;
             string msgKino = string.Empty;
-
             try
             {
                 var watch = Stopwatch.StartNew();

@@ -145,6 +145,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetVclCd(DbTransaction trans = null);
 
         /// <summary>
+        /// 来店通知物理削除
+        /// </summary>
+        /// <param name="CdRtt"></param>
+        /// <param name="tx"></param>
+        /// <returns></returns>
+        int DeleteRaitenTuti(decimal CdRtt, DbTransaction tx);
+        
+        /// <summary>
         /// 顧客予備区分のタイトルと値名称の取得
         /// </summary>
         /// <param name="kaisyaCd"></param>

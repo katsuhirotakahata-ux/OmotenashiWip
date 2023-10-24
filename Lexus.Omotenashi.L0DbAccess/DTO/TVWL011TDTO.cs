@@ -156,5 +156,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_SYRYSKBT")]
         public string KbSyryskbt { get; set; }
 
+        /// <summary>
+        /// 仮フラグ
+        /// </summary>
+        [Column("KB_TEMP")]
+        public string KbTemp { get; set; }
+
     }
 }

@@ -533,10 +533,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     L2Constant.TVWL225TConst.CD_UKEST.VisitByLoanerCar);         // 93:代車来店
                                 
                                 // 顧客車両で通知内容を書き換え
-                                notifyEntity.KjRikusim = loanerReservation.KjRikusim;
-                                notifyEntity.KbNosyasyu = loanerReservation.KbNosyasyu;
-                                notifyEntity.CdNogyotai = loanerReservation.CdNogyotaid.Trim();
-                                notifyEntity.NoNoseiri = loanerReservation.NoNoseiri.Trim().PadLeft(4, '0');
+                                notifyEntity.KjRikusim = String.IsNullOrEmpty (loanerReservation.KjRikusim) ? null : loanerReservation.KjRikusim;
+                                notifyEntity.KbNosyasyu = String.IsNullOrEmpty(loanerReservation.KbNosyasyu) ? null : loanerReservation.KbNosyasyu;
+                                notifyEntity.CdNogyotai = String.IsNullOrEmpty(loanerReservation.CdNogyotaid) ? null : loanerReservation.CdNogyotaid.Trim();
+                                notifyEntity.NoNoseiri = String.IsNullOrEmpty(loanerReservation.NoNoseiri) ? null : loanerReservation.NoNoseiri.Trim().PadLeft(4, '0');
                             }
                         }
 
@@ -698,13 +698,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //予約候補検索
                             Log.Info("予約候補情報取得開始");
-                            //★OkaMemo_仮組みのため仮フラグの考慮無
-                            List<ReservationModel> optionResInfoListAll = l0ServiceContext.Reservation.GetOptionReservationListForUke(
+                            //★OkaMemo_仮組みのため仮フラグコメントアウト
+                            List<ReservationModel> optionResInfoListAll = l0ServiceContext.Reservation.GetReservationListForUke(
                                 CdKaisya,
                                 CdTenpo,
                                 DateTime.Now.Date.ToString("yyyyMMdd"),
+                                NoRikush,
+                                NoSyasyu,
+                                keyNoGyotaiCd,
                                 keyNoSeiriNo,
-                                0                   // PC用
+                                0,                   // PC用
+                                true
                                 );
                             reservationEntityList = new List<TVWL101TDTO>();
                             Log.Info("予約候補情報取得終了");
@@ -712,8 +716,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 来店予定ステータスが未来店のみに絞る
                             var optionResInfoList = optionResInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
-                            
-                            if(optionResInfoList.GroupBy(model => model.CdVcl).Count() == 1)
+
+                            if (optionResInfoList.GroupBy(model => new {model.CdVcl, model.CdCstmr}).Count() == 1)
                             {
                                 #region 1件の予定候補あり******************************************
                                 //予約候補紐づけ

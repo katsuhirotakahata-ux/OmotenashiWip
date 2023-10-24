@@ -935,6 +935,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 来店通知物理削除
+        /// </summary>
+        /// <returns>車両ID</returns>
+        public int DeleteRaitentuti(decimal CdRtt)
+        {
+            if (DbContext.Connection.State != System.Data.ConnectionState.Open)
+            {
+                DbContext.Connection.Open();
+            }
+            using (var transaction = DbContext.Connection.BeginTransaction())
+            {
+                try
+                {
+                    int cnt = this.DbContext.NotifyVisitRepository.DeleteRaitenTuti(CdRtt, transaction);
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                }
+
+                transaction.Commit();
+            }
+            return 0;
+        }
+
+        /// <summary>
         /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

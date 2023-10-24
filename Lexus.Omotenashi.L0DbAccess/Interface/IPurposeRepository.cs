@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 来店予定を新規作成します。
         /// </summary>
         /// <param name="dto">予約予定リストDTO</param>
-        void InsertReservation(ReservationDTO dto);
+        void InsertReservation(ReservationDTO dto, string KbTemp);
 
         /// <summary>
         /// 来店予定の来店目的情報を更新します（予約）。
