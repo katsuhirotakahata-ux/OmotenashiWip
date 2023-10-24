@@ -21,6 +21,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode);
         List<ReservationModel> GetReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd, int mode);
 
+        //来店通知(候補)作成時用
+        List<ReservationModel> GetOptionReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo, int mode);
+
         /// <summary>
         /// 引数で取得した項目で来店予定リストDBを検索し、抽出した来店予定リスト及び件数を返す。
         /// </summary>

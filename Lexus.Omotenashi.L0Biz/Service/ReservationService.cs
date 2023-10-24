@@ -193,5 +193,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return representYoyakuId;
         }
+
+        /// <summary>
+        /// 予約候補リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo)
+        {
+            var dtoList = DbContext.ReservationRepository.GetOptionReservationList(kaisyaCode, tenpoCode, DateTime.Now.ToString("yyyyMMdd"), noSeiriNo);
+            return dtoList;
+        }
+
+        ///<summary>
+        /// 選択した予約候補と来店情報を紐づける
+        /// </summary>
+        /// <param name="CdYoyaku">予約ID</param>
+        /// <param name="MjRtmokuteki">来店通知来店目的名称</param>
+        /// <param name="CdTodoid">ToDoリストID</param>
+        /// <param name="CdUmokuteki">受付時来店目的コード</param>
+        /// <param name="MjUmokuteki">受付時来店目的名称</param>
+        /// <param name="DdUmodori">受付時戻り予定日</param>
+        /// <param name="TmUmodori">受付時戻り予定時間</param>
+        /// <param name="MjMem">メモ</param>
+        /// <param name="DdSgyoed">作業終了年月日</param>
+        /// <param name="TmSgyoed">作業終了時刻</param>
+        /// <returns></returns>
+        public string UpdateOptionReservation(TVWL225TDTO updatelist)
+        {
+            // テーブル更新
+            this.DbContext.ReservationRepository.UpdateOptionReservationInfo(updatelist);
+            return "0";
+        }
     }
 }

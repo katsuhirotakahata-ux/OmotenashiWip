@@ -246,7 +246,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("MJ_RTMOKUTEKI")]
         public string MjRtmokuteki { get; set; }
 
-        /// <summary>
+        /// <summary>F
         /// ToDoリストID
         /// </summary>
         [Column("CD_TODOID")]

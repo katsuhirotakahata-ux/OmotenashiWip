@@ -312,6 +312,73 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 候補予定リストを取得(来店通知時）
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="seiriNo">登録ＮＯ整理番号</param>
+        /// <returns>予定リスト</returns>
+        public List<ReservationDTO> GetOptionReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo)
+        {
+            StringBuilder sb = new StringBuilder(SELECT_RESERVATION);
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            //車両登録番号が空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
+            if (seiriNo != "")
+            {
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
+                sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                sb.AppendLine(" AND (KB_DELETE IS NULL");
+                sb.AppendLine("  OR KB_DELETE = '0')");
+                //来店目的Viewに存在していることを条件とする。
+                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                sb.AppendLine(" ORDER BY");
+                sb.AppendLine(" TM_YOTEI");
+                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",CD_YOYAKU");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_YOYAKU", yoyakuDt);
+                command.Add(":NO_NOSEIRI", seiriNo);
+            }
+            else
+            {
+                //車両登録番号のいずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                sb.AppendLine(" AND (KB_DELETE IS NULL");
+                sb.AppendLine("  OR KB_DELETE = '0')");
+                //来店目的Viewに存在していることを条件とする。
+                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                sb.AppendLine(" ORDER BY");
+                sb.AppendLine(" TM_YOTEI");
+                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",CD_YOYAKU");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_YOYAKU", yoyakuDt);
+            }
+            this.Fill(dt, command);
+            List<ReservationDTO> list = new List<ReservationDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationDTO>(list, dt);
+            return list;
+        }
+
+
+        /// <summary>
         /// 引数で取得した項目で来店予定リストDBを検索し、抽出した来店予定リスト及び件数を返す。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

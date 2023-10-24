@@ -104,8 +104,13 @@ SC9L20115 = {
         GET_FACE_GROUP_LIST: "",
 
         // 顔グループ優先表示設定
-        SET_FACE_DISP_PRIORITY: ""
+        SET_FACE_DISP_PRIORITY: "",
 
+        //予約候補リスト取得
+        GET_OPTION_RESERVATION_LIST: "",
+
+        //選択した予約候補を来店チップに反映
+        REFLECTION_OPTION_RESERVATION:""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -241,6 +246,11 @@ $(function () {
             $('#DeleteListArea').hide();
         }
 
+        // 予約候補一覧
+        if ($('#OptionReservationListArea').is(':visible')) {
+            $('#OptionReservationListArea').hide();
+        }
+
         // 特徴・行先登録
         if ($('#POPUP_SC9L00242').is(':visible')) {
             // 表示中の場合は閉じる
@@ -306,6 +316,36 @@ $(function () {
             ReloadAll();
         }
     });
+
+
+    // 予約候補一覧閉じるボタン押下
+    $(document).on("click", "#ReservationListClosebtn", function () {
+        if ($('#OptionReservationListArea').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#OptionReservationListArea').hide();
+            $('#SC9L20115-MainOverlay').hide();
+
+            isOperation = false;
+
+            // エリア更新
+            ReloadAll();
+        }
+    });
+
+    // 予約候補一覧キャンセルボタン押下
+    $(document).on("click", "#ReservationListCancelbtn", function () {
+        if ($('#OptionReservationListArea').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#OptionReservationListArea').hide();
+            $('#SC9L20115-MainOverlay').hide();
+
+            isOperation = false;
+
+            // エリア更新
+            ReloadAll();
+        }
+    });
+
 
     /////////////////////////////////////////////////////////////////////////
     // メニュー関連イベント
@@ -544,6 +584,13 @@ $(function () {
         ReceptionComplete($(this).parents(".visitChip"));
     });
 
+    //候補押下
+    $(document).on("click", ".kohoBtn", function () {
+
+        // 候補一覧Open
+        OpenOptionReservationList($(this).parents(".visitChip"));
+
+    });
     // 削除ボタン押下
     $(document).on("click", ".delete", function () {
 
@@ -732,7 +779,7 @@ $(function () {
             $(target).addClass("active");
         }
     });
-
+   
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
     /////////////////////////////////////////////////////////////////////////
@@ -1190,6 +1237,111 @@ function OpenDetail(targetChip) {
     }
 }
 
+// 予約候補ボタン押下
+function OpenOptionReservationList(targetChip) {
+    console.log("Koho");
+    if (isOperation) {
+        return;
+    }
+
+    isOperation = true;
+
+    // 来店履歴一覧を表示
+    ReloadOptionReservationList(SC9L20115.CONST.LOAD_TYPE_ALL, targetChip);
+};
+
+//予約候補ラジオボタン押下
+$(document).on("click", "#OptionReservation", function () {
+    ChangeButtonActive();
+});
+
+//反映ボタンの活性非活性を切り替え
+function ChangeButtonActive() {
+
+    $('#Reflectionbtn').removeClass("graybutton");
+
+}
+
+//反映ボタン押下
+$(document).on("click", "#Reflectionbtn", function () {
+    var optionyoyaku = $("input[name='option-reservation']:checked");
+    var parentdiv = optionyoyaku.parent();
+
+    var list = [
+        optionyoyaku.val(),
+        $(parentdiv).find("#CdKaisya").val(),
+        $(parentdiv).find("#CdTenpo").val(),
+        $(parentdiv).find("#KnOkyakuse").val(),
+        $(parentdiv).find("#KnOkyakume").val(),
+        $(parentdiv).find("#KjOkyakum").val(),
+        $(parentdiv).find("#CdUmokuteki").val(),
+        $(parentdiv).find("#MjUmokuteki").val(),
+        $(parentdiv).find("#MjMem").val(),
+        $(parentdiv).find("#CdCstmr").val(),
+        $(parentdiv).find("#CdTodoid").val(),
+        $(parentdiv).find("#DdUmodori").val(),
+        $(parentdiv).find("#TmUmodori").val(),
+        $(parentdiv).find("#DdSgyoed").val(),
+        $(parentdiv).find("#TmSgyoed").val(),
+        $(parentdiv).find("#KjHantenpo").val(),
+        $(parentdiv).find("#KjTanto").val(),
+        $(parentdiv).find("#MjSntagyme").val(),
+        $(parentdiv).find("#CdStatus").val(),
+        $(parentdiv).find("#KjKyyobit1").val(),
+        $(parentdiv).find("#KjKyayobi1").val(),
+        $(parentdiv).find("#KjKyyobit2").val(),
+        $(parentdiv).find("#KjKyayobi2").val(),
+        $(parentdiv).find("#CdStaff").val(),
+        $(parentdiv).find("#CdSksisya").val(),
+        $(parentdiv).find("#CdKsnsya").val(),
+        $(parentdiv).find("#CdSksikino").val(),
+        $(parentdiv).find("#CdKsnkino").val(),
+        $(parentdiv).find("#CdDcstmr").val(),
+        $(parentdiv).find("#DdSyotoro").val(),
+        $(parentdiv).find("#MjSyamei").val(),
+        $(parentdiv).find("#MjColor").val(),
+        $(parentdiv).find("#MjRtmokuteki").val(),
+        $(parentdiv).find("#FgYoyaku").val(),
+        $(parentdiv).find("#CdVcl").val(),
+        $("#CdRtt").val()
+    ]
+    
+    console.log(optionyoyaku);
+
+    try {
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        var param = {
+            sendlist:list
+        }
+
+        var hideLoading = function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        };
+        var action = L2Common.createTryAction(function (data) {
+            if (data.ResultCode != "0") {
+                // 異常終了時
+                ShowMessage(data.Message);
+            }
+            $("#OptionReservationListArea").hide();
+            $('#SC9L20115-MainOverlay').hide();
+            //$(".popupMainArea").html(data);
+            ReloadAll();
+        }, null, hideLoading);
+
+        // 来店通知リスト取得
+        L2Common.executePost(
+            SC9L20115.ACTIONS.REFLECTION_OPTION_RESERVATION,
+            param
+        ).done(action).fail(function (data) {
+            console.log(data);
+            // エリア更新
+        }).always(hideLoading);
+    } catch (ex) {
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    }
+});
+
+
 // 受付完了処理
 function ReceptionComplete(targetChip) {
 
@@ -1408,6 +1560,57 @@ function ReloadVisitHistoryList(loadType) {
         CloseLoadingIcon(loadType);
     }
 }
+
+//予約候補非同期更新
+function ReloadOptionReservationList(loadType, targetChip) {
+
+    var kaisyaCode = $(targetChip).find("#KaisyaCode").val();
+    var tenpoCode = $(targetChip).find("#TenpoCode").val();
+    var noSeiriNo = $(targetChip).find("#Noseiri").val();
+    var dtKenti = $(targetChip).find("#KentiDate").val();
+    var kjOkyakum = $(targetChip).find("#KjOkyakum").val();
+    var kjRikusim = $(targetChip).find("#KjRikusim").val();
+    var kbNosyasyu = $(targetChip).find("#KbNosyasyu").val();
+    var cdNogyotai = $(targetChip).find("#CdNogyotai").val();
+    var mjVclpicnm = $(targetChip).find("#MjVclpicnm").val();
+    var cdRtt = $(targetChip).find("#RaitenTutiId").val();
+    var fgYotei = $(targetChip).find("#FgYotei").val();
+
+    try {
+        OpenLoadingIcon(loadType);
+        var param = {
+            kaisyaCode: kaisyaCode,
+            tenpoCode: tenpoCode,
+            noSeiriNo: noSeiriNo,
+            dtKenti: dtKenti,
+            kjOkyakum: kjOkyakum,
+            kjRikusim: kjRikusim,
+            kbNosyasyu: kbNosyasyu,
+            cdNogyotai: cdNogyotai,
+            mjVclpicnm: mjVclpicnm,
+            cdRtt: cdRtt,
+            fgYotei: fgYotei
+        }
+        var hideLoading = function () {
+            CloseLoadingIcon(loadType);
+        };
+        var action = L2Common.createTryAction(function (data) {
+            $(".popupMainArea").empty();
+            $(".popupMainArea").html(data);
+            $("#OptionReservationListArea").show();
+            $('#SC9L20115-MainOverlay').show();
+        }, null, hideLoading);
+
+        // 来店通知リスト取得
+        L2Common.executePost(
+            SC9L20115.ACTIONS.GET_OPTION_RESERVATION_LIST,
+            param
+        ).done(action).always(hideLoading);
+    } catch (ex) {
+        CloseLoadingIcon(loadType);
+    }
+}
+
 
 // アンドン非同期更新
 function ReloadAndonArea() {

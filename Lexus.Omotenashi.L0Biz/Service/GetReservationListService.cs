@@ -165,6 +165,51 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return list;
         }
 
+        /// <sammary>
+        /// 来店予定リストより情報を取得する。（来店通知用）
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="rikusiCd">登録ＮＯ陸支名称</param>
+        /// <param name="syasyuKb">登録ＮＯ車種区分</param>
+        /// <param name="gyotaiCd">登録ＮＯ業態コード</param>
+        /// <param name="seiriNo">登録ＮＯ整理番号</param>
+        /// </sammary>
+        public List<ReservationModel> GetOptionReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo)
+        {
+            // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
+            if (String.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("kaisyaCd");
+            }
+            if (String.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("tenpoCd");
+            }
+            if (String.IsNullOrEmpty(yoyakuDt))
+            {
+                throw new ArgumentException("yoyakuDt");
+            }
+            // 引数チェック(NULLの場合空白に変換)            
+            seiriNo = seiriNo ?? string.Empty;
+
+            //CHAR型桁合わせ
+            string tenpoCode = tenpoCd.PadRight(tenpoItemLength);
+
+            // DBアクセス層の呼び出し
+            var reservarionList = this.DbContext.GetReservationList.GetOptionReservationListForUke(kaisyaCd, tenpoCode, yoyakuDt, seiriNo);
+            List<ReservationModel> list = new List<ReservationModel>();
+
+            //レコード件数分モデルに格納する
+            foreach (ReservationDTO dto in reservarionList)
+            {
+                ReservationModel reservationModel = new ReservationModel(dto);
+                list.Add(reservationModel);
+            }
+            return list;
+        }
+
+
         /// <summary>
         /// 来店予定リストを取得
         /// </summary>
@@ -202,6 +247,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return RemoveList(list, mode);
         }
+
+        /// <summary>
+        /// 来店予定リストを取得（来店通知作成時用）
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="seiriNo">登録ＮＯ整理番号</param>
+        /// <param name="mode">PC：0, Watch：1</param>
+        /// <returns>来店予定リスト</returns>
+        public List<ReservationModel> GetOptionReservationListForUke(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo, int mode)
+        {
+            List<ReservationModel> list = GetOptionReservationListForUke(kaisyaCd, tenpoCd, yoyakuDt, seiriNo);
+
+            return RemoveList(list, mode);
+        }
+
 
         /// <sammary>
         /// 来店予定リストより情報を取得する。

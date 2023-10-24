@@ -70,6 +70,9 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10112
                 {
                     //予約の複製データを作成
                     l0ServiceContext.CreateCopyReservationService.CreateCopyReservation(target.CdFromKaisya, target.CdToKaisya, target.CdFromTenpo, target.CdToTenpo, target.MjMokuPrefix, target.DtLastUpdate, newDtLastUpdate);
+
+                    // ReservationBoardへのPush
+                    l0ServiceContext.SendNotifyUpdateReservationInfo.Update(target.CdToKaisya, target.CdToTenpo);
                 }
 
                 // バッチ処理終了メッセージ、コンソール出力

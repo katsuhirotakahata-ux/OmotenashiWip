@@ -22,6 +22,8 @@
     <IISExpressUseClassicPipelineMode />
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -1154,6 +1156,7 @@
     <Content Include="Views\SC9L20115\_VisitPurposeList.cshtml" />
     <Content Include="Views\SC9L20115\_VisitHistoryList.cshtml" />
     <Content Include="Views\SC9L20218\_Andon.cshtml" />
+    <Content Include="Views\SC9L20115\_ReservationList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

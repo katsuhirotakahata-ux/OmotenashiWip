@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
 using System.IO;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -91,6 +92,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     visitChip.CdNyusyukko = string.Empty;
                     visitChip.MjKatudo = string.Empty;
+                }
+                if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(visitChip.FgYotei) && visitChip.NoNoseiri != null)
+                {
+                    visitChip.KbYoyakukoho = GetYoyakuKoho(kaisyaCd, tenpoCd, DateTime.Now.Date.ToString("yyyyMMdd"), visitChip);
                 }
             }
             ret.VisitChipList = tempVisitChipList;
@@ -420,15 +425,28 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return chipList;
         }
 
-        #region 通知関連
-        /// <summary>
-        /// 共通通知処理
-        /// </summary>
-        /// <param name="svcCon">L0ServiceContext</param>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tutiId">通知ID</param>
-        private void SendPushCommon(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, Dictionary<string, string> param)
+        private string GetYoyakuKoho(string cdKaisya,string cdTenpo,string dtYoyaku, SC9L20115VisitChipData visitchip)
+        {
+            string ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Nothing;
+            int cnt = this.DbContext.SC9L20115Repository.GetYoyakuKohoCount(cdKaisya,cdTenpo,dtYoyaku,visitchip.NoNoseiri);
+            
+            if(cnt > 0)
+            {
+                ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have;
+            }
+
+            return ret;
+        }
+
+            #region 通知関連
+            /// <summary>
+            /// 共通通知処理
+            /// </summary>
+            /// <param name="svcCon">L0ServiceContext</param>
+            /// <param name="kaisyaCd">会社コード</param>
+            /// <param name="tenpoCd">店舗コード</param>
+            /// <param name="tutiId">通知ID</param>
+            private void SendPushCommon(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, Dictionary<string, string> param)
         {
             string logParam = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], tutiId=[{2}]", kaisyaCd, tenpoCd, tutiId);
             Log.Info("SendPush " + logParam);

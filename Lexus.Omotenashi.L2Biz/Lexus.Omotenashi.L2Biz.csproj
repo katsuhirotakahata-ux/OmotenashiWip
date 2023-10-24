@@ -90,6 +90,7 @@
     <Compile Include="Models\SC9L20218Model.cs" />
     <Compile Include="Models\IC9L20141ResultData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Models\SC9L20115ResevationData.cs" />
     <Compile Include="Service\BC9L20140Service.cs" />
     <Compile Include="Service\BC9L20154Service.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />

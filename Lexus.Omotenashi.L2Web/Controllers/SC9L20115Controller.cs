@@ -12,9 +12,14 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Data.Entity;
 using System.Text.RegularExpressions;
 using System.Text;
+using Lexus.Omotenashi.L2Biz.Service;
+
+
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -290,6 +295,385 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 予約候補リストの取得処理
+        /// </summary>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <returns></returns>
+        public ActionResult GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo, DateTime dtKenti,string kjOkyakum, string kjRikusim, string KbNosyasyu, string cdNogyotai, string mjVclpicnm,decimal cdRtt,string fgYotei)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            var param =
+                string.Format("(param:kaisyaCode=[{0}], tenpoCode=[{1}], noSeiri=[{2}])"
+                    , kaisyaCode == null ? "" : string.Join(",", kaisyaCode)
+                    , tenpoCode == null ? "" : string.Join(",", tenpoCode)
+                    , noSeiriNo == null ? "" : string.Join(",", noSeiriNo));
+
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            try
+            {
+                var l0SvcCon = new L0ServiceContext(FuncId);
+                this.Model.ReservationList = l0SvcCon.ReservationService.GetOptionReservationList(kaisyaCode,tenpoCode,noSeiriNo);
+                
+                /****************************舟橋実装箇所**********************************/
+
+                //押下された来店通知チップのお客様情報 
+                this.Model.OptionCustomerInfo = new SC9L20115VisitChipData();
+                this.Model.OptionCustomerInfo.DtKenti = dtKenti;
+                this.Model.OptionCustomerInfo.KjOkyakum = kjOkyakum;
+                this.Model.OptionCustomerInfo.NoNoseiri = noSeiriNo;
+                this.Model.OptionCustomerInfo.KjRikusim = kjRikusim;
+                this.Model.OptionCustomerInfo.KbNosyasyu = KbNosyasyu;
+                this.Model.OptionCustomerInfo.CdNogyotai = cdNogyotai;
+                this.Model.OptionCustomerInfo.MjVclpicnm = mjVclpicnm;
+                this.Model.OptionCustomerInfo.CdRtt = cdRtt;
+                this.Model.OptionCustomerInfo.FgYotei = fgYotei;
+
+                var optionResModelList  = this.Model.ReservationList.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
+                
+                var CdVcl = optionResModelList.GroupBy(model => model.CdVcl); //重複を除外した車両コードのみを格納
+                string [] cdcustmr = new string[CdVcl.Count()];
+
+                int a = 0;
+                
+                List<OptionReservationModel> res = new List<OptionReservationModel>();
+                List<OptionReservationModel> reservationlist = new List<OptionReservationModel>();
+
+                foreach (var groupingcdcustmr in CdVcl)
+                {
+                    cdcustmr[a] =groupingcdcustmr.Key;
+                    var optionResCstmrList = optionResModelList.Where(model => model.CdVcl == cdcustmr[a]); //車両コードと一致する予約情報取得
+                    string mjRtmokuteki = "";
+                    string mokuteki = "";
+                    string fgyoyaku = "0";
+                    res = optionResCstmrList.ToList();
+              
+                    foreach (OptionReservationModel item in optionResCstmrList)
+                    { 
+                        int i = 0;
+                        foreach (var groupingmjmokuteki in optionResCstmrList)
+                        {
+                            mokuteki = groupingmjmokuteki.MjMokup;
+                            if (i != 0)
+                            {
+                                mjRtmokuteki += "/" + mokuteki;
+                            }
+                            else
+                            {
+                                mjRtmokuteki = mokuteki;
+                            }
+                            i++;
+                        }
+
+                        if (res.Count > 1)
+                        {
+                            fgyoyaku=L2Constant.TVWL225TConst.FG_YOYAKU.MultipleItems;
+                        }
+                        else
+                        {
+                            fgyoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.OneItem;
+                        }
+                        
+                    }
+                    res.Sort();
+                    var option = res.First();
+                    res.Clear();
+
+                    reservationlist.Add(new OptionReservationModel()
+                    {
+                        CdYoyaku = option.CdYoyaku,
+                        CdKaisya = option.CdKaisya,
+                        CdTenpo = option.CdTenpo,
+                        DtYoyaku = option.DtYoyaku,
+                        TmYotei = option.TmYotei,
+                        KnOkyakuse = option.KnOkyakuse,
+                        KnOkyakume = option.KnOkyakume,
+                        KjOkyakum = option.KjOkyakum,
+                        CdMokuteki = option.CdMokuteki,
+                        KjMokuteki = option.MjMokup,
+                        MjMem = option.MjMem,
+                        CdCstmr = option.CdCstmr,
+                        CdTodoid = option.CdTodoid,
+                        DdHkyotei = option.DdHkyotei,
+                        TmHkyotei = option.TmHkyotei,
+                        DdSgyoed = option.DdSgyoed,
+                        TmSgyoed = option.TmSgyoed,
+                        KjHantenpo = option.KjHantenpo,
+                        KjTanto = option.KjTanto,
+                        MjSntagyme = option.MjSntagyme,
+                        CdStatus = option.CdStatus,
+                        KjKyyobit1 = option.KjKyyobit1,
+                        KjKyayobi1 = option.KjKyayobi1,
+                        KjKyyobit2 = option.KjKyyobit2,
+                        KjKyayobi2 = option.KjKyayobi2,
+                        CdStaff = option.CdStaff,
+                        CdSksisya = option.CdSksisya,
+                        CdKsnsya = option.CdKsnsya,
+                        CdSksikino = option.CdSksikino,
+                        CdKsnkino = option.CdKsnkino,
+                        CdDcstmr = option.CdDcstmr,
+                        DdSyotoro = option.DdSyotoro,
+                        MjSyamei = option.MjSyamei,
+                        MjColor = option.MjColor,
+                        MjRtmokuteki = mjRtmokuteki,
+                        FgYoyaku = fgyoyaku,
+                        CdVcl = option.CdVcl
+
+                    });
+                }
+                this.Model.ReservationList = reservationlist;
+                /*****************************************************************************/
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return PartialView("_ReservationList", this.Model);
+        }
+
+        /// <summary>
+        /// 選択した予約候補の反映処理
+        /// </summary>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <returns></returns>
+        public ActionResult ReflectionOptionReservation(string[] sendlist)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+            string resultCode = "0";
+            string message = string.Empty;
+            var dbcontext = new L0DbAccess.L0DbAccessContext(FuncId);
+            var servicecontext = new L0ServiceContext(FuncId);
+            var cstmrrepository = new L0DbAccess.CustomerDetailsRepository(dbcontext);
+
+            var updateres = new L0DbAccess.DTO.TVWL225TDTO();
+
+            try
+            {
+                updateres.CdYoyaku = Convert.ToDecimal(sendlist[0]);
+                updateres.CdKaisya = sendlist[1];
+                updateres.CdTenpo = sendlist[2];
+                updateres.KnOkyakuse = sendlist[3];
+                updateres.KnOkyakume = sendlist[4];
+                updateres.KjOkyakum = sendlist[5];
+                updateres.CdUmokuteki = sendlist[6];
+                updateres.MjUmokuteki = sendlist[7];
+                updateres.MjMem = sendlist[8];
+                updateres.CdCstmr = Convert.ToDecimal(sendlist[9]);
+                if (string.IsNullOrWhiteSpace(sendlist[10]))
+                {
+                    updateres.CdTodoid = 0;
+                }
+                else
+                {
+                    updateres.CdTodoid = Convert.ToDecimal(sendlist[10]);
+                }
+                updateres.DdUmodori = sendlist[11];
+                updateres.TmUmodori = sendlist[12];
+                updateres.DdSgyoed = sendlist[13];
+                updateres.TmSgyoed = sendlist[14];
+                //updateres.MjKonyutenpo = sendlist[15];
+                updateres.KjTanscmei = sendlist[16];
+                updateres.MjSntagyme = sendlist[17];
+                //CdStatus = option.CdStatus,
+                updateres.KjKyyobit1 = sendlist[19];
+                updateres.KjKyayobi1 = sendlist[20];
+                updateres.KjKyyobit2 = sendlist[21];
+                updateres.KjKyayobi2 = sendlist[22];
+                var CdStaff = sendlist[23];
+                updateres.CdSksisya = sendlist[24];
+                updateres.CdKsnsya = sendlist[25];
+                updateres.CdSksikino = sendlist[26];
+                updateres.CdKsnkino = sendlist[27];
+                var CdDcstmr = sendlist[28];
+                if (string.IsNullOrWhiteSpace(sendlist[29]))
+                {
+                    updateres.DtShodo = null; 
+                }
+                else
+                {
+                    updateres.DtShodo = DateTime.Parse(sendlist[29]);
+                }
+                updateres.MjSyasyu = sendlist[30];
+                updateres.MjColor = sendlist[31];
+                updateres.MjRtmokuteki = sendlist[32];
+                updateres.FgYoyaku = sendlist[33];
+                updateres.CdVcl = Convert.ToDecimal(sendlist[34]);
+                updateres.CdRtt = Convert.ToDecimal(sendlist[35]);
+
+                //お客様同一フラグ
+                var kanrencstmr = dbcontext.NotifyVisitRepository.GetCdkanrencstmr(updateres.CdVcl, updateres.CdCstmr);
+                if (kanrencstmr == updateres.CdCstmr)
+                {
+                    updateres.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.Same;
+                }
+                else
+                {
+                    updateres.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
+                }
+
+                //使用者名カナ姓、使用者名カナ名、使用者名漢字
+                var siyosyaMe = dbcontext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
+                if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
+                {
+                    updateres.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
+                    updateres.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
+                    updateres.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
+                }
+
+                //担当SC名、担当SCペア名
+                updateres.KjTanscmei = dbcontext.NotifyVisitRepository.GetStaffMe(updateres.CdKaisya, updateres.CdTenpo, CdStaff);
+                updateres.KjTanscpmei = dbcontext.NotifyVisitRepository.GetPStaffMe(updateres.CdKaisya, updateres.CdTenpo, CdStaff);
+
+                //購入店舗名
+                updateres.MjKonyutenpo = dbcontext.NotifyVisitRepository.GetMjKonyutenpo(updateres.CdVcl, updateres.CdCstmr);
+
+                //新規フラグ 新規ではないので0
+                updateres.FgNew = L2Constant.TVWL225TConst.FG_NEW.Existing;
+
+                //来店予定有フラグ 
+                updateres.FgYotei = L2Constant.TVWL225TConst.FG_YOTEI.On;
+
+                //留意事項有無フラグ
+                updateres.FgRyuui = dbcontext.NotifyVisitRepository.GetFgRyuui(updateres.CdKaisya, updateres.CdTenpo, updateres.CdVcl, updateres.CdCstmr, null);
+                if (string.IsNullOrEmpty(updateres.FgRyuui))
+                {
+                    updateres.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.Off;
+                }
+                else
+                {
+                    updateres.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.On;
+                }
+
+                //特別関係有無フラグ
+                if (string.IsNullOrWhiteSpace(updateres.KjKyayobi1) && string.IsNullOrWhiteSpace(updateres.KjKyayobi2))
+                {
+                    updateres.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.Off;
+                }
+                else
+                {
+                    updateres.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.On;
+                }
+
+                //誕生日フラグ
+                updateres.FgTanjyobi = dbcontext.NotifyVisitRepository.GetFgTanjyobi(updateres.CdKaisya, CdDcstmr);
+
+                //eケア有無フラグ
+                List<CustomerDetailsECareModel> eCareList = servicecontext.ECareService.GetECareList(updateres.CdKaisya, updateres.CdTenpo, updateres.CdVcl, updateres.CdCstmr);
+                if (eCareList == null || !eCareList.Any())
+                {
+                    updateres.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.Off;
+                }
+                else
+                {
+                    updateres.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.On;
+                }
+
+                //受付ステータス　
+                updateres.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+
+                //受付時待ち外出区分
+                updateres.KbUmatigaisyutu = "";
+
+                //休憩外出フラグ
+                updateres.FgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest;
+
+                //受付時その他ご用命
+                updateres.MjSntagyme = "";
+
+                //データ更新日時
+                updateres.DtKosin = DateTime.Now;
+
+                // 未来予定取得月数を取得
+                SettingMasterModel setMst = servicecontext.SettingMaster.GetSettingMaster(
+                    updateres.CdKaisya, updateres.CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, "0016");
+                int addMonthCnt = 1;
+                if (setMst == null || string.IsNullOrWhiteSpace(setMst.SettingValue))
+                {
+                    Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L00, CD_SETTING=0016]", MethodBase.GetCurrentMethod().Name));
+                }
+                else
+                {
+                    addMonthCnt = int.Parse(setMst.SettingValue);
+                }
+
+                //未来来店予定日、未来来店予定時、未来来店予定目的
+                var miraiYotei = dbcontext.NotifyVisitRepository.GetMiraiYotei(
+                    updateres.CdKaisya, updateres.CdTenpo, updateres.CdCstmr, updateres.CdVcl, addMonthCnt);
+
+                if (miraiYotei.Rows.Count > 0)
+                {
+                    updateres.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();
+                    updateres.TmMiraiyotei = miraiYotei.Rows[0]["TM_YOTEI"].ToString();
+                    updateres.MjMiraiyotei = miraiYotei.Rows[0]["MJ_MOKUTEKI_YDAY"].ToString();
+                }
+
+                var l2ServiceContext = new L2ServiceContext(FuncId);
+                //再来店フラグ 、前回来店日時
+                var zenkaiRaiten = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(updateres.CdKaisya, updateres.CdTenpo, (decimal)updateres.CdVcl, (decimal)updateres.CdCstmr);
+                int cnt = 0;
+                if (zenkaiRaiten != null && zenkaiRaiten.Rows.Count != 0)
+                {
+                    cnt = int.Parse(zenkaiRaiten.Rows[0][0].ToString());
+                }
+                else
+                {
+                    cnt = -1;
+                }
+
+                if (cnt != -1)
+                {
+                    updateres.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                    DateTime ZRaiten;
+                    if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                    {
+                        updateres.DtZraiten = ZRaiten;
+                    } 
+                }
+                if(servicecontext.ReservationService.IsVisit(updateres.CdYoyaku, "1")){
+                    //来店通知と既に紐づいている候補を選択した場合
+                    throw new Exception();
+                }
+                else
+                {
+                    //来店通知チップと予約情報の紐づけ処理
+                    resultCode = servicecontext.ReservationService.UpdateOptionReservation(updateres);
+                    // Push処理
+                    servicecontext.GeneralPurposeNotification.Notify(updateres.CdKaisya, updateres.CdTenpo.PadRight(3, ' '), sendlist[35], null);
+                }
+            }
+            catch (Exception e)
+            {
+                resultCode = "9999";
+                message = Message[Msg.MSG20115001];
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
+
+        /// <summary>
         /// 削除リストの取得処理
         /// </summary>
         /// <param name="cameraList">取得除外ゲートカメラコード</param>
@@ -465,7 +849,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 顔写真削除処理
         /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="KaoTutiId">顔
+        /// 
+        /// ID</param>
         /// <returns></returns>
         public ActionResult FaceChipDelete(decimal KaoTutiId)
         {

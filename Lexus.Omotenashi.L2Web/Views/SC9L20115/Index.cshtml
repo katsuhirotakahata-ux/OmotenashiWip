@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202308071800">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?202310281800">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
 
@@ -27,7 +27,7 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20210120000000")"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202308071800"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?202310291700"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108160900")"></script>
@@ -74,7 +74,8 @@
       SC9L20115.ACTIONS.GET_FACE_GROUP_LIST = '@Url.Action("GetFaceGroupList")';
       SC9L20115.ACTIONS.SET_FACE_DISP_PRIORITY = '@Url.Action("SetFaceGroupDispPriority")';
       SC9L20115.ACTIONS.CREATE_NEW = '@Url.Action("CreateNew")';
-
+      SC9L20115.ACTIONS.GET_OPTION_RESERVATION_LIST = '@Url.Action("GetOptionReservationList")';
+      SC9L20115.ACTIONS.REFLECTION_OPTION_RESERVATION = '@Url.Action("ReflectionOptionReservation")';
 
       // 来店目的
       SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH = @L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
@@ -114,163 +115,177 @@
 
     <!-- MainArea -->
     <div id="mainArea" class="main">
-        <div id="ContentsArea">
-            <!-- AndonArea -->
-            <div id="VisitNotifyAndonArea">
-                @Html.Partial("_AndonArea", Model)
-            </div>
-            <!-- End AndonArea -->
-            <!-- InStoreInfoAndonArea -->
-            @if (L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.On.Equals(Model.IsDispLoungeAndon))
+      <div id="ContentsArea">
+        <!-- AndonArea -->
+        <div id="VisitNotifyAndonArea">
+          @Html.Partial("_AndonArea", Model)
+        </div>
+        <!-- End AndonArea -->
+        <!-- InStoreInfoAndonArea -->
+        @if (L0Constant.TVWL003MConst.L2.EnableLoungeResidualManagement.On.Equals(Model.IsDispLoungeAndon))
+        {
+          <div id="InStoreInformationAndonArea">
+            @Html.Partial("_InStoreInfoAndonArea", Model)
+          </div>
+        }
+        <!-- End InStoreInfoAndonArea -->
+        <!-- ContorlerArea -->
+        <div id="VisitContorlerArea">
+          @{
+            string childStyle = "";
+
+            if (Model.KbWashManage != "1")
             {
-              <div id="InStoreInformationAndonArea">
-                @Html.Partial("_InStoreInfoAndonArea", Model)
-              </div>
+              childStyle = "display:none;";
             }
-            <!-- End InStoreInfoAndonArea -->
-            
-            <!-- ContorlerArea -->
-            <div id="VisitContorlerArea">
-              @{
-                string childStyle = "";
-
-                if (Model.KbWashManage != "1")
-                {
-                  childStyle = "display:none;";
-                }
-              }
-              <div id="MngBtnCarWash" class="MngChip">
-                <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle" style="@childStyle">洗車待ち</div>
-                <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt" style="@childStyle"></div>
-                <div class="MngChipTitle CarWashTxt2" style="@childStyle">分</div>
+          }
+          <div id="MngBtnCarWash" class="MngChip">
+            <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle" style="@childStyle">洗車待ち</div>
+            <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt" style="@childStyle"></div>
+            <div class="MngChipTitle CarWashTxt2" style="@childStyle">分</div>
+          </div>
+          <div id="MngBtnMenu" class="MngChip">
+            <div class="MngChipTitle">メニュー</div>
+          </div>
+        </div>
+        <!-- End ContorlerArea -->
+        <!-- DragChipAreas -->
+        <div id="DragChipArea">
+          <!-- FaceAuthenticationArea -->
+          <div id="FaceAuthenticationArea">
+            <div class="faceAuthentication">
+              <div id="faceListLoading" class="SC9L20115_Loading">
+                <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
               </div>
-              <div id="MngBtnMenu" class="MngChip">
-                <div class="MngChipTitle">メニュー</div>
+              <div id="FaceListArea" class="faceList">
+                @Html.Partial("_FaceList", Model)
+              </div>
+              <div id="AddCompanionArea" class="chip-comstore-btnbox">
+                <ul>
+                  @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
+                  {
+                    foreach (var avaIcon in Model.AvatarIconList)
+                    {
+                      <li>
+                        <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
+                          <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 124px; height: 81px" alt="">
+                        </div>
+                      </li>
+                    }
+                  }
+                </ul>
+              </div>
+              <div class="faceListRightArrow">
+                <input type="button" class="faceChipNonNotifyBtn" />
+                <input type="button" class="faceChipNonNotifyListBtn" />
               </div>
             </div>
-            <!-- End ContorlerArea -->
-          
-            <!-- DragChipAreas -->
-            <div id="DragChipArea">
-              <!-- FaceAuthenticationArea -->
-              <div id="FaceAuthenticationArea">
-                <div class="faceAuthentication">    
-                  <div id="faceListLoading" class="SC9L20115_Loading">
-                    <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                  </div>
-                  <div id="FaceListArea" class="faceList">
-                    @Html.Partial("_FaceList", Model)
-                  </div>
-                  <div id="AddCompanionArea" class="chip-comstore-btnbox">
-                    <ul>
-                      @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
-                      {
-                        foreach (var avaIcon in Model.AvatarIconList)
-                        {
-                          <li>
-                            <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
-                              <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 124px; height: 81px" alt="">
-                            </div>
-                          </li>
-                        }
-                      }
-                    </ul>
-                  </div>
-                  <div class="faceListRightArrow">
-                    <input type="button" class="faceChipNonNotifyBtn"/>
-                    <input type="button" class="faceChipNonNotifyListBtn"/>
-                  </div>
-                </div>
+          </div>
+          <!-- End FaceAuthenticationArea -->
+          <!-- VisitPurposeListArea -->
+          <div id="VisitPurposeListArea">
+            <div class="visitPurposeList">
+              <div id="visitPurposeListLoading" class="SC9L20115_Loading">
+                <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
               </div>
-              <!-- End FaceAuthenticationArea -->
-            
-              <!-- VisitPurposeListArea -->
-              <div id="VisitPurposeListArea">
-                <div class="visitPurposeList">  
-                  <div id="visitPurposeListLoading" class="SC9L20115_Loading">
-                    <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                  </div> 
-                  <div id="PurposeListArea" class="purposeList">
-                    @Html.Partial("_VisitPurposeList", Model)
-                  </div>
-                </div>
-              </div>
-              <!-- End VisitPurposeListArea -->
-            </div>
-            <!-- End DragChipAreas -->
-
-            <!-- VisitNotifyListArea -->
-            <div id="VisitNotifyListArea">
-              <div class="section visitNotifyList">
-                    
-                <!-- 来店通知リスト ローディング-->
-                <div id="visitListLoading" class="SC9L20115_Loading">
-                  <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
-                </div>
-
-                <!-- 来店通知リスト -->
-                <div id="VisitListArea" class="visitScroll" data-detail="1">
-                  @Html.Partial("_NotifyVisitList", Model)
-                </div>
+              <div id="PurposeListArea" class="purposeList">
+                @Html.Partial("_VisitPurposeList", Model)
               </div>
             </div>
-            <!-- End VisitNotifyListArea -->
+          </div>
+          <!-- End VisitPurposeListArea -->
         </div>
-        
-        <!-- GateCameraSetting Pop -->
-        <div id="GateCameraSetting" class="settingpopup" style="display: none;">
-            @Html.Partial("_GateCameraSetting", Model)
-        </div>
-        <!-- End GateCameraSetting Pop -->
+        <!-- End DragChipAreas -->
+        <!-- VisitNotifyListArea -->
+        <div id="VisitNotifyListArea">
+          <div class="section visitNotifyList">
 
-        <!-- FaceCameraSetting Pop -->
-        <div id="FaceCameraSetting" class="settingpopup" style="display: none;">
-            @Html.Partial("_FaceCameraSetting", Model)
-        </div>
-        <!-- End FaceCameraSetting Pop -->
-        
-        <!-- DeleteListPop -->
-        <div id="DeleteListArea" class="deleteListPopup" style="display: none;">
-            <div id="DeleteListClosebtn" class="popupCloseBtn"></div>
-            <div class="popupHeaderArea">削除一覧</div>
-            <div id="DeleteList" class="visitScroll">
-                @Html.Partial("_DeleteList", Model)
+            <!-- 来店
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                リスト ローディング-->
+            <div id="visitListLoading" class="SC9L20115_Loading">
+              <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
             </div>
+
+            <!-- 来店通知リスト -->
+            <div id="VisitListArea" class="visitScroll" data-detail="1">
+              @Html.Partial("_NotifyVisitList", Model)
+            </div>
+          </div>
         </div>
-        <!-- End DeleteListPop -->
+        <!-- End VisitNotifyListArea -->
+      </div>
+
+      <!-- GateCameraSetting Pop -->
+      <div id="GateCameraSetting" class="settingpopup" style="display: none;">
+        @Html.Partial("_GateCameraSetting", Model)
+      </div>
+      <!-- End GateCameraSetting Pop -->
+      <!-- FaceCameraSetting Pop -->
+      <div id="FaceCameraSetting" class="settingpopup" style="display: none;">
+        @Html.Partial("_FaceCameraSetting", Model)
+      </div>
+      <!-- End FaceCameraSetting Pop -->
+      <!-- DeleteListPop -->
+      <div id="DeleteListArea" class="deleteListPopup" style="display: none;">
+        <div id="DeleteListClosebtn" class="popupCloseBtn"></div>
+        <div class="popupHeaderArea">削除一覧</div>
+        <div id="DeleteList" class="visitScroll">
+          @Html.Partial("_DeleteList", Model)
+        </div>
+      </div>
+      <!-- End DeleteListPop -->
       
-        <!-- VisitToDepartureListPop -->
-        <div id="VisitHistoryListArea" class="deleteListPopup" style="display: none;">
-            <div id="VisitHistoryListClosebtn" class="popupCloseBtn"></div>
-            <div class="popupHeaderArea">来店履歴一覧</div>
-            <div id="VisitHistoryList" class="visitScroll">
-                @Html.Partial("_VisitHistoryList", Model)
-            </div>
-        </div>
-      <!-- End VisitToDepartureListPop -->
+      <!--OptionReservationList-->
+      <div id="OptionReservationListArea" class="optionReservationListPopup" style="display: none;">
+          <div id="ReservationListClosebtn" class="popupCloseBtn"></div>
+          <div class="popupHeaderArea">予約候補一覧</div>
+          <div class="popupMainArea">
 
-        <!-- MenuListPop -->
-        <div id="MenuListArea">
-            <ul>
-                <li id="MenuBtnAddVisitNotify" class="MenuListItem">来店追加</li>
-                <li id="MenuBtnDeleteList" class="MenuListItem">削除一覧</li>
-                <li id="MenuBtnNonNotifyList" class="MenuListItem">非通知一覧</li>
-                
-                <!-- ゲートカメラ設定 -->
-                @if (Model.isDispGKSetting == "1")
-                {
-                    <!-- ゲートカメラ設定 -->
-                    <li id="MenuBtnGateCameraSetting" class="MenuListItem">ゲートカメラ選択</li>
-                }
-                
-                <!-- 顔カメラ設定 -->
-                @if (Model.isDispKCSetting == "1")
-                {
-                    <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
-                }
-            
-            </ul>
-        </div>
-        <!-- End MenuListPop -->
-    </div>
-    <!-- End MainArea -->
+              @Html.Partial("_ReservationList", @Model)
+          </div>
+      </div>
+          <!--OptionReservationList-->
+          <!-- VisitToDepartureListPop -->
+          <div id="VisitHistoryListArea" class="deleteListPopup" style="display: none;">
+              <div id="VisitHistoryListClosebtn" class="popupCloseBtn"></div>
+              <div class="popupHeaderArea">来店履歴一覧</div>
+              <div id="VisitHistoryList" class="visitScroll">
+                  @Html.Partial("_VisitHistoryList", Model)
+              </div>
+          </div>
+          <!-- End VisitToDepartureListPop -->
+          <!-- MenuListPop -->
+          <div id="MenuListArea">
+              <ul>
+                  <li id="MenuBtnAddVisitNotify" class="MenuListItem">来店追加</li>
+                  <li id="MenuBtnDeleteList" class="MenuListItem">削除一覧</li>
+                  <li id="MenuBtnNonNotifyList" class="MenuListItem">非通知一覧</li>
+
+                  <!-- ゲートカメラ設定 -->
+                  @if (Model.isDispGKSetting == "1")
+                  {
+                      <!-- ゲートカメラ設定 -->
+                      <li id="MenuBtnGateCameraSetting" class="MenuListItem">ゲートカメラ選択</li>
+                  }
+
+                  <!-- 顔カメラ設定 -->
+                  @if (Model.isDispKCSetting == "1")
+                  {
+                      <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
+                  }
+
+              </ul>
+          </div>
+          <!-- End MenuListPop -->
+      </div>
+      <!-- End MainArea -->

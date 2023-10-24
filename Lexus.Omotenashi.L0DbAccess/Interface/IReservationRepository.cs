@@ -68,5 +68,31 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         decimal? GetNoWash(decimal yoyakuCd);
+
+        /// <summary>
+        /// 予約候補取得
+        /// </summary>
+        /// <param name="kaisyaCode"></param>
+        /// <param name="tenpoCode"></param>
+        /// <param name="yoyakuDt"></param>
+        /// <param name="noSeiriNo"></param>
+        /// <returns></returns>
+        List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string yoyakuDt, string noSeiriNo);
+
+        ///<summary>
+        /// 選択した予約候補と来店情報を紐づける
+        /// </summary>
+        /// <param name="CdYoyaku">予約ID</param>
+        /// <param name="MjRtmokuteki">来店通知来店目的名称</param>
+        /// <param name="CdTodoid">ToDoリストID</param>
+        /// <param name="CdUmokuteki">受付時来店目的コード</param>
+        /// <param name="MjUmokuteki">受付時来店目的名称</param>
+        /// <param name="DdUmodori">受付時戻り予定日</param>
+        /// <param name="TmUmodori">受付時戻り予定時間</param>
+        /// <param name="MjMem">メモ</param>
+        /// <param name="DdSgyoed">作業終了年月日</param>
+        /// <param name="TmSgyoed">作業終了時刻</param>
+        /// <returns></returns>
+        int UpdateOptionReservationInfo(TVWL225TDTO updatelist);
     }
 }

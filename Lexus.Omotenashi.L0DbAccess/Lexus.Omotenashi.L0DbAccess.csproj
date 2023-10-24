@@ -51,6 +51,7 @@
     <Compile Include="DTO\BC9L09908DTO.cs" />
     <Compile Include="DTO\BoothInfoDTO.cs" />
     <Compile Include="DTO\CopyBatchTargetTenpoDTO.cs" />
+    <Compile Include="DTO\OptionReservationModel.cs" />
     <Compile Include="DTO\ReservationCustomerDTO.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\DeleteStaffDTO.cs" />
@@ -290,6 +291,9 @@
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

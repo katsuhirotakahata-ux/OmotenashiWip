@@ -342,5 +342,286 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return Nowash;
         }
+
+        /// <summary>
+        /// 予約候補リスト取得
+        /// </summary>
+        /// <param name="kaisyaCode">会社コード</param>
+        /// <param name="tenpoCode">店舗コード</param>
+        /// <param name="yoyakuDt">予約日</param>
+        /// <param name="noSeiriNo">整理No</param>
+        /// <returns></returns>
+        public List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string yoyakuDt, string noSeiriNo)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+            sb.AppendLine("SELECT");
+            sb.AppendLine("    T1.CD_KAISYA");
+            sb.AppendLine("    , T1.CD_TENPO");
+            sb.AppendLine("    , T1.DT_YOYAKU");
+            sb.AppendLine("    , T1.CD_YOYAKU");
+            sb.AppendLine("    , T1.TM_YOTEI");
+            sb.AppendLine("    , T1.CD_MOKUTEKI");
+            sb.AppendLine("    , T1.MJ_MOKUP");
+            sb.AppendLine("    , T1.MJ_MEM");
+            sb.AppendLine("    , T1.CD_VCL");
+            sb.AppendLine("    , T1.CD_CSTMR");
+            sb.AppendLine("    , T1.CD_TODOID");
+            sb.AppendLine("    , T1.DD_HKYOTEI");
+            sb.AppendLine("    , T1.TM_HKYOTEI");
+            sb.AppendLine("    , T1.DD_SGYOED");
+            sb.AppendLine("    , T1.TM_SGYOED");
+            sb.AppendLine("    , T1.KJ_HANTENPO");
+            sb.AppendLine("    , T1.KJ_TANTO");
+            sb.AppendLine("    , T1.MJ_SNTAGYME");
+            sb.AppendLine("    , T1.CD_STATUS");
+            sb.AppendLine("    , T2.KJ_OKYAKUM");
+            sb.AppendLine("    , T2.KN_OKYAKUSE");
+            sb.AppendLine("    , T2.KN_OKYAKUME");
+            sb.AppendLine("    , T2.KJ_KYYOBIT1");
+            sb.AppendLine("    , T2.KJ_KYAYOBI1");
+            sb.AppendLine("    , T2.KJ_KYYOBIT2");
+            sb.AppendLine("    , T2.KJ_KYAYOBI2");
+            sb.AppendLine("    , T2.CD_STAFF");
+            sb.AppendLine("    , T2.CD_SKSISYA");
+            sb.AppendLine("    , T2.CD_KSNSYA");
+            sb.AppendLine("    , T2.CD_SKSIKINO");
+            sb.AppendLine("    , T2.CD_KSNKINO");
+            sb.AppendLine("    , T2.CD_DCSTMR");
+            sb.AppendLine("    , T3.DD_SYOTORO");
+            sb.AppendLine("    , T3.MJ_SYAMEI");
+            sb.AppendLine("    , T3.MJ_COLOR");
+            sb.AppendLine("FROM TVWL101T T1");
+            sb.AppendLine("  JOIN TVWL010T T2");
+            sb.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA");
+            sb.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
+            sb.AppendLine("  LEFT JOIN TVWL011T T3");
+            sb.AppendLine("     ON T1.CD_KAISYA = T3.CD_KAISYA");
+            sb.AppendLine("    AND T1.CD_CSTMR = T3.CD_CSTMR ");
+            sb.AppendLine("    AND T1.CD_VCL = T3.CD_VCL ");
+
+
+            //車両登録番号が空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
+            if (noSeiriNo != "")
+            {
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" T1.CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" AND T1.CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND T1.DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND T1.NO_NOSEIRI = :NO_NOSEIRI");
+                sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
+                sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
+                sb.AppendLine("  OR T1.KB_DELETE = '0')");
+                //sb.AppendLine(" AND T1.KB_TEMP = '1'");
+                //来店目的Viewに存在していることを条件とする。
+                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
+                sb.AppendLine(" ORDER BY");
+                sb.AppendLine(" T1.TM_YOTEI");
+                sb.AppendLine(",T1.CD_MOKUTEKI");
+                sb.AppendLine(",T1.CD_YOYAKU");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", kaisyaCode);
+                command.Add(":CD_TENPO", tenpoCode);
+                command.Add(":DT_YOYAKU", yoyakuDt);
+                command.Add(":NO_NOSEIRI", noSeiriNo);
+            }
+            else
+            {
+                //車両登録番号のいずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" T1.CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" AND T1.CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND T1.DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
+                sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
+                sb.AppendLine("  OR T1.KB_DELETE = '0')");
+                //sb.AppendLine(" AND T1.KB_TEMP = '1'");
+                //来店目的Viewに存在していることを条件とする。
+                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                sb.AppendLine(" T1.ORDER BY");
+                sb.AppendLine(" T1.TM_YOTEI");
+                sb.AppendLine(",T1.CD_MOKUTEKI");
+                sb.AppendLine(",T1.CD_YOYAKU");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", kaisyaCode);
+                command.Add(":CD_TENPO", tenpoCode);
+                command.Add(":DT_YOYAKU", yoyakuDt);
+            }
+
+            this.Fill(dt, command);
+            List<OptionReservationModel> list = new List<OptionReservationModel>();
+            CommonUtil.SetDTOListValueFromDataTable<OptionReservationModel>(list, dt);
+            
+            return list;
+        }
+
+        ///<summary>
+        /// 選択した予約候補と来店情報を紐づける
+        /// </summary>
+        /// <param name="CdYoyaku">予約ID</param>
+        /// <param name="MjRtmokuteki">来店通知来店目的名称</param>
+        /// <param name="CdTodoid">ToDoリストID</param>
+        /// <param name="CdUmokuteki">受付時来店目的コード</param>
+        /// <param name="MjUmokuteki">受付時来店目的名称</param>
+        /// <param name="DdUmodori">受付時戻り予定日</param>
+        /// <param name="TmUmodori">受付時戻り予定時間</param>
+        /// <param name="MjMem">メモ</param>
+        /// <param name="DdSgyoed">作業終了年月日</param>
+        /// <param name="TmSgyoed">作業終了時刻</param>
+        public int UpdateOptionReservationInfo(TVWL225TDTO updatelist)
+        {
+            
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("  CD_CSTMR = :CD_CSTMR");
+                    sql.AppendLine("  , KB_ONAJI = :KB_ONAJI");
+                    sql.AppendLine("  , KN_OKYAKUSE = :KN_OKYAKUSE");
+                    sql.AppendLine("  , KN_OKYAKUME = :KN_OKYAKUME");
+                    sql.AppendLine("  , KJ_OKYAKUM = :KJ_OKYAKUM");
+                    sql.AppendLine("  , KN_SIYOSEI = :KN_SIYOSEI");
+                    sql.AppendLine("  , KN_SIYOMEI = :KN_SIYOMEI");
+                    sql.AppendLine("  , KJ_SIYOM = :KJ_SIYOM");
+                    sql.AppendLine("  , KJ_TANSCMEI = :KJ_TANSCMEI");
+                    sql.AppendLine("  , KJ_TANSCPMEI = :KJ_TANSCPMEI");
+                    sql.AppendLine("  , KJ_KYYOBIT1 = :KJ_KYYOBIT1");
+                    sql.AppendLine("  , KJ_KYAYOBI1 = :KJ_KYAYOBI1");
+                    sql.AppendLine("  , KJ_KYYOBIT2 = :KJ_KYYOBIT2");
+                    sql.AppendLine("  , KJ_KYAYOBI2 = :KJ_KYAYOBI2");
+                    sql.AppendLine("  , CD_VCL = :CD_VCL");
+                    sql.AppendLine("  , MJ_SYASYU = :MJ_SYASYU");
+                    sql.AppendLine("  , MJ_COLOR = :MJ_COLOR");
+                    sql.AppendLine("  , DT_SHODO = :DT_SHODO");
+                    sql.AppendLine("  , MJ_KONYUTENPO = :MJ_KONYUTENPO");
+                    sql.AppendLine("  , FG_NEW = :FG_NEW");
+                    sql.AppendLine("  , FG_YOTEI = :FG_YOTEI");
+                    sql.AppendLine("  , CD_YOYAKU = :CD_YOYAKU");
+                    sql.AppendLine("  , FG_YOYAKU = :FG_YOYAKU");
+                    sql.AppendLine("  , MJ_RTMOKUTEKI = :MJ_RTMOKUTEKI");
+                    sql.AppendLine("  , CD_TODOID = :CD_TODOID");
+                    sql.AppendLine("  , FG_RYUUI = :FG_RYUUI");
+                    sql.AppendLine("  , FG_TOKUBETU = :FG_TOKUBETU");
+                    sql.AppendLine("  , FG_TANJYOBI = :FG_TANJYOBI");
+                    sql.AppendLine("  , FG_EKEA = :FG_EKEA");
+                    sql.AppendLine("  , CD_UKEST = :CD_UKEST");
+                    sql.AppendLine("  , CD_UMOKUTEKI = :CD_UMOKUTEKI");
+                    sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                    sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+                    sql.AppendLine("  , FG_KYUKEIGAISYUTU = :FG_KYUKEIGAISYUTU");
+                    sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
+                    sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
+                    sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
+                    sql.AppendLine("  , FG_SRAITEN = :FG_SRAITEN");
+                    sql.AppendLine("  , DT_ZRAITEN = :DT_ZRAITEN");
+                    sql.AppendLine("  , DT_KOSIN = :DT_KOSIN");
+                    sql.AppendLine("  , CD_SKSISYA = :CD_SKSISYA");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_SKSIKINO = :CD_SKSIKINO");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("  , MJ_MEM = :MJ_MEM");
+                    sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
+                    sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
+                    sql.AppendLine("  , DD_MIRAIYOTEI = :DD_MIRAIYOTEI");
+                    sql.AppendLine("  , TM_MIRAIYOTEI = :TM_MIRAIYOTEI");
+                    sql.AppendLine("  , MJ_MIRAIYOTEI = :MJ_MIRAIYOTEI");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_CSTMR", updatelist.CdCstmr);
+                    command.Add(":KB_ONAJI", updatelist.KbOnaji ?? "");
+                    command.Add(":KN_OKYAKUSE", updatelist.KnOkyakuse ?? "");
+                    command.Add(":KN_OKYAKUME", updatelist.KnOkyakume ?? "");
+                    command.Add(":KJ_OKYAKUM", updatelist.KjOkyakum ?? "");
+                    command.Add(":KN_SIYOSEI", updatelist.KnSiyosei ?? "");
+                    command.Add(":KN_SIYOMEI", updatelist.KnSiyomei ?? "");
+                    command.Add(":KJ_SIYOM", updatelist.KjSiyom ?? "");
+                    command.Add(":KJ_TANSCMEI", updatelist.KjTanscmei ?? "");
+                    command.Add(":KJ_TANSCPMEI", updatelist.KjTanscpmei ?? "");
+                    command.Add(":KJ_KYYOBIT1", updatelist.KjKyyobit1 ?? "");
+                    command.Add(":KJ_KYAYOBI1", updatelist.KjKyayobi1 ?? "");
+                    command.Add(":KJ_KYYOBIT2", updatelist.KjKyyobit2 ?? "");
+                    command.Add(":KJ_KYAYOBI2", updatelist.KjKyayobi2 ?? "");
+                    command.Add(":CD_VCL", updatelist.CdVcl);
+                    command.Add(":MJ_SYASYU", updatelist.MjSyasyu ?? "");
+                    command.Add(":MJ_COLOR", updatelist.MjColor ?? "");
+                    if (updatelist.DtShodo == null)
+                    {
+                        command.Add(":DT_SHODO", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DT_SHODO", updatelist.DtShodo);
+                    }
+                    command.Add(":MJ_KONYUTENPO", updatelist.MjKonyutenpo ?? "");
+                    command.Add(":FG_NEW", updatelist.FgNew ?? "");
+                    command.Add(":FG_YOTEI", updatelist.FgYotei ?? "");
+                    command.Add(":CD_YOYAKU", Convert.ToString(updatelist.CdYoyaku) ?? "");
+                    command.Add(":FG_YOYAKU", updatelist.FgYoyaku ?? "");
+                    command.Add(":MJ_RTMOKUTEKI", updatelist.MjRtmokuteki ?? "");
+                    if (string.IsNullOrWhiteSpace(Convert.ToString(updatelist.CdTodoid)))
+                    {
+                        command.Add(":CD_TODOID", 0);
+                    }
+                    else
+                    {
+                        command.Add(":CD_TODOID", updatelist.CdTodoid);
+                    }
+                    command.Add(":FG_RYUUI", updatelist.FgRyuui ?? "");
+                    command.Add(":FG_TOKUBETU", updatelist.FgTokubetu ?? "");
+                    command.Add(":FG_TANJYOBI", updatelist.FgTanjyobi ?? "");
+                    command.Add(":FG_EKEA", updatelist.FgEkea ?? "");
+                    command.Add(":CD_UKEST", updatelist.CdUkest ?? "");
+                    command.Add(":CD_UMOKUTEKI", updatelist.CdUmokuteki ?? "");
+                    command.Add(":MJ_UMOKUTEKI", updatelist.MjUmokuteki ?? "");
+                    command.Add(":KB_UMATIGAISYUTU", updatelist.KbUmatigaisyutu ?? "");
+                    command.Add(":FG_KYUKEIGAISYUTU", updatelist.FgKyukeigaisyutu ?? "");
+                    command.Add(":DD_UMODORI", updatelist.DdUmodori ?? "");
+                    command.Add(":TM_UMODORI", updatelist.TmUmodori ?? "");
+                    command.Add(":MJ_SNTAGYME", updatelist.MjSntagyme ?? "");
+                    command.Add(":FG_SRAITEN", updatelist.FgSraiten ?? "");
+                    if (updatelist.DtZraiten == null)
+                    {
+                        command.Add(":DT_ZRAITEN", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DT_ZRAITEN", updatelist.DtZraiten);
+                    }
+                    command.Add(":DT_KOSIN", updatelist.DtKosin);
+                    command.Add(":CD_SKSISYA", updatelist.CdSksisya ?? "");
+                    command.Add(":CD_KSNSYA", updatelist.CdKsnsya ?? "");
+                    command.Add(":CD_SKSIKINO", updatelist.CdSksikino ?? "");
+                    command.Add(":CD_KSNKINO", updatelist.CdKsnkino ?? "");
+                    command.Add(":MJ_MEM", updatelist.MjMem ?? "");
+                    command.Add(":DD_SGYOED", updatelist.DdSgyoed ?? "");
+                    command.Add(":TM_SGYOED", updatelist.TmSgyoed ?? "");
+                    command.Add(":DD_MIRAIYOTEI", updatelist.DdMiraiyotei ?? "");
+                    command.Add(":TM_MIRAIYOTEI", updatelist.TmMiraiyotei ?? "");
+                    command.Add(":MJ_MIRAIYOTEI", updatelist.MjMiraiyotei ?? "");
+                    command.Add(":CD_RTT", updatelist.CdRtt);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
     }
 }

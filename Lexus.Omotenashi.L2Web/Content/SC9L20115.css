@@ -1838,32 +1838,32 @@ settingpopup */
     
 }
 
-#DeleteListArea, #VisitHistoryListArea {
-    position: absolute;
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(0, 0, 0);
-    border-radius: 3px;
-    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
-    display: none;
-    z-index: 501;
-    left: 452px;
-    top: 177px;
-    width: 1446px;
-    height: 791px;
+#DeleteListArea, #VisitHistoryListArea, #OptionReservationListArea {
+  position: absolute;
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgb(0, 0, 0);
+  border-radius: 3px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
+  display: none;
+  z-index: 501;
+  left: 452px;
+  top: 177px;
+  width: 1446px;
+  height: 791px;
 }
 
-#DeleteList, #VisitHistoryList {
-    top: 55px;
-    height: 741px;
-    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    border-width: 1px;
-    border-color: rgb(0, 0, 0);
+#DeleteList, #VisitHistoryList, OptionReservationList {
+  top: 55px;
+  height: 741px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  border-width: 1px;
+  border-color: rgb(0, 0, 0);
 }
 /*=======================================================
 popupContentsArea */
@@ -2204,6 +2204,10 @@ Add */
     width: 110px
 }
 
+.kohoBtn {
+  z-index: 15;
+}
+
 .chip-reaction-left {
 	position: absolute;
 	top: 0px;
@@ -2464,4 +2468,92 @@ Add */
     font-size: 21px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     color: #FFC000;
+}
+
+/*===================予約候補一覧ポップアップ======================*/
+.ResvChip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.optiontable {
+    width: 1050px;
+    text-align: center;
+    border: 1px solid #0d0d0d;
+}
+
+    .optiontable th {
+        background-color: #2a2727;
+    }
+
+    .optiontable td {
+        background-color: #999696;
+    }
+
+/* 下部ボタン */
+#detailsbox-btn {
+    width: 565px;
+    height: 47px;
+    margin: 0 auto;
+}
+
+#detailsbox-btn .btn-box-left {
+    float: left;
+    width: 274px;
+    height: 47px;
+    font-size: 21px;
+    line-height: 50px;
+    font-weight: bold;
+    background-image: url(../Image/calendarButton2.png);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+
+#detailsbox-btn .btn-box-right {
+    float: right;
+    width: 274px;
+    height: 47px;
+    font-size: 21px;
+    line-height: 50px;
+    font-weight: bold;
+    background-image: url(../Image/calendarButton2.png);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+
+.graybutton {
+    background: url("../Image/button_gray.png") no-repeat center;
+    background-size: 103% 110%;
+    color: rgba(235, 235, 235,0.5);
+    pointer-events: none;
+}
+
+/* 背景 */
+
+.CandidateReservation {
+    background-color: rgb(208,208,208);
+    position: absolute;
+    width: 1440px;
+    height: 791px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.OptionCustomer {
+    background-color: rgb(114 109 109);
+    position: absolute;
+    width: 1350px;
+    height: 700px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 20px;
 }

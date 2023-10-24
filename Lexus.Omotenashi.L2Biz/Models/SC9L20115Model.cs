@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -168,7 +169,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         public string KbWashManage { get; set; }
 
+        /// <summary>
+        /// 予約候補リスト
+        /// </summary>
+        public List<OptionReservationModel> ReservationList { get; set; }
         #endregion
+
+        /// <summary>
+        /// 選択したお客様情報
+        /// </summary>
+        public SC9L20115VisitChipData OptionCustomerInfo { get; set; }
 
         #region 公開関数
 

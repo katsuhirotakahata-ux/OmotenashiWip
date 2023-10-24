@@ -308,6 +308,80 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 来店通知と紐づく仮予約件数を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="type">取得区分(00:来店, 10:削除)</param>
+        /// <param name="excludedCameraList">除外カメラコードリスト</param>
+        /// <returns>来店通知情報</returns>
+        public int GetYoyakuKohoCount(string cdKaisya,string cdTenpo,string dtYoyaku,string NoNoseiri)
+        {
+            int count = -1;
+            string Noseiri = NoNoseiri.PadLeft(4, '0');
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("SELECT");
+                sb.AppendLine(" COUNT(DISTINCT CD_CSTMR)");
+                sb.AppendLine("FROM");
+                sb.AppendLine(" TVWL101T");
+
+                //車両登録番号が空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
+                if (Noseiri != "")
+                {
+                    sb.AppendLine(" WHERE");
+                    sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                    sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                    sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                    sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
+                    sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                    sb.AppendLine(" AND (KB_DELETE IS NULL");
+                    sb.AppendLine("  OR KB_DELETE = '0')");
+                    //来店目的Viewに存在していることを条件とする。
+                    sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                    sb.AppendLine(" ORDER BY");
+                    sb.AppendLine(" TM_YOTEI");
+                    sb.AppendLine(",CD_MOKUTEKI");
+                    sb.AppendLine(",CD_YOYAKU");
+
+                    command.CommandText = sb.ToString();
+                    command.Add(":CD_KAISYA", cdKaisya);
+                    command.Add(":CD_TENPO", cdTenpo);
+                    command.Add(":DT_YOYAKU", dtYoyaku);
+                    command.Add(":NO_NOSEIRI", Noseiri);
+                }
+                else
+                {
+                    //車両登録番号のいずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
+                    sb.AppendLine(" WHERE");
+                    sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                    sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                    sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                    sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                    sb.AppendLine(" AND (KB_DELETE IS NULL");
+                    sb.AppendLine("  OR KB_DELETE = '0')");
+                    //来店目的Viewに存在していることを条件とする。
+                    sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                    sb.AppendLine(" ORDER BY");
+                    sb.AppendLine(" TM_YOTEI");
+                    sb.AppendLine(",CD_MOKUTEKI");
+                    sb.AppendLine(",CD_YOYAKU");
+
+                    command.CommandText = sb.ToString();
+                    command.Add(":CD_KAISYA", cdKaisya);
+                    command.Add(":CD_TENPO", cdTenpo);
+                    command.Add(":DT_YOYAKU", dtYoyaku);
+                }
+                // 実行
+                count = Convert.ToInt32(this.ExecuteScalar(command));
+            }
+            return count;
+        }
+
+        /// <summary>
         /// 来店目的情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -347,6 +421,8 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
+
+
 
         /// <summary>
         /// アンドン情報を取得

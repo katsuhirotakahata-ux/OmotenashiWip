@@ -39,12 +39,22 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetVisitNoticeList(string kaisyaCd, string tenpoCd, string type, string[] excludedCameraList = null);
 
         /// <summary>
+        /// 予約候補件数取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtYoyaku">予約日</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <returns>件数</returns>
+        int GetYoyakuKohoCount(string cdKaisya, string cdTenpo, string dtYoyaku, string NoNoseiri);
+
+        /// <summary>
         /// 来店目的情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>来店目的情報</returns>
         DataTable GetRaitenmokutekiList(string kaisyaCd, string tenpoCd);
-
+        
         /// <summary>
         /// アンドン情報を取得
         /// <param name="kaisyaCd">会社コード</param>
