@@ -743,6 +743,9 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                         sb.AppendLine("  UPDATE TVWL101T");
                         sb.AppendLine("  SET TVWL101T.KB_DELETE = '1' ");
+                        sb.AppendLine("    , DT_KOSIN = SYSDATE");
+                        sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
+                        sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
                         sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                         sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
                         sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause + ")");
@@ -751,6 +754,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         //パラメータ構築
                         command.Add(":CD_KAISYA", kaisya);
                         command.Add(":CD_TENPO", tenpo);
+                        command.Add(":CD_KSNSYA", this.ProgramId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);

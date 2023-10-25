@@ -467,18 +467,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime DtSyukoyt { get; set; }
 
         /// <summary>
-        /// 当日担当コード
-        /// </summary>
-        [Column("CD_TNTTOJI")]
-        public string CdTnttoji { get; set; }
-
-        /// <summary>
-        /// Cカルテ印刷日
-        /// </summary>
-        [Column("DT_CKARTE")]
-        public string DtCkarte { get; set; }
-
-        /// <summary>
         /// SMB予約明細ID
         /// </summary>
         [Column("CD_YOYKMSAI")]

@@ -2358,7 +2358,7 @@ Add */
     font-weight: bold;
     text-align: center;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-    width: 123px;
+    width: 120px;
     height: 91px;
     float: left;
     margin-top: 3px;
@@ -2372,14 +2372,14 @@ Add */
 }
 
     .purposeChip > div img {
-        width: 117px;
+        width: 114px;
         height: 85px;
     }
 
 
 .purposeName {
     position: absolute;
-    width: 119px;
+    width: 116px;
     height: 85px;
     line-height: 86px;
     font-size: 23px;
@@ -2389,7 +2389,7 @@ Add */
 
 .purposeName-2line {
     position: absolute;
-    width: 119px;
+    width: 116px;
     height: 85px;
     line-height: 43px;
     font-size: 23px;

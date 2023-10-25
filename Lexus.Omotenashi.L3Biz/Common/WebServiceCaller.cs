@@ -2,15 +2,8 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Models.Api;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.IO;
-using System.Linq;
-using System.Net;
 using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
 using System.Xml.Serialization;
 
 namespace Lexus.Common
@@ -22,6 +15,11 @@ namespace Lexus.Common
     /// <typeparam name="ResponseT"></typeparam>
     public class WebServiceCaller<RequestT, ResponseT>
     {
+        /// <summary>
+        /// HTTPクライアント
+        /// </summary>
+        private static HttpClient Client { get; } = new HttpClient();
+
         /// <summary>
         /// XMLコンテンツをポストするときのキー名
         /// </summary>
@@ -64,10 +62,9 @@ namespace Lexus.Common
             var rcvDate = DateTime.Now;
             Log.Info(string.Format("CallWebService Begin. appId:{0}, requestUri:{1}, rcvDate:{2}, content:{3}", appId, requestUri, rcvDate, content));
 
-            var client = new HttpClient();
             try
             {
-                var messageResponse = client.PostAsync(requestUri, content).Result;
+                var messageResponse = Client.PostAsync(requestUri, content).Result;
                 if (!messageResponse.IsSuccessStatusCode)
                 {
                     throw new ApplicationException(messageResponse.ToString());
