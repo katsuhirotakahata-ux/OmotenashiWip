@@ -2283,7 +2283,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
                     copyNotifyVisitModel = l0ServiceContext.NotifyVisitService.GetCopyRaitenTuti(notifyVisitModel, copyReservation);
 
-                    if(copyNotifyVisitModel != null)
+                    if(copyNotifyVisitModel.CdKaisya != null)
                     {
                         //複製先来店通知が存在する場合
 
