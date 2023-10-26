@@ -4,26 +4,31 @@
 <div id="OptionReservationList" class="visitScroll">
     <div class="CandidateReservation">
         <div class="OptionCustomer">
-            <div class="optioncustomerinfo">選択したお客様情報</div>
-  @{ 
-                if (Model != null && Model.OptionCustomerInfo != null)
-  {
-                    if (string.IsNullOrWhiteSpace(Model.OptionCustomerInfo.MjVclpicnm))
-    {
-                        <img src="@Url.Content("~/Image/SC9L20115/Car000.png")" alt="車両画像" />
-                    }
-                    else
+                <div class="optioncstinfo">選択したお客様情報</div>
+            <div  class="OptionCustomerInfo">
+                @{
+                    if (Model != null && Model.OptionCustomerInfo != null)
                     {
-                        <img src=@Model.OptionCustomerInfo.MjVclpicnm alt="車両画像" />
+                        var option = Model.OptionCustomerInfo;
+                        <div class="detailpic">
+                            @if (!string.IsNullOrWhiteSpace(option.MjSkaoimg))
+                            {
+                                <img src='@Url.Content(option.MjSkaoimg)' style="width: 145px; height: 170px;"/>
+                            }
+                            else
+                            {
+                                <img src="@Url.Content(option.MjVclpicnm)" onerror='this.src ="@Url.Content("~/Image/SC9L20115/Car000.png")"' style="width: 300px; height: 170px;" />
+                            }
+                        </div>
+                        <div class="detailinfo">
+                            <div>ご来店時間：@Model.GetDisplayValueOfTime(option.DtKenti) （入口）</div>
+                            <div>お客様名：@option.KjOkyakum</div>
+                            <div>車両登録No：@option.KjRikusim @option.KbNosyasyu @option.CdNogyotai @option.NoNoseiri</div>
+                            <input type="hidden" id="CdRtt" value="@option.CdRtt" />
+                        </div>
                     }
-                    <div>ご来店時間：@Model.GetDisplayValueOfTime(Model.OptionCustomerInfo.DtKenti) （入口）</div>
-                    <div>お客様名：@Model.OptionCustomerInfo.KjOkyakum</div>
-                    <div>
-                        車両登録No：@Model.OptionCustomerInfo.KjRikusim @Model.OptionCustomerInfo.KbNosyasyu @Model.OptionCustomerInfo.CdNogyotai @Model.OptionCustomerInfo.NoNoseiri
-                    </div>
-                    <input type="hidden" id="CdRtt" value="@Model.OptionCustomerInfo.CdRtt" />
                 }
-            }
+            </div>
 
             <div class="optioncustomerinfo">予約候補一覧</div>
 
@@ -31,7 +36,7 @@
                 if (Model != null && Model.ReservationList != null)
                 {
                     int i = 0;
-      <div class="ResvChip">
+                    <div class="ResvChip">
                         <table class="optiontable">
                             <tr>
                                 <th>選択</th>
@@ -40,7 +45,7 @@
                                 <th>名前</th>
                                 <th>来店目的</th>
                             </tr>
-                            
+
                             @foreach (var item in Model.ReservationList)
                             {
                                 string dtyoyaku = Model.ReservationList[i].DtYoyaku.Insert(4, "/");
@@ -64,10 +69,7 @@
                                             <input type="hidden" id="MjMem" value="@item.MjMem" />
                                             <input type="hidden" id="DdSgyoed" value="@item.DdSgyoed" />
                                             <input type="hidden" id="TmSgyoed" value="@item.TmSgyoed" />
-                                            <input type="hidden" id="KjHantenpo" value="@item.KjHantenpo" />
-                                            <input type="hidden" id="KjTanto" value="@item.KjTanto" />
                                             <input type="hidden" id="MjSntagyme" value="@item.MjSntagyme" />
-                                            <input type="hidden" id="CdStatus" value="@item.CdStatus" />
                                             <input type="hidden" id="KjKyyobit1" value="@item.KjKyyobit1" />
                                             <input type="hidden" id="KjKyayobi1" value="@item.KjKyayobi1" />
                                             <input type="hidden" id="KjKyyobit2" value="@item.KjKyyobit2" />
@@ -84,7 +86,7 @@
                                             <input type="hidden" id="MjRtmokuteki" value="@item.MjRtmokuteki" />
                                             <input type="hidden" id="FgYoyaku" value="@item.FgYoyaku" />
                                             <input type="hidden" id="CdVcl" value="@item.CdVcl" />
-      </div>
+                                        </div>
 
                                     </td>
                                     <td>
@@ -102,16 +104,16 @@
                                 </tr>
 
                                 i++;
-    }
+                            }
                         </table>
                     </div>
                     <div id="detailsbox-btn">
                         <div class="btn-box-right SC9L00115-cancel" id="ReservationListCancelbtn">キャンセル</div>
                         <div class="btn-box-left SC9L00115-commit graybutton" id="Reflectionbtn">反映</div>
                     </div>
-  }
-  }
-        
+                }
+            }
+
         </div>
     </div>
 </div>

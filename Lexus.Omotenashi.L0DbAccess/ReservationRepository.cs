@@ -372,24 +372,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    , T1.TM_HKYOTEI");
             sb.AppendLine("    , T1.DD_SGYOED");
             sb.AppendLine("    , T1.TM_SGYOED");
-            sb.AppendLine("    , T1.KJ_HANTENPO");
-            sb.AppendLine("    , T1.KJ_TANTO");
             sb.AppendLine("    , T1.MJ_SNTAGYME");
-            sb.AppendLine("    , T1.CD_STATUS");
-            sb.AppendLine("    , T2.KJ_OKYAKUM");
+            sb.AppendLine("    , T1.DD_SYODOTOR");
+            sb.AppendLine("    , T1.CD_SKSISYA");
+            sb.AppendLine("    , T1.CD_KSNSYA");
+            sb.AppendLine("    , T1.CD_SKSIKINO");
+            sb.AppendLine("    , T1.CD_KSNKINO");
             sb.AppendLine("    , T2.KN_OKYAKUSE");
             sb.AppendLine("    , T2.KN_OKYAKUME");
+            sb.AppendLine("    , T2.KJ_OKYAKUM");
             sb.AppendLine("    , T2.KJ_KYYOBIT1");
             sb.AppendLine("    , T2.KJ_KYAYOBI1");
             sb.AppendLine("    , T2.KJ_KYYOBIT2");
             sb.AppendLine("    , T2.KJ_KYAYOBI2");
             sb.AppendLine("    , T2.CD_STAFF");
-            sb.AppendLine("    , T2.CD_SKSISYA");
-            sb.AppendLine("    , T2.CD_KSNSYA");
-            sb.AppendLine("    , T2.CD_SKSIKINO");
-            sb.AppendLine("    , T2.CD_KSNKINO");
             sb.AppendLine("    , T2.CD_DCSTMR");
-            sb.AppendLine("    , T3.DD_SYOTORO");
             sb.AppendLine("    , T3.MJ_SYAMEI");
             sb.AppendLine("    , T3.MJ_COLOR");
             sb.AppendLine("FROM TVWL101T T1");
@@ -413,7 +410,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
                 sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
                 sb.AppendLine("  OR T1.KB_DELETE = '0')");
-                //sb.AppendLine(" AND T1.KB_TEMP = '1'");
+                sb.AppendLine(" AND T1.KB_TEMP = '1'");
                 //来店目的Viewに存在していることを条件とする。
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
                 sb.AppendLine(" ORDER BY");
@@ -437,7 +434,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
                 sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
                 sb.AppendLine("  OR T1.KB_DELETE = '0')");
-                //sb.AppendLine(" AND T1.KB_TEMP = '1'");
+                sb.AppendLine(" AND T1.KB_TEMP = '1'");
                 //来店目的Viewに存在していることを条件とする。
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sb.AppendLine(" T1.ORDER BY");

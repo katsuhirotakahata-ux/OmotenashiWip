@@ -1276,52 +1276,76 @@ function ChangeButtonActive() {
 $(document).on("click", "#Reflectionbtn", function () {
     var optionyoyaku = $("input[name='option-reservation']:checked");
     var parentdiv = optionyoyaku.parent();
-
-    var list = [
-        optionyoyaku.val(),
-        $(parentdiv).find("#CdKaisya").val(),
-        $(parentdiv).find("#CdTenpo").val(),
-        $(parentdiv).find("#KnOkyakuse").val(),
-        $(parentdiv).find("#KnOkyakume").val(),
-        $(parentdiv).find("#KjOkyakum").val(),
-        $(parentdiv).find("#CdUmokuteki").val(),
-        $(parentdiv).find("#MjUmokuteki").val(),
-        $(parentdiv).find("#MjMem").val(),
-        $(parentdiv).find("#CdCstmr").val(),
-        $(parentdiv).find("#CdTodoid").val(),
-        $(parentdiv).find("#DdUmodori").val(),
-        $(parentdiv).find("#TmUmodori").val(),
-        $(parentdiv).find("#DdSgyoed").val(),
-        $(parentdiv).find("#TmSgyoed").val(),
-        $(parentdiv).find("#KjHantenpo").val(),
-        $(parentdiv).find("#KjTanto").val(),
-        $(parentdiv).find("#MjSntagyme").val(),
-        $(parentdiv).find("#CdStatus").val(),
-        $(parentdiv).find("#KjKyyobit1").val(),
-        $(parentdiv).find("#KjKyayobi1").val(),
-        $(parentdiv).find("#KjKyyobit2").val(),
-        $(parentdiv).find("#KjKyayobi2").val(),
-        $(parentdiv).find("#CdStaff").val(),
-        $(parentdiv).find("#CdSksisya").val(),
-        $(parentdiv).find("#CdKsnsya").val(),
-        $(parentdiv).find("#CdSksikino").val(),
-        $(parentdiv).find("#CdKsnkino").val(),
-        $(parentdiv).find("#CdDcstmr").val(),
-        $(parentdiv).find("#DdSyotoro").val(),
-        $(parentdiv).find("#MjSyamei").val(),
-        $(parentdiv).find("#MjColor").val(),
-        $(parentdiv).find("#MjRtmokuteki").val(),
-        $(parentdiv).find("#FgYoyaku").val(),
-        $(parentdiv).find("#CdVcl").val(),
-        $("#CdRtt").val()
-    ]
+    var cdYoyaku = optionyoyaku.val();
+    var cdKaisya = $(parentdiv).find("#CdKaisya").val();
+    var cdTenpo = $(parentdiv).find("#CdTenpo").val();
+    var knOkyakuse = $(parentdiv).find("#KnOkyakuse").val();
+    var knOkyakume = $(parentdiv).find("#KnOkyakume").val();
+    var kjOkyakum = $(parentdiv).find("#KjOkyakum").val();
+    var cdUmokuteki = $(parentdiv).find("#CdUmokuteki").val();
+    var mjUmokuteki = $(parentdiv).find("#MjUmokuteki").val();
+    var mjMem = $(parentdiv).find("#MjMem").val();
+    var cdCstmr = $(parentdiv).find("#CdCstmr").val();
+    var cdTodoid = $(parentdiv).find("#CdTodoid").val();
+    var ddUmodori = $(parentdiv).find("#DdUmodori").val();
+    var tmUmodori = $(parentdiv).find("#TmUmodori").val();
+    var ddSgyoed = $(parentdiv).find("#DdSgyoed").val();
+    var tmSgyoed = $(parentdiv).find("#TmSgyoed").val();
+    var mjSntagyme = $(parentdiv).find("#MjSntagyme").val();
+    var kjKyyobit1 = $(parentdiv).find("#KjKyyobit1").val();
+    var kjKyayobi1 = $(parentdiv).find("#KjKyayobi1").val();
+    var kjKyyobit2 = $(parentdiv).find("#KjKyyobit2").val();
+    var kjKyayobi2 = $(parentdiv).find("#KjKyayobi2").val();
+    var cdStaff = $(parentdiv).find("#CdStaff").val();
+    var cdSksisya = $(parentdiv).find("#CdSksisya").val();
+    var cdKsnsya = $(parentdiv).find("#CdKsnsya").val();
+    var cdSksikino = $(parentdiv).find("#CdSksikino").val();
+    var cdKsnkino = $(parentdiv).find("#CdKsnkino").val();
+    var cdDcstmr = $(parentdiv).find("#CdDcstmr").val();
+    var dtShodo = $(parentdiv).find("#DdSyotoro").val();
+    var mjSyasyu = $(parentdiv).find("#MjSyamei").val();
+    var mjColor = $(parentdiv).find("#MjColor").val();
+    var mjRtmokuteki = $(parentdiv).find("#MjRtmokuteki").val();
+    var fgYoyaku = $(parentdiv).find("#FgYoyaku").val();
+    var cdVcl = $(parentdiv).find("#CdVcl").val();
+    var cdRtt = $("#CdRtt").val();
     
-    console.log(optionyoyaku);
-
     try {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         var param = {
-            sendlist:list
+            cdYoyaku: cdYoyaku,
+            cdKaisya: cdKaisya,
+            cdTenpo: cdTenpo,
+            knOkyakuse: knOkyakuse,
+            knOkyakume: knOkyakume,
+            kjOkyakum: kjOkyakum,
+            cdUmokuteki: cdUmokuteki,
+            mjUmokuteki: mjUmokuteki,
+            mjMem: mjMem,
+            cdCstmr: cdCstmr,
+            cdTodoid: cdTodoid,
+            ddUmodori: ddUmodori,
+            tmUmodori: tmUmodori,
+            ddSgyoed: ddSgyoed,
+            tmSgyoed: tmSgyoed,
+            mjSntagyme: mjSntagyme,
+            kjKyyobit1: kjKyyobit1,
+            kjKyayobi1: kjKyayobi1,
+            kjKyyobit2: kjKyyobit2,
+            kjKyayobi2: kjKyayobi2,
+            cdStaff: cdStaff,
+            cdSksisya: cdSksisya,
+            cdKsnsya: cdKsnsya,
+            cdSksikino: cdSksikino,
+            cdKsnkino: cdKsnkino,
+            cdDcstmr: cdDcstmr,
+            dtShodo: dtShodo,
+            mjSyasyu: mjSyasyu,
+            mjColor: mjColor,
+            mjRtmokuteki: mjRtmokuteki,
+            fgYoyaku: fgYoyaku,
+            cdVcl: cdVcl,
+            cdRtt: cdRtt
         }
 
         var hideLoading = function () {
@@ -1329,22 +1353,25 @@ $(document).on("click", "#Reflectionbtn", function () {
         };
         var action = L2Common.createTryAction(function (data) {
             if (data.ResultCode != "0") {
-                // 異常終了時
-                ShowMessage(data.Message);
+                // 異常終了時、Messageを表示
+                alert(data.Message);
+                $("#OptionReservationListArea").hide();
+                $('#SC9L20115-MainOverlay').hide();
             }
-            $("#OptionReservationListArea").hide();
-            $('#SC9L20115-MainOverlay').hide();
-            //$(".popupMainArea").html(data);
+            else {
+                $("#OptionReservationListArea").hide();
+                $('#SC9L20115-MainOverlay').hide();
+            }
             ReloadAll();
-        }, null, hideLoading);
+        }, hideLoading, null);
 
-        // 来店通知リスト取得
+        //反映処理
         L2Common.executePost(
             SC9L20115.ACTIONS.REFLECTION_OPTION_RESERVATION,
             param
-        ).done(action).fail(function (data) {
+        ).done(action
+        ).fail(function (data) {
             console.log(data);
-            // エリア更新
         }).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
@@ -1625,8 +1652,8 @@ function ReloadOptionReservationList(loadType, targetChip) {
     var kbNosyasyu = $(targetChip).find("#KbNosyasyu").val();
     var cdNogyotai = $(targetChip).find("#CdNogyotai").val();
     var mjVclpicnm = $(targetChip).find("#MjVclpicnm").val();
-    var cdRtt = $(targetChip).find("#RaitenTutiId").val();
-    var fgYotei = $(targetChip).find("#FgYotei").val();
+    var mjSkaoimg = $(targetChip).find("#MjSkaoimg").val();
+    var cdRtt = $(targetChip).find("#RaitenTutiId").val(); 
 
     try {
         OpenLoadingIcon(loadType);
@@ -1640,8 +1667,8 @@ function ReloadOptionReservationList(loadType, targetChip) {
             kbNosyasyu: kbNosyasyu,
             cdNogyotai: cdNogyotai,
             mjVclpicnm: mjVclpicnm,
-            cdRtt: cdRtt,
-            fgYotei: fgYotei
+            mjSkaoimg: mjSkaoimg,
+            cdRtt: cdRtt
         }
         var hideLoading = function () {
             CloseLoadingIcon(loadType);
