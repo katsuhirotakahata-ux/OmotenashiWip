@@ -133,6 +133,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T101.KB_SENSHA = ORIG.KB_SENSHA");
                     sb.AppendLine("    , T101.KB_TOROKMOT = ORIG.KB_TOROKMOT");
                     sb.AppendLine("    , T101.CD_YOYKMSAI = ORIG.CD_YOYKMSAI");
+                    sb.AppendLine("    , T101.KB_TEMP = ORIG.KB_TEMP");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
                     sb.AppendLine("    CD_YOYAKU");
@@ -208,6 +209,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_TOROKMOT");
                     sb.AppendLine("    , CD_ORIGYOYAKU");
                     sb.AppendLine("    , KB_COPY");
+                    sb.AppendLine("    , KB_TEMP");
                     sb.AppendLine(")");
                     sb.AppendLine("VALUES (");
                     sb.AppendLine("    TVWL101S.nextval");
@@ -283,6 +285,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , ORIG.KB_TOROKMOT");
                     sb.AppendLine("    , ORIG.CD_YOYAKU");
                     sb.AppendLine("    , :COPY");
+                    sb.AppendLine("    , ORIG.KB_TEMP");
                     sb.AppendLine(")");
                     command.CommandText = sb.ToString();
                     command.Add(":CD_FROMKAISYA", cdFromKaisya);

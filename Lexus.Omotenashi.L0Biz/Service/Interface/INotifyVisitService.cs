@@ -55,6 +55,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, ref TVWL010TDTO customerEntity);
 
         /// <summary>
+        /// 来店通知から複製先店舗の来店通知を検索
+        /// </summary>
+        /// <param name="notifyVisitModel">来店通知</param>
+        /// <returns>複製先の来店通知</returns>
+        NotifyVisitModel GetCopyRaitenTuti(NotifyVisitModel notifyVisitModel, VisitPurposeModel copyReservation);
+
+        /// <summary>
         /// おもてなしDB更新処理
         /// </summary>
         /// <param name="customerEntity">おもてなし_顧客基本</param>

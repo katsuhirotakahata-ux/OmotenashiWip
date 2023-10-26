@@ -47,6 +47,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetCdkanrencstmr(decimal CdVcl, decimal CdCstmr);
 
         /// <summary>
+        /// 複製先予約を取得
+        /// </summary>
+        /// <param name="CdYoyaku">予約ID</param>
+        /// <returns></returns>
+        DataTable GetCopyReservation(decimal CdYoyaku);
+
+        /// <summary>
         /// 使用者名取得
         /// </summary>
         /// <param name="CdCstmr">顧客ID</param>
@@ -147,11 +154,32 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 来店通知物理削除
         /// </summary>
-        /// <param name="CdRtt"></param>
-        /// <param name="tx"></param>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <param name="tx">トランザクション</param>
         /// <returns></returns>
         int DeleteRaitenTuti(decimal CdRtt, DbTransaction tx);
-        
+
+        /// <summary>
+        /// 複製先来店通知取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="DtKenti">検知日時</param>
+        /// <param name="KjRikusim">陸支</param>
+        /// <param name="KbNosyasyu">車種区分</param>
+        /// <param name="CdNogyotai">業態コード</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <returns></returns>
+        DataTable GetCopyRaitenTuti(string CdKaisya, string CdTenpo, DateTime DtKenti, string KjRikusim, string KbNosyasyu, string CdNogyotai, string NoNoseiri);
+
+        /// <summary>
+        /// 申し送りリストの更新 
+        /// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
+        /// <param name="tx">トランザクション</param>
+        /// <returns></returns>
+        int UpdateTVWL022T(decimal CdRtt, DbTransaction tx);
+
         /// <summary>
         /// 顧客予備区分のタイトルと値名称の取得
         /// </summary>

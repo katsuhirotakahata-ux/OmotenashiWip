@@ -18,6 +18,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Reflection;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
+using Lexus.Omotenashi.Common.DbUtil;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -949,6 +950,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 try
                 {
                     int cnt = this.DbContext.NotifyVisitRepository.DeleteRaitenTuti(CdRtt, transaction);
+                    int TVWL022Tcnt = this.DbContext.NotifyVisitRepository.UpdateTVWL022T(CdRtt, transaction);
                 }
                 catch (Exception)
                 {
@@ -1069,6 +1071,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw;
             }
         }
+
+        /// <summary>
+        /// 来店通知から複製先店舗の来店通知を検索
+        /// </summary>
+        /// <param name="notifyVisitModel">来店通知</param>
+        /// <returns>複製先の来店通知</returns>
+        public NotifyVisitModel GetCopyRaitenTuti(NotifyVisitModel notifyVisitModel, VisitPurposeModel copyReservation)
+        {
+            NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
+
+            DataTable dt = new DataTable();
+
+            if (String.IsNullOrEmpty(copyReservation.CdKaisya) || String.IsNullOrEmpty(copyReservation.CdTenpo) || notifyVisitModel.DtKenti == null || 
+                String.IsNullOrEmpty(notifyVisitModel.KjRikusim) || String.IsNullOrEmpty(notifyVisitModel.KbNosyasyu) || 
+                String.IsNullOrEmpty(notifyVisitModel.CdNogyotai) || String.IsNullOrEmpty(notifyVisitModel.NoNoseiri))
+            {
+                return null;
+            }
+
+            dt = this.DbContext.NotifyVisitRepository.GetCopyRaitenTuti(copyReservation.CdKaisya, copyReservation.CdTenpo,
+                notifyVisitModel.DtKenti, notifyVisitModel.KjRikusim, notifyVisitModel.KbNosyasyu, notifyVisitModel.CdNogyotai, notifyVisitModel.NoNoseiri);
+
+            CommonUtil.SetDTOValueFromDataTable(copyNotifyVisitModel,dt);
+
+            return copyNotifyVisitModel;
+        }
+
 
         /// <summary>
         /// おもてなしDB更新処理

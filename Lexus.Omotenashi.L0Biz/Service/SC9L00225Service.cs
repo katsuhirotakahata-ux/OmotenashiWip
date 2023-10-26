@@ -650,13 +650,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             //お客様属性取得呼び出し
             this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, DB_KBN.OMTNS, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, OutCdCstmr.Value);
-            string delstr = oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\" + oldNotifyVisitModel.CdGcamera.Trim() + "\\";
+
+            string delstr;
+            if (String.IsNullOrEmpty(oldNotifyVisitModel.CdGcamera))
+            {
+                delstr = oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\";
+            }
+            else
+            {
+                delstr = oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\" + oldNotifyVisitModel.CdGcamera.Trim() + "\\";
+            }
             oldNotifyVisitModel.MjVclpicnm = oldNotifyVisitModel.MjVclpicnm.Replace(delstr,"");
             // 来店通知処理
             TVWL225TDTO notifyEntity = new TVWL225TDTO()
             {
-                CdKaisya = kaisyaCd,
-                CdTenpo = tenpoCd,
+                CdKaisya = oldNotifyVisitModel.CdKaisya,
+                CdTenpo = oldNotifyVisitModel.CdTenpo,
                 DtKenti = oldNotifyVisitModel.DtKenti,
                 KjRikusim = oldNotifyVisitModel.KjRikusim,
                 KbNosyasyu = oldNotifyVisitModel.KbNosyasyu,
