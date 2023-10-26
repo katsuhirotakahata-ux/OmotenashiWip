@@ -2496,39 +2496,86 @@ Add */
 /*===================予約候補一覧ポップアップ======================*/
 .OptionCustomerInfo {
     display: flex;
-    margin-top: 30px;
+    margin-top: 10px;
+    height: 230px;
+    align-items: center;
+}
+
+.optioncstinfo {
+    margin-left: 3%;
 }
 
 .detailpic {
     width: 350px;
-    height: 200px;
-    margin-right: 20%;
+    margin-right: 15%;
+    margin-left: 8%;
 }
 
 .detailinfo div {
     margin-bottom: 10px;
 }
 
+.optioncustomerinfo {
+    margin-left: 3%;
+}
+
 .ResvChip {
     display: flex;
     justify-content: center;
-    align-items: center;
+    margin-top: 10px;
     margin-bottom: 30px;
+    height: 270px;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
-.optiontable {
-    width: 1050px;
+table {
+    width: 1280px;
+    height: 60px;
     text-align: center;
-    border: 1px solid #0d0d0d;
+    border: 1px solid #525252;
+    display: table;
+    outline: none;
 }
 
-    .optiontable th {
+    th {
         background-color: #2a2727;
+        display: table-cell;
+        vertical-align: middle;
+        height: 60px;
+        outline: none;
     }
 
-    .optiontable td {
-        background-color: #999696;
+    td {
+        background-color: #e1e1e1;
+        display: table-cell;
+        vertical-align: middle;
+        color: #161616;
+        height: 60px;
+        outline: none;
     }
+
+    .optiontable tr:nth-child(2n+1) td {
+        background-color: #fafafa;
+        color: #161616;
+    }
+
+.sentaku {
+    width: 100px;
+}
+
+.raitenyoteidd {
+    width: 250px;
+}
+
+.raitenyoteitm {
+    width: 250px;
+}
+
+.name {
+    width: 250px;
+}
+
 
 /* 下部ボタン */
 #detailsbox-btn {

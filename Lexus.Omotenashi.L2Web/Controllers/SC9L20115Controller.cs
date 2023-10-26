@@ -18,6 +18,7 @@ using System.Data.Entity;
 using System.Text.RegularExpressions;
 using System.Text;
 using Lexus.Omotenashi.L2Biz.Service;
+using Microsoft.VisualBasic;
 
 
 
@@ -343,7 +344,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //押下された来店通知チップのお客様情報 
                 this.Model.OptionCustomerInfo = new SC9L20115VisitChipData();
                 this.Model.OptionCustomerInfo.DtKenti = dtKenti;
-                this.Model.OptionCustomerInfo.KjOkyakum = kjOkyakum;
+                this.Model.OptionCustomerInfo.KjOkyakum =kjOkyakum;
                 this.Model.OptionCustomerInfo.NoNoseiri = noSeiriNo;
                 this.Model.OptionCustomerInfo.KjRikusim = kjRikusim;
                 this.Model.OptionCustomerInfo.KbNosyasyu = KbNosyasyu;
@@ -351,7 +352,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Model.OptionCustomerInfo.MjVclpicnm = mjVclpicnm;
                 this.Model.OptionCustomerInfo.MjSkaoimg = mjSkaoimg;
                 this.Model.OptionCustomerInfo.CdRtt = cdRtt;
-
+                
                 var optionResModelList  = this.Model.ReservationList.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
                 var groupingResList = optionResModelList.GroupBy(model => new { model.CdVcl})
@@ -385,8 +386,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         CdTenpo = option.CdTenpo,
                         DtYoyaku = option.DtYoyaku,
                         TmYotei = option.TmYotei,
-                        KnOkyakuse = option.KnOkyakuse,
-                        KnOkyakume = option.KnOkyakume,
+                        KnOkyakuse = Strings.StrConv(option.KnOkyakuse, VbStrConv.Wide),
+                        KnOkyakume = Strings.StrConv(option.KnOkyakume, VbStrConv.Wide),
                         KjOkyakum = option.KjOkyakum,
                         CdMokuteki = option.CdMokuteki,
                         KjMokuteki = option.MjMokup,
@@ -499,8 +500,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 updateres.CdYoyaku = Convert.ToDecimal(cdYoyaku); ;
                 updateres.CdKaisya = cdKaisya;
                 updateres.CdTenpo = cdTenpo;
-                updateres.KnOkyakuse = knOkyakuse;
-                updateres.KnOkyakume = knOkyakume;
+                updateres.KnOkyakuse = Strings.StrConv(knOkyakuse, VbStrConv.Narrow);
+                updateres.KnOkyakume = Strings.StrConv(knOkyakume, VbStrConv.Narrow);
                 updateres.KjOkyakum = kjOkyakum;
                 updateres.CdUmokuteki = cdUmokuteki;
                 updateres.MjUmokuteki = mjUmokuteki;

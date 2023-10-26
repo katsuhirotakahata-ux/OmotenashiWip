@@ -4,7 +4,7 @@
 <div id="OptionReservationList" class="visitScroll">
     <div class="CandidateReservation">
         <div class="OptionCustomer">
-                <div class="optioncstinfo">選択したお客様情報</div>
+            <div class="optioncstinfo">選択したお客様情報</div>
             <div  class="OptionCustomerInfo">
                 @{
                     if (Model != null && Model.OptionCustomerInfo != null)
@@ -13,15 +13,15 @@
                         <div class="detailpic">
                             @if (!string.IsNullOrWhiteSpace(option.MjSkaoimg))
                             {
-                                <img src='@Url.Content(option.MjSkaoimg)' style="width: 145px; height: 170px;"/>
+                                <img src='@Url.Content(option.MjSkaoimg)' style="width: 145px; height: 200px;"/>
                             }
                             else
                             {
-                                <img src="@Url.Content(option.MjVclpicnm)" onerror='this.src ="@Url.Content("~/Image/SC9L20115/Car000.png")"' style="width: 300px; height: 170px;" />
+                                <img src="@Url.Content(option.MjVclpicnm)" onerror='this.src ="@Url.Content("~/Image/SC9L20115/Car000.png")"' style="width: 350px; height: 200px;" />
                             }
                         </div>
                         <div class="detailinfo">
-                            <div>ご来店時間：@Model.GetDisplayValueOfTime(option.DtKenti) （入口）</div>
+                            <div>ご来店時間：@Model.GetDisplayValueOfTime(option.DtKenti) </div>
                             <div>お客様名：@option.KjOkyakum</div>
                             <div>車両登録No：@option.KjRikusim @option.KbNosyasyu @option.CdNogyotai @option.NoNoseiri</div>
                             <input type="hidden" id="CdRtt" value="@option.CdRtt" />
@@ -39,11 +39,11 @@
                     <div class="ResvChip">
                         <table class="optiontable">
                             <tr>
-                                <th>選択</th>
-                                <th>来店予定日付</th>
-                                <th>来店予定時間</th>
-                                <th>名前</th>
-                                <th>来店目的</th>
+                                <th class="sentaku">選択</th>
+                                <th class="raitenyoteidd">来店予定日付</th>
+                                <th class="raitenyoteitm">来店予定時間</th>
+                                <th class="name">名前</th>
+                                <th class="mokuteki">来店目的</th>
                             </tr>
 
                             @foreach (var item in Model.ReservationList)
@@ -54,7 +54,7 @@
                                 <tr>
                                     <td>
                                         <div>
-                                            <input type="radio" name="option-reservation" value=@item.CdYoyaku id="OptionReservation" />
+                                            <input type="radio" name="option-reservation" value=@item.CdYoyaku id="OptionReservation" style="transform:scale(2.0);"/>
                                             <input type="hidden" id="CdKaisya" value="@item.CdKaisya" />
                                             <input type="hidden" id="CdTenpo" value="@item.CdTenpo" />
                                             <input type="hidden" id="KnOkyakuse" value="@item.KnOkyakuse" />
@@ -89,7 +89,7 @@
                                         </div>
 
                                     </td>
-                                    <td>
+                                    <td >
                                         <div class="ResvInfo">@dtyoyaku</div>
                                     </td>
                                     <td>
