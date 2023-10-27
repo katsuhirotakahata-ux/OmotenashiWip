@@ -1092,7 +1092,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             dt = this.DbContext.NotifyVisitRepository.GetCopyRaitenTuti(copyReservation.CdKaisya, copyReservation.CdTenpo,
                 notifyVisitModel.DtKenti, notifyVisitModel.KjRikusim, notifyVisitModel.KbNosyasyu, notifyVisitModel.CdNogyotai, notifyVisitModel.NoNoseiri);
-
+            if(dt.Rows.Count == 0)
+            {
+                return null;
+            }
             CommonUtil.SetDTOValueFromDataTable(copyNotifyVisitModel,dt);
 
             return copyNotifyVisitModel;

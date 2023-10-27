@@ -688,6 +688,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // Push処理
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, updateres.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
                 }
+                
+                //★Oka
+                //複製先確認
+
             }
             catch (Exception e)
             {
@@ -2283,7 +2287,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
                     copyNotifyVisitModel = l0ServiceContext.NotifyVisitService.GetCopyRaitenTuti(notifyVisitModel, copyReservation);
 
-                    if(copyNotifyVisitModel.CdKaisya != null)
+                    if(copyNotifyVisitModel != null)
                     {
                         //複製先来店通知が存在する場合
 
