@@ -1249,7 +1249,6 @@ function OpenDetail(targetChip) {
 
 // 予約候補ボタン押下
 function OpenOptionReservationList(targetChip) {
-    console.log("Koho");
     if (isOperation) {
         return;
     }
@@ -1371,7 +1370,6 @@ $(document).on("click", "#Reflectionbtn", function () {
             param
         ).done(action
         ).fail(function (data) {
-            console.log(data);
         }).always(hideLoading);
     } catch (ex) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);

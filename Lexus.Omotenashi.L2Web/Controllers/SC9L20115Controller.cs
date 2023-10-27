@@ -678,6 +678,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //来店通知と既に紐づいている候補を選択した場合
                 if (servicecontext.ReservationService.IsVisit(updateres.CdYoyaku, "1"))
                 {
+                    message = "すでに紐づき済みの通知/予約です。画面をリロードします。";
                     throw new Exception();
                 }
                 else
@@ -710,6 +711,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         //複製先予約の店舗に同一顧客車両の来店通知がある場合
                         string result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(copyNotifyVisitModel,copyReservation);
+                        if(result != "0")
+                        {
+                            message = "複製予約の紐づけに失敗しました。";
+                            throw new Exception();
+                        }
                         // Push処理
                         this.Context.SC9L20115Service.ExecutPush(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
                     }
@@ -719,7 +725,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception e)
             {
                 resultCode = "9999";
-                message = Message[Msg.MSG20115014];
+                //message = Message[Msg.MSG20115014];
                 Log.Error(e);
                 Log.Error(e.StackTrace);
             }
@@ -2321,7 +2327,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                             if (rikushCount < 1)
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の通知取得に失敗しました" + "\"" + "})";
+                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の陸支コード取得に失敗しました" + "\"" + "})";
                             }
                         }
 
@@ -2331,7 +2337,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             Regex regex = new Regex(@"^[0-9０-９a-zA-ZＡ-Ｚ]+$");
                             if (!regex.IsMatch(copyNotifyVisitModel.KbNosyasyu))
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の通知取得に失敗しました" + "\"" + "})";
+                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の車種区分取得に失敗しました" + "\"" + "})";
                             }
                             copyNotifyVisitModel.KbNosyasyu = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.KbNosyasyu,
                                 Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
@@ -2344,7 +2350,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             Regex regex = new Regex(@"^[a-zA-Zあ-をＡ-Ｚ]+$");
                             if (!regex.IsMatch(copyNotifyVisitModel.CdNogyotai))
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の通知取得に失敗しました" + "\"" + "})";
+                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の業態コード取得に失敗しました" + "\"" + "})";
                             }
                             copyNotifyVisitModel.CdNogyotai = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.CdNogyotai,
                             Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Wide,
@@ -2357,7 +2363,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             Regex regex = new Regex(@"^[0-9０-９]+$");
                             if (!regex.IsMatch(copyNotifyVisitModel.NoNoseiri))
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の通知取得に失敗しました" + "\"" + "})";
+                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の整理No取得に失敗しました" + "\"" + "})";
                             }
                             copyNotifyVisitModel.NoNoseiri = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.NoNoseiri,
                                 Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
@@ -2365,7 +2371,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         }
                         else
                         {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の通知取得に失敗しました" + "\"" + "})";
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の整理No取得に失敗しました" + "\"" + "})";
                         }
 
                         //登録した車両番号と顧客番号
