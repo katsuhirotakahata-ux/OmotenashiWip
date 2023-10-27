@@ -62,6 +62,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         NotifyVisitModel GetCopyRaitenTuti(NotifyVisitModel notifyVisitModel, VisitPurposeModel copyReservation);
 
         /// <summary>
+        /// 来店通知と予約の紐づけ
+        /// </summary>
+        /// <param name="notifyVisitModel">来店通知</param>
+        /// <param name="Reservation">予約</param>
+        /// <returns></returns>
+        string ConnectRaitenTutiToReservation(NotifyVisitModel notifyVisitModel, VisitPurposeModel Reservation);
+
+        /// <summary>
         /// おもてなしDB更新処理
         /// </summary>
         /// <param name="customerEntity">おもてなし_顧客基本</param>

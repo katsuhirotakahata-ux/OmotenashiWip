@@ -530,7 +530,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 updateres.CdKsnkino = cdKsnkino;
                 if (string.IsNullOrWhiteSpace(dtShodo))
                 {
-                    updateres.DtShodo = null; 
+                    updateres.DtShodo = null;
                 }
                 else
                 {
@@ -676,7 +676,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 //来店通知と既に紐づいている候補を選択した場合
-                if(servicecontext.ReservationService.IsVisit(updateres.CdYoyaku, "1")){
+                if (servicecontext.ReservationService.IsVisit(updateres.CdYoyaku, "1"))
+                {
                     throw new Exception();
                 }
                 else
@@ -688,10 +689,32 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // Push処理
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, updateres.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
                 }
-                
-                //★Oka
-                //複製先確認
 
+                //複製先の存在確認
+                //複製先予約
+                VisitPurposeModel copyReservation = new VisitPurposeModel();
+                NotifyVisitModel origNotifyVisitModel = new NotifyVisitModel();
+                origNotifyVisitModel.CdYoyaku = updateres.CdYoyaku;
+                origNotifyVisitModel.CdRtt = updateres.CdRtt;
+                copyReservation = servicecontext.VisitPurposeInfo.GetCopyReservation(origNotifyVisitModel);
+                if (copyReservation != null)
+                {
+                    //複製先予約有の場合
+                    origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
+                    NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
+
+                    //複製先店舗に同一顧客車両の来店通知があるか検索
+                    copyNotifyVisitModel = servicecontext.NotifyVisitService.GetCopyRaitenTuti(origNotifyVisitModel, copyReservation);
+
+                    if (copyNotifyVisitModel != null)
+                    {
+                        //複製先予約の店舗に同一顧客車両の来店通知がある場合
+                        string result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(copyNotifyVisitModel,copyReservation);
+                        // Push処理
+                        this.Context.SC9L20115Service.ExecutPush(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
+                    }
+
+                }
             }
             catch (Exception e)
             {
@@ -2201,7 +2224,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             try
             {
-
                 var watch = Stopwatch.StartNew();
 
                 string param =
@@ -2353,8 +2375,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         var CopyResultCode =
                             l0ServiceContext.SC9L00225Service.InitRaitenTuti(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo.PadRight(3, ' ')
                                 , UserInfo.CdSyain + "@" + UserInfo.CdDealer, copyNotifyVisitModel, ref CopyOutCdVcl, ref CopyOutCdCstmr);
-
-                        if (ResultCode != "0")
+                        if (CopyResultCode != "0")
                         {
                             return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"複製先店舗の通知登録に失敗しました。\"" + "})";
                         }

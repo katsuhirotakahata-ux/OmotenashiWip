@@ -658,6 +658,60 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return repYoyakuCd;
         }
 
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        public TVWL010TDTO GetCustomerInfo(decimal CdCstmr)
+        {
+            TVWL010TDTO CustomerInfoDto = new TVWL010TDTO();
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetCustomerInfo(CdCstmr);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                CommonUtil.SetDTOValueFromDataTable(CustomerInfoDto, dt);
+                return CustomerInfoDto;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        public TVWL011TDTO GetCarInfo(decimal CdVcl, decimal CdCstmr)
+        {
+            TVWL011TDTO CarInfoDto = new TVWL011TDTO();
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetCarInfo(CdVcl, CdCstmr);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                CommonUtil.SetDTOValueFromDataTable(CarInfoDto, dt);
+                return CarInfoDto;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdVcl"></param>
+        /// <param name="CdCstmr"></param>
+        /// <returns></returns>
+        public DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
+        {
+            return this.DbContext.NotifyVisitInfomation.GetRaitenStatusInfo(kaisyaCd, tenpoCd, CdVcl, CdCstmr);
+        }
+
         #endregion
 
         #region 非公開メソッド
@@ -704,6 +758,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return model;
         }
+
 
         #endregion
 

@@ -486,23 +486,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 画面入力値より新規におもてなし顧客車両情報を作成（おもてなしDB更新・追加）
+        /// 来店通知と予約の紐づけ解除
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
-        /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
-        /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
-        /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
-        /// <param name="KnOkyakuse">お客様カナ姓</param>
-        /// <param name="KnOkyakume">お客様カナ名</param>
-        /// <param name="KjOkyakum">お客さま名漢字</param>
-        /// <param name="NoTel">電話番号</param>
-        /// <param name="mode">表示モード</param>
-        /// <param name="NoSaysyu">車種名</param>
-        /// <param name="CdTantoSc">担当SCコード</param>
-        /// <param name="OutCdVcl">おもてなし車両の車両ID</param>
-        /// <param name="OutCdCstmr">おもてなし顧客の顧客ID</param>
+        /// <param name="userId">ユーザID</param>
+        /// <param name="oldNotifyVisitModel">元の来店通知</param>
+        /// <param name="OutCdVcl">登録した車両ID</param>
+        /// <param name="OutCdCstmr">登録した顧客ID</param>
         /// <returns></returns>
         public string InitRaitenTuti(string kaisyaCd, string tenpoCd, string userId, NotifyVisitModel oldNotifyVisitModel,ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {

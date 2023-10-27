@@ -1298,6 +1298,119 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        public DataTable GetCustomerInfo(decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT * ");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL010T");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  CD_CSTMR = :CD_CSTMR");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        public DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT * ");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL011T");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      CD_VCL = :CD_VCL");
+            sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdVcl"></param>
+        /// <param name="CdCstmr"></param>
+        /// <returns></returns>
+        public DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  SUM(");
+            sb.AppendLine("  CASE WHEN T1.CD_UKEST = '30' ");   //来店中のカウント
+            sb.AppendLine("  THEN 1");
+            sb.AppendLine("  ELSE 0 END");
+            sb.AppendLine("  ) AS FG_RAITEN");
+            sb.AppendLine("  , MAX(CASE WHEN T1.CD_UKEST IN ('40','60') THEN T1.DT_KENTI ELSE NULL END) AS DT_ZRITEN"); //直近の削除または退店データの検知時刻
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL225V T1");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
+            sb.AppendLine("  AND T1.CD_VCL = :CD_VCL");
+            sb.AppendLine("  AND T1.CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine("  AND T1.CD_UKEST IN('30','40','60')");
+            sb.AppendLine("  AND T1.DT_KENTI BETWEEN :DT_KENTI1 AND :DT_KENTI2");
+            sb.AppendLine("    GROUP BY ");
+            sb.AppendLine("    T1.CD_KAISYA");
+            sb.AppendLine("    ,T1.CD_TENPO");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":DT_KENTI1", DateTime.Today);
+            command.Add(":DT_KENTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
         #endregion
     }
 }

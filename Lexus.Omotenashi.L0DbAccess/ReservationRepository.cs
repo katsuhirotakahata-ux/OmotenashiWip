@@ -520,9 +520,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  , FG_SRAITEN = :FG_SRAITEN");
                     sql.AppendLine("  , DT_ZRAITEN = :DT_ZRAITEN");
                     sql.AppendLine("  , DT_KOSIN = :DT_KOSIN");
-                    sql.AppendLine("  , CD_SKSISYA = :CD_SKSISYA");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
-                    sql.AppendLine("  , CD_SKSIKINO = :CD_SKSIKINO");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
                     sql.AppendLine("  , MJ_MEM = :MJ_MEM");
                     sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
@@ -597,10 +595,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                         command.Add(":DT_ZRAITEN", updatelist.DtZraiten);
                     }
                     command.Add(":DT_KOSIN", updatelist.DtKosin);
-                    command.Add(":CD_SKSISYA", updatelist.CdSksisya ?? "");
-                    command.Add(":CD_KSNSYA", updatelist.CdKsnsya ?? "");
-                    command.Add(":CD_SKSIKINO", updatelist.CdSksikino ?? "");
-                    command.Add(":CD_KSNKINO", updatelist.CdKsnkino ?? "");
+                    command.Add(":CD_KSNSYA", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":MJ_MEM", updatelist.MjMem ?? "");
                     command.Add(":DD_SGYOED", updatelist.DdSgyoed ?? "");
                     command.Add(":TM_SGYOED", updatelist.TmSgyoed ?? "");

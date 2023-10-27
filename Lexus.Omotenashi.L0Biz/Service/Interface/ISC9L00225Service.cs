@@ -77,6 +77,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="OutCdCstmr">登録した顧客ID</param>
         /// <returns></returns>
         string InitRaitenTuti(string kaisyaCd, string tenpoCd, string userId, NotifyVisitModel oldNotifyVisitModel, ref decimal? OutCdVcl, ref decimal? OutCdCstmr);
+        
         /// <summary>
         /// おもてなし顧客新規作成（おもてなしDB更新・追加）
         /// </summary>

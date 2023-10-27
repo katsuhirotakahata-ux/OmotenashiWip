@@ -222,9 +222,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public string UpdateOptionReservation(TVWL225TDTO updatelist)
         {
-            // テーブル更新
-            this.DbContext.ReservationRepository.UpdateOptionReservationInfo(updatelist);
-            return "0";
+            try
+            {
+                // テーブル更新
+                int cnt = this.DbContext.ReservationRepository.UpdateOptionReservationInfo(updatelist);
+                return "0";
+            }
+            catch
+            {
+                return "9999";
+            }
         }
     }
 }

@@ -1101,6 +1101,304 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return copyNotifyVisitModel;
         }
 
+        /// <summary>
+        /// 来店通知と予約の紐づけ
+        /// </summary>
+        /// <param name="notifyVisitModel">来店通知</param>
+        /// <param name="Reservation">予約</param>
+        /// <returns></returns>
+        public string ConnectRaitenTutiToReservation(NotifyVisitModel notifyVisitModel, VisitPurposeModel Reservation)
+        {
+            string resultCode = ResultCodeSuccess;
+            TVWL225TDTO updateres = new TVWL225TDTO();
+
+            try
+            {
+                List<ReservationDTO> reservations = new List<ReservationDTO>();
+                reservations = this.DbContext.GetReservationList.GetReservationList(Reservation.CdKaisya, Reservation.CdTenpo, Reservation.DtYoyaku, Reservation.CdVcl, Reservation.CdCstmr);
+                var targetReservations = reservations.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
+                
+                // 来店目的の数、予約リストテーブルを生成
+                List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
+                foreach (ReservationDTO item in targetReservations)
+                {
+                    // 予定リストテーブルEntityを生成
+                    reservationEntityList.Add(new TVWL101TDTO()
+                    {
+                        CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
+                        CdKaisya = item.CdKaisya,
+                        CdTenpo = item.CdTenpo,
+                        CdOkyaku = item.CdOkyaku,
+                        CdSmbyoyaku = item.CdSmbyoyaku,
+                        DtYoyaku = item.DtYoyaku,
+                        TmYotei = item.TmYotei,
+                        KnOkyakuse = item.KnOkyakuse,
+                        KnOkyakume = item.KnOkyakume,
+                        KjOkyakum1 = item.KjOkyakum1,
+                        KjOkyakum2 = item.KjOkyakum2,
+                        CdNorikusi = item.CdNorikusi,
+                        KjRikusim = item.KjRikusim,
+                        KbNosyasyu = item.KbNosyasyu,
+                        CdNogyotai = item.CdNogyotai,
+                        NoNoseiri = item.NoNoseiri,
+                        MjSyamei = item.MjSyamei,
+                        KjColor = item.KjColor,
+                        CdColor = item.CdColor,
+                        KjSyaryopoint = item.KjSyaryopoint,
+                        CdMokuteki = item.CdMokuteki,
+                        KjMokuteki = item.MjMokup,
+                        KjTutimoku = item.MjMokua,
+                        CdNyusyukko = item.CdNyushukko,
+                        MjDaisyame = item.MjDaisyame,
+                        KjDrikusim = item.KjDrikusim,
+                        KbDnosyasyu = item.KbDnosyasyu,
+                        CdDnogyotai = item.CdDnogyotai,
+                        NoDnoseiri = item.NoDnoseiri,
+                        KjHantenpo = item.KjHantenpo,
+                        KjTanto = item.KjTanto,
+                        KjMeka = item.KjMeka,
+                        DdSyknmanr = item.DdSyknmanr,
+                        DdSyodotor = item.DdSyodotor,
+                        MjMem = item.MjMem,
+                        MjSiyosya = item.MjSiyosya,
+                        CdStatus = item.CdStatus,
+                        CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
+                        CdCstmr = string.IsNullOrWhiteSpace(item.CdCstmr) ? 0 : decimal.Parse(item.CdCstmr),
+                        CdTodoid = string.IsNullOrWhiteSpace(item.CdTodoid) ? 0 : decimal.Parse(item.CdTodoid),
+                        CdTntsc = item.CdTntsc,
+                        NoTel = item.NoTel,
+                        DdHkyotei = item.DdHkyotei,
+                        TmHkyotei = item.TmHkyotei,
+                        MjSntagyme = item.MjSntagyme,
+                        DdSgyoed = item.DdSgyoed,
+                        TmSgyoed = item.TmSgyoed
+                    });
+                }
+                // 予定情報よりおもてなし顧客Entity生成
+                TVWL101TDTO firstRow = reservationEntityList.First();
+                L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                TVWL010TDTO customerEntity = l0ServiceContext.NotifyVisitInfomationService.GetCustomerInfo(firstRow.CdCstmr);
+
+                // 予定情報よりおもてなし車両Entityを生成
+                TVWL011TDTO carEntity = l0ServiceContext.NotifyVisitInfomationService.GetCarInfo(firstRow.CdVcl, firstRow.CdCstmr);
+
+                //アップデートする通知エンティティ作成
+                updateres.CdYoyaku = firstRow.CdYoyaku;
+                updateres.CdKaisya = notifyVisitModel.CdKaisya;
+                updateres.CdTenpo = notifyVisitModel.CdTenpo;
+                updateres.KnOkyakuse = String.IsNullOrEmpty(customerEntity.KnOkyakuse) ? "" : customerEntity.KnOkyakuse;
+                updateres.KnOkyakume = String.IsNullOrEmpty(customerEntity.KnOkyakume) ? "" : customerEntity.KnOkyakume;
+                updateres.KjOkyakum = String.IsNullOrEmpty(customerEntity.KjOkyakum) ? "" : customerEntity.KjOkyakum;
+                updateres.CdUmokuteki = firstRow.CdMokuteki;
+                updateres.MjUmokuteki = firstRow.KjMokuteki;
+                updateres.MjMem = firstRow.MjMem;
+                updateres.CdCstmr = customerEntity.CdCstmr == null ? 0 : Convert.ToDecimal(customerEntity.CdCstmr);
+                updateres.CdTodoid = firstRow.CdTodoid;
+                updateres.DdUmodori = firstRow.DdHkyotei;
+                updateres.TmUmodori = firstRow.TmHkyotei;
+                updateres.DdSgyoed = firstRow.DdSgyoed;
+                updateres.TmSgyoed = firstRow.TmSgyoed;
+                updateres.MjSntagyme = firstRow.MjSntagyme;
+                updateres.KjKyyobit1 = customerEntity.KjKyyobit1;
+                updateres.KjKyayobi1 = customerEntity.KjKyayobi1;
+                updateres.KjKyyobit2 = customerEntity.KjKyyobit2;
+                updateres.KjKyayobi2 = customerEntity.KjKyayobi2;
+
+                if(firstRow.DdSyodotor == default(DateTime))
+                {
+                    updateres.DtShodo = null;
+                }
+                else
+                {
+                    updateres.DtShodo = firstRow.DdSyodotor;
+                }
+
+                updateres.MjSyasyu = carEntity.MjSyamei;
+                updateres.MjColor = carEntity.MjColor;
+
+                int i = 0;
+                foreach(var item in reservationEntityList)
+                {
+                    if(i == 0)
+                    {
+                        updateres.MjRtmokuteki = item.KjMokuteki;
+                    }
+                    else
+                    {
+                        updateres.MjRtmokuteki = updateres.MjRtmokuteki + "/" + item.KjMokuteki;
+                    }
+                    i++;
+                }
+
+                if (updateres.MjRtmokuteki.Contains("/"))
+                {
+                    //複数目的
+                    updateres.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.MultipleItems;
+                }
+                else
+                {
+                    updateres.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.OneItem;
+                }
+
+                updateres.CdVcl = carEntity.CdVcl == null ? 0 : Convert.ToDecimal(carEntity.CdVcl);
+                updateres.CdRtt = notifyVisitModel.CdRtt;
+
+                //お客様同一フラグ
+                var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(updateres.CdVcl, updateres.CdCstmr);
+                if (kanrencstmr == updateres.CdCstmr)
+                {
+                    updateres.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.Same;
+                }
+                else
+                {
+                    updateres.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
+                }
+
+                //使用者名カナ姓、使用者名カナ名、使用者名漢字
+                var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
+                if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
+                {
+                    updateres.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
+                    updateres.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
+                    updateres.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
+                }
+
+                //担当SC名、担当SCペア名
+                updateres.KjTanscmei = this.DbContext.NotifyVisitRepository.GetStaffMe(updateres.CdKaisya, updateres.CdTenpo, customerEntity.CdStaff);
+                updateres.KjTanscpmei = this.DbContext.NotifyVisitRepository.GetPStaffMe(updateres.CdKaisya, updateres.CdTenpo, customerEntity.CdStaff);
+
+                //購入店舗名
+                updateres.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(updateres.CdVcl, updateres.CdCstmr);
+
+                //新規フラグ 新規ではないので0
+                updateres.FgNew = L2Constant.TVWL225TConst.FG_NEW.Existing;
+
+                //来店予定有フラグ 
+                updateres.FgYotei = L2Constant.TVWL225TConst.FG_YOTEI.On;
+
+                //留意事項有無フラグ
+                updateres.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(updateres.CdKaisya, updateres.CdTenpo, updateres.CdVcl, updateres.CdCstmr, null);
+                if (string.IsNullOrEmpty(updateres.FgRyuui))
+                {
+                    updateres.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.Off;
+                }
+                else
+                {
+                    updateres.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.On;
+                }
+
+                //特別関係有無フラグ
+                if (string.IsNullOrWhiteSpace(updateres.KjKyayobi1) && string.IsNullOrWhiteSpace(updateres.KjKyayobi2))
+                {
+                    updateres.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.Off;
+                }
+                else
+                {
+                    updateres.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.On;
+                }
+
+                //誕生日フラグ
+                updateres.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(updateres.CdKaisya, customerEntity.CdDcstmr);
+
+                //eケア有無フラグ
+                List<CustomerDetailsECareModel> eCareList = l0ServiceContext.ECareService.GetECareList(updateres.CdKaisya, updateres.CdTenpo, updateres.CdVcl, updateres.CdCstmr);
+                if (eCareList == null || !eCareList.Any())
+                {
+                    updateres.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.Off;
+                }
+                else
+                {
+                    updateres.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.On;
+                }
+
+                //受付ステータス　
+                updateres.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+
+                //受付時待ち外出区分
+                updateres.KbUmatigaisyutu = "";
+
+                //休憩外出フラグ
+                updateres.FgKyukeigaisyutu = L2Constant.TVWL225TConst.FG_KYUKEIGAISYUTU.Rest;
+
+                //受付時その他ご用命
+                updateres.MjSntagyme = "";
+
+                //データ更新日時
+                updateres.DtKosin = DateTime.Now;
+
+                // 未来予定取得月数を取得
+                SettingMasterModel setMst = l0ServiceContext.SettingMaster.GetSettingMaster(
+                    updateres.CdKaisya, updateres.CdTenpo, L0Constant.TVWL003MConst.L0.CdGmBlock, "0016");
+                int addMonthCnt = 1;
+                if (setMst == null || string.IsNullOrWhiteSpace(setMst.SettingValue))
+                {
+                    Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L00, CD_SETTING=0016]", MethodBase.GetCurrentMethod().Name));
+                }
+                else
+                {
+                    addMonthCnt = int.Parse(setMst.SettingValue);
+                }
+
+                //未来来店予定日、未来来店予定時、未来来店予定目的
+                var miraiYotei = this.DbContext.NotifyVisitRepository.GetMiraiYotei(
+                    updateres.CdKaisya, updateres.CdTenpo, updateres.CdCstmr, updateres.CdVcl, addMonthCnt);
+                if (miraiYotei.Rows.Count > 0)
+                {
+                    updateres.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();
+                    updateres.TmMiraiyotei = miraiYotei.Rows[0]["TM_YOTEI"].ToString();
+                    updateres.MjMiraiyotei = miraiYotei.Rows[0]["MJ_MOKUTEKI_YDAY"].ToString();
+                }
+
+                //再来店フラグ 、前回来店日時
+                var zenkaiRaiten = l0ServiceContext.NotifyVisitInfomationService.GetRaitenStatusInfo(updateres.CdKaisya, updateres.CdTenpo, updateres.CdVcl, updateres.CdCstmr);
+                int cnt = 0;
+                if (zenkaiRaiten != null && zenkaiRaiten.Rows.Count != 0)
+                {
+                    cnt = int.Parse(zenkaiRaiten.Rows[0][0].ToString());
+                }
+                else
+                {
+                    cnt = -1;
+                }
+                if (cnt != -1)
+                {
+                    updateres.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                    DateTime ZRaiten;
+                    if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                    {
+                        updateres.DtZraiten = ZRaiten;
+                    }
+                }
+                else
+                {
+                    updateres.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.FirstVisit;
+                }
+
+                //来店通知と既に紐づいている候補を選択した場合
+                if (l0ServiceContext.ReservationService.IsVisit(updateres.CdYoyaku, "1"))
+                {
+                    throw new Exception();
+                }
+                else
+                {
+                    // 申し送りリストの更新
+                    l0ServiceContext.TransferOfService.UpdateCdRtt(updateres.CdYoyaku, updateres.CdRtt);
+                    //来店通知チップと予約情報の紐づけ処理
+                    resultCode = l0ServiceContext.ReservationService.UpdateOptionReservation(updateres);
+                }
+                Log.Info("予約紐づけ処理　終了");
+                return resultCode;
+
+            }
+            catch(Exception ex)
+            {
+                Log.Error(ex.Message);
+                return ResultCodeNotificationDbUpdate;
+            }
+
+        }
+
+
 
         /// <summary>
         /// おもてなしDB更新処理

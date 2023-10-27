@@ -225,5 +225,29 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdRtt">来店通知ID</param>
         /// <returns>来店通知情報</returns>
         DataTable GetYoyakuCd(decimal CdRtt);
+
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        DataTable GetCustomerInfo(decimal CdCstmr);
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdVcl"></param>
+        /// <param name="CdCstmr"></param>
+        /// <returns></returns>
+        DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
+
     }
 }
