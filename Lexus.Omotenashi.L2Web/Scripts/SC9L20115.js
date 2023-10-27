@@ -836,8 +836,8 @@ var audio = null;
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
 
-//来店通知リストへのドラッグ処理（顔写真・来店目的）
-function DragVisitChipToVisitListArea(isDropOperation) {
+//アンドンエリアへのドラッグ処理（顔写真・来店目的）
+function DragVisitChipToAndonArea(isDropOperation) {
     try {
         // 目的追加の場合
         if (selectVisitPurposeList.length > 0) {
@@ -880,7 +880,7 @@ function DragVisitChipToVisitListArea(isDropOperation) {
                 if (data.ResultCode == "0") {
                     isRefresh = true;
 
-                    DropVisitChipToVisitListArea(data.CdRtt, selectFaceChipList, selectVisitPurposeList, hideLoading);
+                    DropVisitChipToAndonArea(data.CdRtt, selectFaceChipList, selectVisitPurposeList, hideLoading);
                 } else {
                     // 異常終了時
                     ShowMessage(data.Message);
@@ -917,7 +917,7 @@ function DragVisitChipToVisitListArea(isDropOperation) {
 };
 
 //リストへドロップ時の目的・画像紐づけ
-function DropVisitChipToVisitListArea(CdRtt, selectFaceChipList, selectVisitPurposeList, hideLoading) {
+function DropVisitChipToAndonArea(CdRtt, selectFaceChipList, selectVisitPurposeList, hideLoading) {
     try {
 
         var postParam = {

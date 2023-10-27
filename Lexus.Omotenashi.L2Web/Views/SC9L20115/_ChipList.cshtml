@@ -726,8 +726,8 @@
     }
   });
 
-  // 来店通知エリアへのdroppableイベント
-  $("#VisitListArea").droppable({
+  // アンドンエリアへのdroppableイベント
+  $("#VisitNotifyAndonArea").droppable({
       accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
       tolerance: "pointer",
       classes: {
@@ -735,7 +735,7 @@
       },
       drop: function (event, ui) {
         if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
-            DragVisitChipToVisitListArea(isDropOperation);
+            DragVisitChipToAndonArea(isDropOperation);
         };
       }
   });
