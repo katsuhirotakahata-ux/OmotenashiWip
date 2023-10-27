@@ -834,8 +834,12 @@ visitNotifyList */
     font-size: 19px;
 }
 
-.BtnInitTuti{
-  z-index:11;
+.BtnInitTuti {
+  position: relative;
+  align-self: center;
+  z-index: 11;
+  width: 23px;
+  height: 23px;
 }
 
 .notices {
