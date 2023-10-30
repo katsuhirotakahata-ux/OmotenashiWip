@@ -503,50 +503,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL013TDTO renkeiEntity = null;
 
             // おもてなし顧客基本を作成
-            // お客様カナ姓
-            string KnOkyakuse = "";
-            string KnOkyakuseReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                        Microsoft.VisualBasic.VbStrConv.Katakana |
-                        Microsoft.VisualBasic.VbStrConv.Narrow,
-                        0x411);
-
-
-            // お客様カナ名
-            string KnOkyakume = "";
-            string KnOkyakumeReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                        Microsoft.VisualBasic.VbStrConv.Katakana |
-                        Microsoft.VisualBasic.VbStrConv.Narrow,
-                        0x411);
-
-            // お客様漢字名
-            string KjOkyakumVal = string.Empty;
-            string KjOkyakum = "新規お客様";
-            if (string.IsNullOrWhiteSpace(KjOkyakum))
-            {
-                string KnOkyakuseZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
-                            Microsoft.VisualBasic.VbStrConv.Wide,
-                            0x411);
-
-                string KnOkyakumeZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
-                            Microsoft.VisualBasic.VbStrConv.Wide,
-                            0x411);
-
-                if (!string.IsNullOrWhiteSpace(KnOkyakuseZenReg) && !string.IsNullOrWhiteSpace(KnOkyakumeZenReg))
-                {
-                    KjOkyakumVal = KnOkyakuseZenReg + " " + KnOkyakumeZenReg;
-                }
-                else
-                {
-                    KjOkyakumVal = !string.IsNullOrWhiteSpace(KnOkyakuseZenReg) ? KnOkyakuseZenReg : KnOkyakumeZenReg;
-                }
-
-            }
-            else
-            {
-                KjOkyakumVal = KjOkyakum;
-            }
-
-
             //仮フラグ
             string kbTemp = "0";
 
@@ -555,9 +511,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
-                KnOkyakuse = KnOkyakuseReg,
-                KnOkyakume = KnOkyakumeReg,
-                KjOkyakum = KjOkyakumVal,
+                KnOkyakuse = "",
+                KnOkyakume = "",
+                KjOkyakum = "",
                 NoTel = "",
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
@@ -567,14 +523,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKsnkino = ProgramId,
                 KbTemp = kbTemp
             };
-
-            // 担当SCが選択されている場合のみ登録
-            string CdTantoSc = "";
-            if (!string.IsNullOrWhiteSpace(CdTantoSc))
-            {
-                customerEntity.CdStafften = tenpoCd;
-                customerEntity.CdStaff = CdTantoSc;
-            }
 
             // おもてなし車両基本を作成
             // 車両ID新規採番
@@ -652,6 +600,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 delstr = oldNotifyVisitModel.CdKaisya.Trim() + "\\" + oldNotifyVisitModel.CdTenpo.Trim() + "\\" + oldNotifyVisitModel.DtKenti.ToString("yyyyMMdd") + "\\" + oldNotifyVisitModel.CdGcamera.Trim() + "\\";
             }
             oldNotifyVisitModel.MjVclpicnm = oldNotifyVisitModel.MjVclpicnm.Replace(delstr,"");
+            
             // 来店通知処理
             TVWL225TDTO notifyEntity = new TVWL225TDTO()
             {
