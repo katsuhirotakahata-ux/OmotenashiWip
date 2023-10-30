@@ -193,7 +193,7 @@
                             }
                         </li>
                         <li>
-                            @if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)))
+                            @if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
                             {
                                 <div class="dispKoho">候補)</div>
                             }
@@ -208,7 +208,7 @@
                           {
                             <span class="cstName-Keisyo">様</span>
                           }
-                          @if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)))
+                          @if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
                           {
                           <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
                           }
@@ -228,7 +228,7 @@
                           @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
                           {
                             <span class="cstName-Keisyo">様</span>
-                            if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)))
+                            if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
                             {
                               <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
                             }
@@ -249,7 +249,7 @@
                           @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
                           {
                             <span class="cstName-Keisyo">様</span>
-                            if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)))
+                            if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
                             {
                               <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
                             }
@@ -271,7 +271,7 @@
                           @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
                           {
                             <span class="cstName-Keisyo">様</span>
-                            if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)))
+                            if (item.KbTemp == "1" && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
                             {
                               <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
                             }
@@ -400,7 +400,7 @@
                             }
 
                             @*予約候補*@
-                            @if ((L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho) || (L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Multi.Equals(item.KbYoyakukoho))) && !((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2")))
+                            @if ((L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho) || (L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Multi.Equals(item.KbYoyakukoho))) && !((Model.IsEnableVisitPurposeNotSet == "1" && item.KbCtl != "0") || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2")) && Model.dispAreaType == "00")
                             {
                                 if (L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho))
                                 {
