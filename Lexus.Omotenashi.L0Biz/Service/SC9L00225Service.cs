@@ -341,12 +341,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
 
             //仮フラグ
-            string kbTemp = "0";
+            string kbTemp = L0Constant.TVWL101TConst.KB_TEMP.DEFAULT;
             if(mode != "1")
             {
                 if (String.IsNullOrEmpty(rikusimKj) && String.IsNullOrEmpty(noSyasyuKb) && String.IsNullOrEmpty(noGyotaiCd) && noSeiriNo != null)
                 {
-                    kbTemp = "1";
+                    kbTemp = L0Constant.TVWL101TConst.KB_TEMP.TEMP;
                 }
             }
 
@@ -504,7 +504,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // おもてなし顧客基本を作成
             //仮フラグ
-            string kbTemp = "0";
+            string kbTemp = L0Constant.TVWL101TConst.KB_TEMP.DEFAULT;
 
             var CdCstmr = this.ServiceContext.NotifyVisitService.GetCstmrCd();
             customerEntity = new TVWL010TDTO()

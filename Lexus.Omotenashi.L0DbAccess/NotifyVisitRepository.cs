@@ -398,7 +398,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             else
             {
-                command.Add(":KB_TEMP", "0");        // 仮フラグ
+                command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.DEFAULT);        // 仮フラグ
 
             }
 
@@ -533,7 +533,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             else
             {
-                command.Add(":KB_TEMP", "0");        // 仮フラグ
+                command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.DEFAULT);        // 仮フラグ
 
             }
 

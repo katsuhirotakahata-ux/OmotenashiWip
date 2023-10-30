@@ -336,7 +336,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
                 sb.AppendLine(" AND (KB_DELETE IS NULL");
                 sb.AppendLine("  OR KB_DELETE = '0')");
-                sb.AppendLine(" AND KB_TEMP = '1'");
+                sb.AppendLine(" AND KB_TEMP = :KB_TEMP");
                 //来店目的Viewに存在していることを条件とする。
                 sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                 sb.AppendLine(" ORDER BY");
@@ -349,6 +349,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":DT_YOYAKU", dtYoyaku);
                 command.Add(":NO_NOSEIRI", Noseiri);
+                command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.TEMP);
 
                 // 実行
                 count = Convert.ToInt32(this.ExecuteScalar(command));

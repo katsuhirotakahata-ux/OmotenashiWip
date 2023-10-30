@@ -1378,6 +1378,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string COPY = "1";
             }
+
+            /// <summary>
+            /// 仮フラグ
+            /// </summary>
+            public static class KB_TEMP
+            {
+                /// <summary>
+                /// 通常
+                /// </summary>
+                public static readonly string DEFAULT = "0";
+
+                /// <summary>
+                /// 仮データ
+                /// </summary>
+                public static readonly string TEMP = "1";
+            }
+
         }
 
         /// <summary>

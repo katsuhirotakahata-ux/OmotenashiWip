@@ -1141,10 +1141,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
             var cstmr = this.DbContext.CustomerDetails.GetCustomer(purpose.CdCstmr);
             var vcl = this.DbContext.CustomerDetails.GetCustomerDetailsCar(purpose.CdVcl, purpose.CdCstmr);
-            string KbTemp = "0";
-            if(cstmr.KbTemp == "1" && vcl.KbTemp == "1")
+            string KbTemp = L0Constant.TVWL101TConst.KB_TEMP.DEFAULT;
+            if(L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(cstmr.KbTemp) && L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(vcl.KbTemp))
             {
-                KbTemp = "1";
+                KbTemp = L0Constant.TVWL101TConst.KB_TEMP.TEMP;
             }
             if (cstmr != null && !string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
             {

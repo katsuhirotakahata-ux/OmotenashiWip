@@ -8,6 +8,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -264,7 +265,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
                     sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
                     sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
-                    sb.AppendLine(" AND KB_TEMP = '1'");
+                    sb.AppendLine(" AND KB_TEMP = :KB_TEMP");
                     sb.AppendLine(" AND (KB_DELETE IS NULL");
                     sb.AppendLine("  OR KB_DELETE = '0')");
                     //来店目的Viewに存在していることを条件とする。
@@ -279,6 +280,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_TENPO", tenpoCd);
                     command.Add(":DT_YOYAKU", yoyakuDt);
                     command.Add(":NO_NOSEIRI", seiriNo);
+                    command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.TEMP);
                 }
                 else
                 {
@@ -288,7 +290,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
                     sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
                     sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
-                    sb.AppendLine(" AND KB_TEMP = '1'");
+                    sb.AppendLine(" AND KB_TEMP = :KB_TEMP");
                     sb.AppendLine(" AND (KB_DELETE IS NULL");
                     sb.AppendLine("  OR KB_DELETE = '0')");
                     //来店目的Viewに存在していることを条件とする。
@@ -302,6 +304,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KAISYA", kaisyaCd);
                     command.Add(":CD_TENPO", tenpoCd);
                     command.Add(":DT_YOYAKU", yoyakuDt);
+                    command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.TEMP);
                 }
             }
             else
@@ -320,7 +323,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
                     sb.AppendLine(" AND (KB_DELETE IS NULL");
                     sb.AppendLine("  OR KB_DELETE = '0')");
-                    sb.AppendLine(" AND KB_TEMP = '0'");
+                    sb.AppendLine(" AND KB_TEMP = :KB_TEMP");
                     //来店目的Viewに存在していることを条件とする。
                     sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                     sb.AppendLine(" ORDER BY");
@@ -336,6 +339,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":KB_NOSYASYU", syasyuKb);
                     command.Add(":CD_NOGYOTAI", gyotaiCd.PadRight(3));
                     command.Add(":NO_NOSEIRI", seiriNo);
+                    command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.DEFAULT);
+
                 }
                 else
                 {
@@ -347,7 +352,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
                     sb.AppendLine(" AND (KB_DELETE IS NULL");
                     sb.AppendLine("  OR KB_DELETE = '0')");
-                    sb.AppendLine(" AND KB_TEMP = '0'");
+                    sb.AppendLine(" AND KB_TEMP = :KB_TEMP");
                     //来店目的Viewに存在していることを条件とする。
                     sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
                     sb.AppendLine(" ORDER BY");
@@ -359,6 +364,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KAISYA", kaisyaCd);
                     command.Add(":CD_TENPO", tenpoCd);
                     command.Add(":DT_YOYAKU", yoyakuDt);
+                    command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.DEFAULT);
                 }
 
             }
