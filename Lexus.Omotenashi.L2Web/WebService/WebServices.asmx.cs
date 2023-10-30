@@ -698,7 +698,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //予約候補検索
                             Log.Info("予約候補情報取得開始");
-                            //★OkaMemo_仮組みのため仮フラグコメントアウト
                             List<ReservationModel> optionResInfoListAll = l0ServiceContext.Reservation.GetReservationListForUke(
                                 CdKaisya,
                                 CdTenpo,
