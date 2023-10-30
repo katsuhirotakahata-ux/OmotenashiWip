@@ -504,7 +504,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // おもてなし顧客基本を作成
             // お客様カナ姓
-            string KnOkyakuse = "ｼﾝｷ";
+            string KnOkyakuse = "";
             string KnOkyakuseReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
                         Microsoft.VisualBasic.VbStrConv.Katakana |
                         Microsoft.VisualBasic.VbStrConv.Narrow,
