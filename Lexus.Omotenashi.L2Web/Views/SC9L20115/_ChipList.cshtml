@@ -708,20 +708,20 @@
     },
     over: function () {
         isDropOperation = true;
-        $("#VisitListArea").droppable("disable");
+      $("#VisitNotifyAndonArea").droppable("disable");
     },
     out: function () {
-        $("#VisitListArea").droppable("enable");
+      $("#VisitNotifyAndonArea").droppable("enable");
         isDropOperation = false;
     },
     greedy: true,
     drop: function (event, ui) {
         isDropOperation = true;
-        $("#VisitListArea").droppable("disable");
+      $("#VisitNotifyAndonArea").droppable("disable");
         if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
             DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
         };
-        $("#VisitListArea").droppable("enable");
+      $("#VisitNotifyAndonArea").droppable("enable");
         isDropOperation = false;
     }
   });

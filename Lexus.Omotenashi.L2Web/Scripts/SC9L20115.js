@@ -972,7 +972,7 @@ function DropVisitChipToAndonArea(CdRtt, selectFaceChipList, selectVisitPurposeL
 function DragVisitChip(raitenTutiId, cameraCode) {
     try {
         isVisitChipDropOperation = true;
-        $("#VisitListArea").droppable("disable");
+        $("#VisitNotifyAndonArea").droppable("disable");
         // 目的追加の場合
         if (selectVisitPurposeList.length > 0) {
             var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
@@ -1020,7 +1020,7 @@ function DragVisitChip(raitenTutiId, cameraCode) {
                 }
 
                 if (isRefresh) {
-                    $("#VisitListArea").droppable("enable");
+                    $("#VisitNotifyAndonArea").droppable("enable");
                     // 顔エリア更新
                     ReloadFaceArea(false);
 

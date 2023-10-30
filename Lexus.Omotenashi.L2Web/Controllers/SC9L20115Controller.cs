@@ -1872,145 +1872,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return Json(new { ResultCode = resultCode, Message = message });
         }
 
-        #endregion
-
-        #region 非公開メソッド
-
-        /// <summary>
-        /// エリア情報を取得
-        /// </summary>
-        /// <param name="areaCode">エリアコード</param>
-        /// <param name="cameraList">取得除外ゲートカメラコード</param>
-        /// <returns></returns>
-        private ActionResult GetAreaData(string areaCode, string[] cameraList)
-        {
-            // 対象エリアのチップデータを取得する
-            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
-
-            L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
-
-            // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
-            string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
-                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, 
-                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
-                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Range);
-
-            switch (areaCode)
-            {
-                case "00":
-                    this.Model.VisitAreaData = areaData;
-                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
-                    return PartialView("_NotifyVisitList", this.Model);
-
-                case "10":
-                    this.Model.DeleteAreaData = areaData;
-                    this.Model.DeleteAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
-                    return PartialView("_DeleteList", this.Model);
-
-                case "20":
-                    this.Model.VisitHistoryAreaData = areaData;
-                    this.Model.VisitHistoryAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
-                    return PartialView("_VisitHistoryList", this.Model);
-
-                default:
-                    return new EmptyResult();
-            }
-        }
-
-        /// <summary>
-        /// 来店目的に基づき行先店内エリアコードを取得します。
-        /// </summary>
-        /// <param name="cdTFloor">来店通知の店内フロアコード</param>
-        /// <param name="cdTArea">来店通知の店内エリアコード</param>
-        /// <returns></returns>
-        private string GetTAreaCd(string cdTFloor, string cdTArea)
-        {
-            // 来店通知に設定されている店内フロアコードが未設定の場合は空文字を返却
-            return string.IsNullOrWhiteSpace(cdTFloor) ? string.Empty : cdTArea;
-        }
-
-        /// <summary>
-        /// 設定値マスタより値を取得
-        /// </summary>
-        /// <param name="cdGmBlock">業務ブロックコード</param>
-        /// <param name="cdSetting">設定値コード</param>
-        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
-        /// <returns></returns>
-        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
-        {
-            var l0SvcCon = new L0ServiceContext(FuncId);
-            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
-
-            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
-            {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", 
-                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
-
-                return defaultValue;
-            }
-
-            return settingData.SettingValue.Trim();
-        }
-
-        /// <summary>
-        /// 設定値マスタより値を取得
-        /// </summary>
-        /// <param name="cdGmBlock">業務ブロックコード</param>
-        /// <param name="cdSetting">設定値コード</param>
-        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
-        /// <param name="range">指定設定値の取りうる値</param>
-        /// <returns></returns>
-        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue, string[] range)
-        {
-            string settingVal = GetSetteingMasterValue(cdGmBlock, cdSetting, defaultValue);
-
-            if (string.IsNullOrEmpty(settingVal))
-            {
-                return settingVal;
-            }
-
-            // 指定設定値の取りうる値に一致するか
-            if (!range.Contains(settingVal))
-            {
-                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
-                return defaultValue;
-            }
-
-            return settingVal;
-        }
-
-        /// <summary>
-        /// 除外カメラコードリストを取得
-        /// </summary>
-        /// <param name="key">取得対象のCookieキー</param>
-        /// <returns></returns>
-        private string[] GetExcludedCameraCodeList(string key)
-        {
-            string cookieVal = GetCookieValue(key);
-            return !string.IsNullOrWhiteSpace(cookieVal) ? cookieVal.Split(',') : new string[]{};
-        }
-
-        /// <summary>
-        /// Cookieより値を取得
-        /// </summary>
-        /// <param name="key">取得対象のCookieキー</param>
-        /// <returns></returns>
-        private string GetCookieValue(string key)
-        {
-            var cookie = Request.Cookies[key];
-            return cookie != null ? Uri.UnescapeDataString(cookie.Value) : string.Empty;
-        }
-
-        /// <summary>
-        /// 来店目的が洗車来店か判定します
-        /// </summary>
-        /// <param name="visitPurpose">来店目的情報</param>
-        /// <returns>洗車来店の場合true、そうでない場合false</returns>
-        private bool IsCarWashVisit(VisitPurposeModel visitPurpose)
-        {
-            return visitPurpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit;
-        }
-
         /// <summary>
         /// 新規ボタン押下時の処理
         /// </summary>
@@ -2309,13 +2170,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 VisitPurposeModel copyReservation = new VisitPurposeModel();
                 copyReservation = l0ServiceContext.VisitPurposeInfo.GetCopyReservation(notifyVisitModel);
 
-                if(copyReservation != null)
+                if (copyReservation != null)
                 {
                     //複製先予約が存在する場合
                     NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
                     copyNotifyVisitModel = l0ServiceContext.NotifyVisitService.GetCopyRaitenTuti(notifyVisitModel, copyReservation);
 
-                    if(copyNotifyVisitModel != null)
+                    if (copyNotifyVisitModel != null)
                     {
                         //複製先来店通知が存在する場合
 
@@ -2406,6 +2267,147 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
         }
+
+
+        #endregion
+
+        #region 非公開メソッド
+
+        /// <summary>
+        /// エリア情報を取得
+        /// </summary>
+        /// <param name="areaCode">エリアコード</param>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <returns></returns>
+        private ActionResult GetAreaData(string areaCode, string[] cameraList)
+        {
+            // 対象エリアのチップデータを取得する
+            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
+
+            L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
+
+            // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
+            string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, 
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Range);
+
+            switch (areaCode)
+            {
+                case "00":
+                    this.Model.VisitAreaData = areaData;
+                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
+                    return PartialView("_NotifyVisitList", this.Model);
+
+                case "10":
+                    this.Model.DeleteAreaData = areaData;
+                    this.Model.DeleteAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
+                    return PartialView("_DeleteList", this.Model);
+
+                case "20":
+                    this.Model.VisitHistoryAreaData = areaData;
+                    this.Model.VisitHistoryAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
+                    return PartialView("_VisitHistoryList", this.Model);
+
+                default:
+                    return new EmptyResult();
+            }
+        }
+
+        /// <summary>
+        /// 来店目的に基づき行先店内エリアコードを取得します。
+        /// </summary>
+        /// <param name="cdTFloor">来店通知の店内フロアコード</param>
+        /// <param name="cdTArea">来店通知の店内エリアコード</param>
+        /// <returns></returns>
+        private string GetTAreaCd(string cdTFloor, string cdTArea)
+        {
+            // 来店通知に設定されている店内フロアコードが未設定の場合は空文字を返却
+            return string.IsNullOrWhiteSpace(cdTFloor) ? string.Empty : cdTArea;
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(FuncId);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", 
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+
+            return settingData.SettingValue.Trim();
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <param name="range">指定設定値の取りうる値</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue, string[] range)
+        {
+            string settingVal = GetSetteingMasterValue(cdGmBlock, cdSetting, defaultValue);
+
+            if (string.IsNullOrEmpty(settingVal))
+            {
+                return settingVal;
+            }
+
+            // 指定設定値の取りうる値に一致するか
+            if (!range.Contains(settingVal))
+            {
+                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+                return defaultValue;
+            }
+
+            return settingVal;
+        }
+
+        /// <summary>
+        /// 除外カメラコードリストを取得
+        /// </summary>
+        /// <param name="key">取得対象のCookieキー</param>
+        /// <returns></returns>
+        private string[] GetExcludedCameraCodeList(string key)
+        {
+            string cookieVal = GetCookieValue(key);
+            return !string.IsNullOrWhiteSpace(cookieVal) ? cookieVal.Split(',') : new string[]{};
+        }
+
+        /// <summary>
+        /// Cookieより値を取得
+        /// </summary>
+        /// <param name="key">取得対象のCookieキー</param>
+        /// <returns></returns>
+        private string GetCookieValue(string key)
+        {
+            var cookie = Request.Cookies[key];
+            return cookie != null ? Uri.UnescapeDataString(cookie.Value) : string.Empty;
+        }
+
+        /// <summary>
+        /// 来店目的が洗車来店か判定します
+        /// </summary>
+        /// <param name="visitPurpose">来店目的情報</param>
+        /// <returns>洗車来店の場合true、そうでない場合false</returns>
+        private bool IsCarWashVisit(VisitPurposeModel visitPurpose)
+        {
+            return visitPurpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit;
+        }
+
         #endregion
     }
 }
