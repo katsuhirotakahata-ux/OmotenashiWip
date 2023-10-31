@@ -1351,6 +1351,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.Append("    AND CD_NOGYOTAI = :CD_NOGYOTAI ");
                 sb.Append("    AND NO_NOSEIRI = :NO_NOSEIRI ");
                 sb.Append("    AND DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sb.Append("    AND KB_RTT <> :KB_RTT ");
+                sb.Append("    AND CD_UKEST IN ('00', '10', '20', '30', '93') ");
 
                 command.CommandText = sb.ToString();
                 DateTime st = DtKenti.Date;
@@ -1365,6 +1367,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_NOSYASYU", KbNosyasyu);
                 command.Add(":CD_NOGYOTAI", CdNogyotai);
                 command.Add(":NO_NOSEIRI", NoNoseiri);
+                command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget);
 
                 this.Fill(dt, command);
             }
