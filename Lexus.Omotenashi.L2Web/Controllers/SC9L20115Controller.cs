@@ -89,9 +89,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             public static readonly Dictionary<string, string> ReflectionOptionReservation = new Dictionary<string, string>()
             {
                 {"SC9L20115","2140"},
-                {"StoreManagement","2030"},
-                {"SC9L30805","3300"},
-                {"AppleWatch","2080"}
+                {"StoreManagement","2030"}
             };
 
             /// <summary>
