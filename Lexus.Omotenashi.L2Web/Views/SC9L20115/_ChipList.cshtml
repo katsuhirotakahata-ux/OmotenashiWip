@@ -717,12 +717,28 @@
     greedy: true,
     drop: function (event, ui) {
         isDropOperation = true;
+      $("#VisitListArea").droppable("disable");
       $("#VisitNotifyAndonArea").droppable("disable");
         if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
             DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
         };
-      $("#VisitNotifyAndonArea").droppable("enable");
+      $("#VisitListArea").droppable("enable");
+      $("#VisitNotifyAndonArea").droppable("disable");
         isDropOperation = false;
+    }
+  });
+
+  // 来店通知エリアへのdroppableイベント
+  $("#VisitListArea").droppable({
+    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
+    tolerance: "pointer",
+    classes: {
+      "ui-droppable-hover": "dropTargetVisitChip"
+    },
+    drop: function (event, ui) {
+      if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+        DragVisitChipToAndonArea(isDropOperation);
+      };
     }
   });
 
