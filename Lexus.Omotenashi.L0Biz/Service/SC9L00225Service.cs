@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using System.Reflection;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -497,6 +498,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public string InitRaitenTuti(string kaisyaCd, string tenpoCd, string userId, NotifyVisitModel oldNotifyVisitModel,ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
+            Log.Trace(string.Format("InitRaitenTuti Begin."));
+            var watch = Stopwatch.StartNew();
 
             TVWL010TDTO customerEntity = null;
             TVWL011TDTO carEntity = null;
@@ -633,6 +636,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DtZraiten = null,
                     TutiIds = new string[] { "2110", "4200" }
                 });
+
+                Log.Trace(string.Format("InitRaitenTuti End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
             }
             catch (Exception)
             {

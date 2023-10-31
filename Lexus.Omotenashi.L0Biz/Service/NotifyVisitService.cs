@@ -1109,6 +1109,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public string ConnectRaitenTutiToReservation(NotifyVisitModel notifyVisitModel, VisitPurposeModel Reservation)
         {
+            Log.Trace(string.Format("ConnectRaitenTutiToReservation Begin."));
+            var watch = Stopwatch.StartNew();
+
             string resultCode = ResultCodeSuccess;
             TVWL225TDTO updateres = new TVWL225TDTO();
 
@@ -1386,7 +1389,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //来店通知チップと予約情報の紐づけ処理
                     resultCode = l0ServiceContext.ReservationService.UpdateOptionReservation(updateres);
                 }
-                Log.Info("予約紐づけ処理　終了");
+                Log.Trace(string.Format("ConnectRaitenTutiToReservation End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
+
                 return resultCode;
 
             }
