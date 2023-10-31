@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="origNotifyVisitModel"></param>
         /// <returns></returns>
-        VisitPurposeModel GetCopyReservation(NotifyVisitModel origNotifyVisitModel);
+        List<VisitPurposeModel> GetCopyReservation(NotifyVisitModel origNotifyVisitModel);
 
         /// <summary>
         /// 来店目的ワークを来店予定リストにマージし、来店目的ワークの削除を行う

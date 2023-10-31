@@ -203,7 +203,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="origNotifyVisitModel"></param>
         /// <returns></returns>
-        public VisitPurposeModel GetCopyReservation(NotifyVisitModel origNotifyVisitModel)
+        public List<VisitPurposeModel> GetCopyReservation(NotifyVisitModel origNotifyVisitModel)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("{0} Begin. Param:([cdRtt:{1}])", MethodBase.GetCurrentMethod().Name, origNotifyVisitModel.CdRtt));
@@ -215,10 +215,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Invalid value of argument [origNotifyVisitModel]");
             }
 
-            VisitPurposeModel reservation = new VisitPurposeModel();
+            List<VisitPurposeModel> reservation = new List<VisitPurposeModel>();
             DataTable dt = new DataTable();
             dt = DbContext.NotifyVisitRepository.GetCopyReservation(origNotifyVisitModel.CdYoyaku);
-            CommonUtil.SetDTOValueFromDataTable(reservation, dt);
+            CommonUtil.SetDTOListValueFromDataTable(reservation, dt);
 
             if(reservation == null)
             {

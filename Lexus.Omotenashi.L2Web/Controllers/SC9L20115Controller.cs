@@ -693,7 +693,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 //複製先の存在確認
                 //複製先予約
-                VisitPurposeModel copyReservation = new VisitPurposeModel();
+                List<VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
                 NotifyVisitModel origNotifyVisitModel = new NotifyVisitModel();
                 origNotifyVisitModel.CdYoyaku = updateres.CdYoyaku;
                 origNotifyVisitModel.CdRtt = updateres.CdRtt;
@@ -701,25 +701,34 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (copyReservation != null)
                 {
                     //複製先予約有の場合
-                    origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
-                    NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
-
-                    //複製先店舗に同一顧客車両の来店通知があるか検索
-                    copyNotifyVisitModel = servicecontext.NotifyVisitService.GetCopyRaitenTuti(origNotifyVisitModel, copyReservation);
-
-                    if (copyNotifyVisitModel != null)
+                    foreach (var item in copyReservation)
                     {
-                        //複製先予約の店舗に同一顧客車両の来店通知がある場合
-                        string result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(copyNotifyVisitModel,copyReservation);
-                        if(result != "0")
-                        {
-                            message = "複製予約の紐づけに失敗しました。";
-                            throw new Exception();
-                        }
-                        // Push処理
-                        this.Context.SC9L20115Service.ExecutPush(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
-                    }
+                        origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
+                        NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
 
+                        //複製先店舗に同一顧客車両の来店通知があるか検索
+                        copyNotifyVisitModel = servicecontext.NotifyVisitService.GetCopyRaitenTuti(origNotifyVisitModel, item);
+
+                        if (copyNotifyVisitModel != null)
+                        {
+                            //複製先予約の店舗に同一顧客車両の来店通知がある場合
+                            string result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(copyNotifyVisitModel, item);
+                            if (result != "0")
+                            {
+                                Log.Warn("ResultCode" + result + " 複製先店舗での予約紐づけに失敗しました。 " + "CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                            }
+                            // Push処理
+                            this.Context.SC9L20115Service.ExecutPush(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
+                        }
+                        else
+                        {
+                            Log.Info("複製先店舗に来店通知が見つかりませんでした。");
+                        }
+                    }
+                }
+                else
+                {
+                    Log.Info("複製先予約が見つかりませんでした。");
                 }
             }
             catch (Exception e)
@@ -2167,88 +2176,100 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         , UserInfo.CdSyain + "@" + UserInfo.CdDealer, notifyVisitModel, ref OutCdVcl, ref OutCdCstmr);
 
                 //複製先予約
-                VisitPurposeModel copyReservation = new VisitPurposeModel();
+                List<VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
                 copyReservation = l0ServiceContext.VisitPurposeInfo.GetCopyReservation(notifyVisitModel);
 
                 if (copyReservation != null)
                 {
                     //複製先予約が存在する場合
-                    NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
-                    copyNotifyVisitModel = l0ServiceContext.NotifyVisitService.GetCopyRaitenTuti(notifyVisitModel, copyReservation);
-
-                    if (copyNotifyVisitModel != null)
+                    foreach(var item in copyReservation)
                     {
-                        //複製先来店通知が存在する場合
+                        NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
+                        copyNotifyVisitModel = l0ServiceContext.NotifyVisitService.GetCopyRaitenTuti(notifyVisitModel, item);
 
-                        // 車番エンジン認識陸支名称
-                        //陸支コードDB存在チェック
-                        if (!string.IsNullOrEmpty(copyNotifyVisitModel.KjRikusim))
+                        if (copyNotifyVisitModel != null)
                         {
-                            int rikushCount = l0ServiceContext.NotifyVisitService.CheckRikush(copyNotifyVisitModel.KjRikusim);
+                            //複製先来店通知が存在する場合
 
-                            if (rikushCount < 1)
+                            // 車番エンジン認識陸支名称
+                            //陸支コードDB存在チェック
+                            if (!string.IsNullOrEmpty(copyNotifyVisitModel.KjRikusim))
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の陸支コード取得に失敗しました" + "\"" + "})";
-                            }
-                        }
+                                int rikushCount = l0ServiceContext.NotifyVisitService.CheckRikush(copyNotifyVisitModel.KjRikusim);
 
-                        // 車番エンジン認識車種区分
-                        if (!string.IsNullOrEmpty(copyNotifyVisitModel.KbNosyasyu))
-                        {
-                            Regex regex = new Regex(@"^[0-9０-９a-zA-ZＡ-Ｚ]+$");
-                            if (!regex.IsMatch(copyNotifyVisitModel.KbNosyasyu))
-                            {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の車種区分取得に失敗しました" + "\"" + "})";
+                                if (rikushCount < 1)
+                                {
+                                    Log.Warn(ResultCode + ":9999(複製先店舗の陸支コード取得に失敗しました) " + " CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                                }
                             }
-                            copyNotifyVisitModel.KbNosyasyu = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.KbNosyasyu,
-                                Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
-                                0x411);
-                        }
 
-                        // 車番エンジン認識業態コード
-                        if (!string.IsNullOrEmpty(copyNotifyVisitModel.CdNogyotai))
-                        {
-                            Regex regex = new Regex(@"^[a-zA-Zあ-をＡ-Ｚ]+$");
-                            if (!regex.IsMatch(copyNotifyVisitModel.CdNogyotai))
+                            // 車番エンジン認識車種区分
+                            if (!string.IsNullOrEmpty(copyNotifyVisitModel.KbNosyasyu))
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の業態コード取得に失敗しました" + "\"" + "})";
+                                Regex regex = new Regex(@"^[0-9０-９a-zA-ZＡ-Ｚ]+$");
+                                if (!regex.IsMatch(copyNotifyVisitModel.KbNosyasyu))
+                                {
+                                    Log.Warn(ResultCode + ":9999(複製先店舗の車種区分取得に失敗しました) " + " CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                                }
+                                copyNotifyVisitModel.KbNosyasyu = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.KbNosyasyu,
+                                    Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                                    0x411);
                             }
-                            copyNotifyVisitModel.CdNogyotai = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.CdNogyotai,
-                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Wide,
-                                0x411);
-                        }
 
-                        // 車番エンジン認識整理番号
-                        if (!string.IsNullOrEmpty(copyNotifyVisitModel.NoNoseiri))
-                        {
-                            Regex regex = new Regex(@"^[0-9０-９]+$");
-                            if (!regex.IsMatch(copyNotifyVisitModel.NoNoseiri))
+                            // 車番エンジン認識業態コード
+                            if (!string.IsNullOrEmpty(copyNotifyVisitModel.CdNogyotai))
                             {
-                                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の整理No取得に失敗しました" + "\"" + "})";
+                                Regex regex = new Regex(@"^[a-zA-Zあ-をＡ-Ｚ]+$");
+                                if (!regex.IsMatch(copyNotifyVisitModel.CdNogyotai))
+                                {
+                                    Log.Warn(ResultCode + ":9999(複製先店舗の業態コード取得に失敗しました) " + " CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                                }
+                                copyNotifyVisitModel.CdNogyotai = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.CdNogyotai,
+                                Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Wide,
+                                    0x411);
                             }
-                            copyNotifyVisitModel.NoNoseiri = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.NoNoseiri,
-                                Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
-                                0x411);
+
+                            // 車番エンジン認識整理番号
+                            if (!string.IsNullOrEmpty(copyNotifyVisitModel.NoNoseiri))
+                            {
+                                Regex regex = new Regex(@"^[0-9０-９]+$");
+                                if (!regex.IsMatch(copyNotifyVisitModel.NoNoseiri))
+                                {
+                                    Log.Warn(ResultCode + ":9999(複製先店舗の整理No取得に失敗しました) " + " CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                                }
+                                copyNotifyVisitModel.NoNoseiri = Microsoft.VisualBasic.Strings.StrConv(copyNotifyVisitModel.NoNoseiri,
+                                    Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                                    0x411);
+                            }
+                            else
+                            {
+                                Log.Warn(ResultCode + ":9999(複製先店舗の整理No取得に失敗しました。)" + " CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                            }
+
+                            //登録した車両番号と顧客番号
+                            decimal? CopyOutCdVcl = null;
+                            decimal? CopyOutCdCstmr = null;
+
+                            var CopyResultCode =
+                                l0ServiceContext.SC9L00225Service.InitRaitenTuti(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo.PadRight(3, ' ')
+                                    , UserInfo.CdSyain + "@" + UserInfo.CdDealer, copyNotifyVisitModel, ref CopyOutCdVcl, ref CopyOutCdCstmr);
+                            if (CopyResultCode != "0")
+                            {
+                                Log.Warn(ResultCode + ":複製先店舗の通知登録に失敗しました。" + " CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                            }
+
+                            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                         }
                         else
                         {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + "複製先店舗の整理No取得に失敗しました" + "\"" + "})";
+                            Log.Info("複製先店舗に来店通知が見つかりませんでした。");
                         }
 
-                        //登録した車両番号と顧客番号
-                        decimal? CopyOutCdVcl = null;
-                        decimal? CopyOutCdCstmr = null;
-
-                        var CopyResultCode =
-                            l0ServiceContext.SC9L00225Service.InitRaitenTuti(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo.PadRight(3, ' ')
-                                , UserInfo.CdSyain + "@" + UserInfo.CdDealer, copyNotifyVisitModel, ref CopyOutCdVcl, ref CopyOutCdCstmr);
-                        if (CopyResultCode != "0")
-                        {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"複製先店舗の通知登録に失敗しました。\"" + "})";
-                        }
-
-                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                     }
+                }
+                else
+                {
+                    Log.Info("複製先予約が見つかりませんでした。");
                 }
 
 
