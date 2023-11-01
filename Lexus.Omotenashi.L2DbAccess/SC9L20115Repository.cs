@@ -324,25 +324,33 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sb = new StringBuilder();
-                sb.AppendLine("SELECT");
-                sb.AppendLine(" COUNT(DISTINCT CD_CSTMR || '_' || CD_VCL)");
-                sb.AppendLine("FROM");
-                sb.AppendLine(" TVWL101T");
-                sb.AppendLine("WHERE");
-                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
-                sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
-                sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
-                sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
-                sb.AppendLine(" AND (KB_DELETE IS NULL");
-                sb.AppendLine("  OR KB_DELETE = '0')");
-                sb.AppendLine(" AND KB_TEMP = :KB_TEMP");
+                sb.Append("SELECT ");
+                sb.Append("    COUNT(*) ");
+                sb.Append("FROM ");
+                sb.Append("    ( ");
+                sb.Append("        SELECT DISTINCT ");
+                sb.Append("            CD_CSTMR ");
+                sb.Append("            , CD_VCL ");
+                sb.Append("        FROM ");
+                sb.Append("            TVWL101T ");
+                sb.Append("        WHERE ");
+                sb.Append("            CD_KAISYA = :CD_KAISYA ");
+                sb.Append("            AND CD_TENPO = :CD_TENPO ");
+                sb.Append("            AND DT_YOYAKU = :DT_YOYAKU ");
+                sb.Append("            AND NO_NOSEIRI = :NO_NOSEIRI ");
+                sb.Append("            AND MJ_MOKUP IS NOT NULL ");
+                sb.Append("            AND (KB_DELETE IS NULL OR KB_DELETE = '0') ");
+                sb.Append("            AND KB_TEMP = :KB_TEMP ");
                 //来店目的Viewに存在していることを条件とする。
-                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
-                sb.AppendLine(" ORDER BY");
-                sb.AppendLine(" TM_YOTEI");
-                sb.AppendLine(",CD_MOKUTEKI");
-                sb.AppendLine(",CD_YOYAKU");
+                sb.Append("            AND EXISTS ( ");
+                sb.Append("                SELECT ");
+                sb.Append("                    1 ");
+                sb.Append("                FROM ");
+                sb.Append("                    TVWL107V V ");
+                sb.Append("                WHERE ");
+                sb.Append("                    V.CD_YOYAKU = TVWL101T.CD_YOYAKU ");
+                sb.Append("            ) ");
+                sb.Append("    ) TEMP ");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", cdKaisya);
