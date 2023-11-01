@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="CdRtt">来店通知ID</param>
         /// <returns></returns>
-        int DeleteRaitentuti(decimal CdRtt);
+        int DeleteRaitentuti(NotifyVisitModel notifyVisitModel);
 
         /// <summary>
         /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得

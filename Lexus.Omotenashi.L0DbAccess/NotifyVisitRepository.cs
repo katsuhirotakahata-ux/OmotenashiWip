@@ -1380,14 +1380,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
-
         /// <summary>
-        /// 来店通知物理削除
-        /// </summary>
-        /// <param name="dto">車両基本テーブルDTO</param>
+        /// 申し送りリスト紐づけ解除/// </summary>
+        /// <param name="CdRtt">来店通知ID</param>
         /// <param name="tx">トランザクション</param>
-        /// <returns>処理結果</returns>
-        public int UpdateTVWL022T(decimal CdRtt, DbTransaction tx)
+        /// <returns></returns>
+        public int UpdateTVWL022T(string CdKaisya, string CdTenpo, decimal CdRtt, DbTransaction tx)
         {
             DbCommand command = this.Connection.CreateCommand();
             command.Transaction = tx;
@@ -1402,13 +1400,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.Append("    , CD_KSNSYA = :CD_KSNSYA ");
             sb.Append("    , CD_KSNKINO = :CD_KSNKINO ");
             sb.Append("WHERE ");
-            sb.Append("    CD_RTT = :CD_RTT ");
+            sb.Append("    CD_KAISYA = :CD_KAISYA ");
+            sb.Append("    AND CD_TENPO = :CD_TENPO ");
+            sb.Append("    AND CD_RTT = :CD_RTT ");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_KSNSYA", this.ProgramId);        // 更新ユーザID 
             command.Add(":CD_KSNKINO", this.ProgramId);        // 更新機能ID 
+            command.Add(":CD_KAISYA", CdKaisya);        // 会社コード 
+            command.Add(":CD_TENPO", CdTenpo);        // 店舗コード
             command.Add(":CD_RTT", CdRtt);        // 来店通知ID 
 
 

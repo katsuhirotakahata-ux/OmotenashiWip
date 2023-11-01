@@ -939,7 +939,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 来店通知物理削除
         /// </summary>
         /// <returns>車両ID</returns>
-        public int DeleteRaitentuti(decimal CdRtt)
+        public int DeleteRaitentuti(NotifyVisitModel notifyVisitModel)
         {
             if (DbContext.Connection.State != System.Data.ConnectionState.Open)
             {
@@ -949,8 +949,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 try
                 {
-                    int cnt = this.DbContext.NotifyVisitRepository.DeleteRaitenTuti(CdRtt, transaction);
-                    int TVWL022Tcnt = this.DbContext.NotifyVisitRepository.UpdateTVWL022T(CdRtt, transaction);
+                    //来店通知物理削除
+                    int cnt = this.DbContext.NotifyVisitRepository.DeleteRaitenTuti(notifyVisitModel.CdRtt, transaction);
+                    //申し送りリスト紐づけ解除
+                    int TVWL022Tcnt = this.DbContext.NotifyVisitRepository.UpdateTVWL022T(notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo,notifyVisitModel.CdRtt, transaction);
                 }
                 catch (Exception)
                 {

@@ -621,7 +621,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbRtt = L2Constant.TVWL225TConst.KB_RTT.NotificationTarget
             };
 
-            int delCnt = this.ServiceContext.NotifyVisitService.DeleteRaitentuti(oldNotifyVisitModel.CdRtt);
+            int delCnt = this.ServiceContext.NotifyVisitService.DeleteRaitentuti(oldNotifyVisitModel);
 
             var resultCode = "0";
             try
