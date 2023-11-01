@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string kbTemp = L0Constant.TVWL101TConst.KB_TEMP.DEFAULT;
             if(mode != "1")
             {
-                if (String.IsNullOrEmpty(rikusimKj) && String.IsNullOrEmpty(noSyasyuKb) && String.IsNullOrEmpty(noGyotaiCd) && noSeiriNo != null)
+                if (String.IsNullOrEmpty(rikusimKj) && String.IsNullOrEmpty(noSyasyuKb) && String.IsNullOrEmpty(noGyotaiCd) && !String.IsNullOrEmpty(noSeiriNo))
                 {
                     kbTemp = L0Constant.TVWL101TConst.KB_TEMP.TEMP;
                 }
