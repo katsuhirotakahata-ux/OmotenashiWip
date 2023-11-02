@@ -414,8 +414,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  OR T1.KB_DELETE = '0')");
                 sb.AppendLine(" AND T1.KB_TEMP = :KB_TEMP");
                 //来店目的Viewに存在していることを条件とする。
-                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
-                sb.AppendLine(" T1.ORDER BY");
+                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
+                sb.AppendLine(" ORDER BY");
                 sb.AppendLine(" T1.TM_YOTEI");
                 sb.AppendLine(",T1.CD_MOKUTEKI");
                 sb.AppendLine(",T1.CD_YOYAKU");
