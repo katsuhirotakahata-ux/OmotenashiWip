@@ -34,6 +34,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int UpdateCarWashInfo(decimal cdRtt);
 
         /// <summary>
+        /// 来店通知と紐づける予約情報を取得
+        /// </summary>
+        /// <param name="origNotifyVisitModel"></param>
+        /// <returns></returns>
+        List<VisitPurposeModel> GetOrigReservation(NotifyVisitModel origNotifyVisitModel);
+
+        /// <summary>
         /// 複製先予約の取得処理
         /// </summary>
         /// <param name="origNotifyVisitModel"></param>

@@ -1274,76 +1274,13 @@ function ChangeButtonActive() {
 //反映ボタン押下
 $(document).on("click", "#Reflectionbtn", function () {
     var optionyoyaku = $("input[name='option-reservation']:checked");
-    var parentdiv = optionyoyaku.parent();
     var cdYoyaku = optionyoyaku.val();
-    var cdKaisya = $(parentdiv).find("#CdKaisya").val();
-    var cdTenpo = $(parentdiv).find("#CdTenpo").val();
-    var knOkyakuse = $(parentdiv).find("#KnOkyakuse").val();
-    var knOkyakume = $(parentdiv).find("#KnOkyakume").val();
-    var kjOkyakum = $(parentdiv).find("#KjOkyakum").val();
-    var cdUmokuteki = $(parentdiv).find("#CdUmokuteki").val();
-    var mjUmokuteki = $(parentdiv).find("#MjUmokuteki").val();
-    var mjMem = $(parentdiv).find("#MjMem").val();
-    var cdCstmr = $(parentdiv).find("#CdCstmr").val();
-    var cdTodoid = $(parentdiv).find("#CdTodoid").val();
-    var ddUmodori = $(parentdiv).find("#DdUmodori").val();
-    var tmUmodori = $(parentdiv).find("#TmUmodori").val();
-    var ddSgyoed = $(parentdiv).find("#DdSgyoed").val();
-    var tmSgyoed = $(parentdiv).find("#TmSgyoed").val();
-    var mjSntagyme = $(parentdiv).find("#MjSntagyme").val();
-    var kjKyyobit1 = $(parentdiv).find("#KjKyyobit1").val();
-    var kjKyayobi1 = $(parentdiv).find("#KjKyayobi1").val();
-    var kjKyyobit2 = $(parentdiv).find("#KjKyyobit2").val();
-    var kjKyayobi2 = $(parentdiv).find("#KjKyayobi2").val();
-    var cdStaff = $(parentdiv).find("#CdStaff").val();
-    var cdSksisya = $(parentdiv).find("#CdSksisya").val();
-    var cdKsnsya = $(parentdiv).find("#CdKsnsya").val();
-    var cdSksikino = $(parentdiv).find("#CdSksikino").val();
-    var cdKsnkino = $(parentdiv).find("#CdKsnkino").val();
-    var cdDcstmr = $(parentdiv).find("#CdDcstmr").val();
-    var dtShodo = $(parentdiv).find("#DdSyotoro").val();
-    var mjSyasyu = $(parentdiv).find("#MjSyamei").val();
-    var mjColor = $(parentdiv).find("#MjColor").val();
-    var mjRtmokuteki = $(parentdiv).find("#MjRtmokuteki").val();
-    var fgYoyaku = $(parentdiv).find("#FgYoyaku").val();
-    var cdVcl = $(parentdiv).find("#CdVcl").val();
     var cdRtt = $("#CdRtt").val();
     
     try {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         var param = {
             cdYoyaku: cdYoyaku,
-            cdKaisya: cdKaisya,
-            cdTenpo: cdTenpo,
-            knOkyakuse: knOkyakuse,
-            knOkyakume: knOkyakume,
-            kjOkyakum: kjOkyakum,
-            cdUmokuteki: cdUmokuteki,
-            mjUmokuteki: mjUmokuteki,
-            mjMem: mjMem,
-            cdCstmr: cdCstmr,
-            cdTodoid: cdTodoid,
-            ddUmodori: ddUmodori,
-            tmUmodori: tmUmodori,
-            ddSgyoed: ddSgyoed,
-            tmSgyoed: tmSgyoed,
-            mjSntagyme: mjSntagyme,
-            kjKyyobit1: kjKyyobit1,
-            kjKyayobi1: kjKyayobi1,
-            kjKyyobit2: kjKyyobit2,
-            kjKyayobi2: kjKyayobi2,
-            cdStaff: cdStaff,
-            cdSksisya: cdSksisya,
-            cdKsnsya: cdKsnsya,
-            cdSksikino: cdSksikino,
-            cdKsnkino: cdKsnkino,
-            cdDcstmr: cdDcstmr,
-            dtShodo: dtShodo,
-            mjSyasyu: mjSyasyu,
-            mjColor: mjColor,
-            mjRtmokuteki: mjRtmokuteki,
-            fgYoyaku: fgYoyaku,
-            cdVcl: cdVcl,
             cdRtt: cdRtt
         }
 

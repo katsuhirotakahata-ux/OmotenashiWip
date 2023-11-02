@@ -2523,63 +2523,95 @@ Add */
     margin-left: 3%;
 }
 
-.ResvChip {
+.ResvChip{
+width: 1280px;
+margin:auto;
+}
+
+.searchResultHeader {
     display: flex;
     justify-content: center;
-    margin-top: 10px;
-    margin-bottom: 30px;
-    height: 270px;
-    overflow-x: hidden;
+}
+
+.resultTblHead {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+    .resultTblHead tr th {
+        height: 60px;
+        background-color: rgb(9, 9, 9);
+        border: 2px solid #000000;
+        vertical-align: middle;
+        font-weight: normal;
+    }
+
+.searchResultDetail {
+    display: flex;
+    justify-content: center;
+    height: 250px;
+    margin-bottom: 20px;
+    -ms-overflow-style: -ms-autohiding-scrollbar;
     overflow-y: auto;
 }
 
-table {
-    width: 1280px;
+.resultTblDetail {
+  width: 100%;
     height: 60px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 20px;
     text-align: center;
-    border: 1px solid #525252;
-    display: table;
-    outline: none;
+  
 }
 
-    th {
-        background-color: #2a2727;
-        display: table-cell;
-        vertical-align: middle;
+    .resultTblDetail tr {
         height: 60px;
-        outline: none;
+        background-color: rgb(235, 235, 235);
+        color: #000000;
     }
 
-    td {
-        background-color: #e1e1e1;
-        display: table-cell;
-        vertical-align: middle;
-        color: #161616;
-        height: 60px;
-        outline: none;
-    }
+        .resultTblDetail tr:nth-child(even) {
+            background-color: rgb(245, 245, 245);
+        }
 
-    .optiontable tr:nth-child(2n+1) td {
-        background-color: #fafafa;
-        color: #161616;
-    }
+        .resultTblDetail tr td {
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
 
-.sentaku {
-    width: 100px;
+            .resultTblDetail tr td:first-child,
+            .resultTblHead tr th:first-child {
+                width: 10%;
+            }
+
+.raitenyoteidd,
+.yoteiddcolumn {
+    width: 180px;
 }
 
-.raitenyoteidd {
-    width: 250px;
-}
-
-.raitenyoteitm {
-    width: 250px;
+.raitenyoteitm,
+.yoteitmcolumn {
+    width: 180px;
 }
 
 .name {
-    width: 250px;
+    width: 350px;
 }
 
+.namecolumn {
+    text-align: left;
+    width: 350px;
+}
+
+.mokutekicolumn {
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
 /* 下部ボタン */
 #detailsbox-btn {

@@ -364,39 +364,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    , T1.TM_YOTEI");
             sb.AppendLine("    , T1.CD_MOKUTEKI");
             sb.AppendLine("    , T1.MJ_MOKUP");
-            sb.AppendLine("    , T1.MJ_MEM");
             sb.AppendLine("    , T1.CD_VCL");
             sb.AppendLine("    , T1.CD_CSTMR");
-            sb.AppendLine("    , T1.CD_TODOID");
-            sb.AppendLine("    , T1.DD_HKYOTEI");
-            sb.AppendLine("    , T1.TM_HKYOTEI");
-            sb.AppendLine("    , T1.DD_SGYOED");
-            sb.AppendLine("    , T1.TM_SGYOED");
-            sb.AppendLine("    , T1.MJ_SNTAGYME");
-            sb.AppendLine("    , T1.DD_SYODOTOR");
-            sb.AppendLine("    , T1.CD_SKSISYA");
-            sb.AppendLine("    , T1.CD_KSNSYA");
-            sb.AppendLine("    , T1.CD_SKSIKINO");
-            sb.AppendLine("    , T1.CD_KSNKINO");
             sb.AppendLine("    , T2.KN_OKYAKUSE");
             sb.AppendLine("    , T2.KN_OKYAKUME");
             sb.AppendLine("    , T2.KJ_OKYAKUM");
-            sb.AppendLine("    , T2.KJ_KYYOBIT1");
-            sb.AppendLine("    , T2.KJ_KYAYOBI1");
-            sb.AppendLine("    , T2.KJ_KYYOBIT2");
-            sb.AppendLine("    , T2.KJ_KYAYOBI2");
-            sb.AppendLine("    , T2.CD_STAFF");
-            sb.AppendLine("    , T2.CD_DCSTMR");
-            sb.AppendLine("    , T3.MJ_SYAMEI");
-            sb.AppendLine("    , T3.MJ_COLOR");
             sb.AppendLine("FROM TVWL101T T1");
-            sb.AppendLine("  JOIN TVWL010T T2");
+            sb.AppendLine("  LEFT JOIN TVWL010T T2");
             sb.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA");
             sb.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
-            sb.AppendLine("  LEFT JOIN TVWL011T T3");
-            sb.AppendLine("     ON T1.CD_KAISYA = T3.CD_KAISYA");
-            sb.AppendLine("    AND T1.CD_CSTMR = T3.CD_CSTMR ");
-            sb.AppendLine("    AND T1.CD_VCL = T3.CD_VCL ");
 
 
             //車両登録番号が空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
@@ -456,6 +432,60 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOListValueFromDataTable<OptionReservationModel>(list, dt);
             
             return list;
+        }
+
+        /// <summary>
+        /// 来店目的Viewに既に紐づき済みの来店通知があるか判定
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        public DataTable CheckYoyaku (decimal rttCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL107V  ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルに既に紐づき済みの予約があるか判定
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        public DataTable CheckRaiten(decimal yoyakuCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", yoyakuCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
         }
 
         ///<summary>

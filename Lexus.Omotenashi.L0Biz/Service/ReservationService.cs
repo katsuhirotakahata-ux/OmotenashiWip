@@ -206,6 +206,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return dtoList;
         }
 
+        /// <summary>
+        /// 選択した予約候補が別の来店通知と紐づいていないか判定　
+        /// </summary>
+        /// <param name="yoyakuCd">予約コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public bool ConnctedCheck(decimal yoyakuCd, decimal rttCd)
+        {
+            DataTable dtyoyaku;
+            dtyoyaku = DbContext.ReservationRepository.CheckYoyaku(yoyakuCd);
+            DataTable dtraiten;
+            dtraiten = DbContext.ReservationRepository.CheckRaiten(rttCd);
+
+            if ((dtyoyaku == null || dtyoyaku.Rows.Count == 0)&&(dtraiten == null || dtraiten.Rows.Count == 0))
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
+
         ///<summary>
         /// 選択した予約候補と来店情報を紐づける
         /// </summary>

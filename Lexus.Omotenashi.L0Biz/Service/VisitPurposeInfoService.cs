@@ -199,6 +199,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 来店通知と紐づける予約情報を取得
+        /// </summary>
+        /// <param name="origNotifyVisitModel"></param>
+        /// <returns></returns>
+        public List<VisitPurposeModel> GetOrigReservation(NotifyVisitModel origNotifyVisitModel)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} Begin. Param:([cdRtt:{1}])", MethodBase.GetCurrentMethod().Name, origNotifyVisitModel.CdRtt));
+
+            // 引数チェック
+            if (origNotifyVisitModel == null)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [origNotifyVisitModel]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [origNotifyVisitModel]");
+            }
+
+            List<VisitPurposeModel> reservation = new List<VisitPurposeModel>();
+            DataTable dt = new DataTable();
+            dt = DbContext.NotifyVisitRepository.GetOrigReservation(origNotifyVisitModel.CdYoyaku);
+            CommonUtil.SetDTOListValueFromDataTable(reservation, dt);
+
+            if (reservation == null)
+            {
+                return null;
+            }
+
+            Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return reservation;
+        }
+
+
+        /// <summary>
         /// 来店通知と紐づく予約の複製先予約を取得
         /// </summary>
         /// <param name="origNotifyVisitModel"></param>

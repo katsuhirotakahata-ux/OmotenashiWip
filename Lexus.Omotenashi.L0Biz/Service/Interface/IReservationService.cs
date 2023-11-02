@@ -58,6 +58,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo);
 
+        /// <summary>
+        /// 選択した予約候補が別の来店通知と紐づいていないか判定　
+        /// </summary>
+        /// <param name="yoyakuCd">予約コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        bool ConnctedCheck(decimal yoyakuCd, decimal rttCd);
+
         ///<summary>
         /// 選択した予約候補と来店情報を紐づける
         /// </summary>
