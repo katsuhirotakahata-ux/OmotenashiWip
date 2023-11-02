@@ -609,23 +609,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
 
             sb.Append("SELECT ");
-            sb.Append("    CD_YOYAKU ");
-            sb.Append("    , CD_KAISYA ");
+            sb.Append("    CD_KAISYA ");
             sb.Append("    , CD_TENPO ");
             sb.Append("    , DT_YOYAKU ");
-            sb.Append("    , TM_YOTEI ");
-            sb.Append("    , CD_NORIKUSI ");
-            sb.Append("    , KJ_RIKUSIM ");
-            sb.Append("    , KB_NOSYASYU ");
-            sb.Append("    , CD_NOGYOTAI ");
-            sb.Append("    , CD_NOGYOTAID ");
-            sb.Append("    , NO_NOSEIRI ");
             sb.Append("    , CD_VCL ");
             sb.Append("    , CD_CSTMR ");
-            sb.Append("    , CD_RTT ");
-            sb.Append("    , CD_ORIGYOYAKU ");
-            sb.Append("    , KB_COPY ");
-            sb.Append("    , KB_TEMP ");
             sb.Append("FROM ");
             sb.Append("    TVWL101T ");
             sb.Append("WHERE ");

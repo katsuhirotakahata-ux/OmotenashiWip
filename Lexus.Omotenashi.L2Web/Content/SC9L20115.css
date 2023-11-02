@@ -2498,14 +2498,14 @@ Add */
 }
 
 /*===================予約候補一覧ポップアップ======================*/
-.OptionCustomerInfo {
+.OptionCustomerDetailInfo {
     display: flex;
     margin-top: 10px;
     height: 230px;
     align-items: center;
 }
 
-.optioncstinfo {
+.OptionCustomerInfo {
     margin-left: 3%;
 }
 
@@ -2519,7 +2519,7 @@ Add */
     margin-bottom: 10px;
 }
 
-.optioncustomerinfo {
+.ListCandidateReservation {
     margin-left: 3%;
 }
 
