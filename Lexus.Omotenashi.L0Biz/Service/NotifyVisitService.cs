@@ -1382,7 +1382,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //来店通知と既に紐づいている候補を選択した場合
                 if (l0ServiceContext.ReservationService.ConnctedCheck(updateres.CdYoyaku, updateres.CdRtt))
                 {
-                    throw new Exception();
+                    return "1";
                 }
                 else
                 {
@@ -1398,7 +1398,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             catch(Exception ex)
             {
-                Log.Error(ex.Message);
                 return ResultCodeNotificationDbUpdate;
             }
 

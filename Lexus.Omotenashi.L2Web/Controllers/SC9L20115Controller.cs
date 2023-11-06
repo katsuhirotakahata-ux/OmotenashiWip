@@ -441,10 +441,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         {
                             //予約候補と来店通知の紐づけ処理
                             result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(origNotifyVisitModel, item);
-                            if (result != "0")
+                            if (result == "1")
                             {
                                 message = "すでに紐づき済みの通知/予約です。画面をリロードします。";
                                 Log.Warn("ResultCode" + result + " Failed to link reservation to visit notification information. " + "CdKaisya:" + origNotifyVisitModel.CdKaisya + " CdTenpo:" + origNotifyVisitModel.CdTenpo);
+                            }
+                            else if(result != "0")
+                            {
+                                throw new Exception();
                             }
                             else
                             {
@@ -482,9 +486,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         {
                             //複製先予約の店舗に同一顧客車両の来店通知がある場合
                             result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(copyNotifyVisitModel, item);
-                            if (result != "0")
+                            if (result == "1")
                             {
                                 Log.Warn("ResultCode" + result + " Failed to link reservation at destination store. " + "CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                            }
+                            else if (result != "0")
+                            {
+                                throw new Exception();
                             }
                             else
                             {
@@ -506,7 +514,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception e)
             {
                 result = "9999";
-                //message = Message[Msg.MSG20115014];
                 Log.Error(e);
                 Log.Error(e.StackTrace);
             }
