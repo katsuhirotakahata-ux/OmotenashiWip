@@ -415,7 +415,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" SELECT * ");
+                sql.AppendLine(" SELECT 1 ");
                 sql.AppendLine("   FROM TVWL225T ");
                 sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
                 sql.AppendLine("    AND CD_UKEST IN ('00', '10', '20', '30', '93') ");
