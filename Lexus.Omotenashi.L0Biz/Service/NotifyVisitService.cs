@@ -952,7 +952,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //来店通知物理削除
                     int cnt = this.DbContext.NotifyVisitRepository.DeleteRaitenTuti(notifyVisitModel.CdRtt, transaction);
                     //申し送りリスト紐づけ解除
-                    int TVWL022Tcnt = this.DbContext.NotifyVisitRepository.UpdateTVWL022T(notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo,notifyVisitModel.CdRtt, transaction);
+                    int TVWL022Tcnt = this.DbContext.NotifyVisitRepository.UpdateTVWL022T(notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo,notifyVisitModel.CdRtt,notifyVisitModel.CdVcl,notifyVisitModel.CdCstmr, transaction);
                 }
                 catch (Exception)
                 {

@@ -184,7 +184,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdRtt">来店通知ID</param>
         /// <param name="tx">トランザクション</param>
         /// <returns></returns>
-        int UpdateTVWL022T(string CdKaisya, string CdTenpo, decimal CdRtt, DbTransaction tx);
+        int UpdateTVWL022T(string CdKaisya, string CdTenpo, decimal CdRtt,decimal CdVcl, decimal CdCstmr, DbTransaction tx);
 
         /// <summary>
         /// 顧客予備区分のタイトルと値名称の取得

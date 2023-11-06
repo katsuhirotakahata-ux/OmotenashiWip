@@ -1420,7 +1420,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="CdRtt">来店通知ID</param>
         /// <param name="tx">トランザクション</param>
         /// <returns></returns>
-        public int UpdateTVWL022T(string CdKaisya, string CdTenpo, decimal CdRtt, DbTransaction tx)
+        public int UpdateTVWL022T(string CdKaisya, string CdTenpo, decimal CdRtt, decimal CdVcl, decimal CdCstmr, DbTransaction tx)
         {
             DbCommand command = this.Connection.CreateCommand();
             command.Transaction = tx;
@@ -1438,6 +1438,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.Append("    CD_KAISYA = :CD_KAISYA ");
             sb.Append("    AND CD_TENPO = :CD_TENPO ");
             sb.Append("    AND CD_RTT = :CD_RTT ");
+            sb.Append("    AND CD_VCL = :CD_VCL ");
+            sb.Append("    AND CD_CSTMR = :CD_CSTMR ");
 
             command.CommandText = sb.ToString();
 
@@ -1447,6 +1449,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KAISYA", CdKaisya);        // 会社コード 
             command.Add(":CD_TENPO", CdTenpo);        // 店舗コード
             command.Add(":CD_RTT", CdRtt);        // 来店通知ID 
+            command.Add(":CD_VCL", CdVcl);        // 店舗コード
+            command.Add(":CD_CSTMR", CdCstmr);        // 来店通知ID 
+
 
 
             return this.ExecuteNonQuery(command);
