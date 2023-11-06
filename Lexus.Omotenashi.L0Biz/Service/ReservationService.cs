@@ -214,12 +214,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public bool ConnctedCheck(decimal yoyakuCd, decimal rttCd)
         {
-            DataTable dtyoyaku;
-            dtyoyaku = DbContext.ReservationRepository.CheckYoyaku(rttCd);
             DataTable dtraiten;
             dtraiten = DbContext.ReservationRepository.CheckRaiten(yoyakuCd);
 
-            if ((dtyoyaku == null || dtyoyaku.Rows.Count == 0)&&(dtraiten == null || dtraiten.Rows.Count == 0))
+            if (dtraiten == null || dtraiten.Rows.Count == 0)
             {
                 return false;
             }

@@ -82,12 +82,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 来店通知テーブルに既に紐づき済みの予約があるか判定
         /// </summary>
-        /// <param name="yoyakuCd">予約ID</param>
-        DataTable CheckYoyaku(decimal yoyakuCd);
-
-        /// <summary>
-        /// 来店目的Viewに既に紐づき済みの来店通知があるか判定
-        /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         DataTable CheckRaiten(decimal rttCd);
 

@@ -373,92 +373,34 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  LEFT JOIN TVWL010T T2");
             sb.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA");
             sb.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine(" T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" AND T1.CD_TENPO = :CD_TENPO");
+            sb.AppendLine(" AND T1.DT_YOYAKU = :DT_YOYAKU");
+            sb.AppendLine(" AND T1.NO_NOSEIRI = :NO_NOSEIRI");
+            sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
+            sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
+            sb.AppendLine("  OR T1.KB_DELETE = '0')");
+            sb.AppendLine(" AND T1.KB_TEMP = :KB_TEMP");
+            //来店目的Viewに存在していることを条件とする。
+            sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
+            sb.AppendLine(" ORDER BY");
+            sb.AppendLine(" T1.TM_YOTEI");
+            sb.AppendLine(",T1.CD_MOKUTEKI");
+            sb.AppendLine(",T1.CD_YOYAKU");
 
-
-            //車両登録番号が空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
-            if (noSeiriNo != "")
-            {
-                sb.AppendLine(" WHERE");
-                sb.AppendLine(" T1.CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine(" AND T1.CD_TENPO = :CD_TENPO");
-                sb.AppendLine(" AND T1.DT_YOYAKU = :DT_YOYAKU");
-                sb.AppendLine(" AND T1.NO_NOSEIRI = :NO_NOSEIRI");
-                sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
-                sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
-                sb.AppendLine("  OR T1.KB_DELETE = '0')");
-                sb.AppendLine(" AND T1.KB_TEMP = :KB_TEMP");
-                //来店目的Viewに存在していることを条件とする。
-                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
-                sb.AppendLine(" ORDER BY");
-                sb.AppendLine(" T1.TM_YOTEI");
-                sb.AppendLine(",T1.CD_MOKUTEKI");
-                sb.AppendLine(",T1.CD_YOYAKU");
-
-                command.CommandText = sb.ToString();
-                command.Add(":CD_KAISYA", kaisyaCode);
-                command.Add(":CD_TENPO", tenpoCode);
-                command.Add(":DT_YOYAKU", yoyakuDt);
-                command.Add(":NO_NOSEIRI", noSeiriNo);
-                command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.TEMP);
-
-            }
-            else
-            {
-                //車両登録番号のいずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
-                sb.AppendLine(" WHERE");
-                sb.AppendLine(" T1.CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine(" AND T1.CD_TENPO = :CD_TENPO");
-                sb.AppendLine(" AND T1.DT_YOYAKU = :DT_YOYAKU");
-                sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
-                sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
-                sb.AppendLine("  OR T1.KB_DELETE = '0')");
-                sb.AppendLine(" AND T1.KB_TEMP = :KB_TEMP");
-                //来店目的Viewに存在していることを条件とする。
-                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");
-                sb.AppendLine(" ORDER BY");
-                sb.AppendLine(" T1.TM_YOTEI");
-                sb.AppendLine(",T1.CD_MOKUTEKI");
-                sb.AppendLine(",T1.CD_YOYAKU");
-
-                command.CommandText = sb.ToString();
-                command.Add(":CD_KAISYA", kaisyaCode);
-                command.Add(":CD_TENPO", tenpoCode);
-                command.Add(":DT_YOYAKU", yoyakuDt);
-                command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.TEMP);
-            }
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCode);
+            command.Add(":CD_TENPO", tenpoCode);
+            command.Add(":DT_YOYAKU", yoyakuDt);
+            command.Add(":NO_NOSEIRI", noSeiriNo);
+            command.Add(":KB_TEMP", L0Constant.TVWL101TConst.KB_TEMP.TEMP);
 
             this.Fill(dt, command);
             List<OptionReservationModel> list = new List<OptionReservationModel>();
             CommonUtil.SetDTOListValueFromDataTable<OptionReservationModel>(list, dt);
             
             return list;
-        }
-
-        /// <summary>
-        /// 来店目的Viewに既に紐づき済みの来店通知があるか判定
-        /// </summary>
-        /// <param name="rttCd">来店通知ID</param>
-        public DataTable CheckYoyaku (decimal rttCd)
-        {
-            DataTable dt = new DataTable();
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL107V  ");
-                sql.AppendLine("  WHERE CD_RTT = :CD_RTT");
-
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
-                command.Add(":CD_RTT", rttCd);
-
-                // 実行
-                this.Fill(dt, command);
-            }
-            return dt;
         }
 
         /// <summary>
@@ -476,6 +418,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" SELECT * ");
                 sql.AppendLine("   FROM TVWL225T ");
                 sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
+                sql.AppendLine("    AND CD_UKEST IN ('00', '10', '20', '30', '93') ");
 
                 command.CommandText = sql.ToString();
 
