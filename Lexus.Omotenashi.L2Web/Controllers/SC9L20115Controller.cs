@@ -430,7 +430,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //選択された予約候補の詳細情報を取得
                 List<VisitPurposeModel> origReservation = new List<VisitPurposeModel>();
                 origReservation = servicecontext.VisitPurposeInfo.GetOrigReservation(origNotifyVisitModel);
-                if (origReservation != null || origReservation.Count != 0)
+                if (origReservation != null && origReservation.Count != 0)
                 {
                     foreach (var item in origReservation)
                     {
@@ -467,7 +467,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //複製先予約
                 List <VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
                 copyReservation = servicecontext.VisitPurposeInfo.GetCopyReservation(origNotifyVisitModel);
-                if (copyReservation != null || copyReservation.Count != 0)
+                if (copyReservation != null && copyReservation.Count != 0)
                 {
                     //複製先予約有の場合
                     foreach (var item in copyReservation)

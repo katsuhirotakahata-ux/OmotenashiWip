@@ -1288,8 +1288,7 @@ $(document).on("click", "#Reflectionbtn", function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         };
         var action = L2Common.createTryAction(function (data) {
-            if (data.ResultCode != "0") {
-                // 異常終了時、Messageを表示
+            if (data.ResultCode != "0" && data.Message != "") {
                 alert(data.Message);
                 $("#OptionReservationListArea").hide();
                 $('#SC9L20115-MainOverlay').hide();
