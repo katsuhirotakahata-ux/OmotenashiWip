@@ -444,16 +444,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Nothing;
             int cnt = this.DbContext.SC9L20115Repository.GetYoyakuKohoCount(cdKaisya,cdTenpo,dtYoyaku,visitchip.NoNoseiri);
             
-            if(cnt > 0)
+            //候補が1件か複数かどうかの区分
+            if(cnt > 1)
             {
-                if(cnt > 1)
-                {
-                    ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Multi;
-                }
-                else
-                {
-                    ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have;
-                }
+                ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Multi;
+            }
+            else if(cnt == 1)
+            {
+                ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have;
+
+            }
+            else
+            {
+                ret = L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Nothing;
             }
 
             return ret;

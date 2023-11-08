@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sb = new StringBuilder();
                 sb.Append("SELECT ");
-                sb.Append("    COUNT(*) ");
+                sb.Append("    COUNT(1) ");
                 sb.Append("FROM ");
                 sb.Append("    ( ");
                 sb.Append("        SELECT DISTINCT ");

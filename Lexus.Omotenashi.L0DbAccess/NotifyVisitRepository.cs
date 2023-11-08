@@ -1381,10 +1381,52 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.Append("WHERE ");
                 sb.Append("    CD_KAISYA = :CD_KAISYA ");
                 sb.Append("    AND CD_TENPO = :CD_TENPO ");
-                sb.Append("    AND RTRIM(KJ_RIKUSIM,' 　') = RTRIM(:KJ_RIKUSIM,' 　') ");
-                sb.Append("    AND KB_NOSYASYU = :KB_NOSYASYU ");
-                sb.Append("    AND CD_NOGYOTAI = :CD_NOGYOTAI ");
-                sb.Append("    AND NO_NOSEIRI = :NO_NOSEIRI ");
+
+                //車番はnullならnullで検索をする
+                //陸支名称
+                if (String.IsNullOrEmpty(KjRikusim))
+                {
+                    sb.Append("    AND KJ_RIKUSIM IS NULL ");
+                }
+                else
+                {
+                    sb.Append("    AND RTRIM(KJ_RIKUSIM,' 　') = RTRIM(:KJ_RIKUSIM,' 　') ");
+                    command.Add(":KJ_RIKUSIM", KjRikusim);
+                }
+
+                //車種区分
+                if (String.IsNullOrEmpty(KbNosyasyu))
+                {
+                    sb.Append("    AND KB_NOSYASYU IS NULL ");
+                }
+                else
+                {
+                    sb.Append("    AND KB_NOSYASYU = :KB_NOSYASYU ");
+                    command.Add(":KB_NOSYASYU", KbNosyasyu);
+                }
+
+                //業態コード
+                if (String.IsNullOrEmpty(CdNogyotai))
+                {
+                    sb.Append("    AND CD_NOGYOTAI IS NULL ");
+                }
+                else
+                {
+                    sb.Append("    AND CD_NOGYOTAI = :CD_NOGYOTAI ");
+                    command.Add(":CD_NOGYOTAI", CdNogyotai);
+                }
+
+                //整理No
+                if (String.IsNullOrEmpty(NoNoseiri))
+                {
+                    sb.Append("    AND NO_NOSEIRI IS NULL ");
+                }
+                else
+                {
+                    sb.Append("    AND NO_NOSEIRI = :NO_NOSEIRI ");
+                    command.Add(":NO_NOSEIRI", NoNoseiri);
+                }
+
                 sb.Append("    AND DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
                 sb.Append("    AND KB_RTT <> :KB_RTT ");
                 sb.Append("    AND CD_UKEST IN ('00', '10', '20', '30', '93') ");
@@ -1392,16 +1434,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sb.ToString();
                 DateTime st = DtKenti.Date;
                 DateTime ed = DtKenti.Date.AddDays(1).AddSeconds(-1);
-
                 // パラメータ構築
                 command.Add(":CD_KAISYA", CdKaisya.PadRight(2));       
                 command.Add(":CD_TENPO", CdTenpo.PadRight(3));
                 command.Add(":DT_KENTI_ST", st);
                 command.Add(":DT_KENTI_ED", ed);
-                command.Add(":KJ_RIKUSIM", KjRikusim.PadRight(4));
-                command.Add(":KB_NOSYASYU", KbNosyasyu);
-                command.Add(":CD_NOGYOTAI", CdNogyotai);
-                command.Add(":NO_NOSEIRI", NoNoseiri);
+
                 command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget);
 
                 this.Fill(dt, command);

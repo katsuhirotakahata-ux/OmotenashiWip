@@ -1085,13 +1085,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             DataTable dt = new DataTable();
 
-            if (String.IsNullOrEmpty(copyReservation.CdKaisya) || String.IsNullOrEmpty(copyReservation.CdTenpo) || notifyVisitModel.DtKenti == null || 
-                String.IsNullOrEmpty(notifyVisitModel.KjRikusim) || String.IsNullOrEmpty(notifyVisitModel.KbNosyasyu) || 
-                String.IsNullOrEmpty(notifyVisitModel.CdNogyotai) || String.IsNullOrEmpty(notifyVisitModel.NoNoseiri))
-            {
-                return null;
-            }
-
             dt = this.DbContext.NotifyVisitRepository.GetCopyRaitenTuti(copyReservation.CdKaisya, copyReservation.CdTenpo,
                 notifyVisitModel.DtKenti, notifyVisitModel.KjRikusim, notifyVisitModel.KbNosyasyu, notifyVisitModel.CdNogyotai, notifyVisitModel.NoNoseiri);
             if(dt.Rows.Count == 0)
