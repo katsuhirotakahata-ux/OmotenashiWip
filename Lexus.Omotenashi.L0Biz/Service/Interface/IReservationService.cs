@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCode"></param>
         /// <param name="noSeiriNo"></param>
         /// <returns></returns>
-        List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo);
+        List<OptionReservationDTO> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo);
 
         /// <summary>
         /// 選択した予約候補が別の来店通知と紐づいていないか判定　

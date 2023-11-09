@@ -200,7 +200,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        public List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo)
+        public List<OptionReservationDTO> GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo)
         {
             var dtoList = DbContext.ReservationRepository.GetOptionReservationList(kaisyaCode, tenpoCode, DateTime.Now.ToString("yyyyMMdd"), noSeiriNo);
             return dtoList;

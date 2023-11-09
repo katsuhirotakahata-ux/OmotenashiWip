@@ -1,76 +1,64 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 
-
 <div id="OptionReservationList" class="visitScroll">
-    <div class="CandidateReservation">
+    <div class="OptionReservation">
         <div class="OptionCustomer">
-            <div class="OptionCustomerInfo">選択したお客様情報</div>
-            <div  class="OptionCustomerDetailInfo">
-                @{
-                    if (Model != null && Model.OptionCustomerInfo != null)
-                    {
-                        var option = Model.OptionCustomerInfo;
-                        <div class="detailpic">
-                            @if (!string.IsNullOrWhiteSpace(option.MjSkaoimg))
-                            {
-                                <img src='@Url.Content(option.MjSkaoimg)' style="width: 145px; height: 200px;"/>
-                            }
-                            else
-                            {
-                                <img src="@Url.Content(option.MjVclpicnm)" onerror='this.src ="@Url.Content("~/Image/SC9L20115/Car000.png")"' style="width: 350px; height: 200px;" />
-                            }
-                        </div>
-                        <div class="detailinfo">
-                            <div>ご来店時間：@Model.GetDisplayValueOfTime(option.DtKenti) </div>
-                            <div>お客様名：@option.KjOkyakum</div>
-                            <div>車両登録No：@option.KjRikusim @option.KbNosyasyu @option.CdNogyotai @option.NoNoseiri</div>
-                            <input type="hidden" id="CdRtt" value="@option.CdRtt" />
-                        </div>
-                    }
-                }
-            </div>
-
-            <div class="ListCandidateReservation">予約候補一覧</div>
-
+            <div class="optionCstInfo">選択したお客様情報</div>
             @{
-                if (Model != null && Model.ReservationList != null)
+                if (Model != null && Model.OptionReservationList != null)
                 {
                     int i = 0;
-                        <div class="ResvChip">
-                            <div class="searchResultHeader">
-                                <table class="resultTblHead">
-                                    <tr>
-                                        <th class="sentaku">選択</th>
-                                        <th class="raitenyoteidd">来店予定日付</th>
-                                        <th class="raitenyoteitm">来店予定時間</th>
-                                        <th class="name">名前</th>
-                                        <th class="mokuteki">来店目的</th>
-                                    </tr>
-                                </table>
-                            </div>
-                            <div class="searchResultDetail">
-                                <table class="resultTblDetail">
-                                        
-                                    @foreach (var item in Model.ReservationList)
-                                    {
-                                        string dtyoyaku = Model.ReservationList[i].DtYoyaku.Insert(4, "/");
-                                        dtyoyaku = dtyoyaku.Insert(7, "/");
-                                        string tmyotei = Model.ReservationList[i].TmYotei.Insert(2, ":");
-                                        <tr>
-                                            <td class="sentakucolumn">
-                                                    <input type="radio" name="option-reservation" value=@item.CdYoyaku id="OptionReservation" style="transform:scale(2.0);" />
-                                            </td>
-                                            <td class="yoteiddcolumn">@dtyoyaku</td>
-                                            <td class="yoteitmcolumn">@tmyotei</td>
-                                            <td class="namecolumn">@item.KnOkyakuse @item.KnOkyakume</td>
-                                            <td class="mokutekicolumn">@item.MjRtmokuteki</td>
-                                        </tr>
-
-                                        i++;
-                                    }
-                                </table>
-                            </div>
+                    <div class="optionCstDetailInfo">
+                        <div class="cstmr-detailpic" id="cstmr-detailpic">
+                            <img src='@Url.Content(Model.OptionReservationList[0].CstmrImg)' onerror='this.src ="/Image/SC9L20115/Car000.png"' style="height: 200px;" />
                         </div>
+                        <div class="cstmr-detailinfo" id="cstmr-detailinfo"></div>
+                    </div>
+
+                    <div class="optionResList">予約候補一覧</div>
+
+                    <div class="resvChip">
+                        <div class="searchResultHeader">
+                            <table class="resultTblHead">
+                                <tr>
+                                    <th class="sentaku">選択</th>
+                                    <th class="raitenyoteidd">来店予定日付</th>
+                                    <th class="raitenyoteitm">来店予定時間</th>
+                                    <th class="name">名前</th>
+                                    <th class="mokuteki">来店目的</th>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="searchResultDetail">
+                            <table class="resultTblDetail">
+                                @foreach (var item in Model.OptionReservationList)
+                                {
+                                    string dtyoyaku = item.DtYoyaku.Insert(4, "/");
+                                    dtyoyaku = dtyoyaku.Insert(7, "/");
+                                    string tmyotei = item.TmYotei.Insert(2, ":");
+
+                                    <tr>
+                                        <td class="sentakucolumn">
+                                            <div>
+                                                <input type="radio" name="option-reservation" value=@item.CdYoyaku id="OptionReservation" style="transform:scale(2.0);" />
+                                                <input type="hidden" id="CdKaisya" value="@item.CdKaisya" />
+                                                <input type="hidden" id="CdTenpo" value="@item.CdTenpo" />
+                                                <input type="hidden" id="DtYoyaku" value="@item.DtYoyaku" />
+                                                <input type="hidden" id="CdVcl" value="@item.CdVcl" />
+                                                <input type="hidden" id="CdCstmr" value="@item.CdCstmr" />
+                                            </div>
+                                        </td>
+                                        <td class="yoteiddcolumn">@dtyoyaku</td>
+                                        <td class="yoteitmcolumn">@tmyotei</td>
+                                        <td class="namecolumn">@item.KnOkyakuse @item.KnOkyakume</td>
+                                        <td class="mokutekicolumn">@item.MjRtmokuteki</td>
+                                    </tr>
+
+                                    i++;
+                                }
+                            </table>
+                        </div>
+                    </div>
                     <div id="detailsbox-btn">
                         <div class="btn-box-right SC9L00115-cancel" id="ReservationListCancelbtn">キャンセル</div>
                         <div class="btn-box-left SC9L00115-commit graybutton" id="Reflectionbtn">反映</div>

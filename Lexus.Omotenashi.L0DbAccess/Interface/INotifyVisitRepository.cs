@@ -47,13 +47,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetCdkanrencstmr(decimal CdVcl, decimal CdCstmr);
 
         /// <summary>
-        /// 来店通知と紐づける予約情報を取得
-        /// </summary>
-        /// <param name="CdYoyaku">予約ID</param>
-        /// <returns></returns>
-        DataTable GetOrigReservation(decimal CdYoyaku);
-
-        /// <summary>
         /// 複製先予約を取得
         /// </summary>
         /// <param name="CdYoyaku">予約ID</param>

@@ -596,41 +596,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店通知と紐づける予約情報を取得
-        /// </summary>
-        /// <param name="CdYoyaku">予約ID</param>
-        /// <returns></returns>
-        public DataTable GetOrigReservation(decimal CdYoyaku)
-        {
-            DataTable dt = new DataTable();
-            DbCommand command = this.Connection.CreateCommand();
-
-            // SQL構築
-            StringBuilder sb = new StringBuilder();
-
-            sb.Append("SELECT ");
-            sb.Append("    CD_KAISYA ");
-            sb.Append("    , CD_TENPO ");
-            sb.Append("    , DT_YOYAKU ");
-            sb.Append("    , CD_VCL ");
-            sb.Append("    , CD_CSTMR ");
-            sb.Append("FROM ");
-            sb.Append("    TVWL101T ");
-            sb.Append("WHERE ");
-            sb.Append("    CD_YOYAKU = :CD_YOYAKU ");
-
-            command.CommandText = sb.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_YOYAKU", CdYoyaku);
-
-            // 実行
-            this.Fill(dt, command);
-
-            return dt;
-        }
-
-        /// <summary>
         /// 複製先予約を取得
         /// </summary>
         /// <param name="CdYoyaku">予約ID</param>

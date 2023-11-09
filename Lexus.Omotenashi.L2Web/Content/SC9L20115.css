@@ -2498,32 +2498,32 @@ Add */
 }
 
 /*===================予約候補一覧ポップアップ======================*/
-.OptionCustomerDetailInfo {
+.optionCstDetailInfo {
     display: flex;
     margin-top: 10px;
     height: 230px;
     align-items: center;
 }
 
-.OptionCustomerInfo {
+.optionCstInfo {
     margin-left: 3%;
 }
 
-.detailpic {
+.cstmr-detailpic {
     width: 350px;
     margin-right: 15%;
     margin-left: 8%;
 }
 
-.detailinfo div {
+.cstmr-detailinfo div {
     margin-bottom: 10px;
 }
 
-.ListCandidateReservation {
+.optionResList {
     margin-left: 3%;
 }
 
-.ResvChip{
+.resvChip{
 width: 1280px;
 margin:auto;
 }
@@ -2657,7 +2657,7 @@ margin:auto;
 
 /* 背景 */
 
-.CandidateReservation {
+.OptionReservation {
     position: absolute;
     width: 1440px;
     height: 791px;

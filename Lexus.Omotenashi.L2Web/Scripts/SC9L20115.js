@@ -1274,14 +1274,25 @@ function ChangeButtonActive() {
 //反映ボタン押下
 $(document).on("click", "#Reflectionbtn", function () {
     var optionyoyaku = $("input[name='option-reservation']:checked");
+    var parentdiv = optionyoyaku.parent();
     var cdYoyaku = optionyoyaku.val();
     var cdRtt = $("#CdRtt").val();
-    
+    var cdKaisya = $(parentdiv).find("#CdKaisya").val();
+    var cdTenpo = $(parentdiv).find("#CdTenpo").val();
+    var dtYoyaku = $(parentdiv).find("#DtYoyaku").val();
+    var cdVcl = $(parentdiv).find("#CdVcl").val();
+    var cdCstmr = $(parentdiv).find("#CdCstmr").val();
+
     try {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         var param = {
             cdYoyaku: cdYoyaku,
-            cdRtt: cdRtt
+            cdRtt: cdRtt,
+            cdKaisya: cdKaisya,
+            cdTenpo: cdTenpo,
+            dtYoyaku: dtYoyaku,
+            cdVcl: cdVcl,
+            cdCstmr: cdCstmr
         }
 
         var hideLoading = function () {
@@ -1580,14 +1591,14 @@ function ReloadOptionReservationList(loadType, targetChip) {
     var kaisyaCode = $(targetChip).find("#KaisyaCode").val();
     var tenpoCode = $(targetChip).find("#TenpoCode").val();
     var noSeiriNo = $(targetChip).find("#Noseiri").val();
-    var dtKenti = $(targetChip).find("#KentiDate").val();
-    var kjOkyakum = $(targetChip).find("#KjOkyakum").val();
+    var cdRtt = $(targetChip).find("#RaitenTutiId").val();
     var kjRikusim = $(targetChip).find("#KjRikusim").val();
     var kbNosyasyu = $(targetChip).find("#KbNosyasyu").val();
     var cdNogyotai = $(targetChip).find("#CdNogyotai").val();
-    var mjVclpicnm = $(targetChip).find("#MjVclpicnm").val();
-    var mjSkaoimg = $(targetChip).find("#MjSkaoimg").val();
-    var cdRtt = $(targetChip).find("#RaitenTutiId").val(); 
+    var cstmrImg = $(targetChip).find('.VisitChipFace').children('img').attr('src');
+    if (cstmrImg==null) {
+        cstmrImg = $(targetChip).find('.picArea').children('img').attr('src');
+    }
 
     try {
         OpenLoadingIcon(loadType);
@@ -1595,14 +1606,7 @@ function ReloadOptionReservationList(loadType, targetChip) {
             kaisyaCode: kaisyaCode,
             tenpoCode: tenpoCode,
             noSeiriNo: noSeiriNo,
-            dtKenti: dtKenti,
-            kjOkyakum: kjOkyakum,
-            kjRikusim: kjRikusim,
-            kbNosyasyu: kbNosyasyu,
-            cdNogyotai: cdNogyotai,
-            mjVclpicnm: mjVclpicnm,
-            mjSkaoimg: mjSkaoimg,
-            cdRtt: cdRtt
+            cstmrImg: cstmrImg
         }
         var hideLoading = function () {
             CloseLoadingIcon(loadType);
@@ -1610,8 +1614,13 @@ function ReloadOptionReservationList(loadType, targetChip) {
         var action = L2Common.createTryAction(function (data) {
             $(".popupMainArea").empty();
             $(".popupMainArea").html(data);
-            $("#OptionReservationListArea").show();
+            $("#OptionReservationListArea").show(); 
             $('#SC9L20115-MainOverlay').show();
+            //選択中の来店通知チップの情報を表示
+            document.getElementById("cstmr-detailinfo").innerHTML = '<div>ご来店時間：' + $(targetChip).find(".visitTime").text() + '</div>';
+            document.getElementById("cstmr-detailinfo").innerHTML += '<div>お客様名：' + $(targetChip).find("#KjOkyakum").val() + ' 様</div>';
+            document.getElementById("cstmr-detailinfo").innerHTML += '<div>車両登録No：' + kjRikusim +' '+ kbNosyasyu +' '+ cdNogyotai +' '+ noSeiriNo + '</div>';
+            document.getElementById("cstmr-detailinfo").innerHTML += '<input type="hidden" id="CdRtt" value="' + cdRtt + '" />'
         }, null, hideLoading);
 
         // 来店通知リスト取得

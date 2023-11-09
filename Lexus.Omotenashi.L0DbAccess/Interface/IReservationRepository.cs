@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="yoyakuDt"></param>
         /// <param name="noSeiriNo"></param>
         /// <returns></returns>
-        List<OptionReservationModel> GetOptionReservationList(string kaisyaCode, string tenpoCode, string yoyakuDt, string noSeiriNo);
+        List<OptionReservationDTO> GetOptionReservationList(string kaisyaCode, string tenpoCode, string yoyakuDt, string noSeiriNo);
 
         /// <summary>
         /// 来店通知テーブルに既に紐づき済みの予約があるか判定

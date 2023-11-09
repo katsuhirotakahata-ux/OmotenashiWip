@@ -145,6 +145,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string ResultCodeEcareInfosDbUpdate = "9005";
 
         /// <summary>
+        /// 終了コード：データ更新エラー(来店通知_予約との紐づけ処理)
+        /// </summary>
+        private const string ResultCodeConnectedResinfoDbUpdate = "9006";
+
+        /// <summary>
         /// 機能ID(管理モニター（受付PC）)
         /// </summary>
         private const string FunctionCodeUkePc = "SC9A20115";
@@ -1228,7 +1233,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     i++;
                 }
 
-                if (updateres.MjRtmokuteki.Contains("/"))
+                if (reservationEntityList.Count>1)//★ContainsじゃなくてCountにする
                 {
                     //複数目的
                     updateres.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.MultipleItems;
@@ -1252,11 +1257,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     updateres.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
                 }
 
+
                 //使用者名カナ姓、使用者名カナ名、使用者名漢字
                 var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
                 if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
                 {
-                    updateres.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
+                    updateres.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();//★nullチェック
                     updateres.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
                     updateres.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
                 }
@@ -1342,7 +1348,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     updateres.CdKaisya, updateres.CdTenpo, updateres.CdCstmr, updateres.CdVcl, addMonthCnt);
                 if (miraiYotei.Rows.Count > 0)
                 {
-                    updateres.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();
+                    updateres.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();//★nullチェック
                     updateres.TmMiraiyotei = miraiYotei.Rows[0]["TM_YOTEI"].ToString();
                     updateres.MjMiraiyotei = miraiYotei.Rows[0]["MJ_MOKUTEKI_YDAY"].ToString();
                 }
@@ -1373,9 +1379,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //来店通知と既に紐づいている候補を選択した場合
-                if (l0ServiceContext.ReservationService.ConnctedCheck(updateres.CdYoyaku, updateres.CdRtt))
+                if (l0ServiceContext.ReservationService.ConnctedCheck(updateres.CdYoyaku, updateres.CdRtt))//★新しく終了コード定義してそれを返す
                 {
-                    return "1";
+                    return ResultCodeConnectedResinfoDbUpdate;
                 }
                 else
                 {

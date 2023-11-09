@@ -307,69 +307,55 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 予約候補リストの取得処理
         /// </summary>
-        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <param name="kaisyaCode">会社コード</param>
+        /// <param name="tenpoCode">店舗コード</param>
+        /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
+        /// <param name="cstmrImg">来店通知チップの画像パス</param>
         /// <returns></returns>
-        public ActionResult GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo, DateTime dtKenti,string kjOkyakum, string kjRikusim, string KbNosyasyu, string cdNogyotai, string mjVclpicnm, string mjSkaoimg, decimal cdRtt)
+        public ActionResult GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo, string cstmrImg)
         {
+            //★選択したお客様情報をフロントだけで表示。それ用に作ったModelもなくす。
+            //★全体的にコメントもっと書く！
             if (!Request.IsAjaxRequest())
             {
                 Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
-
             var watch = Stopwatch.StartNew();
             var param =
-                string.Format("(param:kaisyaCode=[{0}], tenpoCode=[{1}], noSeiri=[{2}], dtKenti=[{3}], kjOkyakum=[{4}], kjRikusim=[{5}], KbNosyasyu=[{6}],cdNogyotai=[{7}],mjVclpicnm=[{8}],mjSkaoimg=[{9}],cdRtt=[{10}])"
+                string.Format("(param:kaisyaCode=[{0}], tenpoCode=[{1}], noSeiri=[{2}], cstmrImg=[{3}])"
                     , kaisyaCode == null ? "" : string.Join(",", kaisyaCode)
                     , tenpoCode == null ? "" : string.Join(",", tenpoCode)
                     , noSeiriNo == null ? "" : string.Join(",", noSeiriNo)
-                    , dtKenti == null ? "" : string.Join(",", dtKenti)
-                    , kjOkyakum == null ? "" : string.Join(",", kjOkyakum)
-                    , kjRikusim == null ? "" : string.Join(",", kjRikusim)
-                    , KbNosyasyu == null ? "" : string.Join(",", KbNosyasyu)
-                    , cdNogyotai == null ? "" : string.Join(",", cdNogyotai)
-                    , mjVclpicnm == null ? "" : string.Join(",", mjVclpicnm)
-                    , mjSkaoimg == null ? "" : string.Join(",", mjSkaoimg)
-                    , cdRtt);
+                    , cstmrImg == null ? "" : string.Join(",", cstmrImg));
 
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
             try
             {
                 var l0SvcCon = new L0ServiceContext(FuncId);
-                this.Model.ReservationList = l0SvcCon.ReservationService.GetOptionReservationList(kaisyaCode,tenpoCode,noSeiriNo);
+                this.Model.OptionReservationList = l0SvcCon.ReservationService.GetOptionReservationList(kaisyaCode,tenpoCode,noSeiriNo);
 
-                //押下された来店通知チップのお客様情報 
-                this.Model.OptionCustomerInfo = new SC9L20115VisitChipData();
-                this.Model.OptionCustomerInfo.DtKenti = dtKenti;
-                this.Model.OptionCustomerInfo.KjOkyakum =kjOkyakum;
-                this.Model.OptionCustomerInfo.NoNoseiri = noSeiriNo;
-                this.Model.OptionCustomerInfo.KjRikusim = kjRikusim;
-                this.Model.OptionCustomerInfo.KbNosyasyu = KbNosyasyu;
-                this.Model.OptionCustomerInfo.CdNogyotai = cdNogyotai;
-                this.Model.OptionCustomerInfo.MjVclpicnm = mjVclpicnm;
-                this.Model.OptionCustomerInfo.MjSkaoimg = mjSkaoimg;
-                this.Model.OptionCustomerInfo.CdRtt = cdRtt;
-                
-                var optionResModelList  = this.Model.ReservationList.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
+                //取得した予約候補リストを未来店に絞込
+                var optionResModelList  = this.Model.OptionReservationList.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
+                //未来店に絞り込んだ予約候補リストを車両IDと顧客IDでグループ化し、来店目的が複数ある場合は「/」で文字列結合
                 var groupingResList = optionResModelList.GroupBy(model => new { model.CdVcl, model.CdCstmr})
-                    .Select(mokuteki => new OptionReservationModel()
+                    .Select(mokuteki => new OptionReservationDTO()
                     {
                         CdVcl = mokuteki.Key.CdVcl,
                         CdCstmr = mokuteki.Key.CdCstmr,
                         MjRtmokuteki = string.Join("/", mokuteki.Select(model => model.MjMokup))
                     }).ToList();
 
-                List<OptionReservationModel> reservationlist = new List<OptionReservationModel>();
+                List<OptionReservationDTO> reservationlist = new List<OptionReservationDTO>();
                 
                 for (int i = 0; groupingResList.Count>i;i++) {
-                    
+
+                    //代表予約情報を取得するため、未来店に絞り込んだ予約候補リストを車両IDと顧客IDで絞込
                     var optionResCstmrList = optionResModelList.Where(model => model.CdVcl == groupingResList[i].CdVcl && model.CdCstmr == groupingResList[i].CdCstmr).ToList();
                     var option = optionResCstmrList.First();
-                    optionResCstmrList.Clear();
-
-                    reservationlist.Add(new OptionReservationModel()
+                    reservationlist.Add(new OptionReservationDTO()
                     {
                         CdYoyaku = option.CdYoyaku,
                         CdKaisya = option.CdKaisya,
@@ -380,12 +366,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         KnOkyakume = Strings.StrConv(option.KnOkyakume, VbStrConv.Wide),
                         KjOkyakum = option.KjOkyakum,
                         MjRtmokuteki = groupingResList[i].MjRtmokuteki,
-                        CdVcl = option.CdVcl
-
+                        CdVcl = option.CdVcl,
+                        CdCstmr = option.CdCstmr,
+                        CstmrImg = cstmrImg
                     });
 
                 }
-                this.Model.ReservationList = reservationlist;
+                this.Model.OptionReservationList = reservationlist;
             }
             catch (Exception e)
             {
@@ -401,9 +388,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 選択した予約候補の反映処理
         /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
-        public ActionResult ReflectionOptionReservation(string cdYoyaku, string cdRtt)
+        public ActionResult ReflectionOptionReservation(string cdYoyaku, string cdRtt, string cdKaisya, string cdTenpo, string dtYoyaku , string cdVcl, string cdCstmr)
         {
+            //★複製元の予約情報はメソッド呼ばずにパラメータで取得する。
+            //★不要なifとfor文消す
+            //★紐づけ失敗時、throw exceptionではなくApplicationExceptionにする
+            //messageの番号変更
+            //★複製先の紐づけ時の来店通知情報持ってくるのは不要
+            //★複製先の紐づけ失敗時は例外に飛ばさない。ろぐだけ。
             if (!Request.IsAjaxRequest())
             {
                 Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
@@ -411,9 +411,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             var watch = Stopwatch.StartNew();
             var param =
-                string.Format("(param:cdYoyaku=[{0}],cdRtt=[{1}])"
+                string.Format("(param:cdYoyaku=[{0}],cdRtt=[{1}],cdKaisya=[{2}],cdTenpo=[{3}],dtYoyaku=[{4}],cdVcl=[{5}],cdCstmr=[{6}])"
                     , cdYoyaku == null ? "" : string.Join(",", cdYoyaku)
-                    , cdRtt == null ? "" : string.Join(",", cdRtt));
+                    , cdRtt == null ? "" : string.Join(",", cdRtt)
+                    , cdKaisya == null ? "" : string.Join(",", cdKaisya)
+                    , cdTenpo == null ? "" : string.Join(",", cdTenpo)
+                    , dtYoyaku == null ? "" : string.Join(",", dtYoyaku)
+                    , cdVcl == null ? "" : string.Join(",", cdVcl)
+                    , cdCstmr == null ? "" : string.Join(",", cdCstmr));
 
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
@@ -423,48 +428,44 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
+                //選択されたの来店通知の情報
                 NotifyVisitModel origNotifyVisitModel = new NotifyVisitModel();
                 origNotifyVisitModel.CdYoyaku = Convert.ToDecimal(cdYoyaku);
                 origNotifyVisitModel.CdRtt = Convert.ToDecimal(cdRtt);
 
-                //選択された予約候補の詳細情報を取得
-                List<VisitPurposeModel> origReservation = new List<VisitPurposeModel>();
-                origReservation = servicecontext.VisitPurposeInfo.GetOrigReservation(origNotifyVisitModel);
-                if (origReservation != null && origReservation.Count != 0)
-                {
-                    foreach (var item in origReservation)
-                    {
-                        //押下した来店通知情報の取得
-                        origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
+                //選択された予約候補(複製元予約)の詳細情報を取得
+                VisitPurposeModel origReservation = new VisitPurposeModel();
+                origReservation.CdKaisya = cdKaisya;
+                origReservation.CdTenpo = cdTenpo;
+                origReservation.DtYoyaku = dtYoyaku;
+                origReservation.CdVcl = Convert.ToDecimal(cdVcl);
+                origReservation.CdCstmr = Convert.ToDecimal(cdCstmr);
+                    
+                //押下した来店通知情報の取得
+                origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
 
-                        if (origNotifyVisitModel != null)
-                        {
-                            //予約候補と来店通知の紐づけ処理
-                            result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(origNotifyVisitModel, item);
-                            if (result == "1")
-                            {
-                                message = "すでに紐づき済みの通知/予約です。画面をリロードします。";
-                                Log.Warn("ResultCode" + result + " Failed to link reservation to visit notification information. " + "CdKaisya:" + origNotifyVisitModel.CdKaisya + " CdTenpo:" + origNotifyVisitModel.CdTenpo);
-                            }
-                            else if(result != "0")
-                            {
-                                throw new Exception();
-                            }
-                            else
-                            {
-                                // Push処理
-                                this.Context.SC9L20115Service.ExecutPush(origNotifyVisitModel.CdKaisya, origNotifyVisitModel.CdTenpo, origNotifyVisitModel.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
-                            }
-                        }
-                        else
-                        {
-                            Log.Info("No visit notification information was find.");
-                        }
+                if (origNotifyVisitModel != null)
+                {
+                    //予約候補と来店通知の紐づけ処理
+                    result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(origNotifyVisitModel, origReservation);
+                    if (result == "9006")
+                    {
+                        message = Message[Msg.MSG20115019];
+                        Log.Warn("ResultCode" + result + " Failed to link reservation to visit notification information. " + "CdKaisya:" + origNotifyVisitModel.CdKaisya + " CdTenpo:" + origNotifyVisitModel.CdTenpo);
+                    }
+                    else if(result != "0")
+                    {
+                        throw new ApplicationException(Message[Msg.MSG20115020]);
+                    }
+                    else
+                    {
+                        // Push処理
+                        this.Context.SC9L20115Service.ExecutPush(origNotifyVisitModel.CdKaisya, origNotifyVisitModel.CdTenpo, origNotifyVisitModel.CdRtt, string.Empty, TutiId.ReflectionOptionReservation);
                     }
                 }
                 else
                 {
-                    Log.Info("該当の予約情報が見つかりませんでした。");
+                    Log.Info("No visit notification information was find.");
                 }
 
                 //複製先の存在確認
@@ -479,7 +480,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     //複製先予約有の場合
                     foreach (var item in copyReservation)
                     {
-                        origNotifyVisitModel = servicecontext.ReceptionService.GetRaitenTuti(origNotifyVisitModel.CdRtt);
                         NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
 
                         //複製先店舗に同一顧客車両の来店通知があるか検索
@@ -489,13 +489,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         {
                             //複製先予約の店舗に同一顧客車両の来店通知がある場合
                             result = servicecontext.NotifyVisitService.ConnectRaitenTutiToReservation(copyNotifyVisitModel, item);
-                            if (result == "1")
+                            if (result == "9006")
                             {
-                                Log.Warn("ResultCode" + result + " Failed to link reservation at destination store. " + "CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
+                                Log.Warn("ResultCode" + result + " The reservation is already linked at destination store. " + "CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
                             }
                             else if (result != "0")
                             {
-                                throw new Exception();
+                                Log.Warn("ResultCode" + result + " Failed to link reservation at destination store. " + "CdKaisya:" + copyNotifyVisitModel.CdKaisya + " CdTenpo:" + copyNotifyVisitModel.CdTenpo);
                             }
                             else
                             {
