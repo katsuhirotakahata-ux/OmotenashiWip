@@ -1233,7 +1233,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     i++;
                 }
 
-                if (reservationEntityList.Count>1)//★ContainsじゃなくてCountにする
+                if (reservationEntityList.Count>1)
                 {
                     //複数目的
                     updateres.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.MultipleItems;
@@ -1262,7 +1262,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
                 if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
                 {
-                    updateres.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();//★nullチェック
+                    updateres.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
                     updateres.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
                     updateres.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
                 }
@@ -1348,7 +1348,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     updateres.CdKaisya, updateres.CdTenpo, updateres.CdCstmr, updateres.CdVcl, addMonthCnt);
                 if (miraiYotei.Rows.Count > 0)
                 {
-                    updateres.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();//★nullチェック
+                    updateres.DdMiraiyotei = miraiYotei.Rows[0]["DT_YOYAKU"].ToString();
                     updateres.TmMiraiyotei = miraiYotei.Rows[0]["TM_YOTEI"].ToString();
                     updateres.MjMiraiyotei = miraiYotei.Rows[0]["MJ_MOKUTEKI_YDAY"].ToString();
                 }
@@ -1379,7 +1379,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //来店通知と既に紐づいている候補を選択した場合
-                if (l0ServiceContext.ReservationService.ConnctedCheck(updateres.CdYoyaku, updateres.CdRtt))//★新しく終了コード定義してそれを返す
+                if (l0ServiceContext.ReservationService.ConnctedCheck(updateres.CdYoyaku, updateres.CdRtt))
                 {
                     return ResultCodeConnectedResinfoDbUpdate;
                 }

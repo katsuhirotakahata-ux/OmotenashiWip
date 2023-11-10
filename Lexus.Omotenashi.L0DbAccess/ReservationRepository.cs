@@ -366,7 +366,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    , T1.MJ_MOKUP");
             sb.AppendLine("    , T1.CD_VCL");
             sb.AppendLine("    , T1.CD_CSTMR");
-            sb.AppendLine("    , T1.CD_STATUS");//★追加
+            sb.AppendLine("    , T1.CD_STATUS");
             sb.AppendLine("    , T2.KN_OKYAKUSE");
             sb.AppendLine("    , T2.KN_OKYAKUME");
             sb.AppendLine("    , T2.KJ_OKYAKUM");
@@ -435,17 +435,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         ///<summary>
         /// 選択した予約候補と来店情報を紐づける
         /// </summary>
-        /// <param name="CdYoyaku">予約ID</param>
-        /// <param name="MjRtmokuteki">来店通知来店目的名称</param>
-        /// <param name="CdTodoid">ToDoリストID</param>
-        /// <param name="CdUmokuteki">受付時来店目的コード</param>
-        /// <param name="MjUmokuteki">受付時来店目的名称</param>
-        /// <param name="DdUmodori">受付時戻り予定日</param>
-        /// <param name="TmUmodori">受付時戻り予定時間</param>
-        /// <param name="MjMem">メモ</param>
-        /// <param name="DdSgyoed">作業終了年月日</param>
-        /// <param name="TmSgyoed">作業終了時刻</param>
-        public int UpdateOptionReservationInfo(TVWL225TDTO updatelist)　//★SQLの型変換確認
+        /// <param name="updatelist">更新用来店通知エンティティ</param>
+        public int UpdateOptionReservationInfo(TVWL225TDTO updatelist)　
         {
             
             int ret = 0;
@@ -572,7 +563,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         command.Add(":DT_ZRAITEN", updatelist.DtZraiten);
                     }
                     command.Add(":DT_KOSIN", updatelist.DtKosin);
-                    command.Add(":CD_KSNSYA", this.UserId);//★ユーザーに変える
+                    command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":MJ_MEM", updatelist.MjMem ?? "");
                     command.Add(":DD_SGYOED", updatelist.DdSgyoed ?? "");
@@ -587,7 +578,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("UpdateOptionReservationInfo Update Error TVWL225T : CdRtt="+ updatelist.CdRtt, ex);//★テーブル名だけでなくメソッド名でも書く
+                throw new ApplicationException("UpdateOptionReservationInfo Update Error TVWL225T : CdRtt="+ updatelist.CdRtt, ex);
             }
 
             return ret;

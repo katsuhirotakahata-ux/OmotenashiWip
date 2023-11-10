@@ -314,8 +314,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult GetOptionReservationList(string kaisyaCode, string tenpoCode, string noSeiriNo, string cstmrImg)
         {
-            //★選択したお客様情報をフロントだけで表示。それ用に作ったModelもなくす。
-            //★全体的にコメントもっと書く！
             if (!Request.IsAjaxRequest())
             {
                 Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
@@ -398,12 +396,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult ReflectionOptionReservation(string cdYoyaku, string cdRtt, string cdKaisya, string cdTenpo, string dtYoyaku , string cdVcl, string cdCstmr)
         {
-            //★複製元の予約情報はメソッド呼ばずにパラメータで取得する。
-            //★不要なifとfor文消す
-            //★紐づけ失敗時、throw exceptionではなくApplicationExceptionにする
-            //messageの番号変更
-            //★複製先の紐づけ時の来店通知情報持ってくるのは不要
-            //★複製先の紐づけ失敗時は例外に飛ばさない。ろぐだけ。
             if (!Request.IsAjaxRequest())
             {
                 Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
@@ -455,7 +447,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                     else if(result != "0")
                     {
-                        throw new ApplicationException(Message[Msg.MSG20115020]);
+                        message = Message[Msg.MSG20115020];
+                        throw new ApplicationException(Message[Msg.MSG20115020]+"CdRtt:"+ origNotifyVisitModel.CdRtt);
                     }
                     else
                     {
@@ -472,9 +465,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //複製先予約
                 List <VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
 
-                origNotifyVisitModel.CdYoyaku = Convert.ToDecimal(cdYoyaku);
-
                 copyReservation = servicecontext.VisitPurposeInfo.GetCopyReservation(origNotifyVisitModel);
+
                 if (copyReservation != null && copyReservation.Count != 0)
                 {
                     //複製先予約有の場合
