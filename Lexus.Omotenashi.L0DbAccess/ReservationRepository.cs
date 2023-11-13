@@ -380,8 +380,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND T1.DT_YOYAKU = :DT_YOYAKU");
             sb.AppendLine(" AND T1.NO_NOSEIRI = :NO_NOSEIRI");
             sb.AppendLine(" AND T1.MJ_MOKUP IS NOT NULL");
-            sb.AppendLine(" AND (T1.KB_DELETE IS NULL");
-            sb.AppendLine("  OR T1.KB_DELETE = '0')");
+            sb.AppendLine(" AND T1.KB_DELETE <> 1");
             sb.AppendLine(" AND T1.KB_TEMP = :KB_TEMP");
             //来店目的Viewに存在していることを条件とする。
             sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = T1.CD_YOYAKU)");

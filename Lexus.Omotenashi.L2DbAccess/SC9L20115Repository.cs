@@ -339,7 +339,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.Append("            AND DT_YOYAKU = :DT_YOYAKU ");
                 sb.Append("            AND NO_NOSEIRI = :NO_NOSEIRI ");
                 sb.Append("            AND MJ_MOKUP IS NOT NULL ");
-                sb.Append("            AND (KB_DELETE IS NULL OR KB_DELETE = '0') ");
+                sb.Append("            AND KB_DELETE <> 1 ");
                 sb.Append("            AND KB_TEMP = :KB_TEMP ");
                 //来店目的Viewに存在していることを条件とする。
                 sb.Append("            AND EXISTS ( ");
