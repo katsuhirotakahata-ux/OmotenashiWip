@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -68,6 +69,44 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string SetKyakuzokusei(string CdKaisya, string CdTenpo, string KbSyutokuMoto, string KbSyryskbt, string CdHanbaiKaisya, string CdHanbaiTenpo, string CdStaffTenpo, string KjSyamei, decimal CdCstmr);
+
+        /// <summary>
+        /// Ai21車両検索
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rikusimKj"></param>
+        /// <param name="noSyasyuKb"></param>
+        /// <param name="noGyotaiCd"></param>
+        /// <param name="noSeiriNo"></param>
+        /// <returns></returns>
+        DataTable GetCarAndCostomerInfoForAi21j(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 受信ナンバーからi-CROP-Jの車両情報と顧客情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+
+        DataTable GetCarAndCostomerInfoForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 受信ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報顧客情報</returns>
+        DataTable GetCarAndCostomerInfoForOmotenashi(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
 
         /// <summary>
         /// 顧客IDを新規で採番

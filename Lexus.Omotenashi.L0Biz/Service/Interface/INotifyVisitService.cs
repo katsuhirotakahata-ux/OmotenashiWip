@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -53,6 +54,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="customerEntity">顧客Entity</param>
         /// <returns></returns>
         void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, ref TVWL010TDTO customerEntity);
+
+        /// <summary>
+        /// ai21、またはi-CROP-Jの検索結果.お客様コードからおもてなし顧客基本を検索
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdDcstmr"></param>
+        /// <returns></returns>
+        DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr);
+
 
         /// <summary>
         /// 来店通知から複製先店舗の来店通知を検索

@@ -464,7 +464,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 //複製先の存在確認
                 //複製先予約
                 List <VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
-
+                origNotifyVisitModel.CdYoyaku = Convert.ToDecimal(cdYoyaku);
                 copyReservation = servicecontext.VisitPurposeInfo.GetCopyReservation(origNotifyVisitModel);
 
                 if (copyReservation != null && copyReservation.Count != 0)
