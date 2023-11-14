@@ -845,83 +845,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 #endregion
             }
 
-            //// おもてなし顧客基本を作成
-            ////仮フラグ
-            //string kbTemp = L0Constant.TVWL101TConst.KB_TEMP.DEFAULT;
-
-            //var CdCstmr = this.ServiceContext.NotifyVisitService.GetCstmrCd();
-            //customerEntity = new TVWL010TDTO()
-            //{
-            //    CdCstmr = CdCstmr,
-            //    CdKaisya = kaisyaCd,
-            //    KnOkyakuse = "",
-            //    KnOkyakume = "",
-            //    KjOkyakum = "",
-            //    NoTel = "",
-            //    DtSakusei = DateTime.Now,
-            //    DtKosin = DateTime.Now,
-            //    CdSksisya = userId,
-            //    CdKsnsya = userId,
-            //    CdSksikino = ProgramId,
-            //    CdKsnkino = ProgramId,
-            //    KbTemp = kbTemp
-            //};
-
-            //// おもてなし車両基本を作成
-            //// 車両ID新規採番
-            //var CdVcl = this.ServiceContext.NotifyVisitService.GetVclCd();
-
-            //// 登録NO業態コード(半角カナ変換)
-            //string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(oldNotifyVisitModel.CdNogyotai,
-            //            Microsoft.VisualBasic.VbStrConv.Katakana |
-            //            Microsoft.VisualBasic.VbStrConv.Narrow,
-            //            0x411);
-
-
-            //carEntity = new TVWL011TDTO()
-            //{
-            //    CdVcl = CdVcl,
-            //    CdCstmr = CdCstmr,
-            //    CdKaisya = kaisyaCd,
-            //    KjRikusim = oldNotifyVisitModel.KjRikusim,
-            //    KbNosyasyu = oldNotifyVisitModel.KbNosyasyu,
-            //    CdNogyotai = keyNoGyotaiCd,
-            //    CdNogyotaid = oldNotifyVisitModel.CdNogyotai,
-            //    NoNoseiri = keyNoSeiriNo,
-            //    MjSyamei = "",
-            //    KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
-            //    DtSakusei = DateTime.Now,
-            //    DtKosin = DateTime.Now,
-            //    CdSksisya = userId,
-            //    CdKsnsya = userId,
-            //    CdSksikino = ProgramId,
-            //    CdKsnkino = ProgramId,
-            //    KbTemp = kbTemp
-            //};
-
-            //// 顧客関連性
-            //renkeiEntity = new TVWL013TDTO()
-            //{
-            //    CdVcl = CdVcl,
-            //    CdCstmr = CdCstmr,
-            //    CdKanrencstmr = CdCstmr,
-            //    KbZokugara = L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal,
-            //    DtSakusei = DateTime.Now,
-            //    DtKosin = DateTime.Now,
-            //    CdSksisya = userId,
-            //    CdKsnsya = userId,
-            //    CdSksikino = ProgramId,
-            //    CdKsnkino = ProgramId
-            //};
-
             OutCdCstmr = customerEntity.CdCstmr;
             OutCdVcl = carEntity.CdVcl;
-
-            //// DB更新
-            //var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
-
-            ////お客様属性取得呼び出し
-            //this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, DB_KBN.OMTNS, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, OutCdCstmr.Value);
 
             string delstr;
             if (String.IsNullOrEmpty(oldNotifyVisitModel.CdGcamera))
