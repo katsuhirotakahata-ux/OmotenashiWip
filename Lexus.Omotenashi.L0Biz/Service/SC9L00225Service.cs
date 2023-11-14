@@ -521,8 +521,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Microsoft.VisualBasic.VbStrConv.Narrow,
                         0x411);
 
-
-            //★★作成前に既存データを検索
             //AI21車両情報顧客情報取得
             DataTable dtAi21j = this.ServiceContext.OmotenashiKokyakuService.GetCarAndCostomerInfoForAi21j(
                      kaisyaCd,
