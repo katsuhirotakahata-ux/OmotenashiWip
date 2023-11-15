@@ -1092,7 +1092,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
                         kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr, null);
 
-            if (dtOmtns == null && dtOmtns.Rows.Count == 0)
+            if (dtOmtns == null || dtOmtns.Rows.Count == 0)
             {
                 return null;
             }
@@ -1113,7 +1113,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             dt = this.DbContext.NotifyVisitRepository.GetCopyRaitenTuti(copyReservation.CdKaisya, copyReservation.CdTenpo,
                 notifyVisitModel.DtKenti, notifyVisitModel.KjRikusim, notifyVisitModel.KbNosyasyu, notifyVisitModel.CdNogyotai, notifyVisitModel.NoNoseiri);
-            if(dt.Rows.Count == 0)
+            if(dt == null || dt.Rows.Count == 0)
             {
                 return null;
             }
@@ -1216,7 +1216,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 updateres.CdUmokuteki = firstRow.CdMokuteki;
                 updateres.MjUmokuteki = firstRow.KjMokuteki;
                 updateres.MjMem = firstRow.MjMem;
-                updateres.CdCstmr = customerEntity.CdCstmr == null ? 0 : Convert.ToDecimal(customerEntity.CdCstmr);
+                updateres.CdCstmr = carEntity.CdCstmr == null ? 0 : Convert.ToDecimal(carEntity.CdCstmr);
                 updateres.CdTodoid = firstRow.CdTodoid;
                 updateres.DdUmodori = firstRow.DdHkyotei;
                 updateres.TmUmodori = firstRow.TmHkyotei;
