@@ -457,6 +457,55 @@ namespace Lexus.Omotenashi.L0DbAccess
             return list;
         }
 
+        /// <summary>
+        /// 予約候補件数取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtYoyaku">予約日</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <returns>件数</returns>
+        public int GetOptionReservationCount(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo,decimal CdCstmr)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+            int count = 0;
+            //車両登録番号が空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
+            if (seiriNo != "")
+            {
+                sb.Append("SELECT ");
+                sb.Append("    COUNT(1) ");
+                sb.Append("        FROM ");
+                sb.Append("            TVWL101T ");
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
+                sb.AppendLine(" AND CD_CSTMR = :CD_CSTMR");
+                sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                sb.Append("AND KB_TEMP = '1'");
+                sb.AppendLine(" AND (KB_DELETE IS NULL");
+                sb.AppendLine("  OR KB_DELETE = '0')");
+                //来店目的Viewに存在していることを条件とする。
+                sb.AppendLine(" AND EXISTS(SELECT 1 FROM TVWL107V V WHERE V.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                sb.AppendLine(" ORDER BY");
+                sb.AppendLine(" TM_YOTEI");
+                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",CD_YOYAKU");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_YOYAKU", yoyakuDt);
+                command.Add(":NO_NOSEIRI", seiriNo);
+                command.Add(":CD_CSTMR", CdCstmr);
+            }
+            count = Convert.ToInt32(this.ExecuteScalar(command));
+            return count;
+        }
         #endregion
     }
+
 }

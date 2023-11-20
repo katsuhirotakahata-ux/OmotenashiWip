@@ -31,5 +31,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="seiriNo">登録NO整理番号</param>
         /// <returns>抽出した来店予定リスト</returns>
         List<ReservationDTO> GetReservationListDaisya(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo);
+
+        /// <summary>
+        /// 予約候補件数取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="dtYoyaku">予約日</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <returns>件数</returns>
+        int GetOptionReservationCount(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo, decimal CdCstmr);
     }
 }

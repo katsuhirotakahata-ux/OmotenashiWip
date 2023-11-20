@@ -313,6 +313,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 string tantoTs = string.Empty;          //担当TS
                 string ryui = string.Empty;             //留意事項
                 string recall = string.Empty;           //リコール有無
+                decimal CdYoyaku = 0;                  //予約ID 　　　　　　　
 
                 //登録した来店通知情報を取得する
                 var registData = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(info.Notification.CdRtt);
@@ -324,7 +325,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
                     mousi = registRow["MJ_MOUSI"].ToString();
                     ryui = registRow["MJ_RYUUI"].ToString();
-
+                    string yoyakuId = registRow["CD_YOYAKU"].ToString();
+                    CdYoyaku = string.IsNullOrWhiteSpace(yoyakuId) ? 0 : decimal.Parse(yoyakuId);                     //予約ID
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
                     kjOkyakumei = registRow["KJ_OKYAKUM"].ToString().Trim();        //お客様名漢字
@@ -589,7 +591,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter["MOKUTEKI"] = registRow["MJ_MIRAIYOTEI"].ToString();
                         }
                     }
+                    if (notifyEntity.CdCstmr != 0)
+                    {
+                        int count = this.DbContext.GetReservationList.GetOptionReservationCount(info.Notification.CdKaisya, info.Notification.CdTenpo, DateTime.Now.Date.ToString("yyyyMMdd"), info.Notification.NoNoseiri, notifyEntity.CdCstmr);
+                        if (count >0)
+                        {
+                            Parameter["KANJIMEI"] = "候補)" + Parameter["KANJIMEI"];
 
+                            if (count > 1)
+                            {
+                                Parameter["MOKUTEKI"] = "予約候補複数あり";
+                            }
+                        }
+                    }
                     // リコール情報有無
                     Parameter["RECALL"] = recall;
 
