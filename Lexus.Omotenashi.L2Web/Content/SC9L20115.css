@@ -2551,8 +2551,8 @@ margin:auto;
 .searchResultDetail {
     display: flex;
     justify-content: center;
-    height: 250px;
-    margin-bottom: 20px;
+    height: 230px;
+    margin-bottom: 10px;
     -ms-overflow-style: -ms-autohiding-scrollbar;
     overflow-y: auto;
 }
@@ -2660,7 +2660,7 @@ margin:auto;
 .OptionReservation {
     position: absolute;
     width: 1440px;
-    height: 791px;
+    height: 741px;
     overflow-x: hidden;
     overflow-y: auto;
     display: flex;
@@ -2678,7 +2678,7 @@ margin:auto;
     background-color: rgb(114 109 109);
     position: absolute;
     width: 1390px;
-    height: 750px;
+    height: 710px;
     overflow-x: hidden;
     overflow-y: auto;
     padding: 20px;
