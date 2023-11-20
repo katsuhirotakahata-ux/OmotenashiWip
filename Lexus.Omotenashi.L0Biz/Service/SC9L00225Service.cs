@@ -873,7 +873,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbSyasyu = String.IsNullOrEmpty(oldNotifyVisitModel.KbSyasyu) ? "" : oldNotifyVisitModel.KbSyasyu,
                 MjVclpicnm = String.IsNullOrEmpty(oldNotifyVisitModel.MjVclpicnm) ? "" : oldNotifyVisitModel.MjVclpicnm,
                 KbInout = String.IsNullOrEmpty(oldNotifyVisitModel.KbInout) ? "" : oldNotifyVisitModel.KbInout,
-                KbRtt = L2Constant.TVWL225TConst.KB_RTT.NotificationTarget
+                KbRtt = L2Constant.TVWL225TConst.KB_RTT.NotificationTarget,
+                CdUkest = oldNotifyVisitModel.CdUkest
             };
 
             try

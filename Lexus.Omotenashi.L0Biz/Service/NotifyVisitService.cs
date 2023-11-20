@@ -1842,7 +1842,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.KjKyyobit1 = customerEntity.KjKyyobit1;
                 notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
                 notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
-                notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+                if(L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(notifyEntity.CdUkest) || String.IsNullOrEmpty(notifyEntity.CdUkest))
+                {
+                    notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+                }
 
                 // 受付時その他ご用命
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
