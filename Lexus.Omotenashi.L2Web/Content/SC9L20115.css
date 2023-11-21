@@ -2505,6 +2505,11 @@ Add */
     align-items: center;
 }
 
+.custmrName {
+    display: flex;
+    align-items: center;
+}
+
 .optionCstInfo {
     margin-left: 3%;
 }
@@ -2516,7 +2521,7 @@ Add */
 }
 
 .cstmr-detailinfo div {
-    margin-bottom: 10px;
+    padding-bottom: 10px;
 }
 
 .optionResList {

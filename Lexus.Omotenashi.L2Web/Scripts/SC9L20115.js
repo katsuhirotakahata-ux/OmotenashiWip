@@ -1592,13 +1592,16 @@ function ReloadOptionReservationList(loadType, targetChip) {
     var tenpoCode = $(targetChip).find("#TenpoCode").val();
     var noSeiriNo = $(targetChip).find("#Noseiri").val();
     var cdRtt = $(targetChip).find("#RaitenTutiId").val();
-    var kjRikusim = $(targetChip).find("#KjRikusim").val();
-    var kbNosyasyu = $(targetChip).find("#KbNosyasyu").val();
-    var cdNogyotai = $(targetChip).find("#CdNogyotai").val();
     var cstmrImg = $(targetChip).find('.VisitChipFace').children('img').attr('src');
     if (cstmrImg==null) {
         cstmrImg = $(targetChip).find('.picArea').children('img').attr('src');
     }
+    var kjRikusim = $(targetChip).find("#KjRikusim").val();
+    var kbNosyasyu = $(targetChip).find("#KbNosyasyu").val();
+    var cdNogyotai = $(targetChip).find("#CdNogyotai").val();
+    var firstli = $(targetChip).find('.visCstInfoArea').children('li')[0];
+    var firstCstName = $(targetChip).find('.visCstInfoArea').children('li')[0].textContent;
+    var secondCstName = $(targetChip).find('.visCstInfoArea').children('li')[1].textContent;
 
     try {
         OpenLoadingIcon(loadType);
@@ -1616,11 +1619,17 @@ function ReloadOptionReservationList(loadType, targetChip) {
             $(".popupMainArea").html(data);
             $("#OptionReservationListArea").show(); 
             $('#SC9L20115-MainOverlay').show();
+
             //選択中の来店通知チップの情報を表示
-            document.getElementById("cstmr-detailinfo").innerHTML = '<div>ご来店時間：' + $(targetChip).find(".visitTime").text() + '</div>';
-            document.getElementById("cstmr-detailinfo").innerHTML += '<div>お客様名：' + $(targetChip).find("#KjOkyakum").val() + ' 様</div>';
-            document.getElementById("cstmr-detailinfo").innerHTML += '<div>車両登録No：' + kjRikusim +' '+ kbNosyasyu +' '+ cdNogyotai +' '+ noSeiriNo + '</div>';
+            document.getElementById("cstmr-visittime").innerHTML = '<div>ご来店時間：' + $(targetChip).find(".visitTime").text() + '</div>';
+            if (!$(firstli).find('.cstName-Mei').text()) {
+                document.getElementById("cstmr-name").innerHTML += secondCstName ;
+            } else {
+                document.getElementById("cstmr-name").innerHTML += firstCstName + '<br>' + secondCstName ;
+            }
+            document.getElementById("cstmr-carnum").innerHTML += '<div>車両登録No：' + kjRikusim +' '+ kbNosyasyu +' '+ cdNogyotai +' '+ noSeiriNo + '</div>';
             document.getElementById("cstmr-detailinfo").innerHTML += '<input type="hidden" id="CdRtt" value="' + cdRtt + '" />'
+
         }, null, hideLoading);
 
         // 来店通知リスト取得
