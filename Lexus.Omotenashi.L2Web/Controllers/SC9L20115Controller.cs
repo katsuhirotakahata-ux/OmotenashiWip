@@ -459,6 +459,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     Log.Info("No visit notification information was find.");
+                    message = Message[Msg.MSG20115020];
+                    throw new Exception;
                 }
 
                 //複製先の存在確認
