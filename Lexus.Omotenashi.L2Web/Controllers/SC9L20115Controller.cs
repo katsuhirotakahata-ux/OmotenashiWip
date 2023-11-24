@@ -1923,7 +1923,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 List<VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
                 copyReservation = l0ServiceContext.VisitPurposeInfo.GetCopyReservation(notifyVisitModel);
 
-                if (copyReservation != null)
+                if (copyReservation != null && copyReservation.Count > 0)
                 {
                     //複製先予約が存在する場合
                     foreach(var item in copyReservation)
