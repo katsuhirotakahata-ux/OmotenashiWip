@@ -972,7 +972,7 @@ function DropVisitChipToAndonArea(CdRtt, selectFaceChipList, selectVisitPurposeL
 function DragVisitChip(raitenTutiId, cameraCode) {
     try {
         isVisitChipDropOperation = true;
-        $("#VisitNotifyAndonArea").droppable("disable");
+        $("#VisitListArea").droppable("disable");
         // 目的追加の場合
         if (selectVisitPurposeList.length > 0) {
             var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
