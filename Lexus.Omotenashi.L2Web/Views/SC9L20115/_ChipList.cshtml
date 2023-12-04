@@ -708,22 +708,22 @@
     },
     over: function () {
         isDropOperation = true;
-      $("#VisitNotifyAndonArea").droppable("disable");
+      $("#VisitListArea").droppable("disable");
     },
     out: function () {
-      $("#VisitNotifyAndonArea").droppable("enable");
+      $("#VisitListArea").droppable("enable");
         isDropOperation = false;
     },
     greedy: true,
     drop: function (event, ui) {
         isDropOperation = true;
       $("#VisitListArea").droppable("disable");
-      $("#VisitNotifyAndonArea").droppable("disable");
+      //$("#VisitNotifyAndonArea").droppable("disable");
         if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
             DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
         };
       $("#VisitListArea").droppable("enable");
-      $("#VisitNotifyAndonArea").droppable("disable");
+      //$("#VisitNotifyAndonArea").droppable("disable");
         isDropOperation = false;
     }
   });
@@ -743,18 +743,18 @@
   });
 
   // アンドンエリアへのdroppableイベント
-  $("#VisitNotifyAndonArea").droppable({
-      accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
-      tolerance: "pointer",
-      classes: {
-          "ui-droppable-hover": "dropTargetVisitChip"
-      },
-      drop: function (event, ui) {
-        if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
-            DragVisitChipToAndonArea(isDropOperation);
-        };
-      }
-  });
+  //$("#VisitNotifyAndonArea").droppable({
+  //    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
+  //    tolerance: "pointer",
+  //    classes: {
+  //        "ui-droppable-hover": "dropTargetVisitChip"
+  //    },
+  //    drop: function (event, ui) {
+  //      if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+  //          DragVisitChipToAndonArea(isDropOperation);
+  //      };
+  //    }
+  //});
 
   $('.hkYoteiDateActive').datepicker({
     showWeek: false,
