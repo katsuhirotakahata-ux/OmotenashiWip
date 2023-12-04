@@ -372,8 +372,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    , T2.KJ_OKYAKUM");
             sb.AppendLine("FROM TVWL101T T1");
             sb.AppendLine("  LEFT JOIN TVWL010T T2");
-            sb.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA");
-            sb.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
+            sb.AppendLine("     ON T1.CD_CSTMR = T2.CD_CSTMR ");
             sb.AppendLine(" WHERE");
             sb.AppendLine(" T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND T1.CD_TENPO = :CD_TENPO");

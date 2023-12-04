@@ -476,7 +476,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
 
-                        //複製先店舗に同一顧客車両の来店通知があるか検索
+                        //複製先店舗に同一の登録NOの来店通知があるか検索
                         copyNotifyVisitModel = servicecontext.NotifyVisitService.GetCopyRaitenTuti(origNotifyVisitModel, item);
 
                         if (copyNotifyVisitModel != null)
