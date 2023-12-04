@@ -591,9 +591,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter["MOKUTEKI"] = registRow["MJ_MIRAIYOTEI"].ToString();
                         }
                     }
-                    if (notifyEntity.CdCstmr != 0)
-                    {
-                        int count = this.DbContext.GetReservationList.GetOptionReservationCount(info.Notification.CdKaisya, info.Notification.CdTenpo, DateTime.Now.Date.ToString("yyyyMMdd"), info.Notification.NoNoseiri, notifyEntity.CdCstmr);
+                        int count = this.DbContext.GetReservationList.GetOptionReservationCount(info.Notification.CdKaisya, info.Notification.CdTenpo, DateTime.Now.Date.ToString("yyyyMMdd"), info.Notification.NoNoseiri);
                         if (count >0)
                         {
                             Parameter["KANJIMEI"] = "候補)" + Parameter["KANJIMEI"];
@@ -603,7 +601,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 Parameter["MOKUTEKI"] = "予約候補複数あり";
                             }
                         }
-                    }
                     // リコール情報有無
                     Parameter["RECALL"] = recall;
 

@@ -40,6 +40,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dtYoyaku">予約日</param>
         /// <param name="NoNoseiri">整理No</param>
         /// <returns>件数</returns>
-        int GetOptionReservationCount(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo, decimal CdCstmr);
+        int GetOptionReservationCount(string kaisyaCd, string tenpoCd, string yoyakuDt, string seiriNo);
     }
 }
