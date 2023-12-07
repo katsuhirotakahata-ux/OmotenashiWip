@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Data;
-using System.Data.Common;
-using System.Data.OracleClient;
-using Lexus.Omotenashi.Common.Constant;
+﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using Oracle.ManagedDataAccess.Client;
+using System;
+using System.Data;
+using System.Data.Common;
+using System.Text;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -198,7 +195,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 if (dt.Rows.Count > 0)
                 {
-                    mainCstid = (decimal)dt.Rows[0]["CD_CSTMR"];
+                    mainCstid = Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"]);
                 }
             }
             return mainCstid;
@@ -738,7 +735,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             catch (OracleException oex)
             {
                 // ロックできない場合
-                if (oex.Code == 54)
+                if (oex.Number == 54)
                 {
                     throw new ApplicationException("7000", oex);
                 }

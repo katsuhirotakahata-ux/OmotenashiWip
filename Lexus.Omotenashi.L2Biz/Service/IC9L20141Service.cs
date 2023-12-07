@@ -426,12 +426,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 //来店リストView情報取得
                 DataTable dt240v = this.DbContext.IC9L20141Repository.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
                 if (dt240v.Rows.Count > 0) {
-                    dto.CdYoyaku = dt240v.Rows[0].Field<decimal>("CD_YOYAKU");
-                    dto.CdRtt = dt240v.Rows[0].Field<decimal>("CD_RTT");
+                    dto.CdYoyaku = Convert.ToDecimal(dt240v.Rows[0]["CD_YOYAKU"]);
+                    dto.CdRtt = Convert.ToDecimal(dt240v.Rows[0]["CD_RTT"]);
                     dto.CdKaisya = dt240v.Rows[0].Field<string>("CD_KAISYA");
                     dto.CdTenpo = dt240v.Rows[0].Field<string>("CD_TENPO");
-                    dto.CdVcl = dt240v.Rows[0].Field<decimal>("CD_VCL");
-                    dto.CdCstmr = dt240v.Rows[0].Field<decimal>("CD_CSTMR");
+                    dto.CdVcl = Convert.ToDecimal(dt240v.Rows[0]["CD_VCL"]);
+                    dto.CdCstmr = Convert.ToDecimal(dt240v.Rows[0]["CD_CSTMR"]);
                     dto.DtRaiten = dt240v.Rows[0].Field<DateTime>("DT_KENTI").ToString("yyyyMMdd");
                 }
 
@@ -540,7 +540,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         if (dt107v.Rows[i].Field<string>("CD_MOKUTEKI") == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                         {
-                            l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(dt107v.Rows[i].Field<decimal>("CD_YOYAKU"), dto.CdRtt);
+                            l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(Convert.ToDecimal(dt107v.Rows[i]["CD_YOYAKU"]), dto.CdRtt);
                         }
                     }
                 }

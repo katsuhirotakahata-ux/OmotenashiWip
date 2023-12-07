@@ -275,6 +275,9 @@ namespace Lexus.Omotenashi.Common.DbUtil
             try { foreach (DbParameter a in cmd.Parameters) { param += "[" + a.ParameterName + "=" + a.Value + "]"; } }
             catch (Exception e) { param = ""; }
 
+            //変数バインドオプション設定
+            cmd.GetType().GetProperty("BindByName").SetValue(cmd, true, null);
+
             Log.TraceSQL(cmdText + ";\r\n" + param);
         }
 

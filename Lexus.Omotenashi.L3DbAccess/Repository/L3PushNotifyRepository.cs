@@ -1,13 +1,10 @@
-﻿using System;
-using System.Data;
-using System.Data.Common;
-using System.Data.OracleClient;
-using System.Linq;
-using Lexus.Omotenashi.Common.Constant;
+﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
-using Lexus.Omotenashi.L3DbAccess.Repository.Common;
+using Oracle.ManagedDataAccess.Client;
+using System;
+using System.Data;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 {
@@ -239,7 +236,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
-                return (decimal)dt.Rows[0][0];
+                return Convert.ToDecimal(dt.Rows[0][0]);
             }
         }
 

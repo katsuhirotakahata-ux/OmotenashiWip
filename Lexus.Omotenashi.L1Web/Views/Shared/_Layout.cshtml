@@ -1,24 +1,24 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
-  <title>@ViewBag.Title</title>
-  @Styles.Render("~/Content/themes/base/css")
-  @Styles.Render("~/Content/css")
-  @Styles.Render("~/Content/L1Common.css")
-  @Styles.Render("~/Content/SC9L00401")
-  @Scripts.Render("~/bundles/modernizr")
-  @Scripts.Render("~/bundles/jquery")
-  @Scripts.Render("~/bundles/jqueryui")
-  @Scripts.Render("~/bundles/SC9L00401")
-  @RenderSection("header", required: false)
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/L1Common.css")
+    @Styles.Render("~/Content/SC9L00401")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    @Scripts.Render("~/bundles/SC9L00401")
+    @RenderSection("header", required: false)
 </head>
 <body>
-  @Html.Partial("SC9L00401")
+    @Html.Partial("SC9L00401")
 
-  @RenderBody()
+    @RenderBody()
 
-  @RenderSection("scripts", required: false)
+    @RenderSection("scripts", required: false)
 </body>
 </html>

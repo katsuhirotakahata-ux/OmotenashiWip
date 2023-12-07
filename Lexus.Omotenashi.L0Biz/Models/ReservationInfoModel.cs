@@ -33,11 +33,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
             if (!(dr["CD_YOYAKU"] is DBNull))
             {
-                CdYoyaku = (decimal)dr["CD_YOYAKU"];
+                CdYoyaku = Convert.ToDecimal(dr["CD_YOYAKU"]);
             }
             if (!(dr["CD_RTT"] is DBNull))
             {
-                CdRtt = (decimal)dr["CD_RTT"];
+                CdRtt = Convert.ToDecimal(dr["CD_RTT"]);
             }
             if (!(dr["KN_OKYAKUSE"] is DBNull))
             {

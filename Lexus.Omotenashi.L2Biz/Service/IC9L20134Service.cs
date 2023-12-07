@@ -1,23 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
-using Lexus.Omotenashi.L0Biz.Util;
-using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using Oracle.ManagedDataAccess.Client;
+using System;
 using System.Data;
-using System.Data.OracleClient;
-using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {

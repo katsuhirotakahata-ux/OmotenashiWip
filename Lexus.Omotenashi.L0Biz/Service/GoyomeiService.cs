@@ -361,11 +361,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DataTable gokyakuInfo = this.DbContext.GoyomeiMaster.GetGokyakuInfo(cdKaisya, cdTenpo, cdYoyaku);
             if (gokyakuInfo.Rows.Count > 0)
             {
-                goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
-                goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
+                goyomeiAgg.CdVcl = Convert.ToDecimal(gokyakuInfo.Rows[0]["CD_VCL"]);
+                goyomeiAgg.CdCstmr = Convert.ToDecimal(gokyakuInfo.Rows[0]["CD_CSTMR"]);
                 if (gokyakuInfo.Rows[0]["CD_RTT"] != DBNull.Value)
                 {
-                    goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
+                    goyomeiAgg.CdRtuke = Convert.ToDecimal(gokyakuInfo.Rows[0]["CD_RTT"]);
                 }
             }
 
@@ -390,9 +390,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 goyomeiAgg.CdKaisya = gokyakuInfo.Rows[0]["CD_KAISYA"].ToString();
                 goyomeiAgg.CdTenpo = gokyakuInfo.Rows[0]["CD_TENPO"].ToString();
-                goyomeiAgg.CdVcl = (decimal)gokyakuInfo.Rows[0]["CD_VCL"];
-                goyomeiAgg.CdCstmr = (decimal)gokyakuInfo.Rows[0]["CD_CSTMR"];
-                goyomeiAgg.CdRtuke = (decimal)gokyakuInfo.Rows[0]["CD_RTT"];
+                goyomeiAgg.CdVcl = Convert.ToDecimal(gokyakuInfo.Rows[0]["CD_VCL"]);
+                goyomeiAgg.CdCstmr = Convert.ToDecimal(gokyakuInfo.Rows[0]["CD_CSTMR"]);
+                goyomeiAgg.CdRtuke = Convert.ToDecimal(gokyakuInfo.Rows[0]["CD_RTT"]);
             }
 
             // ご用命集約情報更新
@@ -417,15 +417,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 if (item["CD_VCL"] != null)
                 {
-                    goyomeiAgg.CdVcl = (decimal)item["CD_VCL"];
+                    goyomeiAgg.CdVcl = Convert.ToDecimal(item["CD_VCL"]);
                 }
                 if (item["CD_CSTMR"] != null)
                 {
-                    goyomeiAgg.CdCstmr = (decimal)item["CD_CSTMR"];
+                    goyomeiAgg.CdCstmr = Convert.ToDecimal(item["CD_CSTMR"]);
                 }
                 if (item["CD_RTUKE"] != null && !string.IsNullOrEmpty(item["CD_RTUKE"].ToString()))
                 {
-                    goyomeiAgg.CdRtuke = (decimal)item["CD_RTUKE"];
+                    goyomeiAgg.CdRtuke = Convert.ToDecimal(item["CD_RTUKE"]);
                 }
                 else 
                 {

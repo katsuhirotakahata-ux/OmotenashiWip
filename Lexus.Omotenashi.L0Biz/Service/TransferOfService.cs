@@ -252,7 +252,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 foreach (DataRow row in dt.Rows)
                 {
-                    CdMSOKLists.Add((decimal)row["CD_MSOKLIST"]);
+                    CdMSOKLists.Add(Convert.ToDecimal(row["CD_MSOKLIST"]));
                 }
             }
             else
@@ -337,7 +337,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (cdMousi != null)
                     {
                         // 申し送りコードがNULLでない場合
-                        deleteList.Add(dt.Rows[i].Field<decimal>("CD_MSOKLIST"));
+                        deleteList.Add(Convert.ToDecimal(dt.Rows[i]["CD_MSOKLIST"]));
                     }
                     else
                     {
@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         if (dt.Rows[i - 1].Field<string>("MJ_VALUE") == dt.Rows[i].Field<string>("MJ_VALUE"))
                         {
                             // i-1件目の内部変数.申し送りリスト.内容とi件目の内部変数.申し送りリスト.内容が同じ場合
-                            deleteList.Add(dt.Rows[i].Field<decimal>("CD_MSOKLIST"));
+                            deleteList.Add(Convert.ToDecimal(dt.Rows[i]["CD_MSOKLIST"]));
                         }
                     }
                 }

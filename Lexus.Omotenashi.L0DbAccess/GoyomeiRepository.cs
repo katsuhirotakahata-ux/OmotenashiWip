@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (dt.Rows.Count == 1 && dt.Rows[0][0] != DBNull.Value)
             {
-                return dt.Rows[0].Field<decimal>(0);
+                return Convert.ToDecimal(dt.Rows[0][0]);
             }
 
             return 0;
@@ -111,7 +111,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (dt.Rows.Count == 1 && dt.Rows[0][0] != DBNull.Value)
             {
-                return dt.Rows[0].Field<decimal>(0);
+                return Convert.ToDecimal(dt.Rows[0][0]);
             }
 
             return 0;

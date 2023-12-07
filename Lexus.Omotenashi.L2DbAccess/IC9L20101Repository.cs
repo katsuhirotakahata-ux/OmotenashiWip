@@ -639,7 +639,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 try
                 {
-                    rttCd = dt.Rows[0].Field<decimal>("CD_RTT");
+                    rttCd = Convert.ToDecimal(dt.Rows[0]["CD_RTT"]);
                 }
                 catch (Exception)
                 {

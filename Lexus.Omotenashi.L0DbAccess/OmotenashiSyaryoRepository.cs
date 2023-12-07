@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     try
                     {
-                        cdVcl = (decimal)dt.Rows[0]["SEQ_CD_VCL"];
+                        cdVcl = Convert.ToDecimal(dt.Rows[0]["SEQ_CD_VCL"]);
                     }
                     catch (Exception)
                     {
@@ -331,7 +331,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     try
                     {
-                        cdVcl = (decimal)dt.Rows[0]["CD_VCL"];
+                        cdVcl = Convert.ToDecimal(dt.Rows[0]["CD_VCL"]);
                     }
                     catch (Exception)
                     {
@@ -405,7 +405,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     try
                     {
-                        cnt = (decimal)dt.Rows[0]["RSCCNT"];
+                        cnt = Convert.ToDecimal(dt.Rows[0]["RSCCNT"]);
                     }
                     catch (Exception e)
                     {
@@ -469,7 +469,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     try
                     {
-                        cnt = (decimal)dt.Rows[0]["RSCCNT"];
+                        cnt = Convert.ToDecimal(dt.Rows[0]["RSCCNT"]);
                     }
                     catch (Exception e)
                     {

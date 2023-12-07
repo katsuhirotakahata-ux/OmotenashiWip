@@ -496,7 +496,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //おもてなし_顧客基本の該当データの行を取得
                                 DataRow dtKokyakukihonRow = dtKokyakukihon.Rows[ItemSelect.numLineIndex];
                                 //該当データの顧客IDを保持
-                                decimal kokyakuId = dtKokyakukihonRow.Field<decimal>("CD_CSTMR");
+                                decimal kokyakuId = Convert.ToDecimal(dtKokyakukihonRow["CD_CSTMR"]);
 
                                 //顧客関連性の取得
                                 DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
@@ -506,16 +506,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     //顧客関連の該当データの行を取得
                                     DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
                                     //該当データの車両IDを保持
-                                    decimal syaryoId = dtKokyakuKnarenseiRow.Field<decimal>("CD_VCL");
+                                    decimal syaryoId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_VCL"]);
                                     //該当データの顧客IDを保持する
-                                    decimal KokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_CSTMR");
+                                    decimal KokyakuId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_CSTMR"]);
                                     //来店通知の取得
                                     DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
 
                                     //来店通知に紐付くデータが存在する場合
                                     if (dtRaitenTuti.Rows.Count > 0)
                                     {
-                                        decimal raitenTutiId = dtRaitenTuti.Rows[ItemSelect.numLineIndex].Field<decimal>("CD_RTT");
+                                        decimal raitenTutiId = Convert.ToDecimal(dtRaitenTuti.Rows[ItemSelect.numLineIndex]["CD_RTT"]);
                                         //来店客リストを取得する	
                                         DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, GroupId);
                                         try
@@ -577,7 +577,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                     //来店_客リストの登録
                                                     this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
                                                         tx,
-                                                        dtRaitenTutiRow.Field<decimal>("CD_RTT"),
+                                                        Convert.ToDecimal(dtRaitenTutiRow["CD_RTT"]),
                                                         kaotutiCd,
                                                         kokyakuId,
                                                         dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),

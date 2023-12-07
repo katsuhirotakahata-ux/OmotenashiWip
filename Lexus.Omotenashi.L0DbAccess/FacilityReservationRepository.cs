@@ -277,7 +277,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 Fill(dt3, command3);
                 if (dt3.Rows.Count > 0)
                 {
-                    return dt3.Rows[0].Field<decimal>(0);
+                    return Convert.ToDecimal(dt3.Rows[0][0]);
                 }
 
                 // 来店目的Viewに無い場合は来店予定リストDBを検索する
@@ -289,7 +289,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 Fill(dt4, command4);
                 if (dt4.Rows.Count > 0)
                 {
-                    return dt4.Rows[0].Field<decimal>(0);
+                    return Convert.ToDecimal(dt4.Rows[0][0]);
                 }
             }
 
@@ -310,7 +310,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 Fill(dt1, command1);
                 if (dt1.Rows.Count > 0)
                 {
-                    return dt1.Rows[0].Field<decimal>(0);
+                    return Convert.ToDecimal(dt1.Rows[0][0]);
                 }
 
                 // 来店目的Viewに無い場合は来店予定リストDBを検索する
@@ -322,7 +322,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 Fill(dt2, command2);
                 if (dt2.Rows.Count > 0)
                 {
-                    return dt2.Rows[0].Field<decimal>(0);
+                    return Convert.ToDecimal(dt2.Rows[0][0]);
                 }
             }
 

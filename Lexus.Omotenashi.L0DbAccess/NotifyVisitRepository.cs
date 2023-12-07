@@ -1161,7 +1161,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    cstmrCd = dt.Rows[0].Field<decimal>("CD_CSTMR");
+                    cstmrCd = Convert.ToDecimal(dt.Rows[0]["CD_CSTMR"]);
                 }
                 catch (Exception)
                 {
@@ -1201,7 +1201,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    vclCd = dt.Rows[0].Field<decimal>("CD_VCL");
+                    vclCd = Convert.ToDecimal(dt.Rows[0]["CD_VCL"]);
                 }
                 catch (Exception)
                 {
@@ -1786,7 +1786,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    rttCd = dt.Rows[0].Field<decimal>("CD_RTT");
+                    rttCd = Convert.ToDecimal(dt.Rows[0]["CD_RTT"]);
                 }
                 catch (Exception)
                 {
@@ -1840,7 +1840,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 try
                 {
-                    rttCd = dt.Rows[0].Field<decimal>("CD_RTT");
+                    rttCd = Convert.ToDecimal(dt.Rows[0]["CD_RTT"]);
                 }
                 catch (Exception)
                 {

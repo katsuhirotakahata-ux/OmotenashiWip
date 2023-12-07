@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             var dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt.Rows[0].Field<decimal>(0);
+            return Convert.ToDecimal(dt.Rows[0][0]);
         }
 
         /// <summary>

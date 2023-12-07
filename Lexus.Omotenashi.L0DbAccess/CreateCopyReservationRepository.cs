@@ -835,12 +835,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T1.KB_TUTI = T4.KB_TUTI");
                     sb.AppendLine("    , T1.DD_TUTIED = T4.DD_TUTIED");
                     sb.AppendLine("    , T1.CD_STATUS = T4.CD_STATUS");
-                    sb.AppendLine("    , T1.CD_RTUKE = T4.CD_RTUKE");
+                    //sb.AppendLine("    , T1.CD_RTUKE = T4.CD_RTUKE");
                     sb.AppendLine("    , T1.DT_KOSIN = SYSDATE");
                     sb.AppendLine("    , T1.CD_KSNSYA = T4.CD_KSNSYA");
                     sb.AppendLine("    , T1.CD_KSNKINO = :CD_KSNKINO");
                     sb.AppendLine("    , T1.CD_MOUSI = T4.CD_MOUSI");
-                    sb.AppendLine("    , T1.CD_RTT = T4.CD_RTT");
+                    //sb.AppendLine("    , T1.CD_RTT = T4.CD_RTT");
                     sb.AppendLine("WHEN NOT MATCHED THEN");
                     sb.AppendLine("INSERT (");
                     sb.AppendLine("    CD_MSOKLIST");
@@ -852,7 +852,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , KB_TUTI");
                     sb.AppendLine("    , DD_TUTIED");
                     sb.AppendLine("    , CD_STATUS");
-                    sb.AppendLine("    , CD_RTUKE");
+                    //sb.AppendLine("    , CD_RTUKE");
                     sb.AppendLine("    , DT_SAKUSEI");
                     sb.AppendLine("    , DT_KOSIN");
                     sb.AppendLine("    , CD_SKSISYA");
@@ -861,7 +861,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , CD_KSNKINO");
                     sb.AppendLine("    , CD_MOUSI");
                     sb.AppendLine("    , CD_YOYAKU");
-                    sb.AppendLine("    , CD_RTT");
+                    //sb.AppendLine("    , CD_RTT");
                     sb.AppendLine("    , CD_ORIGMSOKLIST");
                     sb.AppendLine("    , KB_COPY");
                     sb.AppendLine(")");
@@ -875,7 +875,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , T4.KB_TUTI");
                     sb.AppendLine("    , T4.DD_TUTIED");
                     sb.AppendLine("    , T4.CD_STATUS");
-                    sb.AppendLine("    , T4.CD_RTUKE");
+                    //sb.AppendLine("    , T4.CD_RTUKE");
                     sb.AppendLine("    , SYSDATE");
                     sb.AppendLine("    , SYSDATE");
                     sb.AppendLine("    , T4.CD_SKSISYA");
@@ -884,7 +884,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    , :CD_KSNKINO");
                     sb.AppendLine("    , T4.CD_MOUSI");
                     sb.AppendLine("    , T4.T5_CD_YOYAKU");
-                    sb.AppendLine("    , T4.CD_RTT");
+                    //sb.AppendLine("    , T4.CD_RTT");
                     sb.AppendLine("    , T4.CD_MSOKLIST");
                     sb.AppendLine("    , :COPY");
                     sb.AppendLine(")");

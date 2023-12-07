@@ -1,15 +1,10 @@
-﻿using System;
-using System.Data;
-using System.Data.Common;
-using System.Collections.Generic;
-using System.Data.OracleClient;
-using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.Interface;
-using Lexus.Omotenashi.L3DbAccess.Repository;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository
 {
