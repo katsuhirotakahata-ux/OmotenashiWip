@@ -172,6 +172,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         DataTable GetCopyRaitenTuti(string CdKaisya, string CdTenpo, DateTime DtKenti, string KjRikusim, string KbNosyasyu, string CdNogyotai, string NoNoseiri);
 
+
+        /// <summary>
+        /// 予約IDから複製先来店通知取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="dtKenti">検知日時</param>
+        /// <returns></returns>
+        DataTable GetCopyRaitenTutiFromYoyaku(string CdKaisya, string CdTenpo, decimal cdYoyaku, DateTime dtKenti);
+
         /// <summary>
         /// 申し送りリスト紐づけ解除/// </summary>
         /// <param name="CdRtt">来店通知ID</param>

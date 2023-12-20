@@ -77,6 +77,15 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         int DeleteVisitChip(decimal RaitenTutiId);
 
         /// <summary>
+        /// 複製先来店通知チップ削除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="userId">ユーザID</param>
+        /// <returns>更新結果</returns>
+        int DeleteCopyVisitChip(decimal RaitenTutiId, string userId);
+
+
+        /// <summary>
         /// 来店通知チップ削除取消処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>

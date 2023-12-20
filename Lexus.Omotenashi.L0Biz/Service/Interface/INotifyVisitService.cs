@@ -72,6 +72,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         NotifyVisitModel GetCopyRaitenTuti(NotifyVisitModel notifyVisitModel, VisitPurposeModel copyReservation);
 
         /// <summary>
+        /// 複製先予約の予約IDから複製先店舗の来店通知を検索
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="dtKenti">検知日時</param>
+        /// <returns></returns>
+        NotifyVisitModel GetCopyRaitenTutiFromYoyaku(string CdKaisya, string CdTenpo, decimal cdYoyaku, DateTime dtKenti);
+
+        /// <summary>
         /// 来店通知と予約の紐づけ
         /// </summary>
         /// <param name="notifyVisitModel">来店通知</param>

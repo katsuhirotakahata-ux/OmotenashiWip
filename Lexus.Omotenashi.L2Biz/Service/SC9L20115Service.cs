@@ -139,6 +139,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
+        /// 複製先来店通知チップ削除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="userId">ユーザID</param>
+        /// <returns>更新結果</returns>
+        public int DeleteCopyVisitChip(decimal RaitenTutiId, string userId)
+        {
+            // 更新処理
+            return this.DbContext.SC9L20115Repository.DeleteCopyVisitChip(RaitenTutiId, userId);
+        }
+
+
+        /// <summary>
         /// 来店通知チップ削除取消処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>

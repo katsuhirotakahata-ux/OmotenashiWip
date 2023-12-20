@@ -525,6 +525,21 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 複製先来店通知チップ削除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="userId">ユーザID</param>
+        /// <returns>更新結果</returns>
+        public int DeleteCopyVisitChip(decimal RaitenTutiId, string userId)
+        {
+            //　受付ステータス更新
+            int ret = DeleteCopyVisitChip(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Delete, userId);
+
+            return ret;
+        }
+
+
+        /// <summary>
         /// 来店通知チップ削除取消処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
@@ -937,6 +952,47 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             return ret;
         }
+
+        /// <summary>
+        /// 来店通知の受付ステータスを更新
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="ukStatus">受付ステータス</param>
+        /// <param name="userId">ユーザID</param>
+        /// <returns></returns>
+        private int DeleteCopyVisitChip(decimal RaitenTutiId, string ukStatus, string userId)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" UPDATE TVWL225T ");
+                sql.AppendLine("    SET CD_UKEST = :CD_UKEST ");
+                sql.AppendLine("      , DT_UKETSIKE = SYSDATE ");
+                sql.AppendLine("      , CD_UKESYA = :CD_UKESYA ");
+                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_UKEST", ukStatus);
+                command.Add(":CD_UKESYA", userId.Split('@')[0]);
+                command.Add(":CD_KSNSYA", userId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", RaitenTutiId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
 
         /// <summary>
         /// 非通知車両の削除処理

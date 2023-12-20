@@ -1218,6 +1218,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // ReservationBoardへのPush
                     L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId);
                     l0ServiceContext.SendNotifyUpdateReservationInfo.Visit(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen);
+
                 }
                 else
                 {
@@ -1226,6 +1227,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 排他エラー
                     message = Message[Msg.MSG20115001];
+                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    return Json(new { ResultCode = resultCode, Message = message });
+
                 }
             }
             catch (ApplicationException appEx)
@@ -1247,6 +1251,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     resultCode = "9999";
                     message = Message[Msg.MSG20115004];
+                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    return Json(new { ResultCode = resultCode, Message = message });
+
                 }
             }
             catch (Exception e)
@@ -1259,6 +1266,59 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 resultCode = "9999";
                 message = Message[Msg.MSG20115004];
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return Json(new { ResultCode = resultCode, Message = message });
+
+
+            }
+
+            try
+            {
+                //複製先来店通知削除処理
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                string userId = this.Context.UserId;
+
+                // 受付完了した来店通知情報の取得
+                var raitenTutiPurpose = l0SvcCon.ReceptionService.GetRaitenTutiOrg(RaitenTutiId);
+
+                string copyResultCode = "0";
+
+                //複製先予約の存在確認
+                List<VisitPurposeModel> copyReservation = new List<VisitPurposeModel>();
+                raitenTutiPurpose.CdYoyaku = Convert.ToDecimal(raitenTutiPurpose.CdYoyaku);
+                copyReservation = l0SvcCon.VisitPurposeInfo.GetCopyReservation(raitenTutiPurpose);
+
+                if (copyReservation != null && copyReservation.Count != 0)
+                {
+                    //複製先予約有の場合
+                    foreach (var item in copyReservation)
+                    {
+                        NotifyVisitModel copyNotifyVisitModel = new NotifyVisitModel();
+
+                        //複製先予約と紐づく来店通知を取得
+                        copyNotifyVisitModel = l0SvcCon.NotifyVisitService.GetCopyRaitenTutiFromYoyaku(item.CdKaisya, item.CdTenpo, item.CdYoyaku, raitenTutiPurpose.DtKenti);
+
+                        if (copyNotifyVisitModel != null)
+                        {
+                            //複製先予約の店舗に同一顧客車両の来店通知がある場合
+                            copyResultCode = DeleteCopyVisitChip(copyNotifyVisitModel, userId);
+
+                        }
+                        else
+                        {
+                            Log.Info("No CopyNotifyVisitInfo");
+                        }
+                    }
+                }
+                else
+                {
+                    Log.Info("No CopyReservationInfo");
+                }
+
+            }
+            catch
+            {
+                Log.Info("Error DeleteCopyVisitChip");
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -1302,9 +1362,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (l0Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
                 {
                     // 更新可能な場合
-                    // 削除対象の来店チップに紐づく顔写真の解除処理
-                    // この処理は不要になった為戻す。ただし、今後必要になる可能性もあるためコメントアウトにしておく。
-                    //l0Context.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
                     // 受付情報のクリア処理
                     l0Context.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
@@ -2129,6 +2186,81 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             return visitPurpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit;
         }
+
+        /// <summary>
+        /// 複製先来店通知チップ削除処理
+        /// </summary>
+        /// <param name="copyNotifyVisitModel">来店通知</param>
+        /// <param name="CdUkesya">受付者</param>
+        /// <returns></returns>
+        private string DeleteCopyVisitChip(NotifyVisitModel copyNotifyVisitModel, string CdUkesya)
+        {
+            L2ServiceContext l2ServiceContext = new L2ServiceContext(FuncId);
+            
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FuncId,l2ServiceContext);
+            string resultCode = "0";
+            string message = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                string param = string.Format("(param:RaitenTutiId=[{0}])", copyNotifyVisitModel.CdRtt);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                // 受付ステータスのチェック
+                string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                        , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                        , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+
+                //トランザクション開始
+                l0ServiceContext.Start();
+                if (l0ServiceContext.ReceptionService.ReceptionStatusCheck(copyNotifyVisitModel.CdRtt, uketukeStaus))
+                {
+                    // 更新処理
+                    // 受付情報のクリア処理
+                    l0ServiceContext.ReceptionService.VisitChipDelOrHttClearReceptionInfo(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt);
+
+                    // 無料洗車予約の解除処理
+                    l0ServiceContext.ReceptionService.CarWashReservationCancel(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+
+                    // 来店通知チップ削除処理
+                    l2ServiceContext.SC9L20115Service.DeleteCopyVisitChip(copyNotifyVisitModel.CdRtt, CdUkesya);
+
+                    // 統合管理・フロア管理のチップを削除
+                    l0ServiceContext.VisitorChipService.SetVisitorChip(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, VisitorChipService.OPERATION.DELETE, copyNotifyVisitModel.CdRtt, copyNotifyVisitModel.CdCstmr);
+
+                    l0ServiceContext.Success();
+                    L0ServiceContext l0ServiceContext2 = new L0ServiceContext(FuncId);
+                    // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                    l0ServiceContext2.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt);
+
+                    // Push通知
+                    l2ServiceContext.SC9L20115Service.ExecutPush(copyNotifyVisitModel.CdKaisya, copyNotifyVisitModel.CdTenpo, copyNotifyVisitModel.CdRtt, copyNotifyVisitModel.CdGcamera.TrimEnd(), TutiId.RitenChipDelete, string.Empty, "1");
+                }
+                else
+                {
+                    l0ServiceContext.Abort();                    
+                    // 排他エラー
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    resultCode = "1";
+                }
+            }
+            catch (Exception e)
+            {
+                if (l0ServiceContext.DbContext.Connection != null)
+                {
+                    l0ServiceContext.Abort();
+                }
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "2";
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return resultCode;
+        }
+
 
         #endregion
     }

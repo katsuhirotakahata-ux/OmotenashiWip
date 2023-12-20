@@ -1419,6 +1419,139 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 予約IDから複製先来店通知取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="dtKenti">検知日時</param>
+        /// <returns></returns>
+        public DataTable GetCopyRaitenTutiFromYoyaku(string CdKaisya, string CdTenpo, decimal cdYoyaku, DateTime dtKenti)
+        {
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+            try
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.Append("SELECT ");
+                sb.Append("    CD_RTT ");
+                sb.Append("    , CD_KAISYA ");
+                sb.Append("    , CD_TENPO ");
+                sb.Append("    , DT_KENTI ");
+                sb.Append("    , DT_UKETSIKE ");
+                sb.Append("    , KJ_RIKUSIM ");
+                sb.Append("    , KB_NOSYASYU ");
+                sb.Append("    , CD_NOGYOTAI ");
+                sb.Append("    , NO_NOSEIRI ");
+                sb.Append("    , CD_GCAMERA ");
+                sb.Append("    , KB_SYASYU ");
+                sb.Append("    , KB_INOUT ");
+                sb.Append("    , MJ_VCLPICNM ");
+                sb.Append("    , KB_RTT ");
+                sb.Append("    , CD_CSTMR ");
+                sb.Append("    , KB_ONAJI ");
+                sb.Append("    , KN_OKYAKUSE ");
+                sb.Append("    , KN_OKYAKUME ");
+                sb.Append("    , KJ_OKYAKUM ");
+                sb.Append("    , KN_SIYOSEI ");
+                sb.Append("    , KN_SIYOMEI ");
+                sb.Append("    , KJ_SIYOM ");
+                sb.Append("    , KJ_TANSCMEI ");
+                sb.Append("    , KJ_TANSCPMEI ");
+                sb.Append("    , KJ_KYYOBIT1 ");
+                sb.Append("    , KJ_KYAYOBI1 ");
+                sb.Append("    , KJ_KYYOBIT2 ");
+                sb.Append("    , KJ_KYAYOBI2 ");
+                sb.Append("    , CD_VCL ");
+                sb.Append("    , MJ_SYASYU ");
+                sb.Append("    , MJ_COLOR ");
+                sb.Append("    , DT_SHODO ");
+                sb.Append("    , MJ_KONYUTENPO ");
+                sb.Append("    , FG_NEW ");
+                sb.Append("    , FG_YOTEI ");
+                sb.Append("    , FG_TOHO ");
+                sb.Append("    , CD_YOYAKU ");
+                sb.Append("    , FG_YOYAKU ");
+                sb.Append("    , MJ_RTMOKUTEKI ");
+                sb.Append("    , CD_TODOID ");
+                sb.Append("    , FG_RYUUI ");
+                sb.Append("    , FG_TOKUBETU ");
+                sb.Append("    , FG_TANJYOBI ");
+                sb.Append("    , FG_EKEA ");
+                sb.Append("    , CD_UKEST ");
+                sb.Append("    , DT_WEL ");
+                sb.Append("    , CD_WELST ");
+                sb.Append("    , MJ_WELST ");
+                sb.Append("    , CD_UKESYA ");
+                sb.Append("    , CD_UMOKUTEKI ");
+                sb.Append("    , MJ_UMOKUTEKI ");
+                sb.Append("    , KB_UMATIGAISYUTU ");
+                sb.Append("    , DD_UMODORI ");
+                sb.Append("    , TM_UMODORI ");
+                sb.Append("    , MJ_SNTAGYME ");
+                sb.Append("    , CD_OUTAISC ");
+                sb.Append("    , FG_SRAITEN ");
+                sb.Append("    , DT_ZRAITEN ");
+                sb.Append("    , DT_SAKUSEI ");
+                sb.Append("    , DT_KOSIN ");
+                sb.Append("    , CD_SKSISYA ");
+                sb.Append("    , CD_KSNSYA ");
+                sb.Append("    , CD_SKSIKINO ");
+                sb.Append("    , CD_KSNKINO ");
+                sb.Append("    , MJ_MEM ");
+                sb.Append("    , DD_SGYOED ");
+                sb.Append("    , TM_SGYOED ");
+                sb.Append("    , NO_WASH ");
+                sb.Append("    , KB_WASHMOTO ");
+                sb.Append("    , FG_RUIJIYOYAKU ");
+                sb.Append("    , KB_KYAKUZOKUSEI ");
+                sb.Append("    , CD_TFLOOR ");
+                sb.Append("    , DT_TAITEN ");
+                sb.Append("    , CD_TAREA ");
+                sb.Append("    , DD_HKYOTEI ");
+                sb.Append("    , TM_HKYOTEI ");
+                sb.Append("    , DT_GMODORI ");
+                sb.Append("    , DD_MIRAIYOTEI ");
+                sb.Append("    , TM_MIRAIYOTEI ");
+                sb.Append("    , MJ_MIRAIYOTEI ");
+                sb.Append("    , FG_KYUKEIGAISYUTU ");
+                sb.Append("FROM ");
+                sb.Append("    TVWL225T ");
+                sb.Append("WHERE ");
+                sb.Append("    CD_KAISYA = :CD_KAISYA ");
+                sb.Append("    AND CD_TENPO = :CD_TENPO ");
+                sb.Append("    AND DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sb.Append("    AND CD_YOYAKU = :CD_YOYAKU ");
+                sb.Append("    AND CD_UKEST IN ('00', '10', '20') ");
+                sb.Append("    AND KB_RTT <> :KB_RTT ");
+
+                command.CommandText = sb.ToString();
+                DateTime st = dtKenti.Date;
+                DateTime ed = dtKenti.Date.AddDays(1).AddSeconds(-1);
+                // パラメータ構築
+                command.Add(":CD_KAISYA", CdKaisya.PadRight(2));
+                command.Add(":CD_TENPO", CdTenpo.PadRight(3));
+                command.Add(":DT_KENTI_ST", st);
+                command.Add(":DT_KENTI_ED", ed);
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+
+                command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget);
+
+                this.Fill(dt, command);
+            }
+            catch (Exception)
+            {
+                Log.Error("GetCopyRaitenTuti Error");
+                throw;
+            }
+
+            return dt;
+        }
+
+
+        /// <summary>
         /// 申し送りリスト紐づけ解除/// </summary>
         /// <param name="CdRtt">来店通知ID</param>
         /// <param name="tx">トランザクション</param>
