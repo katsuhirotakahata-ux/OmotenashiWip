@@ -110,5 +110,18 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns>取込対象外ストールNoリスト</returns>
         List<int> GetOutStallNoList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// SYSDATE取得
+        /// </summary>
+        DateTime GetSysDate();
+
+        /// <summary>
+        /// 削除された予約IDを取得
+        /// </summary>
+        /// <param name="cdKaisyaTenpo">バッチ実行対象会社、店舗</param>
+        /// <param name="dtKosin">バッチ実行開始時間(DBシステム日時)</param>
+        /// <returns></returns>
+        List<ReservationDeleteCheckDTO> GetDeletedYoyakuId(List<string> cdKaisyaTenpo, DateTime dtKosin);
     }
 }

@@ -2538,5 +2538,66 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             return list;
         }
+
+        /// <summary>
+        /// SYSDATE取得
+        /// </summary>
+        public DateTime GetSysDate()
+        {
+            DateTime result = DateTime.MaxValue;
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT");
+            sb.AppendLine("    SYSDATE");
+            sb.AppendLine("FROM");
+            sb.AppendLine("    DUAL");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                result = DateTime.Parse(dt.Rows[0]["SYSDATE"].ToString());
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 削除された予約IDを取得
+        /// </summary>
+        /// <param name="cdKaisyaTenpo">バッチ実行対象会社、店舗</param>
+        /// <param name="dtKosin">バッチ実行開始時間(DBシステム日時)</param>
+        /// <returns></returns>
+        public List<ReservationDeleteCheckDTO> GetDeletedYoyakuId(List<string> cdKaisyaTenpo, DateTime dtKosin)
+        {            
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT CD_KAISYA, CD_TENPO, CD_YOYAKU");
+            sql.AppendLine("  FROM TVWL101T");
+            sql.AppendLine(" WHERE (CD_KAISYA, CD_TENPO) IN (" + string.Join(",", cdKaisyaTenpo) + ")");
+            sql.AppendLine("   AND DT_KOSIN >= :DT_KOSIN");
+            sql.AppendLine("   AND KB_DELETE = :KB_DELETE");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":DT_KOSIN", dtKosin);
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            List<ReservationDeleteCheckDTO> list = new List<ReservationDeleteCheckDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            return list;
+        }
     }
 }
