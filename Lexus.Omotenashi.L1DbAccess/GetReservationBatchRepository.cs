@@ -2579,7 +2579,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine("SELECT CD_KAISYA, CD_TENPO, CD_YOYAKU");
+            sql.AppendLine("SELECT CD_KAISYA, CD_TENPO, CD_YOYAKU NO_YOYAKUID");
             sql.AppendLine("  FROM TVWL101T");
             sql.AppendLine(" WHERE (CD_KAISYA, CD_TENPO) IN (" + string.Join(",", cdKaisyaTenpo) + ")");
             sql.AppendLine("   AND DT_KOSIN >= :DT_KOSIN");
