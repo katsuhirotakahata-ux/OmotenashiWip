@@ -201,8 +201,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                             ,toLabel(tcrm__KatsudoNoShurui_ChuBunrui__c)
                             ,tcrm__Mokuteki__c
                              FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
-                             WHERE tcrm__Kenmei__c LIKE '%来店%'
-                               AND (NOT tcrm__Kenmei__c LIKE '%来店（%')
+                             WHERE tcrm__Kenmei_Formula__c LIKE '%来店%'
+                               AND (NOT tcrm__Kenmei_Formula__c LIKE '%来店（%')
                                AND tcrm__CancelKatsudo__c = False
                                AND tcrm__HyojiTaishoFlg__c = True
                                AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('01','02','03','04','05')
@@ -244,8 +244,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                             ,toLabel(tcrm__KatsudoNoShurui_ChuBunrui__c)
                             ,tcrm__Mokuteki__c
                               FROM tcrm__T_T_TJKatsudoSesshokuMeisai__c
-                             WHERE tcrm__Kenmei__c LIKE '%来店%' 
-                               AND (NOT tcrm__Kenmei__c LIKE '%来店（%')
+                             WHERE tcrm__Kenmei_Formula__c LIKE '%来店%' 
+                               AND (NOT tcrm__Kenmei_Formula__c LIKE '%来店（%')
                                AND tcrm__CancelKatsudo__c = False
                                AND tcrm__HyojiTaishoFlg__c = True
                                AND tcrm__KatsudoNoShurui_DaiBunrui__c IN ('06','07')
