@@ -256,7 +256,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // 来店客リストを取得(ご本人)
                 TVWL227TDTO pVisCstListInfo = GetTVWL227T(raitenTutiId, 0, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
-                
+                      
                 // ご本人に顔が登録されいるか判断
                 decimal replacementCdCstm;
                 if (pCstInfo.CdKaotoroku == null || pCstInfo.CdKaotoroku == 0)
@@ -370,7 +370,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             TVWL226TDTO dto = GetTVWL226T(kaoTutiId);
 
             string kbZyotai = string.Empty;
-            if(dto.CdKaotoroku == 0)
+            if (dto.CdKaotoroku == 0)  
             {
                 kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
             }
@@ -682,7 +682,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                 command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
                 command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
-                
+ 
                 // 実行
                 this.Fill(dt, command);
             }
@@ -824,7 +824,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
                 sql.AppendLine("  ORDER BY ");
                 sql.AppendLine("        T1.KB_ZOKUGARA ");
-                sql.AppendLine("      , T1.CD_CSTMR ");  
+                sql.AppendLine("      , T1.CD_CSTMR "); 
 
                 command.CommandText = sql.ToString();
 
@@ -948,9 +948,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KAOTUTI", cdKaotuti);
 
                 DataTable dt = new DataTable();
+                dto.CdKaotuti = cdKaotuti;
                 this.Fill(dt, command);
-
-                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                dto = SetTVWL226T(dt, dto);
             }
 
             return dto;
@@ -1274,8 +1274,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 DataTable dt = new DataTable();
                 this.Fill(dt, command);
-
-                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                dto.CdKaotuti = KaoTutiId;
+                dto = SetTVWL226T(dt, dto);
             }
 
             return dto;
@@ -2082,7 +2082,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine(" SELECT CD_CSTMR ");
             sql.AppendLine("   FROM TVWL227T ");
             sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
-            sql.AppendLine("    AND CD_KAOTUTI = :CD_KAOTUTI "); 
+            sql.AppendLine("    AND CD_KAOTUTI = :CD_KAOTUTI ");  
 
             command.CommandText = sql.ToString();
 
@@ -2454,7 +2454,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
-        
+ 
         /// <summary>
         /// 顔認証非通知設定の作成
         /// </summary>
@@ -2510,7 +2510,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
-        
+ 
         /// <summary>
         /// 顔カメラの取得条件を生成します。
         /// </summary>
@@ -2545,6 +2545,36 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return con.ToString();
+        }
+        private TVWL226TDTO SetTVWL226T(DataTable dt, TVWL226TDTO dto)
+        {
+            if (dt.Rows.Count > 0)
+            {
+                try
+                {
+                    string CdKaisya = Convert.ToString(dt.Rows[0]["CD_KAISYA"]);
+                    string CdTenpo = Convert.ToString(dt.Rows[0]["CD_TENPO"]);
+                    DateTime DtKaotuti = Convert.ToDateTime(dt.Rows[0]["DT_KAOTUTI"]);
+                    decimal CdKaotoroku = Convert.ToDecimal(dt.Rows[0]["CD_KAOTOROKU"]);
+                    string MjSkaoimg = Convert.ToString(dt.Rows[0]["MJ_SKAOIMG"]);
+                    string MjLkaoimg = Convert.ToString(dt.Rows[0]["MJ_LKAOIMG"]);
+                    string KbZyoutai = Convert.ToString(dt.Rows[0]["KB_ZYOUTAI"]);
+                    decimal CdGroup = Convert.ToDecimal(dt.Rows[0]["CD_GROUP"]);
+                    dto.CdKaisya = CdKaisya;
+                    dto.CdTenpo = CdTenpo;
+                    dto.DtKaotuti = DtKaotuti;
+                    dto.CdKaotoroku = CdKaotoroku;
+                    dto.MjSkaoimg = MjSkaoimg;
+                    dto.MjLkaoimg = MjLkaoimg;
+                    dto.KbZyoutai = KbZyoutai;
+                    dto.CdGroup = CdGroup;
+                }
+                catch (Exception)
+                {
+                    return dto;
+                }
+            }
+            return dto;
         }
 
         #endregion

@@ -1939,7 +1939,10 @@ var L30333Const
                     // ミニマム表示に設定
                     $scArea.find('.ScScrollUp').width('74px');
                     $scArea.find('.ScScrollDown').width('74px');
-                    $scArea.animate({ right: '-180px' }, 150);
+                    $scArea.animate({ right: '-180px' }, 150, function () {
+                        // スタッフリストCSS再設定
+                        $('.SCAreaBody').css("display", "flex");
+                    });
                     L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.MIN;
                     break;
                 case L30333Const.SC_AREA_STATUS.MIN:
@@ -1948,7 +1951,10 @@ var L30333Const
                     // ミニマム表示に設定
                     $scArea.find('.ScScrollUp').animate({ width: '260px' }, 300);
                     $scArea.find('.ScScrollDown').animate({ width: '260px' }, 300);
-                    $scArea.animate({ right: '0' }, 300);
+                    $scArea.animate({ right: '0' }, 300, function () {
+                        // スタッフリストCSS再設定
+                        $('.SCAreaBody').css("display", "table");
+                    });
                     L30333Model.SCOpenseq = L30333Const.SC_AREA_STATUS.FULL;
                     break;
                 case L30333Const.SC_AREA_STATUS.FULL:
