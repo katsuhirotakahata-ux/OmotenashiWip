@@ -21,5 +21,90 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="areaCd">エリアコード</param>
         /// <returns>エリア名</returns>
         string GetBoothName(string kaisyaCd, string tenpoCd, string areaCd);
+
+        /// <summary>
+        /// 顧客情報取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdNotifyVisit">来店通知ID</param>
+        /// <param name="customerId">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        CustomerInfoDTO GetCustomerInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId);
+
+        /// <summary>
+        /// 顧客情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdNotifyVisit">来店通知ID</param>
+        /// <param name="customerId">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        CustomerInfoDTO GetCustomerInfoMeigi(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId);
+
+        /// <summary>
+        /// 呈茶実績情報を取得する
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdNotifyVisit">来店通知ID</param>
+        /// <param name="customerId">顧客ID</param>
+        /// <returns>呈茶実績情報</returns>
+        List<DrinkInfoDataDTO> GetDrinkInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, decimal customerId);
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns></returns>
+        List<CustomerVisitorDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, string rttId);
+
+        /// <summary>
+        /// APNsプッシュでのお出迎え通知の対象ユーザー情報
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notificationTantoCode">担当コード</param>
+        /// <param name="notificationCameraCode">通知カメラコード</param>
+        /// <returns>結果</returns>
+        List<PushAPNsUserDTO> GetPushAPNsWelcomeInsertTargetUserList(string kaisyaCd, string tenpoCd, string notificationTantoCode, string notificationCameraCode);
+
+        /// <summary>
+        /// APNsプッシュでのお見送り通知の対象ユーザー情報
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>結果</returns>
+        List<PushAPNsUserDTO> GetPushAPNsSendOffInsertTargetUserList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// APNsプッシュでの店内移動通知の対象ユーザー情報
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notificationAreaCode">通知エリアコード</param>
+        /// <returns>結果</returns>
+        List<PushAPNsUserDTO> GetPushAPNsCustomerUpdateTargetUserList(string kaisyaCd, string tenpoCd, string notificationAreaCode);
+
+        /// <summary>
+        /// APNsプッシュでの作業通知の対象ユーザー情報
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notificationNoticeCode">通知作業通知コード</param>
+        /// <param name="notificationAreaCode">通知エリアコード</param>
+        /// <param name="notificationVisitPurposeType">通知来店目的タイプ</param>
+        /// <returns>結果</returns>
+        List<PushAPNsUserDTO> GetPushAPNsWorkInsertTargetUserList(string kaisyaCd, string tenpoCd, string notificationNoticeCode, string notificationAreaCode, NotificationVisitPurposeTypes notificationVisitPurposeType);
+
+        /// <summary>
+        /// APNsプッシュでの作業完了前通知の対象ユーザー情報
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notificationTantoCode">通知担当コード</param>
+        /// <returns>結果</returns>
+        List<PushAPNsUserDTO> GetPushAPNsBeforeCompleteNotifyTargetUserList(string kaisyaCd, string tenpoCd, string notificationTantoCode);
+
     }
 }

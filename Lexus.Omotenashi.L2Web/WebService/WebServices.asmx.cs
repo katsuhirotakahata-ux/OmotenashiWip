@@ -164,6 +164,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string FUNC_ID_RCV_WELCOME_ANSWER = "IC9L20134";
 
         /// <summary>
+        /// 機能ID：IC9L20135 カメラ設置場所一覧取得
+        /// </summary>
+        private const string FUNC_ID_GET_CAMERA_LIST_INCLUDE_SELECT_FLG = "IC9L20135";
+
+        /// <summary>
         /// 機能ID：IC9L20136 顔認証紐付結果取得
         /// </summary>
         private const string FUNC_ID_RCV_LINKING_LIST = "IC9L20136";
@@ -1852,6 +1857,96 @@ namespace Lexus.Omotenashi.L2Web.WebService
         }
 
         /// <summary>
+        /// カメラ設置場所一覧取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20135ResponseXmlData IC9L20135(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            // RequestXML
+            IC9L20135RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20135ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            // ゲートカメラ情報
+            List<IC9L20135GateCameraData> gcList = null;
+
+            // サービスコンテキスト
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_GET_CAMERA_LIST_INCLUDE_SELECT_FLG);
+            l2ServiceContext.Start();
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_CAMERA_LIST_INCLUDE_SELECT_FLG, rcvTime, true, paraXml);
+
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L20135RequestXmlData(reqXml);
+
+                // ゲートカメラ情報の取得
+                gcList = l2ServiceContext.IC9L20135Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode, xmlData.ShainCode);
+                l2ServiceContext.Success();
+            }
+            catch (WebServiceException wex)
+            {
+                l2ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                // おもてなし-1183 sh.ka 2019/07/19 START
+                Log.Error(wex.ToString());
+                // おもてなし-1183 sh.ka 2019/07/19 END
+            }
+            catch (XmlException xmlEx)
+            {
+                l2ServiceContext.Abort();
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                Log.Error(message);
+            }
+            catch (Exception ex)
+            {
+                l2ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = ex.Message;
+                Log.Error(message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20135Service.CreateResponseXml(resultCode, message, gcList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20135ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_CAMERA_LIST_INCLUDE_SELECT_FLG, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
         /// 顔認証紐付結果取得IF
         /// </summary>
         /// <param name="paraXml">パラメータXml</param>
@@ -2648,6 +2743,76 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
 
             Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
+        /// ゲートカメラ別ウォッチ表示選択状態登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20133ResponseXmlData IC9L20133(string paraXml)
+        {
+            Log.Trace("ゲートカメラ別ウォッチ表示選択状態登録 開始");
+
+            const string FUNC_ID = "IC9L20133";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L20133RequestXmlData xmlData = null;         // RequestXML
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            L2ServiceContext l2ServiceContext = new L2ServiceContext(FUNC_ID);
+            l2ServiceContext.Start();
+            try
+            {
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L20133RequestXmlData));
+                    xmlData = (IC9L20133RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                l2ServiceContext.IC9L20133Service.CheckXmlData(xmlData);
+
+                l2ServiceContext.IC9L20133Service.RegisterGateCameraWatchDisplaySelection(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain, xmlData.Detail.GateCameraWatchDisplaySelectionListModel?.GateCameraWatchDisplaySelectionList);
+                l2ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                l2ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                l2ServiceContext.Abort();
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                l2ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            IC9L20133ResponseXmlData resData = l2ServiceContext.IC9L20133Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L20133ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+            }
+
+            Log.Trace("ゲートカメラ別ウォッチ表示選択状態登録 終了");
+
             return resData;
         }
 

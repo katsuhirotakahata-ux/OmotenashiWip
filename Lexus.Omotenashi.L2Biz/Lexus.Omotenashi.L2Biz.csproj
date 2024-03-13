@@ -58,10 +58,15 @@
     <Compile Include="Models\IC9L20132GateCameraData.cs" />
     <Compile Include="Models\IC9L20132RequestXmlData.cs" />
     <Compile Include="Models\IC9L20132ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20135GateCameraData.cs" />
+    <Compile Include="Models\IC9L20135RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20135ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20134RequestXmlData.cs" />
     <Compile Include="Models\IC9L20134ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20136RequestXmlData.cs" />
     <Compile Include="Models\IC9L20136ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20133RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20133ResponseXmlData.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
     <Compile Include="Models\SC9L20115NyukoRaitenYoyaku.cs" />
     <Compile Include="Models\SC9L20125VisitInfoModel.cs" />
@@ -103,6 +108,10 @@
     <Compile Include="Service\IC9L20134Service.cs" />
     <Compile Include="Service\IC9L20136Service.cs" />
     <Compile Include="Service\IC9L20201Service.cs" />
+    <Compile Include="Service\IC9L20133Service.cs" />
+    <Compile Include="Service\IC9L20135Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20133Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20135Service.cs" />
     <Compile Include="Service\Interface\IBC9L20140Service.cs" />
     <Compile Include="Service\Interface\IBC9L20154Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />

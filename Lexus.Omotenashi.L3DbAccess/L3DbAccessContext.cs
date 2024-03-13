@@ -46,9 +46,13 @@ namespace Lexus.Omotenashi.L3DbAccess
 
         #region WebService
         private IIC9L30326Repository _IC9L30326 = null;                    // 店内エリア一覧取得I/F
+        private IIC9L30333Repository _IC9L30333 = null;                    // 店内エリア一覧取得I/F
         private IIC9L30327Repository _IC9L30327 = null;                    // 店内エリア顧客情報取得I/F
+        private IIC9L30328Repository _IC9L30328 = null;                    // 店内エリア別ウォッチ表示選択状態登録
         private IIC9L30329Repository _IC9L30329 = null;                    // 顧客詳細情報取得I/F
         private IIC9L30330Repository _IC9L30330 = null;                    // 近辺エリア顧客情報取得I/F
+        private IIC9L30331Repository _IC9L30331 = null;                    // 作業通知別ウォッチ表示選択状態取得
+        private IIC9L30332Repository _IC9L30332 = null;                    // 作業通知別ウォッチ表示選択状態登録
         private IIC9L30505Repository _IC9L30505 = null;                    // 作業応対連携I/F
         private IIC9L30907Repository _IC9L30907 = null;                    // 洗車実績登録I/F
         private IIC9L30909Repository _IC9L30909 = null;                    // 洗車情報一覧取得I/F
@@ -194,11 +198,27 @@ namespace Lexus.Omotenashi.L3DbAccess
         }
 
         /// <summary>
+        /// 店内エリア一覧取得I/F
+        /// </summary>
+        public IIC9L30333Repository IC9L30333
+        {
+            get { return _IC9L30333 ?? (_IC9L30333 = DbProxy<IIC9L30333Repository>.Create(new IC9L30333Repository(this))); }
+        }
+
+        /// <summary>
         /// 店内エリア顧客情報取得I/F
         /// </summary>
         public IIC9L30327Repository IC9L30327
         {
             get { return _IC9L30327 ?? (_IC9L30327 = DbProxy<IIC9L30327Repository>.Create(new IC9L30327Repository(this))); }
+        }
+
+        /// <summary>
+        /// 店内エリア別ウォッチ表示選択状態登録I/F
+        /// </summary>
+        public IIC9L30328Repository IC9L30328
+        {
+            get { return _IC9L30328 ?? (_IC9L30328 = DbProxy<IIC9L30328Repository>.Create(new IC9L30328Repository(this))); }
         }
 
         /// <summary>
@@ -215,6 +235,22 @@ namespace Lexus.Omotenashi.L3DbAccess
         public IIC9L30330Repository IC9L30330
         {
             get { return _IC9L30330 ?? (_IC9L30330 = DbProxy<IIC9L30330Repository>.Create(new IC9L30330Repository(this))); }
+        }
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択状態取得I/F
+        /// </summary>
+        public IIC9L30331Repository IC9L30331
+        {
+            get { return _IC9L30331 ?? (_IC9L30331 = DbProxy<IIC9L30331Repository>.Create(new IC9L30331Repository(this))); }
+        }
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択状態登録I/F
+        /// </summary>
+        public IIC9L30332Repository IC9L30332
+        {
+            get { return _IC9L30332 ?? (_IC9L30332 = DbProxy<IIC9L30332Repository>.Create(new IC9L30332Repository(this))); }
         }
 
         /// <summary>

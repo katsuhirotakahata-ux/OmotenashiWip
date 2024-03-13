@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -22,8 +23,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private ISC9L20117Service _SC9L20117Service;
         private IIC9L20130Service _IC9L20130Service;
         private IIC9L20132Service _IC9L20132Service;
+        private IIC9L20133Service _IC9L20133Service;
         private ISC9L20121Service _SC9L20121Service;
         private IIC9L20134Service _IC9L20134Service;
+        private IIC9L20135Service _IC9L20135Service;
         private IIC9L20136Service _IC9L20136Service;
         private IIC9L20137Service _IC9L20137Service;
         private IIC9L20141Service _IC9L20141Service;
@@ -66,6 +69,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             get { return _IC9L20132Service ?? (_IC9L20132Service = BizProxy<IIC9L20132Service>.Create(new IC9L20132Service((L2ServiceContext)this))); }
         }
+        public IIC9L20133Service IC9L20133Service
+        {
+            get { return _IC9L20133Service ?? (_IC9L20133Service = BizProxy<IIC9L20133Service>.Create(new IC9L20133Service((L2ServiceContext)this))); }
+        }
         public ISC9L20115Service SC9L20115Service
         {
             get { return _SC9L20115Service ?? (_SC9L20115Service = BizProxy<ISC9L20115Service>.Create(new SC9L20115Service((L2ServiceContext)this))); }
@@ -85,6 +92,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public IIC9L20134Service IC9L20134Service
         {
             get { return _IC9L20134Service ?? (_IC9L20134Service = BizProxy<IIC9L20134Service>.Create(new IC9L20134Service((L2ServiceContext)this))); }
+        }
+        public IIC9L20135Service IC9L20135Service
+        {
+            get { return _IC9L20135Service ?? (_IC9L20135Service = BizProxy<IIC9L20135Service>.Create(new IC9L20135Service((L2ServiceContext)this))); }
         }
         public IIC9L20136Service IC9L20136Service
         {
