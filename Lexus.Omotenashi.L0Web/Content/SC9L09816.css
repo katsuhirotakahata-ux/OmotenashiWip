@@ -34,6 +34,7 @@ SC9L09816 来店目的(SMB)表示設定
 /*  リストエリアヘッダー
 ------------------------*/
 .SC9L09816-list-header {
+    display: flex;
     width: 100%;
     height: auto;
     padding: 0px 20px 0px 10px;
@@ -50,7 +51,6 @@ SC9L09816 来店目的(SMB)表示設定
     padding: 5px 10px 5px 10px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     border-right: 1px solid gray;
-    display: table-cell;
     word-break: break-all;
 }
 
@@ -127,6 +127,7 @@ SC9L09816 来店目的(SMB)表示設定
 
 
 .SC9L09816-list-low {
+    display: flex;
     width: 100%;
     height: 100px;
     max-height: 150px;
