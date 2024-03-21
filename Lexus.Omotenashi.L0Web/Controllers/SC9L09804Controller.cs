@@ -97,6 +97,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             ActionResult ret;
             SC9L09804Model data = new SC9L09804Model();
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804", this.Context);
             try
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
@@ -106,6 +107,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 社員情報取得
                 data.StaffInformationList = this.Context.SC9L09804.GetStaffInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // staff役職表示区分を設定値マスタから取得
+                SettingMasterModel setting = l0Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049");
+                data.StaffPosionValue = setting.SettingValue;
 
                 data.ResultCode = ResultCode.Success;
             }
@@ -269,6 +274,53 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 resCode = ResultCode.SystemError;
                 message = WebUtil.GetErrorMessage(2, "スタッフ情報", string.Empty); ;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return Json(new { ResultCode = resCode, Message = message });
+        }
+        /// <summary>
+        /// スタッフ役職表示区分処理
+        /// </summary>
+        /// <param name="settingValue">スタッフ役職表示区分</param>
+        /// <returns></returns>
+        public ActionResult ChangeStaffName(string settingValue)
+        {
+            var watch = Stopwatch.StartNew();
+            string resCode = ResultCode.Success;
+            string message = string.Empty;
+            if (settingValue == null)
+            {
+                resCode = ResultCode.InputError;
+                message = Message[Msg.MSG09804002];
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return Json(new { ResultCode = resCode, Message = message });
+            }
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804", this.Context);
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, settingValue));
+
+                // スタッフ役職表示区分の更新
+                l0Context.SettingMaster.SetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049", settingValue);
+                this.Context.SC9L09804.UpdateStaffInformation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, settingValue);
+                // トランザクション終了[コミット]
+                this.Context.Success();
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                Log.Error(string.Format("{0} SystemError. {1}", MethodBase.GetCurrentMethod().Name, settingValue));
+
+                resCode = ResultCode.SystemError;
+                message = WebUtil.GetErrorMessage(2, "スタッフ役職表示区分", string.Empty); 
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));

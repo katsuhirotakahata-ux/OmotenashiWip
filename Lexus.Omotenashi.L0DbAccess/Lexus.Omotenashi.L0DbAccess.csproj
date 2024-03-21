@@ -55,6 +55,7 @@
     <Compile Include="DTO\BC9L09908DTO.cs" />
     <Compile Include="DTO\BoothInfoDTO.cs" />
     <Compile Include="DTO\CopyBatchTargetTenpoDTO.cs" />
+    <Compile Include="DTO\CustomerCarDTO.cs" />
     <Compile Include="DTO\OptionReservationDTO.cs" />
     <Compile Include="DTO\ReservationCustomerDTO.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
@@ -66,6 +67,7 @@
     <Compile Include="DTO\SC9L09813DTO.cs" />
     <Compile Include="DTO\ScStaffControlDTO.cs" />
     <Compile Include="DTO\StaffActionMasterDTO.cs" />
+    <Compile Include="DTO\StaffViewDTO.cs" />
     <Compile Include="DTO\SystemUrlMasterDTO.cs" />
     <Compile Include="DTO\TBV0201MDTO.cs" />
     <Compile Include="DTO\SC9L09814DTO.cs" />
@@ -99,6 +101,7 @@
     <Compile Include="DTO\SC9L00252DTO.cs" />
     <Compile Include="DTO\VisitPurposeInfoRepositoryResultDTO.cs" />
     <Compile Include="DTO\VisitPurposeInfoDTO.cs" />
+    <Compile Include="DTO\ZyuyoMemoDTO.cs" />
     <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCopyBatchTargetTenpoRepository.cs" />
@@ -145,6 +148,7 @@
     <Compile Include="Interface\IVehicleConditionRepository.cs" />
     <Compile Include="Interface\IVehicleWashReservationRepository.cs" />
     <Compile Include="Interface\IVisitPurposeInfoRepository.cs" />
+    <Compile Include="Interface\IZyuyoMemoRepository.cs" />
     <Compile Include="Interface\SC9L00243Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />
     <Compile Include="Interface\ISC9L00242Repository.cs" />
@@ -289,6 +293,7 @@
     <Compile Include="SC9L09815Repository.cs" />
     <Compile Include="BC9L09907Repository.cs" />
     <Compile Include="SC9L09816Repository.cs" />
+    <Compile Include="ZyuyoMemoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

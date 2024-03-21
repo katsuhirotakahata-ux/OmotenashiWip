@@ -750,7 +750,7 @@ SC9L00228.getData = function() {
   data.GoyomeiList = OC9L00230.goyomeiList;
   data.TransferOfList = OC9L00230.transferOfList;
   data.CautionList = OC9L00230.cautionList;
-
+  data.ZyuyoMemoList = OC9L00230.ZyuyoMemoList;
   data.Okonomi = $('#okonomiEdit').val();
 
   return data;

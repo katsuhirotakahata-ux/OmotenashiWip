@@ -1,5 +1,8 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Text;
@@ -197,7 +200,34 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return dt;
         }
+        public List<StaffViewDTO> GetStaffViewList(string cdKaisya, string cdTenpo)
+        {
+            DataTable dt = new DataTable();
 
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT CD_SYAIN, KJ_SYAINMEI,MJ_YAKUSYOKU,SYAINSEIYAKU ");
+                sql.AppendLine("   FROM TVWL224V  ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO = :CD_TENPO ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            List<StaffViewDTO> list = new List<StaffViewDTO>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+            return list;
+        }
         #endregion
 
         #region 作成/更新
@@ -440,6 +470,101 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
+
+        /// <summary>
+        /// スタッフ名表示を変更
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <param name="syainseiYaku">担当営業</param>
+        public int UpdateStaffInfo()
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" CREATE OR REPLACE VIEW  TVWL224V AS ");
+                    sql.AppendLine("    ( SELECT ");
+                    sql.AppendLine("  M222.CD_KAISYA ");
+                    sql.AppendLine("  , M222.CD_TENPO ");
+                    sql.AppendLine(" , M222.CD_SYAIN ");
+                    sql.AppendLine(" , M222.KJ_SYAINMEI ");
+                    sql.AppendLine(" , M223.CD_YAKUSYOKU ");
+                    sql.AppendLine(" , M231.MJ_YAKUSYOKU");
+                    sql.AppendLine(" , M222.DD_TAISYOKU ");
+                    sql.AppendLine(" , M223.MJ_MAIL ");
+                    sql.AppendLine(" , M223.CD_PEASYAIN ");
+                    sql.AppendLine(" , M223.KB_KMAILUMU ");
+                    sql.AppendLine(" , M223.CD_VLAYOUT");
+                    sql.AppendLine(" , '1' KB_SAKUSEISYS ");
+                    sql.AppendLine(" , M223.NO_GROUP ");
+                    sql.AppendLine(" , M223.NO_DISPODR ");
+                    sql.AppendLine(" , CASE M003.MJ_SETVALUE");
+                    sql.AppendLine("    WHEN '1' THEN  REGEXP_REPLACE(M222.KJ_SYAINMEI , '[ 　].*$','')||NVL(M231.MJ_YAKUSYOKU, '')");
+                    sql.AppendLine("    WHEN '0' THEN REGEXP_REPLACE(M222.KJ_SYAINMEI , '　','')");
+                    sql.AppendLine("    ELSE  REGEXP_REPLACE(M222.KJ_SYAINMEI , '[ 　].*$','')||NVL(M231.MJ_YAKUSYOKU, '')");
+                    sql.AppendLine("   END SYAINSEIYAKU ");
+                    sql.AppendLine("  FROM TVWL222M M222");
+                    sql.AppendLine("  LEFT JOIN  TVWL223M M223");
+                    sql.AppendLine("  ON  M222.CD_KAISYA = M223.CD_KAISYA");
+                    sql.AppendLine("  AND M222.CD_SYAIN = M223.CD_SYAIN ");
+                    sql.AppendLine("  LEFT JOIN  TVWL003M M003");
+                    sql.AppendLine("  ON M223.CD_KAISYA = M003.CD_KAISYA");
+                    sql.AppendLine("  AND M223.CD_TENPO  = M003.CD_TENPO");
+                    sql.AppendLine("  LEFT JOIN  TVWL231M M231");
+                    sql.AppendLine("  ON  M223.CD_KAISYA = M231.CD_KAISYA");
+                    sql.AppendLine("   AND M223.CD_TENPO  = M231.CD_TENPO");
+                    sql.AppendLine("   AND M223.CD_YAKUSYOKU = M231.CD_YAKUSYOKU");
+                    sql.AppendLine("  WHERE M003.CD_SETTING='0049'");
+                    sql.AppendLine("  UNION ALL");
+                    sql.AppendLine("  SELECT AJ214.CD_KAISYA");
+                    sql.AppendLine("    , AJ214.CD_SYOZOTEN");
+                    sql.AppendLine("    , AJ214.CD_SYAIN");
+                    sql.AppendLine("    , AJ214.KJ_SYAINMEI");
+                    sql.AppendLine("    , M223.CD_YAKUSYOKU");
+                    sql.AppendLine("    , M231.MJ_YAKUSYOKU");
+                    sql.AppendLine("    , AJ214.DD_TAISYOKU");
+                    sql.AppendLine("    , M223.MJ_MAIL");
+                    sql.AppendLine("    , M223.CD_PEASYAIN");
+                    sql.AppendLine("    , M223.KB_KMAILUMU");
+                    sql.AppendLine("    , M223.CD_VLAYOUT");
+                    sql.AppendLine("    , '0' KB_SAKUSEISYS");
+                    sql.AppendLine("    , M223.NO_GROUP");
+                    sql.AppendLine("    , M223.NO_DISPODR");
+                    sql.AppendLine(" , CASE M003.MJ_SETVALUE");
+                    sql.AppendLine("    WHEN '1' THEN  REGEXP_REPLACE(AJ214.KJ_SYAINMEI , '[ 　].*$','')||NVL(M231.MJ_YAKUSYOKU, '')");
+                    sql.AppendLine("    WHEN '0' THEN REGEXP_REPLACE(AJ214.KJ_SYAINMEI , '　','')");
+                    sql.AppendLine("    ELSE  REGEXP_REPLACE(AJ214.KJ_SYAINMEI , '[ 　].*$','')||NVL(M231.MJ_YAKUSYOKU, '')");
+                    sql.AppendLine("   END SYAINSEIYAKU ");
+                    sql.AppendLine("    FROM  TVWL244S AJ214");
+                    sql.AppendLine("  LEFT JOIN  TVWL223M M223");
+                    sql.AppendLine("  ON  AJ214.CD_KAISYA = M223.CD_KAISYA");
+                    sql.AppendLine("  AND AJ214.CD_SYAIN = M223.CD_SYAIN");
+                    sql.AppendLine("  LEFT JOIN  TVWL231M M231");
+                    sql.AppendLine("  ON  M223.CD_KAISYA = M231.CD_KAISYA");
+                    sql.AppendLine("  AND M223.CD_TENPO  = M231.CD_TENPO");
+                    sql.AppendLine("  AND M223.CD_YAKUSYOKU = M231.CD_YAKUSYOKU");
+                    sql.AppendLine("  LEFT JOIN  TVWL003M M003");
+                    sql.AppendLine("  ON M231.CD_KAISYA = M003.CD_KAISYA");
+                    sql.AppendLine("  AND M231.CD_TENPO  = M003.CD_TENPO");
+                    sql.AppendLine("  WHERE M003.CD_SETTING='0049')");
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL224V Update Error", ex);
+            }
+
+            return ret;
+        }
         #endregion
 
         #region 削除
@@ -544,6 +669,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
+
+
+
+
         #endregion
 
         #endregion

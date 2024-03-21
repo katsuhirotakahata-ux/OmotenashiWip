@@ -62,5 +62,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdHanbaiten">販売店コード</param>
         /// <param name="staffInfoList">作成/更新対象のスタッフ情報リスト</param>
         void CreateAndUpdateStaffInfo(string cdKaisya, string cdTenpo, string cdHanbaiten, List<SC9L09804StaffInformation> staffInfoList);
+
+        /// <summary>
+        /// スタッフ名表示変更
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="settingValue">スタッフ役職表示区分</param>
+        void UpdateStaffInformation(string cdKaisya, string cdTenpo,string settingValue);
     }
 }

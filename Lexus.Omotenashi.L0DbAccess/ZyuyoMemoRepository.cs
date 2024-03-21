@@ -1,0 +1,138 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    public class ZyuyoMemoRepository : BaseRepository, IZyuyoMemoRepository
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public ZyuyoMemoRepository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        /// <summary>
+        /// 顧客車両情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        public CustomerCarDTO GetCustomerInfo(string cdKaisya, decimal cdCstmr)
+        {
+            var list = new List<CustomerCarDTO>();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT T0.CD_DCSTMR");
+                sql.AppendLine("     , T1.CD_NORIKUSI");
+                sql.AppendLine("     , T1.CD_NOGYOTAI");
+                sql.AppendLine("     , T1.NO_NOSEIRI");
+                sql.AppendLine("     , T1.KB_NOSYASYU");
+                sql.AppendLine("  FROM TVWL010T T0");
+                sql.AppendLine("  LEFT JOIN TVWL011T T1");
+                sql.AppendLine("  ON T0.CD_CSTMR=T1.CD_CSTMR");
+                sql.AppendLine(" WHERE T0.CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND T0.CD_CSTMR = :CD_CSTMR");
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_CSTMR", cdCstmr);
+                var dt = new DataTable();
+                this.Fill(dt, command);
+                if (dt.Rows.Count > 0)
+                {
+                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                }
+            }
+            if (list.Count == 0 || list == null)
+            {
+                return null;
+            }
+            return list[0];
+        }
+        
+        /// <summary>
+        /// 重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        public List<ZyuyoMemoDTO>GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
+        {
+            var list = new List<ZyuyoMemoDTO>();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_ZYUYOMEM");
+                sql.AppendLine("     , MJ_ZYUYOMEM");
+                sql.AppendLine("     , DD_JYMTKYMD");
+                sql.AppendLine("  FROM TBTEC00G@ai21j");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC");
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_OKYAKU", cdDcstmr);
+                var dt = new DataTable();
+                this.Fill(dt, command);
+                if (dt.Rows.Count > 0)
+                {
+                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                }
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// 重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>重要メモ情報</returns>
+        public List<ZyuyoMemoDTO>GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        {
+            var list = new List<ZyuyoMemoDTO>();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_ZYUYOMEM");
+                sql.AppendLine("     , MJ_ZYUYOMEM");
+                sql.AppendLine("     , DD_JYMTKYMD");
+                sql.AppendLine("  FROM TBTLC41G@ai21j");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
+                sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+                sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+                sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC");
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_NORIKUSI", cdNorikusi);
+                command.Add(":KB_NOSYASYU", kbNosyasyu);
+                command.Add(":CD_NOGYOTAI", cdNogyotai);
+                command.Add(":NO_NOSEIRI", noNoseiri);
+                var dt = new DataTable();
+                this.Fill(dt, command);
+             
+                if (dt.Rows.Count > 0)
+                {
+                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                }
+            }
+            return list;
+        }
+    }
+}

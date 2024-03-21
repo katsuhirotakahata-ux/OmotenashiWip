@@ -18,6 +18,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string ResultCode { get; set; }
 
+
+        /// <summary>
+        /// staff役職表示区分
+        /// </summary>
+        [JsonProperty(PropertyName = "StaffPosionValue")]
+        public string StaffPosionValue { get; set; }
+
         /// <summary>
         /// 役職リスト
         /// </summary>

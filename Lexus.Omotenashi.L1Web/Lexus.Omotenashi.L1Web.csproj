@@ -22,6 +22,8 @@
     <IISExpressUseClassicPipelineMode />
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -573,6 +575,7 @@
     <Content Include="Image\graphAndon.png" />
     <Content Include="Image\graphHeader.png" />
     <Content Include="Image\greenButton.png" />
+    <Content Include="Image\infoiconMemo_ss.png" />
     <Content Include="Image\input.png" />
     <Content Include="Image\kensaku.png" />
     <Content Include="Image\new.png" />

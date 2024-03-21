@@ -2387,7 +2387,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  CD_KAISYA");
                 sb.AppendLine("  , CD_TENPO");
                 sb.AppendLine("  , CD_SYAIN AS CD");
-                sb.AppendLine("  , TRIM(KJ_SYAINMEI) AS VALUE");
+                sb.AppendLine("  , TRIM(SYAINSEIYAKU) AS VALUE");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL224V");
                 sb.AppendLine("WHERE");

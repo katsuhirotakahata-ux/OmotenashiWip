@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using System.Reflection;
+using System.Diagnostics;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
@@ -12,6 +14,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -214,10 +217,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
         }
+
+        public void UpdateStaffInformation(string cdKaisya, string cdTenpo, string settingValue)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], settingValue=[{2}])",cdKaisya, cdTenpo, settingValue );
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            if (cdKaisya == null || cdTenpo == null||settingValue==null)
+            {
+                return;
+            }
+            DbContext.SC9L09804.UpdateStaffInfo();
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+        }
         #endregion
 
         #region 非公開関数
-
+        private string ChangeName(string kjSyainmei,string mjYakusyoku,string settingValue)
+        {
+            string[] name = kjSyainmei.Split(' ');
+            if (settingValue == "1")
+            {
+                return name[0] + mjYakusyoku;
+            }
+            else
+            {
+                if (name.Length == 1)
+                {
+                    return name[0];
+                }
+                else
+                {
+                    string syainseiYaku = "";
+                    for(int i = 0; i<name.Length; i++)
+                    {
+                        syainseiYaku = syainseiYaku + name[i];
+                    }
+                    return syainseiYaku;
+                }
+            }
+            
+        }
         #endregion
     }
 }

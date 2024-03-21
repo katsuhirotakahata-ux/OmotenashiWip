@@ -118,5 +118,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdSyain">社員番号</param>
         /// <returns>社員情報</returns>
         DataTable GetSyainDb(string cdKaisya, string cdTenpo, string cdSyain);
+
+        /// <summary>
+        /// スタッフ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>スタッフ情報リスト</returns>
+        List<StaffViewDTO> GetStaffViewList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// スタッフ名表示を変更
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <param name="syainseiYaku">担当営業</param>
+        int UpdateStaffInfo();
     }
 }

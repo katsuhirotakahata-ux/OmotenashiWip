@@ -66,33 +66,100 @@
 /*留意事項*/
 .detailsbox-attention03 {
 	width: 465px;
-	height: 416px;
-	background-image: url(../Image/pop_bg006.png);
+	height: 230px;
+	background-image: url(../Image/pop_bg004.png);
 	background-repeat: no-repeat;
+	background-size: 465px 220px;
+	margin-bottom: 10px;
 }
-.detailsbox-attention03 .inner {
-	line-height: 1.8;
-	padding: 14px 15px 14px 13px;
+
+	.detailsbox-attention03 .inner {
+		line-height: 1.8;
+		padding: 14px 15px 14px 13px;
+	}
+
+	.detailsbox-attention03 ul {
+		height: 150px;
+		padding-left: 20px;
+		padding-top: 15px;
+		overflow-y: auto;
+	}
+
+	.detailsbox-attention03 li:nth-child(odd) {
+		float: left;
+		width: 270px;
+		font-size: 23px;
+		padding-left: 1em;
+		text-indent: -1em;
+		word-break: break-all;
+	}
+
+	.detailsbox-attention03 li:nth-child(even) {
+		float: left;
+		width: 129px;
+		font-size: 20px;
+	}
+
+.countmemo {
+	width: 30%;
 }
-.detailsbox-attention03 ul {
-	height: 348px;
-	padding-top: 15px;
-	padding-left: 20px;
-	overflow-y: auto;
+
+.countmemo2 {
+	width: 30%;
+	padding-left: 30px;
 }
-.detailsbox-attention03 li:nth-child(odd) {
-  float: left;
-  width: 270px;
-  font-size: 23px;
-  padding-left: 1em;
-  text-indent: -1em;
-  word-break: break-all;
+
+.countmemo3 {
+	width: 30%;
+	padding-left: 70px;
 }
-.detailsbox-attention03 li:nth-child(even) {
-  float: left;
-  width: 129px;
-  font-size: 20px;
+.countmemofont {
+	height: 40px;
+	background-repeat: no-repeat;
+	background-color: #1e53cf;
+	background-size: 40px 30px;
+	text-align: center;
+	border-top-left-radius: 5px;
+	border-top-right-radius: 5px;
+	border-bottom-left-radius: 5px;
+	border-bottom-right-radius: 5px;
 }
+
+
+/*重要メモ*/
+.detailsbox-attention04 {
+	width: 465px;
+	height: 177px;
+	background-image: url(../Image/pop_bg004.png);
+	background-repeat: no-repeat;
+	margin-bottom: 20px;
+}
+
+	.detailsbox-attention04 .inner {
+		line-height: 1.8;
+		padding: 14px 15px 14px 13px;
+	}
+
+	.detailsbox-attention04 ul {
+		height: 110px;
+		padding-left: 20px;
+		overflow-y: auto;
+	}
+
+	.detailsbox-attention04 li:nth-child(odd) {
+		float: left;
+		width: 270px;
+		font-size: 23px;
+		padding-left: 1em;
+		text-indent: -1em;
+		word-break: break-all;
+	}
+
+	.detailsbox-attention04 li:nth-child(even) {
+		float: left;
+		width: 129px;
+		font-size: 20px;
+	}
 
 /*編集画面*/
 .OC9L00230-pop {

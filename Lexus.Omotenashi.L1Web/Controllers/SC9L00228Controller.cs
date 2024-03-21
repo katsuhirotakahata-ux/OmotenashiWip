@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             // お好み取得
             model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
-
+            model.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd,cstmrCd);
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

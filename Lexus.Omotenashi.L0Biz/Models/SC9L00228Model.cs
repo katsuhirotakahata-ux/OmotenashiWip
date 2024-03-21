@@ -126,6 +126,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public CautionListModel CautionList { get; set; }
 
         /// <summary>
+        /// 重要メモリスト
+        /// </summary>
+        public List<ZyuyoMemoModel> ZyuyoMemoModelList { get; set; }
+
+        /// <summary>
         /// 車種リスト
         /// </summary>
         public List<SyameiModel> CatNameList { get; set; }

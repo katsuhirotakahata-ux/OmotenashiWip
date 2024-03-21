@@ -104,6 +104,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private IGetCopyBatchTargetTenpoService _GetCopyBatchTargetTenpoService;
         private ICreateCopyReservationService _CreateCopyReservationService;
+        private IZyuyoMemoService _ZyuyoMemoService;
 
         #region テーブル
         private ITVWL310TService _TVWL310TService = null;
@@ -443,7 +444,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _GoyomeiService ?? (_GoyomeiService = BizProxy<IGoyomeiService>.Create(new GoyomeiService(this))); }
         }
-
+        public IZyuyoMemoService ZyuyoMemoService
+        {
+            get { return _ZyuyoMemoService ?? (_ZyuyoMemoService = BizProxy<IZyuyoMemoService>.Create(new ZyuyoMemoService(this))); }
+        }
         /// <summary>
         /// 申し送りリストサービスを取得する
         /// </summary>
@@ -693,7 +697,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _CreateCopyReservationService ?? (_CreateCopyReservationService = BizProxy<ICreateCopyReservationService>.Create(new CreateCopyReservationService((L0ServiceContext)this))); }
         }
-
 
         #region テーブル
         public ITVWL310TService TVWL310TService

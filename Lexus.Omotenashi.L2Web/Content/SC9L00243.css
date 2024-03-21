@@ -52,6 +52,15 @@ html, body {
 	background-repeat: no-repeat;
 	background-position: 12px 6px;
 }
+
+	#reservation-information-details .tit.infoIconMemo {
+		text-align: left;
+		padding-left: 58px;
+		background-image: url(../Image/infoiconMemo_ss.png);
+		background-repeat: no-repeat;
+		background-position: 12px 6px;
+		display: flex;
+	}
 #reservation-information-details .tit.infoIconMaintenance{
 	text-align: left;
 	padding-left: 58px;
@@ -66,6 +75,14 @@ html, body {
 	background-repeat: no-repeat;
 	background-position: 12px 6px;
 }
+	#reservation-information-details .tit.infoIconMemo {
+		text-align: left;
+		padding-left: 58px;
+		background-image: url(../Image/infoiconMemo_ss.png);
+		background-repeat: no-repeat;
+		background-position: 12px 6px;
+		display: flex;
+	}
 #reservation-information-detailsbox01 {
 	float: left;
 	width: 465px;

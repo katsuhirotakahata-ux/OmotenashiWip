@@ -106,6 +106,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         private IGetCopyBatchTargetTenpoRepository _GetCopyBatchTargetTenpoRepository;
         private ICreateCopyReservationRepository _CreateCopyReservationRepository;
+        private IZyuyoMemoRepository _ZyuyoMemoRepository;
 
         #region テーブル
         private ITVWL101TRepository _TVWL101T;
@@ -466,6 +467,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ICreateCopyReservationRepository CreateCopyReservationRepository
         {
             get { return _CreateCopyReservationRepository ?? (_CreateCopyReservationRepository = DbProxy<ICreateCopyReservationRepository>.Create(new CreateCopyReservationRepository(this))); }
+        }
+
+        public IZyuyoMemoRepository ZyuyoMemoRepository
+        {
+            get { return _ZyuyoMemoRepository ?? (_ZyuyoMemoRepository = DbProxy<IZyuyoMemoRepository>.Create(new ZyuyoMemoRepository(this))); }
         }
 
         #region テーブルアクセス

@@ -425,6 +425,7 @@
     <Content Include="Image\infoIconMaintenance_m.png" />
     <Content Include="Image\infoIconMaintenance_ss.png" />
     <Content Include="Image\infoIconMaintenance_xs.png" />
+    <Content Include="Image\infoiconMemo_ss.png" />
     <Content Include="Image\infoIconShin_m.png" />
     <Content Include="Image\infoIconShin_ss.png" />
     <Content Include="Image\infoIconShin_xs.png" />

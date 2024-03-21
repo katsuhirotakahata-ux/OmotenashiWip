@@ -621,6 +621,38 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0047";
                 }
+
+                /// <summary>
+                /// 役職表示区分フラグ
+                /// </summary>
+                public static class StaffPositionFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0049";
+
+                    /// <summary>
+                    /// 役職名表示
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// フルネーム表示
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 役職表示フラグの取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
             }
 
             /// <summary>

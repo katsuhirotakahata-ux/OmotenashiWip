@@ -813,6 +813,7 @@
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\channel_e-crb_logo.png" />
     <Content Include="Image\Common\potal_icon.png" />
+    <Content Include="Image\infoiconMemo_ss.png" />
     <Content Include="Image\SC9L20115\CancelButton.png" />
     <Content Include="Image\SC9L20115\purpose_button_bg02.png" />
     <Content Include="Image\SC9L20218\button_black1.png" />

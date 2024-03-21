@@ -235,6 +235,8 @@ SC9L09804.init = function () {
           // スタッフリスト設定
           SC9L09804.setStaffList(data);
 
+            //役職表示設定
+          SC9L09804.setStaffPosionValue(data.StaffPosionValue)
           // 検索エリア初期化
           SC9L09804.initSearchArea();
         }
@@ -279,6 +281,20 @@ SC9L09804.setStaffList = function (data) {
 
   // 行番号を採番する
   SC9L09804.setOrderNumber();
+}
+
+/**
+ * 役職表示設定
+ */
+SC9L09804.setStaffPosionValue = function (data) {
+    // 役職表示設定を削除
+    $('.L0-chk L0-chk-light').remove();
+    if (data != null && data == "1") {
+        $('.SC9L09804-staffName-botton1').append('<input id="L09804-ckn" class="L0-chk L0-chk-light" type="checkbox" checked="checked" /> <label class= "L0-chk-btn" for= "L09804-ckn" ></label>');
+    }
+    else {
+        $('.SC9L09804-staffName-botton1').append('<input id="L09804-ckn" class="L0-chk L0-chk-light" type="checkbox" /> <label class= "L0-chk-btn" for= "L09804-ckn" ></label>');
+    }
 }
 
 /**
@@ -497,6 +513,43 @@ SC9L09804.createJson = function () {
 }
 
 /**
+ * 登録処理
+ */
+SC9L09804.changeName = function () {
+
+    SC9L09804.showLoading();
+    var status = document.getElementById("L09804-ckn").checked;
+    var value = status == true ? "1" : "0";
+    console.log(value);
+    var postParam = {
+        settingValue: value
+    };
+
+    var action = function () {
+        SC9L09804.tryAjax({
+            type: 'POST',
+            url: SC9L09804.ACTIONS.CHANGE_NAME,
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data.ResultCode == SC9L09804.CONST.RESULT_CODE.SUCCESS) {
+                    window.location.href = SC9L09804.URL.MASTER_MAINT_MENU;
+                }
+                else {
+                    alert(data.Message);
+                    SC9L09804.hideLoading();
+                }
+            }
+        },
+            null);
+    };
+
+    var error = SC9L09804.hideLoading;
+
+    SC9L09804.tryAction.call(this, action, error);
+}
+
+/**
  * チップのJsonオブジェクトを作成処理
  */
 SC9L09804.createChipJson = function (chip) {
@@ -694,6 +747,11 @@ $(function () {
   $("#SC9L09804-regist-button").on("click", function () {
     SC9L09804.registration();
   });
+
+    // 登録ボタン押下時
+    $("#SC9L09804-ChangeName-button").on("click", function () {
+        SC9L09804.changeName();
+    });
 
   // 検索ボタン押下時
   $(".SC9L09804-list-search-btn").on("click", function () {
