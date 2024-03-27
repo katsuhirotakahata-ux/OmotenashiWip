@@ -97,7 +97,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             ActionResult ret;
             SC9L09804Model data = new SC9L09804Model();
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804");
             try
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
@@ -109,7 +108,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 data.StaffInformationList = this.Context.SC9L09804.GetStaffInformationList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 // staff役職表示区分を設定値マスタから取得
-                SettingMasterModel setting = l0Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049");
+                SettingMasterModel setting = this.Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049");
                 data.StaffPosionValue = setting.SettingValue;
 
                 data.ResultCode = ResultCode.Success;
@@ -290,7 +289,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             string resCode = ResultCode.Success;
             string message = string.Empty;
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804");
             try
             {
                 // トランザクション開始
@@ -298,7 +296,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, settingValue));
 
                 // スタッフ役職表示区分の更新
-                l0Context.SettingMaster.SetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049", settingValue);
+                this.Context.SettingMaster.SetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049", settingValue);
                 this.Context.SC9L09804.UpdateStaffInformation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, settingValue);
                 // トランザクション終了[コミット]
                 this.Context.Success();
