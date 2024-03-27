@@ -109,6 +109,7 @@
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
     <Compile Include="Models\FacilityModel.cs" />
     <Compile Include="Models\FacilityReservationModel.cs" />
+    <Compile Include="Models\ZyuyoMemoListModel.cs" />
     <Compile Include="Models\GoyomeiListModel.cs" />
     <Compile Include="Models\CustomerCarModel.cs" />
     <Compile Include="Models\ZyuyoMemoModel.cs" />

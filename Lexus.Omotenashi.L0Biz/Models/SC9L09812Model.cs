@@ -100,7 +100,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 重要メモリスト
         /// </summary>
-        public List<ZyuyoMemoModel> ZyuyoMemoModelList { get; set; }
+        public ZyuyoMemoListModel ZyuyoMemoModelList { get; set; }
 
         /// <summary>
         /// お好み

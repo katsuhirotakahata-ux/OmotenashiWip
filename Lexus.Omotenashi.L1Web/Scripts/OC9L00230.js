@@ -90,7 +90,7 @@ OC9L00230.setData = function (data) {
   OC9L00230.setTransferOf(OC9L00230.transferOfList.TransferOfList);
   OC9L00230.setCautionMaster(OC9L00230.cautionList.CautionMasterList);
   OC9L00230.setCaution(OC9L00230.cautionList.CautionList);
-  OC9L00230.setZyuyo(OC9L00230.ZyuyoMemoList);
+  OC9L00230.setZyuyo(OC9L00230.ZyuyoMemoList.ZyuyoMemoModelList);
 };
 
 /**
@@ -436,7 +436,8 @@ OC9L00230.setCaution = function (modelList) {
  * @param {Array} modelList - 重要メモリスト
  */
 OC9L00230.setZyuyo = function (modelList) {
-    $('#infoIconemo').append('<div class="countmemo2">共' + modelList.length + '件<div>');
+
+    $('#infoIconemo').append('<div class="countmemo2">全' + modelList.length + '件<div>');
     if (modelList.length > 1) {
         $('#infoIconemo').append('<div class="countmemo3"><div class="countmemofont">履歴</div></div>');
     }
@@ -694,7 +695,10 @@ $(function () {
 
     // 重要メモの詳細画面表示
     $('.detailsbox-attention04 ul').click(function () {
-        OC9L00230.editList = JSON.parse(JSON.stringify(OC9L00230.ZyuyoMemoList));
+        if (OC9L00230.ZyuyoMemoList.EditMode == 0) {
+            return;
+        }
+        OC9L00230.editList = JSON.parse(JSON.stringify(OC9L00230.ZyuyoMemoList.ZyuyoMemoModelList));
         $('.OC9L00230-pop li').hide();
         $('.OC9L00230-pop .edit').hide();
         $('.OC9L00230-free').hide();

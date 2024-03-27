@@ -233,31 +233,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 非公開関数
-        private string ChangeName(string kjSyainmei,string mjYakusyoku,string settingValue)
-        {
-            string[] name = kjSyainmei.Split(' ');
-            if (settingValue == "1")
-            {
-                return name[0] + mjYakusyoku;
-            }
-            else
-            {
-                if (name.Length == 1)
-                {
-                    return name[0];
-                }
-                else
-                {
-                    string syainseiYaku = "";
-                    for(int i = 0; i<name.Length; i++)
-                    {
-                        syainseiYaku = syainseiYaku + name[i];
-                    }
-                    return syainseiYaku;
-                }
-            }
-            
-        }
         #endregion
     }
 }

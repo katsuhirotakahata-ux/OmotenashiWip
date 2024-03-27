@@ -34,6 +34,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return new CustomerCarModel(customer);
         }
 
+        /// <summary>
+        /// 重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>顧客車両情報</returns>
         public List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr)
         {
             var watch = Stopwatch.StartNew();
@@ -55,7 +61,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ZyuyoMemoList;
         }
 
-        public List<ZyuyoMemoModel> GetZyuyoMemoListById(string cdKaisya, string cdDcstmr)
+        /// <summary>
+        /// 基幹顧客IDで重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        private List<ZyuyoMemoModel> GetZyuyoMemoListById(string cdKaisya, string cdDcstmr)
         {
             List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoList(cdKaisya, cdDcstmr);
             List <ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();
@@ -69,7 +81,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ZyuyoMemoList;
         }
 
-        public List<ZyuyoMemoModel> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        /// <summary>
+        /// 登録コードで重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        private List<ZyuyoMemoModel> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
             List<ZyuyoMemoDTO> dtoList = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoListByNo(cdKaisya, cdNorikusi,cdNogyotai,kbNosyasyu,noNoseiri);
             List<ZyuyoMemoModel> ZyuyoMemoList = new List<ZyuyoMemoModel>();

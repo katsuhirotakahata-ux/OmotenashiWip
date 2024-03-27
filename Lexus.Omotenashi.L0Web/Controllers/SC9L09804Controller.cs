@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             ActionResult ret;
             SC9L09804Model data = new SC9L09804Model();
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804", this.Context);
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804");
             try
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
@@ -290,14 +290,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             string resCode = ResultCode.Success;
             string message = string.Empty;
-            if (settingValue == null)
-            {
-                resCode = ResultCode.InputError;
-                message = Message[Msg.MSG09804002];
-                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                return Json(new { ResultCode = resCode, Message = message });
-            }
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804", this.Context);
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L09804");
             try
             {
                 // トランザクション開始

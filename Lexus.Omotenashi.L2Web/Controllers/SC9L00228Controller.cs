@@ -176,7 +176,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1, cdYoyaku: yoyakuId, cdRtt: rttCd);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
             model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd, tenpoCd);
-            model.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
+            model.ZyuyoMemoModelList = new ZyuyoMemoListModel();
+            model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
+            model.ZyuyoMemoModelList.EditMode = 1;
             model.TestCarList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, model.DtYoyaku);
             model.DeliveryCarRoomList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, model.DtYoyaku);
             model.LoungeList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, model.DtYoyaku);

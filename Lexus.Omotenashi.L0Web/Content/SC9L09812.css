@@ -300,6 +300,7 @@ body {
 	cursor: pointer;
 }
 
+
     
 .OpportunityCar td {
     font-size: 30px!important;
@@ -326,7 +327,7 @@ body {
 /* 留意事項 */
 .detailsbox-attention03 {
 	width: 465px;
-	height: 416px;
+	height: 230px;
 	background-image: url(../Image/pop_bg006.png);
 	background-repeat: no-repeat;
 }

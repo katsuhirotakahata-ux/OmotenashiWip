@@ -101,9 +101,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.GoyomeiList.EditMode = 0;
             model.TransferOfList = new TransferOfListModel();
             model.TransferOfList.EditMode = 0;
-            model.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
-            //  留意事項リスト取得
-            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
+            model.ZyuyoMemoModelList = new ZyuyoMemoListModel();
+            model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
+            model.ZyuyoMemoModelList.EditMode = 1;
+           //  留意事項リスト取得
+           model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 
             // お好み取得
             model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
