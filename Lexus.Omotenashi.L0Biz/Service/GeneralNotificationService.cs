@@ -479,6 +479,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.ServiceContext.NotificationHistoryService.CreateNotificationHistory(destList[0].CdKaisya, destList[0].CdTenpo, tutiCd, transDate, CreateDetail(destList[0], tutiCd, parameters, transDate));
             }
 
+            // APNs通知
+            NotifyAPNs(kaisyaCd, tenpoCd, tutiCd, parameters);
+
             Log.Info(string.Format("Notify End. elapsed:{0}, count:{1}", watch.Elapsed.ToString("s'.'ffff"), destList.Count));
 
             return destList.Count;
