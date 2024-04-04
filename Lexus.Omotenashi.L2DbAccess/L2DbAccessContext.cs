@@ -22,7 +22,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         private ISC9L20121Repository _SC9L20121Repository;
         private IIC9L20130Repository _IC9L20130Repository;
         private IIC9L20132Repository _IC9L20132Repository;
+        private IIC9L20133Repository _IC9L20133Repository;
         private IIC9L20134Repository _IC9L20134Repository;
+        private IIC9L20135Repository _IC9L20135Repository;
         private IIC9L20136Repository _IC9L20136Repository;
         private IIC9L20137Repository _IC9L20137Repository;
         private IIC9L20141Repository _IC9L20141Repository;
@@ -76,9 +78,17 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             get { return _IC9L20132Repository ?? (_IC9L20132Repository = DbProxy<IIC9L20132Repository>.Create(new IC9L20132Repository(this))); }
         }
+        public IIC9L20133Repository IC9L20133Repository
+        {
+            get { return _IC9L20133Repository ?? (_IC9L20133Repository = DbProxy<IIC9L20133Repository>.Create(new IC9L20133Repository(this))); }
+        }
         public IIC9L20134Repository IC9L20134Repository
         {
             get { return _IC9L20134Repository ?? (_IC9L20134Repository = DbProxy<IIC9L20134Repository>.Create(new IC9L20134Repository(this))); }
+        }
+        public IIC9L20135Repository IC9L20135Repository
+        {
+            get { return _IC9L20135Repository ?? (_IC9L20135Repository = DbProxy<IIC9L20135Repository>.Create(new IC9L20135Repository(this))); }
         }
         public IIC9L20136Repository IC9L20136Repository
         {

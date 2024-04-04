@@ -64,6 +64,7 @@
     <Compile Include="Service\CreateReservationServiceUnitTest.cs" />
     <Compile Include="Service\FaceAuthenticationServiceUnitTest.cs" />
     <Compile Include="Service\GetSystemUrlMasterServiceUnitTest.cs" />
+    <Compile Include="Service\IC9L00307ServiceUnitTest.cs" />
     <Compile Include="Service\IC9L20141UnitTest.cs" />
     <Compile Include="Service\NotifyVisitInfomationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />

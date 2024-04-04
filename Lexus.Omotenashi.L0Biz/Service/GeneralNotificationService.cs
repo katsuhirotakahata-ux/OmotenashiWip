@@ -1,5 +1,7 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -13,6 +15,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -114,7 +117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// <summary>
             /// 店内移動通知
             /// </summary>
-            //CustomerUpdate = 4260,
+            CustomerUpdate = 4260,
 
             /// <summary>
             /// 作業通知
@@ -190,7 +193,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// <summary>
             /// 店内移動通知
             /// </summary>
-            //CustomerUpdate = 7,
+            CustomerUpdate = 7,
 
             /// <summary>
             /// 作業通知
@@ -299,6 +302,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// 削除
             /// </summary>
             Delete = 3
+        }
+
+        /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        private static class VISIT_PURPOSE_CODE
+        {
+            /// <summary>
+            /// SMBサービス
+            /// </summary>
+            public const string SmbService = "10";
+
+            /// <summary>
+            /// 洗車
+            /// </summary>
+            public const string Wash = "20";
+
+            /// <summary>
+            /// サービス飛込
+            /// </summary>
+            public const string InterruptService = "40";
         }
 
         /// <summary>
@@ -455,6 +479,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.ServiceContext.NotificationHistoryService.CreateNotificationHistory(destList[0].CdKaisya, destList[0].CdTenpo, tutiCd, transDate, CreateDetail(destList[0], tutiCd, parameters, transDate));
             }
 
+            // APNs通知
+            NotifyAPNs(kaisyaCd, tenpoCd, tutiCd, parameters);
+
             Log.Info(string.Format("Notify End. elapsed:{0}, count:{1}", watch.Elapsed.ToString("s'.'ffff"), destList.Count));
 
             return destList.Count;
@@ -535,7 +562,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// Pushサービスで通知します。
+        /// Pushサービスで通知します。 ※STEP1向け　STEP1では店内移動通知は通知しない
         /// </summary>
         /// <param name="dest">通知先</param>
         /// <param name="tutiCd">通知ID</param>
@@ -548,12 +575,81 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             PushAPNsNotificationTypes pushAPNsNotificationType = ConvertPushAPNsNotificationType(tutiCd, parameters);
-            if (pushAPNsNotificationType == PushAPNsNotificationTypes.None)
+            switch (pushAPNsNotificationType)
             {
-                return "";
+                case PushAPNsNotificationTypes.None:
+                case PushAPNsNotificationTypes.CustomerUpdate:
+                    return "";
             }
 
             return CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters)) ?? "";
+        }
+
+        /// <summary>
+        /// Pushサービスで通知します。※STEP2向け
+        /// </summary>
+        /// <param name="dest">通知先</param>
+        /// <param name="tutiCd">通知ID</param>
+        /// <param name="parameters">パラメータ</param>
+        private void NotifyAPNs(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters)
+        {
+            if (parameters == null)
+            {
+                return;
+            }
+
+            PushAPNsNotificationTypes pushAPNsNotificationType = ConvertPushAPNsNotificationType(tutiCd, parameters);
+            if (pushAPNsNotificationType == PushAPNsNotificationTypes.None)
+            {
+                return;
+            }
+
+            List<PushAPNsUserDTO> pushAPNsTagetUserList = GetPushAPNsTargetUserList(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters);
+
+            Log.Info(string.Format("NotifyAPNs Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}, tagetUserList:[{3}]", kaisyaCd, tenpoCd, tutiCd, string.Join(",", pushAPNsTagetUserList.Select(x => x.CdSyain))));
+
+            if (pushAPNsTagetUserList.Count == 0)
+            {
+                return;
+            }
+
+            string apnsPayload = CreateAPNsPayload(pushAPNsNotificationType, CreateAPNsPushParameters(kaisyaCd, tenpoCd, pushAPNsNotificationType, parameters));
+            if (apnsPayload == null)
+            {
+                return;
+            }
+
+            string originId = ServiceContext.ProgramId + "@" + kaisyaCd + tenpoCd;
+            foreach (PushAPNsUserDTO targetUser in pushAPNsTagetUserList)
+            {
+                string destId = targetUser.CdSyain + "@" + kaisyaCd + tenpoCd;
+
+                StringBuilder xml = new StringBuilder();
+                xml.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>");
+                xml.AppendLine("<CommonCommunication>");
+                xml.AppendLine("  <Head>");
+                xml.AppendLine("    <Origin>");
+                xml.AppendFormat("      <UserID>{0}</UserID>\r\n", originId);
+                xml.AppendFormat("      <ApplicationID>{0}</ApplicationID>\r\n", _applicationId);
+                xml.AppendLine("    </Origin>");
+                xml.AppendLine("    <Destination>");
+                xml.AppendFormat("      <UserID>{0}</UserID>\r\n", destId);
+                xml.AppendFormat("      <ApplicationID>{0}</ApplicationID>\r\n", _applicationId);
+                xml.AppendLine("    </Destination>");
+                xml.AppendLine("    <TransferOptions>");
+                xml.AppendLine("      <APNsText />");
+                xml.AppendFormat("      <APNsPayload>{0}</APNsPayload>\r\n", apnsPayload);
+                xml.AppendLine("      <IsTransmit>false</IsTransmit>");
+                xml.AppendLine("      <Root>server</Root>");
+                xml.AppendLine("    </TransferOptions>");
+                xml.AppendLine("  </Head>");
+                xml.AppendLine("  <Detail>");
+                xml.AppendLine("  </Detail>");
+                xml.AppendLine("</CommonCommunication>");
+
+                Log.Info("Notify APNs Post. UserID:" + destId);
+                PushServerPostAsync(_pushUrl, xml.ToString()).Wait();
+            }
         }
 
         /// <summary>
@@ -584,11 +680,100 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
 
                     return PushAPNsNotificationTypes.WorkInsert;
+                case PushAPNsTargetTutiCds.CustomerUpdate:
+
+                    // エリアが違えば処理を行う
+                    if (parameters["FROMAREA"] == parameters["AREA"])
+                    {
+                        return PushAPNsNotificationTypes.None;
+                    }
+
+                    // 退店に移動(Toが空文字)の場合処理しない。
+                    if (string.IsNullOrEmpty(GetText(parameters, "AREA")))
+                    {
+                        return PushAPNsNotificationTypes.None;
+                    }
+
+                    return PushAPNsNotificationTypes.CustomerUpdate;
                 case PushAPNsTargetTutiCds.BeforeCompleteNotify:
                     return PushAPNsNotificationTypes.BeforeCompleteNotify;
                 default:
                     return PushAPNsNotificationTypes.None;
             }
+        }
+
+        /// <summary>
+        /// APNｓ通知対象ユーザーリストを取得します。
+        /// </summary>
+        /// <returns>結果</returns>
+        private List<PushAPNsUserDTO> GetPushAPNsTargetUserList(string kaisyaCd, string tenpoCd, PushAPNsNotificationTypes notificationType, Dictionary<string, string> parameters)
+        {
+            switch (notificationType)
+            {
+                case PushAPNsNotificationTypes.WelcomeInsert:
+                    return DbContext.GeneralPurposeNotification.GetPushAPNsWelcomeInsertTargetUserList(kaisyaCd, tenpoCd, GetText(parameters, "TANTOCODE"), parameters["CAMERACODE"]);
+                case PushAPNsNotificationTypes.SendOffInsert:
+                    return DbContext.GeneralPurposeNotification.GetPushAPNsSendOffInsertTargetUserList(kaisyaCd, tenpoCd);
+                case PushAPNsNotificationTypes.WorkInsert:
+                    return DbContext.GeneralPurposeNotification.GetPushAPNsWorkInsertTargetUserList(kaisyaCd, tenpoCd, parameters["OTAIKBN"], parameters["AREA"], GetNotificationVisitPurposeTypes(parameters["OTAIKBN"], GetText(parameters, "MOKUTEKICODE")));
+                case PushAPNsNotificationTypes.CustomerUpdate:
+                    return DbContext.GeneralPurposeNotification.GetPushAPNsCustomerUpdateTargetUserList(kaisyaCd, tenpoCd, parameters["AREA"]);
+                case PushAPNsNotificationTypes.BeforeCompleteNotify:
+                    return DbContext.GeneralPurposeNotification.GetPushAPNsBeforeCompleteNotifyTargetUserList(kaisyaCd, tenpoCd, GetText(parameters, "TANTOCODE"));
+                default:
+                    return new List<PushAPNsUserDTO>();
+            }
+        }
+
+        /// <summary>
+        /// 来店目的タイプを取得します。
+        /// </summary>
+        /// <param name="noticeCode">作業通知コード</param>
+        /// <param name="mokutekiCode">"/"区切りの来店目的配列テキスト</param>
+        /// <returns>結果</returns>
+        private NotificationVisitPurposeTypes GetNotificationVisitPurposeTypes(string noticeCode, string mokutekiCode)
+        {
+            if (TryParse(noticeCode, out WorkNoticeCodes workNoticeCode))
+            {
+                switch (workNoticeCode)
+                {
+                    case WorkNoticeCodes.Complete:
+                    case WorkNoticeCodes.Delayed:
+                    case WorkNoticeCodes.BeforeComplete: // 現行踏襲したが通らないはず
+
+                        bool isService = false;
+                        bool isWash = false;
+
+                        string[] visitPurposeCodeArray = (mokutekiCode ?? "").Split('/');
+                        foreach (string visitPurposeCode in visitPurposeCodeArray)
+                        {
+                            switch (visitPurposeCode)
+                            {
+                                case VISIT_PURPOSE_CODE.SmbService:
+                                case VISIT_PURPOSE_CODE.InterruptService: // 現行踏襲したがサービス取り込みは誤りなはず
+                                    isService = true;
+                                    break;
+                                case VISIT_PURPOSE_CODE.Wash:
+                                    isWash = true;
+                                    break;
+                            }
+                        }
+
+                        // サービスが存在する場合は、洗車より優先する。
+                        if (isService)
+                        {
+                            return NotificationVisitPurposeTypes.IncludeSmbService;
+                        }
+
+                        if (isWash)
+                        {
+                            return NotificationVisitPurposeTypes.ExclusionSmbServiceIncludeWash;
+                        }
+
+                        break;
+                }
+            }
+            return NotificationVisitPurposeTypes.ExclusionSmbServiceWash;
         }
 
         /// <summary>
@@ -606,6 +791,81 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             switch (notificationType)
             {
+                case PushAPNsNotificationTypes.CustomerUpdate:
+
+                    // LONotificationManager.mと、IC9L30329Service.csのPGを組み合わせ
+                    string cdNotifyVisit = originalParameters["TUTI"];
+                    string customerId = originalParameters["CUSTOMER"];
+
+                    CustomerInfoDTO customerInfo = DbContext.GeneralPurposeNotification.GetCustomerInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+                    if (customerInfo.CustomerID == null)
+                    {
+                        customerInfo = DbContext.GeneralPurposeNotification.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+                    }
+
+                    if (customerInfo == null)
+                    {
+                        return null;
+                    }
+
+                    SettingMasterModel settingKbServiceDisp = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
+
+                    parameters = new Dictionary<string, string>()
+                    {
+                        { "DATE", transDate.ToString(DATE_FORMAT)},
+                        { "IMAGEURL", originalParameters["IMAGEURL"]},
+                        { "CUSTOMERID", originalParameters["CUSTOMER"]},
+                        { "CHIPNO", ""},
+                        { "AREANAME", DbContext.GeneralPurposeNotification.GetBoothName(kaisyaCd, tenpoCd, originalParameters["AREA"]) },
+
+                        {"TANTO", customerInfo.TantoSCMei ?? ""}, // Tanto
+                        {"TANTOCODE", customerInfo.TantoSCCd ?? ""}, // TantoCode
+                        {"TANTOTS",  settingKbServiceDisp.SettingValue != "0" ? customerInfo.TantoTSMei ?? "" : ""}, // TantoTS
+                        {"MOKUTEKI", customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ? "" : CnvNullToString(customerInfo.MokutekiMei) }, // Mokuteki
+                        {"TEAFAV", customerInfo.RTMemo}, // DrinkMemo < /CustomerInfo/DrinkInfo/Memo
+                        {"TOKKI", customerInfo.TokkiJiko ?? ""}, // Tokki
+                        {"RYUI", customerInfo.Ryui ?? ""}, // Ryuui
+                        {"GOYOMEI", customerInfo.Goyomei ?? ""}, // Goyomei
+                        {"MEMO", customerInfo.MjMemo ?? ""}, // Memo
+                        {"SYASYU", GetShortenVehicleModelName(customerInfo.MjSyasyu ?? "")}, // CarName
+                        {"IRO", customerInfo.MjColor  ?? ""}, // CarColor
+                        {"SYABAN", customerInfo.NoNoseiri ?? ""}, // CarNumber
+                        {"NYUKO", CnvNullToString(customerInfo.DtYoyaku + customerInfo.TmYoyaku)}, // WarehousingTime
+                        {"KANRYO", CnvNullToString(customerInfo.DdSgyoend + customerInfo.TmSgyoend)}, // WorkCompletionTime
+                        {"HIKYOTEI", ConvertHikyotei(customerInfo)}, // DeliveryTime
+
+                        //IC9L30329Serviceでは詰めていないため、IC9L40000向けと判断
+                        {"RAITENJIKOKU", ""}, // RaitenJikoku
+                        {"FGCONNECTED", ""}, // FgConnected
+                        {"FGWARNING", ""}, // FgWarning
+                        {"WARNING", ""}, // Warning
+                        {"BIRTHDAY", ""}, // Birthday
+                        {"FGOWN", ""}, // FgOwn
+                    };
+
+                    List<CustomerVisitorDTO> teicyaCustomerList = DbContext.GeneralPurposeNotification.GetTeicyaCustomer(kaisyaCd, tenpoCd, cdNotifyVisit);
+                    if (teicyaCustomerList.Count > 0)
+                    {
+                        DrinkInfoDataDTO drinkInfoDTO = DbContext.GeneralPurposeNotification.GetDrinkInfo(kaisyaCd, tenpoCd, cdNotifyVisit, teicyaCustomerList.First().CdCstmr).FirstOrDefault();
+                        parameters.Add("TEADATE", drinkInfoDTO == null ? "" : drinkInfoDTO.TeicyaDate.ToString("yyyy/MM/dd HH:mm:ss")); // TeichaDate
+                        parameters.Add("TEANAME", drinkInfoDTO == null ? "" : string.Join("/", new string[] { drinkInfoDTO.DrinkName, drinkInfoDTO.DrinkName2 }.Where(x => !string.IsNullOrEmpty(x)))); // DrinkName / DrinkName2
+                    }
+
+                    if (GetText(originalParameters, "TABLENAME") == null)
+                    {
+                        parameters.Add("TABLENAME", originalParameters[@"TABLE"]);
+                    }
+
+                    // オリジナルパラメータのキーが存在しないものはパラメータに移送
+                    foreach (KeyValuePair<string, string> pair in originalParameters)
+                    {
+                        if (!parameters.ContainsKey(pair.Key))
+                        {
+                            parameters.Add(pair.Key, pair.Value);
+                        }
+                    }
+
+                    return parameters;
                 case PushAPNsNotificationTypes.WelcomeInsert:
                     parameters = new Dictionary<string, string>(originalParameters)
                     {
@@ -642,6 +902,57 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 default:
                     return null;
             }
+        }
+
+        /// <summary>
+        /// 時間を戻します。
+        /// </summary>
+        /// <param name="customerInfo">顧客情報</param>
+        /// <returns>結果</returns>
+        private string ConvertHikyotei(CustomerInfoDTO customerInfo)
+        {
+            bool isModori;
+
+            switch (customerInfo.KbUmatigaisyutu)
+            {
+                case KB_UMATIGAISYUTU.Wait:
+                    isModori = customerInfo.FgKyukeigaisyutu == "1";
+                    break;
+                case KB_UMATIGAISYUTU.GoOut:
+                    isModori = true;
+                    break;
+                default:
+                    return " ";
+            }
+
+            return isModori ? CnvNullToString(customerInfo.DdUmodori + customerInfo.TmUmodori) : CnvNullToString(customerInfo.DdUHkyotei + customerInfo.TmUHkyotei);
+
+        }
+
+        /// <summary>
+        /// 車名から短縮形車名の正規表現を使用し短縮形を取得
+        /// </summary>
+        /// <param name="longName">社名</param>
+        /// <returns></returns>
+        private string GetShortenVehicleModelName(string longName)
+        {
+            if (string.IsNullOrEmpty(longName))
+            {
+                return longName;
+            }
+
+            var match = new Regex("^[a-zA-Z]+").Match(longName);
+            return match.Success ? match.Value : longName;
+        }
+
+        /// <summary>
+        /// 対象データがnull または string.Emptyの時は半角スペースを入れる
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private string CnvNullToString(string val)
+        {
+            return string.IsNullOrEmpty(val) ? " " : val;
         }
 
         /// <summary>
@@ -726,6 +1037,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             return "";
                     }
 
+                    break;
+                case PushAPNsNotificationTypes.CustomerUpdate:
+                    category = "FloorMove";
+                    title = $"店内移動（{parameters["AREANAME"]}）";
+
+                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
+                    {
+                        subtitle = "新規お客様";
+                    }
+
+                    if (!TryGetText(parameters, "MOKUTEKI", out order))
+                    {
+                        order = "予約なし";
+                    }
+                    body = TryGetText(parameters, "SYABAN", out carNumber) ? $"{order}\n{carNumber}" : order;
                     break;
                 case PushAPNsNotificationTypes.BeforeCompleteNotify:
                     category = "beforeNotifyComplete";

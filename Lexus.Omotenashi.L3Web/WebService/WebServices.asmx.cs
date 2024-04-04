@@ -124,6 +124,88 @@ namespace Lexus.Omotenashi.L3Web.WebService
         }
         #endregion
 
+        #region エリア情報一覧取得サービス
+        /// <summary>
+        /// エリア情報一覧取得サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30333ResponseXmlData IC9L30333(string paraXml)
+        {
+            Log.Trace("エリア情報一覧取得 開始");
+
+            const string FUNC_ID = "IC9L30333";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30333RequestXmlData xmlData = null;         // RequestXML
+            IC9L30333ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30333AreaInfoData> tAreaList = null;   // エリア情報
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            // サービスコンテキスト
+            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext.Start();
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30333RequestXmlData));
+                    xmlData = (IC9L30333RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30333Service.CheckXmlData(xmlData);
+
+                // エリア一覧情報の取得
+                tAreaList = l3ServiceContext.IC9L30333Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain);
+                l3ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                l3ServiceContext.Abort();
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30333Service.CreateResponseXml(resultCode, message, tAreaList, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30333ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+
+            Log.Trace("エリア情報一覧取得 終了");
+
+            return resData;
+        }
+        #endregion
+
         #region エリア内顧客情報一覧取得
         /// <summary>
         /// エリア内顧客情報一覧取得
@@ -1352,6 +1434,227 @@ namespace Lexus.Omotenashi.L3Web.WebService
             return resData;
         }
         #endregion
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択状態取得サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30331ResponseXmlData IC9L30331(string paraXml)
+        {
+            Log.Trace("作業通知別ウォッチ表示選択状態取得 開始");
+
+            const string FUNC_ID = "IC9L30331";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30331RequestXmlData xmlData = null;         // RequestXML
+            IC9L30331ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30331WorkNotificationWatchDisplaySelectionData> dataList = null;
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            // サービスコンテキスト
+            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext.Start();
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30331RequestXmlData));
+                    xmlData = (IC9L30331RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30331Service.CheckXmlData(xmlData);
+
+                // エリア一覧情報の取得
+                dataList = l3ServiceContext.IC9L30331Service.GetWorkNotificationWatchDisplaySelectionList(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain);
+                l3ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                l3ServiceContext.Abort();
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30331Service.CreateResponseXml(resultCode, message, dataList, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30331ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+
+            Log.Trace("作業通知別ウォッチ表示選択状態取得 終了");
+
+            return resData;
+        }
+
+        /// <summary>
+        /// 店内エリア別ウォッチ表示選択状態登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30328ResponseXmlData IC9L30328(string paraXml)
+        {
+            Log.Trace("店内エリア別ウォッチ表示選択状態登録 開始");
+
+            const string FUNC_ID = "IC9L30328";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30328RequestXmlData xmlData = null;         // RequestXML
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext.Start();
+            try
+            {
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30328RequestXmlData));
+                    xmlData = (IC9L30328RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                l3ServiceContext.IC9L30328Service.CheckXmlData(xmlData);
+
+                l3ServiceContext.IC9L30328Service.RegisterInStoreAreaWatchDisplaySelection(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain, xmlData.Detail.InStoreAreaWatchDisplaySelectionListModel?.InStoreAreaWatchDisplaySelectionList);
+                l3ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                l3ServiceContext.Abort();
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            IC9L30328ResponseXmlData resData = l3ServiceContext.IC9L30328Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30328ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+            }
+
+            Log.Trace("店内エリア別ウォッチ表示選択状態登録 終了");
+
+            return resData;
+        }
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択状態登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30332ResponseXmlData IC9L30332(string paraXml)
+        {
+            Log.Trace("作業通知別ウォッチ表示選択状態登録 開始");
+
+            const string FUNC_ID = "IC9L30332";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30332RequestXmlData xmlData = null;         // RequestXML
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+            l3ServiceContext.Start();
+            try
+            {
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30332RequestXmlData));
+                    xmlData = (IC9L30332RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                l3ServiceContext.IC9L30332Service.CheckXmlData(xmlData);
+
+                l3ServiceContext.IC9L30332Service.RegisterWorkNotificationWatchDisplaySelection(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain, xmlData.Detail.WorkNotificationWatchDisplaySelectionListModel?.WorkNotificationWatchDisplaySelectionList);
+                l3ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                l3ServiceContext.Abort();
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                l3ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            IC9L30332ResponseXmlData resData = l3ServiceContext.IC9L30332Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30332ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+            }
+
+            Log.Trace("作業通知別ウォッチ表示選択状態登録 終了");
+
+            return resData;
+        }
 
         #region Private Method
 

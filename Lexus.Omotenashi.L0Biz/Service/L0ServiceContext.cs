@@ -45,8 +45,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
         private IIC9L00304Service _IC9L00304Service;
+        private IIC9L00305Service _IC9L00305Service;
         private IIC9L00306Service _IC9L00306Service;
-		private IIC9L09901Service _IC9L09901Service;
+        private IIC9L00307Service _IC9L00307Service;
+        private IIC9L09901Service _IC9L09901Service;
         private IVehicleWashService _VehicleWash = null;
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
@@ -349,6 +351,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _IC9L00304Service ?? (_IC9L00304Service = BizProxy<IIC9L00304Service>.Create(new IC9L00304Service((L0ServiceContext)this))); }
         }
 
+
+        /// <summary>
+        /// 工程別ウォッチ表示選択状態登録サービスを取得する
+        /// </summary>
+        public IIC9L00305Service IC9L00305Service
+        {
+            get { return _IC9L00305Service ?? (_IC9L00305Service = BizProxy<IIC9L00305Service>.Create(new IC9L00305Service((L0ServiceContext)this))); }
+        }
+
         /// <summary>
         /// 工程情報取得サービスを取得する
         /// </summary>
@@ -357,10 +368,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _IC9L00306Service ?? (_IC9L00306Service = BizProxy<IIC9L00306Service>.Create(new IC9L00306Service((L0ServiceContext)this))); }
         }
 
-		/// <summary>
-		/// T-Connect開通ステイタス取得サービスを取得する
-		/// </summary>
-		public IIC9L09901Service IC9L09901Service
+        /// <summary>
+        /// 工程情報取得サービスを取得する
+        /// </summary>
+        public IIC9L00307Service IC9L00307Service
+        {
+            get { return _IC9L00307Service ?? (_IC9L00307Service = BizProxy<IIC9L00307Service>.Create(new IC9L00307Service((L0ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// T-Connect開通ステイタス取得サービスを取得する
+        /// </summary>
+        public IIC9L09901Service IC9L09901Service
 		{
 			get { return _IC9L09901Service ?? (_IC9L09901Service = BizProxy<IIC9L09901Service>.Create(new IC9L09901Service((L0ServiceContext)this))); }
 		}

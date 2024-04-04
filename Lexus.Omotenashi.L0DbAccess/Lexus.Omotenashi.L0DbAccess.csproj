@@ -54,6 +54,11 @@
     <Compile Include="DTO\BC9L09904OmotenashiDTO.cs" />
     <Compile Include="DTO\BC9L09908DTO.cs" />
     <Compile Include="DTO\BoothInfoDTO.cs" />
+    <Compile Include="DTO\IC9L00304DTO.cs" />
+    <Compile Include="DTO\PushAPNsUserDTO.cs" />
+    <Compile Include="DTO\CustomerInfoDTO.cs" />
+    <Compile Include="DTO\CustomerVisitorDTO.cs" />
+    <Compile Include="DTO\DrinkInfoDataDTO.cs" />
     <Compile Include="DTO\CopyBatchTargetTenpoDTO.cs" />
     <Compile Include="DTO\CustomerCarDTO.cs" />
     <Compile Include="DTO\OptionReservationDTO.cs" />
@@ -107,6 +112,8 @@
     <Compile Include="GetCopyBatchTargetTenpoRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="GetSystemUrlMasterRepository.cs" />
+    <Compile Include="IC9L00304Repository.cs" />
+    <Compile Include="IC9L00307Repository.cs" />
     <Compile Include="IC9L00306Repository.cs" />
     <Compile Include="IC9L09902Repository.cs" />
     <Compile Include="DTO\InformationMarkDTO.cs" />
@@ -124,8 +131,10 @@
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGetSystemUrlMasterRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
+    <Compile Include="Interface\IIC9L00304Repository.cs" />
     <Compile Include="Interface\IIC9L00306Repository.cs" />
     <Compile Include="Interface\IIC9L09902Repository.cs" />
+    <Compile Include="Interface\IIC9L00305Repository.cs" />
     <Compile Include="Interface\IInformationMarkRepostory.cs" />
     <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
@@ -164,7 +173,9 @@
     <Compile Include="Interface\ISC9L09815Repository.cs" />
     <Compile Include="Interface\IBC9L09907Repository.cs" />
     <Compile Include="Interface\ISC9L09816Repository.cs" />
+    <Compile Include="IC9L00305Repository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
+    <Compile Include="NotificationVisitPurposeTypes.cs" />
     <Compile Include="OC9L09910Repository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
@@ -197,7 +208,7 @@
     <Compile Include="DTO\ECareDTO.cs" />
     <Compile Include="DTO\FamilyBirthdayDTO.cs" />
     <Compile Include="DTO\IC9L00303DTO.cs" />
-    <Compile Include="DTO\IC9L00304DTO.cs" />
+    <Compile Include="DTO\IC9L00307DTO.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\MokutekiDTO.cs" />
@@ -232,7 +243,6 @@
     <Compile Include="GetSettingMasterRepository.cs" />
     <Compile Include="Interface\IVehicleWashRepository.cs" />
     <Compile Include="IC9L00303Repository.cs" />
-    <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="Interface\ICreateReservationRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
@@ -243,7 +253,7 @@
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
     <Compile Include="Interface\IIC9L00303Repository.cs" />
-    <Compile Include="Interface\IIC9L00304Repository.cs" />
+    <Compile Include="Interface\IIC9L00307Repository.cs" />
     <Compile Include="Interface\INotifyVisitInfomationRepository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />

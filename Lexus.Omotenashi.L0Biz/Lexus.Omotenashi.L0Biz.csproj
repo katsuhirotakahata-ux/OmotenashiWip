@@ -134,6 +134,8 @@
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
     <Compile Include="Models\IC9L00304RequestXmlData.cs" />
     <Compile Include="Models\IC9L00304ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L00307RequestXmlData.cs" />
+    <Compile Include="Models\IC9L00307ResponseXmlData.cs" />
     <Compile Include="Models\IC9L00306RequestXmlData.cs" />
     <Compile Include="Models\IC9L00306ResponseXmlData.cs" />
     <Compile Include="Models\IC9L09902RequestXmlData.cs" />
@@ -143,6 +145,8 @@
     <Compile Include="Models\IC9L09913Model.cs" />
     <Compile Include="Models\IC9L20101RequestXml.cs" />
     <Compile Include="Models\IC9L20101ResponseXml.cs" />
+    <Compile Include="Models\IC9L00305RequestXmlData.cs" />
+    <Compile Include="Models\IC9L00305ResponseXmlData.cs" />
     <Compile Include="Models\InformationMarkModel.cs" />
     <Compile Include="Models\KeyTagLabelModel.cs" />
     <Compile Include="Models\MokutekiMasterModel.cs" />
@@ -238,9 +242,11 @@
     <Compile Include="Service\GetSystemUrlMasterService.cs" />
     <Compile Include="Service\ZyuyoMemoService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />
+    <Compile Include="Service\IC9L00307Service.cs" />
     <Compile Include="Service\IC9L00306Service.cs" />
     <Compile Include="Service\IC9L09902Service.cs" />
     <Compile Include="Service\IC9L09911Service.cs" />
+    <Compile Include="Service\IC9L00305Service.cs" />
     <Compile Include="Service\InformationMarkService.cs" />
     <Compile Include="Service\Interface\IAi21OutsideHoursJudgementService.cs" />
     <Compile Include="Service\Interface\IBC9L09904Service.cs" />
@@ -252,9 +258,11 @@
     <Compile Include="Service\Interface\IGetCopyBatchTargetTenpoService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IGetSystemUrlMasterService.cs" />
+    <Compile Include="Service\Interface\IIC9L00307Service.cs" />
     <Compile Include="Service\Interface\IIC9L00306Service.cs" />
     <Compile Include="Service\Interface\IIC9L09902Service.cs" />
     <Compile Include="Service\Interface\IIC9L09911Service.cs" />
+    <Compile Include="Service\Interface\IIC9L00305Service.cs" />
     <Compile Include="Service\Interface\IInformationMarkService.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />

@@ -500,13 +500,118 @@ namespace Lexus.Omotenashi.L0Web.WebService
             return resData;
         }
 
+        /// <summary>
+        /// 工程情報取得
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L00307ResponseXmlData IC9L00307(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
-		/// <summary>
-		/// T-Connect開通ステイタス取得API
-		/// </summary>
-		/// <param name="paraXml"></param>
-		/// <returns></returns>
-		[WebMethod]
+            const string FUNC_ID = "IC9L00307";
+
+            // RequestXML
+            IC9L00307RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L00307ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var Common = new IC9L00307ResponseXmlData.DetailCommon()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // 工程情報取得
+            List<IC9L00307DTO> processList = new List<IC9L00307DTO>();
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+            // トランザクション開始
+            l0ServiceContext.Start();
+
+            try
+            {
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L00307RequestXmlData));
+                    xmlData = (IC9L00307RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                //入力チェック
+                l0ServiceContext.IC9L00307Service.CheckXmlData(xmlData);
+
+                //工程情報取得
+                processList = l0ServiceContext.IC9L00307Service.GetProcessList(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain);
+
+                // トランザクション終了[コミット]
+                l0ServiceContext.Success();
+            }
+            catch (WebServiceException wex)
+            {
+                // トランザクション終了[ロールバック]
+                l0ServiceContext.Abort();
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                // トランザクション終了[ロールバック]
+                l0ServiceContext.Abort();
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                // トランザクション終了[ロールバック]
+                l0ServiceContext.Abort();
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l0ServiceContext.IC9L00307Service.CreateResponseXml(Common, processList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L00307ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+
+        /// <summary>
+        /// T-Connect開通ステイタス取得API
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
 		[ValidateInput(false)]
 		public IC9L09901ResponseXmlData IC9L09901(string paraXml)
 		{
@@ -771,6 +876,77 @@ namespace Lexus.Omotenashi.L0Web.WebService
             //レスポンスXMLを返却
             return resData;
         }
+
+        /// <summary>
+        /// 工程別ウォッチ表示選択状態登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L00305ResponseXmlData IC9L00305(string paraXml)
+        {
+            Log.Trace("工程別ウォッチ表示選択状態登録 開始");
+
+            const string FUNC_ID = "IC9L00305";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L00305RequestXmlData xmlData = null;         // RequestXML
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+            try
+            {
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L00305RequestXmlData));
+                    xmlData = (IC9L00305RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                l0ServiceContext.IC9L00305Service.CheckXmlData(xmlData);
+
+                l0ServiceContext.Start();
+                l0ServiceContext.IC9L00305Service.RegisterProcessWatchDisplaySelection(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdShain, xmlData.Detail.ProcessWatchDisplaySelectionListModel?.ProcessWatchDisplaySelectionList);
+                l0ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                l0ServiceContext.Abort();
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                l0ServiceContext.Abort();
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                l0ServiceContext.Abort();
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            IC9L00305ResponseXmlData resData = l0ServiceContext.IC9L00305Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L00305ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+            }
+
+            Log.Trace("工程別ウォッチ表示選択状態登録 終了");
+
+            return resData;
+        }
+
         #endregion
     }
 }

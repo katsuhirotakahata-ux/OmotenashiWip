@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -39,9 +40,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
         #region WebService
         private IIC9L30326Service _IC9L30326 = null;                      // 店内一覧情報取得WebService
+        private IIC9L30333Service _IC9L30333 = null;                      // 店内一覧情報取得WebService
         private IIC9L30327Service _IC9L30327 = null;                      // 店内顧客一覧情報取得WebService
+        private IIC9L30328Service _IC9L30328 = null;                      // 店内エリア別ウォッチ表示選択状態登録
         private IIC9L30329Service _IC9L30329 = null;                      // 店内顧客詳細情報取得WebService
         private IIC9L30330Service _IC9L30330 = null;                      // 店内顧客一覧情報取得(ビーコン)WebService
+        private IIC9L30331Service _IC9L30331 = null;                      // 作業通知別ウォッチ表示選択状態取得
+        private IIC9L30332Service _IC9L30332 = null;                      // 作業通知別ウォッチ表示選択状態登録
         private IIC9L30414Service _IC9L30414 = null;                      // 洗車待ち時間取得WebService
         private IIC9L30505Service _IC9L30505 = null;                      // 作業応対登録WebService
         private IIC9L30917Service _IC9L30917 = null;                      // 洗車開始実績登録WebService
@@ -183,6 +188,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             get { return _IC9L30326 ?? (_IC9L30326 = BizProxy<IIC9L30326Service>.Create(new IC9L30326Service((L3ServiceContext)this))); }
         }
+        /// <summary>
+        /// 店内一覧情報取得WebService
+        /// </summary>
+        public IIC9L30333Service IC9L30333Service
+        {
+            get { return _IC9L30333 ?? (_IC9L30333 = BizProxy<IIC9L30333Service>.Create(new IC9L30333Service((L3ServiceContext)this))); }
+        }
 
         /// <summary>
         /// 店内顧客一覧情報取得WevService
@@ -190,6 +202,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public IIC9L30327Service IC9L30327Service
         {
             get { return _IC9L30327 ?? (_IC9L30327 = BizProxy<IIC9L30327Service>.Create(new IC9L30327Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 店内エリア別ウォッチ表示選択状態登録I/F
+        /// </summary>
+        public IIC9L30328Service IC9L30328Service
+        {
+            get { return _IC9L30328 ?? (_IC9L30328 = DbProxy<IIC9L30328Service>.Create(new IC9L30328Service(this))); }
         }
 
         /// <summary>
@@ -206,6 +226,22 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public IIC9L30330Service IC9L30330Service
         {
             get { return _IC9L30330 ?? (_IC9L30330 = BizProxy<IIC9L30330Service>.Create(new IC9L30330Service((L3ServiceContext)this))); }
+        }
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択状態取得I/F
+        /// </summary>
+        public IIC9L30331Service IC9L30331Service
+        {
+            get { return _IC9L30331 ?? (_IC9L30331 = DbProxy<IIC9L30331Service>.Create(new IC9L30331Service(this))); }
+        }
+
+        /// <summary>
+        /// 作業通知別ウォッチ表示選択状態登録I/F
+        /// </summary>
+        public IIC9L30332Service IC9L30332Service
+        {
+            get { return _IC9L30332 ?? (_IC9L30332 = DbProxy<IIC9L30332Service>.Create(new IC9L30332Service(this))); }
         }
 
         /// <summary>
