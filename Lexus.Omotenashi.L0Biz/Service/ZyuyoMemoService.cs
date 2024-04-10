@@ -55,7 +55,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
-                ZyuyoMemoList= GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.CdNoGyotai!=null && customerCar.NoNoSeiri!=null)
+                {
+                    ZyuyoMemoList = GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                }
             }
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ZyuyoMemoList;
