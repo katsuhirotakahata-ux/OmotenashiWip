@@ -209,7 +209,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
             model.ZyuyoMemoModelList = new ZyuyoMemoListModel();
             model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
-            model.ZyuyoMemoModelList.EditMode = 1;
+            model.ZyuyoMemoModelList.EditMode = 0;
             // お好み取得
             model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
