@@ -709,12 +709,12 @@ $(function () {
         if (OC9L00230.editList.length > 0) {
         $.each(OC9L00230.editList, function (index, model) {
                     if (model.MjZyuyoMem) {
-                        $('#OC9L00230-pop-free-ul').append('<li style="width:200px;float: left;">・' + escapeHTML(model.MjZyuyoMem) + '</li>');
+                        $('#OC9L00230-pop-free-ul').append('<li style="width:250px;float: left;">・' + escapeHTML(model.MjZyuyoMem) + '</li>');
                     }
                     if (model.JymtkyMd) {
-                        $('#OC9L00230-pop-free-ul').append('<li style="float: left;">' + OC9L00230.DateFormat(model.JymtkyMd) + '</li>');
+                        $('#OC9L00230-pop-free-ul').append('<li style="float: left;width:129px">' + OC9L00230.DateFormat(model.JymtkyMd) + '</li>');
                     } else {
-                        $('#OC9L00230-pop-free-ul').append('<li style="float: left;">' + OC9L00230.DateFormat(OC9L00230.today) + '</li>');
+                        $('#OC9L00230-pop-free-ul').append('<li style="float: left;width:129px;">' + OC9L00230.DateFormat(OC9L00230.today) + '</li>');
                     }
         });
             }
