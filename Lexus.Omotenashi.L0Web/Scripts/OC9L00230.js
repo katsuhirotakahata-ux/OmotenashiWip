@@ -436,7 +436,9 @@ OC9L00230.setCaution = function (modelList) {
  * @param {Array} modelList - 重要メモリスト
  */
 OC9L00230.setZyuyo = function (modelList) {
-
+    $('.countmemo2').remove();
+    $('.countmemo3').remove();
+    $('.detailsbox-attention04 li').remove();
     $('#infoIconemo').append('<div class="countmemo2">全' + modelList.length + '件<div>');
     if (modelList.length > 1) {
         $('#infoIconemo').append('<div class="countmemo3"><div class="countmemofont">履歴</div></div>');
@@ -707,12 +709,12 @@ $(function () {
         if (OC9L00230.editList.length > 0) {
         $.each(OC9L00230.editList, function (index, model) {
                     if (model.MjZyuyoMem) {
-                        $('#OC9L00230-pop-free-ul').append('<li>・' + escapeHTML(model.MjZyuyoMem) + '</li>');
+                        $('#OC9L00230-pop-free-ul').append('<li style="width:200px;float: left;">・' + escapeHTML(model.MjZyuyoMem) + '</li>');
                     }
                     if (model.JymtkyMd) {
-                        $('#OC9L00230-pop-free-ul').append('<li>' + OC9L00230.DateFormat(model.JymtkyMd) + '</li>');
+                        $('#OC9L00230-pop-free-ul').append('<li style="float: left;">' + OC9L00230.DateFormat(model.JymtkyMd) + '</li>');
                     } else {
-                        $('#OC9L00230-pop-free-ul').append('<li>' + OC9L00230.DateFormat(OC9L00230.today) + '</li>');
+                        $('#OC9L00230-pop-free-ul').append('<li style="float: left;">' + OC9L00230.DateFormat(OC9L00230.today) + '</li>');
                     }
         });
             }

@@ -31,22 +31,26 @@ SC9L09804 スタッフ登録
 
 .SC9L09804-staffName-text {
     width: 70%;
-    height: 50px;
+    height: 30px;
+    margin-top: 10px;
     padding-left: 100px;
 }
 .SC9L09804-staffName-botton1 {
     width: 10%;
-    height: 50px;
-    vertical-align: middle;
+    height: 30px;
+    text-align: center;
 }
 
 .SC9L09804-staffName-botton2 {
     width: 100px;
-    height: 50px;
-    line-height: 46px;
+    height: 36px;
+    line-height: 36px;
+    float: left;
     background: url('../Image/Common/pop_button.png') no-repeat;
     text-align: center;
-    background-size: 100px 46px;
+    cursor: pointer;
+    margin: 5px 100px 10px 5px;
+    background-size: 400px 46px;
 }
 /*  リストエリア
 ------------------------*/
@@ -159,18 +163,18 @@ SC9L09804 スタッフ登録
 /*  リストエリア-ボディ
 ------------------------*/
 .SC9L09804-list-body {
-  width: 100%;
-  height: 715px;
-  padding: 0px 20px 0px 20px;
-  overflow: auto;
-  scrollbar-base-color: #000;
-  scrollbar-face-color: #4a4a4a;
-  scrollbar-track-color: #303030;
-  scrollbar-arrow-color: #c2c2c2;
-  scrollbar-highlight-color: #767676;
-  scrollbar-shadow-color: #767676;
-  scrollbar-3dlight-color: #767676;
-  scrollbar-darkshadow-color: #1c1c1c;
+    width: 100%;
+    height: 690px;
+    padding: 0px 20px 0px 20px;
+    overflow-y: scroll;
+    scrollbar-base-color: #000;
+    scrollbar-face-color: #4a4a4a;
+    scrollbar-track-color: #303030;
+    scrollbar-arrow-color: #c2c2c2;
+    scrollbar-highlight-color: #767676;
+    scrollbar-shadow-color: #767676;
+    scrollbar-3dlight-color: #767676;
+    scrollbar-darkshadow-color: #1c1c1c;
 }
 
 .SC9L09804-list-chip {
@@ -316,6 +320,7 @@ SC9L09804 スタッフ登録
 }
 
     .L0-chk, .L0-chk:after, .L0-chk:before, .L0-chk *, .L0-chk *:after, .L0-chk *:before, .L0-chk + .L0-chk-btn {
+
         -webkit-box-sizing: border-box;
         -moz-box-sizing: border-box;
         box-sizing: border-box;
@@ -333,9 +338,10 @@ SC9L09804 スタッフ登録
             outline: 0;
             display: block;
             width: 4em;
-            height: 2em;
+            height: 1.5em;
             position: relative;
             cursor: pointer;
+            margin: 5px 10px 10px 10px;
         }
 
             .L0-chk + .L0-chk-btn:after, .L0-chk + .L0-chk-btn:before {

@@ -297,7 +297,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // スタッフ役職表示区分の更新
                 this.Context.SettingMaster.SetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0049", settingValue);
-                this.Context.SC9L09804.UpdateStaffInformation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, settingValue);
+                //this.Context.SC9L09804.UpdateStaffInformation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, settingValue);
                 // トランザクション終了[コミット]
                 this.Context.Success();
             }

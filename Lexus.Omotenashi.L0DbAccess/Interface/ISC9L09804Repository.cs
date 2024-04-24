@@ -134,6 +134,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
         /// <param name="syainseiYaku">担当営業</param>
-        int UpdateStaffInfo();
+        //int UpdateStaffInfo();
     }
 }

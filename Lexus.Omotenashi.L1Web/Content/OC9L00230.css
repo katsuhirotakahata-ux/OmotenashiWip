@@ -8,11 +8,10 @@
 }
 .detailsbox-order02 .inner{
 	line-height: 1.8;
-	padding: 14px 15px 14px 13px;
+	padding: 15px 15px 14px 13px;
 }
 .detailsbox-order02 ul {
 	height: 110px;
-	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
@@ -33,11 +32,10 @@
 }
 .detailsbox-acceptance02 .inner{
 	line-height: 1.8;
-	padding: 14px 15px 14px 13px;
+	padding: 15px 15px 14px 13px;
 }
 .detailsbox-acceptance02 ul {
 	height: 110px;
-	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
@@ -69,25 +67,24 @@
 	height: 230px;
 	background-image: url(../Image/pop_bg004.png);
 	background-repeat: no-repeat;
-	background-size: 465px 220px;
+	background-size: 465px 230px;
 	margin-bottom: 10px;
 }
 
 	.detailsbox-attention03 .inner {
 		line-height: 1.8;
-		padding: 14px 15px 14px 13px;
+		padding: 30px 15px 14px 13px;
 	}
 
 	.detailsbox-attention03 ul {
 		height: 150px;
 		padding-left: 20px;
-		padding-top: 15px;
 		overflow-y: auto;
 	}
 
 	.detailsbox-attention03 li:nth-child(odd) {
 		float: left;
-		width: 270px;
+		width: 250px;
 		font-size: 23px;
 		padding-left: 1em;
 		text-indent: -1em;
@@ -148,7 +145,7 @@
 
 	.detailsbox-attention04 li:nth-child(odd) {
 		float: left;
-		width: 270px;
+		width: 250px;
 		font-size: 23px;
 		padding-left: 1em;
 		text-indent: -1em;

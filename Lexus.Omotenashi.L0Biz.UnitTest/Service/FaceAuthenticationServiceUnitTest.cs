@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             string kaisyaCd = "02";
             string tenpoCd = "108";
             string settingValue = "1";
-            context.SC9L09804.UpdateStaffInformation(kaisyaCd, tenpoCd, settingValue);
+           // context.SC9L09804.UpdateStaffInformation(kaisyaCd, tenpoCd, settingValue);
         }
 
         

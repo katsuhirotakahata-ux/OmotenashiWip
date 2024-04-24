@@ -218,18 +218,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
         }
 
-        public void UpdateStaffInformation(string cdKaisya, string cdTenpo, string settingValue)
-        {
-            var watch = Stopwatch.StartNew();
-            string param = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], settingValue=[{2}])",cdKaisya, cdTenpo, settingValue );
-            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-            if (cdKaisya == null || cdTenpo == null||settingValue==null)
-            {
-                return;
-            }
-            DbContext.SC9L09804.UpdateStaffInfo();
-            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-        }
+        //public void UpdateStaffInformation(string cdKaisya, string cdTenpo, string settingValue)
+        //{
+        //    var watch = Stopwatch.StartNew();
+        //    string param = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], settingValue=[{2}])",cdKaisya, cdTenpo, settingValue );
+        //    Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+        //    if (cdKaisya == null || cdTenpo == null||settingValue==null)
+        //    {
+        //        return;
+        //    }
+        //    //DbContext.SC9L09804.UpdateStaffInfo();
+        //    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+        //}
         #endregion
 
         #region 非公開関数
