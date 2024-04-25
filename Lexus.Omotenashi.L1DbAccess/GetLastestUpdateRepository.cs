@@ -13,15 +13,6 @@ namespace Lexus.Omotenashi.L1DbAccess
 {
     class GetLastestUpdateRepository : BaseRepository, IGetLastestUpdateRepository
     {
-        #region 定数
-
-        /// <summary>
-        /// 共通設定：会社コード、店舗コード
-        /// </summary>
-        private const string COMMON_CD_KAISYA_TENPO = "*";
-
-        #endregion
-
         #region コンストラクタ
         public GetLastestUpdateRepository(BaseDbAccessContext context)
             : base(context)
@@ -62,48 +53,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             CommonUtil.SetDTOListValueFromDataTable<LastestUpdateDTO>(lastestupdate, dt);
             return lastestupdate;
         }
-
-        /// <summary>
-        /// SMBの最新更新日を抽出します。(SMB専用)
-        /// </summary>
-        /// <returns>最新更新日</returns>
-        public List<LastestUpdateDTO> GetLastestUpdate(List<string> searchCondition)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine("SELECT");
-            sb.AppendLine(" CD_KAISYA");
-            sb.AppendLine(",CD_TENPO");
-            sb.AppendLine(",CD_SRCSYS");
-            sb.AppendLine(",DT_LASTUPDATE_FROM");
-            sb.AppendLine(",DT_LASTUPDATE_TO");
-            sb.AppendLine(" FROM TVWL102T ");
-            if (searchCondition.Count > 0)
-            {
-                sb.AppendLine(" WHERE (CD_KAISYA, CD_TENPO) IN ((:CD_KAISYA, :CD_TENPO)," + string.Join(",", searchCondition) + ")");
-            }
-            else
-            {
-                sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
-                sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
-            }
-
-            DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sb.ToString();
-            command.Add(":CD_KAISYA", COMMON_CD_KAISYA_TENPO.PadRight(2));
-            command.Add(":CD_TENPO", COMMON_CD_KAISYA_TENPO.PadRight(3));
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-
-            // 検索結果が0件の場合は、nullを返す
-            if (dt.Rows.Count == 0)
-            {
-                return null;
-            }
-            var lastestupdate = new List<LastestUpdateDTO>();
-            CommonUtil.SetDTOListValueFromDataTable<LastestUpdateDTO>(lastestupdate, dt);
-            return lastestupdate;
-        }
-
         #endregion
     }
 }

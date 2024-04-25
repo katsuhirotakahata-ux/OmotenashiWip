@@ -75,6 +75,37 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 }
                 return userId;
             });
+
+            _context.SetCdKaisyaFunc(() =>
+            {
+                string id = "**";
+                if (_userInfo != null)
+                {
+                    id = _userInfo.CdKaisya;
+                }
+                return id;
+            });
+
+            _context.SetCdSyozotenFunc(() =>
+            {
+                string id = "***";
+                if (_userInfo != null)
+                {
+                    id = _userInfo.CdSyozoTen;
+                }
+                return id;
+            });
+
+            _context.SetCdDealerFunc(() =>
+            {
+                string id = "*****";
+                if (_userInfo != null)
+                {
+                    id = _userInfo.CdDealer;
+                }
+                return id;
+            });
+
             _messageFolder = new MessageFolder(this);
         }
         #endregion

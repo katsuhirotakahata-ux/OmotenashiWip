@@ -10,6 +10,5 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
     public interface IGetLastestUpdateRepository
     {
         List<LastestUpdateDTO> GetLastestUpdate(string CD_Kaisya, string CD_Tenpo);
-        List<LastestUpdateDTO> GetLastestUpdate(List<string> searchCondition);
     }
 }

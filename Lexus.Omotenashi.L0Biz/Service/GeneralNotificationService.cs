@@ -729,16 +729,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             sb.Append("{\"aps\":{");
             sb.Append("\"alert\":{");
-            sb.AppendFormat("\"title\":\"{0}\",", JsonValueEscape(title));
+            sb.AppendFormat("\"title\":\"{0}\",", SecurityElement.Escape(title));
 
             if (!string.IsNullOrEmpty(subtitle))
             {
-                sb.AppendFormat("\"subtitle\":\"{0}\",", JsonValueEscape(subtitle));
+                sb.AppendFormat("\"subtitle\":\"{0}\",", SecurityElement.Escape(subtitle));
             }
 
-            sb.AppendFormat("\"body\":\"{0}\"", JsonValueEscape(body));
+            sb.AppendFormat("\"body\":\"{0}\"", SecurityElement.Escape(body));
             sb.Append("},");
-            sb.AppendFormat("\"category\":\"{0}\",", JsonValueEscape(category));
+            sb.AppendFormat("\"category\":\"{0}\",", SecurityElement.Escape(category));
             sb.Append("\"sound\":\"default\",");
             sb.Append("\"interruption-level\":\"active\"");
             sb.Append("},");
@@ -747,28 +747,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (string key in parameters.Keys)
             {
-                sb.AppendFormat("\"{0}\":\"{1}\",", SecurityElement.Escape(key), JsonValueEscape(parameters[key]));
+                sb.AppendFormat("\"{0}\":\"{1}\",", SecurityElement.Escape(key), SecurityElement.Escape(parameters[key]));
             }
 
             sb.Append("\"DISPLAYFLG\":\"33554431\"");
             sb.Append("}}");
 
             return sb.ToString();
-        }
-
-        /// <summary>
-        /// Jsonの値のエスケープ処理を行います。
-        /// </summary>
-        /// <param name="text">テキスト</param>
-        /// <returns>\ > \\ (pushサーバーのlibcurlから正しくAPNsサーバーに送信されないため)</returns>
-        private string JsonValueEscape(string text)
-        {
-            if (text == null)
-            {
-                return null;
-            }
-
-            return SecurityElement.Escape(text).Replace("\\", "\\\\").Replace("\\\\n", "\\n");
         }
 
         /// <summary>

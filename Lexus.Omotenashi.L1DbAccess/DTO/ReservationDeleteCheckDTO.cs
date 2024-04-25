@@ -34,5 +34,22 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("DT_KOSIN")]
         public string DtKosin { get; set; }
 
+        /// <summary>
+        /// 予約日
+        /// </summary>
+        [Column("DT_YOYAKU")]
+        public string DtYoyaku { get; set; }
+
+        /// <summary>
+        /// ストール予約DBからの来店予定日リスト
+        /// </summary>
+        [Column("DT_SIYOST_LIST")]
+        public string DtSiyostlist { get; set; }
+
+        /// <summary>
+        /// 来店予定DBからの来店予定日リスト
+        /// </summary>
+        [Column("DT_YOYAKU_LIST")]
+        public string DtYoyakuList { get; set; }
     }
 }
