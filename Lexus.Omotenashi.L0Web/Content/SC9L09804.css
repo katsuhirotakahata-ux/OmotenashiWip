@@ -32,7 +32,7 @@ SC9L09804 スタッフ登録
 .SC9L09804-staffName-text {
     width: 70%;
     height: 30px;
-    margin-top: 10px;
+    margin-top: 5px;
     padding-left: 100px;
 }
 .SC9L09804-staffName-botton1 {
@@ -100,7 +100,7 @@ SC9L09804 スタッフ登録
 
 .SC9L09804-list-search-text {
   position: relative;
-  margin-top: 10px;
+  /*margin-top: 10px;*/
 }
 
 .SC9L09804-list-search-syainno, .SC9L09804-list-search-syainname,
@@ -196,7 +196,7 @@ SC9L09804 スタッフ登録
 }
 
 .SC9L09804-list-chip-text {
-  margin-top: 10px;
+  /*margin-top: 10px;*/
 }
 
 .SC9L09804-list-no, .SC9L09804-list-syainno,
@@ -212,7 +212,7 @@ SC9L09804 スタッフ登録
 }
 
 .SC9L09804-list-chip-text-left {
-  margin-top: 10px;
+  /*margin-top: 10px;*/
   text-align: left;
 }
 
