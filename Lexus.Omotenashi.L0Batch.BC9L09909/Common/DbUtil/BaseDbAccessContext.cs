@@ -11,6 +11,9 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
     {
         protected string _programId;
         private Func<string> _userIdFunc;
+        private Func<string> _cdKaisyaFunc;
+        private Func<string> _cdSyozotenFunc;
+        private Func<string> _cdDealerFunc;
         protected DbConnection _connection;                                       // データベース接続
         protected TransactionHolder _currentTransaction = new TransactionHolder();
 
@@ -45,6 +48,21 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
             this._userIdFunc = func;
         }
 
+        public void SetCdKaisyaFunc(Func<string> func)
+        {
+            this._cdKaisyaFunc = func;
+        }
+
+        public void SetCdSyozotenFunc(Func<string> func)
+        {
+            this._cdSyozotenFunc = func;
+        }
+
+        public void SetCdDealerFunc(Func<string> func)
+        {
+            this._cdDealerFunc = func;
+        }
+
         public string ProgramId
         {
             get
@@ -68,6 +86,50 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
             }
         }
 
+        public string CdKaisya
+        {
+            get
+            {
+                if (_cdKaisyaFunc == null)
+                {
+                    return "**";
+                }
+                else
+                {
+                    return this._cdKaisyaFunc();
+                }
+            }
+        }
+
+        public string CdSyozoten
+        {
+            get
+            {
+                if (_cdSyozotenFunc == null)
+                {
+                    return "***";
+                }
+                else
+                {
+                    return this._cdSyozotenFunc();
+                }
+            }
+        }
+
+        public string CdDealer
+        {
+            get
+            {
+                if (_cdDealerFunc == null)
+                {
+                    return "*****";
+                }
+                else
+                {
+                    return this._cdDealerFunc();
+                }
+            }
+        }
         public DbConnection Connection
         {
             get
