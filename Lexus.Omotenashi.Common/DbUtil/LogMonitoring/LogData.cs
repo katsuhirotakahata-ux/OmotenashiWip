@@ -412,7 +412,8 @@ get_seq_DatabaseLog,
             var methodName = Truncate(MethodName, 100);
             return CreateCsvRecord(StartDateTime, EndDateTime, Elapsed,
                 TransactionId, methodName, SqlId, SqlValue,
-                (Int32)MaxLogLevel, UserId, UserIpAddress, MachineName);
+                (Int32)MaxLogLevel, UserId, UserIpAddress, MachineName,
+                CD_KAISYA, CD_SYOZOTEN, CD_DEALER);
         }
 
 

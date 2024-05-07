@@ -106,9 +106,9 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                     if (this.Que.Count >= Threshold)
                     {
                         // キューに閾値以上のログがある場合
-                        // キューからすべてのログを抽出
+                        // キューから閾値分のログを抽出
                         var logs = new List<IInputLog>();
-                        while (this.Que.TryDequeue(out IInputLog loginfo))
+                        while (logs.Count < Threshold && this.Que.TryDequeue(out IInputLog loginfo))
                         {
                             logs.Add(loginfo);
                         }
@@ -116,8 +116,17 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                         // ログをDBへ書き込み
                         LogsWrite(logs);
 
-                        // タイマリセット
-                        timer = Timeout;
+                        if (Que.Count >= Threshold)
+                        {
+                            // キューに閾値以上未書き込みのログが溜まっているので
+                            // タイマに0をセットし、即時 次の書き込みを行う
+                            timer = 0;
+                        }
+                        else
+                        {
+                            // タイマリセット
+                            timer = Timeout;
+                        }
                         previousEventTime = null;
                     }
                     else
@@ -140,9 +149,9 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                 {
                     // タイムアウト
 
-                    // キューからすべてのログを抽出
+                    // キューから閾値分のログを抽出
                     var logs = new List<IInputLog>();
-                    while (this.Que.TryDequeue(out IInputLog loginfo))
+                    while (logs.Count < Threshold && this.Que.TryDequeue(out IInputLog loginfo))
                     {
                         logs.Add(loginfo);
                     }
@@ -155,8 +164,17 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                         LogsWrite(logs);
                     }
 
-                    // タイマリセット
-                    timer = Timeout;
+                    if (Que.Count >= Threshold)
+                    {
+                        // キューに閾値以上未書き込みのログが溜まっているので
+                        // タイマに0をセットし、即時 次の書き込みを行う
+                        timer = 0;
+                    }
+                    else
+                    {
+                        // タイマリセット
+                        timer = Timeout;
+                    }
                     previousEventTime = null;
                 }
 

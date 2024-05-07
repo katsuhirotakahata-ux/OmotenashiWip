@@ -391,9 +391,9 @@ namespace Lexus.Omotenashi.Common.DbUtil
             var cdSyozoten = "***";
             if (cdDealer == null)
             {
-                cdDealer = _context.CdKaisya;
-                cdKaisya = _context.CdSyozoten;
-                cdSyozoten = _context.CdDealer;
+                cdDealer = _context.CdDealer;
+                cdKaisya = _context.CdKaisya;
+                cdSyozoten = _context.CdSyozoten;
             }
 
             // SQLログを追加
