@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
             var logKindName = LogKindInfo.KindName;
             var yyyyMMdd = OutputDateTime.ToString("yyyyMMdd", DateTimeFormatInfo.InvariantInfo);
 
-            return "tbs_" + logKindName + "_JP" + yyyyMMdd;
+            return "tbs_" + logKindName + "_JP" + yyyyMMdd + "P1";
         }
 
 
@@ -324,8 +324,7 @@ CREATE TABLE {0}
         private const String INDEX_CREATION_SQL_FORMAT = @"
 CREATE INDEX {0}IX1 ON {0} (TransactionId,StartDateTime,EndDateTime,Elapsed,MethodName,SqlId);
 CREATE INDEX {0}IX2 ON {0} (SqlId,StartDateTime,EndDateTime,Elapsed,TransactionId,MethodName,SqlValue,MachineName);
-CREATE INDEX {0}IX3 ON {0} (MachineName,Elapsed,MethodName,SqlId);
-";
+CREATE INDEX {0}IX3 ON {0} (MachineName,Elapsed,MethodName,SqlId)";
 
         private const String SQL_PREFIX_FORMAT = @"
 INTO {0}( 

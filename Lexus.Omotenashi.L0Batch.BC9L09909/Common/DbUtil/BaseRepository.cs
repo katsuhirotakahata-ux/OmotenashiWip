@@ -10,6 +10,7 @@ using Lexus.Omotenashi.BC9L09909Common.DbUtil;
 using Lexus.Omotenashi.BC9L09909Common.Util;
 using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 using System.Diagnostics;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
 {
@@ -370,15 +371,27 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
         protected void AddSqlLog(TimeSpan elapsed, DbCommand command)
         {
             StackFrame stackFrame = new StackFrame(2);
-            String methodName = stackFrame.GetMethod().ReflectedType.FullName;
+            String methodName = stackFrame.GetMethod().ReflectedType.Name + "." + stackFrame.GetMethod().Name;
 
             String userIpAddress = "unknown";
-            if (HttpContext.Current.Request != null)
+            if (HttpContext.Current?.Request != null)
             {
                 userIpAddress = HttpContext.Current.Request.UserHostAddress;
             }
 
             var sqlValue = InputDatabaseLog.CreateSqlDescription(command.CommandText, command.Parameters);
+
+            var cdKaisya = _context.CdKaisya;
+            var cdSyozoten = _context.CdSyozoten;
+            var cdDealer = _context.CdDealer;
+            if (cdDealer == "*****")
+            {
+                var dealer = ConfigurationManager.AppSettings["LogMonitoring.CD_DEALER"];
+                if (dealer != null)
+                {
+                    cdDealer = dealer;
+                }
+            }
 
             // SQLログを追加
             var log = new InputDatabaseLog(
@@ -391,9 +404,9 @@ namespace Lexus.Omotenashi.BC9L09909Common.DbUtil
                 LogLevel.Information,
                 _userId,
                 userIpAddress,
-                _context.CdKaisya,
-                _context.CdSyozoten,
-                _context.CdDealer);
+                cdKaisya,
+                cdSyozoten,
+                cdDealer);
 
             LogManager.GetInstance().AddLog(log);
 

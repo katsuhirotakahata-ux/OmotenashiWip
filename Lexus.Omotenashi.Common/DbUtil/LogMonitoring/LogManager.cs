@@ -204,5 +204,25 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                 logsCsvWriter.WriteToFile();
             }
         }
+
+        /// <summary>
+        /// ログをDBへ同期書き込み
+        /// バッチ処理の終了時などから呼ばれることを想定
+        /// </summary>
+        public void LogsWriteSync()
+        {
+            while(Que.Count > 0) 
+            {
+                // キューから閾値分のログを抽出
+                var logs = new List<IInputLog>();
+                while (logs.Count < Threshold && this.Que.TryDequeue(out IInputLog loginfo))
+                {
+                    logs.Add(loginfo);
+                }
+
+                // ログをDBへ書き込み
+                LogsWrite(logs);
+            }
+        }
     }
 }

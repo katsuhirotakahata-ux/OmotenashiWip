@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L1Batch.BC9L10112
 {
@@ -74,6 +75,9 @@ namespace Lexus.Omotenashi.L1Batch.BC9L10112
                     // ReservationBoardへのPush
                     l0ServiceContext.SendNotifyUpdateReservationInfo.Update(target.CdToKaisya, target.CdToTenpo);
                 }
+
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
 
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10112", DateTime.Now);

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -22,6 +23,12 @@ namespace Lexus.Omotenashi.L4Web
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+        }
+
+        protected void Application_End()
+        {
+            //発生したSQLログを同期書き込み
+            LogManager.GetInstance().LogsWriteSync();
         }
     }
 }

@@ -376,24 +376,26 @@ namespace Lexus.Omotenashi.Common.DbUtil
         protected void AddSqlLog(TimeSpan elapsed, DbCommand command)
         {
             StackFrame stackFrame = new StackFrame(2);
-            String methodName = stackFrame.GetMethod().ReflectedType.FullName;
+            String methodName = stackFrame.GetMethod().ReflectedType.Name + "." + stackFrame.GetMethod().Name;
 
             String userIpAddress = "unknown";
-            if (HttpContext.Current.Request != null)
+            if (HttpContext.Current?.Request != null)
             {
                 userIpAddress = HttpContext.Current.Request.UserHostAddress;
             }
 
             var sqlValue = InputDatabaseLog.CreateSqlDescription(command.CommandText, command.Parameters);
 
-            var cdDealer = ConfigurationManager.AppSettings["LogMonitoring.CD_DEALER"];
-            var cdKaisya = "**";
-            var cdSyozoten = "***";
-            if (cdDealer == null)
+            var cdKaisya = _context.CdKaisya;
+            var cdSyozoten = _context.CdSyozoten;
+            var cdDealer = _context.CdDealer;
+            if (cdDealer == "*****")
             {
-                cdDealer = _context.CdDealer;
-                cdKaisya = _context.CdKaisya;
-                cdSyozoten = _context.CdSyozoten;
+                var dealer = ConfigurationManager.AppSettings["LogMonitoring.CD_DEALER"];
+                if(dealer != null)
+                {
+                    cdDealer = dealer;
+                }
             }
 
             // SQLログを追加

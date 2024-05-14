@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.BC9L09906Biz;
 using Lexus.Omotenashi.BC9L09906Biz.Models;
 using Lexus.Omotenashi.BC9L09906Common.Util;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -101,6 +102,9 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09906
 
                 BatchExit(EXIT_CODE.SystemError);
             }
+
+            //バッチ処理で発生したSQLログを同期書き込み
+            LogManager.GetInstance().LogsWriteSync();
 
             // バッチ処理終了
             BatchExit(EXIT_CODE.Success);

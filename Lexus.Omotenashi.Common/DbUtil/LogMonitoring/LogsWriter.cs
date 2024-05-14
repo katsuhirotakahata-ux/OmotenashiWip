@@ -112,9 +112,13 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                 command.CommandText = String.Format(CultureInfo.InvariantCulture, tableCreationSqlFormat, tableName);
                 command.ExecuteNonQuery();
 
-                DbCommand commandi = dbConnection.CreateCommand();
-                commandi.CommandText = String.Format(CultureInfo.InvariantCulture, indexCreationSqlFormat, tableName);
-                commandi.ExecuteNonQuery();
+                var createIndexes = String.Format(CultureInfo.InvariantCulture, indexCreationSqlFormat, tableName).Split(';');
+                foreach (var createIndex in createIndexes)
+                {
+                    DbCommand commandi = dbConnection.CreateCommand();
+                    commandi.CommandText = createIndex;
+                    commandi.ExecuteNonQuery();
+                }
             }
             catch (SqlException ex)
             {
@@ -123,7 +127,7 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
                     // テーブルCREATEは複数インスタンスから実行されるため競合して失敗する可能性があるので例外とはせずに
                     // 再度テーブル有無を問い合わせし、それでもない場合のみテーブル作成を再度行うする。
                     Task.Delay(500 + new Random().Next(0, 500));
-                    if (HasTable(dbConnection, tableName))
+                    if (HasTable(dbConnection, tableName) == false)
                     {
                         CreateTable(dbConnection, tableName, tableCreationSqlFormat, indexCreationSqlFormat, true);
                     }
