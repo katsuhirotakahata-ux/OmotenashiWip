@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -30,6 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客車両情報</returns>
         public CustomerCarDTO GetCustomerInfo(string cdKaisya, decimal cdCstmr)
         {
+            Log.Trace(string.Format("★3：GetCustomerInfo SQL Begin ****************"));
             var list = new List<CustomerCarDTO>();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -56,8 +58,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (list.Count == 0 || list == null)
             {
+                Log.Trace(string.Format("★3：GetCustomerInfo SQL fail ****************"));
                 return null;
             }
+            Log.Trace(string.Format("★3：GetCustomerInfo SQL success ****************"));
             return list[0];
         }
         
@@ -69,6 +73,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客車両情報</returns>
         public List<ZyuyoMemoDTO>GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
         {
+            Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -90,6 +95,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     CommonUtil.SetDTOListValueFromDataTable(list, dt);
                 }
             }
+            Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL success ****************"));
             return list;
         }
 
@@ -104,6 +110,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>重要メモ情報</returns>
         public List<ZyuyoMemoDTO>GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
+            Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -132,6 +139,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     CommonUtil.SetDTOListValueFromDataTable(list, dt);
                 }
             }
+            Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************"));
             return list;
         }
     }
