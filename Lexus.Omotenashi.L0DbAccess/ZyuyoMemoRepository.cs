@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  FROM TBTEC00G@ai21j");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
-                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC,TM_SAKUSEI DESC");
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_OKYAKU", cdDcstmr);
@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
                 sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
                 sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
-                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC,TM_SAKUSEI DESC");
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_NORIKUSI", cdNorikusi);
