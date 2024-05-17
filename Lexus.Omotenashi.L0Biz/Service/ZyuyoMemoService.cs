@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
-                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.CdNoGyotai!=null && customerCar.NoNoSeiri!=null)
+                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri!=null)
                 {
                     ZyuyoMemoList = GetZyuyoMemoListByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
                 }

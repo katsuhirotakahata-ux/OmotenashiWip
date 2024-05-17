@@ -92,7 +92,23 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.Fill(dt, command);
                 if (dt.Rows.Count > 0)
                 {
-                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                        for (int i = 0; i < dt.Rows.Count; i++)
+                        {
+                            ZyuyoMemoDTO dto = new ZyuyoMemoDTO();
+                            
+                        try
+                        {
+                            SetZyuyoMemo(dt.Rows[i], dto);
+                            list.Add(dto);
+                        }
+                        catch(Exception ex)
+                        {
+                            Log.Error(ex);
+                            Log.Error(ex.StackTrace);
+                            return list;
+                        }
+                            
+                        }
                 }
             }
             Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL success ****************"));
@@ -136,11 +152,39 @@ namespace Lexus.Omotenashi.L0DbAccess
              
                 if (dt.Rows.Count > 0)
                 {
-                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        ZyuyoMemoDTO dto = new ZyuyoMemoDTO();
+                        try
+                        {
+                            SetZyuyoMemo(dt.Rows[i], dto);
+                            list.Add(dto);
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(ex);
+                            Log.Error(ex.StackTrace);
+                            return list;
+                        }
+                    }
                 }
             }
             Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************"));
             return list;
+        }
+        private ZyuyoMemoDTO SetZyuyoMemo(DataRow dr, ZyuyoMemoDTO dto)
+        {
+            if (dr != null)
+            {
+                decimal CdZyuyoMem = Convert.ToDecimal(dr["CD_ZYUYOMEM"]);
+                String MjZyuyoMem = Convert.ToString(dr["MJ_ZYUYOMEM"]);
+                String JymtkyMd = Convert.ToString(dr["DD_JYMTKYMD"]);
+                dto.CdZyuyoMem = CdZyuyoMem;
+                dto.MjZyuyoMem = MjZyuyoMem;
+                dto.JymtkyMd = JymtkyMd;
+
+            }
+            return dto;
         }
     }
 }
