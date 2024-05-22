@@ -623,7 +623,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 // エリアの使用区画リストを取得
                 var nums = group.Select(row => row.NoDispArea);
-                rect.DispAreaNo = nums.First();
+                rect.DispAreaNo = nums.Min();
                 // 使用セルをマーク
                 foreach (var i in nums)
                 {
