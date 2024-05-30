@@ -43,7 +43,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="zyotaiKb">状態区分</param>
         /// <param name="cameraCd">カメラコード</param>
         /// <param name="GroupId">グループID</param>
-        public void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId)
+        /// <param name="verifyScore">照合スコア</param>
+        public void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId, decimal verifyScore)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -71,6 +72,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , KB_SAKUJYO");
             sql.AppendLine("  , CD_GROUP");
             sql.AppendLine("  , FG_YUUSEN");
+            sql.AppendLine("  , CD_VERIFYSCORE");
             sql.AppendLine(")");
             sql.AppendLine("VALUES (");
             sql.AppendLine("  :CD_KAOTUTI");
@@ -92,6 +94,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , :KB_SAKUJYO");
             sql.AppendLine("  , :CD_GROUP");
             sql.AppendLine("  , :FG_YUUSEN");
+            sql.AppendLine("  , :CD_VERIFYSCORE");
             sql.AppendLine(")");
 
             command.CommandText = sql.ToString();
@@ -114,6 +117,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_GROUP", GroupId);
             command.Add(":FG_YUUSEN", L2Constant.TVWL226TConst.FG_YUUSEN.NotPrioritize);
+            command.Add(":CD_VERIFYSCORE", verifyScore);
 
             this.ExecuteNonQuery(command);
 
@@ -590,6 +594,48 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 this.ExecuteNonQuery(command);
             }
+        }
+
+        /// <summary>
+        /// 顧客関連顔情報
+        /// </summary>
+        /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <returns>顧客関連顔情報</returns>
+        public DataTable GetKokyakuKanrenKaoInfo(decimal kaoTourokuId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_KAOTUTI");
+                sb.AppendLine("  , CD_CSTMR");
+                sb.AppendLine("  , CD_KAOTOROKU");
+                sb.AppendLine("  , KB_ZOKUGARA");
+                sb.AppendLine("  , DT_SAKUSEI");
+                sb.AppendLine("  , DT_KOSIN");
+                sb.AppendLine("  , CD_SKSISYA");
+                sb.AppendLine("  , CD_KSNSYA");
+                sb.AppendLine("  , CD_SKSIKINO");
+                sb.AppendLine("  , CD_KSNKINO");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL246T");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
+
+                command.CommandText = sb.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAOTOROKU", kaoTourokuId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
         }
         #endregion
     }

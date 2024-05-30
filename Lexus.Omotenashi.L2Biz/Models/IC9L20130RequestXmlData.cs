@@ -194,6 +194,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private string outGroupId;
 
             /// <summary>
+            /// VerifyScore
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "VerifyScore", IsNullable = false)]
+            private string outVerifyScore;
+
+            /// <summary>
             /// CdKaisyaタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -282,6 +289,19 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outGroupId; }
                 set { outGroupId = value; }
+            }
+
+            /// <summary>
+            /// VerifyScoreタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "VerifyScore", IsNullable = false)]
+            public string VerifyScore
+            {
+                get { return outVerifyScore; }
+                set { outVerifyScore = value; }
             }
         }
     }
