@@ -69,6 +69,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="settingValue">スタッフ役職表示区分</param>
-        void UpdateStaffInformation(string cdKaisya, string cdTenpo,string settingValue);
+        //void UpdateStaffInformation(string cdKaisya, string cdTenpo,string settingValue);
     }
 }
