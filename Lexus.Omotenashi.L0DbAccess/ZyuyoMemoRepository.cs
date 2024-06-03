@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -30,6 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客車両情報</returns>
         public CustomerCarDTO GetCustomerInfo(string cdKaisya, decimal cdCstmr)
         {
+            Log.Trace(string.Format("★3：GetCustomerInfo SQL Begin ****************"));
             var list = new List<CustomerCarDTO>();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -56,8 +58,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (list.Count == 0 || list == null)
             {
+                Log.Trace(string.Format("★3：GetCustomerInfo SQL fail ****************"));
                 return null;
             }
+            Log.Trace(string.Format("★3：GetCustomerInfo SQL success ****************"));
             return list[0];
         }
         
@@ -69,6 +73,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客車両情報</returns>
         public List<ZyuyoMemoDTO>GetZyuyoMemoList(string cdKaisya, string cdDcstmr)
         {
+            Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -79,7 +84,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  FROM TBTEC00G@ai21j");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
-                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC,TM_SAKUSEI DESC");
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_OKYAKU", cdDcstmr);
@@ -87,9 +92,26 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.Fill(dt, command);
                 if (dt.Rows.Count > 0)
                 {
-                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                        for (int i = 0; i < dt.Rows.Count; i++)
+                        {
+                            ZyuyoMemoDTO dto = new ZyuyoMemoDTO();
+                            
+                        try
+                        {
+                            SetZyuyoMemo(dt.Rows[i], dto);
+                            list.Add(dto);
+                        }
+                        catch(Exception ex)
+                        {
+                            Log.Error(ex);
+                            Log.Error(ex.StackTrace);
+                            return list;
+                        }
+                            
+                        }
                 }
             }
+            Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL success ****************"));
             return list;
         }
 
@@ -104,6 +126,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>重要メモ情報</returns>
         public List<ZyuyoMemoDTO>GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
+            Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -117,7 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
                 sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
                 sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
-                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC,TM_SAKUSEI DESC");
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_NORIKUSI", cdNorikusi);
@@ -129,10 +152,39 @@ namespace Lexus.Omotenashi.L0DbAccess
              
                 if (dt.Rows.Count > 0)
                 {
-                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        ZyuyoMemoDTO dto = new ZyuyoMemoDTO();
+                        try
+                        {
+                            SetZyuyoMemo(dt.Rows[i], dto);
+                            list.Add(dto);
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error(ex);
+                            Log.Error(ex.StackTrace);
+                            return list;
+                        }
+                    }
                 }
             }
+            Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************"));
             return list;
+        }
+        private ZyuyoMemoDTO SetZyuyoMemo(DataRow dr, ZyuyoMemoDTO dto)
+        {
+            if (dr != null)
+            {
+                decimal CdZyuyoMem = Convert.ToDecimal(dr["CD_ZYUYOMEM"]);
+                String MjZyuyoMem = Convert.ToString(dr["MJ_ZYUYOMEM"]);
+                String JymtkyMd = Convert.ToString(dr["DD_JYMTKYMD"]);
+                dto.CdZyuyoMem = CdZyuyoMem;
+                dto.MjZyuyoMem = MjZyuyoMem;
+                dto.JymtkyMd = JymtkyMd;
+
+            }
+            return dto;
         }
     }
 }
