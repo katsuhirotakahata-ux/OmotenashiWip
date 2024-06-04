@@ -75,6 +75,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>エリア情報</returns>
         public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string type, string[] cameraCd = null) 
         {
+            L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
             SC9L20115AreaData ret = new SC9L20115AreaData();
             ret.dispAreaType = type;
             ret.kaisyaCode = kaisyaCd;
@@ -85,6 +86,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 入出庫区分の編集
             foreach (SC9L20115VisitChipData visitChip in tempVisitChipList)
             {
+                //ltcフラグ確認
+                visitChip.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitChip.CdCstmr, kaisyaCd);
                 // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
                 // 入出庫区分と名称を空固定に変更する
                 if (visitChip.KbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ

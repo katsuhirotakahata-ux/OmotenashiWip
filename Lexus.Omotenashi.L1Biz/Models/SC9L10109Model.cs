@@ -106,5 +106,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 洗車管理有無区分
         /// </summary>
         public string KbWashManage { get; set; }
+        
+        /// <summary>
+        /// LTCフラグ
+        /// </summary>
+        public string KbLtc { get; set; }
     }
 }

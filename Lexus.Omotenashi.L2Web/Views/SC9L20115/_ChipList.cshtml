@@ -29,7 +29,7 @@
             <input type="hidden" id="MjSkaoimg" value="@item.MjSkaoimg" />
             <input type="hidden" id="FgYotei" value="@item.FgYotei" />
             <input type="hidden" id="KbTemp" value="@item.KbTemp" />
-
+            <input type="hidden" id="KbLtc" value="@item.KbLtc" />
             <!-- 左ボタンエリア -->
             @if (Model.dispAreaType == "00")
             {
@@ -202,40 +202,40 @@
                                 //「代車無し」の場合
                                 if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
                                 {
-                        <div class="cstName" style="width: 490px">
-                          <div class="cstName-Mei" style="max-width: 335px" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
-                          @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                          {
-                            <span class="cstName-Keisyo">様</span>
-                          }
-                          @if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
-                          {
-                          <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
-                          }
+                                    <div class="cstName" style="width: 490px">
+                                        <div class="cstName-Mei" style="max-width: 335px" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
+                                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                                        {
+                                            <span class="cstName-Keisyo">様</span>
+                                        }
+                                        @if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
+                                        {
+                                            <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
+                                        }
 
-                        </div>
+                                    </div>
                                 }
                                 else
                                 {
-                        <div class="cstName" style="width: 490px">
-                          @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
-                          {
-                            <span class="cstName-Title">(使)</span>
-                          }
+                                    <div class="cstName" style="width: 490px">
+                                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                                        {
+                                            <span class="cstName-Title">(使)</span>
+                                        }
 
-                          <div class="cstName-Mei" style="max-width: 335px" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+                                        <div class="cstName-Mei" style="max-width: 335px" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
 
-                          @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
-                          {
-                            <span class="cstName-Keisyo">様</span>
-                            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
-                            {
-                              <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
-                            }
+                                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                                        {
+                                            <span class="cstName-Keisyo">様</span>
+                                            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
+                                            {
+                                                <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
+                                            }
 
-                          }
+                                        }
 
-                        </div>
+                                    </div>
                                 }
                             }
                             else
@@ -243,42 +243,42 @@
                                 //「代車有り」「代車来店」の場合
                                 if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
                                 {
-                        <div class="cstName">
-                          <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
+                                    <div class="cstName">
+                                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@meigiMei</div>
 
-                          @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
-                          {
-                            <span class="cstName-Keisyo">様</span>
-                            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
-                            {
-                              <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
-                            }
+                                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(meigiMei))
+                                        {
+                                            <span class="cstName-Keisyo">様</span>
+                                            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
+                                            {
+                                                <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
+                                            }
 
-                          }
+                                        }
 
-                        </div>
+                                    </div>
                                 }
                                 else
                                 {
-                        <div class="cstName">
-                          @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
-                          {
-                            <span class="cstName-Title">(使)</span>
-                          }
+                                    <div class="cstName">
+                                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                                        {
+                                            <span class="cstName-Title">(使)</span>
+                                        }
 
-                          <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
+                                        <div class="cstName-Mei" data-kbdaisya="@item.KbDaisya">@shiyoMei</div>
 
-                          @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
-                          {
-                            <span class="cstName-Keisyo">様</span>
-                            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
-                            {
-                              <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
-                            }
+                                        @if (!L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew) && !string.IsNullOrWhiteSpace(shiyoMei))
+                                        {
+                                            <span class="cstName-Keisyo">様</span>
+                                            if (L0Constant.TVWL101TConst.KB_TEMP.TEMP.Equals(item.KbTemp) && !(L2Constant.TVWL225TConst.KB_YOYAKUKOHO.Have.Equals(item.KbYoyakukoho)) && Model.dispAreaType == "00")
+                                            {
+                                                <img class="BtnInitTuti" src="@Url.Content("~/Image/SC9L20115/CancelButton.png")" />
+                                            }
 
-                          }
+                                        }
 
-                        </div>
+                                    </div>
                                 }
                                 <div class="daisyaVclName Ellipsis">@item.MjDaisyame</div>
                                 <div class="daisyaRegNum">@item.KjDRikusim @item.KbDNoSyasyu @item.CdDNoGyotaiD</div>
@@ -617,9 +617,19 @@
     //    ReceptionComplete($(this).parents(".visitChip"));
     //});
 
+    //ltcある場合、緑枠が表示される
     // 来店目的を追加したチップは、受付完了を表示状態にする
     $(".visitChip").each(function (i, elem) {
-      var cdRtt = $("#RaitenTutiId", elem).val();
+        var cdRtt = $("#RaitenTutiId", elem).val();
+        var KbLtc = $("#KbLtc", elem).val();
+        if (KbLtc == '1') {
+            var chip = $(elem)
+            chip.css("border-color", "rgb(0, 255, 0)");
+            chip.css("border-width", "7px");
+            var inner = $(elem).find(".visitChipInner");
+            inner.css("width", "1395px");
+            inner.css("height", "148px");
+        }
       if (SC9L20115.ExistsPurposeAddChips(cdRtt)) {
         var rightTarget = $(elem).find(".visitChipCompArea");
         rightTarget.animate({ right: '0px' }, { queue: false, duration: 0 });

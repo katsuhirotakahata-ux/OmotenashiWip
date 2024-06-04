@@ -18,6 +18,28 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<ZyuyoMemoModel> GetZyuyoMemoList(string cdKaisya, decimal cdCstmr);
 
 
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        ZyuyoMemoModel GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr);
 
+        /// <summary>
+        /// 基幹顧客IDで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        ZyuyoMemoModel GetZyuyoMemoNewById(string cdKaisya, string cdDcstmr);
+
+        /// <summary>
+        /// 登録コードで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        ZyuyoMemoModel GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
     }
 }

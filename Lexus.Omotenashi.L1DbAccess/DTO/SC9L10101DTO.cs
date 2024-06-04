@@ -394,5 +394,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NO_YUSEN")]
         public string NoYusen { get; set; }
+
+
+        /// <summary>
+        /// LTCフラグ
+        /// </summary>
+        public string KbLtc { get; set; }
     }
 }

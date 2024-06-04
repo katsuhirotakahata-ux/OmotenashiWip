@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -351,8 +352,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //旧代表予約IDの取得
             if (cdYoyaku == 0)
             {
-                // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
-                oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+                //重要メモ取得
+                UpdateLtcFlg(cdKaisya, cdCstmr);
+               // 予約IDがない場合、車両、顧客、予約時間から代表予約IDを取得(新規予約作成時)
+               oldRepYoyakuIdOldTime = ServiceContext.ReservationService.GetRepresentYoyakuId(cdKaisya, cdTenpo, cdVcl, cdCstmr, oldDtYoyaku, oldTmYotei);
+
             }
             else
             {
@@ -467,8 +471,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
+
                     // 予約登録（新規）
                     // 来店予定を新規作成
+
                     newYoyakuCd = InsertReservation(purpose, L1Constant.TVWL101TConst.KB_LYOYAKU.OmotenashiReservation, L1Constant.TVWL101TConst.CD_STATUS.NonVisit);
                     dto.CdYoyaku = newYoyakuCd;
                 }
@@ -1563,6 +1569,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
             return raitenData;
+        }
+
+        /// <summary>
+        /// LtcフラグををON
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客</param>
+        private int UpdateLtcFlg(string cdKaisya,decimal cdCstmr)
+        {
+            int ret = 0;
+            ZyuyoMemoModel zyuyoMemoModel = ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(cdKaisya, cdCstmr);
+            if (zyuyoMemoModel != null)
+            {
+                if (!String.IsNullOrEmpty(zyuyoMemoModel.MjZyuyoMem))
+                {
+                    string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+                    if (!String.IsNullOrEmpty(ltcValue))
+                    {
+                        string[] ltcValues = ltcValue.Split(',');
+                        bool containsAny = ltcValues.Any(s => zyuyoMemoModel.MjZyuyoMem.Contains(s));
+                        if(containsAny)
+                        {
+                            ret = this.DbContext.CustomerDetails.UpdateLtcFlag(cdCstmr, "1");
+                        }
+                    }
+                }
+            }
+            return ret;
         }
         #endregion
     }

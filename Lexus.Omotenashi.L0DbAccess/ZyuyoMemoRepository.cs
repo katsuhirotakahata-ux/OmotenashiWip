@@ -172,6 +172,104 @@ namespace Lexus.Omotenashi.L0DbAccess
             Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************"));
             return list;
         }
+
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        public ZyuyoMemoDTO GetZyuyoMemoNew(string cdKaisya, string cdDcstmr)
+        {
+           
+            var zyuyoMemoDTO = new ZyuyoMemoDTO();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_ZYUYOMEM");
+                sql.AppendLine("     , MJ_ZYUYOMEM");
+                sql.AppendLine("     , DD_JYMTKYMD");
+                sql.AppendLine("  FROM TBTEC00G@ai21j");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC,TM_SAKUSEI DESC");
+                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_OKYAKU", cdDcstmr);
+                var dt = new DataTable();
+                this.Fill(dt, command);
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        SetZyuyoMemo(dt.Rows[0], zyuyoMemoDTO);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(ex);
+                        Log.Error(ex.StackTrace);
+                    }
+
+                }
+            
+                
+            }
+            return zyuyoMemoDTO;
+        }
+
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        public ZyuyoMemoDTO GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        {
+
+            var zyuyoMemoDTO = new ZyuyoMemoDTO();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_ZYUYOMEM");
+                sql.AppendLine("     , MJ_ZYUYOMEM");
+                sql.AppendLine("     , DD_JYMTKYMD");
+                sql.AppendLine("  FROM TBTLC41G@ai21j");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
+                sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+                sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+                sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+                sql.AppendLine("   ORDER BY DD_JYMTKYMD DESC,TM_SAKUSEI DESC");
+                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_NORIKUSI", cdNorikusi);
+                command.Add(":KB_NOSYASYU", kbNosyasyu);
+                command.Add(":CD_NOGYOTAI", cdNogyotai);
+                command.Add(":NO_NOSEIRI", noNoseiri);
+                var dt = new DataTable();
+                this.Fill(dt, command);
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        SetZyuyoMemo(dt.Rows[0], zyuyoMemoDTO);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(ex);
+                        Log.Error(ex.StackTrace);
+                    }
+
+                }
+
+
+            }
+            return zyuyoMemoDTO;
+        }
+
+
         private ZyuyoMemoDTO SetZyuyoMemo(DataRow dr, ZyuyoMemoDTO dto)
         {
             if (dr != null)

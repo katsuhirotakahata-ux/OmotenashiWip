@@ -807,7 +807,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         return null;
                     }
-
                     SettingMasterModel settingKbServiceDisp = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
 
                     parameters = new Dictionary<string, string>()
@@ -867,11 +866,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     return parameters;
                 case PushAPNsNotificationTypes.WelcomeInsert:
+                    cdNotifyVisit = originalParameters.ContainsKey("TUTI") ? originalParameters["TUTI"]:null;
+                    string ltc = "";
+                    if (!String.IsNullOrEmpty(cdNotifyVisit))
+                    {
+                        ltc= DbContext.CustomerDetails.GetLtcFlgByTui(cdNotifyVisit, kaisyaCd);
+                    }
                     parameters = new Dictionary<string, string>(originalParameters)
                     {
                         { "DATE", transDate.ToString(DATE_FORMAT)},
                         { "TIPSTATUS", ((int)(originalParameters.ContainsKey("OTAICODE") ? WelcomeNew.Unselectable : WelcomeNew.Selectable)).ToString()},
-                        { "RECP_STATUS", "RECP_INCOMPLETE"}
+                        { "RECP_STATUS", "RECP_INCOMPLETE"},
+                        { "LtcFlag", ltc},
                     };
 
                     return parameters;
@@ -969,13 +975,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string category;
             string order;
             string carNumber;
+            string LtcFlag;
 
             switch (notificationType)
             {
                 case PushAPNsNotificationTypes.WelcomeInsert:
                     category = "welcome";
-                    title = "お出迎え";
-
+                    LtcFlag = TryGetText(parameters, "LtcFlag", out LtcFlag) ? LtcFlag : "";
+                    if (LtcFlag == "1")
+                    {
+                        title = "★お出迎え";
+                    }
+                    else
+                    {
+                        title = "お出迎え";
+                    }
                     if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
                         subtitle = "新規お客様";
