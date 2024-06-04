@@ -1694,34 +1694,26 @@ namespace Lexus.Omotenashi.L1Biz.Service
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
             int ret = 0;
-            ZyuyoMemoModel zyuyoMemoModel =new ZyuyoMemoModel();
-            if (!string.IsNullOrEmpty(dto.CDOKYAKU))
+            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            if (!String.IsNullOrEmpty(ltcValue))
             {
-                zyuyoMemoModel = l0Context.ZyuyoMemoService.GetZyuyoMemoNewById(dto.CdKaisya, dto.CDOKYAKU);
-            }
-            else
-            {
-                if (dto.CDNORIKUSI != null && dto.CDNOGYOTAI != null && dto.KBNOSYASYU != null && dto.NONOSEIRI != null)
+                string[] ltcValues = ltcValue.Split(',');
+                int i = 0;
+                if (!string.IsNullOrEmpty(dto.CDOKYAKU))
                 {
-                    zyuyoMemoModel=l0Context.ZyuyoMemoService.GetZyuyoMemoNewByNo(dto.CdKaisya, dto.CDNORIKUSI, dto.CDNOGYOTAI.Trim(), dto.KBNOSYASYU, dto.NONOSEIRI);
+                    i = l0Context.ZyuyoMemoService.CheckLTCById(dto.CdKaisya, dto.CDOKYAKU, ltcValues);
                 }
-            }
-            if (zyuyoMemoModel != null)
-            {
-                if (!String.IsNullOrEmpty(zyuyoMemoModel.MjZyuyoMem))
+                else
                 {
-                    if (!String.IsNullOrEmpty(zyuyoMemoModel.MjZyuyoMem)) { 
-                        string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
-                    if (!String.IsNullOrEmpty(ltcValue))
+                    if (dto.CDNORIKUSI != null && dto.CDNOGYOTAI != null && dto.KBNOSYASYU != null && dto.NONOSEIRI != null)
                     {
-                        string[] ltcValues = ltcValue.Split(',');
-                        bool containsAny = ltcValues.Any(s => zyuyoMemoModel.MjZyuyoMem.Contains(s));
-                        if (containsAny)
-                        {
-                            ret = l0db.CustomerDetails.UpdateLtcFlag((decimal)dto.CDCSTMR, "1");
-                        }
+                     i = l0Context.ZyuyoMemoService.CheckLTCByNo(dto.CdKaisya, dto.CDNORIKUSI, dto.CDNOGYOTAI.Trim(), dto.KBNOSYASYU, dto.NONOSEIRI,ltcValues);
                     }
-                    }
+                }
+                
+                if (i > 0)
+                {
+                    ret = l0db.CustomerDetails.UpdateLtcFlag((decimal)dto.CDCSTMR, "1");
                 }
             }
             return ret;

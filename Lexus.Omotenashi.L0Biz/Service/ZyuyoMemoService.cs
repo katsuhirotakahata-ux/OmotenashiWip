@@ -75,12 +75,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdCstmr">おもてなし顧客ID</param>
-        /// <returns>顧客車両情報</returns>
-        public ZyuyoMemoModel GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr)
+        /// <returns>ltc</returns>
+        public int CheckLTC(string cdKaisya, decimal cdCstmr, string[] ltcValues)
         {
             var watch = Stopwatch.StartNew();
-           
-            ZyuyoMemoModel zyuyoMemoModel = new ZyuyoMemoModel();
+            int i = -1;
             CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
             if (customerCar == null)
             {
@@ -88,17 +87,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
             {
-                zyuyoMemoModel = GetZyuyoMemoNewById(cdKaisya, customerCar.CdDcstmr);
+                i = CheckLTCById(cdKaisya, customerCar.CdDcstmr, ltcValues);
             }
             else
             {
                 if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri != null)
                 {
-                    zyuyoMemoModel = GetZyuyoMemoNewByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri);
+                    i = CheckLTCByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri,ltcValues);
                 }
             }
             Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return zyuyoMemoModel;
+            return i;
         }
 
         /// <summary>
@@ -151,17 +150,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdDcstmr">基幹顧客ID</param>
         /// <returns>顧客車両情報</returns>
-        public ZyuyoMemoModel GetZyuyoMemoNewById(string cdKaisya, string cdDcstmr)
+        public int CheckLTCById(string cdKaisya, string cdDcstmr, string[] ltcValues)
         {
-            ZyuyoMemoModel zyuyoMemo=new ZyuyoMemoModel();
-            ZyuyoMemoDTO dto = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNew(cdKaisya, cdDcstmr);
-            if (dto != null)
-            {
-                zyuyoMemo.CdZyuyoMemt = dto.CdZyuyoMem;
-                zyuyoMemo.MjZyuyoMem = dto.MjZyuyoMem;
-                zyuyoMemo.JymtkyMd=dto.JymtkyMd;
-            }
-            return zyuyoMemo;
+            int i = this.DbContext.ZyuyoMemoRepository.CheckLTC(cdKaisya, cdDcstmr, ltcValues);
+            return i;
         }
 
         /// <summary>
@@ -170,17 +162,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdDcstmr">基幹顧客ID</param>
         /// <returns>顧客車両情報</returns>
-        public ZyuyoMemoModel GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
+        public int CheckLTCByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string[] ltcValues)
         {
-            ZyuyoMemoModel zyuyoMemo = new ZyuyoMemoModel();
-            ZyuyoMemoDTO dto = this.DbContext.ZyuyoMemoRepository.GetZyuyoMemoNewByNo(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri);
-            if (dto != null)
-            {
-                zyuyoMemo.CdZyuyoMemt = dto.CdZyuyoMem;
-                zyuyoMemo.MjZyuyoMem = dto.MjZyuyoMem;
-                zyuyoMemo.JymtkyMd = dto.JymtkyMd;
-            }
-            return zyuyoMemo;
+            int i = this.DbContext.ZyuyoMemoRepository.CheckLTC(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri,ltcValues);
+            return i;
         }
     }
     }

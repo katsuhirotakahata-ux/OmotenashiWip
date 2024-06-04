@@ -1579,21 +1579,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateLtcFlg(string cdKaisya,decimal cdCstmr)
         {
             int ret = 0;
-            ZyuyoMemoModel zyuyoMemoModel = ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(cdKaisya, cdCstmr);
-            if (zyuyoMemoModel != null)
+            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            if (!String.IsNullOrEmpty(ltcValue))
             {
-                if (!String.IsNullOrEmpty(zyuyoMemoModel.MjZyuyoMem))
+                string[] ltcValues = ltcValue.Split(',');
+                int i= ServiceContext.ZyuyoMemoService.CheckLTC(cdKaisya, cdCstmr,ltcValues);
+                if (i > 0)
                 {
-                    string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
-                    if (!String.IsNullOrEmpty(ltcValue))
-                    {
-                        string[] ltcValues = ltcValue.Split(',');
-                        bool containsAny = ltcValues.Any(s => zyuyoMemoModel.MjZyuyoMem.Contains(s));
-                        if(containsAny)
-                        {
-                            ret = this.DbContext.CustomerDetails.UpdateLtcFlag(cdCstmr, "1");
-                        }
-                    }
+                    ret = this.DbContext.CustomerDetails.UpdateLtcFlag(cdCstmr, "1");
                 }
             }
             return ret;
