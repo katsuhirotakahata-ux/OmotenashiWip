@@ -570,8 +570,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, GroupId);
                                         try
                                         {
-                                            //顔通知履歴を作成する
-                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete, GroupId, VerifyScore);
+                                            if (dtKaoRec)
+                                            {
+                                                //顔通知履歴を作成する
+                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete, GroupId, VerifyScore);
+                                            }
+                                            else
+                                            {
+                                                //顔通知履歴を作成する
+                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId, VerifyScore);
+                                            }
                                         }
                                         catch (Exception ex)
                                         {
