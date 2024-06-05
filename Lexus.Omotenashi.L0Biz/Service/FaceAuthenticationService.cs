@@ -327,8 +327,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // おもてなし顧客基本の顔関連項目を更新する
                             this.DbContext.FaceAuthenticationRepository.UpdateOmotenashiCustomerFaceInfo(notifyData.CdCstmr, facedata.CdKaotoroku, facedata.MjSkaoimg, facedata.MjLkaoimg, facedata.MjSskaoimg);
                         }
-                        // 顔通知履歴のStatus修正 状態区分'4'(登録済)
-                        this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
+                        // 顔通知履歴のStatus修正 状態区分'3'(登録完了)
+                        this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete);
                         // 顧客関連顔情報をマージする
                         this.DbContext.FaceAuthenticationRepository.MergeKokyakuKanrenKaoInfo(facedata.CdKaotuti, notifyData.CdCstmr, facedata.CdKaotoroku, item.KbZokugara);
                     }
@@ -376,22 +376,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 2024/04/25 顔認証対応 ADD START
                 if (dtKaoRec)
                 {
-                    //// 紐付け解除された顔画像の顧客関連顔情報を削除する
-                    //this.DbContext.FaceAuthenticationRepository.DeleteKokyakuKanrenKaoInfo(id);
-                    //if (aftRaitenList.Count == 0)
-                    //{
-                    //    // おもてなし顧客基本の顔関連項目を更新する
-                    //    this.DbContext.FaceAuthenticationRepository.UpdateOmotenashiCustomerFaceInfo(notifyData.CdCstmr, 0, null, null, null);
-                    //}
-                    //else
-                    //{
-                    //    // 顔通知履歴の取得
-                    //    var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(aftRaitenList.First().CdKaotuti);
-                    //    // おもてなし顧客基本の顔関連項目を更新する
-                    //    this.DbContext.FaceAuthenticationRepository.UpdateOmotenashiCustomerFaceInfo(notifyData.CdCstmr, facedata.CdKaotoroku, facedata.MjSkaoimg, facedata.MjLkaoimg, facedata.MjSskaoimg);
-                    //}
-
-
                     // 紐付け解除された顔画像の顔通知履歴を取得する
                     var delFacedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(id);
                     // 紐付け解除された顔画像の顧客関連顔情報を削除する

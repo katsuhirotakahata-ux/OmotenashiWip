@@ -137,5 +137,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaoTourokuId">顔登録ID</param>
         /// <returns>取得結果</returns>
         DataTable GetKokyakuKanrenKaoInfo(decimal kaoTourokuId);
+
+        /// <summary>
+        /// 既にご本人様が来店済みか確認する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>取得結果</returns>
+        DataTable GetRaitenKyakuListPrincipal(decimal raitenTutiId);
     }
 }

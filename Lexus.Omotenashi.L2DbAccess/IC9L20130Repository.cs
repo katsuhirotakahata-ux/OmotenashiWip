@@ -625,11 +625,59 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  TVWL246T");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  CD_KAOTUTI DESC");
+
 
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAOTOROKU", kaoTourokuId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 既にご本人様が来店済みか確認する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>取得結果</returns>
+        public DataTable GetRaitenKyakuListPrincipal(decimal raitenTutiId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT");
+                sql.AppendLine("  T1.CD_RTT");
+                sql.AppendLine("  , T1.CD_KAOTUTI");
+                sql.AppendLine("  , T1.CD_CSTMR");
+                sql.AppendLine("  , T1.KN_OKYAKUSE");
+                sql.AppendLine("  , T1.KN_OKYAKUME");
+                sql.AppendLine("  , T1.KJ_OKYAKUM");
+                sql.AppendLine("  , T1.KB_ZOKUGARA");
+                sql.AppendLine("  , T1.DT_SAKUSEI");
+                sql.AppendLine("  , T1.DT_KOSIN");
+                sql.AppendLine("  , T1.CD_SKSISYA");
+                sql.AppendLine("  , T1.CD_KSNSYA");
+                sql.AppendLine("  , T1.CD_SKSIKINO");
+                sql.AppendLine("  , T1.CD_KSNKINO");
+                sql.AppendLine("FROM");
+                sql.AppendLine("  TVWL227T T1");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("  T1.CD_RTT = :CD_RTT");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
 
                 // 実行
                 this.Fill(dt, command);
