@@ -57,5 +57,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noNoseiri">登録ＮＯ整理番号</param>
         /// <returns>重要メモ情報</returns>
        ZyuyoMemoDTO GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
+
+        /// <summary>
+        /// ltc判断
+        /// </summary>
+        /// <param name="cdDcstmr">顧客ID</param>
+        /// <returns>一致したデータの数</returns>
+        int CheckLTC(string cdKaisya, string cdDcstmr, string[] ltcValues);
+
+        /// <summary>
+        /// ltc判断
+        /// </summary>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>一致したデータの数</returns>
+        int CheckLTC(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string[] ltcValues);
     }
 }
