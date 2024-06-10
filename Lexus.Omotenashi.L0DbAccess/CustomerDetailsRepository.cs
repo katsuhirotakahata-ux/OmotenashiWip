@@ -1722,45 +1722,5 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return null;
         }
-        /// <summary>
-        /// LTCフラグ取得
-        /// </summary>
-        /// <param name="tutiCd">通知ID</param>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <returns>LTCフラグ</returns>
-        public string GetLtcFlgByTui(string tutiCd, string kaisyaCd)
-        {
-            try
-            {
-                using (DbCommand command = this.Connection.CreateCommand())
-                {
-                    // SQL構築
-                    StringBuilder sql = new StringBuilder();
-                    sql.AppendLine(" SELECT T2.KB_LTC");
-                    sql.AppendLine("      FROM  TVWL225T T1");
-                    sql.AppendLine("     LEFT JOIN  TVWL010T T2");
-                    sql.AppendLine("      ON T1.CD_CSTMR=T2.CD_CSTMR");
-                    sql.AppendLine("     WHERE T1.CD_RTT   = :CD_RTT");
-                    sql.AppendLine("     AND T1.CD_KAISYA   = :CD_KAISYA");
-                    command.CommandText = sql.ToString();
-                    // パラメータ構築
-                    command.Add(":CD_RTT", tutiCd);
-                    command.Add(":CD_KAISYA", kaisyaCd);
-                    var dt = new DataTable();
-                    this.Fill(dt, command);
-
-                    if (dt.Rows.Count > 0)
-                    {
-                        return dt.Rows[0].Field<string>(0);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex);
-                Log.Error(ex.StackTrace);
-            }
-            return null;
-        }
     }
 }

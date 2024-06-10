@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -208,7 +209,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private SC9L30337Model SetCstmrInfo(CommonParameter cp, CSTMR_DTO cstmr) 
         {
             SC9L30337Model ret = new SC9L30337Model();
-
+            L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            string ltcFlg = "";
+            if (cstmr.cdMCstmr != 0)
+            {
+                ltcFlg = l0DbCon.CustomerDetails.GetLtcFlag(cstmr.cdMCstmr, cp.cdKaisya);
+            }
+            ret.KbLtc = ltcFlg;
             // パラメータ取得
             double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
             double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));

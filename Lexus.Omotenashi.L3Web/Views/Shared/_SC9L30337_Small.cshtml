@@ -24,7 +24,11 @@
     {
         warningType = 4;
     }
-
+    string ltcStyle = string.Empty;
+    if (Model.KbLtc == "1")
+    {
+        ltcStyle = "border-color: rgb(0, 255, 0);border-width:4px";
+    }
     var inTime = Model.InTime.ToString("yyyy/MM/dd HH:mm:ss");
     var outTime = (Model.OutTime.HasValue) ? Model.OutTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
     var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
@@ -34,37 +38,37 @@
     <div class="L30337-divChip @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy")"
          @* 来店通知ID           *@ data-id="@Model.Id"
          @* 車両ID               *@ data-vehicle-id="@Model.VehicleId"
-         @* 顧客ID(chip)         *@ data-customer-no="@Model.CustomerNo" 
-         @* 顧客ID(名義人)       *@ data-mcustomer-no="@Model.MCustomerNo" 
-         @* チップNo             *@ data-chip-no="@Model.ChipNo" 
+         @* 顧客ID(chip)         *@ data-customer-no="@Model.CustomerNo"
+         @* 顧客ID(名義人)       *@ data-mcustomer-no="@Model.MCustomerNo"
+         @* チップNo             *@ data-chip-no="@Model.ChipNo"
          @* チップ区分           *@ data-chip-type="@Model.ChipType"
-         @* フロアコード         *@ data-floor-code="@Model.FloorCode" 
-         @* フロア区分           *@ data-floor-kb="@Model.FloorKb" 
-         @* エリアコード         *@ data-area-code="@Model.AreaCode" 
-         @* エリア区分           *@ data-area-kb="@Model.AreaKb" 
+         @* フロアコード         *@ data-floor-code="@Model.FloorCode"
+         @* フロア区分           *@ data-floor-kb="@Model.FloorKb"
+         @* エリアコード         *@ data-area-code="@Model.AreaCode"
+         @* エリア区分           *@ data-area-kb="@Model.AreaKb"
          @* テーブルNo           *@ data-table-no="@Model.TableNo"
          @* 呈茶アラート区分     *@ data-teicyaalert-kb="@Model.TeicyaAlertKb"
          @* 呈茶同一エリア区分   *@ data-teicyaarea-kb="@Model.TeicyaAreaKb"
          @* 呈茶/再呈茶アラート表示フラグ*@ data-nteicya-flg="@Model.NTeicyaFlg"
          @* 初回呈茶指示フラグ   *@ data-fteicya-flg="@Model.FTeicyaFlg"
-         @* 作業完了フラグ       *@ data-completed="@Model.IsCompleted" 
-         @* 受付時間             *@ data-in-time="@inTime" 
-         @* 検知時間             *@ data-kenti-time="@Model.KentiTime" 
+         @* 作業完了フラグ       *@ data-completed="@Model.IsCompleted"
+         @* 受付時間             *@ data-in-time="@inTime"
+         @* 検知時間             *@ data-kenti-time="@Model.KentiTime"
          @* 戻り時間             *@ data-ret-time="@Model.RetTime" data-dtret-time="@Model.DdRetTime" data-tmret-time="@Model.tmRetTime"
-         @* 引渡予定時間         *@ data-out-time="@outTime" 
-         @* 次回呈茶時間         *@ data-tea-time="@teaTime" 
+         @* 引渡予定時間         *@ data-out-time="@outTime"
+         @* 次回呈茶時間         *@ data-tea-time="@teaTime"
          @* 応対SCコード         *@ data-sc-code="@Model.ScCode"
          @* 作業完了(各ｽﾃｰﾀｽ)    *@ data-workcomp="@Model.WorkComp"
-         @* 作業完了ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-completed="@Model.IsCheckCompleted" 
-         @* 作業遅延ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-delayed="@Model.IsCheckDelayed" 
-         @* 呈茶ﾁｪｯｸﾌﾗｸﾞ         *@ data-check-tea-time="@Model.IsCheckTeaTime" 
+         @* 作業完了ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-completed="@Model.IsCheckCompleted"
+         @* 作業遅延ﾁｪｯｸﾌﾗｸﾞ     *@ data-check-delayed="@Model.IsCheckDelayed"
+         @* 呈茶ﾁｪｯｸﾌﾗｸﾞ         *@ data-check-tea-time="@Model.IsCheckTeaTime"
          @* 同伴者人数           *@ data-companion-count="@Model.Companions.Count()"
-         @* 作業ﾁｪｯｸﾌﾗｸﾞ         *@ data-isWork="@Model.IsWork" 
-         @* 再呈茶遅延通知ﾌﾗｸﾞ   *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
-         @* 作業遅延報告通知ﾌﾗｸﾞ *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
-         @* 作業完了報告通知ﾌﾗｸﾞ *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
-         @* 再呈茶指示経過時間   *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
-         @* 作業遅延経過時間     *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
+         @* 作業ﾁｪｯｸﾌﾗｸﾞ         *@ data-isWork="@Model.IsWork"
+         @* 再呈茶遅延通知ﾌﾗｸﾞ   *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo"
+         @* 作業遅延報告通知ﾌﾗｸﾞ *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo"
+         @* 作業完了報告通知ﾌﾗｸﾞ *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo"
+         @* 再呈茶指示経過時間   *@ data-elapsed-time-tea="@Model.ElapseTimeTea"
+         @* 作業遅延経過時間     *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay"
          @* 作業完了経過時間     *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
          @* アラート状態     　　*@ data-warningtype="@warningType"
          @* 洗車管理有無区分     *@ data-washmanagementkb="@Model.WashManagementKb"
@@ -72,10 +76,9 @@
          @* 作業遅延通知区分     *@ data-noticedelaykb="@Model.NoticeDelayKb"
          @* 来店目的コード *@ data-purposecode="@Model.PurposeCode"
          @* 来店目的コード(洗車) *@ data-const-purposecode-wash="@L3Constant.DB_L2.CD_MOKUTEKI.WASH"
-         @* RFIDタグ情報         *@             data-rfid-id ="@Model.MjTagInfo"
-         @* RFIDの紐づけ日時     *@  data-rfid-liked-datetime ="@Model.DtRfidLink"
-
-         style="width:117px;">
+         @* RFIDタグ情報         *@ data-rfid-id="@Model.MjTagInfo"
+         @* RFIDの紐づけ日時     *@ data-rfid-liked-datetime="@Model.DtRfidLink"
+         style="width:117px;@ltcStyle">
         <div class="L30337-divChipSub-small">
             <div class="L30337-tdName-small">
                 <p>@Model.Name</p>

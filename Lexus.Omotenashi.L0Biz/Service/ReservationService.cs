@@ -6,6 +6,7 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -39,6 +40,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 reservation.CdNogyotaid = reservation.CdNogyotaid.Trim();
             }
+            UpdateLtcFlg(reservation);
             var reservationEntityList = new List<TVWL101TDTO>();
             reservationEntityList.Add(reservation);
 
@@ -254,6 +256,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 return "9999";
             }
+        }
+        /// <summary>
+        /// LtcフラグををON
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客</param>
+        private int UpdateLtcFlg(TVWL101TDTO dto)
+        {
+            int ret = 0;
+            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            if (!String.IsNullOrEmpty(ltcValue))
+            {
+                string[] ltcValues = ltcValue.Split(',');
+                int i = 0;
+                if (!string.IsNullOrEmpty(dto.CdOkyaku))
+                {
+                    i = ServiceContext.ZyuyoMemoService.CheckLTCById(dto.CdKaisya, dto.CdOkyaku, ltcValues);
+                }
+                else
+                {
+                    if (dto.CdNorikusi != null && dto.CdNogyotai != null && dto.KbNosyasyu!= null && dto.NoNoseiri!= null)
+                    {
+                        i = ServiceContext.ZyuyoMemoService.CheckLTCByNo(dto.CdKaisya, dto.CdNorikusi, dto.CdNogyotai.Trim(), dto.KbNosyasyu, dto.NoNoseiri, ltcValues);
+                    }
+                }
+
+                if (i > 0)
+                {
+                    ret = this.DbContext.CustomerDetails.UpdateLtcFlag(dto.CdCstmr, "1");
+                }
+            }
+            return ret;
         }
     }
 }

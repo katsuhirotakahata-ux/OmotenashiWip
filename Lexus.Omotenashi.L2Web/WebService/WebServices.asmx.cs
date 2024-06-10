@@ -1430,6 +1430,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <param name="message"></param>
         private void RunNotifyVisitService(ref string resultCode, ref string message, int kbn = -1)
         {
+            if (customerEntity != null&& carEntity != null)
+            {
+                UpdateLtcFlg();
+            }
+
             // 「来店通知」APIを用いて情報登録と各種通知
             Log.Info("情報登録及び各種通知 開始");
             resultCode = l0ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
@@ -1487,6 +1492,39 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                     notifyEntity.CdRtt);
             }
             Log.Info("情報登録及び各種通知 終了（結果：" + resultCode + "）");
+        }
+        /// <summary>
+        /// LtcフラグををON
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客</param>
+        private int UpdateLtcFlg()
+        {
+            int ret = 0;
+            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(FUNC_ID_RECV_NUMBER);
+            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            if (!String.IsNullOrEmpty(ltcValue))
+            {
+                string[] ltcValues = ltcValue.Split(',');
+                int i = 0;
+                if (!string.IsNullOrEmpty(customerEntity.CdDcstmr))
+                {
+                    i = l0ServiceContext.ZyuyoMemoService.CheckLTCById(notifyEntity.CdKaisya,customerEntity.CdDcstmr,ltcValues);
+                }
+                else
+                {
+                    if (carEntity.CdNorikusi!= null && carEntity.CdNogyotai != null && carEntity.KbNosyasyu != null && carEntity.NoNoseiri != null)
+                    {
+                        i = l0ServiceContext.ZyuyoMemoService.CheckLTCByNo(notifyEntity.CdKaisya, carEntity.CdNorikusi, carEntity.CdNogyotai.Trim(), carEntity.KbNosyasyu, carEntity.NoNoseiri, ltcValues);
+                    }
+                }
+
+                if (i > 0)
+                {
+                    ret = l0db.CustomerDetails.UpdateLtcFlag((decimal)customerEntity.CdCstmr, "1");
+                }
+            }
+            return ret;
         }
 
         /// <summary>

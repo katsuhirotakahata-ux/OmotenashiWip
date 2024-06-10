@@ -360,6 +360,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string DtRfidLink { get; set; }
 
+        /// <summary>
+        /// KbLtcフラグ
+        /// </summary>
+        public string KbLtc { get; set; }
+
 
         /// <summary>
         /// コンストラクタ
