@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using System;
@@ -116,6 +117,9 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09907
                 {
                     Log.Error(ex.ToString());
                 }
+
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
 
                 //バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L09907", DateTime.Now);

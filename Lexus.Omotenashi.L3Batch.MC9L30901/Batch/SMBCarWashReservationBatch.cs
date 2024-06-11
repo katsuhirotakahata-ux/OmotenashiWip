@@ -15,6 +15,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L3Batch
 {
@@ -63,6 +64,9 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
+
+            //バッチ処理で発生したSQLログを同期書き込み
+            LogManager.GetInstance().LogsWriteSync();
 
             //バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30901", DateTime.Now);

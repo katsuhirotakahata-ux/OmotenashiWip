@@ -9,12 +9,12 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Service;
-
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 namespace Lexus.Omotenashi.L2Batch
 {
-	/// <summary>
-	/// ゲートカメラ画像削除バッチ
-	/// </summary>s
+    /// <summary>
+    /// ゲートカメラ画像削除バッチ
+    /// </summary>s
 	class DelGCameraImgBatch
 	{
 		#region 非公開定数
@@ -82,8 +82,12 @@ namespace Lexus.Omotenashi.L2Batch
 					l2ServiceContext.BC9L20154Service.DelGCameraImgBatch(item.CdKaisya, item.CdTenpo, gCameraPicturePath, dateSeparation);
 					Log.Info(string.Format("Delete GateCamera Image End<KaisyaCode:{0}, TenpoCode:{1}>", item.CdKaisya, item.CdTenpo));
 				}
-				//バッチ処理終了をログ出力
-				Log.Info(string.Format("DelGCameraImgBatch End. "));
+
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
+
+                //バッチ処理終了をログ出力
+                Log.Info(string.Format("DelGCameraImgBatch End. "));
 			}
 			catch (Exception e)
 			{

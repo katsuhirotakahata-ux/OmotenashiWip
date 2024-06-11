@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L2Batch
 {
@@ -86,6 +87,9 @@ namespace Lexus.Omotenashi.L2Batch
                         Log.Error(string.Format("CdKaisya:{0},CdTenpo:{1},例外発生処理名:{2}", item.CdKaisya, item.CdTenpo, ex));
                     }
                 }
+
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
 
                 // バッチ処理終了時間をログ出力
                 Log.Info(string.Format("DelFaceImgBatchEnd. "));

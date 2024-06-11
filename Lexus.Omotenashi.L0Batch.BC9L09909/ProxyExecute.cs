@@ -11,6 +11,7 @@ using Lexus.Omotenashi.BC9L09909Biz.Models;
 using Lexus.Omotenashi.BC9L09909Biz.Service;
 using Lexus.Omotenashi.BC9L09909Common.InException;
 using System.Text;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09909
 {
@@ -85,6 +86,9 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09909
             }
             finally
             {
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
+
                 // プロセスの正常な終了処理を行う
                 ProcessEnd(code, errMessage);
             }
