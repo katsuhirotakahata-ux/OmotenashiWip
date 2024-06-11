@@ -1692,7 +1692,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private int UpdateLtcFlg(GetReservationBatchDTO dto)
         {
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
-            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
             int ret = 0;
             string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
             if (!String.IsNullOrEmpty(ltcValue))
@@ -1713,7 +1712,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 
                 if (i > 0)
                 {
-                    ret = l0db.CustomerDetails.UpdateLtcFlag((decimal)dto.CDCSTMR, "1");
+                    ret = l0Context.CustomerDetailsService.UpdateLtcFlag((decimal)dto.CDCSTMR, "1");
                 }
             }
             return ret;

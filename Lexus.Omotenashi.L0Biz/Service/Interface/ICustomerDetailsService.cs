@@ -34,5 +34,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         CustomerDetailsCautionListModel LoadCustomerDetailsCautionList(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, DateTime date);
 
         void CommitCustomerDetailsCautionList(CustomerDetailsCautionListModel cautionList);
+
+        int UpdateLtcFlag(decimal cdCstmr, string ltcFlag);
     }
 }

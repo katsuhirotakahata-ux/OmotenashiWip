@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -398,6 +399,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     ret = "({" + "\"ResultCode\":\"" + "0" + "\",\"CdVcl\":\"" + OutCdVcl + "\",\"CdCstmr\":\"" + OutCdCstmr + "\"})";
+                    if(OutCdCstmr != null)
+                    {
+                        UpdateLtcFlg(CdDcstmr,(decimal)OutCdCstmr, l0SvcContext);
+                    }
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
@@ -409,6 +414,34 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+        }
+        /// <summary>
+        /// LtcフラグをON
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客</param>
+        private int UpdateLtcFlg(string cdDcstmr,decimal cdCstmr, L0ServiceContext l0SvcContext)
+        {
+            int ret = 0;
+            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            if (!String.IsNullOrEmpty(ltcValue)&& cdCstmr!=0)
+            {
+                string[] ltcValues = ltcValue.Split(',');
+                int i = 0;
+                if (!string.IsNullOrEmpty(cdDcstmr))
+                {
+                    i = l0SvcContext.ZyuyoMemoService.CheckLTCById(UserInfo.CdKaisya, cdDcstmr, ltcValues);
+                }
+                else
+                {
+                    i = l0SvcContext.ZyuyoMemoService.CheckLTC(UserInfo.CdKaisya, cdCstmr, ltcValues);
+                }
+                if (i > 0)
+                {
+                    ret = l0SvcContext.CustomerDetailsService.UpdateLtcFlag(cdCstmr, "1");
+                }
+            }
+            return ret;
         }
 
         #endregion

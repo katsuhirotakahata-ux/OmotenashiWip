@@ -1501,7 +1501,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private int UpdateLtcFlg()
         {
             int ret = 0;
-            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(FUNC_ID_RECV_NUMBER);
             string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
             if (!String.IsNullOrEmpty(ltcValue))
             {
@@ -1521,7 +1520,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 if (i > 0)
                 {
-                    ret = l0db.CustomerDetails.UpdateLtcFlag((decimal)customerEntity.CdCstmr, "1");
+                    ret = l0ServiceContext.CustomerDetailsService.UpdateLtcFlag((decimal)customerEntity.CdCstmr, "1");
                 }
             }
             return ret;
