@@ -229,12 +229,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             //サービスコンテキスト生成
             L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
-            if (kbnOtai == "3"|| kbnOtai=="1")
-            {
-                L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.FUNC_ID);
-                string LtcFlg = l0db.CustomerDetails.GetLtcFlag(data.CdCstmr, data.CdKaisya);
-                Parameter["LTCFLG"] = LtcFlg;
-            }
             // 来店通知ID
             Parameter["TUTI"] = data.CdRtt.ToString();
             // 応対区分

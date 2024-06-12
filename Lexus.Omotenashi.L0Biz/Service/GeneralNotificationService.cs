@@ -890,6 +890,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     return parameters;
                 case PushAPNsNotificationTypes.WorkInsert:
+                    customerId = originalParameters.ContainsKey("CUSTOMERID") ? originalParameters["CUSTOMERID"] : null;
+                    if (!String.IsNullOrEmpty(customerId))
+                    {
+                        ltc = GetLtcFlg(Convert.ToDecimal(customerId), kaisyaCd);
+                    }
                     parameters = new Dictionary<string, string>(originalParameters)
                     {
                         { "DATE", transDate.ToString(DATE_FORMAT)},
