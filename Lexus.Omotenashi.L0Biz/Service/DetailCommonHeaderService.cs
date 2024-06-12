@@ -153,7 +153,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //    }
                 //}
             }
-
+            //Ltcフラグの取得
+            string ltcFlg = "";
+            if (dto.CdCstmr != 0)
+            {
+                ltcFlg = this.DbContext.CustomerDetails.GetLtcFlag(dto.CdCstmr, dto.CdKaisya);
+            }
+            headerInfo.KbLtc = ltcFlg;
+                
             SetModel(headerInfo, dto, ryuuiList, recall, birthdayList, nameChangeFlgScreen);
 
             return headerInfo;

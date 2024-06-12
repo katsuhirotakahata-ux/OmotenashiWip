@@ -160,6 +160,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// お客さま名漢字（デフォルト）
         /// </summary>
         public string KjOkyakuDefault { get; set; }
+
+        /// <summary>
+        /// LTCフラグ
+        /// </summary>
+        public string KbLtc { get; set; }
     }
 
 }
