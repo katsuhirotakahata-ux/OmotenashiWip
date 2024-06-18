@@ -788,7 +788,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             Dictionary<string, string> parameters;
             DateTime transDate = DateTime.Now;
-            string ltc = originalParameters.ContainsKey("LTCFLG") ? originalParameters["LTCFLG"] : "";
+
             switch (notificationType)
             {
                 case PushAPNsNotificationTypes.CustomerUpdate:
@@ -807,11 +807,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         return null;
                     }
+
                     SettingMasterModel settingKbServiceDisp = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L01, L3Constant.CD_SETTING.KB_SERVICE_DISP);
-                    if (!String.IsNullOrEmpty(customerInfo.CustomerID))
-                    {
-                        ltc = GetLtcFlg(Convert.ToDecimal(customerInfo.CustomerID), kaisyaCd);
-                    }
+
                     parameters = new Dictionary<string, string>()
                     {
                         { "DATE", transDate.ToString(DATE_FORMAT)},
@@ -843,7 +841,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {"WARNING", ""}, // Warning
                         {"BIRTHDAY", ""}, // Birthday
                         {"FGOWN", ""}, // FgOwn
-                        { "LtcFlag", ltc},//ltc
                     };
 
                     List<CustomerVisitorDTO> teicyaCustomerList = DbContext.GeneralPurposeNotification.GetTeicyaCustomer(kaisyaCd, tenpoCd, cdNotifyVisit);
@@ -870,13 +867,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     return parameters;
                 case PushAPNsNotificationTypes.WelcomeInsert:
-
                     parameters = new Dictionary<string, string>(originalParameters)
                     {
                         { "DATE", transDate.ToString(DATE_FORMAT)},
                         { "TIPSTATUS", ((int)(originalParameters.ContainsKey("OTAICODE") ? WelcomeNew.Unselectable : WelcomeNew.Selectable)).ToString()},
-                        { "RECP_STATUS", "RECP_INCOMPLETE"},
-                        { "LtcFlag", ltc},
+                        { "RECP_STATUS", "RECP_INCOMPLETE"}
                     };
 
                     return parameters;
@@ -884,22 +879,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     parameters = new Dictionary<string, string>(originalParameters)
                     {
                         { "DATE", transDate.ToString(DATE_FORMAT)},
-                        { "TIPSTATUS", SendOffStatus.Create.ToString()},
-                        { "LtcFlag", ltc},
+                        { "TIPSTATUS", SendOffStatus.Create.ToString()}
                     };
 
                     return parameters;
                 case PushAPNsNotificationTypes.WorkInsert:
-                    customerId = originalParameters.ContainsKey("CUSTOMERID") ? originalParameters["CUSTOMERID"] : null;
-                    if (!String.IsNullOrEmpty(customerId))
-                    {
-                        ltc = GetLtcFlg(Convert.ToDecimal(customerId), kaisyaCd);
-                    }
                     parameters = new Dictionary<string, string>(originalParameters)
                     {
                         { "DATE", transDate.ToString(DATE_FORMAT)},
-                        { "AREANAME", DbContext.GeneralPurposeNotification.GetBoothName(kaisyaCd, tenpoCd, originalParameters["AREA"]) },
-                        { "LtcFlag", ltc},
+                        { "AREANAME", DbContext.GeneralPurposeNotification.GetBoothName(kaisyaCd, tenpoCd, originalParameters["AREA"]) }
                     };
 
                     return parameters;
@@ -981,21 +969,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string category;
             string order;
             string carNumber;
-            string LtcFlag;
-            LtcFlag = TryGetText(parameters, "LtcFlag", out LtcFlag) ? LtcFlag : "";
+
             switch (notificationType)
             {
                 case PushAPNsNotificationTypes.WelcomeInsert:
                     category = "welcome";
+                    title = "お出迎え";
 
-                    if (LtcFlag == "1")
-                    {
-                        title = "★お出迎え";
-                    }
-                    else
-                    {
-                        title = "お出迎え";
-                    }
                     if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
                         subtitle = "新規お客様";
@@ -1009,13 +989,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
                 case PushAPNsNotificationTypes.SendOffInsert:
                     category = "sendoff";
-                    if (LtcFlag == "1")
-                    { title = "★お見送り"; }
-                    else
-                    {
-                        title = "お見送り";
-                    }
-                        if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
+                    title = "お見送り";
+
+                    if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
                         subtitle = "新規お客様";
                     }
@@ -1047,14 +1023,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         case WorkNoticeCodes.Complete:
                             category = "workComplate";
-                            if (LtcFlag == "1")
-                            {
-                                title = "★作業完了";
-                            }
-                            else
-                            {
-                                title = "作業完了";
-                            }
+                            title = "作業完了";
                             break;
                         case WorkNoticeCodes.Delayed:
                             category = "workDelay";
@@ -1062,14 +1031,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             break;
                         case WorkNoticeCodes.PresentingTea:
                             category = "workTea";
-                            if (LtcFlag == "1")
-                            {
-                                title = "★再呈茶";
-                            }
-                            else
-                            {
-                                title = "再呈茶";
-                            }
+                            title = "再呈茶";
                             break;
                         default:
                             return "";
@@ -1078,14 +1040,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
                 case PushAPNsNotificationTypes.CustomerUpdate:
                     category = "FloorMove";
-                    if (LtcFlag == "1")
-                    {
-                        title = $"★店内移動（{parameters["AREANAME"]}）";
-                    }
-                    else
-                    {
-                        title = $"店内移動（{parameters["AREANAME"]}）";
-                    }
+                    title = $"店内移動（{parameters["AREANAME"]}）";
 
                     if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
@@ -1274,15 +1229,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return Enum.TryParse(value, out result) && Enum.IsDefined(type, result);
-        }
-        private string GetLtcFlg(decimal customerId, string kaisyaCd)
-        {
-            string ltc = "";
-            if (customerId != 0)
-            {
-                ltc = DbContext.CustomerDetails.GetLtcFlag(customerId, kaisyaCd);
-            }
-            return ltc;
         }
     }
 }
