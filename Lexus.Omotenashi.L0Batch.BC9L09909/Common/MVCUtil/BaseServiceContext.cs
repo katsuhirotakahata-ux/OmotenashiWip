@@ -59,6 +59,21 @@ namespace Lexus.Omotenashi.BC9L09909Common.MVCUtil
             LoggerProvider.SetUserIdFunc(func);
         }
 
+        public void SetCdKaisyaFunc(Func<string> func)
+        {
+            this._context.SetCdKaisyaFunc(func);
+        }
+
+        public void SetCdSyozotenFunc(Func<string> func)
+        {
+            this._context.SetCdSyozotenFunc(func);
+        }
+
+        public void SetCdDealerFunc(Func<string> func)
+        {
+            this._context.SetCdDealerFunc(func);
+        }
+
         public Func<string> UserIdFunc
         {
             get { return this._userIdFunc; }

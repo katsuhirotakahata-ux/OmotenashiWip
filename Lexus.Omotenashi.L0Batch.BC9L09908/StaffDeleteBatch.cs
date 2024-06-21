@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L0Batch.BC9L09908
 {
@@ -85,6 +86,9 @@ namespace Lexus.Omotenashi.L0Batch.BC9L09908
                 {
                     Log.Error(ex.ToString());
                 }
+
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
 
                 //バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch {1}", DateTime.Now, FUNC_ID);

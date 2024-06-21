@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L1Biz.Models;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
 
 namespace Lexus.Omotenashi.L1Batch
 {
@@ -105,6 +106,9 @@ namespace Lexus.Omotenashi.L1Batch
                     // おもてなし-1203 sh.ka 2019/08/28 END
                     Environment.Exit(e.HResult);
                 }
+
+                //バッチ処理で発生したSQLログを同期書き込み
+                LogManager.GetInstance().LogsWriteSync();
 
                 // バッチ処理終了メッセージ、コンソール出力
                 Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10104", DateTime.Now);

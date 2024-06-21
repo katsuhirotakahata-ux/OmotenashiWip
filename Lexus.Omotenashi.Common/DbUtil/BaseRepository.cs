@@ -5,7 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data.Common;
 using System.Data;
+using System.Web;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.DbUtil.LogMonitoring;
+using System.Data.SqlTypes;
+using System.Reflection;
+using System.Diagnostics;
+using System.Runtime.Remoting.Contexts;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.Common.DbUtil
 {
@@ -105,7 +112,19 @@ namespace Lexus.Omotenashi.Common.DbUtil
             }
             ReplaceTableName(selectCmd);
             this.Adapter.SelectCommand = selectCmd;
-            return this.Adapter.Fill(dt);
+
+            // 経過時間を計測
+            var stopwatch = new System.Diagnostics.Stopwatch();
+            stopwatch.Start();
+
+            // 検索コマンドを実行
+            var ret = this.Adapter.Fill(dt);
+
+            // 経過時間を計測終了し、データベースログの追加
+            stopwatch.Stop();
+            AddSqlLog(stopwatch.Elapsed, selectCmd);
+
+            return ret;
         }
 
         /// <summary>
@@ -257,7 +276,17 @@ namespace Lexus.Omotenashi.Common.DbUtil
                 command.Transaction = _context.CurrentTransaction;
             }
             ReplaceTableName(command);
+
+            // 経過時間を計測
+            var stopwatch = new System.Diagnostics.Stopwatch();
+            stopwatch.Start();
+
             int ret = this.Execute(new Func<int>(() => command.ExecuteNonQuery()));
+
+            // 経過時間を計測終了し、データベースログの追加
+            stopwatch.Stop();
+            AddSqlLog(stopwatch.Elapsed, command);
+
             return ret;
         }
 
@@ -289,7 +318,17 @@ namespace Lexus.Omotenashi.Common.DbUtil
         protected object ExecuteScalar(DbCommand command)
         {
             ReplaceTableName(command);
+
+            // 経過時間を計測
+            var stopwatch = new System.Diagnostics.Stopwatch();
+            stopwatch.Start();
+
             object ret = this.Execute(new Func<object>(() => command.ExecuteScalar()));
+
+            // 経過時間を計測終了し、データベースログの追加
+            stopwatch.Stop();
+            AddSqlLog(stopwatch.Elapsed, command);
+
             return ret;
         }
 
@@ -328,5 +367,54 @@ namespace Lexus.Omotenashi.Common.DbUtil
         }
         #endregion
 
+
+        /// <summary>
+        /// SQLログの追加
+        /// </summary>
+        /// <param name="elapsed">実行時間</param>
+        /// <param name="command">DBコマンド</param>
+        protected void AddSqlLog(TimeSpan elapsed, DbCommand command)
+        {
+            StackFrame stackFrame = new StackFrame(2);
+            String methodName = stackFrame.GetMethod().ReflectedType.Name + "." + stackFrame.GetMethod().Name;
+
+            String userIpAddress = "unknown";
+            if (HttpContext.Current?.Request != null)
+            {
+                userIpAddress = HttpContext.Current.Request.UserHostAddress;
+            }
+
+            var sqlValue = InputDatabaseLog.CreateSqlDescription(command.CommandText, command.Parameters);
+
+            var cdKaisya = _context.CdKaisya;
+            var cdSyozoten = _context.CdSyozoten;
+            var cdDealer = _context.CdDealer;
+            if (cdDealer == "*****")
+            {
+                var dealer = ConfigurationManager.AppSettings["LogMonitoring.CD_DEALER"];
+                if(dealer != null)
+                {
+                    cdDealer = dealer;
+                }
+            }
+
+            // SQLログを追加
+            var log = new InputDatabaseLog(
+                DateTime.Now - elapsed,
+                DateTime.Now, 
+                elapsed,
+                methodName, 
+                "1", 
+                sqlValue,
+                LogLevel.Information, 
+                _userId, 
+                userIpAddress,
+                cdKaisya,
+                cdSyozoten,
+                cdDealer);
+
+            LogManager.GetInstance().AddLog(log);
+
+        }
     }
 }
