@@ -285,10 +285,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM  (");
-                sql.AppendLine("SELECT CD_ZYUYOMEM ");
+                sql.AppendLine("SELECT MJ_ZYUYOMEM ");
                 sql.AppendLine("  FROM TBTEC00G@ai21j");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU   AND");
+                sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU   ");
+                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
+                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
+                sql.AppendLine("   )");
+                sql.AppendLine("   WHERE  ");
                 for (int i = 0; i < ltcValues.Length; i++)
                 {
                     if (i == 0)
@@ -304,9 +308,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         sql.AppendLine(")");
                     }
                 }
-                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
-                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
-                sql.AppendLine("   )");
+
                 command.CommandText = sql.ToString();
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
@@ -335,13 +337,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM  (");
-                sql.AppendLine("SELECT CD_ZYUYOMEM  ");
+                sql.AppendLine("SELECT MJ_ZYUYOMEM  ");
                 sql.AppendLine("  FROM TBTLC41G@ai21j");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
                 sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
                 sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
-                sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI  AND");
+                sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI  ");
+                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
+                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
+                sql.AppendLine("   )");
+                sql.AppendLine("   WHERE  ");
                 for (int i = 0; i < ltcValues.Length; i++)
                 {
                     if (i == 0)
@@ -357,9 +363,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         sql.AppendLine(")");
                     }
                 }
-                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
-                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
-                sql.AppendLine("   )");
+
                 command.CommandText = sql.ToString();
                 // パラメータ構築
                 command.Add(":CD_KAISYA", cdKaisya);
