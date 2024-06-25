@@ -6,6 +6,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Api;
@@ -292,6 +293,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Parameter["TEADATE"] = data.DtTJisseki.HasValue ? dtTJisseki.ToString("yyyyMMddHHmm") : "";
             // お好み
             Parameter["TEAFAV"] = data.MjRtMemo;
+
+            L0DbAccessContext l0db = new L0DbAccessContext(ProgramId);
+            Parameter["LTCFLG"] = l0db.CustomerDetails.GetLtcFlag(data.CdCstmr, commonParam.cdKaisya);
+
             //3-1.	iPhone（AS用)へ来店通知する
             Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
             SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);
@@ -361,6 +366,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 画像URL
             if (!string.IsNullOrEmpty(data.MjSKaoImg))
                 Parameter["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + data.MjSKaoImg;
+
+            L0DbAccessContext l0db = new L0DbAccessContext(ProgramId);
+            Parameter["LTCFLG"] = l0db.CustomerDetails.GetLtcFlag(data.CdCstmr, commonParam.cdKaisya);
 
             //3-1.	iPhone（AS用)へ通知する
             Log.Info(" iPhone（AppleWatch用)へ作業完了前通知 開始");
