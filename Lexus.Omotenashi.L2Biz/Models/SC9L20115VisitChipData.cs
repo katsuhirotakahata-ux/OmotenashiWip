@@ -482,6 +482,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("KB_TEMP")]
         public string KbTemp { get; set; }
 
+        /// <summary>
+        /// ltcフラグ
+        /// </summary>
+        [Column("KB_LTC")]
+        public string KbLtc { get; set; }
 
         public string KbYoyakukoho { get; set; }
         #endregion

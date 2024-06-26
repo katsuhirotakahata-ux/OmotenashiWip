@@ -22,7 +22,14 @@
         }
     });
 </script>
-<div class="reservation-information-okyakusama">
+@{ 
+    string ltcStyle = string.Empty;
+    if (Model.KbLtc == "1")
+    {
+        ltcStyle = "border-color: rgb(0, 255, 0);border-width:5px";
+    }
+}
+<div class="reservation-information-okyakusama"  style="@ltcStyle">
     @if (string.IsNullOrWhiteSpace(Model.KjOkyakuSiyo))
     {
         <div class="reservation-information-okyakusama-name-single">

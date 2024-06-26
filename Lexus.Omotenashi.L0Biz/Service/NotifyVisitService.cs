@@ -397,7 +397,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["TANTO"] = wTantoTen;
                     //担当SCコード
                     Parameter["TANTOCODE"] = customerEntity.CdStaff;
-
+                    Parameter["LTCFLG"] = customerEntity.KbLtc;
                     //担当TS
                     Parameter["TANTOTS"] = tantoTs;
 
@@ -1707,10 +1707,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     notifyEntity.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.Same;
                 }
+
                 else
                 {
                     notifyEntity.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
                 }
+                //ltcフラグ
+                var ltcFlg = this.DbContext.CustomerDetails.GetLtcFlag(notifyEntity.CdCstmr, notifyEntity.CdKaisya);
+                customerEntity.KbLtc = ltcFlg;
                 notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
                 notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
                 notifyEntity.KjOkyakum = customerEntity.KjOkyakum;

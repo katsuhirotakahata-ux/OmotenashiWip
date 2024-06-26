@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -413,4 +414,5 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
         #endregion
     }
+   
 }

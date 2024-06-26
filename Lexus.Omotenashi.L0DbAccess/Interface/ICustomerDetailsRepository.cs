@@ -51,5 +51,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetSmbMemo(string cdKaisya, decimal cdVcl, decimal cdCstmr, DateTime date);
         void DeleteCautionList(CautionDTO caution);
         void UpdateCautionList(CautionDTO caution);
+        /// <summary>
+        /// LTCフラグをONにする
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="ltcFlag">来店者メモ</param>
+        /// <returns>更新件数</returns>
+        int UpdateLtcFlag(decimal cdCstmr, string ltcFlag);
+        /// <summary>
+        /// LTCフラグ取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns>更新件数</returns>
+        string GetLtcFlag(decimal cdCstmr, string kaisyaCd);
+
     }
 }

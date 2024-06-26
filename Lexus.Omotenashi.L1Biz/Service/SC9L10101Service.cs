@@ -119,6 +119,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 searchTextKn = Microsoft.VisualBasic.Strings.StrConv(searchText, Microsoft.VisualBasic.VbStrConv.Katakana | Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
             }
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
             model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, SC9L10101Service.MinTime, yoyskuDt, SC9L10101Service.MaxTime, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
             model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
@@ -144,6 +146,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             foreach (SC9L10101DTO dto in model.reservationList)
             {
+                if (!String.IsNullOrEmpty(dto.CdCstmr))
+                {
+                    dto.KbLtc = l0db.CustomerDetails.GetLtcFlag(Convert.ToDecimal(dto.CdCstmr),kaisyaCd);
+                }
                 // ステータスがnullの場合、未来店のステータスコードをセットする
                 if (dto.CdStatus == null)
                 {

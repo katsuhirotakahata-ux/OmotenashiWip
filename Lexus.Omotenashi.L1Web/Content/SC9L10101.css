@@ -309,6 +309,8 @@
   background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
   box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
+
+
 .already-chip {
   border-color: rgb(0, 0, 0);
   background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
@@ -776,10 +778,10 @@
 /*アイコン*/
 .chip-icons {
 	float: left;
-	width: 284px;
+	width: 250px;
 	height: 134px;
 	margin-left: 0;
-	padding: 0 36px 0 40px;
+	padding: 0 20px 0 20px;
 }
 .chip-icons .chip-icons-list {}
 .chip-icons .chip-icons-list li {

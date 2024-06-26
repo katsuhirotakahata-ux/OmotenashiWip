@@ -287,8 +287,12 @@ SC9L10101.setReservationList = function(data) {
   var todayFlag = $('#SC9L10101-datepicker').val() == todayStr;
   var rearArray = new Array();
   for (var i = 0; i < data.reservationList.length; i++) {
-    var item = data.reservationList[i];
-    var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip" data-cdyoyakus="' + item.CdYoyakus + '"></div>');
+      var item = data.reservationList[i];
+      var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip" data-cdyoyakus="' + item.CdYoyakus + '"></div>');
+      if (item.KbLtc == '1') {
+          chip.css("border-color", "rgb(0, 255, 0)");
+          chip.css("border-width", "7px");
+      }
     if (item.CdStatus == '01') {
       chip.addClass('schedule-chip');
       $('#chip-list').append(chip);

@@ -843,6 +843,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 全ての人が退店したら、通知を送信する必要がある
             // メインチップもしくは、最後のコピーチップ
             var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cp.cdKaisya, cp.cdTenpo, rtt, noChip, cstmrId);
+            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(funcId);
+            string LtcFlg = l0db.CustomerDetails.GetLtcFlag(cstmrId, cp.cdKaisya);
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
             var param = GetCommonParameter(cp);
             param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
@@ -881,7 +883,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param["RAITENJIKOKU"] = dto.Raiten.ToString("yyyyMMddHHmm");
             // 作業完了時間
             param["KANRYO"] = dto.DdSagyo + dto.TmSagyo;
-
+            param["LTCFLG"] = LtcFlg;
             wPush = SendNotify(pushId, funcId, cp, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);

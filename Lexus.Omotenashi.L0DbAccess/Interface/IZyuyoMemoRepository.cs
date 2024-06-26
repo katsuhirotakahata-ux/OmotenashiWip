@@ -26,7 +26,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdDcstmr">基幹顧客ID</param>
-        /// <returns>顧客車両情報</returns>
         List<ZyuyoMemoDTO> GetZyuyoMemoList(string cdKaisya, string cdDcstmr);
 
         /// <summary>
@@ -40,6 +39,40 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>重要メモ情報</returns>
         List<ZyuyoMemoDTO> GetZyuyoMemoListByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
 
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>重要メモ情報</returns>
+        ZyuyoMemoDTO GetZyuyoMemoNew(string cdKaisya, string cdDcstmr);
 
+        /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>重要メモ情報</returns>
+       ZyuyoMemoDTO GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri);
+
+        /// <summary>
+        /// ltc判断
+        /// </summary>
+        /// <param name="cdDcstmr">顧客ID</param>
+        /// <returns>一致したデータの数</returns>
+        int CheckLTC(string cdKaisya, string cdDcstmr, string[] ltcValues);
+
+        /// <summary>
+        /// ltc判断
+        /// </summary>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>一致したデータの数</returns>
+        int CheckLTC(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string[] ltcValues);
     }
 }

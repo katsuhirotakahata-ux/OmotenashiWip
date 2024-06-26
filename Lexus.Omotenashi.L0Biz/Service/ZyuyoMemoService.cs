@@ -71,6 +71,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>ltc</returns>
+        public int CheckLTC(string cdKaisya, decimal cdCstmr, string[] ltcValues)
+        {
+            var watch = Stopwatch.StartNew();
+            int i = -1;
+            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+            if (customerCar == null)
+            {
+                throw new ArgumentException("データ存在エラー");
+            }
+            if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
+            {
+                i = CheckLTCById(cdKaisya, customerCar.CdDcstmr, ltcValues);
+            }
+            else
+            {
+                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri != null)
+                {
+                    i = CheckLTCByNo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri,ltcValues);
+                }
+            }
+            Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return i;
+        }
+
+        /// <summary>
         /// 基幹顧客IDで重要メモ情報を取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -112,6 +142,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             Log.Trace(string.Format("★5：get GetZyuyoMemoListByNo End ****************"));
             return ZyuyoMemoList;
+        }
+
+        /// <summary>
+        /// 基幹顧客IDで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        public int CheckLTCById(string cdKaisya, string cdDcstmr, string[] ltcValues)
+        {
+            int i = this.DbContext.ZyuyoMemoRepository.CheckLTC(cdKaisya, cdDcstmr, ltcValues);
+            return i;
+        }
+
+        /// <summary>
+        /// 登録コードで最新の重要メモ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>顧客車両情報</returns>
+        public int CheckLTCByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string[] ltcValues)
+        {
+            int i = this.DbContext.ZyuyoMemoRepository.CheckLTC(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri,ltcValues);
+            return i;
         }
     }
     }

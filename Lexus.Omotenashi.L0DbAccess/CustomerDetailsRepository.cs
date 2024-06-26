@@ -8,6 +8,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -1643,6 +1644,83 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KINO", this.ProgramId);
 
             this.ExecuteNonQuery(command);
+        }
+        /// <summary>
+        /// LTCフラグをONにする
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="ltcFlag">来店者メモ</param>
+        /// <returns>更新件数</returns>
+        public int UpdateLtcFlag(decimal cdCstmr, string ltcFlag)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T ");
+                    sql.AppendLine("    SET KB_LTC  = :KB_LTC ");
+                    sql.AppendLine("      ,DT_KOSIN = SYSDATE");
+                    sql.AppendLine("     ,CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("     ,CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("  WHERE CD_CSTMR   = :CD_CSTMR ");
+                    command.CommandText = sql.ToString();
+                    // パラメータ構築
+                    command.Add(":KB_LTC", ltcFlag ?? string.Empty);
+                    command.Add(":CD_CSTMR", cdCstmr);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                Log.Error(ex.StackTrace);
+            }
+
+            return ret;
+
+        }
+        /// <summary>
+        /// LTCフラグ取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns>LTCフラグ</returns>
+        public string GetLtcFlag(decimal cdCstmr, string kaisyaCd)
+        {
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" SELECT    KB_LTC");
+                    sql.AppendLine("      FROM  TVWL010T");
+                    sql.AppendLine("     WHERE CD_CSTMR   = :CD_CSTMR ");
+                    sql.AppendLine("     AND CD_KAISYA   = :CD_KAISYA");
+                    command.CommandText = sql.ToString();
+                    // パラメータ構築
+                    command.Add(":CD_CSTMR", cdCstmr);
+                    command.Add(":CD_KAISYA", kaisyaCd);
+                    var dt = new DataTable();
+                    this.Fill(dt, command);
+
+                    if (dt.Rows.Count > 0)
+                    {
+                        return dt.Rows[0].Field<string>(0);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                Log.Error(ex.StackTrace);
+            }
+            return null;
         }
     }
 }

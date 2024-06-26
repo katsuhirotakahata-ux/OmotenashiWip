@@ -10,7 +10,9 @@ using Lexus.Omotenashi.L1DbAccess.DTO;
 using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 
 namespace Lexus.Omotenashi.L1Biz.Service
@@ -339,9 +341,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         isLexus = new L0ServiceContext(this.ProgramId).StoreTypeService.IsLexus(tempKaisya, tempTenpo);
 
                         // 項目編集してDBに書き込む
+                        //重要メモ取得
                         foreach (GetReservationBatchDTO dto in getTargetList)
                         {
                             EditDetails(param.strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain, stallNoList, isLexus);
+                            UpdateLtcFlg(dto);
                         }
 
                         Console.WriteLine("GetReservationBatch. write tenpo:{0},count:{1} ", tempTenpo, getTargetList.Count());
@@ -1679,6 +1683,39 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     throw ex;
                 }
             }
+        }
+        /// <summary>
+        /// LtcフラグををON
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客</param>
+        private int UpdateLtcFlg(GetReservationBatchDTO dto)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+            int ret = 0;
+            string ltcValue = ConfigurationManager.AppSettings["LtcValue"];
+            if (!String.IsNullOrEmpty(ltcValue))
+            {
+                string[] ltcValues = ltcValue.Split(',');
+                int i = 0;
+                if (!string.IsNullOrEmpty(dto.CDOKYAKU))
+                {
+                    i = l0Context.ZyuyoMemoService.CheckLTCById(dto.CdKaisya, dto.CDOKYAKU, ltcValues);
+                }
+                else
+                {
+                    if (dto.CDNORIKUSI != null && dto.CDNOGYOTAI != null && dto.KBNOSYASYU != null && dto.NONOSEIRI != null)
+                    {
+                     i = l0Context.ZyuyoMemoService.CheckLTCByNo(dto.CdKaisya, dto.CDNORIKUSI, dto.CDNOGYOTAI.Trim(), dto.KBNOSYASYU, dto.NONOSEIRI,ltcValues);
+                    }
+                }
+                
+                if (i > 0)
+                {
+                    ret = l0Context.CustomerDetailsService.UpdateLtcFlag((decimal)dto.CDCSTMR, "1");
+                }
+            }
+            return ret;
         }
 
         /// <summary>

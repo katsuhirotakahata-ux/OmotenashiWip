@@ -8,10 +8,10 @@
     var isMain = (Model.ChipType.Equals(L3Constant.DB.KB_RCHIP.PARENT));
 
     var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? Url.Content("~/" + PgConst.NO_IMAGE) : Model.ImagePath;
-    
+
     // 引渡時間表示データ
     string oTime = "";
-    
+
     // サービス飛び込み/洗車時
     if (Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
         Model.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT)
@@ -23,10 +23,14 @@
         // サービス飛び込み/洗車以外の目的
         oTime = GetDispDate(Model.OutTime);
     }
-
+    string ltcStyle = string.Empty;
+    if (Model.KbLtc == "1")
+    {
+        ltcStyle = "border-color: rgb(0, 255, 0);border-width:5px";
+    }
     string rTime = GetDispDate(Model.DdRetTime, Model.tmRetTime);
     string iTime = GetDispDate(Model.VisitingTime);
-    
+
     // 警告判定.
     var warningType = 0;
     if ((!Model.IsCheckCompleted) && (Model.WorkComp) && (Model.ElapseTimeComplete < DateTime.Now) && (Model.NoticeCompletedKb.Equals("1")))
@@ -108,7 +112,7 @@
 }
 
 <div class="L30337-chip-wrap">
-    <div class="L30337-divChip @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy")"
+    <div class="L30337-divChip   @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy") " style="@ltcStyle"
          @* 来店通知ID       *@ data-id="@Model.Id"
          @* 車両ID           *@ data-vehicle-id="@Model.VehicleId"
          @* 顧客ID(chip)     *@ data-customer-no="@Model.CustomerNo" 

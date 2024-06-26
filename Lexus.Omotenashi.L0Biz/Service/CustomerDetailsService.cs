@@ -1013,7 +1013,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return data;
         }
-
+        /// <summary>
+        /// LTCフラグをONにする
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="ltcFlag">ltcFlag</param>
+        /// <returns>更新件数</returns>
+        public int UpdateLtcFlag(decimal cdCstmr, string ltcFlag)
+        {
+            var ret = DbContext.CustomerDetails.UpdateLtcFlag(cdCstmr, ltcFlag);
+            return ret;
+        }
         /// <summary>
         /// 留意事項を保存します。
         /// </summary>
