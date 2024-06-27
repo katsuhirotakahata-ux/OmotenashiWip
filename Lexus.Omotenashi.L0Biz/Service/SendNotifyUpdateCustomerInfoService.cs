@@ -311,7 +311,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[FROMAREA] = fromArea;                     // 移動前エリアコード
             param[FROMTABLE] = fromTable;                   // 移動前テーブルNo
 
-            param["LTCFLG"] = DbContext.CustomerDetails.GetLtcFlag(dto.CustomerID.Value, kaisyaCd);
+            param["LTCFLG"] = dto.CustomerID == null ? null : DbContext.CustomerDetails.GetLtcFlag(dto.CustomerID.Value, kaisyaCd);
 
             // 顧客情報更新通知
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param);
