@@ -6,7 +6,7 @@
 
 @section header{
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css?201709041500")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?20240531140000")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?20240620140000")" />
   
   <script>
       var PUSH_SERVER_IP = '@WebUtil.PushServer';
@@ -19,7 +19,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709041500")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709041500")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?20240531180000")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?20240621180000")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201709041500")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108PopUp.js?201709041500")"></script>
 
@@ -120,9 +120,12 @@
                 <option value="3">入出庫区分</option>
                 <option value="4">担当SC</option>
                 <option value="5">担当ｻｰﾋﾞｽ</option>
+                <option value="6">重要メモ</option>
             </select>
-            <input type="text" id="okyaku" style="display:none"/>
-            <input type="button" id="kensaku" style="display:none"/>
+            <input type="text" id="okyaku" style="display:none" />
+            <input type="button" id="kensaku" style="display:none" />
+            <input type="text" id="zyuyoMemo" style="display:none" />
+            <input type="button" id="kensaku2" style="display:none" />
             <select id="status" class="sabFilter">
             </select>
             <select id="mokuteki" class="sabFilter" style="display:none">

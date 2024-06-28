@@ -130,10 +130,11 @@ tbody.scrollBody {
 #chip-customer-info-board-listbox .chip-customer-info-board-list table {
 	width: 100%;
 }
-#chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
-    width: 1828px;
-    display: block;
-}
+	#chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
+		width: 1810px;
+		display: block;
+		border: 0.5px solid #010101
+	}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table th {
 	font-size: 26px;
 	font-weight: normal;
@@ -338,11 +339,11 @@ tbody.scrollBody {
  */
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr.dispNoBodyRow {
     height: 63px;
-    width: 1828px;
+    width: 1809px;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table td.dispNoBodyCol {
     height: 63px;
-    width: 1828px;
+    width: 1809px;
     text-align: center;
     color: white;
     padding-top: 20px;

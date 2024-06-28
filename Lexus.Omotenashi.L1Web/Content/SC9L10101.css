@@ -120,18 +120,46 @@
   margin-left: 1px;
 }
 #okyaku {
-  float: left;
-  margin-left: 1px;
-  background: none;
-  background-image: url("../Image/input.png");
-  border: none;
-  background-size: 100% 100%;
-  width: 168px;
-  height: 44px;
-  padding-left: 10px!important;
-  background-color:transparent!important;
-  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-  font-size: 22px;
+    float: left;
+    margin-left: 1px;
+    background: none;
+    background-image: url("../Image/input.png");
+    border: none;
+    background-size: 100% 100%;
+    width: 168px;
+    height: 44px;
+    padding-left: 10px !important;
+    background-color: transparent !important;
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size: 22px;
+}
+
+#kensaku2 {
+    margin-top: 2.5px;
+    margin-left: 2px;
+    float: left;
+    padding: 0px;
+    background: none;
+    background-image: url("../Image/kensaku.png");
+    border: none;
+    background-size: 100% 100%;
+    width: 70px;
+    height: 40.5px;
+    cursor: pointer;
+}
+#zyuyoMemo {
+    float: left;
+    margin-left: 1px;
+    background: none;
+    background-image: url("../Image/input.png");
+    border: none;
+    background-size: 100% 100%;
+    width: 168px;
+    height: 44px;
+    padding-left: 10px !important;
+    background-color: transparent !important;
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size: 22px;
 }
 #kensaku {
   margin-top: 2.5px;

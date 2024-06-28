@@ -28,7 +28,12 @@
         {
             foreach (var item in @Model.taitenCustomers)
             {
-                <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr">
+                string ltcStyle = string.Empty;
+                if (item.KbLtc == "1")
+                {
+                    ltcStyle = "border-color: rgb(0, 255, 0);border-width:6px";
+                }
+                <tr class="customerRow" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr"   style="@ltcStyle">
                     <!--<td >@item.NoRchip</td>-->
                     <td class="visitingtime" data-dt="@item.DtKentiFull">@item.DtKenti</td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>

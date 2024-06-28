@@ -74,5 +74,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noNoseiri">登録ＮＯ整理番号</param>
         /// <returns>一致したデータの数</returns>
         int CheckLTC(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string[] ltcValues);
+
+        int SearchZyuyo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string searchText);
+
+        int SearchZyuyo(string cdKaisya, string cdDcstmr, string searchText);
     }
 }

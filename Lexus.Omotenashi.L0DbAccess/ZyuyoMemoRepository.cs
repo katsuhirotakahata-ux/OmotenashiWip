@@ -378,6 +378,81 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        /// <summary>
+        /// 文字列含むかどうかを判断
+        /// </summary>
+        /// <param name="cdNorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="cdNogyotai">登録ＮＯ業態コード</param>
+        /// <param name="kbNosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="noNoseiri">登録ＮＯ整理番号</param>
+        /// <returns>一致したデータの数</returns>
+        public int SearchZyuyo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string searchText)
+        {
+            int count = -1;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT COUNT(*)");
+                sql.AppendLine("  FROM  (");
+                sql.AppendLine("SELECT MJ_ZYUYOMEM  ");
+                sql.AppendLine("  FROM TBTLC41G@ai21j");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_NORIKUSI = :CD_NORIKUSI");
+                sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+                sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+                sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI  ");
+                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
+                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
+                sql.AppendLine("   )");
+                sql.AppendLine("WHERE   INSTR(TO_SINGLE_BYTE(UPPER(MJ_ZYUYOMEM)),(TO_SINGLE_BYTE(UPPER('" + searchText + "')))) >0 ");
+                command.CommandText = sql.ToString();
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_NORIKUSI", cdNorikusi);
+                command.Add(":KB_NOSYASYU", kbNosyasyu);
+                command.Add(":CD_NOGYOTAI", cdNogyotai);
+                command.Add(":NO_NOSEIRI", noNoseiri);
+
+                // 実行
+                count = Convert.ToInt32(this.ExecuteScalar(command));
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// 文字列含むかどうかを判断
+        /// </summary>
+        /// <param name="cdDcstmr">顧客ID</param>
+        /// <returns>一致したデータの数</returns>
+        public int SearchZyuyo(string cdKaisya, string cdDcstmr, string　searchText)
+        {
+            int count = -1;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT COUNT(*)");
+                sql.AppendLine("  FROM  (");
+                sql.AppendLine("SELECT MJ_ZYUYOMEM ");
+                sql.AppendLine("  FROM TBTEC00G@ai21j");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_OKYAKU = :CD_OKYAKU");
+                sql.AppendLine("   ORDER BY DT_KOSIN DESC");
+                sql.AppendLine("   FETCH FIRST 1 ROWS ONLY");
+                sql.AppendLine("   )");
+                sql.AppendLine("WHERE   INSTR(TO_SINGLE_BYTE(UPPER(MJ_ZYUYOMEM)),(TO_SINGLE_BYTE(UPPER('" + searchText + "')))) >0 ");
+                command.CommandText = sql.ToString();
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_OKYAKU", cdDcstmr);
+
+                // 実行
+                count = Convert.ToInt32(this.ExecuteScalar(command));
+            }
+            return count;
+        }
+
         private ZyuyoMemoDTO SetZyuyoMemo(DataRow dr, ZyuyoMemoDTO dto)
         {
             if (dr != null)

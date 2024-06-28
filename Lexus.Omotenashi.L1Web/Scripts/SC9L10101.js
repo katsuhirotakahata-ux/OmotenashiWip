@@ -939,6 +939,8 @@ $(function() {
       $('#katudo').hide();
       $('#tanto').hide();
       $('#service').hide();
+      $('#zyuyoMemo').hide();
+      $('#kensaku2').hide();
       $('.reservation-chip').show();
     } else if (optionText == '1') {
       SC9L10101.kensakuFlag = 0;
@@ -949,6 +951,8 @@ $(function() {
       $('#katudo').hide();
       $('#tanto').hide();
       $('#service').hide();
+      $('#zyuyoMemo').hide();
+      $('#kensaku2').hide();
       $('#status').val('01').change();
     } else if (optionText == '2') {
       SC9L10101.kensakuFlag = 0;
@@ -959,6 +963,8 @@ $(function() {
       $('#katudo').hide();
       $('#tanto').hide();
       $('#service').hide();
+      $('#zyuyoMemo').hide();
+      $('#kensaku2').hide();
       $('#mokuteki').val('すべて').change();
     } else if (optionText == '3') {
       SC9L10101.kensakuFlag = 0;
@@ -968,7 +974,9 @@ $(function() {
       $('#mokuteki').hide();
       $('#katudo').show();
       $('#tanto').hide();
-      $('#service').hide();
+        $('#service').hide();
+        $('#zyuyoMemo').hide();
+        $('#kensaku2').hide();
       $('#katudo').val('すべて').change();
     } else if (optionText == '4') {
       SC9L10101.kensakuFlag = 0;
@@ -978,7 +986,9 @@ $(function() {
       $('#mokuteki').hide();
       $('#katudo').hide();
       $('#tanto').show();
-      $('#service').hide();
+        $('#service').hide();
+        $('#zyuyoMemo').hide();
+        $('#kensaku2').hide();
       $('#tanto').val('すべて').change();
     } else if (optionText == '5') {
       SC9L10101.kensakuFlag = 0;
@@ -988,9 +998,23 @@ $(function() {
       $('#mokuteki').hide();
       $('#katudo').hide();
       $('#tanto').hide();
-      $('#service').show();
+        $('#service').show();
+        $('#zyuyoMemo').hide();
+        $('#kensaku2').hide();
       $('#service').val('すべて').change();
-    }
+      }else if (optionText == '6') {
+        $('#zyuyoMemo').val('');
+        $('#zyuyoMemo').show();
+          $('#kensaku2').show();
+        $('#status').hide();
+        $('#okyaku').hide();
+        $('#kensaku').hide();
+          $('#mokuteki').hide();
+          $('#katudo').hide();
+          $('#tanto').hide();
+          $('#service').hide();
+          $('.reservation-chip').show();
+      }
   });
   // 表示切り替え機能
   $('.sabFilter').change(function() {
@@ -1067,6 +1091,40 @@ $(function() {
       }
     }
   });
+    // 重要メモ検索機能
+    $('#kensaku2').click(function () {
+        SC9L10101.kensakuFlag = 1;
+        var zyuyoMemo = $('#zyuyoMemo').val().replace(/\s+/g, '');
+        if (zyuyoMemo.trim() === '') {
+            alert('キーワードを入力してください！');
+            return;
+        }
+        var postParam = {
+            reservationList: SC9L10101.reservationList,
+            searchText: zyuyoMemo
+        };
+        $('.reservation-chip').hide();
+        SC9L10101.tryAjax({
+            type: 'POST',
+            url: SC9L10101.controllerPath + '/SearchZyuyo',
+            data: JSON.stringify(postParam),
+            contentType: 'application/json',
+            success: function (data) {
+                if (data != null && data.length > 0) {
+                    for (var i = 0; i < data.length; i++) {
+                        // 重要メモに検索文字が含まれていたら表示
+                            $('#' + data[i]).show();
+                            continue;
+                    }
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.error(XMLHttpRequest);
+                alert('重要メモの検索に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            }
+        })
+
+    });
   // グラフ表示
   $('#graph-open').click(function () {
     SC9L10101.openGraphDialog();
