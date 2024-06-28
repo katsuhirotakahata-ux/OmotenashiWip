@@ -197,8 +197,8 @@ namespace Lexus.Omotenashi.BC9L09906Common.DbUtil
                     p.SetValue(dto, Int32.TryParse(val.ToString(), out o) ? Int32.Parse(val.ToString()) : val);
                     break;
                 case "System.Decimal":
-                    int d;
-                    p.SetValue(dto, Int32.TryParse(val.ToString(), out d) ? Convert.ToDecimal(val.ToString()) : val);
+                    decimal d;
+                    p.SetValue(dto, Decimal.TryParse(val.ToString(), out d) ? Convert.ToDecimal(val.ToString()) : val);
                     break;
                 case "System.DateTime":
                     DateTime dt;
