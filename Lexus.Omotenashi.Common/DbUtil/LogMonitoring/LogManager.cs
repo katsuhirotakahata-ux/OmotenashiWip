@@ -201,7 +201,7 @@ namespace Lexus.Omotenashi.Common.DbUtil.LogMonitoring
             {
                 // DB登録失敗時はCSVファイルに出力
                 var logsCsvWriter = new LogsCsvFileWriter(logs);
-                logsCsvWriter.WriteToFile();
+                //logsCsvWriter.WriteToFile();
             }
         }
 
