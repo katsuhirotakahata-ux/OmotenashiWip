@@ -417,6 +417,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         //おもてなし-979 p.sandymyat 2019/01/07 add end
 
         /// <summary>
+        /// LTCフラグ ON
+        /// </summary>
+        private const string LTC_FLG_ON = "1";
+
+        /// <summary>
         /// Pushサービスで通知します。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -969,12 +974,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string category;
             string order;
             string carNumber;
+            string ltcFlg;
 
             switch (notificationType)
             {
                 case PushAPNsNotificationTypes.WelcomeInsert:
                     category = "welcome";
-                    title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}お出迎え";
+                    title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お出迎え";
 
                     if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
@@ -989,7 +995,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
                 case PushAPNsNotificationTypes.SendOffInsert:
                     category = "sendoff";
-                    title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}お見送り";
+                    title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}お見送り";
 
                     if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
@@ -1023,15 +1029,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         case WorkNoticeCodes.Complete:
                             category = "workComplate";
-                            title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}作業完了";
+                            title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}作業完了";
                             break;
                         case WorkNoticeCodes.Delayed:
                             category = "workDelay";
-                            title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}作業遅延";
+                            title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}作業遅延";
                             break;
                         case WorkNoticeCodes.PresentingTea:
                             category = "workTea";
-                            title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}再呈茶";
+                            title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}再呈茶";
                             break;
                         default:
                             return "";
@@ -1040,7 +1046,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
                 case PushAPNsNotificationTypes.CustomerUpdate:
                     category = "FloorMove";
-                    title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}店内移動（{parameters["AREANAME"]}）";
+                    title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}店内移動（{parameters["AREANAME"]}）";
 
                     if (!TryGetText(parameters, "KANAMEI", out subtitle) && !TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
@@ -1055,7 +1061,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
                 case PushAPNsNotificationTypes.BeforeCompleteNotify:
                     category = "beforeNotifyComplete";
-                    title = $"{(TryGetText(parameters, "LTCFLG", out _) ? "★" : "")}作業完了前通知";
+                    title = $"{(TryGetText(parameters, "LTCFLG", out ltcFlg) && ltcFlg == LTC_FLG_ON ? "★" : "")}作業完了前通知";
 
                     if (!TryGetText(parameters, "KANJIMEI", out subtitle))
                     {
