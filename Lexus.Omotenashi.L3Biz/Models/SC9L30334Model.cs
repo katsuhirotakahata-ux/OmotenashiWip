@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
 using Lexus.Omotenashi.L3Biz.Common;
 using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
-
+using Lexus.Omotenashi.L0DbAccess;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -133,6 +133,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 退店日時
             /// </summary>
             public string DdTaiten { get; set; }
+
+
+            /// <summary>
+            /// LTCフラグ
+            /// </summary>
+            public string KbLtc { get; set; }
         }
 
         /// <summary>
@@ -175,6 +181,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
                     data.DdTaiten = visitor.DdTaiten.ToString("H:mm");
+                    if (visitor.CdCstmr != 0)
+                    {
+                        L0DbAccessContext l0DbCon = new L0DbAccessContext("SC9L30334");
+                        data.KbLtc= l0DbCon.CustomerDetails.GetLtcFlag(visitor.CdCstmr, kaisyaCd);
+                    }
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();

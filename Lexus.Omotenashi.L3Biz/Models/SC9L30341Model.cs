@@ -14,6 +14,7 @@ using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEK
 using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT;
 using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
 using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
+using Lexus.Omotenashi.L0DbAccess;
 
 namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
 {
@@ -266,6 +267,10 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
             /// 顔画像(S)パス
             /// </summary>
             public string MjSkaoImg { get; set; }
+            /// <summary>
+            /// LTCフラグ
+            /// </summary>
+            public string KbLtc { get; set; }
         }
 
         /// <summary>
@@ -278,7 +283,7 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
         /// <summary>
         /// パラメータを設定
         /// </summary>
-        public void setParameter(List<SC9L30341_Visitor_DTO> visitorDTO, string washManage)
+        public void setParameter(List<SC9L30341_Visitor_DTO> visitorDTO, string washManage,string kaisyaCd)
         {
             //セルフ洗車モードが有効か？
             var isSelfWashEnabled = L0Constant.TVWL003MConst.L0.WashManageKbn.SELF.Equals(washManage);
@@ -343,6 +348,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30341
                     data.MjPArea    = visitor.MjPArea;
                     data.MjBiko     = visitor.MjBiko;
                     data.CdVcl      = visitor.CdVcl;
+                    if (visitor.CdCstmr != 0)
+                    {
+                        L0DbAccessContext l0DbCon = new L0DbAccessContext("SC9L30334");
+                        data.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitor.CdCstmr, kaisyaCd);
+                    }
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();

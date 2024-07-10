@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             SC9L30341Model ResultData = new SC9L30341Model();
 
-            ResultData.setParameter(customerList, washManage);
+            ResultData.setParameter(customerList, washManage,cp.cdKaisya);
             ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(customerList, washManage);
+            ResultData.setParameter(customerList, washManage,cp.cdKaisya);
             ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 
@@ -190,7 +190,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cp.cdKaisya, cp.cdTenpo, target, word, rttId, chipNo, isKanji);
 
             SC9L30341Model ResultData = new SC9L30341Model();
-            ResultData.setParameter(customerList, washManage);
+            ResultData.setParameter(customerList, washManage, cp.cdKaisya);
             ResultData.WashManage = washManage;
             ResultData.Result = ReturnCode.SUCCESS;
 

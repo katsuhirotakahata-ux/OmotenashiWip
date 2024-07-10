@@ -167,6 +167,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int i = this.DbContext.ZyuyoMemoRepository.CheckLTC(cdKaisya, cdNorikusi, cdNogyotai, kbNosyasyu, noNoseiri,ltcValues);
             return i;
         }
+        /// <summary>
+        /// 最新の重要メモには文字列が含まれるかを判断
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>ltc</returns>
+        public int SearchZyuyo(string cdKaisya, decimal cdCstmr, string searchText)
+        {
+            var watch = Stopwatch.StartNew();
+            int i = -1;
+            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+            if (customerCar == null)
+            {
+                throw new ArgumentException("データ存在エラー");
+            }
+            if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
+            {
+                i = this.DbContext.ZyuyoMemoRepository.SearchZyuyo(cdKaisya, customerCar.CdDcstmr, searchText);
+            }
+            else
+            {
+                if (customerCar.CdNoRikusi != null && customerCar.CdNoGyotai != null && customerCar.KbNoSyasyu != null && customerCar.NoNoSeiri != null)
+                {
+                    i = this.DbContext.ZyuyoMemoRepository.SearchZyuyo(cdKaisya, customerCar.CdNoRikusi, customerCar.CdNoGyotai.Trim(), customerCar.KbNoSyasyu, customerCar.NoNoSeiri, searchText);
+                }
+            }
+            Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return i;
+        }
+
     }
     }
 

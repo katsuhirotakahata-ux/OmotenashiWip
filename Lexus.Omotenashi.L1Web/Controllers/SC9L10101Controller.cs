@@ -124,7 +124,39 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             return content;
         }
+        /// <summary>
+        /// 重要メモ検索
+        /// </summary>
+        /// <param name="searchText">検索内容</param>
+        /// <returns>結果オブジェクト</returns>
+        [HttpPost]
+        public ActionResult SearchZyuyo(List<SC9L10101DTO> reservationList , string searchText)
+        {
 
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. searchText:{0},reservationList:{1}", searchText, reservationList));
+            List<string>cdYoyakus = new List<string>();
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
+            if (reservationList != null&&reservationList.Count > 0&&!String.IsNullOrEmpty(searchText))
+            {
+                foreach (SC9L10101DTO dto in reservationList)
+                {
+                    if (!string.IsNullOrEmpty(dto.CdCstmr))
+                    {
+                      int  i= l0Context.ZyuyoMemoService.SearchZyuyo(this.UserInfo.CdKaisya, Convert.ToDecimal(dto.CdCstmr.Trim()),searchText);
+                        if(i > 0){
+                            cdYoyakus.Add(dto.CdYoyaku);
+                            continue;
+                        }
+                    }
+                }
+            }
+            var content = Content(JsonConvert.SerializeObject(cdYoyakus), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
         /// <summary>
         /// グラフ表示処理
         /// </summary>

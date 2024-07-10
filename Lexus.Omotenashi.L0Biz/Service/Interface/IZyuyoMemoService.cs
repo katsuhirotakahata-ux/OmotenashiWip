@@ -6,7 +6,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     /// <summary>
     /// 重要メモ操作サービスのインターフェース
     /// </summary>
-   public interface IZyuyoMemoService
+    public interface IZyuyoMemoService
     {
 
         /// <summary>
@@ -40,5 +40,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya">会社コード</param>
         /// <returns>LTC判断</returns>
         int CheckLTCByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri, string[] ltcValues);
+
+        /// <summary>
+        /// 最新の重要メモには文字列が含まれるかを判断
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        /// <returns>ltc</returns>
+        int SearchZyuyo(string cdKaisya, decimal cdCstmr, string searchText);
     }
-}
+};
