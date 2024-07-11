@@ -1096,7 +1096,7 @@ $(function() {
         SC9L10101.kensakuFlag = 1;
         var zyuyoMemo = $('#zyuyoMemo').val().replace(/\s+/g, '');
         if (zyuyoMemo.trim() === '') {
-            alert('キーワードを入力してください！');
+            $('.reservation-chip').show();
             return;
         }
         var postParam = {
