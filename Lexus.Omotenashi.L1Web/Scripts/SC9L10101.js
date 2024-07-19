@@ -1099,8 +1099,15 @@ $(function() {
             $('.reservation-chip').show();
             return;
         }
+        var reservationList = new Array();
+        if (SC9L10101.reservationList != null && SC9L10101.reservationList.length > 0) {
+            for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+                var reservation = SC9L10101.reservationList[i];
+                reservationList.push({ CdYoyaku: reservation.CdYoyaku, CdCstmr: reservation.CdCstmr });
+            }
+        } 
         var postParam = {
-            reservationList: SC9L10101.reservationList,
+            reservationList: reservationList,
             searchText: zyuyoMemo
         };
         $('.reservation-chip').hide();
