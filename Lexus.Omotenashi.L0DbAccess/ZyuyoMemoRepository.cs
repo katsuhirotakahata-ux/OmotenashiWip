@@ -425,7 +425,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdDcstmr">顧客ID</param>
         /// <returns>一致したデータの数</returns>
-        public int SearchZyuyo(string cdKaisya, string cdDcstmr, string　searchText)
+        public int SearchZyuyo(string cdKaisya, string cdDcstmr, string searchText)
         {
             int count = -1;
 
