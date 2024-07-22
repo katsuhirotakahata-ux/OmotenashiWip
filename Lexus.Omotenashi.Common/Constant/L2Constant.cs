@@ -765,6 +765,47 @@ namespace Lexus.Omotenashi.Common.Constant
 
         }
 
+        /// <summary>
+        /// 顧客関連顔情報クラス
+        /// </summary>
+        public static class TVWL246TConst
+        {
+            /// <summary>
+            /// 続柄区分
+            /// </summary>
+            public static class KB_ZOKUGARA
+            {
+                /// <summary>
+                /// ご本人
+                /// </summary>
+                public static readonly string Principal = "0";
+
+                /// <summary>
+                /// 配偶者
+                /// </summary>
+                public static readonly string Spouse = "1";
+
+                /// <summary>
+                /// お子様
+                /// </summary>
+                public static readonly string Child = "2";
+
+                /// <summary>
+                /// ご両親
+                /// </summary>
+                public static readonly string Parents = "3";
+
+                /// <summary>
+                /// ご友人
+                /// </summary>
+                public static readonly string Friend = "4";
+
+                /// <summary>
+                /// その他
+                /// </summary>
+                public static readonly string Other = "9";
+            }
+        }
         #endregion
     }
 }

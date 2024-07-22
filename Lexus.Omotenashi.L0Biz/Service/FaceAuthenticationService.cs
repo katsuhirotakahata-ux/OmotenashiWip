@@ -54,6 +54,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         }
 
+        /// <summary>
+        /// 顔認証使用有無  // 2024/05/15 顔認証設定追加対応 ADD
+        /// </summary>
+        public static class FaceAuthenticatonKbn
+        {
+            /// <summary>
+            /// 業務ブロックコード
+            /// </summary>
+            public static readonly string CdGmBlock = "L02";
+
+            /// <summary>
+            /// 設定値コード
+            /// </summary>
+            public static readonly string CdSetting = "0016";
+
+            /// <summary>
+            /// 顔認証有
+            /// </summary>
+            public static readonly string ON = "1";
+
+            /// <summary>
+            /// 顔認証無
+            /// </summary>
+            public static readonly string OFF = "0";
+        }
         #endregion
 
         #region 公開関数
@@ -231,6 +256,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // ご本人様が入れ替わったときように保持しておく
             decimal principalCdCstmr = 0;
 
+            // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する  // 2024/05/15 顔認証設定追加対応 ADD
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            var setting = l0ServiceContext.SettingMaster.GetSettingMaster(notifyData.CdKaisya, notifyData.CdTenpo, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdSetting);
+            bool dtKaoRec = false;
+            if (setting != null && setting.SettingValue == FaceAuthenticatonKbn.ON)
+            {
+                dtKaoRec = true;
+            }
+
             foreach (var item in data.FaceChipList)
             {
                 bool isAvatar = this.DbContext.FaceAuthenticationRepository.IsAvatarIcon(notifyData.CdKaisya,
@@ -267,6 +301,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (notifyData.CdCstmr == item.CdCstmr)
                     {
                         this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, principalCdCstmr, item.KbZokugara);
+                        if (item.CdKaotoroku != 0 && dtKaoRec)
+                        {
+                            // 顧客関連顔情報をマージする
+                            this.DbContext.FaceAuthenticationRepository.MergeKokyakuKanrenKaoInfo(item.CdKaotuti, notifyData.CdCstmr, item.CdKaotoroku, item.KbZokugara);
+                        }
                     }
                     else
                     {
@@ -277,10 +316,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (!isAvatar)
                 {
-                    // 顔通知履歴のStatus修正
-                    this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
-
+                    // 2024/04/25 顔認証対応 EDIT START
+                    // 顔通知履歴の取得
                     var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(item.CdKaotuti);
+
+                    if (facedata.CdKaotoroku != 0 && dtKaoRec)
+                    {
+                        if (item.KbZokugara == L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal)
+                        {
+                            // おもてなし顧客基本の顔関連項目を更新する
+                            this.DbContext.FaceAuthenticationRepository.UpdateOmotenashiCustomerFaceInfo(notifyData.CdCstmr, facedata.CdKaotoroku, facedata.MjSkaoimg, facedata.MjLkaoimg, facedata.MjSskaoimg);
+                        }
+                        // 顔通知履歴のStatus修正 状態区分'3'(登録完了)
+                        this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete);
+                        // 顧客関連顔情報をマージする
+                        this.DbContext.FaceAuthenticationRepository.MergeKokyakuKanrenKaoInfo(facedata.CdKaotuti, notifyData.CdCstmr, facedata.CdKaotoroku, item.KbZokugara);
+                    }
+                    else
+                    {
+                        // 顔通知履歴のStatus修正 状態区分'1'(連携前)
+                        this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+                    }
+                    // 2024/04/25 顔認証対応 EDIT END
 
                     // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
                     this.DbContext.FaceAuthenticationRepository.DeleteFacePicSameGroupId(item.CdKaotuti, facedata.CdGroup);
@@ -315,6 +372,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 紐付解除された顔画像と同一グループIDの顔画像が紐づいていない場合
                     this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                 }
+
+                // 2024/04/25 顔認証対応 ADD START
+                if (dtKaoRec)
+                {
+                    // 紐付け解除された顔画像の顔通知履歴を取得する
+                    var delFacedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(id);
+                    // 紐付け解除された顔画像の顧客関連顔情報を削除する
+                    this.DbContext.FaceAuthenticationRepository.DeleteKokyakuKanrenKaoInfo(notifyData.CdCstmr, delFacedata.CdKaotoroku);
+                    if (aftRaitenList.Count == 0)
+                    {
+                        // おもてなし顧客基本の顔関連項目を更新する
+                        this.DbContext.FaceAuthenticationRepository.UpdateOmotenashiCustomerFaceInfo(notifyData.CdCstmr, 0, null, null, null);
+                    }
+                    else
+                    {
+                        // 顔通知履歴の取得
+                        var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(aftRaitenList.First().CdKaotuti);
+                        // おもてなし顧客基本の顔関連項目を更新する
+                        this.DbContext.FaceAuthenticationRepository.UpdateOmotenashiCustomerFaceInfo(notifyData.CdCstmr, facedata.CdKaotoroku, facedata.MjSkaoimg, facedata.MjLkaoimg, facedata.MjSskaoimg);
+                    }
+                }
+                // 2024/04/25 顔認証対応 ADD END
             }
 
             //// 受付完了の場合

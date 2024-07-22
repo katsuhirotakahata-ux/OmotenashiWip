@@ -61,6 +61,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KbZyoutai { get; set; }
 
         /// <summary>
+        /// 顔画像(SS)パス
+        /// </summary>
+        [Column("MJ_SSKAOIMG")]
+        public string MjSskaoimg { get; set; }
+
+        /// <summary>
         /// グループID
         /// </summary>
         [Column("CD_GROUP")]

@@ -202,5 +202,38 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="fgYuusen">優先表示フラグ</param>
         /// <returns></returns>
         int SetPrioritySetting(decimal cdKaotuti, string fgYuusen);
+
+        /// <summary>
+        /// おもてなし顧客基本の顔関連情報更新
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdKaotoroku">顔登録ID</param>
+        /// <param name="mjSkaoimg">顔画像(S)パス</param>
+        /// <param name="mjLkaoimg">顔画像(L)パス</param>
+        /// <param name="mjSskaoimg">顔画像(SS)パス</param>
+        /// <returns></returns>
+        int UpdateOmotenashiCustomerFaceInfo(decimal cdCstmr, decimal cdKaotoroku, string mjSkaoimg, string mjLkaoimg, string mjSskaoimg);
+
+        /// <summary>
+        /// 顧客関連顔情報を取得する
+        /// </summary>
+        /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <returns>取得結果</returns>
+        DataTable GetKokyakuKanrenKaoInfo(decimal kaoTourokuId);
+
+        /// <summary>
+        /// 顧客関連顔情報をマージする
+        /// </summary>
+        /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <returns>取得結果</returns>
+        int MergeKokyakuKanrenKaoInfo(decimal IdKaotuti, decimal cdCstmr, decimal IdKaotouroku, string kbZokugara);
+
+        /// <summary>
+        /// 顧客関連顔情報を削除する
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdKaotoroku">顔登録ID</param>
+        /// <returns></returns>
+        int DeleteKokyakuKanrenKaoInfo(decimal cdCstmr, decimal cdKaotoroku);
     }
 }

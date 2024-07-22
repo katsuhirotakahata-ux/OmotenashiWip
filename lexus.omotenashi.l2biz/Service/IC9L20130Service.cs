@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
@@ -92,6 +93,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// グループID
             /// </summary>
             public static readonly string GroupId = "008";
+
+            /// <summary>
+            /// 照合スコア  2024/04/25 顔認証対応 ADD
+            /// </summary>
+            public static readonly string VerifyScore = "009";
         }
 
         /// <summary>
@@ -138,6 +144,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// グループID
             /// </summary>
             public static readonly int GroupId = 12;
+
+            /// <summary>
+            /// 照合スコア  2024/04/25 顔認証対応 ADD
+            /// </summary>
+            public static readonly int VerifyScore = 10;
         }
 
         /// <summary>
@@ -277,6 +288,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string msgSaveRaitenKyakulistError = "来店_客リスト_登録エラー";
         }
 
+        /// <summary>
+        /// 顔認証使用有無
+        /// </summary>
+        public static class FaceAuthenticatonKbn
+        {
+            /// <summary>
+            /// 業務ブロックコード
+            /// </summary>
+            public static readonly string CdGmBlock = "L02";
+
+            /// <summary>
+            /// 設定値コード
+            /// </summary>
+            public static readonly string CdSetting = "0016";
+
+            /// <summary>
+            /// 顔認証有
+            /// </summary>
+            public static readonly string ON = "1";
+
+            /// <summary>
+            /// 顔認証無
+            /// </summary>
+            public static readonly string OFF = "0";
+        }
         #endregion
 
         #region 公開関数
@@ -355,7 +391,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string tenpoCd = string.Empty;
             // 顔認証情報のリストを取得
             List<IC9L20130RequestXmlData.RootKaoNinshoInformation> listInfo = new List<IC9L20130RequestXmlData.RootKaoNinshoInformation>();
-            listInfo = xmlData.Detail.KaoNinshoList.KaoNinshoInformation;
+            listInfo = xmlData.Detail.KaoNinshoList.KaoNinshoInformation.OrderBy(x => x.IdKaoTouroku).ThenByDescending(x => x.VerifyScore).ToList();  // 2024/04/25 顔認証対応 EDIT
 
             //通知ID:2200(新規/既存紐付無)のPush通知送信有無
             bool sinkiOrNolinkingPushFlg = false;
@@ -395,6 +431,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // グループID
                     WebServiceUtil.CheckItemValue(info.GroupId, ItemID.GroupId, WebServiceUtil.ItemType.MANDATORY, ItemSize.GroupId, WebServiceUtil.ValueType.NUMERIC);
 
+                    // 照合スコア  2024/04/25 顔認証対応 ADD
+                    WebServiceUtil.CheckItemValue(info.VerifyScore, ItemID.VerifyScore, WebServiceUtil.ItemType.MANDATORY, ItemSize.VerifyScore, WebServiceUtil.ValueType.NUMERIC);
+
                     //Push通知用の会社コード
                     kaisyaCd = info.CdKaisya;
                     //Push通知用の店舗コード
@@ -405,12 +444,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     decimal kaoTourokuId = decimal.Parse(info.IdKaoTouroku);
                     //グループIDを数字に変換
                     decimal GroupId = decimal.Parse(info.GroupId);
+                    //照合スコアを数字に変換
+                    decimal VerifyScore = decimal.Parse(info.VerifyScore);
                     //状態区分を0:新規に設定
                     string zyotaiKb = ItemUpdate.mjSinkiZyotaiKb;
                     //顔登録IDが0(新規)以外だった場合、4(登録済み)を設定する
                     if (kaoTourokuId != ItemUpdate.numSinkiZyotaiKb)
                     {
                         zyotaiKb = ItemUpdate.mjTourokuZyotaiKb;
+                    }
+
+                    // 設定値マスタ取得APIを使用して「顔認証使用有無フラグ」を取得する 2024/05/15 顔認証設定追加対応 ADD
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                    var setting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, FaceAuthenticatonKbn.CdGmBlock, FaceAuthenticatonKbn.CdSetting);
+                    bool dtKaoRec = false;
+                    if (setting != null && setting.SettingValue == FaceAuthenticatonKbn.ON)
+                    {
+                        dtKaoRec = true;
                     }
 
                     if (kaoTourokuId == decimal.Zero)
@@ -422,7 +472,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
                             if (this.DbContext.IC9L20130Repository.IsFaceChipAssignToVisitChip(GroupId))
                             {
-                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId);
+                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId, VerifyScore);
                             }
                             else
                             {
@@ -438,7 +488,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //{
                                     // 未削除の場合
                                     // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
-                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId);
+                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
 
                                     //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
                                     sinkiOrNolinkingPushFlg = true;
@@ -469,7 +519,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             {
                                 TVWL229TDTO dto = new TVWL229TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(dto, dtKaoHtt);
-                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, GroupId);
+                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, GroupId, VerifyScore);  // 2024/04/25 顔認証対応 EDIT
                                 this.DbContext.IC9L20130Repository.UpdateNonNotifFaceInfo(kaotutiCd, dto.CdKaohtt);
                             }
                             catch (Exception ex)
@@ -520,8 +570,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, GroupId);
                                         try
                                         {
-                                            //顔通知履歴を作成する
-                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId);
+                                            if (dtKaoRec)
+                                            {
+                                                //顔通知履歴を作成する
+                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete, GroupId, VerifyScore);
+                                            }
+                                            else
+                                            {
+                                                //顔通知履歴を作成する
+                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId, VerifyScore);
+                                            }
                                         }
                                         catch (Exception ex)
                                         {
@@ -565,45 +623,54 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             continue;
                                         }
 
-                                        try
+                                        //顔認証を使用する場合のみ、来店_客リストの登録を実施
+                                        if (dtKaoRec)
                                         {
-                                            this.DbContext.Connection.Open();
-                                            using (DbTransaction tx = this.DbContext.Connection.BeginTransaction())
+                                            //既にご本人様が来店済みか確認する	
+                                            DataTable RaitenKyakuListPrincipal = this.DbContext.IC9L20130Repository.GetRaitenKyakuListPrincipal(raitenTutiId);
+                                            if (RaitenKyakuListPrincipal.Rows.Count == 0)
                                             {
                                                 try
                                                 {
-                                                    //来店通知の該当データの行を取得
-                                                    DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
-                                                    //来店_客リストの登録
-                                                    this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
-                                                        tx,
-                                                        Convert.ToDecimal(dtRaitenTutiRow["CD_RTT"]),
-                                                        kaotutiCd,
-                                                        kokyakuId,
-                                                        dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),
-                                                        dtKokyakukihonRow.Field<string>("KN_OKYAKUME"),
-                                                        dtKokyakukihonRow.Field<string>("KJ_OKYAKUM"),
-                                                        dtKokyakuKnarenseiRow.Field<string>("KB_ZOKUGARA"));
-                                                }
-                                                catch (Exception ex)
-                                                {
-                                                    tx.Rollback();
-                                                    result.resultCode = ItemError.saveRaitenKyakulistError;
-                                                    result.resultMessage = ItemErrorMessage.msgSaveRaitenKyakulistError;
-                                                    resultList.Add(result);
-                                                    Log.Error(ex.Message);
-                                                    continue;
-                                                }
-                                                //更新と登録が正常終了した場合はコミットする
-                                                tx.Commit();
+                                                    this.DbContext.Connection.Open();
+                                                    using (DbTransaction tx = this.DbContext.Connection.BeginTransaction())
+                                                    {
+                                                        try
+                                                        {
+                                                            //来店通知の該当データの行を取得
+                                                            DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
+                                                            //来店_客リストの登録
+                                                            this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
+                                                                tx,
+                                                                Convert.ToDecimal(dtRaitenTutiRow["CD_RTT"]),
+                                                                kaotutiCd,
+                                                                kokyakuId,
+                                                                dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),
+                                                                dtKokyakukihonRow.Field<string>("KN_OKYAKUME"),
+                                                                dtKokyakukihonRow.Field<string>("KJ_OKYAKUM"),
+                                                                dtKokyakuKnarenseiRow.Field<string>("KB_ZOKUGARA"));
+                                                        }
+                                                        catch (Exception ex)
+                                                        {
+                                                            tx.Rollback();
+                                                            result.resultCode = ItemError.saveRaitenKyakulistError;
+                                                            result.resultMessage = ItemErrorMessage.msgSaveRaitenKyakulistError;
+                                                            resultList.Add(result);
+                                                            Log.Error(ex.Message);
+                                                            continue;
+                                                        }
+                                                        //更新と登録が正常終了した場合はコミットする
+                                                        tx.Commit();
 
-                                                //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
-                                                linkingPushFlg = true;
+                                                        //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                                        linkingPushFlg = true;
+                                                    }
+                                                }
+                                                finally
+                                                {
+                                                    this.DbContext.Connection.Close();
+                                                }
                                             }
-                                        }
-                                        finally
-                                        {
-                                            this.DbContext.Connection.Close();
                                         }
                                     }
                                     else
@@ -611,7 +678,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         try
                                         {
                                             //顔通知履歴を作成する
-                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId);
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId, VerifyScore);  // 2024/04/25 顔認証対応 EDIT
                                         }
                                         catch (Exception ex)
                                         {
@@ -652,7 +719,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     try
                                     {
                                         //顔通知履歴を作成する
-                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId);
+                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId, VerifyScore);  // 2024/04/25 顔認証対応 EDIT
                                     }
                                     catch (Exception ex)
                                     {
@@ -687,27 +754,300 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
                                 }
                             }
-                            //おもてなし_顧客基本の取得に失敗した場合は「おもてなし_顧客基本_存在エラー」とする
+                            //おもてなし_顧客基本の取得に失敗した場合
                             else
                             {
-                                //リクエストXML．顔登録IDの設定値が0以外でおもてなし顧客が存在しない場合は、状態区分新規で作成するの場合
-                                try
+                                // 2024/04/25 顔認証対応 EDIT START
+                                if (dtKaoRec)
                                 {
-                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId);
+                                    //顧客関連顔情報を取得する
+                                    DataTable dtKokyakuKanrenKao = this.DbContext.IC9L20130Repository.GetKokyakuKanrenKaoInfo(kaoTourokuId);
+                                    //顧客関連顔情報に紐付くデータが存在する場合
+                                    if (dtKokyakuKanrenKao.Rows.Count > 0)
+                                    {
+                                        //顧客関連顔情報の該当データの行を取得
+                                        DataRow dtKokyakuKanrenKaoRow = dtKokyakuKanrenKao.Rows[ItemSelect.numLineIndex];
+                                        //該当データの顧客ID、続柄区分を保持
+                                        decimal kokyakuId = Convert.ToDecimal(dtKokyakuKanrenKaoRow["CD_CSTMR"]);
+                                        string zokugaraKb = Convert.ToString(dtKokyakuKanrenKaoRow["KB_ZOKUGARA"]);
+
+                                        //顧客関連性の取得
+                                        DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
+
+                                        //顧客関連性に紐付くデータが存在する場合
+                                        if (dtKokyakuKnarensei.Rows.Count > 0)
+                                        {
+                                            //顧客関連の該当データの行を取得
+                                            DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
+                                            //該当データの車両IDを保持
+                                            decimal syaryoId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_VCL"]);
+                                            //該当データの顧客IDを保持する
+                                            decimal KokyakuId = Convert.ToDecimal(dtKokyakuKnarenseiRow["CD_CSTMR"]);
+                                            //来店通知の取得
+                                            DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+                                            //来店通知に紐付くデータが存在する場合
+                                            if (dtRaitenTuti.Rows.Count > 0)
+                                            {
+                                                decimal raitenTutiId = Convert.ToDecimal(dtRaitenTuti.Rows[ItemSelect.numLineIndex]["CD_RTT"]);
+                                                //来店客リストを取得する	
+                                                DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, GroupId);
+                                                //※ 該当データが取得できる場合、終了コードへ「正常終了」を設定し次の繰り返しへ
+                                                if (RaitenKyakuList.Rows.Count != 0)
+                                                {
+                                                    try
+                                                    {
+                                                        //顔通知履歴を作成する
+                                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete, GroupId, VerifyScore);
+                                                    }
+                                                    catch (Exception ex)
+                                                    {
+                                                        result.resultCode = ItemError.saveKaotutiError;
+                                                        result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                                        resultList.Add(result);
+                                                        Log.Error(ex.Message);
+                                                        continue;
+                                                    }
+
+                                                    result.resultCode = WebServiceUtil.Succeed;
+                                                    result.resultMessage = string.Empty;
+                                                    resultList.Add(result);
+
+                                                    //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                                    linkingPushFlg = true;
+                                                    continue;
+                                                }
+                                                else
+                                                {
+                                                    //既にご本人様が来店済みか確認する	
+                                                    DataTable RaitenKyakuListPrincipal = this.DbContext.IC9L20130Repository.GetRaitenKyakuListPrincipal(raitenTutiId);
+                                                    if (RaitenKyakuListPrincipal.Rows.Count > 0)
+                                                    {
+                                                        //顔通知履歴を作成する
+                                                        try
+                                                        {
+                                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete, GroupId, VerifyScore);
+                                                        }
+                                                        catch (Exception ex)
+                                                        {
+                                                            result.resultCode = ItemError.saveKaotutiError;
+                                                            result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                                            resultList.Add(result);
+                                                            Log.Error(ex.Message);
+                                                            continue;
+                                                        }
+
+                                                        if (zokugaraKb != L2Constant.TVWL246TConst.KB_ZOKUGARA.Principal)
+                                                        {
+                                                            //来店_客リストの登録を実施
+                                                            try
+                                                            {
+                                                                this.DbContext.Connection.Open();
+                                                                using (DbTransaction tx = this.DbContext.Connection.BeginTransaction())
+                                                                {
+                                                                    try
+                                                                    {
+                                                                        //来店通知の該当データの行を取得
+                                                                        DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
+                                                                        //来店_客リストの登録
+                                                                        this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
+                                                                            tx,
+                                                                            Convert.ToDecimal(dtRaitenTutiRow["CD_RTT"]),
+                                                                            kaotutiCd,
+                                                                            kokyakuId,
+                                                                            null,
+                                                                            null,
+                                                                            null,
+                                                                            zokugaraKb);
+                                                                    }
+                                                                    catch (Exception ex)
+                                                                    {
+                                                                        tx.Rollback();
+                                                                        result.resultCode = ItemError.saveRaitenKyakulistError;
+                                                                        result.resultMessage = ItemErrorMessage.msgSaveRaitenKyakulistError;
+                                                                        resultList.Add(result);
+                                                                        Log.Error(ex.Message);
+                                                                        continue;
+                                                                    }
+                                                                    //更新と登録が正常終了した場合はコミットする
+                                                                    tx.Commit();
+
+                                                                    //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                                                    linkingPushFlg = true;
+                                                                }
+                                                            }
+                                                            finally
+                                                            {
+                                                                this.DbContext.Connection.Close();
+                                                            }
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        if (zokugaraKb == L2Constant.TVWL246TConst.KB_ZOKUGARA.Principal)
+                                                        {
+                                                            //顔通知履歴を作成する
+                                                            try
+                                                            {
+                                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete, GroupId, VerifyScore);
+                                                            }
+                                                            catch (Exception ex)
+                                                            {
+                                                                result.resultCode = ItemError.saveKaotutiError;
+                                                                result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                                                resultList.Add(result);
+                                                                Log.Error(ex.Message);
+                                                                continue;
+                                                            }
+                                                            //来店_客リストの登録を実施
+                                                            try
+                                                            {
+                                                                this.DbContext.Connection.Open();
+                                                                using (DbTransaction tx = this.DbContext.Connection.BeginTransaction())
+                                                                {
+                                                                    try
+                                                                    {
+                                                                        //来店通知の該当データの行を取得
+                                                                        DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
+                                                                        //来店_客リストの登録
+                                                                        this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
+                                                                            tx,
+                                                                            Convert.ToDecimal(dtRaitenTutiRow["CD_RTT"]),
+                                                                            kaotutiCd,
+                                                                            kokyakuId,
+                                                                            null,
+                                                                            null,
+                                                                            null,
+                                                                            zokugaraKb);
+                                                                    }
+                                                                    catch (Exception ex)
+                                                                    {
+                                                                        tx.Rollback();
+                                                                        result.resultCode = ItemError.saveRaitenKyakulistError;
+                                                                        result.resultMessage = ItemErrorMessage.msgSaveRaitenKyakulistError;
+                                                                        resultList.Add(result);
+                                                                        Log.Error(ex.Message);
+                                                                        continue;
+                                                                    }
+                                                                    //更新と登録が正常終了した場合はコミットする
+                                                                    tx.Commit();
+
+                                                                    //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                                                    linkingPushFlg = true;
+                                                                }
+                                                            }
+                                                            finally
+                                                            {
+                                                                this.DbContext.Connection.Close();
+                                                            }
+
+                                                        }
+                                                        else
+                                                        {
+                                                            //顔通知履歴を作成する
+                                                            try
+                                                            {
+                                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
+                                                            }
+                                                            catch (Exception ex)
+                                                            {
+                                                                result.resultCode = ItemError.saveKaotutiError;
+                                                                result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                                                resultList.Add(result);
+                                                                Log.Error(ex.Message);
+                                                                continue;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                //リクエストXML．顔登録IDの設定値が0以外で来店通知が存在しない場合は、状態区分新規で作成するの場合
+                                                try
+                                                {
+                                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    result.resultCode = ItemError.saveKaotutiError;
+                                                    result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                                    resultList.Add(result);
+                                                    Log.Error(ex.Message);
+                                                    continue;
+                                                }
+
+                                                resultList.Add(result);
+                                                //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                                sinkiOrNolinkingPushFlg = true;
+                                                continue;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            //リクエストXML．顔登録IDの設定値が0以外で顧客関連性が存在しない場合は、状態区分新規で作成するの場合
+                                            try
+                                            {
+                                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                result.resultCode = ItemError.saveKaotutiError;
+                                                result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                                resultList.Add(result);
+                                                Log.Error(ex.Message);
+                                                continue;
+                                            }
+
+                                            resultList.Add(result);
+                                            //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                            sinkiOrNolinkingPushFlg = true;
+                                            continue;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        //リクエストXML．顔登録IDの設定値が0以外で顧客関連顔情報が存在しない場合は、状態区分新規で作成するの場合
+                                        try
+                                        {
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.saveKaotutiError;
+                                            result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
+
+                                        resultList.Add(result);
+                                        //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                        sinkiOrNolinkingPushFlg = true;
+                                        continue;
+                                    }
                                 }
-                                catch (Exception ex)
+                                else
                                 {
-                                    result.resultCode = ItemError.saveKaotutiError;
-                                    result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                    //リクエストXML．顔登録IDの設定値が0以外でおもてなし顧客が存在しない場合は、状態区分新規で作成するの場合
+                                    try
+                                    {
+                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId, VerifyScore);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        result.resultCode = ItemError.saveKaotutiError;
+                                        result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                        resultList.Add(result);
+                                        Log.Error(ex.Message);
+                                        continue;
+                                    }
+
                                     resultList.Add(result);
-                                    Log.Error(ex.Message);
+                                    //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                    sinkiOrNolinkingPushFlg = true;
                                     continue;
                                 }
-
-                                resultList.Add(result);
-                                //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                                sinkiOrNolinkingPushFlg = true;
-                                continue;
+                                // 2024/04/25 顔認証対応 EDIT END
                             }
                         }
                     }
@@ -764,13 +1104,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaoTourokuId"></param>
         /// <param name="zyotaiKb"></param>
         /// <param name="GroupId"></param>
-        private void CreateFaceHistoryInfo(DateTime tutiDt, IC9L20130RequestXmlData.RootKaoNinshoInformation info, decimal kaotutiCd, decimal kaoTourokuId, string zyotaiKb, decimal GroupId)
+        /// <param name="VerifyScore>
+        private void CreateFaceHistoryInfo(DateTime tutiDt, IC9L20130RequestXmlData.RootKaoNinshoInformation info, decimal kaotutiCd, decimal kaoTourokuId, string zyotaiKb, decimal GroupId, decimal VerifyScore)
         {
             // 顔通知履歴を作成する
             var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
             var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
             var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
-            this.DbContext.IC9L20130Repository.SaveKaoTuti(kaotutiCd, info.CdKaisya, info.CdTenpo, tutiDt, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath, zyotaiKb, info.CameraCode, GroupId);
+            this.DbContext.IC9L20130Repository.SaveKaoTuti(kaotutiCd, info.CdKaisya, info.CdTenpo, tutiDt, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath, zyotaiKb, info.CameraCode, GroupId, VerifyScore);
         }
 
         /// <summary>
@@ -789,7 +1130,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath);
         }
-
         #endregion
 
         #region 非公開関数
