@@ -881,7 +881,18 @@ SC9L10101.setFilter = function(data) {
         $(this).change();
       }
     });
-  }
+    }
+    // 検索ボタンを押していた場合、検索を実行します
+    if (SC9L10101.kensakuFlag == 2) {
+        $('#kensaku2').click();
+    } else {
+        // 現在の状態でチップにフィルターをかけます
+        $('.sabFilter').each(function () {
+            if ($(this).css('display') != 'none') {
+                $(this).change();
+            }
+        });
+    }
 }
 
 SC9L10101.smbWindow;
@@ -1002,7 +1013,8 @@ $(function() {
         $('#zyuyoMemo').hide();
         $('#kensaku2').hide();
       $('#service').val('すべて').change();
-      }else if (optionText == '6') {
+    } else if (optionText == '6') {
+        SC9L10101.kensakuFlag = 0;
         $('#zyuyoMemo').val('');
         $('#zyuyoMemo').show();
           $('#kensaku2').show();
@@ -1093,12 +1105,12 @@ $(function() {
   });
     // 重要メモ検索機能
     $('#kensaku2').click(function () {
-        SC9L10101.kensakuFlag = 1;
         var zyuyoMemo = $('#zyuyoMemo').val().replace(/\s+/g, '');
         if (zyuyoMemo.trim() === '') {
             $('.reservation-chip').show();
             return;
         }
+        SC9L10101.kensakuFlag = 2;
         var reservationList = new Array();
         if (SC9L10101.reservationList != null && SC9L10101.reservationList.length > 0) {
             for (var i = 0; i < SC9L10101.reservationList.length; i++) {
