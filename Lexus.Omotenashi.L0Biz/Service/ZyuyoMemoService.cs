@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (customerCar == null)
             {
                 Log.Trace(string.Format("★4：customerCar is null ****************"));
-                throw new ArgumentException("データ存在エラー");
+                return ZyuyoMemoList;
             }
             Log.Trace(string.Format("★4：get customerCar success ****************"));
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr)){
@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
             if (customerCar == null)
             {
-                throw new ArgumentException("データ存在エラー");
+                return i;
             }
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
             {
@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
             if (customerCar == null)
             {
-                throw new ArgumentException("データ存在エラー");
+                return i;
             }
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
             {
