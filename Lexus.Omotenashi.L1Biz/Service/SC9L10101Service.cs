@@ -134,6 +134,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
 
             L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            model.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd,tenpoCd,"L00","0050","0");
             var noShowSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd,
                                                                                 tenpoCd,
                                                                                 NoShowBlockCode,
@@ -149,13 +150,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (!String.IsNullOrEmpty(dto.CdCstmr))
                 {
                     dto.KbLtc = l0db.CustomerDetails.GetLtcFlag(Convert.ToDecimal(dto.CdCstmr),kaisyaCd);
+                    if (model.ZyuyoFlg.Equals("1"))
+                    {
+                     string memo=l0ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, Convert.ToDecimal(dto.CdCstmr));
+                     dto.ZyuyoMemo = memo;
+                    }
                 }
                 // ステータスがnullの場合、未来店のステータスコードをセットする
                 if (dto.CdStatus == null)
                 {
                     dto.CdStatus = StatusCdNotVisit;
                 }
-
                 // 件数作成
                 if (dto.CdStatus == StatusCdNotVisit)
                 {

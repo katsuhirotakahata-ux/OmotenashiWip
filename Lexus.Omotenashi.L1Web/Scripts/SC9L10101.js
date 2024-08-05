@@ -32,7 +32,7 @@ SC9L10101.noShowInterval = 0;
 SC9L10101.noShowIntervalUnit = 60000;
 SC9L10101.storageKeyShownReservationId = 'SC9L10101.storageKeyShownReservationId';
 SC9L10101.prefixReservationId = 'RID_';
-
+SC9L10101.ZyuyoFlg = '0';
 
 /**
  * 検索内容
@@ -217,6 +217,7 @@ SC9L10101.load = function (date, isPushReload) {
         SC9L10101.kosinDt = data.DtKosin;
         SC9L10101.LatestUpdateDate = data.DtKosin;
         SC9L10101.KbWashManage = data.KbWashManage;
+        SC9L10101.ZyuyoFlg = data.ZyuyoFlg
         SC9L10101.setReservationList(data);
         SC9L10101.reservationList = data.reservationList;
         SC9L10101.setFilter(data);
@@ -372,8 +373,17 @@ SC9L10101.setReservationList = function(data) {
 
 
     okyaku += '</div><div class="chip-okyakusama-numberPlate">';
-    // 顧客情報予備区分
-    okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
+      // 顧客情報予備区分or重要メモ
+      if (SC9L10101.ZyuyoFlg == '1') {
+          if (item.ZyuyoMemo !== null) {
+              okyaku += '<div class="chip-car-zyuyo">' + item.ZyuyoMemo + '</div>';
+          }
+          else {
+              okyaku += '<div class="chip-car-zyuyo"></div>';
+          }
+      } else {
+          okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
+      }
     // 担当SC, TS
     if (data.KbService == '1' && item.KjMeka) {
         okyaku += '<div class="chip-car-number" style="width:125px;">';

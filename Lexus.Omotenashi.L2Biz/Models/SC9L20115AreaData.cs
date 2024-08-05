@@ -51,6 +51,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         public List<TVWL206MDTO> RaitenMokutekiList { get; set; }
 
+        /// <summary>
+        /// 重要メモ表示区分
+        /// </summary>
+        public string ZyuyoFlg { get; set; }
         #endregion
 
         #region 公開メソッド

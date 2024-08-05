@@ -609,6 +609,18 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.chip-car-zyuyo {
+    float: left;
+    width: 284px;
+    height: 43px;
+    font-size: 21px;
+    padding-top: 12px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
 .chip-car-number {
     float: left;
     height: 43px;
