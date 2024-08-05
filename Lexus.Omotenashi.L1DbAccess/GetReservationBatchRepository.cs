@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //SMBストール予約DBから取得
             LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == SMB_CODE).First();
-            listSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto, isLexus);
+            listSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, getDate(), isLexus);
 
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(CD_Kaisya, listSmb);
@@ -119,7 +119,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //ICJ来店予定DBから取得
             LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == ICJ_CODE).First();
-            listGenkouIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
+            listGenkouIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, getDate());
 
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(CD_Kaisya, listGenkouIcropj);
@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 dtLastUpdatefrom = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
             }
             //予約最新更新日至
-            string dtLastUpdateto = nextIcjLastUpdate.DtLastUpdateto;
+            string dtLastUpdateto = getDate();//nextIcjLastUpdate.DtLastUpdateto;
             if (!string.IsNullOrEmpty(dtLastUpdateto))
             {
                 DateTime formatTime = DateTime.Parse(dtLastUpdateto);
@@ -2626,6 +2626,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             return list;
+        }
+        private string getDate()
+        {
+            DateTime currentDate = DateTime.Now;
+            DateTime nextMonthDate = currentDate.AddMonths(1);
+            DateTime resultDate = new DateTime(nextMonthDate.Year, nextMonthDate.Month, nextMonthDate.Day, 0, 0, 0);
+            string resultDateString = resultDate.ToString("yyyy-MM-dd HH:mm:ss");
+            return resultDateString;
         }
     }
 }

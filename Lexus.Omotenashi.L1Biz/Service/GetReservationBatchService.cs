@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 最新更新日を取得
             var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(param.strKaisya, param.strTenpo);
             string strLastestDatefrom = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdatefrom;
-            string strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdateto;
+            string strLastestDateto = getDate();//lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdateto;
 
             // 設定ファイルに処理日指定が無い場合、処理当日を設定
             if (string.IsNullOrEmpty(param.strCurrentDate))
@@ -359,7 +359,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // 顧客担当DB変更による洗替
             LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
-            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(param.strKaisya, param.strTenpo, param.strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
+            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(param.strKaisya, param.strTenpo, param.strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, getDate());
             if (tantoList.Any())
             {
                 // おもてなし顧客ID=nullは担当者更新の対象外とする
@@ -389,12 +389,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (ENGINEER_UNIT.Equals(smbUnit))
                 {
                     // エンジニア単位
-                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(param.strKaisya, param.strTenpo, param.strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(param.strKaisya, param.strTenpo, param.strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, getDate());
                 }
                 else if (STALL_UNIT.Equals(smbUnit))
                 {
                     // ストール単位
-                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(param.strKaisya, param.strTenpo, param.strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                    mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(param.strKaisya, param.strTenpo, param.strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, getDate());
                 }
 
                 if (mekaList.Any())
@@ -1702,6 +1702,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             return false;
+        }
+        private string getDate()
+        {
+            DateTime currentDate = DateTime.Now;
+            DateTime nextMonthDate = currentDate.AddMonths(1);
+            DateTime resultDate = new DateTime(nextMonthDate.Year, nextMonthDate.Month, nextMonthDate.Day, 0, 0, 0);
+            string resultDateString = resultDate.ToString("yyyy-MM-dd HH:mm:ss");
+            return resultDateString;
         }
     }
 }
