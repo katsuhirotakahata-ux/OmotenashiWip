@@ -1408,6 +1408,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("       TVWL010T.KJ_KYAYOBI2,      --顧客予備区分");
                 sql.AppendLine("       TVWL010T.KB_KYAKUZOKUSEI,");
                 sql.AppendLine("       TVWL010T.CD_STAFFTEN CD_TANTENPO,");
+                sql.AppendLine("       TVWL243S.KJ_TENTANMS　KJ_TANTENPO,"); 
                 sql.AppendLine("       TVWL101T.DT_KOSIN,");
                 sql.AppendLine("       TVWL101TG.CD_YOYAKUS,");
                 sql.AppendLine("       TVWL101TG.CD_MOKUTEKIS,");
@@ -1463,6 +1464,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("        ON  TVWL101T.CD_YOYAKU = TVWL101TG.CD_YOYAKU ");
                 sql.AppendLine("        LEFT JOIN TVWL010T");
                 sql.AppendLine("        ON  TVWL101T.CD_CSTMR=TVWL010T.CD_CSTMR");
+                sql.AppendLine("  LEFT JOIN TVWL243S  ");
+                sql.AppendLine("    ON TVWL243S.CD_KAISYA = TVWL010T.CD_KAISYA");
+                sql.AppendLine("   AND TVWL243S.CD_TENPO = TVWL010T.CD_STAFFTEN");
                 sql.AppendLine("        LEFT JOIN TVWL011T");
                 sql.AppendLine("        ON  TVWL101T.CD_VCL=TVWL011T.CD_VCL");
                 sql.AppendLine("        AND TVWL101T.CD_CSTMR=TVWL011T.CD_CSTMR");
@@ -1518,38 +1522,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             var list = new List<SC9L10101DTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
-        }
-        /// <summary>
-        /// 担当店舗を取得します。
-        /// </summary>
-        public string GetTanTenpo(string cdCstmr)
-        {
-            DataTable dt = new DataTable();
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT BV0201.KJ_TENTANMS　KJ_TANTENPO");
-                sql.AppendLine("  FROM TBV0201M@ai21j BV0201 ");
-                sql.AppendLine("　LEFT JOIN TVWL010T SIYOSYA");
-                sql.AppendLine("　ON　BV0201.CD_KAISYA=SIYOSYA.CD_KAISYA");
-                sql.AppendLine(" AND BV0201.CD_TENPO=SIYOSYA.CD_STAFFTEN");
-                sql.AppendLine(" WHERE SIYOSYA.CD_CSTMR=:CD_CSTMR");
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
-                command.Add(":CD_CSTMR", cdCstmr);
-
-                // 実行
-                this.Fill(dt, command);
-            }
-            if (dt.Rows.Count > 0 && !dt.Rows[0].IsNull(0))
-            {
-                return dt.Rows[0].Field<string>(0);
-            }
-
-            return string.Empty;
         }
         #endregion
     }

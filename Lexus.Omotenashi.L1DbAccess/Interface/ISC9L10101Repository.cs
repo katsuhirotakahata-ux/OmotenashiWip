@@ -60,6 +60,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 
         List<SC9L10101DTO> GetReservationListNew(string kaisyaCd, string tenpoCd, string yoyakuDt);
 
-        string GetTanTenpo(string cdCstmr);
+
     }
 }
