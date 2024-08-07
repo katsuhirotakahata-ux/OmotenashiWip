@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <returns>登録元区分</returns>
         string GetKbTorokmot(string cdYoyaku);
 
-        List<SC9L10101DTO> GetReservationListNew(string kaisyaCd, string tenpoCd, string yoyakuDt);
+        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt);
 
 
     }

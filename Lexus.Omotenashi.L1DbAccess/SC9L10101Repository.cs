@@ -1335,7 +1335,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDt">予約年月日</param>
         /// <returns>来店予定リスト</returns>
-        public List<SC9L10101DTO> GetReservationListNew(string kaisyaCd, string tenpoCd,string yoyakuDt)
+        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd,string yoyakuDt)
         {
             DataTable dt = new DataTable();
             string searchCondtion = string.Empty;

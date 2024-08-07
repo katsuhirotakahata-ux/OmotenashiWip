@@ -123,7 +123,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
             if (displayMode.Equals("1"))
             {
-                model.reservationList = this.DbContext.SC9L10101Repository.GetReservationListNew(kaisyaCd, tenpoCd, yoyskuDt);
+                model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
             }
             else
             {
