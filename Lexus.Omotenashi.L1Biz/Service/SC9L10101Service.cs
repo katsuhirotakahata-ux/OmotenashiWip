@@ -157,7 +157,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (!String.IsNullOrEmpty(dto.CdCstmr))
                 {
                     dto.KbLtc = l0db.CustomerDetails.GetLtcFlag(Convert.ToDecimal(dto.CdCstmr),kaisyaCd);
-                    dto.KjTantenpo= this.DbContext.SC9L10101Repository.GetTanTenpo(dto.CdCstmr);
                 }
                 // ステータスがnullの場合、未来店のステータスコードをセットする
                 if (dto.CdStatus == null)
