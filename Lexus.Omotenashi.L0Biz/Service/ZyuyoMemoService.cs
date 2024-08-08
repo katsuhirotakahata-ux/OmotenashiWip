@@ -234,7 +234,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
            var watch = Stopwatch.StartNew();
             ZyuyoMemoModel model = new ZyuyoMemoModel();
-            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr) ?? throw new ArgumentException("データ存在エラー");
+            CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+            if(customerCar == null)
+            {
+                return null;
+            }
             if (!string.IsNullOrEmpty(customerCar.CdDcstmr))
             {
                 model = GetZyuyoMemoNewById(cdKaisya, customerCar.CdDcstmr);
