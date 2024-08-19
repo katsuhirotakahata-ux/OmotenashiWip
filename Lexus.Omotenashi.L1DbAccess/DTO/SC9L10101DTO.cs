@@ -400,5 +400,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// LTCフラグ
         /// </summary>
         public string KbLtc { get; set; }
+
+
+        /// <summary>
+        /// 最新の重要メモ
+        /// </summary>
+        public string ZyuyoMemo { get; set; }
     }
 }

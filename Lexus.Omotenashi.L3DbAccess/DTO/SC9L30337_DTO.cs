@@ -388,7 +388,15 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("DT_RFIDLINK")]
         public string DtRfidLink { get; set; }
+        /// <summary>
+        /// 重要メモ表示区分
+        /// </summary>
+        public string ZyuyoFlg { get; set; }
 
+        /// <summary>
+        /// 最新の重要メモ
+        /// </summary>
+        public string ZyuyoMemo { get; set; }
 
         /// <summary>
         /// コンストラクタ

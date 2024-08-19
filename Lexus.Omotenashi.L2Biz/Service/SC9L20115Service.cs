@@ -17,6 +17,7 @@ using System.Configuration;
 using System.IO;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0Biz.Models;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -80,14 +81,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             ret.dispAreaType = type;
             ret.kaisyaCode = kaisyaCd;
             ret.tenpoCode = tenpoCd;
-
+            L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
             var tempVisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, type, cameraCd);
-
+            ret.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd, tenpoCd, "L00", "0050", "0");
             // 入出庫区分の編集
             foreach (SC9L20115VisitChipData visitChip in tempVisitChipList)
             {
                 //ltcフラグ確認
                 visitChip.KbLtc = l0DbCon.CustomerDetails.GetLtcFlag(visitChip.CdCstmr, kaisyaCd);
+                //重要メモ取得
+                visitChip.ZyuyoMemo=l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, visitChip.CdCstmr);
                 // 登録元区分が現行i-CROP-Jまたは次期i-CROP-Jである場合
                 // 入出庫区分と名称を空固定に変更する
                 if (visitChip.KbTorokmot == L1Constant.TVWL101TConst.KB_TOROKMOT.CurrentICJ
@@ -611,7 +614,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // Push通知
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
         }
-        
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string kaisyaCd,string tenpoCd,string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(this.ProgramId);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
+
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]",
+                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+
+                return defaultValue;
+            }
+            return settingData.SettingValue.Trim();
+        }
         #endregion
 
         #endregion

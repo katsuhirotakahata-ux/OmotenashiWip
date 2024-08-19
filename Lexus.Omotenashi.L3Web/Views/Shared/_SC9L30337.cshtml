@@ -197,7 +197,24 @@
                 </tr>
                 <tr>
                     <td class="L30337-tdNote">
-                        <p>@Model.Note</p>
+                        @if (Model.ZyuyoFlg!=null)
+                        {
+                            if (Model.ZyuyoFlg.Equals("1"))
+                            {
+                                if (!string.IsNullOrEmpty(Model.ZyuyoMemo))
+                                {
+                                    <p>@Model.ZyuyoMemo</p>
+                                }
+                                else
+                                {
+                                    <p></p>
+                                }
+                            }
+                            else
+                            {
+                                <p>@Model.Note</p>
+                            }
+                        }
                     </td>
                     @*<td><p>入</p></td>*@
                     <td colspan="2" class="L30337-tdStartDateTime">

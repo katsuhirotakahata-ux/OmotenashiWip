@@ -12,6 +12,8 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0Biz.Service;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -52,11 +54,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(All, programId:{0})", DbContext.ProgramId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoAll(cp.cdKaisya, cp.cdTenpo, order);
-
+            string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
-            {
+            {   
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
@@ -74,11 +77,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(cdTFloor:{0}, programId:{1})", cdTFloor, DbContext.ProgramId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoTFloor(cp.cdKaisya, cp.cdTenpo, cdTFloor, order);
-
+            string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
@@ -96,11 +100,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(cdTArea:{0}, programId:{1})", cdTArea, DbContext.ProgramId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoTArea(cp.cdKaisya, cp.cdTenpo, cdTArea, order);
-
+            string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
@@ -118,11 +123,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(cdTArea:{0}, programId:{1})", cdTArea, DbContext.ProgramId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoTAreaTable(cp.cdKaisya, cp.cdTenpo, cdTArea, NoTable, order);
-
+            string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
@@ -140,11 +146,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(rtt:{0}, programId:{1})", rttId, DbContext.ProgramId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoRtt(cp.cdKaisya, cp.cdTenpo, rttId, order);
-
+            string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             List<SC9L30337Model> ret = new List<SC9L30337Model>();
             for (int i = 0; i < cstmr.Count; i++)
             {
+                cstmr[i].ZyuyoFlg = ZyuyoFlg;
                 ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
@@ -162,11 +169,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 顧客情報取得
             cp.TraceProgress(string.Format("GetCustmrInfo(rtt:{0}, chip:{1}, programId:{2})", rttId, chipNo, DbContext.ProgramId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30337.GetCustmrInfoRttChip(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, order);
-
+            string ZyuyoFlg = GetSetteingMasterValue(cp.cdKaisya, cp.cdTenpo, "L00", "0050", "0");
             // チップ情報を作成する
             SC9L30337Model ret = new SC9L30337Model();
             if (cstmr.Count > 0) 
             {
+                cstmr[0].ZyuyoFlg = ZyuyoFlg;
                 ret = SetCstmrInfo(cp, cstmr[0]);
             }
 
@@ -210,10 +218,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             SC9L30337Model ret = new SC9L30337Model();
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+            L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
             string ltcFlg = "";
             if (cstmr.cdMCstmr != 0)
             {
                 ltcFlg = l0DbCon.CustomerDetails.GetLtcFlag(cstmr.cdMCstmr, cp.cdKaisya);
+            }
+            if (!String.IsNullOrEmpty(cstmr.ZyuyoFlg)&& cstmr.cdCCstmr!=0)
+            {
+                cstmr.ZyuyoMemo = l0SvcCon.ZyuyoMemoService.GetZyuyoMemoNew(cp.cdKaisya, cstmr.cdCCstmr);
+                ret.ZyuyoFlg = cstmr.ZyuyoFlg;
+                ret.ZyuyoMemo = cstmr.ZyuyoMemo;
             }
             ret.KbLtc = ltcFlg;
             // パラメータ取得
@@ -371,7 +386,24 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             return ret;
         }
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string kaisyaCd, string tenpoCd, string cdGmBlock, string cdSetting, string defaultValue)
+        {
+            var l0SvcCon = new L0ServiceContext(this.ProgramId);
+            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, cdGmBlock, cdSetting);
 
+            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
+            {
+                    return defaultValue;
+            }
+            return settingData.SettingValue.Trim();
+        }
 
         #endregion
     }

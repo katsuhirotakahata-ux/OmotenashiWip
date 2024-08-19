@@ -48,5 +48,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdCstmr">おもてなし顧客ID</param>
         /// <returns>ltc</returns>
         int SearchZyuyo(string cdKaisya, decimal cdCstmr, string searchText);
+
+        string GetZyuyoMemoNew(string cdKaisya, decimal cdCstmr);
+
     }
 };

@@ -488,6 +488,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("KB_LTC")]
         public string KbLtc { get; set; }
 
+        /// <summary>
+        /// 最新の重要メモ
+        /// </summary>
+        public string ZyuyoMemo { get; set; }
+      
         public string KbYoyakukoho { get; set; }
         #endregion
     }

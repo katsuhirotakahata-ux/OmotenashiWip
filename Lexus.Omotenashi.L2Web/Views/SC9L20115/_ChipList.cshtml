@@ -287,23 +287,36 @@
                         </li>
                         <li>
                             @{
-                                var notices = Model.GetNotices(item);
+                                var notices = "";
+                                var fontSize = "font-size: 31px;";
+                                if (Model.ZyuyoFlg == "1")
+                                {
+                                    if (!string.IsNullOrEmpty(item.ZyuyoMemo))
+                                    {
+                                        notices = item.ZyuyoMemo;
+                                        fontSize= "font-size: 21px;";
+                                    }
+                                }
+                                else
+                                {
+                                    notices = Model.GetNotices(item);
+                                }
                                 var scName = Model.GetScName(item);
                                 var tsName = Model.GetTsName(item);
 
                                 if (!string.IsNullOrWhiteSpace(scName) && !string.IsNullOrWhiteSpace(tsName))
                                 {
-                                    <div class="notices Ellipsis">@notices</div>
+                                    <div class="notices Ellipsis" style="@fontSize">@notices</div>
                                     <div class="scName Ellipsis">@scName</div>
                                     <div class="tcName Ellipsis">@tsName</div>
                                 }
                                 else if (string.IsNullOrWhiteSpace(scName) && string.IsNullOrWhiteSpace(tsName))
                                 {
-                                    <div class="notices Ellipsis" style="width: 500px">@notices</div>
+                                    <div class="notices Ellipsis" style="width: 500px;@fontSize">@notices</div>
                                 }
                                 else
                                 {
-                                    <div class="notices Ellipsis" style="width: 375px">@notices</div>
+                                    <div class="notices Ellipsis" style="width: 375px;@fontSize">@notices</div>
                                     if (!string.IsNullOrWhiteSpace(scName))
                                     {
                                         <div class="scName Ellipsis">@scName</div>
