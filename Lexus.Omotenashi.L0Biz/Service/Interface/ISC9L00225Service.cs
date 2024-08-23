@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>検索結果</returns>
         List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd,
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg, string searchPattern);
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string searchPattern, string CdDealer, string AllStoreFlg);
 
         /// <summary>
         /// 画面入力値より新規におもてなし顧客車両情報を作成（おもてなしDB更新・追加）

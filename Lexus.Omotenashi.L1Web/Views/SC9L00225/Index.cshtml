@@ -44,7 +44,7 @@
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202108261700"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202408221700"></script>
 </head>
 <body>
     @Html.HiddenFor(model => model.displayMode)
@@ -99,78 +99,95 @@
                     </li>
                 </ul>
                 <ul class="inputRow">
-                  <li>
-                      <div class="inputTitle">カナ氏名</div>
-                  </li>
-                  <li>
-                      <input id="KnOkyakuse" class="cstinfoTxt2 imeActive" maxlength="30" type="text" value="">
-                      <input id="KnOkyakume" class="cstinfoTxt2 imeActive" maxlength="30" type="text" value="">
-                  </li>
+                    <li>
+                        <div class="inputTitle">カナ氏名</div>
+                    </li>
+                    <li>
+                        <input id="KnOkyakuse" class="cstinfoTxt2 imeActive" maxlength="30" type="text" value="">
+                        <input id="KnOkyakume" class="cstinfoTxt2 imeActive" maxlength="30" type="text" value="">
+                    </li>
                 </ul>
                 <ul class="inputRow">
-                  <li>
-                      <div class="inputTitle">漢字氏名</div>
-                  </li>
-                  <li class="liLongWidth">
-                      <input id="KjOkyakum" class="cstinfoTxt imeActive" type="text" maxlength="120" value="">
-                  </li>
-                  @if (Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
-                  {
-                  <li>
-                      <div id="createVcl" class="popupButton2 graybutton">新規顧客</div>
-                  </li>
-                  }
+                    <li>
+                        <div class="inputTitle">漢字氏名</div>
+                    </li>
+                    <li class="liLongWidth">
+                        <input id="KjOkyakum" class="cstinfoTxt imeActive" type="text" maxlength="120" value="">
+                    </li>
+                    @if (Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
+                    {
+                        <li>
+                            <div id="createVcl" class="popupButton2 graybutton">新規顧客</div>
+                        </li>
+                    }
                 </ul>
+                @if (string.IsNullOrEmpty(Model.displayMode))
+                {
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle"></div>
+                        </li>
+                        <li>
+                            <input type="radio" id="flgForWard" name="searchPattern" value="0" checked>
+                            <label for="option1">前方一致</label><br>
+                        </li>
+                        <li>
+                            <input type="radio" id="flgPartial" name="searchPattern" value="1">
+                            <label for="option2">部分一致</label><br>
+                        </li>
+                    </ul>
+                }
+
                 @*レスポンス対応Step3_20PRJ02039
-                前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止*@
+        前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止*@
                 @*検索方式
+        <ul class="inputRow">
+          <li>
+          </li>
+          <li>
+              <input type="radio" id="flgForWard" name="searchPattern" value="0" checked disabled/><label for="flgForWard">前方一致</label>
+              <input type="radio" id="flgPartial" name="searchPattern" value="1" disabled/><label for="flgPartial">部分一致</label>
+          </li>
+        </ul>*@
                 <ul class="inputRow">
-                  <li>
-                  </li>
-                  <li>
-                      <input type="radio" id="flgForWard" name="searchPattern" value="0" checked disabled/><label for="flgForWard">前方一致</label>
-                      <input type="radio" id="flgPartial" name="searchPattern" value="1" disabled/><label for="flgPartial">部分一致</label>
-                  </li>
-                </ul>*@
+                    <li>
+                        <div class="inputTitle">TEL(下4桁）</div>
+                    </li>
+                    <li>
+                        <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="4" type="text" value="" />
+                    </li>
+                </ul>
                 <ul class="inputRow">
-                  <li>
-                      <div class="inputTitle">TEL(下4桁）</div>
-                  </li>
-                  <li>
-                      <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="4" type="text" value="" />
-                  </li>
-               </ul>
-                <ul class="inputRow">
-                  <li>
-                      <div class="inputTitle">車種</div>
-                  </li>
-                  <li class="liLongWidth">
+                    <li>
+                        <div class="inputTitle">車種</div>
+                    </li>
+                    <li class="liLongWidth">
                         <input id="NoSaysyu" class="cstinfoTxt imeInActive" maxlength="20" type="text" value="" />
                     </li>
                     <li>
                         <div id="searchCstVclMyStore" class="popupButton2 graybutton">自店検索</div>
                     </li>
-               </ul>
+                </ul>
                 <ul class="inputRow">
-                  <li>
-                      <div class="inputTitle">担当SC</div>
-                  </li>
-                  <li class="liLongWidth">
-                      <select id="CdTantoSc" class="selectBox" size="1">
-                          <option value=""></option>
-                          @if (Model.ScList != null)
-                          {
-                              foreach (var item in Model.ScList)
-                              {
+                    <li>
+                        <div class="inputTitle">担当SC</div>
+                    </li>
+                    <li class="liLongWidth">
+                        <select id="CdTantoSc" class="selectBox" size="1">
+                            <option value=""></option>
+                            @if (Model.ScList != null)
+                            {
+                                foreach (var item in Model.ScList)
+                                {
                                     <option value="@item.code">@item.value</option>
-                              }
-                          }
-                      </select>
-                  </li>
+                                }
+                            }
+                        </select>
+                    </li>
                     <li>
                         <div id="searchCstVclAllStore" class="popupButton2 graybutton">全店検索</div>
                     </li>
-               </ul>
+                </ul>
                 <ul class="@searchResultRow">
                     <li>
                         <div class="searchResultHeader">
@@ -193,9 +210,9 @@
                         </div>
                     </li>
                 </ul>
-@*                <div class="footerBtn">
-                    <div id="cancelBtn" class="popupButton2">キャンセル</div>
-                </div>*@
+                @*                <div class="footerBtn">
+            <div id="cancelBtn" class="popupButton2">キャンセル</div>
+        </div>*@
             </div>
         </div>
         <!-- End ContentsArea -->

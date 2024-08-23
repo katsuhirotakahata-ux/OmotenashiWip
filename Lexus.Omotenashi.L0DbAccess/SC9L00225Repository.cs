@@ -1861,7 +1861,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客・車両情報</returns>
         public DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd,
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1")
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string searchPattern, string allStoreFlg = "1")
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -2007,46 +2007,55 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    --TVWL011TのMJ_COLORに、コードでなく名称が格納されているため、取得は不要");
 
             sql.AppendLine("    WHERE");
-            sql.AppendLine("      TRIM(T11.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("      AND TRIM(T10.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("      T11.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("      AND T10.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
 
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND RTRIM(T11.KJ_RIKUSIM,'　 ') = :KJ_RIKUSIM ");
-                command.Add(":KJ_RIKUSIM", rikusimKj);
+                sql.AppendLine("    AND      T11.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                string keyrikusimKj = rikusimKj.PadRight(8);
+                command.Add(":KJ_RIKUSIM", keyrikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
-                sql.AppendLine("          AND TRIM(T11.KB_NOSYASYU) = :KB_NOSYASYU ");
+                sql.AppendLine("          AND T11.KB_NOSYASYU = :KB_NOSYASYU ");
                 // 登録NO車種区分(右半角スペース埋め)
                 string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
                 command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T11.CD_NOGYOTAI) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND T11.CD_NOGYOTAI = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
                             Microsoft.VisualBasic.VbStrConv.Narrow,
-                            0x411);
+                            0x411).PadRight(3);
                 command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
             }
             if (!string.IsNullOrEmpty(noSeiriNo))
             {
-                sql.AppendLine("          AND TRIM(T11.NO_NOSEIRI) = :NO_NOSEIRI");
+                sql.AppendLine("          AND T11.NO_NOSEIRI = :NO_NOSEIRI");
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
+                if (searchPattern.Equals("0")){
+                    sql.AppendLine("          AND ((T10.KN_OKYAKUSE LIKE :KN_OKYAKUSE ||'%' OR T10.KN_OKYAKUSE LIKE  :KN_OKYAKUSE_HAN ||'%')");
+                    sql.AppendLine("          OR (T10_2.KN_OKYAKUSE LIKE :KN_OKYAKUSE ||'%' OR T10_2.KN_OKYAKUSE LIKE :KN_OKYAKUSE_HAN ||'%'))");
+                }
+                else
+                {
+                    sql.AppendLine("          AND ((T10.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T10.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                    sql.AppendLine("          OR (T10_2.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T10_2.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
+                }
                 // おもてなし-1123 sh.ka 2019/09/18 START
                 //sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
                 //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
-                sql.AppendLine("          AND ((T10.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T10.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
-                sql.AppendLine("          OR (T10_2.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE ||'%' OR T10_2.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
+
                 // おもてなし-1123 sh.ka 2019/09/18 END
                 string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
                             Microsoft.VisualBasic.VbStrConv.Wide,
@@ -2059,11 +2068,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                // おもてなし-1123 sh.ka 2019/09/18 START
-                //sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
-                //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
-                sql.AppendLine("          AND ((T10.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T10.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
-                sql.AppendLine("          OR (T10_2.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T10_2.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
+                if (searchPattern.Equals("0"))
+                {
+                    sql.AppendLine("          AND ((T10.KN_OKYAKUME LIKE  :KN_OKYAKUME ||'%' OR T10.KN_OKYAKUME LIKE :KN_OKYAKUME_HAN ||'%')");
+                    sql.AppendLine("          OR (T10_2.KN_OKYAKUME LIKE  :KN_OKYAKUME ||'%' OR T10_2.KN_OKYAKUME LIKE :KN_OKYAKUME_HAN ||'%'))");
+                }
+                else
+                {
+                    sql.AppendLine("          AND ((T10.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T10.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                    sql.AppendLine("          OR (T10_2.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%' OR T10_2.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
+                }
+                    // おもてなし-1123 sh.ka 2019/09/18 START
+                    //sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                    //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10_2.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%'))");
                 // おもてなし-1123 sh.ka 2019/09/18 END
                 string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
                              Microsoft.VisualBasic.VbStrConv.Wide,
@@ -2076,18 +2093,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                sql.AppendLine("          AND (TRIM(T10.KJ_OKYAKUM) LIKE '%'|| :KJ_OKYAKUM ||'%' OR TRIM(T10_2.KJ_OKYAKUM) LIKE '%'|| :KJ_OKYAKUM ||'%')");
+                if (searchPattern.Equals("0")|| searchPattern.Equals("1"))
+                {
+                    sql.AppendLine("          AND (T10.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%' OR T10_2.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%')");
+                }
+                else
+                {
+                    sql.AppendLine("          AND (T10.KJ_OKYAKUM LIKE '%'|| :KJ_OKYAKUM ||'%' OR TRIM(T10_2.KJ_OKYAKUM) LIKE '%'|| :KJ_OKYAKUM ||'%')");
+                }
+
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND SUBSTR(TRIM(T10.NO_TEL),-4) = :NO_TEL");
+                sql.AppendLine("          AND T10.NO_TEL_LAST4= :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
             }
             if (!string.IsNullOrEmpty(NoSaysyu))
             {
-                sql.AppendLine("          AND TRIM(T11.MJ_SYAMEI) LIKE :MJ_SYAMEI||'%'");
-                command.Add(":MJ_SYAMEI", NoSaysyu);
+                sql.AppendLine("          AND T11.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
+                command.Add(":MJ_SYAMEI", NoSaysyu.PadRight(20));
             }
             if (!string.IsNullOrEmpty(CdTantoSc))
             {
