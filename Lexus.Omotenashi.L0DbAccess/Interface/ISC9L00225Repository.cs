@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="KjOkyakum">漢字氏名</param>
         /// <param name="NoTel">電話番号</param>
         /// <returns>顧客・車両情報</returns>
-        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1");
+        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc,  string searchPattern,string allStoreFlg = "1");
        
         /// <summary>
         /// 顧客車両情報を取得

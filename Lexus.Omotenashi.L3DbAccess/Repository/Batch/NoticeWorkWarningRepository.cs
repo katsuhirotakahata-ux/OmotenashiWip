@@ -125,9 +125,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND L301T.CD_TENPO   = L303M2.CD_TENPO
                         AND L301T.CD_DRINK2  = L303M2.CD_DRINK
                   LEFT JOIN TVWL313T L313T   -- 作業実績
-                         ON L240V.CD_RTT     = L313T.CD_RTT
-                        AND L240V.CD_KAISYA  = L313T.CD_KAISYA
+                         ON  L240V.CD_KAISYA  = L313T.CD_KAISYA
+                        AND L240V.CD_VCL = L313T.CD_VCL
                         AND L240V.CD_TENPO   = L313T.CD_TENPO
+                        AND L240V.CD_RTT     = L313T.CD_RTT
                   LEFT JOIN TVWL241V L241V   -- 顔リストView
                          ON L241V.CD_RTT     = L310T.CD_RTT
                         AND L241V.CD_CSTMR   = L310T.CD_CSTMR
@@ -154,7 +155,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                ELSE 0 END) AS HISSU_SUM 
                                 FROM TVWL241V L241V
                                 LEFT JOIN TVWL301T L301T
-                                  ON L241V.CD_CSTMR                     = L301T.CD_CSTMR
+                                 ON L241V.CD_KAISYA                     = L301T.CD_KAISYA
+                                 AND L241V.CD_TENPO                     = L301T.CD_TENPO
+                                  AND L241V.CD_CSTMR                     = L301T.CD_CSTMR
                                  AND TO_CHAR(L241V.DT_SAKUSEI, :FORMAT) = DD_RAITEN
                                  AND TO_CHAR(SYSTIMESTAMP,     :FORMAT) = DD_RAITEN
                                GROUP BY L241V.CD_RTT ) COMPANION
