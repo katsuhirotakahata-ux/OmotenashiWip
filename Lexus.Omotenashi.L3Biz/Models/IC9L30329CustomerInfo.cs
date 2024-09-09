@@ -326,6 +326,21 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// セルフ洗車フラグ
         /// </summary>
         public string SelfCarWashFlg { get; set; }
+
+        /// <summary>
+        /// LTCフラグ
+        /// </summary>
+        public string LtcFlg { get; set; }
+
+        /// <summary>
+        /// 重要メモ
+        /// </summary>
+        public string JuyoMemo { get; set; }
+
+        /// <summary>
+        /// 重要メモ複数存在フラグ
+        /// </summary>
+        public string FgJms { get; set; }
     }
 
     /// <summary>

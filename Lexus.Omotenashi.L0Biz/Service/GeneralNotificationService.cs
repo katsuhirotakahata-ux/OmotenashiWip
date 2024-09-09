@@ -39,108 +39,108 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// APNsプッシュ対象の通知コード
+        /// 通知コード
         /// </summary>
-        private enum PushAPNsTargetTutiCds
+        private enum TutiCds
         {
 
             /// <summary>
-            /// APNs/WebSoketの疎通確認成功
+            /// APNs/WebSoketの疎通確認成功（iOSアプリでの通知種別：LineConfirm）
             /// </summary>
             //LineConfirm = 1000,
 
             /// <summary>
-            /// ネットリクスト通知
+            /// ネットリクスト通知（iOSアプリでの通知種別：NetRequest）
             /// </summary>
             //NetRequest = 1001,
 
             /// <summary>
-            /// ＳＮＳ通知
+            /// ＳＮＳ通知（iOSアプリでの通知種別：SNS）
             /// </summary>
             //SNS = 1002,
 
             /// <summary>
-            /// お出迎え通知
+            /// お出迎え通知（iOSアプリでの通知種別：WelcomeHidden）（IC9L20201:お出迎え指示リスト取得から通知履歴テーブル経由で参照）
+            /// </summary>
+            WelcomeHidden = 2040,
+
+            /// <summary>
+            /// お出迎え通知（iOSアプリでの通知種別：WelcomeDelete）（IC9L20201:お出迎え指示リスト取得から通知履歴テーブル経由で参照）
+            /// </summary>
+            WelcomeDelete1 = 2080,
+
+            /// <summary>
+            /// お出迎え通知（iOSアプリでの通知種別：WelcomeInsert）（IC9L20201:お出迎え指示リスト取得から通知履歴テーブル経由で参照）（APNs通知対象）
             /// </summary>
             WelcomeInsert = 2090,
 
             /// <summary>
-            /// お出迎え通知
+            /// お出迎え通知（iOSアプリでの通知種別：WelcomeInsert）
             /// </summary>
-            //WelcomeInsert2 = 2091,
+            WelcomeInsert2 = 2091,
 
             /// <summary>
-            /// お出迎え通知
+            /// お出迎え通知（iOSアプリでの通知種別：WelcomeDelete）（IC9L20201:お出迎え指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //WelcomeUpdate = 2200,
+            WelcomeDelete2 = 2120,
 
             /// <summary>
-            /// お出迎え通知
+            /// お出迎え通知（iOSアプリでの通知種別：WelcomeUpdate）（IC9L20201:お出迎え指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //WelcomeHidden = 2040,
+            WelcomeUpdate = 2200,
 
             /// <summary>
-            /// お出迎え通知
-            /// </summary>
-            //WelcomeDelete1 = 2080,
-
-            /// <summary>
-            /// お出迎え通知
-            /// </summary>
-            //WelcomeDelete2 = 2120,
-
-            /// <summary>
-            /// お見送り通知
+            /// お見送り通知（iOSアプリでの通知種別：SendOffInsert）（IC9L30804:お見送り指示リスト取得から通知履歴テーブル経由で参照）（APNs通知対象）
             /// </summary>
             SendOffInsert = 3200,
 
             /// <summary>
-            /// お見送り通知
+            /// お見送り通知（iOSアプリでの通知種別：SendOffDelete）（IC9L30804:お見送り指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //SendOffUpdate1 = 3230,
+            SendOffDelete = 3210,
 
             /// <summary>
-            /// お見送り通知
+            /// お見送り通知（iOSアプリでの通知種別：SendOffDelete）（IC9L30804:お見送り指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //SendOffUpdate2 = 3240,
+            SendOffComplete = 3220,
 
             /// <summary>
-            /// お見送り通知
+            /// お見送り通知（iOSアプリでの通知種別：SendOffUpdate）（IC9L30804:お見送り指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //SendOffDelete = 3210,
+            SendOffUpdate1 = 3230,
 
             /// <summary>
-            /// お見送り通知
+            /// お見送り通知（iOSアプリでの通知種別：SendOffUpdate）（IC9L30804:お見送り指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //SendOffComplete = 3220,
+            SendOffUpdate2 = 3240,
 
             /// <summary>
-            /// 店内移動通知
+            /// 店内移動通知（iOSアプリでの通知種別：CustomerUpdate）（APNs通知対象）
             /// </summary>
             CustomerUpdate = 4260,
 
             /// <summary>
-            /// 作業通知
+            /// 作業通知（iOSアプリでの通知種別：WorkInsert）（IC9L30807:作業通知指示リスト取得から通知履歴テーブル経由で参照）（APNs通知対象）
             /// </summary>
             WorkInsert = 4310,
 
             /// <summary>
-            /// 作業通知
+            /// 作業通知（iOSアプリでの通知種別：WorkDelete）（IC9L30807:作業通知指示リスト取得から通知履歴テーブル経由で参照）
             /// </summary>
-            //WorkDelete = 4330,
+            WorkDelete = 4330,
 
             /// <summary>
-            /// 作業完了前通知
+            /// 作業完了前通知（iOSアプリでの通知種別：BeforeCompleteNotify）（IC9L30807:作業通知指示リスト取得から通知履歴テーブル経由で参照）（APNs通知対象）
             /// </summary>
             BeforeCompleteNotify = 4410,
 
             /// <summary>
-            /// スタッフ呼び出し通知
+            /// スタッフ呼び出し通知（iOSアプリでの通知種別：CallStaff）
             /// </summary>
             //CallStaff = 9010,
 
             /// <summary>
-            /// ワーニング通知
+            /// ワーニング通知（iOSアプリでの通知種別：eCareWarning）
             /// </summary>
             //eCareWarning = 9020,
         }
@@ -456,6 +456,71 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 parameters = new Dictionary<string, string>();
             }
+
+            return OriginalNotify(kaisyaCd, tenpoCd, tutiCd, AdditionalDataAcquisition(kaisyaCd, tenpoCd, tutiCd, parameters));
+        }
+
+        /// <summary>
+        /// 追加データの取得を行います。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCdString">通知ID</param>
+        /// <param name="originalParameters">パラメータ</param>
+        /// <returns>追加したパラメータ</returns>
+        private Dictionary<string, string> AdditionalDataAcquisition(string kaisyaCd, string tenpoCd, string tutiCdString, Dictionary<string, string> originalParameters)
+        {
+            Dictionary<string, string> parameters = new Dictionary<string, string>(originalParameters);
+
+            if (!(Enum.TryParse(tutiCdString, out TutiCds tutiCd) && Enum.IsDefined(typeof(TutiCds), tutiCd)))
+            {
+                return parameters;
+            }
+
+            switch (tutiCd)
+            {
+                case TutiCds.WelcomeInsert:
+                case TutiCds.SendOffInsert:
+                    // LTCフラグ・重要メモともに呼び元で取得済み
+                    break;
+                case TutiCds.WorkInsert:
+                case TutiCds.CustomerUpdate:
+                case TutiCds.BeforeCompleteNotify:
+                    // LTCフラグを呼び元で取得済み、重要メモは利用しないため追加不要
+                    break;
+                case TutiCds.WelcomeDelete1:
+                case TutiCds.WelcomeDelete2:
+                case TutiCds.SendOffDelete:
+                case TutiCds.SendOffComplete:
+                case TutiCds.WorkDelete:
+                    // iOS側のソースから削除系の通知のためLTCフラグ・重要メモともに追加不要
+                    break;
+                case TutiCds.WelcomeHidden:
+                case TutiCds.WelcomeUpdate:
+                    // 呼び元の現行の引き渡しパラメータからLTCフラグ・重要メモともに追加不要
+                    break;
+                case TutiCds.WelcomeInsert2:
+                case TutiCds.SendOffUpdate1:
+                case TutiCds.SendOffUpdate2:
+                    // 呼び元が存在しない
+                    break;
+                default:
+                    break;
+            }
+
+            return parameters;
+        }
+
+        /// <summary>
+        /// Pushサービスで通知します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知ID</param>
+        /// <param name="parameters">パラメータ</param>
+        /// <returns>Pushサービスで通知した件数</returns>
+        private int OriginalNotify(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters)
+        {
             //おもてなし-979 p.sandymyat 2019/01/07 upd start
 
             if (tutiCd == TSUCHI_KBN_4310 && parameters.ContainsKey(OTAIKBN_KEY))
@@ -665,18 +730,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>結果</returns>
         private PushAPNsNotificationTypes ConvertPushAPNsNotificationType(string tutiCdString, Dictionary<string, string> parameters)
         {
-            if (!(Enum.TryParse(tutiCdString, out PushAPNsTargetTutiCds tutiCd) && Enum.IsDefined(typeof(PushAPNsTargetTutiCds), tutiCd)))
+            if (!(Enum.TryParse(tutiCdString, out TutiCds tutiCd) && Enum.IsDefined(typeof(TutiCds), tutiCd)))
             {
                 return PushAPNsNotificationTypes.None;
             }
 
             switch (tutiCd)
             {
-                case PushAPNsTargetTutiCds.WelcomeInsert:
+                case TutiCds.WelcomeInsert:
                     return PushAPNsNotificationTypes.WelcomeInsert;
-                case PushAPNsTargetTutiCds.SendOffInsert:
+                case TutiCds.SendOffInsert:
                     return PushAPNsNotificationTypes.SendOffInsert;
-                case PushAPNsTargetTutiCds.WorkInsert:
+                case TutiCds.WorkInsert:
 
                     // 本日かどうか
                     if (!(DateTime.TryParseExact(parameters["KEIKOKUJIKOKU"], "yyyy/MM/dd HH:mm:ss.fff", CultureInfo.CurrentCulture, DateTimeStyles.None, out DateTime keikokuJikoku) && keikokuJikoku.Date == DateTime.Now.Date))
@@ -685,7 +750,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
 
                     return PushAPNsNotificationTypes.WorkInsert;
-                case PushAPNsTargetTutiCds.CustomerUpdate:
+                case TutiCds.CustomerUpdate:
 
                     // エリアが違えば処理を行う
                     if (parameters["FROMAREA"] == parameters["AREA"])
@@ -700,7 +765,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
 
                     return PushAPNsNotificationTypes.CustomerUpdate;
-                case PushAPNsTargetTutiCds.BeforeCompleteNotify:
+                case TutiCds.BeforeCompleteNotify:
                     return PushAPNsNotificationTypes.BeforeCompleteNotify;
                 default:
                     return PushAPNsNotificationTypes.None;
@@ -1235,6 +1300,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return Enum.TryParse(value, out result) && Enum.IsDefined(type, result);
+        }
+
+        /// <summary>
+        /// 重要メモの最初の１件を直列化します。
+        /// </summary>
+        /// <param name="list">リスト</param>
+        /// <returns>直列化したテキスト</returns>
+        public string ToParameterValue(List<ZyuyoMemoModel> list)
+        {
+            if (list.Count == 0)
+            {
+                return "";
+            }
+
+            ZyuyoMemoModel m = list.First();
+            return $"{m.MjZyuyoMem?.Replace(",", "&#44;") ?? ""},{m.JymtkyMd}";
         }
     }
 }

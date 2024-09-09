@@ -512,6 +512,51 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outBusinessInfo; }
                 set { outBusinessInfo = value; }
             }
+
+            /// <summary>
+            /// LTCフラグ
+            /// </summary>
+            private string outLtcFlg;
+
+            /// <summary>
+            /// LTCフラグ
+            /// </summary>
+            [XmlElementAttribute(ElementName = "LtcFlg", IsNullable = false)]
+            public string LtcFlg
+            {
+                get { return outLtcFlg; }
+                set { outLtcFlg = value; }
+            }
+
+            /// <summary>
+            /// 重要メモ
+            /// </summary>
+            private string outJuyoMemo;
+
+            /// <summary>
+            /// 重要メモ
+            /// </summary>
+            [XmlElementAttribute(ElementName = "JuyoMemo", IsNullable = false)]
+            public string JuyoMemo
+            {
+                get { return outJuyoMemo; }
+                set { outJuyoMemo = value; }
+            }
+
+            /// <summary>
+            /// 重要メモ複数存在フラグ
+            /// </summary>
+            private string outFgJms;
+
+            /// <summary>
+            /// 重要メモ複数存在フラグ
+            /// </summary>
+            [XmlElementAttribute(ElementName = "FgJms", IsNullable = false)]
+            public string FgJms
+            {
+                get { return outFgJms; }
+                set { outFgJms = value; }
+            }
         }
 
         /// <summary>

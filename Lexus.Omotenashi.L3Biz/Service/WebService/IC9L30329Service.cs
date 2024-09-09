@@ -146,6 +146,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // L0サービス作成
             L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.ServiceContext);
 
+            // L0サービスからDBコンテキストを取得
+            L0DbAccess.L0DbAccessContext l0DbContext = (L0DbAccess.L0DbAccessContext)L0Service.DbContext;
+
             // 顧客情報の取得（客リストの基準）
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
             IC9L30329CustomerInfoDataDTO customerDTO = DbContext.IC9L30329.GetCustomerInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
@@ -207,6 +210,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 //洗車フラグ設定
                 customer.SelfCarWashFlg = GetSelfCarWashFlg(kaisyaCd, tenpoCd, customer);
+
+                if (decimal.TryParse(customerId, out decimal cdCstmr))
+                {
+                    customer.LtcFlg = l0DbContext.CustomerDetails.GetLtcFlag(cdCstmr, kaisyaCd);
+
+                    List<ZyuyoMemoModel> zyuyoMemoList = L0Service.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cdCstmr);
+                    customer.JuyoMemo = L0Service.GeneralPurposeNotification.ToParameterValue(zyuyoMemoList);
+                    customer.FgJms = zyuyoMemoList.Count > 1 ? "1" : "0";
+                }
             }
 
             return customer;
@@ -279,6 +291,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Daisya = customerInfo.Daisyame != null ? customerInfo.Daisyame : "",
                     TantoCode = customerInfo.TantoSCCd != null ? customerInfo.TantoSCCd : "",
                     TantoTS = (customerInfo.TantoTSMei != null) && (customerInfo.KbServiceDisp != "0") ? customerInfo.TantoTSMei : "",
+                    LtcFlg = customerInfo.LtcFlg,
+                    JuyoMemo = customerInfo.JuyoMemo,
+                    FgJms = customerInfo.FgJms,
                 };
 
                 // DrinkInfo値の設定
