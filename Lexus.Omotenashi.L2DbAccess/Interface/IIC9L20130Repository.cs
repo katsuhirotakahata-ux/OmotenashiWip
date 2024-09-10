@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Data;
 using System.Data.Common;
@@ -144,5 +145,14 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>取得結果</returns>
         DataTable GetRaitenKyakuListPrincipal(decimal raitenTutiId);
+
+        /// <summary>
+        /// 来店予定を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <returns>取得結果</returns>
+        List<ReservationDTO> GetRaitenYotei(string kaisyaCd, string tenpoCd, decimal kokyakuId);
     }
 }
