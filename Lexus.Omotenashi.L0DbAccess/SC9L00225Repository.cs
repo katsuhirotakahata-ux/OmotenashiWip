@@ -1504,14 +1504,35 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-姓カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("                   AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE '%'|| :KN_OKYAKUSE ||'%') ");
+                }
+
                 command.Add(":KN_OKYAKUSE", KnOkyakuse);
             }
 
             // お客様名-名カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("                   AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%') ");
+
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE :KN_OKYAKUME ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%') ");
+                }
+
                 command.Add(":KN_OKYAKUME", KnOkyakume);
             }
 
@@ -1525,21 +1546,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-漢字の絞込
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                //// 部分一致の場合
-                //if ("1".Equals(searchPattern))
-                //{
-                //    sql.AppendLine("                   AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                //}
-                //// 前方一致の場合
-                //else
-                //{
-                //    sql.AppendLine("                   AND (T04.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
-                //}
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE :KJ_OKYAKUM ||'%' ");
+                    sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE :KJ_OKYAKUM ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                    sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%') ");
+                }
 
-                // 21PRJ00642 レスポンス対応Step3
-                // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択機能は廃止
-                sql.AppendLine("                   AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                sql.AppendLine("                   OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%') ");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
 
@@ -1584,14 +1603,34 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-姓カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE :KN_OKYAKUSE ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (T04.KN_ASYUKUME LIKE '%'|| :KN_OKYAKUSE ||'%') ");
+                }
+
                 command.Add(":KN_OKYAKUSE", KnOkyakuse);
             }
 
             // お客様名-名カナの絞込
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%') ");
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE :KN_OKYAKUME ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (T04.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUME ||'%') ");
+                }
+
                 command.Add(":KN_OKYAKUME", KnOkyakume);
             }
 
@@ -1605,21 +1644,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-漢字の絞込
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                //// 部分一致の場合
-                //if ("1".Equals(searchPattern))
-                //{
-                //    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                //}
-                //// 前方一致の場合
-                //else
-                //{
-                //    sql.AppendLine("              AND (T04.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
-                //}
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE :KJ_OKYAKUM ||'%' ");
+                    sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE :KJ_OKYAKUM ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                    sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE '%' || :KJ_OKYAKUM ||'%') ");
+                }
 
-                // 21PRJ00642 レスポンス対応Step3
-                // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択機能は廃止
-                sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%') ");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
 
@@ -1717,21 +1754,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             // お客様名-漢字の絞込
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
-                //// 部分一致の場合
-                //if ("1".Equals(searchPattern))
-                //{
-                //    sql.AppendLine("       AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                //}
-                //// 前方一致の場合
-                //else
-                //{
-                //    sql.AppendLine("       AND (T04.KJ_OKYAKUM1 LIKE :KJ_OKYAKUM ||'%' ");
-                //}
+                // 前方一致の場合
+                if ("0".Equals(searchPattern))
+                {
+                    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE :KJ_OKYAKUM ||'%' ");
+                    sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE :KJ_OKYAKUM ||'%') ");
+                }
+                // 部分一致の場合
+                else
+                {
+                    sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
+                    sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE '%' || :KJ_OKYAKUM ||'%') ");
+                }
 
-                // 21PRJ00642 レスポンス対応Step3
-                // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択機能は廃止
-                sql.AppendLine("       AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%' ");
-                sql.AppendLine("       OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%') ");
                 command.Add(":KJ_OKYAKUM", KjOkyakum);
             }
 
