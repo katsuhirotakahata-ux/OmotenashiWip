@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using static Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -129,17 +131,44 @@ namespace Lexus.Omotenashi.L0DbAccess
             return new decimal[] { (decimal)cdYoyaku, (decimal)cdRtt };
         }
 
-        #endregion
+        public int CheckNyukoStatus(string cdKaisya, string cdTenpo, string cdSmbyoyaku)
+        {
+            DateTime date = DateTime.Now;
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT COUNT(*) ");
+            sb.AppendLine("  FROM TVWL101T");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
+            sb.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
+            sb.AppendLine("   AND KB_DELETE = '1'");
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_SMBYOYAKU", cdSmbyoyaku);
+            command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count == 0)
+            {
+                return 0;
 
-        #region INSERT
-        #endregion
+            }
+            return Convert.ToInt32(this.ExecuteScalar(command));
+        }
 
-        #region UPDATE
-        #endregion
+            #endregion
 
-        #region DELETE
-        #endregion
-    }
+            #region INSERT
+            #endregion
+
+            #region UPDATE
+            #endregion
+
+            #region DELETE
+            #endregion
+        }
     #endregion
 
     #region 来店者/同伴者ステータス(TVWL301T)

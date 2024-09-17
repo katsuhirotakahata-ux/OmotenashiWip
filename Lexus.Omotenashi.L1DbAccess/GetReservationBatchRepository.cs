@@ -100,7 +100,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             //SMBストール予約DBから取得
             LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == SMB_CODE && a.CdKaisya == COMMON_CD_KAISYA_TENPO.PadRight(2) && a.CdTenpo == COMMON_CD_KAISYA_TENPO.PadRight(3)).First();
             listSmb = GetReservationBatchFromSmb(CD_Kaisya_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
-
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(listSmb);
 
@@ -151,19 +150,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             
             LastestUpdateDTO nextIcjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
             //予約最新更新日自
-            string dtLastUpdatefrom = nextIcjLastUpdate.DtLastUpdatefrom;
-            if (!string.IsNullOrEmpty(dtLastUpdatefrom))
-            {
-                DateTime formatTime = DateTime.Parse(dtLastUpdatefrom);
-                formatTime = formatTime.AddHours(-UtcTimeDiffFromSys);
-                dtLastUpdatefrom = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
-            }
+            DateTime now = DateTime.Now;         
             //予約最新更新日至
-            string dtLastUpdateto = nextIcjLastUpdate.DtLastUpdateto;
+            string dtLastUpdateto = getDate();//nextIcjLastUpdate.DtLastUpdateto;
             if (!string.IsNullOrEmpty(dtLastUpdateto))
             {
                 DateTime formatTime = DateTime.Parse(dtLastUpdateto);
-                dtLastUpdateto = formatTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
             }
             //処理当日
             if (!string.IsNullOrEmpty(DD_CurrentDate))
@@ -209,9 +201,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND tcrm__YoyakuID__c = null
                                AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + CD_Kaisya.Trim() + @"'
                                AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
-                               AND LastModifiedDate >= " + dtLastUpdatefrom + @"
-                               AND LastModifiedDate <= " + dtLastUpdateto + @"
-                               AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate;
+                               AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate + @"
+                               AND tcrm__KatsudoKaishiBi__c <= " + dtLastUpdateto;
 
             //納期CS来店情報抽出SQL
             string soql2 = @"SELECT 
@@ -253,9 +244,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                                AND tcrm__NokiCs__c <> null
                                AND tcrm__KatsudoTenpo__r.tcrm__KaishaCode__c = '" + CD_Kaisya.Trim() + @"'
                                AND tcrm__KatsudoTenpo__r.tcrm__TenpoCode__c = '" + CD_Tenpo.Trim() + @"'
-                               AND LastModifiedDate >= " + dtLastUpdatefrom + @"
-                               AND LastModifiedDate <= " + dtLastUpdateto + @"
-                               AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate;
+                            AND tcrm__KatsudoKaishiBi__c >= " + DD_CurrentDate + @"
+                               AND tcrm__KatsudoKaishiBi__c <= " + dtLastUpdateto;
 
             // 納期CS引取車抽出SQL
             string soql3 = @"SELECT 
@@ -291,8 +281,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                     {
                         // 取得した次期i-CROP-J予約情報を次期i-CROP-J来店予定情報DTOへ設定する
                         GetJikiICJReservationBatchDTO dto = SetJikiICJDto(item.Any);
-                        dtoList.Add(dto);
-                    }
+                            dtoList.Add(dto);
+                        }
                 }
             }
             else
@@ -651,16 +641,19 @@ namespace Lexus.Omotenashi.L1DbAccess
                 GetReservationBatchDTO dto = new GetReservationBatchDTO();
 
                 //活動開始時間
-                if (item.ShujitsuFlg)
+                dto.TMYOTEI = "0000";
+                if (!string.IsNullOrEmpty(item.KatsudoKaishiJikan))
                 {
-                    dto.TMYOTEI = "0000";
-                }
-                else {
-                    if (!string.IsNullOrEmpty(item.KatsudoKaishiJikan))
+                    try
                     {
                         DateTime formatTime = DateTime.Parse(item.KatsudoKaishiJikan, null, System.Globalization.DateTimeStyles.RoundtripKind);
                         formatTime = formatTime.AddHours(UtcTimeDiffFromSys);
                         dto.TMYOTEI = formatTime.ToString("HHmm");
+                    }
+                    catch (Exception ex)
+                    {
+                        // 変換エラー時は"0000"
+                        dto.TMYOTEI = "0000";
                     }
                 }
                 //活動開始日
@@ -1493,7 +1486,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",C1.CD_OKYAKU");                 //顧客管理DB.お客コード
             sb.AppendLine(",C1.KN_OKYAKUSE");               //顧客管理DB.お客様カナ姓
             sb.AppendLine(",C1.KN_OKYAKUME");               //顧客管理DB.お客様カナ名
-            sb.AppendLine(",C1.KJ_OKYAKUM1");               //顧客管理DB.お客さま名漢字1
+            // 漢字姓名が共に全角ブランクの場合、短縮名を設定
+            sb.AppendLine(",CASE WHEN TRIM(BOTH '　' FROM TRIM(C1.KJ_OKYAKUM1)) IS NULL");  //顧客管理DB.お客さま名漢字1
+            sb.AppendLine("      AND  TRIM(BOTH '　' FROM TRIM(C1.KJ_OKYAKUM2)) IS NULL");
+            sb.AppendLine("THEN C1.MJ_TANSYUKU");
+            sb.AppendLine("ELSE C1.KJ_OKYAKUM1");
+            sb.AppendLine("END");
+            sb.AppendLine("AS KJ_OKYAKUM1");               
             sb.AppendLine(",C1.KJ_OKYAKUM2");               //顧客管理DB.お客さま名漢字2
             sb.AppendLine(",C1.NO_TEL");                    //顧客管理DB.電話番号
             sb.AppendLine(",C1.KB_KYAMASYO");               //顧客管理DB.顧客抹消区分
@@ -1707,7 +1706,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S1.CD_NOGYOTAI");                                       //車両管理DB.登録ＮＯ業態コード
             sb.AppendLine(",S1.NO_NOSEIRI");                                        //車両管理DB.登録ＮＯ整理番号
             sb.AppendLine(",RKD.KJ_RIKUSIM");                                       //陸支コードDB.登録NO陸支名称
-            sb.AppendLine(",S1.MJ_SYAMEI");                                         //車両管理DB.車名
+            //--車名空白の場合はTBV0232Mより取得
+            sb.AppendLine(",CASE WHEN TRIM(BOTH '　' FROM TRIM(S1.MJ_SYAMEI)) IS NULL ");  //車両管理DB.車名
+            sb.AppendLine("     THEN SRSC.MJ_SYAMEI");
+            sb.AppendLine("     ELSE S1.MJ_SYAMEI END");
+            sb.AppendLine(" as MJ_SYAMEI");
             sb.AppendLine(",S1.CD_COLOR");                                          //車両管理DB.カラーコード
             sb.AppendLine(",S1.KB_SINCYU");                                         //車両管理DB.顧客分類（新中区分）
             sb.AppendLine(",S1.DD_SYOTORO DD_SYODOTOR");                            //車両管理DB.初度登録年月日
@@ -1737,6 +1740,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("                               AND S1.KB_NOSYASYU = SRMM.KB_NOSYASYU");
             sb.AppendLine("                               AND S1.CD_NOGYOTAI = SRMM.CD_NOGYOTAI");
             sb.AppendLine("                               AND S1.NO_NOSEIRI = SRMM.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN TBV0232M@ai21j SRSC ON S1.CD_KAISYA = SRSC.CD_KAISYA");
+            sb.AppendLine("                               AND S1.CD_21SYAMEI = SRSC.CD_SYAMEI");
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   S1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine(" AND S1.CD_OKYAKU = :CD_OKYAKU");
@@ -2425,80 +2430,77 @@ namespace Lexus.Omotenashi.L1DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine(" SELECT T1.CD_SMBYOYAKU ");
-            sql.AppendLine("   FROM TVWL115T T1 ");
-            sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
-            sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                    sql.AppendLine(" SELECT T1.CD_SMBYOYAKU ");
+                    sql.AppendLine("   FROM TVWL115T T1 ");
+                    sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                    sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
             sql.AppendLine("    AND T1.CD_CSTMOBJID = :CD_CSTMOBJID ");
 
-            command.CommandText = sql.ToString();
+                    command.CommandText = sql.ToString();
 
-            // パラメータ構築
-            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
-            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+                    command.Add(":CD_TENPO", cdTenpo.PadRight(3));
             command.Add(":CD_CSTMOBJID", cdCstmObjId);
 
-            // 実行
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
+                    // 実行
+                    DataTable dt = new DataTable();
+                    this.Fill(dt, command);
+                    if (dt.Rows.Count > 0)
+                    {
+                        // 既に登録済
+                        cdSmbyoyaku = dt.Rows[0]["CD_SMBYOYAKU"].ToString();
+                    }
+                    else
+                    {
+                        // 新規登録
+                        sql = new StringBuilder();
+                        sql.AppendLine(" INSERT INTO TVWL115T ");
+                        sql.AppendLine("   ( ");
+                        sql.AppendLine("     CD_KAISYA, ");
+                        sql.AppendLine("     CD_TENPO, ");
+                        sql.AppendLine("     CD_SMBYOYAKU, ");
+                        sql.AppendLine("     CD_CSTMOBJID, ");
+                        sql.AppendLine("     DT_SAKUSEI, ");
+                        sql.AppendLine("     DT_KOSIN, ");
+                        sql.AppendLine("     CD_SKSISYA, ");
+                        sql.AppendLine("     CD_KSNSYA, ");
+                        sql.AppendLine("     CD_SKSIKINO, ");
+                        sql.AppendLine("     CD_KSNKINO ");
+                        sql.AppendLine("   ) ");
+                        sql.AppendLine(" VALUES ");
+                        sql.AppendLine("   ( ");
+                        sql.AppendLine("     :CD_KAISYA, ");
+                        sql.AppendLine("     :CD_TENPO, ");
+                        sql.AppendLine("     LPAD(TVWL115S.NEXTVAL, 10, 0), ");
+                        sql.AppendLine("     :CD_CSTMOBJID, ");
+                        sql.AppendLine("     SYSDATE, ");
+                        sql.AppendLine("     SYSDATE, ");
+                        sql.AppendLine("     :CD_SKSISYA, ");
+                        sql.AppendLine("     :CD_KSNSYA, ");
+                        sql.AppendLine("     :CD_SKSIKINO, ");
+                        sql.AppendLine("     :CD_KSNKINO ");
+                        sql.AppendLine("   ) ");
 
-            if (dt.Rows.Count > 0)
-            {
-                // 既に登録済
-                cdSmbyoyaku = dt.Rows[0]["CD_SMBYOYAKU"].ToString();
-            }
-            else
-            {
-                // 新規登録
-                sql = new StringBuilder();
+                        command.CommandText = sql.ToString();
 
-                command = this.Connection.CreateCommand();
-                sql.AppendLine(" INSERT INTO TVWL115T ");
-                sql.AppendLine("   ( ");
-                sql.AppendLine("     CD_KAISYA, ");
-                sql.AppendLine("     CD_TENPO, ");
-                sql.AppendLine("     CD_SMBYOYAKU, ");
-                sql.AppendLine("     CD_CSTMOBJID, ");
-                sql.AppendLine("     DT_SAKUSEI, ");
-                sql.AppendLine("     DT_KOSIN, ");
-                sql.AppendLine("     CD_SKSISYA, ");
-                sql.AppendLine("     CD_KSNSYA, ");
-                sql.AppendLine("     CD_SKSIKINO, ");
-                sql.AppendLine("     CD_KSNKINO ");
-                sql.AppendLine("   ) ");
-                sql.AppendLine(" VALUES ");
-                sql.AppendLine("   ( ");
-                sql.AppendLine("     :CD_KAISYA, ");
-                sql.AppendLine("     :CD_TENPO, ");
-                sql.AppendLine("     LPAD(TVWL115S.NEXTVAL, 10, 0), ");
-                sql.AppendLine("     :CD_CSTMOBJID, ");
-                sql.AppendLine("     SYSDATE, ");
-                sql.AppendLine("     SYSDATE, ");
-                sql.AppendLine("     :CD_SKSISYA, ");
-                sql.AppendLine("     :CD_KSNSYA, ");
-                sql.AppendLine("     :CD_SKSIKINO, ");
-                sql.AppendLine("     :CD_KSNKINO ");
-                sql.AppendLine("   ) ");
+                        // パラメータ構築
+                        command.Add(":CD_KAISYA", cdKaisya);
+                        command.Add(":CD_TENPO", cdTenpo);
+                        command.Add(":CD_CSTMOBJID", cdCstmObjId);
+                        command.Add(":CD_SKSISYA", this.UserId);
+                        command.Add(":CD_KSNSYA", this.UserId);
+                        command.Add(":CD_SKSIKINO", this.ProgramId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
 
-                command.CommandText = sql.ToString();
+                        int result = this.ExecuteNonQuery(command);
+                        if (result > 0)
+                        {
+                            // SMB予約ID取得のために再起呼び出し
+                            return GetCdSmbyoyaku(cdKaisya, cdTenpo, cdCstmObjId);
+                        }
 
-                // パラメータ構築
-                command.Add(":CD_KAISYA", cdKaisya);
-                command.Add(":CD_TENPO", cdTenpo);
-                command.Add(":CD_CSTMOBJID", cdCstmObjId);
-                command.Add(":CD_SKSISYA", this.UserId);
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_SKSIKINO", this.ProgramId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-
-                int result = this.ExecuteNonQuery(command);
-                if (result > 0)
-                {
-                    // SMB予約ID取得のために再起呼び出し
-                    return GetCdSmbyoyaku(cdKaisya, cdTenpo, cdCstmObjId);
-                }
-
-            }
+                    }
             return cdSmbyoyaku;
         }
 
@@ -2538,8 +2540,14 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             return list;
         }
-
-        /// <summary>
+        private string getDate()
+        {
+            DateTime currentDate = DateTime.Now;
+            DateTime nextMonthDate = currentDate.AddMonths(1);
+            DateTime resultDate = new DateTime(nextMonthDate.Year, nextMonthDate.Month, nextMonthDate.Day, 0, 0, 0);
+            string resultDateString = resultDate.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            return resultDateString;
+        }        /// <summary>
         /// SYSDATE取得
         /// </summary>
         public DateTime GetSysDate()
@@ -2598,6 +2606,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
 
             return list;
-        }
-    }
+           }
+      } 
 }
