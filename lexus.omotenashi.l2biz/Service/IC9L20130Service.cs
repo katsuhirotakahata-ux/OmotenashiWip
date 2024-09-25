@@ -1684,7 +1684,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 DtKenti = tutiDt,
                 KjRikusim = carEntity.KjRikusim,
                 KbNosyasyu = carEntity.KbNosyasyu,
-                CdNogyotai = carEntity.CdNogyotaid.Trim(),
+                CdNogyotai = string.IsNullOrWhiteSpace(carEntity.CdNogyotaid) ? carEntity.CdNogyotaid : carEntity.CdNogyotaid.Trim(),
                 NoNoseiri = carEntity.NoNoseiri,
                 KbRtt = L2Constant.TVWL225TConst.KB_RTT.NotificationTarget
             };
