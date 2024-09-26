@@ -334,7 +334,6 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             //ai,icjから顧客車両情報を取得
             GetCustomerAndCarInfo(listJikiIcropj);
-
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
             return listJikiIcropj;
@@ -1268,6 +1267,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                     }
                     else
                     {
+
                         // ICJ車両取得
                         carinfo = GetCarInfoFromIcj(rsv);
                     }
@@ -1743,22 +1743,22 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0232M@ai21j SRSC ON S1.CD_KAISYA = SRSC.CD_KAISYA");
             sb.AppendLine("                               AND S1.CD_21SYAMEI = SRSC.CD_SYAMEI");
             sb.AppendLine(" WHERE ");
-            sb.AppendLine("   S1.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine(" AND S1.CD_OKYAKU = :CD_OKYAKU");
-            sb.AppendLine(" AND S1.CD_NORIKUSI = :CD_NORIKUSI");
-            sb.AppendLine(" AND S1.KB_NOSYASYU = :KB_NOSYASYU");
-            sb.AppendLine(" AND S1.CD_NOGYOTAI = :CD_NOGYOTAI");
-            sb.AppendLine(" AND S1.NO_NOSEIRI = :NO_NOSEIRI");
+            sb.AppendLine("   TRIM(S1.CD_KAISYA) = :CD_KAISYA");
+            sb.AppendLine(" AND TRIM(S1.CD_OKYAKU) = :CD_OKYAKU");
+            sb.AppendLine(" AND TRIM(S1.CD_NORIKUSI) = :CD_NORIKUSI");
+            sb.AppendLine(" AND TRIM(S1.KB_NOSYASYU) = :KB_NOSYASYU");
+            sb.AppendLine(" AND TRIM(S1.CD_NOGYOTAI) = :CD_NOGYOTAI");
+            sb.AppendLine(" AND TRIM(S1.NO_NOSEIRI) = :NO_NOSEIRI");
             sb.AppendLine(" AND S1.KB_SYAMASSY != '1'");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
-            command.Add(":CD_KAISYA", dto.CdKaisya);
-            command.Add(":CD_OKYAKU", dto.CDOKYAKU);
-            command.Add(":CD_NORIKUSI", dto.CDNORIKUSI);
-            command.Add(":KB_NOSYASYU", dto.KBNOSYASYU);
-            command.Add(":CD_NOGYOTAI", dto.CDNOGYOTAI);
-            command.Add(":NO_NOSEIRI", dto.NONOSEIRI);
+            command.Add(":CD_KAISYA", dto.CdKaisya!=null?dto.CdKaisya.Trim():"");
+            command.Add(":CD_OKYAKU", dto.CDOKYAKU != null ? dto.CDOKYAKU.Trim() : "");
+            command.Add(":CD_NORIKUSI", dto.CDNORIKUSI != null ? dto.CDNORIKUSI.Trim() : "");
+            command.Add(":KB_NOSYASYU", dto.KBNOSYASYU != null ? dto.KBNOSYASYU.Trim() : "");
+            command.Add(":CD_NOGYOTAI", dto.CDNOGYOTAI != null ? dto.CDNOGYOTAI.Trim() : "");
+            command.Add(":NO_NOSEIRI", dto.NONOSEIRI != null ? dto.NONOSEIRI.Trim() : "");
 
             DataTable dt = new DataTable();
             try
@@ -1767,6 +1767,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             catch (Exception ex)
             {
+
                 Log.Error(string.Format("message:{0}", ex.Message));
                 Console.WriteLine("{2:yyyy/MM/dd HH:mm:ss}:Retrieve Error:{0}. message:{1}", System.Reflection.MethodBase.GetCurrentMethod().Name, ex.Message, DateTime.Now);
                 throw;
@@ -2545,7 +2546,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             DateTime currentDate = DateTime.Now;
             DateTime nextMonthDate = currentDate.AddMonths(1);
             DateTime resultDate = new DateTime(nextMonthDate.Year, nextMonthDate.Month, nextMonthDate.Day, 0, 0, 0);
-            string resultDateString = resultDate.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            string resultDateString = resultDate.ToString("yyyy-MM-dd");
             return resultDateString;
         }        /// <summary>
         /// SYSDATE取得
