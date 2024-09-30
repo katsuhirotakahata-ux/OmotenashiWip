@@ -25,6 +25,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// SMB予約IDを利用して予約ID、来店通知IDを取得する
         /// </summary>
         decimal[] GetYoyakuIdCdRtt(string cdKaisya, string cdTenpo, string cdSmbyoyaku);
+
+        int CheckNyukoStatus(string cdKaisya, string cdTenpo, string cdSmbyoyaku);
     }
     #endregion
 

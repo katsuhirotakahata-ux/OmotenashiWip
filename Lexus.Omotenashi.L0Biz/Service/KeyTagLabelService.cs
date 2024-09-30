@@ -332,13 +332,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<KeyTagLabelModel> list = new List<KeyTagLabelModel>();
             KeyTagLabelModel model = new KeyTagLabelModel();
             list.Add(model);
-
+            string okyakuNm = dto.KnOKyakume == null ? string.Empty : dto.KnOKyakume.Trim();
+            string MjRtmokuteki= string.Empty;
+            string MjSyasyu = string.Empty;
             if (dto.FgNew == L2Constant.TVWL225TConst.FG_NEW.New)
             {
                 // 新規お客様の場合、名前・車種・予約は空欄
                 model.KjOkyakum = string.Empty;
                 model.MjSyasyu = string.Empty;
                 model.MjRtmokuteki = string.Empty;
+                okyakuNm= string.Empty;
             }
             else
             {
@@ -352,14 +355,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     model.MjRtmokuteki = "予約なし";
                 }
+                MjRtmokuteki = model.MjRtmokuteki;
+                MjSyasyu=model.MjSyasyu;
             }
 
             model.NoSeiri = dto.NoSeiri;
-
+            string MjRaitenDate = " ";
+            string MjRaitenTime = " ";
             if (dto.DtKenti != DateTime.MinValue)
             {
                 model.MjRaitenDate = dto.DtKenti.ToString("M/d");
                 model.MjRaitenTime = dto.DtKenti.ToString("H:mm");
+                MjRaitenDate = model.MjRaitenDate;
+                MjRaitenTime=model.MjRaitenTime;
             }
 
             //QRCode印刷する場合、QRCode情報を埋め込む
@@ -385,9 +393,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // base64 エンコード
                 Encoding utfEnc = Encoding.GetEncoding("UTF-8");
-                string QRCodeInfo = Convert.ToBase64String(utfEnc.GetBytes(dto.NoSeiri + "," + dto.KnOkyakuse));
+                
+                string QRCodeInfo = Convert.ToBase64String(utfEnc.GetBytes(dto.NoSeiri + "," + dto.KnOkyakuse + "," + okyakuNm + "," + MjSyasyu + "," + MjRaitenDate + "," + MjRaitenTime + "," + MjRtmokuteki));
 
-                //「車両整理番号,お客様名字ｶﾅ」をQRコードに書き込む            
+                //「車両登録No(下4桁)+顧客苗字+顧客名前+車種+来店日+来店時間+予約内容」をQRコードに書き込む            
                 using (Bitmap bmp = new Bitmap(qrCodeWriter.Write(QRCodeInfo)))
                 {
                     ImageConverter imgCon = new ImageConverter();
@@ -632,7 +641,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     throw new InvalidOperationException("印刷するデータが存在しません。");
                 }
-
+               
                 PrintDocument printDoc = new PrintDocument();
                 printDoc.PrinterSettings.PrinterName = PrinterName;
                 if (!printDoc.PrinterSettings.IsValid)
