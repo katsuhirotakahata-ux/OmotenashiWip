@@ -166,8 +166,11 @@ $(function () {
             var CdTantoSc = $("#CdTantoSc").val();
             //レスポンス対応Step3_20PRJ02039
             // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
-            //var searchPattern = $("input[name='searchPattern']:checked").val();
-
+            var searchPattern = $("input[name='searchPattern']:checked").val();
+            console.log("searchPattern", searchPattern)
+            if (searchPattern == null) {
+                searchPattern = "3";
+            }
             var IsSuccess = false;
 
             // ai21稼働判定(稼働中の時のみ検索を実行)
@@ -197,7 +200,7 @@ $(function () {
                                 NoSaysyu: NoSaysyu,
                                 CdTantoSc: CdTantoSc,
                                 AllStoreFlg: '0',
-                                searchPattern: '1'
+                                searchPattern: searchPattern
                             },
                             success: function (data) {
                                 // ローディングアイコン非表示
@@ -246,8 +249,10 @@ $(function () {
         var CdTantoSc = $("#CdTantoSc").val();
         //レスポンス対応Step3_20PRJ02039
         // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
-        //var searchPattern = $("input[name='searchPattern']:checked").val();
-
+        var searchPattern = $("input[name='searchPattern']:checked").val();
+          if (searchPattern == null) {
+              searchPattern = "3";
+          }
         var IsSuccess = false;
 
         // ai21稼働判定(稼働中の時のみ検索を実行)
@@ -277,7 +282,7 @@ $(function () {
                             NoSaysyu: NoSaysyu,
                             CdTantoSc: CdTantoSc,
                             AllStoreFlg: '1',
-                            searchPattern: '1'
+                            searchPattern: searchPattern
                         },
                         success: function (data) {
                             // ローディングアイコン非表示

@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 L0ServiceContext l0SvcContext = new L0ServiceContext(FUNC_ID, this.Context);
                 Model.Detail = l0SvcContext.SC9L00225Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '),
-                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg, searchPattern);
+                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, searchPattern, UserInfo.CdDealer, AllStoreFlg);
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return PartialView("_Detail", Model);
             }
