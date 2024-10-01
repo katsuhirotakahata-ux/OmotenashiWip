@@ -1062,9 +1062,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sb.AppendLine(" 	AND TVWL101T.DT_YOYAKU = T2.DT_YOYAKU");
                 sb.AppendLine(" 	AND TVWL101T.CD_SMBYOYAKU = T2.CD_SMBYOYAKU");
                 sb.AppendLine(" 	)");
-                sb.AppendLine(" AND TVWL101T.DT_YOYAKU >= TO_CHAR(SYSDATE,'YYYYMMDD')");
-                sb.AppendLine(" AND TVWL101T.KB_TOROKMOT = '03'");
-                sb.AppendLine(" AND TVWL101T.KB_DELETE <> '1'");
+                sb.AppendLine("  AND TVWL101T.DT_YOYAKU >= TO_CHAR(SYSDATE,'YYYYMMDD')");
+                sb.AppendLine("  AND TVWL101T.KB_TOROKMOT = '03'");
+                sb.AppendLine("  AND TVWL101T.KB_DELETE <> '1'");
+                sb.AppendLine("  AND TVWL101T.KB_COPY <> '1'");
 
                 DbCommand command = this.Connection.CreateCommand();
                 command.CommandText = sb.ToString();
