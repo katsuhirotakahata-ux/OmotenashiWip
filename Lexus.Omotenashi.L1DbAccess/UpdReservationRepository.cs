@@ -979,6 +979,141 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             return string.Empty;
         }
+
+        /// <summary>
+        /// 来店予定削除の作成処理
+        /// </summary>
+        /// <param name="dto">おもてなし_来店予定削除DTO</param>
+        /// <returns>処理結果</returns>
+        public int InsertTVWL117T(GetReservationBatchDTO dto)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" INSERT  ");
+                    sql.AppendLine("   INTO TVWL117T ( ");
+                    sql.AppendLine("        CD_KAISYA ");
+                    sql.AppendLine("      , CD_TENPO ");
+                    sql.AppendLine("      , DT_YOYAKU ");
+                    sql.AppendLine("      , CD_SMBYOYAKU ");
+                    sql.AppendLine("      , DT_SAKUSEI ");
+                    sql.AppendLine("      , CD_SKSISYA ");
+                    sql.AppendLine("      , CD_SKSIKINO ");
+                    sql.AppendLine(" ) ");
+                    sql.AppendLine(" VALUES ( ");
+                    sql.AppendLine("        :CD_KAISYA ");
+                    sql.AppendLine("      , :CD_TENPO ");
+                    sql.AppendLine("      , :DT_YOYAKU ");
+                    sql.AppendLine("      , :CD_SMBYOYAKU ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , :CD_SKSISYA ");
+                    sql.AppendLine("      , :CD_SKSIKINO ");
+                    sql.AppendLine(" ) ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", dto.CdKaisya);
+                    command.Add(":CD_TENPO", dto.CDTENPO.PadRight(3));
+                    command.Add(":DT_YOYAKU", dto.DDYOTEI);
+                    command.Add(":CD_SMBYOYAKU", dto.CDRAITENID.PadLeft(10, '0'));
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+
+                    // 処理件数をログ出力
+                    Log.Info(string.Format("InsertTVWL117T. INSERT INTO TVWL117T count:{0} ", ret));
+
+                }
+            }
+            catch (Exception ex)
+            {
+                // 例外処理のメッセージをログ出力
+                Log.Error(string.Format("OracleErr. message{0},Function:{1}", ex.Message, "InsertTVWL117T"));
+
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店予定リストDBから、最新状況に合わせるため、指定された来店予定を削除します。
+        /// </summary>
+        public void DeleteReservationByLatestData()
+        {
+            try
+            {
+                DateTime strNow = DateTime.Now;
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine(" UPDATE TVWL101T ");
+                sb.AppendLine("   SET ");
+                sb.AppendLine("       KB_DELETE = :KB_DELETE");
+                sb.AppendLine("       ,DT_KOSIN = :DT_KOSIN");
+                sb.AppendLine(" WHERE NOT EXISTS (");
+                sb.AppendLine(" 	SELECT *");
+                sb.AppendLine("		FROM TVWL117T T2");
+                sb.AppendLine("		WHERE TVWL101T.CD_KAISYA = T2.CD_KAISYA");
+                sb.AppendLine(" 	AND TVWL101T.CD_TENPO = T2.CD_TENPO");
+                sb.AppendLine(" 	AND TVWL101T.DT_YOYAKU = T2.DT_YOYAKU");
+                sb.AppendLine(" 	AND TVWL101T.CD_SMBYOYAKU = T2.CD_SMBYOYAKU");
+                sb.AppendLine(" 	)");
+                sb.AppendLine("  AND TVWL101T.DT_YOYAKU >= TO_CHAR(SYSDATE,'YYYYMMDD')");
+                sb.AppendLine("  AND TVWL101T.KB_TOROKMOT = '03'");
+                sb.AppendLine("  AND TVWL101T.KB_DELETE <> '1'");
+                sb.AppendLine("  AND TVWL101T.KB_COPY <> '1'");
+
+                DbCommand command = this.Connection.CreateCommand();
+                command.CommandText = sb.ToString();
+                command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+                command.Add(":DT_KOSIN", strNow);
+
+                int retcnt = this.ExecuteNonQuery(command);
+
+                // 処理件数をログ出力
+                Log.Info(string.Format("DeleteReservationByLatestData. UPDATE TVWL101T count:{0} ", retcnt));
+
+            }
+            catch (Exception ex)
+            {
+                // 例外処理のメッセージをログ出力
+                Log.Error(string.Format("OracleErr. message{0},Function:{1}", ex.Message, "DeleteReservationByLatestData"));
+            }
+
+
+        }
+
+        /// <summary>
+        /// 来店予定削除DBテーブルの全件削除
+        /// </summary>
+        public void DeleteTVWL117T()
+        {
+            try
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine(" DELETE FROM TVWL117T ");
+
+                DbCommand command = this.Connection.CreateCommand();
+                command.CommandText = sb.ToString();
+
+                int retcnt = this.ExecuteNonQuery(command);
+
+                // 処理件数をログ出力
+                Log.Info(string.Format("DeleteTVWL117T. DELETE FROM TVWL117T count:{0} ", retcnt));
+            }
+            catch (Exception ex)
+            {
+                // 例外処理のメッセージをログ出力
+                Log.Error(string.Format("OracleErr. message{0},Function:{1}", ex.Message, "DeleteTVWL117T"));
+            }
+        
+        }
+
+
         #endregion
     }
 }

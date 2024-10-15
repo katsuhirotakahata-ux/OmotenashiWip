@@ -690,11 +690,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 出庫のSMB予約IDを利用して入庫のSMB予約IDを作成する
             string cdSmbyoyakuIdIn = String.Concat("0", cdSmbyoyakuIdOut.Substring(1, 9));
-
+            
 
             // 入庫の来店予定リストDBから予約IDと来店通知IDを取得する
             decimal? cdYoyakuIn, cdRttIn;
-            decimal[] result = this.DbContext.TVWL101T.GetYoyakuIdCdRtt(cdKaisya, cdTenpo, cdSmbyoyakuIdIn);
+            int count = this.DbContext.TVWL101T.CheckNyukoStatus(cdKaisya, cdTenpo, cdSmbyoyakuIdIn);
+            decimal[] result;
+            if (count > 0)
+            {
+                //入庫の予約のみが削除されてしまっている場合
+                result = this.DbContext.TVWL101T.GetYoyakuIdCdRtt(cdKaisya, cdTenpo, cdSmbyoyakuIdOut);
+            }
+            else
+            {
+
+                result = this.DbContext.TVWL101T.GetYoyakuIdCdRtt(cdKaisya, cdTenpo, cdSmbyoyakuIdIn);
+            }
             if (result == null || result.Length != 2)
             {
                 throw new ApplicationException(string.Format("Get In YoyakuId & CdRtt Error Code:{0} param=(cdRttOut:{1},cdSmbyoyakuIdIn:{2})", 3, cdRttOut, cdSmbyoyakuIdIn));

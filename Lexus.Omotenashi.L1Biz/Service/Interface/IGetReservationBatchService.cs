@@ -17,5 +17,13 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         /// </summary>
         /// <param name="param">パラメータモデル</param>
         void GetReservationBatch(GetReservationBatchParamModel param);
+
+
+        /// <summary>
+        /// 次期J予約の削除
+        /// </summary>
+        /// <returns></returns>
+        bool DeleteReservationJikiJ();
+
     }
 }
