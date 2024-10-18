@@ -198,7 +198,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// </summary>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "VerifyScore", IsNullable = false)]
-            private string outVerifyScore;
+            private string outVerifyScore = "0";
 
             /// <summary>
             /// CdKaisyaタグ用のプロパティ

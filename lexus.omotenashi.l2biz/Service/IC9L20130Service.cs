@@ -594,7 +594,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     WebServiceUtil.CheckItemValue(info.GroupId, ItemID.GroupId, WebServiceUtil.ItemType.MANDATORY, ItemSize.GroupId, WebServiceUtil.ValueType.NUMERIC);
 
                     // 照合スコア  2024/04/25 顔認証対応 ADD
-                    WebServiceUtil.CheckItemValue(info.VerifyScore, ItemID.VerifyScore, WebServiceUtil.ItemType.MANDATORY, ItemSize.VerifyScore, WebServiceUtil.ValueType.NUMERIC);
+                    if(String.IsNullOrEmpty(info.VerifyScore))
+                    {
+                        info.VerifyScore = "0";
+                    }
+                    WebServiceUtil.CheckItemValue(info.VerifyScore, ItemID.VerifyScore, WebServiceUtil.ItemType.OPTIONAL, ItemSize.VerifyScore, WebServiceUtil.ValueType.NUMERIC);
 
                     //Push通知用の会社コード
                     kaisyaCd = info.CdKaisya;
