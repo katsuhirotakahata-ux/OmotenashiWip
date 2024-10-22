@@ -92,23 +92,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 this.Fill(dt, command);
                 if (dt.Rows.Count > 0)
                 {
-                        for (int i = 0; i < dt.Rows.Count; i++)
-                        {
-                            ZyuyoMemoDTO dto = new ZyuyoMemoDTO();
-                            
-                        try
-                        {
-                            SetZyuyoMemo(dt.Rows[i], dto);
-                            list.Add(dto);
-                        }
-                        catch(Exception ex)
-                        {
-                            Log.Error(ex);
-                            Log.Error(ex.StackTrace);
-                            return list;
-                        }
-                            
-                        }
+                    CommonUtil.SetDTOListValueFromDataTable(list, dt);
                 }
             }
             Log.Trace(string.Format("★6：get GetZyuyoMemoList SQL success ****************"));
@@ -128,6 +112,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Begin ****************"));
             var list = new List<ZyuyoMemoDTO>();
+            var dt = new DataTable();
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 StringBuilder sql = new StringBuilder();
@@ -147,27 +132,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_NOSYASYU", kbNosyasyu);
                 command.Add(":CD_NOGYOTAI", cdNogyotai);
                 command.Add(":NO_NOSEIRI", noNoseiri);
-                var dt = new DataTable();
+
                 this.Fill(dt, command);
-             
-                if (dt.Rows.Count > 0)
-                {
-                    for (int i = 0; i < dt.Rows.Count; i++)
-                    {
-                        ZyuyoMemoDTO dto = new ZyuyoMemoDTO();
-                        try
-                        {
-                            SetZyuyoMemo(dt.Rows[i], dto);
-                            list.Add(dto);
-                        }
-                        catch (Exception ex)
-                        {
-                            Log.Error(ex);
-                            Log.Error(ex.StackTrace);
-                            return list;
-                        }
-                    }
-                }
+
+            }
+
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
             }
             Log.Trace(string.Format("★6：get GetZyuyoMemoListByNo SQL Success ****************"));
             return list;
@@ -181,7 +153,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客車両情報</returns>
         public ZyuyoMemoDTO GetZyuyoMemoNew(string cdKaisya, string cdDcstmr)
         {
-           
+            var dt = new DataTable();
             var zyuyoMemoDTO = new ZyuyoMemoDTO();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -197,24 +169,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_OKYAKU", cdDcstmr);
-                var dt = new DataTable();
-                this.Fill(dt, command);
-                if (dt.Rows.Count > 0)
-                {
-                    try
-                    {
-                        SetZyuyoMemo(dt.Rows[0], zyuyoMemoDTO);
-                    }
-                    catch (Exception ex)
-                    {
-                        Log.Error(ex);
-                        Log.Error(ex.StackTrace);
-                    }
 
-                }
-            
-                
+                this.Fill(dt, command);
             }
+            CommonUtil.SetDTOValueFromDataTable(zyuyoMemoDTO, dt);
             return zyuyoMemoDTO;
         }
 
@@ -229,7 +187,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>顧客車両情報</returns>
         public ZyuyoMemoDTO GetZyuyoMemoNewByNo(string cdKaisya, string cdNorikusi, string cdNogyotai, string kbNosyasyu, string noNoseiri)
         {
-
+            var dt = new DataTable();
             var zyuyoMemoDTO = new ZyuyoMemoDTO();
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -251,24 +209,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_NOSYASYU", kbNosyasyu);
                 command.Add(":CD_NOGYOTAI", cdNogyotai);
                 command.Add(":NO_NOSEIRI", noNoseiri);
-                var dt = new DataTable();
+
                 this.Fill(dt, command);
-                if (dt.Rows.Count > 0)
-                {
-                    try
-                    {
-                        SetZyuyoMemo(dt.Rows[0], zyuyoMemoDTO);
-                    }
-                    catch (Exception ex)
-                    {
-                        Log.Error(ex);
-                        Log.Error(ex.StackTrace);
-                    }
-
-                }
-
-
             }
+            CommonUtil.SetDTOValueFromDataTable(zyuyoMemoDTO, dt);
             return zyuyoMemoDTO;
         }
         /// <summary>
@@ -453,19 +397,5 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
-        private ZyuyoMemoDTO SetZyuyoMemo(DataRow dr, ZyuyoMemoDTO dto)
-        {
-            if (dr != null)
-            {
-                decimal CdZyuyoMem = Convert.ToDecimal(dr["CD_ZYUYOMEM"]);
-                String MjZyuyoMem = Convert.ToString(dr["MJ_ZYUYOMEM"]);
-                String JymtkyMd = Convert.ToString(dr["DD_JYMTKYMD"]);
-                dto.CdZyuyoMem = CdZyuyoMem;
-                dto.MjZyuyoMem = MjZyuyoMem;
-                dto.JymtkyMd = JymtkyMd;
-
-            }
-            return dto;
-        }
     }
 }
