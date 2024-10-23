@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="searchPattern">検索方式</param>
         /// <returns>検索結果</returns>
         public List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg, string searchPattern)
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string searchPattern, string CdDealer, string AllStoreFlg)
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
             List<SC9L00225Detail> ai21Icj = new List<SC9L00225Detail>();
@@ -188,7 +188,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var omtns = new List<SC9L00225Detail>();
-            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
+            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, searchPattern, AllStoreFlg);
             CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
             foreach (var item in omtns)
             {

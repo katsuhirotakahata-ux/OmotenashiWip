@@ -450,6 +450,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         TVWL313T L313T
                       ON    
                             L313T.CD_KAISYA  = L240V.CD_KAISYA
+                        AND L313T.CD_VCL = L240V.CD_VCL
                         AND L313T.CD_TENPO   = L240V.CD_TENPO
                         AND L313T.CD_RTT     = L240V.CD_RTT
                       WHERE
