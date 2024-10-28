@@ -144,10 +144,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="searchPattern">検索方式</param>
         /// <returns>検索結果</returns>
         public List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string searchPattern, string CdDealer, string AllStoreFlg)
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc,  string CdDealer, string AllStoreFlg, string[] customerType)
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
-            List<SC9L00225Detail> ai21Icj = new List<SC9L00225Detail>();
 
             string rikushiCd = null;
             string henkanKnOkyakuse = KnOkyakuse;
@@ -165,55 +164,110 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 henkanKnOkyakuse = ChangeKanaOkyakuSei(KnOkyakuse);
             }
 
-            //ai21/i-CROP-Jを検索する
-            DataTable ai21IcjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21ICJ(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, searchPattern, AllStoreFlg);
-
-            CommonUtil.SetDTOListValueFromDataTable(ai21Icj, ai21IcjDt);
-
-            foreach (var item in ai21Icj)
+            if (Array.Exists(customerType, value => value == "0"))
             {
-                if ((string.IsNullOrEmpty(item.KjRikusim)
-                     && string.IsNullOrEmpty(item.CdNogyotai)
-                     && string.IsNullOrEmpty(item.KbNosyasyu)
-                     && string.IsNullOrEmpty(item.NoNoseiri))
-                    ||
-                    !allInOne.Exists(
-                        t => (t.KjRikusim == item.KjRikusim
-                        && t.CdNogyotai == item.CdNogyotai
+                List<SC9L00225Detail> ai21 = new List<SC9L00225Detail>();
+                DataTable ai21Dt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Search(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                //ai21/i-CROP-Jを検索する
+                CommonUtil.SetDTOListValueFromDataTable(ai21, ai21Dt);
+                if (ai21.Count >= 100)
+                {
+                    SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
+                    {
+                        count = ai21.Count
+                    };
+                    allInOne.Add(sC9L00225Detail);
+                    return allInOne;
+                }
+                foreach (var item in ai21)
+                {
+                    if ((string.IsNullOrEmpty(item.KjRikusim)
+                         && string.IsNullOrEmpty(item.CdNogyotai)
+                         && string.IsNullOrEmpty(item.KbNosyasyu)
+                         && string.IsNullOrEmpty(item.NoNoseiri))
+                        ||
+                        !allInOne.Exists(
+                            t => (t.KjRikusim == item.KjRikusim
+                            && t.CdNogyotai == item.CdNogyotai
+                            && t.KbNosyasyu == item.KbNosyasyu
+                            && t.NoNoseiri == item.NoNoseiri)))
+                    {
+                        allInOne.Add(item);
+                    }
+                }
+            }
+            if (Array.Exists(customerType, value => value == "1"))
+            {
+                List<SC9L00225Detail> Icj = new List<SC9L00225Detail>();
+                DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJSearch(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                CommonUtil.SetDTOListValueFromDataTable(Icj, icjDt);
+                if (Icj.Count>= 100)
+                {
+                    List<SC9L00225Detail> resultList = new List<SC9L00225Detail>();
+                    SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
+                    {
+                        count = Icj.Count
+                    };
+                    resultList.Add(sC9L00225Detail);
+                    return resultList;
+                }
+                foreach (var item in Icj)
+                {
+                    if ((string.IsNullOrEmpty(item.KjRikusim)
+                         && string.IsNullOrEmpty(item.CdNogyotai)
+                         && string.IsNullOrEmpty(item.KbNosyasyu)
+                         && string.IsNullOrEmpty(item.NoNoseiri))
+                        ||
+                        !allInOne.Exists(
+                            t => (t.KjRikusim == item.KjRikusim
+                            && t.CdNogyotai == item.CdNogyotai
+                            && t.KbNosyasyu == item.KbNosyasyu
+                            && t.NoNoseiri == item.NoNoseiri)))
+                    {
+                        allInOne.Add(item);
+                    }
+                }
+            }
+                if (Array.Exists(customerType, value => value == "2"))
+            {
+                var omtns = new List<SC9L00225Detail>();
+                DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
+                CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
+                if (omtns.Count >= 100)
+                {
+                    List<SC9L00225Detail> resultList = new List<SC9L00225Detail>();
+                    SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
+                    {
+                        count = omtns.Count
+                    };
+                    resultList.Add(sC9L00225Detail);
+                    return resultList;
+                }
+                foreach (var item in omtns)
+                {
+                    //重複削除して登録
+                    //※新規登録の場合は整理番号しか登録しないのでそれらは出す
+                    if (
+                        (
+                                string.IsNullOrWhiteSpace(item.KjRikusim)
+                            || string.IsNullOrWhiteSpace(item.CdNogyotai)
+                            || string.IsNullOrWhiteSpace(item.KbNosyasyu)
+                        )
+                        ||
+                        !allInOne.Exists(
+                        t => t.KjRikusim == item.KjRikusim
+                        && t.CdNogyotai == item.CdNogyotai.Trim()
                         && t.KbNosyasyu == item.KbNosyasyu
-                        && t.NoNoseiri == item.NoNoseiri)))
-                {
-                    allInOne.Add(item);
+                        && t.NoNoseiri == item.NoNoseiri)
+                        )
+                    {
+                        allInOne.Add(item);
+                    }
                 }
             }
-
-            var omtns = new List<SC9L00225Detail>();
-            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, searchPattern, AllStoreFlg);
-            CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
-            foreach (var item in omtns)
-            {
-                //重複削除して登録
-                //※新規登録の場合は整理番号しか登録しないのでそれらは出す
-                if (
-                    (
-                            string.IsNullOrWhiteSpace(item.KjRikusim)
-                        || string.IsNullOrWhiteSpace(item.CdNogyotai)
-                        || string.IsNullOrWhiteSpace(item.KbNosyasyu)
-                    )
-                    ||
-                    !allInOne.Exists(
-                    t => t.KjRikusim == item.KjRikusim
-                    && t.CdNogyotai == item.CdNogyotai.Trim()
-                    && t.KbNosyasyu == item.KbNosyasyu
-                    && t.NoNoseiri == item.NoNoseiri)
-                    )
-                {
-                    allInOne.Add(item);
-                }
-            }
-
             foreach (var item in allInOne)
             {
+                item.count = allInOne.Count;
                 // 車体(色)情報を設定
                 item.Color = item.MjSyamei;
                 if (!string.IsNullOrWhiteSpace(item.MjColor))

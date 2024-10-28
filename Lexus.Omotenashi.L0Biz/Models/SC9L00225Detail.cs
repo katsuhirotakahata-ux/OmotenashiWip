@@ -14,6 +14,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// </summary>
     public class SC9L00225Detail
     {
+        //結果数
+        public int count { get; set; }
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -43,6 +45,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("CD_NOGYOTAI")]
         public string CdNogyotai { get; set; }
+
 
         /// <summary>
         /// 登録ＮＯ業態コード表示用

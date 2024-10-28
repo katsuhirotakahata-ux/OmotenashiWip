@@ -39,12 +39,12 @@
     }
 	<meta name="Author" content="" charset="utf-8"/>
 	<!-- Css -->
-	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00225.css?202310291530">
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00225.css?202410171500">
 	
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202408221700"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202410231800"></script>
 </head>
 <body>
     @Html.HiddenFor(model => model.displayMode)
@@ -121,22 +121,24 @@
                         </li>
                     }
                 </ul>
-                @if (string.IsNullOrEmpty(Model.displayMode))
-                {
-                    <ul class="inputRow">
-                        <li>
-                            <div class="inputTitle"></div>
-                        </li>
-                        <li>
-                            <input type="radio" id="flgForWard" name="searchPattern" value="0" checked>
-                            <label for="option1">前方一致</label><br>
-                        </li>
-                        <li>
-                            <input type="radio" id="flgPartial" name="searchPattern" value="1">
-                            <label for="option2">部分一致</label><br>
-                        </li>
-                    </ul>
-                }
+                <ul class="inputRow">
+                    <li >
+                        <div class="inputTitle"></div>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="ai21" name="customerType" value="0" checked>
+                        <label for="option1">ai客</label><br>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="icj" name="customerType" value="1" checked>
+                        <label for="option2">J客</label><br>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="omotns" name="customerType" value="2">
+                        <label for="option3">おもてなし客</label><br>
+                    </li>
+                </ul>
+
 
                 @*レスポンス対応Step3_20PRJ02039
         前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止*@
@@ -151,10 +153,10 @@
         </ul>*@
                 <ul class="inputRow">
                     <li>
-                        <div class="inputTitle">TEL(下4桁）</div>
+                        <div class="inputTitle">電話番号</div>
                     </li>
                     <li>
-                        <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="4" type="text" value="" />
+                        <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="20" type="text" value="" />
                     </li>
                 </ul>
                 <ul class="inputRow">

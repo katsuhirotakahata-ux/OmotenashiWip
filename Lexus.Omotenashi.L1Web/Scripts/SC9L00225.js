@@ -164,15 +164,36 @@ $(function () {
             var NoTel = $("#NoTel").val();
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
+            if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && NoTel == "") {
+                CloseLoading();
+                const spanElement = document.querySelector('.resultTblDetail');
+                spanElement.textContent = '検索必須項目に入力がありません。背景黄色の入力項目いずれかに入力して再度検索して下さい。';
+                $('.resultTblDetail').show();
+                BindRowCliceEvent();
+                return;
+            }
+            var checkboxes = document.querySelectorAll('input[name="customerType"]');
+            var selectedValues = [];
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedValues.push(checkbox.value);
+                }
+            });
+            if (selectedValues.length == 0) {
+                CloseLoading();
+                alert('顧客検索のチェックボックスにチェックを入れてください');
+                return;
+            }
             //レスポンス対応Step3_20PRJ02039
             // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
-            var searchPattern = $("input[name='searchPattern']:checked").val();
-            console.log("searchPattern", searchPattern)
-            if (searchPattern == null) {
-                searchPattern = "3";
-            }
+            //var searchPattern = $("input[name='searchPattern']:checked").val();
+            //console.log("searchPattern", searchPattern)
+            //if (searchPattern == null) {
+            //    searchPattern = "3";
+            //}
             var IsSuccess = false;
-
+            console.log(selectedValues)
             // ai21稼働判定(稼働中の時のみ検索を実行)
             SC9L00225.tryAjax({
                 type: "POST",
@@ -188,6 +209,7 @@ $(function () {
                             type: "POST",
                             cache: false,
                             url: "../SC9L00225/Search",
+                            traditional: true,
                             data: {
                                 rikusimKj: rikusimKj,
                                 noSyasyuKb: noSyasyuKb,
@@ -200,7 +222,7 @@ $(function () {
                                 NoSaysyu: NoSaysyu,
                                 CdTantoSc: CdTantoSc,
                                 AllStoreFlg: '0',
-                                searchPattern: searchPattern
+                                customerType: selectedValues
                             },
                             success: function (data) {
                                 // ローディングアイコン非表示
@@ -241,18 +263,39 @@ $(function () {
         var noSyasyuKb = $("#noSyasyuKb").val();
         var noGyotaiCd = $("#noGyotaiCd").val();
         var noSeiriNo = $("#noSeiriNo").val();
-        var KnOkyakuse = $("#KnOkyakuse").val();
-        var KnOkyakume = $("#KnOkyakume").val();
+          var KnOkyakuse = $("#KnOkyakuse").val();
+          var KnOkyakume = $("#KnOkyakume").val();
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
         var NoSaysyu = $("#NoSaysyu").val();
-        var CdTantoSc = $("#CdTantoSc").val();
+          var CdTantoSc = $("#CdTantoSc").val();
+          if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && NoTel == "") {
+              CloseLoading();
+              const spanElement = document.querySelector('.resultTblDetail');
+              spanElement.textContent = '検索必須項目に入力がありません。背景黄色の入力項目いずれかに入力して再度検索して下さい。';
+              $('.resultTblDetail').show();
+              BindRowCliceEvent();
+              return;
+          }
+          var checkboxes = document.querySelectorAll('input[name="customerType"]');
+          var selectedValues = [];
+
+          checkboxes.forEach(checkbox => {
+              if (checkbox.checked) {
+                  selectedValues.push(checkbox.value);
+              }
+          });
+          if (selectedValues.length == 0) {
+              CloseLoading();
+              alert('顧客検索のチェックボックスにチェックを入れてください');
+              return;
+          }
         //レスポンス対応Step3_20PRJ02039
         // 前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止
-        var searchPattern = $("input[name='searchPattern']:checked").val();
-          if (searchPattern == null) {
-              searchPattern = "3";
-          }
+        //var searchPattern = $("input[name='searchPattern']:checked").val();
+        //  if (searchPattern == null) {
+        //      searchPattern = "3";
+        //  }
         var IsSuccess = false;
 
         // ai21稼働判定(稼働中の時のみ検索を実行)
@@ -270,6 +313,7 @@ $(function () {
                         type: "POST",
                         cache: false,
                         url: "../SC9L00225/Search",
+                        traditional: true,
                         data: {
                             rikusimKj: rikusimKj,
                             noSyasyuKb: noSyasyuKb,
@@ -282,7 +326,7 @@ $(function () {
                             NoSaysyu: NoSaysyu,
                             CdTantoSc: CdTantoSc,
                             AllStoreFlg: '1',
-                            searchPattern: searchPattern
+                            customerType: selectedValues
                         },
                         success: function (data) {
                             // ローディングアイコン非表示

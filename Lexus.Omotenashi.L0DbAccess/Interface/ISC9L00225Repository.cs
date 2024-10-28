@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="searchPattern">検索方式</param>
         /// <param name="allStoreFlg">全店舗フラグ</param>
         /// <returns>顧客車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string searchPattern, string allStoreFlg = "1");
+        DataTable GetCarAndCostomerInfoListForAi21ICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
 
         /// <summary>
         /// 顧客車両情報を取得(車両あり)
@@ -112,8 +112,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="KjOkyakum">漢字氏名</param>
         /// <param name="NoTel">電話番号</param>
         /// <returns>顧客・車両情報</returns>
-        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc,  string searchPattern,string allStoreFlg = "1");
-       
+        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1");
+
         /// <summary>
         /// 顧客車両情報を取得
         /// </summary>
@@ -124,8 +124,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr,string CdCstmr);
-        
+        DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string CdCstmr);
+
         /// <summary>
         /// 顧客車両情報を取得
         /// </summary>
@@ -178,7 +178,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="rikusimKj">陸支名称</param>
         /// <returns>陸支コード</returns>
-        string GetRikushiCd(string kaisyaCd,string rikusimKj);
+        string GetRikushiCd(string kaisyaCd, string rikusimKj);
+        
+        DataTable GetCarAndCostomerInfoListForAi21Search(string kaisyaCd, string tenpoCd, string rikusimKj,
+           string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+           string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+           string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
+        DataTable GetCarAndCostomerInfoListForICJSearch(string kaisyaCd, string tenpoCd, string rikusimKj,
+            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+            string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
 
-        }
+    }
 }
