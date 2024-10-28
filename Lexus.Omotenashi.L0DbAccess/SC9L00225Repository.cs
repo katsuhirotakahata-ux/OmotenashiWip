@@ -674,11 +674,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sql.AppendLine("          AND P008.CD_STAFFTEN = :CD_TENPO");
             }
-            sql.AppendLine("      ORDER BY ");
-            sql.AppendLine("            CASE WHEN P008.CD_STAFFTEN = :CD_TENPO THEN 0 ");
-            sql.AppendLine("                 ELSE 1");
-            sql.AppendLine("            END");
-            sql.AppendLine("          , T05.DT_KOSIN DESC");
             //sql.AppendLine(" ORDER BY ");
             //sql.AppendLine("   case P008.CD_STAFFTEN when :CD_TENPO THEN 1 ELSE 2 END "); // 担当店が自店舗のものを上位に
             //if (!string.IsNullOrEmpty(CdDealer))
