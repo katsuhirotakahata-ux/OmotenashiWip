@@ -188,6 +188,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
             string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
             string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
             string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
+        int GetCarAndCostomerInfoListForAi21Count(string kaisyaCd, string tenpoCd, string rikusimKj,
+   string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+   string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+   string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
+        int GetCarAndCostomerInfoListForICJCount(string kaisyaCd, string tenpoCd, string rikusimKj,
+            string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+            string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1");
+        int GetCarAndCustomerInfoListForOmtnsCount(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1");
 
     }
 }

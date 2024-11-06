@@ -1843,13 +1843,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       LEFT JOIN TBAZ001M@ai21j T08 /* 顧客付加ＤＢ */ ");
             sql.AppendLine("         ON T04.CD_OKYAKU = T08.CD_OKYAKU ");
             sql.AppendLine("         AND T04.CD_KAISYA = T08.CD_KAISYA ");
-            sql.AppendLine("       LEFT JOIN TBAZ082M@AI21J M082 /* 車検証情報ＤＢ */ ");
-            sql.AppendLine("         ON T05.CD_KAISYA = M082.CD_KAISYA ");
-            sql.AppendLine("         AND T05.CD_OKYAKU = M082.CD_OKYAKU ");
-            sql.AppendLine("         AND T05.CD_NORIKUSI = M082.CD_NORIKUSI ");
-            sql.AppendLine("         AND T05.KB_NOSYASYU = M082.KB_NOSYASYU ");
-            sql.AppendLine("         AND T05.CD_NOGYOTAI = M082.CD_NOGYOTAI ");
-            sql.AppendLine("         AND T05.NO_NOSEIRI = M082.NO_NOSEIRI ");
             sql.AppendLine("       LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("         ON P008.CD_KAISYA = M201.CD_KAISYA ");
             sql.AppendLine("         AND P008.CD_STAFFTEN = M201.CD_TENPO ");
@@ -1902,8 +1895,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     KnOkyaku_zen += KnOkyakume_zen;
                     KnOkyaku_han += KnOkyakume_zen;
                 }
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUSE)  LIKE:KN_OKYAKU ||'%' ");
-                sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUSE)) LIKE :KN_OKYAKU_HAN ||'%') ");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
                 // おもてなし-1123 sh.ka 2019/09/19 END
 
                 command.Add(":KN_OKYAKU", KnOkyaku_zen.Trim());
@@ -2274,8 +2267,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     KnOkyaku_zen += KnOkyakume_zen;
                     KnOkyaku_han += KnOkyakume_zen;
                 }
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUSE)  LIKE:KN_OKYAKU ||'%' ");
-                sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUSE)) LIKE :KN_OKYAKU_HAN ||'%') ");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
                 // おもてなし-1123 sh.ka 2019/09/19 END
 
                 command.Add(":KN_OKYAKU", KnOkyaku_zen.Trim());
@@ -2404,6 +2397,516 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
+
+        public int GetCarAndCostomerInfoListForAi21Count(string kaisyaCd, string tenpoCd, string rikusimKj,
+   string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+   string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+   string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1")
+        {
+            int count = -1;
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("    SELECT");
+            sql.AppendLine("       COUNT(*)");
+            sql.AppendLine("     FROM ");
+            sql.AppendLine("       TBAZ000M@ai21j T04 /* 顧客基本ＤＢ */ ");
+            sql.AppendLine("       LEFT JOIN TBAZ017M@ai21j T05 /*車両基本ＤＢ*/ ");
+            sql.AppendLine("         ON T04.CD_KAISYA = T05.CD_KAISYA ");
+            sql.AppendLine("         AND T04.CD_OKYAKU = T05.CD_OKYAKU ");
+            sql.AppendLine("        LEFT JOIN TBV0213M@ai21j P044 /*陸支コードDB*/ ");
+            sql.AppendLine("         ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
+            sql.AppendLine("         AND P044.CD_KAISYA = T05.CD_KAISYA ");
+            sql.AppendLine("       LEFT JOIN  ");
+            sql.AppendLine("         (   ");
+            sql.AppendLine("           SELECT T.CD_KAISYA    ");
+            sql.AppendLine("                , T.CD_OKYAKU    ");
+            sql.AppendLine("                , T.CD_STAFFTEN   ");
+            sql.AppendLine("                , T.CD_STAFF   ");
+            sql.AppendLine("             FROM    ");
+            sql.AppendLine("             (   ");
+            sql.AppendLine("              SELECT UT.CD_KAISYA    ");
+            sql.AppendLine("                   , UT.CD_OKYAKU    ");
+            sql.AppendLine("                   , UT.CD_STAFFTEN , UT.CD_STAFF    ");
+            sql.AppendLine("                   , ROW_NUMBER() OVER (   ");
+            sql.AppendLine("                       PARTITION BY UT.CD_KAISYA    ");
+            sql.AppendLine("                                   , UT.CD_OKYAKU    ");
+            sql.AppendLine("                           ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_TENPO  THEN '0'    ");
+            sql.AppendLine("                                           ELSE UT.CD_STAFFTEN      ");
+            sql.AppendLine("                                      END  ");
+            sql.AppendLine("                                   ,CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'  ");
+            sql.AppendLine("                                           ELSE UT.KB_TANTOBUN  ");
+            sql.AppendLine("                                      END  ");
+            sql.AppendLine("                     ) PICK   ");
+            sql.AppendLine("                FROM TBAZ006M@AI21J UT   ");
+            sql.AppendLine("               WHERE UT.CD_KAISYA = :CD_KAISYA  ");
+
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("               AND UT.CD_STAFFTEN = :CD_TENPO");
+            }
+
+            sql.AppendLine("             ) T   ");
+            sql.AppendLine("            WHERE T.PICK = 1   ");
+            sql.AppendLine("         )  P008 /* 顧客担当DB */ ");
+            sql.AppendLine("         ON  T04.CD_KAISYA = P008.CD_KAISYA ");
+            sql.AppendLine("         AND  T04.CD_OKYAKU = P008.CD_OKYAKU ");
+            //「漢字氏名」の条件指定がある場合のみ、以下の結合を追加
+            if (!string.IsNullOrEmpty(KjOkyakum))
+            {
+                sql.AppendLine("      LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */  ");
+                sql.AppendLine("          ON T05.CD_KAISYA = M018.CD_KAISYA  ");
+                sql.AppendLine("          AND T05.CD_OKYAKU = M018.CD_OKYAKU  ");
+                sql.AppendLine("          AND T05.CD_NORIKUSI = M018.CD_NORIKUSI ");
+                sql.AppendLine("          AND T05.KB_NOSYASYU = M018.KB_NOSYASYU ");
+                sql.AppendLine("          AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI ");
+                sql.AppendLine("          AND T05.NO_NOSEIRI = M018.NO_NOSEIRI  ");
+            }
+            sql.AppendLine("    WHERE");
+            sql.AppendLine("      T04.CD_KAISYA = :CD_KAISYA");
+            //登録ナンバー(陸支名)、登録ナンバー(車種区分)、登録NO整理番号、登録NO業態コードのいずれかに条件指定がある場合のみ
+            if (!string.IsNullOrEmpty(rikusimKj)
+                || !string.IsNullOrEmpty(noSyasyuKb)
+                || !string.IsNullOrEmpty(noSeiriNo)
+                || !string.IsNullOrEmpty(noGyotaiCd))
+            {
+                sql.AppendLine("       AND T05.CD_KAISYA = :CD_KAISYA ");
+            }
+
+            if (!string.IsNullOrEmpty(KnOkyakuse) || !string.IsNullOrEmpty(KnOkyakume))
+            {
+                string KnOkyaku_zen = "";
+                string KnOkyaku_han = "";
+                if (!string.IsNullOrEmpty(KnOkyakuse))
+                {
+                    string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse, Microsoft.VisualBasic.VbStrConv.Wide, 0x411);
+                    string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse, Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+                    KnOkyaku_zen += KnOkyakuse_zen;
+                    KnOkyaku_han += KnOkyakuse_han;
+                }
+                if (!string.IsNullOrEmpty(KnOkyakume))
+                {
+                    string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+                    string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                                Microsoft.VisualBasic.VbStrConv.Narrow,
+                                0x411);
+                    KnOkyaku_zen += KnOkyakume_zen;
+                    KnOkyaku_han += KnOkyakume_zen;
+                }
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
+                // おもてなし-1123 sh.ka 2019/09/19 END
+
+                command.Add(":KN_OKYAKU", KnOkyaku_zen.Trim());
+
+                command.Add(":KN_OKYAKU_HAN", KnOkyaku_han.Trim());
+            }
+            // 電話番号の絞込
+            if (!string.IsNullOrEmpty(NoTel))
+            {
+                sql.AppendLine("              AND TRIM(T04.NO_TEL) = :NO_TEL");
+                command.Add(":NO_TEL", NoTel.Trim());
+            }
+            // 登録NO陸支コードの絞込
+            if (!string.IsNullOrEmpty(rikusimKj))
+            {
+                sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
+                command.Add(":CD_NORIKUSI", rikushiCd.PadRight(5));
+            }
+
+            // 登録NO車種区分の絞込
+            if (!string.IsNullOrEmpty(noSyasyuKb))
+            {
+                sql.AppendLine("       AND T05.KB_NOSYASYU = :KB_NOSYASYU ");
+                // 登録NO車種区分(右半角スペース埋め)
+                string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+                command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            }
+
+            // 登録NO業態コードの絞込
+            if (!string.IsNullOrEmpty(noGyotaiCd))
+            {
+                sql.AppendLine("       AND T05.CD_NOGYOTAI = :CD_NOGYOTAI ");
+                // 登録NO業態コード(半角カナ変換)
+                string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                            Microsoft.VisualBasic.VbStrConv.Katakana |
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            }
+
+            // 登録NO整理番号の絞込
+            if (!string.IsNullOrEmpty(noSeiriNo))
+            {
+                sql.AppendLine("       AND T05.NO_NOSEIRI = :NO_NOSEIRI ");
+                // 登録NO整理番号(左0埋め)
+                string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+                command.Add(":NO_NOSEIRI", keyNoSeiriNo);
+            }
+
+            // 担当SCの絞込
+            if (!string.IsNullOrEmpty(CdTantoSc))
+            {
+                sql.AppendLine("       AND P008.CD_STAFF = :CD_STAFF ");
+                command.Add(":CD_STAFF", CdTantoSc);
+            }
+
+            // お客様名-漢字の絞込
+            if (!string.IsNullOrEmpty(KjOkyakum))
+            {
+                sql.AppendLine("              AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE :KJ_OKYAKUM ||'%' ");
+                sql.AppendLine("              OR TRIM(M018.MJ_SIYOSYA) LIKE :KJ_OKYAKUM ||'%') ");
+
+                command.Add(":KJ_OKYAKUM", KjOkyakum);
+            }
+
+            // 車種名の絞込
+            if (!string.IsNullOrEmpty(NoSaysyu))
+            {
+                sql.AppendLine("       AND TRIM(T05.MJ_SYAMEI) LIKE :MJ_SYAMEI||'%' ");
+                command.Add(":MJ_SYAMEI", NoSaysyu);
+            }
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("          AND P008.CD_STAFFTEN = :CD_TENPO");
+            }
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            count = Convert.ToInt32(this.ExecuteScalar(command));
+
+            return count;
+        }
+
+        /// <summary>
+        /// 顧客車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public int GetCarAndCostomerInfoListForICJCount(string kaisyaCd, string tenpoCd, string rikusimKj,
+           string rikushiCd, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+           string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel,
+           string NoSaysyu, string CdTantoSc, string CdDcstmr, string allStoreFlg = "1")
+        {
+            int count=- 1;
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("      SELECT  ");
+            sql.AppendLine("        COUNT(*)  ");
+            sql.AppendLine("      FROM  ");
+            sql.AppendLine("        TBTEC04G@AI21J T04 /* 顧客管理ＤＢ */  ");
+            sql.AppendLine("        LEFT JOIN TBTEC05G@AI21J T05 /*車両管理ＤＢ*/  ");
+            sql.AppendLine("          ON T04.CD_KAISYA = T05.CD_KAISYA  ");
+            sql.AppendLine("          AND T04.CD_OKYAKU = T05.CD_OKYAKU  ");
+            sql.AppendLine("        INNER JOIN TBV0213M@AI21J P044 /*陸支コードDB*/  ");
+            sql.AppendLine("          ON P044.CD_RIKUSI = T05.CD_NORIKUSI  ");
+            sql.AppendLine("          AND P044.CD_KAISYA = T05.CD_KAISYA  ");
+            sql.AppendLine("        LEFT JOIN  ");
+            sql.AppendLine("               (   ");
+            sql.AppendLine("                 SELECT T.CD_KAISYA    ");
+            sql.AppendLine("                      , T.CD_OKYAKU    ");
+            sql.AppendLine("                      , T.CD_STAFFTEN   ");
+            sql.AppendLine("                      , T.CD_STAFF   ");
+            sql.AppendLine("                      , M2141.KJ_SYAINMEI   ");
+            sql.AppendLine("                      , M201.KJ_TENTANMS   ");
+            sql.AppendLine("                   FROM    ");
+            sql.AppendLine("                   (   ");
+            sql.AppendLine("                    SELECT UT.CD_KAISYA    ");
+            sql.AppendLine("                         , UT.CD_OKYAKU    ");
+            sql.AppendLine("                         , UT.CD_STAFFTEN , UT.CD_STAFF    ");
+            sql.AppendLine("                         , ROW_NUMBER() OVER (   ");
+            sql.AppendLine("                             PARTITION BY UT.CD_KAISYA    ");
+            sql.AppendLine("                                        , UT.CD_OKYAKU    ");
+            sql.AppendLine("                                 ORDER BY CASE WHEN UT.CD_STAFFTEN = :CD_TENPO  THEN '0'    ");
+            sql.AppendLine("                                               ELSE UT.CD_STAFFTEN    ");
+            sql.AppendLine("                                          END    ");
+            sql.AppendLine("                                        , CASE WHEN UT.KB_TANTOBUN = '5'  THEN '0'    ");
+            sql.AppendLine("                                               ELSE UT.KB_TANTOBUN     ");
+            sql.AppendLine("                                          END    ");
+            sql.AppendLine("                           ) PICK   ");
+            sql.AppendLine("                      FROM TBAZ006M@AI21J UT   ");
+            sql.AppendLine("                     WHERE UT.CD_KAISYA = :CD_KAISYA  ");
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("               AND UT.CD_STAFFTEN = :CD_TENPO");
+            }
+            sql.AppendLine("                   ) T   ");
+            sql.AppendLine("        LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */  ");
+            sql.AppendLine("          ON T.CD_KAISYA = M201.CD_KAISYA  ");
+            sql.AppendLine("          AND T.CD_STAFFTEN = M201.CD_TENPO  ");
+            sql.AppendLine("        LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */  ");
+            sql.AppendLine("          ON T.CD_KAISYA = M2141.CD_KAISYA  ");
+            sql.AppendLine("          AND T.CD_STAFF = M2141.CD_SYAIN  ");
+            sql.AppendLine("                  WHERE T.PICK = 1   ");
+            sql.AppendLine("               )  P008 /* 顧客担当DB */ ");
+            sql.AppendLine("             ON  T04.CD_KAISYA = P008.CD_KAISYA ");
+            sql.AppendLine("            AND  T04.CD_OKYAKU = P008.CD_OKYAKU ");
+            sql.AppendLine("        LEFT JOIN TBTEC08G@AI21J T08 /* Ｊ顧客付加ＤＢ */  ");
+            sql.AppendLine("          ON T04.CD_OKYAKU = T08.CD_OKYAKU  ");
+            sql.AppendLine("          AND T04.CD_KAISYA = T08.CD_KAISYA  ");
+            //「漢字氏名」の条件指定がある場合のみ、以下の結合を追加
+            if (!string.IsNullOrEmpty(KjOkyakum))
+            {
+                sql.AppendLine("      LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */  ");
+                sql.AppendLine("          ON T05.CD_KAISYA = M018.CD_KAISYA  ");
+                sql.AppendLine("          AND T05.CD_OKYAKU = M018.CD_OKYAKU  ");
+                sql.AppendLine("          AND T05.CD_NORIKUSI = M018.CD_NORIKUSI ");
+                sql.AppendLine("          AND T05.KB_NOSYASYU = M018.KB_NOSYASYU ");
+                sql.AppendLine("          AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI ");
+                sql.AppendLine("          AND T05.NO_NOSEIRI = M018.NO_NOSEIRI  ");
+            }
+            sql.AppendLine("    WHERE");
+            sql.AppendLine("      T04.CD_KAISYA = :CD_KAISYA");
+            //登録ナンバー(陸支名)、登録ナンバー(車種区分)、登録NO整理番号、登録NO業態コードのいずれかに条件指定がある場合のみ
+            if (!string.IsNullOrEmpty(rikusimKj)
+                || !string.IsNullOrEmpty(noSyasyuKb)
+                || !string.IsNullOrEmpty(noSeiriNo)
+                || !string.IsNullOrEmpty(noGyotaiCd))
+            {
+                sql.AppendLine("       AND T05.CD_KAISYA = :CD_KAISYA ");
+            }
+
+            //sql.AppendLine("  AND P044.KJ_RIKUSIM = :KJ_RIKUSIM");
+            //sql.AppendLine("  AND T05.KB_NOSYASYU = :KB_NOSYASYU");
+            //sql.AppendLine("  AND T05.CD_NOGYOTAI = :CD_NOGYOTAI");
+            //sql.AppendLine("  AND T05.NO_NOSEIRI = :NO_NOSEIRI");
+            // 登録NO陸支コードの絞込
+            if (!string.IsNullOrEmpty(rikusimKj))
+            {
+                sql.AppendLine("       AND T05.CD_NORIKUSI = :CD_NORIKUSI ");
+                command.Add(":CD_NORIKUSI", rikushiCd.PadRight(5));
+            }
+            if (!string.IsNullOrEmpty(noSyasyuKb))
+            {
+                sql.AppendLine("          AND T05.KB_NOSYASYU = :KB_NOSYASYU ");
+                // 登録NO車種区分(右半角スペース埋め)
+                string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+                command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            }
+            if (!string.IsNullOrEmpty(noGyotaiCd))
+            {
+                sql.AppendLine("          AND T05.CD_NOGYOTAI = :CD_NOGYOTAI ");
+                // 登録NO業態コード(半角カナ変換)
+                string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                            Microsoft.VisualBasic.VbStrConv.Katakana |
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            }
+            if (!string.IsNullOrEmpty(noSeiriNo))
+            {
+                sql.AppendLine("          AND T05.NO_NOSEIRI = :NO_NOSEIRI");
+                // 登録NO整理番号(左0埋め)
+                string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+                command.Add(":NO_NOSEIRI", keyNoSeiriNo);
+            }
+            if (!string.IsNullOrEmpty(KnOkyakuse) || !string.IsNullOrEmpty(KnOkyakume))
+            {
+                string KnOkyaku_zen = "";
+                string KnOkyaku_han = "";
+                if (!string.IsNullOrEmpty(KnOkyakuse))
+                {
+                    string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse, Microsoft.VisualBasic.VbStrConv.Wide, 0x411);
+                    string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse, Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+                    KnOkyaku_zen += KnOkyakuse_zen;
+                    KnOkyaku_han += KnOkyakuse_han;
+                }
+                if (!string.IsNullOrEmpty(KnOkyakume))
+                {
+                    string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+                    string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                                Microsoft.VisualBasic.VbStrConv.Narrow,
+                                0x411);
+                    KnOkyaku_zen += KnOkyakume_zen;
+                    KnOkyaku_han += KnOkyakume_zen;
+                }
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
+                // おもてなし-1123 sh.ka 2019/09/19 END
+
+                command.Add(":KN_OKYAKU", KnOkyaku_zen.Trim());
+
+                command.Add(":KN_OKYAKU_HAN", KnOkyaku_han.Trim());
+            }
+            if (!string.IsNullOrEmpty(KjOkyakum))
+            {
+                sql.AppendLine("          AND (TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) LIKE '%'|| :KJ_OKYAKUM ||'%'");
+                sql.AppendLine("          OR TRIM(M018.MJ_SIYOSYA) LIKE '%'|| :KJ_OKYAKUM ||'%')");
+                command.Add(":KJ_OKYAKUM", KjOkyakum);
+            }
+            if (!string.IsNullOrEmpty(NoTel))
+            {
+                sql.AppendLine("          AND TRIM(T04.NO_TEL) = :NO_TEL");
+                command.Add(":NO_TEL", NoTel.Trim());
+            }
+            if (!string.IsNullOrEmpty(NoSaysyu))
+            {
+                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) LIKE :MJ_SYAMEI||'%'");
+                command.Add(":MJ_SYAMEI", NoSaysyu);
+            }
+            if (!string.IsNullOrEmpty(CdTantoSc))
+            {
+                sql.AppendLine("          AND (P008.CD_STAFF = :CD_STAFF OR T08.CD_JTSTAFF = :CD_STAFF )");
+                command.Add(":CD_STAFF", CdTantoSc);
+            }
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("          AND (P008.CD_STAFFTEN = :CD_TENPO OR T08.CD_JTTENPO = :CD_TENPO )");
+            }
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            count = Convert.ToInt32(this.ExecuteScalar(command));
+
+            return count;
+        }
+        public int GetCarAndCustomerInfoListForOmtnsCount(string kaisyaCd, string tenpoCd,
+    string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
+    string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string allStoreFlg = "1")
+        {
+            DbCommand command = this.Connection.CreateCommand();
+            int count = -1;
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("    SELECT");
+            sql.AppendLine("      COUNT(*) ");
+            sql.AppendLine("    FROM");
+            sql.AppendLine("    TVWL011T T11 /* おもてなし_車両基本 */");
+            sql.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
+            sql.AppendLine("      ON T11.CD_VCL = T13.CD_VCL AND T11.CD_CSTMR = T13.CD_CSTMR");
+            sql.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
+            sql.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sql.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sql.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
+            sql.AppendLine("    WHERE");
+            sql.AppendLine("      T11.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("      AND T10.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
+
+            if (!string.IsNullOrEmpty(rikusimKj))
+            {
+                sql.AppendLine("    AND      TRIM(T11.KJ_RIKUSIM) = :KJ_RIKUSIM ");
+                string keyrikusimKj = rikusimKj.PadRight(8);
+                command.Add(":KJ_RIKUSIM", keyrikusimKj.Trim());
+            }
+            if (!string.IsNullOrEmpty(noSyasyuKb))
+            {
+                sql.AppendLine("          AND T11.KB_NOSYASYU = :KB_NOSYASYU ");
+                // 登録NO車種区分(右半角スペース埋め)
+                string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+                command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            }
+            if (!string.IsNullOrEmpty(noGyotaiCd))
+            {
+                sql.AppendLine("          AND T11.CD_NOGYOTAI = :CD_NOGYOTAI ");
+                // 登録NO業態コード(半角カナ変換)
+                string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                            Microsoft.VisualBasic.VbStrConv.Katakana |
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411).PadRight(3);
+                command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            }
+            if (!string.IsNullOrEmpty(noSeiriNo))
+            {
+                sql.AppendLine("          AND T11.NO_NOSEIRI = :NO_NOSEIRI");
+                // 登録NO整理番号(左0埋め)3
+                string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+                command.Add(":NO_NOSEIRI", keyNoSeiriNo);
+            }
+            if (!string.IsNullOrEmpty(KnOkyakuse) || !string.IsNullOrEmpty(KnOkyakume))
+            {
+                string KnOkyaku_zen = "";
+                string KnOkyaku = "";
+
+
+                if (!string.IsNullOrEmpty(KnOkyakuse))
+                {
+                    string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+            Microsoft.VisualBasic.VbStrConv.Wide,
+            0x411);
+                    string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                                Microsoft.VisualBasic.VbStrConv.Narrow,
+                                0x411);
+                    KnOkyaku_zen += KnOkyakuse_zen.Trim();
+                    KnOkyaku += KnOkyakuse_han.Trim();
+                }
+                if (!string.IsNullOrEmpty(KnOkyakume))
+                {
+                    string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                 Microsoft.VisualBasic.VbStrConv.Wide,
+                 0x411);
+
+                    string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                                Microsoft.VisualBasic.VbStrConv.Narrow,
+                                0x411);
+                    KnOkyaku_zen += KnOkyakume_zen.Trim();
+                    KnOkyaku += KnOkyakume_han.Trim();
+                }
+                sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUSE)||''||TRIM(T10.KN_OKYAKUME) LIKE :KN_OKYAKU ||'%' OR TRIM(T10.KN_OKYAKUSE)||''||TRIM(T10.KN_OKYAKUME) LIKE  :KN_OKYAKU_HAN ||'%')");
+                sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE)||''||TRIM(T10_2.KN_OKYAKUME) LIKE :KN_OKYAKU ||'%' OR TRIM(T10_2.KN_OKYAKUSE)||''||TRIM(T10_2.KN_OKYAKUME) LIKE :KN_OKYAKU_HAN ||'%'))");
+
+                // おもてなし-1123 sh.ka 2019/09/18 START
+                //sql.AppendLine("          AND ((TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                //sql.AppendLine("          OR (TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10_2.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%'))");
+
+                // おもてなし-1123 sh.ka 2019/09/18 END
+                command.Add(":KN_OKYAKU", KnOkyaku_zen);
+                command.Add(":KN_OKYAKU_HAN", KnOkyaku);
+            }
+            if (!string.IsNullOrEmpty(KjOkyakum))
+            {
+                sql.AppendLine("          AND (T10.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%' OR T10_2.KJ_OKYAKUM LIKE  :KJ_OKYAKUM ||'%')");
+
+                command.Add(":KJ_OKYAKUM", KjOkyakum);
+            }
+            if (!string.IsNullOrEmpty(NoTel))
+            {
+                sql.AppendLine("          AND TRIM(T10.NO_TEL)= :NO_TEL");
+                command.Add(":NO_TEL", NoTel.Trim());
+            }
+            if (!string.IsNullOrEmpty(NoSaysyu))
+            {
+                sql.AppendLine("          AND T11.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
+                command.Add(":MJ_SYAMEI", NoSaysyu.PadRight(20));
+            }
+            if (!string.IsNullOrEmpty(CdTantoSc))
+            {
+                sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
+                command.Add(":CD_STAFF", CdTantoSc);
+            }
+            if (!"1".Equals(allStoreFlg))
+            {
+                sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");
+            }
+            command.CommandText = sql.ToString();
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+
+            count = Convert.ToInt32(this.ExecuteScalar(command));
+
+            return count;
+        }
+
         /// <summary>
         /// 基幹、おもてなしSysの顧客・車両を検索する
         /// </summary>
@@ -2597,7 +3100,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             if (!string.IsNullOrEmpty(noSeiriNo))
             {
                 sql.AppendLine("          AND T11.NO_NOSEIRI = :NO_NOSEIRI");
-                // 登録NO整理番号(左0埋め)
+                // 登録NO整理番号(左0埋め)3
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }

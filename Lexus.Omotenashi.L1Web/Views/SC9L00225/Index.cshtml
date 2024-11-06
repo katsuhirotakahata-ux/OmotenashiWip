@@ -44,7 +44,7 @@
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202410231800"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202411051800"></script>
 </head>
 <body>
     @Html.HiddenFor(model => model.displayMode)
@@ -121,24 +121,6 @@
                         </li>
                     }
                 </ul>
-                <ul class="inputRow">
-                    <li >
-                        <div class="inputTitle"></div>
-                    </li>
-                    <li>
-                        <input type="checkbox" id="ai21" name="customerType" value="0" checked>
-                        <label for="option1">ai客</label><br>
-                    </li>
-                    <li style="padding-left:30px">
-                        <input type="checkbox" id="icj" name="customerType" value="1" checked>
-                        <label for="option2">J客</label><br>
-                    </li>
-                    <li style="padding-left:30px">
-                        <input type="checkbox" id="omotns" name="customerType" value="2">
-                        <label for="option3">おもてなし客</label><br>
-                    </li>
-                </ul>
-
 
                 @*レスポンス対応Step3_20PRJ02039
         前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止*@
@@ -188,6 +170,23 @@
                     </li>
                     <li>
                         <div id="searchCstVclAllStore" class="popupButton2 graybutton">全店検索</div>
+                    </li>
+                </ul>
+                <ul class="inputRow">
+                    <li>
+                        <div class="inputTitle"></div>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="ai21" name="customerType" value="0" checked>
+                        <label for="option1">ai客</label><br>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="icj" name="customerType" value="1" checked>
+                        <label for="option2">J客</label><br>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="omotns" name="customerType" value="2">
+                        <label for="option3">おもてなし客</label><br>
                     </li>
                 </ul>
                 <ul class="@searchResultRow">

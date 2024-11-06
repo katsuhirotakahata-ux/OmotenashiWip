@@ -182,7 +182,7 @@ $(function () {
             });
             if (selectedValues.length == 0) {
                 CloseLoading();
-                alert('顧客検索のチェックボックスにチェックを入れてください');
+                alert('ai客、J客、おもてなし客のチェックボックスに、1カ所以上チェックをいれて再度検索してください');
                 return;
             }
             //レスポンス対応Step3_20PRJ02039
@@ -287,7 +287,7 @@ $(function () {
           });
           if (selectedValues.length == 0) {
               CloseLoading();
-              alert('顧客検索のチェックボックスにチェックを入れてください');
+              alert('ai客、J客、おもてなし客のチェックボックスに、1カ所以上チェックをいれて再度検索してください');
               return;
           }
         //レスポンス対応Step3_20PRJ02039
