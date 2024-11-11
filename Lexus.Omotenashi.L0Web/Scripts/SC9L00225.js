@@ -182,7 +182,10 @@ $(function () {
             });
             if (selectedValues.length == 0) {
                 CloseLoading();
-                alert('ai客、J客、おもてなし客のチェックボックスに、1カ所以上チェックをいれて再度検索してください');
+                const spanElement = document.querySelector('.resultTblDetail');
+                spanElement.textContent = 'ai客、J客、おもてなし客のチェックボックスに、1カ所以上チェックをいれて再度検索してください';
+                $('.resultTblDetail').show();
+                BindRowCliceEvent();
                 return;
             }
             //レスポンス対応Step3_20PRJ02039
@@ -287,7 +290,10 @@ $(function () {
           });
           if (selectedValues.length == 0) {
               CloseLoading();
-              alert('ai客、J客、おもてなし客のチェックボックスに、1カ所以上チェックをいれて再度検索してください');
+              const spanElement = document.querySelector('.resultTblDetail');
+              spanElement.textContent = 'ai客、J客、おもてなし客のチェックボックスに、1カ所以上チェックをいれて再度検索してください';
+              $('.resultTblDetail').show();
+              BindRowCliceEvent();
               return;
           }
         //レスポンス対応Step3_20PRJ02039

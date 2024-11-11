@@ -3169,6 +3169,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sql.AppendLine("          AND T10.CD_STAFFTEN = :CD_TENPO");
             }
+            sql.AppendLine("          ORDER BY T10.CD_CSTMR ASC");
             command.CommandText = sql.ToString();
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
