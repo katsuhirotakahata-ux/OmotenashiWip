@@ -169,11 +169,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 int count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
                 resultCount += count;
-                if (count >= 100 || resultCount >= 100)
+                if (resultCount >= 100)
                 {
                     SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
                     {
-                        count = count
+                        count = resultCount
                     };
                     resultList.Add(sC9L00225Detail);
                     return resultList;
@@ -198,11 +198,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 int count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
                 resultCount += count;
-                if (count >= 100 || resultCount >= 100)
+                if (resultCount >= 100)
                 {
                     SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
                     {
-                        count = count
+                        count = resultCount
                     };
                     resultList.Add(sC9L00225Detail);
                     return resultList;
@@ -226,11 +226,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 int count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
                 resultCount += count;
-                if (count >= 100 || resultCount >= 100)
+                if (resultCount >= 100)
                 {
                     SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
                     {
-                        count = count
+                        count = resultCount
                     };
                     resultList.Add(sC9L00225Detail);
                     return resultList;
