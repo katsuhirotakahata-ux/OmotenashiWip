@@ -2,7 +2,7 @@
 @using Lexus.Omotenashi.Common.Constant
 @{
     Layout = null;
-    
+
     var popupHeader = "";
     if (!string.IsNullOrEmpty(Model.displayMode))
     {
@@ -16,6 +16,8 @@
     var popupInputArea = "";
     var searchResultRow = "";
     var searchResultDetail = "";
+    var height2 = "";
+    var height3 = "";
     if (Model.displayMode == L0Constant.DisplayMode.SC9L00225.MODE_11)
     {
         popupContentsArea = "";
@@ -28,7 +30,7 @@
         searchResultRow = "searchResultRow";
         searchResultDetail = "";
     }
-    
+
 }
 
 <!DOCTYPE html>
@@ -68,6 +70,8 @@
             <div class="@popupInputArea">
                 @if (!string.IsNullOrEmpty(Model.displayMode) && Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
                 {
+                    height2 = "300px";
+                    height3 = "240px";
                     <ul class="inputRow">
                         <li>
                             <div class="inputTitle">来店方式</div>
@@ -189,7 +193,7 @@
                         <label for="option3">おもてなし客</label><br>
                     </li>
                 </ul>
-                <ul class="@searchResultRow">
+                <ul class="@searchResultRow" style="height:@height2">
                     <li>
                         <div class="searchResultHeader">
                             <table class="resultTblHead">
@@ -206,7 +210,7 @@
                         </div>
                     </li>
                     <li>
-                        <div class="searchResultDetail @searchResultDetail">
+                        <div class="searchResultDetail @searchResultDetail" style="height:@height3">
                             @Html.Partial("../SC9L00225/_Detail", Model)
                         </div>
                     </li>

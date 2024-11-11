@@ -3158,7 +3158,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             if (!string.IsNullOrEmpty(NoSaysyu))
             {
                 sql.AppendLine("          AND T11.MJ_SYAMEI LIKE :MJ_SYAMEI||'%'");
-                command.Add(":MJ_SYAMEI", NoSaysyu.PadRight(20));
+                command.Add(":MJ_SYAMEI", NoSaysyu.Trim());
             }
             if (!string.IsNullOrEmpty(CdTantoSc))
             {
