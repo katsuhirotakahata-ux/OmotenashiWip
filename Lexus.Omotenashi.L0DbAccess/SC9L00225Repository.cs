@@ -1895,7 +1895,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     KnOkyaku_zen += KnOkyakume_zen;
                     KnOkyaku_han += KnOkyakume_zen;
                 }
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
                 // おもてなし-1123 sh.ka 2019/09/19 END
 
@@ -2267,7 +2267,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     KnOkyaku_zen += KnOkyakume_zen;
                     KnOkyaku_han += KnOkyakume_zen;
                 }
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
                 // おもてなし-1123 sh.ka 2019/09/19 END
 
@@ -2496,7 +2496,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     KnOkyaku_zen += KnOkyakume_zen;
                     KnOkyaku_han += KnOkyakume_zen;
                 }
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
                 // おもてなし-1123 sh.ka 2019/09/19 END
 
@@ -2735,7 +2735,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     KnOkyaku_zen += KnOkyakume_zen;
                     KnOkyaku_han += KnOkyakume_zen;
                 }
-                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE:KN_OKYAKU ||'%' ");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
                 // おもてなし-1123 sh.ka 2019/09/19 END
 
