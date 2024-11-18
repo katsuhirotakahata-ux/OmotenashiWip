@@ -164,7 +164,7 @@ $(function () {
             var NoTel = $("#NoTel").val();
             var NoSaysyu = $("#NoSaysyu").val();
             var CdTantoSc = $("#CdTantoSc").val();
-            if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && NoTel == "") {
+            if (noSeiriNo == "" && KnOkyakuse == ""  && NoTel == "") {
                 CloseLoading();
                 const spanElement = document.querySelector('.resultTblDetail');
                 spanElement.textContent = '検索必須項目に入力がありません。背景黄色の入力項目いずれかに入力して再度検索して下さい。';

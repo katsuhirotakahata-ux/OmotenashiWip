@@ -137,7 +137,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     if (Model.Detail[0].count >= 100)
                     {
-                        return Content("<span class='resultTblDetail' style='font-size:25px;'>検索結果が100件以上あります。検索条件を見直して再度検索してください。</span>");
+                        string msg = l0SvcContext.GetMessage.GetMessage(Msg.MSG00225001, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                        return Content(string.Format("<span class='resultTblDetail' style='font-size:25px;'>{0}</span>", msg));
                     }
                 }
                 return PartialView("_Detail", Model);

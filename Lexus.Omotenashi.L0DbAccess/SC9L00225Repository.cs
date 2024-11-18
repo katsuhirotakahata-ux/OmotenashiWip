@@ -1840,9 +1840,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("       LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */ ");
             sql.AppendLine("         ON P008.CD_KAISYA = M2141.CD_KAISYA ");
             sql.AppendLine("         AND P008.CD_STAFF = M2141.CD_SYAIN ");
-            sql.AppendLine("       LEFT JOIN TBAZ001M@ai21j T08 /* 顧客付加ＤＢ */ ");
-            sql.AppendLine("         ON T04.CD_OKYAKU = T08.CD_OKYAKU ");
-            sql.AppendLine("         AND T04.CD_KAISYA = T08.CD_KAISYA ");
             sql.AppendLine("       LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("         ON P008.CD_KAISYA = M201.CD_KAISYA ");
             sql.AppendLine("         AND P008.CD_STAFFTEN = M201.CD_TENPO ");
@@ -1893,7 +1890,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 Microsoft.VisualBasic.VbStrConv.Narrow,
                                 0x411);
                     KnOkyaku_zen += KnOkyakume_zen;
-                    KnOkyaku_han += KnOkyakume_zen;
+                    KnOkyaku_han += KnOkyakume_han;
                 }
                 sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
@@ -2166,22 +2163,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("               )  P008 /* 顧客担当DB */ ");
             sql.AppendLine("             ON  T04.CD_KAISYA = P008.CD_KAISYA ");
             sql.AppendLine("            AND  T04.CD_OKYAKU = P008.CD_OKYAKU ");
-            sql.AppendLine("        LEFT JOIN TBAZ001M@AI21J T008 /* 顧客付加ＤＢ */  ");
-            sql.AppendLine("          ON T04.CD_OKYAKU = T008.CD_OKYAKU  ");
-            sql.AppendLine("         AND T04.CD_KAISYA = T008.CD_KAISYA  ");
             sql.AppendLine("        LEFT JOIN TBTEC08G@AI21J T08 /* Ｊ顧客付加ＤＢ */  ");
             sql.AppendLine("          ON T04.CD_OKYAKU = T08.CD_OKYAKU  ");
             sql.AppendLine("          AND T04.CD_KAISYA = T08.CD_KAISYA  ");
             sql.AppendLine("        LEFT JOIN TBV0214M@AI21J M2141J /* 社員DB */  ");
             sql.AppendLine("          ON T08.CD_KAISYA = M2141J.CD_KAISYA  ");
             sql.AppendLine("          AND T08.CD_JTSTAFF = M2141J.CD_SYAIN  ");
-            sql.AppendLine("        LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */  ");
-            sql.AppendLine("          ON T05.CD_KAISYA = M018.CD_KAISYA  ");
-            sql.AppendLine("          AND T05.CD_OKYAKU = M018.CD_OKYAKU  ");
-            sql.AppendLine("          AND T05.CD_NORIKUSI = M018.CD_NORIKUSI ");
-            sql.AppendLine("          AND T05.KB_NOSYASYU = M018.KB_NOSYASYU ");
-            sql.AppendLine("          AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI ");
-            sql.AppendLine("          AND T05.NO_NOSEIRI = M018.NO_NOSEIRI  ");
             sql.AppendLine("        LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */  ");
             sql.AppendLine("          ON T08.CD_KAISYA = M201J.CD_KAISYA  ");
             sql.AppendLine("          AND T08.CD_JTTENPO = M201J.CD_TENPO  ");
@@ -2189,9 +2176,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        LEFT JOIN TBBG075M@AI21J T075");
             sql.AppendLine("              ON T075.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("              AND T075.CD_SYATAISK = T05.CD_COLOR");
-            //「漢字氏名」の条件指定がある場合のみ、以下の結合を追加
-            if (!string.IsNullOrEmpty(KjOkyakum))
-            {
                 sql.AppendLine("      LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */  ");
                 sql.AppendLine("          ON T05.CD_KAISYA = M018.CD_KAISYA  ");
                 sql.AppendLine("          AND T05.CD_OKYAKU = M018.CD_OKYAKU  ");
@@ -2199,7 +2183,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T05.KB_NOSYASYU = M018.KB_NOSYASYU ");
                 sql.AppendLine("          AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI ");
                 sql.AppendLine("          AND T05.NO_NOSEIRI = M018.NO_NOSEIRI  ");
-            }
             sql.AppendLine("    WHERE");
             sql.AppendLine("      T04.CD_KAISYA = :CD_KAISYA");
             //登録ナンバー(陸支名)、登録ナンバー(車種区分)、登録NO整理番号、登録NO業態コードのいずれかに条件指定がある場合のみ
@@ -2265,7 +2248,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 Microsoft.VisualBasic.VbStrConv.Narrow,
                                 0x411);
                     KnOkyaku_zen += KnOkyakume_zen;
-                    KnOkyaku_han += KnOkyakume_zen;
+                    KnOkyaku_han += KnOkyakume_han;
                 }
                 sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
@@ -2494,7 +2477,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 Microsoft.VisualBasic.VbStrConv.Narrow,
                                 0x411);
                     KnOkyaku_zen += KnOkyakume_zen;
-                    KnOkyaku_han += KnOkyakume_zen;
+                    KnOkyaku_han += KnOkyakume_han;
                 }
                 sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
@@ -2733,7 +2716,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 Microsoft.VisualBasic.VbStrConv.Narrow,
                                 0x411);
                     KnOkyaku_zen += KnOkyakume_zen;
-                    KnOkyaku_han += KnOkyakume_zen;
+                    KnOkyaku_han += KnOkyakume_han;
                 }
                 sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)  LIKE :KN_OKYAKU ||'%' ");
                 sql.AppendLine("              OR (TRIM(T04.KN_OKYAKUSE) ||''||TRIM(T04.KN_OKYAKUME)) LIKE :KN_OKYAKU_HAN ||'%') ");
