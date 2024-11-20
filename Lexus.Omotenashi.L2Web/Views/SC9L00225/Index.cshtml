@@ -2,7 +2,7 @@
 @using Lexus.Omotenashi.Common.Constant
 @{
     Layout = null;
-    
+
     var popupHeader = "";
     if (!string.IsNullOrEmpty(Model.displayMode))
     {
@@ -16,6 +16,8 @@
     var popupInputArea = "";
     var searchResultRow = "";
     var searchResultDetail = "";
+    var height2 = "";
+    var height3 = "";
     if (Model.displayMode == L0Constant.DisplayMode.SC9L00225.MODE_11)
     {
         popupContentsArea = "";
@@ -28,7 +30,7 @@
         searchResultRow = "searchResultRow";
         searchResultDetail = "";
     }
-    
+
 }
 
 <!DOCTYPE html>
@@ -39,12 +41,12 @@
     }
 	<meta name="Author" content="" charset="utf-8"/>
 	<!-- Css -->
-	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00225.css?202310291530">
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00225.css?202411181300">
 	
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202408221700"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js?202411181500"></script>
 </head>
 <body>
     @Html.HiddenFor(model => model.displayMode)
@@ -68,6 +70,8 @@
             <div class="@popupInputArea">
                 @if (!string.IsNullOrEmpty(Model.displayMode) && Model.displayMode != L0Constant.DisplayMode.SC9L00225.MODE_11)
                 {
+                    height2 = "300px";
+                    height3 = "240px";
                     <ul class="inputRow">
                         <li>
                             <div class="inputTitle">来店方式</div>
@@ -121,22 +125,6 @@
                         </li>
                     }
                 </ul>
-                @if (string.IsNullOrEmpty(Model.displayMode))
-                {
-                    <ul class="inputRow">
-                        <li>
-                            <div class="inputTitle"></div>
-                        </li>
-                        <li>
-                            <input type="radio" id="flgForWard" name="searchPattern" value="0" checked>
-                            <label for="option1">前方一致</label><br>
-                        </li>
-                        <li>
-                            <input type="radio" id="flgPartial" name="searchPattern" value="1">
-                            <label for="option2">部分一致</label><br>
-                        </li>
-                    </ul>
-                }
 
                 @*レスポンス対応Step3_20PRJ02039
         前方一致で検索してもパフォーマンスがでなかったため、検索方式の選択を廃止*@
@@ -151,10 +139,10 @@
         </ul>*@
                 <ul class="inputRow">
                     <li>
-                        <div class="inputTitle">TEL(下4桁）</div>
+                        <div class="inputTitle">電話番号</div>
                     </li>
                     <li>
-                        <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="4" type="text" value="" />
+                        <input id="NoTel" class="cstinfoTxt imeInActive" maxlength="20" type="text" value="" />
                     </li>
                 </ul>
                 <ul class="inputRow">
@@ -188,7 +176,24 @@
                         <div id="searchCstVclAllStore" class="popupButton2 graybutton">全店検索</div>
                     </li>
                 </ul>
-                <ul class="@searchResultRow">
+                <ul class="inputRow">
+                    <li>
+                        <div class="inputTitle"></div>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="ai" style="height:25px;width:25px" name="customerType" value="0" checked>
+                        <label for="ai">ai客</label>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="icj" style="height:25px;width:25px" name="customerType" value="1" checked>
+                        <label for="icj">J客</label>
+                    </li>
+                    <li style="padding-left:30px">
+                        <input type="checkbox" id="omotns" style="height:25px;width:25px" name="customerType" value="2">
+                        <label for="omotns">おもてなし客</label>
+                    </li>
+                </ul>
+                <ul class="@searchResultRow" style="height:@height2">
                     <li>
                         <div class="searchResultHeader">
                             <table class="resultTblHead">
@@ -205,7 +210,7 @@
                         </div>
                     </li>
                     <li>
-                        <div class="searchResultDetail @searchResultDetail">
+                        <div class="searchResultDetail @searchResultDetail" style="height:@height3">
                             @Html.Partial("../SC9L00225/_Detail", Model)
                         </div>
                     </li>

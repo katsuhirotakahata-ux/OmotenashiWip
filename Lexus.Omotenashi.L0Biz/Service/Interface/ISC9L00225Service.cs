@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,7 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>検索結果</returns>
         List<SC9L00225Detail> SearchDetail(string kaisyaCd, string tenpoCd,
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo,
-            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string searchPattern, string CdDealer, string AllStoreFlg);
+            string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string NoSaysyu, string CdTantoSc, string CdDealer, string AllStoreFlg, string[] customerType);
 
         /// <summary>
         /// 画面入力値より新規におもてなし顧客車両情報を作成（おもてなしDB更新・追加）
@@ -93,6 +94,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="NoTel"></param>
         /// <returns></returns>
         string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string orgCdCstmr, string orgCdVcl, string flgToho, string visitPurposeSel, string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr);
+
+
 
     }
 }
