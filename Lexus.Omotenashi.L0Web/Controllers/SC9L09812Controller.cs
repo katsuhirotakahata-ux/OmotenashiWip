@@ -109,6 +109,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             // お好み取得
             model.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(cstmrCd);
+
+            model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
+            model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd);
+            model.JikiJErrorMessage = "";
+
+            if (model.ZyuyoMemoRecordJikiJUrl == "")
+            {
+                model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+            }
+
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -162,6 +172,40 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 return Json(new { ResultCode = "NG", Message = WebUtil.GetErrorMessage(1, msgKino, string.Empty) });
             }
+        }
+
+        /// <summary>
+        /// 重要メモを読み込みます。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        public ActionResult LoadZyuyoMemo(string kaisyaCd, string tenpoCd, decimal cstmrCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}", kaisyaCd, tenpoCd, cstmrCd));
+
+            var model = new SC9L09812Model();
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            model.ZyuyoMemoModelList = new ZyuyoMemoListModel();
+            model.ZyuyoMemoModelList.ZyuyoMemoModelList = l0Context.ZyuyoMemoService.GetZyuyoMemoList(kaisyaCd, cstmrCd);
+            model.ZyuyoMemoModelList.EditMode = 1;
+
+            model.ZyuyoMemoRecordJikiJUrl = l0Context.ZyuyoMemoService.GetZyuyoMemoRecordJikiJUrl(kaisyaCd, cstmrCd);
+            model.JikiJRenkeiKbn = l0Context.ZyuyoMemoService.GetJikiJRenkeiKbn(kaisyaCd, tenpoCd);
+            model.JikiJErrorMessage = "";
+
+            if (model.ZyuyoMemoRecordJikiJUrl == "")
+            {
+                model.JikiJErrorMessage = l0Context.GetMessage.GetMessage(Msg.MSG00230001, kaisyaCd, tenpoCd);
+            }
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
         }
 
         /// <summary>

@@ -5,7 +5,7 @@ SC9L00243 = function () {
 }
 
 $.ajaxSetup({
-    cache: false, // こいつを追加
+  cache: false, // こいつを追加
 });
 
 /////////////////////////////////////////////////////////////////////////
@@ -71,131 +71,131 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
  * @param {object} ns - 名前空間(namespace)
  */
 (function (ns) {
-    /**
-      * エラートラップを行いつつ引数で指定されたアクションを実行します
-      * @param {function} action - 実行したいアクション
-      * @param {function} error - 例外発生時に行う処理
-      * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
-      */
-    ns.tryAction = ns.tryAction || function (action, error, complete) {
+  /**
+    * エラートラップを行いつつ引数で指定されたアクションを実行します
+    * @param {function} action - 実行したいアクション
+    * @param {function} error - 例外発生時に行う処理
+    * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+    */
+  ns.tryAction = ns.tryAction || function (action, error, complete) {
 
-        try {
+    try {
 
-            if (action) {
+      if (action) {
 
-                return action.call(this);
-            }
+        return action.call(this);
+      }
 
-        } catch (e) {
+    } catch (e) {
 
-            console.log("tryAction Error: " + e.message, e);
+      console.log("tryAction Error: " + e.message, e);
 
-            if (error) {
+      if (error) {
 
-                error.call(this, e);
-            }
+        error.call(this, e);
+      }
 
-        } finally {
+    } finally {
 
-            if (complete) {
+      if (complete) {
 
-                complete.call(this);
-            }
-        }
+        complete.call(this);
+      }
+    }
+  };
+
+  /**
+    * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
+    * @param {function} action - 実行したいアクション
+    * @param {function} error - 例外発生時に行う処理
+    * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
+    */
+  ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+
+    return function () {
+
+      var args = arguments;
+
+      ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
     };
+  };
 
-    /**
-      * エラートラップを行いつつ引数で指定されたアクションを実行する関数を作成します
-      * @param {function} action - 実行したいアクション
-      * @param {function} error - 例外発生時に行う処理
-      * @param {function} complete - 例外の発生有無にかかわらず最後に行う処理
-      */
-    ns.createTryAction = ns.createTryAction || function (action, error, complete) {
+  /**
+    * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
+    * @param {object} params - Ajaxのパラメータ
+    * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
+    */
+  ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
 
-        return function () {
+    var innerSuccess = params.success;
+    var innerError = params.error;
+    var innerComplete = params.complete;
 
-            var args = arguments;
+    if (params.success) {
 
-            ns.tryAction.call(this, function () { action.apply(this, args) }, error, complete)
-        };
-    };
+      params.success = function () {
 
-    /**
-      * エラートラップを行いつつ引数で指定されたパラメータでAjaxアクセスを実行します
-      * @param {object} params - Ajaxのパラメータ
-      * @param {function} finallyAction - 例外の発生有無にかかわらず最後に行う処理
-      */
-    ns.tryAjax = ns.tryAjax || function (params, finallyAction) {
+        var args = arguments;
 
-        var innerSuccess = params.success;
-        var innerError = params.error;
-        var innerComplete = params.complete;
+        ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
+      };
+    }
 
-        if (params.success) {
+    if (params.error) {
 
-            params.success = function () {
+      params.error = function () {
 
-                var args = arguments;
+        var args = arguments;
 
-                ns.tryAction.call(this, function () { innerSuccess.apply(this, args); });
-            };
-        }
+        ns.tryAction.call(this, function () { innerError.apply(this, args); });
+      };
+    }
 
-        if (params.error) {
+    params.complete = function () {
 
-            params.error = function () {
+      var args = arguments;
 
-                var args = arguments;
+      ns.tryAction.call(this, function () {
 
-                ns.tryAction.call(this, function () { innerError.apply(this, args); });
-            };
-        }
+        if (innerComplete) {
 
-        params.complete = function () {
-
-            var args = arguments;
-
-            ns.tryAction.call(this, function () {
-
-                if (innerComplete) {
-
-                    innerComplete.apply(this, args);
-                }
-
-            }, null, finallyAction);
-        };
-
-        return $.ajax(params);
-    };
-
-    /** 
-     * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
-     * @param {string} url - POST先URL 
-     * @param {object} data - 送信データ 
-     * @param {function} resultAction - サーバーからの応答に対する処理関数 
-     * @param {string} dataType - サーバー応答のデータ種別 
-     * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
-     */
-    ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
-
-        var innerAction = resultAction;
-
-        if (resultAction) {
-
-            resultAction = function () {
-
-                var args = arguments;
-
-                ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
-            };
-
-        } else {
-
-            resultAction = finallyAction;
+          innerComplete.apply(this, args);
         }
 
-        return $.post(url, data, resultAction, dataType);
+      }, null, finallyAction);
     };
+
+    return $.ajax(params);
+  };
+
+  /** 
+   * エラートラップを行いつつ引数で指定されたパラメータでAjaxによるPOSTアクセスを実行します 
+   * @param {string} url - POST先URL 
+   * @param {object} data - 送信データ 
+   * @param {function} resultAction - サーバーからの応答に対する処理関数 
+   * @param {string} dataType - サーバー応答のデータ種別 
+   * @param {function} finallyAction - POSTアクセス後の処理完了後に行う後処理用関数 
+   */
+  ns.tryPost = ns.tryPost || function (url, data, resultAction, dataType, finallyAction) {
+
+    var innerAction = resultAction;
+
+    if (resultAction) {
+
+      resultAction = function () {
+
+        var args = arguments;
+
+        ns.tryAction.call(this, function () { innerAction.apply(this, args); }, null, finallyAction);
+      };
+
+    } else {
+
+      resultAction = finallyAction;
+    }
+
+    return $.post(url, data, resultAction, dataType);
+  };
 })(SC9L00243);
 
 
@@ -203,28 +203,28 @@ SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
  * ローディングアイコン表示
  */
 SC9L00243.showLoading = function () {
-    $('#divLoadingIcon').show();
+  $('#divLoadingIcon').show();
 };
 
 /**
  * ローディングアイコン非表示
  */
 SC9L00243.hideLoading = function () {
-    $('#divLoadingIcon').hide();
+  $('#divLoadingIcon').hide();
 };
 
 /**
  * ローディングアイコン表示
  */
 SC9L00243.showLoadingRightInfo = function () {
-    $('#rightInfoLoading').show();
+  $('#rightInfoLoading').show();
 };
 
 /**
  * ローディングアイコン非表示
  */
 SC9L00243.hideLoadingRightInfo = function () {
-    $('#rightInfoLoading').hide();
+  $('#rightInfoLoading').hide();
 };
 
 
@@ -243,64 +243,121 @@ SC9L00243.hideLoadingRightInfo = function () {
  */
 SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR) {
 
-    var action = function () {
-        SC9L00243.showLoading();
+  var action = function () {
+    SC9L00243.showLoading();
 
-        // 一括で読み込み
-        SC9L00243.tryAjax({
-            type: 'POST',
-            url: SC9L00243.controllerPath + '/LoadAll',
-            data: {
-                'cstmrCd': cstmrCd,
-                'vclCd': vclCd,
-                'yoyakuId': yoyakuId,
-                'rttCd': rttCd,
-                'modeG': modeG,
-                'modeT': modeT,
-                'modeR': modeR
-            },
-            success: function (data) {
-                // 全データの読み込みが完了
-                OC9L00230.setData(data);
+    // 一括で読み込み
+    SC9L00243.tryAjax({
+      type: 'POST',
+      url: SC9L00243.controllerPath + '/LoadAll',
+      data: {
+        'cstmrCd': cstmrCd,
+        'vclCd': vclCd,
+        'yoyakuId': yoyakuId,
+        'rttCd': rttCd,
+        'modeG': modeG,
+        'modeT': modeT,
+        'modeR': modeR
+      },
+      success: function (data) {
+        // 全データの読み込みが完了
+        OC9L00230.setData(data);
 
-                // 呈茶も再描写(横幅)
-                SC9L00243.reloadTeicya();
+        // 呈茶も再描写(横幅)
+        SC9L00243.reloadTeicya();
 
-                /////////////////////////////////////////////////////////////////////////
-                // オーバーレイイベント
-                /////////////////////////////////////////////////////////////////////////
-                // オーバーレイ押下
-                $("#overlay").on("click", function () {
+        /////////////////////////////////////////////////////////////////////////
+        // オーバーレイイベント
+        /////////////////////////////////////////////////////////////////////////
+        // オーバーレイ押下
+        $("#overlay").on("click", function () {
 
-                    // 特徴・行先登録
-                    if ($('#POPUP_SC9L00242').is(':visible')) {
-                        // 表示中の場合は閉じる
-                        SC9L00242.Hide();
-                    }
+          // 特徴・行先登録
+          if ($('#POPUP_SC9L00242').is(':visible')) {
+            // 表示中の場合は閉じる
+            SC9L00242.Hide();
+          }
 
-                    // 呈茶実績登録
-                    if ($('#SC9L00243_Teicya_popup').is(':visible')) {
-                        // 表示中の場合は閉じる
-                        closePopup();
-                    }
+          // 呈茶実績登録
+          if ($('#SC9L00243_Teicya_popup').is(':visible')) {
+            // 表示中の場合は閉じる
+            closePopup();
+          }
 
-                    // オーバーレイ表示中の場合は非表示へ
-                    if ($('#overlay').is(':visible')) {
-                        $('#overlay').hide();
-                    }
-                });
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                // エラーが発生
-                console.error(XMLHttpRequest);
-                alert('読込に失敗しました。');
-            }
-        }, SC9L00243.hideLoading);
-    };
+          // オーバーレイ表示中の場合は非表示へ
+          if ($('#overlay').is(':visible')) {
+            $('#overlay').hide();
+          }
+        });
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        // エラーが発生
+        console.error(XMLHttpRequest);
+        alert('読込に失敗しました。');
+      }
+    }, SC9L00243.hideLoading);
+  };
 
-    var error = SC9L00243.hideLoading;
+  var error = SC9L00243.hideLoading;
 
-    SC9L00243.tryAction.call(this, action, error);
+  SC9L00243.tryAction.call(this, action, error);
+};
+
+/**
+ * 重要メモを読み込みます。
+ * @param {number} cstmrCd - 顧客ID
+ */
+SC9L00243.loadZyuyoMemo = function (cstmrCd) {
+
+  var action = function () {
+    SC9L00243.showLoading();
+
+    // 一括で読み込み
+    SC9L00243.tryAjax({
+      type: 'POST',
+      url: SC9L00243.controllerPath + '/LoadZyuyoMemo',
+      data: {
+        'cstmrCd': cstmrCd
+      },
+      success: function (data) {
+        // 全データの読み込みが完了
+        OC9L00230.setZyuyoMemoData(data);
+
+        /////////////////////////////////////////////////////////////////////////
+        // オーバーレイイベント
+        /////////////////////////////////////////////////////////////////////////
+        // オーバーレイ押下
+        $("#overlay").on("click", function () {
+
+          // 特徴・行先登録
+          if ($('#POPUP_SC9L00242').is(':visible')) {
+            // 表示中の場合は閉じる
+            SC9L00242.Hide();
+          }
+
+          // 呈茶実績登録
+          if ($('#SC9L00243_Teicya_popup').is(':visible')) {
+            // 表示中の場合は閉じる
+            closePopup();
+          }
+
+          // オーバーレイ表示中の場合は非表示へ
+          if ($('#overlay').is(':visible')) {
+            $('#overlay').hide();
+          }
+        });
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        // エラーが発生
+        console.error(XMLHttpRequest);
+        alert('読込に失敗しました。');
+      }
+    }, SC9L00243.hideLoading);
+  };
+
+  var error = SC9L00243.hideLoading;
+
+  SC9L00243.tryAction.call(this, action, error);
 };
 
 /////////////////////////////////////////////////////////////////////////
@@ -311,38 +368,38 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
  */
 SC9L00243.callSC9L00228 = function () {
 
-    var action = function () {
-        // ロードアイコン表示
-        SC9L00243.showLoading();
+  var action = function () {
+    // ロードアイコン表示
+    SC9L00243.showLoading();
 
-        // 予約登録ポップアップ表示
-        SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.chipNo,
-            function () {
-                SC9L00243.hideLoading();
-                $('#overlay').show();
-            },
-            function () {
-                SC9L00243.showLoadingRightInfo();
-                $('#overlay').hide();
-                // ヘッダー情報リロード
-                SC9L00243.reloadHeader(SC9L00243.rttId);
-                // 予約情報リロード
-                SC9L00243.reloadReservation(SC9L00243.rttId);
-                // ご用命、申送り、留意事項リロード
-                SC9L00243.reloadRightInfo();
-                // お好み情報リロード
-                SC9L00243.reloadOkonomi(SC9L00243.cstmrCd);
-            },
-            function () {
-                $('#overlay').hide();
-                // ヘッダー情報リロード
-                SC9L00243.reloadHeader(SC9L00243.rttId);
-            });
-    };
+    // 予約登録ポップアップ表示
+    SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.chipNo,
+      function () {
+        SC9L00243.hideLoading();
+        $('#overlay').show();
+      },
+      function () {
+        SC9L00243.showLoadingRightInfo();
+        $('#overlay').hide();
+        // ヘッダー情報リロード
+        SC9L00243.reloadHeader(SC9L00243.rttId);
+        // 予約情報リロード
+        SC9L00243.reloadReservation(SC9L00243.rttId);
+        // ご用命、申送り、留意事項リロード
+        SC9L00243.reloadRightInfo();
+        // お好み情報リロード
+        SC9L00243.reloadOkonomi(SC9L00243.cstmrCd);
+      },
+      function () {
+        $('#overlay').hide();
+        // ヘッダー情報リロード
+        SC9L00243.reloadHeader(SC9L00243.rttId);
+      });
+  };
 
-    var error = SC9L00243.hideLoading;
+  var error = SC9L00243.hideLoading;
 
-    SC9L00243.tryAction.call(this, action, error);
+  SC9L00243.tryAction.call(this, action, error);
 }
 
 /**
@@ -350,36 +407,36 @@ SC9L00243.callSC9L00228 = function () {
  */
 SC9L00243.callSC9L00242 = function () {
 
-    // ロードアイコン表示
-    SC9L00243.showLoading();
+  // ロードアイコン表示
+  SC9L00243.showLoading();
 
-    // Jsonをセット
-    SC9L00243.SetCustomerList(SC9L00243.jsonObj);
+  // Jsonをセット
+  SC9L00243.SetCustomerList(SC9L00243.jsonObj);
 
-    // 現在のJSON情報をコピー
-    SC9L00243.copyJsonObj = $.extend(true, {}, SC9L00243.jsonObj);
+  // 現在のJSON情報をコピー
+  SC9L00243.copyJsonObj = $.extend(true, {}, SC9L00243.jsonObj);
 
-    // 特徴・行先登録ポップアップ表示
-    SC9L00242.Show("2", SC9L00243.rttId,
-        function () {
-            SC9L00243.hideLoading();
-            $('#overlay').show();
-        },
-        function () {
-            $('#overlay').hide();
-            // 更新後Json取得
-            SC9L00243.jsonObj = SC9L00243.GetCustomerList();
-            // 来店者情報リロード
-            SC9L00243.reloadComsotore();
-            // 呈茶情報マージ
-            SC9L00243.mergeTeicya();
-            // 呈茶情報リロード
-            SC9L00243.reloadTeicya();
-        },
-        function () {
-            $('#overlay').hide();
-            // キャンセル時処理なし
-        });
+  // 特徴・行先登録ポップアップ表示
+  SC9L00242.Show("2", SC9L00243.rttId,
+    function () {
+      SC9L00243.hideLoading();
+      $('#overlay').show();
+    },
+    function () {
+      $('#overlay').hide();
+      // 更新後Json取得
+      SC9L00243.jsonObj = SC9L00243.GetCustomerList();
+      // 来店者情報リロード
+      SC9L00243.reloadComsotore();
+      // 呈茶情報マージ
+      SC9L00243.mergeTeicya();
+      // 呈茶情報リロード
+      SC9L00243.reloadTeicya();
+    },
+    function () {
+      $('#overlay').hide();
+      // キャンセル時処理なし
+    });
 }
 
 /**
@@ -387,26 +444,26 @@ SC9L00243.callSC9L00242 = function () {
  */
 SC9L00243.callOC9L00216 = function () {
 
-    // ロードアイコン表示
-    $('#overlay').show();
+  // ロードアイコン表示
+  $('#overlay').show();
 
-    var html = [];
-    html.push('<div id = "SC9L00243_Teicya_popup" ');
-    html.push('  style = "position: absolute;');
-    html.push('           top:15%; left:24%;');
-    html.push('           z-index:2000;"');
-    html.push('  >');
-    html.push('  <iframe id = "SC9L00243_Teicya_popupFrame"  ');
-    html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdkaisya=' + SC9L00243.kaisyaCd + '&cdtenpo=' + SC9L00243.tenpoCd + '" ');
-    html.push('       style = "height:780px;');
-    html.push('                width: 1000px;');
-    html.push('                top: 0; left: 0;');
-    html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
-    html.push('                overflow: hidden;"');
-    html.push('  />');
-    html.push('</div>');
-    html.push('<div id="SC9L00243_Teicya_panel" class="L3-WaitPanel" style="z-index:1999"></div>');
-    $('body').append(html.join(''));
+  var html = [];
+  html.push('<div id = "SC9L00243_Teicya_popup" ');
+  html.push('  style = "position: absolute;');
+  html.push('           top:15%; left:24%;');
+  html.push('           z-index:2000;"');
+  html.push('  >');
+  html.push('  <iframe id = "SC9L00243_Teicya_popupFrame"  ');
+  html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdkaisya=' + SC9L00243.kaisyaCd + '&cdtenpo=' + SC9L00243.tenpoCd + '" ');
+  html.push('       style = "height:780px;');
+  html.push('                width: 1000px;');
+  html.push('                top: 0; left: 0;');
+  html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
+  html.push('                overflow: hidden;"');
+  html.push('  />');
+  html.push('</div>');
+  html.push('<div id="SC9L00243_Teicya_panel" class="L3-WaitPanel" style="z-index:1999"></div>');
+  $('body').append(html.join(''));
 }
 
 /**
@@ -414,38 +471,38 @@ SC9L00243.callOC9L00216 = function () {
  */
 SC9L00243.mergeTeicya = function () {
 
-    // 呈茶入力の反映
-    for (var j in SC9L00243.jsonObj.KyakuList) {
-        SC9L00243.jsonObj.KyakuList[j].DrinkNameList = [];
-        for (var k in SC9L00243.copyJsonObj.KyakuList) {
-            var drinkNameList = new Array(0);
-            // ドリンクコードの組み合わせが同じ飲み物名称リストを設定する
-            if (SC9L00243.jsonObj.KyakuList[j].DrinkCdList.join(',') == SC9L00243.copyJsonObj.KyakuList[k].DrinkCdList.join(',')) {
-                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[0]);
-                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[1]);
-                SC9L00243.jsonObj.KyakuList[j].DrinkNameList = drinkNameList;
-                break;
-            }
-        }
+  // 呈茶入力の反映
+  for (var j in SC9L00243.jsonObj.KyakuList) {
+    SC9L00243.jsonObj.KyakuList[j].DrinkNameList = [];
+    for (var k in SC9L00243.copyJsonObj.KyakuList) {
+      var drinkNameList = new Array(0);
+      // ドリンクコードの組み合わせが同じ飲み物名称リストを設定する
+      if (SC9L00243.jsonObj.KyakuList[j].DrinkCdList.join(',') == SC9L00243.copyJsonObj.KyakuList[k].DrinkCdList.join(',')) {
+        drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[0]);
+        drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[1]);
+        SC9L00243.jsonObj.KyakuList[j].DrinkNameList = drinkNameList;
+        break;
+      }
     }
+  }
 }
 
 /**
  * 呈茶実績終了処理
  */
 closePopup = function () {
-    $('#SC9L00243_Teicya_popup').fadeOut('fast');
-    setTimeout(function () {
-        $('#SC9L00243_Teicya_panel').remove("");
-        $('#SC9L00243_Teicya_popup').remove("");
-    }, 10);
+  $('#SC9L00243_Teicya_popup').fadeOut('fast');
+  setTimeout(function () {
+    $('#SC9L00243_Teicya_panel').remove("");
+    $('#SC9L00243_Teicya_popup').remove("");
+  }, 10);
 
-    Common.traceLog("CommitTeicyaActual: " + SC9L00243.FormatCustomerInfo(SC9L00243.jsonObj));
+  Common.traceLog("CommitTeicyaActual: " + SC9L00243.FormatCustomerInfo(SC9L00243.jsonObj));
 
-    $('#overlay').hide();
+  $('#overlay').hide();
 
-    // 呈茶情報リロード
-    SC9L00243.reloadTeicya();
+  // 呈茶情報リロード
+  SC9L00243.reloadTeicya();
 }
 
 /**
@@ -453,18 +510,18 @@ closePopup = function () {
  */
 SC9L00243.reloadComsotore = function () {
 
-    // 消去
-    $("#kaoListTr").empty();
+  // 消去
+  $("#kaoListTr").empty();
 
-    // タグ新規作成
-    for (var i in SC9L00243.jsonObj.KyakuList) {
+  // タグ新規作成
+  for (var i in SC9L00243.jsonObj.KyakuList) {
 
-        var tag = "<td><div><img class='faceImg' id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
-            + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' onerror=\'this.src = \"" + SC9L00243.noPhotoPath + "\"' /></div>"
-            + "<div>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</div></td>";
+    var tag = "<td><div><img class='faceImg' id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
+      + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' onerror=\'this.src = \"" + SC9L00243.noPhotoPath + "\"' /></div>"
+      + "<div>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</div></td>";
 
-        $('#kaoListTr').append(tag);
-    }
+    $('#kaoListTr').append(tag);
+  }
 }
 
 /**
@@ -472,32 +529,32 @@ SC9L00243.reloadComsotore = function () {
  */
 SC9L00243.reloadRightInfo = function () {
 
-    // 一括で読み込み
-    $.ajax({
-        type: 'POST',
-        url: SC9L00243.controllerPath + '/LoadAll',
-        data: {
-            'cstmrCd': SC9L00243.cstmrCd,
-            'vclCd': SC9L00243.vclCd,
-            'yoyakuId': SC9L00243.yoyakuCd,
-            'rttCd': SC9L00243.rttId,
-            'modeG': SC9L00243.modeG,
-            'modeT': SC9L00243.modeT,
-            'modeR': SC9L00243.modeR
-        },
-        success: function (data) {
-            // 全データの読み込みが完了
-            OC9L00230.setData(data);
-            SC9L00243.hideLoadingRightInfo();
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            // エラーが発生
-            console.error(XMLHttpRequest);
-            alert('読込に失敗しました。');
-            SC9L00243.hideLoadingRightInfo();
-            SC9L00243.hideLoading();
-        }
-    });
+  // 一括で読み込み
+  $.ajax({
+    type: 'POST',
+    url: SC9L00243.controllerPath + '/LoadAll',
+    data: {
+      'cstmrCd': SC9L00243.cstmrCd,
+      'vclCd': SC9L00243.vclCd,
+      'yoyakuId': SC9L00243.yoyakuCd,
+      'rttCd': SC9L00243.rttId,
+      'modeG': SC9L00243.modeG,
+      'modeT': SC9L00243.modeT,
+      'modeR': SC9L00243.modeR
+    },
+    success: function (data) {
+      // 全データの読み込みが完了
+      OC9L00230.setData(data);
+      SC9L00243.hideLoadingRightInfo();
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      alert('読込に失敗しました。');
+      SC9L00243.hideLoadingRightInfo();
+      SC9L00243.hideLoading();
+    }
+  });
 }
 
 /**
@@ -505,138 +562,138 @@ SC9L00243.reloadRightInfo = function () {
  */
 SC9L00243.reloadTeicya = function () {
 
-    // 消去
-    $("#teicyaContent").empty();
+  // 消去
+  $("#teicyaContent").empty();
 
-    // タグ新規作成
+  // タグ新規作成
 
-    // ヘッダー
-    var tag = "<tr><th class='teicha'>呈茶時刻</th>";
-    var width = 196;
-    var viewDeleteButton = false;
-    for (var i in SC9L00243.jsonObj.KyakuList) {
+  // ヘッダー
+  var tag = "<tr><th class='teicha'>呈茶時刻</th>";
+  var width = 196;
+  var viewDeleteButton = false;
+  for (var i in SC9L00243.jsonObj.KyakuList) {
 
-        if (SC9L00243.jsonObj.KyakuList[i].ZokugaraKb == "0") {
-            tag += "<th class='honnin'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
-            width += 130;
-        } else {
-            tag += "<th class='douhan01'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
-            width += 170;
-        }
+    if (SC9L00243.jsonObj.KyakuList[i].ZokugaraKb == "0") {
+      tag += "<th class='honnin'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
+      width += 130;
+    } else {
+      tag += "<th class='douhan01'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
+      width += 170;
     }
-    for (var i in SC9L00243.teicyaJsonObj) {
-        // 削除可能フラグが立っており、まだ削除がされていない場合、削除ボタンの列を追加
-        if (SC9L00243.teicyaJsonObj[i].fgDelete == "1" && SC9L00243.teicyaDelFlg == "") {
-            tag += "<th class='delBtn'></th>";
-            width += 50;
-            viewDeleteButton = true;
-            break;
-        }
+  }
+  for (var i in SC9L00243.teicyaJsonObj) {
+    // 削除可能フラグが立っており、まだ削除がされていない場合、削除ボタンの列を追加
+    if (SC9L00243.teicyaJsonObj[i].fgDelete == "1" && SC9L00243.teicyaDelFlg == "") {
+      tag += "<th class='delBtn'></th>";
+      width += 50;
+      viewDeleteButton = true;
+      break;
     }
+  }
 
-    tag += "</tr>";
-    $("#teicyaBox").width(width);
+  tag += "</tr>";
+  $("#teicyaBox").width(width);
 
-    // 今回呈茶
-    var konkaiTag = "<tr><td>--:--</td>";
-    var konkaiViewFlg = "0";
+  // 今回呈茶
+  var konkaiTag = "<tr><td>--:--</td>";
+  var konkaiViewFlg = "0";
+  for (var j in SC9L00243.jsonObj.KyakuList) {
+    var className = '';
+    if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
+      className = 'honnin Ellipsis';
+    } else {
+      className = 'douhan01 Ellipsis';
+    }
+    if (SC9L00243.jsonObj.KyakuList[j].DrinkNameList == null) {
+      konkaiTag += "<td>-</td>";
+    } else {
+      var drink = "";
+      var cnt = 2;
+      for (var i = 0; i < cnt; i++) {
+        if (typeof (SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]) != "undefined"
+          && SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i] != "") {
+          if (drink != "") {
+            drink += "/";
+          }
+          drink += escapeHTML(SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]);
+        }
+      }
+      if (drink == "") {
+        drink = "-";
+      } else {
+        konkaiViewFlg = "1";
+      }
+      konkaiTag += "<td class='" + className + "'>" + drink + "</td>";
+    }
+  }
+  if (viewDeleteButton) {
+    konkaiTag += "<td class='delcol'></td>";
+  }
+
+  konkaiTag += "</tr>";
+
+  if (konkaiViewFlg == "1") {
+    tag += konkaiTag
+  } else {
+    if (SC9L00243.teicyaJsonObj.length == 1) {
+      if (SC9L00243.teicyaJsonObj[0].dtTeicyaActual == ""
+        || (viewDeleteButton == false && SC9L00243.teicyaJsonObj[0].fgDelete == "1")) {
+        tag += konkaiTag
+      }
+    }
+  }
+
+  // 呈茶実績
+  var output = false;
+  for (var i in SC9L00243.teicyaJsonObj) {
+    if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
+      continue; // ここでやっていたことは今回呈茶で賄う
+    }
+    if (SC9L00243.teicyaJsonObj[i].fgDelete == "1" && SC9L00243.teicyaDelFlg == "1") {
+      continue; // 削除されていた場合には、再表示しない
+    }
+    tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
     for (var j in SC9L00243.jsonObj.KyakuList) {
-        var className = '';
-        if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
+      for (var k in SC9L00243.teicyaJsonObj[i].teicyaInfo) {
+        // 顧客IDが同じ人の飲み物を出力
+        if (SC9L00243.jsonObj.KyakuList[j].KokyakuId == SC9L00243.teicyaJsonObj[i].teicyaInfo[k].cstmrId) {
+          var className = '';
+          if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
             className = 'honnin Ellipsis';
-        } else {
+          } else {
             className = 'douhan01 Ellipsis';
+          }
+          if (SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 != "") {
+            tag += "<td class='" + className + "'>" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink) + "/" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2) + "</td>";
+          } else {
+            tag += "<td class='" + className + "'>" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink) + "</td>";
+          }
+          output = true;
         }
-        if (SC9L00243.jsonObj.KyakuList[j].DrinkNameList == null) {
-            konkaiTag += "<td>-</td>";
-        } else {
-            var drink = "";
-            var cnt = 2;
-            for (var i = 0; i < cnt; i++) {
-                if (typeof (SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]) != "undefined"
-                    && SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i] != "") {
-                    if (drink != "") {
-                        drink += "/";
-                    }
-                    drink += escapeHTML(SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]);
-                }
-            }
-            if (drink == "") {
-                drink = "-";
-            } else {
-                konkaiViewFlg = "1";
-            }
-            konkaiTag += "<td class='" + className + "'>" + drink + "</td>";
-        }
+      }
+      if (output == false) {
+        tag += "<td>-</td>";
+      }
+      output = false;
     }
     if (viewDeleteButton) {
-        konkaiTag += "<td class='delcol'></td>";
+      if (SC9L00243.teicyaJsonObj[i].fgDelete == "1") {
+        tag += "<td class='delcol'><div class='closebtn'></div></td>";
+      } else {
+        tag += "<td class='delcol'></td>";
+      }
     }
-
-    konkaiTag += "</tr>";
-
-    if (konkaiViewFlg == "1") {
-        tag += konkaiTag
-    } else {
-        if (SC9L00243.teicyaJsonObj.length == 1) {
-            if (SC9L00243.teicyaJsonObj[0].dtTeicyaActual == ""
-                || (viewDeleteButton == false && SC9L00243.teicyaJsonObj[0].fgDelete == "1")) {
-                tag += konkaiTag
-            }
-        }
-    }
-
-    // 呈茶実績
-    var output = false;
-    for (var i in SC9L00243.teicyaJsonObj) {
-        if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
-            continue; // ここでやっていたことは今回呈茶で賄う
-        }
-        if (SC9L00243.teicyaJsonObj[i].fgDelete == "1" && SC9L00243.teicyaDelFlg == "1") {
-            continue; // 削除されていた場合には、再表示しない
-        }
-        tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
-        for (var j in SC9L00243.jsonObj.KyakuList) {
-            for (var k in SC9L00243.teicyaJsonObj[i].teicyaInfo) {
-                // 顧客IDが同じ人の飲み物を出力
-                if (SC9L00243.jsonObj.KyakuList[j].KokyakuId == SC9L00243.teicyaJsonObj[i].teicyaInfo[k].cstmrId) {
-                    var className = '';
-                    if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
-                        className = 'honnin Ellipsis';
-                    } else {
-                        className = 'douhan01 Ellipsis';
-                    }
-                    if (SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 != "") {
-                        tag += "<td class='" + className + "'>" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink) + "/" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2) + "</td>";
-                    } else {
-                        tag += "<td class='" + className + "'>" + escapeHTML(SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink) + "</td>";
-                    }
-                    output = true;
-                }
-            }
-            if (output == false) {
-                tag += "<td>-</td>";
-            }
-            output = false;
-        }
-        if (viewDeleteButton) {
-            if (SC9L00243.teicyaJsonObj[i].fgDelete == "1") {
-                tag += "<td class='delcol'><div class='closebtn'></div></td>";
-            } else {
-                tag += "<td class='delcol'></td>";
-            }
-        }
-        tag += "</tr>";
-    }
-    $('#teicyaContent').append(tag);
+    tag += "</tr>";
+  }
+  $('#teicyaContent').append(tag);
 }
 
 /**
  * 呈茶情報削除
  */
 SC9L00243.deleteTeicya = function (btnObj) {
-    SC9L00243.teicyaDelFlg = '1';
-    SC9L00243.reloadTeicya();
+  SC9L00243.teicyaDelFlg = '1';
+  SC9L00243.reloadTeicya();
 }
 
 /**
@@ -644,56 +701,56 @@ SC9L00243.deleteTeicya = function (btnObj) {
  */
 SC9L00243.reloadReservation = function (cdRtt) {
 
-    var hideLoading = function () {
+  var hideLoading = function () {
 
-        $("#LinkedListLoading").hide();
+    $("#LinkedListLoading").hide();
+  };
+
+  var action = function () {
+    // ローディングアイコン
+    $("#LinkedListLoading").show();
+
+    var postParam = {
+      cdRtt: cdRtt
     };
 
-    var action = function () {
-        // ローディングアイコン
-        $("#LinkedListLoading").show();
+    SC9L00243.tryAjax({
+      type: "POST",
+      cache: false,
+      url: SC9L00243.controllerPath + '/ReloadReservation',
+      data: postParam,
+      success: function (data) {
+        $(".detailsbox-reservation").html(data);
+      }
+    }, hideLoading);
+  };
 
-        var postParam = {
-            cdRtt: cdRtt
-        };
+  var error = hideLoading;
 
-        SC9L00243.tryAjax({
-            type: "POST",
-            cache: false,
-            url: SC9L00243.controllerPath + '/ReloadReservation',
-            data: postParam,
-            success: function (data) {
-                $(".detailsbox-reservation").html(data);
-            }
-        }, hideLoading);
-    };
-
-    var error = hideLoading;
-
-    SC9L00243.tryAction.call(this, action, error);
+  SC9L00243.tryAction.call(this, action, error);
 }
 
 /**
  * ヘッダー情報リロード
  */
 SC9L00243.reloadHeader = function (cdRtt) {
-    // ローディングアイコン
-    // $("#LinkedListLoading").show();
+  // ローディングアイコン
+  // $("#LinkedListLoading").show();
 
-    var postParam = {
-        cdRtt: cdRtt
-    };
+  var postParam = {
+    cdRtt: cdRtt
+  };
 
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: SC9L00243.controllerPath + '/ReloadHeader',
-        data: postParam,
-        success: function (data) {
-            $("#reservation-information").html(data);
-            // $("#LinkedListLoading").hide();
-        }
-    });
+  $.ajax({
+    type: "POST",
+    cache: false,
+    url: SC9L00243.controllerPath + '/ReloadHeader',
+    data: postParam,
+    success: function (data) {
+      $("#reservation-information").html(data);
+      // $("#LinkedListLoading").hide();
+    }
+  });
 }
 
 /**
@@ -701,21 +758,21 @@ SC9L00243.reloadHeader = function (cdRtt) {
  */
 SC9L00243.reloadOkonomi = function (cstmrCd) {
 
-    var postParam = {
-        cstmrCd: cstmrCd
-    };
+  var postParam = {
+    cstmrCd: cstmrCd
+  };
 
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: SC9L00243.controllerPath + '/ReloadOkonomi',
-        data: postParam,
-        success: function (data) {
-            // お好み表示
-            $('#okonomiView').text(data.Okonomi);
-            $('#okonomiEdit').val(data.Okonomi);
-        }
-    });
+  $.ajax({
+    type: "POST",
+    cache: false,
+    url: SC9L00243.controllerPath + '/ReloadOkonomi',
+    data: postParam,
+    success: function (data) {
+      // お好み表示
+      $('#okonomiView').text(data.Okonomi);
+      $('#okonomiEdit').val(data.Okonomi);
+    }
+  });
 }
 
 /**
@@ -724,142 +781,142 @@ SC9L00243.reloadOkonomi = function (cstmrCd) {
  */
 SC9L00243.commit = function () {
 
-    var action = function () {
-        SC9L00243.showLoading();
+  var action = function () {
+    SC9L00243.showLoading();
 
-        var dfd = jQuery.Deferred();
-        var data = {
-            CdRtt: SC9L00243.rttId,
-            ChipNo: SC9L00243.chipNo,
-            ModeC: SC9L00243.modeC,
-            CstmrCd: SC9L00243.cstmrCd,
-            VclCd: SC9L00243.vclCd,
-            Teicya: {
-                Okonomi: $('#okonomiEdit').val(),
-                TeicyaDelFlg: SC9L00243.teicyaDelFlg
-            },
-            Json: SC9L00243.jsonObj,
-            GoyomeiList: OC9L00230.goyomeiList,
-            TransferOfList: OC9L00230.transferOfList,
-            CautionList: OC9L00230.cautionList
-        };
-
-        var result = SC9L00243.tryAjax({
-            type: 'POST',
-            url: SC9L00243.controllerPath + '/Commit',
-            contentType: 'application/json',
-            data: JSON.stringify(data),
-            success: function (msg) {
-                if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
-                    dfd.resolve();
-                } else {
-                    console.error(msg);
-                    dfd.reject(msg.Message, msg.ResultCode);
-                }
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                console.error(XMLHttpRequest);
-                dfd.reject(Common.getDispErrorMsg(2, '来店情報', ''), '');
-            }
-        }, SC9L00243.hideLoading);
-
-        return dfd.promise();
+    var dfd = jQuery.Deferred();
+    var data = {
+      CdRtt: SC9L00243.rttId,
+      ChipNo: SC9L00243.chipNo,
+      ModeC: SC9L00243.modeC,
+      CstmrCd: SC9L00243.cstmrCd,
+      VclCd: SC9L00243.vclCd,
+      Teicya: {
+        Okonomi: $('#okonomiEdit').val(),
+        TeicyaDelFlg: SC9L00243.teicyaDelFlg
+      },
+      Json: SC9L00243.jsonObj,
+      GoyomeiList: OC9L00230.goyomeiList,
+      TransferOfList: OC9L00230.transferOfList,
+      CautionList: OC9L00230.cautionList
     };
 
-    var error = SC9L00243.hideLoading;
+    var result = SC9L00243.tryAjax({
+      type: 'POST',
+      url: SC9L00243.controllerPath + '/Commit',
+      contentType: 'application/json',
+      data: JSON.stringify(data),
+      success: function (msg) {
+        if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
+          dfd.resolve();
+        } else {
+          console.error(msg);
+          dfd.reject(msg.Message, msg.ResultCode);
+        }
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        dfd.reject(Common.getDispErrorMsg(2, '来店情報', ''), '');
+      }
+    }, SC9L00243.hideLoading);
 
-    return SC9L00243.tryAction.call(this, action, error);
+    return dfd.promise();
+  };
+
+  var error = SC9L00243.hideLoading;
+
+  return SC9L00243.tryAction.call(this, action, error);
 }
 
 $(function () {
 
-    // 目的編集ボタン押下
-    $(document).on("click", "#btnEditPurpose", function () {
-        if (SC9L00243.modeM == "2") {
-            SC9L00243.callSC9L00228();
-        }
-    });
+  // 目的編集ボタン押下
+  $(document).on("click", "#btnEditPurpose", function () {
+    if (SC9L00243.modeM == "2") {
+      SC9L00243.callSC9L00228();
+    }
+  });
 
-    // 来店者編集ボタン押下
-    $(document).on("click", "#btnEditComstore", function () {
-        if (SC9L00243.modeD == "2") {
-            SC9L00243.callSC9L00242();
-        }
-    });
+  // 来店者編集ボタン押下
+  $(document).on("click", "#btnEditComstore", function () {
+    if (SC9L00243.modeD == "2") {
+      SC9L00243.callSC9L00242();
+    }
+  });
 
-    // 呈茶登録ボタン押下
-    $(document).on("click", "#btnRegistTeicya", function () {
-        if (SC9L00243.modeC == "2") {
-            SC9L00243.callOC9L00216();
-        }
-    });
+  // 呈茶登録ボタン押下
+  $(document).on("click", "#btnRegistTeicya", function () {
+    if (SC9L00243.modeC == "2") {
+      SC9L00243.callOC9L00216();
+    }
+  });
 
-    // お好みボタン押下
-    $(document).on("click", "#btnFavorite", function () {
-        if ($('#okonomiView').css('display') == 'none') {
-            $('#okonomiView').text($('#okonomiEdit').val());
-            $('#okonomiView').css('display', '');
-            $('#okonomiEdit').css('display', 'none');
-        } else {
-            $('#okonomiView').css('display', 'none');
-            $('#okonomiEdit').css('display', '');
-            $('#okonomiEdit').focus();
-            document.getElementById("okonomiEdit").value += '';
-        }
-    });
+  // お好みボタン押下
+  $(document).on("click", "#btnFavorite", function () {
+    if ($('#okonomiView').css('display') == 'none') {
+      $('#okonomiView').text($('#okonomiEdit').val());
+      $('#okonomiView').css('display', '');
+      $('#okonomiEdit').css('display', 'none');
+    } else {
+      $('#okonomiView').css('display', 'none');
+      $('#okonomiEdit').css('display', '');
+      $('#okonomiEdit').focus();
+      document.getElementById("okonomiEdit").value += '';
+    }
+  });
 
-    // キャンセルボタン押下
-    $(document).on("click", "#btnCancel", function () {
-        window.parent.SC9L00243.Cancel();
-    });
+  // キャンセルボタン押下
+  $(document).on("click", "#btnCancel", function () {
+    window.parent.SC9L00243.Cancel();
+  });
 
-    // 登録ボタン押下
-    $(document).on("click", "#btnRegist", function () {
+  // 登録ボタン押下
+  $(document).on("click", "#btnRegist", function () {
 
-        var action = function () {
+    var action = function () {
 
-            SC9L00243.commit()
-            .done(function () {
-                // 全データの保存が完了
-                window.parent.SC9L00243.Regist();
-            })
-            .fail(function (msg, code) {
-                // エラーが発生
-                alert(msg);
-                SC9L00243.hideLoading();
-                if (code == 'HAITA') {
-                    window.parent.SC9L00243.Cancel();
-                }
-            });
-        };
+      SC9L00243.commit()
+        .done(function () {
+          // 全データの保存が完了
+          window.parent.SC9L00243.Regist();
+        })
+        .fail(function (msg, code) {
+          // エラーが発生
+          alert(msg);
+          SC9L00243.hideLoading();
+          if (code == 'HAITA') {
+            window.parent.SC9L00243.Cancel();
+          }
+        });
+    };
 
-        var error = SC9L00243.hideLoading;
+    var error = SC9L00243.hideLoading;
 
-        SC9L00243.tryAction.call(this, action, error);
-    });
+    SC9L00243.tryAction.call(this, action, error);
+  });
 
-    // 呈茶実績削除ボタン押下
-    $(document).on("click", ".closebtn", function () {
-        SC9L00243.deleteTeicya($(this));
-    });
+  // 呈茶実績削除ボタン押下
+  $(document).on("click", ".closebtn", function () {
+    SC9L00243.deleteTeicya($(this));
+  });
 });
 
 // 来店通知に紐づく顧客リスト取得関数
 SC9L00243.GetCustomerList = function () {
-    return SC9L00243.jsonObj;
+  return SC9L00243.jsonObj;
 }
 
 GetCustomerList = function () {
-    return SC9L00243.jsonObj;
+  return SC9L00243.jsonObj;
 }
 
 // 来店通知に紐づく顧客リスト設定関数
 SC9L00243.SetCustomerList = function (obj) {
-    SC9L00243.jsonObj = obj;
+  SC9L00243.jsonObj = obj;
 }
 
 SetCustomerList = function (obj) {
-    SC9L00243.jsonObj = obj;
+  SC9L00243.jsonObj = obj;
 }
 
 /**
@@ -870,30 +927,30 @@ SetCustomerList = function (obj) {
   * @return {string} エラーメッセージ
   */
 SC9L00243.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
-    if (errorThrown && errorThrown.message) {
-        return errorThrown.message;
-    }
-    if (XMLHttpRequest.statusText) {
-        return XMLHttpRequest.statusText;
-    }
+  if (errorThrown && errorThrown.message) {
+    return errorThrown.message;
+  }
+  if (XMLHttpRequest.statusText) {
+    return XMLHttpRequest.statusText;
+  }
 };
 
 /*
  * 顧客情報のログ出力用整形
  */
 SC9L00243.FormatCustomerInfo = function (customerInfo) {
-    if (customerInfo == null) {
-        return "CustomerInfo is Null";
-    }
+  if (customerInfo == null) {
+    return "CustomerInfo is Null";
+  }
 
-    var formatText = SC9L00243.formatString("{RttId:{0}, {", customerInfo.RttId);
-    for (var i = 0; i < customerInfo.KyakuList.length; i++) {
-        var ci = customerInfo.KyakuList[i];
-        formatText += SC9L00243.formatString("[KokyakuId:{0}, KokyakuId:{1}, ZokugaraKb:{2}, DrinkCdList:{3}, TFuyoFlag:{4}] "
-            , ci.KaoTutiId, ci.KokyakuId, ci.ZokugaraKb, ci.DrinkCdList, ci.TFuyoFlag);
-    }
-    formatText += "}";
-    return formatText;
+  var formatText = SC9L00243.formatString("{RttId:{0}, {", customerInfo.RttId);
+  for (var i = 0; i < customerInfo.KyakuList.length; i++) {
+    var ci = customerInfo.KyakuList[i];
+    formatText += SC9L00243.formatString("[KokyakuId:{0}, KokyakuId:{1}, ZokugaraKb:{2}, DrinkCdList:{3}, TFuyoFlag:{4}] "
+      , ci.KaoTutiId, ci.KokyakuId, ci.ZokugaraKb, ci.DrinkCdList, ci.TFuyoFlag);
+  }
+  formatText += "}";
+  return formatText;
 };
 
 /**
@@ -901,31 +958,31 @@ SC9L00243.FormatCustomerInfo = function (customerInfo) {
  * @param {string} text - ベースとなる文字列
  */
 SC9L00243.formatString = function (text) {
-    // 可変長引数を順番に取り出す
-    for (var i = 0; i < arguments.length; i++) {
-        var arg = arguments[i];
+  // 可変長引数を順番に取り出す
+  for (var i = 0; i < arguments.length; i++) {
+    var arg = arguments[i];
 
-        // 配列は内部を展開して表示
-        if (Array.isArray(arg)) {
-            var tmp = "['";
-            for (var j = 0; j < arg.length; j++) {
-                tmp += arg[j];
-                if (j != arg.length - 1) {
-                    tmp += "', '";
-                }
-            }
-            tmp += "']";
-            arg = tmp;
+    // 配列は内部を展開して表示
+    if (Array.isArray(arg)) {
+      var tmp = "['";
+      for (var j = 0; j < arg.length; j++) {
+        tmp += arg[j];
+        if (j != arg.length - 1) {
+          tmp += "', '";
         }
-
-        // "{*}"部分(*: 数字)をi番目の引数で置換
-        var pattern = new RegExp('\\{' + (i - 1) + '\\}', 'g');
-        text = text.replace(pattern, arg);
+      }
+      tmp += "']";
+      arg = tmp;
     }
-    return text;
+
+    // "{*}"部分(*: 数字)をi番目の引数で置換
+    var pattern = new RegExp('\\{' + (i - 1) + '\\}', 'g');
+    text = text.replace(pattern, arg);
+  }
+  return text;
 };
 
 // htmlエスケープ
 function escapeHTML(val) {
-    return $('<div>').text(val).html();
+  return $('<div>').text(val).html();
 };

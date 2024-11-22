@@ -7,6 +7,11 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.SfApi;
+using System.Net;
+using System.ServiceModel;
+using Lexus.Omotenashi.Common.Constant;
+using System.Configuration;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -253,6 +258,117 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("GetZyuyoMemoNew End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return model.MjZyuyoMem;
         }
-    }
-    }
 
+        /// <summary>
+        /// 重要メモのレコードIDを取得し、重要メモ編集画面（次期J画面）のURLを返却する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">おもてなし顧客ID</param>
+        public string GetZyuyoMemoRecordJikiJUrl(string cdKaisya, decimal cdCstmr)
+        {
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                CustomerCarModel customerCar = GetCustomerInfo(cdKaisya, cdCstmr);
+                if (customerCar == null)
+                {
+                    return "";
+                }
+
+                if (ConfigurationManager.AppSettings["IsMock"] == "1")
+                {
+                    // ----テスト用、SSL通信で信頼されない証明書を回避する-------------------------------------------------
+                    ServicePointManager.ServerCertificateValidationCallback += (s, cert, chain, sslPolicyErrors) => true;
+                    // ----------------------------------------------------------------------------------------------------
+                }
+                System.Net.ServicePointManager.SecurityProtocol =
+                    System.Net.SecurityProtocolType.Tls12 | System.Net.ServicePointManager.SecurityProtocol;
+
+                string username = ConfigurationManager.AppSettings["SFDCUserID"];
+                string password = ConfigurationManager.AppSettings["SFDCPassword"];
+
+                if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+                {
+                    Log.Info(string.Format("GetReservationBatchEnd. No SFDC UserID Password"));
+                    Environment.Exit(0);
+                    return null;
+                }
+
+                SoapClient loginClient = new SoapClient();
+                LoginResult lr;
+
+                lr = loginClient.login(null, null, username, password);
+
+                SoapClient queryClient = new SoapClient("Soap", new EndpointAddress(new Uri(lr.serverUrl)));
+                QueryResult result = new QueryResult();
+
+                SessionHeader sh = new SessionHeader();
+                sh.sessionId = lr.sessionId;
+
+                string recordId = "";
+
+                string gaibuKey = cdKaisya + customerCar.CdDcstmr;
+
+                string soql = @"SELECT
+                                     id
+                                 FROM 
+                                     Contact
+                                 WHERE
+                                     tcrm__GaibuKey__c = '"+ gaibuKey + "'";
+
+                queryClient.query(sh, null, null, null, null, soql, out result);
+
+                // 実施結果を判断
+                if (result.done)
+                {
+                    // 実行成功の場合
+                    if (result.size > 0)
+                    {
+                        foreach (var item in result.records)
+                        {
+                            recordId = item.Id;
+                        }
+                    }
+                }
+                else
+                {
+                    // 実行失敗の場合
+                    throw new ArgumentException("SOAPクライアント.queryを呼び出しに失敗しました");
+                }
+
+                string url = "";
+
+                if (recordId != "")
+                {
+                    url = ConfigurationManager.AppSettings["JikiJDomain"] + "lightning/r/Contact/" + recordId + "/view";
+                }
+
+                return url;
+            }
+            catch
+            {
+                Log.Warn("次期Jへのアクセスに失敗しました", watch.Elapsed.ToString("s'.'ffff"));
+                return "";
+            }
+        }
+
+        /// <summary>
+        /// 次期J連携区分を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        public string GetJikiJRenkeiKbn(string cdKaisya, string tenpoCd)
+        {
+            var settingMaster = this.DbContext.ZyuyoMemoRepository.GetSettingMaster(cdKaisya, tenpoCd, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.JikiJRenkeiKbn.CdSetting);
+
+            if (settingMaster.SettingValue == "")
+            {
+                return "0";
+            }
+            else
+            {
+                return settingMaster.SettingValue;
+            }
+        }
+    }
+}

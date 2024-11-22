@@ -222,6 +222,47 @@ SC9L09812.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd
 };
 
 /**
+ * 重要メモを読み込みます。
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} cstmrCd - 顧客ID
+ */
+SC9L09812.loadZyuyoMemo = function (kaisyaCd, tenpoCd, cstmrCd) {
+
+  var action = function () {
+    SC9L09812.showLoading();
+
+    SC9L09812.kaisyaCd = kaisyaCd;
+    SC9L09812.tenpoCd = tenpoCd;
+    SC9L09812.cstmrCd = cstmrCd;
+
+    // 一括で読み込み
+    SC9L09812.tryAjax({
+      type: 'POST',
+      url: SC9L09812.controllerPath + '/LoadZyuyoMemo',
+      data: {
+        'kaisyaCd': kaisyaCd,
+        'tenpoCd': tenpoCd,
+        'cstmrCd': cstmrCd,
+      },
+      success: function (data) {
+        // 全データの読み込みが完了
+        OC9L00230.setZyuyoMemoData(data);
+      },
+      error: function (XMLHttpRequest, textStatus, errorThrown) {
+        // エラーが発生
+        console.error(XMLHttpRequest);
+        SC9L09812.confirmDialog('読込に失敗', 'データの読み込みに失敗しました。');
+      }
+    }, SC9L09812.hideLoading);
+  };
+
+  var error = SC9L09812.hideLoading;
+
+  SC9L09812.tryAction.call(this, action, error);
+};
+
+/**
  * キャンセルで閉じる
  */
 SC9L09812.closeCancel = function () {
