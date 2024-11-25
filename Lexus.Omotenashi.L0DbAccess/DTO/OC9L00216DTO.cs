@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             /// 顧客ID
             /// </summary>
             [Column("CSTMR")]
-            public int CdCstmr { get; set; }
+            public decimal CdCstmr { get; set; }
 
             /// <summary>
             /// 顔画像(S)パス

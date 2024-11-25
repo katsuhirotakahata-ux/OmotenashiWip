@@ -294,14 +294,18 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  , ( "); // メモ選択
                 sql.AppendLine("		SELECT ',' || LISTAGG( TRIM(T.CD_MOUSI), ',') WITHIN GROUP( ORDER BY T.CD_MOUSI ) || ',' ");
                 sql.AppendLine("		FROM TVWL022T T ");
-                sql.AppendLine("		WHERE T.CD_RTT = T225.CD_RTT ");
+                sql.AppendLine("		WHERE T.CD_KAISYA=T225.CD_KAISYA");
+                sql.AppendLine("		AND T.CD_TENPO=T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_RTT = T225.CD_RTT ");
                 sql.AppendLine("		AND T.CD_STATUS IN (:CD_STATUS_EFFECTIVENESS, :CD_STATUS_COMPLETE) ");
                 sql.AppendLine("		AND T.CD_MOUSI IS NOT NULL ");
                 sql.AppendLine("	) MEMO_SELECT ");
                 sql.AppendLine("  , ( "); // メモフリー
                 sql.AppendLine("		SELECT LISTAGG( REPLACE(T.MJ_VALUE,',','&#44;'), ',') WITHIN GROUP( ORDER BY T.CD_MSOKLIST ) ");
                 sql.AppendLine("		FROM TVWL022T T ");
-                sql.AppendLine("		WHERE T.CD_RTT = T225.CD_RTT ");
+                sql.AppendLine("		WHERE T.CD_KAISYA=T225.CD_KAISYA");
+                sql.AppendLine("		AND T.CD_TENPO=T225.CD_TENPO ");
+                sql.AppendLine("		AND T.CD_RTT = T225.CD_RTT ");
                 sql.AppendLine("		AND T.CD_STATUS IN (:CD_STATUS_EFFECTIVENESS, :CD_STATUS_COMPLETE) ");
                 sql.AppendLine("		AND T.CD_MOUSI IS NULL ");
                 sql.AppendLine("	) MEMO_FREE ");

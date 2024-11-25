@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// RSSI閾値
         /// </summary>
         [Column("MJ_RSSI")]
-        public int MjRssi { get; set; }
+        public decimal MjRssi { get; set; }
 
         /// <summary>
         /// 店内エリアコード

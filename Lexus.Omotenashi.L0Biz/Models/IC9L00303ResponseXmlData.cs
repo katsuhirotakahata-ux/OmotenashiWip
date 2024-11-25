@@ -222,7 +222,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// MjRssiタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjRssi", IsNullable = false)]
-            private int outMjRssi;
+            private decimal outMjRssi;
 
             /// <summary>
             /// CdTareaタグの定義
@@ -284,7 +284,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// MjRssiタグ用のプロパティ 
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjRssi", IsNullable = false)]
-            public int MjRssi
+            public decimal MjRssi
             {
                 get { return outMjRssi; }
                 set { outMjRssi = value; }

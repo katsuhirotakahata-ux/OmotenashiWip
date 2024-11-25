@@ -87,18 +87,18 @@ L00253 = {
 
         if (!L00253.SpecifiedTime.DispDateFlag) {
             // 日付部分非表示の追加css
-            $('.L00253-DrumrollBox').css({ 'width': '190px' });
+            $('.L00253-DrumrollBox').css({ 'width': '230px' });
             $('.L00253-DrumrollBox ul.day').css('display', 'none');
-            $('.L00253-DrumrollBox ul.hour').css('left', '0px');
-            $('.L00253-DrumrollBox ul.min').css('left', '87px');
+            $('.L00253-DrumrollBox ul.hour').css('left', '15px');
+            $('.L00253-DrumrollBox ul.min').css('left', '112px');
             $('.L00253-DrumrollBox .ans').css('top', '96px');
 
             // iPad用の追加css
-            if (L00253.iPadFlag == true) {
-                $('.L00253-DrumrollBox').css({ 'width': '180px', 'zoom': '200%', 'height': '100%' });
-                $('.L00253-DrumrollBox .ans').css('top', '73px');
-                $('.L00253-td').css('width', '45%');
-            }
+            //if (L00253.iPadFlag == true) {
+            //    $('.L00253-DrumrollBox').css({ 'width': '180px', 'zoom': '200%', 'height': '100%' });
+            //    $('.L00253-DrumrollBox .ans').css('top', '73px');
+            //    $('.L00253-td').css('width', '45%');
+            //}
         }
     },
 
@@ -140,11 +140,14 @@ L00253Biz = {
         var sw = window.screen.width;
 
         // 解像度からiPadと判断した場合、ダイアログサイズを変更
-        if (sh == '1024' && sw == '768') {
-            L00253.iPadFlag = true;
-            height = L00253Const.IPAD_HEIGHT;
-            width = L00253Const.IPAD_WIDTH;
-        }
+        height = "auto";
+        //if (sh == '1024' && sw == '768') {
+        //    L00253.iPadFlag = true;
+        //    height = L00253Const.IPAD_HEIGHT;
+        //    width = L00253Const.IPAD_WIDTH;
+        //} else {
+        //    height = "auto";
+        //}
 
 
         var dlg = $('#L00253').dialog({

@@ -341,12 +341,18 @@ SC9L40101.LoadAndon = function () {
                         // エラーメッセージを表示
                         alert(data);
                     }
-                    
+
                 }
+                SC9L40101.HidePop();
+                SC9L40101.LoadVehicleList();
+                SC9L40101.LoadAndon();  
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
                 // エラーが発生
                 console.error(XMLHttpRequest);
+                SC9L40101.HidePop();
+                SC9L40101.LoadVehicleList();
+                SC9L40101.LoadAndon();  
             }
         });
     }
@@ -699,12 +705,11 @@ SC9L40101.LoadAndon = function () {
                 $('#popup-start').addClass('button-blue');
                 $('#popup-start').text('開始');
                 $('#popup-start').off(SC9L40101.EVENT_TOUCH_END);
-                $('#popup-start').on(SC9L40101.EVENT_TOUCH_END, function () {
-                    
+                $('#popup-start').on(SC9L40101.EVENT_TOUCH_END, async function () {
                     //スワイプの場合は処理終了
                     if (!SC9L40101.isTap) return false;
-                    SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_START);
-                    SC9L40101.HidePop();
+                    await SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_START);
+ 
                 });
                 // 完了ボタンの設定
                 $('#popup-complete').removeClass('button-blue');
@@ -717,22 +722,20 @@ SC9L40101.LoadAndon = function () {
                 $('#popup-start').addClass('button-blue');
                 $('#popup-start').text('取消');
                 $('#popup-start').off(SC9L40101.EVENT_TOUCH_END);
-                $('#popup-start').on(SC9L40101.EVENT_TOUCH_END, function () {
+                $('#popup-start').on(SC9L40101.EVENT_TOUCH_END, async function () {
                     //スワイプの場合は処理終了
                     if (!SC9L40101.isTap) return false;
-                    SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_CANCEL);
-                    SC9L40101.HidePop();
+                    await SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_CANCEL);  
                 });
                 // 完了ボタンの設定
                 $('#popup-complete').removeClass('button-gray');
                 $('#popup-complete').addClass('button-blue');
                 $('#popup-complete').prop('disabled', false);
                 $('#popup-complete').off(SC9L40101.EVENT_TOUCH_END);
-                $('#popup-complete').on(SC9L40101.EVENT_TOUCH_END, function () {
+                $('#popup-complete').on(SC9L40101.EVENT_TOUCH_END, async function () {
                     //スワイプの場合は処理終了
                     if (!SC9L40101.isTap) return false;
-                    SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_END);
-                    SC9L40101.HidePop();
+                    await  SC9L40101.Commit(item.cdVcl, item.rttId, SC9L40101.STATUS_END);
                 });
             }
         }
@@ -1155,9 +1158,9 @@ SC9L40101.LoadAndon = function () {
                 SC9L40101.defaultScroll('.chip-order');
             }
         });
-        // データ取得
-        SC9L40101.LoadVehicleList();
-        SC9L40101.LoadAndon();
+                // データ取得
+                SC9L40101.LoadVehicleList();
+                SC9L40101.LoadAndon();
     });
     // ロゴ
     $('#titleArea').on(SC9L40101.EVENT_TOUCH_END, function () {
@@ -1275,8 +1278,8 @@ function ReceiveXML(aXmlDocument) {
                 // 操作中ならフラグを立てる
                 SC9L40101.isReception = true;
             } else {
-                SC9L40101.LoadVehicleList();
-                SC9L40101.LoadAndon();                    
+                    SC9L40101.LoadVehicleList();
+                    SC9L40101.LoadAndon();   
             }
         }
     }

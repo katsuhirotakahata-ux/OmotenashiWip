@@ -119,7 +119,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <param name="searchPattern">検索方式</param>
         /// <returns>検索結果</returns>
         public ActionResult Search(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume,
-            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc, string AllStoreFlg, string searchPattern)
+            string KjOkyakum, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc, string AllStoreFlg, string[] customerType)
         {
             try
             {
@@ -129,9 +129,18 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0SvcContext = new L0ServiceContext(FUNC_ID, this.Context);
+
                 Model.Detail = l0SvcContext.SC9L00225Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '),
-                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg, searchPattern);
+                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, UserInfo.CdDealer, AllStoreFlg,customerType); 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                if (Model.Detail != null && Model.Detail.Count > 0)
+                {
+                    if (Model.Detail[0].count >= 100)
+                    {
+                        string msg = l0SvcContext.GetMessage.GetMessage(Msg.MSG00225001, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                        return Content(string.Format("<span class='resultTblDetail' style='font-size:25px;'>{0}</span>", msg));
+                    }
+                }
                 return PartialView("_Detail", Model);
             }
             catch (Exception e)
