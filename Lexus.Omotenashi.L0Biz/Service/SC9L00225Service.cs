@@ -182,6 +182,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DataTable ai21Dt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Search(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
                 //ai21を検索する
                 CommonUtil.SetDTOListValueFromDataTable(ai21, ai21Dt);
+                ai21 = ai21
+                    .OrderBy(ai => ai.CdDcstmr == null)
+                    .ThenBy(ai => ai.CdDcstmr)
+                    .ToList();
                 foreach (var item in ai21)
                 {
                     if (!allInOne.Exists(
@@ -210,6 +214,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 List<SC9L00225Detail> Icj = new List<SC9L00225Detail>();
                 DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJSearch(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
                 CommonUtil.SetDTOListValueFromDataTable(Icj, icjDt);
+                Icj = Icj
+                   .OrderBy(icj => icj.CdDcstmr == null)
+                   .ThenBy(icj => icj.CdDcstmr)
+                   .ToList();
                 foreach (var item in Icj)
                 {
                     if (!allInOne.Exists(
@@ -238,7 +246,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var omtns = new List<SC9L00225Detail>();
                 DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, rikushiCd , noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
                 CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
-
+                omtns = omtns
+                    .OrderBy(omt => omt.CdCstmr == null)  
+                    .ThenBy(omt => omt.CdCstmr)           
+                    .ToList();
                 foreach (var item in omtns)
                 {
                     //重複削除して登録
