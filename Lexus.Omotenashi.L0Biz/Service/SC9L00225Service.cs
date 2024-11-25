@@ -224,7 +224,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
                 if (Array.Exists(customerType, value => value == "2"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
+                int count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -236,7 +236,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return resultList;
                 }
                 var omtns = new List<SC9L00225Detail>();
-                DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
+                DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, rikushiCd , noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
                 CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
 
                 foreach (var item in omtns)
