@@ -185,14 +185,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 ai21 = ai21
                     .OrderBy(ai => ai.CdDcstmr == null)
                     .ThenBy(ai => ai.CdDcstmr)
+                    .ThenBy(ai => ai.KbNosyasyu)
                     .ToList();
                 foreach (var item in ai21)
                 {
-                    if (!allInOne.Exists(
-                            t => (t.KjRikusim == item.KjRikusim
-                            && t.CdNogyotai == item.CdNogyotai
-                            && t.KbNosyasyu == item.KbNosyasyu
-                            && t.NoNoseiri == item.NoNoseiri)))
+                    if (
+                        (
+                                string.IsNullOrWhiteSpace(item.KjRikusim)
+                            || string.IsNullOrWhiteSpace(item.CdNogyotai)
+                            || string.IsNullOrWhiteSpace(item.KbNosyasyu)
+                        )
+                        ||
+                        !allInOne.Exists(
+                        t => t.KjRikusim == item.KjRikusim
+                        && t.CdNogyotai == item.CdNogyotai
+                        && t.KbNosyasyu == item.KbNosyasyu
+                        && t.NoNoseiri == item.NoNoseiri)
+                        )
                     {
                         allInOne.Add(item);
                     }
@@ -217,14 +226,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Icj = Icj
                    .OrderBy(icj => icj.CdDcstmr == null)
                    .ThenBy(icj => icj.CdDcstmr)
+                   .ThenBy(icj => icj.KbNosyasyu)
                    .ToList();
                 foreach (var item in Icj)
                 {
-                    if (!allInOne.Exists(
-                            t => (t.KjRikusim == item.KjRikusim
-                            && t.CdNogyotai == item.CdNogyotai
-                            && t.KbNosyasyu == item.KbNosyasyu
-                            && t.NoNoseiri == item.NoNoseiri)))
+                    if (
+                        (
+                           (   string.IsNullOrWhiteSpace(item.KjRikusim)
+                            || string.IsNullOrWhiteSpace(item.CdNogyotai)
+                            || string.IsNullOrWhiteSpace(item.KbNosyasyu))&& (!allInOne.Exists(
+                        t => t.CdDcstmr == item.CdDcstmr)
+                        )
+                        )
+                        ||
+                        !allInOne.Exists(
+                        t => t.KjRikusim == item.KjRikusim
+                        && t.CdNogyotai == item.CdNogyotai
+                        && t.KbNosyasyu == item.KbNosyasyu
+                        && t.NoNoseiri == item.NoNoseiri)
+                        )
                     {
                         allInOne.Add(item);
                     }
@@ -248,7 +268,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
                 omtns = omtns
                     .OrderBy(omt => omt.CdCstmr == null)  
-                    .ThenBy(omt => omt.CdCstmr)           
+                    .ThenBy(omt => omt.CdCstmr)
+                    .ThenBy(omt => omt.KbNosyasyu)
                     .ToList();
                 foreach (var item in omtns)
                 {
