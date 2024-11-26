@@ -340,7 +340,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (recordId != "")
                 {
-                    url = ConfigurationManager.AppSettings["JikiJDomain"] + "lightning/r/Contact/" + recordId + "/view";
+                    url = ConfigurationManager.AppSettings["JikiJDomain"] + "/lightning/r/Contact/" + recordId + "/view";
                 }
 
                 return url;
