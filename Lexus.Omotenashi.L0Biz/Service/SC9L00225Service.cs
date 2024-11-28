@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             List<SC9L00225Detail> allInOne = new List<SC9L00225Detail>();
             List<SC9L00225Detail> resultList = new List<SC9L00225Detail>();
+            bool flg = string.IsNullOrEmpty(CdTantoSc);
             int resultCount = 0;
             string rikushiCd = null;
             string henkanKnOkyakuse = KnOkyakuse;
@@ -167,7 +168,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (Array.Exists(customerType, value => value == "0"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                int count = 0;
+                if (flg)
+                {
+                    count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForAi21Count(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                }
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -209,7 +214,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (Array.Exists(customerType, value => value == "1"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                int count = 0;
+                if (flg)
+                {
+                    count = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, henkanKnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, null, AllStoreFlg);
+                }
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -252,7 +261,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
                 if (Array.Exists(customerType, value => value == "2"))
             {
-                int count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);
+                int count = 0;
+                if (flg)
+                {
+                    count = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtnsCount(kaisyaCd, tenpoCd, rikusimKj, rikushiCd, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, NoSaysyu, CdTantoSc, AllStoreFlg);  
+                }
                 resultCount += count;
                 if (resultCount >= 100)
                 {
@@ -290,6 +303,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         )
                     {
                         allInOne.Add(item);
+                    }
+                }
+                if (!flg)
+                {
+                    allInOne = allInOne.Where(item => item.CdStaff != null && item.CdStaff .Equals(CdTantoSc)).ToList();
+
+                    if (allInOne.Count >= 100)
+                    {
+                        SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
+                        {
+                            count = allInOne.Count
+                        };
+                        resultList.Add(sC9L00225Detail);
+                        return resultList;
                     }
                 }
             }
