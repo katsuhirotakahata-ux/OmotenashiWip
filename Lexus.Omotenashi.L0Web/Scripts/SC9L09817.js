@@ -1,7 +1,7 @@
-SC9L09817 = function () { };
+ï»¿SC9L09817 = function () { };
 
 /**
- * CONST’è‹`
+ * CONSTå®šç¾©
  */
 SC9L09817.CONST = {
     RESULT_CODE: {
@@ -12,19 +12,19 @@ SC9L09817.CONST = {
     LOW: { HEIGHT: 100 },
     COLUMN: { PADDING: 20 },
     BUNRUI: [
-        { KEY: "1", VALUE: "—\–ñˆê——" },
+        { KEY: "1", VALUE: "äºˆç´„ä¸€è¦§" },
     ]
 };
 
 /**
- * URL’è‹`
+ * URLå®šç¾©
  */
 SC9L09817.URL = {
     MASTER_MAINT_MENU: "/SC9L09801",
 };
 
 /**
- * ACTION’è‹`
+ * ACTIONå®šç¾©
  */
 SC9L09817.ACTIONS = {
     LOAD: "Load",
@@ -32,25 +32,25 @@ SC9L09817.ACTIONS = {
 };
 
 /**
- * Å‘å•\¦ŠúŠÔ
+ * æœ€å¤§è¡¨ç¤ºæœŸé–“
  */
 SC9L09817.csvMaxOutputDate = 0;
 
 /**
- * ‘I‘ğ’†‚Ì•ª—ŞƒJƒeƒSƒŠ
+ * é¸æŠä¸­ã®åˆ†é¡ã‚«ãƒ†ã‚´ãƒª
  */
 SC9L09817.checkedBunrui = [];
 
 /**
- * ƒGƒ‰[ƒgƒ‰ƒbƒv—p‚ÌŠÖ”‚ğ’è‹`‚·‚é
- * @param {object} ns - –¼‘O‹óŠÔ(namespace)
+ * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ç”¨ã®é–¢æ•°ã‚’å®šç¾©ã™ã‚‹
+ * @param {object} ns - åå‰ç©ºé–“(namespace)
  */
 (function (ns) {
     /**
-     * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚µ‚Ü‚·
-     * @param {function} action - Às‚µ‚½‚¢ƒAƒNƒVƒ‡ƒ“
-     * @param {function} error - —áŠO”­¶‚És‚¤ˆ—
-     * @param {function} complete - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+     * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã—ã¾ã™
+     * @param {function} action - å®Ÿè¡Œã—ãŸã„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+     * @param {function} error - ä¾‹å¤–ç™ºç”Ÿæ™‚ã«è¡Œã†å‡¦ç†
+     * @param {function} complete - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
      */
     ns.tryAction =
         ns.tryAction ||
@@ -73,10 +73,10 @@ SC9L09817.checkedBunrui = [];
         };
 
     /**
-     * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚·‚éŠÖ”‚ğì¬‚µ‚Ü‚·
-     * @param {function} action - Às‚µ‚½‚¢ƒAƒNƒVƒ‡ƒ“
-     * @param {function} error - —áŠO”­¶‚És‚¤ˆ—
-     * @param {function} complete - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+     * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã™ã‚‹é–¢æ•°ã‚’ä½œæˆã—ã¾ã™
+     * @param {function} action - å®Ÿè¡Œã—ãŸã„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³
+     * @param {function} error - ä¾‹å¤–ç™ºç”Ÿæ™‚ã«è¡Œã†å‡¦ç†
+     * @param {function} complete - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
      */
     ns.createTryAction =
         ns.createTryAction ||
@@ -96,9 +96,9 @@ SC9L09817.checkedBunrui = [];
         };
 
     /**
-     * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒpƒ‰ƒ[ƒ^‚ÅAjaxƒAƒNƒZƒX‚ğÀs‚µ‚Ü‚·
-     * @param {object} params - Ajax‚Ìƒpƒ‰ƒ[ƒ^
-     * @param {function} finallyAction - —áŠO‚Ì”­¶—L–³‚É‚©‚©‚í‚ç‚¸ÅŒã‚És‚¤ˆ—
+     * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã§Ajaxã‚¢ã‚¯ã‚»ã‚¹ã‚’å®Ÿè¡Œã—ã¾ã™
+     * @param {object} params - Ajaxã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
+     * @param {function} finallyAction - ä¾‹å¤–ã®ç™ºç”Ÿæœ‰ç„¡ã«ã‹ã‹ã‚ã‚‰ãšæœ€å¾Œã«è¡Œã†å‡¦ç†
      */
     ns.tryAjax =
         ns.tryAjax ||
@@ -146,12 +146,12 @@ SC9L09817.checkedBunrui = [];
         };
 
     /**
-     * ƒGƒ‰[ƒgƒ‰ƒbƒv‚ğs‚¢‚Â‚Âˆø”‚Åw’è‚³‚ê‚½ƒpƒ‰ƒ[ƒ^‚ÅAjax‚É‚æ‚éPOSTƒAƒNƒZƒX‚ğÀs‚µ‚Ü‚·
-     * @param {string} url - POSTæURL
-     * @param {object} data - ‘—Mƒf[ƒ^
-     * @param {function} resultAction - ƒT[ƒo[‚©‚ç‚Ì‰“š‚É‘Î‚·‚éˆ—ŠÖ”
-     * @param {string} dataType - ƒT[ƒo[‰“š‚Ìƒf[ƒ^í•Ê
-     * @param {function} finallyAction - POSTƒAƒNƒZƒXŒã‚Ìˆ—Š®—¹Œã‚És‚¤Œãˆ——pŠÖ”
+     * ã‚¨ãƒ©ãƒ¼ãƒˆãƒ©ãƒƒãƒ—ã‚’è¡Œã„ã¤ã¤å¼•æ•°ã§æŒ‡å®šã•ã‚ŒãŸãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã§Ajaxã«ã‚ˆã‚‹POSTã‚¢ã‚¯ã‚»ã‚¹ã‚’å®Ÿè¡Œã—ã¾ã™
+     * @param {string} url - POSTå…ˆURL
+     * @param {object} data - é€ä¿¡ãƒ‡ãƒ¼ã‚¿
+     * @param {function} resultAction - ã‚µãƒ¼ãƒãƒ¼ã‹ã‚‰ã®å¿œç­”ã«å¯¾ã™ã‚‹å‡¦ç†é–¢æ•°
+     * @param {string} dataType - ã‚µãƒ¼ãƒãƒ¼å¿œç­”ã®ãƒ‡ãƒ¼ã‚¿ç¨®åˆ¥
+     * @param {function} finallyAction - POSTã‚¢ã‚¯ã‚»ã‚¹å¾Œã®å‡¦ç†å®Œäº†å¾Œã«è¡Œã†å¾Œå‡¦ç†ç”¨é–¢æ•°
      */
     ns.tryPost =
         ns.tryPost ||
@@ -184,7 +184,7 @@ $(function () {
 });
 
 /**
- * ‰Šú•\¦ˆ—
+ * åˆæœŸè¡¨ç¤ºå‡¦ç†
  */
 SC9L09817.init = function () {
     SC9L09817.showLoading();
@@ -198,21 +198,21 @@ SC9L09817.init = function () {
                 },
                 success: function (data) {
                     if (data.ResultCode == SC9L09817.CONST.RESULT_CODE.SUCCESS) {
-                        // ƒƒOˆê——İ’è
+                        // ãƒ­ã‚°ä¸€è¦§è¨­å®š
                         SC9L09817.csvMaxOutputDate = data.CsvMaxOutputDate;
                         SC9L09817.setCsvOutPutLogList(data);
                         SC9L09817.setBunruiCheckBoxArea(SC9L09817.CONST.BUNRUI)
                         SC9L09817.omit();
 
-                        // ƒfƒtƒHƒ‹ƒg‚Ì“ú•t‚ğ31“ú‘O‚É•ÏX
+                        // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®æ—¥ä»˜ã‚’31æ—¥å‰ã«å¤‰æ›´
                         const dateFrom = new Date();
                         dateFrom.setDate(dateFrom.getDate() - 30);
                         const formattedDateFrom = dateFrom.getFullYear() + '/' + ('0' + (dateFrom.getMonth() + 1)).slice(-2) + '/' + ('0' + dateFrom.getDate()).slice(-2);
-                        const formattedDateFromJp = ('0' + (dateFrom.getMonth() + 1)).slice(-2) + 'Œ' + ('0' + dateFrom.getDate()).slice(-2) + "“ú";
+                        const formattedDateFromJp = ('0' + (dateFrom.getMonth() + 1)).slice(-2) + 'æœˆ' + ('0' + dateFrom.getDate()).slice(-2) + "æ—¥";
                         $(".SC9L09817-datepicker-from").val(formattedDateFromJp);
                         $("#SC9L09817-datepicker-from").val(formattedDateFrom);
 
-                        // ŒŸõˆ—‚ğÀs
+                        // æ¤œç´¢å‡¦ç†ã‚’å®Ÿè¡Œ
                         SC9L09817.search($("#SC9L09817-datepicker-from").val(), $("#SC9L09817-datepicker-to").val(), $("#input-user").val(), SC9L09817.checkedBunrui);
                     }
                 },
@@ -225,7 +225,7 @@ SC9L09817.init = function () {
 };
 
 /**
- * ŒŸõˆ—
+ * æ¤œç´¢å‡¦ç†
  */
 SC9L09817.search = function (ddSyuturyokuSt, ddSyuturyokuEd, cdSyuturyoku, kbBunrui) {
     SC9L09817.showLoading();
@@ -242,7 +242,7 @@ SC9L09817.search = function (ddSyuturyokuSt, ddSyuturyokuEd, cdSyuturyoku, kbBun
                 },
                 success: function (data) {
                     if (data.ResultCode == SC9L09817.CONST.RESULT_CODE.SUCCESS) {
-                        // ƒƒOˆê——İ’è
+                        // ãƒ­ã‚°ä¸€è¦§è¨­å®š
                         SC9L09817.setCsvOutPutLogList(data);
                     }
                 },
@@ -255,10 +255,10 @@ SC9L09817.search = function (ddSyuturyokuSt, ddSyuturyokuEd, cdSyuturyoku, kbBun
 };
 
 /**
- * CSVƒ_ƒEƒ“ƒ[ƒh—š—ğˆê——‚Ìİ’è
+ * CSVãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰å±¥æ­´ä¸€è¦§ã®è¨­å®š
  */
 SC9L09817.setCsvOutPutLogList = function (data) {
-    // ˆê——‚ğíœŒã‚Éì¬
+    // ä¸€è¦§ã‚’å‰Šé™¤å¾Œã«ä½œæˆ
     $(".SC9L09817-list-body").find("div").remove();
     for (var i = 0; i < data.CsvOutputLogList.length; i++) {
         SC9L09817.generateCsvList(data.CsvOutputLogList[i]);
@@ -286,7 +286,7 @@ SC9L09817.formatDate = function (dateStr) {
 }
 
 /**
- * CSVƒ_ƒEƒ“ƒ[ƒh‚Ì—š—ğˆê——‚Ì HTML ‚ğ¶¬A•\¦
+ * CSVãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã®å±¥æ­´ä¸€è¦§ã® HTML ã‚’ç”Ÿæˆã€è¡¨ç¤º
  */
 SC9L09817.generateCsvList = function (data) {
     var html = "";
@@ -306,7 +306,7 @@ SC9L09817.generateCsvList = function (data) {
         "</div>";
     html +=
         '<div class="SC9L09817-list-column omit output-period">' +
-        SC9L09817.escapeHTML(SC9L09817.formatDate(data.DdSyuturyokuSt) + "`" + SC9L09817.formatDate(data.DdSyuturyokuEd)) +
+        SC9L09817.escapeHTML(SC9L09817.formatDate(data.DdSyuturyokuSt) + "ï½" + SC9L09817.formatDate(data.DdSyuturyokuEd)) +
         "</div>";
     html += "</div>";
 
@@ -314,7 +314,7 @@ SC9L09817.generateCsvList = function (data) {
 };
 
 /**
- * htmlƒGƒXƒP[ƒv
+ * htmlã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
  */
 SC9L09817.escapeHTML = function (val) {
     if (val == null) return "";
@@ -323,7 +323,7 @@ SC9L09817.escapeHTML = function (val) {
 
 
 /**
- * ŒŸõƒ{ƒ^ƒ“‰Ÿ‰º‚Ìˆ—
+ * æ¤œç´¢ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚ã®å‡¦ç†
  */
 function logSearch(gyakutenMessage, maxDateOverMessage) {
     const dateFrom = $("#SC9L09817-datepicker-from").val().replaceAll("/", "-");
@@ -351,7 +351,7 @@ function logSearch(gyakutenMessage, maxDateOverMessage) {
 }
 
 /**
- * ƒGƒ‰[ƒ|ƒbƒvƒAƒbƒv‚Ì”ñ•\¦ƒCƒxƒ“ƒgó‚¯æ‚é
+ * ã‚¨ãƒ©ãƒ¼ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã®éè¡¨ç¤ºã‚¤ãƒ™ãƒ³ãƒˆå—ã‘å–ã‚‹
  */
 $(document).ready(function () {
     const $closeButton = $('.csv-error-popup-btn');
@@ -368,7 +368,7 @@ $(document).ready(function () {
 });
 
 /**
- * •ª—Ş‚ÌƒtƒBƒ‹ƒ^[ƒ|ƒbƒvƒAƒbƒv‚Ì”ñ•\¦ƒCƒxƒ“ƒgó‚¯æ‚é
+ * åˆ†é¡ã®ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã®éè¡¨ç¤ºã‚¤ãƒ™ãƒ³ãƒˆå—ã‘å–ã‚‹
  */
 $(document).ready(function () {
     const $closeButton = $('.input-bunrui-popup-btn');
@@ -385,7 +385,7 @@ $(document).ready(function () {
 });
 
 /**
- * •ª—Ş‚ÌƒtƒBƒ‹ƒ^[ƒ|ƒbƒvƒAƒbƒv‚ğ•\¦‚·‚é
+ * åˆ†é¡ã®ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚’è¡¨ç¤ºã™ã‚‹
  */
 $("#input-bunrui").click(function () {
     $('.input-bunrui-overlay').show();
@@ -393,7 +393,7 @@ $("#input-bunrui").click(function () {
 });
 
 /**
- * •ª—Ş‚ÌƒtƒBƒ‹ƒ^[‘I‘ğƒGƒŠƒA‚ğ¶¬‚·‚é
+ * åˆ†é¡ã®ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼é¸æŠã‚¨ãƒªã‚¢ã‚’ç”Ÿæˆã™ã‚‹
  * @param data {string[]}
  */
 SC9L09817.setBunruiCheckBoxArea = function (data) {
@@ -420,7 +420,7 @@ SC9L09817.setBunruiCheckBoxArea = function (data) {
         $(".input-bunrui-selected-text").text(bunruiArray.join(","));
     });
 
-    // •ª—Ş‚Éƒ‰ƒxƒ‹‚ğ•\¦
+    // åˆ†é¡ã«ãƒ©ãƒ™ãƒ«ã‚’è¡¨ç¤º
     data.forEach((item) => {
         bunruiArray.push(item.VALUE);
     });
@@ -428,14 +428,14 @@ SC9L09817.setBunruiCheckBoxArea = function (data) {
 };
 
 /**
- * Loading•\¦
+ * Loadingè¡¨ç¤º
  */
 SC9L09817.showLoading = function () {
     $("#SC9L09817-Loading").show();
 };
 
 /**
- * Loading”ñ•\¦
+ * Loadingéè¡¨ç¤º
  */
 SC9L09817.hideLoading = function () {
     $("#SC9L09817-Loading").hide();
@@ -447,38 +447,38 @@ SC9L09817.omit = function () {
             var $target = $(this);
             if ($target.height() > SC9L09817.CONST.LOW.HEIGHT) {
                 var rest = "";
-                // ƒIƒŠƒWƒiƒ‹‚Ì•¶Í‚ğæ“¾
+                // ã‚ªãƒªã‚¸ãƒŠãƒ«ã®æ–‡ç« ã‚’å–å¾—
                 var html = $target.html();
-                // ‘ÎÛ‚Ì—v‘f‚ğA‚‚³‚Éauto‚ğw’è‚µ”ñ•\¦‚Å•¡»‚·‚é
+                // å¯¾è±¡ã®è¦ç´ ã‚’ã€é«˜ã•ã«autoã‚’æŒ‡å®šã—éè¡¨ç¤ºã§è¤‡è£½ã™ã‚‹
                 var $clone = $target.clone();
                 $clone
                     .css({ display: "none" })
                     .width($target.width() + SC9L09817.CONST.COLUMN.PADDING)
                     .height("auto");
 
-                // –ÚˆóƒNƒ‰ƒX‚ğ‚Â‚¯‚Ä
-                // DOM‚ğ’Ç‰Á
+                // ç›®å°ã‚¯ãƒ©ã‚¹ã‚’ã¤ã‘ã¦
+                // DOMã‚’è¿½åŠ 
                 $clone.addClass("omit-rest");
                 $target.after($clone);
                 var width = $target.width();
-                // w’è‚µ‚½‚‚³‚É‚È‚é‚Ü‚ÅA1•¶š‚¸‚ÂÁ‹‚µ‚Ä‚¢‚­
+                // æŒ‡å®šã—ãŸé«˜ã•ã«ãªã‚‹ã¾ã§ã€1æ–‡å­—ãšã¤æ¶ˆå»ã—ã¦ã„ã
                 while (
                     html.length > 0 &&
                     $clone.height() > SC9L09817.CONST.LOW.HEIGHT
                 ) {
                     rest = html.substr(html.length - 1, 1) + rest;
                     html = html.substr(0, html.length - 1);
-                    $clone.html(html + "..."); // ‚‚³XV
+                    $clone.html(html + "..."); // é«˜ã•æ›´æ–°
                 }
 
-                // •¶Í·‚µ‘Ö‚¦
+                // æ–‡ç« å·®ã—æ›¿ãˆ
                 if (rest == "") {
                     $target.html(html);
                 } else {
                     $target.html(html + "...");
                 }
 
-                // ƒŠƒTƒCƒY—p‚ÉŸ‚Ì—v‘f‚Éc‚è‚Ì•¶Í‚ğ“ü‚ê‚Ä‚¨‚­
+                // ãƒªã‚µã‚¤ã‚ºç”¨ã«æ¬¡ã®è¦ç´ ã«æ®‹ã‚Šã®æ–‡ç« ã‚’å…¥ã‚Œã¦ãŠã
                 $clone.html(rest);
             }
         });
@@ -487,7 +487,7 @@ SC9L09817.omit = function () {
     var timer = false;
 
     $(window).resize(function () {
-        // ƒ^ƒCƒ}[‚É‚æ‚Á‚ÄAƒŠƒTƒCƒY’PˆÊ–ˆ‚ÉŠÖ”‚ªÀs‚³‚êAd‚­‚È‚é‚Ì‚ğ–h‚®
+        // ã‚¿ã‚¤ãƒãƒ¼ã«ã‚ˆã£ã¦ã€ãƒªã‚µã‚¤ã‚ºå˜ä½æ¯ã«é–¢æ•°ãŒå®Ÿè¡Œã•ã‚Œã€é‡ããªã‚‹ã®ã‚’é˜²ã
         if (timer !== false) {
             clearTimeout(timer);
         }
@@ -497,55 +497,55 @@ SC9L09817.omit = function () {
                 var $target = $(this);
                 var rest;
 
-                // ˆÈ‘O‚ÉƒŠƒTƒCƒY‚µ‚½‚©(document.ready‚Å•K‚¸<p class="video-title-rest">
-                // ‚Í‘¶İ‚·‚é‚Ì‚Å‚±‚ÌğŒ•¶‚Ítrue‚ğ•Ô‚·‚ªA”O‚Ì‚½‚ß)
+                // ä»¥å‰ã«ãƒªã‚µã‚¤ã‚ºã—ãŸã‹(document.readyã§å¿…ãš<p class="video-title-rest">
+                // ã¯å­˜åœ¨ã™ã‚‹ã®ã§ã“ã®æ¡ä»¶æ–‡ã¯trueã‚’è¿”ã™ãŒã€å¿µã®ãŸã‚)
                 if ($target.next().hasClass("omit-rest")) {
-                    // È—ª‚µ‚Ä‚¢‚½•¶Í‚ğæ“¾
+                    // çœç•¥ã—ã¦ã„ãŸæ–‡ç« ã‚’å–å¾—
                     rest = $target.next().html();
-                    // È—ª‚µ‚Ä‚¢‚½•¶Í‚ª‹ó‚Å‚Í‚È‚©‚Á‚½‚Æ‚«A–{•¶‚É‚Í‚R“_ƒŠ[ƒ_[‚ª•\¦‚³‚ê‚Ä
-                    // ‚¢‚é‚Ì‚ÅA‚»‚Ì‚R•¶š‚ğíœ
+                    // çœç•¥ã—ã¦ã„ãŸæ–‡ç« ãŒç©ºã§ã¯ãªã‹ã£ãŸã¨ãã€æœ¬æ–‡ã«ã¯ï¼“ç‚¹ãƒªãƒ¼ãƒ€ãƒ¼ãŒè¡¨ç¤ºã•ã‚Œã¦
+                    // ã„ã‚‹ã®ã§ã€ãã®ï¼“æ–‡å­—ã‚’å‰Šé™¤
                     if (rest != "") {
-                        $target.html($target.html().slice(0, -3)); // ––”ö‚Ì...‚ğíœ
+                        $target.html($target.html().slice(0, -3)); // æœ«å°¾ã®...ã‚’å‰Šé™¤
                     }
-                    // ‚±‚ê‚ª‚È‚¢‚Æ‰i‰“‚É<p class="video-title-rest">‚ª‘‚¦‚Ä‚¢‚­
+                    // ã“ã‚ŒãŒãªã„ã¨æ°¸é ã«<p class="video-title-rest">ãŒå¢—ãˆã¦ã„ã
                     $target.next().remove();
                 } else {
                     rest = "";
                 }
 
-                // ƒIƒŠƒWƒiƒ‹‚Ì•¶Í‚ğ•œŒ³
+                // ã‚ªãƒªã‚¸ãƒŠãƒ«ã®æ–‡ç« ã‚’å¾©å…ƒ
                 var html = $target.html() + rest;
 
-                // ‘ÎÛ‚Ì—v‘f‚ğA‚‚³‚Éauto‚ğw’è‚µ”ñ•\¦‚Å•¡»‚·‚é
-                // •ûj‚Æ‚µ‚Ä‚ÍA‚±‚ÌƒNƒ[ƒ“(ƒIƒŠƒWƒiƒ‹‚Ì•¶Í‚ğ•Û)‚ğ”ñ•\¦‚Åƒuƒ‰ƒEƒU‚É”z’u‚³‚¹A
-                // ƒNƒ[ƒ“‚Ì•¶šÁ‹‚ÆŒ³‚Ìƒ{ƒbƒNƒX‚Æ‚Ì‚‚³”äŠr‚ğs‚¤‚±‚Æ‚É‚æ‚Á‚ÄA
-                // ƒNƒ[ƒ“‚ªŒ³‚Ìƒ{ƒbƒNƒX‚Æ“¯—l‚Ì‚‚³‚É‚È‚Á‚½‚Æ‚«‚Ì•¶Í‚Å·‚µ‘Ö‚¦‚é
+                // å¯¾è±¡ã®è¦ç´ ã‚’ã€é«˜ã•ã«autoã‚’æŒ‡å®šã—éè¡¨ç¤ºã§è¤‡è£½ã™ã‚‹
+                // æ–¹é‡ã¨ã—ã¦ã¯ã€ã“ã®ã‚¯ãƒ­ãƒ¼ãƒ³(ã‚ªãƒªã‚¸ãƒŠãƒ«ã®æ–‡ç« ã‚’ä¿æŒ)ã‚’éè¡¨ç¤ºã§ãƒ–ãƒ©ã‚¦ã‚¶ã«é…ç½®ã•ã›ã€
+                // ã‚¯ãƒ­ãƒ¼ãƒ³ã®æ–‡å­—æ¶ˆå»ã¨å…ƒã®ãƒœãƒƒã‚¯ã‚¹ã¨ã®é«˜ã•æ¯”è¼ƒã‚’è¡Œã†ã“ã¨ã«ã‚ˆã£ã¦ã€
+                // ã‚¯ãƒ­ãƒ¼ãƒ³ãŒå…ƒã®ãƒœãƒƒã‚¯ã‚¹ã¨åŒæ§˜ã®é«˜ã•ã«ãªã£ãŸã¨ãã®æ–‡ç« ã§å·®ã—æ›¿ãˆã‚‹
                 var $clone = $target.clone();
                 $clone.html(html);
                 $clone.css({ display: "none" }).width($target.width()).height("auto");
 
-                // –ÚˆóƒNƒ‰ƒX‚ğ‚Â‚¯‚Ä
-                // DOM‚ğ’Ç‰Á (‚±‚ê‚É‚æ‚è‚‚³‚ğŠl“¾)
+                // ç›®å°ã‚¯ãƒ©ã‚¹ã‚’ã¤ã‘ã¦
+                // DOMã‚’è¿½åŠ  (ã“ã‚Œã«ã‚ˆã‚Šé«˜ã•ã‚’ç²å¾—)
                 $clone.addClass("omit-rest");
                 $target.after($clone);
 
                 rest = "";
-                // w’è‚µ‚½‚‚³‚É‚È‚é‚Ü‚ÅA1•¶š‚¸‚ÂÁ‹‚µ‚Ä‚¢‚­‚Æ“¯‚ÉA
-                // •¶Í‚ªŠ®‘SÁ‹‚³‚ê‚È‚¢‚æ‚¤‚É rest ‚É‘Ş”ğ‚³‚¹‚Ä‚¨‚­
+                // æŒ‡å®šã—ãŸé«˜ã•ã«ãªã‚‹ã¾ã§ã€1æ–‡å­—ãšã¤æ¶ˆå»ã—ã¦ã„ãã¨åŒæ™‚ã«ã€
+                // æ–‡ç« ãŒå®Œå…¨æ¶ˆå»ã•ã‚Œãªã„ã‚ˆã†ã« rest ã«é€€é¿ã•ã›ã¦ãŠã
                 while (html.length > 0 && $clone.height() > $target.height()) {
                     rest = html.substr(html.length - 1, 1) + rest;
                     html = html.substr(0, html.length - 1);
-                    $clone.html(html + "..."); // ‚‚³XV
+                    $clone.html(html + "..."); // é«˜ã•æ›´æ–°
                 }
 
-                // •¶Í·‚µ‘Ö‚¦
-                // rest ‚ª‹ó‚Á‚Û‚Æ‚¢‚¤‚±‚Æ‚ÍAO“_ƒŠ[ƒ_[‚ğ•\¦‚·‚é•K—v‚ª‚È‚¢‚Æ‚¢‚¤‚±‚Æ
+                // æ–‡ç« å·®ã—æ›¿ãˆ
+                // rest ãŒç©ºã£ã½ã¨ã„ã†ã“ã¨ã¯ã€ä¸‰ç‚¹ãƒªãƒ¼ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹å¿…è¦ãŒãªã„ã¨ã„ã†ã“ã¨
                 if (rest == "") {
                     $target.html(html);
                 } else {
                     $target.html(html + "...");
                 }
-                // Ÿ‚ÌƒŠƒTƒCƒY—p‚ÉŸ‚Ì—v‘f‚Éc‚è‚Ì•¶Í‚ğ“ü‚ê‚Ä‚¨‚­
+                // æ¬¡ã®ãƒªã‚µã‚¤ã‚ºç”¨ã«æ¬¡ã®è¦ç´ ã«æ®‹ã‚Šã®æ–‡ç« ã‚’å…¥ã‚Œã¦ãŠã
                 $clone.html(rest);
             });
         }, 200);

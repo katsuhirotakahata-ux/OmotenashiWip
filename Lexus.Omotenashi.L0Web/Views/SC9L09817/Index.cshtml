@@ -1,4 +1,4 @@
-@using Lexus.Omotenashi.Common.Constant
+ï»¿@using Lexus.Omotenashi.Common.Constant
 
 @model Lexus.Omotenashi.L0Biz.Models.SC9L09817Model
 
@@ -19,9 +19,9 @@
     <script type="text/javascript" src="~/Scripts/SC9L09817.js?20240930000000"></script>
     <script type="text/javascript" src="~/Scripts/Common.js?20240930000000"></script>
     <script>
-        // URLÝ’è
+        // URLè¨­å®š
         SC9L09817.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
-        // ƒAƒNƒVƒ‡ƒ“Ý’è
+        // ã‚¢ã‚¯ã‚·ãƒ§ãƒ³è¨­å®š
         SC9L09817.ACTIONS.LOAD = '@Url.Action("Load")';
         SC9L09817.ACTIONS.SEARCH = '@Url.Action("Search")';
     </script>
@@ -32,66 +32,66 @@
     <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
 </div>
 
-<!-- body•” -->
+<!-- bodyéƒ¨ -->
 <div class="SC9L09817-main">
     <div class="SC9L09817-contents-area">
         <div class="SC9L09817-input-area">
             <div>
-                <p>•\Ž¦ŠúŠÔ</p>
+                <p>è¡¨ç¤ºæœŸé–“</p>
                 <div class="SC9L09817-diaplay-period">
                     <div class="calendar-control">
                         <input type="hidden" id="SC9L09817-datepicker-from" name="date" class="day-picker-noyear" value="" />
                     </div>
-                    <p>`</p>
+                    <p>ï½ž</p>
                     <div class="calendar-control">
                         <input type="hidden" id="SC9L09817-datepicker-to" name="date" class="day-picker-noyear" value="" />
                     </div>
                 </div>
             </div>
             <div>
-                <p>o—Íƒ†[ƒU[</p>
+                <p>å‡ºåŠ›ãƒ¦ãƒ¼ã‚¶ãƒ¼</p>
                 <input id="input-user" class="L0-txt" type="text" maxlength="16" name="" value="">
             </div>
             <div>
-                <p>•ª—Þ</p>
+                <p>åˆ†é¡ž</p>
                 <div class="L0-txt" id="input-bunrui">
                     <p class="input-bunrui-selected-text"></p>
                 </div>
             </div>
             <div>
-                <input class="SC9L09817-search-btn" type="button" value="ŒŸõ" onclick="logSearch('@Model.GyakutenMessage', '@Model.MaxDateOverMessage')" />
+                <input class="SC9L09817-search-btn" type="button" value="æ¤œç´¢" onclick="logSearch('@Model.GyakutenMessage', '@Model.MaxDateOverMessage')" />
             </div>
         </div>
         <div class="SC9L09817-csv-list-area">
             <div class="SC9L09817-list-hd">
-                <div class="SC9L09817-list-column hd output-date">o—Í“úŽž</div>
-                <div class="SC9L09817-list-column hd output-user">o—Íƒ†[ƒU[</div>
-                <div class="SC9L09817-list-column hd classification">•ª—Þ</div>
-                <div class="SC9L09817-list-column hd output-period">o—ÍŠúŠÔ</div>
+                <div class="SC9L09817-list-column hd output-date">å‡ºåŠ›æ—¥æ™‚</div>
+                <div class="SC9L09817-list-column hd output-user">å‡ºåŠ›ãƒ¦ãƒ¼ã‚¶ãƒ¼</div>
+                <div class="SC9L09817-list-column hd classification">åˆ†é¡ž</div>
+                <div class="SC9L09817-list-column hd output-period">å‡ºåŠ›æœŸé–“</div>
             </div>
             <div class="SC9L09817-list-body"></div>
         </div>
         <div class="input-bunrui-overlay"></div>
         <div class="input-bunrui-popup">
-            <div class="input-bunrui-popup-header">•ª—Þ‚ð‘I‘ð</div>
+            <div class="input-bunrui-popup-header">åˆ†é¡žã‚’é¸æŠž</div>
             <div class="input-bunrui-popup-content">
-                <p class="input-bunrui-popup-message">•ª—Þ‚ð‘I‘ð‚µ‚Ä‚­‚¾‚³‚¢i•¡”‘I‘ð‰Âj</p>
+                <p class="input-bunrui-popup-message">åˆ†é¡žã‚’é¸æŠžã—ã¦ãã ã•ã„ï¼ˆè¤‡æ•°é¸æŠžå¯ï¼‰</p>
                 <div class="input-bunrui-chk-area"></div>
                 <div class="input-bunrui-popup-btn-container">
                     <div class="input-bunrui-popup-btn">
-                        <p>•Â‚¶‚é</p>
+                        <p>é–‰ã˜ã‚‹</p>
                     </div>
                 </div>
             </div>
         </div>
         <div class="csv-error-overlay"></div>
         <div class="csv-error-popup">
-            <div class="csv-error-popup-header">ƒf[ƒ^o—Í “ü—ÍƒGƒ‰[</div>
+            <div class="csv-error-popup-header">ãƒ‡ãƒ¼ã‚¿å‡ºåŠ› å…¥åŠ›ã‚¨ãƒ©ãƒ¼</div>
             <div class="csv-error-popup-content">
                 <p id="csv-error-popup-message"></p>
                 <div class="csv-error-popup-btn-container">
                     <div class="csv-error-popup-btn">
-                        <p>•Â‚¶‚é</p>
+                        <p>é–‰ã˜ã‚‹</p>
                     </div>
                 </div>
             </div>

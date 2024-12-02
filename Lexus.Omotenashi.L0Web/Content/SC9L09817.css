@@ -1,6 +1,6 @@
-/* 
+ï»¿/* 
 ================================
-SC9L09817 CSVo—ÍƒƒO
+SC9L09817 CSVå‡ºåŠ›ãƒ­ã‚°
 ================================ 
 */
 
@@ -16,7 +16,7 @@ SC9L09817 CSVo—ÍƒƒO
     padding: 20px;
 }
 
-/* “ü—ÍƒGƒŠƒA */
+/* å…¥åŠ›ã‚¨ãƒªã‚¢ */
 .SC9L09817-input-area {
     width: 100%;
     height: 100px;
@@ -84,7 +84,7 @@ SC9L09817 CSVo—ÍƒƒO
         border-radius: 4px;
     }
 
-/* ˆê—— */
+/* ä¸€è¦§ */
 .SC9L09817-csv-list-area {
     width: 100%;
     height: 869px;
@@ -106,7 +106,7 @@ SC9L09817 CSVo—ÍƒƒO
     word-break: break-all;
 }
 
-/* ƒŠƒXƒgƒGƒŠƒA ƒwƒbƒ_[ */
+/* ãƒªã‚¹ãƒˆã‚¨ãƒªã‚¢ ãƒ˜ãƒƒãƒ€ãƒ¼ */
 .SC9L09817-list-hd {
     display: flex;
     width: 100%;
@@ -133,7 +133,7 @@ SC9L09817 CSVo—ÍƒƒO
     flex-grow: 1;
 }
 
-/* ƒŠƒXƒgƒGƒŠƒA ƒ{ƒfƒB */
+/* ãƒªã‚¹ãƒˆã‚¨ãƒªã‚¢ ãƒœãƒ‡ã‚£ */
 .SC9L09817-list-body {
     width: 100%;
     overflow: auto;
@@ -157,7 +157,7 @@ SC9L09817 CSVo—ÍƒƒO
     box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
 }
 
-/* u•ª—Şv‚ÌƒtƒBƒ‹ƒ^[—pƒ|ƒbƒvƒAƒbƒv */
+/* ã€Œåˆ†é¡ã€ã®ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼ç”¨ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ— */
 .input-bunrui-overlay {
     display: none;
     position: fixed;
@@ -236,7 +236,7 @@ SC9L09817 CSVo—ÍƒƒO
     width: 20px;
 }
 
-/* ƒGƒ‰[ƒ|ƒbƒvƒAƒbƒv */
+/* ã‚¨ãƒ©ãƒ¼ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ— */
 .csv-error-overlay {
     display: none;
     position: fixed;

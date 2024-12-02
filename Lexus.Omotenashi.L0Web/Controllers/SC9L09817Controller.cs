@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 using System.Reflection;
@@ -15,14 +15,14 @@ using System.Configuration;
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
     /// <summary>
-    /// SC9L09817_CSVƒƒOo—Í‰æ–Ê
+    /// SC9L09817_CSVãƒ­ã‚°å‡ºåŠ›ç”»é¢
     /// </summary>
     public class SC9L09817Controller : BaseController<SC9L09817Model>
     {
-        #region ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        #region ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
         /// <summary>
-        /// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        /// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// </summary>
         public SC9L09817Controller()
             : base(new SC9L09817Model())
@@ -32,39 +32,39 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         #endregion
 
-        #region ŒöŠJ’è”
+        #region å…¬é–‹å®šæ•°
 
         /// <summary>
-        /// I—¹ƒR[ƒh
+        /// çµ‚äº†ã‚³ãƒ¼ãƒ‰
         /// </summary>
         public static class ResultCode
         {
             /// <summary>
-            /// ³íI—¹
+            /// æ­£å¸¸çµ‚äº†
             /// </summary>
             public static readonly string Success = "0";
 
             /// <summary>
-            /// ƒVƒXƒeƒ€ƒGƒ‰[
+            /// ã‚·ã‚¹ãƒ†ãƒ ã‚¨ãƒ©ãƒ¼
             /// </summary>
             public static readonly string SystemError = "9999";
         }
 
         #endregion
 
-        #region ”ñŒöŠJ’è”
+        #region éå…¬é–‹å®šæ•°
 
         /// <summary>
-        /// ‹@”\ID
+        /// æ©Ÿèƒ½ID
         /// </summary>
         private const string FuncId = "SC9L09817";
 
         #endregion
 
-        #region ŒöŠJŠÖ”
+        #region å…¬é–‹é–¢æ•°
 
         /// <summary>
-        /// ‰Šú•\¦ˆ—
+        /// åˆæœŸè¡¨ç¤ºå‡¦ç†
         /// </summary>
         /// <returns></returns>
         public ActionResult Index()
@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // ƒVƒXƒeƒ€İ’è‚æ‚è’l‚ğæ“¾
+                // ã‚·ã‚¹ãƒ†ãƒ è¨­å®šã‚ˆã‚Šå€¤ã‚’å–å¾—
             }
             catch (Exception e)
             {
@@ -86,9 +86,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
-            // ƒƒbƒZ[ƒWƒ}ƒXƒ^‚©‚çƒƒbƒZ[ƒW‚ğæ“¾
+            // ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒã‚¹ã‚¿ã‹ã‚‰ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å–å¾—
             this.Model.GyakutenMessage = Message[Msg.MSG09817001];
-            // // İ’è’lƒ}ƒXƒ^‚©‚çCSVÅ‘åo—ÍŠúŠÔæ“¾
+            // // è¨­å®šå€¤ãƒã‚¹ã‚¿ã‹ã‚‰CSVæœ€å¤§å‡ºåŠ›æœŸé–“å–å¾—
             var maxDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock,
                                                  L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting,
                                                  L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting);
@@ -98,9 +98,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
-        /// “Çˆ—
+        /// èª­è¾¼å‡¦ç†
         /// </summary>
-        /// <param name="kbBunrui">•ª—Ş</param>
+        /// <param name="kbBunrui">åˆ†é¡</param>
         /// <returns></returns>
         public ActionResult Load(string[] kbBunrui)
         {
@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // CSVo—ÍƒƒOæ“¾
+                // CSVå‡ºåŠ›ãƒ­ã‚°å–å¾—
                 data.CsvOutputLogList = this.Context.SC9L09817.GetCsvOutputLogList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, DateTime.Now.ToString("yyyy/MM/dd"), DateTime.Now.ToString("yyyy/MM/dd"), "", kbBunrui);
                 data.ResultCode = ResultCode.Success;
             }
@@ -135,12 +135,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
-        /// CSVo—ÍƒƒOŒŸõˆ—
+        /// CSVå‡ºåŠ›ãƒ­ã‚°æ¤œç´¢å‡¦ç†
         /// </summary>
-        /// <param name="ddSyuturyokuSt">o—ÍŠúŠÔŠJn</param>
-        /// <param name="ddSyuturyokuEd">o—ÍŠúŠÔI—¹</param>
-        /// <param name="cdSyuturyoku">o—Íƒ†[ƒU[</param>
-        /// <param name="kbBunrui">•ª—Ş</param>
+        /// <param name="ddSyuturyokuSt">å‡ºåŠ›æœŸé–“é–‹å§‹</param>
+        /// <param name="ddSyuturyokuEd">å‡ºåŠ›æœŸé–“çµ‚äº†</param>
+        /// <param name="cdSyuturyoku">å‡ºåŠ›ãƒ¦ãƒ¼ã‚¶ãƒ¼</param>
+        /// <param name="kbBunrui">åˆ†é¡</param>
         /// <returns></returns>
         public ActionResult Search(string ddSyuturyokuSt, string ddSyuturyokuEd, string cdSyuturyoku, string kbBunrui)
         {
@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     endDate = DateTime.Parse(ddSyuturyokuEd);
                 }
 
-                // CSVo—ÍƒƒOæ“¾
+                // CSVå‡ºåŠ›ãƒ­ã‚°å–å¾—
                 data.CsvOutputLogList = this.Context.SC9L09817.GetCsvOutputLogList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, startDate.ToString("yyyy/MM/dd"), endDate.ToString("yyyy/MM/dd"), cdSyuturyoku, kbBunrui.Split(','));
                 data.ResultCode = ResultCode.Success;
             }
@@ -184,14 +184,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         #endregion
 
-        #region ”ñŒöŠJŠÖ”
+        #region éå…¬é–‹é–¢æ•°
 
         /// <summary>
-        /// İ’è’lƒ}ƒXƒ^‚æ‚è’l‚ğæ“¾
+        /// è¨­å®šå€¤ãƒã‚¹ã‚¿ã‚ˆã‚Šå€¤ã‚’å–å¾—
         /// </summary>
-        /// <param name="cdGmBlock">‹Æ–±ƒuƒƒbƒNƒR[ƒh</param>
-        /// <param name="cdSetting">İ’è’lƒR[ƒh</param>
-        /// <param name="defaultValue">ƒfƒtƒHƒ‹ƒg’l(’l–¢İ’è“™‚Éw’è‚·‚é)</param>
+        /// <param name="cdGmBlock">æ¥­å‹™ãƒ–ãƒ­ãƒƒã‚¯ã‚³ãƒ¼ãƒ‰</param>
+        /// <param name="cdSetting">è¨­å®šå€¤ã‚³ãƒ¼ãƒ‰</param>
+        /// <param name="defaultValue">ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤(å€¤æœªè¨­å®šæ™‚ç­‰ã«æŒ‡å®šã™ã‚‹)</param>
         /// <returns></returns>
         private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
         {
