@@ -23,7 +23,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdRyui = dto.CdRyui;
             CdRyuui = dto.CdRyuui;
             MjRyuui = dto.MjRyuui;
-            DtSakusei = dto.DtSakusei.ToString("yyyy/MM/dd");
+            DtSakusei = dto.DtSakusei.ToString();
+            DtKosin = dto.DtKosin.ToString();
             KbDelete = 0;
         }
 
@@ -48,8 +49,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string DtSakusei { get; set; }
 
         /// <summary>
+        /// データ更新日時
+        /// </summary>
+        public string DtKosin { get; set; }
+
+        /// <summary>
         /// 削除フラグ
         /// </summary>
         public int KbDelete { get; set; }
+
+        /// <summary>
+        /// 編集フラグ
+        /// </summary>
+        public int KbEdit { get; set; }
     }
 }

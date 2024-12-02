@@ -762,6 +762,17 @@ namespace Lexus.Omotenashi.Common.Constant
                     /// </summary>
                     public static readonly string CdSetting = "0010";
                 }
+
+                /// <summary>
+                /// CSV最大出力期間
+                /// </summary>
+                public static class CsvMaxOutputDate
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0012";
+                }
             }
 
             /// <summary>
@@ -1206,6 +1217,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// ai21
                 /// </summary>
                 public static readonly string Ai21 = "01";
+            }
+        }
+
+        #endregion
+
+        #region CSV出力ログ(TVWL046T) 定数値
+        public static class TVWL046TConst
+        {
+            /// <summary>
+            /// 分類
+            /// </summary>
+            public static class KbBunrui
+            {
+                /// <summary>
+                /// 予約一覧
+                /// </summary>
+                public static readonly string YoyakuIchiran = "1";
             }
         }
 

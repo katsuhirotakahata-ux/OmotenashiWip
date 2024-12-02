@@ -37,6 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_RYUI "
               + "     , MJ_RYUUI "
               + "     , DT_SAKUSEI "
+              + "     , DT_KOSIN "
               + "     , CD_RYUUI "
               + "  FROM TVWL012T "
               + " WHERE CD_KAISYA = :CD_KAISYA "
@@ -69,7 +70,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdCstmr"></param>
         /// <param name="mjRyuui"></param>
         /// <param name="cdRyuui"></param>
-        public void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui)
+        /// <param name="dtSakusei"></param>
+        /// <param name="dtKosin"></param>
+        public void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui, string dtSakusei, string dtKosin)
         {
             string sql =
                 "INSERT INTO TVWL012T( "
@@ -96,8 +99,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :CD_CSTMR "
               + "     , :CD_KOTEI "
               + "     , :MJ_RYUUI "
-              + "     , SYSDATE "
-              + "     , SYSDATE "
+              + "     , :DT_SAKUSEI "
+              + "     , :DT_KOSIN "
               + "     , :CD_SKSISYA "
               + "     , :CD_KSNSYA "
               + "     , :CD_SKSIKINO "
@@ -119,6 +122,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_KOTEI", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU);
             command.Add(":MJ_RYUUI", mjRyuui);
+            command.Add(":DT_SAKUSEI", dtSakusei);
+            command.Add(":DT_KOSIN", dtKosin);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
@@ -148,5 +153,31 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.ExecuteNonQuery(command);
         }
 
+        /// <summary>
+        /// 留意事項を更新する
+        /// </summary>
+        /// <param name="mjRyuui"></param>
+        /// <param name="cdRyui"></param>
+        /// <param name="dtKosin"</param>
+        public void UpdateCautionList(string mjRyuui, decimal cdRyui, string dtKosin)
+        {
+            string sql =
+                "UPDATE TVWL012T "
+              + "   SET MJ_RYUUI = :MJ_RYUUI "
+              + "     , DT_KOSIN = :DT_KOSIN "
+              + "     , CD_KSNSYA = :CD_KSNSYA "
+              + "     , CD_KSNKINO = CD_KSNKINO "
+              + " WHERE CD_RYUI = :CD_RYUI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_RYUI", cdRyui);
+            command.Add(":MJ_RYUUI", mjRyuui);
+            command.Add(":DT_KOSIN", dtKosin);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+
+            this.ExecuteNonQuery(command);
+        }
     }
 }

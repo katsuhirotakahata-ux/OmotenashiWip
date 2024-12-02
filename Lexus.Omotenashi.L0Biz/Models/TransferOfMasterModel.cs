@@ -63,6 +63,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string DtSakusei { get; set; }
 
         /// <summary>
+        /// データ更新日時
+        /// </summary>
+        public string DtKosin { get; set; }
+
+        /// <summary>
         /// 編集フラグ
         /// </summary>
         public int KbEdit { get; set; }

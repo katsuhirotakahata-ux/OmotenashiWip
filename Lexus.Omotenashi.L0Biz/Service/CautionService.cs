@@ -64,14 +64,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     modelList.CautionList.Add(new CautionModel(dto));
                 }
-                else {
+                else
+                {
                     foreach (CautionMasterModel item in modelList.CautionMasterList)
                     {
                         if (item.CdRyuui == dto.CdRyuui)
                         {
                             item.CdRyui = dto.CdRyui;
                             item.KbSelect = 1;
-                            item.DtSakusei = dto.DtSakusei.ToString("yyyy/MM/dd");
+                            item.DtSakusei = dto.DtSakusei.ToString();
                             break;
                         }
                     }
@@ -113,7 +114,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
 
                             // 選択フラグが1の場合は作成
-                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, code);
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, code, model.DtSakusei, model.DtKosin);
                         }
                         else if (model.CdRyui != 0 && model.KbSelect == 0)
                         {
@@ -123,20 +124,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     foreach (CautionModel model in modelList.CautionList)
                     {
-                        if (string.IsNullOrEmpty(model.MjRyuui))
+                        if (string.IsNullOrEmpty(model.MjRyuui) && model.KbDelete == 1)
                         {
-                            // 留意事項がない場合は次の処理に移る
-                            continue;
+                            // 留意事項がない、削除フラグが1の場合は削除
+                            this.DbContext.Caution.DeleteCautionList(model.CdRyui);
                         }
                         else if (model.CdRyui == 0 && model.KbDelete == 0)
                         {
                             // 留意事項IDが0、削除フラグが0の場合は作成
-                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui, null);
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui, null, model.DtSakusei, model.DtKosin);
                         }
                         else if (model.CdRyui != 0 && model.KbDelete == 1)
                         {
                             // 留意事項IDが0以外で、削除フラグが1の場合は削除
                             this.DbContext.Caution.DeleteCautionList(model.CdRyui);
+                        }
+                        else if (model.CdRyui != 0 && model.KbEdit == 1)
+                        {
+                            // 留意事項IDが0以外で、編集フラグが1の場合は更新
+                            this.DbContext.Caution.UpdateCautionList(model.MjRyuui, model.CdRyui, model.DtKosin);
                         }
                     }
                 }

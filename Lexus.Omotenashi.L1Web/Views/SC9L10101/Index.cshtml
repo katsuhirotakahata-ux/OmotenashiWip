@@ -5,25 +5,25 @@
 
 
 @section header{
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css?201709041500")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?20240729143000")" />
-  
-  <script>
-      var PUSH_SERVER_IP = '@WebUtil.PushServer';
-  </script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20210120000000")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108261700")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227PopUp.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228PopUp.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?20240729180000")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201709041500")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108PopUp.js?201709041500")"></script>
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css?201709041500")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css?20240729143000")" />
 
-  <script>
+    <script>
+      var PUSH_SERVER_IP = '@WebUtil.PushServer';
+    </script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20210120000000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?202108261700")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227PopUp.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228PopUp.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SessionStorage.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/flowtype.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?20240729180000")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101Swipe.js?201709041500")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10108PopUp.js?201709041500")"></script>
+
+    <script>
 
     // プッシュID登録
     icrop.getUser = function () {
@@ -44,12 +44,12 @@
       SC9L10101.daisyaImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoIconDaisya_m.png")";
       SC9L00225.URL.AI21_UNAVAILABLE = "@Url.Content(WebUtil.PathPrefix + "/SC9L09912")";
     });
-  </script>
-  <style>
+    </script>
+    <style>
     body {
       background-image: url(@Url.Content(WebUtil.PathPrefix + "/Image/background1.png"));
     }
-  </style>
+    </style>
 }
 
 <!-- Loading -->
@@ -74,7 +74,7 @@
 <div id="mainArea" class="main">
     <div id="menu">
         <div class="calendar-control">
-            <input type="hidden" id="SC9L10101-datepicker" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()"/>
+            <input type="hidden" id="SC9L10101-datepicker" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()" />
         </div>
         <div class="schedule-number-box">
             <div class="schedule-total">
@@ -105,8 +105,18 @@
             <div id="newButton">
                 <div class="button-title">新規<br />予約</div>
             </div>
-            <div id="data-button" onclick="csv()">
-                <div class="button-title">データ<br />出力</div>
+            <div id="data-button">
+                <div class="data-button-left">
+                    <div class="button-title-csv">データ出力</div>
+                    <div class="calendar-control-csv">
+                        <input type="hidden" id="SC9L10101-datepicker-csv-from" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()" />
+                    </div>
+                    <div class="button-title-csv"><span class="csv-from-sign">～</span></div>
+                    <div class="calendar-control-csv">
+                        <input type="hidden" id="SC9L10101-datepicker-csv-to" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()" />
+                    </div>
+                </div>
+                <div class="data-button-right" onclick="csv('@Model.GyakutenMessage', '@Model.MaxDateOverMessage')"></div>
             </div>
             <div id="graph-open">
                 <div class="button-title">グラフ<br />表示</div>
@@ -137,28 +147,40 @@
             <select id="service" class="sabFilter" style="display:none">
             </select>
         </div>
-      <div class="resultSearch">
-        <div class="resultSearch-target-btn" id="resultSearchName">
-          <img draggable="false" src="@Url.Content("~/Image/Common/human1.png")" style="left: 11px; top: 10px;">
-          <p>名前</p>
-        </div>
-        <div class="resultSearch-target-btn resultSearch-target-btn-enable" id="resultSearchNumber">
-          <img draggable="false" src="@Url.Content("~/Image/Common/vehicle1.png")">
-          <p>車番</p>
-        </div>
+        <div class="resultSearch">
+            <div class="resultSearch-target-btn" id="resultSearchName">
+                <img draggable="false" src="@Url.Content("~/Image/Common/human1.png")" style="left: 11px; top: 10px;">
+                <p>名前</p>
+            </div>
+            <div class="resultSearch-target-btn resultSearch-target-btn-enable" id="resultSearchNumber">
+                <img draggable="false" src="@Url.Content("~/Image/Common/vehicle1.png")">
+                <p>車番</p>
+            </div>
 
 
-        <input id="resultSearchText" type="text">
-        <div id="resultSearchEnter">
-          <img id="resultSearchEnter_Search" draggable="false" src="@Url.Content("~/image/Common/Search1.png")" data-mode="1">
+            <input id="resultSearchText" type="text">
+            <div id="resultSearchEnter">
+                <img id="resultSearchEnter_Search" draggable="false" src="@Url.Content("~/image/Common/Search1.png")" data-mode="1">
+            </div>
+            <div id="resultSearchClear">
+                <img draggable="false" src="@Url.Content("~/Image/Common/close1.png")" />
+            </div>
         </div>
-        <div id="resultSearchClear">
-          <img draggable="false" src="@Url.Content("~/Image/Common/close1.png")" />
-        </div>
-      </div>
     </div>
     <div id="chip-list-border">
         <div id="chip-list">
+        </div>
+    </div>
+    <div class="csv-error-overlay"></div>
+    <div class="csv-error-popup">
+        <div class="csv-error-popup-header">データ出力 入力エラー</div>
+        <div class="csv-error-popup-content">
+            <p id="csv-error-popup-message"></p>
+            <div class="csv-error-popup-btn-container">
+                <div class="csv-error-popup-btn">
+                    <p>閉じる</p>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -1,123 +1,123 @@
 ﻿#menu {
-  width: 1900px;
-  height: 147px;
-  margin-top: 10px;
-  margin-left: 10px;
-  border-radius: 8px 8px;
+    width: 1900px;
+    height: 147px;
+    margin-top: 10px;
+    margin-left: 10px;
+    border-radius: 8px 8px;
 }
 
 .calendar-control {
-  width: 150px;
-  height: 150px;
-  float: left;
-}
-  .calendar-control input {
-    background: none;
-    background-image: url("../Image/calendar.png");
-    background-size: 100% 100%;
-    border: none;
     width: 150px;
     height: 150px;
-    font-size: 27.5px;
-    font-weight: bold;
-    color: rgb(255, 255, 255);
-    text-align: center;
-    cursor: pointer;
-  }
+    float: left;
+}
+    .calendar-control input {
+        background: none;
+        background-image: url("../Image/calendar.png");
+        background-size: 100% 100%;
+        border: none;
+        width: 150px;
+        height: 150px;
+        font-size: 27.5px;
+        font-weight: bold;
+        color: rgb(255, 255, 255);
+        text-align: center;
+        cursor: pointer;
+    }
 
 .schedule-number-box {
-  background-image: url("../Image/scheduleBox.png");
-  background-size: 100% 100%;
-  margin-left: 10px;
-  width: 600px;
-  height: 150px;
-  float: left;
+    background-image: url("../Image/scheduleBox.png");
+    background-size: 100% 100%;
+    margin-left: 10px;
+    width: 600px;
+    height: 150px;
+    float: left;
 }
 .schedule-total {
-  margin-top: 8px;
-  float: left;
-  width: 141px;
-  height: 135px;
-  font-size: 25px;
-  text-align: center;
+    margin-top: 8px;
+    float: left;
+    width: 141px;
+    height: 135px;
+    font-size: 25px;
+    text-align: center;
 }
 .schedule-number {
-  background-image: url("../Image/scheduleNumber.png");
-  background-size: 100% 100%;
-  margin-top: 18px;
-  padding-top: 7px;
-  margin-left: 2px;
-  float: left;
-  width: 110px;
-  height: 125px;
-  font-size: 20px;
-  text-align: center;
+    background-image: url("../Image/scheduleNumber.png");
+    background-size: 100% 100%;
+    margin-top: 18px;
+    padding-top: 7px;
+    margin-left: 2px;
+    float: left;
+    width: 110px;
+    height: 125px;
+    font-size: 20px;
+    text-align: center;
 }
 .schedule-number-name {
-  height: 30px;
-  text-align: center;
+    height: 30px;
+    text-align: center;
 }
 #yotei-num {
-  margin-top: 17px;
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
+    margin-top: 17px;
+    font-size: 60px;
+    font-weight: bold;
+    height: 75px;
 }
 #sensya-num {
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
+    font-size: 60px;
+    font-weight: bold;
+    height: 75px;
 }
 #sabis-num {
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
+    font-size: 60px;
+    font-weight: bold;
+    height: 75px;
 }
 #syodan-num {
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
+    font-size: 60px;
+    font-weight: bold;
+    height: 75px;
 }
 #sonota-num {
-  font-size: 60px;
-  font-weight: bold;
-  height: 75px;
+    font-size: 60px;
+    font-weight: bold;
+    height: 75px;
 }
 .schedule-threeDigit-numbar {
-  position: relative;
-  transform:scaleX(0.8);
-  left: -5px;
+    position: relative;
+    transform:scaleX(0.8);
+    left: -5px;
 }
 
 .filter-box {
-  padding-top: 30px;
-  width: 490px;
-  margin-left: 10px;
-  height: 85px;
-  float: left;
+    padding-top: 30px;
+    width: 490px;
+    margin-left: 10px;
+    height: 85px;
+    float: left;
 }
 .filter,
 .sabFilter {
-  float: left;
-  background: none;
-  background-image: url("../Image/pullDown.png");
-  background-size: 100% 100%;
-  border: none;
-  width: 240px;
-  height: 44px;
-  margin-left: 9px;
-  padding: 2px 77px 2px 2px;
-  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-  font-size: 22px;
-  cursor: pointer;
+    float: left;
+    background: none;
+    background-image: url("../Image/pullDown.png");
+    background-size: 100% 100%;
+    border: none;
+    width: 240px;
+    height: 44px;
+    margin-left: 9px;
+    padding: 2px 77px 2px 2px;
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size: 22px;
+    cursor: pointer;
 }
-  .filter::-ms-expand,
-  .sabFilter::-ms-expand {
-    display: none;
-  }
+    .filter::-ms-expand,
+    .sabFilter::-ms-expand {
+        display: none;
+    }
 .sabFilter {
-  float: left;
-  margin-left: 1px;
+    float: left;
+    margin-left: 1px;
 }
 #okyaku {
     float: left;
@@ -162,106 +162,95 @@
     font-size: 22px;
 }
 #kensaku {
-  margin-top: 2.5px;
-  margin-left: 2px;
-  float: left;
-  padding: 0px;
-  background: none;
-  background-image: url("../Image/kensaku.png");
-  border: none;
-  background-size: 100% 100%;
-  width: 70px;
-  height: 40.5px;
-  cursor: pointer;
+    margin-top: 2.5px;
+    margin-left: 2px;
+    float: left;
+    padding: 0px;
+    background: none;
+    background-image: url("../Image/kensaku.png");
+    border: none;
+    background-size: 100% 100%;
+    width: 70px;
+    height: 40.5px;
+    cursor: pointer;
 }
 
 .button-box {
-  margin-left: 10px;
-  width: 630px;
-  height: 150px;
-  float: left;
-  text-align: center;
+    margin-left: 10px;
+    width: 630px;
+    height: 150px;
+    float: left;
+    text-align: center;
 }
 .button-title {
-  font-size: 27px;
-  text-align: center;
-  width: 105px;
+    font-size: 27px;
+    text-align: center;
+    width: 105px;
 }
 #smb-button {
-  float: left;
-  background-image: url("../Image/smb.png");
-  background-size: 100% 100%;
-  width: 150px;
-  height: 88px;
-  margin-top: 29px;
-  padding-top: 25px;
-  cursor: pointer;
+    float: left;
+    background-image: url("../Image/smb.png");
+    background-size: 100% 100%;
+    width: 150px;
+    height: 88px;
+    margin-top: 29px;
+    padding-top: 25px;
+    cursor: pointer;
 }
 #newButton {
-  float: left;
-  background-image: url("../Image/new.png");
-  background-size: 100% 100%;
-  width: 150px;
-  height: 88px;
-  margin-top: 29px;
-  margin-left: 10px;
-  padding-top: 12px;
-  line-height: 32px;
-  cursor: pointer;
+    float: left;
+    background-image: url("../Image/new.png");
+    background-size: 100% 100%;
+    width: 150px;
+    height: 88px;
+    margin-top: 29px;
+    margin-left: 10px;
+    padding-top: 12px;
+    line-height: 32px;
+    cursor: pointer;
 }
-#data-button {
-  float: left;
-  background-image: url("../Image/data.png");
-  background-size: 100% 100%;
-  width: 150px;
-  height: 88px;
-  margin-top: 29px;
-  margin-left: 10px;
-  padding-top: 12px;
-  line-height: 32px;
-  cursor: pointer;
-}
+
 #graph-open {
-  float: left;
-  background-image: url("../Image/graph.png");
-  background-size: 100% 100%;
-  width: 150px;
-  height: 88px;
-  margin-top: 29px;
-  margin-left: 10px;
-  padding-top: 12px;
-  line-height: 32px;
-  cursor: pointer;
+    float: left;
+    background-image: url("../Image/graph.png");
+    background-size: 100% 100%;
+    width: 150px;
+    height: 88px;
+    margin-top: 29px;
+    margin-left: 10px;
+    padding-top: 12px;
+    line-height: 32px;
+    cursor: pointer;
 }
 
 #chip-list-border {
-  border-style: solid;
-  border-width: 2px;
-  border-color: rgb(255, 255, 255);
-  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  margin-top: 10px;
-  margin-left: 10px;
-  width: 1900px;
-  height: 832px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    margin-top: 10px;
+    margin-left: 10px;
+    width: 1900px;
+    height: 832px;
 }
 #chip-list {
-  background-color: rgb(30, 30, 30);
-  position: absolute;
-  margin-left: 10px;
-  margin-top: 10px;
-  width: 1876px;
-  height: 808px;
-  overflow-x: hidden;
-  overflow-y: auto;
+    background-color: rgb(30, 30, 30);
+    position: absolute;
+    margin-left: 10px;
+    margin-top: 10px;
+    width: 1876px;
+    height: 808px;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 #chip-list::-webkit-scrollbar{
     width:17px;
     height:auto;
 }
 #chip-list::-webkit-scrollbar-button{
-    background:#3d3d3d; 
+    background:#3d3d3d;
     border-right:#1c1c1c 1px solid;
     border-bottom:#1c1c1c 1px solid;
     -webkit-box-shadow:inset 1px 1px 0px rgba(255, 255, 255, 0.3);
@@ -290,16 +279,7 @@
     position:relative;
     background:#3f3f3f;
     -webkit-box-shadow:inset 3px 6px 6px rgba(0, 0, 0, 0.7);
-    background-image:-webkit-gradient(linear, 0 100%,100% 0, color-stop(0.25, #1f1f1f),
-                                                     color-stop(0.25, transparent),
-                                                     color-stop(0.75, transparent),
-                                                     color-stop(0.75, #1f1f1f),
-                                                     to(#111)),
-                     -webkit-gradient(linear, 100% 0, 0 100%, color-stop(0.25, #1f1f1f),
-                                                     color-stop(0.25, transparent),
-                                                     color-stop(0.75, transparent),
-                                                     color-stop(0.75, #1f1f1f),
-                                                     to(#000));
+    background-image:-webkit-gradient(linear, 0 100%,100% 0, color-stop(0.25, #1f1f1f), color-stop(0.25, transparent), color-stop(0.75, transparent), color-stop(0.75, #1f1f1f), to(#111)), -webkit-gradient(linear, 100% 0, 0 100%, color-stop(0.25, #1f1f1f), color-stop(0.25, transparent), color-stop(0.75, transparent), color-stop(0.75, #1f1f1f), to(#000));
     background-size:2px 2px;
     background-position:0 0, 1px 1px;
 }
@@ -309,55 +289,55 @@
 }
 
 .reservation-chip {
-  border-style: solid;
-  border-width: 3px;
-  border-radius: 3px;
-  margin-left: 10px;
-  margin-bottom: 2px;
-  width: 1850px;
-  height: 160px;
-  padding-top: 10px;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 3px;
+    margin-left: 10px;
+    margin-bottom: 2px;
+    width: 1850px;
+    height: 160px;
+    padding-top: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
 }
 .reservation-chip-swipe-area {
-  position: absolute;
-  top: 0px;
-  left: 19px;
-  width: 1808px;
-  height: 160px;
-  -ms-touch-action: none;
-  touch-action: none;
+    position: absolute;
+    top: 0px;
+    left: 19px;
+    width: 1808px;
+    height: 160px;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 .schedule-chip {
-  border-color: rgb(0, 0, 0);
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    border-color: rgb(0, 0, 0);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
 
 .already-chip {
-  border-color: rgb(0, 0, 0);
-  background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    border-color: rgb(0, 0, 0);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 .untreated-chip {
-  border-color: rgb(153, 51, 51);
-  background-image: -moz-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    border-color: rgb(153, 51, 51);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
 /*検索*/
 .resultSearch {
-  float: right;
-  position: relative;
+    float: right;
+    position: relative;
 }
 /*#resultSearchName,
 #resultSearchNumber {
@@ -396,11 +376,11 @@
     margin-top: 10px;
 }
 
-#resultSearchText:disabled {
-    cursor: default;
-    background-color: rgb(240, 240, 240);
-    color: rgb(109, 109, 109);
-}
+    #resultSearchText:disabled {
+        cursor: default;
+        background-color: rgb(240, 240, 240);
+        color: rgb(109, 109, 109);
+    }
 
 #resultSearchEnter {
     width: 42px;
@@ -464,150 +444,150 @@
     display:none;
 }
 
-#resultSearchClear > img {
-    flex: 0 0 auto;
-    height: 16px;
-    margin-left: 12px;
-    margin-top: 14px;
-}
+    #resultSearchClear > img {
+        flex: 0 0 auto;
+        height: 16px;
+        margin-left: 12px;
+        margin-top: 14px;
+    }
 
 
 /*リスト*/
 #chip-list-border{
-	font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-	font-weight: 500;
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-weight: 500;
 }
 .schedule-chip.active {
-	background-image: url(../Image/chipList_active.jpg);
-	background-repeat: no-repeat;
-	background-color: #665326;
+    background-image: url(../Image/chipList_active.jpg);
+    background-repeat: no-repeat;
+    background-color: #665326;
 }
 #chip-list-border .fCYellow {
-	color: #fed100;
+    color: #fed100;
 }
 
 /*時刻*/
 .chip-date {
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.3);
-	float: left;
-	width: 180px;
-	height: 134px;
-	text-align: center;
-	border-right-width: 1px;
-	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.3);
+    float: left;
+    width: 180px;
+    height: 134px;
+    text-align: center;
+    border-right-width: 1px;
+    text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
 .chip-time {
-	font-size: 38px;
-	padding-top: 38px;
-	letter-spacing: 5px;
+    font-size: 38px;
+    padding-top: 38px;
+    letter-spacing: 5px;
 }
 .chip-yoyaku-date {
-	font-size: 30px;
-	padding-top: 18px;
+    font-size: 30px;
+    padding-top: 18px;
 }
 .chip-yoyaku-time {
-	font-size: 38px;
-	padding-top: 15px;
-	letter-spacing: 5px;
+    font-size: 38px;
+    padding-top: 15px;
+    letter-spacing: 5px;
 }
 
 /*お客様情報*/
 .chip-okyakusama {
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.3);
-	float: left;
-	width: 618px;
-	height: 134px;
-	padding: 0 40px;
-	border-right-width: 1px;
-	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.3);
+    float: left;
+    width: 618px;
+    height: 134px;
+    padding: 0 40px;
+    border-right-width: 1px;
+    text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
 .chip-okyakusama-name {
     height: 90px;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-okyakusama-numberPlate {
     height: 45px;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-meiginin-name {
-	float: left;
-	width: 284px;
+    float: left;
+    width: 284px;
 }
-  .chip-meiginin-name .chip-kana {
+.chip-meiginin-name .chip-kana {
     width: 284px;
-  }
-  .chip-meiginin-name .chip-shimei {
+}
+.chip-meiginin-name .chip-shimei {
     width: 284px;
-  }
-  .chip-meiginin-name .chip-shimei-name {
-    max-width: 205px;
-    overflow: hidden;
-  }
+}
+    .chip-meiginin-name .chip-shimei-name {
+        max-width: 205px;
+        overflow: hidden;
+    }
 .chip-meiginin-name-side {
-	float: left;
-	width: 251px;
+    float: left;
+    width: 251px;
 }
-  .chip-meiginin-name-side .chip-kana {
-    width: 251px;
-  }
-  .chip-meiginin-name-side .chip-shimei {
-    width: 251px;
-  }
-  .chip-meiginin-name-side .chip-shimei-name {
-    max-width: 220px;
-  }
+    .chip-meiginin-name-side .chip-kana {
+        width: 251px;
+    }
+    .chip-meiginin-name-side .chip-shimei {
+        width: 251px;
+    }
+    .chip-meiginin-name-side .chip-shimei-name {
+        max-width: 220px;
+    }
 .chip-meiginin-name-full {
-	float: left;
-	width: 537px;
-}
-  .chip-meiginin-name-full .chip-kana {
-    width: 535px;
-  }
-  .chip-meiginin-name-full .chip-shimei {
+    float: left;
     width: 537px;
-  }
-  .chip-meiginin-name-full .chip-shimei-name {
-    max-width: 468px;
-    overflow: hidden;
-  }
+}
+    .chip-meiginin-name-full .chip-kana {
+        width: 535px;
+    }
+    .chip-meiginin-name-full .chip-shimei {
+        width: 537px;
+    }
+    .chip-meiginin-name-full .chip-shimei-name {
+        max-width: 468px;
+        overflow: hidden;
+    }
 .chip-kana {
-	height: 24px;
-	font-size: 21px;
+    height: 24px;
+    font-size: 21px;
 }
 .chip-shimei {
-	height: 45px;
-	line-height: 45px;
+    height: 45px;
+    line-height: 45px;
 }
 .chip-shimei-name {
-  font-size: 34px;
-  height: 45px;
-  line-height: 45px;
-  letter-spacing: 2px;
-  float: left;
+    font-size: 34px;
+    height: 45px;
+    line-height: 45px;
+    letter-spacing: 2px;
+    float: left;
 }
 .chip-shimei .chip-shimei-sama {
-	font-size: 20px;
-	padding-left: 5px;
+    font-size: 20px;
+    padding-left: 5px;
     float: left;
 }
 .chip-shimei .chip-shimei-title {
-	font-size: 20px;
-	padding-right: 5px;
+    font-size: 20px;
+    padding-right: 5px;
     float: left;
 }
 
 .chip-car-position {
-	float: left;
-	width: 284px;
-	height: 43px;
-	font-size: 31px;
-	color: #daba24;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: left;
+    width: 284px;
+    height: 43px;
+    font-size: 31px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .chip-car-zyuyo {
     float: left;
@@ -647,61 +627,61 @@
     padding-left:9px;
 }
 .chip-daisya {
-	height: 53px;
-	line-height: 53px;
+    height: 53px;
+    line-height: 53px;
 }
 .chip-daisya-type {
-	float: right;
-	width: 190px;
-	height: 43px;
-	font-size: 31px;
-	color: #daba24;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: right;
+    width: 190px;
+    height: 43px;
+    font-size: 31px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .chip-daisya-info {
-	height: 24px;
-	/*font-size: 21px;
+    height: 24px;
+    /*font-size: 21px;
 	line-height: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;*/
 }
 .chip-daisya-model {
-	float: left;
-	width: 70px;
-	height: 24px;
-	font-size: 22px;
-	color: #daba24;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: left;
+    width: 70px;
+    height: 24px;
+    font-size: 22px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .chip-daisya-number01 {
-	float: left;
-	width: 120px;
-	height: 24px;
-	line-height: 34px;
-	font-size: 15px;
-	color: #daba24;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: left;
+    width: 120px;
+    height: 24px;
+    line-height: 34px;
+    font-size: 15px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .chip-daisya-number02 {
-	float: left;
-	width: 60px;
-	height: 24px;
-	font-size: 22px;
-	color: #daba24;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: left;
+    width: 60px;
+    height: 24px;
+    font-size: 22px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 /*ご用命情報*/
@@ -709,7 +689,7 @@
     position: absolute;
     left: 830px;
     top: 73px;
-	width: 610px;
+    width: 610px;
     font-size: 22px;
     color: #daba24;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
@@ -721,485 +701,485 @@
 
 /*車情報*/
 .chip-carinfo {
-	float: left;
-	width: 380px;
-	height: 134px;
-	padding: 0 15px 0 35px;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    float: left;
+    width: 380px;
+    height: 134px;
+    padding: 0 15px 0 35px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-carinfo-model-box{
-	height: 74px;
+    height: 74px;
 }
 .chip-carinfo-model {
-	float: left;
-	width: 244px;
-	height: 70px;
-	font-size: 48px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: left;
+    width: 244px;
+    height: 70px;
+    font-size: 48px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .chip-carinfo-color {
-	float: left;
-	width: 84px;
-	height: 70px;
-	font-size: 34px;
-	text-align: right;
-	padding-top: 10px;
-  white-space: nowrap;
+    float: left;
+    width: 84px;
+    height: 70px;
+    font-size: 34px;
+    text-align: right;
+    padding-top: 10px;
+    white-space: nowrap;
 }
 .chip-carinfo-number-box {
-	float: left;
-	width: 328px;
-	height: 60px;
-	font-size: 22px;
+    float: left;
+    width: 328px;
+    height: 60px;
+    font-size: 22px;
 }
 .chip-carinfo-number01 {
-	float: left;
-	width: 184px;
-	height: 60px;
-	padding-top: 28px;
-	letter-spacing: 1px;
-  white-space: nowrap;
+    float: left;
+    width: 184px;
+    height: 60px;
+    padding-top: 28px;
+    letter-spacing: 1px;
+    white-space: nowrap;
 }
 .chip-carinfo-number02 {
-	float: left;
-	width: 144px;
-	height: 60px;
-	font-size: 40px;
-	letter-spacing: 5px;
-	text-align: right;
-	padding-right: 5px;
+    float: left;
+    width: 144px;
+    height: 60px;
+    font-size: 40px;
+    letter-spacing: 5px;
+    text-align: right;
+    padding-right: 5px;
     padding-top: 10px;
 }
 
 /*車状況*/
 .chip-content {
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.3);
-	width: 380px;
-	height: 134px;
-	float: left;
-	padding: 0 30px 0 15px;
-	overflow: hidden;
-	border-right-width: 1px;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.3);
+    width: 380px;
+    height: 134px;
+    float: left;
+    padding: 0 30px 0 15px;
+    overflow: hidden;
+    border-right-width: 1px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-work {
-	height: 74px;
+    height: 74px;
 }
 .chip-work-state {
-	float: left;
-	width: 240px;
-	height: 70px;
-	font-size: 48px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    float: left;
+    width: 240px;
+    height: 70px;
+    font-size: 48px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .chip-work-state-side {
-	float: left;
-	width: 64px;
-	height: 70px;
-	font-size: 28px;
-	padding-top: 20px;
+    float: left;
+    width: 64px;
+    height: 70px;
+    font-size: 28px;
+    padding-top: 20px;
 }
 .chip-loaner {
-	float: left;
-	width: 335px;
-	height: 60px;
-	font-size: 20px;
-	padding-top: 16px;
+    float: left;
+    width: 335px;
+    height: 60px;
+    font-size: 20px;
+    padding-top: 16px;
 }
-.chip-loaner span {
-	font-size: 32px;
-}
+    .chip-loaner span {
+        font-size: 32px;
+    }
 
 /*アイコン*/
 .chip-icons {
-	float: left;
-	width: 250px;
-	height: 134px;
-	margin-left: 0;
-	padding: 0 20px 0 20px;
+    float: left;
+    width: 250px;
+    height: 134px;
+    margin-left: 0;
+    padding: 0 20px 0 20px;
 }
 .chip-icons .chip-icons-list {}
 .chip-icons .chip-icons-list li {
-	float: left;
-	width: 65px;
-	height: 65px;
-	margin: 0 4px 4px 0;
+    float: left;
+    width: 65px;
+    height: 65px;
+    margin: 0 4px 4px 0;
 }
-.chip-icons .chip-icons-list li img {
-	border-radius: 4px;
-	-moz-border-radius: 4px;
-	-webkit-border-radius: 4px;
-	box-shadow: 0px 1px 2px 1px #555;
-	-moz-box-shadow: 0px 1px 2px 1px #555;
-	-webkit-box-shadow: 0px 1px 2px 1px #555;
-}
+            .chip-icons .chip-icons-list li img {
+                border-radius: 4px;
+                -moz-border-radius: 4px;
+                -webkit-border-radius: 4px;
+                box-shadow: 0px 1px 2px 1px #555;
+                -moz-box-shadow: 0px 1px 2px 1px #555;
+                -webkit-box-shadow: 0px 1px 2px 1px #555;
+            }
 
 .chip-button {
-  margin-left: 10px;
-  float: left;
-  width: 130px;
-  height: 134px;
+    margin-left: 10px;
+    float: left;
+    width: 130px;
+    height: 134px;
 }
 .tying-button {
-  background: none;
-  /*background-image: url("../Image/button_blue.png");*/
-  background-image: url("../Image/button_gray.png");
-  background-size: 100% 100%;
-  border: none;
-  width: 130px;
-  height: 70px;
-  margin-top: 32px;
-  font-size: 22px;
-  text-align: center;
-  /*color: #fff;*/
-  /*cursor: pointer;*/
+    background: none;
+    /*background-image: url("../Image/button_blue.png");*/
+    background-image: url("../Image/button_gray.png");
+    background-size: 100% 100%;
+    border: none;
+    width: 130px;
+    height: 70px;
+    margin-top: 32px;
+    font-size: 22px;
+    text-align: center;
+    /*color: #fff;*/
+    /*cursor: pointer;*/
 
-  color: #aaa;
-  padding-top: 20px;
-  cursor: default;
+    color: #aaa;
+    padding-top: 20px;
+    cursor: default;
 }
 .del-button {
-  background-image: url("../Image/ChipIcon01.png");
-  background-size: 100% 100%;
-  float:left;
-  width:31px;
-  height:31px;
-  margin-left:10px;
+    background-image: url("../Image/ChipIcon01.png");
+    background-size: 100% 100%;
+    float:left;
+    width:31px;
+    height:31px;
+    margin-left:10px;
 }
 
 .chip-parameter {
-  display: none;
+    display: none;
 }
 
 /* グラフ固有スタイル */
 .graph-dialog-popup {
-  display: none;
-  height: 1080px;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 1920px;
+    display: none;
+    height: 1080px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 1920px;
 }
 .common-details-border {
-  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  border: none;
-  border-radius: 0;
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    border: none;
+    border-radius: 0;
 }
 .common-details-title {
-  background-image: url("../Image/graphHeader.png");
-  background-position-x: 50%;
-  background-position-y: 50%;
-  background-size: 100%;
-  border-radius: 0;
-  font-size: 30px;
-  padding-top: 10px;
+    background-image: url("../Image/graphHeader.png");
+    background-position-x: 50%;
+    background-position-y: 50%;
+    background-size: 100%;
+    border-radius: 0;
+    font-size: 30px;
+    padding-top: 10px;
 }
 .graph-day {
-  font-size: 21px;
-  left: 70px;
-  position: absolute;
-  text-align: left;
-  top: 35px;
+    font-size: 21px;
+    left: 70px;
+    position: absolute;
+    text-align: left;
+    top: 35px;
 }
 
 .graph-body {
-  background: none;
-  cursor: default;
+    background: none;
+    cursor: default;
 }
 
 .graph-body-out {
-  height: 100%;
-  padding: 20px 100px 100px 100px;
-  position: relative;
-  width :100%;
+    height: 100%;
+    padding: 20px 100px 100px 100px;
+    position: relative;
+    width :100%;
 }
 
 .graph-body-in {
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  height: 100%;
-  padding: 10px;
-  width: 100%;
-  border-style:  solid;
-  border-width:  1px;
-  border-color:  #000000;
-  border-radius: 8px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    height: 100%;
+    padding: 10px;
+    width: 100%;
+    border-style:  solid;
+    border-width:  1px;
+    border-color:  #000000;
+    border-radius: 8px;
 }
 
 .graph-count-area {
-  float: left;
-  font-size: 27px;
-  height: 85%;
-  text-align: right;
-  width: 5%;
+    float: left;
+    font-size: 27px;
+    height: 85%;
+    text-align: right;
+    width: 5%;
 }
 
 .graph-count-offset {
-  height: 7%;
+    height: 7%;
 }
 
 .graph-count-num {
-  color: #fff;
-  height: 10%;
-  margin-right: 20%;
+    color: #fff;
+    height: 10%;
+    margin-right: 20%;
 }
 
 .graph-main-area {
-  float: left;
-  height: 100%;
-  width: 75%;
+    float: left;
+    height: 100%;
+    width: 75%;
 }
 
 .graph-chart-area {
-  height: 85%;
-  width: 100%;
-  border-left: rgba(255, 255, 255, 0.1) solid 1px;
+    height: 85%;
+    width: 100%;
+    border-left: rgba(255, 255, 255, 0.1) solid 1px;
 }
 
 .graph-chart-table {
-  border-collapse: collapse;
-  height: 100%;
-  width: 100%;
+    border-collapse: collapse;
+    height: 100%;
+    width: 100%;
 }
 
 .graph-left-space {
-  width: 4px;
+    width: 4px;
 }
 
 .graph-y-axis {
-  background-color: rgba(255, 255, 255, 0.1);
-  width: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 2px;
 }
 
 .graph-cell {
-  color: rgba(255, 255, 255, 0);
-  margin: 3px;
-  width: 9px;
+    color: rgba(255, 255, 255, 0);
+    margin: 3px;
+    width: 9px;
 }
 
 .graph-extension-line {
-  background-color: rgba(255, 255, 255, 0.1);
-  height: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    height: 2px;
 }
 
 
 .graph-service {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+    background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+    background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
+    background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
 }
 
 
 .graph-sensya {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+    background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+    background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
+    background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
 }
 
 .graph-syodan {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+    background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+    background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
+    background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
 }
 
 .graph-sonota {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+    background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+    background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
+    background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
 }
 
 .graph-time-area {
-  height: 15%;
-  width: 100%;
+    height: 15%;
+    width: 100%;
 }
 
 .graph-time-table {
-  color: white;
-  font-size: 25px;
-  height: 100%;
-  margin-top: 50px;
-  table-layout: fixed;
-  width: 100%;
+    color: white;
+    font-size: 25px;
+    height: 100%;
+    margin-top: 50px;
+    table-layout: fixed;
+    width: 100%;
 }
 
 .graph-time-min {
-  transform: rotate(-90deg)translateX(0.625em);
+    transform: rotate(-90deg)translateX(0.625em);
 }
 
 .graph-time {
-  transform:rotate(-90deg);
+    transform:rotate(-90deg);
 }
 
 .graph-time-other {
-  transform: translateY(-2.8em);
-  font-size: 18.75px;
+    transform: translateY(-2.8em);
+    font-size: 18.75px;
 }
 
 .graph-legend {
-  position: absolute;
-  bottom: 200px;
-  height: 300px;
-  right: 20px;
-  width: 300px;
+    position: absolute;
+    bottom: 200px;
+    height: 300px;
+    right: 20px;
+    width: 300px;
 }
 
 .graph-legend-mark {
-  float: left;
-  margin: 5px;
-  height: 25px;
-  width: 20px;
+    float: left;
+    margin: 5px;
+    height: 25px;
+    width: 20px;
 }
 
 .graph-legend-name {
-  color: #fff;
-  margin: 20px 0;
+    color: #fff;
+    margin: 20px 0;
 }
 
-  .graph-legend-name:after {
-    clear: both;
-  }
+    .graph-legend-name:after {
+        clear: both;
+    }
 
 #graph-data-button {
-  float: left;
-  background-image: url("../Image/data.png");
-  background-size: 100% 100%;
-  width: 150px;
-  height: 88px;
-  margin-top: 29px;
-  margin-left: 125px;
-  padding-top: 12px;
-  line-height: 32px;
-  cursor: pointer;
+    float: left;
+    background-image: url("../Image/data.png");
+    background-size: 100% 100%;
+    width: 150px;
+    height: 88px;
+    margin-top: 29px;
+    margin-left: 125px;
+    padding-top: 12px;
+    line-height: 32px;
+    cursor: pointer;
 }
 
 /* 予約詳細画面固有スタイル */
 .details-dialog-popup {
-  display: none;
-  height: 1080px;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 1920px;
+    display: none;
+    height: 1080px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 1920px;
 }
 
 /* 削除画面スタイル */
 #del-pop {
-  background-image: url(../Image/pop.png);
-  width:501px;
-  height:362px;
-  top:350px;
-  left:710px;
-  position:absolute;
-  z-index:600;
-  display:none;
+    background-image: url(../Image/pop.png);
+    width:501px;
+    height:362px;
+    top:350px;
+    left:710px;
+    position:absolute;
+    z-index:600;
+    display:none;
 }
 #del-close {
-  background-image: url("../Image/ChipIcon01.png");
-  background-size: 100% 100%;
-  width: 34px;
-  height: 34px;
-  margin-top: 7.5px;
-  margin-left: 459.5px;
-  cursor: pointer;
+    background-image: url("../Image/ChipIcon01.png");
+    background-size: 100% 100%;
+    width: 34px;
+    height: 34px;
+    margin-top: 7.5px;
+    margin-left: 459.5px;
+    cursor: pointer;
 }
 .pop-message {
-  text-align: center;
-  width: 100%;
-  height: 223px;
-  padding-top: 101px;
-  font-size: 35px;
+    text-align: center;
+    width: 100%;
+    height: 223px;
+    padding-top: 101px;
+    font-size: 35px;
 }
 .pop-button-frame {
-  text-align: center;
-  width: 100%;
-  padding: 10px 32px 10px 32px;
+    text-align: center;
+    width: 100%;
+    padding: 10px 32px 10px 32px;
 }
 .pop-button {
-  background: none;
-  border: none;
-  background-image: url(../Image/pop_button.png);
-  width: 203px;
-  height: 46px;
-  font-size: 22px;
-  color: #fff;
-  cursor: pointer;
+    background: none;
+    border: none;
+    background-image: url(../Image/pop_button.png);
+    width: 203px;
+    height: 46px;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
 }
 #del-ok {
-  float: right;
+    float: right;
 }
 #del-cancel {
-  float: left;
+    float: left;
 }
 
 .chip-reaction-red {
-	position: absolute;
-	top: 0px;
-	left: -111px;
-	width: 130px;
+    position: absolute;
+    top: 0px;
+    left: -111px;
+    width: 130px;
 }
-  .chip-reaction-red .chip-reaction-red-delete {
-    float: left;
-    width: 111px;
-    height: 160px;
-    font-size: 29px;
-    font-weight: bold;
-    line-height: 1.2;
-    text-align: center;
-    padding-top: 66px;
-    background-image: url(../Image/reaction_button_red_bg02.png);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
-  }
-  .chip-reaction-red .chip-reaction-red-button {
-    float: left;
-    width: 19px;
-    height: 160px;
-    background-image: url("../Image/reaction_button_red.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-  }
+    .chip-reaction-red .chip-reaction-red-delete {
+        float: left;
+        width: 111px;
+        height: 160px;
+        font-size: 29px;
+        font-weight: bold;
+        line-height: 1.2;
+        text-align: center;
+        padding-top: 66px;
+        background-image: url(../Image/reaction_button_red_bg02.png);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+    }
+    .chip-reaction-red .chip-reaction-red-button {
+        float: left;
+        width: 19px;
+        height: 160px;
+        background-image: url("../Image/reaction_button_red.png");
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+    }
 
 .chip-reaction-blue {
-  position: absolute;
-  top: 0px;
-  right: -110px;
+    position: absolute;
+    top: 0px;
+    right: -110px;
 }
-  .chip-reaction-blue .chip-reaction-blue-button {
-    float: left;
-    width: 19px;
-    height: 160px;
-    background-image: url("../Image/reaction_button_blue.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-  }
-  .chip-reaction-blue .chip-reaction-blue-raiten {
-    float: left;
-    width: 110px;
-    height: 160px;
-    font-size: 29px;
-    font-weight: bold;
-    line-height: 1.2;
-    text-align: center;
-    background-image: url(../Image/reaction_button_blue_bg01.png);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
-    cursor: pointer;
-  }
-  .chip-reaction-blue .chip-reaction-blue-raitentext {
-    width: 110px;
-    height: 160px;
-    line-height: 160px;
-  }
+    .chip-reaction-blue .chip-reaction-blue-button {
+        float: left;
+        width: 19px;
+        height: 160px;
+        background-image: url("../Image/reaction_button_blue.png");
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+    }
+    .chip-reaction-blue .chip-reaction-blue-raiten {
+        float: left;
+        width: 110px;
+        height: 160px;
+        font-size: 29px;
+        font-weight: bold;
+        line-height: 1.2;
+        text-align: center;
+        background-image: url(../Image/reaction_button_blue_bg01.png);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
+        cursor: pointer;
+    }
+    .chip-reaction-blue .chip-reaction-blue-raitentext {
+        width: 110px;
+        height: 160px;
+        line-height: 160px;
+    }
 
 /* 復元ボタン */
 .visDeleteArea {
@@ -1210,53 +1190,181 @@
     float: left;
 }
 
-.visDeleteArea input[type='button'] {
-    font-size: 22px;
-    width: 100%;
-    height: 65px;
-    text-align: center;
-    color: #ffffff;
-    border-radius: 10px;
-    border: 0;
-    background-image: url(../Image/greenButton.png);
-    background-repeat: no-repeat;
-    background-size:102% 102%;
-    word-break:break-all;
-    white-space: pre-line;
-    background-color: transparent;
-}
+    .visDeleteArea input[type='button'] {
+        font-size: 22px;
+        width: 100%;
+        height: 65px;
+        text-align: center;
+        color: #ffffff;
+        border-radius: 10px;
+        border: 0;
+        background-image: url(../Image/greenButton.png);
+        background-repeat: no-repeat;
+        background-size:102% 102%;
+        word-break:break-all;
+        white-space: pre-line;
+        background-color: transparent;
+    }
 
 /* 確認ダイアログ関連 */
 .confirm-cancel-button {
-  color: #fff;
-  background-color: #33f;
-  width: 200px;
-  height: 60px;
+    color: #fff;
+    background-color: #33f;
+    width: 200px;
+    height: 60px;
 }
 
-  .confirm-cancel-button:hover {
-    color: #fff;
-  background-color: #66f;
-  }
+    .confirm-cancel-button:hover {
+        color: #fff;
+        background-color: #66f;
+    }
 
-  .confirm-cancel-button:focus {
-    color: #fff;
-  background-color: #66f;
-  }
+    .confirm-cancel-button:focus {
+        color: #fff;
+        background-color: #66f;
+    }
 
 .confirm-ok-button {
-  color: #fff;
-  background-color: #33f;
-  width: 200px;
-  height: 60px;
+    color: #fff;
+    background-color: #33f;
+    width: 200px;
+    height: 60px;
 }
 
-  .confirm-ok-button:hover {
-  color: #fff;
-  background-color: #66f;
-  }
+    .confirm-ok-button:hover {
+        color: #fff;
+        background-color: #66f;
+    }
 
-  .confirm-ok-button:focus {
-  color: #fff;
-  background-color: #66f;
-  }
+    .confirm-ok-button:focus {
+        color: #fff;
+        background-color: #66f;
+    }
+
+/* データ（CSV）出力ボタンのスタイル */
+#data-button {
+    float: left;
+    background-image: url("../Image/data.png");
+    background-size: 100% 100%;
+    width: 150px;
+    height: 88px;
+    margin-top: 29px;
+    margin-left: 10px;
+    line-height: 24px;
+    cursor: pointer;
+    display: flex;
+}
+
+.data-button-left {
+    height: 100%;
+    width: 107px;
+}
+
+.data-button-right {
+    height: 100%;
+    flex-grow: 1;
+}
+
+.button-title-csv {
+    font-size: 14px;
+    text-align: center;
+    width: 105px;
+}
+
+.csv-from-sign {
+    line-height: 12px;
+    width: 12px;
+    transform: rotate(90deg);
+    display: flex;
+    margin: 0 auto;
+}
+
+.calendar-control-csv {
+    float: left;
+    width: 100%;
+}
+
+    .calendar-control-csv input {
+        background: rgb(255, 255, 255);
+        color: rgb(0, 0, 0);
+        background-size: 100% 100%;
+        border: none;
+        width: 89px;
+        height: 20px;
+        border-radius: 2px;
+        font-size: 14px;
+        font-weight: bold;
+        margin-left: 2px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+/* CSVエラー表示ポップアップ */
+.csv-error-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.csv-error-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 100;
+}
+
+.csv-error-popup-header {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    padding: 0 48px;
+}
+
+.csv-error-popup-content {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    padding: 32px;
+    color: black;
+}
+
+.csv-error-popup-btn-container {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px;
+}
+
+.csv-error-popup-btn {
+    width: 80px;
+    height: 40px;
+    background: none;
+    background-image: url("../image/button_gray.png");
+    background-size: 100% 100%;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(../Image/button_blue.png);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

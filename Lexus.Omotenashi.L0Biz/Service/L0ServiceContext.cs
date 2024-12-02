@@ -84,6 +84,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L09813Service _SC9L09813;
         private ISC9L09815Service _SC9L09815;
         private ISC9L09816Service _SC9L09816;
+        private ISC9L09817Service _SC9L09817;
 
         private ISC9L00401Service _SC9L00401;
 
@@ -380,9 +381,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// T-Connect開通ステイタス取得サービスを取得する
         /// </summary>
         public IIC9L09901Service IC9L09901Service
-		{
-			get { return _IC9L09901Service ?? (_IC9L09901Service = BizProxy<IIC9L09901Service>.Create(new IC9L09901Service((L0ServiceContext)this))); }
-		}
+        {
+            get { return _IC9L09901Service ?? (_IC9L09901Service = BizProxy<IIC9L09901Service>.Create(new IC9L09901Service((L0ServiceContext)this))); }
+        }
 
 
         /// <summary>
@@ -605,6 +606,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SC9L09816 ?? (_SC9L09816 = BizProxy<ISC9L09816Service>.Create(new SC9L09816Service((L0ServiceContext)this))); }
         }
 
+        public ISC9L09817Service SC9L09817
+        {
+            get { return _SC9L09817 ?? (_SC9L09817 = BizProxy<ISC9L09817Service>.Create(new SC9L09817Service((L0ServiceContext)this))); }
+        }
+
         /// <summary>
         /// SCスタッフメンテ
         /// </summary>
@@ -684,7 +690,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _StoreTypeService ?? (_StoreTypeService = BizProxy<IStoreTypeService>.Create(new StoreTypeService(this))); }
         }
         // おもてなし-1004 y.abe 2019/06/04 END
-        
+
         /// <summary>
         /// フロアレイアウトマスメン用サービスを取得する
         /// </summary>

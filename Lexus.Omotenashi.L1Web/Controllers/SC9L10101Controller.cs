@@ -67,6 +67,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Model.KbWashManage = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
                                                                  L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
                                                                  L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
+                // メッセージマスタからメッセージを取得
+                this.Model.GyakutenMessage = Message[Msg.MSG10101004];
+                // // 設定値マスタからCSV最大出力期間取得
+                var maxDate = GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock,
+                                                     L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting,
+                                                     L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting);
+                this.Model.MaxDateOverMessage = string.Format(Message[Msg.MSG10101005], maxDate);
             }
 
             return View(this.Model);
@@ -118,6 +125,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                                                            L0Constant.TVWL003MConst.L0.WashManageKbn.CdSetting,
                                                            L0Constant.TVWL003MConst.L0.WashManageKbn.OFF);
 
+            todoList.CsvMaxOutputDate = int.Parse(GetSetteingMasterValue(L0Constant.TVWL003MConst.L1.CdGmBlock, L0Constant.TVWL003MConst.L1.CsvMaxOutputDate.CdSetting, "31"));
+
             var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -130,21 +139,22 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <param name="searchText">検索内容</param>
         /// <returns>結果オブジェクト</returns>
         [HttpPost]
-        public ActionResult SearchZyuyo(List<SC9L10101DTO> reservationList , string searchText)
+        public ActionResult SearchZyuyo(List<SC9L10101DTO> reservationList, string searchText)
         {
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. searchText:{0},reservationList:{1}", searchText, reservationList));
-            List<string>cdYoyakus = new List<string>();
+            List<string> cdYoyakus = new List<string>();
             L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
-            if (reservationList != null&&reservationList.Count > 0&&!String.IsNullOrEmpty(searchText))
+            if (reservationList != null && reservationList.Count > 0 && !String.IsNullOrEmpty(searchText))
             {
                 foreach (SC9L10101DTO dto in reservationList)
                 {
                     if (!string.IsNullOrEmpty(dto.CdCstmr))
                     {
-                      int  i= l0Context.ZyuyoMemoService.SearchZyuyo(this.UserInfo.CdKaisya, Convert.ToDecimal(dto.CdCstmr.Trim()),searchText);
-                        if(i > 0){
+                        int i = l0Context.ZyuyoMemoService.SearchZyuyo(this.UserInfo.CdKaisya, Convert.ToDecimal(dto.CdCstmr.Trim()), searchText);
+                        if (i > 0)
+                        {
                             cdYoyakus.Add(dto.CdYoyaku);
                             continue;
                         }
@@ -182,10 +192,15 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <returns>CSVファイル</returns>
         public ActionResult Csv()
         {
-            DateTime date;
-            if (!DateTime.TryParse(Request["date"], out date))
+            DateTime dateFrom;
+            if (!DateTime.TryParse(Request["dateFrom"], out dateFrom))
             {
-                date = DateTime.Now;
+                dateFrom = DateTime.Parse(Request["dateFrom"]);
+            }
+            DateTime dateTo;
+            if (!DateTime.TryParse(Request["dateTo"], out dateTo))
+            {
+                dateTo = DateTime.Parse(Request["dateTo"]);
             }
             string displayMode = "1";
             if (!string.IsNullOrEmpty(Request["displayMode"]))
@@ -204,9 +219,12 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             }
 
             var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
-                date.ToString("yyyy/MM/dd"), SC9L10101Service.MinTime, date.ToString("yyyy/MM/dd"), SC9L10101Service.MaxTime, displayMode, searchFlag, searchText);
+                dateFrom.ToString("yyyy/MM/dd"), SC9L10101Service.MinTime, dateTo.ToString("yyyy/MM/dd"), SC9L10101Service.MaxTime, displayMode, searchFlag, searchText);
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
-            return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店予定.csv");
+
+            this.Context.SC9L10101Service.CreatCsvOutputLog(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL046TConst.KbBunrui.YoyakuIchiran, dateFrom.ToString("yyyy/MM/dd"), dateTo.ToString("yyyy/MM/dd"));
+
+            return File(data, "text/csv", this.Context.UserId + "_" + dateFrom.ToString("yyyyMMdd") + "-" + dateTo.ToString("yyyyMMdd") + "-" + DateTime.Now.ToString("HHmm") + "_来店予定.csv");
         }
 
         /// <summary>

@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGetSettingMasterRepository _SettingMaster;
 
         private IGetSystemUrlMasterRepository _SystemUrlMaster;
-        
+
         private IChangeUtilityRepository _ChangeUtility;
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
@@ -92,6 +92,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISC9L09813Repository _ISC9L09813;
         private ISC9L09815Repository _ISC9L09815;
         private ISC9L09816Repository _ISC9L09816;
+        private ISC9L09817Repository _ISC9L09817;
 
         private ISC9L00401Repository _ISC9L00401;
 
@@ -429,6 +430,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _ISC9L09816 ?? (_ISC9L09816 = DbProxy<ISC9L09816Repository>.Create(new SC9L09816Repository(this))); }
         }
 
+        public ISC9L09817Repository SC9L09817
+        {
+            get { return _ISC9L09817 ?? (_ISC9L09817 = DbProxy<ISC9L09817Repository>.Create(new SC9L09817Repository(this))); }
+        }
+
         public ISC9L00401Repository SC9L00401
         {
             get { return _ISC9L00401 ?? (_ISC9L00401 = DbProxy<ISC9L00401Repository>.Create(new SC9L00401Repository(this))); }
@@ -438,7 +444,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _IC9L09902 ?? (_IC9L09902 = DbProxy<IIC9L09902Repository>.Create(new IC9L09902Repository(this))); }
         }
-        
+
         public IRFtagInfoRepository RFtagInfo
         {
             get { return _RFtagInfo ?? (_RFtagInfo = DbProxy<IRFtagInfoRepository>.Create(new RFtagInfoRepository(this))); }

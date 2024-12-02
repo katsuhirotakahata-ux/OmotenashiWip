@@ -10,7 +10,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface ICautionRepository
     {
         List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
-        void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui);
+        void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui, string dtSakusei, string dtKosin);
         void DeleteCautionList(decimal cdRyui);
+        void UpdateCautionList(string mjRyuui, decimal cdRyui, string dtKosin);
     }
 }

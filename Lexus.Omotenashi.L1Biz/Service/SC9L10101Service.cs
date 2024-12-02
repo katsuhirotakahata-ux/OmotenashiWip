@@ -15,13 +15,16 @@ using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Configuration;
 using System.Reflection;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Security.Policy;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
     public class SC9L10101Service : BaseService<L1ServiceContext, L1DbAccessContext>, ISC9L10101Service
     {
         #region コンストラクタ
-        
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -97,7 +100,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// 時刻の最高時間
         /// </summary>
         public static readonly string MaxTime = "23:59";
-        
+
         /// <summary>
         /// 初期表示用の画面表示情報を取得
         /// </summary>
@@ -121,9 +124,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
             L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(this.ProgramId);
-                model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, SC9L10101Service.MinTime, yoyskuDt, SC9L10101Service.MaxTime, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
+            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt, SC9L10101Service.MinTime, yoyskuDt, SC9L10101Service.MaxTime, displayMode, searchFlag, searchText, searchTextKn, string.Empty);
 
-            
+
             model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
             model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
             model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
@@ -136,7 +139,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
 
             L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
-            model.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd,tenpoCd,"L00","0050","0");
+            model.ZyuyoFlg = GetSetteingMasterValue(kaisyaCd, tenpoCd, "L00", "0050", "0");
             var noShowSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd,
                                                                                 tenpoCd,
                                                                                 NoShowBlockCode,
@@ -151,11 +154,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 if (!String.IsNullOrEmpty(dto.CdCstmr))
                 {
-                    dto.KbLtc = l0db.CustomerDetails.GetLtcFlag(Convert.ToDecimal(dto.CdCstmr),kaisyaCd);
+                    dto.KbLtc = l0db.CustomerDetails.GetLtcFlag(Convert.ToDecimal(dto.CdCstmr), kaisyaCd);
                     if (model.ZyuyoFlg.Equals("1"))
                     {
-                     string memo=l0ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, Convert.ToDecimal(dto.CdCstmr));
-                     dto.ZyuyoMemo = memo;
+                        string memo = l0ServiceContext.ZyuyoMemoService.GetZyuyoMemoNew(kaisyaCd, Convert.ToDecimal(dto.CdCstmr));
+                        dto.ZyuyoMemo = memo;
                     }
                 }
                 // ステータスがnullの場合、未来店のステータスコードをセットする
@@ -350,7 +353,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     sb.Append(checkChar);
                 }
             }
-                return sb.ToString();
+            return sb.ToString();
         }
 
         /// <summary>
@@ -495,6 +498,32 @@ namespace Lexus.Omotenashi.L1Biz.Service
             new CsvItem(){Column = "MjTransfer", Name="メモ"},
             new CsvItem(){Column = "MjRyui", Name="留意事項"},
             //来店予定リストCSV出力対応 Tsubaki 2018/11/22 END
+            // CSV項目追加 START
+            new CsvItem(){Column = "DdSeinen", Name="誕生日"},
+            new CsvItem(){Column = "MjZyuyomem", Name="重要メモ"},
+            new CsvItem(){Column = "KjKyayobi1", Name="顧客/車両予備区分値"},
+            new CsvItem(){Column = "KjKyayobi2", Name="顧客/車両予備区分値"},
+            new CsvItem(){Column = "KjSyaryopoint", Name="車両位置"},
+            new CsvItem(){Column = "KjBunrui", Name="顧客分類"},
+            new CsvItem(){Column = "NuSoukoukm", Name="走行キロ"},
+            new CsvItem(){Column = "MjSntagyme", Name="その他ご用命"},
+            new CsvItem(){Column = "MjMem", Name="メモ"},
+            new CsvItem(){Column = "DdSgyost", Name="作業開始年月日"},
+            new CsvItem(){Column = "TmSgyost", Name="作業開始時間"},
+            new CsvItem(){Column = "DdSgyoed", Name="作業終了年月日"},
+            new CsvItem(){Column = "TmSgyoed", Name="作業終了時間"},
+            new CsvItem(){Column = "CdDnorikusi", Name="代車_陸支コード"},
+            new CsvItem(){Column = "KjDrikusim", Name="代車_陸支名称"},
+            new CsvItem(){Column = "KbDnosyasyu", Name="代車_車種区分"},
+            new CsvItem(){Column = "CdDnogyotai", Name="代車_業態コード"},
+            new CsvItem(){Column = "NoDnoseiri", Name="代車_整理番号"},
+            new CsvItem(){Column = "DtSyukoyt", Name="出庫予定日時"},
+            new CsvItem(){Column = "KbSensha", Name="洗車区分"},
+            new CsvItem(){Column = "CdTnttoji", Name="当日担当コード"},
+            new CsvItem(){Column = "KbSex", Name="性別"},
+            new CsvItem(){Column = "KbLtc", Name="LTCフラグ"},
+            new CsvItem(){Column = "KbSyryskbt", Name="車両識別区分"},
+            // CSV項目追加 END
         };
 
         /// <summary>
@@ -523,7 +552,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // ヘッダの設定
             StringBuilder csv = new StringBuilder();
-            csv.AppendLine(string.Join(",", CsvItemList.Select(item => item.Name)));
+            csv.AppendLine(string.Join(",", CsvItemList.Select(item =>$"\"{item.Name}\"")));
 
             // データの設定
             string searchTextKn = string.Empty;
@@ -534,7 +563,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyakuDtSt, yoyakuTmSt, yoyakuDtEd, yoyakuTmEd, displayMode, searchFlag, searchText, searchTextKn, "1");
             foreach (var dto in list)
             {
-                csv.AppendLine(string.Join(",", CsvItemList.Select(item => GetCsvValue(item, dto, yoyakuDtSt))));
+                csv.AppendLine(string.Join(",", CsvItemList.Select(item => $"\"{GetCsvValue(item, dto, dto.DtYoyaku)}\"")));
             }
 
             return csv.ToString();
@@ -550,29 +579,100 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private string GetCsvValue(CsvItem item, SC9L10101DTO dto, string yoyskuDt)
         {
 
-			//おもてなし-1021 Tsubaki 2018/11/26 START
-			if (item.Property != null && item.Property.GetValue(dto) != null)
-			{
-				switch (item.Column)
-				{
-					case "DtYoyaku":
-						return yoyskuDt.Replace("/", "");
-					case "MjGyme":
-						return dto.MjGyme.Replace(",", "/").Replace("\"", "”").Replace("&#44;", "，");
-					case "MjTransfer":
-						return dto.MjTransfer.Replace("\"", "”").Replace(",", "，");
-					case "MjRyui":
-						return dto.MjRyui.Replace("\"", "”").Replace(",", "，");
-					default:
-						return item.Property.GetValue(dto).ToString();
-				}
-			}
-			if (item.Column == "StatusName")
-			{
-				return GetStatusName(dto.CdStatus);
-			}
-			return string.Empty;
-			//おもてなし-1021 Tsubaki 2018/11/26 END
+            //おもてなし-1021 Tsubaki 2018/11/26 START
+            if (item.Property != null && item.Property.GetValue(dto) != null)
+            {
+                switch (item.Column)
+                {
+                    case "DtYoyaku":
+                        return yoyskuDt;
+                    case "MjGyme":
+                        return dto.MjGyme.Replace(",", "/").Replace("\"", "”").Replace("&#44;", "，");
+                    case "MjTransfer":
+                        return dto.MjTransfer.Replace("\"", "”").Replace(",", "，");
+                    case "MjRyui":
+                        return dto.MjRyui.Replace("\"", "”").Replace(",", "，");
+                    case "KbSensha":
+                        if (dto.KbSensha == L1Constant.TVWL101TConst.KB_SENSHA.SenshaNasi)
+                        {
+                            return dto.KbSensha = "洗車なし";
+                        }
+                        else if (dto.KbSensha == L1Constant.TVWL101TConst.KB_SENSHA.SenshaAri)
+                        {
+                            return dto.KbSensha = "洗車あり";
+                        }
+                        else if (dto.KbSensha == L1Constant.TVWL101TConst.KB_SENSHA.EnjiniaSensha)
+                        {
+                            return dto.KbSensha = "エンジニア洗車";
+                        }
+                        else
+                        {
+                            return "";
+                        }
+                    case "KbSex":
+                        if (dto.KbSex == L0Constant.TVWL010TConst.KB_SEX.Male)
+                        {
+                            return dto.KbSex = "男";
+                        }
+                        else if (dto.KbSex == L0Constant.TVWL010TConst.KB_SEX.Female)
+                        {
+                            return dto.KbSex = "女";
+                        }
+                        else if (dto.KbSex == L0Constant.TVWL010TConst.KB_SEX.OtherCorporation)
+                        {
+                            return dto.KbSex = "その他法人";
+                        }
+                        else if (dto.KbSex == L0Constant.TVWL010TConst.KB_SEX.NotSet)
+                        {
+                            return dto.KbSex = "未設定";
+                        }
+                        else
+                        {
+                            return "";
+                        }
+                    case "KbSyryskbt":
+                        if (dto.KbSyryskbt == "1")
+                        {
+                            return dto.KbSyryskbt = "試乗車";
+                        }
+                        else if (dto.KbSyryskbt == "2")
+                        {
+                            return dto.KbSyryskbt = "社用車";
+                        }
+                        else if (dto.KbSyryskbt == "3")
+                        {
+                            return dto.KbSyryskbt = "サービス代車";
+                        }
+                        else if (dto.KbSyryskbt == "4")
+                        {
+                            return dto.KbSyryskbt = "TMC所有車";
+                        }
+                        else if (dto.KbSyryskbt == "5")
+                        {
+                            return dto.KbSyryskbt = "他社試験研究車";
+                        }
+                        else if (dto.KbSyryskbt == "6")
+                        {
+                            return dto.KbSyryskbt = "他社移管車";
+                        }
+                        else if (dto.KbSyryskbt == "7")
+                        {
+                            return dto.KbSyryskbt = "その他";
+                        }
+                        else
+                        {
+                            return "";
+                        }
+                    default:
+                        return item.Property.GetValue(dto).ToString();
+                }
+            }
+            if (item.Column == "StatusName")
+            {
+                return GetStatusName(dto.CdStatus);
+            }
+            return string.Empty;
+            //おもてなし-1021 Tsubaki 2018/11/26 END
         }
 
         /// <summary>
@@ -676,7 +776,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public int DeleteCancelReservation(string kaisyaCd, string tenpoCd, string yoyakuCd)
         {
             // 来店予定リストを復元
-            int del101tCount = 
+            int del101tCount =
                 this.DbContext.SC9L10101Repository.UpdateReservStatus(
                     yoyakuCd
                   , L1Constant.TVWL101TConst.CD_STATUS.Delete
@@ -718,6 +818,26 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public string GetKbTorokmot(string cdYoyaku)
         {
             return this.DbContext.SC9L10101Repository.GetKbTorokmot(cdYoyaku);
+        }
+
+        /// <summary>
+        /// CSV出力ログを作成する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="kbBunrui">分類</param>
+        /// <param name="ddSyuturyokuSt">出力期間開始</param>
+        /// <param name="ddSyuturyokuEd">出力期間終了</param>
+        public void CreatCsvOutputLog(string cdKaisya, string cdTenpo, string kbBunrui, string ddSyuturyokuSt, string ddSyuturyokuEd)
+        {
+            try
+            {
+                this.DbContext.SC9L10101Repository.CreatCsvOutputLog(cdKaisya, cdTenpo, kbBunrui, ddSyuturyokuSt, ddSyuturyokuEd);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+            }
         }
     }
 }

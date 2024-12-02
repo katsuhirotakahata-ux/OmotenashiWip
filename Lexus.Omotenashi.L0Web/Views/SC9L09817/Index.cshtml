@@ -1,0 +1,100 @@
+@using Lexus.Omotenashi.Common.Constant
+
+@model Lexus.Omotenashi.L0Biz.Models.SC9L09817Model
+
+@{
+    ViewBag.Title = "CSV Output Log";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section header{
+    <!-- css -->
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css?201709041500")" />
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L09817.css?202403140000">
+}
+
+@section scripts{
+    <!-- script -->
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js?201709041500")"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L09817.js?20240930000000"></script>
+    <script type="text/javascript" src="~/Scripts/Common.js?20240930000000"></script>
+    <script>
+        // URL設定
+        SC9L09817.URL.MASTER_MAINT_MENU = '@Url.Content(WebUtil.PathPrefix + "/SC9L09801")';
+        // アクション設定
+        SC9L09817.ACTIONS.LOAD = '@Url.Action("Load")';
+        SC9L09817.ACTIONS.SEARCH = '@Url.Action("Search")';
+    </script>
+}
+
+<!-- Loading -->
+<div id="SC9L09817-Loading" class="common-loading">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+</div>
+
+<!-- body部 -->
+<div class="SC9L09817-main">
+    <div class="SC9L09817-contents-area">
+        <div class="SC9L09817-input-area">
+            <div>
+                <p>表示期間</p>
+                <div class="SC9L09817-diaplay-period">
+                    <div class="calendar-control">
+                        <input type="hidden" id="SC9L09817-datepicker-from" name="date" class="day-picker-noyear" value="" />
+                    </div>
+                    <p>～</p>
+                    <div class="calendar-control">
+                        <input type="hidden" id="SC9L09817-datepicker-to" name="date" class="day-picker-noyear" value="" />
+                    </div>
+                </div>
+            </div>
+            <div>
+                <p>出力ユーザー</p>
+                <input id="input-user" class="L0-txt" type="text" maxlength="16" name="" value="">
+            </div>
+            <div>
+                <p>分類</p>
+                <div class="L0-txt" id="input-bunrui">
+                    <p class="input-bunrui-selected-text"></p>
+                </div>
+            </div>
+            <div>
+                <input class="SC9L09817-search-btn" type="button" value="検索" onclick="logSearch('@Model.GyakutenMessage', '@Model.MaxDateOverMessage')" />
+            </div>
+        </div>
+        <div class="SC9L09817-csv-list-area">
+            <div class="SC9L09817-list-hd">
+                <div class="SC9L09817-list-column hd output-date">出力日時</div>
+                <div class="SC9L09817-list-column hd output-user">出力ユーザー</div>
+                <div class="SC9L09817-list-column hd classification">分類</div>
+                <div class="SC9L09817-list-column hd output-period">出力期間</div>
+            </div>
+            <div class="SC9L09817-list-body"></div>
+        </div>
+        <div class="input-bunrui-overlay"></div>
+        <div class="input-bunrui-popup">
+            <div class="input-bunrui-popup-header">分類を選択</div>
+            <div class="input-bunrui-popup-content">
+                <p class="input-bunrui-popup-message">分類を選択してください（複数選択可）</p>
+                <div class="input-bunrui-chk-area"></div>
+                <div class="input-bunrui-popup-btn-container">
+                    <div class="input-bunrui-popup-btn">
+                        <p>閉じる</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="csv-error-overlay"></div>
+        <div class="csv-error-popup">
+            <div class="csv-error-popup-header">データ出力 入力エラー</div>
+            <div class="csv-error-popup-content">
+                <p id="csv-error-popup-message"></p>
+                <div class="csv-error-popup-btn-container">
+                    <div class="csv-error-popup-btn">
+                        <p>閉じる</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
