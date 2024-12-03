@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
-                if (Array.Exists(customerType, value => value == "2"))
+            if (Array.Exists(customerType, value => value == "2"))
             {
                 int count = 0;
                 if (IsExistCdTanto)
@@ -305,21 +305,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         allInOne.Add(item);
                     }
                 }
-                if (!IsExistCdTanto)
-                {
-                    allInOne = allInOne.Where(item => item.CdStaff != null && item.CdStaff .Equals(CdTantoSc)).ToList();
-                    
-                    if (allInOne.Count >= 100)
-                    {
-                        SC9L00225Detail sC9L00225Detail = new SC9L00225Detail
-                        {
-                            count = allInOne.Count
-                        };
-                        resultList.Add(sC9L00225Detail);
-                        return resultList;
-                    }
-                }
             }
+
+
+            if (!IsExistCdTanto)
+            {
+                allInOne = allInOne.Where(item => item.CdStaff != null && item.CdStaff.Equals(CdTantoSc)).ToList();
+            }
+
+
             foreach (var item in allInOne)
             {
                 item.count = allInOne.Count;
@@ -362,6 +356,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 item.YoteiCell = strTime + "<div class=\"Ellipsis\">" + strMokuteki + "</div>";
 
             }
+
+
 
             //検索結果のソート(当日予約があるお客様、お客様カナ姓、お客様カナ名)
             var sortList = allInOne.OrderBy(list =>
